@@ -1,0 +1,226 @@
+{
+  "intent": "leader_village_quest",
+  "count": 12,
+  "entries": [
+    {
+      "id": "lead_a5ebb14b27",
+      "intent": "leader_village_quest",
+      "text": "A vila precisa de alguém disposto.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral",
+          "liked"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_fb9e7f43de",
+      "intent": "leader_village_quest",
+      "text": "Tenho trabalho. Não é só carregar madeira.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_baca0a3e52",
+      "intent": "leader_village_quest",
+      "text": "Se quer provar seu valor, comece aqui.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_180fd1944e",
+      "intent": "leader_village_quest",
+      "text": "Há uma tarefa que ninguém quer.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "humor"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_37ef86676d",
+      "intent": "leader_village_quest",
+      "text": "A vila paga quem resolve problemas.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked"
+        ],
+        "personality": [
+          "sociability"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_c81eead32b",
+      "intent": "leader_village_quest",
+      "text": "Escute. A vila está precisando.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_a664f68b2a",
+      "intent": "leader_village_quest",
+      "text": "Uma missão pode melhorar sua reputação.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_a13b23efd1",
+      "intent": "leader_village_quest",
+      "text": "A vila tem trabalho para mãos firmes.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_cacf639260",
+      "intent": "leader_village_quest",
+      "text": "Se você ajudar, eu lembro.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "generosity"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_1fb5070eb4",
+      "intent": "leader_village_quest",
+      "text": "Não prometo facilidade. Só trabalho.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_9cd90938c0",
+      "intent": "leader_village_quest",
+      "text": "Há perigo e também recompensa.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_5529c578aa",
+      "intent": "leader_village_quest",
+      "text": "Faça por nós e a vila vai notar.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

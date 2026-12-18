@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "facts": [
+    {
+      "id": "luz_mina_velha",
+      "title": "Luz na mina velha",
+      "text": "Um morador da Brasa viu luz na mina velha de noite.",
+      "village": "brasa"
+    },
+    {
+      "id": "osvaldo_molha_trigo",
+      "title": "O trigo do mercador",
+      "text": "Dizem que Osvaldo molha o trigo para pesar mais na balança.",
+      "village": "brasa"
+    },
+    {
+      "id": "brida_desconfia_osvaldo",
+      "title": "A desconfiança da guarda",
+      "text": "Brida desconfia das contas de Osvaldo, mesmo sendo ele amigo de Tomé.",
+      "village": "brasa"
+    },
+    {
+      "id": "tome_amigo_osvaldo",
+      "title": "Amigos de infância",
+      "text": "Tomé e Osvaldo cresceram juntos na vila da Brasa.",
+      "village": "brasa"
+    },
+    {
+      "id": "cerca_arrombada",
+      "title": "Cerca arrombada",
+      "text": "Alguém arrombou a cerca da roça de Tomé durante a noite.",
+      "village": "brasa"
+    },
+    {
+      "id": "pegadas_porteira",
+      "title": "Pegadas na porteira",
+      "text": "Brida encontrou pegadas grandes perto da porteira da vila.",
+      "village": "brasa"
+    },
+    {
+      "id": "rio_brasa_estranho",
+      "title": "O rio de Brasa",
+      "text": "O pescador diz que o rio de Brasa anda com água escura.",
+      "village": "brasa"
+    },
+    {
+      "id": "poço_velho_curativo",
+      "title": "Poço velho",
+      "text": "Dizem que a água do poço velho de Brasa ajuda a fechar ferida.",
+      "village": "brasa"
+    },
+    {
+      "id": "ponte_quebrada",
+      "title": "Ponte quebrada",
+      "text": "A ponte de madeira de Raiz quebrou e ninguém consertou ainda.",
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_semente_rara",
+      "title": "Semente rara de Raiz",
+      "text": "Um lavrador de Raiz guarda uma semente que não nasce em outro lugar.",
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_fada_horta",
+      "title": "Fada na horta",
+      "text": "Dizem que uma fada ajuda a horta de Raiz quando ninguém está olhando.",
+      "village": "raiz"
+    },
+    {
+      "id": "mare_mapa_antigo",
+      "title": "Mapa antigo",
+      "text": "O mercador de Mare tem um mapa antigo que marca ruínas perto da costa.",
+      "village": "mare"
+    },
+    {
+      "id": "mare_barco_sumido",
+      "title": "Barco sumido",
+      "text": "Um barco de pescadores de Mare desapareceu sem deixar vestígio.",
+      "village": "mare"
+    },
+    {
+      "id": "brisa_fogo_na_serra",
+      "title": "Fogo na serra",
+      "text": "Viram fogo na serra de Brisa em noite sem lua.",
+      "village": "brisa"
+    },
+    {
+      "id": "brisa_erva_amarga",
+      "title": "Erva amarga",
+      "text": "A curandeira de Brisa usa uma erva amarga para acalmar febre.",
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_anão_ouro",
+      "title": "Ouro em Pedrafria",
+      "text": "Um anão de Pedrafria achou ouro velho dentro da forja.",
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_pedra_que_canta",
+      "title": "Pedra que canta",
+      "text": "Dizem que uma pedra em Pedrafria canta quando o vento passa.",
+      "village": "pedrafria"
+    },
+    {
+      "id": "areal_areia_move",
+      "title": "Areia que se move",
+      "text": "Em Areal, a areia muda de lugar durante a tempestade.",
+      "village": "areal"
+    },
+    {
+      "id": "areal_cisterna_seca",
+      "title": "Cisterna seca",
+      "text": "A cisterna velha de Areal secou antes do tempo.",
+      "village": "areal"
+    },
+    {
+      "id": "limoeiro_laranja_doce",
+      "title": "Laranja doce",
+      "text": "O pomar de Limoeiro deu laranja mais doce depois da chuva.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_cartas",
+      "title": "Cartas escondidas",
+      "text": "Cartas antigas ficam escondidas atrás do forno da estalagem de Limoeiro.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_uivo",
+      "title": "Uivo no Vale da Lua",
+      "text": "O uivo no Vale da Lua vem de antes da Ruptura, dizem os mais velhos.",
+      "village": "vale_lua"
+    },
+    {
+      "id": "forjapreta_lamina_quebrada",
+      "title": "Lâmina quebrada",
+      "text": "Uma lâmina feita em Forjapreta quebrou sem bater em nada.",
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_fogo_verde",
+      "title": "Fogo verde",
+      "text": "O fogo da forja de Forjapreta ficou verde por um instante.",
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_contrabando",
+      "title": "Carga escondida",
+      "text": "Dizem que chega carga escondida no porto de Porto Sal.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_marinheiro_sumido",
+      "title": "Marinheiro sumido",
+      "text": "Um marinheiro de Porto Sal sumiu depois de descarregar um navio.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "vale_lua_fogueira_antiga",
+      "title": "Fogueira antiga",
+      "text": "No Vale da Lua, uma fogueira antiga acende sozinha nas noites de lua cheia.",
+      "village": "vale_lua"
+    },
+    {
+      "id": "mare_ruina_costa",
+      "title": "Ruína na costa",
+      "text": "As ruínas marcadas no mapa de Mare ainda estão de pé no costão, com marcas estranhas na pedra.",
+      "village": "mare"
+    },
+    {
+      "id": "porto_sal_navio_escuro",
+      "title": "Navio sem bandeira",
+      "text": "Um navio escuro, sem bandeira, atracou de madrugada em Porto Sal e descarregou caixas sem registro.",
+      "village": "porto_sal"
+    }
+  ]
+}

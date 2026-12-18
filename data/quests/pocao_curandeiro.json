@@ -1,0 +1,684 @@
+{
+ "id": "pocao_curandeiro",
+ "title": "Febre na vila",
+ "kind": "side",
+ "summary": "{actor:curandeiro} precisa de ingredientes da mata para uma poção contra a febre que se espalha pela vila.",
+ "actors": {
+  "curandeiro": {
+   "role": "healer",
+   "label": "o curandeiro"
+  }
+ },
+ "vars": {
+  "preco": 15
+ },
+ "start_node": "buscar",
+ "fail_node": "tarde_demais",
+ "facts": [
+  {
+   "id": "febre_vila",
+   "title": "A febre",
+   "text": "Uma febre que não baixa anda pela vila. Começou quando o rio escureceu."
+  },
+  {
+   "id": "receita_febre",
+   "title": "Receita contra febre",
+   "text": "Erva-luar, cogumelo-azul e flor-de-brasa, fervidos devagar."
+  }
+ ],
+ "nodes": {
+  "buscar": {
+   "title": "Ingredientes na mata",
+   "done_text": "Aceitei buscar ingredientes para {actor:curandeiro}.",
+   "text": "{actor:curandeiro} disse que tudo cresce na mata {dir:mata}. Ervas brilham de leve no chão.",
+   "places": {
+    "mata": {
+     "type": "trees",
+     "from": "player",
+     "min": 260,
+     "max": 900
+    }
+   },
+   "on_enter": {
+    "spawn": [
+     {
+      "item": "ERVA_LUAR",
+      "qty": 4,
+      "place": "mata",
+      "spread": 110
+     },
+     {
+      "item": "COGUMELO_AZUL",
+      "qty": 3,
+      "place": "mata",
+      "spread": 140
+     },
+     {
+      "item": "FLOR_BRASA",
+      "qty": 1,
+      "place": "mata",
+      "spread": 70
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "erva",
+     "type": "collect",
+     "item": "ERVA_LUAR",
+     "qty": 3,
+     "text": "Colher erva-luar"
+    },
+    {
+     "id": "cogumelo",
+     "type": "collect",
+     "item": "COGUMELO_AZUL",
+     "qty": 2,
+     "text": "Colher cogumelo-azul"
+    },
+    {
+     "id": "flor",
+     "type": "collect",
+     "item": "FLOR_BRASA",
+     "qty": 1,
+     "text": "Achar uma flor-de-brasa"
+    },
+    {
+     "id": "mata",
+     "type": "reach",
+     "place": "mata",
+     "radius": 140,
+     "text": "Ir até a mata {dir:mata}",
+     "optional": true,
+     "silent": true
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 48
+     },
+     "to": "tarde_demais"
+    }
+   ],
+   "next": [
+    {
+     "to": "entregar"
+    }
+   ]
+  },
+  "entregar": {
+   "title": "Voltar ao curandeiro",
+   "done_text": "Juntei todos os ingredientes.",
+   "text": "Tenho tudo. {actor:curandeiro} está esperando.",
+   "objectives": [
+    {
+     "id": "entregar",
+     "type": "manual",
+     "text": "Levar os ingredientes a {actor:curandeiro}"
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 48
+     },
+     "to": "tarde_demais"
+    }
+   ]
+  },
+  "preparar": {
+   "title": "A poção assenta",
+   "done_text": "Entreguei os ingredientes e fiquei para ajudar no preparo.",
+   "text": "A mistura precisa ferver devagar. {actor:curandeiro} pediu para voltar em umas horas.",
+   "objectives": [
+    {
+     "id": "esperar",
+     "type": "wait",
+     "hours": 3,
+     "text": "Esperar a poção (3 horas)"
+    },
+    {
+     "id": "voltar",
+     "type": "talk",
+     "actor": "curandeiro",
+     "topic": "q_pocao_pronta",
+     "text": "Voltar a falar com {actor:curandeiro}"
+    }
+   ],
+   "next": [
+    {
+     "to": "aprendiz"
+    }
+   ]
+  },
+  "aprendiz": {
+   "end": "success",
+   "title": "Aprendiz de curandeiro",
+   "text": "Ajudei a preparar a poção e aprendi a receita. Os doentes já se levantam.",
+   "rewards": {
+    "give": {
+     "HEALTH_POTION": 2
+    },
+    "money": "var:preco",
+    "learn": [
+     "receita_febre"
+    ],
+    "relation": {
+     "curandeiro": 8
+    },
+    "trust": {
+     "curandeiro": 5
+    },
+    "world_flag": {
+     "febre_curada": true
+    }
+   }
+  },
+  "pago": {
+   "end": "success",
+   "title": "Serviço feito",
+   "text": "Entreguei os ingredientes, recebi o pagamento e segui meu caminho.",
+   "rewards": {
+    "money": "var:preco",
+    "relation": {
+     "curandeiro": 3
+    },
+    "world_flag": {
+     "febre_curada": true
+    }
+   }
+  },
+  "paliativo": {
+   "end": "success",
+   "title": "Um remendo",
+   "text": "Dei minha poção de vida. Segurou a febre por uma noite, mas não curou ninguém.",
+   "rewards": {
+    "money": 5,
+    "relation": {
+     "curandeiro": 2
+    }
+   }
+  },
+  "tarde_demais": {
+   "end": "fail",
+   "title": "Tarde demais",
+   "text": "Demorei. A febre piorou e {actor:curandeiro} teve que mandar buscar ajuda em outra vila.",
+   "rewards": {
+    "relation": {
+     "curandeiro": -3
+    }
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_pocao_preocupado",
+   "label": [
+    {
+     "when": {
+      "phase": [
+       "night"
+      ]
+     },
+     "text": "Trabalhando até essa hora?"
+    },
+    "Você parece preocupado."
+   ],
+   "requires": {
+    "quest": {
+     "pocao_curandeiro": [
+      "none"
+     ]
+    },
+    "quest_actor": {
+     "pocao_curandeiro": "curandeiro"
+    },
+    "trust_min": 1
+   },
+   "replies": [
+    {
+     "when": {
+      "relation": [
+       "rival"
+      ]
+     },
+     "text": "Não é da sua conta.",
+     "effects": {
+      "end": true
+     }
+    },
+    {
+     "when": {
+      "knows": [
+       "rio_brasa_estranho"
+      ]
+     },
+     "text": "Tem gente com febre. Desde que o rio escureceu, não para de chegar doente.",
+     "effects": {
+      "learn": "febre_vila"
+     },
+     "next": [
+      "q_pocao_ajudar",
+      "q_pocao_rio",
+      "q_pocao_largar"
+     ]
+    },
+    {
+     "text": [
+      "Tem gente com febre na vila. E eu tô sem ingrediente.",
+      "Febre. Três casas já. E meus potes estão vazios."
+     ],
+     "effects": {
+      "learn": "febre_vila"
+     },
+     "next": [
+      "q_pocao_febre",
+      "q_pocao_ajudar",
+      "q_pocao_largar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_febre",
+   "follow_only": true,
+   "label": "Que febre?",
+   "replies": [
+    {
+     "text": "Uma que não baixa com nada que eu tenho. Preciso de uma poção mais forte.",
+     "next": [
+      "q_pocao_ajudar",
+      "q_pocao_largar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_rio",
+   "follow_only": true,
+   "label": "Você acha que é o rio?",
+   "replies": [
+    {
+     "text": "Acho. Mas primeiro eu cuido de quem tá deitado. Depois a gente pensa no rio.",
+     "effects": {
+      "trust": 1
+     },
+     "next": [
+      "q_pocao_ajudar",
+      "q_pocao_largar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_ajudar",
+   "follow_only": true,
+   "label": "Posso ajudar com os ingredientes?",
+   "replies": [
+    {
+     "when": {
+      "trust_max": 0
+     },
+     "text": "Você? Nem te conheço… mas tá bom, não tenho escolha.",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "curandeiro"
+      }
+     },
+     "next": [
+      "q_pocao_onde",
+      "q_pocao_preco"
+     ]
+    },
+    {
+     "text": "Faria isso? Três ervas-luar, dois cogumelos-azuis e uma flor-de-brasa. Tudo na mata.",
+     "effects": {
+      "trust": 2,
+      "quest": {
+       "start": true,
+       "bind": "curandeiro"
+      }
+     },
+     "next": [
+      "q_pocao_onde",
+      "q_pocao_preco"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_largar",
+   "follow_only": true,
+   "label": "Boa sorte com isso.",
+   "replies": [
+    {
+     "text": [
+      "Obrigado. Vou precisar.",
+      "É… sorte não cura febre."
+     ],
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_onde",
+   "label": "Onde acho os ingredientes?",
+   "requires": {
+    "quest_node": {
+     "pocao_curandeiro": [
+      "buscar"
+     ]
+    },
+    "quest_actor": {
+     "pocao_curandeiro": "curandeiro"
+    }
+   },
+   "priority": 96,
+   "replies": [
+    {
+     "text": "Na mata {dir:mata}. A erva-luar brilha de leve; o cogumelo fica na sombra das árvores."
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_preco",
+   "label": "Quanto você paga?",
+   "requires": {
+    "quest_node": {
+     "pocao_curandeiro": [
+      "buscar",
+      "entregar"
+     ]
+    },
+    "quest_actor": {
+     "pocao_curandeiro": "curandeiro"
+    },
+    "quest_var_max": {
+     "pocao_curandeiro.regateou": 0
+    }
+   },
+   "replies": [
+    {
+     "when": {
+      "trust_min": 12
+     },
+     "text": "Pra você? Vinte e cinco moedas. Você tá ajudando a vila.",
+     "effects": {
+      "quest": {
+       "set": {
+        "preco": 25,
+        "regateou": 1
+       }
+      }
+     }
+    },
+    {
+     "when": {
+      "relation": [
+       "stranger"
+      ]
+     },
+     "text": "Tem gente morrendo e você pensa em moeda? Dez. E olhe lá.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "set": {
+        "preco": 10,
+        "regateou": 1
+       }
+      }
+     }
+    },
+    {
+     "text": "Quinze moedas. É o que eu tenho.",
+     "effects": {
+      "quest": {
+       "set": {
+        "regateou": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_vida",
+   "label": "Uma poção de vida serve?",
+   "requires": {
+    "quest_node": {
+     "pocao_curandeiro": [
+      "buscar"
+     ]
+    },
+    "quest_actor": {
+     "pocao_curandeiro": "curandeiro"
+    },
+    "player_has": {
+     "HEALTH_POTION": 1
+    }
+   },
+   "replies": [
+    {
+     "text": "Segura a febre por uma noite, não cura. Mas aceito, obrigado.",
+     "effects": {
+      "quest": {
+       "take": {
+        "HEALTH_POTION": 1
+       },
+       "goto": "paliativo"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_entregar",
+   "label": "Trouxe os ingredientes.",
+   "requires": {
+    "quest_node": {
+     "pocao_curandeiro": [
+      "entregar"
+     ]
+    },
+    "quest_actor": {
+     "pocao_curandeiro": "curandeiro"
+    },
+    "quest_not_obj": {
+     "pocao_curandeiro": [
+      "entregar"
+     ]
+    }
+   },
+   "priority": 99,
+   "replies": [
+    {
+     "when": {
+      "player_has": {
+       "ERVA_LUAR": 3,
+       "COGUMELO_AZUL": 2,
+       "FLOR_BRASA": 1
+      }
+     },
+     "text": "Isso mesmo! Cheiro bom de erva fresca. Agora é ferver devagar.",
+     "effects": {
+      "trust": 2,
+      "quest": {
+       "take": {
+        "ERVA_LUAR": 3,
+        "COGUMELO_AZUL": 2,
+        "FLOR_BRASA": 1
+       },
+       "complete_obj": "entregar"
+      }
+     },
+     "next": [
+      "q_pocao_ajudo",
+      "q_pocao_so_pagamento"
+     ]
+    },
+    {
+     "text": "Cadê? Tá faltando coisa aí.",
+     "effects": {
+      "quest": {
+       "goto": "buscar"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_ajudo",
+   "label": "Posso ajudar a preparar?",
+   "replies": [
+    {
+     "text": "Pode. Fica de olho no fogo comigo. Volta daqui a umas horas que ela assenta.",
+     "effects": {
+      "relation": 2,
+      "quest": {
+       "goto": "preparar"
+      }
+     }
+    }
+   ],
+   "requires": {
+    "quest_node": {
+     "pocao_curandeiro": [
+      "entregar"
+     ]
+    },
+    "quest_actor": {
+     "pocao_curandeiro": "curandeiro"
+    },
+    "quest_obj": {
+     "pocao_curandeiro": [
+      "entregar"
+     ]
+    }
+   },
+   "priority": 98
+  },
+  {
+   "id": "q_pocao_so_pagamento",
+   "label": "Só o pagamento, obrigado.",
+   "replies": [
+    {
+     "text": "Justo. Aqui está. A vila te deve uma.",
+     "effects": {
+      "quest": {
+       "goto": "pago"
+      },
+      "end": true
+     }
+    }
+   ],
+   "requires": {
+    "quest_node": {
+     "pocao_curandeiro": [
+      "entregar"
+     ]
+    },
+    "quest_actor": {
+     "pocao_curandeiro": "curandeiro"
+    },
+    "quest_obj": {
+     "pocao_curandeiro": [
+      "entregar"
+     ]
+    }
+   },
+   "priority": 98
+  },
+  {
+   "id": "q_pocao_ainda",
+   "label": "E a poção?",
+   "requires": {
+    "quest_node": {
+     "pocao_curandeiro": [
+      "preparar"
+     ]
+    },
+    "quest_actor": {
+     "pocao_curandeiro": "curandeiro"
+    },
+    "quest_not_obj": {
+     "pocao_curandeiro": [
+      "esperar"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": [
+      "Ainda borbulhando. Paciência.",
+      "Mais um pouco. Não dá pra apressar fervura."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_pronta",
+   "label": "A poção ficou pronta?",
+   "requires": {
+    "quest_node": {
+     "pocao_curandeiro": [
+      "preparar"
+     ]
+    },
+    "quest_actor": {
+     "pocao_curandeiro": "curandeiro"
+    },
+    "quest_obj": {
+     "pocao_curandeiro": [
+      "esperar"
+     ]
+    }
+   },
+   "priority": 99,
+   "replies": [
+    {
+     "text": "Ficou. Olha a cor! Leva duas contigo, e guarda a receita: agora você sabe fazer."
+    }
+   ]
+  },
+  {
+   "id": "q_pocao_depois",
+   "label": "Como estão os doentes?",
+   "requires": {
+    "quest": {
+     "pocao_curandeiro": [
+      "done"
+     ]
+    },
+    "quest_actor": {
+     "pocao_curandeiro": "curandeiro"
+    },
+    "not_asked_today": [
+     "q_pocao_depois"
+    ]
+   },
+   "priority": 60,
+   "replies": [
+    {
+     "when": {
+      "quest_ending": {
+       "pocao_curandeiro": [
+        "paliativo"
+       ]
+      }
+     },
+     "text": "Mal. Sua poção segurou uma noite. Ainda preciso dos ingredientes."
+    },
+    {
+     "text": [
+      "De pé, graças a você.",
+      "Melhores. O ferreiro já voltou a bater martelo."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+  "intent": "personal",
+  "count": 9,
+  "entries": [
+    {
+      "id": "personal_d7f4b57864",
+      "intent": "personal",
+      "text": "Pode contar comigo.",
+      "tags": {
+        "relation": "friend",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "step_closer",
+        "nod"
+      ]
+    },
+    {
+      "id": "personal_18c2014fcd",
+      "intent": "personal",
+      "text": "Que bom que você passou.",
+      "tags": {
+        "relation": "friend",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "step_closer",
+        "nod"
+      ]
+    },
+    {
+      "id": "personal_fe4646f95f",
+      "intent": "personal",
+      "text": "Gosto de te ver por aqui.",
+      "tags": {
+        "relation": "friend",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "step_closer",
+        "nod"
+      ]
+    },
+    {
+      "id": "personal_878c5e9f19",
+      "intent": "personal",
+      "text": "Você é família pra mim.",
+      "tags": {
+        "relation": "close",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "step_closer",
+        "nod"
+      ]
+    },
+    {
+      "id": "personal_4cebbe4a0b",
+      "intent": "personal",
+      "text": "Se sumir, eu vou atrás.",
+      "tags": {
+        "relation": "close",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "step_closer",
+        "nod"
+      ]
+    },
+    {
+      "id": "personal_27a399a086",
+      "intent": "personal",
+      "text": "Confio em você.",
+      "tags": {
+        "relation": "close",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "step_closer",
+        "nod"
+      ]
+    },
+    {
+      "id": "personal_34a154c5e7",
+      "intent": "personal",
+      "text": "Não esqueci o que você fez.",
+      "tags": {
+        "relation": "rival",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "cross_arms",
+        "threaten"
+      ]
+    },
+    {
+      "id": "personal_6da575f1bf",
+      "intent": "personal",
+      "text": "Um dia a gente acerta isso.",
+      "tags": {
+        "relation": "rival",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "cross_arms",
+        "threaten"
+      ]
+    },
+    {
+      "id": "personal_93776a91d1",
+      "intent": "personal",
+      "text": "Fica esperto.",
+      "tags": {
+        "relation": "rival",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "cross_arms",
+        "threaten"
+      ]
+    }
+  ]
+}

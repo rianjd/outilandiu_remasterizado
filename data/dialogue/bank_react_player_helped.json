@@ -1,0 +1,52 @@
+{
+  "intent": "react_player_helped",
+  "count": 2,
+  "entries": [
+    {
+      "id": "react_cf7746497f",
+      "intent": "react_player_helped",
+      "text": "Soube que você ajudou alguém aqui. Valeu.",
+      "tags": {
+        "sex": "m",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "wave"
+      ],
+      "conditions": {
+        "player_recent": "helped_npc"
+      }
+    },
+    {
+      "id": "react_729189e171",
+      "intent": "react_player_helped",
+      "text": "Soube que você ajudou alguém. Obrigada por isso.",
+      "tags": {
+        "sex": "f",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "wave"
+      ],
+      "conditions": {
+        "player_recent": "helped_npc"
+      }
+    }
+  ]
+}

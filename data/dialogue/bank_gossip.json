@@ -1,0 +1,1086 @@
+{
+  "intent": "gossip",
+  "count": 48,
+  "entries": [
+    {
+      "id": "gossip_8838614153",
+      "intent": "gossip",
+      "text": "Ouvi que o fazendeiro tá escondendo algo.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "fazendeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_81a3ee6466",
+      "intent": "gossip",
+      "text": "O fazendeiro anda estranho, né?",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "fazendeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_4a25417d9e",
+      "intent": "gossip",
+      "text": "Dizem que o fazendeiro brigou com alguém.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "fazendeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper"
+      ]
+    },
+    {
+      "id": "gossip_1bdd85dba2",
+      "intent": "gossip",
+      "text": "Confio no fazendeiro. Gente boa.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "fazendeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "nod"
+      ]
+    },
+    {
+      "id": "gossip_6d07e99f92",
+      "intent": "gossip",
+      "text": "Não confio muito no fazendeiro.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "fazendeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_0ba126f2e5",
+      "intent": "gossip",
+      "text": "O fazendeiro sumiu esses dias.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "fazendeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug"
+      ]
+    },
+    {
+      "id": "gossip_1825cafcf0",
+      "intent": "gossip",
+      "text": "Ouvi que o pescador tá escondendo algo.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "pescador"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_d3fed11cd1",
+      "intent": "gossip",
+      "text": "O pescador anda estranho, né?",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "pescador"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_c66432dd5a",
+      "intent": "gossip",
+      "text": "Dizem que o pescador brigou com alguém.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "pescador"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper"
+      ]
+    },
+    {
+      "id": "gossip_9b2e2d25f9",
+      "intent": "gossip",
+      "text": "Confio no pescador. Gente boa.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "pescador"
+      },
+      "weight": 1,
+      "actions": [
+        "nod"
+      ]
+    },
+    {
+      "id": "gossip_cd5b71c9b5",
+      "intent": "gossip",
+      "text": "Não confio muito no pescador.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "pescador"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_8aadc038cb",
+      "intent": "gossip",
+      "text": "O pescador sumiu esses dias.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "pescador"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug"
+      ]
+    },
+    {
+      "id": "gossip_fb3671b499",
+      "intent": "gossip",
+      "text": "Ouvi que o guarda tá escondendo algo.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "guarda"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_56f7515d83",
+      "intent": "gossip",
+      "text": "O guarda anda estranho, né?",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "guarda"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_67643eb876",
+      "intent": "gossip",
+      "text": "Dizem que o guarda brigou com alguém.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "guarda"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper"
+      ]
+    },
+    {
+      "id": "gossip_3a748c81d1",
+      "intent": "gossip",
+      "text": "Confio no guarda. Gente boa.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "guarda"
+      },
+      "weight": 1,
+      "actions": [
+        "nod"
+      ]
+    },
+    {
+      "id": "gossip_9ed4163590",
+      "intent": "gossip",
+      "text": "Não confio muito no guarda.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "guarda"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_1a08fe72d4",
+      "intent": "gossip",
+      "text": "O guarda sumiu esses dias.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "guarda"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug"
+      ]
+    },
+    {
+      "id": "gossip_6abb8c7961",
+      "intent": "gossip",
+      "text": "Ouvi que o mercador tá escondendo algo.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "mercador"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_e00a33150f",
+      "intent": "gossip",
+      "text": "O mercador anda estranho, né?",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "mercador"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_8b0daae2b6",
+      "intent": "gossip",
+      "text": "Dizem que o mercador brigou com alguém.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "mercador"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper"
+      ]
+    },
+    {
+      "id": "gossip_64e1ad5ce4",
+      "intent": "gossip",
+      "text": "Confio no mercador. Gente boa.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "mercador"
+      },
+      "weight": 1,
+      "actions": [
+        "nod"
+      ]
+    },
+    {
+      "id": "gossip_487f514a07",
+      "intent": "gossip",
+      "text": "Não confio muito no mercador.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "mercador"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_afb0059645",
+      "intent": "gossip",
+      "text": "O mercador sumiu esses dias.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "mercador"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug"
+      ]
+    },
+    {
+      "id": "gossip_6f233bdfde",
+      "intent": "gossip",
+      "text": "Ouvi que o estalajadeiro tá escondendo algo.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "estalajadeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_2b4979897e",
+      "intent": "gossip",
+      "text": "O estalajadeiro anda estranho, né?",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "estalajadeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_1387fe7607",
+      "intent": "gossip",
+      "text": "Dizem que o estalajadeiro brigou com alguém.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "estalajadeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper"
+      ]
+    },
+    {
+      "id": "gossip_7a0951fea5",
+      "intent": "gossip",
+      "text": "Confio no estalajadeiro. Gente boa.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "estalajadeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "nod"
+      ]
+    },
+    {
+      "id": "gossip_be219b270b",
+      "intent": "gossip",
+      "text": "Não confio muito no estalajadeiro.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "estalajadeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_faed3b5f45",
+      "intent": "gossip",
+      "text": "O estalajadeiro sumiu esses dias.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "estalajadeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug"
+      ]
+    },
+    {
+      "id": "gossip_f6d8d4281f",
+      "intent": "gossip",
+      "text": "Ouvi que o ferreiro tá escondendo algo.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "ferreiro"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_581b60fdf5",
+      "intent": "gossip",
+      "text": "O ferreiro anda estranho, né?",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "ferreiro"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_4fe47c8a97",
+      "intent": "gossip",
+      "text": "Dizem que o ferreiro brigou com alguém.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "ferreiro"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper"
+      ]
+    },
+    {
+      "id": "gossip_5c46bad3c1",
+      "intent": "gossip",
+      "text": "Confio no ferreiro. Gente boa.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "ferreiro"
+      },
+      "weight": 1,
+      "actions": [
+        "nod"
+      ]
+    },
+    {
+      "id": "gossip_c897fff5cb",
+      "intent": "gossip",
+      "text": "Não confio muito no ferreiro.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "ferreiro"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_8aeb6289ea",
+      "intent": "gossip",
+      "text": "O ferreiro sumiu esses dias.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "ferreiro"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug"
+      ]
+    },
+    {
+      "id": "gossip_e36aa6abd5",
+      "intent": "gossip",
+      "text": "Ouvi que o curandeiro tá escondendo algo.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "curandeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_8076fc7283",
+      "intent": "gossip",
+      "text": "O curandeiro anda estranho, né?",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "curandeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_5b90bba8f3",
+      "intent": "gossip",
+      "text": "Dizem que o curandeiro brigou com alguém.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "curandeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper"
+      ]
+    },
+    {
+      "id": "gossip_71c6a0fb24",
+      "intent": "gossip",
+      "text": "Confio no curandeiro. Gente boa.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "curandeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "nod"
+      ]
+    },
+    {
+      "id": "gossip_872817d7b6",
+      "intent": "gossip",
+      "text": "Não confio muito no curandeiro.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "curandeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_c530a286f4",
+      "intent": "gossip",
+      "text": "O curandeiro sumiu esses dias.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "curandeiro"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug"
+      ]
+    },
+    {
+      "id": "gossip_debce3050b",
+      "intent": "gossip",
+      "text": "Ouvi que o viajante tá escondendo algo.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "viajante"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_e333abafe1",
+      "intent": "gossip",
+      "text": "O viajante anda estranho, né?",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "viajante"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_d3eda26aae",
+      "intent": "gossip",
+      "text": "Dizem que o viajante brigou com alguém.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "viajante"
+      },
+      "weight": 1,
+      "actions": [
+        "whisper"
+      ]
+    },
+    {
+      "id": "gossip_4fa1d8bd75",
+      "intent": "gossip",
+      "text": "Confio no viajante. Gente boa.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "viajante"
+      },
+      "weight": 1,
+      "actions": [
+        "nod"
+      ]
+    },
+    {
+      "id": "gossip_b6281fbc19",
+      "intent": "gossip",
+      "text": "Não confio muito no viajante.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "viajante"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ]
+    },
+    {
+      "id": "gossip_e78e746d86",
+      "intent": "gossip",
+      "text": "O viajante sumiu esses dias.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human",
+        "about_role": "viajante"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug"
+      ]
+    }
+  ]
+}

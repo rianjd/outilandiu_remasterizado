@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cdashsmoke001"]
+
+[ext_resource type="Script" uid="uid://c36on586a27n4" path="res://scenes/effects/DashSmoke.gd" id="1_dash"]
+
+[node name="DashSmoke" type="Node2D" unique_id=2112226446]
+script = ExtResource("1_dash")

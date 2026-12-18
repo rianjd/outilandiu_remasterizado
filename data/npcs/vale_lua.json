@@ -1,0 +1,2445 @@
+{
+  "version": 1,
+  "village_id": "vale_lua",
+  "village_name": "Vale da Lua",
+  "biome": "grass",
+  "element": "ar",
+  "village_center": [
+    5600,
+    6200
+  ],
+  "npcs": [
+    {
+      "id": "vale_lua_innkeeper_0001_thistle",
+      "display_name": "Ciriufair",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "fairy",
+      "sex": null,
+      "age": 77,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.79,
+        "sociability": 0.95,
+        "honesty": 0.57,
+        "temper": 0.35,
+        "generosity": 0.63
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {
+        "vale_lua_healer_0002_luzia": "confia"
+      },
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "fairy",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.75,
+          0.55,
+          0.25
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            5441,
+            6053
+          ]
+        ],
+        "inn": [
+          [
+            5508,
+            6111
+          ],
+          [
+            5499,
+            6120
+          ]
+        ],
+        "village": [
+          [
+            5460,
+            6180
+          ],
+          [
+            5660,
+            6288
+          ],
+          [
+            5632,
+            6160
+          ]
+        ]
+      },
+      "village": "vale_lua",
+      "story": "Ciriufair conhece Vale da Lua desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A estalagem ouve quem passa."
+    },
+    {
+      "id": "vale_lua_healer_0002_luzia",
+      "display_name": "Kiraonauri",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "aurino",
+      "sex": "f",
+      "age": 20,
+      "personality": {
+        "courage": 0.65,
+        "humor": 0.43,
+        "sociability": 0.79,
+        "honesty": 0.86,
+        "temper": 0.29,
+        "generosity": 0.95
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {
+        "vale_lua_villager_0003_cinza": "confia"
+      },
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5565,
+            6263
+          ]
+        ],
+        "clinic": [
+          [
+            5693,
+            6090
+          ]
+        ],
+        "village": [
+          [
+            5520,
+            6231
+          ],
+          [
+            5615,
+            6296
+          ],
+          [
+            5557,
+            6113
+          ]
+        ]
+      },
+      "village": "vale_lua",
+      "story": "Kiraonauri conhece Vale da Lua desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A doença chega antes da notícia."
+    },
+    {
+      "id": "vale_lua_villager_0003_cinza",
+      "display_name": "Garoicinz",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cinzento",
+      "sex": "f",
+      "age": 23,
+      "personality": {
+        "courage": 0.39,
+        "humor": 0.41,
+        "sociability": 0.39,
+        "honesty": 0.6,
+        "temper": 0.35,
+        "generosity": 0.55
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "vale_lua_villager_0004_mika": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            5219,
+            6047
+          ]
+        ],
+        "village": [
+          [
+            5518,
+            6240
+          ],
+          [
+            5629,
+            6284
+          ],
+          [
+            5572,
+            6145
+          ]
+        ],
+        "market": [
+          [
+            5534,
+            6152
+          ],
+          [
+            5586,
+            6183
+          ]
+        ]
+      },
+      "village": "vale_lua",
+      "story": "Garoicinz conhece Vale da Lua desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "vale_lua_villager_0004_mika",
+      "display_name": "Rinaarfera",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ferano",
+      "sex": "f",
+      "age": 51,
+      "personality": {
+        "courage": 0.61,
+        "humor": 0.5,
+        "sociability": 0.7,
+        "honesty": 0.56,
+        "temper": 0.5,
+        "generosity": 0.42
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "vale_lua_fisher_0005_aurora": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "curto",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            5394,
+            6090
+          ]
+        ],
+        "village": [
+          [
+            5441,
+            6285
+          ],
+          [
+            5640,
+            6246
+          ],
+          [
+            5644,
+            6130
+          ]
+        ],
+        "market": [
+          [
+            5532,
+            6159
+          ],
+          [
+            5558,
+            6153
+          ]
+        ]
+      },
+      "village": "vale_lua",
+      "story": "Rinaarfera conhece Vale da Lua desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "vale_lua_fisher_0005_aurora",
+      "display_name": "Lumaonauri",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "aurino",
+      "sex": "f",
+      "age": 74,
+      "personality": {
+        "courage": 0.42,
+        "humor": 0.42,
+        "sociability": 0.43,
+        "honesty": 0.73,
+        "temper": 0.21,
+        "generosity": 0.61
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5917,
+            5930
+          ]
+        ],
+        "river": [
+          [
+            5128,
+            6452
+          ],
+          [
+            5147,
+            6574
+          ]
+        ],
+        "market": [
+          [
+            5575,
+            6233
+          ],
+          [
+            5608,
+            6177
+          ]
+        ],
+        "village": [
+          [
+            5516,
+            6255
+          ],
+          [
+            5635,
+            6270
+          ],
+          [
+            5569,
+            6171
+          ]
+        ]
+      },
+      "village": "vale_lua",
+      "story": "Lumaonauri conhece Vale da Lua desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "O rio entrega sinais ao amanhecer."
+    },
+    {
+      "id": "vale_lua_farmer_0007_maree",
+      "display_name": "Maree",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ribeirino",
+      "sex": "f",
+      "age": 41,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.65,
+        "sociability": 0.59,
+        "honesty": 0.93,
+        "temper": 0.28,
+        "generosity": 0.58
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5893,
+            6394
+          ]
+        ],
+        "farm": [
+          [
+            5893,
+            6178
+          ],
+          [
+            5908,
+            6167
+          ],
+          [
+            5944,
+            6172
+          ],
+          [
+            5888,
+            6188
+          ],
+          [
+            5909,
+            6187
+          ]
+        ],
+        "village": [
+          [
+            5515,
+            6295
+          ],
+          [
+            5652,
+            6252
+          ],
+          [
+            5632,
+            6123
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_villager_0009_vela",
+      "display_name": "Sussur do Vale",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "velados",
+      "sex": "m",
+      "age": 47,
+      "personality": {
+        "courage": 0.55,
+        "humor": 0.46,
+        "sociability": 0.63,
+        "honesty": 0.53,
+        "temper": 0.28,
+        "generosity": 0.47
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "cacheado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5794,
+            6303
+          ]
+        ],
+        "village": [
+          [
+            5451,
+            6297
+          ],
+          [
+            5698,
+            6232
+          ],
+          [
+            5564,
+            6127
+          ]
+        ],
+        "market": [
+          [
+            5561,
+            6247
+          ],
+          [
+            5566,
+            6195
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_villager_0010_nilo",
+      "display_name": "Vitor da Areia",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "human",
+      "sex": "m",
+      "age": 28,
+      "personality": {
+        "courage": 0.32,
+        "humor": 0.6,
+        "sociability": 0.47,
+        "honesty": 0.67,
+        "temper": 0.26,
+        "generosity": 0.61
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5459,
+            6125
+          ]
+        ],
+        "village": [
+          [
+            5539,
+            6201
+          ],
+          [
+            5690,
+            6209
+          ],
+          [
+            5613,
+            6103
+          ]
+        ],
+        "market": [
+          [
+            5599,
+            6192
+          ],
+          [
+            5580,
+            6199
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_merchant_0013_miri",
+      "display_name": "Lona da Colina",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "brennan",
+      "sex": "f",
+      "age": 24,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.57,
+        "sociability": 0.95,
+        "honesty": 0.58,
+        "temper": 0.29,
+        "generosity": 0.41
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5796,
+            6083
+          ]
+        ],
+        "market": [
+          [
+            5574,
+            6231
+          ],
+          [
+            5611,
+            6240
+          ]
+        ],
+        "village": [
+          [
+            5470,
+            6271
+          ],
+          [
+            5680,
+            6251
+          ],
+          [
+            5603,
+            6190
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_villager_0014_garr",
+      "display_name": "Torak",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ferano",
+      "sex": "m",
+      "age": 50,
+      "personality": {
+        "courage": 0.45,
+        "humor": 0.56,
+        "sociability": 0.53,
+        "honesty": 0.57,
+        "temper": 0.46,
+        "generosity": 0.42
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5412,
+            6343
+          ]
+        ],
+        "village": [
+          [
+            5472,
+            6180
+          ],
+          [
+            5685,
+            6288
+          ],
+          [
+            5543,
+            6154
+          ]
+        ],
+        "market": [
+          [
+            5522,
+            6174
+          ],
+          [
+            5544,
+            6166
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_innkeeper_0016_moro",
+      "display_name": "Cair do Campo",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "umbrali",
+      "sex": "m",
+      "age": 64,
+      "personality": {
+        "courage": 0.42,
+        "humor": 0.68,
+        "sociability": 0.7,
+        "honesty": 0.62,
+        "temper": 0.2,
+        "generosity": 0.58
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5930,
+            6193
+          ]
+        ],
+        "inn": [
+          [
+            5487,
+            6081
+          ],
+          [
+            5512,
+            6086
+          ]
+        ],
+        "village": [
+          [
+            5487,
+            6226
+          ],
+          [
+            5651,
+            6267
+          ],
+          [
+            5578,
+            6104
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_villager_0017_rui",
+      "display_name": "Samuel",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "human",
+      "sex": "m",
+      "age": 50,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.54,
+        "sociability": 0.71,
+        "honesty": 0.74,
+        "temper": 0.47,
+        "generosity": 0.52
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5391,
+            5973
+          ]
+        ],
+        "village": [
+          [
+            5506,
+            6296
+          ],
+          [
+            5610,
+            6253
+          ],
+          [
+            5598,
+            6139
+          ]
+        ],
+        "market": [
+          [
+            5594,
+            6176
+          ],
+          [
+            5574,
+            6208
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_merchant_0019_nai",
+      "display_name": "Onda",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "ribeirino",
+      "sex": "f",
+      "age": 16,
+      "personality": {
+        "courage": 0.26,
+        "humor": 0.64,
+        "sociability": 0.95,
+        "honesty": 0.54,
+        "temper": 0.5,
+        "generosity": 0.5
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            5768,
+            6347
+          ]
+        ],
+        "market": [
+          [
+            5549,
+            6237
+          ],
+          [
+            5610,
+            6179
+          ]
+        ],
+        "village": [
+          [
+            5544,
+            6225
+          ],
+          [
+            5622,
+            6199
+          ],
+          [
+            5617,
+            6168
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_farmer_0023_mirae",
+      "display_name": "Mirae da Sombra",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "lunari",
+      "sex": "f",
+      "age": 55,
+      "personality": {
+        "courage": 0.39,
+        "humor": 0.6,
+        "sociability": 0.52,
+        "honesty": 0.73,
+        "temper": 0.19,
+        "generosity": 0.45
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5690,
+            6279
+          ]
+        ],
+        "farm": [
+          [
+            5876,
+            6160
+          ],
+          [
+            5897,
+            6186
+          ],
+          [
+            5940,
+            6186
+          ],
+          [
+            5887,
+            6224
+          ],
+          [
+            5905,
+            6227
+          ]
+        ],
+        "village": [
+          [
+            5445,
+            6214
+          ],
+          [
+            5631,
+            6261
+          ],
+          [
+            5542,
+            6112
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_villager_0029_gris",
+      "display_name": "Soot da Ponte",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 70,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.59,
+        "sociability": 0.45,
+        "honesty": 0.55,
+        "temper": 0.52,
+        "generosity": 0.52
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5301,
+            6181
+          ]
+        ],
+        "village": [
+          [
+            5456,
+            6230
+          ],
+          [
+            5620,
+            6182
+          ],
+          [
+            5623,
+            6200
+          ]
+        ],
+        "market": [
+          [
+            5534,
+            6161
+          ],
+          [
+            5631,
+            6218
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_blacksmith_0032_renan",
+      "display_name": "Otto",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "human",
+      "sex": "m",
+      "age": 72,
+      "personality": {
+        "courage": 0.52,
+        "humor": 0.32,
+        "sociability": 0.27,
+        "honesty": 0.83,
+        "temper": 0.54,
+        "generosity": 0.4
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5313,
+            5977
+          ]
+        ],
+        "forge": [
+          [
+            5761,
+            6032
+          ]
+        ],
+        "village": [
+          [
+            5528,
+            6255
+          ],
+          [
+            5599,
+            6181
+          ],
+          [
+            5628,
+            6197
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_villager_0041_skir",
+      "display_name": "Rook do Vale",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "vultari",
+      "sex": "m",
+      "age": 59,
+      "personality": {
+        "courage": 0.64,
+        "humor": 0.57,
+        "sociability": 0.41,
+        "honesty": 0.47,
+        "temper": 0.26,
+        "generosity": 0.55
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5874,
+            6508
+          ]
+        ],
+        "village": [
+          [
+            5441,
+            6280
+          ],
+          [
+            5581,
+            6235
+          ],
+          [
+            5599,
+            6173
+          ]
+        ],
+        "market": [
+          [
+            5546,
+            6244
+          ],
+          [
+            5550,
+            6149
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_fisher_0060_nox",
+      "display_name": "Cair",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "umbrali",
+      "sex": "m",
+      "age": 59,
+      "personality": {
+        "courage": 0.49,
+        "humor": 0.37,
+        "sociability": 0.27,
+        "honesty": 0.82,
+        "temper": 0.22,
+        "generosity": 0.38
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6016,
+            6311
+          ]
+        ],
+        "river": [
+          [
+            5124,
+            6461
+          ],
+          [
+            5139,
+            6499
+          ]
+        ],
+        "market": [
+          [
+            5570,
+            6216
+          ],
+          [
+            5552,
+            6231
+          ]
+        ],
+        "village": [
+          [
+            5449,
+            6260
+          ],
+          [
+            5623,
+            6220
+          ],
+          [
+            5597,
+            6082
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_healer_0061_sira",
+      "display_name": "Vesha",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "sibilantes",
+      "sex": "f",
+      "age": 28,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.42,
+        "sociability": 0.66,
+        "honesty": 0.87,
+        "temper": 0.29,
+        "generosity": 0.95
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "chanel",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            5902,
+            6432
+          ]
+        ],
+        "clinic": [
+          [
+            5739,
+            6083
+          ]
+        ],
+        "village": [
+          [
+            5533,
+            6285
+          ],
+          [
+            5610,
+            6268
+          ],
+          [
+            5619,
+            6174
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_guard_0069_rowan",
+      "display_name": "Bark do Vento",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "verdanos",
+      "sex": "m",
+      "age": 18,
+      "personality": {
+        "courage": 0.9,
+        "humor": 0.44,
+        "sociability": 0.53,
+        "honesty": 0.59,
+        "temper": 0.46,
+        "generosity": 0.28
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5829,
+            6364
+          ]
+        ],
+        "gate": [
+          [
+            5584,
+            6559
+          ],
+          [
+            5199,
+            6104
+          ],
+          [
+            6000,
+            6123
+          ],
+          [
+            5602,
+            6206
+          ]
+        ],
+        "village": [
+          [
+            5547,
+            6186
+          ],
+          [
+            5598,
+            6274
+          ],
+          [
+            5575,
+            6197
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_villager_0079_ferra",
+      "display_name": "Platina do Carvalho",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ferrugem",
+      "sex": "f",
+      "age": 74,
+      "personality": {
+        "courage": 0.34,
+        "humor": 0.63,
+        "sociability": 0.66,
+        "honesty": 0.56,
+        "temper": 0.42,
+        "generosity": 0.63
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            5273,
+            6364
+          ]
+        ],
+        "village": [
+          [
+            5560,
+            6220
+          ],
+          [
+            5608,
+            6202
+          ],
+          [
+            5635,
+            6181
+          ]
+        ],
+        "market": [
+          [
+            5591,
+            6173
+          ],
+          [
+            5598,
+            6195
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_fisher_0083_ondina",
+      "display_name": "Nerina",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "salino",
+      "sex": "f",
+      "age": 21,
+      "personality": {
+        "courage": 0.64,
+        "humor": 0.46,
+        "sociability": 0.45,
+        "honesty": 0.56,
+        "temper": 0.21,
+        "generosity": 0.62
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5749,
+            6264
+          ]
+        ],
+        "river": [
+          [
+            5136,
+            6519
+          ],
+          [
+            5153,
+            6467
+          ]
+        ],
+        "market": [
+          [
+            5516,
+            6158
+          ],
+          [
+            5627,
+            6228
+          ]
+        ],
+        "village": [
+          [
+            5526,
+            6219
+          ],
+          [
+            5676,
+            6191
+          ],
+          [
+            5580,
+            6130
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_guard_0094_rim",
+      "display_name": "Zara da Ferrugem",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "cauri",
+      "sex": "f",
+      "age": 71,
+      "personality": {
+        "courage": 0.85,
+        "humor": 0.31,
+        "sociability": 0.49,
+        "honesty": 0.9,
+        "temper": 0.56,
+        "generosity": 0.54
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5468,
+            6432
+          ]
+        ],
+        "gate": [
+          [
+            5568,
+            6546
+          ],
+          [
+            5138,
+            6123
+          ],
+          [
+            6041,
+            6117
+          ],
+          [
+            5561,
+            6230
+          ]
+        ],
+        "village": [
+          [
+            5497,
+            6291
+          ],
+          [
+            5649,
+            6280
+          ],
+          [
+            5560,
+            6174
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_guard_0103_nil",
+      "display_name": "Vago da Areia",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "velados",
+      "sex": "m",
+      "age": 59,
+      "personality": {
+        "courage": 0.66,
+        "humor": 0.29,
+        "sociability": 0.37,
+        "honesty": 0.8,
+        "temper": 0.67,
+        "generosity": 0.39
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5905,
+            6407
+          ]
+        ],
+        "gate": [
+          [
+            5592,
+            6563
+          ],
+          [
+            5190,
+            6169
+          ],
+          [
+            6009,
+            6129
+          ],
+          [
+            5622,
+            6262
+          ]
+        ],
+        "village": [
+          [
+            5533,
+            6239
+          ],
+          [
+            5652,
+            6200
+          ],
+          [
+            5614,
+            6085
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_farmer_0144_gilda",
+      "display_name": "Rurik",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dwarf",
+      "sex": "m",
+      "age": 40,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.68,
+        "sociability": 0.52,
+        "honesty": 0.92,
+        "temper": 0.34,
+        "generosity": 0.6
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "espetado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5177,
+            6295
+          ]
+        ],
+        "farm": [
+          [
+            5850,
+            6162
+          ],
+          [
+            5913,
+            6180
+          ],
+          [
+            5891,
+            6162
+          ],
+          [
+            5893,
+            6225
+          ],
+          [
+            5898,
+            6184
+          ]
+        ],
+        "village": [
+          [
+            5503,
+            6242
+          ],
+          [
+            5609,
+            6224
+          ],
+          [
+            5617,
+            6159
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_blacksmith_0146_vanda",
+      "display_name": "Miri do Rio",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "brennan",
+      "sex": "f",
+      "age": 52,
+      "personality": {
+        "courage": 0.56,
+        "humor": 0.28,
+        "sociability": 0.38,
+        "honesty": 0.69,
+        "temper": 0.51,
+        "generosity": 0.62
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5937,
+            6310
+          ]
+        ],
+        "forge": [
+          [
+            5772,
+            6019
+          ]
+        ],
+        "village": [
+          [
+            5509,
+            6280
+          ],
+          [
+            5665,
+            6190
+          ],
+          [
+            5639,
+            6132
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_merchant_0167_fumar",
+      "display_name": "Ingo da Areia",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "ignari",
+      "sex": "m",
+      "age": 44,
+      "personality": {
+        "courage": 0.26,
+        "humor": 0.74,
+        "sociability": 0.78,
+        "honesty": 0.55,
+        "temper": 0.73,
+        "generosity": 0.36
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "espetado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5930,
+            6452
+          ]
+        ],
+        "market": [
+          [
+            5588,
+            6168
+          ],
+          [
+            5565,
+            6178
+          ]
+        ],
+        "village": [
+          [
+            5548,
+            6252
+          ],
+          [
+            5685,
+            6265
+          ],
+          [
+            5641,
+            6192
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_farmer_0208_lyra",
+      "display_name": "Sibila da Lua",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "mage",
+      "sex": "f",
+      "age": 61,
+      "personality": {
+        "courage": 0.34,
+        "humor": 0.5,
+        "sociability": 0.39,
+        "honesty": 0.7,
+        "temper": 0.16,
+        "generosity": 0.7
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "mage",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "gorro"
+      },
+      "places": {
+        "home": [
+          [
+            5933,
+            6464
+          ]
+        ],
+        "farm": [
+          [
+            5850,
+            6188
+          ],
+          [
+            5891,
+            6207
+          ],
+          [
+            5892,
+            6165
+          ],
+          [
+            5885,
+            6172
+          ],
+          [
+            5917,
+            6205
+          ]
+        ],
+        "village": [
+          [
+            5440,
+            6222
+          ],
+          [
+            5664,
+            6224
+          ],
+          [
+            5660,
+            6185
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    },
+    {
+      "id": "vale_lua_lider",
+      "display_name": "Bertoldo",
+      "role": "leader",
+      "role_label": "Chefe da aldeia",
+      "species": "human",
+      "sex": "m",
+      "age": 34,
+      "personality": {
+        "courage": 0.3,
+        "humor": 0.4,
+        "sociability": 0.6,
+        "honesty": 0.7,
+        "temper": 0.3,
+        "generosity": 0.6
+      },
+      "values": [
+        "herança",
+        "cuidado",
+        "nova era"
+      ],
+      "bonds": {
+        "vale_lua_guard_0069_rowan": "confia",
+        "vale_lua_innkeeper_0001_thistle": "consulta"
+      },
+      "knowledge": [
+        "village_affairs",
+        "lua",
+        "rumores"
+      ],
+      "limits": [
+        "não abandona a vila"
+      ],
+      "seed_phrases": [
+        "Uma decisão cedo pode machucar.",
+        "A vila precisa de tempo para confiar."
+      ],
+      "story": "Bertoldo herdou o cargo jovem e ainda procura segurança em cada decisão. Ele quer provar que merece o posto.",
+      "secret": "Ele teme que a luz do vale tenha relação com sua família.",
+      "rumor_lines": [
+        "A lua muda tudo, menos a responsabilidade.",
+        "Eu ainda estou aprendendo a liderar."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair_style": "longo_m",
+        "outfit": "tunica",
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ]
+      },
+      "places": {
+        "hall": [
+          [
+            5600,
+            6200
+          ]
+        ],
+        "village": [
+          [
+            5520,
+            6200
+          ],
+          [
+            5680,
+            6200
+          ]
+        ],
+        "home": [
+          [
+            5720,
+            6280
+          ]
+        ]
+      },
+      "village": "vale_lua"
+    }
+  ]
+}

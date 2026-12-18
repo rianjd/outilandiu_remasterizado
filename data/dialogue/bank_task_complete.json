@@ -1,0 +1,336 @@
+{
+  "intent": "task_complete",
+  "count": 10,
+  "entries": [
+    {
+      "id": "done_006ee4264a",
+      "intent": "task_complete",
+      "text": "Boa. Valeu mesmo.",
+      "tags": {
+        "sex": "m",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "wave",
+        "give_item"
+      ],
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "done_1b965b8ad4",
+      "intent": "task_complete",
+      "text": "Resolveu? Show.",
+      "tags": {
+        "sex": "m",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "wave",
+        "give_item"
+      ],
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "done_5deb9862bc",
+      "intent": "task_complete",
+      "text": "Mandou bem.",
+      "tags": {
+        "sex": "m",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "wave",
+        "give_item"
+      ],
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "done_8440402cf2",
+      "intent": "task_complete",
+      "text": "Isso aí. Obrigado.",
+      "tags": {
+        "sex": "m",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "wave",
+        "give_item"
+      ],
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "done_96f96508b8",
+      "intent": "task_complete",
+      "text": "Ajudou demais.",
+      "tags": {
+        "sex": "m",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "wave",
+        "give_item"
+      ],
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "done_acc2efe5c3",
+      "intent": "task_complete",
+      "text": "Obrigada! Sério.",
+      "tags": {
+        "sex": "f",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "wave",
+        "give_item"
+      ],
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "done_3e5fa80f4c",
+      "intent": "task_complete",
+      "text": "Você conseguiu! Ufa.",
+      "tags": {
+        "sex": "f",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "wave",
+        "give_item"
+      ],
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "done_a2c49145d7",
+      "intent": "task_complete",
+      "text": "Valeu mesmo!",
+      "tags": {
+        "sex": "f",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "wave",
+        "give_item"
+      ],
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "done_3c46981a3d",
+      "intent": "task_complete",
+      "text": "Ajudou demais, obrigada.",
+      "tags": {
+        "sex": "f",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "wave",
+        "give_item"
+      ],
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "done_73874d0401",
+      "intent": "task_complete",
+      "text": "Que alívio. Obrigada.",
+      "tags": {
+        "sex": "f",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "wave",
+        "give_item"
+      ],
+      "effects": {
+        "relation_delta": 1
+      }
+    }
+  ]
+}

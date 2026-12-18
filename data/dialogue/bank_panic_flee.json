@@ -1,0 +1,1583 @@
+{
+  "intent": "panic_flee",
+  "count": 60,
+  "entries": [
+    {
+      "id": "flee_cf4f01f656",
+      "intent": "panic_flee",
+      "text": "Não chega perto!",
+      "tags": {
+        "species": "human",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper",
+          "healer"
+        ],
+        "phase": [
+          "day",
+          "dusk",
+          "night",
+          "dawn"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "mood": "scared",
+        "personality": "coward"
+      },
+      "weight": 3,
+      "actions": [
+        "flee",
+        "scared_startle"
+      ],
+      "conditions": {
+        "threat_nearby": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "flee_d59dadfcd2",
+      "intent": "panic_flee",
+      "text": "Sai de perto!",
+      "tags": {
+        "species": "human",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper",
+          "healer"
+        ],
+        "phase": [
+          "day",
+          "dusk",
+          "night",
+          "dawn"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "mood": "scared",
+        "personality": "coward"
+      },
+      "weight": 3,
+      "actions": [
+        "flee"
+      ],
+      "conditions": {
+        "threat_nearby": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "flee_102cdafedd",
+      "intent": "panic_flee",
+      "text": "Socorro!",
+      "tags": {
+        "species": "human",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper",
+          "healer"
+        ],
+        "phase": [
+          "day",
+          "dusk",
+          "night",
+          "dawn"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "mood": "scared",
+        "personality": "coward"
+      },
+      "weight": 3,
+      "actions": [
+        "flee",
+        "call_guard"
+      ],
+      "conditions": {
+        "threat_nearby": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "flee_31d5808615",
+      "intent": "panic_flee",
+      "text": "Eu vou correr!",
+      "tags": {
+        "species": "human",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper",
+          "healer"
+        ],
+        "phase": [
+          "day",
+          "dusk",
+          "night",
+          "dawn"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "mood": "scared",
+        "personality": "coward"
+      },
+      "weight": 3,
+      "actions": [
+        "flee"
+      ],
+      "conditions": {
+        "threat_nearby": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "flee_82f04a3038",
+      "intent": "panic_flee",
+      "text": "Não! Não!",
+      "tags": {
+        "species": "human",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper",
+          "healer"
+        ],
+        "phase": [
+          "day",
+          "dusk",
+          "night",
+          "dawn"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "mood": "scared",
+        "personality": "coward"
+      },
+      "weight": 3,
+      "actions": [
+        "flee",
+        "backoff"
+      ],
+      "conditions": {
+        "threat_nearby": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "flee_9b0738690c",
+      "intent": "panic_flee",
+      "text": "Corre!",
+      "tags": {
+        "species": "human",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper",
+          "healer"
+        ],
+        "phase": [
+          "day",
+          "dusk",
+          "night",
+          "dawn"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "mood": "scared",
+        "personality": "coward"
+      },
+      "weight": 3,
+      "actions": [
+        "flee",
+        "point_direction"
+      ],
+      "conditions": {
+        "threat_nearby": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "flee_07275260ba",
+      "intent": "panic_flee",
+      "text": "Tá vindo pra cá!",
+      "tags": {
+        "species": "human",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper",
+          "healer"
+        ],
+        "phase": [
+          "day",
+          "dusk",
+          "night",
+          "dawn"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "mood": "scared",
+        "personality": "coward"
+      },
+      "weight": 3,
+      "actions": [
+        "flee",
+        "look_around"
+      ],
+      "conditions": {
+        "threat_nearby": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "flee_f19a5c5b06",
+      "intent": "panic_flee",
+      "text": "Me deixa!",
+      "tags": {
+        "species": "human",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper",
+          "healer"
+        ],
+        "phase": [
+          "day",
+          "dusk",
+          "night",
+          "dawn"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "mood": "scared",
+        "personality": "coward"
+      },
+      "weight": 3,
+      "actions": [
+        "flee",
+        "backoff"
+      ],
+      "conditions": {
+        "threat_nearby": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "act_db60544836",
+      "intent": "panic_flee",
+      "text": "Entra! Rápido!",
+      "tags": {
+        "role": "innkeeper",
+        "species": "human",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "biome": [
+          "grass",
+          "snow",
+          "desert",
+          "swamp"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "run_inside",
+        "beckon"
+      ],
+      "conditions": {
+        "threat_nearby": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "ex_1b6e518b32",
+      "intent": "panic_flee",
+      "text": "Calma, calma.",
+      "tags": {
+        "mood": "scared",
+        "species": "human",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "guard",
+          "merchant",
+          "innkeeper"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "calm_down",
+        "hands_up"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "pani_c0883d4957",
+      "intent": "panic_flee",
+      "text": "Corre! Agora!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "farmer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_fa2ea31624",
+      "intent": "panic_flee",
+      "text": "Não espera!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "fisher"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_06939dafba",
+      "intent": "panic_flee",
+      "text": "Vem comigo!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "merchant"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_e9cdf68566",
+      "intent": "panic_flee",
+      "text": "Isso não é brincadeira!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "innkeeper"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_5f01d23916",
+      "intent": "panic_flee",
+      "text": "Eu não vou ficar!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "healer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_87de837d1f",
+      "intent": "panic_flee",
+      "text": "Sai pela rua!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "guard"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "call_guard",
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_f517b92854",
+      "intent": "panic_flee",
+      "text": "Fecha a porta!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "blacksmith"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_eae906430d",
+      "intent": "panic_flee",
+      "text": "Mata a luz!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "villager"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_4eba3fc131",
+      "intent": "panic_flee",
+      "text": "Pega quem puder!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "farmer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_bc2d1b755e",
+      "intent": "panic_flee",
+      "text": "Eu conheço um caminho!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "fisher"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_75047f93a3",
+      "intent": "panic_flee",
+      "text": "Fica atrás de mim!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "merchant"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_f89f296d9f",
+      "intent": "panic_flee",
+      "text": "Não olha para trás!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "innkeeper"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_08e882bd74",
+      "intent": "panic_flee",
+      "text": "A coisa vem!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "healer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_8c2130cedb",
+      "intent": "panic_flee",
+      "text": "Corra, depressa!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "guard"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "call_guard",
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_921b0cffaf",
+      "intent": "panic_flee",
+      "text": "Tô perdendo a cabeça!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "blacksmith"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_1216443aad",
+      "intent": "panic_flee",
+      "text": "Não deixa ele chegar!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "villager"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_3932e287ce",
+      "intent": "panic_flee",
+      "text": "Vai! Vai!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "farmer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_ffb6cddf76",
+      "intent": "panic_flee",
+      "text": "Meu Deus, corre!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "fisher"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_8263ca623a",
+      "intent": "panic_flee",
+      "text": "Pula o muro!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "merchant"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_54879d19ed",
+      "intent": "panic_flee",
+      "text": "Desvia pra praça!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "innkeeper"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_1e910d3a53",
+      "intent": "panic_flee",
+      "text": "Entra na casa!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "healer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_be97fb3d09",
+      "intent": "panic_flee",
+      "text": "Esconde aí!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "guard"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "call_guard",
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_1590e4bfa1",
+      "intent": "panic_flee",
+      "text": "Eu não consigo respirar!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "blacksmith"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_77acf6e2e5",
+      "intent": "panic_flee",
+      "text": "Bota distância!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "villager"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_528040cfb1",
+      "intent": "panic_flee",
+      "text": "Foge!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "farmer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_7ac185fcfc",
+      "intent": "panic_flee",
+      "text": "Não me deixa!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "fisher"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_7b0e5ad357",
+      "intent": "panic_flee",
+      "text": "A porta! Fecha!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "merchant"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_73d13fa26f",
+      "intent": "panic_flee",
+      "text": "Sai do caminho!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "innkeeper"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_cf6d9829eb",
+      "intent": "panic_flee",
+      "text": "Vira a esquina!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "healer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_42fd09dd0e",
+      "intent": "panic_flee",
+      "text": "Eu tenho criança em casa!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "guard"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "call_guard",
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_6912bc09bc",
+      "intent": "panic_flee",
+      "text": "Meu estoque! Deixa!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "blacksmith"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_092cbfc646",
+      "intent": "panic_flee",
+      "text": "Larga isso!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "villager"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_a30bf8bf5d",
+      "intent": "panic_flee",
+      "text": "A gente volta depois!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "farmer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_3487fc34e5",
+      "intent": "panic_flee",
+      "text": "Corre para o rio!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "fisher"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_d99fd44dca",
+      "intent": "panic_flee",
+      "text": "Não para aqui!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "merchant"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_df996c999e",
+      "intent": "panic_flee",
+      "text": "Acho que é o bicho!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "innkeeper"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_7671e39213",
+      "intent": "panic_flee",
+      "text": "Aquele barulho veio perto!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "healer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_79edcc4405",
+      "intent": "panic_flee",
+      "text": "Tô tremendo!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "guard"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "call_guard",
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_7cf9222d33",
+      "intent": "panic_flee",
+      "text": "Não vou enfrentar!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "blacksmith"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_07e2ec4cdb",
+      "intent": "panic_flee",
+      "text": "Me ajuda!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "villager"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_298220eba0",
+      "intent": "panic_flee",
+      "text": "Aparece alguém!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "farmer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_fd98d838e9",
+      "intent": "panic_flee",
+      "text": "Pega a arma!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "fisher"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_b29723cb27",
+      "intent": "panic_flee",
+      "text": "Guarda! Socorro!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "merchant"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_b1a11e5d64",
+      "intent": "panic_flee",
+      "text": "Não dá pra lutar!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "innkeeper"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_2895f14b3d",
+      "intent": "panic_flee",
+      "text": "Só quero sair!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "healer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_16b68bb222",
+      "intent": "panic_flee",
+      "text": "A saída tá ali!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "guard"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "call_guard",
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_f9cf4b06dd",
+      "intent": "panic_flee",
+      "text": "Espera! Não sozinho!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "blacksmith"
+        ],
+        "mood": "scared",
+        "personality": [
+          "cautious"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_f0dc1b4504",
+      "intent": "panic_flee",
+      "text": "Não deixe a besta passar!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "villager"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_c74ffb24a7",
+      "intent": "panic_flee",
+      "text": "A noite ficou ruim!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "farmer"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    },
+    {
+      "id": "pani_5491e04ff7",
+      "intent": "panic_flee",
+      "text": "Eu vou cair!",
+      "tags": {
+        "species": "human",
+        "role": [
+          "fisher"
+        ],
+        "mood": "scared",
+        "personality": [
+          "coward"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee"
+      ],
+      "effects": {},
+      "conditions": {
+        "threat_nearby": true
+      }
+    }
+  ]
+}

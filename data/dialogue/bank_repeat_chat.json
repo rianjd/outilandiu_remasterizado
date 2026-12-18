@@ -1,0 +1,165 @@
+{
+  "intent": "repeat_chat",
+  "count": 10,
+  "entries": [
+    {
+      "id": "repe_liv_d611114a2b",
+      "intent": "repeat_chat",
+      "text": "Como eu disse, na lida:",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "role": [
+          "farmer"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_5cedc3f4e4",
+      "intent": "repeat_chat",
+      "text": "Como eu falei na ronda:",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "role": [
+          "guard"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_1204573dc3",
+      "intent": "repeat_chat",
+      "text": "Como eu disse da banca:",
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "role": [
+          "merchant"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_2075076423",
+      "intent": "repeat_chat",
+      "text": "Ha, de novo? Então:",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_379a14712f",
+      "intent": "repeat_chat",
+      "text": "Como eu disse antes,",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1
+      }
+    },
+    {
+      "id": "repe_liv_7a33fec35f",
+      "intent": "repeat_chat",
+      "text": "Você já me perguntou isso hoje.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1
+      }
+    },
+    {
+      "id": "repe_liv_e0c851693d",
+      "intent": "repeat_chat",
+      "text": "Você tá bem? Já falamos disso!",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_5872b9a12a",
+      "intent": "repeat_chat",
+      "text": "Já respondi isso. Duas vezes.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    },
+    {
+      "id": "repe_liv_0ac858ff23",
+      "intent": "repeat_chat",
+      "text": "Você tá me testando?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    },
+    {
+      "id": "repe_liv_5475c58fbd",
+      "intent": "repeat_chat",
+      "text": "Pergunta outra coisa, vai.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    }
+  ]
+}

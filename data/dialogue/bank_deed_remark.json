@@ -1,0 +1,2410 @@
+{
+  "intent": "deed_remark",
+  "count": 98,
+  "entries": [
+    {
+      "id": "deed_01",
+      "intent": "deed_remark",
+      "text": "Vi você derrubar um {mem_enemy} em {mem_place}, {mem_when}.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "friend",
+          "close"
+        ],
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "saw": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_02",
+      "intent": "deed_remark",
+      "text": "Aquele {mem_enemy} não teve chance. Você lutou bem.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "saw": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_03",
+      "intent": "deed_remark",
+      "text": "Você matou o {mem_enemy} bem na minha frente.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "saw": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_04",
+      "intent": "deed_remark",
+      "text": "Vi o golpe. O {mem_enemy} caiu em {mem_place}.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "saw": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_05",
+      "intent": "deed_remark",
+      "text": "Belo combate, {player}. Vi tudo.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "saw": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_06",
+      "intent": "deed_remark",
+      "text": "Você enfrentou o {mem_enemy} sozinho. Eu estava lá.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "saw": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_07",
+      "intent": "deed_remark",
+      "text": "O {mem_enemy} caiu, e eu vi quem fez.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "saw": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_08",
+      "intent": "deed_remark",
+      "text": "Não esqueço aquele golpe em {mem_place}.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "saw": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_09",
+      "intent": "deed_remark",
+      "text": "Vi o {mem_enemy} cair {mem_when}. Foi rápido.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "saw": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_10",
+      "intent": "deed_remark",
+      "text": "Você virou a luta. Eu vi.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "saw": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_11",
+      "intent": "deed_remark",
+      "text": "Soube que você derrubou um {mem_enemy} em {mem_place}, {mem_when}.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "acquaintance",
+          "friend"
+        ],
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_12",
+      "intent": "deed_remark",
+      "text": "A vila fala do {mem_enemy} que você matou.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_13",
+      "intent": "deed_remark",
+      "text": "Dizem que o {mem_enemy} caiu pela sua mão.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_14",
+      "intent": "deed_remark",
+      "text": "Ouvi que você acabou com o {mem_enemy} em {mem_place}.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "acquaintance",
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_15",
+      "intent": "deed_remark",
+      "text": "Chegou notícia do seu combate com o {mem_enemy}.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ],
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_16",
+      "intent": "deed_remark",
+      "text": "Todo mundo comenta aquele {mem_enemy} {mem_when}.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_17",
+      "intent": "deed_remark",
+      "text": "Dizem que você não fugiu do {mem_enemy}.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "acquaintance",
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_18",
+      "intent": "deed_remark",
+      "text": "A história chegou até aqui: um {mem_enemy} caiu.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_19",
+      "intent": "deed_remark",
+      "text": "Souberam em {mem_place}. Você fez barulho.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ],
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_20",
+      "intent": "deed_remark",
+      "text": "Ouvi falar do combate. Parece que valeu.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "acquaintance",
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_21",
+      "intent": "deed_remark",
+      "text": "Vi você passar por {mem_place} {mem_when}.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ],
+        "saw": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_22",
+      "intent": "deed_remark",
+      "text": "Você chegou a {mem_place}. Eu estava olhando.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ],
+        "saw": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_23",
+      "intent": "deed_remark",
+      "text": "Vi seus passos em {mem_place}.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ],
+        "saw": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_24",
+      "intent": "deed_remark",
+      "text": "Você entrou em {mem_place} {mem_when}. Eu vi.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ],
+        "saw": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_25",
+      "intent": "deed_remark",
+      "text": "Eu estava perto quando você passou.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ],
+        "saw": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_26",
+      "intent": "deed_remark",
+      "text": "Vi você chegar. Não entrou escondido.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ],
+        "saw": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_27",
+      "intent": "deed_remark",
+      "text": "Dizem que você passou por {mem_place} {mem_when}.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "acquaintance",
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_28",
+      "intent": "deed_remark",
+      "text": "Ouvi que você esteve em {mem_place}.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_29",
+      "intent": "deed_remark",
+      "text": "A notícia chegou: você passou por lá.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "acquaintance",
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_30",
+      "intent": "deed_remark",
+      "text": "Falaram de você em {mem_place}.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_31",
+      "intent": "deed_remark",
+      "text": "Soube que seus passos foram até {mem_place}.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "acquaintance",
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_32",
+      "intent": "deed_remark",
+      "text": "Chegou a história da sua visita.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_33",
+      "intent": "deed_remark",
+      "text": "Você caiu feio {mem_when}. Eu vi.",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "friend",
+          "close"
+        ],
+        "role": [
+          "healer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ],
+        "saw": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_34",
+      "intent": "deed_remark",
+      "text": "Vi você cair em {mem_place}. Está inteiro?",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ],
+        "saw": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_35",
+      "intent": "deed_remark",
+      "text": "Aquilo foi um tombo. Você levantou.",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ],
+        "saw": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_36",
+      "intent": "deed_remark",
+      "text": "Eu estava perto quando você caiu.",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "acquaintance"
+        ],
+        "role": [
+          "healer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ],
+        "saw": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_37",
+      "intent": "deed_remark",
+      "text": "Você ficou no chão por um instante.",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ],
+        "saw": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_38",
+      "intent": "deed_remark",
+      "text": "Vi o susto. Melhor descansar.",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": true,
+        "seer": false,
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ],
+        "saw": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_39",
+      "intent": "deed_remark",
+      "text": "Ouvi que você caiu em {mem_place} {mem_when}.",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "acquaintance",
+          "friend"
+        ],
+        "role": [
+          "healer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_40",
+      "intent": "deed_remark",
+      "text": "Dizem que você ficou no chão. Está bem?",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_41",
+      "intent": "deed_remark",
+      "text": "Chegou a notícia do seu tombo.",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "acquaintance",
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_42",
+      "intent": "deed_remark",
+      "text": "Soube que você caiu. Já passou?",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ],
+        "role": [
+          "healer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_43",
+      "intent": "deed_remark",
+      "text": "Falaram que você perdeu força em {mem_place}.",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "acquaintance",
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_44",
+      "intent": "deed_remark",
+      "text": "Ouvi o relato. Parece que foi feio.",
+      "tags": {
+        "deed": [
+          "player_down"
+        ],
+        "deed_seen": false,
+        "seer": false,
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "player_down"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_45",
+      "intent": "deed_remark",
+      "text": "Senti a missão terminar. Você fez o que precisava.",
+      "tags": {
+        "deed": [
+          "quest_done"
+        ],
+        "deed_seen": false,
+        "seer": true,
+        "relation": [
+          "friend",
+          "close"
+        ],
+        "role": [
+          "mage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "quest_done"
+        ],
+        "seer": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_46",
+      "intent": "deed_remark",
+      "text": "A vila sabe que seu trabalho acabou.",
+      "tags": {
+        "deed": [
+          "quest_done"
+        ],
+        "deed_seen": false,
+        "seer": true,
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "quest_done"
+        ],
+        "seer": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_47",
+      "intent": "deed_remark",
+      "text": "Seu feito chegou até mim antes da notícia.",
+      "tags": {
+        "deed": [
+          "quest_done"
+        ],
+        "deed_seen": false,
+        "seer": true,
+        "relation": [
+          "friend",
+          "close"
+        ],
+        "role": [
+          "mage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "quest_done"
+        ],
+        "seer": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_48",
+      "intent": "deed_remark",
+      "text": "Eu vi o fim da missão. Não foi pouco.",
+      "tags": {
+        "deed": [
+          "quest_done"
+        ],
+        "deed_seen": false,
+        "seer": true,
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "quest_done"
+        ],
+        "seer": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_49",
+      "intent": "deed_remark",
+      "text": "A missão fechou. Você deixou marca.",
+      "tags": {
+        "deed": [
+          "quest_done"
+        ],
+        "deed_seen": false,
+        "seer": true,
+        "relation": [
+          "friend",
+          "close"
+        ],
+        "role": [
+          "mage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "quest_done"
+        ],
+        "seer": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_50",
+      "intent": "deed_remark",
+      "text": "O resultado apareceu. Você resolveu.",
+      "tags": {
+        "deed": [
+          "quest_done"
+        ],
+        "deed_seen": false,
+        "seer": true,
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "quest_done"
+        ],
+        "seer": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_51",
+      "intent": "deed_remark",
+      "text": "Eu vi a luta mesmo de longe. O {mem_enemy} caiu em {mem_place}.",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "deed_seen": false,
+        "seer": true,
+        "relation": [
+          "friend",
+          "close"
+        ],
+        "role": "mage"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "kill"
+        ],
+        "seer": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_52",
+      "intent": "deed_remark",
+      "text": "Seus passos passaram por {mem_place} {mem_when}. Eu sabia.",
+      "tags": {
+        "deed": [
+          "visit"
+        ],
+        "deed_seen": false,
+        "seer": true,
+        "relation": [
+          "acquaintance"
+        ],
+        "role": "seer"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "visit"
+        ],
+        "seer": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_01",
+      "intent": "deed_remark",
+      "text": "Eu sei da denúncia contra você.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_02",
+      "intent": "deed_remark",
+      "text": "Ficou sabendo que a vila te denunciou?",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_03",
+      "intent": "deed_remark",
+      "text": "Você realmente fez aquilo?",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_04",
+      "intent": "deed_remark",
+      "text": "A guarda já está atrás de você.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_05",
+      "intent": "deed_remark",
+      "text": "O que você fez não foi esquecido.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_06",
+      "intent": "deed_remark",
+      "text": "As testemunhas não deixaram barato.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_07",
+      "intent": "deed_remark",
+      "text": "Depois daquilo, evite aparecer por aqui.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_08",
+      "intent": "deed_remark",
+      "text": "Sua reputação aqui foi manchada.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_09",
+      "intent": "deed_remark",
+      "text": "Ouvi dizer que você foi denunciado.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_10",
+      "intent": "deed_remark",
+      "text": "A vila comenta o seu crime até hoje.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_11",
+      "intent": "deed_remark",
+      "text": "Você devia se envergonhar daquilo.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_12",
+      "intent": "deed_remark",
+      "text": "Guardas perguntaram por você hoje.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_13",
+      "intent": "deed_remark",
+      "text": "O povo ainda comenta o que aconteceu.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_14",
+      "intent": "deed_remark",
+      "text": "Sua denúncia correu a vila toda.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_crime_reported_15",
+      "intent": "deed_remark",
+      "text": "Ninguém aqui confia mais em você.",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "deed_seen": false,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "crime_reported"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_01",
+      "intent": "deed_remark",
+      "text": "Eu soube que você salvou alguém.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_02",
+      "intent": "deed_remark",
+      "text": "A vila comenta sua coragem de ontem.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_03",
+      "intent": "deed_remark",
+      "text": "Vi você enfrentando aquele monstro.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_04",
+      "intent": "deed_remark",
+      "text": "Obrigado por salvar alguém da vila.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_05",
+      "intent": "deed_remark",
+      "text": "Aquele gesto foi muito corajoso.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_06",
+      "intent": "deed_remark",
+      "text": "Você arriscou a vida por alguém.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_07",
+      "intent": "deed_remark",
+      "text": "A vila inteira fala bem de você.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_08",
+      "intent": "deed_remark",
+      "text": "Fiquei sabendo do seu ato heroico.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_09",
+      "intent": "deed_remark",
+      "text": "Você chegou bem na hora certa.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_10",
+      "intent": "deed_remark",
+      "text": "Ninguém aqui esquece o que fez.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_11",
+      "intent": "deed_remark",
+      "text": "Sua coragem salvou uma vida.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_12",
+      "intent": "deed_remark",
+      "text": "O povo está orgulhoso de você.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_13",
+      "intent": "deed_remark",
+      "text": "Aquela pessoa deve muito a você.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_14",
+      "intent": "deed_remark",
+      "text": "Que atitude bonita, enfrentar sozinho!",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_saved_npc_15",
+      "intent": "deed_remark",
+      "text": "Você provou ser digno de confiança.",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "deed_seen": true,
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "saved_npc"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_71b125247a",
+      "intent": "deed_remark",
+      "text": "Vi os guardas te levando ao líder.",
+      "tags": {
+        "deed": [
+          "judged"
+        ],
+        "deed_seen": true,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "judged"
+        ],
+        "saw": [
+          "judged"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_ae2feadf72",
+      "intent": "deed_remark",
+      "text": "Você passou pelo julgamento. Eu estava perto.",
+      "tags": {
+        "deed": [
+          "judged"
+        ],
+        "deed_seen": true,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "judged"
+        ],
+        "saw": [
+          "judged"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_b118066ba8",
+      "intent": "deed_remark",
+      "text": "Vi a porta da sede fechar atrás de você.",
+      "tags": {
+        "deed": [
+          "judged"
+        ],
+        "deed_seen": true,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "judged"
+        ],
+        "saw": [
+          "judged"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_715754a4ef",
+      "intent": "deed_remark",
+      "text": "A vila viu você sair do julgamento.",
+      "tags": {
+        "deed": [
+          "judged"
+        ],
+        "deed_seen": false,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "judged"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_32e891a1ff",
+      "intent": "deed_remark",
+      "text": "Dizem que o líder resolveu seu caso.",
+      "tags": {
+        "deed": [
+          "judged"
+        ],
+        "deed_seen": false,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "judged"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_046807652e",
+      "intent": "deed_remark",
+      "text": "Ouvi que o julgamento foi pesado.",
+      "tags": {
+        "deed": [
+          "judged"
+        ],
+        "deed_seen": false,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "judged"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_27160015aa",
+      "intent": "deed_remark",
+      "text": "Vi você levantar as mãos para os guardas.",
+      "tags": {
+        "deed": [
+          "surrender"
+        ],
+        "deed_seen": true,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "surrender"
+        ],
+        "saw": [
+          "surrender"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_a03187bf61",
+      "intent": "deed_remark",
+      "text": "Você se rendeu. Eu vi a escolta começar.",
+      "tags": {
+        "deed": [
+          "surrender"
+        ],
+        "deed_seen": true,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "surrender"
+        ],
+        "saw": [
+          "surrender"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_bac4f111a9",
+      "intent": "deed_remark",
+      "text": "Dizem que você se entregou sem lutar.",
+      "tags": {
+        "deed": [
+          "surrender"
+        ],
+        "deed_seen": false,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "surrender"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_4fa8894016",
+      "intent": "deed_remark",
+      "text": "A vila ouviu que você se rendeu.",
+      "tags": {
+        "deed": [
+          "surrender"
+        ],
+        "deed_seen": false,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "surrender"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_012bfc72b5",
+      "intent": "deed_remark",
+      "text": "Vi você fugir da escolta.",
+      "tags": {
+        "deed": [
+          "escort_fled"
+        ],
+        "deed_seen": true,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "escort_fled"
+        ],
+        "saw": [
+          "escort_fled"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_f5fe4161e8",
+      "intent": "deed_remark",
+      "text": "Dizem que fugiu da escolta. Corajoso ou tolo.",
+      "tags": {
+        "deed": [
+          "escort_fled"
+        ],
+        "deed_seen": false,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "escort_fled"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_4030a475ce",
+      "intent": "deed_remark",
+      "text": "Eu vi o momento em que você deixou os guardas.",
+      "tags": {
+        "deed": [
+          "escort_fled"
+        ],
+        "deed_seen": true,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "escort_fled"
+        ],
+        "saw": [
+          "escort_fled"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_0cf738a385",
+      "intent": "deed_remark",
+      "text": "A escolta perdeu você. A vila comentou.",
+      "tags": {
+        "deed": [
+          "escort_fled"
+        ],
+        "deed_seen": false,
+        "seer": false
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "escort_fled"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_bd3422fd3b",
+      "intent": "deed_remark",
+      "text": "Eu vi o julgamento mesmo de longe.",
+      "tags": {
+        "deed": [
+          "judged"
+        ],
+        "deed_seen": false,
+        "seer": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "judged"
+        ],
+        "seer": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "deed_04dc7315da",
+      "intent": "deed_remark",
+      "text": "Seus passos chegaram à sede. Eu sabia.",
+      "tags": {
+        "deed": [
+          "surrender"
+        ],
+        "deed_seen": false,
+        "seer": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "remembers": [
+          "surrender"
+        ],
+        "seer": true
+      },
+      "effects": {}
+    }
+  ]
+}

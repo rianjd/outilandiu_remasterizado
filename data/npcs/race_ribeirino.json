@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "species": "ribeirino",
+  "count": 5,
+  "npcs": [
+    {
+      "id": "brasa_ribeirino_guard_00006_rian",
+      "display_name": "Naru",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "ribeirino",
+      "sex": "m",
+      "age": 24,
+      "personality": {
+        "courage": 0.82,
+        "humor": 0.45,
+        "sociability": 0.46,
+        "honesty": 0.83,
+        "temper": 0.63,
+        "generosity": 0.34
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4544,
+            3906
+          ]
+        ],
+        "gate": [
+          [
+            4283,
+            4428
+          ],
+          [
+            3838,
+            4004
+          ],
+          [
+            4721,
+            3952
+          ],
+          [
+            4290,
+            4066
+          ]
+        ],
+        "village": [
+          [
+            4133,
+            4022
+          ],
+          [
+            4358,
+            4067
+          ],
+          [
+            4266,
+            3928
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "pedrafria_ribeirino_merchant_00010_talia",
+      "display_name": "Nai",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "ribeirino",
+      "sex": "f",
+      "age": 77,
+      "personality": {
+        "courage": 0.38,
+        "humor": 0.7,
+        "sociability": 0.95,
+        "honesty": 0.4,
+        "temper": 0.32,
+        "generosity": 0.43
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            789,
+            1387
+          ]
+        ],
+        "market": [
+          [
+            821,
+            1242
+          ],
+          [
+            867,
+            1237
+          ]
+        ],
+        "village": [
+          [
+            786,
+            1194
+          ],
+          [
+            1000,
+            1187
+          ],
+          [
+            877,
+            1179
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "areal_ribeirino_villager_00003_naru",
+      "display_name": "Tamar",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ribeirino",
+      "sex": "m",
+      "age": 60,
+      "personality": {
+        "courage": 0.31,
+        "humor": 0.41,
+        "sociability": 0.63,
+        "honesty": 0.51,
+        "temper": 0.27,
+        "generosity": 0.36
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7395,
+            1902
+          ]
+        ],
+        "village": [
+          [
+            7501,
+            1840
+          ],
+          [
+            7632,
+            1781
+          ],
+          [
+            7568,
+            1706
+          ]
+        ],
+        "market": [
+          [
+            7605,
+            1761
+          ],
+          [
+            7617,
+            1815
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "vale_lua_ribeirino_villager_00005_lina",
+      "display_name": "Riva",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ribeirino",
+      "sex": "f",
+      "age": 43,
+      "personality": {
+        "courage": 0.41,
+        "humor": 0.37,
+        "sociability": 0.73,
+        "honesty": 0.47,
+        "temper": 0.31,
+        "generosity": 0.45
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5733,
+            6028
+          ]
+        ],
+        "village": [
+          [
+            5545,
+            6220
+          ],
+          [
+            5693,
+            6185
+          ],
+          [
+            5596,
+            6148
+          ]
+        ],
+        "market": [
+          [
+            5572,
+            6236
+          ],
+          [
+            5601,
+            6219
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "porto_sal_ribeirino_merchant_00010_ilan",
+      "display_name": "Pelor",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "ribeirino",
+      "sex": "m",
+      "age": 37,
+      "personality": {
+        "courage": 0.25,
+        "humor": 0.78,
+        "sociability": 0.92,
+        "honesty": 0.36,
+        "temper": 0.52,
+        "generosity": 0.32
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "moicano",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8439,
+            6593
+          ]
+        ],
+        "market": [
+          [
+            8200,
+            6438
+          ],
+          [
+            8199,
+            6365
+          ]
+        ],
+        "village": [
+          [
+            8135,
+            6445
+          ],
+          [
+            8182,
+            6456
+          ],
+          [
+            8260,
+            6292
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

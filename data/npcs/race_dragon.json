@@ -1,0 +1,1203 @@
+{
+  "version": 1,
+  "species": "dragon",
+  "count": 14,
+  "npcs": [
+    {
+      "id": "brasa_dragon_farmer_00001_pyros",
+      "display_name": "Azhadrag",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dragon",
+      "sex": null,
+      "age": 150,
+      "personality": {
+        "courage": 0.26,
+        "humor": 0.71,
+        "sociability": 0.57,
+        "honesty": 0.82,
+        "temper": 0.18,
+        "generosity": 0.66
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.35,
+          0.5,
+          0.35
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            4527,
+            4254
+          ]
+        ],
+        "farm": [
+          [
+            4518,
+            3974
+          ],
+          [
+            4582,
+            4000
+          ],
+          [
+            4591,
+            4011
+          ],
+          [
+            4544,
+            4003
+          ],
+          [
+            4564,
+            4033
+          ]
+        ],
+        "village": [
+          [
+            4133,
+            4103
+          ],
+          [
+            4248,
+            4076
+          ],
+          [
+            4207,
+            3990
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_dragon_villager_00003_vorun",
+      "display_name": "Drakadrag",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "dragon",
+      "sex": null,
+      "age": 202,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.62,
+        "sociability": 0.69,
+        "honesty": 0.63,
+        "temper": 0.42,
+        "generosity": 0.62
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.75,
+          0.55,
+          0.25
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            4473,
+            3872
+          ]
+        ],
+        "village": [
+          [
+            4123,
+            4075
+          ],
+          [
+            4362,
+            4124
+          ],
+          [
+            4262,
+            3945
+          ]
+        ],
+        "market": [
+          [
+            4176,
+            4073
+          ],
+          [
+            4256,
+            3992
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_dragon_villager_00007_drakar",
+      "display_name": "Hraladrag",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "dragon",
+      "sex": null,
+      "age": 77,
+      "personality": {
+        "courage": 0.51,
+        "humor": 0.43,
+        "sociability": 0.65,
+        "honesty": 0.46,
+        "temper": 0.34,
+        "generosity": 0.38
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.62,
+          0.62,
+          0.66
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            4415,
+            4045
+          ]
+        ],
+        "village": [
+          [
+            4128,
+            4031
+          ],
+          [
+            4302,
+            4040
+          ],
+          [
+            4210,
+            3943
+          ]
+        ],
+        "market": [
+          [
+            4176,
+            4021
+          ],
+          [
+            4238,
+            4047
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_dragon_villager_00010_basalt",
+      "display_name": "Kharadrag",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "dragon",
+      "sex": null,
+      "age": 156,
+      "personality": {
+        "courage": 0.44,
+        "humor": 0.39,
+        "sociability": 0.62,
+        "honesty": 0.52,
+        "temper": 0.54,
+        "generosity": 0.42
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.72,
+          0.45,
+          0.2
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            4276,
+            4123
+          ]
+        ],
+        "village": [
+          [
+            4143,
+            4081
+          ],
+          [
+            4344,
+            4107
+          ],
+          [
+            4283,
+            3949
+          ]
+        ],
+        "market": [
+          [
+            4178,
+            3975
+          ],
+          [
+            4253,
+            3996
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_dragon_villager_00013_embera",
+      "display_name": "Nyradrag",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "dragon",
+      "sex": null,
+      "age": 215,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.62,
+        "sociability": 0.68,
+        "honesty": 0.48,
+        "temper": 0.5,
+        "generosity": 0.49
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.22,
+          0.12
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            4650,
+            3855
+          ]
+        ],
+        "village": [
+          [
+            4111,
+            4118
+          ],
+          [
+            4314,
+            4074
+          ],
+          [
+            4281,
+            3953
+          ]
+        ],
+        "market": [
+          [
+            4177,
+            4073
+          ],
+          [
+            4288,
+            4057
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "mare_dragon_farmer_00016_pyros",
+      "display_name": "Lyrodrag",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dragon",
+      "sex": null,
+      "age": 130,
+      "personality": {
+        "courage": 0.28,
+        "humor": 0.68,
+        "sociability": 0.63,
+        "honesty": 0.81,
+        "temper": 0.45,
+        "generosity": 0.72
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.62,
+          0.62,
+          0.66
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            1393,
+            5370
+          ]
+        ],
+        "farm": [
+          [
+            1467,
+            5160
+          ],
+          [
+            1487,
+            5168
+          ],
+          [
+            1499,
+            5176
+          ],
+          [
+            1454,
+            5227
+          ],
+          [
+            1510,
+            5217
+          ]
+        ],
+        "village": [
+          [
+            1137,
+            5274
+          ],
+          [
+            1238,
+            5203
+          ],
+          [
+            1149,
+            5081
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "raiz_dragon_farmer_00007_vorun",
+      "display_name": "Wyrodrag",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dragon",
+      "sex": null,
+      "age": 111,
+      "personality": {
+        "courage": 0.51,
+        "humor": 0.74,
+        "sociability": 0.57,
+        "honesty": 0.79,
+        "temper": 0.15,
+        "generosity": 0.63
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.9,
+          0.85,
+          0.7
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            6538,
+            1344
+          ]
+        ],
+        "farm": [
+          [
+            6471,
+            1583
+          ],
+          [
+            6476,
+            1564
+          ],
+          [
+            6545,
+            1566
+          ],
+          [
+            6487,
+            1606
+          ],
+          [
+            6480,
+            1606
+          ]
+        ],
+        "village": [
+          [
+            6109,
+            1590
+          ],
+          [
+            6208,
+            1600
+          ],
+          [
+            6141,
+            1572
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "brisa_dragon_farmer_00009_ember",
+      "display_name": "Thyrendrag",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dragon",
+      "sex": null,
+      "age": 59,
+      "personality": {
+        "courage": 0.35,
+        "humor": 0.53,
+        "sociability": 0.63,
+        "honesty": 0.91,
+        "temper": 0.39,
+        "generosity": 0.67
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.15,
+          0.12,
+          0.1
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            6643,
+            5058
+          ]
+        ],
+        "farm": [
+          [
+            7293,
+            5164
+          ],
+          [
+            7328,
+            5153
+          ],
+          [
+            7347,
+            5166
+          ],
+          [
+            7250,
+            5209
+          ],
+          [
+            7289,
+            5201
+          ]
+        ],
+        "village": [
+          [
+            6945,
+            5266
+          ],
+          [
+            7032,
+            5246
+          ],
+          [
+            7049,
+            5085
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_dragon_fisher_00005_pyros",
+      "display_name": "Kharindrag",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "dragon",
+      "sex": null,
+      "age": 77,
+      "personality": {
+        "courage": 0.46,
+        "humor": 0.43,
+        "sociability": 0.3,
+        "honesty": 0.63,
+        "temper": 0.19,
+        "generosity": 0.6
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.6,
+          0.4,
+          0.3
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            535,
+            1300
+          ]
+        ],
+        "river": [
+          [
+            447,
+            1541
+          ],
+          [
+            468,
+            1463
+          ]
+        ],
+        "market": [
+          [
+            903,
+            1211
+          ],
+          [
+            912,
+            1210
+          ]
+        ],
+        "village": [
+          [
+            830,
+            1198
+          ],
+          [
+            918,
+            1241
+          ],
+          [
+            898,
+            1171
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "areal_dragon_farmer_00007_sarith",
+      "display_name": "Hralordrag",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dragon",
+      "sex": null,
+      "age": 124,
+      "personality": {
+        "courage": 0.26,
+        "humor": 0.6,
+        "sociability": 0.48,
+        "honesty": 0.9,
+        "temper": 0.28,
+        "generosity": 0.72
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.85,
+          0.72,
+          0.55
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            7851,
+            2027
+          ]
+        ],
+        "farm": [
+          [
+            7860,
+            1757
+          ],
+          [
+            7896,
+            1761
+          ],
+          [
+            7905,
+            1804
+          ],
+          [
+            7874,
+            1778
+          ],
+          [
+            7925,
+            1806
+          ]
+        ],
+        "village": [
+          [
+            7505,
+            1859
+          ],
+          [
+            7670,
+            1795
+          ],
+          [
+            7565,
+            1704
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "limoeiro_dragon_farmer_00005_syra",
+      "display_name": "Zorordrag",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dragon",
+      "sex": null,
+      "age": 106,
+      "personality": {
+        "courage": 0.45,
+        "humor": 0.45,
+        "sociability": 0.51,
+        "honesty": 0.82,
+        "temper": 0.18,
+        "generosity": 0.5
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.15,
+          0.12,
+          0.1
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            2088,
+            1834
+          ]
+        ],
+        "farm": [
+          [
+            2069,
+            1589
+          ],
+          [
+            2117,
+            1586
+          ],
+          [
+            2102,
+            1576
+          ],
+          [
+            2066,
+            1606
+          ],
+          [
+            2092,
+            1595
+          ]
+        ],
+        "village": [
+          [
+            1681,
+            1606
+          ],
+          [
+            1899,
+            1624
+          ],
+          [
+            1784,
+            1567
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_dragon_farmer_00006_drakar",
+      "display_name": "Vorneldrag",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dragon",
+      "sex": null,
+      "age": 167,
+      "personality": {
+        "courage": 0.41,
+        "humor": 0.58,
+        "sociability": 0.6,
+        "honesty": 0.73,
+        "temper": 0.15,
+        "generosity": 0.45
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.55,
+          0.3,
+          0.18
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            5441,
+            6033
+          ]
+        ],
+        "farm": [
+          [
+            5903,
+            6162
+          ],
+          [
+            5902,
+            6178
+          ],
+          [
+            5892,
+            6188
+          ],
+          [
+            5873,
+            6172
+          ],
+          [
+            5887,
+            6181
+          ]
+        ],
+        "village": [
+          [
+            5539,
+            6204
+          ],
+          [
+            5675,
+            6243
+          ],
+          [
+            5557,
+            6151
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_dragon_farmer_00008_vorun",
+      "display_name": "Skarisdrag",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dragon",
+      "sex": null,
+      "age": 202,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.57,
+        "sociability": 0.46,
+        "honesty": 0.89,
+        "temper": 0.39,
+        "generosity": 0.51
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.15,
+          0.12,
+          0.1
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            2872,
+            1039
+          ]
+        ],
+        "farm": [
+          [
+            3489,
+            999
+          ],
+          [
+            3508,
+            1010
+          ],
+          [
+            3492,
+            982
+          ],
+          [
+            3476,
+            982
+          ],
+          [
+            3485,
+            988
+          ]
+        ],
+        "village": [
+          [
+            3055,
+            1004
+          ],
+          [
+            3222,
+            1100
+          ],
+          [
+            3216,
+            999
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_dragon_farmer_00006_syra",
+      "display_name": "Lyrandrag",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dragon",
+      "sex": null,
+      "age": 95,
+      "personality": {
+        "courage": 0.37,
+        "humor": 0.57,
+        "sociability": 0.39,
+        "honesty": 0.82,
+        "temper": 0.31,
+        "generosity": 0.54
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dragon",
+        "equip": {},
+        "hair": [
+          0.62,
+          0.62,
+          0.66
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            8200,
+            6586
+          ]
+        ],
+        "farm": [
+          [
+            8508,
+            6355
+          ],
+          [
+            8505,
+            6397
+          ],
+          [
+            8504,
+            6361
+          ],
+          [
+            8465,
+            6387
+          ],
+          [
+            8499,
+            6411
+          ]
+        ],
+        "village": [
+          [
+            8154,
+            6407
+          ],
+          [
+            8291,
+            6414
+          ],
+          [
+            8182,
+            6281
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

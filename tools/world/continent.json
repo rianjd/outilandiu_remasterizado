@@ -1,0 +1,56 @@
+{
+  "_doc": "Esquema do continente para tools/world/gen_continent.py. Coordenadas no espaço da imagem de referência (ref_size, ex. 1402x1122): o gerador converte para tiles. Os nomes são provisórios (só um esquema). biome: grass forest meadow darkwood cursed hills redland desert ash rock snow swamp. mountain: 0..1 (cordilheira). trees: densidade 0..1. palette: cores de árvore do pack (green yellow dark autumn olive snow; Forgotten Memories: rust teal birch willow).",
+  "ref_size": [1402, 1122],
+  "size": [2048, 1600],
+  "seed": 7,
+  "regions": [
+    {"id": "gelo", "name": "Terras Gélidas", "biome": "snow", "seeds": [[685, 95], [1030, 120], [430, 110], [1180, 170]], "weight": 0.0, "mountain": 0.15, "trees": 0.12, "palette": ["snow"]},
+    {"id": "cordilheira", "name": "Cordilheira Arcana", "biome": "rock", "seeds": [[690, 205], [570, 175], [820, 200]], "mountain": 1.0, "trees": 0.06, "palette": ["dark"]},
+    {"id": "ravendell", "name": "Ravendell", "biome": "darkwood", "seeds": [[430, 225]], "mountain": 0.1, "trees": 0.55, "palette": ["dark", "dark", "olive", "teal"]},
+    {"id": "floresta", "name": "Floresta Eterna", "biome": "forest", "seeds": [[215, 305], [140, 250]], "mountain": 0.0, "trees": 0.85, "palette": ["green", "green", "dark", "olive", "birch", "teal"]},
+    {"id": "valeflor", "name": "Valeflor", "biome": "meadow", "seeds": [[470, 350]], "mountain": 0.0, "trees": 0.35, "palette": ["green", "yellow", "yellow", "birch"]},
+    {"id": "tharion", "name": "Tharion", "biome": "grass", "seeds": [[750, 395], [640, 430], [860, 440]], "mountain": 0.0, "trees": 0.14, "palette": ["green", "green", "yellow", "olive", "birch"]},
+    {"id": "nerath", "name": "Nerath", "biome": "rock", "seeds": [[905, 290], [990, 235]], "mountain": 0.85, "trees": 0.05, "palette": ["dark"]},
+    {"id": "sangue", "name": "Planícies de Sangue", "biome": "redland", "seeds": [[1120, 390], [1040, 330], [1200, 320]], "mountain": 0.0, "trees": 0.06, "palette": ["autumn", "rust"]},
+    {"id": "kragdor", "name": "Kragdor", "biome": "redland", "seeds": [[1305, 470]], "mountain": 0.2, "trees": 0.1, "palette": ["autumn", "olive", "rust"]},
+    {"id": "amaldicoadas", "name": "Terras Amaldiçoadas", "biome": "cursed", "seeds": [[290, 485], [170, 440]], "mountain": 0.05, "trees": 0.2, "palette": ["dark", "teal"], "ruins": 0.6},
+    {"id": "rubras", "name": "Montanhas Rubras", "biome": "ash", "seeds": [[965, 545]], "mountain": 0.7, "trees": 0.0, "palette": []},
+    {"id": "velmora", "name": "Velmora", "biome": "hills", "seeds": [[450, 615], [330, 640]], "mountain": 0.05, "trees": 0.3, "palette": ["olive", "autumn", "green", "rust", "birch"]},
+    {"id": "deserto", "name": "Deserto Escarlate", "biome": "desert", "seeds": [[680, 665], [830, 705], [560, 590]], "mountain": 0.05, "trees": 0.0, "palette": [], "ruins": 0.15},
+    {"id": "drakthar", "name": "Drakthar", "biome": "rock", "seeds": [[1140, 640], [1190, 560]], "mountain": 0.55, "trees": 0.02, "palette": ["dark"]},
+    {"id": "azhara", "name": "Azhara", "biome": "swamp", "seeds": [[355, 770], [250, 720], [470, 830]], "mountain": 0.0, "trees": 0.4, "palette": ["dark", "olive", "willow", "willow"]},
+    {"id": "brasa_sul", "name": "Cinzas do Sul", "biome": "ash", "seeds": [[800, 915], [680, 880], [960, 890]], "mountain": 0.35, "trees": 0.0, "palette": []}
+  ],
+  "volcanoes": [
+    {"at": [975, 525], "r": 60},
+    {"at": [760, 1010], "r": 45}
+  ],
+  "lakes": [
+    {"at": [610, 330], "r": 22}, {"at": [690, 470], "r": 16}, {"at": [905, 410], "r": 14},
+    {"at": [560, 470], "r": 12}, {"at": [790, 335], "r": 10}, {"at": [395, 400], "r": 12},
+    {"at": [1260, 260], "r": 10}, {"at": [300, 610], "r": 9}
+  ],
+  "settlements": [
+    {"id": "brasa", "kind": "city", "at": [735, 420], "start": true, "size": [64, 52], "build": true},
+    {"id": "pedrafria", "kind": "village", "at": [1150, 245]},
+    {"id": "vale_lua", "kind": "village", "at": [430, 245]},
+    {"id": "raiz", "kind": "village", "at": [230, 320]},
+    {"id": "brisa", "kind": "village", "at": [475, 370]},
+    {"id": "mare", "kind": "village", "at": [95, 400]},
+    {"id": "limoeiro", "kind": "village", "at": [430, 630]},
+    {"id": "areal", "kind": "village", "at": [625, 610]},
+    {"id": "forjapreta", "kind": "village", "at": [880, 575]},
+    {"id": "porto_sal", "kind": "village", "at": [1285, 600]},
+    {"id": "tharion", "kind": "city", "name": "Tharion", "at": [770, 365]},
+    {"id": "nerath", "kind": "city", "name": "Nerath", "at": [880, 300]},
+    {"id": "boreal", "kind": "city", "name": "Fortaleza Boreal", "at": [560, 95]},
+    {"id": "kragdor", "kind": "city", "name": "Kragdor", "at": [1300, 465]},
+    {"id": "drakthar", "kind": "city", "name": "Drakthar", "at": [1150, 635]},
+    {"id": "azhara", "kind": "city", "name": "Azhara", "at": [345, 760]},
+    {"id": "sangue", "kind": "city", "name": "Forte Rubro", "at": [1110, 395]},
+    {"id": "cinzas", "kind": "city", "name": "Cidade das Cinzas", "at": [810, 905]},
+    {"id": "ravendell", "kind": "city", "name": "Ravendell", "at": [405, 200]},
+    {"id": "eterna", "kind": "city", "name": "Coração da Floresta", "at": [175, 255]},
+    {"id": "velmora", "kind": "city", "name": "Velmora", "at": [330, 630]}
+  ]
+}

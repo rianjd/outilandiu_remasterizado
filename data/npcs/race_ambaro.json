@@ -1,0 +1,2937 @@
+{
+  "version": 1,
+  "species": "ambaro",
+  "count": 37,
+  "npcs": [
+    {
+      "id": "brasa_ambaro_blacksmith_00005_sulco",
+      "display_name": "Oren do Carvalho",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 52,
+      "personality": {
+        "courage": 0.67,
+        "humor": 0.33,
+        "sociability": 0.25,
+        "honesty": 0.78,
+        "temper": 0.57,
+        "generosity": 0.58
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "espetado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4212,
+            4242
+          ]
+        ],
+        "forge": [
+          [
+            4489,
+            3845
+          ]
+        ],
+        "village": [
+          [
+            4212,
+            4037
+          ],
+          [
+            4357,
+            4086
+          ],
+          [
+            4307,
+            4016
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_ambaro_villager_00007_âmbra",
+      "display_name": "Sulco da Brasa",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 24,
+      "personality": {
+        "courage": 0.3,
+        "humor": 0.47,
+        "sociability": 0.7,
+        "honesty": 0.54,
+        "temper": 0.27,
+        "generosity": 0.41
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4230,
+            4262
+          ]
+        ],
+        "village": [
+          [
+            4196,
+            4040
+          ],
+          [
+            4278,
+            4100
+          ],
+          [
+            4271,
+            4011
+          ]
+        ],
+        "market": [
+          [
+            4245,
+            4027
+          ],
+          [
+            4261,
+            4004
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_ambaro_villager_00018_resina",
+      "display_name": "Mella",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 44,
+      "personality": {
+        "courage": 0.47,
+        "humor": 0.51,
+        "sociability": 0.62,
+        "honesty": 0.58,
+        "temper": 0.39,
+        "generosity": 0.53
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            3978,
+            4190
+          ]
+        ],
+        "village": [
+          [
+            4128,
+            4111
+          ],
+          [
+            4359,
+            4087
+          ],
+          [
+            4210,
+            3988
+          ]
+        ],
+        "market": [
+          [
+            4244,
+            4023
+          ],
+          [
+            4276,
+            4056
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "mare_ambaro_blacksmith_00002_mella",
+      "display_name": "Suma",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 58,
+      "personality": {
+        "courage": 0.65,
+        "humor": 0.53,
+        "sociability": 0.46,
+        "honesty": 0.77,
+        "temper": 0.46,
+        "generosity": 0.57
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            989,
+            5165
+          ]
+        ],
+        "forge": [
+          [
+            1439,
+            5056
+          ]
+        ],
+        "village": [
+          [
+            1151,
+            5267
+          ],
+          [
+            1181,
+            5297
+          ],
+          [
+            1140,
+            5083
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_ambaro_villager_00014_resin",
+      "display_name": "Sulco do Carvalho",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 77,
+      "personality": {
+        "courage": 0.35,
+        "humor": 0.38,
+        "sociability": 0.58,
+        "honesty": 0.62,
+        "temper": 0.35,
+        "generosity": 0.59
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1149,
+            4867
+          ]
+        ],
+        "village": [
+          [
+            1088,
+            5278
+          ],
+          [
+            1280,
+            5233
+          ],
+          [
+            1213,
+            5126
+          ]
+        ],
+        "market": [
+          [
+            1143,
+            5204
+          ],
+          [
+            1188,
+            5233
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "raiz_ambaro_villager_00015_copa",
+      "display_name": "Amberk do Poço",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 23,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.65,
+        "sociability": 0.72,
+        "honesty": 0.67,
+        "temper": 0.46,
+        "generosity": 0.36
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "moicano",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6199,
+            1649
+          ]
+        ],
+        "village": [
+          [
+            6082,
+            1656
+          ],
+          [
+            6250,
+            1684
+          ],
+          [
+            6188,
+            1496
+          ]
+        ],
+        "market": [
+          [
+            6110,
+            1563
+          ],
+          [
+            6162,
+            1626
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "brisa_ambaro_villager_00006_mella",
+      "display_name": "Colme",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 50,
+      "personality": {
+        "courage": 0.55,
+        "humor": 0.65,
+        "sociability": 0.61,
+        "honesty": 0.52,
+        "temper": 0.42,
+        "generosity": 0.42
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "chanel",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            7184,
+            5088
+          ]
+        ],
+        "village": [
+          [
+            6865,
+            5197
+          ],
+          [
+            7048,
+            5300
+          ],
+          [
+            7042,
+            5113
+          ]
+        ],
+        "market": [
+          [
+            6935,
+            5191
+          ],
+          [
+            6955,
+            5220
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "brisa_ambaro_villager_00012_mella",
+      "display_name": "Colme da Ferrugem",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 18,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.41,
+        "sociability": 0.61,
+        "honesty": 0.57,
+        "temper": 0.37,
+        "generosity": 0.64
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "chanel",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7061,
+            4846
+          ]
+        ],
+        "village": [
+          [
+            6927,
+            5200
+          ],
+          [
+            7008,
+            5238
+          ],
+          [
+            7037,
+            5107
+          ]
+        ],
+        "market": [
+          [
+            6928,
+            5157
+          ],
+          [
+            7033,
+            5146
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "brisa_ambaro_villager_00013_mella",
+      "display_name": "Resin",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 76,
+      "personality": {
+        "courage": 0.28,
+        "humor": 0.39,
+        "sociability": 0.67,
+        "honesty": 0.65,
+        "temper": 0.32,
+        "generosity": 0.4
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7001,
+            5125
+          ]
+        ],
+        "village": [
+          [
+            6858,
+            5186
+          ],
+          [
+            7096,
+            5188
+          ],
+          [
+            7053,
+            5080
+          ]
+        ],
+        "market": [
+          [
+            6929,
+            5199
+          ],
+          [
+            7010,
+            5174
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_ambaro_blacksmith_00001_colme",
+      "display_name": "Suma do Norte",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 47,
+      "personality": {
+        "courage": 0.71,
+        "humor": 0.5,
+        "sociability": 0.49,
+        "honesty": 0.74,
+        "temper": 0.53,
+        "generosity": 0.48
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "rabo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            762,
+            1476
+          ]
+        ],
+        "forge": [
+          [
+            1140,
+            1021
+          ]
+        ],
+        "village": [
+          [
+            838,
+            1250
+          ],
+          [
+            986,
+            1250
+          ],
+          [
+            843,
+            1191
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_ambaro_villager_00007_amberk",
+      "display_name": "Resin do Fogo",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 33,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.6,
+        "sociability": 0.68,
+        "honesty": 0.7,
+        "temper": 0.5,
+        "generosity": 0.45
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "raspado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            925,
+            1088
+          ]
+        ],
+        "village": [
+          [
+            802,
+            1236
+          ],
+          [
+            901,
+            1289
+          ],
+          [
+            929,
+            1127
+          ]
+        ],
+        "market": [
+          [
+            879,
+            1181
+          ],
+          [
+            932,
+            1169
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_ambaro_villager_00012_copa",
+      "display_name": "Resin da Brasa",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 41,
+      "personality": {
+        "courage": 0.51,
+        "humor": 0.56,
+        "sociability": 0.55,
+        "honesty": 0.69,
+        "temper": 0.31,
+        "generosity": 0.53
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            911,
+            1056
+          ]
+        ],
+        "village": [
+          [
+            807,
+            1292
+          ],
+          [
+            940,
+            1294
+          ],
+          [
+            888,
+            1151
+          ]
+        ],
+        "market": [
+          [
+            816,
+            1232
+          ],
+          [
+            893,
+            1222
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_ambaro_villager_00015_melis",
+      "display_name": "Âmbra 2",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 22,
+      "personality": {
+        "courage": 0.52,
+        "humor": 0.6,
+        "sociability": 0.52,
+        "honesty": 0.58,
+        "temper": 0.42,
+        "generosity": 0.5
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1109,
+            1094
+          ]
+        ],
+        "village": [
+          [
+            857,
+            1256
+          ],
+          [
+            958,
+            1238
+          ],
+          [
+            939,
+            1174
+          ]
+        ],
+        "market": [
+          [
+            821,
+            1194
+          ],
+          [
+            890,
+            1237
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_ambaro_villager_00016_mella",
+      "display_name": "Mella da Lua",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 40,
+      "personality": {
+        "courage": 0.3,
+        "humor": 0.62,
+        "sociability": 0.5,
+        "honesty": 0.5,
+        "temper": 0.4,
+        "generosity": 0.54
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "longo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1230,
+            1467
+          ]
+        ],
+        "village": [
+          [
+            763,
+            1190
+          ],
+          [
+            880,
+            1240
+          ],
+          [
+            884,
+            1181
+          ]
+        ],
+        "market": [
+          [
+            837,
+            1192
+          ],
+          [
+            869,
+            1160
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_ambaro_villager_00020_amberk",
+      "display_name": "Sulco da Ferrugem",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 22,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.57,
+        "sociability": 0.7,
+        "honesty": 0.72,
+        "temper": 0.36,
+        "generosity": 0.35
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1230,
+            1000
+          ]
+        ],
+        "village": [
+          [
+            752,
+            1291
+          ],
+          [
+            953,
+            1256
+          ],
+          [
+            840,
+            1122
+          ]
+        ],
+        "market": [
+          [
+            875,
+            1152
+          ],
+          [
+            902,
+            1190
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "areal_ambaro_farmer_00001_mella",
+      "display_name": "Âmbra",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 78,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.64,
+        "sociability": 0.5,
+        "honesty": 0.68,
+        "temper": 0.18,
+        "generosity": 0.67
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7929,
+            1912
+          ]
+        ],
+        "farm": [
+          [
+            7858,
+            1754
+          ],
+          [
+            7902,
+            1802
+          ],
+          [
+            7899,
+            1780
+          ],
+          [
+            7882,
+            1798
+          ],
+          [
+            7904,
+            1784
+          ]
+        ],
+        "village": [
+          [
+            7533,
+            1887
+          ],
+          [
+            7687,
+            1823
+          ],
+          [
+            7620,
+            1697
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_ambaro_villager_00012_oren",
+      "display_name": "Amberk",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 18,
+      "personality": {
+        "courage": 0.53,
+        "humor": 0.39,
+        "sociability": 0.53,
+        "honesty": 0.61,
+        "temper": 0.35,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7249,
+            1700
+          ]
+        ],
+        "village": [
+          [
+            7450,
+            1794
+          ],
+          [
+            7608,
+            1828
+          ],
+          [
+            7592,
+            1785
+          ]
+        ],
+        "market": [
+          [
+            7524,
+            1799
+          ],
+          [
+            7571,
+            1807
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_ambaro_villager_00013_sulco",
+      "display_name": "Sulco",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 50,
+      "personality": {
+        "courage": 0.47,
+        "humor": 0.58,
+        "sociability": 0.56,
+        "honesty": 0.69,
+        "temper": 0.38,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "espetado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7203,
+            1622
+          ]
+        ],
+        "village": [
+          [
+            7467,
+            1802
+          ],
+          [
+            7628,
+            1853
+          ],
+          [
+            7639,
+            1774
+          ]
+        ],
+        "market": [
+          [
+            7567,
+            1782
+          ],
+          [
+            7598,
+            1804
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_ambaro_villager_00015_copa",
+      "display_name": "Sulco da Pedra",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 36,
+      "personality": {
+        "courage": 0.39,
+        "humor": 0.45,
+        "sociability": 0.51,
+        "honesty": 0.62,
+        "temper": 0.4,
+        "generosity": 0.42
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7390,
+            1625
+          ]
+        ],
+        "village": [
+          [
+            7550,
+            1782
+          ],
+          [
+            7645,
+            1797
+          ],
+          [
+            7635,
+            1769
+          ]
+        ],
+        "market": [
+          [
+            7576,
+            1791
+          ],
+          [
+            7582,
+            1800
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_ambaro_villager_00016_oren",
+      "display_name": "Oren",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 69,
+      "personality": {
+        "courage": 0.51,
+        "humor": 0.64,
+        "sociability": 0.63,
+        "honesty": 0.63,
+        "temper": 0.27,
+        "generosity": 0.41
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7626,
+            1776
+          ]
+        ],
+        "village": [
+          [
+            7558,
+            1810
+          ],
+          [
+            7689,
+            1817
+          ],
+          [
+            7651,
+            1712
+          ]
+        ],
+        "market": [
+          [
+            7528,
+            1774
+          ],
+          [
+            7613,
+            1839
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_ambaro_villager_00019_resin",
+      "display_name": "Sulco do Poço",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 42,
+      "personality": {
+        "courage": 0.41,
+        "humor": 0.53,
+        "sociability": 0.75,
+        "honesty": 0.71,
+        "temper": 0.3,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "espetado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7775,
+            1505
+          ]
+        ],
+        "village": [
+          [
+            7546,
+            1794
+          ],
+          [
+            7655,
+            1894
+          ],
+          [
+            7634,
+            1694
+          ]
+        ],
+        "market": [
+          [
+            7591,
+            1802
+          ],
+          [
+            7560,
+            1828
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_ambaro_villager_00020_copa",
+      "display_name": "Copa",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 31,
+      "personality": {
+        "courage": 0.31,
+        "humor": 0.64,
+        "sociability": 0.52,
+        "honesty": 0.48,
+        "temper": 0.45,
+        "generosity": 0.59
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "espetado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7901,
+            1775
+          ]
+        ],
+        "village": [
+          [
+            7532,
+            1826
+          ],
+          [
+            7592,
+            1868
+          ],
+          [
+            7607,
+            1800
+          ]
+        ],
+        "market": [
+          [
+            7561,
+            1755
+          ],
+          [
+            7610,
+            1817
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "limoeiro_ambaro_villager_00001_oren",
+      "display_name": "Resin da Areia",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 57,
+      "personality": {
+        "courage": 0.38,
+        "humor": 0.58,
+        "sociability": 0.72,
+        "honesty": 0.54,
+        "temper": 0.49,
+        "generosity": 0.49
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "moicano",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1806,
+            1569
+          ]
+        ],
+        "village": [
+          [
+            1738,
+            1691
+          ],
+          [
+            1803,
+            1580
+          ],
+          [
+            1794,
+            1562
+          ]
+        ],
+        "market": [
+          [
+            1731,
+            1556
+          ],
+          [
+            1760,
+            1564
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_ambaro_villager_00008_suma",
+      "display_name": "Âmbra da Serra",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 28,
+      "personality": {
+        "courage": 0.45,
+        "humor": 0.44,
+        "sociability": 0.56,
+        "honesty": 0.46,
+        "temper": 0.4,
+        "generosity": 0.46
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "chanel",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1514,
+            1569
+          ]
+        ],
+        "village": [
+          [
+            1676,
+            1586
+          ],
+          [
+            1808,
+            1670
+          ],
+          [
+            1852,
+            1507
+          ]
+        ],
+        "market": [
+          [
+            1788,
+            1577
+          ],
+          [
+            1791,
+            1608
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_ambaro_villager_00003_amberk",
+      "display_name": "Sulco do Norte",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 56,
+      "personality": {
+        "courage": 0.31,
+        "humor": 0.46,
+        "sociability": 0.64,
+        "honesty": 0.45,
+        "temper": 0.5,
+        "generosity": 0.5
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "longo_m",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5482,
+            6072
+          ]
+        ],
+        "village": [
+          [
+            5545,
+            6263
+          ],
+          [
+            5668,
+            6187
+          ],
+          [
+            5638,
+            6170
+          ]
+        ],
+        "market": [
+          [
+            5532,
+            6171
+          ],
+          [
+            5545,
+            6229
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "vale_lua_ambaro_villager_00013_melis",
+      "display_name": "Melis do Campo",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 44,
+      "personality": {
+        "courage": 0.3,
+        "humor": 0.46,
+        "sociability": 0.71,
+        "honesty": 0.46,
+        "temper": 0.47,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5454,
+            6218
+          ]
+        ],
+        "village": [
+          [
+            5451,
+            6289
+          ],
+          [
+            5660,
+            6226
+          ],
+          [
+            5544,
+            6131
+          ]
+        ],
+        "market": [
+          [
+            5589,
+            6200
+          ],
+          [
+            5555,
+            6153
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "vale_lua_ambaro_villager_00015_colme",
+      "display_name": "Melis da Ferrugem",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 69,
+      "personality": {
+        "courage": 0.53,
+        "humor": 0.41,
+        "sociability": 0.55,
+        "honesty": 0.58,
+        "temper": 0.44,
+        "generosity": 0.48
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "coque",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            5990,
+            6427
+          ]
+        ],
+        "village": [
+          [
+            5554,
+            6213
+          ],
+          [
+            5659,
+            6197
+          ],
+          [
+            5598,
+            6193
+          ]
+        ],
+        "market": [
+          [
+            5544,
+            6247
+          ],
+          [
+            5622,
+            6155
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "vale_lua_ambaro_villager_00020_colme",
+      "display_name": "Suma do Vale",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 55,
+      "personality": {
+        "courage": 0.26,
+        "humor": 0.43,
+        "sociability": 0.66,
+        "honesty": 0.75,
+        "temper": 0.35,
+        "generosity": 0.61
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            5779,
+            6500
+          ]
+        ],
+        "village": [
+          [
+            5535,
+            6253
+          ],
+          [
+            5591,
+            6244
+          ],
+          [
+            5556,
+            6127
+          ]
+        ],
+        "market": [
+          [
+            5511,
+            6188
+          ],
+          [
+            5613,
+            6233
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_ambaro_villager_00008_copa",
+      "display_name": "Oren do Campo",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 75,
+      "personality": {
+        "courage": 0.47,
+        "humor": 0.53,
+        "sociability": 0.52,
+        "honesty": 0.61,
+        "temper": 0.33,
+        "generosity": 0.59
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3050,
+            640
+          ]
+        ],
+        "village": [
+          [
+            3078,
+            1049
+          ],
+          [
+            3203,
+            1091
+          ],
+          [
+            3248,
+            953
+          ]
+        ],
+        "market": [
+          [
+            3195,
+            983
+          ],
+          [
+            3198,
+            1019
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_ambaro_blacksmith_00015_copa",
+      "display_name": "Amberk da Brasa",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 57,
+      "personality": {
+        "courage": 0.66,
+        "humor": 0.26,
+        "sociability": 0.37,
+        "honesty": 0.81,
+        "temper": 0.53,
+        "generosity": 0.64
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            2911,
+            1260
+          ]
+        ],
+        "forge": [
+          [
+            3401,
+            814
+          ]
+        ],
+        "village": [
+          [
+            3056,
+            1040
+          ],
+          [
+            3255,
+            1045
+          ],
+          [
+            3250,
+            883
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_ambaro_villager_00019_colme",
+      "display_name": "Colme do Rio",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 30,
+      "personality": {
+        "courage": 0.49,
+        "humor": 0.44,
+        "sociability": 0.65,
+        "honesty": 0.46,
+        "temper": 0.52,
+        "generosity": 0.49
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "trancas",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            2897,
+            764
+          ]
+        ],
+        "village": [
+          [
+            3103,
+            1052
+          ],
+          [
+            3219,
+            1049
+          ],
+          [
+            3203,
+            976
+          ]
+        ],
+        "market": [
+          [
+            3149,
+            1043
+          ],
+          [
+            3199,
+            944
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_ambaro_blacksmith_00001_âmbra",
+      "display_name": "Mella da Pedra",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 66,
+      "personality": {
+        "courage": 0.61,
+        "humor": 0.39,
+        "sociability": 0.53,
+        "honesty": 0.65,
+        "temper": 0.46,
+        "generosity": 0.5
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8584,
+            6106
+          ]
+        ],
+        "forge": [
+          [
+            8435,
+            6245
+          ]
+        ],
+        "village": [
+          [
+            8133,
+            6452
+          ],
+          [
+            8240,
+            6460
+          ],
+          [
+            8256,
+            6341
+          ]
+        ]
+      },
+      "village": "porto"
+    },
+    {
+      "id": "porto_sal_ambaro_villager_00010_melis",
+      "display_name": "Suma 2",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 26,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.64,
+        "sociability": 0.71,
+        "honesty": 0.55,
+        "temper": 0.3,
+        "generosity": 0.35
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8252,
+            6668
+          ]
+        ],
+        "village": [
+          [
+            8063,
+            6419
+          ],
+          [
+            8246,
+            6425
+          ],
+          [
+            8247,
+            6292
+          ]
+        ],
+        "market": [
+          [
+            8153,
+            6443
+          ],
+          [
+            8202,
+            6353
+          ]
+        ]
+      },
+      "village": "porto"
+    },
+    {
+      "id": "porto_sal_ambaro_villager_00011_resin",
+      "display_name": "Oren do Poço",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 17,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.55,
+        "sociability": 0.54,
+        "honesty": 0.5,
+        "temper": 0.46,
+        "generosity": 0.41
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "cacheado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8157,
+            6401
+          ]
+        ],
+        "village": [
+          [
+            8058,
+            6390
+          ],
+          [
+            8180,
+            6478
+          ],
+          [
+            8209,
+            6358
+          ]
+        ],
+        "market": [
+          [
+            8180,
+            6404
+          ],
+          [
+            8162,
+            6409
+          ]
+        ]
+      },
+      "village": "porto"
+    },
+    {
+      "id": "porto_sal_ambaro_villager_00016_colme",
+      "display_name": "Melis",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 20,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.44,
+        "sociability": 0.55,
+        "honesty": 0.73,
+        "temper": 0.45,
+        "generosity": 0.45
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8307,
+            6159
+          ]
+        ],
+        "village": [
+          [
+            8050,
+            6399
+          ],
+          [
+            8267,
+            6491
+          ],
+          [
+            8249,
+            6348
+          ]
+        ],
+        "market": [
+          [
+            8189,
+            6409
+          ],
+          [
+            8220,
+            6375
+          ]
+        ]
+      },
+      "village": "porto"
+    },
+    {
+      "id": "porto_sal_ambaro_villager_00017_amberk",
+      "display_name": "Resin da Pedra",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "m",
+      "age": 28,
+      "personality": {
+        "courage": 0.49,
+        "humor": 0.47,
+        "sociability": 0.66,
+        "honesty": 0.51,
+        "temper": 0.41,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8033,
+            6224
+          ]
+        ],
+        "village": [
+          [
+            8073,
+            6442
+          ],
+          [
+            8185,
+            6399
+          ],
+          [
+            8203,
+            6381
+          ]
+        ],
+        "market": [
+          [
+            8207,
+            6357
+          ],
+          [
+            8239,
+            6386
+          ]
+        ]
+      },
+      "village": "porto"
+    },
+    {
+      "id": "porto_sal_ambaro_villager_00020_suma",
+      "display_name": "Melis da Mata",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 39,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.58,
+        "sociability": 0.52,
+        "honesty": 0.7,
+        "temper": 0.46,
+        "generosity": 0.44
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7998,
+            6573
+          ]
+        ],
+        "village": [
+          [
+            8107,
+            6393
+          ],
+          [
+            8230,
+            6386
+          ],
+          [
+            8215,
+            6373
+          ]
+        ],
+        "market": [
+          [
+            8169,
+            6369
+          ],
+          [
+            8193,
+            6360
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

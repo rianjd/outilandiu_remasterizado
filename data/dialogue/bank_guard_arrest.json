@@ -1,0 +1,406 @@
+{
+  "intent": "guard_arrest",
+  "count": 25,
+  "entries": [
+    {
+      "id": "arr_01",
+      "intent": "guard_arrest",
+      "text": "Pare aí em nome da vila!",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_02",
+      "intent": "guard_arrest",
+      "text": "Você está preso, entregue-se!",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_03",
+      "intent": "guard_arrest",
+      "text": "Chega de correr, criminoso!",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_04",
+      "intent": "guard_arrest",
+      "text": "A denúncia contra você chegou.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_05",
+      "intent": "guard_arrest",
+      "text": "Em nome de {village}, pare!",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_06",
+      "intent": "guard_arrest",
+      "text": "Último aviso, fique parado!",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_07",
+      "intent": "guard_arrest",
+      "text": "Você não vai fugir de mim.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_08",
+      "intent": "guard_arrest",
+      "text": "Suas mãos, agora mesmo!",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_09",
+      "intent": "guard_arrest",
+      "text": "A vila não quer sua presença.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_10",
+      "intent": "guard_arrest",
+      "text": "Você responde pelos seus crimes.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_11",
+      "intent": "guard_arrest",
+      "text": "Vamos resolver isso na cela.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_12",
+      "intent": "guard_arrest",
+      "text": "Corra e a pena será maior.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_13",
+      "intent": "guard_arrest",
+      "text": "Tenho autoridade para te deter.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_14",
+      "intent": "guard_arrest",
+      "text": "Essa briga acabou para você.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_15",
+      "intent": "guard_arrest",
+      "text": "Sinta o peso da lei.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_16",
+      "intent": "guard_arrest",
+      "text": "Você está detido por perturbar a paz.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_17",
+      "intent": "guard_arrest",
+      "text": "Nem tente resistir, vai piorar.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_18",
+      "intent": "guard_arrest",
+      "text": "A justiça de {village} te alcança.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_19",
+      "intent": "guard_arrest",
+      "text": "Mais um passo e você dorme na cela.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_20",
+      "intent": "guard_arrest",
+      "text": "Aqui ninguém fica acima da lei.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_21",
+      "intent": "guard_arrest",
+      "text": "Seu tempo de liberdade acabou.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_22",
+      "intent": "guard_arrest",
+      "text": "Entregue-se e evite o pior.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_23",
+      "intent": "guard_arrest",
+      "text": "Os guardas estão com você agora.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_24",
+      "intent": "guard_arrest",
+      "text": "Você causou problemas demais.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    },
+    {
+      "id": "arr_25",
+      "intent": "guard_arrest",
+      "text": "A lei manda, e eu obedeço.",
+      "tags": {
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {}
+    }
+  ]
+}

@@ -1,0 +1,782 @@
+{
+  "version": 1,
+  "village_id": "limoeiro",
+  "village_name": "Vila Limoeiro",
+  "biome": "swamp",
+  "element": "terra",
+  "village_center": [
+    1800,
+    1600
+  ],
+  "npcs": [
+    {
+      "id": "limoeiro_fisher_0001_tenda",
+      "display_name": "Zolainbren",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "brennan",
+      "sex": "m",
+      "age": 44,
+      "personality": {
+        "courage": 0.41,
+        "humor": 0.52,
+        "sociability": 0.4,
+        "honesty": 0.66,
+        "temper": 0.36,
+        "generosity": 0.54
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {
+        "limoeiro_farmer_0002_rian": "confia"
+      },
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1997,
+            1800
+          ]
+        ],
+        "river": [
+          [
+            1299,
+            1951
+          ],
+          [
+            1310,
+            1911
+          ]
+        ],
+        "market": [
+          [
+            1746,
+            1612
+          ],
+          [
+            1767,
+            1592
+          ]
+        ],
+        "village": [
+          [
+            1647,
+            1594
+          ],
+          [
+            1869,
+            1692
+          ],
+          [
+            1824,
+            1594
+          ]
+        ]
+      },
+      "village": "limoeiro",
+      "story": "Zolainbren conhece Vila Limoeiro desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "O rio entrega sinais ao amanhecer."
+    },
+    {
+      "id": "limoeiro_farmer_0002_rian",
+      "display_name": "Olaaribe",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ribeirino",
+      "sex": "m",
+      "age": 20,
+      "personality": {
+        "courage": 0.47,
+        "humor": 0.47,
+        "sociability": 0.39,
+        "honesty": 0.7,
+        "temper": 0.15,
+        "generosity": 0.54
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {
+        "limoeiro_villager_0003_kerr": "confia"
+      },
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "cacheado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1559,
+            1969
+          ]
+        ],
+        "farm": [
+          [
+            2102,
+            1589
+          ],
+          [
+            2093,
+            1583
+          ],
+          [
+            2095,
+            1564
+          ],
+          [
+            2054,
+            1587
+          ],
+          [
+            2087,
+            1622
+          ]
+        ],
+        "village": [
+          [
+            1650,
+            1642
+          ],
+          [
+            1801,
+            1634
+          ],
+          [
+            1812,
+            1594
+          ]
+        ]
+      },
+      "village": "limoeiro",
+      "story": "Olaaribe conhece Vila Limoeiro desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A terra guarda o que ninguém conta."
+    },
+    {
+      "id": "limoeiro_villager_0003_kerr",
+      "display_name": "Belaaumbr",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "umbrali",
+      "sex": "m",
+      "age": 45,
+      "personality": {
+        "courage": 0.57,
+        "humor": 0.62,
+        "sociability": 0.33,
+        "honesty": 0.48,
+        "temper": 0.32,
+        "generosity": 0.48
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "limoeiro_merchant_0004_liri": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "moicano",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1477,
+            1410
+          ]
+        ],
+        "village": [
+          [
+            1679,
+            1608
+          ],
+          [
+            1822,
+            1675
+          ],
+          [
+            1764,
+            1583
+          ]
+        ],
+        "market": [
+          [
+            1741,
+            1560
+          ],
+          [
+            1740,
+            1590
+          ]
+        ]
+      },
+      "village": "limoeiro",
+      "story": "Belaaumbr conhece Vila Limoeiro desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "limoeiro_merchant_0004_liri",
+      "display_name": "Rinofair",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "fairy",
+      "sex": null,
+      "age": 46,
+      "personality": {
+        "courage": 0.39,
+        "humor": 0.7,
+        "sociability": 0.86,
+        "honesty": 0.46,
+        "temper": 0.46,
+        "generosity": 0.54
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "fairy",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.1,
+          0.1,
+          0.12
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            1519,
+            1880
+          ]
+        ],
+        "market": [
+          [
+            1797,
+            1633
+          ],
+          [
+            1745,
+            1622
+          ]
+        ],
+        "village": [
+          [
+            1657,
+            1639
+          ],
+          [
+            1890,
+            1634
+          ],
+          [
+            1818,
+            1542
+          ]
+        ]
+      },
+      "village": "limoeiro",
+      "story": "Rinofair conhece Vila Limoeiro desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "Cada preço esconde uma promessa."
+    },
+    {
+      "id": "limoeiro_guard_0032_rui",
+      "display_name": "Nestor",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "human",
+      "sex": "m",
+      "age": 27,
+      "personality": {
+        "courage": 0.8,
+        "humor": 0.21,
+        "sociability": 0.31,
+        "honesty": 0.65,
+        "temper": 0.65,
+        "generosity": 0.27
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            2040,
+            1618
+          ]
+        ],
+        "gate": [
+          [
+            1830,
+            1988
+          ],
+          [
+            1347,
+            1541
+          ],
+          [
+            2219,
+            1501
+          ],
+          [
+            1767,
+            1659
+          ]
+        ],
+        "village": [
+          [
+            1665,
+            1679
+          ],
+          [
+            1782,
+            1626
+          ],
+          [
+            1854,
+            1483
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_merchant_0060_nago",
+      "display_name": "Kobra do Vento",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "sibilantes",
+      "sex": "m",
+      "age": 45,
+      "personality": {
+        "courage": 0.37,
+        "humor": 0.79,
+        "sociability": 0.82,
+        "honesty": 0.52,
+        "temper": 0.35,
+        "generosity": 0.3
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "espetado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1662,
+            1507
+          ]
+        ],
+        "market": [
+          [
+            1740,
+            1574
+          ],
+          [
+            1800,
+            1593
+          ]
+        ],
+        "village": [
+          [
+            1658,
+            1650
+          ],
+          [
+            1872,
+            1619
+          ],
+          [
+            1743,
+            1508
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_merchant_0079_musga",
+      "display_name": "Linae",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "musgari",
+      "sex": "f",
+      "age": 140,
+      "personality": {
+        "courage": 0.28,
+        "humor": 0.74,
+        "sociability": 0.95,
+        "honesty": 0.43,
+        "temper": 0.26,
+        "generosity": 0.49
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            1971,
+            1701
+          ]
+        ],
+        "market": [
+          [
+            1725,
+            1625
+          ],
+          [
+            1748,
+            1609
+          ]
+        ],
+        "village": [
+          [
+            1738,
+            1663
+          ],
+          [
+            1847,
+            1635
+          ],
+          [
+            1760,
+            1541
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_innkeeper_0196_tide",
+      "display_name": "Dorian do Norte",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "salino",
+      "sex": "m",
+      "age": 56,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.83,
+        "sociability": 0.79,
+        "honesty": 0.47,
+        "temper": 0.42,
+        "generosity": 0.66
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "moicano",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            2080,
+            1624
+          ]
+        ],
+        "inn": [
+          [
+            1679,
+            1501
+          ],
+          [
+            1706,
+            1469
+          ]
+        ],
+        "village": [
+          [
+            1750,
+            1698
+          ],
+          [
+            1781,
+            1611
+          ],
+          [
+            1824,
+            1503
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_lider",
+      "display_name": "Gerino",
+      "role": "leader",
+      "role_label": "Chefe da aldeia",
+      "species": "human",
+      "sex": "m",
+      "age": 63,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.5,
+        "sociability": 0.8,
+        "honesty": 0.9,
+        "temper": 0.2,
+        "generosity": 0.9
+      },
+      "values": [
+        "hospitalidade",
+        "vida",
+        "comunidade"
+      ],
+      "bonds": {
+        "limoeiro_guard_0032_rui": "confia",
+        "limoeiro_fisher_0001_tenda": "consulta"
+      },
+      "knowledge": [
+        "village_affairs",
+        "ervas",
+        "viajantes"
+      ],
+      "limits": [
+        "não abandona a vila"
+      ],
+      "seed_phrases": [
+        "A mesa é maior que o orgulho.",
+        "Cuidado com quem chega cansado."
+      ],
+      "story": "Gerino acolheu Limoeiro por décadas e conhece cada família. Ele evita conflito quando pode.",
+      "secret": "Ele esconde cartas antigas que podem mudar a história da vila.",
+      "rumor_lines": [
+        "Aqui ninguém dorme sem teto.",
+        "A paciência também é uma lei."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair_style": "careca",
+        "outfit": "tunica",
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ]
+      },
+      "places": {
+        "hall": [
+          [
+            1800,
+            1600
+          ]
+        ],
+        "village": [
+          [
+            1720,
+            1600
+          ],
+          [
+            1880,
+            1600
+          ]
+        ],
+        "home": [
+          [
+            1920,
+            1680
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    }
+  ]
+}

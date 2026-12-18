@@ -1,0 +1,217 @@
+{
+  "intent": "leader_sentence_cell",
+  "count": 12,
+  "entries": [
+    {
+      "id": "lead_e55361a153",
+      "intent": "leader_sentence_cell",
+      "text": "Uma noite na cela vai te ensinar.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated",
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_210b298f98",
+      "intent": "leader_sentence_cell",
+      "text": "Guardas, levem. Amanhã você pensa.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_a923f5575e",
+      "intent": "leader_sentence_cell",
+      "text": "A cela vai esfriar essa ideia.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_98326ca015",
+      "intent": "leader_sentence_cell",
+      "text": "Uma noite para refletir. Só uma.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_598b510381",
+      "intent": "leader_sentence_cell",
+      "text": "Você vai dormir onde a lei manda.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_435da00117",
+      "intent": "leader_sentence_cell",
+      "text": "A cela é o preço da recusa.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_cf85add018",
+      "intent": "leader_sentence_cell",
+      "text": "Guardas, trate-o com respeito.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked"
+        ],
+        "personality": [
+          "sociability"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_3548dd251a",
+      "intent": "leader_sentence_cell",
+      "text": "A noite vai passar. A lição fica.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_a67932805a",
+      "intent": "leader_sentence_cell",
+      "text": "Levem-no. O amanhecer muda a conta.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_aa398d3002",
+      "intent": "leader_sentence_cell",
+      "text": "Uma noite basta. Depois, paz.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_412c965e9a",
+      "intent": "leader_sentence_cell",
+      "text": "A cela não é castigo. É pausa.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hero"
+        ],
+        "personality": [
+          "humor"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_1040c20fae",
+      "intent": "leader_sentence_cell",
+      "text": "Vai para a cela. Amanhã falamos.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

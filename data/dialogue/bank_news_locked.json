@@ -1,0 +1,258 @@
+{
+  "intent": "news_locked",
+  "count": 26,
+  "entries": [
+    {
+      "id": "news_217e2e0ce1",
+      "intent": "news_locked",
+      "text": "Ainda não te conheço pra tanto.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_20f11a77e6",
+      "intent": "news_locked",
+      "text": "Novidade não se dá pra qualquer um.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_259a60df4e",
+      "intent": "news_locked",
+      "text": "Conversa mais um pouco comigo.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_15b10f4362",
+      "intent": "news_locked",
+      "text": "Por que você quer saber?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_9f13f15e42",
+      "intent": "news_locked",
+      "text": "Antes, me diz quem é você.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_5235dd372d",
+      "intent": "news_locked",
+      "text": "Tô guardando isso pra depois.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_49183b9a97",
+      "intent": "news_locked",
+      "text": "Ainda não confio em você.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_69a654a446",
+      "intent": "news_locked",
+      "text": "Se eu te conhecesse melhor...",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_6bbdbf9bbf",
+      "intent": "news_locked",
+      "text": "Não vou te encharcar de conversa.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_dc5bbdb8da",
+      "intent": "news_locked",
+      "text": "Vem amanhã, quem sabe.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_7ca7657545",
+      "intent": "news_locked",
+      "text": "Tem coisa que se ganha, não se pede.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_2ee884cd17",
+      "intent": "news_locked",
+      "text": "Não sou de abrir o jogo assim.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_8bca3fda96",
+      "intent": "news_locked",
+      "text": "Ainda tá cedo pra isso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_eded9ac41c",
+      "intent": "news_locked",
+      "text": "Meio estranho você perguntar.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_7c69431275",
+      "intent": "news_locked",
+      "text": "Pode ser que eu conte um dia.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_62632566f2",
+      "intent": "news_locked",
+      "text": "Não agora. Ainda não.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_2465856558",
+      "intent": "news_locked",
+      "text": "Se eu te vir mais, a gente conversa.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_bfac9e80f7",
+      "intent": "news_locked",
+      "text": "Por enquanto, fica só isso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_97da973c77",
+      "intent": "news_locked",
+      "text": "Você ainda é novo por aqui.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_fe35f80412",
+      "intent": "news_locked",
+      "text": "Confiança se constrói, viu?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_liv_8b90f25a82",
+      "intent": "news_locked",
+      "text": "Informação é da guarda. Não reparto.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_liv_01e0d876fd",
+      "intent": "news_locked",
+      "text": "É cedo pra falar. Me deixa mais seguro primeiro.",
+      "tags": {
+        "relation": [
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_liv_cbb0c16ce1",
+      "intent": "news_locked",
+      "text": "Não é assunto pra agora.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_liv_e61002a03d",
+      "intent": "news_locked",
+      "text": "Aqui quem pergunta demais atrai atenção.",
+      "tags": {
+        "village": [
+          "porto_sal"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_liv_f60bdf5986",
+      "intent": "news_locked",
+      "text": "De noite não falo de certas coisas.",
+      "tags": {
+        "phase": [
+          "night"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "news_liv_c8e538fc07",
+      "intent": "news_locked",
+      "text": "Ainda não. Primeiro quero saber quem você é.",
+      "tags": {
+        "trust_max": 9
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

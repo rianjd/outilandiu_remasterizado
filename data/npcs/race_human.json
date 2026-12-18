@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "species": "human",
+  "count": 2,
+  "npcs": [
+    {
+      "id": "vale_lua_human_guard_00001_tales",
+      "display_name": "Caio",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "human",
+      "sex": "m",
+      "age": 52,
+      "personality": {
+        "courage": 0.71,
+        "humor": 0.19,
+        "sociability": 0.46,
+        "honesty": 0.69,
+        "temper": 0.72,
+        "generosity": 0.32
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5405,
+            6309
+          ]
+        ],
+        "gate": [
+          [
+            5602,
+            6587
+          ],
+          [
+            5139,
+            6162
+          ],
+          [
+            5993,
+            6114
+          ],
+          [
+            5626,
+            6252
+          ]
+        ],
+        "village": [
+          [
+            5475,
+            6255
+          ],
+          [
+            5614,
+            6229
+          ],
+          [
+            5549,
+            6125
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "porto_sal_human_guard_00003_rui",
+      "display_name": "Elio da Pedra",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "human",
+      "sex": "m",
+      "age": 29,
+      "personality": {
+        "courage": 0.86,
+        "humor": 0.44,
+        "sociability": 0.33,
+        "honesty": 0.67,
+        "temper": 0.63,
+        "generosity": 0.5
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8302,
+            6493
+          ]
+        ],
+        "gate": [
+          [
+            8169,
+            6740
+          ],
+          [
+            7760,
+            6367
+          ],
+          [
+            8604,
+            6341
+          ],
+          [
+            8206,
+            6478
+          ]
+        ],
+        "village": [
+          [
+            8084,
+            6391
+          ],
+          [
+            8223,
+            6442
+          ],
+          [
+            8183,
+            6381
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

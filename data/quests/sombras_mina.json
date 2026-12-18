@@ -1,0 +1,1863 @@
+{
+  "id": "sombras_mina",
+  "title": "Sombras na mina velha",
+  "kind": "main",
+  "summary": "Uma luz azul voltou a aparecer na mina velha, ao norte de Brasa. Ninguém pisa lá há anos.",
+  "actors": {
+    "guarda": {
+      "npc": "brasa_brida",
+      "label": "Brida"
+    },
+    "lavrador": {
+      "npc": "brasa_tome",
+      "label": "Tomé"
+    },
+    "mercador": {
+      "npc": "brasa_osvaldo",
+      "label": "Osvaldo"
+    },
+    "lider": {
+      "npc": "brasa_lider",
+      "label": "Doran"
+    },
+    "contrabandista": {
+      "npc": "brasa_osvaldo",
+      "label": "Osvaldo"
+    },
+    "pirata": {
+      "npc": "brasa_villager_lia",
+      "label": "Lia"
+    }
+  },
+  "vars": {
+    "suspeita": 0,
+    "prova": 0
+  },
+  "start_node": "ouvir_brida",
+  "fail_node": "mina_abandonada",
+  "can_abandon": false,
+  "triggers": [
+    {
+      "reach": {
+        "x": 16756,
+        "y": 8632,
+        "radius": 200
+      },
+      "node": "mina_encontrada",
+      "unknown": true
+    }
+  ],
+  "places": {
+    "mina": {
+      "x": 16756,
+      "y": 8622
+    }
+  },
+  "facts": [
+    {
+      "id": "mina_sombra",
+      "title": "A sombra da mina",
+      "text": "A mina velha era parte de uma rota antiga entre o rio e o porto. Osvaldo reabriu a passagem para levar carga longe das estradas vigiadas, e o que ele carrega está sujando o rio.",
+      "map": {
+        "x": 16756,
+        "y": 8622
+      }
+    }
+  ],
+  "nodes": {
+    "mina_encontrada": {
+      "title": "A mina velha",
+      "text": "Achei a entrada de uma mina abandonada. A porta de pedra está emperrada, mas tem pegadas e marcas de roda novas no chão. Alguém em Brasa deve saber o que é isso.",
+      "done_text": "Achei uma mina velha com marcas recentes.",
+      "objectives": [
+        {
+          "id": "descobrir",
+          "type": "manual",
+          "text": "Perguntar na vila sobre esta mina"
+        }
+      ]
+    },
+    "ouvir_brida": {
+      "title": "A luz azul",
+      "text": "Brida comentou que Tomé viu uma luz azul na mina velha, ao norte da vila, subindo o morro. E que Osvaldo anda fechando a loja cedo demais.",
+      "done_text": "Fui ver a mina velha com meus próprios olhos.",
+      "objectives": [
+        {
+          "id": "mina",
+          "type": "reach",
+          "place": "mina",
+          "radius": 170,
+          "optional": true,
+          "show": true,
+          "text": "Ver a mina velha {dir:mina}"
+        },
+        {
+          "id": "tome",
+          "type": "talk",
+          "actor": "lavrador",
+          "topic": "q_mina_tome_passagem",
+          "optional": true,
+          "text": "Tomé me contou das pegadas, das rodas e da passagem antiga"
+        },
+        {
+          "id": "osvaldo",
+          "type": "talk",
+          "actor": "mercador",
+          "topic": "q_mina_osvaldo_cargas",
+          "optional": true,
+          "text": "Osvaldo desconversou sobre as cargas antigas"
+        }
+      ],
+      "complete": "any",
+      "next": [
+        {
+          "when": {
+            "quest_obj": {
+              "sombras_mina": [
+                "mina"
+              ]
+            }
+          },
+          "to": "investigar_mina"
+        }
+      ]
+    },
+    "investigar_mina": {
+      "title": "Quem usa a mina?",
+      "text": "As marcas no chão da mina são de ontem. Alguém vem aqui. Se for de noite, talvez eu consiga ver quem é. E se o Osvaldo some de noite, a casa dele fica vazia...",
+      "done_text": "Já sei que a mina não está abandonada, e sei quem anda por lá.",
+      "objectives": [
+        {
+          "id": "entender",
+          "type": "var",
+          "var": "suspeita",
+          "min": 4,
+          "text": "Descobrir quem usa a mina"
+        },
+        {
+          "id": "tome",
+          "type": "talk",
+          "actor": "lavrador",
+          "topic": "q_mina_tome_passagem",
+          "optional": true,
+          "text": "Tomé me contou das pegadas, das rodas e da passagem antiga"
+        },
+        {
+          "id": "osvaldo",
+          "type": "talk",
+          "actor": "mercador",
+          "topic": "q_mina_osvaldo_cargas",
+          "optional": true,
+          "text": "Osvaldo desconversou sobre as cargas antigas"
+        },
+        {
+          "id": "portao",
+          "type": "interact",
+          "target": "portao_trancado",
+          "optional": true,
+          "text": "A porta de pedra da mina tem corrente nova, presa por dentro"
+        },
+        {
+          "id": "ler_bilhete",
+          "type": "event",
+          "event": "read_note",
+          "ref": "bilhete_mina",
+          "optional": true,
+          "text": "Li um bilhete escondido nas pedras da entrada"
+        },
+        {
+          "id": "ler_agenda",
+          "type": "event",
+          "event": "read_note",
+          "ref": "agenda_osvaldo",
+          "optional": true,
+          "text": "Li o caderno do Osvaldo, na casa dele"
+        },
+        {
+          "id": "notar_luz",
+          "type": "event",
+          "event": "noticed",
+          "ref": "luz_mina",
+          "optional": true,
+          "text": "Vi a luz azul saindo de dentro da mina"
+        },
+        {
+          "id": "ouvir_acordo",
+          "type": "event",
+          "event": "overheard",
+          "ref": "acordo_mina",
+          "optional": true,
+          "text": "Ouvi Osvaldo negociando com uma tal de Lia na mina"
+        },
+        {
+          "id": "flagrante",
+          "type": "event",
+          "event": "spotted",
+          "ref": "contrabandista",
+          "optional": true,
+          "text": "Osvaldo me pegou espiando"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "node_hours_min": 240
+          },
+          "to": "mina_abandonada"
+        }
+      ],
+      "next": [
+        {
+          "to": "combate_mina"
+        }
+      ],
+      "on_enter": {
+        "interact": [
+          {
+            "id": "portao_trancado",
+            "place": "mina",
+            "label": "Examinar a porta de pedra",
+            "anim": "plant",
+            "time": 0.8,
+            "think": "Corrente nova, e presa por dentro. Tem alguém entrando aqui... e saindo por outro lugar.",
+            "effects": {
+              "add": {
+                "suspeita": 1
+              }
+            }
+          },
+          {
+            "id": "bilhete_mina",
+            "kind": "note",
+            "label": "Ler",
+            "x": 16710,
+            "y": 8630,
+            "title": "Bilhete entre as pedras",
+            "text": "NÃO ENTRAR.\n\nA guarda não sabe da passagem. Se a luz voltar, é porque alguém mexeu no selo.\n\nO. — deixe a carga do lado de dentro. L. busca depois das nove.",
+            "fact": "leu_bilhete_mina",
+            "think": "\"O.\" e \"L.\"... depois das nove. Então é de noite que eles vêm.",
+            "effects": {
+              "add": {
+                "suspeita": 1
+              }
+            }
+          },
+          {
+            "id": "agenda_osvaldo",
+            "kind": "note",
+            "label": "Ler",
+            "building": "home:contrabandista",
+            "title": "Caderno de Osvaldo",
+            "text": "Algumas páginas estão manchadas de algo escuro, que cheira a rio.\n\nSegunda — Lia quer o dobro pelo transporte. Pagar metade agora, metade quando a carga chegar ao porto.\n\nTerça, 21h — mina. Levar metade do pó. Não usar a estrada: a guarda da ponte conta as carroças.\n\nQuinta — Brida desconfia da luz. Mudar o caminho pela passagem antiga. Os goblins ficam com as sobras e guardam a carga lá dentro.\n\nO selo está rachado. A água que passa por baixo sai escura. Ninguém vai ligar uma coisa à outra.",
+            "fact": "leu_agenda_osvaldo",
+            "think": "Nove da noite, na mina... e os goblins trabalham pra ele. O rio sujo é culpa disso.",
+            "effects": {
+              "add": {
+                "suspeita": 2
+              }
+            },
+            "icon": "livro"
+          }
+        ]
+      }
+    },
+    "combate_mina": {
+      "title": "Os guardiões da passagem",
+      "text": "Osvaldo usa a mina para esconder carga, e goblins guardam a carga em troca das sobras. Preciso entrar e ver com meus olhos o que tem lá dentro.",
+      "done_text": "Achei as caixas e o livro-caixa do Osvaldo dentro da mina.",
+      "on_enter": {
+        "spawn_enemy": [
+          {
+            "enemy": "goblin",
+            "qty": 4,
+            "spread": 70,
+            "tag": "goblins_mina",
+            "building": "mina_velha",
+            "spot": "caixas"
+          },
+          {
+            "enemy": "goblin_chief",
+            "qty": 1,
+            "spread": 60,
+            "tag": "chefe_mina",
+            "boss": true,
+            "hp_mult": 4,
+            "dmg_mult": 1.5,
+            "scale": 1.3,
+            "building": "mina_velha",
+            "spot": "caixas"
+          },
+          {
+            "enemy": "goblin",
+            "qty": 2,
+            "spread": 40,
+            "tag": "goblins_curva",
+            "building": "mina_velha",
+            "spot": "curva"
+          },
+          {
+            "enemy": "goblin",
+            "qty": 3,
+            "spread": 60,
+            "tag": "goblins_ponte",
+            "building": "mina_velha",
+            "spot": "ponte"
+          },
+          {
+            "enemy": "goblin",
+            "qty": 2,
+            "spread": 40,
+            "tag": "goblins_descida",
+            "building": "mina_velha",
+            "spot": "descida"
+          },
+          {
+            "enemy": "skeleton",
+            "qty": 2,
+            "spread": 30,
+            "tag": "ossadas_mina",
+            "building": "mina_velha",
+            "spot": "canto_no"
+          }
+        ],
+        "interact": [
+          {
+            "id": "portao_mina",
+            "place": "mina",
+            "label": "Forçar a porta de pedra",
+            "anim": "chop",
+            "time": 1.4,
+            "toast": "A corrente cede e a pedra range.",
+            "think": "A porta de pedra está aberta. Lá dentro só tem escuro... e cheiro de umidade.",
+            "effects": {
+              "world_flag": {
+                "mina_portao_aberto": true
+              }
+            }
+          },
+          {
+            "id": "livro_caixa",
+            "kind": "note",
+            "label": "Revirar as caixas",
+            "title": "Caixas com o selo do porto",
+            "text": "As caixas têm a marca do porto raspada à faca. Dentro, sacos de um pó cinza que mancha os dedos de preto.\n\nNo fundo de uma delas, um livro-caixa com a letra do Osvaldo:\n\n\"12 sacos — Lia — pago 40.\n9 sacos — Lia — pago 30.\nSobras — goblins.\nLavar os sacos no córrego antes de devolver.\"\n\nLavar no córrego. É daí que vem a mancha no rio.",
+            "fact": "viu_livro_caixa",
+            "think": "Isso é prova. Com isso ninguém em Brasa vai poder fingir que não viu.",
+            "effects": {
+              "set": {
+                "prova": 1
+              },
+              "add": {
+                "suspeita": 1
+              }
+            },
+            "building": "mina_velha",
+            "spot": "caixas",
+            "icon": "livro"
+          },
+          {
+            "id": "pegadas_entrada",
+            "building": "mina_velha",
+            "spot": "entrada",
+            "label": "Olhar o chão",
+            "anim": "idle",
+            "time": 0.6,
+            "think": "Pegadas pequenas, muitas: goblins. E no meio delas uma bota grande, de couro bom. Bota de quem tem loja na vila.",
+            "effects": {
+              "add": {
+                "suspeita": 1
+              }
+            }
+          },
+          {
+            "id": "trilho_curva",
+            "building": "mina_velha",
+            "spot": "curva",
+            "label": "Examinar as marcas de roda",
+            "anim": "idle",
+            "time": 0.6,
+            "think": "Carrinho de mão, ida e volta, muitas vezes. Tem pó escuro grudado nos sulcos. A carga passa por aqui."
+          },
+          {
+            "id": "fogueira_ponte",
+            "building": "mina_velha",
+            "spot": "ponte",
+            "label": "Mexer nas cinzas",
+            "anim": "idle",
+            "time": 0.8,
+            "think": "Fogueira de goblin, ainda morna. Osso de galinha e casca de pão de forno... comida da vila. Alguém paga eles com comida."
+          },
+          {
+            "id": "cogumelos_poco",
+            "building": "mina_velha",
+            "spot": "poco_oeste",
+            "label": "Colher os cogumelos",
+            "anim": "plant",
+            "time": 1.0,
+            "think": "Cogumelos azuis, nascendo onde a água escorre da parede. Brilham um pouco no escuro.",
+            "effects": {
+              "give": {
+                "COGUMELO_AZUL": 3
+              }
+            }
+          },
+          {
+            "id": "caderno_mineiro",
+            "kind": "note",
+            "building": "mina_velha",
+            "spot": "canto_no",
+            "label": "Ler",
+            "title": "Caderno de um mineiro",
+            "text": "Dia 3 — A laje do fundo está quente. Ninguém quer cavar perto dela.\n\nDia 9 — Luz azul por baixo da laje, de noite. A água que passa ali sai com gosto de ferro.\n\nDia 11 — O capataz mandou fechar a mina e pôr selo na laje. Disse que a vila não precisa saber.\n\nDia 12 — Voltei pra buscar minhas ferramentas. A porta não abre mais.",
+            "think": "Ele nunca saiu daqui. Fecharam a mina por causa da luz azul... e alguém abriu de novo.",
+            "effects": {
+              "money": 18,
+              "add": {
+                "suspeita": 1
+              }
+            },
+            "icon": "livro"
+          },
+          {
+            "id": "bau_galeria",
+            "building": "mina_velha",
+            "spot": "galeria",
+            "label": "Abrir o baú",
+            "anim": "idle",
+            "time": 1.0,
+            "think": "Tesouro de goblin: moedas de vilas diferentes e duas poções que com certeza foram roubadas.",
+            "effects": {
+              "give": {
+                "HEALTH_POTION": 2
+              },
+              "money": 25
+            }
+          },
+          {
+            "id": "giz_topo",
+            "kind": "note",
+            "building": "mina_velha",
+            "spot": "topo",
+            "label": "Ler",
+            "title": "Riscos de giz na parede",
+            "text": "Uma fila de tracinhos de giz, contados de cinco em cinco. Dezenas.\n\nEmbaixo, uma seta riscada para o leste e uma palavra: PORTO.\n\nAo lado, um L torto, igual ao do bilhete da entrada.",
+            "think": "O L. de novo. Quem busca a carga não é de Brasa. É alguém do porto.",
+            "effects": {
+              "add": {
+                "suspeita": 1
+              }
+            },
+            "icon": ""
+          },
+          {
+            "id": "ferramentas_leste",
+            "building": "mina_velha",
+            "spot": "poco_leste",
+            "label": "Revirar as ferramentas velhas",
+            "anim": "idle",
+            "time": 1.0,
+            "think": "Picaretas podres de ferrugem. Mas esta faca ainda corta.",
+            "effects": {
+              "give": {
+                "IRON_DAGGER": 1
+              }
+            }
+          },
+          {
+            "id": "sacos_descida",
+            "building": "mina_velha",
+            "spot": "descida",
+            "label": "Abrir um saco",
+            "anim": "idle",
+            "time": 0.8,
+            "think": "Pó cinza que mancha os dedos de preto. Molhado, escorre escuro. Igual à água do rio perto da vila.",
+            "effects": {
+              "add": {
+                "suspeita": 1
+              }
+            }
+          },
+          {
+            "id": "monolito_fluxo",
+            "building": "mina_velha",
+            "spot": "fundo",
+            "label": "Examinar o monólito",
+            "anim": "idle",
+            "time": 0.6,
+            "once": false,
+            "solid": true,
+            "w": 26,
+            "head": 86,
+            "sprite": "res://images/world/mina/monolito.png",
+            "say": [
+              "...Mãos quentes. Faz muito tempo que ninguém toca a pedra.",
+              "Antes das vilas, antes das coroas, antes dos nomes, eu já guardava esta veia do Fluxo.",
+              "O Fluxo corre por baixo do mundo como a água corre por baixo da terra. Aqui ele sobe perto demais.",
+              "Os que me ergueram puseram a laje por cima e partiram. Não deixaram nome. Nunca voltaram.",
+              "Quem racha o selo suja a água. Quem bebe a água leva o Fluxo no sangue, sem saber.",
+              "Feche o que foi aberto. Ou aprenda a ouvir o que corre embaixo."
+            ],
+            "tags": [
+              "monolito",
+              "fluxo"
+            ]
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "goblins",
+          "type": "kill",
+          "enemy": "goblin",
+          "tag": "goblins_mina",
+          "qty": 4,
+          "optional": true,
+          "text": "Derrotei os goblins da mina"
+        },
+        {
+          "id": "chefe",
+          "type": "boss",
+          "enemy": "goblin_chief",
+          "tag": "chefe_mina",
+          "qty": 1,
+          "optional": true,
+          "text": "Derrotei o goblin que guardava o fundo"
+        },
+        {
+          "id": "abrir_portao",
+          "type": "interact",
+          "target": "portao_mina",
+          "optional": true,
+          "text": "Forcei a porta de pedra da mina"
+        },
+        {
+          "id": "caixas",
+          "type": "event",
+          "event": "read_note",
+          "ref": "livro_caixa",
+          "text": "Descobrir o que a mina esconde"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "node_hours_min": 240
+          },
+          "to": "mina_abandonada"
+        }
+      ],
+      "next": [
+        {
+          "to": "passagem_mina"
+        }
+      ]
+    },
+    "passagem_mina": {
+      "title": "O caminho escondido",
+      "text": "Atrás das caixas tem um corredor que desce pro escuro. A luz azul vem de lá.",
+      "done_text": "Segui o corredor até o selo rachado.",
+      "on_enter": {
+        "interact": [
+          {
+            "id": "corredor",
+            "kind": "note",
+            "label": "Seguir o corredor",
+            "title": "O corredor antigo",
+            "text": "O corredor é estreito e baixo. Nas paredes, marcas de picareta antigas e trilhos enferrujados. Isto nunca foi só uma mina: era uma rota de carga, do rio até o porto, de antes da estrada nova.\n\nNo fundo, uma laje de pedra entalhada, rachada ao meio. É dela que sai a luz azul. Alguém alargou a rachadura para passar carroça.\n\nPor baixo da laje corre um fio de água escura. Ela segue pelo corredor e sai lá fora, direto no rio.\n\nO selo do bilhete. A luz. O rio sujo. É tudo a mesma coisa.",
+            "fact": "mina_sombra",
+            "think": "Agora entendi. Preciso contar isso pra Brida.",
+            "building": "mina_velha",
+            "spot": "fundo"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "seguir",
+          "type": "event",
+          "event": "read_note",
+          "ref": "corredor",
+          "text": "Ver de onde vem a luz azul"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "node_hours_min": 240
+          },
+          "to": "mina_abandonada"
+        }
+      ],
+      "next": [
+        {
+          "to": "decidir_mina"
+        }
+      ]
+    },
+    "decidir_mina": {
+      "title": "A decisão de Brasa",
+      "text": "A mina era uma rota antiga do rio ao porto. Osvaldo reabriu a passagem, paga a Lia para levar a carga e lava os sacos no córrego, e é isso que suja o rio. Tenho o livro-caixa dele.\n\nBrida precisa saber. Depois, a decisão é minha: fechar a passagem, levar tudo ao prefeito Doran... ou ver quanto o Osvaldo paga pelo meu silêncio.",
+      "done_text": "Decidi o que fazer com a passagem.",
+      "objectives": [
+        {
+          "id": "decidir",
+          "type": "manual",
+          "text": "Decidir o que fazer com o que sei"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "node_hours_min": 240
+          },
+          "to": "mina_abandonada"
+        }
+      ]
+    },
+    "selar_mina": {
+      "title": "Fechar a passagem",
+      "text": "Brida mandou dois guardas com cunhas e corrente. A porta de pedra da entrada ainda desce; quem fecha sou eu.",
+      "done_text": "Desci a porta de pedra da mina.",
+      "on_enter": {
+        "interact": [
+          {
+            "id": "selar_portao",
+            "place": "mina",
+            "label": "Fechar a porta de pedra",
+            "anim": "chop",
+            "time": 3.0,
+            "toast": "A porta de pedra desce e trava a passagem.",
+            "think": "Pronto. A luz azul ficou do lado de dentro, pra sempre.",
+            "effects": {
+              "world_flag": {
+                "mina_portao_aberto": false
+              }
+            }
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "selar",
+          "type": "interact",
+          "target": "selar_portao",
+          "text": "Fechar a porta de pedra da mina {dir:mina}"
+        }
+      ],
+      "next": [
+        {
+          "to": "mina_selada"
+        }
+      ]
+    },
+    "mina_selada": {
+      "end": "success",
+      "title": "A mina ficou silenciosa",
+      "text": "Fechei a passagem. Ninguém mais usa a mina, e o rio vai limpar aos poucos. Osvaldo não foi acusado de nada, e ele sabe que fui eu.",
+      "rewards": {
+        "xp": 120,
+        "learn": [
+          "mina_sombra"
+        ],
+        "world_flag": {
+          "mina_velha_selada": true,
+          "verdade_mina_revelada": false,
+          "prova_entregue_lider": false,
+          "mina_vendida_contrabandista": false
+        },
+        "relation": {
+          "guarda": 8,
+          "lavrador": 5,
+          "mercador": -3
+        },
+        "trust": {
+          "guarda": 6,
+          "lavrador": 4
+        }
+      }
+    },
+    "mina_provada": {
+      "end": "success",
+      "title": "A verdade entregue ao prefeito",
+      "text": "Entreguei o livro-caixa a Doran. A guarda fechou a passagem, Osvaldo foi afastado dos negócios da vila e Lia sumiu antes que alguém a achasse.",
+      "rewards": {
+        "xp": 130,
+        "money": 30,
+        "learn": [
+          "mina_sombra"
+        ],
+        "world_flag": {
+          "mina_velha_selada": true,
+          "verdade_mina_revelada": true,
+          "prova_entregue_lider": true,
+          "mina_vendida_contrabandista": false,
+          "lia_fugiu": true
+        },
+        "relation": {
+          "guarda": 6,
+          "lavrador": 2,
+          "lider": 8,
+          "mercador": -8
+        },
+        "trust": {
+          "guarda": 5,
+          "lider": 6,
+          "mercador": -5
+        }
+      }
+    },
+    "mina_vendida": {
+      "end": "success",
+      "title": "O silêncio comprado",
+      "text": "Vendi o livro-caixa a Osvaldo por quarenta moedas. A luz continua aparecendo de noite e o rio continua sujo.",
+      "rewards": {
+        "xp": 70,
+        "learn": [
+          "mina_sombra"
+        ],
+        "world_flag": {
+          "mina_velha_selada": false,
+          "verdade_mina_revelada": false,
+          "prova_entregue_lider": false,
+          "mina_vendida_contrabandista": true
+        },
+        "relation": {
+          "guarda": -6,
+          "lavrador": -4,
+          "lider": -8,
+          "mercador": 5
+        },
+        "trust": {
+          "guarda": -4,
+          "mercador": 3
+        }
+      }
+    },
+    "mina_abandonada": {
+      "end": "fail",
+      "title": "A luz voltou",
+      "text": "Demorei demais. Osvaldo e Lia tiraram a carga e sumiram pela passagem. A mina está vazia, mas a luz azul voltou a brilhar.",
+      "rewards": {
+        "relation": {
+          "guarda": -6,
+          "lavrador": -3,
+          "mercador": 2
+        },
+        "trust": {
+          "guarda": -5,
+          "lavrador": -2
+        }
+      }
+    }
+  },
+  "topics": [
+    {
+      "id": "q_mina_rumor",
+      "label": "Você parece preocupado.",
+      "requires": {
+        "npc_id": [
+          "brasa_tome"
+        ],
+        "quest": {
+          "sombras_mina": [
+            "none"
+          ]
+        },
+        "not_knows": [
+          "luz_mina_velha"
+        ]
+      },
+      "replies": [
+        {
+          "text": "A luz voltou na mina velha, aquela ao norte da vila. Azul, forte... parecia sair das pedras. Contei pra Brida, mas acho que ela não acreditou.",
+          "effects": {
+            "learn": "luz_mina_velha",
+            "trust": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_chamada",
+      "label": "Alguma novidade na vila?",
+      "requires": {
+        "quest": {
+          "sombras_mina": [
+            "none"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Novidade? Tomé jura que viu luz na mina velha. E o Osvaldo anda fechando a loja cedo demais. Deve ser nada. Deve.",
+          "effects": {
+            "learn": "luz_mina_velha",
+            "quest": {
+              "id": "sombras_mina",
+              "start": true,
+              "bind": "guarda"
+            }
+          },
+          "next": [
+            "q_mina_brida_luz",
+            "q_mina_brida_por_osvaldo",
+            "q_mina_brida_nada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_brida_luz",
+      "label": "Que luz é essa?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Azul, de noite, saindo das pedras. A mina fica ao norte da vila, subindo o morro. Está fechada desde que a passagem lá embaixo começou a ceder. Ninguém tem motivo pra ir lá.",
+          "next": [
+            "q_mina_brida_por_osvaldo",
+            "q_mina_brida_nada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_brida_por_osvaldo",
+      "label": "E o que o Osvaldo tem com isso?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Talvez nada. Mas mercador que fecha a loja às oito e sai pela estrada do norte com a carroça vazia... isso eu anoto. Não posso acusar ninguém por anotação.",
+          "next": [
+            "q_mina_brida_luz",
+            "q_mina_brida_nada"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_brida_nada",
+      "label": "Não deve ser nada mesmo.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "É. Deve ser.",
+          "effects": {
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_encontrada",
+      "label": "Encontrei uma mina velha.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "sombras_mina": [
+            "mina_encontrada"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Você foi até lá? Tomé diz que viu uma luz azul saindo daquelas pedras. Ninguém pisa naquela mina há anos... E o Osvaldo anda fechando a loja cedo e saindo pro norte. Junte as duas coisas e me diga se eu tô ficando velha.",
+          "effects": {
+            "learn": "luz_mina_velha",
+            "quest": {
+              "bind": "guarda",
+              "reveal": true,
+              "goto": "ouvir_brida"
+            }
+          },
+          "next": [
+            "q_mina_brida_luz",
+            "q_mina_brida_por_osvaldo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_tome",
+      "label": "Você viu a luz da mina?",
+      "requires": {
+        "quest_node": {
+          "sombras_mina": [
+            "ouvir_brida",
+            "investigar_mina"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "lavrador"
+        },
+        "not_knows": [
+          "passagem_mina_rio"
+        ]
+      },
+      "replies": [
+        {
+          "text": "Vi. Ontem à noite, voltando do rio. Azul, forte... parecia sair das pedras. E os bichos não chegam mais perto. Tem alguma coisa errada lá.",
+          "next": [
+            "q_mina_tome_alguem",
+            "q_mina_tome_ninguem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_tome_alguem",
+      "label": "Viu alguém entrando?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "lavrador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Não com esses olhos. Mas há três noites achei pegadas perto do rio, e marca de roda na lama. Novas. Roda de carroça pesada, de mercador.",
+          "next": [
+            "q_mina_tome_ninguem",
+            "q_mina_tome_passagem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_tome_ninguem",
+      "label": "Por que ninguém foi ver?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "lavrador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Porque aquela mina já matou gente demais. Meu pai dizia que fecharam quando uma passagem lá embaixo começou a ceder. Desde então, ninguém quer saber daquele lugar.",
+          "next": [
+            "q_mina_tome_alguem",
+            "q_mina_tome_passagem"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_tome_passagem",
+      "label": "Uma passagem para onde?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "lavrador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Não sei ao certo. Diziam que tinha um caminho por baixo da terra até o rio. Talvez até o porto, antes de fazerem a estrada nova. Coisa de mercador antigo.",
+          "effects": {
+            "learn": "passagem_mina_rio",
+            "quest": {
+              "complete_obj": "tome",
+              "add": {
+                "suspeita": 1
+              }
+            },
+            "trust": 2,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_osvaldo",
+      "label": "O que você sabe da mina velha?",
+      "requires": {
+        "quest_node": {
+          "sombras_mina": [
+            "ouvir_brida",
+            "investigar_mina"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "mercador"
+        },
+        "not_knows": [
+          "osvaldo_desconversou"
+        ]
+      },
+      "replies": [
+        {
+          "text": "Pouca coisa. Lugar abandonado, perigoso e sem valor nenhum. Por quê?",
+          "next": [
+            "q_mina_osvaldo_marcas",
+            "q_mina_osvaldo_luz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_osvaldo_luz",
+      "label": "Andam vendo uma luz lá de noite.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "mercador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Luz? Viajante com lanterna. Ou neblina. Esse povo vê assombração em poça d'água.",
+          "next": [
+            "q_mina_osvaldo_marcas",
+            "q_mina_osvaldo_cargas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_osvaldo_marcas",
+      "label": "Andam vendo marcas de carroça perto do rio.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "mercador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Gente daqui enxerga problema até onde não tem. Aquela região sempre teve história estranha.",
+          "next": [
+            "q_mina_osvaldo_cargas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_osvaldo_cargas",
+      "label": "Dizem que cargas passavam por lá.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "mercador"
+        }
+      },
+      "replies": [
+        {
+          "text": "...Passavam. Há muitos anos, antes de ter rota segura até o porto. Hoje ninguém sensato colocaria mercadoria naquele buraco. Bom. Tenho o que fazer.",
+          "effects": {
+            "quest": {
+              "complete_obj": "osvaldo",
+              "add": {
+                "suspeita": 1
+              }
+            },
+            "trust": -1,
+            "end": true,
+            "learn": "osvaldo_desconversou"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_brida_osvaldo",
+      "label": "Osvaldo desconversou sobre a mina.",
+      "requires": {
+        "quest_node": {
+          "sombras_mina": [
+            "ouvir_brida",
+            "investigar_mina"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        },
+        "not_asked": [
+          "q_mina_brida_osvaldo"
+        ],
+        "knows": [
+          "osvaldo_desconversou"
+        ]
+      },
+      "replies": [
+        {
+          "text": "Ele sabe mais do que diz. A resposta veio pronta demais, não veio? Não posso acusar sem prova... mas também não vou fingir que não percebi.",
+          "next": [
+            "q_mina_brida_casa",
+            "q_mina_brida_noite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_brida_casa",
+      "label": "Onde o Osvaldo mora?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Na casa de trás da loja. Ele anota tudo num caderno, até o troco. Se ele sai de noite, a casa fica vazia... Eu não disse isso. Sou guarda.",
+          "next": [
+            "q_mina_brida_noite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_brida_noite",
+      "label": "E se eu for à mina de noite?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então vá quieto e fique longe da luz. Se for o Osvaldo, ele não vai estar sozinho. Se te virem, não banque o herói. Volta e me conta.",
+          "effects": {
+            "trust": 1,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_brida_prova",
+      "label": "Achei uma coisa na mina.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "sombras_mina": [
+            "combate_mina",
+            "passagem_mina"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        },
+        "quest_var_min": {
+          "sombras_mina.prova": 1
+        }
+      },
+      "replies": [
+        {
+          "text": "Um livro-caixa com a letra dele? Isso é prova. Mas não volta aqui antes de ver o resto: se tem corredor atrás das caixas, quero saber pra onde vai.",
+          "effects": {
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_relato",
+      "label": "Era uma passagem antiga, Brida.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "sombras_mina": [
+            "decidir_mina"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então era isso. Uma passagem escondida debaixo dos nossos pés.",
+          "next": [
+            "q_mina_relato_osvaldo",
+            "q_mina_relato_rio",
+            "q_mina_relato_fazer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_relato_osvaldo",
+      "label": "Osvaldo está por trás disso.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "when": {
+            "knows": [
+              "ouviu_acordo_mina"
+            ]
+          },
+          "text": "E você ouviu ele mesmo negociar com a tal Lia. Eu sabia que aquele homem escondia alguma coisa. Só não sabia que era tanto.",
+          "next": [
+            "q_mina_relato_rio",
+            "q_mina_relato_fazer"
+          ]
+        },
+        {
+          "text": "O livro-caixa é dele, a letra é dele. Eu sabia que aquele homem escondia alguma coisa.",
+          "next": [
+            "q_mina_relato_rio",
+            "q_mina_relato_fazer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_relato_rio",
+      "label": "Ele lava os sacos no córrego. É isso que suja o rio.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "O rio... O Tomé bebe daquela água. Todo mundo bebe. Então temos mais motivo pra agir. Mas não confunda justiça com vingança.",
+          "next": [
+            "q_mina_relato_osvaldo",
+            "q_mina_relato_fazer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_relato_fazer",
+      "label": "O que a gente faz agora?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Isso devia chegar ao Doran. Mas pense: fechar a passagem resolve o perigo hoje, e ninguém precisa saber. Expor o Osvaldo mexe com a vila inteira: metade de Brasa compra dele. A escolha é sua, foi você que entrou lá.",
+          "next": [
+            "q_mina_selar",
+            "q_mina_ir_doran",
+            "q_mina_pensar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_selar",
+      "label": "Vamos fechar a passagem. Sem alarde.",
+      "follow_only": true,
+      "requires": {
+        "quest_node": {
+          "sombras_mina": [
+            "decidir_mina"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Mando dois guardas com cunhas e corrente. Eles te esperam na entrada da mina. A porta de pedra, você desce: você viu o que tem lá dentro, a vila vai querer ouvir que foi você.",
+          "effects": {
+            "quest": {
+              "complete_obj": "decidir",
+              "goto": "selar_mina"
+            },
+            "relation": 2,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_ir_doran",
+      "label": "Vou levar tudo ao Doran.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então leve o livro-caixa. Doran vai querer ver com os próprios olhos.",
+          "effects": {
+            "trust": 1,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_pensar",
+      "label": "Preciso pensar.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Pense rápido. Se o Osvaldo souber que você entrou lá, ele some com tudo.",
+          "effects": {
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_entregar_lider",
+      "label": "Tenho provas contra o Osvaldo.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "sombras_mina": [
+            "decidir_mina"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "lider"
+        },
+        "quest_var_min": {
+          "sombras_mina.prova": 1
+        }
+      },
+      "replies": [
+        {
+          "text": "Osvaldo? Tem certeza de que isso aponta pra ele?",
+          "next": [
+            "q_mina_doran_livro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_doran_livro",
+      "label": "É a letra dele. E tem uma tal de Lia levando a carga.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Doze sacos, nove sacos... e lavados no córrego. Durante todo esse tempo ele usou uma passagem que põe nossa gente em risco?",
+          "next": [
+            "q_mina_doran_rio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_doran_rio",
+      "label": "O rio está sujo por causa disso.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Brasa já perdeu muito com problema que dava pra evitar. Não vou deixar ninguém pôr esta vila em perigo pra encher o bolso. Reúna a guarda: quero a passagem fechada e o Osvaldo longe dos negócios da vila até tudo se esclarecer.",
+          "effects": {
+            "quest": {
+              "id": "sombras_mina",
+              "bind": "lider",
+              "set": {
+                "prova": 0
+              },
+              "complete_obj": "decidir",
+              "goto": "mina_provada"
+            },
+            "trust": 2,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_vender_contrabandista",
+      "label": "Sei o que acontece na mina.",
+      "requires": {
+        "quest_node": {
+          "sombras_mina": [
+            "decidir_mina"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "contrabandista"
+        },
+        "quest_var_min": {
+          "sombras_mina.prova": 1
+        }
+      },
+      "replies": [
+        {
+          "text": "Então você encontrou o que estava procurando. Saber das coisas é diferente de entender como elas funcionam.",
+          "next": [
+            "q_mina_vender_acuso",
+            "q_mina_vender_quanto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_vender_acuso",
+      "label": "Você usa a passagem pra esconder carga da guarda.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "contrabandista"
+        }
+      },
+      "replies": [
+        {
+          "text": "E você está aqui porque quer alguma coisa. Não estaria mostrando isso pra mim se fosse entregar tudo pra Brida.",
+          "next": [
+            "q_mina_vender_quanto",
+            "q_mina_vender_recusar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_vender_quanto",
+      "label": "Quanto vale meu silêncio?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "contrabandista"
+        }
+      },
+      "replies": [
+        {
+          "text": "Quarenta moedas. Você me entrega o livro, esquece o que viu e segue sua vida.",
+          "next": [
+            "q_mina_vender_rio",
+            "q_mina_vender_aceitar",
+            "q_mina_vender_recusar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_vender_rio",
+      "label": "E o rio?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "contrabandista"
+        }
+      },
+      "replies": [
+        {
+          "text": "O rio sempre esteve aqui. Vai continuar aqui amanhã. E a passagem não é problema seu.",
+          "next": [
+            "q_mina_vender_aceitar",
+            "q_mina_vender_recusar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_vender_aceitar",
+      "label": "Fechado. (vender o livro-caixa)",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "contrabandista"
+        }
+      },
+      "replies": [
+        {
+          "text": "Sabia que a gente ia se entender.",
+          "effects": {
+            "quest": {
+              "id": "sombras_mina",
+              "bind": "contrabandista",
+              "set": {
+                "prova": 0
+              },
+              "complete_obj": "decidir",
+              "money": 40,
+              "goto": "mina_vendida"
+            },
+            "rep": -4,
+            "trust": 1,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_vender_recusar",
+      "label": "Não está à venda.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "contrabandista"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então tome cuidado com o que carrega por aí.",
+          "effects": {
+            "trust": -2,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_flagrado",
+      "opens": true,
+      "say": "Você estava me seguindo?",
+      "priority": 45,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "contrabandista"
+        },
+        "spied_on_me": true,
+        "quest": {
+          "sombras_mina": [
+            "active"
+          ]
+        }
+      },
+      "next": [
+        "q_mina_flagrado_negar",
+        "q_mina_flagrado_mina",
+        "q_mina_flagrado_frio"
+      ]
+    },
+    {
+      "id": "q_mina_flagrado_negar",
+      "label": "Eu? Só estava passando.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "contrabandista"
+        }
+      },
+      "replies": [
+        {
+          "text": "Passando. Na mina velha. Às nove da noite. Hm. Brasa é pequena, sabe? Todo mundo acaba vendo tudo.",
+          "effects": {
+            "trust": -1,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_flagrado_mina",
+      "label": "Estava. O que você faz na mina de noite?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "contrabandista"
+        }
+      },
+      "replies": [
+        {
+          "text": "Guardo umas coisas da loja lá. Fresco, seco, longe de ladrão. Não é da sua conta, e não precisa virar fofoca.",
+          "effects": {
+            "trust": -2,
+            "quest": {
+              "add": {
+                "suspeita": 1
+              }
+            },
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_flagrado_frio",
+      "label": "Não te devo explicação.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "contrabandista"
+        }
+      },
+      "replies": [
+        {
+          "text": "Nem eu a você. Então ficamos assim: você não viu nada, e eu esqueço que te vi.",
+          "effects": {
+            "trust": -3,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_mina_depois",
+      "label": "E a mina?",
+      "requires": {
+        "quest": {
+          "sombras_mina": [
+            "done",
+            "failed"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "when": {
+            "quest_ending": {
+              "sombras_mina": [
+                "mina_selada"
+              ]
+            }
+          },
+          "text": "Fechada. Talvez nunca saibamos tudo, mas ninguém mais usa aquela passagem. Por enquanto, Brasa pode respirar."
+        },
+        {
+          "when": {
+            "quest_ending": {
+              "sombras_mina": [
+                "mina_provada"
+              ]
+            }
+          },
+          "text": "Não foi uma decisão fácil. Mas Brasa precisava saber a verdade."
+        },
+        {
+          "when": {
+            "quest_ending": {
+              "sombras_mina": [
+                "mina_vendida"
+              ]
+            }
+          },
+          "text": "Você voltou sem respostas. Pensei que pudesse confiar em você."
+        },
+        {
+          "when": {
+            "quest_ending": {
+              "sombras_mina": [
+                "mina_abandonada"
+              ]
+            }
+          },
+          "text": "Fugiram. Perdemos nossa chance, e agora eles sabem que estamos atrás deles."
+        },
+        {
+          "text": "Quieta. Por enquanto."
+        }
+      ]
+    },
+    {
+      "id": "q_mina_depois_tome",
+      "label": "E o rio, Tomé?",
+      "requires": {
+        "quest": {
+          "sombras_mina": [
+            "done",
+            "failed"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "lavrador"
+        }
+      },
+      "replies": [
+        {
+          "when": {
+            "world_flag": {
+              "mina_velha_selada": true
+            }
+          },
+          "text": "Espero que a água volte ao normal. Meu pai dizia que esse rio sustentou a nossa família por gerações."
+        },
+        {
+          "text": "Eu avisei... aquela luz nunca trouxe coisa boa."
+        }
+      ]
+    },
+    {
+      "id": "q_mina_depois_doran",
+      "label": "Alguma notícia do Osvaldo?",
+      "requires": {
+        "quest_ending": {
+          "sombras_mina": [
+            "mina_provada"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Você fez mais do que achar uma passagem escondida. Impediu que alguém continuasse pondo nossa gente em risco."
+        }
+      ]
+    }
+  ],
+  "schedules": [
+    {
+      "actor": "contrabandista",
+      "nodes": [
+        "ouvir_brida",
+        "investigar_mina",
+        "combate_mina"
+      ],
+      "from": 21,
+      "to": 24,
+      "place": "mina",
+      "offset": [
+        -14,
+        10
+      ],
+      "actions": [
+        "look_around"
+      ],
+      "secret": true,
+      "with": "pirata",
+      "convo": "acordo_mina",
+      "on_spotted": {
+        "add": {
+          "suspeita": 1
+        }
+      }
+    },
+    {
+      "actor": "pirata",
+      "nodes": [
+        "ouvir_brida",
+        "investigar_mina",
+        "combate_mina"
+      ],
+      "from": 21,
+      "to": 24,
+      "place": "mina",
+      "offset": [
+        14,
+        10
+      ],
+      "actions": [
+        "look_around"
+      ],
+      "secret": true,
+      "with": "contrabandista"
+    },
+    {
+      "actor": "pirata",
+      "away": true
+    }
+  ],
+  "convos": {
+    "acordo_mina": {
+      "radius": 160,
+      "fact": "ouviu_acordo_mina",
+      "effects": {
+        "add": {
+          "suspeita": 3
+        }
+      },
+      "lines": [
+        {
+          "who": "pirata",
+          "text": "Trouxe o que combinamos, Osvaldo?"
+        },
+        {
+          "who": "contrabandista",
+          "text": "Metade. A guarda anda farejando a mina."
+        },
+        {
+          "who": "pirata",
+          "text": "Metade paga metade. E o resto, quando chega?"
+        },
+        {
+          "who": "contrabandista",
+          "text": "Amanhã à noite. Ninguém entra lá antes."
+        },
+        {
+          "who": "pirata",
+          "text": "Se alguém aparecer, resolve. Sem barulho."
+        },
+        {
+          "who": "contrabandista",
+          "text": "Não quero cadáver perto de Brasa. Já temos problema demais."
+        },
+        {
+          "who": "pirata",
+          "text": "Então pare de negociar onde qualquer lavrador acha suas pegadas."
+        },
+        {
+          "who": "contrabandista",
+          "text": "Você foi contratada pra carregar, não pra me dar conselho."
+        },
+        {
+          "who": "pirata",
+          "text": "Enquanto pagar, seus problemas não me interessam."
+        }
+      ]
+    }
+  },
+  "notices": [
+    {
+      "id": "luz_mina",
+      "place": "mina",
+      "radius": 110,
+      "nodes": [
+        "ouvir_brida",
+        "investigar_mina"
+      ],
+      "from": 20,
+      "to": 4,
+      "text": "Tem uma luz azul vindo lá de dentro...",
+      "fact": "viu_luz_mina",
+      "effects": {
+        "add": {
+          "suspeita": 1
+        }
+      }
+    },
+    {
+      "id": "rastro_mina",
+      "place": "mina",
+      "radius": 120,
+      "nodes": [
+        "investigar_mina"
+      ],
+      "text": "Pegadas e marca de roda... alguém carrega coisa pesada por aqui. E tem um papel preso nas pedras.",
+      "fact": "viu_rastro_mina"
+    }
+  ]
+}

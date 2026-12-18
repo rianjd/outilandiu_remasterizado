@@ -1,0 +1,499 @@
+{
+  "version": 1,
+  "species": "salino",
+  "count": 6,
+  "npcs": [
+    {
+      "id": "brasa_salino_guard_00001_coralia",
+      "display_name": "Coralia",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "salino",
+      "sex": "f",
+      "age": 71,
+      "personality": {
+        "courage": 0.73,
+        "humor": 0.23,
+        "sociability": 0.42,
+        "honesty": 0.77,
+        "temper": 0.67,
+        "generosity": 0.35
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4213,
+            4261
+          ]
+        ],
+        "gate": [
+          [
+            4267,
+            4414
+          ],
+          [
+            3870,
+            3995
+          ],
+          [
+            4681,
+            3989
+          ],
+          [
+            4289,
+            4089
+          ]
+        ],
+        "village": [
+          [
+            4152,
+            4009
+          ],
+          [
+            4354,
+            4024
+          ],
+          [
+            4258,
+            4016
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brisa_salino_blacksmith_00003_nerina",
+      "display_name": "Marea",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "salino",
+      "sex": "f",
+      "age": 61,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.46,
+        "sociability": 0.43,
+        "honesty": 0.89,
+        "temper": 0.43,
+        "generosity": 0.5
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7086,
+            5165
+          ]
+        ],
+        "forge": [
+          [
+            7213,
+            5033
+          ]
+        ],
+        "village": [
+          [
+            6892,
+            5185
+          ],
+          [
+            7087,
+            5278
+          ],
+          [
+            6986,
+            5163
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_salino_merchant_00011_nerina",
+      "display_name": "Coralia da Mata",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "salino",
+      "sex": "f",
+      "age": 21,
+      "personality": {
+        "courage": 0.26,
+        "humor": 0.78,
+        "sociability": 0.85,
+        "honesty": 0.48,
+        "temper": 0.35,
+        "generosity": 0.29
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "trancas",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            827,
+            1230
+          ]
+        ],
+        "market": [
+          [
+            851,
+            1212
+          ],
+          [
+            860,
+            1151
+          ]
+        ],
+        "village": [
+          [
+            805,
+            1284
+          ],
+          [
+            936,
+            1202
+          ],
+          [
+            921,
+            1108
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "areal_salino_villager_00003_sal",
+      "display_name": "Perla",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "salino",
+      "sex": "f",
+      "age": 46,
+      "personality": {
+        "courage": 0.42,
+        "humor": 0.64,
+        "sociability": 0.52,
+        "honesty": 0.51,
+        "temper": 0.31,
+        "generosity": 0.62
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            7677,
+            1905
+          ]
+        ],
+        "village": [
+          [
+            7514,
+            1873
+          ],
+          [
+            7609,
+            1803
+          ],
+          [
+            7582,
+            1797
+          ]
+        ],
+        "market": [
+          [
+            7606,
+            1823
+          ],
+          [
+            7561,
+            1781
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "vale_lua_salino_merchant_00006_nerina",
+      "display_name": "Tide",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "salino",
+      "sex": "m",
+      "age": 40,
+      "personality": {
+        "courage": 0.29,
+        "humor": 0.79,
+        "sociability": 0.95,
+        "honesty": 0.56,
+        "temper": 0.46,
+        "generosity": 0.54
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "cacheado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5830,
+            5860
+          ]
+        ],
+        "market": [
+          [
+            5554,
+            6245
+          ],
+          [
+            5559,
+            6175
+          ]
+        ],
+        "village": [
+          [
+            5476,
+            6230
+          ],
+          [
+            5646,
+            6257
+          ],
+          [
+            5648,
+            6095
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "porto_sal_salino_merchant_00007_ondina",
+      "display_name": "Ondina",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "salino",
+      "sex": "f",
+      "age": 32,
+      "personality": {
+        "courage": 0.34,
+        "humor": 0.6,
+        "sociability": 0.85,
+        "honesty": 0.54,
+        "temper": 0.37,
+        "generosity": 0.44
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "chanel",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            8476,
+            6162
+          ]
+        ],
+        "market": [
+          [
+            8196,
+            6367
+          ],
+          [
+            8236,
+            6356
+          ]
+        ],
+        "village": [
+          [
+            8122,
+            6497
+          ],
+          [
+            8284,
+            6410
+          ],
+          [
+            8149,
+            6288
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+{
+  "intent": "heard_of_player",
+  "count": 20,
+  "entries": [
+    {
+      "id": "heard_01",
+      "intent": "heard_of_player",
+      "text": "Você é {player}, não é? A vila já sabe.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_02",
+      "intent": "heard_of_player",
+      "text": "Ouvi falar de você, {player}.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_03",
+      "intent": "heard_of_player",
+      "text": "Seu nome chegou antes de você.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_04",
+      "intent": "heard_of_player",
+      "text": "A vila comenta seu nome, {player}.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_05",
+      "intent": "heard_of_player",
+      "text": "Você é {player}? Então já ouvi.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ],
+        "heard_player_name": true,
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_06",
+      "intent": "heard_of_player",
+      "text": "Falaram de você na praça.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_07",
+      "intent": "heard_of_player",
+      "text": "Chegou notícia do viajante chamado {player}.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true,
+        "personality": [
+          "grumpy"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_08",
+      "intent": "heard_of_player",
+      "text": "Ouvi seu nome perto do mercado.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_09",
+      "intent": "heard_of_player",
+      "text": "Dizem que {player} passou por outras vilas.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_10",
+      "intent": "heard_of_player",
+      "text": "Seu nome anda de boca em boca.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true,
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_11",
+      "intent": "heard_of_player",
+      "text": "Já ouvi falar de {player}. Vou observar.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_12",
+      "intent": "heard_of_player",
+      "text": "Não te conheço, mas conheço seu nome.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_13",
+      "intent": "heard_of_player",
+      "text": "Você é {player}? A história chegou aqui.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_14",
+      "intent": "heard_of_player",
+      "text": "O povo fala de você, {player}.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true,
+        "personality": [
+          "grumpy"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_15",
+      "intent": "heard_of_player",
+      "text": "Ouvi que você ajuda quem precisa.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true,
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_16",
+      "intent": "heard_of_player",
+      "text": "Ouvi que você não foge de problema.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_17",
+      "intent": "heard_of_player",
+      "text": "Dizem que {player} trouxe confusão.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_18",
+      "intent": "heard_of_player",
+      "text": "Dizem que {player} trouxe sorte.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_19",
+      "intent": "heard_of_player",
+      "text": "Seu nome chegou antes dos seus passos.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "heard_20",
+      "intent": "heard_of_player",
+      "text": "Já sei quem você é, {player}.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ],
+        "heard_player_name": true,
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "heard_player_name": true,
+        "player_name_known": true
+      },
+      "effects": {}
+    }
+  ]
+}

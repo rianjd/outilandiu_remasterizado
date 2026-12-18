@@ -1,0 +1,1700 @@
+{
+  "version": 1,
+  "species": "brennan",
+  "count": 21,
+  "npcs": [
+    {
+      "id": "brasa_brennan_blacksmith_00005_carla",
+      "display_name": "Jaro",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "brennan",
+      "sex": "m",
+      "age": 40,
+      "personality": {
+        "courage": 0.74,
+        "humor": 0.39,
+        "sociability": 0.53,
+        "honesty": 0.86,
+        "temper": 0.55,
+        "generosity": 0.58
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4605,
+            4225
+          ]
+        ],
+        "forge": [
+          [
+            4439,
+            3851
+          ]
+        ],
+        "village": [
+          [
+            4121,
+            4020
+          ],
+          [
+            4284,
+            4123
+          ],
+          [
+            4287,
+            3943
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_brennan_villager_00009_miri",
+      "display_name": "Tess",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 29,
+      "personality": {
+        "courage": 0.53,
+        "humor": 0.65,
+        "sociability": 0.58,
+        "honesty": 0.46,
+        "temper": 0.42,
+        "generosity": 0.59
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4404,
+            3793
+          ]
+        ],
+        "village": [
+          [
+            4199,
+            4119
+          ],
+          [
+            4286,
+            4064
+          ],
+          [
+            4246,
+            3948
+          ]
+        ],
+        "market": [
+          [
+            4225,
+            4008
+          ],
+          [
+            4245,
+            4028
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "raiz_brennan_villager_00002_jaro",
+      "display_name": "Bramo",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "m",
+      "age": 33,
+      "personality": {
+        "courage": 0.49,
+        "humor": 0.57,
+        "sociability": 0.71,
+        "honesty": 0.46,
+        "temper": 0.33,
+        "generosity": 0.42
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "rabo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6643,
+            1729
+          ]
+        ],
+        "village": [
+          [
+            6127,
+            1689
+          ],
+          [
+            6283,
+            1615
+          ],
+          [
+            6193,
+            1596
+          ]
+        ],
+        "market": [
+          [
+            6126,
+            1615
+          ],
+          [
+            6212,
+            1586
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_brennan_villager_00003_bramo",
+      "display_name": "Tenda da Ponte",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "m",
+      "age": 68,
+      "personality": {
+        "courage": 0.34,
+        "humor": 0.44,
+        "sociability": 0.52,
+        "honesty": 0.71,
+        "temper": 0.44,
+        "generosity": 0.44
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6449,
+            1463
+          ]
+        ],
+        "village": [
+          [
+            6150,
+            1582
+          ],
+          [
+            6261,
+            1664
+          ],
+          [
+            6242,
+            1521
+          ]
+        ],
+        "market": [
+          [
+            6131,
+            1551
+          ],
+          [
+            6178,
+            1635
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_brennan_villager_00006_bramo",
+      "display_name": "Bramo do Rio",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "m",
+      "age": 21,
+      "personality": {
+        "courage": 0.32,
+        "humor": 0.61,
+        "sociability": 0.63,
+        "honesty": 0.51,
+        "temper": 0.29,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6135,
+            1744
+          ]
+        ],
+        "village": [
+          [
+            6060,
+            1607
+          ],
+          [
+            6244,
+            1616
+          ],
+          [
+            6242,
+            1590
+          ]
+        ],
+        "market": [
+          [
+            6113,
+            1649
+          ],
+          [
+            6204,
+            1591
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_brennan_blacksmith_00020_vanda",
+      "display_name": "Miri 2",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "brennan",
+      "sex": "f",
+      "age": 45,
+      "personality": {
+        "courage": 0.56,
+        "humor": 0.47,
+        "sociability": 0.54,
+        "honesty": 0.78,
+        "temper": 0.53,
+        "generosity": 0.49
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "rabo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5810,
+            1783
+          ]
+        ],
+        "forge": [
+          [
+            6440,
+            1453
+          ]
+        ],
+        "village": [
+          [
+            6091,
+            1585
+          ],
+          [
+            6257,
+            1692
+          ],
+          [
+            6232,
+            1492
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "brisa_brennan_villager_00001_lona",
+      "display_name": "Carla",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 29,
+      "personality": {
+        "courage": 0.38,
+        "humor": 0.48,
+        "sociability": 0.58,
+        "honesty": 0.73,
+        "temper": 0.53,
+        "generosity": 0.56
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6611,
+            5183
+          ]
+        ],
+        "village": [
+          [
+            6886,
+            5193
+          ],
+          [
+            7072,
+            5208
+          ],
+          [
+            7042,
+            5126
+          ]
+        ],
+        "market": [
+          [
+            6927,
+            5160
+          ],
+          [
+            7018,
+            5168
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "brisa_brennan_villager_00007_miri",
+      "display_name": "Miri",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 53,
+      "personality": {
+        "courage": 0.46,
+        "humor": 0.48,
+        "sociability": 0.55,
+        "honesty": 0.49,
+        "temper": 0.4,
+        "generosity": 0.38
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "rabo",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            6902,
+            5059
+          ]
+        ],
+        "village": [
+          [
+            6854,
+            5244
+          ],
+          [
+            7032,
+            5198
+          ],
+          [
+            7014,
+            5135
+          ]
+        ],
+        "market": [
+          [
+            6966,
+            5167
+          ],
+          [
+            7006,
+            5239
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "brisa_brennan_villager_00019_miri",
+      "display_name": "Lona",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 41,
+      "personality": {
+        "courage": 0.29,
+        "humor": 0.6,
+        "sociability": 0.71,
+        "honesty": 0.54,
+        "temper": 0.36,
+        "generosity": 0.51
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6966,
+            5474
+          ]
+        ],
+        "village": [
+          [
+            6842,
+            5255
+          ],
+          [
+            6999,
+            5197
+          ],
+          [
+            7053,
+            5098
+          ]
+        ],
+        "market": [
+          [
+            6972,
+            5164
+          ],
+          [
+            7032,
+            5240
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_brennan_farmer_00002_vanda",
+      "display_name": "Miri da Lua",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "brennan",
+      "sex": "f",
+      "age": 59,
+      "personality": {
+        "courage": 0.37,
+        "humor": 0.64,
+        "sociability": 0.46,
+        "honesty": 0.8,
+        "temper": 0.37,
+        "generosity": 0.7
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            880,
+            855
+          ]
+        ],
+        "farm": [
+          [
+            1160,
+            1190
+          ],
+          [
+            1198,
+            1164
+          ],
+          [
+            1221,
+            1195
+          ],
+          [
+            1196,
+            1195
+          ],
+          [
+            1230,
+            1218
+          ]
+        ],
+        "village": [
+          [
+            828,
+            1292
+          ],
+          [
+            897,
+            1251
+          ],
+          [
+            944,
+            1177
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "limoeiro_brennan_villager_00004_lona",
+      "display_name": "Lona da Mata",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 59,
+      "personality": {
+        "courage": 0.27,
+        "humor": 0.45,
+        "sociability": 0.72,
+        "honesty": 0.74,
+        "temper": 0.39,
+        "generosity": 0.45
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            2145,
+            1507
+          ]
+        ],
+        "village": [
+          [
+            1671,
+            1644
+          ],
+          [
+            1853,
+            1689
+          ],
+          [
+            1780,
+            1491
+          ]
+        ],
+        "market": [
+          [
+            1758,
+            1633
+          ],
+          [
+            1805,
+            1640
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_brennan_villager_00005_roda",
+      "display_name": "Vanda",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 78,
+      "personality": {
+        "courage": 0.35,
+        "humor": 0.58,
+        "sociability": 0.62,
+        "honesty": 0.54,
+        "temper": 0.32,
+        "generosity": 0.49
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1397,
+            1308
+          ]
+        ],
+        "village": [
+          [
+            1709,
+            1618
+          ],
+          [
+            1786,
+            1669
+          ],
+          [
+            1774,
+            1599
+          ]
+        ],
+        "market": [
+          [
+            1730,
+            1598
+          ],
+          [
+            1790,
+            1590
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_brennan_villager_00006_vanda",
+      "display_name": "Lona da Lua",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 43,
+      "personality": {
+        "courage": 0.51,
+        "humor": 0.6,
+        "sociability": 0.54,
+        "honesty": 0.58,
+        "temper": 0.36,
+        "generosity": 0.49
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            1969,
+            1483
+          ]
+        ],
+        "village": [
+          [
+            1730,
+            1588
+          ],
+          [
+            1872,
+            1689
+          ],
+          [
+            1823,
+            1570
+          ]
+        ],
+        "market": [
+          [
+            1747,
+            1586
+          ],
+          [
+            1784,
+            1620
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_brennan_villager_00015_roda",
+      "display_name": "Vanda do Vento",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 36,
+      "personality": {
+        "courage": 0.31,
+        "humor": 0.41,
+        "sociability": 0.63,
+        "honesty": 0.53,
+        "temper": 0.3,
+        "generosity": 0.46
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "longo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1832,
+            1425
+          ]
+        ],
+        "village": [
+          [
+            1758,
+            1670
+          ],
+          [
+            1861,
+            1633
+          ],
+          [
+            1812,
+            1490
+          ]
+        ],
+        "market": [
+          [
+            1803,
+            1554
+          ],
+          [
+            1785,
+            1575
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_brennan_villager_00016_tenda",
+      "display_name": "Jaro da Ferrugem",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "m",
+      "age": 65,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.52,
+        "sociability": 0.71,
+        "honesty": 0.73,
+        "temper": 0.34,
+        "generosity": 0.58
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1464,
+            1474
+          ]
+        ],
+        "village": [
+          [
+            1657,
+            1681
+          ],
+          [
+            1821,
+            1658
+          ],
+          [
+            1847,
+            1510
+          ]
+        ],
+        "market": [
+          [
+            1763,
+            1637
+          ],
+          [
+            1799,
+            1562
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_brennan_villager_00019_carro",
+      "display_name": "Tenda",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "m",
+      "age": 31,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.52,
+        "sociability": 0.67,
+        "honesty": 0.45,
+        "temper": 0.4,
+        "generosity": 0.53
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "cacheado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1963,
+            1621
+          ]
+        ],
+        "village": [
+          [
+            1663,
+            1633
+          ],
+          [
+            1789,
+            1589
+          ],
+          [
+            1810,
+            1548
+          ]
+        ],
+        "market": [
+          [
+            1722,
+            1635
+          ],
+          [
+            1770,
+            1580
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_brennan_farmer_00002_carro",
+      "display_name": "Bramo da Mata",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "brennan",
+      "sex": "m",
+      "age": 74,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.56,
+        "sociability": 0.36,
+        "honesty": 0.85,
+        "temper": 0.15,
+        "generosity": 0.47
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5371,
+            5851
+          ]
+        ],
+        "farm": [
+          [
+            5852,
+            6182
+          ],
+          [
+            5924,
+            6152
+          ],
+          [
+            5923,
+            6206
+          ],
+          [
+            5902,
+            6189
+          ],
+          [
+            5922,
+            6220
+          ]
+        ],
+        "village": [
+          [
+            5548,
+            6259
+          ],
+          [
+            5646,
+            6218
+          ],
+          [
+            5594,
+            6098
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "vale_lua_brennan_villager_00004_vanda",
+      "display_name": "Lona do Poço",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 47,
+      "personality": {
+        "courage": 0.47,
+        "humor": 0.45,
+        "sociability": 0.65,
+        "honesty": 0.57,
+        "temper": 0.27,
+        "generosity": 0.4
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "trancas",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5757,
+            6481
+          ]
+        ],
+        "village": [
+          [
+            5442,
+            6183
+          ],
+          [
+            5691,
+            6255
+          ],
+          [
+            5603,
+            6184
+          ]
+        ],
+        "market": [
+          [
+            5531,
+            6249
+          ],
+          [
+            5608,
+            6150
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_brennan_villager_00005_mest",
+      "display_name": "Mest",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "m",
+      "age": 68,
+      "personality": {
+        "courage": 0.29,
+        "humor": 0.57,
+        "sociability": 0.75,
+        "honesty": 0.57,
+        "temper": 0.35,
+        "generosity": 0.45
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3099,
+            1155
+          ]
+        ],
+        "village": [
+          [
+            3101,
+            1024
+          ],
+          [
+            3264,
+            1024
+          ],
+          [
+            3154,
+            988
+          ]
+        ],
+        "market": [
+          [
+            3131,
+            1005
+          ],
+          [
+            3228,
+            1015
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_brennan_villager_00020_lona",
+      "display_name": "Roda",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 26,
+      "personality": {
+        "courage": 0.25,
+        "humor": 0.44,
+        "sociability": 0.74,
+        "honesty": 0.62,
+        "temper": 0.42,
+        "generosity": 0.57
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "trancas",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            3418,
+            1208
+          ]
+        ],
+        "village": [
+          [
+            3042,
+            1077
+          ],
+          [
+            3223,
+            1095
+          ],
+          [
+            3200,
+            926
+          ]
+        ],
+        "market": [
+          [
+            3177,
+            959
+          ],
+          [
+            3197,
+            1021
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_brennan_farmer_00015_miri",
+      "display_name": "Miri do Vento",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "brennan",
+      "sex": "f",
+      "age": 26,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.65,
+        "sociability": 0.49,
+        "honesty": 0.76,
+        "temper": 0.4,
+        "generosity": 0.66
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8251,
+            6159
+          ]
+        ],
+        "farm": [
+          [
+            8508,
+            6367
+          ],
+          [
+            8491,
+            6362
+          ],
+          [
+            8501,
+            6358
+          ],
+          [
+            8493,
+            6401
+          ],
+          [
+            8509,
+            6394
+          ]
+        ],
+        "village": [
+          [
+            8150,
+            6447
+          ],
+          [
+            8240,
+            6473
+          ],
+          [
+            8189,
+            6363
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

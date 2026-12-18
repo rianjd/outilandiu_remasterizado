@@ -1,0 +1,741 @@
+{
+  "intent": "mood_line",
+  "count": 18,
+  "entries": [
+    {
+      "id": "mood_7b25a0ddd9",
+      "intent": "mood_line",
+      "text": "Tô de boa hoje.",
+      "tags": {
+        "mood": "happy",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "laugh"
+      ]
+    },
+    {
+      "id": "mood_fddc89a1be",
+      "intent": "mood_line",
+      "text": "Hoje o dia rendeu.",
+      "tags": {
+        "mood": "happy",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "laugh"
+      ]
+    },
+    {
+      "id": "mood_92f5bca983",
+      "intent": "mood_line",
+      "text": "Tô numa boa.",
+      "tags": {
+        "mood": "happy",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "laugh"
+      ]
+    },
+    {
+      "id": "mood_4a5c8a18c0",
+      "intent": "mood_line",
+      "text": "Hoje não tá fácil.",
+      "tags": {
+        "mood": "sad",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cry",
+        "sigh"
+      ]
+    },
+    {
+      "id": "mood_67dc86c974",
+      "intent": "mood_line",
+      "text": "Tô meio pra baixo.",
+      "tags": {
+        "mood": "sad",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cry",
+        "sigh"
+      ]
+    },
+    {
+      "id": "mood_37596d1ed9",
+      "intent": "mood_line",
+      "text": "É... deixa quieto.",
+      "tags": {
+        "mood": "sad",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cry",
+        "sigh"
+      ]
+    },
+    {
+      "id": "mood_c011b1b065",
+      "intent": "mood_line",
+      "text": "Tô sem paciência.",
+      "tags": {
+        "mood": "angry",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "threaten"
+      ]
+    },
+    {
+      "id": "mood_e78f3099d0",
+      "intent": "mood_line",
+      "text": "Não me enche hoje.",
+      "tags": {
+        "mood": "angry",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "threaten"
+      ]
+    },
+    {
+      "id": "mood_6c6332eb6d",
+      "intent": "mood_line",
+      "text": "Tô irritado.",
+      "tags": {
+        "mood": "angry",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "threaten"
+      ]
+    },
+    {
+      "id": "mood_4dd5cd8021",
+      "intent": "mood_line",
+      "text": "Tô com um mau pressentimento.",
+      "tags": {
+        "mood": "scared",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "backoff",
+        "look_around",
+        "scared_startle"
+      ]
+    },
+    {
+      "id": "mood_5038b590a7",
+      "intent": "mood_line",
+      "text": "Ouvi barulho estranho.",
+      "tags": {
+        "mood": "scared",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "backoff",
+        "look_around",
+        "scared_startle"
+      ]
+    },
+    {
+      "id": "mood_b804664779",
+      "intent": "mood_line",
+      "text": "Tem algo errado.",
+      "tags": {
+        "mood": "scared",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "backoff",
+        "look_around",
+        "scared_startle"
+      ]
+    },
+    {
+      "id": "mood_8530deaf2d",
+      "intent": "mood_line",
+      "text": "Tô morto de cansaço.",
+      "tags": {
+        "mood": "tired",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "sigh"
+      ]
+    },
+    {
+      "id": "mood_1a67319bd6",
+      "intent": "mood_line",
+      "text": "Não dormi nada.",
+      "tags": {
+        "mood": "tired",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "sigh"
+      ]
+    },
+    {
+      "id": "mood_489e6cb9fb",
+      "intent": "mood_line",
+      "text": "Só queria deitar.",
+      "tags": {
+        "mood": "tired",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "sigh"
+      ]
+    },
+    {
+      "id": "mood_ee4f2e793f",
+      "intent": "mood_line",
+      "text": "Tudo normal por aqui.",
+      "tags": {
+        "mood": "neutral",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "shrug"
+      ]
+    },
+    {
+      "id": "mood_b2b116afc7",
+      "intent": "mood_line",
+      "text": "Nada demais.",
+      "tags": {
+        "mood": "neutral",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "shrug"
+      ]
+    },
+    {
+      "id": "mood_07ef93659c",
+      "intent": "mood_line",
+      "text": "Seguindo.",
+      "tags": {
+        "mood": "neutral",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "shrug"
+      ]
+    }
+  ]
+}

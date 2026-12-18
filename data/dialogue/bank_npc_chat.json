@@ -1,0 +1,4954 @@
+{
+  "intent": "npc_chat",
+  "count": 132,
+  "entries": [
+    {
+      "id": "chat_0001",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dawn"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A terra acordou fria hoje, {other}."
+        },
+        {
+          "who": "b",
+          "text": "Fria e úmida. Bom pra semear, ruim pros joelhos."
+        },
+        {
+          "who": "a",
+          "text": "Então planta primeiro e reclama depois."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0002",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A chuva atrasou de novo?"
+        },
+        {
+          "who": "b",
+          "text": "Atrasou. O milho já tá pedindo água."
+        },
+        {
+          "who": "a",
+          "text": "Paciência. Nuvem carregada não corre."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0003",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O vizinho cercou a parte de cima."
+        },
+        {
+          "who": "b",
+          "text": "Cercou pra quê? A terra é da vila."
+        },
+        {
+          "who": "a",
+          "text": "Diz que é pra proteger do gado."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0004",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O sol foi embora e o serviço ficou."
+        },
+        {
+          "who": "b",
+          "text": "Sempre fica. Amanhã a gente termina."
+        },
+        {
+          "who": "a",
+          "text": "Minhas costas já pediram trégua."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0005",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Essa enxada tá pedindo cabo novo."
+        },
+        {
+          "who": "b",
+          "text": "Leva no ferreiro antes que quebre."
+        },
+        {
+          "who": "a",
+          "text": "Vou levar depois da colheita."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0006",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dawn"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Os pássaros tão agitados hoje."
+        },
+        {
+          "who": "b",
+          "text": "Sinal de vento ou de bicho na roça."
+        },
+        {
+          "who": "a",
+          "text": "Melhor eu ir olhar a plantação."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0007",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Guardou semente pro ano que vem?"
+        },
+        {
+          "who": "b",
+          "text": "Guardei um pouco. Nunca se sabe."
+        },
+        {
+          "who": "a",
+          "text": "Boa ideia. Celeiro vazio dá medo."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0008",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A colheita rendeu mais que o ano passado."
+        },
+        {
+          "who": "b",
+          "text": "A terra gostou do descanso."
+        },
+        {
+          "who": "a",
+          "text": "Que continue assim na próxima lua."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0009",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O espantalho caiu de novo."
+        },
+        {
+          "who": "b",
+          "text": "O vento derrubou ou foi alguém?"
+        },
+        {
+          "who": "a",
+          "text": "Acho que foi um corvo teimoso."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0010",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Amanhã cedo eu começo pelo norte."
+        },
+        {
+          "who": "b",
+          "text": "Eu vou pelo sul. Assim a gente cobre tudo."
+        },
+        {
+          "who": "a",
+          "text": "Combinado. Leva a água extra."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0011",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A ronda da manhã foi calma?"
+        },
+        {
+          "who": "b",
+          "text": "Calma demais. Nem um gato na praça."
+        },
+        {
+          "who": "a",
+          "text": "Melhor calmo que barulhento."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0012",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "night"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A noite tá escura demais lá fora."
+        },
+        {
+          "who": "b",
+          "text": "Leva a tocha e não anda sozinho."
+        },
+        {
+          "who": "a",
+          "text": "Já pedi reforço pro turno."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0013",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Meu turno já tá no fim."
+        },
+        {
+          "who": "b",
+          "text": "Aguenta mais uma hora. Depois eu assumo."
+        },
+        {
+          "who": "a",
+          "text": "Essa hora parece uma eternidade."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0014",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "night"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Ouviu barulho perto do portão?"
+        },
+        {
+          "who": "b",
+          "text": "Foi o vento batendo na madeira."
+        },
+        {
+          "who": "a",
+          "text": "Vou conferir mesmo assim."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0015",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O prefeito quer mais rondas na vila."
+        },
+        {
+          "who": "b",
+          "text": "Mais rondas com o mesmo número de guardas?"
+        },
+        {
+          "who": "a",
+          "text": "É. Vamos revezar os intervalos."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0016",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Os monstros tão saindo mais cedo."
+        },
+        {
+          "who": "b",
+          "text": "Então acende as tochas antes da hora."
+        },
+        {
+          "who": "a",
+          "text": "Já mandei trocar as que estavam fracas."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0017",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "night"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O turno da meia-noite é o pior."
+        },
+        {
+          "who": "b",
+          "text": "Todo mundo dorme e a gente vigia."
+        },
+        {
+          "who": "a",
+          "text": "Alguém tem que ficar de olho."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0018",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Vi pegadas novas além da cerca."
+        },
+        {
+          "who": "b",
+          "text": "De bicho ou de gente?"
+        },
+        {
+          "who": "a",
+          "text": "Grandes demais pra bicho pequeno."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0019",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A chave do portão tá contigo?"
+        },
+        {
+          "who": "b",
+          "text": "Tá aqui. Relaxa."
+        },
+        {
+          "who": "a",
+          "text": "Confiro quando a gente trocar."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0020",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "night"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Se algo se mexer no escuro, chama."
+        },
+        {
+          "who": "b",
+          "text": "Chamo mesmo. Sozinho não enfrento."
+        },
+        {
+          "who": "a",
+          "text": "Assim a gente volta inteiro."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0021",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "guard",
+          "fisher"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O preço do trigo subiu de novo."
+        },
+        {
+          "who": "b",
+          "text": "Subiu por quê? A colheita foi boa."
+        },
+        {
+          "who": "a",
+          "text": "Transporte caro e estrada ruim, {other}."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0022",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "guard",
+          "fisher"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Quanto custa esse pano?"
+        },
+        {
+          "who": "b",
+          "text": "Oito moedas. É lã boa."
+        },
+        {
+          "who": "a",
+          "text": "Sete e eu levo dois."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0023",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "healer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Tô fechando a banca. Vai levar algo?"
+        },
+        {
+          "who": "b",
+          "text": "Levo um pouco de sal."
+        },
+        {
+          "who": "a",
+          "text": "Último saquinho, então."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0024",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard",
+          "leader",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O estoque chegou pela manhã."
+        },
+        {
+          "who": "b",
+          "text": "Chegou tudo?"
+        },
+        {
+          "who": "a",
+          "text": "Quase tudo. Faltou o azeite."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0025",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "fisher",
+          "hunter",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Troca por peixe?"
+        },
+        {
+          "who": "b",
+          "text": "Depende de quanto peixe."
+        },
+        {
+          "who": "a",
+          "text": "Dois bons pagam uma cesta."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0026",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "villager",
+          "farmer",
+          "innkeeper"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A feira hoje rendeu bem."
+        },
+        {
+          "who": "b",
+          "text": "Rendeu, mas o povo comprou pouco."
+        },
+        {
+          "who": "a",
+          "text": "Bolso vazio é o que pesa."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0027",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "blacksmith",
+          "guard",
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Essa ferramenta tá cara demais."
+        },
+        {
+          "who": "b",
+          "text": "É aço bom. Não amassa fácil."
+        },
+        {
+          "who": "a",
+          "text": "Vou pensar até amanhã."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0028",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "villager",
+          "farmer",
+          "fisher"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Chegou novidade da vila vizinha."
+        },
+        {
+          "who": "b",
+          "text": "Novidade boa ou ruim?"
+        },
+        {
+          "who": "a",
+          "text": "Depende do preço que vão cobrar."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0029",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard",
+          "villager",
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Fecha a banca que eu já vou."
+        },
+        {
+          "who": "b",
+          "text": "Antes me vende um pão."
+        },
+        {
+          "who": "a",
+          "text": "Tá na mão. Último do dia."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0030",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "fisher"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Freguês fiel ganha desconto."
+        },
+        {
+          "who": "b",
+          "text": "Então anota meu nome."
+        },
+        {
+          "who": "a",
+          "text": "Anotado, mas não conta pra ninguém."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0031",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "villager",
+          "merchant"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A ferradura ficou pronta."
+        },
+        {
+          "who": "b",
+          "text": "Ficou boa mesmo?"
+        },
+        {
+          "who": "a",
+          "text": "Testa no cavalo. Se soltar, eu refaço."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0032",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A enxada tá amolada."
+        },
+        {
+          "who": "b",
+          "text": "Meu braço agradece."
+        },
+        {
+          "who": "a",
+          "text": "Cuidado pra não cortar a perna."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0033",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard",
+          "farmer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A forja tá apagando."
+        },
+        {
+          "who": "b",
+          "text": "Deixa apagar. Já é quase noite."
+        },
+        {
+          "who": "a",
+          "text": "Ainda tenho uma lâmina pra terminar."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0034",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Essa espada tá sem fio."
+        },
+        {
+          "who": "b",
+          "text": "Pode afiar antes da ronda?"
+        },
+        {
+          "who": "a",
+          "text": "Fica pronta ao meio-dia."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0035",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "villager",
+          "merchant",
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Quanto pela faca nova?"
+        },
+        {
+          "who": "b",
+          "text": "Doze moedas. O cabo é de madeira dura."
+        },
+        {
+          "who": "a",
+          "text": "Dez e eu levo agora."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0036",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard",
+          "farmer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O carvão acabou cedo."
+        },
+        {
+          "who": "b",
+          "text": "Precisa de mais pra amanhã?"
+        },
+        {
+          "who": "a",
+          "text": "Sempre precisa. Fogo não perdoa."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0037",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O arado quebrou no meio da roça."
+        },
+        {
+          "who": "b",
+          "text": "Traz aqui. Eu soldo."
+        },
+        {
+          "who": "a",
+          "text": "Vou buscar ainda hoje."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0038",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard",
+          "villager",
+          "merchant"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O metal veio com falha."
+        },
+        {
+          "who": "b",
+          "text": "Falha de quem?"
+        },
+        {
+          "who": "a",
+          "text": "Do fornecedor. Já mandei recado."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0039",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Minhas mãos tão queimadas."
+        },
+        {
+          "who": "b",
+          "text": "Usa o pano que eu te dei."
+        },
+        {
+          "who": "a",
+          "text": "Já usei. O calor é que não para."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0040",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Tem prego pra vender?"
+        },
+        {
+          "who": "b",
+          "text": "Tenho. Quantos?"
+        },
+        {
+          "who": "a",
+          "text": "Uma dúzia já resolve."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0041",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dawn"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O rio tá manso hoje."
+        },
+        {
+          "who": "b",
+          "text": "Manso é bom pra rede ou pra plantar?"
+        },
+        {
+          "who": "a",
+          "text": "Pra rede. Pra terra, precisa de chuva."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0042",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Os peixes tão fundos demais."
+        },
+        {
+          "who": "b",
+          "text": "Será que é o calor?"
+        },
+        {
+          "who": "a",
+          "text": "Pode ser. Ou é o que tem lá em cima."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0043",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Peguei pouco hoje."
+        },
+        {
+          "who": "b",
+          "text": "A roça também não rendeu."
+        },
+        {
+          "who": "a",
+          "text": "Ano difícil pra todo mundo."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0044",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Trocaria peixe por farinha."
+        },
+        {
+          "who": "b",
+          "text": "Farinha eu tenho. Quanto quer?"
+        },
+        {
+          "who": "a",
+          "text": "Um cesto de peixe por meio saco."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0045",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dawn"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A água subiu com a chuva de ontem."
+        },
+        {
+          "who": "b",
+          "text": "Isso é bom pra mim, ruim pra rede."
+        },
+        {
+          "who": "a",
+          "text": "A gente se vira como pode."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0046",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O barco tá pedindo conserto."
+        },
+        {
+          "who": "b",
+          "text": "Madeira boa tem na minha roça."
+        },
+        {
+          "who": "a",
+          "text": "Então negócio feito, {other}."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0047",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Vi rastro de bicho perto da margem."
+        },
+        {
+          "who": "b",
+          "text": "Bicho grande?"
+        },
+        {
+          "who": "a",
+          "text": "Não sei. Melhor olhar o gado."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0048",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O peixe some quando a lua tá cheia."
+        },
+        {
+          "who": "b",
+          "text": "Meu pai dizia a mesma coisa."
+        },
+        {
+          "who": "a",
+          "text": "Então não é invenção minha."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0049",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O rio corre mais forte hoje."
+        },
+        {
+          "who": "b",
+          "text": "Corrente forte assusta os peixes."
+        },
+        {
+          "who": "a",
+          "text": "E leva rede embora."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0050",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dawn"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Amanheceu e já tinha gente na margem."
+        },
+        {
+          "who": "b",
+          "text": "Gente da vila ou de fora?"
+        },
+        {
+          "who": "a",
+          "text": "Da vila não era."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0051",
+      "intent": "npc_chat",
+      "tags": {
+        "phase": [
+          "dawn"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A manhã ainda tá fria, {other}."
+        },
+        {
+          "who": "b",
+          "text": "Fria e sonolenta."
+        },
+        {
+          "who": "a",
+          "text": "Mais um pouco e o sol esquenta."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0052",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "blacksmith"
+        ],
+        "phase": [
+          "dawn"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Quem dormiu bem que aproveite."
+        },
+        {
+          "who": "b",
+          "text": "Eu dormi pouco."
+        },
+        {
+          "who": "a",
+          "text": "O galo não tem pena de ninguém."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0053",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "healer",
+          "innkeeper",
+          "merchant"
+        ],
+        "phase": [
+          "dawn"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O dia começou cedo demais."
+        },
+        {
+          "who": "b",
+          "text": "Sempre começa."
+        },
+        {
+          "who": "a",
+          "text": "Ainda bem que o pão já tá no forno."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0054",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "blacksmith",
+          "guard",
+          "merchant"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O sol tá a pino."
+        },
+        {
+          "who": "b",
+          "text": "Hora de trabalhar, não de conversar."
+        },
+        {
+          "who": "a",
+          "text": "Só um minuto de descanso."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0055",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "healer",
+          "innkeeper",
+          "fisher"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A praça tá cheia hoje."
+        },
+        {
+          "who": "b",
+          "text": "Dia de feira puxa gente."
+        },
+        {
+          "who": "a",
+          "text": "E puxa poeira também."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0056",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard",
+          "leader",
+          "seer",
+          "merchant"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Tarde comprida, hein?"
+        },
+        {
+          "who": "b",
+          "text": "Comprida e ainda tem serviço."
+        },
+        {
+          "who": "a",
+          "text": "O sol podia correr mais."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0057",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "fisher",
+          "blacksmith",
+          "guard"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O dia foi longo."
+        },
+        {
+          "who": "b",
+          "text": "Longo e cansativo."
+        },
+        {
+          "who": "a",
+          "text": "A cama vai ser bem-vinda."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0058",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "innkeeper",
+          "merchant",
+          "healer"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A luz tá indo embora."
+        },
+        {
+          "who": "b",
+          "text": "Hora de acender as lamparinas."
+        },
+        {
+          "who": "a",
+          "text": "E de fechar as portas."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0059",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard",
+          "leader",
+          "farmer",
+          "fisher"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O fim da tarde traz sossego."
+        },
+        {
+          "who": "b",
+          "text": "E traz bicho pra fora."
+        },
+        {
+          "who": "a",
+          "text": "Por isso a ronda já começa."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0060",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard",
+          "farmer",
+          "fisher",
+          "villager"
+        ],
+        "phase": [
+          "night"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A noite tá quieta... quieta demais."
+        },
+        {
+          "who": "b",
+          "text": "Melhor quieta do que cheia de monstro."
+        },
+        {
+          "who": "a",
+          "text": "Faz sentido."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0061",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "healer",
+          "innkeeper",
+          "merchant"
+        ],
+        "phase": [
+          "night"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Fechou tudo por aí?"
+        },
+        {
+          "who": "b",
+          "text": "Fechei. Ninguém entra até amanhã."
+        },
+        {
+          "who": "a",
+          "text": "Boa noite, então."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0062",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard",
+          "blacksmith",
+          "seer",
+          "farmer"
+        ],
+        "phase": [
+          "night"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Ouviu aquele uivo?"
+        },
+        {
+          "who": "b",
+          "text": "Ouvi. Mas veio de longe."
+        },
+        {
+          "who": "a",
+          "text": "Ainda bem que os muros ajudam."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "chat_0063",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ],
+        "village_food": "hunger"
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O celeiro tá quase vazio."
+        },
+        {
+          "who": "b",
+          "text": "O trigo não deu pra todo mundo."
+        },
+        {
+          "who": "a",
+          "text": "Este ano a gente aperta o cinto."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "village_food": "hunger"
+      }
+    },
+    {
+      "id": "chat_0064",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ],
+        "village_food": "hunger"
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O pão tá caro na banca."
+        },
+        {
+          "who": "b",
+          "text": "Tá caro porque falta farinha."
+        },
+        {
+          "who": "a",
+          "text": "Então compra só o necessário."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "village_food": "hunger"
+      }
+    },
+    {
+      "id": "chat_0065",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "villager",
+          "leader"
+        ],
+        "village_food": "hunger"
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O prefeito falou em racionar."
+        },
+        {
+          "who": "b",
+          "text": "Racionar é feio, mas precisa."
+        },
+        {
+          "who": "a",
+          "text": "Melhor do que ver criança com fome."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "village_food": "hunger"
+      }
+    },
+    {
+      "id": "chat_0066",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher",
+          "farmer",
+          "villager"
+        ],
+        "village_food": "hunger"
+      },
+      "with": {
+        "role": [
+          "fisher",
+          "farmer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Se o peixe ajudar, a gente aguenta."
+        },
+        {
+          "who": "b",
+          "text": "Peixe todo dia cansa, mas sustenta."
+        },
+        {
+          "who": "a",
+          "text": "Amanhã eu levo rede de novo."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "village_food": "hunger"
+      }
+    },
+    {
+      "id": "chat_0067",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ],
+        "village_food": "plenty"
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O celeiro tá estufado!"
+        },
+        {
+          "who": "b",
+          "text": "Trigo sobrando até no chão."
+        },
+        {
+          "who": "a",
+          "text": "Esse ano ninguém passa fome."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "village_food": "plenty"
+      }
+    },
+    {
+      "id": "chat_0068",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "innkeeper",
+          "merchant"
+        ],
+        "village_food": "plenty"
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "innkeeper"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A farinha tá barata hoje."
+        },
+        {
+          "who": "b",
+          "text": "Barata e boa. Levo dois sacos."
+        },
+        {
+          "who": "a",
+          "text": "Aproveita que a colheita foi grande."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "village_food": "plenty"
+      }
+    },
+    {
+      "id": "chat_0069",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "villager",
+          "leader"
+        ],
+        "village_food": "plenty"
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A vila tem comida de sobra."
+        },
+        {
+          "who": "b",
+          "text": "Então a festa pode ser maior."
+        },
+        {
+          "who": "a",
+          "text": "O povo trabalhou pra isso."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "village_food": "plenty"
+      }
+    },
+    {
+      "id": "chat_0070",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher",
+          "farmer",
+          "innkeeper"
+        ],
+        "village_food": "plenty"
+      },
+      "with": {
+        "role": [
+          "fisher",
+          "farmer",
+          "innkeeper"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Com tanto trigo, até o peixe vira troco."
+        },
+        {
+          "who": "b",
+          "text": "Melhor sobrar do que faltar."
+        },
+        {
+          "who": "a",
+          "text": "Concordo. Que dure o inverno."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "village_food": "plenty"
+      }
+    },
+    {
+      "id": "chat_0071",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "farmer",
+          "healer",
+          "innkeeper",
+          "leader"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Nasceu o bebê da família, soube?"
+        },
+        {
+          "who": "b",
+          "text": "Soube. A casa tá cheia de gente."
+        },
+        {
+          "who": "a",
+          "text": "Que cresça com saúde."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "has_newborn": true
+      }
+    },
+    {
+      "id": "chat_0072",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "farmer",
+          "healer",
+          "innkeeper",
+          "leader"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O choro do recém-nascido não deixa ninguém dormir."
+        },
+        {
+          "who": "b",
+          "text": "Mas é um choro bom de ouvir."
+        },
+        {
+          "who": "a",
+          "text": "Verdade. A vila fica mais viva."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "has_newborn": true
+      }
+    },
+    {
+      "id": "chat_0073",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "farmer",
+          "healer",
+          "innkeeper",
+          "leader"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Já escolheram o nome do bebê?"
+        },
+        {
+          "who": "b",
+          "text": "Ainda estão decidindo."
+        },
+        {
+          "who": "a",
+          "text": "Que escolham um nome forte."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "has_newborn": true
+      }
+    },
+    {
+      "id": "chat_0074",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "farmer",
+          "healer",
+          "innkeeper",
+          "leader"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A parteira saiu cansada da casa."
+        },
+        {
+          "who": "b",
+          "text": "Trabalho difícil e abençoado."
+        },
+        {
+          "who": "a",
+          "text": "Ainda bem que deu tudo certo."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "has_newborn": true
+      }
+    },
+    {
+      "id": "chat_0075",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "farmer",
+          "healer",
+          "innkeeper",
+          "leader"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Tem roupa sobrando pra doar ao bebê?"
+        },
+        {
+          "who": "b",
+          "text": "Tenho umas mantas boas."
+        },
+        {
+          "who": "a",
+          "text": "Levo hoje mesmo pra família."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "has_newborn": true
+      }
+    },
+    {
+      "id": "chat_0076",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "farmer",
+          "healer",
+          "innkeeper",
+          "leader"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A vila ganhou mais uma boca pra alimentar."
+        },
+        {
+          "who": "b",
+          "text": "E mais um par de mãos no futuro."
+        },
+        {
+          "who": "a",
+          "text": "Boa forma de ver a coisa."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "has_newborn": true
+      }
+    },
+    {
+      "id": "rio_0077",
+      "intent": "npc_chat",
+      "tags": {
+        "village": "brasa",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "villager",
+          "merchant"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Olhou o rio hoje? A água tá escura."
+        },
+        {
+          "who": "b",
+          "text": "Escura e com gosto estranho."
+        },
+        {
+          "who": "a",
+          "text": "Isso vem da mina, tenho certeza."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "river_stained": true
+      }
+    },
+    {
+      "id": "rio_0078",
+      "intent": "npc_chat",
+      "tags": {
+        "village": "brasa",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "villager",
+          "merchant"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Os peixes sumiram da margem."
+        },
+        {
+          "who": "b",
+          "text": "Nem rede vazia tá voltando."
+        },
+        {
+          "who": "a",
+          "text": "Tem algo errado lá em cima."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "river_stained": true
+      }
+    },
+    {
+      "id": "rio_0079",
+      "intent": "npc_chat",
+      "tags": {
+        "village": "brasa",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "villager",
+          "merchant"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A espuma branca tomou conta do rio."
+        },
+        {
+          "who": "b",
+          "text": "Meu filho não pode nem chegar perto."
+        },
+        {
+          "who": "a",
+          "text": "Alguém precisa resolver isso."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "river_stained": true
+      }
+    },
+    {
+      "id": "rio_0080",
+      "intent": "npc_chat",
+      "tags": {
+        "village": "brasa",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "villager",
+          "merchant"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O rio tá manchado de novo."
+        },
+        {
+          "who": "b",
+          "text": "De novo? Isso não é natural."
+        },
+        {
+          "who": "a",
+          "text": "A mina velha tá mexendo com a água."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "river_stained": true
+      }
+    },
+    {
+      "id": "rio_0081",
+      "intent": "npc_chat",
+      "tags": {
+        "village": "brasa",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "villager",
+          "merchant"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Antes o rio era limpo, lembra?"
+        },
+        {
+          "who": "b",
+          "text": "Lembro. Dava pra ver o fundo."
+        },
+        {
+          "who": "a",
+          "text": "Hoje só se vê sujeira."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "river_stained": true
+      }
+    },
+    {
+      "id": "rio_0082",
+      "intent": "npc_chat",
+      "tags": {
+        "village": "brasa",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "villager",
+          "merchant"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Os animais tão com medo da margem."
+        },
+        {
+          "who": "b",
+          "text": "Até o gado recua."
+        },
+        {
+          "who": "a",
+          "text": "A vila precisa de ajuda."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "river_stained": true
+      }
+    },
+    {
+      "id": "rio_0083",
+      "intent": "npc_chat",
+      "tags": {
+        "village": "brasa",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "villager",
+          "merchant"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A lavadeira não lava mais no rio."
+        },
+        {
+          "who": "b",
+          "text": "Fez bem. A água tá doente."
+        },
+        {
+          "who": "a",
+          "text": "E a doença sobe pra vila."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "river_stained": true
+      }
+    },
+    {
+      "id": "rio_0084",
+      "intent": "npc_chat",
+      "tags": {
+        "village": "brasa",
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "villager",
+          "merchant"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Se a mina fechar, o rio melhora?"
+        },
+        {
+          "who": "b",
+          "text": "Tomara que sim. Já passou da hora."
+        },
+        {
+          "who": "a",
+          "text": "Alguém tem que tomar uma atitude."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "river_stained": true
+      }
+    },
+    {
+      "id": "fama_0085",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "theft",
+          "crime_reported"
+        ],
+        "rep": [
+          "distrusted",
+          "hated"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Dizem que o viajante tem mão leve."
+        },
+        {
+          "who": "b",
+          "text": "Mão leve? Ele roubou alguém?"
+        },
+        {
+          "who": "a",
+          "text": "Melhor guardar as bolsas quando ele passa."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "distrusted",
+          "hated"
+        ]
+      }
+    },
+    {
+      "id": "fama_0086",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "theft"
+        ],
+        "rep": [
+          "neutral",
+          "distrusted"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Comentam que uma bolsa sumiu no mercado."
+        },
+        {
+          "who": "b",
+          "text": "E apontam para o recém-chegado?"
+        },
+        {
+          "who": "a",
+          "text": "Ninguém viu nada, mas todos falam."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "neutral",
+          "distrusted"
+        ]
+      }
+    },
+    {
+      "id": "fama_0087",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "crime_reported"
+        ],
+        "rep": [
+          "distrusted",
+          "hated"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A guarda anda de olho no viajante."
+        },
+        {
+          "who": "b",
+          "text": "Ele fez algo grave?"
+        },
+        {
+          "who": "a",
+          "text": "Dizem que tem denúncia contra ele."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "distrusted",
+          "hated"
+        ]
+      }
+    },
+    {
+      "id": "fama_0088",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "kill_npc",
+          "npc_dead"
+        ],
+        "rep": [
+          "hated"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Aquele viajante matou alguém, ouviu?"
+        },
+        {
+          "who": "b",
+          "text": "Ouvi e não quero nem perto."
+        },
+        {
+          "who": "a",
+          "text": "A vila inteira tá assustada."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "hated"
+        ]
+      }
+    },
+    {
+      "id": "fama_0089",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "judged"
+        ],
+        "rep": [
+          "neutral",
+          "distrusted"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O viajante já passou por julgamento."
+        },
+        {
+          "who": "b",
+          "text": "E saiu livre ou condenado?"
+        },
+        {
+          "who": "a",
+          "text": "Dizem que saiu marcado."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "neutral",
+          "distrusted"
+        ]
+      }
+    },
+    {
+      "id": "fama_0090",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "kill"
+        ],
+        "rep": [
+          "neutral",
+          "liked"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O viajante enfrentou bichos por aí."
+        },
+        {
+          "who": "b",
+          "text": "E voltou inteiro?"
+        },
+        {
+          "who": "a",
+          "text": "Voltou. Isso já diz algo."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "neutral",
+          "liked"
+        ]
+      }
+    },
+    {
+      "id": "fama_0091",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "boss_kill"
+        ],
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Dizem que o viajante derrubou uma fera."
+        },
+        {
+          "who": "b",
+          "text": "Sozinho?"
+        },
+        {
+          "who": "a",
+          "text": "Foi o que contam. A vila agradece."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      }
+    },
+    {
+      "id": "fama_0092",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "saved_npc"
+        ],
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O viajante salvou gente da vila."
+        },
+        {
+          "who": "b",
+          "text": "Salvou mesmo?"
+        },
+        {
+          "who": "a",
+          "text": "É o que dizem os que viram."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      }
+    },
+    {
+      "id": "fama_0093",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "fed_village"
+        ],
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Na falta de comida, o viajante ajudou."
+        },
+        {
+          "who": "b",
+          "text": "Trouxe o quê?"
+        },
+        {
+          "who": "a",
+          "text": "Trouxe comida. Isso vale ouro."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      }
+    },
+    {
+      "id": "fama_0094",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "helped"
+        ],
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O viajante anda ajudando o povo."
+        },
+        {
+          "who": "b",
+          "text": "Ajuda boa ou interesseira?"
+        },
+        {
+          "who": "a",
+          "text": "Por enquanto, só tenho a agradecer."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      }
+    },
+    {
+      "id": "fama_0095",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "quest_done"
+        ],
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O viajante resolveu um problema da vila."
+        },
+        {
+          "who": "b",
+          "text": "Resolveu de vez?"
+        },
+        {
+          "who": "a",
+          "text": "Pelo menos sumiu o barulho."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      }
+    },
+    {
+      "id": "fama_0096",
+      "intent": "npc_chat",
+      "tags": {
+        "deed": [
+          "theft",
+          "boss_kill"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "with": {
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Falam tanto do viajante que cansa."
+        },
+        {
+          "who": "b",
+          "text": "Uns dizem herói, outros dizem ladrão."
+        },
+        {
+          "who": "a",
+          "text": "A verdade depende de quem conta."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "rep": [
+          "neutral"
+        ]
+      }
+    },
+    {
+      "id": "fofoca_0097",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "innkeeper",
+          "fisher",
+          "merchant",
+          "farmer"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "merchant",
+          "healer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Soube que o prefeito quer mudar a feira."
+        },
+        {
+          "who": "b",
+          "text": "Isso é verdade ou boato?"
+        },
+        {
+          "who": "a",
+          "text": "Boato não é. Meu primo trabalha lá."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fofoca_0098",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "innkeeper",
+          "fisher",
+          "merchant",
+          "farmer"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "merchant",
+          "healer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Dizem que tem gente nova morando na colina."
+        },
+        {
+          "who": "b",
+          "text": "Ninguém viu essa gente."
+        },
+        {
+          "who": "a",
+          "text": "Por isso mesmo é estranho."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fofoca_0099",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "innkeeper",
+          "fisher",
+          "merchant",
+          "farmer"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "merchant",
+          "healer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O ferreiro teria recusado uma encomenda."
+        },
+        {
+          "who": "b",
+          "text": "Recusou por quê?"
+        },
+        {
+          "who": "a",
+          "text": "Dizem que era pra alguém perigoso."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fofoca_0100",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "innkeeper",
+          "fisher",
+          "merchant",
+          "farmer"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "merchant",
+          "healer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Ouvi que a ponte tá com rachadura."
+        },
+        {
+          "who": "b",
+          "text": "Rachadura pequena ou grande?"
+        },
+        {
+          "who": "a",
+          "text": "Grande o bastante pra preocupar."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fofoca_0101",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "innkeeper",
+          "fisher",
+          "merchant",
+          "farmer"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "merchant",
+          "healer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Tem quem diga que a floresta tá assombrada."
+        },
+        {
+          "who": "b",
+          "text": "Assombrada ou cheia de bicho?"
+        },
+        {
+          "who": "a",
+          "text": "As duas coisas, talvez."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fofoca_0102",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "innkeeper",
+          "fisher",
+          "merchant",
+          "farmer"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "merchant",
+          "healer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O vizinho vendeu a colheita antes da hora."
+        },
+        {
+          "who": "b",
+          "text": "Vendeu por que?"
+        },
+        {
+          "who": "a",
+          "text": "Precisava do dinheiro. Não espalha."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fofoca_0103",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "innkeeper",
+          "fisher",
+          "merchant",
+          "farmer"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "merchant",
+          "healer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Dizem que o líder não dorme direito."
+        },
+        {
+          "who": "b",
+          "text": "Problema de vila tira o sono."
+        },
+        {
+          "who": "a",
+          "text": "Melhor a gente ajudar mais."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "fofoca_0104",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "innkeeper",
+          "fisher",
+          "merchant",
+          "farmer"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "guard",
+          "merchant",
+          "healer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A vila vizinha mandou mensageiro?"
+        },
+        {
+          "who": "b",
+          "text": "Mandou, mas ninguém sabe o motivo."
+        },
+        {
+          "who": "a",
+          "text": "Notícia ruim costuma viajar rápido."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vinculo_0105",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "villager",
+          "guard",
+          "fisher"
+        ]
+      },
+      "with": {
+        "bond": "confia",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Fala baixo, {other}, mas eu confio em ti."
+        },
+        {
+          "who": "b",
+          "text": "Pode falar. Ninguém tá ouvindo."
+        },
+        {
+          "who": "a",
+          "text": "Então escuta o que eu descobri."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vinculo_0106",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ]
+      },
+      "with": {
+        "bond": "amigo de infância",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Lembra quando a gente caía no rio?"
+        },
+        {
+          "who": "b",
+          "text": "Lembro. E o pai brigava depois."
+        },
+        {
+          "who": "a",
+          "text": "Bons tempos, {other}."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vinculo_0107",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "villager",
+          "healer"
+        ]
+      },
+      "with": {
+        "bond": "amiga de infância",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A gente brigava por qualquer coisa, né?"
+        },
+        {
+          "who": "b",
+          "text": "E sempre voltava a falar no mesmo dia."
+        },
+        {
+          "who": "a",
+          "text": "Amizade antiga é assim."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vinculo_0108",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard",
+          "farmer",
+          "villager"
+        ]
+      },
+      "with": {
+        "bond": "protege",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Se algo acontecer, me chama."
+        },
+        {
+          "who": "b",
+          "text": "Não precisa se preocupar comigo."
+        },
+        {
+          "who": "a",
+          "text": "Preciso sim. É o que eu faço."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vinculo_0109",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "fisher",
+          "villager"
+        ]
+      },
+      "with": {
+        "bond": "ajuda na roça",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Amanhã eu te ajudo na colheita."
+        },
+        {
+          "who": "b",
+          "text": "Sério? Tô atrasado."
+        },
+        {
+          "who": "a",
+          "text": "Combinado. Levo minha enxada."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vinculo_0110",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "merchant",
+          "innkeeper"
+        ]
+      },
+      "with": {
+        "bond": "acha que ela exagera",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Ela exagerou de novo na história?"
+        },
+        {
+          "who": "b",
+          "text": "Um pouco. Mas o fundo é verdade."
+        },
+        {
+          "who": "a",
+          "text": "Sempre é, {other}."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vinculo_0111",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "healer",
+          "villager",
+          "seer"
+        ]
+      },
+      "with": {
+        "bond": "consulta",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Aquele remédio ajudou mesmo."
+        },
+        {
+          "who": "b",
+          "text": "Fico feliz. Volta se piorar."
+        },
+        {
+          "who": "a",
+          "text": "Volto sim, sem falta."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vinculo_0112",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "blacksmith",
+          "farmer"
+        ]
+      },
+      "with": {
+        "bond": "mestra",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O que a mestra disse faz sentido."
+        },
+        {
+          "who": "b",
+          "text": "Ela já viu muito."
+        },
+        {
+          "who": "a",
+          "text": "Melhor ouvir quem sabe."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "especie_0113",
+      "intent": "npc_chat",
+      "tags": {
+        "species": "dwarf",
+        "role": [
+          "blacksmith",
+          "merchant",
+          "guard",
+          "farmer"
+        ]
+      },
+      "with": {
+        "species": "dwarf",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Pedra boa não mente, {other}."
+        },
+        {
+          "who": "b",
+          "text": "Pedra boa também não fala."
+        },
+        {
+          "who": "a",
+          "text": "Por isso eu confio nela."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "especie_0114",
+      "intent": "npc_chat",
+      "tags": {
+        "species": "dwarf",
+        "role": [
+          "blacksmith",
+          "merchant",
+          "guard"
+        ]
+      },
+      "with": {
+        "species": "human",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Humano tem pressa até pra descansar."
+        },
+        {
+          "who": "b",
+          "text": "Alguém precisa correr, não é?"
+        },
+        {
+          "who": "a",
+          "text": "Correr demais derruba."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "especie_0115",
+      "intent": "npc_chat",
+      "tags": {
+        "species": "human",
+        "role": [
+          "farmer",
+          "villager",
+          "guard",
+          "merchant"
+        ]
+      },
+      "with": {
+        "species": "dwarf",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Anão guarda rancor por anos."
+        },
+        {
+          "who": "b",
+          "text": "Guardo o que merece ser lembrado."
+        },
+        {
+          "who": "a",
+          "text": "Não nego que seja verdade."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "especie_0116",
+      "intent": "npc_chat",
+      "tags": {
+        "species": "human",
+        "role": [
+          "villager",
+          "farmer",
+          "innkeeper"
+        ]
+      },
+      "with": {
+        "species": "fairy",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Fada ri de tudo, até do sério."
+        },
+        {
+          "who": "b",
+          "text": "Rir ajuda a viver, {other}."
+        },
+        {
+          "who": "a",
+          "text": "Desde que não ria da gente."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "especie_0117",
+      "intent": "npc_chat",
+      "tags": {
+        "species": "fairy",
+        "role": [
+          "villager",
+          "healer",
+          "seer"
+        ]
+      },
+      "with": {
+        "species": "human",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Humano esquece de olhar o céu."
+        },
+        {
+          "who": "b",
+          "text": "Olho o suficiente pra trabalhar."
+        },
+        {
+          "who": "a",
+          "text": "Olha mais um pouco. Vale a pena."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "especie_0118",
+      "intent": "npc_chat",
+      "tags": {
+        "species": "dragon",
+        "role": [
+          "guard",
+          "leader",
+          "villager"
+        ]
+      },
+      "with": {
+        "species": "human",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Dragão não esquece uma ofensa."
+        },
+        {
+          "who": "b",
+          "text": "Sorte que a minha foi pequena."
+        },
+        {
+          "who": "a",
+          "text": "Foi. Desta vez."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "especie_0119",
+      "intent": "npc_chat",
+      "tags": {
+        "species": "human",
+        "role": [
+          "farmer",
+          "fisher",
+          "villager"
+        ]
+      },
+      "with": {
+        "species": "lunari",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Lunari entende a noite melhor que a gente."
+        },
+        {
+          "who": "b",
+          "text": "A noite fala baixo, mas fala."
+        },
+        {
+          "who": "a",
+          "text": "Eu só ouço grilos."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "especie_0120",
+      "intent": "npc_chat",
+      "tags": {
+        "species": "lunari",
+        "role": [
+          "seer",
+          "villager",
+          "fisher"
+        ]
+      },
+      "with": {
+        "species": "human",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A lua tá cheia, o rio responde."
+        },
+        {
+          "who": "b",
+          "text": "Responde como?"
+        },
+        {
+          "who": "a",
+          "text": "Com mais peixe e mais sombra."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "especie_0121",
+      "intent": "npc_chat",
+      "tags": {
+        "species": "ferrugem",
+        "role": [
+          "blacksmith",
+          "merchant",
+          "villager"
+        ]
+      },
+      "with": {
+        "species": "human",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Ferrugem sabe o peso do metal."
+        },
+        {
+          "who": "b",
+          "text": "E o metal sabe o peso do trabalho."
+        },
+        {
+          "who": "a",
+          "text": "Boa resposta, {other}."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "especie_0122",
+      "intent": "npc_chat",
+      "tags": {
+        "species": "human",
+        "role": [
+          "villager",
+          "farmer",
+          "guard"
+        ]
+      },
+      "with": {
+        "species": "ferrugem",
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Parece que a forja nunca esfria."
+        },
+        {
+          "who": "b",
+          "text": "Esfria, mas eu não deixo."
+        },
+        {
+          "who": "a",
+          "text": "Cada um com seu jeito."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "pista_0123",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "merchant",
+          "innkeeper"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Osvaldo saiu tarde de novo ontem."
+        },
+        {
+          "who": "b",
+          "text": "Tarde pra onde?"
+        },
+        {
+          "who": "a",
+          "text": "Não falou. Levou uma trouxa pesada."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "quest_node": {
+          "sombras_mina": [
+            "ouvir_brida",
+            "investigar_mina"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pista_0124",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "fisher",
+          "villager"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard",
+          "villager",
+          "merchant"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Tem luz estranha na mina à noite."
+        },
+        {
+          "who": "b",
+          "text": "Luz de quê?"
+        },
+        {
+          "who": "a",
+          "text": "Azulada. Some quando a gente chega perto."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "knows": [
+          "luz_mina_velha"
+        ]
+      }
+    },
+    {
+      "id": "pista_0125",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard",
+          "villager",
+          "leader"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard",
+          "farmer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A guarda pediu pra ninguém rondar a mina."
+        },
+        {
+          "who": "b",
+          "text": "Por causa da luz?"
+        },
+        {
+          "who": "a",
+          "text": "Por causa do que tem lá dentro."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "quest": {
+          "sombras_mina": [
+            "active"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pista_0126",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher",
+          "farmer",
+          "villager"
+        ]
+      },
+      "with": {
+        "role": [
+          "fisher",
+          "farmer",
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O rio tá diferente perto da mina."
+        },
+        {
+          "who": "b",
+          "text": "Diferente como?"
+        },
+        {
+          "who": "a",
+          "text": "A água esquenta e volta escura."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "quest": {
+          "sombras_mina": [
+            "active"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pista_0127",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "merchant",
+          "villager"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O celeiro tá vazio. Alguém devia ajudar."
+        },
+        {
+          "who": "b",
+          "text": "Quem tem semente ainda pode plantar."
+        },
+        {
+          "who": "a",
+          "text": "Se a colheita vier, a vila respira."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "quest": {
+          "brasa_supply": [
+            "active"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pista_0128",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant",
+          "fisher",
+          "villager"
+        ]
+      },
+      "with": {
+        "role": [
+          "merchant",
+          "fisher",
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Vi um mapa estranho na banca de Osvaldo."
+        },
+        {
+          "who": "b",
+          "text": "Mapa de onde?"
+        },
+        {
+          "who": "a",
+          "text": "Da curva do rio. Ele guardou rápido."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "quest": {
+          "main_fenda_fluxo": [
+            "active"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pista_0129",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "worker",
+          "farmer"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "fisher",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Mira anda anotando tudo sobre o rio."
+        },
+        {
+          "who": "b",
+          "text": "Ela acha que é coisa antiga?"
+        },
+        {
+          "who": "a",
+          "text": "Acha. E parece preocupada."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "knows": [
+          "fenda_sinais"
+        ]
+      }
+    },
+    {
+      "id": "pista_0130",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard",
+          "villager",
+          "leader"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard",
+          "villager",
+          "farmer"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Dizem que a fenda tem um selo."
+        },
+        {
+          "who": "b",
+          "text": "Selo de quê?"
+        },
+        {
+          "who": "a",
+          "text": "De pedra. Se quebrar, o rio lembra."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "quest": {
+          "main_fenda_fluxo": [
+            "active"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pista_0131",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith",
+          "merchant",
+          "villager"
+        ]
+      },
+      "with": {
+        "role": [
+          "blacksmith",
+          "farmer",
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O ferreiro recebeu pedido de ferraduras demais."
+        },
+        {
+          "who": "b",
+          "text": "Pra quê tanta?"
+        },
+        {
+          "who": "a",
+          "text": "Não perguntei. Pagaram adiantado."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "quest": {
+          "brasa_defesa": [
+            "active"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pista_0132",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher",
+          "farmer",
+          "villager"
+        ]
+      },
+      "with": {
+        "role": [
+          "fisher",
+          "farmer",
+          "guard"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A ponte range mais que ontem."
+        },
+        {
+          "who": "b",
+          "text": "Madeira velha ou pressa demais?"
+        },
+        {
+          "who": "a",
+          "text": "As duas coisas. Alguém devia olhar."
+        }
+      ],
+      "weight": 1,
+      "conditions": {
+        "quest": {
+          "ponte_raiz": [
+            "active"
+          ]
+        }
+      }
+    },
+    {
+      "id": "via_0133",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant",
+          "fisher"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "role": [
+          "merchant",
+          "fisher"
+        ],
+        "same_village": false
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "De onde veio, {other}?"
+        },
+        {
+          "who": "b",
+          "text": "Da estrada do norte, atrás de sal."
+        },
+        {
+          "who": "a",
+          "text": "Então trouxe notícia de longe."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "via_0134",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "farmer",
+          "guard"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "role": [
+          "villager",
+          "farmer",
+          "guard"
+        ],
+        "same_village": false
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Boa noite, viajante. A estrada tá calma?"
+        },
+        {
+          "who": "b",
+          "text": "Calma até demais."
+        },
+        {
+          "who": "a",
+          "text": "Então ande com cuidado."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vila_0135",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "villager"
+        ],
+        "phase": [
+          "dawn"
+        ],
+        "village": "limoeiro"
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O cheiro de limão tá forte hoje."
+        },
+        {
+          "who": "b",
+          "text": "É a florada nova."
+        },
+        {
+          "who": "a",
+          "text": "Bom sinal pra colheita."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vila_0136",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "fisher",
+          "villager"
+        ],
+        "phase": [
+          "day"
+        ],
+        "village": "mare"
+      },
+      "with": {
+        "role": [
+          "fisher",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A maré subiu antes da hora."
+        },
+        {
+          "who": "b",
+          "text": "E traz peixe ou traz vento?"
+        },
+        {
+          "who": "a",
+          "text": "Traz os dois, {other}."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vila_0137",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "blacksmith",
+          "villager"
+        ],
+        "phase": [
+          "day"
+        ],
+        "village": "forjapreta"
+      },
+      "with": {
+        "role": [
+          "blacksmith",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "A forja tá cantando alto hoje."
+        },
+        {
+          "who": "b",
+          "text": "É aço bom ou pressa?"
+        },
+        {
+          "who": "a",
+          "text": "Um pouco dos dois."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "vila_0138",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "merchant",
+          "villager"
+        ],
+        "phase": [
+          "dusk"
+        ],
+        "village": "porto_sal"
+      },
+      "with": {
+        "role": [
+          "merchant",
+          "worker",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "O sal chegou no fim da tarde."
+        },
+        {
+          "who": "b",
+          "text": "Então amanhã tem peixe conservado."
+        },
+        {
+          "who": "a",
+          "text": "E tem preço novo também."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "humor_0139",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard",
+          "villager"
+        ],
+        "phase": [
+          "night"
+        ],
+        "mood": [
+          "scared"
+        ]
+      },
+      "with": {
+        "role": [
+          "guard",
+          "villager"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Ouviu isso atrás do muro?"
+        },
+        {
+          "who": "b",
+          "text": "Foi só o vento, {other}."
+        },
+        {
+          "who": "a",
+          "text": "Torço pra ser."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "humor_0140",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "farmer",
+          "fisher"
+        ],
+        "phase": [
+          "day"
+        ],
+        "mood": [
+          "happy"
+        ]
+      },
+      "with": {
+        "role": [
+          "farmer",
+          "fisher"
+        ],
+        "sex": [
+          "f",
+          "m"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Hoje o trabalho rendeu, {other}!"
+        },
+        {
+          "who": "b",
+          "text": "Rendeu mesmo. Dá gosto de ver."
+        },
+        {
+          "who": "a",
+          "text": "Que amanhã seja igual."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "humor_0141",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "villager",
+          "farmer",
+          "guard"
+        ],
+        "phase": [
+          "dusk"
+        ]
+      },
+      "with": {
+        "mood": [
+          "tired",
+          "neutral"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Foi um dia comprido, {other}."
+        },
+        {
+          "who": "b",
+          "text": "Comprido e pesado."
+        },
+        {
+          "who": "a",
+          "text": "Amanhã a gente descansa."
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "id": "humor_0142",
+      "intent": "npc_chat",
+      "tags": {
+        "role": [
+          "guard",
+          "merchant",
+          "villager"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "with": {
+        "mood": [
+          "angry"
+        ],
+        "same_village": true
+      },
+      "lines": [
+        {
+          "who": "a",
+          "text": "Calma, {other}. O dia já é ruim."
+        },
+        {
+          "who": "b",
+          "text": "Ruim e ainda tem gente enchendo."
+        },
+        {
+          "who": "a",
+          "text": "Respira fundo antes de falar."
+        }
+      ],
+      "weight": 1
+    }
+  ]
+}

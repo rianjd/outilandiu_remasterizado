@@ -1,0 +1,2514 @@
+{
+  "intent": "small_talk",
+  "count": 66,
+  "entries": [
+    {
+      "id": "small_87e23ed000",
+      "intent": "small_talk",
+      "text": "A terra tá meio teimosa esse ano.",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "shrug",
+        "laugh",
+        "sigh"
+      ]
+    },
+    {
+      "id": "small_3058b43c94",
+      "intent": "small_talk",
+      "text": "Tenho que acordar cedo amanhã de novo.",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "shrug",
+        "laugh",
+        "sigh"
+      ]
+    },
+    {
+      "id": "small_f14f84e394",
+      "intent": "small_talk",
+      "text": "O bicho mexeu na cerca outra vez.",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "shrug",
+        "laugh",
+        "sigh"
+      ]
+    },
+    {
+      "id": "small_b4cafe1c99",
+      "intent": "small_talk",
+      "text": "Se a chuva ajudar, dá bom.",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "shrug",
+        "laugh",
+        "sigh"
+      ]
+    },
+    {
+      "id": "small_9615148447",
+      "intent": "small_talk",
+      "text": "Minhas costas tão acabadas.",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "shrug",
+        "laugh",
+        "sigh"
+      ]
+    },
+    {
+      "id": "small_af1f711fe7",
+      "intent": "small_talk",
+      "text": "Tô cansado, mas fazer o quê.",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "shrug",
+        "laugh",
+        "sigh"
+      ]
+    },
+    {
+      "id": "small_1d8585c916",
+      "intent": "small_talk",
+      "text": "Você entende de planta?",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "shrug",
+        "laugh",
+        "sigh"
+      ]
+    },
+    {
+      "id": "small_dee8291817",
+      "intent": "small_talk",
+      "text": "A vida aqui é simples. E pesada.",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "shrug",
+        "laugh",
+        "sigh"
+      ]
+    },
+    {
+      "id": "small_3252326141",
+      "intent": "small_talk",
+      "text": "Nem todo dia é igual na roça.",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "shrug",
+        "laugh",
+        "sigh"
+      ]
+    },
+    {
+      "id": "small_4cd3ce8340",
+      "intent": "small_talk",
+      "text": "O rio tá estranho hoje.",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_5a2471301e",
+      "intent": "small_talk",
+      "text": "Quase peguei um grandão ontem.",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_bb03bad76e",
+      "intent": "small_talk",
+      "text": "Cheiro de peixe não sai nunca, né.",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_64a8183b9d",
+      "intent": "small_talk",
+      "text": "O peixe some quando você mais precisa.",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_8ff94e8534",
+      "intent": "small_talk",
+      "text": "Cê pesca?",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_873c9343bf",
+      "intent": "small_talk",
+      "text": "Melhor pescar do que ficar parado.",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_13448ffd58",
+      "intent": "small_talk",
+      "text": "A água conta coisa se você prestar atenção.",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_5aef49d1d2",
+      "intent": "small_talk",
+      "text": "Perdi uma isca boa ontem.",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_a49e201e08",
+      "intent": "small_talk",
+      "text": "Tô de olho.",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "sigh",
+        "shrug",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_c7f84cbf1a",
+      "intent": "small_talk",
+      "text": "Ronda longa hoje.",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "sigh",
+        "shrug",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_f619204476",
+      "intent": "small_talk",
+      "text": "Se vir algo estranho, me fala.",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "sigh",
+        "shrug",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_280dfa9ab7",
+      "intent": "small_talk",
+      "text": "Não confio nesse silêncio.",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "sigh",
+        "shrug",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_836471049e",
+      "intent": "small_talk",
+      "text": "Meu pé tá doendo, mas não posso parar.",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "sigh",
+        "shrug",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_380c2f990c",
+      "intent": "small_talk",
+      "text": "Já vi coisa pior.",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "sigh",
+        "shrug",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_f9fdc62cb6",
+      "intent": "small_talk",
+      "text": "Fica atento por aí.",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "sigh",
+        "shrug",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_1efeadbb43",
+      "intent": "small_talk",
+      "text": "Aqui é calmo. Gosto assim.",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "sigh",
+        "shrug",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_635ac360e8",
+      "intent": "small_talk",
+      "text": "Ninguém entra sem eu ver.",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod",
+        "sigh",
+        "shrug",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_63e667fbca",
+      "intent": "small_talk",
+      "text": "Tô com coisa boa hoje.",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug",
+        "sigh",
+        "none",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_e7ad49ca34",
+      "intent": "small_talk",
+      "text": "Se precisar de algo, fala.",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug",
+        "sigh",
+        "none",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_8c580ee98f",
+      "intent": "small_talk",
+      "text": "Preço justo, sem enrolação.",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug",
+        "sigh",
+        "none",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_5f45b06b1e",
+      "intent": "small_talk",
+      "text": "Já rodei muito pra chegar aqui.",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug",
+        "sigh",
+        "none",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_11d17deaf2",
+      "intent": "small_talk",
+      "text": "Tem dias que não vendo nada.",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug",
+        "sigh",
+        "none",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_4245bb2ee8",
+      "intent": "small_talk",
+      "text": "Quer ver o que tenho?",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug",
+        "sigh",
+        "none",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_2ccdf787f6",
+      "intent": "small_talk",
+      "text": "Negócio é negócio, né.",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug",
+        "sigh",
+        "none",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_a6e20ccf6f",
+      "intent": "small_talk",
+      "text": "Sempre aparece alguém precisando de algo.",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug",
+        "sigh",
+        "none",
+        "laugh"
+      ]
+    },
+    {
+      "id": "small_0dd8887600",
+      "intent": "small_talk",
+      "text": "Quer comer alguma coisa?",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_33a616fc91",
+      "intent": "small_talk",
+      "text": "Tem cama limpa lá dentro.",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_b51a3870d6",
+      "intent": "small_talk",
+      "text": "Sempre chega gente com história pra contar.",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_e5a5775726",
+      "intent": "small_talk",
+      "text": "Hoje o dia foi cheio.",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_398bda446e",
+      "intent": "small_talk",
+      "text": "Se quiser descansar, pode ficar.",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_dff532d738",
+      "intent": "small_talk",
+      "text": "A comida tá simples, mas tá boa.",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_2746659855",
+      "intent": "small_talk",
+      "text": "Você parece cansado.",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_ca0e634012",
+      "intent": "small_talk",
+      "text": "Viaja muito?",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_e572fd10cb",
+      "intent": "small_talk",
+      "text": "Dia igual aos outros.",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_3c971a5cc9",
+      "intent": "small_talk",
+      "text": "Conheço todo mundo aqui.",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_5493c2f018",
+      "intent": "small_talk",
+      "text": "Às vezes enjoa, mas é casa.",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_10ccf7e883",
+      "intent": "small_talk",
+      "text": "Você é novo por aqui?",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_c6705be4fa",
+      "intent": "small_talk",
+      "text": "Tá precisando de algo?",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_d39004720e",
+      "intent": "small_talk",
+      "text": "Aqui a gente se vira.",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_e028513ef3",
+      "intent": "small_talk",
+      "text": "Ouvi um barulho estranho ontem.",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_f3e2e5cf59",
+      "intent": "small_talk",
+      "text": "A vida segue.",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "shrug",
+        "nod",
+        "laugh",
+        "sigh",
+        "none"
+      ]
+    },
+    {
+      "id": "small_3c55037ff0",
+      "intent": "small_talk",
+      "text": "Mão calejada, mas orgulhosa.",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "laugh",
+        "shrug",
+        "sigh",
+        "nod"
+      ]
+    },
+    {
+      "id": "small_b7e991286e",
+      "intent": "small_talk",
+      "text": "Se quebrar algo, traz aqui.",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "laugh",
+        "shrug",
+        "sigh",
+        "nod"
+      ]
+    },
+    {
+      "id": "small_0cf373a0a5",
+      "intent": "small_talk",
+      "text": "Metal bom é outra coisa.",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "laugh",
+        "shrug",
+        "sigh",
+        "nod"
+      ]
+    },
+    {
+      "id": "small_af4eb66d19",
+      "intent": "small_talk",
+      "text": "O fogo não perdoa bobeira.",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "laugh",
+        "shrug",
+        "sigh",
+        "nod"
+      ]
+    },
+    {
+      "id": "small_d1bd190088",
+      "intent": "small_talk",
+      "text": "Tô terminando uma peça.",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "laugh",
+        "shrug",
+        "sigh",
+        "nod"
+      ]
+    },
+    {
+      "id": "small_3a905828ee",
+      "intent": "small_talk",
+      "text": "Quer uma lâmina decente?",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "laugh",
+        "shrug",
+        "sigh",
+        "nod"
+      ]
+    },
+    {
+      "id": "small_5892bb0d39",
+      "intent": "small_talk",
+      "text": "Trabalho pesado, mas honesto.",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "laugh",
+        "shrug",
+        "sigh",
+        "nod"
+      ]
+    },
+    {
+      "id": "small_7b5e57579e",
+      "intent": "small_talk",
+      "text": "Nada como ferramenta bem feita.",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "laugh",
+        "shrug",
+        "sigh",
+        "nod"
+      ]
+    },
+    {
+      "id": "small_0537f2c735",
+      "intent": "small_talk",
+      "text": "Você tá bem?",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_90d5594c5f",
+      "intent": "small_talk",
+      "text": "Se doer, me procura.",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_bfca5e6038",
+      "intent": "small_talk",
+      "text": "Nem toda ferida é de faca.",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_1a540ec7dc",
+      "intent": "small_talk",
+      "text": "Erva errada faz estrago.",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_aca5976e8f",
+      "intent": "small_talk",
+      "text": "Já vi gente ignorar machucado e se dar mal.",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_367caa9d7c",
+      "intent": "small_talk",
+      "text": "Descanso também é remédio.",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_d28cf2e7a4",
+      "intent": "small_talk",
+      "text": "Bebe água. Sério.",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    },
+    {
+      "id": "small_576b2eb4b3",
+      "intent": "small_talk",
+      "text": "Tô com pouco remédio aqui.",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "laugh",
+        "sigh",
+        "shrug",
+        "none"
+      ]
+    }
+  ]
+}

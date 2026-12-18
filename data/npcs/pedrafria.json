@@ -1,0 +1,1039 @@
+{
+  "version": 1,
+  "village_id": "pedrafria",
+  "village_name": "Aldeia Pedrafria",
+  "biome": "snow",
+  "element": "agua",
+  "village_center": [
+    900,
+    1200
+  ],
+  "npcs": [
+    {
+      "id": "pedrafria_farmer_0001_kira",
+      "display_name": "Yorainfera",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ferano",
+      "sex": "f",
+      "age": 69,
+      "personality": {
+        "courage": 0.6,
+        "humor": 0.54,
+        "sociability": 0.56,
+        "honesty": 0.82,
+        "temper": 0.3,
+        "generosity": 0.74
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {
+        "pedrafria_guard_0002_safa": "confia"
+      },
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "chanel",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            561,
+            943
+          ]
+        ],
+        "farm": [
+          [
+            1195,
+            1167
+          ],
+          [
+            1226,
+            1183
+          ],
+          [
+            1211,
+            1150
+          ],
+          [
+            1155,
+            1181
+          ],
+          [
+            1222,
+            1198
+          ]
+        ],
+        "village": [
+          [
+            769,
+            1205
+          ],
+          [
+            890,
+            1281
+          ],
+          [
+            922,
+            1155
+          ]
+        ]
+      },
+      "village": "pedrafria",
+      "story": "Yorainfera conhece Aldeia Pedrafria desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A terra guarda o que ninguém conta."
+    },
+    {
+      "id": "pedrafria_guard_0002_safa",
+      "display_name": "Zirainfera",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "ferano",
+      "sex": "f",
+      "age": 25,
+      "personality": {
+        "courage": 0.87,
+        "humor": 0.31,
+        "sociability": 0.53,
+        "honesty": 0.77,
+        "temper": 0.71,
+        "generosity": 0.49
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {
+        "pedrafria_villager_0003_mirael": "confia"
+      },
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "chanel",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            839,
+            1515
+          ]
+        ],
+        "gate": [
+          [
+            860,
+            1606
+          ],
+          [
+            498,
+            1168
+          ],
+          [
+            1304,
+            1168
+          ],
+          [
+            902,
+            1205
+          ]
+        ],
+        "village": [
+          [
+            780,
+            1300
+          ],
+          [
+            940,
+            1246
+          ],
+          [
+            897,
+            1125
+          ]
+        ]
+      },
+      "village": "pedrafria",
+      "story": "Zirainfera conhece Aldeia Pedrafria desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "O posto vê mais do que a praça."
+    },
+    {
+      "id": "pedrafria_villager_0003_mirael",
+      "display_name": "Liraamage",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "mage",
+      "sex": "f",
+      "age": 51,
+      "personality": {
+        "courage": 0.35,
+        "humor": 0.38,
+        "sociability": 0.53,
+        "honesty": 0.47,
+        "temper": 0.5,
+        "generosity": 0.38
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "pedrafria_farmer_0004_fang": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "mage",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": "capuz"
+      },
+      "places": {
+        "home": [
+          [
+            1293,
+            1347
+          ]
+        ],
+        "village": [
+          [
+            813,
+            1202
+          ],
+          [
+            902,
+            1267
+          ],
+          [
+            901,
+            1117
+          ]
+        ],
+        "market": [
+          [
+            814,
+            1247
+          ],
+          [
+            846,
+            1144
+          ]
+        ]
+      },
+      "village": "pedrafria",
+      "story": "Liraamage conhece Aldeia Pedrafria desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "pedrafria_farmer_0004_fang",
+      "display_name": "Aroinfera",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ferano",
+      "sex": "m",
+      "age": 30,
+      "personality": {
+        "courage": 0.36,
+        "humor": 0.72,
+        "sociability": 0.38,
+        "honesty": 0.65,
+        "temper": 0.4,
+        "generosity": 0.63
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {
+        "pedrafria_villager_0005_vesna": "confia"
+      },
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "espetado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            643,
+            1198
+          ]
+        ],
+        "farm": [
+          [
+            1155,
+            1173
+          ],
+          [
+            1218,
+            1155
+          ],
+          [
+            1209,
+            1156
+          ],
+          [
+            1180,
+            1206
+          ],
+          [
+            1189,
+            1185
+          ]
+        ],
+        "village": [
+          [
+            822,
+            1296
+          ],
+          [
+            979,
+            1277
+          ],
+          [
+            917,
+            1161
+          ]
+        ]
+      },
+      "village": "pedrafria",
+      "story": "Aroinfera conhece Aldeia Pedrafria desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A terra guarda o que ninguém conta."
+    },
+    {
+      "id": "pedrafria_villager_0005_vesna",
+      "display_name": "Dorimendwar",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "dwarf",
+      "sex": "f",
+      "age": 51,
+      "personality": {
+        "courage": 0.32,
+        "humor": 0.6,
+        "sociability": 0.59,
+        "honesty": 0.7,
+        "temper": 0.41,
+        "generosity": 0.52
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1225,
+            1052
+          ]
+        ],
+        "village": [
+          [
+            805,
+            1251
+          ],
+          [
+            885,
+            1228
+          ],
+          [
+            870,
+            1184
+          ]
+        ],
+        "market": [
+          [
+            892,
+            1231
+          ],
+          [
+            898,
+            1202
+          ]
+        ]
+      },
+      "village": "pedrafria",
+      "story": "Dorimendwar conhece Aldeia Pedrafria desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "pedrafria_guard_0027_alan",
+      "display_name": "Tome",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "human",
+      "sex": "m",
+      "age": 47,
+      "personality": {
+        "courage": 0.9,
+        "humor": 0.21,
+        "sociability": 0.49,
+        "honesty": 0.59,
+        "temper": 0.67,
+        "generosity": 0.25
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            797,
+            911
+          ]
+        ],
+        "gate": [
+          [
+            939,
+            1580
+          ],
+          [
+            434,
+            1160
+          ],
+          [
+            1299,
+            1110
+          ],
+          [
+            890,
+            1260
+          ]
+        ],
+        "village": [
+          [
+            807,
+            1194
+          ],
+          [
+            980,
+            1250
+          ],
+          [
+            857,
+            1137
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_fisher_0043_gel",
+      "display_name": "Gel",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "glaciani",
+      "sex": "m",
+      "age": 179,
+      "personality": {
+        "courage": 0.57,
+        "humor": 0.48,
+        "sociability": 0.44,
+        "honesty": 0.55,
+        "temper": 0.14,
+        "generosity": 0.58
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            899,
+            1485
+          ]
+        ],
+        "river": [
+          [
+            458,
+            1557
+          ],
+          [
+            476,
+            1541
+          ]
+        ],
+        "market": [
+          [
+            831,
+            1190
+          ],
+          [
+            892,
+            1190
+          ]
+        ],
+        "village": [
+          [
+            836,
+            1249
+          ],
+          [
+            986,
+            1267
+          ],
+          [
+            877,
+            1152
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_healer_0052_cindra",
+      "display_name": "Ingo",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "ignari",
+      "sex": "m",
+      "age": 26,
+      "personality": {
+        "courage": 0.61,
+        "humor": 0.35,
+        "sociability": 0.58,
+        "honesty": 0.95,
+        "temper": 0.32,
+        "generosity": 0.82
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            574,
+            1471
+          ]
+        ],
+        "clinic": [
+          [
+            1055,
+            1024
+          ]
+        ],
+        "village": [
+          [
+            740,
+            1300
+          ],
+          [
+            928,
+            1293
+          ],
+          [
+            860,
+            1195
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_innkeeper_0103_feld",
+      "display_name": "Basal",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "pedrino",
+      "sex": "m",
+      "age": 106,
+      "personality": {
+        "courage": 0.26,
+        "humor": 0.57,
+        "sociability": 0.95,
+        "honesty": 0.48,
+        "temper": 0.41,
+        "generosity": 0.63
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            490,
+            1149
+          ]
+        ],
+        "inn": [
+          [
+            813,
+            1043
+          ],
+          [
+            780,
+            1088
+          ]
+        ],
+        "village": [
+          [
+            830,
+            1280
+          ],
+          [
+            899,
+            1292
+          ],
+          [
+            860,
+            1185
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_villager_0129_kira",
+      "display_name": "Nessa",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "vultari",
+      "sex": "f",
+      "age": 45,
+      "personality": {
+        "courage": 0.57,
+        "humor": 0.57,
+        "sociability": 0.5,
+        "honesty": 0.73,
+        "temper": 0.33,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1167,
+            1186
+          ]
+        ],
+        "village": [
+          [
+            820,
+            1247
+          ],
+          [
+            885,
+            1188
+          ],
+          [
+            873,
+            1084
+          ]
+        ],
+        "market": [
+          [
+            875,
+            1196
+          ],
+          [
+            896,
+            1146
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_seer_astra",
+      "display_name": "Astra",
+      "role": "seer",
+      "role_label": "vidente",
+      "species": "mage",
+      "sex": "f",
+      "age": 73,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.5,
+        "sociability": 0.5,
+        "honesty": 0.95,
+        "temper": 0.2,
+        "generosity": 0.8
+      },
+      "values": [
+        "pedra",
+        "memória",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "all_seeing",
+        "pedras",
+        "passado"
+      ],
+      "limits": [
+        "não fala do que ainda não aconteceu"
+      ],
+      "seed_phrases": [
+        "Pedra guarda eco.",
+        "Todo caminho deixa sinal."
+      ],
+      "story": "Astra cuida de uma pequena biblioteca junto à forja. Ela reconhece sons que ninguém mais ouve.",
+      "secret": "A pedra que canta responde quando alguém perto da mina mente.",
+      "look": {
+        "body": "mage",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            900,
+            1270
+          ]
+        ],
+        "village": [
+          [
+            850,
+            1200
+          ],
+          [
+            940,
+            1200
+          ]
+        ],
+        "forge": [
+          [
+            900,
+            1160
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_lider",
+      "display_name": "Helena",
+      "role": "leader",
+      "role_label": "Chefe da aldeia",
+      "species": "human",
+      "sex": "f",
+      "age": 72,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.4,
+        "sociability": 0.6,
+        "honesty": 0.8,
+        "temper": 0.2,
+        "generosity": 0.7
+      },
+      "values": [
+        "sabedoria",
+        "memória",
+        "paz"
+      ],
+      "bonds": {
+        "pedrafria_guard_0002_safa": "confia",
+        "pedrafria_farmer_0001_kira": "consulta"
+      },
+      "knowledge": [
+        "village_affairs",
+        "pedras",
+        "passado"
+      ],
+      "limits": [
+        "não abandona a vila"
+      ],
+      "seed_phrases": [
+        "Escute antes de julgar.",
+        "A pedra guarda o que ninguém conta."
+      ],
+      "story": "Helena ouviu os antigos de Pedrafria e aprendeu a decidir devagar. Sua palavra vale mais que decreto.",
+      "secret": "Ela sabe por que a pedra canta, mas teme abrir o assunto.",
+      "rumor_lines": [
+        "Pedrafria não precisa de grito.",
+        "A memória da vila é nosso escudo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair_style": "coque",
+        "outfit": "tunica",
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ]
+      },
+      "places": {
+        "hall": [
+          [
+            900,
+            1200
+          ]
+        ],
+        "village": [
+          [
+            820,
+            1200
+          ],
+          [
+            980,
+            1200
+          ]
+        ],
+        "home": [
+          [
+            1020,
+            1280
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    }
+  ]
+}

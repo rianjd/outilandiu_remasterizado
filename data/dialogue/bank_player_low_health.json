@@ -1,0 +1,1236 @@
+{
+  "intent": "player_low_health",
+  "count": 50,
+  "entries": [
+    {
+      "id": "lowhp_3f48eedff2",
+      "intent": "player_low_health",
+      "text": "Você tá zoado. Se cuida.",
+      "tags": {
+        "sex": "m",
+        "role": [
+          "healer",
+          "villager",
+          "guard",
+          "innkeeper"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 3,
+      "actions": [
+        "point_direction",
+        "look_around",
+        "scared_startle"
+      ],
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "lowhp_06d1c2b1fa",
+      "intent": "player_low_health",
+      "text": "Tá sangrando. Para um pouco.",
+      "tags": {
+        "sex": "m",
+        "role": [
+          "healer",
+          "villager",
+          "guard",
+          "innkeeper"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 3,
+      "actions": [
+        "point_direction",
+        "look_around",
+        "scared_startle"
+      ],
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "lowhp_2ea5a8182b",
+      "intent": "player_low_health",
+      "text": "Vai morrer desse jeito. Se cura.",
+      "tags": {
+        "sex": "m",
+        "role": [
+          "healer",
+          "villager",
+          "guard",
+          "innkeeper"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 3,
+      "actions": [
+        "point_direction",
+        "look_around",
+        "scared_startle"
+      ],
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "lowhp_8d5eeea6bf",
+      "intent": "player_low_health",
+      "text": "Você tá machucado! Se cuida.",
+      "tags": {
+        "sex": "f",
+        "role": [
+          "healer",
+          "villager",
+          "guard",
+          "innkeeper"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 3,
+      "actions": [
+        "look_around",
+        "point_direction",
+        "scared_startle"
+      ],
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "lowhp_df8847bcd7",
+      "intent": "player_low_health",
+      "text": "Para e se cura, por favor.",
+      "tags": {
+        "sex": "f",
+        "role": [
+          "healer",
+          "villager",
+          "guard",
+          "innkeeper"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 3,
+      "actions": [
+        "look_around",
+        "point_direction",
+        "scared_startle"
+      ],
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "lowhp_43a5ab386b",
+      "intent": "player_low_health",
+      "text": "Você tá mal. Descansa um pouco.",
+      "tags": {
+        "sex": "f",
+        "role": [
+          "healer",
+          "villager",
+          "guard",
+          "innkeeper"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close",
+          "rival"
+        ],
+        "species": "human"
+      },
+      "weight": 3,
+      "actions": [
+        "look_around",
+        "point_direction",
+        "scared_startle"
+      ],
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_38bf973967",
+      "intent": "player_low_health",
+      "text": "Fica parado. Eu curo você.",
+      "tags": {
+        "role": [
+          "healer"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "tend_wound"
+      ],
+      "effects": {
+        "action": "heal"
+      },
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_9ed5538918",
+      "intent": "player_low_health",
+      "text": "Deita um pouco. Minha cura chega rápido.",
+      "tags": {
+        "role": [
+          "healer"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "tend_wound"
+      ],
+      "effects": {
+        "action": "heal"
+      },
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_b88defd0aa",
+      "intent": "player_low_health",
+      "text": "Essa ferida não fecha sozinha.",
+      "tags": {
+        "role": [
+          "healer"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "tend_wound"
+      ],
+      "effects": {
+        "action": "heal"
+      },
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_557ee28c93",
+      "intent": "player_low_health",
+      "text": "Respira fundo. Eu cuido disso.",
+      "tags": {
+        "role": [
+          "healer"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "tend_wound"
+      ],
+      "effects": {
+        "action": "heal"
+      },
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_10c6f07f33",
+      "intent": "player_low_health",
+      "text": "Você perdeu sangue demais.",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_ca0f74716e",
+      "intent": "player_low_health",
+      "text": "Eu não tenho poção, mas {healer_name} tem.",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_a4401ee517",
+      "intent": "player_low_health",
+      "text": "Procura {healer_name}. Agora.",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_7f0c3c812a",
+      "intent": "player_low_health",
+      "text": "Não lute assim. Vá a {healer_name}.",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_c77879ee6a",
+      "intent": "player_low_health",
+      "text": "Você precisa de {healer_name}.",
+      "tags": {
+        "role": [
+          "villager"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_f0e47d6fbe",
+      "intent": "player_low_health",
+      "text": "Fique comigo. A gente leva você a {healer_name}.",
+      "tags": {
+        "role": [
+          "villager"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_68d1b104a5",
+      "intent": "player_low_health",
+      "text": "Isso não é só cansaço.",
+      "tags": {
+        "role": [
+          "villager"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_9e33693fd8",
+      "intent": "player_low_health",
+      "text": "Toma água. Depois procura {healer_name}.",
+      "tags": {
+        "role": [
+          "villager"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_97613a6e44",
+      "intent": "player_low_health",
+      "text": "Cuidado, você vai cair.",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_4adc9ef17c",
+      "intent": "player_low_health",
+      "text": "Vai até {healer_name} antes que piora.",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_6ca0c39a15",
+      "intent": "player_low_health",
+      "text": "Eu ajudo a chegar. Anda devagar.",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_338167f14c",
+      "intent": "player_low_health",
+      "text": "Não precisa provar coragem agora.",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_eba5d77cd4",
+      "intent": "player_low_health",
+      "text": "Essa conta ficou cara.",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_67348d0dc5",
+      "intent": "player_low_health",
+      "text": "Poção custa menos que um funeral. Procure {healer_name}.",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_a0164197bf",
+      "intent": "player_low_health",
+      "text": "Você tá mal, mas ainda pode pagar a cura.",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_3f277eb8ef",
+      "intent": "player_low_health",
+      "text": "Vai a {healer_name}. Depois a gente conversa.",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_16d4eeb1d1",
+      "intent": "player_low_health",
+      "text": "Senta aqui. Eu seguro você.",
+      "tags": {
+        "role": [
+          "innkeeper"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_34b1f3f3a0",
+      "intent": "player_low_health",
+      "text": "Tem cama lá dentro. Depois {healer_name} vê isso.",
+      "tags": {
+        "role": [
+          "innkeeper"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_de695327bf",
+      "intent": "player_low_health",
+      "text": "Você não vai sair assim.",
+      "tags": {
+        "role": [
+          "innkeeper"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_a3b04c253a",
+      "intent": "player_low_health",
+      "text": "Eu chamo {healer_name}.",
+      "tags": {
+        "role": [
+          "innkeeper"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_215c5d5f36",
+      "intent": "player_low_health",
+      "text": "Você está sangrando bastante.",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_4861977d87",
+      "intent": "player_low_health",
+      "text": "Apoia em mim. Vamos a {healer_name}.",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_76f58b7647",
+      "intent": "player_low_health",
+      "text": "Não caia no rio agora.",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_5700add37a",
+      "intent": "player_low_health",
+      "text": "Respira. A gente chega.",
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_1dc5cd2e02",
+      "intent": "player_low_health",
+      "text": "Eu tenho erva, mas não é suficiente.",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_ff5d5c888c",
+      "intent": "player_low_health",
+      "text": "Você precisa de alguém melhor que eu.",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_c1cc148631",
+      "intent": "player_low_health",
+      "text": "Vai a {healer_name}. Eu levo sua arma.",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_ecf6ca355a",
+      "intent": "player_low_health",
+      "text": "Aquele golpe te deixou quebrado.",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_d6abe88498",
+      "intent": "player_low_health",
+      "text": "Você tá bem? Não parece.",
+      "tags": {
+        "role": [
+          "stranger"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_3c6d563284",
+      "intent": "player_low_health",
+      "text": "Segura firme. Eu busco {healer_name}.",
+      "tags": {
+        "role": [
+          "stranger"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_38c6a5e537",
+      "intent": "player_low_health",
+      "text": "Não me faça carregar você.",
+      "tags": {
+        "role": [
+          "stranger"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_aa2df0fde9",
+      "intent": "player_low_health",
+      "text": "Ainda dá tempo de se curar.",
+      "tags": {
+        "role": [
+          "stranger"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_2d5dd0ee70",
+      "intent": "player_low_health",
+      "text": "Meu amigo, não desmaia agora.",
+      "tags": {
+        "role": [
+          "friend"
+        ],
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_dcc8331695",
+      "intent": "player_low_health",
+      "text": "Eu te ajudo. Vamos a {healer_name}.",
+      "tags": {
+        "role": [
+          "friend"
+        ],
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_ed42ad94e6",
+      "intent": "player_low_health",
+      "text": "Você precisa parar. Eu não vou te deixar.",
+      "tags": {
+        "role": [
+          "friend"
+        ],
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_fab74b2bb9",
+      "intent": "player_low_health",
+      "text": "Confia em mim. Descansa.",
+      "tags": {
+        "role": [
+          "friend"
+        ],
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_14e5bbb4db",
+      "intent": "player_low_health",
+      "text": "Você fez bobagem. Agora aguenta.",
+      "tags": {
+        "role": [
+          "rival"
+        ],
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_422f876e8f",
+      "intent": "player_low_health",
+      "text": "Não morra antes de me pagar.",
+      "tags": {
+        "role": [
+          "rival"
+        ],
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_e32c35c35b",
+      "intent": "player_low_health",
+      "text": "Procura {healer_name}. Eu não vou carregar.",
+      "tags": {
+        "role": [
+          "rival"
+        ],
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    },
+    {
+      "id": "play_a8746ab338",
+      "intent": "player_low_health",
+      "text": "Isso foi feio. Cuida de você.",
+      "tags": {
+        "role": [
+          "rival"
+        ],
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "point_direction"
+      ],
+      "effects": {},
+      "conditions": {
+        "player_hp_below": 0.35
+      }
+    }
+  ]
+}

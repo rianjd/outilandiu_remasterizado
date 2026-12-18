@@ -1,0 +1,2466 @@
+{
+  "version": 1,
+  "species": "aurino",
+  "count": 31,
+  "npcs": [
+    {
+      "id": "brasa_aurino_villager_00013_elion",
+      "display_name": "Nivea",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 73,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.58,
+        "sociability": 0.73,
+        "honesty": 0.49,
+        "temper": 0.4,
+        "generosity": 0.39
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "longo",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            4387,
+            4242
+          ]
+        ],
+        "village": [
+          [
+            4110,
+            4109
+          ],
+          [
+            4319,
+            4076
+          ],
+          [
+            4208,
+            3997
+          ]
+        ],
+        "market": [
+          [
+            4177,
+            3984
+          ],
+          [
+            4261,
+            4038
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_aurino_villager_00014_solene",
+      "display_name": "Nivea da Brasa",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 35,
+      "personality": {
+        "courage": 0.41,
+        "humor": 0.49,
+        "sociability": 0.5,
+        "honesty": 0.7,
+        "temper": 0.46,
+        "generosity": 0.49
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "chanel",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4466,
+            3877
+          ]
+        ],
+        "village": [
+          [
+            4184,
+            4094
+          ],
+          [
+            4326,
+            4099
+          ],
+          [
+            4270,
+            4017
+          ]
+        ],
+        "market": [
+          [
+            4243,
+            4013
+          ],
+          [
+            4207,
+            3989
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_aurino_blacksmith_00015_lumen",
+      "display_name": "Aurel",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "aurino",
+      "sex": "m",
+      "age": 21,
+      "personality": {
+        "courage": 0.71,
+        "humor": 0.31,
+        "sociability": 0.27,
+        "honesty": 0.7,
+        "temper": 0.43,
+        "generosity": 0.48
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "moicano",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4029,
+            4358
+          ]
+        ],
+        "forge": [
+          [
+            4460,
+            3852
+          ]
+        ],
+        "village": [
+          [
+            4114,
+            4082
+          ],
+          [
+            4321,
+            4124
+          ],
+          [
+            4277,
+            4015
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_aurino_villager_00018_orien",
+      "display_name": "Orien",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "m",
+      "age": 24,
+      "personality": {
+        "courage": 0.32,
+        "humor": 0.53,
+        "sociability": 0.66,
+        "honesty": 0.68,
+        "temper": 0.35,
+        "generosity": 0.51
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4587,
+            3950
+          ]
+        ],
+        "village": [
+          [
+            4214,
+            4106
+          ],
+          [
+            4352,
+            4096
+          ],
+          [
+            4256,
+            3972
+          ]
+        ],
+        "market": [
+          [
+            4202,
+            4030
+          ],
+          [
+            4216,
+            4051
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_aurino_villager_00020_aurora",
+      "display_name": "Luzia",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 35,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.64,
+        "sociability": 0.52,
+        "honesty": 0.56,
+        "temper": 0.31,
+        "generosity": 0.56
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4552,
+            4312
+          ]
+        ],
+        "village": [
+          [
+            4209,
+            4036
+          ],
+          [
+            4333,
+            4098
+          ],
+          [
+            4274,
+            3916
+          ]
+        ],
+        "market": [
+          [
+            4250,
+            3996
+          ],
+          [
+            4204,
+            3988
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "raiz_aurino_blacksmith_00004_lucen",
+      "display_name": "Orien da Serra",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "aurino",
+      "sex": "m",
+      "age": 46,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.36,
+        "sociability": 0.5,
+        "honesty": 0.76,
+        "temper": 0.59,
+        "generosity": 0.53
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6427,
+            1312
+          ]
+        ],
+        "forge": [
+          [
+            6414,
+            1415
+          ]
+        ],
+        "village": [
+          [
+            6156,
+            1628
+          ],
+          [
+            6245,
+            1648
+          ],
+          [
+            6190,
+            1582
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_aurino_villager_00014_aura",
+      "display_name": "Aurora da Mata",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 75,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.62,
+        "sociability": 0.73,
+        "honesty": 0.6,
+        "temper": 0.54,
+        "generosity": 0.5
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            6467,
+            1290
+          ]
+        ],
+        "village": [
+          [
+            6156,
+            1650
+          ],
+          [
+            6227,
+            1668
+          ],
+          [
+            6250,
+            1503
+          ]
+        ],
+        "market": [
+          [
+            6190,
+            1582
+          ],
+          [
+            6149,
+            1638
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_aurino_villager_00015_aurel",
+      "display_name": "Lumen da Mata",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "m",
+      "age": 41,
+      "personality": {
+        "courage": 0.52,
+        "humor": 0.43,
+        "sociability": 0.7,
+        "honesty": 0.61,
+        "temper": 0.53,
+        "generosity": 0.62
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "moicano",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6401,
+            1689
+          ]
+        ],
+        "village": [
+          [
+            6144,
+            1640
+          ],
+          [
+            6204,
+            1680
+          ],
+          [
+            6229,
+            1524
+          ]
+        ],
+        "market": [
+          [
+            6193,
+            1609
+          ],
+          [
+            6235,
+            1568
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "brisa_aurino_blacksmith_00002_aurel",
+      "display_name": "Lumen",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "aurino",
+      "sex": "m",
+      "age": 75,
+      "personality": {
+        "courage": 0.68,
+        "humor": 0.32,
+        "sociability": 0.39,
+        "honesty": 0.67,
+        "temper": 0.4,
+        "generosity": 0.52
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6930,
+            5290
+          ]
+        ],
+        "forge": [
+          [
+            7194,
+            4991
+          ]
+        ],
+        "village": [
+          [
+            6885,
+            5191
+          ],
+          [
+            6984,
+            5274
+          ],
+          [
+            7009,
+            5149
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "brisa_aurino_villager_00007_elion",
+      "display_name": "Elion",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 38,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.38,
+        "sociability": 0.56,
+        "honesty": 0.71,
+        "temper": 0.54,
+        "generosity": 0.56
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            6631,
+            5073
+          ]
+        ],
+        "village": [
+          [
+            6872,
+            5183
+          ],
+          [
+            7063,
+            5225
+          ],
+          [
+            7027,
+            5156
+          ]
+        ],
+        "market": [
+          [
+            6956,
+            5208
+          ],
+          [
+            6991,
+            5168
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "brisa_aurino_villager_00017_luzia",
+      "display_name": "Elion da Brasa",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 23,
+      "personality": {
+        "courage": 0.41,
+        "humor": 0.53,
+        "sociability": 0.58,
+        "honesty": 0.68,
+        "temper": 0.51,
+        "generosity": 0.38
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            6576,
+            5408
+          ]
+        ],
+        "village": [
+          [
+            6927,
+            5257
+          ],
+          [
+            7075,
+            5294
+          ],
+          [
+            7046,
+            5129
+          ]
+        ],
+        "market": [
+          [
+            6975,
+            5210
+          ],
+          [
+            6948,
+            5240
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_aurino_blacksmith_00004_solis",
+      "display_name": "Lucen",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "aurino",
+      "sex": "m",
+      "age": 22,
+      "personality": {
+        "courage": 0.59,
+        "humor": 0.26,
+        "sociability": 0.34,
+        "honesty": 0.93,
+        "temper": 0.41,
+        "generosity": 0.45
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            486,
+            984
+          ]
+        ],
+        "forge": [
+          [
+            1071,
+            1059
+          ]
+        ],
+        "village": [
+          [
+            778,
+            1237
+          ],
+          [
+            885,
+            1245
+          ],
+          [
+            867,
+            1140
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "pedrafria_aurino_villager_00005_aurel",
+      "display_name": "Lucen da Sombra",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "m",
+      "age": 60,
+      "personality": {
+        "courage": 0.53,
+        "humor": 0.59,
+        "sociability": 0.48,
+        "honesty": 0.68,
+        "temper": 0.31,
+        "generosity": 0.57
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "raspado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1200,
+            1118
+          ]
+        ],
+        "village": [
+          [
+            779,
+            1252
+          ],
+          [
+            891,
+            1241
+          ],
+          [
+            868,
+            1178
+          ]
+        ],
+        "market": [
+          [
+            831,
+            1162
+          ],
+          [
+            899,
+            1233
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "areal_aurino_villager_00001_lumen",
+      "display_name": "Aura",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 26,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.44,
+        "sociability": 0.66,
+        "honesty": 0.55,
+        "temper": 0.25,
+        "generosity": 0.58
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7790,
+            1848
+          ]
+        ],
+        "village": [
+          [
+            7549,
+            1900
+          ],
+          [
+            7653,
+            1899
+          ],
+          [
+            7599,
+            1727
+          ]
+        ],
+        "market": [
+          [
+            7587,
+            1752
+          ],
+          [
+            7605,
+            1793
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "limoeiro_aurino_villager_00002_lucen",
+      "display_name": "Lumen do Norte",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "m",
+      "age": 42,
+      "personality": {
+        "courage": 0.36,
+        "humor": 0.37,
+        "sociability": 0.64,
+        "honesty": 0.7,
+        "temper": 0.37,
+        "generosity": 0.44
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1587,
+            1707
+          ]
+        ],
+        "village": [
+          [
+            1731,
+            1694
+          ],
+          [
+            1798,
+            1698
+          ],
+          [
+            1755,
+            1501
+          ]
+        ],
+        "market": [
+          [
+            1782,
+            1577
+          ],
+          [
+            1779,
+            1566
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_aurino_blacksmith_00014_aura",
+      "display_name": "Luzia do Poço",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "aurino",
+      "sex": "f",
+      "age": 32,
+      "personality": {
+        "courage": 0.58,
+        "humor": 0.52,
+        "sociability": 0.25,
+        "honesty": 0.83,
+        "temper": 0.65,
+        "generosity": 0.39
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1963,
+            1592
+          ]
+        ],
+        "forge": [
+          [
+            1987,
+            1418
+          ]
+        ],
+        "village": [
+          [
+            1717,
+            1694
+          ],
+          [
+            1799,
+            1649
+          ],
+          [
+            1807,
+            1553
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_aurino_villager_00017_solis",
+      "display_name": "Lumen do Rio",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "m",
+      "age": 52,
+      "personality": {
+        "courage": 0.27,
+        "humor": 0.64,
+        "sociability": 0.69,
+        "honesty": 0.66,
+        "temper": 0.38,
+        "generosity": 0.59
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "espetado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1633,
+            1666
+          ]
+        ],
+        "village": [
+          [
+            1662,
+            1631
+          ],
+          [
+            1783,
+            1609
+          ],
+          [
+            1831,
+            1522
+          ]
+        ],
+        "market": [
+          [
+            1771,
+            1622
+          ],
+          [
+            1794,
+            1571
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_aurino_blacksmith_00001_lumen",
+      "display_name": "Aurel do Rio",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "aurino",
+      "sex": "m",
+      "age": 76,
+      "personality": {
+        "courage": 0.6,
+        "humor": 0.45,
+        "sociability": 0.55,
+        "honesty": 0.85,
+        "temper": 0.52,
+        "generosity": 0.63
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5796,
+            6351
+          ]
+        ],
+        "forge": [
+          [
+            5784,
+            6034
+          ]
+        ],
+        "village": [
+          [
+            5541,
+            6292
+          ],
+          [
+            5613,
+            6202
+          ],
+          [
+            5567,
+            6162
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "vale_lua_aurino_villager_00005_luzia",
+      "display_name": "Luzia da Ferrugem",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 49,
+      "personality": {
+        "courage": 0.31,
+        "humor": 0.41,
+        "sociability": 0.7,
+        "honesty": 0.49,
+        "temper": 0.28,
+        "generosity": 0.48
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            5661,
+            6181
+          ]
+        ],
+        "village": [
+          [
+            5540,
+            6264
+          ],
+          [
+            5621,
+            6191
+          ],
+          [
+            5598,
+            6179
+          ]
+        ],
+        "market": [
+          [
+            5578,
+            6197
+          ],
+          [
+            5546,
+            6199
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "vale_lua_aurino_villager_00008_nivea",
+      "display_name": "Nivea do Campo",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 38,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.42,
+        "sociability": 0.53,
+        "honesty": 0.68,
+        "temper": 0.27,
+        "generosity": 0.58
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5958,
+            6449
+          ]
+        ],
+        "village": [
+          [
+            5544,
+            6263
+          ],
+          [
+            5687,
+            6181
+          ],
+          [
+            5559,
+            6137
+          ]
+        ],
+        "market": [
+          [
+            5548,
+            6157
+          ],
+          [
+            5546,
+            6215
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "vale_lua_aurino_villager_00015_solene",
+      "display_name": "Nivea da Sombra",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 69,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.54,
+        "sociability": 0.54,
+        "honesty": 0.71,
+        "temper": 0.33,
+        "generosity": 0.47
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5407,
+            6271
+          ]
+        ],
+        "village": [
+          [
+            5498,
+            6196
+          ],
+          [
+            5595,
+            6245
+          ],
+          [
+            5579,
+            6150
+          ]
+        ],
+        "market": [
+          [
+            5566,
+            6236
+          ],
+          [
+            5567,
+            6194
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "vale_lua_aurino_villager_00018_aurora",
+      "display_name": "Aura da Colina",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 17,
+      "personality": {
+        "courage": 0.39,
+        "humor": 0.57,
+        "sociability": 0.64,
+        "honesty": 0.68,
+        "temper": 0.27,
+        "generosity": 0.47
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "curto",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            5424,
+            5973
+          ]
+        ],
+        "village": [
+          [
+            5468,
+            6292
+          ],
+          [
+            5633,
+            6219
+          ],
+          [
+            5639,
+            6117
+          ]
+        ],
+        "market": [
+          [
+            5588,
+            6225
+          ],
+          [
+            5599,
+            6205
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "vale_lua_aurino_villager_00020_lumen",
+      "display_name": "Aurel do Norte",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "m",
+      "age": 32,
+      "personality": {
+        "courage": 0.42,
+        "humor": 0.49,
+        "sociability": 0.51,
+        "honesty": 0.53,
+        "temper": 0.39,
+        "generosity": 0.65
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5546,
+            5985
+          ]
+        ],
+        "village": [
+          [
+            5541,
+            6212
+          ],
+          [
+            5700,
+            6206
+          ],
+          [
+            5591,
+            6157
+          ]
+        ],
+        "market": [
+          [
+            5516,
+            6241
+          ],
+          [
+            5586,
+            6225
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_aurino_blacksmith_00002_elion",
+      "display_name": "Lumen do Fogo",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "aurino",
+      "sex": "m",
+      "age": 59,
+      "personality": {
+        "courage": 0.63,
+        "humor": 0.46,
+        "sociability": 0.35,
+        "honesty": 0.73,
+        "temper": 0.58,
+        "generosity": 0.63
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3498,
+            1238
+          ]
+        ],
+        "forge": [
+          [
+            3382,
+            802
+          ]
+        ],
+        "village": [
+          [
+            3085,
+            990
+          ],
+          [
+            3270,
+            1082
+          ],
+          [
+            3152,
+            889
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_aurino_villager_00011_luzia",
+      "display_name": "Luzia do Vento",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 33,
+      "personality": {
+        "courage": 0.38,
+        "humor": 0.4,
+        "sociability": 0.57,
+        "honesty": 0.46,
+        "temper": 0.5,
+        "generosity": 0.54
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "rabo",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            2950,
+            1036
+          ]
+        ],
+        "village": [
+          [
+            3095,
+            982
+          ],
+          [
+            3249,
+            1007
+          ],
+          [
+            3195,
+            889
+          ]
+        ],
+        "market": [
+          [
+            3194,
+            1033
+          ],
+          [
+            3220,
+            990
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_aurino_villager_00016_luzia",
+      "display_name": "Solene",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 20,
+      "personality": {
+        "courage": 0.38,
+        "humor": 0.62,
+        "sociability": 0.47,
+        "honesty": 0.71,
+        "temper": 0.4,
+        "generosity": 0.43
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "trancas",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            2827,
+            1130
+          ]
+        ],
+        "village": [
+          [
+            3060,
+            1045
+          ],
+          [
+            3248,
+            993
+          ],
+          [
+            3212,
+            996
+          ]
+        ],
+        "market": [
+          [
+            3180,
+            1014
+          ],
+          [
+            3149,
+            971
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_aurino_blacksmith_00001_lumen",
+      "display_name": "Aurel do Poço",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "aurino",
+      "sex": "m",
+      "age": 58,
+      "personality": {
+        "courage": 0.7,
+        "humor": 0.44,
+        "sociability": 0.45,
+        "honesty": 0.92,
+        "temper": 0.55,
+        "generosity": 0.62
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8483,
+            6119
+          ]
+        ],
+        "forge": [
+          [
+            8435,
+            6213
+          ]
+        ],
+        "village": [
+          [
+            8158,
+            6496
+          ],
+          [
+            8195,
+            6444
+          ],
+          [
+            8203,
+            6310
+          ]
+        ]
+      },
+      "village": "porto"
+    },
+    {
+      "id": "porto_sal_aurino_villager_00006_solene",
+      "display_name": "Luzia da Ponte",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 53,
+      "personality": {
+        "courage": 0.26,
+        "humor": 0.44,
+        "sociability": 0.73,
+        "honesty": 0.57,
+        "temper": 0.49,
+        "generosity": 0.65
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8360,
+            6315
+          ]
+        ],
+        "village": [
+          [
+            8128,
+            6389
+          ],
+          [
+            8240,
+            6440
+          ],
+          [
+            8195,
+            6301
+          ]
+        ],
+        "market": [
+          [
+            8120,
+            6416
+          ],
+          [
+            8172,
+            6363
+          ]
+        ]
+      },
+      "village": "porto"
+    },
+    {
+      "id": "porto_sal_aurino_villager_00008_luzia",
+      "display_name": "Aurora",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 54,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.59,
+        "sociability": 0.64,
+        "honesty": 0.7,
+        "temper": 0.48,
+        "generosity": 0.64
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "chanel",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7926,
+            6209
+          ]
+        ],
+        "village": [
+          [
+            8122,
+            6387
+          ],
+          [
+            8238,
+            6482
+          ],
+          [
+            8228,
+            6322
+          ]
+        ],
+        "market": [
+          [
+            8171,
+            6432
+          ],
+          [
+            8202,
+            6395
+          ]
+        ]
+      },
+      "village": "porto"
+    },
+    {
+      "id": "porto_sal_aurino_villager_00010_lumen",
+      "display_name": "Aurel do Sal",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "m",
+      "age": 58,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.6,
+        "sociability": 0.56,
+        "honesty": 0.55,
+        "temper": 0.41,
+        "generosity": 0.55
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "longo_m",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8180,
+            6275
+          ]
+        ],
+        "village": [
+          [
+            8117,
+            6468
+          ],
+          [
+            8253,
+            6420
+          ],
+          [
+            8203,
+            6293
+          ]
+        ],
+        "market": [
+          [
+            8181,
+            6381
+          ],
+          [
+            8222,
+            6402
+          ]
+        ]
+      },
+      "village": "porto"
+    },
+    {
+      "id": "porto_sal_aurino_villager_00011_aurora",
+      "display_name": "Nivea da Ponte",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "f",
+      "age": 19,
+      "personality": {
+        "courage": 0.35,
+        "humor": 0.51,
+        "sociability": 0.5,
+        "honesty": 0.67,
+        "temper": 0.34,
+        "generosity": 0.61
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7868,
+            6533
+          ]
+        ],
+        "village": [
+          [
+            8042,
+            6476
+          ],
+          [
+            8234,
+            6393
+          ],
+          [
+            8194,
+            6290
+          ]
+        ],
+        "market": [
+          [
+            8135,
+            6356
+          ],
+          [
+            8239,
+            6428
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

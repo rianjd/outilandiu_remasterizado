@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "description": "Templates de rotina por papel. O brain escolhe o bloco pelo horário (DayNightCycle.hour) e aplica condições. Ação/anim é resolvida pelo catálogo actions.json.",
+  "routines": {
+    "farmer": [
+      {"from":5.0,"to":6.5,"id":"wake","actions":["stretch","yawn","look_around"],"location":"home"},
+      {"from":6.5,"to":11.5,"id":"farm_morning","actions":["farm_work","farm_plant"],"location":"farm"},
+      {"from":11.5,"to":13.0,"id":"lunch","actions":["serve_food","sit_down","small_talk"],"location":"home"},
+      {"from":13.0,"to":17.5,"id":"farm_afternoon","actions":["farm_work","farm_harvest"],"location":"farm"},
+      {"from":17.5,"to":19.0,"id":"market_or_rest","actions":["small_talk","carry_goods"],"location":"village"},
+      {"from":19.0,"to":21.0,"id":"dinner","actions":["cook","sit_down"],"location":"home"},
+      {"from":21.0,"to":24.0,"id":"sleep","actions":["lie_down"],"location":"home"},
+      {"from":0.0,"to":5.0,"id":"sleep","actions":["lie_down"],"location":"home"}
+    ],
+    "guard": [
+      {"from":6.0,"to":14.0,"id":"patrol_day","actions":["guard_patrol","scan_horizon","look_around"],"location":"gate"},
+      {"from":14.0,"to":15.0,"id":"break","actions":["sit_down","sigh"],"location":"village"},
+      {"from":15.0,"to":22.0,"id":"patrol_evening","actions":["guard_patrol","check_weapon","look_around"],"location":"gate"},
+      {"from":22.0,"to":6.0,"id":"night_watch","actions":["guard_patrol","light_torch","scan_horizon"],"location":"gate"}
+    ],
+    "merchant": [
+      {"from":7.0,"to":12.0,"id":"open_shop","actions":["show_goods","trade_open","small_talk"],"location":"market"},
+      {"from":12.0,"to":13.0,"id":"lunch","actions":["serve_food","sit_down"],"location":"market"},
+      {"from":13.0,"to":18.0,"id":"shop","actions":["show_goods","haggle","trade_open"],"location":"market"},
+      {"from":18.0,"to":20.0,"id":"close_shop","actions":["close_shop","check_pockets"],"location":"market"},
+      {"from":20.0,"to":7.0,"id":"rest","actions":["lie_down"],"location":"home"}
+    ],
+    "innkeeper": [
+      {"from":6.0,"to":10.0,"id":"prep","actions":["cook","sweep","serve_food"],"location":"inn"},
+      {"from":10.0,"to":22.0,"id":"serve","actions":["serve_food","small_talk","trade_open"],"location":"inn"},
+      {"from":22.0,"to":6.0,"id":"sleep_light","actions":["lie_down","look_around"],"location":"inn"}
+    ],
+    "healer": [
+      {"from":7.0,"to":12.0,"id":"gather","actions":["read_book","check_pockets"],"location":"clinic"},
+      {"from":12.0,"to":18.0,"id":"tend","actions":["tend_wound","cast_heal","small_talk"],"location":"clinic"},
+      {"from":18.0,"to":21.0,"id":"study","actions":["read_book","pray_altar"],"location":"clinic"},
+      {"from":21.0,"to":7.0,"id":"rest","actions":["lie_down"],"location":"clinic"}
+    ],
+    "blacksmith": [
+      {"from":6.0,"to":12.0,"id":"forge","actions":["hammer_work","smith_cool"],"location":"forge"},
+      {"from":12.0,"to":13.0,"id":"break","actions":["sit_down","wipe_sweat"],"location":"forge"},
+      {"from":13.0,"to":18.0,"id":"forge2","actions":["hammer_work","show_goods"],"location":"forge"},
+      {"from":18.0,"to":6.0,"id":"rest","actions":["lie_down"],"location":"home"}
+    ],
+    "fisher": [
+      {"from":5.0,"to":11.0,"id":"fish","actions":["fish_work","look_around"],"location":"river"},
+      {"from":11.0,"to":13.0,"id":"sell","actions":["trade_open","small_talk"],"location":"market"},
+      {"from":13.0,"to":17.0,"id":"fish2","actions":["fish_work","set_trap"],"location":"river"},
+      {"from":17.0,"to":5.0,"id":"rest","actions":["sit_down","lie_down"],"location":"home"}
+    ],
+    "villager": [
+      {"from":7.0,"to":12.0,"id":"chores","actions":["sweep","carry_goods","small_talk"],"location":"village"},
+      {"from":12.0,"to":14.0,"id":"lunch","actions":["serve_food","sit_down"],"location":"home"},
+      {"from":14.0,"to":18.0,"id":"social","actions":["small_talk","pet_animal","gossip_share"],"location":"village"},
+      {"from":18.0,"to":22.0,"id":"home","actions":["cook","sit_down"],"location":"home"},
+      {"from":22.0,"to":7.0,"id":"sleep","actions":["lie_down"],"location":"home"}
+    ]
+  },
+  "conditions": {
+    "rain": {"override_action":"seek_shelter","mood":"tired"},
+    "storm": {"override_action":"run_inside","mood":"scared"},
+    "monster_attack": {"override_routine":"panic","mood":"scared"},
+    "npc_died_recent": {"mood":"sad","add_actions":["pray","cry","sigh"]}
+  }
+}

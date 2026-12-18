@@ -1,0 +1,1108 @@
+{
+  "version": 1,
+  "village_id": "raiz",
+  "village_name": "Vila Raiz",
+  "biome": "grass",
+  "element": "terra",
+  "village_center": [
+    6200,
+    1600
+  ],
+  "npcs": [
+    {
+      "id": "raiz_villager_0001_verdo",
+      "display_name": "Soraonverd",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "verdanos",
+      "sex": "m",
+      "age": 41,
+      "personality": {
+        "courage": 0.25,
+        "humor": 0.65,
+        "sociability": 0.52,
+        "honesty": 0.53,
+        "temper": 0.32,
+        "generosity": 0.52
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "raiz_merchant_0002_luma": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "moicano",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6417,
+            1490
+          ]
+        ],
+        "village": [
+          [
+            6114,
+            1690
+          ],
+          [
+            6215,
+            1603
+          ],
+          [
+            6162,
+            1530
+          ]
+        ],
+        "market": [
+          [
+            6116,
+            1627
+          ],
+          [
+            6161,
+            1594
+          ]
+        ]
+      },
+      "village": "raiz",
+      "story": "Soraonverd conhece Vila Raiz desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "raiz_merchant_0002_luma",
+      "display_name": "Wynefair",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "fairy",
+      "sex": null,
+      "age": 50,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.73,
+        "sociability": 0.77,
+        "honesty": 0.65,
+        "temper": 0.5,
+        "generosity": 0.52
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {
+        "raiz_fisher_0003_liri": "confia"
+      },
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "fairy",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.15,
+          0.12,
+          0.1
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            6142,
+            1449
+          ]
+        ],
+        "market": [
+          [
+            6172,
+            1611
+          ],
+          [
+            6176,
+            1569
+          ]
+        ],
+        "village": [
+          [
+            6135,
+            1580
+          ],
+          [
+            6217,
+            1700
+          ],
+          [
+            6170,
+            1566
+          ]
+        ]
+      },
+      "village": "raiz",
+      "story": "Wynefair conhece Vila Raiz desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "Cada preço esconde uma promessa."
+    },
+    {
+      "id": "raiz_fisher_0003_liri",
+      "display_name": "Xiaefair",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "fairy",
+      "sex": null,
+      "age": 30,
+      "personality": {
+        "courage": 0.42,
+        "humor": 0.51,
+        "sociability": 0.45,
+        "honesty": 0.66,
+        "temper": 0.26,
+        "generosity": 0.44
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {
+        "raiz_villager_0004_cinza": "confia"
+      },
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "fairy",
+        "equip": {},
+        "hair": [
+          0.35,
+          0.5,
+          0.35
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            5866,
+            1255
+          ]
+        ],
+        "river": [
+          [
+            5789,
+            1844
+          ],
+          [
+            5756,
+            1919
+          ]
+        ],
+        "market": [
+          [
+            6159,
+            1556
+          ],
+          [
+            6168,
+            1626
+          ]
+        ],
+        "village": [
+          [
+            6127,
+            1591
+          ],
+          [
+            6248,
+            1611
+          ],
+          [
+            6213,
+            1516
+          ]
+        ]
+      },
+      "village": "raiz",
+      "story": "Xiaefair conhece Vila Raiz desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "O rio entrega sinais ao amanhecer."
+    },
+    {
+      "id": "raiz_villager_0004_cinza",
+      "display_name": "Xiroecinz",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cinzento",
+      "sex": "f",
+      "age": 36,
+      "personality": {
+        "courage": 0.53,
+        "humor": 0.49,
+        "sociability": 0.54,
+        "honesty": 0.61,
+        "temper": 0.34,
+        "generosity": 0.46
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "raiz_farmer_0005_mella": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            6273,
+            1833
+          ]
+        ],
+        "village": [
+          [
+            6148,
+            1644
+          ],
+          [
+            6279,
+            1678
+          ],
+          [
+            6192,
+            1576
+          ]
+        ],
+        "market": [
+          [
+            6183,
+            1621
+          ],
+          [
+            6185,
+            1575
+          ]
+        ]
+      },
+      "village": "raiz",
+      "story": "Xiroecinz conhece Vila Raiz desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "raiz_farmer_0005_mella",
+      "display_name": "Yoroiramba",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ambaro",
+      "sex": "f",
+      "age": 44,
+      "personality": {
+        "courage": 0.31,
+        "humor": 0.46,
+        "sociability": 0.37,
+        "honesty": 0.89,
+        "temper": 0.24,
+        "generosity": 0.63
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6143,
+            1865
+          ]
+        ],
+        "farm": [
+          [
+            6454,
+            1552
+          ],
+          [
+            6489,
+            1598
+          ],
+          [
+            6547,
+            1592
+          ],
+          [
+            6492,
+            1620
+          ],
+          [
+            6475,
+            1627
+          ]
+        ],
+        "village": [
+          [
+            6146,
+            1605
+          ],
+          [
+            6282,
+            1622
+          ],
+          [
+            6149,
+            1510
+          ]
+        ]
+      },
+      "village": "raiz",
+      "story": "Yoroiramba conhece Vila Raiz desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A terra guarda o que ninguém conta."
+    },
+    {
+      "id": "raiz_villager_0011_suri",
+      "display_name": "Wyn do Fogo",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "vultari",
+      "sex": "f",
+      "age": 68,
+      "personality": {
+        "courage": 0.63,
+        "humor": 0.39,
+        "sociability": 0.57,
+        "honesty": 0.58,
+        "temper": 0.48,
+        "generosity": 0.51
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            6264,
+            1779
+          ]
+        ],
+        "village": [
+          [
+            6048,
+            1659
+          ],
+          [
+            6257,
+            1671
+          ],
+          [
+            6175,
+            1542
+          ]
+        ],
+        "market": [
+          [
+            6184,
+            1583
+          ],
+          [
+            6213,
+            1594
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_merchant_0016_brine",
+      "display_name": "Coral da Pedra",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "salino",
+      "sex": "m",
+      "age": 30,
+      "personality": {
+        "courage": 0.16,
+        "humor": 0.84,
+        "sociability": 0.95,
+        "honesty": 0.64,
+        "temper": 0.49,
+        "generosity": 0.38
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "espetado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6499,
+            1891
+          ]
+        ],
+        "market": [
+          [
+            6199,
+            1626
+          ],
+          [
+            6214,
+            1629
+          ]
+        ],
+        "village": [
+          [
+            6117,
+            1674
+          ],
+          [
+            6195,
+            1610
+          ],
+          [
+            6258,
+            1481
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_healer_0047_heitor",
+      "display_name": "Vitor",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "human",
+      "sex": "m",
+      "age": 21,
+      "personality": {
+        "courage": 0.36,
+        "humor": 0.29,
+        "sociability": 0.69,
+        "honesty": 0.86,
+        "temper": 0.33,
+        "generosity": 0.95
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "moicano",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6079,
+            1796
+          ]
+        ],
+        "clinic": [
+          [
+            6336,
+            1434
+          ]
+        ],
+        "village": [
+          [
+            6066,
+            1609
+          ],
+          [
+            6223,
+            1603
+          ],
+          [
+            6193,
+            1522
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_merchant_0094_nai",
+      "display_name": "Yara",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "ribeirino",
+      "sex": "f",
+      "age": 44,
+      "personality": {
+        "courage": 0.25,
+        "humor": 0.61,
+        "sociability": 0.93,
+        "honesty": 0.54,
+        "temper": 0.36,
+        "generosity": 0.29
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "chanel",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6538,
+            1294
+          ]
+        ],
+        "market": [
+          [
+            6145,
+            1563
+          ],
+          [
+            6182,
+            1562
+          ]
+        ],
+        "village": [
+          [
+            6081,
+            1686
+          ],
+          [
+            6264,
+            1596
+          ],
+          [
+            6199,
+            1528
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_farmer_0106_freya",
+      "display_name": "Lupa",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ferano",
+      "sex": "f",
+      "age": 65,
+      "personality": {
+        "courage": 0.64,
+        "humor": 0.51,
+        "sociability": 0.38,
+        "honesty": 0.77,
+        "temper": 0.39,
+        "generosity": 0.61
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6175,
+            1409
+          ]
+        ],
+        "farm": [
+          [
+            6485,
+            1584
+          ],
+          [
+            6481,
+            1593
+          ],
+          [
+            6520,
+            1591
+          ],
+          [
+            6493,
+            1570
+          ],
+          [
+            6470,
+            1613
+          ]
+        ],
+        "village": [
+          [
+            6061,
+            1601
+          ],
+          [
+            6297,
+            1670
+          ],
+          [
+            6254,
+            1525
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_healer_0117_mora",
+      "display_name": "Savia",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "musgari",
+      "sex": "f",
+      "age": 58,
+      "personality": {
+        "courage": 0.52,
+        "humor": 0.35,
+        "sociability": 0.62,
+        "honesty": 0.94,
+        "temper": 0.21,
+        "generosity": 0.95
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5981,
+            1604
+          ]
+        ],
+        "clinic": [
+          [
+            6316,
+            1482
+          ]
+        ],
+        "village": [
+          [
+            6105,
+            1682
+          ],
+          [
+            6271,
+            1695
+          ],
+          [
+            6178,
+            1541
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_guard_0126_corin",
+      "display_name": "Lucan do Sal",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "mage",
+      "sex": "m",
+      "age": 74,
+      "personality": {
+        "courage": 0.84,
+        "humor": 0.15,
+        "sociability": 0.38,
+        "honesty": 0.55,
+        "temper": 0.71,
+        "generosity": 0.37
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "mage",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "careca",
+        "outfit": "gorro"
+      },
+      "places": {
+        "home": [
+          [
+            6328,
+            1520
+          ]
+        ],
+        "gate": [
+          [
+            6183,
+            2005
+          ],
+          [
+            5775,
+            1547
+          ],
+          [
+            6601,
+            1534
+          ],
+          [
+            6233,
+            1662
+          ]
+        ],
+        "village": [
+          [
+            6124,
+            1604
+          ],
+          [
+            6231,
+            1662
+          ],
+          [
+            6207,
+            1506
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_lider",
+      "display_name": "Adélia",
+      "role": "leader",
+      "role_label": "Chefe da aldeia",
+      "species": "human",
+      "sex": "f",
+      "age": 47,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.8,
+        "sociability": 0.9,
+        "honesty": 0.2,
+        "temper": 0.6,
+        "generosity": 0.3
+      },
+      "values": [
+        "lucro",
+        "favor",
+        "controle"
+      ],
+      "bonds": {
+        "raiz_guard_0126_corin": "confia",
+        "raiz_villager_0001_verdo": "consulta"
+      },
+      "knowledge": [
+        "village_affairs",
+        "preços",
+        "rumores"
+      ],
+      "limits": [
+        "não abandona a vila"
+      ],
+      "seed_phrases": [
+        "Favor custa.",
+        "A ponte precisa de gente de bem."
+      ],
+      "story": "Adélia mantém Raiz com sorriso fácil e contas difíceis. Muitos dizem que ela cobra demais.",
+      "secret": "Ela recebe uma parte da madeira que desaparece da ponte.",
+      "rumor_lines": [
+        "Tudo tem um preço justo.",
+        "Se você tem moeda, a vila tem tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair_style": "trancas",
+        "outfit": "vestido",
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ]
+      },
+      "places": {
+        "hall": [
+          [
+            6200,
+            1600
+          ]
+        ],
+        "village": [
+          [
+            6120,
+            1600
+          ],
+          [
+            6280,
+            1600
+          ]
+        ],
+        "home": [
+          [
+            6320,
+            1680
+          ]
+        ]
+      },
+      "village": "raiz"
+    }
+  ]
+}

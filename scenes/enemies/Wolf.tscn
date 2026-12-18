@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cwolf0000001"]
+
+[ext_resource type="Script" uid="uid://dda2i1r4ogjg0" path="res://scenes/enemies/Enemy.gd" id="1_enemy"]
+[ext_resource type="AudioStream" uid="uid://brfdbchva3bq3" path="res://audio/enemies/wolf_roar.wav" id="2_roar"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wolf"]
+height = 20.0
+
+[node name="Wolf" type="CharacterBody2D" unique_id=2084521648]
+script = ExtResource("1_enemy")
+enemy_type = "wolf"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=800071826]
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1541602160]
+offset_left = -20.0
+offset_top = -38.0
+offset_right = 20.0
+offset_bottom = -30.0
+show_percentage = false
+
+[node name="RoarSound" type="AudioStreamPlayer2D" parent="." unique_id=1531709331]
+stream = ExtResource("2_roar")
+bus = &"SFX"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=346113832]
+shape = SubResource("CapsuleShape2D_wolf")

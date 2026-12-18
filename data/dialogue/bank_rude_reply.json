@@ -1,0 +1,234 @@
+{
+  "intent": "rude_reply",
+  "count": 24,
+  "entries": [
+    {
+      "id": "rude_c45b9b4721",
+      "intent": "rude_reply",
+      "text": "Opa. Não precisava dizer isso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_d71a710c9d",
+      "intent": "rude_reply",
+      "text": "Tá. Vamos mudar de assunto.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_e5c5d26a21",
+      "intent": "rude_reply",
+      "text": "Você fala demais, sabia?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_5b20cbb173",
+      "intent": "rude_reply",
+      "text": "Isso não ajuda em nada.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_46eade4e71",
+      "intent": "rude_reply",
+      "text": "Tá bem. A conversa acabou por aqui.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_797a03c1f0",
+      "intent": "rude_reply",
+      "text": "Não vou discutir com você.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_325a40c0f6",
+      "intent": "rude_reply",
+      "text": "Você ganhou um silêncio meu.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_04135c0ab9",
+      "intent": "rude_reply",
+      "text": "Pode falar assim com quem quiser.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_22bc89613e",
+      "intent": "rude_reply",
+      "text": "Isso baixa minha confiança, viu?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_c344b22767",
+      "intent": "rude_reply",
+      "text": "Achei que a gente tava conversando.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_cddbe23edc",
+      "intent": "rude_reply",
+      "text": "Melhor pararmos por hoje.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_0910e17998",
+      "intent": "rude_reply",
+      "text": "Tá, tá. Foi grosso, foi.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_47db684250",
+      "intent": "rude_reply",
+      "text": "Não vou esquecer isso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_c8e716e58a",
+      "intent": "rude_reply",
+      "text": "Você não precisa ser assim.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_eaf9efc268",
+      "intent": "rude_reply",
+      "text": "Enfim. O que você quer agora?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_1803f29adf",
+      "intent": "rude_reply",
+      "text": "Vamos deixar isso passar.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_c45962d232",
+      "intent": "rude_reply",
+      "text": "Não sou de brigar, mas também não gosto.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_e12d2b2aa3",
+      "intent": "rude_reply",
+      "text": "Falou demais. Tá falado.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_39ffa5b386",
+      "intent": "rude_reply",
+      "text": "Agora você perdeu um pouco de mim.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_741cbc5788",
+      "intent": "rude_reply",
+      "text": "Pronto. Tá dito.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_liv_7ed4196a27",
+      "intent": "rude_reply",
+      "text": "Olha o respeito. Não é a segunda vez que você fala assim.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_liv_8bab7f08e3",
+      "intent": "rude_reply",
+      "text": "Poxa. Nem você.",
+      "tags": {
+        "relation": [
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_liv_2689657b79",
+      "intent": "rude_reply",
+      "text": "Você tá falando comigo como?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "rude_liv_accf35b56f",
+      "intent": "rude_reply",
+      "text": "Aqui a gente fala na cara, mas com respeito.",
+      "tags": {
+        "village": [
+          "brasa"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

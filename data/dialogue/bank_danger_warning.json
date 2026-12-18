@@ -1,0 +1,1226 @@
+{
+  "intent": "danger_warning",
+  "count": 50,
+  "entries": [
+    {
+      "id": "danger_a1ad086cb5",
+      "intent": "danger_warning",
+      "text": "Cuidado com os ogros na mata.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "scared_startle",
+        "point_direction"
+      ]
+    },
+    {
+      "id": "danger_5d9bc262a8",
+      "intent": "danger_warning",
+      "text": "Vi bicho grande entre as árvores.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "scared_startle",
+        "point_direction"
+      ]
+    },
+    {
+      "id": "danger_ba9b0da2a3",
+      "intent": "danger_warning",
+      "text": "Não vai longe sozinho.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "scared_startle",
+        "point_direction"
+      ]
+    },
+    {
+      "id": "danger_e6523f33a6",
+      "intent": "danger_warning",
+      "text": "Lobo por aqui caça em bando.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "scared_startle",
+        "point_direction",
+        "look_around"
+      ]
+    },
+    {
+      "id": "danger_ee0da51a42",
+      "intent": "danger_warning",
+      "text": "Na neve você não ouve eles chegando.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "scared_startle",
+        "point_direction",
+        "look_around"
+      ]
+    },
+    {
+      "id": "danger_577df21a17",
+      "intent": "danger_warning",
+      "text": "Frio não é o único perigo.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "scared_startle",
+        "point_direction",
+        "look_around"
+      ]
+    },
+    {
+      "id": "danger_25607f8322",
+      "intent": "danger_warning",
+      "text": "A areia esconde bicho.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "point_direction",
+        "scared_startle"
+      ]
+    },
+    {
+      "id": "danger_21fd7aff87",
+      "intent": "danger_warning",
+      "text": "Silêncio demais no deserto é cilada.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "point_direction",
+        "scared_startle"
+      ]
+    },
+    {
+      "id": "danger_7c3f288252",
+      "intent": "danger_warning",
+      "text": "Nem tudo que parece pedra é pedra.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "point_direction",
+        "scared_startle"
+      ]
+    },
+    {
+      "id": "danger_b5ad39b91c",
+      "intent": "danger_warning",
+      "text": "O pântano puxa quem bobeia.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "scared_startle",
+        "point_direction",
+        "look_around"
+      ]
+    },
+    {
+      "id": "danger_e437d66808",
+      "intent": "danger_warning",
+      "text": "Tem coisa viva nessa lama.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "scared_startle",
+        "point_direction",
+        "look_around"
+      ]
+    },
+    {
+      "id": "danger_a6c54634a4",
+      "intent": "danger_warning",
+      "text": "Pisa errado e afunda.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "guard",
+          "villager",
+          "farmer",
+          "fisher",
+          "merchant",
+          "innkeeper"
+        ],
+        "sex": [
+          "m",
+          "f"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "scared_startle",
+        "point_direction",
+        "look_around"
+      ]
+    },
+    {
+      "id": "dang_e694860544",
+      "intent": "danger_warning",
+      "text": "O caminho está cheio de pegadas.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_9664b6a59c",
+      "intent": "danger_warning",
+      "text": "Não atravesse a mata agora.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_0d800481ed",
+      "intent": "danger_warning",
+      "text": "O bicho saiu da floresta.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "villager"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_76aab7ef3f",
+      "intent": "danger_warning",
+      "text": "Algo grande passou pelo rio.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_bedd3f222b",
+      "intent": "danger_warning",
+      "text": "A estrada está fechada.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_31e4534238",
+      "intent": "danger_warning",
+      "text": "Ouvi rugido perto da ponte.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "innkeeper"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_8425a72ac0",
+      "intent": "danger_warning",
+      "text": "A neve esconde passos.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_f480a732f1",
+      "intent": "danger_warning",
+      "text": "Lobo não deixa rastro limpo.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_ce37caf82b",
+      "intent": "danger_warning",
+      "text": "Não vá para o vale sozinho.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_8a9a2bd14b",
+      "intent": "danger_warning",
+      "text": "O vento veio com uivo.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "villager"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_5e24adf3ca",
+      "intent": "danger_warning",
+      "text": "A trilha sumiu sob a neve.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_779a097ad2",
+      "intent": "danger_warning",
+      "text": "A noite vai congelar quem ficar fora.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "innkeeper"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_c8945c804c",
+      "intent": "danger_warning",
+      "text": "A areia mudou de lugar.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_8724aabd49",
+      "intent": "danger_warning",
+      "text": "A tempestade trouxe coisa ruim.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_9e6ad4febe",
+      "intent": "danger_warning",
+      "text": "Não siga a sombra no deserto.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "villager"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_e4af800cb5",
+      "intent": "danger_warning",
+      "text": "A água virou pó.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_6d5cb6bf55",
+      "intent": "danger_warning",
+      "text": "O céu está baixo demais.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_b2e070b23e",
+      "intent": "danger_warning",
+      "text": "Aquele buraco não era natural.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "innkeeper"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_86261f9f9e",
+      "intent": "danger_warning",
+      "text": "A lama esconde bicho.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_f958de69d5",
+      "intent": "danger_warning",
+      "text": "Não pisa onde a água treme.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_6f3f2cb9b1",
+      "intent": "danger_warning",
+      "text": "O mosquito não é o pior.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "villager"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_db550d4848",
+      "intent": "danger_warning",
+      "text": "Algo mexeu a margem.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_38536073b2",
+      "intent": "danger_warning",
+      "text": "A ponte de lama está ruim.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_978918b984",
+      "intent": "danger_warning",
+      "text": "A névoa veio com cheiro de sangue.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "innkeeper"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_cb9b6a1fff",
+      "intent": "danger_warning",
+      "text": "Fique perto das casas.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "villager"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_7a64222b8f",
+      "intent": "danger_warning",
+      "text": "Eu vi olhos entre as folhas.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_653fd95bf0",
+      "intent": "danger_warning",
+      "text": "Não espere a noite cair.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_68b1260f05",
+      "intent": "danger_warning",
+      "text": "O rio não está seguro.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_241d8c90e1",
+      "intent": "danger_warning",
+      "text": "Guarde sua moeda e siga rápido.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_c7dcb03029",
+      "intent": "danger_warning",
+      "text": "Feche a janela antes da meia-noite.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "innkeeper"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_25519eb720",
+      "intent": "danger_warning",
+      "text": "A trilha tem sangue novo.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_3fbeafa6b5",
+      "intent": "danger_warning",
+      "text": "Não suba o morro hoje.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_962e987df7",
+      "intent": "danger_warning",
+      "text": "A poeira veio com gritos.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "villager"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_74936d279b",
+      "intent": "danger_warning",
+      "text": "Aquela sombra anda em duas patas.",
+      "tags": {
+        "biome": "desert",
+        "role": [
+          "guard"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_5f27cf9d1c",
+      "intent": "danger_warning",
+      "text": "O pântano respondeu.",
+      "tags": {
+        "biome": "swamp",
+        "role": [
+          "healer"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_5318db7ac0",
+      "intent": "danger_warning",
+      "text": "A fera voltou.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "healer"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_680feb4b7c",
+      "intent": "danger_warning",
+      "text": "Não é só barulho. É ameaça.",
+      "tags": {
+        "biome": "grass",
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "dang_f8d74bcd3f",
+      "intent": "danger_warning",
+      "text": "Volta pelo caminho curto.",
+      "tags": {
+        "biome": "snow",
+        "role": [
+          "blacksmith"
+        ],
+        "phase": [
+          "dusk",
+          "night",
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "effects": {}
+    }
+  ]
+}

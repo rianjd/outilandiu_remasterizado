@@ -1,0 +1,719 @@
+{
+  "version": 1,
+  "species": "verdanos",
+  "count": 9,
+  "npcs": [
+    {
+      "id": "brasa_verdanos_healer_00007_liaf",
+      "display_name": "Liaf",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "verdanos",
+      "sex": "f",
+      "age": 65,
+      "personality": {
+        "courage": 0.55,
+        "humor": 0.39,
+        "sociability": 0.81,
+        "honesty": 0.95,
+        "temper": 0.24,
+        "generosity": 0.82
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            4391,
+            3780
+          ]
+        ],
+        "clinic": [
+          [
+            4384,
+            3905
+          ]
+        ],
+        "village": [
+          [
+            4173,
+            4078
+          ],
+          [
+            4294,
+            4100
+          ],
+          [
+            4248,
+            3931
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "mare_verdanos_villager_00015_cedro",
+      "display_name": "Rowan",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "verdanos",
+      "sex": "m",
+      "age": 45,
+      "personality": {
+        "courage": 0.39,
+        "humor": 0.39,
+        "sociability": 0.73,
+        "honesty": 0.74,
+        "temper": 0.35,
+        "generosity": 0.4
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "raspado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1503,
+            5412
+          ]
+        ],
+        "village": [
+          [
+            1092,
+            5218
+          ],
+          [
+            1295,
+            5287
+          ],
+          [
+            1257,
+            5141
+          ]
+        ],
+        "market": [
+          [
+            1168,
+            5173
+          ],
+          [
+            1204,
+            5231
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "brisa_verdanos_villager_00003_folha",
+      "display_name": "Verda",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "verdanos",
+      "sex": "f",
+      "age": 75,
+      "personality": {
+        "courage": 0.51,
+        "humor": 0.42,
+        "sociability": 0.5,
+        "honesty": 0.75,
+        "temper": 0.42,
+        "generosity": 0.48
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            7281,
+            5468
+          ]
+        ],
+        "village": [
+          [
+            6881,
+            5226
+          ],
+          [
+            7002,
+            5258
+          ],
+          [
+            6997,
+            5153
+          ]
+        ],
+        "market": [
+          [
+            6973,
+            5172
+          ],
+          [
+            6989,
+            5234
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_verdanos_villager_00002_galho",
+      "display_name": "Bark",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "verdanos",
+      "sex": "m",
+      "age": 35,
+      "personality": {
+        "courage": 0.42,
+        "humor": 0.58,
+        "sociability": 0.66,
+        "honesty": 0.63,
+        "temper": 0.32,
+        "generosity": 0.55
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            699,
+            1495
+          ]
+        ],
+        "village": [
+          [
+            763,
+            1197
+          ],
+          [
+            906,
+            1249
+          ],
+          [
+            863,
+            1150
+          ]
+        ],
+        "market": [
+          [
+            836,
+            1163
+          ],
+          [
+            850,
+            1152
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "areal_verdanos_villager_00020_mossy",
+      "display_name": "Folha",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "verdanos",
+      "sex": "f",
+      "age": 39,
+      "personality": {
+        "courage": 0.52,
+        "humor": 0.44,
+        "sociability": 0.51,
+        "honesty": 0.63,
+        "temper": 0.55,
+        "generosity": 0.51
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7648,
+            1818
+          ]
+        ],
+        "village": [
+          [
+            7488,
+            1813
+          ],
+          [
+            7692,
+            1894
+          ],
+          [
+            7589,
+            1727
+          ]
+        ],
+        "market": [
+          [
+            7591,
+            1812
+          ],
+          [
+            7610,
+            1801
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "limoeiro_verdanos_villager_00009_mossy",
+      "display_name": "Folha da Lua",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "verdanos",
+      "sex": "f",
+      "age": 37,
+      "personality": {
+        "courage": 0.31,
+        "humor": 0.59,
+        "sociability": 0.6,
+        "honesty": 0.69,
+        "temper": 0.38,
+        "generosity": 0.58
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "rabo",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            2040,
+            1614
+          ]
+        ],
+        "village": [
+          [
+            1666,
+            1680
+          ],
+          [
+            1784,
+            1660
+          ],
+          [
+            1785,
+            1518
+          ]
+        ],
+        "market": [
+          [
+            1801,
+            1554
+          ],
+          [
+            1791,
+            1552
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_verdanos_villager_00005_bark",
+      "display_name": "Bark do Poço",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "verdanos",
+      "sex": "m",
+      "age": 38,
+      "personality": {
+        "courage": 0.28,
+        "humor": 0.64,
+        "sociability": 0.47,
+        "honesty": 0.73,
+        "temper": 0.32,
+        "generosity": 0.43
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5851,
+            5885
+          ]
+        ],
+        "village": [
+          [
+            5483,
+            6259
+          ],
+          [
+            5690,
+            6246
+          ],
+          [
+            5651,
+            6179
+          ]
+        ],
+        "market": [
+          [
+            5545,
+            6234
+          ],
+          [
+            5550,
+            6170
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_verdanos_innkeeper_00009_ivy",
+      "display_name": "Mossy",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "verdanos",
+      "sex": "f",
+      "age": 72,
+      "personality": {
+        "courage": 0.41,
+        "humor": 0.62,
+        "sociability": 0.91,
+        "honesty": 0.45,
+        "temper": 0.31,
+        "generosity": 0.81
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            3384,
+            1078
+          ]
+        ],
+        "inn": [
+          [
+            3098,
+            904
+          ],
+          [
+            3078,
+            899
+          ]
+        ],
+        "village": [
+          [
+            3066,
+            1084
+          ],
+          [
+            3284,
+            1009
+          ],
+          [
+            3226,
+            990
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_verdanos_villager_00002_verda",
+      "display_name": "Ivy",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "verdanos",
+      "sex": "f",
+      "age": 20,
+      "personality": {
+        "courage": 0.28,
+        "humor": 0.55,
+        "sociability": 0.51,
+        "honesty": 0.61,
+        "temper": 0.43,
+        "generosity": 0.37
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "longo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8575,
+            6498
+          ]
+        ],
+        "village": [
+          [
+            8126,
+            6487
+          ],
+          [
+            8202,
+            6412
+          ],
+          [
+            8189,
+            6339
+          ]
+        ],
+        "market": [
+          [
+            8186,
+            6438
+          ],
+          [
+            8153,
+            6376
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

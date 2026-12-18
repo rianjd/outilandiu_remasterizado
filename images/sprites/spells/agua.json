@@ -1,0 +1,27 @@
+{
+ "id": "agua",
+ "cell": [
+  42,
+  27
+ ],
+ "anchor": [
+  25,
+  13
+ ],
+ "tier": 1,
+ "anims": {
+  "fly": {
+   "row": 0,
+   "frames": 4,
+   "fps": 10,
+   "loop": true
+  },
+  "hit": {
+   "row": 1,
+   "frames": 5,
+   "fps": 14,
+   "loop": false
+  }
+ },
+ "generated_by": "tools/sprites/chibi.py"
+}

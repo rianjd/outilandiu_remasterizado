@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "description": "Tipos de evento do mundo. WorldDirector escolhe por peso/condição (seedado) e registra no EventLog. NPCs reagem via intent world_reaction/panic_flee/etc.",
+  "events": [
+    {"id":"harvest_good","weight":18,"biomes":["grass"],"roles":["farmer"],"place":"farm","effects":{"food_delta":2},"reaction_intents":["world_reaction","small_talk"],"tags":{"event":"harvest_good","tone":"positive"}},
+    {"id":"harvest_bad","weight":10,"biomes":["grass"],"roles":["farmer"],"place":"farm","effects":{"food_delta":-2},"reaction_intents":["world_reaction","ask_for_help"],"tags":{"event":"harvest_bad","tone":"negative"}},
+    {"id":"animal_killed","weight":8,"biomes":["grass","snow"],"roles":["farmer","villager"],"place":"farm","effects":{"food_delta":-1},"reaction_intents":["world_reaction","danger_warning"],"tags":{"event":"monster_attack","tone":"negative"}},
+    {"id":"monster_attack","weight":6,"biomes":["grass","snow","desert","swamp"],"roles":["guard","villager"],"place":"village","effects":{"injury_chance":0.3},"reaction_intents":["world_reaction","panic_flee","confront","danger_warning"],"tags":{"event":"monster_attack","tone":"danger"}},
+    {"id":"npc_died","weight":2,"biomes":["grass","snow","desert","swamp"],"roles":["villager"],"place":"village","effects":{"remove_actor":true},"reaction_intents":["world_reaction","mood_line"],"tags":{"event":"npc_died","tone":"tragic"}},
+    {"id":"npc_injured","weight":6,"biomes":["grass","snow","desert","swamp"],"roles":["guard","villager","farmer"],"place":"village","effects":{"actor_injured":true},"reaction_intents":["world_reaction","ask_for_help"],"tags":{"event":"monster_attack","tone":"negative"}},
+    {"id":"stranger_arrived","weight":8,"biomes":["grass","snow","desert","swamp"],"roles":["innkeeper","guard"],"place":"village","effects":{"spawn_visitor":true},"reaction_intents":["world_reaction","rumor","gossip"],"tags":{"event":"stranger_arrived","tone":"neutral"}},
+    {"id":"theft","weight":5,"biomes":["grass","snow","desert","swamp"],"roles":["merchant","villager"],"place":"market","effects":{"item_lost":true},"reaction_intents":["world_reaction","gossip","danger_warning"],"tags":{"event":"theft","tone":"negative"}},
+    {"id":"birth","weight":2,"biomes":["grass","snow","desert","swamp"],"roles":["villager"],"place":"village","effects":{"add_actor":true},"reaction_intents":["world_reaction","small_talk"],"tags":{"event":"birth","tone":"positive"}},
+    {"id":"festival","weight":1,"biomes":["grass"],"roles":["innkeeper","villager","merchant"],"place":"plaza","effects":{"mood_boost":0.2},"reaction_intents":["world_reaction","small_talk"],"tags":{"event":"festival","tone":"positive"}},
+    {"id":"storm_damage","weight":4,"biomes":["grass","swamp","desert","snow"],"roles":["farmer","villager"],"place":"village","effects":{"building_damage":1},"reaction_intents":["world_reaction","ask_for_help","weather_talk"],"tags":{"event":"harvest_bad","tone":"negative"}},
+    {"id":"lost_child","weight":2,"biomes":["grass","forest","swamp"],"roles":["villager"],"place":"woods","effects":{"quest_seed":"find_child"},"reaction_intents":["ask_for_help","world_reaction","panic_flee"],"tags":{"event":"monster_attack","tone":"danger"}},
+    {"id":"merchant_deal","weight":6,"biomes":["grass","desert"],"roles":["merchant"],"place":"market","effects":{"stock_change":1},"reaction_intents":["small_talk","merchant_buy"],"tags":{"event":"stranger_arrived","tone":"neutral"}},
+    {"id":"rumor_spread","weight":10,"biomes":["grass","snow","desert","swamp"],"roles":["innkeeper","villager"],"place":"inn","effects":{"set_flag":"rumor_active"},"reaction_intents":["rumor","gossip"],"tags":{"event":"stranger_arrived","tone":"neutral"}},
+    {"id":"beast_seen","weight":7,"biomes":["grass","snow","swamp"],"roles":["guard","farmer","fisher"],"place":"wilds","effects":{"threat_level":1},"reaction_intents":["danger_warning","suspicious_sound","panic_flee"],"tags":{"event":"monster_attack","tone":"danger"}},
+    {"id":"well_poisoned","weight":1,"biomes":["grass","desert"],"roles":["healer","villager"],"place":"well","effects":{"quest_seed":"poisoned_well"},"reaction_intents":["world_reaction","ask_for_help","suspicious_sound"],"tags":{"event":"theft","tone":"danger"}},
+    {"id":"fire","weight":2,"biomes":["grass","desert","city"],"roles":["villager","blacksmith"],"place":"village","effects":{"building_damage":2},"reaction_intents":["world_reaction","panic_flee","ask_for_help"],"tags":{"event":"monster_attack","tone":"danger"}},
+    {"id":"hero_helped","weight":5,"biomes":["grass","snow","desert","swamp"],"roles":["villager"],"place":"village","effects":{"reputation_delta":1},"reaction_intents":["react_player_helped","task_complete"],"tags":{"event":"npc_helped","tone":"positive"}}
+  ],
+  "offline_sim": {
+    "max_events_per_day": 2,
+    "max_total": 12,
+    "death_requires_cause": true,
+    "protected_roles": ["quest_giver_critical"],
+    "seed_formula": "slot_id + day_index + village_id"
+  }
+}

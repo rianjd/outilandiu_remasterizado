@@ -1,0 +1,218 @@
+{
+  "intent": "leader_pardon_granted",
+  "count": 12,
+  "entries": [
+    {
+      "id": "lead_4f4d31ff16",
+      "intent": "leader_pardon_granted",
+      "text": "Vou te dar uma chance. Só uma.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated",
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_222a5260ac",
+      "intent": "leader_pardon_granted",
+      "text": "Perdoado. Não me faça arrepender.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_593df5ed6d",
+      "intent": "leader_pardon_granted",
+      "text": "A vila aceita seu pedido. Não repita.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_12974c935f",
+      "intent": "leader_pardon_granted",
+      "text": "Uma vez só. Guarde essa chance.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_fa86b457eb",
+      "intent": "leader_pardon_granted",
+      "text": "Perdão concedido. A conta foi limpa.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "sociability"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_dae5c1787a",
+      "intent": "leader_pardon_granted",
+      "text": "Você ganhou meu voto. Não o desperdice.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_216a7025c2",
+      "intent": "leader_pardon_granted",
+      "text": "A lei cede hoje. Não amanhã.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_fc5a18181d",
+      "intent": "leader_pardon_granted",
+      "text": "Aceito seu pedido. A vila vê.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_39dd7216a5",
+      "intent": "leader_pardon_granted",
+      "text": "Só uma vez. Depois, responda.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_04afceea42",
+      "intent": "leader_pardon_granted",
+      "text": "Perdoado. Vá em paz, mas fique atento.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_4d509b5502",
+      "intent": "leader_pardon_granted",
+      "text": "A chance é sua. Não a venda.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hero"
+        ],
+        "personality": [
+          "humor"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_1d3ce7abd8",
+      "intent": "leader_pardon_granted",
+      "text": "Perdão concedido. Não volte por isso.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

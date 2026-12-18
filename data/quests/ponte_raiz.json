@@ -1,0 +1,479 @@
+{
+  "id": "ponte_raiz",
+  "title": "A ponte de Raiz",
+  "kind": "side",
+  "summary": "A ponte de Raiz quebrou. {actor:carpinteiro} precisa de madeira e ajuda para abrir o caminho.",
+  "actors": {
+    "carpinteiro": {
+      "role": [
+        "farmer",
+        "blacksmith"
+      ],
+      "village": "raiz",
+      "label": "o carpinteiro"
+    }
+  },
+  "vars": {
+    "pagamento": 12
+  },
+  "start_node": "buscar_madeira",
+  "fail_node": "ponte_abandonada",
+  "triggers": [
+    {
+      "reach": {
+        "x": 6268,
+        "y": 7304,
+        "radius": 170
+      },
+      "node": "ponte_encontrada",
+      "unknown": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "ponte_reparada",
+      "title": "A ponte de Raiz",
+      "text": "A ponte de Raiz voltou a ser usada depois que alguém resolveu o problema."
+    }
+  ],
+  "nodes": {
+    "ponte_encontrada": {
+      "title": "A ponte quebrada",
+      "done_text": "Encontrei a ponte de Raiz quebrada.",
+      "text": "As tábuas cederam no meio do vão. Ninguém passou por aqui para consertar.",
+      "objectives": [
+        {
+          "id": "descobrir",
+          "type": "manual",
+          "text": "Descobrir quem pode consertar a ponte"
+        }
+      ]
+    },
+    "buscar_madeira": {
+      "title": "Madeira para a ponte",
+      "done_text": "Prometi levar madeira até a ponte quebrada.",
+      "text": "A ponte está {dir:ponte}. Preciso de quatro tábuas firmes.",
+      "places": {
+        "ponte": {
+          "x": 6268,
+          "y": 7304
+        }
+      },
+      "on_enter": {
+        "spawn": [
+          {
+            "item": "WOOD",
+            "qty": 6,
+            "place": "ponte",
+            "spread": 90
+          }
+        ],
+        "hint": "Reúna 4 madeiras perto da ponte e entregue ao carpinteiro."
+      },
+      "objectives": [
+        {
+          "id": "madeira",
+          "type": "pick",
+          "item": "WOOD",
+          "qty": 4,
+          "text": "Reunir 4 madeiras"
+        },
+        {
+          "id": "chegar",
+          "type": "reach",
+          "place": "ponte",
+          "radius": 160,
+          "text": "Ir até a ponte {dir:ponte}"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "node_hours_min": 72
+          },
+          "to": "ponte_abandonada"
+        }
+      ],
+      "next": [
+        {
+          "to": "entregar_madeira"
+        }
+      ]
+    },
+    "entregar_madeira": {
+      "title": "A ponte espera",
+      "done_text": "Juntei madeira suficiente para o reparo.",
+      "text": "A madeira está comigo. Resta decidir como a ponte será consertada.",
+      "objectives": [
+        {
+          "id": "entregar",
+          "type": "manual",
+          "text": "Entregar a madeira a {actor:carpinteiro}"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "node_hours_min": 72
+          },
+          "to": "ponte_abandonada"
+        }
+      ]
+    },
+    "ponte_consertada": {
+      "end": "success",
+      "title": "Caminho aberto",
+      "text": "A ponte ficou firme. A vila voltou a usar o caminho curto.",
+      "rewards": {
+        "take": {
+          "WOOD": 4
+        },
+        "money": "var:pagamento",
+        "xp": 40,
+        "learn": [
+          "ponte_reparada"
+        ],
+        "world_flag": {
+          "ponte_raiz_consertada": true
+        },
+        "relation": {
+          "carpinteiro": 5
+        },
+        "trust": {
+          "carpinteiro": 3
+        }
+      }
+    },
+    "ponte_paga": {
+      "end": "success",
+      "title": "Trabalho feito",
+      "text": "Consertei a ponte, recebi o que valia e segui viagem.",
+      "rewards": {
+        "take": {
+          "WOOD": 4
+        },
+        "money": 20,
+        "xp": 30,
+        "learn": [
+          "ponte_reparada"
+        ],
+        "world_flag": {
+          "ponte_raiz_consertada": true
+        },
+        "relation": {
+          "carpinteiro": 2
+        }
+      }
+    },
+    "ponte_abandonada": {
+      "end": "fail",
+      "title": "A ponte continua quebrada",
+      "text": "Demorei demais. A travessia ficou perigosa e a vila passou a usar o caminho longo.",
+      "rewards": {
+        "relation": {
+          "carpinteiro": -3
+        },
+        "trust": {
+          "carpinteiro": -2
+        }
+      }
+    }
+  },
+  "topics": [
+    {
+      "id": "q_ponte_encontrada",
+      "label": "A ponte de Raiz caiu.",
+      "requires": {
+        "quest_node": {
+          "ponte_raiz": [
+            "ponte_encontrada"
+          ]
+        },
+        "quest_actor": {
+          "ponte_raiz": "carpinteiro"
+        }
+      },
+      "replies": [
+        {
+          "text": "Caiu, sim. Preciso de quatro tábuas boas para consertar.",
+          "effects": {
+            "learn": "ponte_quebrada",
+            "quest": {
+              "bind": "carpinteiro",
+              "reveal": true,
+              "goto": "buscar_madeira",
+              "id": "ponte_raiz",
+              "hint": "Reúna 4 madeiras perto da ponte e entregue ao carpinteiro."
+            },
+            "trust": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_ponte_problema",
+      "label": "A ponte ainda está quebrada?",
+      "requires": {
+        "quest": {
+          "ponte_raiz": [
+            "none"
+          ]
+        },
+        "quest_actor": {
+          "ponte_raiz": "carpinteiro"
+        },
+        "knows": [
+          "ponte_quebrada"
+        ],
+        "relation_min": "acquaintance",
+        "trust_min": 10
+      },
+      "replies": [
+        {
+          "when": {
+            "personality": [
+              "grumpy"
+            ]
+          },
+          "text": "Está. E ninguém traz madeira.",
+          "effects": {
+            "learn": "ponte_reparada"
+          },
+          "next": [
+            "q_ponte_ajudar",
+            "q_ponte_nao"
+          ]
+        },
+        {
+          "text": "Está. Eu conserto, mas preciso de quatro tábuas boas.",
+          "effects": {
+            "learn": "ponte_reparada"
+          },
+          "next": [
+            "q_ponte_ajudar",
+            "q_ponte_nao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_ponte_ajudar",
+      "label": "Eu levo a madeira.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "ponte_raiz": "carpinteiro"
+        }
+      },
+      "replies": [
+        {
+          "text": "Leva. Não use madeira podre.",
+          "effects": {
+            "quest": {
+              "start": true,
+              "bind": "carpinteiro",
+              "id": "ponte_raiz",
+              "hint": "Reúna 4 madeiras perto da ponte e entregue ao carpinteiro."
+            },
+            "trust": 2
+          },
+          "next": [
+            "q_ponte_direcao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_ponte_nao",
+      "label": "Não posso ajudar agora.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "ponte_raiz": "carpinteiro"
+        }
+      },
+      "replies": [
+        {
+          "text": "Tudo bem. O caminho longo ainda existe.",
+          "effects": {
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_ponte_direcao",
+      "label": "Onde encontro madeira?",
+      "requires": {
+        "quest_node": {
+          "ponte_raiz": [
+            "buscar_madeira"
+          ]
+        },
+        "quest_actor": {
+          "ponte_raiz": "carpinteiro"
+        }
+      },
+      "replies": [
+        {
+          "text": "Na mata perto da ponte {dir:ponte}. Procure tábuas secas."
+        }
+      ]
+    },
+    {
+      "id": "q_ponte_atalho",
+      "label": "Já trouxe madeira.",
+      "requires": {
+        "quest_node": {
+          "ponte_raiz": [
+            "buscar_madeira"
+          ]
+        },
+        "quest_actor": {
+          "ponte_raiz": "carpinteiro"
+        },
+        "player_has": {
+          "WOOD": 4
+        }
+      },
+      "replies": [
+        {
+          "text": "Boa. Então vamos usar o que você trouxe.",
+          "effects": {
+            "quest": {
+              "goto": "entregar_madeira",
+              "id": "ponte_raiz",
+              "hint": "Leve as 4 madeiras ao carpinteiro e escolha como consertar a ponte."
+            },
+            "trust": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_ponte_entregar",
+      "label": "Trouxe a madeira.",
+      "requires": {
+        "quest_node": {
+          "ponte_raiz": [
+            "entregar_madeira"
+          ]
+        },
+        "quest_actor": {
+          "ponte_raiz": "carpinteiro"
+        },
+        "quest_not_obj": {
+          "ponte_raiz": [
+            "entregar"
+          ]
+        },
+        "player_has": {
+          "WOOD": 4
+        }
+      },
+      "replies": [
+        {
+          "text": "Perfeito. Agora eu vejo como fica.",
+          "effects": {
+            "quest": {
+              "complete_obj": "entregar",
+              "id": "ponte_raiz",
+              "hint": "Escolha como a ponte será consertada."
+            },
+            "trust": 2
+          },
+          "next": [
+            "q_ponte_reparo",
+            "q_ponte_preco"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_ponte_reparo",
+      "label": "Conserta para todos.",
+      "follow_only": true,
+      "requires": {
+        "quest_node": {
+          "ponte_raiz": [
+            "entregar_madeira"
+          ]
+        },
+        "quest_actor": {
+          "ponte_raiz": "carpinteiro"
+        }
+      },
+      "replies": [
+        {
+          "text": "Vou consertar bem. A vila agradece.",
+          "effects": {
+            "quest": {
+              "goto": "ponte_consertada"
+            },
+            "relation": 2,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_ponte_preco",
+      "label": "Quero pagamento antes.",
+      "follow_only": true,
+      "requires": {
+        "quest_node": {
+          "ponte_raiz": [
+            "entregar_madeira"
+          ]
+        },
+        "quest_actor": {
+          "ponte_raiz": "carpinteiro"
+        }
+      },
+      "replies": [
+        {
+          "text": "Justo. Vinte moedas, e a ponte fica pronta.",
+          "effects": {
+            "quest": {
+              "set": {
+                "pagamento": 20
+              },
+              "goto": "ponte_paga"
+            },
+            "trust": -1,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_ponte_depois",
+      "label": "Como está a ponte?",
+      "requires": {
+        "quest": {
+          "ponte_raiz": [
+            "done"
+          ]
+        },
+        "quest_actor": {
+          "ponte_raiz": "carpinteiro"
+        }
+      },
+      "replies": [
+        {
+          "when": {
+            "quest_ending": {
+              "ponte_raiz": [
+                "ponte_abandonada"
+              ]
+            }
+          },
+          "text": "Ainda quebrada. A gente se vira."
+        },
+        {
+          "text": "Firme. Dá pra cruzar sem medo."
+        }
+      ]
+    }
+  ]
+}

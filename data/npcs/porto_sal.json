@@ -1,0 +1,2444 @@
+{
+  "version": 1,
+  "village_id": "porto_sal",
+  "village_name": "Porto Sal",
+  "biome": "grass",
+  "element": "agua",
+  "village_center": [
+    8200,
+    6400
+  ],
+  "npcs": [
+    {
+      "id": "porto_sal_merchant_0001_bruma",
+      "display_name": "Garoocinz",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "cinzento",
+      "sex": "f",
+      "age": 67,
+      "personality": {
+        "courage": 0.32,
+        "humor": 0.56,
+        "sociability": 0.74,
+        "honesty": 0.49,
+        "temper": 0.31,
+        "generosity": 0.43
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {
+        "porto_sal_merchant_0002_rian": "confia"
+      },
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8201,
+            6461
+          ]
+        ],
+        "market": [
+          [
+            8178,
+            6388
+          ],
+          [
+            8193,
+            6382
+          ]
+        ],
+        "village": [
+          [
+            8140,
+            6389
+          ],
+          [
+            8219,
+            6455
+          ],
+          [
+            8183,
+            6287
+          ]
+        ]
+      },
+      "village": "porto_sal",
+      "story": "Garoocinz conhece Porto Sal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "Cada preço esconde uma promessa."
+    },
+    {
+      "id": "porto_sal_merchant_0002_rian",
+      "display_name": "Rinaenribe",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "ribeirino",
+      "sex": "m",
+      "age": 22,
+      "personality": {
+        "courage": 0.21,
+        "humor": 0.75,
+        "sociability": 0.83,
+        "honesty": 0.44,
+        "temper": 0.34,
+        "generosity": 0.33
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {
+        "porto_sal_villager_0003_cinza": "confia"
+      },
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "cacheado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8190,
+            6346
+          ]
+        ],
+        "market": [
+          [
+            8184,
+            6357
+          ],
+          [
+            8219,
+            6428
+          ]
+        ],
+        "village": [
+          [
+            8089,
+            6438
+          ],
+          [
+            8289,
+            6389
+          ],
+          [
+            8170,
+            6310
+          ]
+        ]
+      },
+      "village": "porto_sal",
+      "story": "Rinaenribe conhece Porto Sal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "Cada preço esconde uma promessa."
+    },
+    {
+      "id": "porto_sal_villager_0003_cinza",
+      "display_name": "Hiroocinz",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cinzento",
+      "sex": "f",
+      "age": 46,
+      "personality": {
+        "courage": 0.39,
+        "humor": 0.49,
+        "sociability": 0.36,
+        "honesty": 0.68,
+        "temper": 0.36,
+        "generosity": 0.64
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "porto_sal_blacksmith_0004_jaro": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8541,
+            6093
+          ]
+        ],
+        "village": [
+          [
+            8133,
+            6389
+          ],
+          [
+            8209,
+            6409
+          ],
+          [
+            8156,
+            6352
+          ]
+        ],
+        "market": [
+          [
+            8120,
+            6440
+          ],
+          [
+            8186,
+            6357
+          ]
+        ]
+      },
+      "village": "porto_sal",
+      "story": "Hiroocinz conhece Porto Sal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "porto_sal_blacksmith_0004_jaro",
+      "display_name": "Varaorbren",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "brennan",
+      "sex": "m",
+      "age": 41,
+      "personality": {
+        "courage": 0.72,
+        "humor": 0.47,
+        "sociability": 0.52,
+        "honesty": 0.92,
+        "temper": 0.46,
+        "generosity": 0.47
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {
+        "porto_sal_farmer_0005_mara": "confia"
+      },
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "longo_m",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8456,
+            6390
+          ]
+        ],
+        "forge": [
+          [
+            8384,
+            6255
+          ]
+        ],
+        "village": [
+          [
+            8133,
+            6415
+          ],
+          [
+            8285,
+            6441
+          ],
+          [
+            8243,
+            6353
+          ]
+        ]
+      },
+      "village": "porto_sal",
+      "story": "Varaorbren conhece Porto Sal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "O metal revela o golpe errado."
+    },
+    {
+      "id": "porto_sal_farmer_0005_mara",
+      "display_name": "Tomaonhuma",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "human",
+      "sex": "f",
+      "age": 60,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.51,
+        "sociability": 0.42,
+        "honesty": 0.85,
+        "temper": 0.2,
+        "generosity": 0.63
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8537,
+            6699
+          ]
+        ],
+        "farm": [
+          [
+            8481,
+            6398
+          ],
+          [
+            8512,
+            6386
+          ],
+          [
+            8518,
+            6361
+          ],
+          [
+            8501,
+            6395
+          ],
+          [
+            8530,
+            6424
+          ]
+        ],
+        "village": [
+          [
+            8068,
+            6482
+          ],
+          [
+            8281,
+            6468
+          ],
+          [
+            8208,
+            6339
+          ]
+        ]
+      },
+      "village": "porto_sal",
+      "story": "Tomaonhuma conhece Porto Sal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A terra guarda o que ninguém conta."
+    },
+    {
+      "id": "porto_sal_villager_0018_naru",
+      "display_name": "Ilan",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "ribeirino",
+      "sex": "m",
+      "age": 55,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.65,
+        "sociability": 0.61,
+        "honesty": 0.7,
+        "temper": 0.5,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8144,
+            6391
+          ]
+        ],
+        "village": [
+          [
+            8049,
+            6420
+          ],
+          [
+            8227,
+            6476
+          ],
+          [
+            8153,
+            6324
+          ]
+        ],
+        "market": [
+          [
+            8141,
+            6399
+          ],
+          [
+            8195,
+            6347
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_villager_0022_osvaldo",
+      "display_name": "Rafael",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "human",
+      "sex": "m",
+      "age": 63,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.53,
+        "sociability": 0.74,
+        "honesty": 0.72,
+        "temper": 0.39,
+        "generosity": 0.65
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8588,
+            6330
+          ]
+        ],
+        "village": [
+          [
+            8094,
+            6414
+          ],
+          [
+            8215,
+            6383
+          ],
+          [
+            8215,
+            6381
+          ]
+        ],
+        "market": [
+          [
+            8195,
+            6429
+          ],
+          [
+            8192,
+            6426
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_innkeeper_0024_wyn",
+      "display_name": "Suri da Lua",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "vultari",
+      "sex": "f",
+      "age": 57,
+      "personality": {
+        "courage": 0.45,
+        "humor": 0.78,
+        "sociability": 0.95,
+        "honesty": 0.74,
+        "temper": 0.19,
+        "generosity": 0.75
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7975,
+            6172
+          ]
+        ],
+        "inn": [
+          [
+            8095,
+            6262
+          ],
+          [
+            8083,
+            6275
+          ]
+        ],
+        "village": [
+          [
+            8060,
+            6443
+          ],
+          [
+            8252,
+            6393
+          ],
+          [
+            8153,
+            6381
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_fisher_0025_mina",
+      "display_name": "Selma",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "human",
+      "sex": "f",
+      "age": 62,
+      "personality": {
+        "courage": 0.35,
+        "humor": 0.57,
+        "sociability": 0.49,
+        "honesty": 0.67,
+        "temper": 0.39,
+        "generosity": 0.61
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8551,
+            6663
+          ]
+        ],
+        "river": [
+          [
+            7726,
+            6648
+          ],
+          [
+            7804,
+            6770
+          ]
+        ],
+        "market": [
+          [
+            8139,
+            6364
+          ],
+          [
+            8151,
+            6415
+          ]
+        ],
+        "village": [
+          [
+            8126,
+            6424
+          ],
+          [
+            8252,
+            6434
+          ],
+          [
+            8224,
+            6332
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_villager_0027_carla",
+      "display_name": "Vanda do Carvalho",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 58,
+      "personality": {
+        "courage": 0.27,
+        "humor": 0.52,
+        "sociability": 0.73,
+        "honesty": 0.53,
+        "temper": 0.38,
+        "generosity": 0.59
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "coque",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            7895,
+            6368
+          ]
+        ],
+        "village": [
+          [
+            8108,
+            6470
+          ],
+          [
+            8290,
+            6385
+          ],
+          [
+            8150,
+            6296
+          ]
+        ],
+        "market": [
+          [
+            8186,
+            6423
+          ],
+          [
+            8193,
+            6388
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_villager_0030_tide",
+      "display_name": "Coral do Norte",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "salino",
+      "sex": "m",
+      "age": 68,
+      "personality": {
+        "courage": 0.37,
+        "humor": 0.45,
+        "sociability": 0.62,
+        "honesty": 0.62,
+        "temper": 0.47,
+        "generosity": 0.56
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8040,
+            6633
+          ]
+        ],
+        "village": [
+          [
+            8154,
+            6488
+          ],
+          [
+            8268,
+            6441
+          ],
+          [
+            8143,
+            6391
+          ]
+        ],
+        "market": [
+          [
+            8203,
+            6437
+          ],
+          [
+            8214,
+            6366
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_villager_0037_roda",
+      "display_name": "Roda da Serra",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 16,
+      "personality": {
+        "courage": 0.45,
+        "humor": 0.53,
+        "sociability": 0.59,
+        "honesty": 0.58,
+        "temper": 0.28,
+        "generosity": 0.64
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7995,
+            6360
+          ]
+        ],
+        "village": [
+          [
+            8098,
+            6406
+          ],
+          [
+            8181,
+            6406
+          ],
+          [
+            8151,
+            6328
+          ]
+        ],
+        "market": [
+          [
+            8128,
+            6391
+          ],
+          [
+            8140,
+            6388
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_farmer_0039_garr",
+      "display_name": "Fang",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ferano",
+      "sex": "m",
+      "age": 16,
+      "personality": {
+        "courage": 0.37,
+        "humor": 0.74,
+        "sociability": 0.5,
+        "honesty": 0.66,
+        "temper": 0.42,
+        "generosity": 0.57
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8321,
+            6150
+          ]
+        ],
+        "farm": [
+          [
+            8462,
+            6371
+          ],
+          [
+            8496,
+            6380
+          ],
+          [
+            8511,
+            6377
+          ],
+          [
+            8468,
+            6428
+          ],
+          [
+            8496,
+            6401
+          ]
+        ],
+        "village": [
+          [
+            8080,
+            6474
+          ],
+          [
+            8256,
+            6409
+          ],
+          [
+            8175,
+            6295
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_villager_0046_vanda",
+      "display_name": "Tess do Vento",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 36,
+      "personality": {
+        "courage": 0.44,
+        "humor": 0.53,
+        "sociability": 0.45,
+        "honesty": 0.46,
+        "temper": 0.5,
+        "generosity": 0.63
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8210,
+            6518
+          ]
+        ],
+        "village": [
+          [
+            8134,
+            6482
+          ],
+          [
+            8215,
+            6458
+          ],
+          [
+            8230,
+            6299
+          ]
+        ],
+        "market": [
+          [
+            8119,
+            6356
+          ],
+          [
+            8205,
+            6407
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_villager_0047_rowan",
+      "display_name": "Rowan da Lua",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "verdanos",
+      "sex": "m",
+      "age": 18,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.44,
+        "sociability": 0.6,
+        "honesty": 0.53,
+        "temper": 0.53,
+        "generosity": 0.43
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "rabo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8213,
+            6572
+          ]
+        ],
+        "village": [
+          [
+            8054,
+            6485
+          ],
+          [
+            8226,
+            6500
+          ],
+          [
+            8183,
+            6282
+          ]
+        ],
+        "market": [
+          [
+            8133,
+            6409
+          ],
+          [
+            8144,
+            6371
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_guard_0056_mika",
+      "display_name": "Mika do Vento",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "ferano",
+      "sex": "f",
+      "age": 64,
+      "personality": {
+        "courage": 0.95,
+        "humor": 0.44,
+        "sociability": 0.35,
+        "honesty": 0.57,
+        "temper": 0.65,
+        "generosity": 0.25
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "chanel",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8148,
+            6130
+          ]
+        ],
+        "gate": [
+          [
+            8236,
+            6772
+          ],
+          [
+            7787,
+            6346
+          ],
+          [
+            8610,
+            6313
+          ],
+          [
+            8231,
+            6433
+          ]
+        ],
+        "village": [
+          [
+            8092,
+            6491
+          ],
+          [
+            8237,
+            6483
+          ],
+          [
+            8240,
+            6389
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_innkeeper_0062_kelda",
+      "display_name": "Hilda",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "dwarf",
+      "sex": "f",
+      "age": 41,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.73,
+        "sociability": 0.95,
+        "honesty": 0.53,
+        "temper": 0.32,
+        "generosity": 0.83
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8123,
+            6412
+          ]
+        ],
+        "inn": [
+          [
+            8083,
+            6267
+          ],
+          [
+            8121,
+            6285
+          ]
+        ],
+        "village": [
+          [
+            8077,
+            6463
+          ],
+          [
+            8184,
+            6453
+          ],
+          [
+            8211,
+            6326
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_villager_0074_sable",
+      "display_name": "Moro do Vento",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "umbrali",
+      "sex": "m",
+      "age": 46,
+      "personality": {
+        "courage": 0.52,
+        "humor": 0.46,
+        "sociability": 0.33,
+        "honesty": 0.63,
+        "temper": 0.39,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "rabo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8194,
+            6711
+          ]
+        ],
+        "village": [
+          [
+            8081,
+            6487
+          ],
+          [
+            8297,
+            6410
+          ],
+          [
+            8203,
+            6379
+          ]
+        ],
+        "market": [
+          [
+            8135,
+            6406
+          ],
+          [
+            8155,
+            6362
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_fisher_0078_soren",
+      "display_name": "Lucan",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "mage",
+      "sex": "m",
+      "age": 77,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.42,
+        "sociability": 0.32,
+        "honesty": 0.61,
+        "temper": 0.25,
+        "generosity": 0.44
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "mage",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "careca",
+        "outfit": "capuz"
+      },
+      "places": {
+        "home": [
+          [
+            8359,
+            6199
+          ]
+        ],
+        "river": [
+          [
+            7783,
+            6655
+          ],
+          [
+            7763,
+            6731
+          ]
+        ],
+        "market": [
+          [
+            8119,
+            6388
+          ],
+          [
+            8169,
+            6361
+          ]
+        ],
+        "village": [
+          [
+            8069,
+            6433
+          ],
+          [
+            8269,
+            6488
+          ],
+          [
+            8220,
+            6340
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_farmer_0095_vesna",
+      "display_name": "Vesna",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dwarf",
+      "sex": "f",
+      "age": 65,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.67,
+        "sociability": 0.58,
+        "honesty": 0.73,
+        "temper": 0.44,
+        "generosity": 0.58
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8573,
+            6586
+          ]
+        ],
+        "farm": [
+          [
+            8450,
+            6370
+          ],
+          [
+            8481,
+            6404
+          ],
+          [
+            8516,
+            6373
+          ],
+          [
+            8502,
+            6397
+          ],
+          [
+            8484,
+            6419
+          ]
+        ],
+        "village": [
+          [
+            8160,
+            6424
+          ],
+          [
+            8235,
+            6478
+          ],
+          [
+            8185,
+            6379
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_merchant_0113_lyra",
+      "display_name": "Sibila",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "mage",
+      "sex": "f",
+      "age": 47,
+      "personality": {
+        "courage": 0.26,
+        "humor": 0.84,
+        "sociability": 0.85,
+        "honesty": 0.49,
+        "temper": 0.38,
+        "generosity": 0.3
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "mage",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8189,
+            6352
+          ]
+        ],
+        "market": [
+          [
+            8202,
+            6366
+          ],
+          [
+            8200,
+            6349
+          ]
+        ],
+        "village": [
+          [
+            8124,
+            6402
+          ],
+          [
+            8300,
+            6466
+          ],
+          [
+            8222,
+            6397
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_healer_0116_mora",
+      "display_name": "Rinenfair",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "fairy",
+      "sex": null,
+      "age": 111,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.38,
+        "sociability": 0.59,
+        "honesty": 0.95,
+        "temper": 0.29,
+        "generosity": 0.78
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "fairy",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.4,
+          0.22,
+          0.12
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            8264,
+            6466
+          ]
+        ],
+        "clinic": [
+          [
+            8360,
+            6236
+          ]
+        ],
+        "village": [
+          [
+            8130,
+            6409
+          ],
+          [
+            8245,
+            6390
+          ],
+          [
+            8208,
+            6377
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_guard_0129_verdo",
+      "display_name": "Verda da Lua",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "verdanos",
+      "sex": "f",
+      "age": 53,
+      "personality": {
+        "courage": 0.66,
+        "humor": 0.39,
+        "sociability": 0.34,
+        "honesty": 0.73,
+        "temper": 0.6,
+        "generosity": 0.55
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8029,
+            6590
+          ]
+        ],
+        "gate": [
+          [
+            8179,
+            6777
+          ],
+          [
+            7791,
+            6317
+          ],
+          [
+            8603,
+            6301
+          ],
+          [
+            8208,
+            6429
+          ]
+        ],
+        "village": [
+          [
+            8132,
+            6445
+          ],
+          [
+            8232,
+            6452
+          ],
+          [
+            8214,
+            6398
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_guard_0130_raizel",
+      "display_name": "Cipre",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "musgari",
+      "sex": "m",
+      "age": 142,
+      "personality": {
+        "courage": 0.68,
+        "humor": 0.3,
+        "sociability": 0.35,
+        "honesty": 0.71,
+        "temper": 0.43,
+        "generosity": 0.55
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8358,
+            6357
+          ]
+        ],
+        "gate": [
+          [
+            8210,
+            6769
+          ],
+          [
+            7778,
+            6357
+          ],
+          [
+            8670,
+            6351
+          ],
+          [
+            8204,
+            6412
+          ]
+        ],
+        "village": [
+          [
+            8097,
+            6472
+          ],
+          [
+            8210,
+            6486
+          ],
+          [
+            8200,
+            6374
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_farmer_0155_nim",
+      "display_name": "Umienfair",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "fairy",
+      "sex": null,
+      "age": 36,
+      "personality": {
+        "courage": 0.44,
+        "humor": 0.5,
+        "sociability": 0.56,
+        "honesty": 0.78,
+        "temper": 0.39,
+        "generosity": 0.65
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "fairy",
+        "equip": {},
+        "hair": [
+          0.85,
+          0.72,
+          0.55
+        ]
+      },
+      "places": {
+        "home": [
+          [
+            7992,
+            6464
+          ]
+        ],
+        "farm": [
+          [
+            8467,
+            6376
+          ],
+          [
+            8500,
+            6386
+          ],
+          [
+            8549,
+            6396
+          ],
+          [
+            8504,
+            6382
+          ],
+          [
+            8509,
+            6412
+          ]
+        ],
+        "village": [
+          [
+            8098,
+            6385
+          ],
+          [
+            8200,
+            6451
+          ],
+          [
+            8190,
+            6313
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_healer_0168_kobra",
+      "display_name": "Nago",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "sibilantes",
+      "sex": "m",
+      "age": 53,
+      "personality": {
+        "courage": 0.46,
+        "humor": 0.35,
+        "sociability": 0.6,
+        "honesty": 0.94,
+        "temper": 0.05,
+        "generosity": 0.95
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "longo_m",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7802,
+            6419
+          ]
+        ],
+        "clinic": [
+          [
+            8337,
+            6270
+          ]
+        ],
+        "village": [
+          [
+            8111,
+            6437
+          ],
+          [
+            8273,
+            6396
+          ],
+          [
+            8243,
+            6333
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_fisher_0170_branoc",
+      "display_name": "Talon",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "vultari",
+      "sex": "m",
+      "age": 51,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.52,
+        "sociability": 0.49,
+        "honesty": 0.82,
+        "temper": 0.31,
+        "generosity": 0.63
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "longo_m",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7876,
+            6360
+          ]
+        ],
+        "river": [
+          [
+            7771,
+            6705
+          ],
+          [
+            7726,
+            6702
+          ]
+        ],
+        "market": [
+          [
+            8205,
+            6370
+          ],
+          [
+            8146,
+            6373
+          ]
+        ],
+        "village": [
+          [
+            8080,
+            6401
+          ],
+          [
+            8263,
+            6475
+          ],
+          [
+            8179,
+            6294
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_blacksmith_0187_coral",
+      "display_name": "Coral",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "salino",
+      "sex": "m",
+      "age": 32,
+      "personality": {
+        "courage": 0.61,
+        "humor": 0.31,
+        "sociability": 0.52,
+        "honesty": 0.89,
+        "temper": 0.38,
+        "generosity": 0.43
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8540,
+            6139
+          ]
+        ],
+        "forge": [
+          [
+            8408,
+            6245
+          ]
+        ],
+        "village": [
+          [
+            8146,
+            6425
+          ],
+          [
+            8229,
+            6380
+          ],
+          [
+            8258,
+            6325
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_lider",
+      "display_name": "Fausto",
+      "role": "leader",
+      "role_label": "Chefe da aldeia",
+      "species": "human",
+      "sex": "m",
+      "age": 49,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.9,
+        "sociability": 0.9,
+        "honesty": 0.3,
+        "temper": 0.5,
+        "generosity": 0.4
+      },
+      "values": [
+        "moeda",
+        "porto",
+        "vantagem"
+      ],
+      "bonds": {
+        "porto_sal_guard_0056_mika": "confia",
+        "porto_sal_merchant_0001_bruma": "consulta"
+      },
+      "knowledge": [
+        "village_affairs",
+        "cargas",
+        "viajantes"
+      ],
+      "limits": [
+        "não abandona a vila"
+      ],
+      "seed_phrases": [
+        "Tudo tem nota, até o silêncio.",
+        "A cidade gosta de quem sabe navegar."
+      ],
+      "story": "Fausto conhece toda carga que entra no porto e cobra por olhar para o outro lado.",
+      "secret": "Ele fecha contrato com o navio sem bandeira.",
+      "rumor_lines": [
+        "O porto nunca dorme.",
+        "Eu posso esquecer uma coisa, por um preço."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair_style": "coque",
+        "outfit": "tunica",
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ]
+      },
+      "places": {
+        "hall": [
+          [
+            8200,
+            6400
+          ]
+        ],
+        "village": [
+          [
+            8120,
+            6400
+          ],
+          [
+            8280,
+            6400
+          ]
+        ],
+        "home": [
+          [
+            8320,
+            6480
+          ]
+        ]
+      },
+      "village": "porto_sal"
+    }
+  ]
+}

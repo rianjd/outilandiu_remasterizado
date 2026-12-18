@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cgobc0000001"]
+
+[ext_resource type="Script" uid="uid://dda2i1r4ogjg0" path="res://scenes/enemies/Enemy.gd" id="1_enemy"]
+[ext_resource type="AudioStream" uid="uid://bh5s7g3nbaxdl" path="res://audio/enemies/ogre_roar.mp3" id="2_roar"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_skel"]
+radius = 10.0
+height = 20.0
+
+[node name="GoblinChief" type="CharacterBody2D"]
+script = ExtResource("1_enemy")
+enemy_type = "goblin_chief"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = -25.0
+offset_top = -50.0
+offset_right = 25.0
+offset_bottom = -42.0
+show_percentage = false
+
+[node name="RoarSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_roar")
+pitch_scale = 1.1
+bus = &"SFX"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_skel")

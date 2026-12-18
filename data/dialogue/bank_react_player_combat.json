@@ -1,0 +1,52 @@
+{
+  "intent": "react_player_combat",
+  "count": 2,
+  "entries": [
+    {
+      "id": "react_dffcd37614",
+      "intent": "react_player_combat",
+      "text": "Vi você lutando. Mandou bem.",
+      "tags": {
+        "sex": "m",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "look_around"
+      ],
+      "conditions": {
+        "player_recent": "combat"
+      }
+    },
+    {
+      "id": "react_9d4b41ceb9",
+      "intent": "react_player_combat",
+      "text": "Vi você lutando. Foi incrível.",
+      "tags": {
+        "sex": "f",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "look_around"
+      ],
+      "conditions": {
+        "player_recent": "combat"
+      }
+    }
+  ]
+}

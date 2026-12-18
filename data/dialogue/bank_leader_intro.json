@@ -1,0 +1,236 @@
+{
+  "intent": "leader_intro",
+  "count": 12,
+  "entries": [
+    {
+      "id": "lead_6506ae3155",
+      "intent": "leader_intro",
+      "text": "Eu sou {name}, {role_label}. Espero respeito.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated",
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_is_local": false
+      }
+    },
+    {
+      "id": "lead_60b618b048",
+      "intent": "leader_intro",
+      "text": "Sou {name}, {role_label}. Diga o que veio fazer.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_is_local": false
+      }
+    },
+    {
+      "id": "lead_43e7b9d2c2",
+      "intent": "leader_intro",
+      "text": "Meu nome é {name}. Sou {role_label} desta vila.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_is_local": false
+      }
+    },
+    {
+      "id": "lead_2e433123bb",
+      "intent": "leader_intro",
+      "text": "Você é de fora. Eu sou {name}, {role_label}.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_is_local": false
+      }
+    },
+    {
+      "id": "lead_68ade744fb",
+      "intent": "leader_intro",
+      "text": "A vila conhece meu nome: {name}. Sou {role_label}.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_is_local": true
+      }
+    },
+    {
+      "id": "lead_ea37fabae9",
+      "intent": "leader_intro",
+      "text": "Sou {name}. O cargo é {role_label}. Não esqueça.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_is_local": true
+      }
+    },
+    {
+      "id": "lead_c0bca256b9",
+      "intent": "leader_intro",
+      "text": "{name}, {role_label}. A ponte começa com confiança.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_is_local": true
+      }
+    },
+    {
+      "id": "lead_5838c9807d",
+      "intent": "leader_intro",
+      "text": "Eu sou {name}. Meu título é {role_label}.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_0673734fec",
+      "intent": "leader_intro",
+      "text": "Fale baixo. Sou {name}, {role_label}.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_c1f47f51db",
+      "intent": "leader_intro",
+      "text": "Bem-vindo. Sou {name}, {role_label}.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked"
+        ],
+        "personality": [
+          "sociability"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_2267f91ce2",
+      "intent": "leader_intro",
+      "text": "Sou {name}. A vila me chama de {role_label}.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hero"
+        ],
+        "personality": [
+          "humor"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_d878b46ca4",
+      "intent": "leader_intro",
+      "text": "Meu nome é {name}. Cumpro o dever de {role_label}.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

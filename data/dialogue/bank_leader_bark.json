@@ -1,0 +1,230 @@
+{
+  "intent": "leader_bark",
+  "count": 12,
+  "entries": [
+    {
+      "id": "lead_f4e91210c3",
+      "intent": "leader_bark",
+      "text": "A colheita começa cedo. Não atrapalhem.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "harvest_good"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "remembers": [
+          "harvest_good"
+        ]
+      }
+    },
+    {
+      "id": "lead_a8bbe456e2",
+      "intent": "leader_bark",
+      "text": "A chuva fez a vila perder parte da colheita.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "harvest_bad"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "remembers": [
+          "harvest_bad"
+        ]
+      }
+    },
+    {
+      "id": "lead_4b3420b057",
+      "intent": "leader_bark",
+      "text": "Guardas, olho aberto. A ameaça voltou.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "attack"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "remembers": [
+          "kill"
+        ]
+      }
+    },
+    {
+      "id": "lead_6b2d2d15a3",
+      "intent": "leader_bark",
+      "text": "Hoje há festa. Mantenham a ordem.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "festival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "remembers": [
+          "festival"
+        ]
+      }
+    },
+    {
+      "id": "lead_0f09b9ab08",
+      "intent": "leader_bark",
+      "text": "A vila precisa de mãos firmes.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "harvest_good"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_9f78a7dbbe",
+      "intent": "leader_bark",
+      "text": "Não deixe a sede sem vigilância.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "attack"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_bf7f62494f",
+      "intent": "leader_bark",
+      "text": "A praça está cheia. Cuidado com confusão.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "festival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_ed522e6e02",
+      "intent": "leader_bark",
+      "text": "A perda foi grande. Não espalhem pânico.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "harvest_bad"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_6997da422b",
+      "intent": "leader_bark",
+      "text": "A cidade espera respeito, não barulho.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "festival"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_0ead0a634c",
+      "intent": "leader_bark",
+      "text": "Quem trouxe notícia precisa falar comigo.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "attack"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_2b29ae3f72",
+      "intent": "leader_bark",
+      "text": "A colheita é boa. Guardem o excesso.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "harvest_good"
+        ],
+        "personality": [
+          "generosity"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_4a034b1cd2",
+      "intent": "leader_bark",
+      "text": "A vila precisa dormir tranquila.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "event": [
+          "attack"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

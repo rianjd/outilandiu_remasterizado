@@ -1,0 +1,220 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/TitleScreen.gd" id="1_title"]
+[ext_resource type="Shader" path="res://ui/shaders/vignette.gdshader" id="2_vig"]
+[ext_resource type="AudioStream" path="res://audio/ambient/song.mp3" id="3_song"]
+[ext_resource type="AudioStream" path="res://audio/fight/sword_handle.wav" id="4_click"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CharacterCreator.tscn" id="5_creator"]
+[ext_resource type="PackedScene" path="res://scenes/ui/OptionsPanel.tscn" id="6_options"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vig"]
+shader = ExtResource("2_vig")
+shader_parameter/tint = Color(0.03, 0.02, 0.05, 1)
+shader_parameter/intensity = 0.92
+shader_parameter/inner = 0.2
+shader_parameter/outer = 1.05
+
+[sub_resource type="Gradient" id="Gradient_top"]
+colors = PackedColorArray(0.03, 0.02, 0.05, 0.85, 0.03, 0.02, 0.05, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_top"]
+gradient = SubResource("Gradient_top")
+fill_to = Vector2(0, 1)
+
+[node name="TitleScreen" type="Node2D"]
+script = ExtResource("1_title")
+
+[node name="MapHolder" type="Node2D" parent="."]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.66, 0.58, 0.74, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2.2, 2.2)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_song")
+bus = &"Music"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_click")
+volume_db = -16.0
+bus = &"SFX"
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Vignette" type="ColorRect" parent="UI"]
+material = SubResource("ShaderMaterial_vig")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopShade" type="TextureRect" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 260.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_top")
+expand_mode = 1
+
+[node name="TitleBox" type="VBoxContainer" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 56.0
+offset_right = 320.0
+offset_bottom = 236.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="UI/TitleBox"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Outlandiu"
+horizontal_alignment = 1
+
+[node name="Ornament" type="HSeparator" parent="UI/TitleBox"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MainMenu" type="VBoxContainer" parent="UI"]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -40.0
+offset_right = 150.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="ContinueButton" type="Button" parent="UI/MainMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "Continuar"
+
+[node name="ContinueInfo" type="Label" parent="UI/MainMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+theme_override_font_sizes/font_size = 13
+text = "Aventureiro"
+horizontal_alignment = 1
+
+[node name="NewButton" type="Button" parent="UI/MainMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "Novo jogo"
+
+[node name="LoadButton" type="Button" parent="UI/MainMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "Carregar jogo"
+
+[node name="OptionsButton" type="Button" parent="UI/MainMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "Opções"
+
+[node name="QuitButton" type="Button" parent="UI/MainMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "Sair"
+
+[node name="Center" type="CenterContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SlotsPanel" type="PanelContainer" parent="UI/Center"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/Center/SlotsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SlotsTitle" type="Label" parent="UI/Center/SlotsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "Carregar jogo"
+horizontal_alignment = 1
+
+[node name="Sep" type="HSeparator" parent="UI/Center/SlotsPanel/VBox"]
+layout_mode = 2
+
+[node name="SlotList" type="VBoxContainer" parent="UI/Center/SlotsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Sep2" type="HSeparator" parent="UI/Center/SlotsPanel/VBox"]
+layout_mode = 2
+
+[node name="SlotsBackButton" type="Button" parent="UI/Center/SlotsPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"
+
+[node name="Creator" parent="UI/Center" instance=ExtResource("5_creator")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Options" parent="UI/Center" instance=ExtResource("6_options")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="VersionLabel" type="Label" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -34.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"MutedLabel"
+text = "v0.2  ·  protótipo"
+horizontal_alignment = 2
+
+[node name="HintLabel" type="Label" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -34.0
+offset_right = 320.0
+offset_bottom = -12.0
+grow_vertical = 0
+theme_type_variation = &"MutedLabel"
+text = "Setas + Enter ou mouse para navegar"

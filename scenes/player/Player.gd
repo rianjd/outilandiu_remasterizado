@@ -1,0 +1,1253 @@
+extends CharacterBody2D
+class_name Player
+# Substitui player.js
+#
+# - Visual padronizado via SpriteLibrary (images/sprites/<espécie>): a origem
+#   do nó é o PÉ do personagem; ações: idle/walk/attack/cast/hurt/death
+# - Signals notificam a HUD — player.gd não toca em HTML nem DOM
+# - Input via Input Map (Project Settings > Input Map)
+
+const DASH_SPEED_MULT := 4.0
+const RUN_SPEED_MULT := 1.7   # segurando Ctrl (ação "run")
+const WALK_SPEED_MULT := 0.85 # andar um pouco mais devagar que a velocidade base
+const TURN_STEP := 0.06       # s por direção intermediária ao virar (S -> SE -> L)
+const DASH_TIME := 0.15
+const DASH_COOLDOWN := 3.0
+const STAMINA_REGEN := 10.0   # por segundo
+const FIREBALL_COST := 50.0
+const SWORD_COST := 10.0
+
+# Golpe de cada tipo de arma (o corpo tem uma animação para cada um):
+#   reach = distância da hitbox, mult = fração do ataque, delay = quadro do impacto
+const STRIKES := {
+	"":       {"reach": 9.0, "mult": 0.6, "delay": 0.17, "cost": 8.0},    # soco
+	"sword":  {"reach": 15.0, "mult": 1.0, "delay": 0.17, "cost": 10.0},
+	"dagger": {"reach": 12.0, "mult": 0.85, "delay": 0.07, "cost": 6.0},
+	"staff":  {"reach": 17.0, "mult": 1.1, "delay": 0.2, "cost": 12.0},
+	"bow":    {"reach": 0.0, "mult": 1.0, "delay": 0.2, "cost": 10.0},     # atira uma flecha
+	"claw":   {"reach": 15.0, "mult": 1.0, "delay": 0.09, "cost": 10.0},   # dragão
+	"magic":  {"reach": 12.0, "mult": 0.9, "delay": 0.17, "cost": 8.0},    # fada
+}
+const ARROW_SPEED := Vector2(620.0, 900.0)   # flecha: velocidade de saída, sem carga -> puxada cheia
+const ARROW_END_SPEED := 0.3                  # chega ao fim do alcance com 30% da velocidade
+const ARROW_RANGE := Vector2(110.0, 320.0)
+const ARROW_POWER := Vector2(0.7, 1.6)
+const ARROW_SIZE := 0.6                       # arte menor que a de antes
+const BOW_CHARGE_TIME := 0.9
+const BOW_HOLD_FRAME := 1                     # corda puxada
+const BOW_RELEASE_FRAME := 2
+
+@onready var sprite: AnimatedSprite2D     = $AnimatedSprite2D
+@onready var hunger_timer: Timer          = $HungerTimer
+@onready var collision: CollisionShape2D  = $CollisionShape2D
+@onready var sword: SwordAttack           = $SwordAttack
+
+var max_health: float
+var health: float
+var attack: float
+var defense: float
+var power: float
+var speed: float
+var attack_speed: float
+
+var direction: String = "down"
+var _turn_target := ""      # direção pedida; o sprite passa pelas do meio até ela
+var _turn_left := 0.0
+var facing_h: String = "right"   # última direção horizontal (anims de luta só têm esquerda/direita)
+var is_attacking: bool = false
+var is_noc: bool = false
+var is_dodging: bool = false
+var is_dead: bool = false
+var is_moving: bool = false
+var run_toggled: bool = false
+var can_dodge: bool = true
+var dash_cooldown_left: float = 0.0
+var dash_dir := Vector2.ZERO
+var spawn_position := Vector2.ZERO
+var body_height: float = 32.0
+var _chr: SpriteLibrary.CharacterData
+
+# Água (Water.gd): profundidade sob os pés, nadando (humanoides no fundo), corte do
+# corpo na linha d'água (shaders/water_clip.gdshader) e anel de ondinhas
+const WATER_CLIP := preload("res://shaders/water_clip.gdshader")
+var water_depth: float = 1.0
+var _shadow := GroundShadow.new()
+var _step_dist := 0.0          # distância andada desde a última pegada
+var _step_side := 1.0
+var _run_blend := 0.0          # 0 = andando, 1 = correndo (a troca é gradual)
+const RUN_BLEND_TIME := 0.25
+var swimming: bool = false
+var _water_mat: ShaderMaterial
+var _ripple_back: WaterRipple
+var _ripple_front: WaterRipple
+
+var hungry_percentage: float = 100.0
+var stamina_percentage: float = 100.0
+var hunger_decay_rate: float = 1.0
+var health_potions: int = 0
+var money: int = 0
+var inventory: Dictionary = {}
+var equip: Dictionary = {}       # espaço -> id do item (ver ItemConfig.SLOTS)
+var species: String = "dude"
+var stage: int = 1
+var element: String = "fogo"
+var level: int = 1
+var xp: int = 0
+
+signal health_changed(current: float, maximum: float)
+signal hunger_changed(value: float)
+signal stamina_changed(value: float)
+signal item_collected(item_id: int, quantity: int)
+signal potions_changed(count: int)
+signal died
+signal action_used(action: String)   # para a HUD animar a barra de ações
+signal equipment_changed
+signal xp_changed(xp: int, needed: int, level: int)
+signal evolved(stage: int)
+signal interact_target_changed(label: String)   # "" = nada por perto
+
+const INTERACT_ACTION := &"interact"
+const CHOP_IMPACT := 0.2      # quadro 2 da animação de cortar (10 fps)
+const CHOP_TIME := 0.45
+const PLANT_TIME := 0.6
+var interact_target: Node2D
+var _sfx: Dictionary = {}
+var _interact_label := ""
+
+func _ready() -> void:
+	max_health   = GameData.player_max_health
+	health       = GameData.player_health
+	attack       = GameData.player_attack
+	defense      = GameData.player_defense
+	power        = GameData.player_power
+	speed        = GameData.player_speed
+	hungry_percentage = GameData.player_hunger
+	attack_speed = GameData.player_attack_speed
+	money        = GameData.player_money
+	inventory    = GameData.player_inventory
+	equip        = GameData.player_equip.duplicate()
+	species      = GameData.player_species
+	element      = GameData.player_element
+	level        = GameData.player_level
+	xp           = GameData.player_xp
+	stage        = GameData.stage()
+	health_potions = _inventory_count(ItemConfig.ID.HEALTH_POTION)
+	position     = Vector2(GameData.player_x, GameData.player_y)
+	spawn_position = position
+
+	_setup_sprite()
+	_setup_water()
+	add_to_group("player")
+	_ensure_interact_action()
+
+	hunger_timer.wait_time = 10.0
+	hunger_timer.timeout.connect(_on_hunger_tick)
+	hunger_timer.start()
+
+# Corpo (espécie/estágio/elemento) + uma camada por peça equipada
+func _setup_sprite() -> void:
+	var current := sprite.animation
+	var frame := sprite.frame
+	# segurando algo (tocha): o corpo "com tocha" (tools/sprites/torch_arm.py), se a folha existir
+	var bid := SpeciesConfig.body_id(species, stage, element, GameData.player_outfit)
+	if holds_item() and SpriteLibrary.exists(bid + HELD_BODY):
+		bid += HELD_BODY
+	_chr = SpriteLibrary.load_character(bid)
+	sprite.sprite_frames = _chr.frames
+	sprite.offset = _chr.offset
+	sprite.scale = _chr.scale
+	body_height = _chr.body_height
+	if current != &"" and _chr.frames.has_animation(current):
+		sprite.play(current)
+		sprite.frame = frame
+	else:
+		_play_anim(_anim("idle"))
+	SpriteLibrary.set_layers(sprite, SpeciesConfig.layer_ids(species, stage, element, equip, GameData.player_outfit))
+
+	# Sombra no chão (a fada já traz a dela desenhada no sprite)
+	if _shadow.get_parent() == null:
+		add_child(_shadow)
+		move_child(_shadow, 0)
+	_shadow.setup(SpeciesConfig.footprint(species).x)
+	_shadow.visible = not flies()
+
+	# Colisão só na pegada (pés): passa atrás de árvores/paredes de forma natural
+	var rect := RectangleShape2D.new()
+	rect.size = SpeciesConfig.footprint(species)
+	collision.shape = rect
+	collision.position = Vector2(0, -rect.size.y / 2.0)
+	sword.center = Vector2(0, -body_height / 2.0)
+	_update_held()
+
+# ─── Tocha na mão ─────────────────────────────────────────────────────────────
+# Item "held" (ItemConfig): sem folha no corpo; a tocha de parede animada do
+# dungeontileset (colunas 10-15, 16x24 a partir de y 354) vai na mão do lado para onde ele olha.
+const TORCH_TILE := "res://images/items/tocha_mao.png"   # 6 quadros 16x24, sem contorno
+const HELD_BODY := "_tocha"
+var _held: AnimatedSprite2D
+var _held_hand: AnimatedSprite2D   # a mão por cima do cabo
+
+func holds_item() -> bool:
+	return held_item() != 0
+
+func held_item() -> int:
+	for slot in equip:
+		if ItemConfig.is_held(int(equip[slot])):
+			return int(equip[slot])
+	return 0
+
+func _update_held() -> void:
+	if not holds_item():
+		if _held:
+			_held.visible = false
+			_held_hand.visible = false
+		return
+	if _held == null:
+		_held = AnimatedSprite2D.new()
+		_held.name = "HeldTorch"
+		var sf := SpriteFrames.new()
+		sf.set_animation_speed("default", 6.0)
+		var tex: Texture2D = load(TORCH_TILE)
+		for i in 6:
+			var at := AtlasTexture.new()
+			at.atlas = tex
+			at.region = Rect2(i * 16, 0, 16, 24)
+			sf.add_frame("default", at)
+		_held.sprite_frames = sf
+		add_child(_held)
+		_held.play("default")
+		_held_hand = AnimatedSprite2D.new()
+		_held_hand.name = "HeldHand"
+		add_child(_held_hand)
+	_held.visible = true
+	_held_hand.sprite_frames = _chr.hand_frames
+	_held_hand.offset = _chr.offset
+	_held_hand.scale = _chr.scale
+	_place_held()
+
+func _place_held() -> void:
+	if _held == null or not _held.visible:
+		return
+	# a mão vem da própria folha, quadro a quadro ("hands" do manifesto); o cabo
+	# (7,16) do quadro 16x24 fica nela, então o centro da tocha = mão + (1,-4).
+	# Corpo sem mão (dragão refeito à mão): segura no meio do corpo, na frente.
+	# cada item vai na mão que ItemConfig.hands_of diz ("main" = arma, "off" = escudo/tocha)
+	var side: Dictionary = _chr.hands.get(ItemConfig.hands_of(held_item())[0], {}) if _chr else {}
+	var row: Array = side.get(String(sprite.animation), [])
+	var h: Array = row[mini(sprite.frame, row.size() - 1)] if not row.is_empty() else [0.0, -_chr.body_height * 0.4 if _chr else -10.0, 1]
+	_held.position = (Vector2(float(h[0]), float(h[1])) / (_chr.res if _chr else 1.0) + Vector2(1, -4)).round()
+	_held.z_index = 1 if int(h[2]) == 1 else -1
+	var hf := _held_hand.sprite_frames
+	_held_hand.visible = hf != null and hf.has_animation(sprite.animation) and _held.z_index > 0
+	if _held_hand.visible:
+		_held_hand.animation = sprite.animation
+		_held_hand.frame = sprite.frame
+		_held_hand.z_index = _held.z_index + 1
+
+# ─── Equipamento ──────────────────────────────────────────────────────────────
+
+func equipped(slot: String) -> int:
+	return int(equip.get(slot, 0))
+
+# Carrega algo que ilumina (tocha...): NightLights só acende a luz do jogador assim
+func has_light() -> bool:
+	for slot in equip:
+		if ItemConfig.gives_light(int(equip[slot])):
+			return true
+	# quem não equipa nada (espécies místicas) acende só por carregar
+	if not SpeciesConfig.can_equip(species) and _inventory_count(ItemConfig.ID.TORCH) > 0:
+		return true
+	return false
+
+func has_weapon() -> bool:
+	return equipped("weapon") != 0
+
+func equip_item(item_id: int) -> bool:
+	if not ItemConfig.can_equip(item_id, species) or _inventory_count(item_id) <= 0:
+		return false
+	for clash in ItemConfig.conflict(item_id, equip):
+		var off := int(equip[clash])
+		equip.erase(clash)
+		get_tree().call_group("hud", "show_toast", "Mão ocupada: guardei %s" % ItemConfig.item_name(off))
+	equip[ItemConfig.slot_of(item_id)] = item_id
+	_on_equipment_changed()
+	return true
+
+func unequip(slot: String) -> void:
+	if equip.erase(slot):
+		_on_equipment_changed()
+
+func _on_equipment_changed() -> void:
+	GameData.player_equip = equip.duplicate()
+	_setup_sprite()
+	equipment_changed.emit()
+
+# Atributo base + bônus de tudo que está equipado
+func stat_total(stat: String) -> float:
+	var base: float = {"attack": attack, "defense": defense, "power": power}.get(stat, 0.0)
+	base += float(SpeciesConfig.STAGE_BONUS.get(stat, 0.0)) * (stage - 1)
+	for slot in equip:
+		base += float(ItemConfig.bonus(int(equip[slot])).get(stat, 0.0))
+	return base
+
+# Centro do corpo em coordenadas do mundo (para efeitos e projéteis)
+func body_center() -> Vector2:
+	return global_position + Vector2(0, -body_height / 2.0)
+
+func _process(delta: float) -> void:
+	_place_held()
+	if dash_cooldown_left > 0.0:
+		dash_cooldown_left = maxf(0.0, dash_cooldown_left - delta)
+	if stamina_percentage < 100.0:
+		stamina_percentage = minf(100.0, stamina_percentage + STAMINA_REGEN * delta)
+		stamina_changed.emit(stamina_percentage)
+
+# Ctrl liga/desliga a corrida; ela fica ligada enquanto anda e desliga ao parar
+func _unhandled_input(event: InputEvent) -> void:
+	# T: troca a semente quando está diante de um canteiro vazio
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_T \
+			and interact_target is FarmPlot and interact_target.grow == 0:
+		FarmPlot.cycle_seed(self)
+		_interact_label = ""
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.is_action("run") and _has_action("run"):
+		run_toggled = not run_toggled
+		get_tree().call_group("hud", "show_toast", "Correr: ligado" if run_toggled else "Correr: desligado")
+
+func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
+	_step_turn(delta)
+	_update_water()
+	_update_shadow(delta)
+
+	if is_dodging:
+		velocity = _limit_water(dash_dir * speed * DASH_SPEED_MULT, delta)
+		_dash_trail(delta)
+		if not swimming:
+			_play_anim(_anim("dash"))
+		move_and_slide()
+		return
+
+	if is_charging:
+		_update_charge(delta)
+	if is_attacking or is_noc:
+		velocity = Vector2.ZERO
+		hunger_decay_rate = 1.0
+		move_and_slide()
+		return
+
+	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+
+	if input_dir != Vector2.ZERO:
+		hunger_decay_rate = 3.0
+		is_moving = true
+		var want_run := not swimming and run_toggled and _has_action("run")
+		_run_blend = move_toward(_run_blend, 1.0 if want_run else 0.0, delta / RUN_BLEND_TIME)
+		var running := _run_blend >= 0.5
+		var mult := lerpf(WALK_SPEED_MULT, RUN_SPEED_MULT, _run_blend)
+		velocity = _limit_water(input_dir * speed * mult * _water_speed(), delta)
+		_update_direction(input_dir)
+		_play_anim(_anim("swim" if swimming else ("run" if running else "walk")))
+	else:
+		hunger_decay_rate = 1.0
+		is_moving = false
+		_run_blend = 0.0
+		run_toggled = false
+		velocity = Vector2.ZERO
+		_play_anim(_anim("swim_idle" if swimming else "idle"))
+
+	move_and_slide()
+	_leave_footprints(delta)
+	_update_interact_target()
+	_handle_actions(input_dir)
+
+func _handle_actions(input_dir: Vector2) -> void:
+	if swimming:                 # nadando: só poção e interação
+		if Input.is_action_just_pressed("use_potion"):
+			cure("max")
+		elif Input.is_action_just_pressed(INTERACT_ACTION) and interact_target:
+			interact_target.interact(self)
+		return
+	var on_ui := _mouse_on_dialogue()
+	var justice := get_tree().get_first_node_in_group("justice")
+	if Input.is_action_just_pressed(INTERACT_ACTION) and justice and justice.interact_with_leader():
+		return
+	if justice and justice.escorting():   # rendido: sem golpes nem feitiços
+		if Input.is_action_just_pressed("use_potion"):
+			cure("max")
+		return
+	if Input.is_action_just_pressed(INTERACT_ACTION) and justice and justice.can_surrender():
+		justice.surrender()               # guardas atrás + ESPAÇO: se rende
+		return
+	if Input.is_action_just_pressed("fireball") and not on_ui:
+		_try_cast(0)
+	elif Input.is_action_just_pressed(SPELL2_ACTION) and not on_ui:
+		_try_cast(1)
+	elif on_ui and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) \
+			and (Input.is_action_just_pressed("sword_attack") or Input.is_action_just_pressed("fireball")):
+		pass                              # clique num menu/opção: não ataca (Z/Q no teclado atacam)
+	elif Input.is_action_just_pressed("sword_attack") and stamina_percentage >= _strike().cost \
+			and strike_kind() == "bow":
+		_start_bow_charge()               # segura o clique: puxa a corda (mais longe)
+	elif Input.is_action_just_pressed("sword_attack") and stamina_percentage >= _strike().cost:
+		_face_now(_mouse_vec())          # olha para o mouse e golpeia para lá
+		_sword_attack(_mouse_vec())
+	elif Input.is_action_just_pressed("use_potion"):
+		cure("max")
+	elif Input.is_action_just_pressed("dodge") and can_dodge and water_depth > -0.6:
+		_dodge(input_dir)
+	elif Input.is_action_just_pressed(INTERACT_ACTION) and interact_target:
+		interact_target.interact(self)
+
+# A rendição pode interromper o fluxo normal de ações (por exemplo, enquanto
+# uma animação de ataque ou carga ainda está terminando). O julgamento encerra
+# esse controle especial e precisa devolver o jogador a um estado jogável.
+func resume_after_justice() -> void:
+	velocity = Vector2.ZERO
+	is_moving = false
+	is_attacking = false
+	is_charging = false
+	_bow_charge = false
+	is_dodging = false
+	dash_dir = Vector2.ZERO
+	is_noc = false
+	_charge_glow(false)
+	if _aim:
+		_aim.visible = false
+	_play_anim(_anim("idle"), true)
+
+func _mouse_on_dialogue() -> bool:
+	# mouse em cima de qualquer menu/botão (debug, equipamento...): não ataca
+	var hov := get_viewport().gui_get_hovered_control()
+	if hov and hov.is_visible_in_tree() and hov.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+		return true
+	for d in get_tree().get_nodes_in_group("dialogue_box"):
+		if d.mouse_over_options():
+			return true
+	return false
+
+# ─── Água ─────────────────────────────────────────────────────────────────────
+# raso: anda mais devagar, a água sobe do pé à cintura; fundo: humanoides nadam
+# (só cabeça e ombros de fora, sem atacar); alto mar: ninguém entra. A fada voa
+# por cima da água (não molha); dragão só entra no raso.
+
+func can_swim() -> bool:
+	return SpeciesConfig.can_equip(species)
+
+func flies() -> bool:
+	return species == "fairy"
+
+func _water_allowed(d: float) -> bool:
+	if collision.disabled:       # noclip do menu de debug
+		return true
+	if d < Water.SEA:
+		return false
+	return d >= Water.DEEP or can_swim() or flies()
+
+func _limit_water(vel: Vector2, delta: float) -> Vector2:
+	return Water.limit_velocity(self, vel, delta, _water_allowed)
+
+func _water_speed() -> float:
+	if flies() or water_depth >= 0.0:
+		return 1.0
+	if swimming:
+		return 0.6
+	return lerpf(0.9, 0.7, clampf(water_depth / Water.DEEP, 0.0, 1.0))
+
+func _setup_water() -> void:
+	_water_mat = ShaderMaterial.new()
+	_water_mat.shader = WATER_CLIP
+	sprite.material = _water_mat
+	_ripple_back = WaterRipple.new()
+	_ripple_back.name = "RippleBack"
+	_ripple_back.front = false
+	add_child(_ripple_back)
+	move_child(_ripple_back, sprite.get_index())     # atrás do corpo
+	_ripple_front = WaterRipple.new()
+	_ripple_front.name = "RippleFront"
+	add_child(_ripple_front)
+	move_child(_ripple_front, sprite.get_index() + 1)
+
+func _update_water() -> void:
+	water_depth = Water.depth_at(self, global_position)
+	swimming = water_depth < Water.DEEP and can_swim() and not flies()
+	var line: float = 0.0 if flies() else Water.water_line(water_depth, body_height, swimming)
+	_water_mat.set_shader_parameter("water_line", line * (_chr.res if _chr else 1.0))   # px da textura
+	_water_mat.set_shader_parameter("under_alpha", 0.12 if swimming else 0.22)
+	var half: float = SpeciesConfig.footprint(species).x * 0.5 + (4.0 if swimming else 2.0)
+	for r in [_ripple_back, _ripple_front]:
+		r.line = line if line >= 2.0 else 0.0
+		r.half_width = half
+		r.moving = is_moving
+
+func _update_direction(input_dir: Vector2) -> void:
+	var want := SpriteLibrary.dir_name(input_dir)   # 8 direções
+	if want != direction and want != _turn_target:
+		_turn_target = want
+		if _turn_left <= 0.0:
+			_step_turn(0.0)
+	if absf(input_dir.x) > 0.01:
+		facing_h = "right" if input_dir.x > 0 else "left"
+
+# ─── Sombra e pegadas ─────────────────────────────────────────────────────────
+
+func _update_shadow(delta: float) -> void:
+	var action := _action_of(String(sprite.animation))
+	var n := maxi(1, sprite.sprite_frames.get_frame_count(sprite.animation)) if sprite.sprite_frames else 1
+	var phase := (float(sprite.frame) + sprite.frame_progress) / float(n)
+	var lift := 0.0
+	var stretch := Vector2.ONE
+	var stride := 0.0
+	var amp := 0.0
+	match action:
+		"walk":
+			lift = 0.6 * absf(sin(TAU * phase))
+			amp = 0.8
+		"run":
+			lift = absf(sin(TAU * phase))
+			amp = 1.2
+		"idle": lift = -0.25 if sprite.frame == 1 else 0.0
+		"dash":
+			stretch = Vector2(1.25, 0.85)
+			amp = 1.0
+			stride = 1.0
+	if amp > 0.0 and action != "dash":
+		stride = cos(TAU * phase) * amp      # mesma curva das pernas (pose_walk6/pose_run6)
+	var s := sin(TAU * phase)
+	var air_a := maxf(0.0, -s) if action in ["walk", "run"] else 0.0
+	var air_b := maxf(0.0, s) if action in ["walk", "run"] else 0.0
+	var alpha := 0.0 if swimming else (0.5 if water_depth <= 0.0 else 1.0)
+	var dir := dash_dir if is_dodging else SpriteLibrary.dir_vector(direction)
+	_shadow.tick(delta, lift, stretch, alpha, dir, stride, air_a, air_b)
+
+func _leave_footprints(delta: float) -> void:
+	if not is_moving or swimming or water_depth <= 0.0 or flies():
+		_step_dist = 0.0
+		return
+	_step_dist += velocity.length() * delta
+	var running := _action_of(String(sprite.animation)) == "run"
+	if _step_dist < (12.0 if running else 8.0):
+		return
+	_step_dist = 0.0
+	_step_side = -_step_side
+	var fwd := velocity.normalized()
+	var p := Footprint.new()
+	p.position = (global_position + Vector2(-fwd.y, fwd.x) * 2.0 * _step_side + Vector2(0, -1)).round()
+	get_parent().add_child(p)
+	if running:
+		_dust(p.position, -fwd, 3)
+
+# Poeira ao longo do caminho do dash (sai do pé enquanto ele desliza)
+var _trail_t := 0.0
+func _dash_trail(delta: float) -> void:
+	if swimming or water_depth <= 0.0 or flies():
+		return
+	_trail_t -= delta
+	if _trail_t > 0.0:
+		return
+	_trail_t = 0.03
+	_dust(global_position + Vector2(randf_range(-2, 2), -1), -dash_dir * 0.4, 2)
+
+func _dust(at: Vector2, back: Vector2, n: int) -> void:
+	var d := DustPuff.new()
+	d.position = at
+	d.back = back
+	d.count = n
+	get_parent().add_child(d)
+
+# Vira o sprite uma direção por vez (quadros de transição entre as 8 direções)
+func _step_turn(delta: float) -> void:
+	if _turn_target == "":
+		return
+	_turn_left -= delta
+	if _turn_left > 0.0:
+		return
+	var names := SpriteLibrary.DIR_NAMES
+	var i := names.find(direction)
+	var diff := wrapi(names.find(_turn_target) - i, 0, 8)
+	if i < 0 or diff == 0:
+		direction = _turn_target
+	else:
+		direction = names[wrapi(i + (1 if diff <= 4 else -1), 0, 8)]
+	if direction == _turn_target:
+		_turn_target = ""
+		_turn_left = 0.0
+	else:
+		_turn_left = TURN_STEP
+
+# Direção para onde o golpe/feitiço vai: a pedida, mesmo no meio da virada
+func _aim_dir() -> String:
+	return _turn_target if _turn_target != "" else direction
+
+# ─── Combate ──────────────────────────────────────────────────────────────────
+
+var take_damage_filter: Callable      # menu de debug (modo deus): devolve false para ignorar
+
+func take_damage(damage: float, from_enemy: Node) -> void:
+	if is_dead or is_dodging or (from_enemy and from_enemy.get("is_noc")):
+		return
+	if take_damage_filter.is_valid() and not take_damage_filter.call(damage):
+		return
+	health -= maxf(0.0, damage - stat_total("defense") / 10.0)
+	health = maxf(0.0, health)
+	health_changed.emit(health, max_health)
+	$HitSound.play()
+
+	if health <= 0.0:
+		die()
+		return
+
+	is_noc = true
+	_play_anim(_anim("hurt"), true)
+	_flash()
+	get_tree().call_group("hud", "show_damage_flash")
+
+	await get_tree().create_timer(0.2).timeout
+	is_noc = false
+
+func take_stamina(amount: float) -> void:
+	stamina_percentage = maxf(0.0, stamina_percentage - amount)
+	stamina_changed.emit(stamina_percentage)
+
+func cure(amount) -> void:
+	if health_potions <= 0 or health >= max_health:
+		$ErrorSound.play()
+		return
+
+	health_potions -= 1
+	_set_inventory_count(ItemConfig.ID.HEALTH_POTION, health_potions)
+	potions_changed.emit(health_potions)
+	action_used.emit("potion")
+	is_noc = true
+	$HealthSound.play()
+
+	_play_anim(_anim("idle"))
+	var effect = preload("res://scenes/effects/HealingEffect.tscn").instantiate()
+	effect.position = body_center()
+	get_parent().add_child(effect)
+
+	await get_tree().create_timer(0.7).timeout
+	is_noc = false
+	health = max_health if amount is String and amount == "max" else minf(max_health, health + float(amount))
+	health_changed.emit(health, max_health)
+
+func die() -> void:
+	is_dead = true
+	velocity = Vector2.ZERO
+	_play_death()
+	died.emit()
+	get_tree().call_group("hud", "show_message", "Você morreu...", 2.5)
+
+	await get_tree().create_timer(3.0).timeout
+	position = spawn_position
+	sprite.modulate = Color.WHITE
+	sprite.rotation = 0.0
+	_play_anim(_anim("idle"), true)
+	health = max_health
+	hungry_percentage = 100.0
+	health_changed.emit(health, max_health)
+	hunger_changed.emit(hungry_percentage)
+	is_noc = false
+	is_dead = false
+
+# ─── Dash ─────────────────────────────────────────────────────────────────────
+
+func _dodge(dir: Vector2) -> void:
+	if dir == Vector2.ZERO or not can_dodge:
+		return
+
+	can_dodge = false
+	is_dodging = true
+	dash_dir = dir.normalized()
+	if not swimming and water_depth > 0.0 and not flies():
+		_dust(global_position + Vector2(0, -1), -dash_dir, 8)
+
+	action_used.emit("dash")
+	await get_tree().create_timer(DASH_TIME).timeout
+	is_dodging = false
+	dash_cooldown_left = DASH_COOLDOWN
+
+	await get_tree().create_timer(DASH_COOLDOWN).timeout
+	can_dodge = true
+
+# ─── Fome ─────────────────────────────────────────────────────────────────────
+
+func _on_hunger_tick() -> void:
+	hungry_percentage = maxf(0.0, hungry_percentage - hunger_decay_rate)
+	hunger_changed.emit(hungry_percentage)
+	if hungry_percentage <= 0.0 and not is_dead:
+		take_damage(5.0, null)
+
+# ─── Ataques ──────────────────────────────────────────────────────────────────
+
+# Magia: anão não usa; dragão e fada só o feitiço básico do elemento (botão X);
+# humano e mago usam o feitiço escolhido para cada botão (X e C), do grimório
+const SPELL2_ACTION := "spell_2"
+const SPELL_BUTTON_ACTIONS := ["fireball", SPELL2_ACTION]
+var _cast_button := 0
+
+func can_cast(button: int = -1) -> bool:
+	if SpeciesConfig.magic(species) == "":
+		return false
+	if button < 0:
+		return spell_for_button(0) != "" or spell_for_button(1) != ""
+	return spell_for_button(button) != ""
+
+func spell_for_button(button: int) -> String:
+	if SpeciesConfig.magic(species) == "element":
+		return SpellConfig.basic_for(element) if button == 0 else ""
+	var slots := GameData.player_spell_slots
+	return str(slots[button]) if button < slots.size() and SpellConfig.exists(str(slots[button])) else ""
+
+func active_spell() -> String:
+	return spell_for_button(_cast_button)
+
+func _try_cast(button: int = 0) -> void:
+	if not can_cast(button):
+		$ErrorSound.play()
+		var msg := "%s não usa magia" % SpeciesConfig.display_name(species) if not can_cast() \
+			else "Nenhum feitiço neste botão (escolha no Equipamento)"
+		get_tree().call_group("hud", "show_toast", msg)
+		return
+	if stamina_percentage >= FIREBALL_COST:
+		_cast_button = button
+		_start_charge()
+
+# Nível do feitiço. Hoje: 1, ou 2 quando conjurado pelo cajado.
+# TODO (TODO.md): todos os feitiços vão evoluir por nível próprio.
+const SPELL_TIER_DAMAGE := {1: 1.0, 2: 1.5}
+
+func spell_tier(with_staff: bool) -> int:
+	return 2 if with_staff else 1
+
+# ─── Mira com o mouse e feitiço carregado ─────────────────────────────────────
+# Clique: ataque comum para onde o mouse está. Segurar a tecla do feitiço:
+# carrega (a energia fica na mão, quadro CHARGE_HOLD_FRAME da conjuração);
+# quanto mais carrega, mais forte, maior e mais longe. Soltar: a mão empurra
+# (quadro CAST_RELEASE_FRAME) e o feitiço sai da mão na direção do mouse,
+# explodindo no fim do alcance. Uma seta discreta mostra direção e explosão.
+const CHARGE_TIME := 1.2                    # s até a carga cheia
+const CHARGE_HOLD_FRAME := 5
+const CAST_RELEASE_FRAME := 6
+const CAST_FPS := 12.0
+const SPELL_RANGE := Vector2(70.0, 230.0)   # alcance: sem carga -> carga cheia
+const SPELL_BLAST := Vector2(10.0, 28.0)    # raio da explosão
+const SPELL_POWER := Vector2(0.7, 1.8)      # multiplicador de dano
+const SPELL_SIZE := Vector2(0.85, 1.45)     # tamanho da arte
+
+var is_charging := false
+var charge := 0.0
+var _cast_action := "cast"
+var _aim: SpellAim
+var _bow_charge := false
+
+func _show_aim(col: Color) -> void:
+	if _aim == null:
+		_aim = SpellAim.new()
+		_aim.z_index = 1
+		add_child(_aim)
+	_aim.color = col
+	_aim.visible = true
+	_update_aim()
+
+# Arco: mesma mecânica do feitiço, segurando o botão de ataque
+func _start_bow_charge() -> void:
+	is_attacking = true
+	is_charging = true
+	_bow_charge = true
+	charge = 0.0
+	take_stamina(_strike().cost)
+	_cast_action = ItemConfig.WEAPON_KINDS["bow"].anim
+	_face_now(_mouse_vec())
+	_play_anim(_anim(_cast_action), true)
+	_show_aim(Color(1.0, 0.95, 0.85))
+
+func _mouse_vec() -> Vector2:
+	var v := get_global_mouse_position() - (global_position - Vector2(0, body_height * 0.5))
+	return v if v.length() > 2.0 else SpriteLibrary.dir_vector(direction)
+
+# Vira na hora (sem os quadros de transição): ataque e mira
+func _face_now(v: Vector2) -> void:
+	direction = SpriteLibrary.dir_name(v)
+	_turn_target = ""
+	_turn_left = 0.0
+	if absf(v.x) > 0.01:
+		facing_h = "right" if v.x > 0 else "left"
+
+func _spell_reach(k: float) -> float:
+	var r = SpellConfig.info(active_spell()).get("reach", SPELL_RANGE)
+	return lerpf(r.x, r.y, k)
+
+func _start_charge() -> void:
+	is_attacking = true
+	is_charging = true
+	charge = 0.0
+	take_stamina(FIREBALL_COST)
+	_cast_action = "cast_staff" if strike_kind() == "staff" else "cast"
+	_face_now(_mouse_vec())
+	_play_anim(_anim(_cast_action), true)
+	_show_aim(SpellConfig.info(active_spell()).color)
+	_charge_glow(true)
+
+func _update_aim() -> void:
+	if _bow_charge:                       # flecha: sem explosão, só um alvo pequeno
+		_aim.set_aim(_mouse_vec(), lerpf(ARROW_RANGE.x, ARROW_RANGE.y, charge), 4.0)
+	else:
+		var kind := str(SpellConfig.info(active_spell()).kind)
+		_aim.set_aim(_mouse_vec(), _spell_reach(charge), lerpf(SPELL_BLAST.x, SPELL_BLAST.y, charge) if kind == "projectile" else 3.0)
+
+func _update_charge(delta: float) -> void:
+	charge = minf(1.0, charge + delta / (BOW_CHARGE_TIME if _bow_charge else CHARGE_TIME))
+	var v := _mouse_vec()
+	_face_now(v)
+	var name := _anim(_cast_action)
+	if String(sprite.animation) != name:      # virou: mesma conjuração na nova direção
+		var f := sprite.frame
+		sprite.play(name)
+		sprite.frame = f
+	_place_charge_glow()
+	var hold := BOW_HOLD_FRAME if _bow_charge else CHARGE_HOLD_FRAME
+	if sprite.frame >= hold:                  # segura a energia na mão / a corda puxada
+		sprite.pause()
+		sprite.frame = hold
+	_update_aim()
+	if _bow_charge:
+		if not Input.is_action_pressed("sword_attack"):
+			_release_arrow(v, charge)
+	elif not Input.is_action_pressed(SPELL_BUTTON_ACTIONS[_cast_button]):
+		_release_spell(v, charge)
+
+# Sopro, raio e feixe: a carga é desenhada em código (cor do feitiço, sempre
+# girando) no lugar do brilho do elemento do personagem (fx/cast_*)
+var _charge_fx: SpellFx
+
+func _charge_glow(on: bool) -> void:
+	var info := SpellConfig.info(active_spell())
+	var custom: bool = on and info.kind != "projectile"
+	for c in sprite.get_children():
+		if str(c.get_meta(SpriteLibrary.LAYER_META, "")).begins_with("fx/cast_"):
+			c.modulate.a = 0.0 if custom else 1.0
+	if _charge_fx:
+		_charge_fx.queue_free()
+		_charge_fx = null
+	if custom:
+		_charge_fx = SpellFx.new()
+		_charge_fx.kind = "charge"
+		_charge_fx.color = info.color
+		add_child(_charge_fx)
+		_place_charge_glow()
+
+func _place_charge_glow() -> void:
+	if _charge_fx == null:
+		return
+	var staff := strike_kind() == "staff"
+	_charge_fx.position = _mouse_vec().normalized() * (13.0 if staff else 7.0)
+	_charge_fx.height = body_height * (0.8 if staff else 0.5)
+	_charge_fx.strength = charge
+
+func _release_spell(dir: Vector2, k: float) -> void:
+	is_charging = false
+	_charge_glow(false)
+	if _aim:
+		_aim.visible = false
+	_cast_fireball(dir, k, false)
+
+func _release_arrow(dir: Vector2, k: float) -> void:
+	is_charging = false
+	_bow_charge = false
+	if _aim:
+		_aim.visible = false
+	_shoot_arrow(dir, k)
+
+# Atira a flecha já (sem puxar: k baixo); usado ao soltar o clique e pelos testes
+func _shoot_arrow(dir: Vector2 = Vector2.ZERO, k: float = 0.3) -> void:
+	is_attacking = true
+	action_used.emit("sword")
+	dir = (dir if dir != Vector2.ZERO else _dir_vector()).normalized()
+	_face_now(dir)
+	_play_anim(_anim(ItemConfig.WEAPON_KINDS["bow"].anim), true)
+	sprite.frame = BOW_RELEASE_FRAME
+	var arrow := Fireball.new()
+	arrow.art = "flecha"
+	arrow.direction = SpriteLibrary.dir_name(dir)
+	arrow.dir_vec = dir
+	arrow.damage = stat_total("attack") * float(STRIKES["bow"].mult) * lerpf(ARROW_POWER.x, ARROW_POWER.y, k)
+	arrow.speed = lerpf(ARROW_SPEED.x, ARROW_SPEED.y, k)
+	arrow.max_dist = lerpf(ARROW_RANGE.x, ARROW_RANGE.y, k)
+	arrow.size = ARROW_SIZE
+	arrow.end_speed = ARROW_END_SPEED
+	arrow.arc_k = 0.0
+	arrow.launch_delay = 0.0
+	arrow.caster = self
+	arrow.position = position + dir * 10.0
+	arrow.height = body_height * 0.55
+	get_parent().add_child(arrow)
+	$SwordSound.pitch_scale = 2.0
+	$SwordSound.play()
+	await get_tree().create_timer(0.25).timeout
+	$SwordSound.pitch_scale = 1.0
+	is_attacking = false
+
+# Solta o feitiço já (sem carregar): usado ao soltar a tecla e pelos testes
+func _cast_fireball(dir: Vector2 = Vector2.ZERO, k: float = 0.35, pay: bool = true) -> void:
+	is_attacking = true
+	if pay:
+		take_stamina(FIREBALL_COST)
+	action_used.emit("fireball" if _cast_button == 0 else "spell_2")
+	if dir == Vector2.ZERO:
+		dir = _dir_vector()
+	dir = dir.normalized()
+	_face_now(dir)
+	# Com cajado, a magia sai da ponta dele e um nível acima
+	var staff := strike_kind() == "staff"
+	var tier := spell_tier(staff)
+	_cast_action = "cast_staff" if staff else "cast"
+	_play_anim(_anim(_cast_action), true)
+	sprite.frame = CAST_RELEASE_FRAME          # a mão empurra: o feitiço sai daqui
+
+	var spell := active_spell()
+	var info: Dictionary = SpellConfig.info(spell)
+	var dmg: float = (stat_total("attack") + stat_total("power")) * float(info.damage) * SPELL_TIER_DAMAGE[tier] \
+		* lerpf(SPELL_POWER.x, SPELL_POWER.y, k)
+	if info.kind != "projectile":         # sopro, descarga, feixe: efeito desenhado em código
+		var fx := SpellFx.new()
+		fx.kind = info.kind
+		fx.color = info.color
+		fx.caster = self
+		fx.dir = dir
+		fx.reach = _spell_reach(k)
+		fx.damage = dmg
+		fx.push = float(info.get("push", 0.0))
+		fx.position = position + dir * (15.0 if staff else 8.0)
+		fx.height = body_height * (0.8 if staff else 0.5)
+		get_parent().add_child(fx)
+		await get_tree().create_timer((8 - CAST_RELEASE_FRAME) / CAST_FPS + 0.05).timeout
+		is_attacking = false
+		return
+	var fb := Fireball.new()
+	fb.art = str(info.art) + ("" if tier == 1 else "_%d" % tier)
+	fb.dir_vec = dir
+	fb.direction = SpriteLibrary.dir_name(dir)
+	fb.damage = dmg
+	fb.speed = float(info.speed) * (1.0 + 0.12 * (tier - 1)) * lerpf(1.0, 1.25, k)
+	fb.max_dist = _spell_reach(k)
+	fb.blast = lerpf(SPELL_BLAST.x, SPELL_BLAST.y, k)
+	fb.size = lerpf(SPELL_SIZE.x, SPELL_SIZE.y, k)
+	fb.caster = self
+	fb.launch_delay = 0.0
+	if staff:
+		fb.position = position + dir * 15.0
+		fb.height = body_height * 0.8
+	else:
+		fb.position = position + dir * 10.0
+		fb.height = body_height / 2.0
+	get_parent().add_child(fb)
+
+	# termina os quadros da conjuração (empurrar e voltar)
+	await get_tree().create_timer((8 - CAST_RELEASE_FRAME) / CAST_FPS + 0.05).timeout
+	is_attacking = false
+
+# Tipo de golpe: o da arma equipada; sem arma, soco (ou garras/magia nos místicos)
+func strike_kind() -> String:
+	if species == "dragon":
+		return "claw"
+	if species == "fairy":
+		return "magic"
+	return ItemConfig.weapon_kind(equipped("weapon"))
+
+func _strike() -> Dictionary:
+	return STRIKES[strike_kind()]
+
+func _sword_attack(aim: Vector2 = Vector2.ZERO) -> void:
+	var aim_dir: Vector2 = aim.normalized() if aim != Vector2.ZERO else _dir_vector()
+	var kind := strike_kind()
+	var s: Dictionary = STRIKES[kind]
+	is_attacking = true
+	take_stamina(s.cost)
+	action_used.emit("sword")
+	var action: String = ItemConfig.WEAPON_KINDS[kind].anim if ItemConfig.WEAPON_KINDS.has(kind) else "attack"
+	_play_anim(_anim(action), true)
+	var dmg: float = stat_total("attack") * float(s.mult)
+	if kind == "bow":                 # clique rápido (ou testes): flecha sem puxar
+		await _shoot_arrow(aim_dir)
+		return
+	$SwordSound.pitch_scale = {"": 1.6, "dagger": 1.3, "staff": 0.8}.get(kind, 1.0)
+	$SwordSound.play()
+	await sword.golpe(aim_dir, dmg, s.reach, s.delay)
+	await get_tree().create_timer(0.2).timeout
+	$SwordSound.pitch_scale = 1.0
+	is_attacking = false
+
+# ─── Trabalho: cortar árvore e plantar (só humanoides) ────────────────────────
+
+# Espaço = interagir (registrado aqui para não mexer no project.godot)
+# Teclas do jogo (definidas aqui; o project.godot fica como está):
+# correr = Ctrl (toggle), dash = Shift, golpe = clique / Z / Q
+static func _set_keys(action: String, keys: Array) -> void:
+	if not InputMap.has_action(action):
+		InputMap.add_action(action)
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventKey:
+			InputMap.action_erase_event(action, ev)
+	for k in keys:
+		var e := InputEventKey.new()
+		e.physical_keycode = k
+		InputMap.action_add_event(action, e)
+
+static func _ensure_interact_action() -> void:
+	_set_keys("run", [KEY_CTRL])
+	_set_keys("dodge", [KEY_SHIFT])
+	_set_keys("sword_attack", [KEY_Z, KEY_Q])
+	# clique esquerdo = ataque comum (mira do mouse)
+	if InputMap.has_action("sword_attack"):
+		var has_click := InputMap.action_get_events("sword_attack").any(
+			func(ev): return ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT)
+		if not has_click:
+			var click := InputEventMouseButton.new()
+			click.button_index = MOUSE_BUTTON_LEFT
+			InputMap.action_add_event("sword_attack", click)
+	if not InputMap.has_action(SPELL2_ACTION):       # 2º botão de feitiço: C
+		InputMap.add_action(SPELL2_ACTION)
+		var c := InputEventKey.new()
+		c.physical_keycode = KEY_C
+		InputMap.action_add_event(SPELL2_ACTION, c)
+	if InputMap.has_action(INTERACT_ACTION):
+		return
+	InputMap.add_action(INTERACT_ACTION)
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_SPACE
+	InputMap.action_add_event(INTERACT_ACTION, key)
+
+func can_work() -> bool:
+	return SpeciesConfig.can_equip(species)
+
+# A árvore/canteiro mais perto ao alcance; a HUD mostra a dica
+func _update_interact_target() -> void:
+	var best: Node2D = null
+	var best_d := INF
+	var justice := get_tree().get_first_node_in_group("justice")
+	if justice and justice.has_method("leader_interaction_target"):
+		var leader: Node2D = justice.leader_interaction_target()
+		if leader:
+			best = leader
+			best_d = position.distance_squared_to(leader.position)
+	for n in get_tree().get_nodes_in_group("interactables"):
+		var node := n as Node2D
+		if node == null or not node.can_interact(self):
+			continue
+		var d := global_position.distance_squared_to(node.global_position)
+		if node.has_method("blocked") and node.blocked():
+			d += 1e9                      # trancado só ganha se não houver outra ação
+		if d < best_d:
+			best_d = d
+			best = node
+	interact_target = best
+	var label: String = best.interact_label() if best else ""
+	if label != _interact_label:
+		_interact_label = label
+		interact_target_changed.emit(label)
+
+func _face(target: Vector2) -> void:
+	var v := target - position
+	if v.length() > 1.0:
+		_update_direction(v.normalized())
+
+func _refuse_work(what: String) -> bool:
+	if can_work():
+		return false
+	$ErrorSound.play()
+	get_tree().call_group("hud", "show_toast", "%s não sabe %s" % [SpeciesConfig.display_name(species, stage), what])
+	return true
+
+func chop(tree: Node2D) -> void:
+	if is_attacking or is_dead or _refuse_work("cortar árvores"):
+		return
+	is_attacking = true
+	_face(tree.position)
+	_play_anim(_anim("chop"), true)
+	await get_tree().create_timer(CHOP_IMPACT).timeout
+	if is_instance_valid(tree):
+		tree.chop_hit(self)
+	_play_sfx("chop", "res://audio/world/chop_hit.wav", randf_range(0.9, 1.1))
+	await get_tree().create_timer(CHOP_TIME - CHOP_IMPACT).timeout
+	is_attacking = false
+
+func plant(plot: Node2D) -> void:
+	if is_attacking or is_dead or _refuse_work("plantar"):
+		return
+	is_attacking = true
+	_face(plot.position)
+	_play_anim(_anim("plant"), true)
+	await get_tree().create_timer(PLANT_TIME).timeout
+	if is_instance_valid(plot):
+		var harvesting: bool = plot.grow == 2
+		plot.work_done(self)
+		if harvesting:
+			_play_sfx("collect", "res://audio/world/collectable_item.wav")
+	is_attacking = false
+
+# Pensamento em voz alta (balão do jogador): "Parece que tem uma luz vindo daqui"
+var _think_bubble: SpeechBubble
+func think(text: String) -> void:
+	if text == "":
+		return
+	if _think_bubble == null or not is_instance_valid(_think_bubble):
+		_think_bubble = SpeechBubble.new()
+		_think_bubble.bg = Color(0.06, 0.09, 0.13, 0.86)
+		_think_bubble.border = Color(0.55, 0.75, 0.95, 0.55)
+		add_child(_think_bubble)
+	_think_bubble.say(text, SpeechBubble.read_time(text))
+	PlayerLog.add("thought", {"text": text})
+
+# Ação genérica (interagir de missão: fechar, subir, cavar...): toca a animação
+# pedida (cai em "plant" se a folha não tiver) e chama target.work_done(self)
+func perform(target: Node2D, anim: String, secs: float = 0.8) -> void:
+	if is_attacking or is_dead:
+		return
+	is_attacking = true
+	_face(target.position)
+	var a := _anim(anim)
+	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(a):
+		a = _anim("plant")
+	_play_anim(a, true)
+	await get_tree().create_timer(maxf(secs, 0.1)).timeout
+	if is_instance_valid(target):
+		target.work_done(self)
+	is_attacking = false
+
+func _play_sfx(key: String, path: String, pitch: float = 1.0) -> void:
+	if not _sfx.has(key):
+		if not ResourceLoader.exists(path):
+			return
+		var p := AudioStreamPlayer.new()
+		p.stream = load(path)
+		p.bus = &"SFX" if AudioServer.get_bus_index(&"SFX") >= 0 else &"Master"
+		add_child(p)
+		_sfx[key] = p
+	_sfx[key].pitch_scale = pitch
+	_sfx[key].play()
+
+# ─── Nível e evolução ─────────────────────────────────────────────────────────
+
+func xp_needed() -> int:
+	return GameData.xp_to_next(level)
+
+func gain_xp(amount: int) -> void:
+	xp += amount
+	while xp >= xp_needed():
+		xp -= xp_needed()
+		level += 1
+		max_health += 5.0
+		health = max_health
+		health_changed.emit(health, max_health)
+		get_tree().call_group("hud", "show_toast", "Nível %d!" % level)
+	GameData.player_level = level
+	GameData.player_xp = xp
+	xp_changed.emit(xp, xp_needed(), level)
+	var st := SpeciesConfig.stage_for_level(species, level)
+	if st != stage:
+		evolve(st)
+
+func evolve(new_stage: int) -> void:
+	var gained := new_stage - stage
+	stage = new_stage
+	max_health += float(SpeciesConfig.STAGE_BONUS.max_health) * gained
+	health = max_health
+	health_changed.emit(health, max_health)
+	_setup_sprite()
+	_flash_color(Color(2.2, 2.2, 1.6))
+	get_tree().call_group("hud", "show_message", "Você evoluiu: %s!" % SpeciesConfig.display_name(species, stage), 2.5)
+	evolved.emit(stage)
+	equipment_changed.emit()     # a HUD atualiza o retrato
+
+# ─── Inventário ───────────────────────────────────────────────────────────────
+
+func item_count(item_id: int) -> int:
+	return _inventory_count(item_id)
+
+# Entrega/consome itens da mochila (ex.: pedido de um NPC). false = não tem o bastante
+func remove_item(item_id: int, quantity: int = 1) -> bool:
+	var have := _inventory_count(item_id)
+	if have < quantity:
+		return false
+	_set_inventory_count(item_id, have - quantity)
+	if item_id == ItemConfig.ID.HEALTH_POTION:
+		health_potions = _inventory_count(item_id)
+		potions_changed.emit(health_potions)
+	return true
+
+func collect_item(item_id: int, quantity: int = 1) -> void:
+	_set_inventory_count(item_id, _inventory_count(item_id) + quantity)
+	if item_id == ItemConfig.ID.HEALTH_POTION:
+		health_potions = _inventory_count(item_id)
+		potions_changed.emit(health_potions)
+	item_collected.emit(item_id, quantity)
+	# equipamento novo vai direto para o corpo se o espaço estiver livre
+	if ItemConfig.can_equip(item_id, species) and equipped(ItemConfig.slot_of(item_id)) == 0:
+		equip_item(item_id)
+		get_tree().call_group("hud", "show_toast", "%s equipado (Esc › Equipamento)" % ItemConfig.item_name(item_id))
+
+# O inventário vem do servidor em JSON, então as chaves podem ser texto
+func _inventory_count(item_id: int) -> int:
+	return int(inventory.get(item_id, inventory.get(str(item_id), 0)))
+
+func _set_inventory_count(item_id: int, count: int) -> void:
+	inventory.erase(str(item_id))
+	inventory[item_id] = count
+
+# ─── Util ─────────────────────────────────────────────────────────────────────
+
+func _dir_vector() -> Vector2:
+	return SpriteLibrary.dir_vector(_aim_dir())
+
+# Nome da animação para a ação na direção atual (com fallbacks da SpriteLibrary)
+func _anim(action: String) -> String:
+	return SpriteLibrary.resolve(sprite.sprite_frames, action, direction, facing_h)
+
+# A folha tem essa ação? (só o humano tem correr/dash por enquanto)
+func _has_action(action: String) -> bool:
+	return sprite.sprite_frames != null and sprite.sprite_frames.has_animation(action + "_down")
+
+func _play_anim(anim: String, restart: bool = false) -> void:
+	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(anim):
+		return
+	if restart or sprite.animation != anim or not sprite.is_playing():
+		# mesma ação em outra direção (virando): continua do mesmo quadro
+		var keep := not restart and sprite.is_playing() and _same_cycle(_action_of(sprite.animation), _action_of(anim)) \
+				and sprite.sprite_frames.get_frame_count(sprite.animation) == sprite.sprite_frames.get_frame_count(anim)
+		var f := sprite.frame
+		var fp := sprite.frame_progress
+		sprite.play(anim)
+		if restart:
+			sprite.frame = 0
+		elif keep:
+			sprite.set_frame_and_progress(f, fp)
+
+# Andar e correr têm o mesmo ciclo de passos: trocar um pelo outro continua a passada
+func _same_cycle(a: String, b: String) -> bool:
+	return a == b or (a in ["walk", "run"] and b in ["walk", "run"])
+
+func _action_of(anim: String) -> String:
+	for d in ["down_right", "down_left", "up_right", "up_left", "right", "left", "down", "up"]:
+		if anim.ends_with("_" + d):
+			return anim.substr(0, anim.length() - d.length() - 1)
+	return anim
+
+# Pisca em vermelho — funciona mesmo sem animação de dano
+func _flash() -> void:
+	_flash_color(Color(1.8, 0.5, 0.5))
+
+func _flash_color(c: Color) -> void:
+	sprite.modulate = c
+	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.25)
+
+func _play_death() -> void:
+	if sprite.sprite_frames.has_animation("death"):
+		sprite.play("death")
+		return
+	# Sem animação de morte: cai de lado e escurece
+	_play_anim(_anim("hurt"), true)
+	var tw := create_tween().set_parallel()
+	tw.tween_property(sprite, "rotation", deg_to_rad(90.0 if facing_h == "left" else -90.0), 0.35)
+	tw.tween_property(sprite, "modulate", Color(0.6, 0.4, 0.4, 0.8), 0.35)

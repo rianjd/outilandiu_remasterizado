@@ -1,0 +1,978 @@
+{
+  "version": 1,
+  "species": "dwarf",
+  "count": 11,
+  "npcs": [
+    {
+      "id": "brasa_dwarf_villager_00003_thorin",
+      "display_name": "Bael",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "dwarf",
+      "sex": "m",
+      "age": 67,
+      "personality": {
+        "courage": 0.49,
+        "humor": 0.45,
+        "sociability": 0.57,
+        "honesty": 0.66,
+        "temper": 0.37,
+        "generosity": 0.38
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3960,
+            4280
+          ]
+        ],
+        "village": [
+          [
+            4154,
+            4084
+          ],
+          [
+            4337,
+            4117
+          ],
+          [
+            4282,
+            3960
+          ]
+        ],
+        "market": [
+          [
+            4174,
+            3998
+          ],
+          [
+            4269,
+            3981
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_dwarf_villager_00006_kelda",
+      "display_name": "Sigrun",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "dwarf",
+      "sex": "f",
+      "age": 35,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.39,
+        "sociability": 0.61,
+        "honesty": 0.52,
+        "temper": 0.41,
+        "generosity": 0.58
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4078,
+            4016
+          ]
+        ],
+        "village": [
+          [
+            4212,
+            4065
+          ],
+          [
+            4245,
+            4096
+          ],
+          [
+            4255,
+            3916
+          ]
+        ],
+        "market": [
+          [
+            4190,
+            4031
+          ],
+          [
+            4270,
+            4064
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_dwarf_fisher_00015_mara",
+      "display_name": "Helga",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "dwarf",
+      "sex": "f",
+      "age": 63,
+      "personality": {
+        "courage": 0.53,
+        "humor": 0.59,
+        "sociability": 0.26,
+        "honesty": 0.71,
+        "temper": 0.24,
+        "generosity": 0.36
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "chanel",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4700,
+            3810
+          ]
+        ],
+        "river": [
+          [
+            3840,
+            4318
+          ],
+          [
+            3884,
+            4365
+          ]
+        ],
+        "market": [
+          [
+            4246,
+            4021
+          ],
+          [
+            4285,
+            4024
+          ]
+        ],
+        "village": [
+          [
+            4207,
+            4020
+          ],
+          [
+            4254,
+            4042
+          ],
+          [
+            4234,
+            3906
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "mare_dwarf_farmer_00005_dorel",
+      "display_name": "Bael da Brasa",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dwarf",
+      "sex": "m",
+      "age": 76,
+      "personality": {
+        "courage": 0.42,
+        "humor": 0.59,
+        "sociability": 0.61,
+        "honesty": 0.79,
+        "temper": 0.34,
+        "generosity": 0.47
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1383,
+            5388
+          ]
+        ],
+        "farm": [
+          [
+            1507,
+            5151
+          ],
+          [
+            1509,
+            5169
+          ],
+          [
+            1531,
+            5177
+          ],
+          [
+            1472,
+            5180
+          ],
+          [
+            1527,
+            5184
+          ]
+        ],
+        "village": [
+          [
+            1062,
+            5296
+          ],
+          [
+            1196,
+            5270
+          ],
+          [
+            1214,
+            5175
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "raiz_dwarf_fisher_00005_frida",
+      "display_name": "Gilda",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "dwarf",
+      "sex": "f",
+      "age": 37,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.47,
+        "sociability": 0.52,
+        "honesty": 0.69,
+        "temper": 0.4,
+        "generosity": 0.44
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6618,
+            1745
+          ]
+        ],
+        "river": [
+          [
+            5745,
+            1959
+          ],
+          [
+            5721,
+            1898
+          ]
+        ],
+        "market": [
+          [
+            6181,
+            1572
+          ],
+          [
+            6189,
+            1570
+          ]
+        ],
+        "village": [
+          [
+            6078,
+            1587
+          ],
+          [
+            6247,
+            1669
+          ],
+          [
+            6214,
+            1562
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "brisa_dwarf_fisher_00003_runa",
+      "display_name": "Varr",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "dwarf",
+      "sex": "m",
+      "age": 63,
+      "personality": {
+        "courage": 0.51,
+        "humor": 0.59,
+        "sociability": 0.37,
+        "honesty": 0.71,
+        "temper": 0.21,
+        "generosity": 0.62
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7271,
+            5389
+          ]
+        ],
+        "river": [
+          [
+            6554,
+            5509
+          ],
+          [
+            6578,
+            5551
+          ]
+        ],
+        "market": [
+          [
+            6931,
+            5241
+          ],
+          [
+            7020,
+            5211
+          ]
+        ],
+        "village": [
+          [
+            6959,
+            5181
+          ],
+          [
+            7047,
+            5295
+          ],
+          [
+            7036,
+            5136
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "areal_dwarf_farmer_00003_vesna",
+      "display_name": "Runa",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dwarf",
+      "sex": "f",
+      "age": 67,
+      "personality": {
+        "courage": 0.34,
+        "humor": 0.48,
+        "sociability": 0.54,
+        "honesty": 0.66,
+        "temper": 0.26,
+        "generosity": 0.59
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7476,
+            2074
+          ]
+        ],
+        "farm": [
+          [
+            7877,
+            1764
+          ],
+          [
+            7903,
+            1760
+          ],
+          [
+            7940,
+            1755
+          ],
+          [
+            7908,
+            1824
+          ],
+          [
+            7899,
+            1798
+          ]
+        ],
+        "village": [
+          [
+            7466,
+            1786
+          ],
+          [
+            7698,
+            1882
+          ],
+          [
+            7609,
+            1683
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "limoeiro_dwarf_farmer_00004_thorin",
+      "display_name": "Gund",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dwarf",
+      "sex": "m",
+      "age": 35,
+      "personality": {
+        "courage": 0.3,
+        "humor": 0.57,
+        "sociability": 0.41,
+        "honesty": 0.72,
+        "temper": 0.33,
+        "generosity": 0.74
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1578,
+            1328
+          ]
+        ],
+        "farm": [
+          [
+            2055,
+            1606
+          ],
+          [
+            2112,
+            1600
+          ],
+          [
+            2133,
+            1558
+          ],
+          [
+            2093,
+            1591
+          ],
+          [
+            2128,
+            1607
+          ]
+        ],
+        "village": [
+          [
+            1665,
+            1603
+          ],
+          [
+            1864,
+            1601
+          ],
+          [
+            1794,
+            1511
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_dwarf_farmer_00004_helga",
+      "display_name": "Mara do Rio",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dwarf",
+      "sex": "f",
+      "age": 28,
+      "personality": {
+        "courage": 0.39,
+        "humor": 0.57,
+        "sociability": 0.61,
+        "honesty": 0.73,
+        "temper": 0.27,
+        "generosity": 0.71
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5365,
+            6033
+          ]
+        ],
+        "farm": [
+          [
+            5858,
+            6190
+          ],
+          [
+            5903,
+            6152
+          ],
+          [
+            5916,
+            6179
+          ],
+          [
+            5883,
+            6205
+          ],
+          [
+            5890,
+            6229
+          ]
+        ],
+        "village": [
+          [
+            5524,
+            6218
+          ],
+          [
+            5658,
+            6200
+          ],
+          [
+            5639,
+            6126
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_dwarf_farmer_00015_brynja",
+      "display_name": "Mara",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dwarf",
+      "sex": "f",
+      "age": 68,
+      "personality": {
+        "courage": 0.41,
+        "humor": 0.58,
+        "sociability": 0.53,
+        "honesty": 0.92,
+        "temper": 0.42,
+        "generosity": 0.7
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            2932,
+            966
+          ]
+        ],
+        "farm": [
+          [
+            3476,
+            983
+          ],
+          [
+            3512,
+            968
+          ],
+          [
+            3518,
+            975
+          ],
+          [
+            3451,
+            995
+          ],
+          [
+            3497,
+            1005
+          ]
+        ],
+        "village": [
+          [
+            3062,
+            1055
+          ],
+          [
+            3192,
+            1030
+          ],
+          [
+            3154,
+            893
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_dwarf_farmer_00001_gilda",
+      "display_name": "Helga do Fogo",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "dwarf",
+      "sex": "f",
+      "age": 30,
+      "personality": {
+        "courage": 0.44,
+        "humor": 0.62,
+        "sociability": 0.6,
+        "honesty": 0.68,
+        "temper": 0.39,
+        "generosity": 0.63
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8331,
+            6695
+          ]
+        ],
+        "farm": [
+          [
+            8461,
+            6353
+          ],
+          [
+            8480,
+            6402
+          ],
+          [
+            8530,
+            6354
+          ],
+          [
+            8471,
+            6416
+          ],
+          [
+            8490,
+            6404
+          ]
+        ],
+        "village": [
+          [
+            8080,
+            6433
+          ],
+          [
+            8227,
+            6454
+          ],
+          [
+            8212,
+            6347
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

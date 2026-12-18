@@ -1,0 +1,392 @@
+{
+  "id": "rio_brasa",
+  "title": "A água escura",
+  "kind": "side",
+  "summary": "{actor:pescador} quer descobrir por que o rio de Brasa ficou escuro.",
+  "actors": {
+    "pescador": {
+      "role": "fisher",
+      "village": "brasa",
+      "label": "o pescador"
+    }
+  },
+  "vars": {
+    "recompensa": 18
+  },
+  "start_node": "examinar_rio",
+  "fail_node": "rio_ignorado",
+  "facts": [
+    {
+      "id": "fonte_rio_brasa",
+      "title": "A fonte do rio",
+      "text": "A água escura de Brasa nasce numa nascente próxima à mina velha."
+    }
+  ],
+  "nodes": {
+    "examinar_rio": {
+      "title": "A nascente escura",
+      "done_text": "Aceitei seguir a água escura até a nascente.",
+      "text": "A corrente vem de {dir:nascente}. Quero saber o que está sujando o rio.",
+      "places": {
+        "nascente": {
+          "type": "trees",
+          "from": "player",
+          "min": 260,
+          "max": 820
+        }
+      },
+      "on_enter": {
+        "spawn": [
+          {
+            "item": "ERVA_LUAR",
+            "qty": 3,
+            "place": "nascente",
+            "spread": 90
+          }
+        ],
+        "hint": "Siga a corrente até a nascente, pegue 2 ervas-luar e volte ao pescador."
+      },
+      "objectives": [
+        {
+          "id": "nascente",
+          "type": "reach",
+          "place": "nascente",
+          "radius": 150,
+          "text": "Chegar à nascente {dir:nascente}"
+        },
+        {
+          "id": "erva",
+          "type": "pick",
+          "item": "ERVA_LUAR",
+          "qty": 2,
+          "text": "Reunir 2 ervas-luar"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "node_hours_min": 48
+          },
+          "to": "rio_ignorado"
+        }
+      ],
+      "next": [
+        {
+          "to": "relatar"
+        }
+      ]
+    },
+    "relatar": {
+      "title": "O que está na nascente",
+      "done_text": "Achei a nascente e levei uma amostra.",
+      "text": "A água sai escura debaixo das pedras. Preciso decidir o que fazer.",
+      "objectives": [
+        {
+          "id": "relatar",
+          "type": "manual",
+          "text": "Contar o que vi a {actor:pescador}"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "node_hours_min": 48
+          },
+          "to": "rio_ignorado"
+        }
+      ],
+      "on_enter": {
+        "hint": "Leve as 2 ervas-luar ao pescador e decida o que fazer com a nascente."
+      }
+    },
+    "rio_isolado": {
+      "end": "success",
+      "title": "A fonte foi fechada",
+      "text": "Fechei a passagem da água suja e o rio começou a clarear.",
+      "rewards": {
+        "take": {
+          "ERVA_LUAR": 2
+        },
+        "money": "var:recompensa",
+        "xp": 45,
+        "learn": [
+          "fonte_rio_brasa"
+        ],
+        "world_flag": {
+          "rio_brasa_isolado": true
+        },
+        "relation": {
+          "pescador": 6
+        },
+        "trust": {
+          "pescador": 4
+        }
+      }
+    },
+    "rio_pago": {
+      "end": "success",
+      "title": "Uma pista vendida",
+      "text": "Entreguei a pista ao pescador e recebi por isso. Ele ficou com o resto do problema.",
+      "rewards": {
+        "take": {
+          "ERVA_LUAR": 2
+        },
+        "money": 30,
+        "xp": 25,
+        "learn": [
+          "fonte_rio_brasa"
+        ],
+        "world_flag": {
+          "rio_brasa_isolado": false
+        },
+        "relation": {
+          "pescador": 1
+        }
+      }
+    },
+    "rio_ignorado": {
+      "end": "fail",
+      "title": "O rio piorou",
+      "text": "Demorei. A nascente ficou mais suja e o peixe sumiu de vez.",
+      "rewards": {
+        "relation": {
+          "pescador": -4
+        },
+        "trust": {
+          "pescador": -3
+        }
+      }
+    }
+  },
+  "topics": [
+    {
+      "id": "q_rio_preocupado",
+      "label": "O rio continua escuro?",
+      "requires": {
+        "quest": {
+          "rio_brasa": [
+            "none"
+          ]
+        },
+        "quest_actor": {
+          "rio_brasa": "pescador"
+        },
+        "knows": [
+          "rio_brasa_estranho"
+        ],
+        "relation_min": "acquaintance"
+      },
+      "replies": [
+        {
+          "when": {
+            "trust_max": 9
+          },
+          "text": "Está. Eu não vou abrir mão da pescaria por conversa.",
+          "next": [
+            "q_rio_ajudar",
+            "q_rio_sair"
+          ]
+        },
+        {
+          "text": "Está. O peixe sumiu e a água fede a minério.",
+          "effects": {
+            "trust": 1
+          },
+          "next": [
+            "q_rio_ajudar",
+            "q_rio_sair"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_rio_ajudar",
+      "label": "Eu posso seguir a corrente.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "rio_brasa": "pescador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Pode. Vá até a nascente e traga uma amostra.",
+          "effects": {
+            "quest": {
+              "start": true,
+              "bind": "pescador",
+              "id": "rio_brasa",
+              "hint": "Siga a corrente até a nascente, pegue 2 ervas-luar e volte ao pescador."
+            },
+            "trust": 2
+          },
+          "next": [
+            "q_rio_direcao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_rio_sair",
+      "label": "Isso não é comigo.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "rio_brasa": "pescador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então não mexa na minha rede.",
+          "effects": {
+            "trust": -1,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_rio_direcao",
+      "label": "Onde fica a nascente?",
+      "requires": {
+        "quest_node": {
+          "rio_brasa": [
+            "examinar_rio"
+          ]
+        },
+        "quest_actor": {
+          "rio_brasa": "pescador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Para {dir:nascente}. Siga a água, não o cheiro."
+        }
+      ]
+    },
+    {
+      "id": "q_rio_relatar",
+      "label": "Achei a fonte.",
+      "requires": {
+        "quest_node": {
+          "rio_brasa": [
+            "relatar"
+          ]
+        },
+        "quest_actor": {
+          "rio_brasa": "pescador"
+        },
+        "quest_not_obj": {
+          "rio_brasa": [
+            "relatar"
+          ]
+        },
+        "player_has": {
+          "ERVA_LUAR": 2
+        }
+      },
+      "replies": [
+        {
+          "text": "A água sai por baixo da pedra. Agora eu sei onde atacar.",
+          "effects": {
+            "quest": {
+              "complete_obj": "relatar",
+              "id": "rio_brasa",
+              "hint": "Entregue as 2 ervas-luar ao pescador e decida o que fazer com a nascente."
+            },
+            "trust": 2
+          },
+          "next": [
+            "q_rio_isolar",
+            "q_rio_vender"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_rio_isolar",
+      "label": "Vou fechar a passagem.",
+      "follow_only": true,
+      "requires": {
+        "quest_node": {
+          "rio_brasa": [
+            "relatar"
+          ]
+        },
+        "quest_actor": {
+          "rio_brasa": "pescador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Faça. A vila precisa de água limpa.",
+          "effects": {
+            "quest": {
+              "goto": "rio_isolado",
+              "id": "rio_brasa",
+              "hint": "Entregue as 2 ervas-luar ao pescador e decida o que fazer com a nascente."
+            },
+            "relation": 2,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_rio_vender",
+      "label": "A pista vale dinheiro.",
+      "follow_only": true,
+      "requires": {
+        "quest_node": {
+          "rio_brasa": [
+            "relatar"
+          ]
+        },
+        "quest_actor": {
+          "rio_brasa": "pescador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Vale. Trinta moedas, e você não volta aqui.",
+          "effects": {
+            "quest": {
+              "goto": "rio_pago",
+              "id": "rio_brasa",
+              "hint": "Entregue as 2 ervas-luar ao pescador e decida o que fazer com a nascente."
+            },
+            "trust": -2,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_rio_depois",
+      "label": "O rio está melhor?",
+      "requires": {
+        "quest": {
+          "rio_brasa": [
+            "done"
+          ]
+        },
+        "quest_actor": {
+          "rio_brasa": "pescador"
+        }
+      },
+      "replies": [
+        {
+          "when": {
+            "world_flag": {
+              "rio_brasa_isolado": true
+            }
+          },
+          "text": "Está clareando. O peixe voltou."
+        },
+        {
+          "text": "Ainda está escuro. A pista foi tudo que consegui."
+        }
+      ]
+    }
+  ]
+}

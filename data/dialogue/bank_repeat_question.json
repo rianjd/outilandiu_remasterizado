@@ -1,0 +1,307 @@
+{
+  "intent": "repeat_question",
+  "count": 18,
+  "entries": [
+    {
+      "id": "repe_liv_b806596c9e",
+      "intent": "repeat_question",
+      "text": "Como eu disse na roça,",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "role": [
+          "farmer"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_357b15a64b",
+      "intent": "repeat_question",
+      "text": "Como eu disse no posto,",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "role": [
+          "guard"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_d2ae386f8c",
+      "intent": "repeat_question",
+      "text": "Como eu falei na banca,",
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "role": [
+          "merchant"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_55301266f7",
+      "intent": "repeat_question",
+      "text": "Como eu disse na clínica,",
+      "tags": {
+        "role": [
+          "healer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "role": [
+          "healer"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_d5229cead0",
+      "intent": "repeat_question",
+      "text": "Como eu falei na forja,",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "role": [
+          "blacksmith"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_aa0f530b5e",
+      "intent": "repeat_question",
+      "text": "Ha, de novo? Tá bom:",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_438a0d5663",
+      "intent": "repeat_question",
+      "text": "Como eu disse,",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1
+      }
+    },
+    {
+      "id": "repe_liv_c612cf88c1",
+      "intent": "repeat_question",
+      "text": "Já te falei,",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1
+      }
+    },
+    {
+      "id": "repe_liv_6b88ff8f0c",
+      "intent": "repeat_question",
+      "text": "De novo, então:",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1
+      }
+    },
+    {
+      "id": "repe_liv_fa9326177b",
+      "intent": "repeat_question",
+      "text": "Você já me perguntou isso hoje.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1
+      }
+    },
+    {
+      "id": "repe_liv_daf9001369",
+      "intent": "repeat_question",
+      "text": "Você tá bem? Já falamos disso!",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_7535a70b5d",
+      "intent": "repeat_question",
+      "text": "Ha! De novo? Muda de assunto.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_ce4b8b3515",
+      "intent": "repeat_question",
+      "text": "Hoje você tá esquecido, hein.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_7898e2a04a",
+      "intent": "repeat_question",
+      "text": "Já respondi isso. Duas vezes.",
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2,
+        "role": [
+          "merchant"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_cb1e417506",
+      "intent": "repeat_question",
+      "text": "Pergunta outra coisa, vai.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2,
+        "role": [
+          "guard"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_122ebdc7aa",
+      "intent": "repeat_question",
+      "text": "Você tá me testando?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    },
+    {
+      "id": "repe_liv_a151565e50",
+      "intent": "repeat_question",
+      "text": "…",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    },
+    {
+      "id": "repe_liv_76fdef0bc8",
+      "intent": "repeat_question",
+      "text": "Não mudou nada desde a última vez.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    }
+  ]
+}

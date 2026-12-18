@@ -1,0 +1,42 @@
+{
+  "intent": "weather_more",
+  "count": 2,
+  "entries": [
+    {
+      "id": "weat_liv_53cfb1a347",
+      "intent": "weather_more",
+      "text": "Amanhã? Se o vento virar, esfria.",
+      "tags": {
+        "biome": [
+          "snow"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "biome": [
+          "snow"
+        ]
+      }
+    },
+    {
+      "id": "weat_liv_f394618b02",
+      "intent": "weather_more",
+      "text": "Amanhã deve seguir igual. Aqui não muda muito.",
+      "tags": {
+        "weather": [
+          "clear"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "weather": [
+          "clear"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "intent": "leader_peace",
+  "count": 12,
+  "entries": [
+    {
+      "id": "lead_700c1dd8f9",
+      "intent": "leader_peace",
+      "text": "Pague cinquenta. A vila pode começar a esquecer.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15,
+        "player_money_min": 50
+      }
+    },
+    {
+      "id": "lead_9b8f751c37",
+      "intent": "leader_peace",
+      "text": "Faça uma tarefa e prove sua boa vontade.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15
+      }
+    },
+    {
+      "id": "lead_70e4fa5216",
+      "intent": "leader_peace",
+      "text": "Sem moeda, não há paz hoje.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15
+      }
+    },
+    {
+      "id": "lead_8fd0d319a6",
+      "intent": "leader_peace",
+      "text": "A paz começa com uma ação simples.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15
+      }
+    },
+    {
+      "id": "lead_a0220b4f01",
+      "intent": "leader_peace",
+      "text": "A vila precisa ver você ajudar.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "sociability"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15
+      }
+    },
+    {
+      "id": "lead_651e56a98c",
+      "intent": "leader_peace",
+      "text": "Você pode limpar a conta com trabalho.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15
+      }
+    },
+    {
+      "id": "lead_b15987c7d9",
+      "intent": "leader_peace",
+      "text": "Pague. Depois, vamos falar de confiança.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "humor"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15,
+        "player_money_min": 50
+      }
+    },
+    {
+      "id": "lead_5c6d92594f",
+      "intent": "leader_peace",
+      "text": "A paz não nasce de promessas vazias.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15
+      }
+    },
+    {
+      "id": "lead_12a3adb856",
+      "intent": "leader_peace",
+      "text": "Um gesto vale mais que desculpa.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "generosity"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15
+      }
+    },
+    {
+      "id": "lead_4d3784dfa7",
+      "intent": "leader_peace",
+      "text": "A vila está pronta para ouvir. Talvez.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "sociability"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15
+      }
+    },
+    {
+      "id": "lead_2ee9bf935f",
+      "intent": "leader_peace",
+      "text": "Trabalho duro pode abrir a porta.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15
+      }
+    },
+    {
+      "id": "lead_5819ac4d6b",
+      "intent": "leader_peace",
+      "text": "A paz tem limite. Hoje, não é seu.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "village_rep_max": -15
+      }
+    }
+  ]
+}

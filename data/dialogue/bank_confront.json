@@ -1,0 +1,443 @@
+{
+  "intent": "confront",
+  "count": 41,
+  "entries": [
+    {
+      "id": "conf_5ab5e5330a",
+      "intent": "confront",
+      "text": "Não passa.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_72304de573",
+      "intent": "confront",
+      "text": "Para aí.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_e7ed6fd64a",
+      "intent": "confront",
+      "text": "Você não vai fazer isso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_7a967eda31",
+      "intent": "confront",
+      "text": "Aqui eu mando.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_442d917e08",
+      "intent": "confront",
+      "text": "Tô avisando.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_537bd2a29f",
+      "intent": "confront",
+      "text": "Última chance.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_9687c2296e",
+      "intent": "confront",
+      "text": "Agora você vai ouvir.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_44c08594a2",
+      "intent": "confront",
+      "text": "Chega.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_de52305bfe",
+      "intent": "confront",
+      "text": "Não me teste.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_f79db1ac8f",
+      "intent": "confront",
+      "text": "Segura essa mão.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_7a762cb1e6",
+      "intent": "confront",
+      "text": "Recua.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_13fbfbfc3d",
+      "intent": "confront",
+      "text": "A vila não é sua.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_8b63d4137b",
+      "intent": "confront",
+      "text": "Vai embora enquanto pode.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_11ad0e2bb8",
+      "intent": "confront",
+      "text": "Ainda dá tempo de parar.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_11190171a9",
+      "intent": "confront",
+      "text": "Não quero briga, mas não vou fugir.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_fb3c988f86",
+      "intent": "confront",
+      "text": "Pode vir.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_aa3f58025c",
+      "intent": "confront",
+      "text": "Eu vi tudo.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_65a729dcca",
+      "intent": "confront",
+      "text": "Não disfarce.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_d5f3dfc112",
+      "intent": "confront",
+      "text": "Esse assunto não acabou.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_bb503cb0e1",
+      "intent": "confront",
+      "text": "O guarda vai saber disso.",
+      "tags": {
+        "role": [
+          "farmer",
+          "villager",
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_376a47d6df",
+      "intent": "confront",
+      "text": "Ninguém encosta na cerca sem eu ver.",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_cd9e7fa3e7",
+      "intent": "confront",
+      "text": "Na ronda, eu não hesito.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_ad3cbc8138",
+      "intent": "confront",
+      "text": "Não mexe com a mercadoria.",
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_cc907658e0",
+      "intent": "confront",
+      "text": "Na minha estalagem, ninguém faz bagunça.",
+      "tags": {
+        "role": [
+          "innkeeper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_8e79d708cb",
+      "intent": "confront",
+      "text": "Preciso de calma, não de grito.",
+      "tags": {
+        "role": [
+          "healer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_ec5c96c06c",
+      "intent": "confront",
+      "text": "Se quebrar, você paga.",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_faf8ab679d",
+      "intent": "confront",
+      "text": "O rio não perdoa bobeira.",
+      "tags": {
+        "role": [
+          "fisher"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_144ff94767",
+      "intent": "confront",
+      "text": "Anão não recua de pedra.",
+      "tags": {
+        "species": [
+          "dwarf"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_b526917067",
+      "intent": "confront",
+      "text": "O Fluxo avisa antes da briga.",
+      "tags": {
+        "species": [
+          "mage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_14395bad0c",
+      "intent": "confront",
+      "text": "Não vou deixar que isso continue.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_b00975fd0b",
+      "intent": "confront",
+      "text": "Depois a gente conversa. Agora, para.",
+      "tags": {
+        "relation": [
+          "acquaintance",
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_e51317ed17",
+      "intent": "confront",
+      "text": "Já te avisei uma vez.",
+      "tags": {
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_dc89487012",
+      "intent": "confront",
+      "text": "Você escolheu o caminho errado.",
+      "tags": {
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_f15eae6609",
+      "intent": "confront",
+      "text": "De noite, isso vira caso sério.",
+      "tags": {
+        "phase": [
+          "night"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_5163189002",
+      "intent": "confront",
+      "text": "Na frente de todo mundo, hein.",
+      "tags": {
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_3269547481",
+      "intent": "confront",
+      "text": "Melhor pensar antes de agir.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_4ce2f115ff",
+      "intent": "confront",
+      "text": "Ainda tô aqui, viu?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_d98026fe4e",
+      "intent": "confront",
+      "text": "Pode gritar. Não adianta.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_916c126eae",
+      "intent": "confront",
+      "text": "Isso não vai ficar assim.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_6118021dac",
+      "intent": "confront",
+      "text": "Agora é a sua última palavra?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "conf_300f85becd",
+      "intent": "confront",
+      "text": "Não vou repetir o aviso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

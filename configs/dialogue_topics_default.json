@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "note": "Conjunto mínimo usado enquanto data/dialogue/topics.json não existe. Formato: docs/prompts/ia_falas_conversas.md",
+  "topics": [
+    {
+      "id": "_open",
+      "replies": [
+        {"when": {"request_ready": true}, "text": ["Trouxe {qty}× {item}?", "E aí, conseguiu o {item}?"]},
+        {"when": {"helped_today": true}, "intent": "react_player_helped"},
+        {"when": {"relation": ["rival"]}, "intent": "confront", "text": "Que foi?"},
+        {"when": {"talk_days_max": 0}, "text": ["Hm? Posso ajudar?", "Oi... te conheço?", "Pois não?"]},
+        {"when": {"relation": ["stranger"], "trust_max": 4}, "intent": "greeting", "text": "Hm. Oi."},
+        {"intent": "greeting", "text": "Opa."}
+      ]
+    },
+    {
+      "id": "_close",
+      "replies": [{"intent": "farewell", "text": "Até."}]
+    },
+    {
+      "id": "_walk_away",
+      "replies": [
+        {"when": {"relation_min": "friend", "chance": 0.5}, "text": ["Ué... já vai?", "Tá, tchau então."]},
+        {"text": ""}
+      ]
+    },
+    {
+      "id": "_idle",
+      "replies": [
+        {"when": {"threat_nearby": true}, "intent": "danger_warning"},
+        {"when": {"phase": ["night"]}, "intent": ["night_warning", "greeting"]},
+        {"when": {"relation_min": "acquaintance", "chance": 0.5}, "intent": "greeting"},
+        {"intent": ["greeting", "time_flavor", "mood_line"]}
+      ]
+    },
+    {
+      "id": "deliver",
+      "label": "Trouxe o que você pediu.",
+      "requires": {"request_ready": true},
+      "priority": 100,
+      "replies": [{"intent": "task_complete", "text": "Valeu mesmo.", "effects": {"complete_request": true, "trust": 4}}]
+    },
+    {
+      "id": "talk",
+      "label": "Conversar",
+      "say": "",
+      "priority": 80,
+      "replies": [
+        {"when": {"relation_min": "friend", "trust_min": 15, "chance": 0.35}, "intent": "personal"},
+        {"when": {"not_asked_today": ["talk"]}, "intent": "small_talk", "effects": {"trust": 2}},
+        {"intent": ["small_talk", "mood_line"]}
+      ]
+    },
+    {
+      "id": "who",
+      "label": "Quem é você?",
+      "requires": {"introduced": false},
+      "priority": 75,
+      "replies": [
+        {"when": {"trust_max": 1, "chance": 0.6}, "text": ["Por que quer saber?", "E você, quem é?"], "next": ["who_curious", "my_name", "drop_it"]},
+        {"intent": "introduce", "text": "Sou {name}. {role_label}.", "effects": {"introduce": true, "trust": 1}}
+      ]
+    },
+    {
+      "id": "who_curious",
+      "label": "Só curiosidade.",
+      "follow_only": true,
+      "replies": [{"intent": "introduce", "text": "Hm. Sou {name}, {role_label}.", "effects": {"introduce": true, "trust": 2}}]
+    },
+    {
+      "id": "my_name",
+      "label": "Meu nome é {player}.",
+      "requires": {"not_flag": {"knows_player_name": true}},
+      "priority": 60,
+      "replies": [
+        {"when": {"introduced": false}, "text": "{player}... Prazer. Sou {name}.", "effects": {"flag": {"knows_player_name": true}, "introduce": true, "trust": 2, "relation": 1}},
+        {"text": ["Prazer, {player}.", "{player}. Vou lembrar."], "effects": {"flag": {"knows_player_name": true}, "trust": 2, "relation": 1}}
+      ]
+    },
+    {
+      "id": "weather",
+      "label": "E o tempo?",
+      "priority": 50,
+      "replies": [{"intent": "weather_talk", "text": "Tá aí, ó."}]
+    },
+    {
+      "id": "need",
+      "label": "Precisa de alguma coisa?",
+      "requires": {"talk_days_min": 1, "has_request": false, "not_asked_today": ["need"]},
+      "priority": 70,
+      "replies": [
+        {"when": {"relation": ["stranger"], "trust_max": 9}, "intent": "need_suspicious", "text": ["Como assim?", "Precisar... de quê?", "Por que você quer saber?"], "next": ["need_explain", "need_rude", "drop_it"]},
+        {"when": {"request_done_today": true}, "intent": "request_none", "text": "Hoje não, valeu."},
+        {"when": {"chance": 0.3}, "intent": "request_none", "text": "Agora não preciso de nada."},
+        {"intent": "request_item", "effects": {"start_request": true}}
+      ]
+    },
+    {
+      "id": "need_explain",
+      "label": "Só quero ajudar.",
+      "follow_only": true,
+      "replies": [
+        {"when": {"personality": ["grumpy", "greedy"], "chance": 0.5}, "text": "Ajuda não cai do céu... Mas tá, valeu.", "effects": {"trust": 1}},
+        {"intent": "request_item", "effects": {"start_request": true, "trust": 3}}
+      ]
+    },
+    {
+      "id": "need_rude",
+      "label": "Ué, só perguntei.",
+      "follow_only": true,
+      "replies": [{"text": ["Tá bom, tá bom.", "Hm."], "effects": {"trust": -2}}]
+    },
+    {
+      "id": "drop_it",
+      "label": "Deixa pra lá.",
+      "follow_only": true,
+      "replies": [{"intent": "shrug", "text": ["Tá.", "Hm.", "Beleza."]}]
+    },
+    {
+      "id": "request",
+      "label": "Sobre aquele pedido…",
+      "requires": {"has_request": true, "request_ready": false},
+      "priority": 65,
+      "replies": [{"intent": "request_reminder", "text": "Ainda preciso de {qty}× {item}.", "next": ["request_drop", "drop_it"]}]
+    },
+    {
+      "id": "request_drop",
+      "label": "Não vou conseguir.",
+      "follow_only": true,
+      "replies": [{"text": ["Ah. Tudo bem.", "Hm. Tá, eu me viro."], "effects": {"cancel_request": true, "trust": -1}}]
+    },
+    {
+      "id": "news",
+      "label": "Alguma novidade?",
+      "requires": {"relation_min": "acquaintance", "talk_days_min": 2},
+      "priority": 55,
+      "replies": [
+        {"when": {"trust_max": 4}, "intent": "news_locked", "text": ["Novidade? Nada demais.", "Sei de nada, não."]},
+        {"intent": ["rumor", "gossip"]}
+      ]
+    },
+    {
+      "id": "how_are_you",
+      "label": "Como você está?",
+      "requires": {"relation_min": "friend"},
+      "priority": 45,
+      "replies": [{"intent": ["personal", "mood_line"], "effects": {"trust": 1}}]
+    },
+    {
+      "id": "village",
+      "label": "Me conta da vila.",
+      "requires": {"talk_days_min": 1},
+      "priority": 40,
+      "replies": [{"intent": "lore_talk", "text": "Vila pequena. Todo mundo se conhece."}]
+    }
+  ]
+}

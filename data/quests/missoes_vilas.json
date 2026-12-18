@@ -1,0 +1,5826 @@
+{
+  "quests": [
+    {
+      "id": "brasa_defesa",
+      "title": "Defesa de brasa",
+      "kind": "side",
+      "summary": "O líder de brasa pede defesa da vila.",
+      "actors": {
+        "leader": {
+          "npc": "brasa_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "brasa_defesa",
+          "title": "Defesa de brasa",
+          "text": "brasa recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A ameaça se aproxima",
+          "done_text": "Aceitei defender a fazenda de Brasa.",
+          "text": "Goblins estão perto da fazenda de Brasa. Afaste cinco goblins e o chefe.",
+          "places": {
+            "local": {
+              "x": 16816,
+              "y": 9120
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaça",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "brasa_defesa_goblins",
+              "qty": 5,
+              "text": "Afastar os 5 goblins da fazenda"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "chefe",
+              "type": "boss",
+              "enemy": "goblin_chief",
+              "tag": "brasa_defesa_chefe",
+              "qty": 1,
+              "text": "Derrotar o chefe goblin"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "concluir"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 5,
+                "place": "local",
+                "spread": 95,
+                "tag": "brasa_defesa_goblins"
+              },
+              {
+                "enemy": "goblin_chief",
+                "qty": 1,
+                "place": "local",
+                "spread": 65,
+                "tag": "brasa_defesa_chefe",
+                "boss": true,
+                "hp_mult": 4,
+                "dmg_mult": 1.5,
+                "scale": 1.3
+              }
+            ],
+            "hint": "Vá até a fazenda de Brasa, derrote os goblins e o chefe e depois fale com o líder."
+          }
+        },
+        "concluir": {
+          "title": "Dar parte ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Volte ao líder e conte o que aconteceu.",
+          "objectives": [
+            {
+              "id": "reportar",
+              "type": "manual",
+              "text": "Reportar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Vila protegida",
+          "text": "A ameaça foi afastada e a vila ficou segura.",
+          "rewards": {
+            "xp": 45,
+            "money": 25,
+            "learn": [
+              "brasa_defesa"
+            ],
+            "world_flag": {
+              "brasa_defesa_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "brasa_defesa_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 45,
+            "money": 35,
+            "learn": [
+              "brasa_defesa"
+            ],
+            "world_flag": {
+              "brasa_defesa_resolvido": true,
+              "brasa_defesa_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_brasa_defesa_start",
+          "label": "Defender a vila",
+          "requires": {
+            "quest": {
+              "brasa_defesa": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "brasa_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até a fazenda de Brasa, derrote os goblins e o chefe e depois fale com o líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_brasa_defesa_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "brasa_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "brasa_defesa": "leader"
+            },
+            "quest_not_obj": {
+              "brasa_defesa": [
+                "reportar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A fazenda está a salvo. Como a vila pode reconhecer o que você fez?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "reportar"
+                }
+              },
+              "next": [
+                "q_brasa_defesa_fama",
+                "q_brasa_defesa_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_brasa_defesa_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "brasa_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "brasa_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "brasa_defesa",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_brasa_defesa_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "brasa_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "brasa_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "brasa_defesa",
+                  "goto": "brasa_defesa_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brasa_supply",
+      "title": "Suprimento de brasa",
+      "kind": "side",
+      "summary": "O líder precisa de suprimentos para brasa.",
+      "actors": {
+        "leader": {
+          "npc": "brasa_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "reunir",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "brasa_suprimento",
+          "title": "Suprimento de brasa",
+          "text": "brasa recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "reunir": {
+          "title": "Reunir suprimentos",
+          "done_text": "Reuni 10 trigos para Brasa.",
+          "text": "Colha 10 trigos para abastecer Brasa e traga ao líder.",
+          "places": {
+            "local": {
+              "x": 17176,
+              "y": 9576
+            }
+          },
+          "on_enter": {
+            "spawn": [
+              {
+                "item": "WHEAT",
+                "qty": 12,
+                "place": "local",
+                "spread": 110
+              }
+            ],
+            "hint": "Reúna 10 trigos no local marcado e leve ao líder."
+          },
+          "objectives": [
+            {
+              "id": "itens",
+              "type": "pick",
+              "item": "WHEAT",
+              "qty": 10,
+              "text": "Reunir 10 trigos"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "colheita",
+              "type": "event",
+              "event": "harvest",
+              "qty": 1,
+              "match": {
+                "crop": "trigo"
+              },
+              "optional": true,
+              "text": "Colher trigo no campo (opcional)"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "entregar"
+            }
+          ]
+        },
+        "entregar": {
+          "title": "Entregar ao líder",
+          "done_text": "Tenho os suprimentos.",
+          "text": "Leve os itens ao líder.",
+          "objectives": [
+            {
+              "id": "entregar",
+              "type": "manual",
+              "text": "Entregar os suprimentos"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Suprimento concluído",
+          "text": "Os suprimentos chegaram e a vila ficou pronta.",
+          "rewards": {
+            "xp": 35,
+            "money": 20,
+            "learn": [
+              "brasa_suprimento"
+            ],
+            "world_flag": {
+              "brasa_supply_resolvido": true
+            },
+            "relation": {
+              "leader": 4
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "brasa_supply_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 35,
+            "money": 30,
+            "learn": [
+              "brasa_suprimento"
+            ],
+            "world_flag": {
+              "brasa_supply_resolvido": true,
+              "brasa_supply_pago": true
+            },
+            "relation": {
+              "leader": 1
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_brasa_supply_start",
+          "label": "Reunir suprimentos",
+          "requires": {
+            "quest": {
+              "brasa_supply": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "brasa_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Colha 10 trigos (pode plantar sementes de trigo) e leve ao líder.",
+                  "give": {
+                    "SEED_TRIGO": 2
+                  }
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_brasa_supply_report",
+          "label": "Trago os suprimentos",
+          "requires": {
+            "quest_node": {
+              "brasa_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "brasa_supply": "leader"
+            },
+            "quest_not_obj": {
+              "brasa_supply": [
+                "entregar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "Os suprimentos chegaram. Como quer receber seu pagamento?",
+              "effects": {
+                "quest": {
+                  "take": {
+                    "WHEAT": 10
+                  },
+                  "complete_obj": "entregar"
+                },
+                "trust": 2,
+                "end": true
+              },
+              "next": [
+                "q_brasa_supply_fama",
+                "q_brasa_supply_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_brasa_supply_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "brasa_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "brasa_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "brasa_supply",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_brasa_supply_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "brasa_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "brasa_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "brasa_supply",
+                  "goto": "brasa_supply_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pedrafria_defesa",
+      "title": "Defesa de pedrafria",
+      "kind": "side",
+      "summary": "O líder de pedrafria pede defesa da vila.",
+      "actors": {
+        "leader": {
+          "npc": "pedrafria_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "pedrafria_defesa",
+          "title": "Defesa de pedrafria",
+          "text": "pedrafria recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A ameaça se aproxima",
+          "done_text": "Aceitei defender pedrafria.",
+          "text": "Criaturas estão perto da vila. Afaste cinco goblins e o chefe.",
+          "places": {
+            "local": {
+              "x": 26872,
+              "y": 5592
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaça",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "pedrafria_defesa_goblins",
+              "qty": 5,
+              "text": "Afastar os 5 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "chefe",
+              "type": "boss",
+              "enemy": "goblin_chief",
+              "tag": "pedrafria_defesa_chefe",
+              "qty": 1,
+              "text": "Derrotar o chefe goblin"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "concluir"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 5,
+                "place": "local",
+                "spread": 95,
+                "tag": "pedrafria_defesa_goblins"
+              },
+              {
+                "enemy": "goblin_chief",
+                "qty": 1,
+                "place": "local",
+                "spread": 65,
+                "tag": "pedrafria_defesa_chefe",
+                "boss": true,
+                "hp_mult": 4,
+                "dmg_mult": 1.5,
+                "scale": 1.3
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+          }
+        },
+        "concluir": {
+          "title": "Dar parte ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Volte ao líder e conte o que aconteceu.",
+          "objectives": [
+            {
+              "id": "reportar",
+              "type": "manual",
+              "text": "Reportar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Vila protegida",
+          "text": "A ameaça foi afastada e a vila ficou segura.",
+          "rewards": {
+            "xp": 45,
+            "money": 25,
+            "learn": [
+              "pedrafria_defesa"
+            ],
+            "world_flag": {
+              "pedrafria_defesa_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "pedrafria_defesa_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 45,
+            "money": 35,
+            "learn": [
+              "pedrafria_defesa"
+            ],
+            "world_flag": {
+              "pedrafria_defesa_resolvido": true,
+              "pedrafria_defesa_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_pedrafria_defesa_start",
+          "label": "Defender a vila",
+          "requires": {
+            "quest": {
+              "pedrafria_defesa": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "pedrafria_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_pedrafria_defesa_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "pedrafria_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "pedrafria_defesa": "leader"
+            },
+            "quest_not_obj": {
+              "pedrafria_defesa": [
+                "reportar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A ameaça foi afastada. Como a vila pode reconhecer o que você fez?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "reportar"
+                }
+              },
+              "next": [
+                "q_pedrafria_defesa_fama",
+                "q_pedrafria_defesa_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_pedrafria_defesa_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "pedrafria_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "pedrafria_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "pedrafria_defesa",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_pedrafria_defesa_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "pedrafria_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "pedrafria_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "pedrafria_defesa",
+                  "goto": "pedrafria_defesa_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pedrafria_diplomacy",
+      "title": "Mensagem para raiz",
+      "kind": "side",
+      "summary": "O líder de pedrafria precisa de uma mensagem entregue em raiz.",
+      "actors": {
+        "leader": {
+          "npc": "pedrafria_lider",
+          "label": "o líder"
+        },
+        "mensageiro": {
+          "role": "villager",
+          "village": "raiz",
+          "label": "o morador"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "pedrafria_diplomacia",
+          "title": "Mensagem para raiz",
+          "text": "pedrafria recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A mensagem",
+          "done_text": "Peguei uma mensagem para raiz.",
+          "text": "Leve a mensagem a raiz.",
+          "places": {
+            "destino": {
+              "x": 5368,
+              "y": 7304
+            }
+          },
+          "objectives": [
+            {
+              "id": "entrar_destino",
+              "type": "enter",
+              "place": "raiz",
+              "text": "Entrar em raiz"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "destino",
+              "radius": 180,
+              "text": "Ir até raiz"
+            },
+            {
+              "id": "mensagem",
+              "type": "talk",
+              "actor": "mensageiro",
+              "topic": "q_pedrafria_diplomacy_target",
+              "qty": 1,
+              "text": "Entregar a mensagem"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "voltar"
+            }
+          ],
+          "on_enter": {
+            "hint": "Leve a mensagem até raiz, entregue ao morador e volte ao líder."
+          }
+        },
+        "voltar": {
+          "title": "Voltar ao líder",
+          "done_text": "A mensagem foi entregue.",
+          "text": "Conte ao líder o que aconteceu.",
+          "objectives": [
+            {
+              "id": "voltar",
+              "type": "manual",
+              "text": "Voltar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Mensagem entregue",
+          "text": "A mensagem chegou e o acordo ficou aberto.",
+          "rewards": {
+            "xp": 50,
+            "money": 25,
+            "learn": [
+              "pedrafria_diplomacia"
+            ],
+            "world_flag": {
+              "pedrafria_diplomacy_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "pedrafria_diplomacy_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 50,
+            "money": 35,
+            "learn": [
+              "pedrafria_diplomacia"
+            ],
+            "world_flag": {
+              "pedrafria_diplomacy_resolvido": true,
+              "pedrafria_diplomacy_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_pedrafria_diplomacy_start",
+          "label": "Levar uma mensagem",
+          "requires": {
+            "quest": {
+              "pedrafria_diplomacy": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "pedrafria_diplomacy": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Leve a mensagem até raiz, entregue ao morador e volte ao líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_pedrafria_diplomacy_target",
+          "label": "Tenho uma mensagem",
+          "requires": {
+            "quest_node": {
+              "pedrafria_diplomacy": [
+                "inicio"
+              ]
+            },
+            "quest_actor": {
+              "pedrafria_diplomacy": "mensageiro"
+            }
+          },
+          "replies": [
+            {
+              "text": "Recebi. Vou guardar isso com cuidado."
+            }
+          ]
+        },
+        {
+          "id": "q_pedrafria_diplomacy_report",
+          "label": "A mensagem foi entregue",
+          "requires": {
+            "quest_node": {
+              "pedrafria_diplomacy": [
+                "voltar"
+              ]
+            },
+            "quest_actor": {
+              "pedrafria_diplomacy": "leader"
+            },
+            "quest_not_obj": {
+              "pedrafria_diplomacy": [
+                "voltar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A mensagem chegou ao destino. Como a vila deve reconhecer seu esforço?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "voltar"
+                },
+                "trust": 2,
+                "end": true
+              },
+              "next": [
+                "q_pedrafria_diplomacy_fama",
+                "q_pedrafria_diplomacy_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_pedrafria_diplomacy_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "pedrafria_diplomacy": [
+                "voltar"
+              ]
+            },
+            "quest_actor": {
+              "pedrafria_diplomacy": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "pedrafria_diplomacy",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_pedrafria_diplomacy_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "pedrafria_diplomacy": [
+                "voltar"
+              ]
+            },
+            "quest_actor": {
+              "pedrafria_diplomacy": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "pedrafria_diplomacy",
+                  "goto": "pedrafria_diplomacy_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vale_lua_defesa",
+      "title": "Defesa de vale_lua",
+      "kind": "side",
+      "summary": "O líder de vale_lua pede defesa da vila.",
+      "actors": {
+        "leader": {
+          "npc": "vale_lua_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "vale_lua_defesa",
+          "title": "Defesa de vale_lua",
+          "text": "vale_lua recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A ameaça se aproxima",
+          "done_text": "Aceitei defender vale_lua.",
+          "text": "Criaturas estão perto da vila. Afaste cinco goblins e o chefe.",
+          "places": {
+            "local": {
+              "x": 10056,
+              "y": 5592
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaça",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "vale_lua_defesa_goblins",
+              "qty": 5,
+              "text": "Afastar os 5 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "chefe",
+              "type": "boss",
+              "enemy": "goblin_chief",
+              "tag": "vale_lua_defesa_chefe",
+              "qty": 1,
+              "text": "Derrotar o chefe goblin"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "concluir"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 5,
+                "place": "local",
+                "spread": 95,
+                "tag": "vale_lua_defesa_goblins"
+              },
+              {
+                "enemy": "goblin_chief",
+                "qty": 1,
+                "place": "local",
+                "spread": 65,
+                "tag": "vale_lua_defesa_chefe",
+                "boss": true,
+                "hp_mult": 4,
+                "dmg_mult": 1.5,
+                "scale": 1.3
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+          }
+        },
+        "concluir": {
+          "title": "Dar parte ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Volte ao líder e conte o que aconteceu.",
+          "objectives": [
+            {
+              "id": "reportar",
+              "type": "manual",
+              "text": "Reportar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Vila protegida",
+          "text": "A ameaça foi afastada e a vila ficou segura.",
+          "rewards": {
+            "xp": 45,
+            "money": 25,
+            "learn": [
+              "vale_lua_defesa"
+            ],
+            "world_flag": {
+              "vale_lua_defesa_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "vale_lua_defesa_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 45,
+            "money": 35,
+            "learn": [
+              "vale_lua_defesa"
+            ],
+            "world_flag": {
+              "vale_lua_defesa_resolvido": true,
+              "vale_lua_defesa_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_vale_lua_defesa_start",
+          "label": "Defender a vila",
+          "requires": {
+            "quest": {
+              "vale_lua_defesa": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "vale_lua_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_vale_lua_defesa_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "vale_lua_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "vale_lua_defesa": "leader"
+            },
+            "quest_not_obj": {
+              "vale_lua_defesa": [
+                "reportar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A ameaça foi afastada. Como a vila pode reconhecer o que você fez?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "reportar"
+                }
+              },
+              "next": [
+                "q_vale_lua_defesa_fama",
+                "q_vale_lua_defesa_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_vale_lua_defesa_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "vale_lua_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "vale_lua_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "vale_lua_defesa",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_vale_lua_defesa_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "vale_lua_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "vale_lua_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "vale_lua_defesa",
+                  "goto": "vale_lua_defesa_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vale_lua_redemption",
+      "title": "Redenção em vale_lua",
+      "kind": "side",
+      "summary": "O líder oferece uma chance de melhorar a reputação em vale_lua.",
+      "actors": {
+        "leader": {
+          "npc": "vale_lua_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "vale_lua_redencao",
+          "title": "Redenção em vale_lua",
+          "text": "vale_lua recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "Provar boa vontade",
+          "done_text": "Aceitei provar boa vontade em vale_lua.",
+          "text": "Afaste dois goblins e volte ao líder para pedir redenção.",
+          "places": {
+            "local": {
+              "x": 10056,
+              "y": 5592
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaca",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "vale_lua_redemption_goblins",
+              "qty": 2,
+              "text": "Afastar 2 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "relatar"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 2,
+                "place": "local",
+                "spread": 90,
+                "tag": "vale_lua_redemption_goblins"
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e volte ao líder."
+          }
+        },
+        "relatar": {
+          "title": "Voltar ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Conte ao líder o que fez.",
+          "objectives": [
+            {
+              "id": "relatar",
+              "type": "manual",
+              "text": "Pedir a redenção"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Redenção",
+          "text": "A vila viu o esforço e a reputação começou a mudar.",
+          "rewards": {
+            "xp": 40,
+            "money": 15,
+            "learn": [
+              "vale_lua_redencao"
+            ],
+            "world_flag": {
+              "vale_lua_redemption_resolvido": true
+            },
+            "relation": {
+              "leader": 6
+            },
+            "trust": {
+              "leader": 4
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "vale_lua_redemption_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 40,
+            "money": 25,
+            "learn": [
+              "vale_lua_redencao"
+            ],
+            "world_flag": {
+              "vale_lua_redemption_resolvido": true,
+              "vale_lua_redemption_pago": true
+            },
+            "relation": {
+              "leader": 3
+            },
+            "trust": {
+              "leader": 2
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_vale_lua_redemption_start",
+          "label": "Quero provar minha boa vontade",
+          "requires": {
+            "quest": {
+              "vale_lua_redemption": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "vale_lua_redemption": "leader"
+            },
+            "village_rep_max": -15
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e volte ao líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_vale_lua_redemption_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "vale_lua_redemption": [
+                "relatar"
+              ]
+            },
+            "quest_actor": {
+              "vale_lua_redemption": "leader"
+            },
+            "quest_not_obj": {
+              "vale_lua_redemption": [
+                "relatar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila viu o esforço. Como quer que isso seja lembrado?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "relatar"
+                },
+                "rep_min": 0,
+                "trust": 2,
+                "end": true
+              },
+              "next": [
+                "q_vale_lua_redemption_fama",
+                "q_vale_lua_redemption_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_vale_lua_redemption_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "vale_lua_redemption": [
+                "relatar"
+              ]
+            },
+            "quest_actor": {
+              "vale_lua_redemption": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "vale_lua_redemption",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_vale_lua_redemption_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "vale_lua_redemption": [
+                "relatar"
+              ]
+            },
+            "quest_actor": {
+              "vale_lua_redemption": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "vale_lua_redemption",
+                  "goto": "vale_lua_redemption_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raiz_defesa",
+      "title": "Defesa de raiz",
+      "kind": "side",
+      "summary": "O líder de raiz pede defesa da vila.",
+      "actors": {
+        "leader": {
+          "npc": "raiz_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "raiz_defesa",
+          "title": "Defesa de raiz",
+          "text": "raiz recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A ameaça se aproxima",
+          "done_text": "Aceitei defender raiz.",
+          "text": "Criaturas estão perto da vila. Afaste cinco goblins e o chefe.",
+          "places": {
+            "local": {
+              "x": 5368,
+              "y": 7304
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaça",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "raiz_defesa_goblins",
+              "qty": 5,
+              "text": "Afastar os 5 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "chefe",
+              "type": "boss",
+              "enemy": "goblin_chief",
+              "tag": "raiz_defesa_chefe",
+              "qty": 1,
+              "text": "Derrotar o chefe goblin"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "concluir"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 5,
+                "place": "local",
+                "spread": 95,
+                "tag": "raiz_defesa_goblins"
+              },
+              {
+                "enemy": "goblin_chief",
+                "qty": 1,
+                "place": "local",
+                "spread": 65,
+                "tag": "raiz_defesa_chefe",
+                "boss": true,
+                "hp_mult": 4,
+                "dmg_mult": 1.5,
+                "scale": 1.3
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+          }
+        },
+        "concluir": {
+          "title": "Dar parte ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Volte ao líder e conte o que aconteceu.",
+          "objectives": [
+            {
+              "id": "reportar",
+              "type": "manual",
+              "text": "Reportar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Vila protegida",
+          "text": "A ameaça foi afastada e a vila ficou segura.",
+          "rewards": {
+            "xp": 45,
+            "money": 25,
+            "learn": [
+              "raiz_defesa"
+            ],
+            "world_flag": {
+              "raiz_defesa_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "raiz_defesa_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 45,
+            "money": 35,
+            "learn": [
+              "raiz_defesa"
+            ],
+            "world_flag": {
+              "raiz_defesa_resolvido": true,
+              "raiz_defesa_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_raiz_defesa_start",
+          "label": "Defender a vila",
+          "requires": {
+            "quest": {
+              "raiz_defesa": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "raiz_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_raiz_defesa_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "raiz_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "raiz_defesa": "leader"
+            },
+            "quest_not_obj": {
+              "raiz_defesa": [
+                "reportar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A ameaça foi afastada. Como a vila pode reconhecer o que você fez?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "reportar"
+                }
+              },
+              "next": [
+                "q_raiz_defesa_fama",
+                "q_raiz_defesa_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_raiz_defesa_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "raiz_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "raiz_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "raiz_defesa",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_raiz_defesa_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "raiz_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "raiz_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "raiz_defesa",
+                  "goto": "raiz_defesa_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raiz_supply",
+      "title": "Suprimento de raiz",
+      "kind": "side",
+      "summary": "O líder precisa de suprimentos para raiz.",
+      "actors": {
+        "leader": {
+          "npc": "raiz_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "reunir",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "raiz_suprimento",
+          "title": "Suprimento de raiz",
+          "text": "raiz recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "reunir": {
+          "title": "Reunir suprimentos",
+          "done_text": "Reuni suprimentos para raiz.",
+          "text": "Traga 4 unidades de WOOD.",
+          "places": {
+            "local": {
+              "x": 5368,
+              "y": 7304
+            }
+          },
+          "on_enter": {
+            "spawn": [
+              {
+                "item": "WOOD",
+                "qty": 6,
+                "place": "local",
+                "spread": 90
+              }
+            ],
+            "hint": "Reúna 4 madeiras no local marcado e leve ao líder."
+          },
+          "objectives": [
+            {
+              "id": "itens",
+              "type": "pick",
+              "item": "WOOD",
+              "qty": 4,
+              "text": "Reunir 4 madeiras"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "entregar"
+            }
+          ]
+        },
+        "entregar": {
+          "title": "Entregar ao líder",
+          "done_text": "Tenho os suprimentos.",
+          "text": "Leve os itens ao líder.",
+          "objectives": [
+            {
+              "id": "entregar",
+              "type": "manual",
+              "text": "Entregar os suprimentos"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Suprimento concluído",
+          "text": "Os suprimentos chegaram e a vila ficou pronta.",
+          "rewards": {
+            "xp": 35,
+            "money": 20,
+            "learn": [
+              "raiz_suprimento"
+            ],
+            "world_flag": {
+              "raiz_supply_resolvido": true
+            },
+            "relation": {
+              "leader": 4
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "raiz_supply_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 35,
+            "money": 30,
+            "learn": [
+              "raiz_suprimento"
+            ],
+            "world_flag": {
+              "raiz_supply_resolvido": true,
+              "raiz_supply_pago": true
+            },
+            "relation": {
+              "leader": 1
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_raiz_supply_start",
+          "label": "Reunir suprimentos",
+          "requires": {
+            "quest": {
+              "raiz_supply": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "raiz_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Reúna 4 madeiras no local marcado e leve ao líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_raiz_supply_report",
+          "label": "Trago os suprimentos",
+          "requires": {
+            "quest_node": {
+              "raiz_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "raiz_supply": "leader"
+            },
+            "quest_not_obj": {
+              "raiz_supply": [
+                "entregar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "Os suprimentos chegaram. Como quer receber seu pagamento?",
+              "effects": {
+                "quest": {
+                  "take": {
+                    "WOOD": 4
+                  },
+                  "complete_obj": "entregar"
+                },
+                "trust": 2,
+                "end": true
+              },
+              "next": [
+                "q_raiz_supply_fama",
+                "q_raiz_supply_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_raiz_supply_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "raiz_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "raiz_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "raiz_supply",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_raiz_supply_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "raiz_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "raiz_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "raiz_supply",
+                  "goto": "raiz_supply_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brisa_defesa",
+      "title": "Defesa de brisa",
+      "kind": "side",
+      "summary": "O líder de brisa pede defesa da vila.",
+      "actors": {
+        "leader": {
+          "npc": "brisa_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "brisa_defesa",
+          "title": "Defesa de brisa",
+          "text": "brisa recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A ameaça se aproxima",
+          "done_text": "Aceitei defender brisa.",
+          "text": "Criaturas estão perto da vila. Afaste cinco goblins e o chefe.",
+          "places": {
+            "local": {
+              "x": 11096,
+              "y": 8440
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaça",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "brisa_defesa_goblins",
+              "qty": 5,
+              "text": "Afastar os 5 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "chefe",
+              "type": "boss",
+              "enemy": "goblin_chief",
+              "tag": "brisa_defesa_chefe",
+              "qty": 1,
+              "text": "Derrotar o chefe goblin"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "concluir"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 5,
+                "place": "local",
+                "spread": 95,
+                "tag": "brisa_defesa_goblins"
+              },
+              {
+                "enemy": "goblin_chief",
+                "qty": 1,
+                "place": "local",
+                "spread": 65,
+                "tag": "brisa_defesa_chefe",
+                "boss": true,
+                "hp_mult": 4,
+                "dmg_mult": 1.5,
+                "scale": 1.3
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+          }
+        },
+        "concluir": {
+          "title": "Dar parte ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Volte ao líder e conte o que aconteceu.",
+          "objectives": [
+            {
+              "id": "reportar",
+              "type": "manual",
+              "text": "Reportar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Vila protegida",
+          "text": "A ameaça foi afastada e a vila ficou segura.",
+          "rewards": {
+            "xp": 45,
+            "money": 25,
+            "learn": [
+              "brisa_defesa"
+            ],
+            "world_flag": {
+              "brisa_defesa_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "brisa_defesa_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 45,
+            "money": 35,
+            "learn": [
+              "brisa_defesa"
+            ],
+            "world_flag": {
+              "brisa_defesa_resolvido": true,
+              "brisa_defesa_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_brisa_defesa_start",
+          "label": "Defender a vila",
+          "requires": {
+            "quest": {
+              "brisa_defesa": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "brisa_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_brisa_defesa_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "brisa_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "brisa_defesa": "leader"
+            },
+            "quest_not_obj": {
+              "brisa_defesa": [
+                "reportar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A ameaça foi afastada. Como a vila pode reconhecer o que você fez?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "reportar"
+                }
+              },
+              "next": [
+                "q_brisa_defesa_fama",
+                "q_brisa_defesa_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_brisa_defesa_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "brisa_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "brisa_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "brisa_defesa",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_brisa_defesa_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "brisa_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "brisa_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "brisa_defesa",
+                  "goto": "brisa_defesa_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brisa_diplomacy",
+      "title": "Mensagem para mare",
+      "kind": "side",
+      "summary": "O líder de brisa precisa de uma mensagem entregue em mare.",
+      "actors": {
+        "leader": {
+          "npc": "brisa_lider",
+          "label": "o líder"
+        },
+        "mensageiro": {
+          "role": "villager",
+          "village": "mare",
+          "label": "o morador"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "brisa_diplomacia",
+          "title": "Mensagem para mare",
+          "text": "brisa recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A mensagem",
+          "done_text": "Peguei uma mensagem para mare.",
+          "text": "Leve a mensagem a mare.",
+          "places": {
+            "destino": {
+              "x": 2360,
+              "y": 9192
+            }
+          },
+          "objectives": [
+            {
+              "id": "entrar_destino",
+              "type": "enter",
+              "place": "mare",
+              "text": "Entrar em mare"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "destino",
+              "radius": 180,
+              "text": "Ir até mare"
+            },
+            {
+              "id": "mensagem",
+              "type": "talk",
+              "actor": "mensageiro",
+              "topic": "q_brisa_diplomacy_target",
+              "qty": 1,
+              "text": "Entregar a mensagem"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "voltar"
+            }
+          ],
+          "on_enter": {
+            "hint": "Leve a mensagem até mare, entregue ao morador e volte ao líder."
+          }
+        },
+        "voltar": {
+          "title": "Voltar ao líder",
+          "done_text": "A mensagem foi entregue.",
+          "text": "Conte ao líder o que aconteceu.",
+          "objectives": [
+            {
+              "id": "voltar",
+              "type": "manual",
+              "text": "Voltar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Mensagem entregue",
+          "text": "A mensagem chegou e o acordo ficou aberto.",
+          "rewards": {
+            "xp": 50,
+            "money": 25,
+            "learn": [
+              "brisa_diplomacia"
+            ],
+            "world_flag": {
+              "brisa_diplomacy_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "brisa_diplomacy_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 50,
+            "money": 35,
+            "learn": [
+              "brisa_diplomacia"
+            ],
+            "world_flag": {
+              "brisa_diplomacy_resolvido": true,
+              "brisa_diplomacy_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_brisa_diplomacy_start",
+          "label": "Levar uma mensagem",
+          "requires": {
+            "quest": {
+              "brisa_diplomacy": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "brisa_diplomacy": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Leve a mensagem até mare, entregue ao morador e volte ao líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_brisa_diplomacy_target",
+          "label": "Tenho uma mensagem",
+          "requires": {
+            "quest_node": {
+              "brisa_diplomacy": [
+                "inicio"
+              ]
+            },
+            "quest_actor": {
+              "brisa_diplomacy": "mensageiro"
+            }
+          },
+          "replies": [
+            {
+              "text": "Recebi. Vou guardar isso com cuidado."
+            }
+          ]
+        },
+        {
+          "id": "q_brisa_diplomacy_report",
+          "label": "A mensagem foi entregue",
+          "requires": {
+            "quest_node": {
+              "brisa_diplomacy": [
+                "voltar"
+              ]
+            },
+            "quest_actor": {
+              "brisa_diplomacy": "leader"
+            },
+            "quest_not_obj": {
+              "brisa_diplomacy": [
+                "voltar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A mensagem chegou ao destino. Como a vila deve reconhecer seu esforço?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "voltar"
+                },
+                "trust": 2,
+                "end": true
+              },
+              "next": [
+                "q_brisa_diplomacy_fama",
+                "q_brisa_diplomacy_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_brisa_diplomacy_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "brisa_diplomacy": [
+                "voltar"
+              ]
+            },
+            "quest_actor": {
+              "brisa_diplomacy": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "brisa_diplomacy",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_brisa_diplomacy_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "brisa_diplomacy": [
+                "voltar"
+              ]
+            },
+            "quest_actor": {
+              "brisa_diplomacy": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "brisa_diplomacy",
+                  "goto": "brisa_diplomacy_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mare_defesa",
+      "title": "Defesa de mare",
+      "kind": "side",
+      "summary": "O líder de mare pede defesa da vila.",
+      "actors": {
+        "leader": {
+          "npc": "mare_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "mare_defesa",
+          "title": "Defesa de mare",
+          "text": "mare recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A ameaça se aproxima",
+          "done_text": "Aceitei defender mare.",
+          "text": "Criaturas estão perto da vila. Afaste cinco goblins e o chefe.",
+          "places": {
+            "local": {
+              "x": 2360,
+              "y": 9192
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaça",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "mare_defesa_goblins",
+              "qty": 5,
+              "text": "Afastar os 5 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "chefe",
+              "type": "boss",
+              "enemy": "goblin_chief",
+              "tag": "mare_defesa_chefe",
+              "qty": 1,
+              "text": "Derrotar o chefe goblin"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "concluir"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 5,
+                "place": "local",
+                "spread": 95,
+                "tag": "mare_defesa_goblins"
+              },
+              {
+                "enemy": "goblin_chief",
+                "qty": 1,
+                "place": "local",
+                "spread": 65,
+                "tag": "mare_defesa_chefe",
+                "boss": true,
+                "hp_mult": 4,
+                "dmg_mult": 1.5,
+                "scale": 1.3
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+          }
+        },
+        "concluir": {
+          "title": "Dar parte ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Volte ao líder e conte o que aconteceu.",
+          "objectives": [
+            {
+              "id": "reportar",
+              "type": "manual",
+              "text": "Reportar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Vila protegida",
+          "text": "A ameaça foi afastada e a vila ficou segura.",
+          "rewards": {
+            "xp": 45,
+            "money": 25,
+            "learn": [
+              "mare_defesa"
+            ],
+            "world_flag": {
+              "mare_defesa_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "mare_defesa_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 45,
+            "money": 35,
+            "learn": [
+              "mare_defesa"
+            ],
+            "world_flag": {
+              "mare_defesa_resolvido": true,
+              "mare_defesa_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_mare_defesa_start",
+          "label": "Defender a vila",
+          "requires": {
+            "quest": {
+              "mare_defesa": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "mare_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_mare_defesa_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "mare_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "mare_defesa": "leader"
+            },
+            "quest_not_obj": {
+              "mare_defesa": [
+                "reportar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A ameaça foi afastada. Como a vila pode reconhecer o que você fez?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "reportar"
+                }
+              },
+              "next": [
+                "q_mare_defesa_fama",
+                "q_mare_defesa_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_mare_defesa_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "mare_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "mare_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "mare_defesa",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_mare_defesa_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "mare_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "mare_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "mare_defesa",
+                  "goto": "mare_defesa_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mare_redemption",
+      "title": "Redenção em mare",
+      "kind": "side",
+      "summary": "O líder oferece uma chance de melhorar a reputação em mare.",
+      "actors": {
+        "leader": {
+          "npc": "mare_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "mare_redencao",
+          "title": "Redenção em mare",
+          "text": "mare recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "Provar boa vontade",
+          "done_text": "Aceitei provar boa vontade em mare.",
+          "text": "Afaste dois goblins e volte ao líder para pedir redenção.",
+          "places": {
+            "local": {
+              "x": 2360,
+              "y": 9192
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaca",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "mare_redemption_goblins",
+              "qty": 2,
+              "text": "Afastar 2 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "relatar"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 2,
+                "place": "local",
+                "spread": 90,
+                "tag": "mare_redemption_goblins"
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e volte ao líder."
+          }
+        },
+        "relatar": {
+          "title": "Voltar ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Conte ao líder o que fez.",
+          "objectives": [
+            {
+              "id": "relatar",
+              "type": "manual",
+              "text": "Pedir a redenção"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Redenção",
+          "text": "A vila viu o esforço e a reputação começou a mudar.",
+          "rewards": {
+            "xp": 40,
+            "money": 15,
+            "learn": [
+              "mare_redencao"
+            ],
+            "world_flag": {
+              "mare_redemption_resolvido": true
+            },
+            "relation": {
+              "leader": 6
+            },
+            "trust": {
+              "leader": 4
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "mare_redemption_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 40,
+            "money": 25,
+            "learn": [
+              "mare_redencao"
+            ],
+            "world_flag": {
+              "mare_redemption_resolvido": true,
+              "mare_redemption_pago": true
+            },
+            "relation": {
+              "leader": 3
+            },
+            "trust": {
+              "leader": 2
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_mare_redemption_start",
+          "label": "Quero provar minha boa vontade",
+          "requires": {
+            "quest": {
+              "mare_redemption": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "mare_redemption": "leader"
+            },
+            "village_rep_max": -15
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e volte ao líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_mare_redemption_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "mare_redemption": [
+                "relatar"
+              ]
+            },
+            "quest_actor": {
+              "mare_redemption": "leader"
+            },
+            "quest_not_obj": {
+              "mare_redemption": [
+                "relatar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila viu o esforço. Como quer que isso seja lembrado?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "relatar"
+                },
+                "rep_min": 0,
+                "trust": 2,
+                "end": true
+              },
+              "next": [
+                "q_mare_redemption_fama",
+                "q_mare_redemption_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_mare_redemption_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "mare_redemption": [
+                "relatar"
+              ]
+            },
+            "quest_actor": {
+              "mare_redemption": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "mare_redemption",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_mare_redemption_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "mare_redemption": [
+                "relatar"
+              ]
+            },
+            "quest_actor": {
+              "mare_redemption": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "mare_redemption",
+                  "goto": "mare_redemption_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limoeiro_defesa",
+      "title": "Defesa de limoeiro",
+      "kind": "side",
+      "summary": "O líder de limoeiro pede defesa da vila.",
+      "actors": {
+        "leader": {
+          "npc": "limoeiro_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "limoeiro_defesa",
+          "title": "Defesa de limoeiro",
+          "text": "limoeiro recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A ameaça se aproxima",
+          "done_text": "Aceitei defender limoeiro.",
+          "text": "Criaturas estão perto da vila. Afaste cinco goblins e o chefe.",
+          "places": {
+            "local": {
+              "x": 10056,
+              "y": 14376
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaça",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "limoeiro_defesa_goblins",
+              "qty": 5,
+              "text": "Afastar os 5 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "chefe",
+              "type": "boss",
+              "enemy": "goblin_chief",
+              "tag": "limoeiro_defesa_chefe",
+              "qty": 1,
+              "text": "Derrotar o chefe goblin"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "concluir"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 5,
+                "place": "local",
+                "spread": 95,
+                "tag": "limoeiro_defesa_goblins"
+              },
+              {
+                "enemy": "goblin_chief",
+                "qty": 1,
+                "place": "local",
+                "spread": 65,
+                "tag": "limoeiro_defesa_chefe",
+                "boss": true,
+                "hp_mult": 4,
+                "dmg_mult": 1.5,
+                "scale": 1.3
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+          }
+        },
+        "concluir": {
+          "title": "Dar parte ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Volte ao líder e conte o que aconteceu.",
+          "objectives": [
+            {
+              "id": "reportar",
+              "type": "manual",
+              "text": "Reportar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Vila protegida",
+          "text": "A ameaça foi afastada e a vila ficou segura.",
+          "rewards": {
+            "xp": 45,
+            "money": 25,
+            "learn": [
+              "limoeiro_defesa"
+            ],
+            "world_flag": {
+              "limoeiro_defesa_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "limoeiro_defesa_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 45,
+            "money": 35,
+            "learn": [
+              "limoeiro_defesa"
+            ],
+            "world_flag": {
+              "limoeiro_defesa_resolvido": true,
+              "limoeiro_defesa_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_limoeiro_defesa_start",
+          "label": "Defender a vila",
+          "requires": {
+            "quest": {
+              "limoeiro_defesa": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "limoeiro_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_limoeiro_defesa_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "limoeiro_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "limoeiro_defesa": "leader"
+            },
+            "quest_not_obj": {
+              "limoeiro_defesa": [
+                "reportar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A ameaça foi afastada. Como a vila pode reconhecer o que você fez?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "reportar"
+                }
+              },
+              "next": [
+                "q_limoeiro_defesa_fama",
+                "q_limoeiro_defesa_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_limoeiro_defesa_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "limoeiro_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "limoeiro_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "limoeiro_defesa",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_limoeiro_defesa_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "limoeiro_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "limoeiro_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "limoeiro_defesa",
+                  "goto": "limoeiro_defesa_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limoeiro_supply",
+      "title": "Suprimento de limoeiro",
+      "kind": "side",
+      "summary": "O líder precisa de suprimentos para limoeiro.",
+      "actors": {
+        "leader": {
+          "npc": "limoeiro_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "reunir",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "limoeiro_suprimento",
+          "title": "Suprimento de limoeiro",
+          "text": "limoeiro recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "reunir": {
+          "title": "Reunir suprimentos",
+          "done_text": "Reuni suprimentos para limoeiro.",
+          "text": "Traga 4 unidades de WOOD.",
+          "places": {
+            "local": {
+              "x": 10056,
+              "y": 14376
+            }
+          },
+          "on_enter": {
+            "spawn": [
+              {
+                "item": "WOOD",
+                "qty": 6,
+                "place": "local",
+                "spread": 90
+              }
+            ],
+            "hint": "Reúna 4 madeiras no local marcado e leve ao líder."
+          },
+          "objectives": [
+            {
+              "id": "itens",
+              "type": "pick",
+              "item": "WOOD",
+              "qty": 4,
+              "text": "Reunir 4 madeiras"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "entregar"
+            }
+          ]
+        },
+        "entregar": {
+          "title": "Entregar ao líder",
+          "done_text": "Tenho os suprimentos.",
+          "text": "Leve os itens ao líder.",
+          "objectives": [
+            {
+              "id": "entregar",
+              "type": "manual",
+              "text": "Entregar os suprimentos"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Suprimento concluído",
+          "text": "Os suprimentos chegaram e a vila ficou pronta.",
+          "rewards": {
+            "xp": 35,
+            "money": 20,
+            "learn": [
+              "limoeiro_suprimento"
+            ],
+            "world_flag": {
+              "limoeiro_supply_resolvido": true
+            },
+            "relation": {
+              "leader": 4
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "limoeiro_supply_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 35,
+            "money": 30,
+            "learn": [
+              "limoeiro_suprimento"
+            ],
+            "world_flag": {
+              "limoeiro_supply_resolvido": true,
+              "limoeiro_supply_pago": true
+            },
+            "relation": {
+              "leader": 1
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_limoeiro_supply_start",
+          "label": "Reunir suprimentos",
+          "requires": {
+            "quest": {
+              "limoeiro_supply": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "limoeiro_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Reúna 4 madeiras no local marcado e leve ao líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_limoeiro_supply_report",
+          "label": "Trago os suprimentos",
+          "requires": {
+            "quest_node": {
+              "limoeiro_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "limoeiro_supply": "leader"
+            },
+            "quest_not_obj": {
+              "limoeiro_supply": [
+                "entregar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "Os suprimentos chegaram. Como quer receber seu pagamento?",
+              "effects": {
+                "quest": {
+                  "take": {
+                    "WOOD": 4
+                  },
+                  "complete_obj": "entregar"
+                },
+                "trust": 2,
+                "end": true
+              },
+              "next": [
+                "q_limoeiro_supply_fama",
+                "q_limoeiro_supply_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_limoeiro_supply_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "limoeiro_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "limoeiro_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "limoeiro_supply",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_limoeiro_supply_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "limoeiro_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "limoeiro_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "limoeiro_supply",
+                  "goto": "limoeiro_supply_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "areal_defesa",
+      "title": "Defesa de areal",
+      "kind": "side",
+      "summary": "O líder de areal pede defesa da vila.",
+      "actors": {
+        "leader": {
+          "npc": "areal_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "areal_defesa",
+          "title": "Defesa de areal",
+          "text": "areal recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A ameaça se aproxima",
+          "done_text": "Aceitei defender areal.",
+          "text": "Criaturas estão perto da vila. Afaste cinco goblins e o chefe.",
+          "places": {
+            "local": {
+              "x": 14600,
+              "y": 13912
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaça",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "areal_defesa_goblins",
+              "qty": 5,
+              "text": "Afastar os 5 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "chefe",
+              "type": "boss",
+              "enemy": "goblin_chief",
+              "tag": "areal_defesa_chefe",
+              "qty": 1,
+              "text": "Derrotar o chefe goblin"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "concluir"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 5,
+                "place": "local",
+                "spread": 95,
+                "tag": "areal_defesa_goblins"
+              },
+              {
+                "enemy": "goblin_chief",
+                "qty": 1,
+                "place": "local",
+                "spread": 65,
+                "tag": "areal_defesa_chefe",
+                "boss": true,
+                "hp_mult": 4,
+                "dmg_mult": 1.5,
+                "scale": 1.3
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+          }
+        },
+        "concluir": {
+          "title": "Dar parte ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Volte ao líder e conte o que aconteceu.",
+          "objectives": [
+            {
+              "id": "reportar",
+              "type": "manual",
+              "text": "Reportar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Vila protegida",
+          "text": "A ameaça foi afastada e a vila ficou segura.",
+          "rewards": {
+            "xp": 45,
+            "money": 25,
+            "learn": [
+              "areal_defesa"
+            ],
+            "world_flag": {
+              "areal_defesa_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "areal_defesa_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 45,
+            "money": 35,
+            "learn": [
+              "areal_defesa"
+            ],
+            "world_flag": {
+              "areal_defesa_resolvido": true,
+              "areal_defesa_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_areal_defesa_start",
+          "label": "Defender a vila",
+          "requires": {
+            "quest": {
+              "areal_defesa": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "areal_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_areal_defesa_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "areal_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "areal_defesa": "leader"
+            },
+            "quest_not_obj": {
+              "areal_defesa": [
+                "reportar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A ameaça foi afastada. Como a vila pode reconhecer o que você fez?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "reportar"
+                }
+              },
+              "next": [
+                "q_areal_defesa_fama",
+                "q_areal_defesa_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_areal_defesa_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "areal_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "areal_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "areal_defesa",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_areal_defesa_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "areal_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "areal_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "areal_defesa",
+                  "goto": "areal_defesa_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "areal_diplomacy",
+      "title": "Mensagem para porto_sal",
+      "kind": "side",
+      "summary": "O líder de areal precisa de uma mensagem entregue em porto_sal.",
+      "actors": {
+        "leader": {
+          "npc": "areal_lider",
+          "label": "o líder"
+        },
+        "mensageiro": {
+          "role": "villager",
+          "village": "porto_sal",
+          "label": "o morador"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "areal_diplomacia",
+          "title": "Mensagem para porto_sal",
+          "text": "areal recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A mensagem",
+          "done_text": "Peguei uma mensagem para porto_sal.",
+          "text": "Leve a mensagem a porto_sal.",
+          "places": {
+            "destino": {
+              "x": 29544,
+              "y": 13192
+            }
+          },
+          "objectives": [
+            {
+              "id": "entrar_destino",
+              "type": "enter",
+              "place": "porto_sal",
+              "text": "Entrar em porto_sal"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "destino",
+              "radius": 180,
+              "text": "Ir até porto_sal"
+            },
+            {
+              "id": "mensagem",
+              "type": "talk",
+              "actor": "mensageiro",
+              "topic": "q_areal_diplomacy_target",
+              "qty": 1,
+              "text": "Entregar a mensagem"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "voltar"
+            }
+          ],
+          "on_enter": {
+            "hint": "Leve a mensagem até porto_sal, entregue ao morador e volte ao líder."
+          }
+        },
+        "voltar": {
+          "title": "Voltar ao líder",
+          "done_text": "A mensagem foi entregue.",
+          "text": "Conte ao líder o que aconteceu.",
+          "objectives": [
+            {
+              "id": "voltar",
+              "type": "manual",
+              "text": "Voltar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Mensagem entregue",
+          "text": "A mensagem chegou e o acordo ficou aberto.",
+          "rewards": {
+            "xp": 50,
+            "money": 25,
+            "learn": [
+              "areal_diplomacia"
+            ],
+            "world_flag": {
+              "areal_diplomacy_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "areal_diplomacy_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 50,
+            "money": 35,
+            "learn": [
+              "areal_diplomacia"
+            ],
+            "world_flag": {
+              "areal_diplomacy_resolvido": true,
+              "areal_diplomacy_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_areal_diplomacy_start",
+          "label": "Levar uma mensagem",
+          "requires": {
+            "quest": {
+              "areal_diplomacy": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "areal_diplomacy": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Leve a mensagem até porto_sal, entregue ao morador e volte ao líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_areal_diplomacy_target",
+          "label": "Tenho uma mensagem",
+          "requires": {
+            "quest_node": {
+              "areal_diplomacy": [
+                "inicio"
+              ]
+            },
+            "quest_actor": {
+              "areal_diplomacy": "mensageiro"
+            }
+          },
+          "replies": [
+            {
+              "text": "Recebi. Vou guardar isso com cuidado."
+            }
+          ]
+        },
+        {
+          "id": "q_areal_diplomacy_report",
+          "label": "A mensagem foi entregue",
+          "requires": {
+            "quest_node": {
+              "areal_diplomacy": [
+                "voltar"
+              ]
+            },
+            "quest_actor": {
+              "areal_diplomacy": "leader"
+            },
+            "quest_not_obj": {
+              "areal_diplomacy": [
+                "voltar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A mensagem chegou ao destino. Como a vila deve reconhecer seu esforço?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "voltar"
+                },
+                "trust": 2,
+                "end": true
+              },
+              "next": [
+                "q_areal_diplomacy_fama",
+                "q_areal_diplomacy_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_areal_diplomacy_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "areal_diplomacy": [
+                "voltar"
+              ]
+            },
+            "quest_actor": {
+              "areal_diplomacy": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "areal_diplomacy",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_areal_diplomacy_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "areal_diplomacy": [
+                "voltar"
+              ]
+            },
+            "quest_actor": {
+              "areal_diplomacy": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "areal_diplomacy",
+                  "goto": "areal_diplomacy_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forjapreta_defesa",
+      "title": "Defesa de forjapreta",
+      "kind": "side",
+      "summary": "O líder de forjapreta pede defesa da vila.",
+      "actors": {
+        "leader": {
+          "npc": "forjapreta_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "forjapreta_defesa",
+          "title": "Defesa de forjapreta",
+          "text": "forjapreta recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A ameaça se aproxima",
+          "done_text": "Aceitei defender forjapreta.",
+          "text": "Criaturas estão perto da vila. Afaste cinco goblins e o chefe.",
+          "places": {
+            "local": {
+              "x": 20728,
+              "y": 13560
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaça",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "forjapreta_defesa_goblins",
+              "qty": 5,
+              "text": "Afastar os 5 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "chefe",
+              "type": "boss",
+              "enemy": "goblin_chief",
+              "tag": "forjapreta_defesa_chefe",
+              "qty": 1,
+              "text": "Derrotar o chefe goblin"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "concluir"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 5,
+                "place": "local",
+                "spread": 95,
+                "tag": "forjapreta_defesa_goblins"
+              },
+              {
+                "enemy": "goblin_chief",
+                "qty": 1,
+                "place": "local",
+                "spread": 65,
+                "tag": "forjapreta_defesa_chefe",
+                "boss": true,
+                "hp_mult": 4,
+                "dmg_mult": 1.5,
+                "scale": 1.3
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+          }
+        },
+        "concluir": {
+          "title": "Dar parte ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Volte ao líder e conte o que aconteceu.",
+          "objectives": [
+            {
+              "id": "reportar",
+              "type": "manual",
+              "text": "Reportar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Vila protegida",
+          "text": "A ameaça foi afastada e a vila ficou segura.",
+          "rewards": {
+            "xp": 45,
+            "money": 25,
+            "learn": [
+              "forjapreta_defesa"
+            ],
+            "world_flag": {
+              "forjapreta_defesa_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "forjapreta_defesa_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 45,
+            "money": 35,
+            "learn": [
+              "forjapreta_defesa"
+            ],
+            "world_flag": {
+              "forjapreta_defesa_resolvido": true,
+              "forjapreta_defesa_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_forjapreta_defesa_start",
+          "label": "Defender a vila",
+          "requires": {
+            "quest": {
+              "forjapreta_defesa": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "forjapreta_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_forjapreta_defesa_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "forjapreta_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "forjapreta_defesa": "leader"
+            },
+            "quest_not_obj": {
+              "forjapreta_defesa": [
+                "reportar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A ameaça foi afastada. Como a vila pode reconhecer o que você fez?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "reportar"
+                }
+              },
+              "next": [
+                "q_forjapreta_defesa_fama",
+                "q_forjapreta_defesa_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_forjapreta_defesa_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "forjapreta_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "forjapreta_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "forjapreta_defesa",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_forjapreta_defesa_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "forjapreta_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "forjapreta_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "forjapreta_defesa",
+                  "goto": "forjapreta_defesa_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forjapreta_redemption",
+      "title": "Redenção em forjapreta",
+      "kind": "side",
+      "summary": "O líder oferece uma chance de melhorar a reputação em forjapreta.",
+      "actors": {
+        "leader": {
+          "npc": "forjapreta_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "forjapreta_redencao",
+          "title": "Redenção em forjapreta",
+          "text": "forjapreta recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "Provar boa vontade",
+          "done_text": "Aceitei provar boa vontade em forjapreta.",
+          "text": "Afaste dois goblins e volte ao líder para pedir redenção.",
+          "places": {
+            "local": {
+              "x": 20728,
+              "y": 13560
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaca",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "forjapreta_redemption_goblins",
+              "qty": 2,
+              "text": "Afastar 2 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "relatar"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 2,
+                "place": "local",
+                "spread": 90,
+                "tag": "forjapreta_redemption_goblins"
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e volte ao líder."
+          }
+        },
+        "relatar": {
+          "title": "Voltar ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Conte ao líder o que fez.",
+          "objectives": [
+            {
+              "id": "relatar",
+              "type": "manual",
+              "text": "Pedir a redenção"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Redenção",
+          "text": "A vila viu o esforço e a reputação começou a mudar.",
+          "rewards": {
+            "xp": 40,
+            "money": 15,
+            "learn": [
+              "forjapreta_redencao"
+            ],
+            "world_flag": {
+              "forjapreta_redemption_resolvido": true
+            },
+            "relation": {
+              "leader": 6
+            },
+            "trust": {
+              "leader": 4
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "forjapreta_redemption_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 40,
+            "money": 25,
+            "learn": [
+              "forjapreta_redencao"
+            ],
+            "world_flag": {
+              "forjapreta_redemption_resolvido": true,
+              "forjapreta_redemption_pago": true
+            },
+            "relation": {
+              "leader": 3
+            },
+            "trust": {
+              "leader": 2
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_forjapreta_redemption_start",
+          "label": "Quero provar minha boa vontade",
+          "requires": {
+            "quest": {
+              "forjapreta_redemption": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "forjapreta_redemption": "leader"
+            },
+            "village_rep_max": -15
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e volte ao líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_forjapreta_redemption_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "forjapreta_redemption": [
+                "relatar"
+              ]
+            },
+            "quest_actor": {
+              "forjapreta_redemption": "leader"
+            },
+            "quest_not_obj": {
+              "forjapreta_redemption": [
+                "relatar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila viu o esforço. Como quer que isso seja lembrado?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "relatar"
+                },
+                "rep_min": 0,
+                "trust": 2,
+                "end": true
+              },
+              "next": [
+                "q_forjapreta_redemption_fama",
+                "q_forjapreta_redemption_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_forjapreta_redemption_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "forjapreta_redemption": [
+                "relatar"
+              ]
+            },
+            "quest_actor": {
+              "forjapreta_redemption": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "forjapreta_redemption",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_forjapreta_redemption_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "forjapreta_redemption": [
+                "relatar"
+              ]
+            },
+            "quest_actor": {
+              "forjapreta_redemption": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "forjapreta_redemption",
+                  "goto": "forjapreta_redemption_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "porto_sal_defesa",
+      "title": "Defesa de porto_sal",
+      "kind": "side",
+      "summary": "O líder de porto_sal pede defesa da vila.",
+      "actors": {
+        "leader": {
+          "npc": "porto_sal_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "inicio",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "porto_sal_defesa",
+          "title": "Defesa de porto_sal",
+          "text": "porto_sal recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "inicio": {
+          "title": "A ameaça se aproxima",
+          "done_text": "Aceitei defender porto_sal.",
+          "text": "Criaturas estão perto da vila. Afaste cinco goblins e o chefe.",
+          "places": {
+            "local": {
+              "x": 29544,
+              "y": 13192
+            }
+          },
+          "objectives": [
+            {
+              "id": "ameaça",
+              "type": "kill",
+              "enemy": "goblin",
+              "tag": "porto_sal_defesa_goblins",
+              "qty": 5,
+              "text": "Afastar os 5 goblins"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "chefe",
+              "type": "boss",
+              "enemy": "goblin_chief",
+              "tag": "porto_sal_defesa_chefe",
+              "qty": 1,
+              "text": "Derrotar o chefe goblin"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "concluir"
+            }
+          ],
+          "on_enter": {
+            "spawn_enemy": [
+              {
+                "enemy": "goblin",
+                "qty": 5,
+                "place": "local",
+                "spread": 95,
+                "tag": "porto_sal_defesa_goblins"
+              },
+              {
+                "enemy": "goblin_chief",
+                "qty": 1,
+                "place": "local",
+                "spread": 65,
+                "tag": "porto_sal_defesa_chefe",
+                "boss": true,
+                "hp_mult": 4,
+                "dmg_mult": 1.5,
+                "scale": 1.3
+              }
+            ],
+            "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+          }
+        },
+        "concluir": {
+          "title": "Dar parte ao líder",
+          "done_text": "A ameaça foi afastada.",
+          "text": "Volte ao líder e conte o que aconteceu.",
+          "objectives": [
+            {
+              "id": "reportar",
+              "type": "manual",
+              "text": "Reportar ao líder"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Vila protegida",
+          "text": "A ameaça foi afastada e a vila ficou segura.",
+          "rewards": {
+            "xp": 45,
+            "money": 25,
+            "learn": [
+              "porto_sal_defesa"
+            ],
+            "world_flag": {
+              "porto_sal_defesa_resolvido": true
+            },
+            "relation": {
+              "leader": 5
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "porto_sal_defesa_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 45,
+            "money": 35,
+            "learn": [
+              "porto_sal_defesa"
+            ],
+            "world_flag": {
+              "porto_sal_defesa_resolvido": true,
+              "porto_sal_defesa_pago": true
+            },
+            "relation": {
+              "leader": 2
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_porto_sal_defesa_start",
+          "label": "Defender a vila",
+          "requires": {
+            "quest": {
+              "porto_sal_defesa": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "porto_sal_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Vá até o local marcado, derrote os goblins e o chefe e depois fale com o líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_porto_sal_defesa_report",
+          "label": "A ameaça foi afastada",
+          "requires": {
+            "quest_node": {
+              "porto_sal_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "porto_sal_defesa": "leader"
+            },
+            "quest_not_obj": {
+              "porto_sal_defesa": [
+                "reportar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "A ameaça foi afastada. Como a vila pode reconhecer o que você fez?",
+              "effects": {
+                "quest": {
+                  "complete_obj": "reportar"
+                }
+              },
+              "next": [
+                "q_porto_sal_defesa_fama",
+                "q_porto_sal_defesa_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_porto_sal_defesa_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "porto_sal_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "porto_sal_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "porto_sal_defesa",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_porto_sal_defesa_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "porto_sal_defesa": [
+                "concluir"
+              ]
+            },
+            "quest_actor": {
+              "porto_sal_defesa": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "porto_sal_defesa",
+                  "goto": "porto_sal_defesa_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "porto_sal_supply",
+      "title": "Suprimento de porto_sal",
+      "kind": "side",
+      "summary": "O líder precisa de suprimentos para porto_sal.",
+      "actors": {
+        "leader": {
+          "npc": "porto_sal_lider",
+          "label": "o líder"
+        }
+      },
+      "vars": {
+        "recompensa": 20
+      },
+      "start_node": "reunir",
+      "fail_node": "falhou",
+      "can_abandon": true,
+      "facts": [
+        {
+          "id": "porto_sal_suprimento",
+          "title": "Suprimento de porto_sal",
+          "text": "porto_sal recebeu ajuda do jogador."
+        }
+      ],
+      "nodes": {
+        "reunir": {
+          "title": "Reunir suprimentos",
+          "done_text": "Reuni suprimentos para porto_sal.",
+          "text": "Traga 4 unidades de WHEAT.",
+          "places": {
+            "local": {
+              "x": 29544,
+              "y": 13192
+            }
+          },
+          "on_enter": {
+            "spawn": [
+              {
+                "item": "WHEAT",
+                "qty": 6,
+                "place": "local",
+                "spread": 90
+              }
+            ],
+            "hint": "Reúna 4 trigos no local marcado e leve ao líder."
+          },
+          "objectives": [
+            {
+              "id": "itens",
+              "type": "pick",
+              "item": "WHEAT",
+              "qty": 4,
+              "text": "Reunir 4 trigos"
+            },
+            {
+              "id": "chegar",
+              "type": "reach",
+              "place": "local",
+              "radius": 180,
+              "text": "Ir até a vila",
+              "optional": true,
+              "silent": true
+            },
+            {
+              "id": "colheita",
+              "type": "event",
+              "event": "harvest",
+              "qty": 1,
+              "match": {
+                "crop": "trigo"
+              },
+              "optional": true,
+              "text": "Colher trigo no campo (opcional)"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ],
+          "next": [
+            {
+              "to": "entregar"
+            }
+          ]
+        },
+        "entregar": {
+          "title": "Entregar ao líder",
+          "done_text": "Tenho os suprimentos.",
+          "text": "Leve os itens ao líder.",
+          "objectives": [
+            {
+              "id": "entregar",
+              "type": "manual",
+              "text": "Entregar os suprimentos"
+            }
+          ],
+          "watch": [
+            {
+              "when": {
+                "node_hours_min": 72
+              },
+              "to": "falhou"
+            }
+          ]
+        },
+        "success": {
+          "end": "success",
+          "title": "Suprimento concluído",
+          "text": "Os suprimentos chegaram e a vila ficou pronta.",
+          "rewards": {
+            "xp": 35,
+            "money": 20,
+            "learn": [
+              "porto_sal_suprimento"
+            ],
+            "world_flag": {
+              "porto_sal_supply_resolvido": true
+            },
+            "relation": {
+              "leader": 4
+            },
+            "trust": {
+              "leader": 3
+            }
+          }
+        },
+        "falhou": {
+          "end": "fail",
+          "title": "Tarde demais",
+          "text": "Demorei. O problema cresceu e ninguém resolveu.",
+          "rewards": {
+            "relation": {
+              "leader": -3
+            },
+            "trust": {
+              "leader": -2
+            }
+          }
+        },
+        "porto_sal_supply_recompensa": {
+          "end": "success",
+          "title": "Recompensa combinada",
+          "text": "O serviço foi feito e a vila pagou pelo resultado. O que ficou foi o acordo, não a lembrança.",
+          "rewards": {
+            "xp": 35,
+            "money": 30,
+            "learn": [
+              "porto_sal_suprimento"
+            ],
+            "world_flag": {
+              "porto_sal_supply_resolvido": true,
+              "porto_sal_supply_pago": true
+            },
+            "relation": {
+              "leader": 1
+            },
+            "trust": {
+              "leader": 1
+            }
+          }
+        }
+      },
+      "topics": [
+        {
+          "id": "q_porto_sal_supply_start",
+          "label": "Reunir suprimentos",
+          "requires": {
+            "quest": {
+              "porto_sal_supply": [
+                "none"
+              ]
+            },
+            "quest_actor": {
+              "porto_sal_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila precisa de você. Pode ajudar?",
+              "effects": {
+                "quest": {
+                  "start": true,
+                  "bind": "leader",
+                  "hint": "Reúna 4 trigos no local marcado e leve ao líder."
+                },
+                "trust": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_porto_sal_supply_report",
+          "label": "Trago os suprimentos",
+          "requires": {
+            "quest_node": {
+              "porto_sal_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "porto_sal_supply": "leader"
+            },
+            "quest_not_obj": {
+              "porto_sal_supply": [
+                "entregar"
+              ]
+            }
+          },
+          "replies": [
+            {
+              "text": "Os suprimentos chegaram. Como quer receber seu pagamento?",
+              "effects": {
+                "quest": {
+                  "take": {
+                    "WHEAT": 4
+                  },
+                  "complete_obj": "entregar"
+                },
+                "trust": 2,
+                "end": true
+              },
+              "next": [
+                "q_porto_sal_supply_fama",
+                "q_porto_sal_supply_paga"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q_porto_sal_supply_fama",
+          "label": "Que a vila se lembre do que fiz.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "porto_sal_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "porto_sal_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "A vila não vai esquecer. Seu nome fica ligado a isto.",
+              "effects": {
+                "quest": {
+                  "id": "porto_sal_supply",
+                  "goto": "success"
+                },
+                "trust": 2,
+                "end": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "q_porto_sal_supply_paga",
+          "label": "Prefiro o pagamento em moedas.",
+          "follow_only": true,
+          "requires": {
+            "quest_node": {
+              "porto_sal_supply": [
+                "entregar"
+              ]
+            },
+            "quest_actor": {
+              "porto_sal_supply": "leader"
+            }
+          },
+          "replies": [
+            {
+              "text": "Justo. O trabalho foi feito; que o pagamento fale mais alto que a memória.",
+              "effects": {
+                "quest": {
+                  "id": "porto_sal_supply",
+                  "goto": "porto_sal_supply_recompensa"
+                },
+                "trust": -1,
+                "end": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

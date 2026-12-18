@@ -1,0 +1,2372 @@
+{
+  "version": 3,
+  "description": "Ações disparáveis pelo brain/diálogo. Falas referenciam actions[] por id; o brain também escolhe por contexto/score. Efeitos são declarativos (runtime interpreta).",
+  "schema": {
+    "id": "string",
+    "type": "gesture|emote|move|social|combat|trade|quest|world|stealth|work|magic",
+    "tags": "filtros de contexto",
+    "effects": "mudanças de estado/evento",
+    "anim": "nome da animação (quando existir)"
+  },
+  "actions": [
+    {
+      "id": "none",
+      "type": "gesture",
+      "label": "Nada",
+      "weight": 100,
+      "tags": {}
+    },
+    {
+      "id": "nod",
+      "type": "gesture",
+      "label": "Acenar com a cabeça",
+      "weight": 30,
+      "tags": {
+        "mood": [
+          "neutral",
+          "happy",
+          "tired"
+        ]
+      },
+      "anim": "nod"
+    },
+    {
+      "id": "shake_head",
+      "type": "gesture",
+      "label": "Negar com a cabeça",
+      "weight": 12,
+      "tags": {
+        "mood": [
+          "sad",
+          "angry",
+          "neutral"
+        ]
+      },
+      "anim": "shake_head"
+    },
+    {
+      "id": "wave",
+      "type": "gesture",
+      "label": "Acenar",
+      "weight": 16,
+      "tags": {
+        "mood": [
+          "happy",
+          "neutral"
+        ],
+        "intent": [
+          "greeting",
+          "farewell"
+        ]
+      },
+      "anim": "wave"
+    },
+    {
+      "id": "shrug",
+      "type": "gesture",
+      "label": "Dar de ombros",
+      "weight": 16,
+      "tags": {
+        "mood": [
+          "neutral",
+          "tired",
+          "sad"
+        ]
+      },
+      "anim": "shrug"
+    },
+    {
+      "id": "point_direction",
+      "type": "gesture",
+      "label": "Apontar direção",
+      "weight": 10,
+      "tags": {
+        "intent": [
+          "ask_for_help",
+          "danger_warning",
+          "rumor",
+          "gossip",
+          "quest"
+        ]
+      },
+      "anim": "point"
+    },
+    {
+      "id": "point_self",
+      "type": "gesture",
+      "label": "Apontar pra si",
+      "weight": 4,
+      "tags": {
+        "intent": [
+          "personal",
+          "ask_for_help"
+        ]
+      },
+      "anim": "point_self"
+    },
+    {
+      "id": "thumbs_up",
+      "type": "gesture",
+      "label": "Joinha",
+      "weight": 6,
+      "tags": {
+        "mood": [
+          "happy"
+        ],
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "anim": "thumbs_up"
+    },
+    {
+      "id": "cross_arms",
+      "type": "gesture",
+      "label": "Cruzar braços",
+      "weight": 10,
+      "tags": {
+        "mood": [
+          "angry",
+          "neutral"
+        ],
+        "relation": [
+          "rival",
+          "stranger"
+        ]
+      },
+      "anim": "cross_arms"
+    },
+    {
+      "id": "hands_up",
+      "type": "gesture",
+      "label": "Levantar as mãos",
+      "weight": 5,
+      "tags": {
+        "mood": [
+          "scared"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "hands_up"
+    },
+    {
+      "id": "beckon",
+      "type": "gesture",
+      "label": "Chamar com a mão",
+      "weight": 5,
+      "tags": {
+        "relation": [
+          "friend",
+          "close",
+          "acquaintance"
+        ]
+      },
+      "anim": "beckon"
+    },
+    {
+      "id": "bow",
+      "type": "gesture",
+      "label": "Curvar levemente",
+      "weight": 3,
+      "tags": {
+        "relation": [
+          "stranger"
+        ],
+        "personality": [
+          "kind",
+          "wise"
+        ]
+      },
+      "anim": "bow"
+    },
+    {
+      "id": "salute",
+      "type": "gesture",
+      "label": "Saudação militar",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "anim": "salute"
+    },
+    {
+      "id": "wipe_sweat",
+      "type": "gesture",
+      "label": "Enxugar suor",
+      "weight": 4,
+      "tags": {
+        "mood": [
+          "tired"
+        ],
+        "biome": [
+          "desert"
+        ]
+      },
+      "anim": "wipe_sweat"
+    },
+    {
+      "id": "shiver",
+      "type": "gesture",
+      "label": "Tremer de frio",
+      "weight": 4,
+      "tags": {
+        "biome": [
+          "snow"
+        ],
+        "weather": [
+          "snow",
+          "storm"
+        ]
+      },
+      "anim": "shiver"
+    },
+    {
+      "id": "scratch_head",
+      "type": "gesture",
+      "label": "Coçar a cabeça",
+      "weight": 5,
+      "tags": {
+        "mood": [
+          "neutral",
+          "tired"
+        ]
+      },
+      "anim": "scratch_head"
+    },
+    {
+      "id": "show_wound",
+      "type": "gesture",
+      "label": "Mostrar ferimento",
+      "weight": 3,
+      "tags": {
+        "intent": [
+          "player_low_health",
+          "world_reaction"
+        ],
+        "event_recent": [
+          "monster_attack"
+        ]
+      },
+      "anim": "show_wound"
+    },
+    {
+      "id": "hold_weapon",
+      "type": "gesture",
+      "label": "Segurar arma",
+      "weight": 4,
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "hold_weapon"
+    },
+    {
+      "id": "laugh",
+      "type": "emote",
+      "label": "Rir",
+      "weight": 10,
+      "tags": {
+        "mood": [
+          "happy"
+        ]
+      },
+      "anim": "laugh"
+    },
+    {
+      "id": "laugh_nervous",
+      "type": "emote",
+      "label": "Rir sem graça",
+      "weight": 6,
+      "tags": {
+        "mood": [
+          "scared",
+          "neutral"
+        ],
+        "relation": [
+          "stranger",
+          "rival"
+        ]
+      },
+      "anim": "nervous_laugh"
+    },
+    {
+      "id": "smile",
+      "type": "emote",
+      "label": "Sorrir",
+      "weight": 10,
+      "tags": {
+        "mood": [
+          "happy",
+          "neutral"
+        ],
+        "relation": [
+          "friend",
+          "close",
+          "acquaintance"
+        ]
+      },
+      "anim": "smile"
+    },
+    {
+      "id": "sigh",
+      "type": "emote",
+      "label": "Suspirar",
+      "weight": 10,
+      "tags": {
+        "mood": [
+          "sad",
+          "tired"
+        ]
+      },
+      "anim": "sigh"
+    },
+    {
+      "id": "cry",
+      "type": "emote",
+      "label": "Chorar",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "sad"
+        ],
+        "event_recent": [
+          "npc_died"
+        ]
+      },
+      "anim": "cry"
+    },
+    {
+      "id": "angry_grunt",
+      "type": "emote",
+      "label": "Resmungar bravo",
+      "weight": 6,
+      "tags": {
+        "mood": [
+          "angry"
+        ]
+      },
+      "anim": "grunt"
+    },
+    {
+      "id": "gulp",
+      "type": "emote",
+      "label": "Engolir seco",
+      "weight": 5,
+      "tags": {
+        "mood": [
+          "scared"
+        ]
+      },
+      "anim": "gulp"
+    },
+    {
+      "id": "yawn",
+      "type": "emote",
+      "label": "Bocejar",
+      "weight": 4,
+      "tags": {
+        "mood": [
+          "tired"
+        ],
+        "phase": [
+          "night",
+          "dawn"
+        ]
+      },
+      "anim": "yawn"
+    },
+    {
+      "id": "pray",
+      "type": "emote",
+      "label": "Rezar",
+      "weight": 3,
+      "tags": {
+        "event_recent": [
+          "npc_died",
+          "monster_attack"
+        ]
+      },
+      "anim": "pray"
+    },
+    {
+      "id": "spit",
+      "type": "emote",
+      "label": "Cuspir no chão",
+      "weight": 2,
+      "tags": {
+        "mood": [
+          "angry"
+        ],
+        "personality": [
+          "grumpy"
+        ]
+      },
+      "anim": "spit"
+    },
+    {
+      "id": "blush",
+      "type": "emote",
+      "label": "Ficar sem graça",
+      "weight": 2,
+      "tags": {
+        "relation": [
+          "close",
+          "friend"
+        ],
+        "mood": [
+          "happy"
+        ]
+      },
+      "anim": "blush"
+    },
+    {
+      "id": "stare",
+      "type": "emote",
+      "label": "Encarar",
+      "weight": 5,
+      "tags": {
+        "relation": [
+          "rival",
+          "stranger"
+        ],
+        "mood": [
+          "angry",
+          "neutral"
+        ]
+      },
+      "anim": "stare"
+    },
+    {
+      "id": "roll_eyes",
+      "type": "emote",
+      "label": "Revirar os olhos",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "angry",
+          "tired"
+        ],
+        "personality": [
+          "grumpy"
+        ]
+      },
+      "anim": "roll_eyes"
+    },
+    {
+      "id": "look_around",
+      "type": "react",
+      "label": "Olhar em volta",
+      "weight": 14,
+      "tags": {
+        "mood": [
+          "scared",
+          "neutral"
+        ],
+        "intent": [
+          "danger_warning",
+          "world_reaction",
+          "rumor"
+        ]
+      },
+      "anim": "look_around"
+    },
+    {
+      "id": "scared_startle",
+      "type": "react",
+      "label": "Levar susto",
+      "weight": 8,
+      "tags": {
+        "mood": [
+          "scared"
+        ],
+        "event_recent": [
+          "monster_attack",
+          "npc_died"
+        ]
+      },
+      "anim": "startle",
+      "effects": {
+        "state": "alert"
+      }
+    },
+    {
+      "id": "jump_back",
+      "type": "react",
+      "label": "Pular pra trás",
+      "weight": 5,
+      "tags": {
+        "mood": [
+          "scared"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "jump_back",
+      "effects": {
+        "state": "backoff",
+        "distance": 24
+      }
+    },
+    {
+      "id": "flinch",
+      "type": "react",
+      "label": "Se encolher",
+      "weight": 6,
+      "tags": {
+        "mood": [
+          "scared"
+        ]
+      },
+      "anim": "flinch"
+    },
+    {
+      "id": "calm_down",
+      "type": "react",
+      "label": "Respirar fundo",
+      "weight": 4,
+      "tags": {
+        "mood": [
+          "scared",
+          "angry"
+        ]
+      },
+      "anim": "breathe",
+      "effects": {
+        "mood_shift": "neutral"
+      }
+    },
+    {
+      "id": "check_pockets",
+      "type": "react",
+      "label": "Checar bolsos",
+      "weight": 3,
+      "tags": {
+        "intent": [
+          "request_item",
+          "merchant_sell"
+        ]
+      },
+      "anim": "check_pockets"
+    },
+    {
+      "id": "sniff_air",
+      "type": "react",
+      "label": "Farejar o ar",
+      "weight": 2,
+      "tags": {
+        "species": [
+          "ferano",
+          "wolf"
+        ]
+      },
+      "anim": "sniff"
+    },
+    {
+      "id": "listen",
+      "type": "react",
+      "label": "Prestar atenção",
+      "weight": 6,
+      "tags": {
+        "intent": [
+          "suspicious_sound",
+          "rumor"
+        ]
+      },
+      "anim": "listen"
+    },
+    {
+      "id": "step_closer",
+      "type": "move",
+      "label": "Se aproximar",
+      "weight": 6,
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ],
+        "mood": [
+          "happy",
+          "neutral"
+        ]
+      },
+      "anim": "step_forward"
+    },
+    {
+      "id": "backoff",
+      "type": "move",
+      "label": "Recuar",
+      "weight": 7,
+      "tags": {
+        "mood": [
+          "scared",
+          "angry"
+        ],
+        "relation": [
+          "stranger",
+          "rival"
+        ]
+      },
+      "anim": "step_back",
+      "effects": {
+        "state": "backoff",
+        "distance": 32
+      }
+    },
+    {
+      "id": "flee",
+      "type": "move",
+      "label": "Correr pra longe",
+      "weight": 4,
+      "tags": {
+        "mood": [
+          "scared"
+        ],
+        "personality": [
+          "coward"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "run",
+      "effects": {
+        "state": "flee",
+        "flee_from": "threat",
+        "duration": 6.0
+      }
+    },
+    {
+      "id": "run_inside",
+      "type": "move",
+      "label": "Correr pra dentro",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "scared"
+        ],
+        "event_recent": [
+          "monster_attack"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "merchant",
+          "innkeeper"
+        ]
+      },
+      "anim": "run",
+      "effects": {
+        "state": "flee_to_home"
+      }
+    },
+    {
+      "id": "hide",
+      "type": "move",
+      "label": "Se esconder",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "scared"
+        ],
+        "event_recent": [
+          "monster_attack"
+        ]
+      },
+      "anim": "crouch",
+      "effects": {
+        "state": "hide",
+        "duration": 8.0
+      }
+    },
+    {
+      "id": "pace",
+      "type": "move",
+      "label": "Andar de um lado pro outro",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "scared",
+          "angry",
+          "tired"
+        ]
+      },
+      "anim": "pace"
+    },
+    {
+      "id": "sit_down",
+      "type": "move",
+      "label": "Sentar",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "tired",
+          "sad"
+        ]
+      },
+      "anim": "sit"
+    },
+    {
+      "id": "kneel",
+      "type": "move",
+      "label": "Ajoelhar",
+      "weight": 2,
+      "tags": {
+        "event_recent": [
+          "npc_died"
+        ],
+        "intent": [
+          "world_reaction"
+        ]
+      },
+      "anim": "kneel"
+    },
+    {
+      "id": "follow_player",
+      "type": "move",
+      "label": "Acompanhar o jogador",
+      "weight": 2,
+      "tags": {
+        "intent": [
+          "ask_for_help"
+        ],
+        "relation": [
+          "friend",
+          "close",
+          "acquaintance"
+        ]
+      },
+      "effects": {
+        "state": "follow_player",
+        "duration": 30.0
+      }
+    },
+    {
+      "id": "block_path",
+      "type": "move",
+      "label": "Bloquear passagem",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "relation": [
+          "rival",
+          "stranger"
+        ]
+      },
+      "anim": "block",
+      "effects": {
+        "state": "block"
+      }
+    },
+    {
+      "id": "lead_way",
+      "type": "move",
+      "label": "Guiar o caminho",
+      "weight": 3,
+      "tags": {
+        "intent": [
+          "ask_for_help"
+        ],
+        "role": [
+          "guard",
+          "villager",
+          "ribeirino",
+          "vultari"
+        ]
+      },
+      "anim": "beckon",
+      "effects": {
+        "state": "lead",
+        "duration": 20.0
+      }
+    },
+    {
+      "id": "call_guard",
+      "type": "social",
+      "label": "Chamar guarda",
+      "weight": 3,
+      "tags": {
+        "event_recent": [
+          "monster_attack",
+          "theft"
+        ],
+        "role": [
+          "villager",
+          "merchant",
+          "innkeeper",
+          "farmer",
+          "fisher"
+        ]
+      },
+      "effects": {
+        "emit_event": "call_guard"
+      }
+    },
+    {
+      "id": "warn_others",
+      "type": "social",
+      "label": "Avisar os outros",
+      "weight": 4,
+      "tags": {
+        "intent": [
+          "danger_warning",
+          "world_reaction"
+        ],
+        "threat_nearby": true
+      },
+      "effects": {
+        "emit_event": "warn_village"
+      }
+    },
+    {
+      "id": "whisper",
+      "type": "social",
+      "label": "Falar baixo",
+      "weight": 6,
+      "tags": {
+        "intent": [
+          "gossip",
+          "rumor"
+        ],
+        "relation": [
+          "friend",
+          "close",
+          "acquaintance"
+        ]
+      },
+      "effects": {
+        "tone": "whisper"
+      }
+    },
+    {
+      "id": "shout",
+      "type": "social",
+      "label": "Gritar",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "angry",
+          "scared"
+        ],
+        "threat_nearby": true
+      },
+      "effects": {
+        "tone": "shout"
+      }
+    },
+    {
+      "id": "argue",
+      "type": "social",
+      "label": "Discutir",
+      "weight": 2,
+      "tags": {
+        "mood": [
+          "angry"
+        ],
+        "relation": [
+          "rival"
+        ]
+      },
+      "anim": "argue",
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "apologize",
+      "type": "social",
+      "label": "Pedir desculpa",
+      "weight": 2,
+      "tags": {
+        "personality": [
+          "kind"
+        ],
+        "mood": [
+          "sad"
+        ]
+      },
+      "anim": "apologize",
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "thank",
+      "type": "social",
+      "label": "Agradecer",
+      "weight": 6,
+      "tags": {
+        "intent": [
+          "task_complete"
+        ]
+      },
+      "anim": "bow",
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "insult",
+      "type": "social",
+      "label": "Provocar",
+      "weight": 1,
+      "tags": {
+        "relation": [
+          "rival"
+        ],
+        "mood": [
+          "angry"
+        ]
+      },
+      "anim": "point_self",
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "comfort",
+      "type": "social",
+      "label": "Consolar",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "sad"
+        ],
+        "personality": [
+          "kind"
+        ],
+        "relation": [
+          "friend",
+          "close",
+          "acquaintance"
+        ]
+      },
+      "anim": "comfort",
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "gossip_share",
+      "type": "social",
+      "label": "Contar fofoca",
+      "weight": 4,
+      "tags": {
+        "intent": [
+          "gossip",
+          "rumor"
+        ]
+      },
+      "effects": {
+        "set_flag": "heard_rumor"
+      }
+    },
+    {
+      "id": "give_item",
+      "type": "trade",
+      "label": "Dar item",
+      "weight": 3,
+      "tags": {
+        "intent": [
+          "task_complete",
+          "request_item"
+        ],
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "effects": {
+        "action": "give_item"
+      }
+    },
+    {
+      "id": "take_item",
+      "type": "trade",
+      "label": "Receber item",
+      "weight": 3,
+      "tags": {
+        "intent": [
+          "request_item"
+        ]
+      },
+      "effects": {
+        "action": "take_item"
+      }
+    },
+    {
+      "id": "offer_quest",
+      "type": "quest",
+      "label": "Oferecer tarefa",
+      "weight": 5,
+      "tags": {
+        "intent": [
+          "ask_for_help"
+        ]
+      },
+      "effects": {
+        "action": "offer_quest"
+      }
+    },
+    {
+      "id": "complete_quest",
+      "type": "quest",
+      "label": "Concluir tarefa",
+      "weight": 3,
+      "tags": {
+        "intent": [
+          "task_complete"
+        ]
+      },
+      "effects": {
+        "action": "complete_quest"
+      }
+    },
+    {
+      "id": "trade_open",
+      "type": "trade",
+      "label": "Abrir troca",
+      "weight": 4,
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "effects": {
+        "action": "open_trade"
+      }
+    },
+    {
+      "id": "show_goods",
+      "type": "trade",
+      "label": "Mostrar mercadoria",
+      "weight": 4,
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "anim": "show_goods"
+    },
+    {
+      "id": "haggle",
+      "type": "trade",
+      "label": "Negociar preço",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "personality": [
+          "greedy"
+        ]
+      },
+      "anim": "haggle"
+    },
+    {
+      "id": "refuse",
+      "type": "trade",
+      "label": "Recusar",
+      "weight": 4,
+      "tags": {
+        "mood": [
+          "angry",
+          "tired"
+        ],
+        "relation": [
+          "rival",
+          "stranger"
+        ]
+      },
+      "anim": "shake_head"
+    },
+    {
+      "id": "accept",
+      "type": "trade",
+      "label": "Aceitar",
+      "weight": 6,
+      "tags": {
+        "mood": [
+          "happy",
+          "neutral"
+        ]
+      },
+      "anim": "nod"
+    },
+    {
+      "id": "threaten",
+      "type": "combat",
+      "label": "Ameaçar",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "angry"
+        ],
+        "relation": [
+          "rival",
+          "stranger"
+        ]
+      },
+      "anim": "threaten",
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "draw_weapon",
+      "type": "combat",
+      "label": "Sacar arma",
+      "weight": 3,
+      "tags": {
+        "threat_nearby": true,
+        "role": [
+          "guard",
+          "bandit"
+        ]
+      },
+      "anim": "draw_weapon",
+      "effects": {
+        "state": "combat_ready"
+      }
+    },
+    {
+      "id": "aim_bow",
+      "type": "combat",
+      "label": "Mirar arco",
+      "weight": 2,
+      "tags": {
+        "threat_nearby": true,
+        "role": [
+          "guard",
+          "bandit"
+        ]
+      },
+      "anim": "aim_bow",
+      "effects": {
+        "state": "ranged_ready"
+      }
+    },
+    {
+      "id": "cast_prep",
+      "type": "combat",
+      "label": "Preparar magia",
+      "weight": 2,
+      "tags": {
+        "species": [
+          "mage",
+          "aurino"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "cast_prep",
+      "effects": {
+        "state": "cast_ready"
+      }
+    },
+    {
+      "id": "heal_self",
+      "type": "combat",
+      "label": "Se curar",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "healer"
+        ],
+        "mood": [
+          "scared",
+          "tired"
+        ]
+      },
+      "anim": "heal",
+      "effects": {
+        "action": "heal_self"
+      }
+    },
+    {
+      "id": "bandage",
+      "type": "combat",
+      "label": "Fazer curativo",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "healer",
+          "villager"
+        ]
+      },
+      "anim": "bandage"
+    },
+    {
+      "id": "roar",
+      "type": "combat",
+      "label": "Rugir",
+      "weight": 1,
+      "tags": {
+        "species": [
+          "dragon",
+          "ferano",
+          "ogre"
+        ]
+      },
+      "anim": "roar",
+      "effects": {
+        "tone": "shout"
+      }
+    },
+    {
+      "id": "bite_threat",
+      "type": "combat",
+      "label": "Mostrar dentes",
+      "weight": 2,
+      "tags": {
+        "species": [
+          "ferano",
+          "wolf",
+          "dragon"
+        ]
+      },
+      "anim": "snarl"
+    },
+    {
+      "id": "farm_work",
+      "type": "work",
+      "label": "Trabalhar na roça",
+      "weight": 4,
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dawn",
+          "day"
+        ]
+      },
+      "anim": "farm"
+    },
+    {
+      "id": "fish_work",
+      "type": "work",
+      "label": "Pescar",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "fisher"
+        ],
+        "phase": [
+          "dawn",
+          "day"
+        ]
+      },
+      "anim": "fish"
+    },
+    {
+      "id": "hammer_work",
+      "type": "work",
+      "label": "Martelar",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "blacksmith"
+        ]
+      },
+      "anim": "hammer"
+    },
+    {
+      "id": "sweep",
+      "type": "work",
+      "label": "Varrer/limpar",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "innkeeper",
+          "villager"
+        ]
+      },
+      "anim": "sweep"
+    },
+    {
+      "id": "cook",
+      "type": "work",
+      "label": "Cozinhar",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "innkeeper"
+        ]
+      },
+      "anim": "cook"
+    },
+    {
+      "id": "read_book",
+      "type": "work",
+      "label": "Ler",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "mage",
+          "healer"
+        ]
+      },
+      "anim": "read"
+    },
+    {
+      "id": "pray_altar",
+      "type": "work",
+      "label": "Rezar no altar",
+      "weight": 1,
+      "tags": {
+        "personality": [
+          "kind",
+          "wise"
+        ]
+      },
+      "anim": "pray"
+    },
+    {
+      "id": "guard_patrol",
+      "type": "work",
+      "label": "Patrulhar",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "anim": "walk",
+      "effects": {
+        "state": "patrol"
+      }
+    },
+    {
+      "id": "steal_attempt",
+      "type": "stealth",
+      "label": "Tentar roubar",
+      "weight": 1,
+      "tags": {
+        "role": [
+          "bandit"
+        ],
+        "relation": [
+          "stranger"
+        ]
+      },
+      "effects": {
+        "action": "steal_attempt"
+      }
+    },
+    {
+      "id": "pickpocket",
+      "type": "stealth",
+      "label": "Bater carteira",
+      "weight": 1,
+      "tags": {
+        "role": [
+          "bandit"
+        ]
+      },
+      "effects": {
+        "action": "pickpocket"
+      }
+    },
+    {
+      "id": "sneak_away",
+      "type": "stealth",
+      "label": "Sair de fininho",
+      "weight": 2,
+      "tags": {
+        "mood": [
+          "scared",
+          "neutral"
+        ],
+        "personality": [
+          "coward"
+        ]
+      },
+      "anim": "sneak",
+      "effects": {
+        "state": "sneak"
+      }
+    },
+    {
+      "id": "cast_light",
+      "type": "magic",
+      "label": "Conjurar luz",
+      "weight": 1,
+      "tags": {
+        "species": [
+          "mage",
+          "aurino",
+          "fairy"
+        ]
+      },
+      "anim": "cast_light",
+      "effects": {
+        "spawn": "light"
+      }
+    },
+    {
+      "id": "cast_heal",
+      "type": "magic",
+      "label": "Conjurar cura",
+      "weight": 1,
+      "tags": {
+        "species": [
+          "mage",
+          "aurino"
+        ],
+        "role": [
+          "healer"
+        ]
+      },
+      "anim": "cast_heal",
+      "effects": {
+        "action": "heal"
+      }
+    },
+    {
+      "id": "sense_flux",
+      "type": "magic",
+      "label": "Sentir o Fluxo",
+      "weight": 2,
+      "tags": {
+        "species": [
+          "mage",
+          "aurino",
+          "umbrali"
+        ]
+      },
+      "anim": "focus",
+      "effects": {
+        "action": "sense_flux"
+      }
+    },
+    {
+      "id": "pet_animal",
+      "type": "social",
+      "label": "Acariciar animal",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "farmer",
+          "villager"
+        ],
+        "mood": [
+          "happy",
+          "neutral"
+        ]
+      },
+      "anim": "pet"
+    },
+    {
+      "id": "give_directions",
+      "type": "social",
+      "label": "Dar direção",
+      "weight": 5,
+      "tags": {
+        "intent": [
+          "ask_for_help",
+          "rumor"
+        ]
+      },
+      "anim": "point"
+    },
+    {
+      "id": "share_food",
+      "type": "social",
+      "label": "Oferecer comida",
+      "weight": 2,
+      "tags": {
+        "personality": [
+          "kind",
+          "generous"
+        ],
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "effects": {
+        "action": "give_food"
+      }
+    },
+    {
+      "id": "close_door",
+      "type": "world",
+      "label": "Fechar porta",
+      "weight": 2,
+      "tags": {
+        "event_recent": [
+          "monster_attack"
+        ],
+        "phase": [
+          "night"
+        ]
+      },
+      "effects": {
+        "world": "close_door"
+      }
+    },
+    {
+      "id": "light_torch",
+      "type": "world",
+      "label": "Acender tocha",
+      "weight": 2,
+      "tags": {
+        "phase": [
+          "night",
+          "dusk"
+        ]
+      },
+      "effects": {
+        "spawn": "torch_light"
+      }
+    },
+    {
+      "id": "ring_bell",
+      "type": "world",
+      "label": "Tocar sino de alerta",
+      "weight": 1,
+      "tags": {
+        "event_recent": [
+          "monster_attack"
+        ],
+        "role": [
+          "guard",
+          "villager"
+        ]
+      },
+      "effects": {
+        "emit_event": "alarm_bell"
+      }
+    },
+    {
+      "id": "shield_eyes",
+      "type": "gesture",
+      "label": "Proteger os olhos",
+      "weight": 4,
+      "tags": {
+        "biome": [
+          "desert",
+          "snow"
+        ],
+        "weather": [
+          "storm"
+        ]
+      },
+      "anim": "shield_eyes"
+    },
+    {
+      "id": "point_map",
+      "type": "gesture",
+      "label": "Apontar no mapa",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "merchant",
+          "guard",
+          "vultari"
+        ]
+      },
+      "anim": "point_map"
+    },
+    {
+      "id": "nod_slow",
+      "type": "gesture",
+      "label": "Concordar devagar",
+      "weight": 4,
+      "tags": {
+        "mood": [
+          "sad",
+          "neutral"
+        ]
+      },
+      "anim": "nod_slow"
+    },
+    {
+      "id": "clap",
+      "type": "emote",
+      "label": "Bater palmas",
+      "weight": 2,
+      "tags": {
+        "mood": [
+          "happy"
+        ],
+        "event_recent": [
+          "festival"
+        ]
+      },
+      "anim": "clap"
+    },
+    {
+      "id": "whistle",
+      "type": "emote",
+      "label": "Assobiar",
+      "weight": 2,
+      "tags": {
+        "mood": [
+          "happy",
+          "neutral"
+        ]
+      },
+      "anim": "whistle"
+    },
+    {
+      "id": "hum",
+      "type": "emote",
+      "label": "Cantarolar",
+      "weight": 2,
+      "tags": {
+        "mood": [
+          "happy"
+        ],
+        "role": [
+          "villager",
+          "farmer",
+          "innkeeper"
+        ]
+      },
+      "anim": "hum"
+    },
+    {
+      "id": "grin",
+      "type": "emote",
+      "label": "Sorrir de lado",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "happy"
+        ],
+        "personality": [
+          "greedy",
+          "brave"
+        ]
+      },
+      "anim": "grin"
+    },
+    {
+      "id": "glare",
+      "type": "emote",
+      "label": "Olhar feio",
+      "weight": 4,
+      "tags": {
+        "mood": [
+          "angry"
+        ],
+        "relation": [
+          "rival",
+          "stranger"
+        ]
+      },
+      "anim": "glare"
+    },
+    {
+      "id": "tremble",
+      "type": "emote",
+      "label": "Tremer",
+      "weight": 4,
+      "tags": {
+        "mood": [
+          "scared"
+        ]
+      },
+      "anim": "tremble"
+    },
+    {
+      "id": "sob",
+      "type": "emote",
+      "label": "Soluçar",
+      "weight": 2,
+      "tags": {
+        "mood": [
+          "sad"
+        ],
+        "event_recent": [
+          "npc_died"
+        ]
+      },
+      "anim": "sob"
+    },
+    {
+      "id": "look_up",
+      "type": "react",
+      "label": "Olhar pra cima",
+      "weight": 3,
+      "tags": {
+        "species": [
+          "vultari",
+          "aurino"
+        ]
+      },
+      "anim": "look_up"
+    },
+    {
+      "id": "scan_horizon",
+      "type": "react",
+      "label": "Varrer horizonte",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "guard",
+          "vultari"
+        ],
+        "biome": [
+          "desert",
+          "grass"
+        ]
+      },
+      "anim": "scan_horizon"
+    },
+    {
+      "id": "smell_food",
+      "type": "react",
+      "label": "Sentir cheiro de comida",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "innkeeper",
+          "villager"
+        ],
+        "phase": [
+          "dusk",
+          "day"
+        ]
+      },
+      "anim": "sniff"
+    },
+    {
+      "id": "check_weapon",
+      "type": "react",
+      "label": "Checar arma",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "check_weapon"
+    },
+    {
+      "id": "cover_nose",
+      "type": "react",
+      "label": "Tapar o nariz",
+      "weight": 2,
+      "tags": {
+        "biome": [
+          "swamp"
+        ]
+      },
+      "anim": "cover_nose"
+    },
+    {
+      "id": "step_between",
+      "type": "move",
+      "label": "Entrar na frente",
+      "weight": 3,
+      "tags": {
+        "personality": [
+          "brave"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "step_forward",
+      "effects": {
+        "state": "protect"
+      }
+    },
+    {
+      "id": "retreat_group",
+      "type": "move",
+      "label": "Recuar em grupo",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "threat_nearby": true
+      },
+      "effects": {
+        "emit_event": "retreat"
+      }
+    },
+    {
+      "id": "push_away",
+      "type": "move",
+      "label": "Empurrar pra longe",
+      "weight": 2,
+      "tags": {
+        "mood": [
+          "angry",
+          "scared"
+        ]
+      },
+      "anim": "push",
+      "effects": {
+        "state": "push_back"
+      }
+    },
+    {
+      "id": "chase",
+      "type": "move",
+      "label": "Perseguir",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "event_recent": [
+          "theft"
+        ]
+      },
+      "anim": "run",
+      "effects": {
+        "state": "chase",
+        "target": "suspect"
+      }
+    },
+    {
+      "id": "kneel_pray",
+      "type": "move",
+      "label": "Ajoelhar e rezar",
+      "weight": 2,
+      "tags": {
+        "event_recent": [
+          "npc_died"
+        ]
+      },
+      "anim": "kneel_pray"
+    },
+    {
+      "id": "lie_down",
+      "type": "move",
+      "label": "Deitar",
+      "weight": 1,
+      "tags": {
+        "mood": [
+          "tired"
+        ],
+        "phase": [
+          "night"
+        ]
+      },
+      "anim": "lie_down"
+    },
+    {
+      "id": "back_away_slow",
+      "type": "move",
+      "label": "Recuar devagar",
+      "weight": 4,
+      "tags": {
+        "mood": [
+          "scared"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "step_back_slow",
+      "effects": {
+        "state": "backoff",
+        "distance": 48
+      }
+    },
+    {
+      "id": "circle_target",
+      "type": "move",
+      "label": "Rodear alvo",
+      "weight": 1,
+      "tags": {
+        "species": [
+          "wolf",
+          "ferano"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "strafe"
+    },
+    {
+      "id": "gather_group",
+      "type": "social",
+      "label": "Reunir pessoas",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "guard",
+          "innkeeper"
+        ],
+        "event_recent": [
+          "monster_attack"
+        ]
+      },
+      "effects": {
+        "emit_event": "gather"
+      }
+    },
+    {
+      "id": "make_offer",
+      "type": "trade",
+      "label": "Fazer oferta",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "effects": {
+        "action": "offer_price"
+      }
+    },
+    {
+      "id": "refuse_trade",
+      "type": "trade",
+      "label": "Recusar troca",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "mood": [
+          "angry"
+        ]
+      },
+      "anim": "shake_head"
+    },
+    {
+      "id": "give_directions_detailed",
+      "type": "social",
+      "label": "Explicar caminho",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "guard",
+          "villager",
+          "vultari",
+          "ribeirino"
+        ]
+      },
+      "anim": "point"
+    },
+    {
+      "id": "report_news",
+      "type": "social",
+      "label": "Contar novidade",
+      "weight": 4,
+      "tags": {
+        "intent": [
+          "world_reaction",
+          "rumor"
+        ]
+      },
+      "effects": {
+        "set_flag": "heard_news"
+      }
+    },
+    {
+      "id": "ask_question",
+      "type": "social",
+      "label": "Fazer pergunta",
+      "weight": 5,
+      "tags": {
+        "intent": [
+          "small_talk"
+        ]
+      },
+      "anim": "tilt_head"
+    },
+    {
+      "id": "joke",
+      "type": "social",
+      "label": "Fazer piada",
+      "weight": 2,
+      "tags": {
+        "mood": [
+          "happy"
+        ],
+        "personality": [
+          "cheerful"
+        ]
+      },
+      "anim": "laugh"
+    },
+    {
+      "id": "tell_story",
+      "type": "social",
+      "label": "Contar história",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "innkeeper",
+          "elder"
+        ],
+        "phase": [
+          "night",
+          "dusk"
+        ]
+      },
+      "anim": "talk"
+    },
+    {
+      "id": "warning_shot",
+      "type": "combat",
+      "label": "Disparo de aviso",
+      "weight": 1,
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "threat_nearby": true
+      },
+      "effects": {
+        "action": "warning_shot"
+      }
+    },
+    {
+      "id": "shield_block",
+      "type": "combat",
+      "label": "Levantar escudo",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "shield_block",
+      "effects": {
+        "state": "blocking"
+      }
+    },
+    {
+      "id": "charge",
+      "type": "combat",
+      "label": "Avançar",
+      "weight": 2,
+      "tags": {
+        "personality": [
+          "brave"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "run",
+      "effects": {
+        "state": "charge"
+      }
+    },
+    {
+      "id": "taunt",
+      "type": "combat",
+      "label": "Provocar inimigo",
+      "weight": 2,
+      "tags": {
+        "personality": [
+          "brave",
+          "grumpy"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "taunt"
+    },
+    {
+      "id": "retreat_call",
+      "type": "combat",
+      "label": "Mandar recuar",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "effects": {
+        "emit_event": "retreat_call"
+      }
+    },
+    {
+      "id": "heal_other",
+      "type": "combat",
+      "label": "Curar alguém",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "healer"
+        ]
+      },
+      "anim": "cast_heal",
+      "effects": {
+        "action": "heal_other"
+      }
+    },
+    {
+      "id": "throw_stone",
+      "type": "combat",
+      "label": "Jogar pedra",
+      "weight": 1,
+      "tags": {
+        "role": [
+          "villager",
+          "farmer"
+        ]
+      },
+      "anim": "throw"
+    },
+    {
+      "id": "set_trap",
+      "type": "combat",
+      "label": "Armar armadilha",
+      "weight": 1,
+      "tags": {
+        "role": [
+          "fisher",
+          "villager"
+        ]
+      },
+      "effects": {
+        "action": "set_trap"
+      }
+    },
+    {
+      "id": "light_campfire",
+      "type": "world",
+      "label": "Acender fogueira",
+      "weight": 2,
+      "tags": {
+        "phase": [
+          "night",
+          "dusk"
+        ],
+        "biome": [
+          "grass",
+          "snow"
+        ]
+      },
+      "effects": {
+        "spawn": "campfire"
+      }
+    },
+    {
+      "id": "close_shop",
+      "type": "world",
+      "label": "Fechar loja",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "phase": [
+          "night"
+        ],
+        "event_recent": [
+          "monster_attack"
+        ]
+      },
+      "effects": {
+        "world": "shop_closed"
+      }
+    },
+    {
+      "id": "barricade",
+      "type": "world",
+      "label": "Barricar",
+      "weight": 1,
+      "tags": {
+        "event_recent": [
+          "monster_attack"
+        ]
+      },
+      "effects": {
+        "world": "barricade"
+      }
+    },
+    {
+      "id": "drop_item",
+      "type": "world",
+      "label": "Deixar cair item",
+      "weight": 1,
+      "tags": {
+        "mood": [
+          "scared"
+        ]
+      },
+      "effects": {
+        "action": "drop_item"
+      }
+    },
+    {
+      "id": "pick_up",
+      "type": "world",
+      "label": "Pegar do chão",
+      "weight": 2,
+      "tags": {},
+      "anim": "pickup"
+    },
+    {
+      "id": "farm_harvest",
+      "type": "work",
+      "label": "Colher",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "day"
+        ]
+      },
+      "anim": "harvest"
+    },
+    {
+      "id": "farm_plant",
+      "type": "work",
+      "label": "Plantar",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "phase": [
+          "dawn",
+          "day"
+        ]
+      },
+      "anim": "plant"
+    },
+    {
+      "id": "smith_cool",
+      "type": "work",
+      "label": "Resfriar metal",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "blacksmith"
+        ]
+      },
+      "anim": "cool_metal"
+    },
+    {
+      "id": "serve_food",
+      "type": "work",
+      "label": "Servir comida",
+      "weight": 2,
+      "tags": {
+        "role": [
+          "innkeeper"
+        ]
+      },
+      "anim": "serve"
+    },
+    {
+      "id": "tend_wound",
+      "type": "work",
+      "label": "Tratar ferida",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "healer"
+        ]
+      },
+      "anim": "bandage"
+    },
+    {
+      "id": "scout_area",
+      "type": "work",
+      "label": "Patrulhar área",
+      "weight": 3,
+      "tags": {
+        "role": [
+          "guard",
+          "vultari"
+        ]
+      },
+      "anim": "scan_horizon"
+    },
+    {
+      "id": "cast_barrier",
+      "type": "magic",
+      "label": "Erguer barreira",
+      "weight": 1,
+      "tags": {
+        "species": [
+          "mage",
+          "aurino"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "cast_barrier",
+      "effects": {
+        "state": "barrier"
+      }
+    },
+    {
+      "id": "cast_fire",
+      "type": "magic",
+      "label": "Lançar fogo",
+      "weight": 1,
+      "tags": {
+        "species": [
+          "mage",
+          "ignari",
+          "dragon"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "cast_fire"
+    },
+    {
+      "id": "cast_ice",
+      "type": "magic",
+      "label": "Lançar gelo",
+      "weight": 1,
+      "tags": {
+        "species": [
+          "mage",
+          "glaciani"
+        ],
+        "threat_nearby": true
+      },
+      "anim": "cast_ice"
+    },
+    {
+      "id": "summon_familiar",
+      "type": "magic",
+      "label": "Chamar familiar",
+      "weight": 1,
+      "tags": {
+        "species": [
+          "mage",
+          "fairy"
+        ]
+      },
+      "anim": "summon"
+    },
+    {
+      "id": "dispel",
+      "type": "magic",
+      "label": "Dissipar magia",
+      "weight": 1,
+      "tags": {
+        "species": [
+          "mage",
+          "aurino"
+        ]
+      },
+      "anim": "dispel"
+    },
+    {
+      "id": "beg",
+      "type": "emote",
+      "label": "Pedir com insistência",
+      "weight": 3,
+      "tags": {
+        "mood": [
+          "sad",
+          "scared"
+        ],
+        "intent": [
+          "request_item",
+          "ask_for_help"
+        ]
+      },
+      "anim": "beg"
+    }
+  ],
+  "count": 153
+}

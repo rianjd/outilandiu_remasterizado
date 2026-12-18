@@ -1,0 +1,1190 @@
+{
+  "version": 1,
+  "species": "cinzento",
+  "count": 14,
+  "npcs": [
+    {
+      "id": "brasa_cinzento_farmer_00002_noct",
+      "display_name": "Murk",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 78,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.47,
+        "sociability": 0.43,
+        "honesty": 0.83,
+        "temper": 0.22,
+        "generosity": 0.64
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4354,
+            3958
+          ]
+        ],
+        "farm": [
+          [
+            4553,
+            3996
+          ],
+          [
+            4588,
+            4006
+          ],
+          [
+            4568,
+            3979
+          ],
+          [
+            4569,
+            4049
+          ],
+          [
+            4580,
+            4001
+          ]
+        ],
+        "village": [
+          [
+            4210,
+            4078
+          ],
+          [
+            4316,
+            4084
+          ],
+          [
+            4254,
+            3959
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_cinzento_merchant_00004_névoa",
+      "display_name": "Cinza",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "cinzento",
+      "sex": "f",
+      "age": 16,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.78,
+        "sociability": 0.89,
+        "honesty": 0.41,
+        "temper": 0.35,
+        "generosity": 0.41
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            4114,
+            4064
+          ]
+        ],
+        "market": [
+          [
+            4222,
+            4006
+          ],
+          [
+            4244,
+            4045
+          ]
+        ],
+        "village": [
+          [
+            4108,
+            4023
+          ],
+          [
+            4348,
+            4116
+          ],
+          [
+            4291,
+            4002
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_cinzento_merchant_00005_soot",
+      "display_name": "Murk da Lua",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 21,
+      "personality": {
+        "courage": 0.37,
+        "humor": 0.77,
+        "sociability": 0.95,
+        "honesty": 0.58,
+        "temper": 0.27,
+        "generosity": 0.25
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4053,
+            3994
+          ]
+        ],
+        "market": [
+          [
+            4194,
+            4022
+          ],
+          [
+            4212,
+            4015
+          ]
+        ],
+        "village": [
+          [
+            4127,
+            4070
+          ],
+          [
+            4257,
+            4074
+          ],
+          [
+            4320,
+            4021
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_cinzento_merchant_00006_murk",
+      "display_name": "Soot",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 35,
+      "personality": {
+        "courage": 0.28,
+        "humor": 0.83,
+        "sociability": 0.78,
+        "honesty": 0.37,
+        "temper": 0.47,
+        "generosity": 0.51
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4238,
+            3772
+          ]
+        ],
+        "market": [
+          [
+            4202,
+            4041
+          ],
+          [
+            4284,
+            3986
+          ]
+        ],
+        "village": [
+          [
+            4151,
+            4033
+          ],
+          [
+            4301,
+            4069
+          ],
+          [
+            4305,
+            3968
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "mare_cinzento_villager_00002_varn",
+      "display_name": "Soot do Poço",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 28,
+      "personality": {
+        "courage": 0.51,
+        "humor": 0.64,
+        "sociability": 0.65,
+        "honesty": 0.66,
+        "temper": 0.31,
+        "generosity": 0.48
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "moicano",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1267,
+            5479
+          ]
+        ],
+        "village": [
+          [
+            1103,
+            5213
+          ],
+          [
+            1217,
+            5225
+          ],
+          [
+            1234,
+            5113
+          ]
+        ],
+        "market": [
+          [
+            1186,
+            5230
+          ],
+          [
+            1188,
+            5234
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_cinzento_farmer_00004_varn",
+      "display_name": "Gloom",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cinzento",
+      "sex": "f",
+      "age": 47,
+      "personality": {
+        "courage": 0.34,
+        "humor": 0.46,
+        "sociability": 0.42,
+        "honesty": 0.76,
+        "temper": 0.32,
+        "generosity": 0.47
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            925,
+            5376
+          ]
+        ],
+        "farm": [
+          [
+            1478,
+            5175
+          ],
+          [
+            1471,
+            5198
+          ],
+          [
+            1546,
+            5164
+          ],
+          [
+            1477,
+            5183
+          ],
+          [
+            1503,
+            5183
+          ]
+        ],
+        "village": [
+          [
+            1067,
+            5201
+          ],
+          [
+            1298,
+            5186
+          ],
+          [
+            1183,
+            5192
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_cinzento_villager_00008_cinza",
+      "display_name": "Sombra",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cinzento",
+      "sex": "f",
+      "age": 45,
+      "personality": {
+        "courage": 0.3,
+        "humor": 0.45,
+        "sociability": 0.5,
+        "honesty": 0.72,
+        "temper": 0.31,
+        "generosity": 0.63
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            1359,
+            4955
+          ]
+        ],
+        "village": [
+          [
+            1094,
+            5226
+          ],
+          [
+            1257,
+            5208
+          ],
+          [
+            1164,
+            5180
+          ]
+        ],
+        "market": [
+          [
+            1175,
+            5233
+          ],
+          [
+            1219,
+            5180
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_cinzento_villager_00011_gris",
+      "display_name": "Névoa",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cinzento",
+      "sex": "f",
+      "age": 47,
+      "personality": {
+        "courage": 0.3,
+        "humor": 0.61,
+        "sociability": 0.62,
+        "honesty": 0.6,
+        "temper": 0.34,
+        "generosity": 0.52
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "longo",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            1402,
+            5043
+          ]
+        ],
+        "village": [
+          [
+            1158,
+            5269
+          ],
+          [
+            1234,
+            5189
+          ],
+          [
+            1145,
+            5126
+          ]
+        ],
+        "market": [
+          [
+            1180,
+            5178
+          ],
+          [
+            1208,
+            5205
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "pedrafria_cinzento_farmer_00001_bruma",
+      "display_name": "Névoa do Rio",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cinzento",
+      "sex": "f",
+      "age": 68,
+      "personality": {
+        "courage": 0.36,
+        "humor": 0.57,
+        "sociability": 0.51,
+        "honesty": 0.91,
+        "temper": 0.21,
+        "generosity": 0.5
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "chanel",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            928,
+            1075
+          ]
+        ],
+        "farm": [
+          [
+            1202,
+            1204
+          ],
+          [
+            1193,
+            1176
+          ],
+          [
+            1206,
+            1194
+          ],
+          [
+            1154,
+            1180
+          ],
+          [
+            1180,
+            1177
+          ]
+        ],
+        "village": [
+          [
+            757,
+            1217
+          ],
+          [
+            951,
+            1230
+          ],
+          [
+            952,
+            1124
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "areal_cinzento_blacksmith_00001_gris",
+      "display_name": "Noct",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 25,
+      "personality": {
+        "courage": 0.57,
+        "humor": 0.51,
+        "sociability": 0.48,
+        "honesty": 0.93,
+        "temper": 0.6,
+        "generosity": 0.45
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7460,
+            1693
+          ]
+        ],
+        "forge": [
+          [
+            7809,
+            1616
+          ]
+        ],
+        "village": [
+          [
+            7449,
+            1783
+          ],
+          [
+            7624,
+            1881
+          ],
+          [
+            7644,
+            1777
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "limoeiro_cinzento_farmer_00002_ash",
+      "display_name": "Ash",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 63,
+      "personality": {
+        "courage": 0.45,
+        "humor": 0.58,
+        "sociability": 0.54,
+        "honesty": 0.9,
+        "temper": 0.37,
+        "generosity": 0.7
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            2086,
+            1487
+          ]
+        ],
+        "farm": [
+          [
+            2079,
+            1607
+          ],
+          [
+            2078,
+            1606
+          ],
+          [
+            2115,
+            1604
+          ],
+          [
+            2109,
+            1619
+          ],
+          [
+            2117,
+            1609
+          ]
+        ],
+        "village": [
+          [
+            1656,
+            1620
+          ],
+          [
+            1818,
+            1642
+          ],
+          [
+            1767,
+            1519
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_cinzento_farmer_00002_murk",
+      "display_name": "Noct do Norte",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 36,
+      "personality": {
+        "courage": 0.53,
+        "humor": 0.74,
+        "sociability": 0.48,
+        "honesty": 0.86,
+        "temper": 0.43,
+        "generosity": 0.49
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "moicano",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5419,
+            5851
+          ]
+        ],
+        "farm": [
+          [
+            5851,
+            6186
+          ],
+          [
+            5895,
+            6203
+          ],
+          [
+            5938,
+            6153
+          ],
+          [
+            5867,
+            6186
+          ],
+          [
+            5900,
+            6197
+          ]
+        ],
+        "village": [
+          [
+            5455,
+            6292
+          ],
+          [
+            5669,
+            6220
+          ],
+          [
+            5598,
+            6144
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_cinzento_villager_00001_noct",
+      "display_name": "Murk do Sal",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 18,
+      "personality": {
+        "courage": 0.28,
+        "humor": 0.61,
+        "sociability": 0.71,
+        "honesty": 0.72,
+        "temper": 0.46,
+        "generosity": 0.61
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            2861,
+            694
+          ]
+        ],
+        "village": [
+          [
+            3154,
+            1033
+          ],
+          [
+            3203,
+            993
+          ],
+          [
+            3147,
+            999
+          ]
+        ],
+        "market": [
+          [
+            3143,
+            1040
+          ],
+          [
+            3205,
+            1014
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_cinzento_farmer_00018_ash",
+      "display_name": "Murk do Vento",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 61,
+      "personality": {
+        "courage": 0.46,
+        "humor": 0.72,
+        "sociability": 0.37,
+        "honesty": 0.75,
+        "temper": 0.28,
+        "generosity": 0.52
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "raspado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8097,
+            6248
+          ]
+        ],
+        "farm": [
+          [
+            8456,
+            6380
+          ],
+          [
+            8515,
+            6365
+          ],
+          [
+            8538,
+            6404
+          ],
+          [
+            8508,
+            6370
+          ],
+          [
+            8530,
+            6391
+          ]
+        ],
+        "village": [
+          [
+            8085,
+            6495
+          ],
+          [
+            8222,
+            6449
+          ],
+          [
+            8158,
+            6388
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

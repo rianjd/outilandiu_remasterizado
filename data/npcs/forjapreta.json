@@ -1,0 +1,1116 @@
+{
+  "version": 1,
+  "village_id": "forjapreta",
+  "village_name": "Forja Preta",
+  "biome": "grass",
+  "element": "fogo",
+  "village_center": [
+    3200,
+    1000
+  ],
+  "npcs": [
+    {
+      "id": "forjapreta_guard_0001_gema",
+      "display_name": "Pedapedr",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "pedrino",
+      "sex": "f",
+      "age": 23,
+      "personality": {
+        "courage": 0.92,
+        "humor": 0.45,
+        "sociability": 0.39,
+        "honesty": 0.71,
+        "temper": 0.67,
+        "generosity": 0.25
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {
+        "forjapreta_villager_0002_vera": "confia"
+      },
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3576,
+            1120
+          ]
+        ],
+        "gate": [
+          [
+            3212,
+            1390
+          ],
+          [
+            2797,
+            924
+          ],
+          [
+            3591,
+            943
+          ],
+          [
+            3164,
+            1048
+          ]
+        ],
+        "village": [
+          [
+            3123,
+            1086
+          ],
+          [
+            3281,
+            1033
+          ],
+          [
+            3151,
+            940
+          ]
+        ]
+      },
+      "village": "forjapreta",
+      "story": "Pedapedr conhece Forja Preta desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "O posto vê mais do que a praça."
+    },
+    {
+      "id": "forjapreta_villager_0002_vera",
+      "display_name": "Niloinhuma",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "human",
+      "sex": "f",
+      "age": 46,
+      "personality": {
+        "courage": 0.26,
+        "humor": 0.44,
+        "sociability": 0.47,
+        "honesty": 0.58,
+        "temper": 0.49,
+        "generosity": 0.52
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "forjapreta_innkeeper_0003_ilan": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3111,
+            1244
+          ]
+        ],
+        "village": [
+          [
+            3121,
+            980
+          ],
+          [
+            3264,
+            996
+          ],
+          [
+            3145,
+            905
+          ]
+        ],
+        "market": [
+          [
+            3163,
+            1036
+          ],
+          [
+            3233,
+            970
+          ]
+        ]
+      },
+      "village": "forjapreta",
+      "story": "Niloinhuma conhece Forja Preta desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "forjapreta_innkeeper_0003_ilan",
+      "display_name": "Kelaaribe",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "ribeirino",
+      "sex": "m",
+      "age": 41,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.65,
+        "sociability": 0.95,
+        "honesty": 0.74,
+        "temper": 0.35,
+        "generosity": 0.6
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {
+        "forjapreta_villager_0004_tess": "confia"
+      },
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "cacheado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            2885,
+            780
+          ]
+        ],
+        "inn": [
+          [
+            3118,
+            880
+          ],
+          [
+            3079,
+            920
+          ]
+        ],
+        "village": [
+          [
+            3080,
+            1071
+          ],
+          [
+            3218,
+            1082
+          ],
+          [
+            3140,
+            964
+          ]
+        ]
+      },
+      "village": "forjapreta",
+      "story": "Kelaaribe conhece Forja Preta desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A estalagem ouve quem passa."
+    },
+    {
+      "id": "forjapreta_villager_0004_tess",
+      "display_name": "Irainbren",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 52,
+      "personality": {
+        "courage": 0.34,
+        "humor": 0.43,
+        "sociability": 0.57,
+        "honesty": 0.63,
+        "temper": 0.35,
+        "generosity": 0.48
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "forjapreta_villager_0005_soot": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "trancas",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            3108,
+            991
+          ]
+        ],
+        "village": [
+          [
+            3060,
+            992
+          ],
+          [
+            3227,
+            1056
+          ],
+          [
+            3179,
+            938
+          ]
+        ],
+        "market": [
+          [
+            3196,
+            974
+          ],
+          [
+            3143,
+            977
+          ]
+        ]
+      },
+      "village": "forjapreta",
+      "story": "Irainbren conhece Forja Preta desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "forjapreta_villager_0005_soot",
+      "display_name": "Hiroacinz",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cinzento",
+      "sex": "m",
+      "age": 65,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.56,
+        "sociability": 0.44,
+        "honesty": 0.7,
+        "temper": 0.54,
+        "generosity": 0.56
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3167,
+            947
+          ]
+        ],
+        "village": [
+          [
+            3121,
+            1099
+          ],
+          [
+            3216,
+            1066
+          ],
+          [
+            3227,
+            888
+          ]
+        ],
+        "market": [
+          [
+            3154,
+            952
+          ],
+          [
+            3185,
+            1039
+          ]
+        ]
+      },
+      "village": "forjapreta",
+      "story": "Hiroacinz conhece Forja Preta desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "forjapreta_merchant_0016_coral",
+      "display_name": "Dorian",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "salino",
+      "sex": "m",
+      "age": 61,
+      "personality": {
+        "courage": 0.39,
+        "humor": 0.73,
+        "sociability": 0.78,
+        "honesty": 0.39,
+        "temper": 0.52,
+        "generosity": 0.37
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3215,
+            878
+          ]
+        ],
+        "market": [
+          [
+            3185,
+            1044
+          ],
+          [
+            3187,
+            982
+          ]
+        ],
+        "village": [
+          [
+            3154,
+            1016
+          ],
+          [
+            3220,
+            1007
+          ],
+          [
+            3211,
+            936
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_farmer_0021_safa",
+      "display_name": "Freya",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ferano",
+      "sex": "f",
+      "age": 50,
+      "personality": {
+        "courage": 0.38,
+        "humor": 0.54,
+        "sociability": 0.52,
+        "honesty": 0.82,
+        "temper": 0.46,
+        "generosity": 0.61
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            3412,
+            754
+          ]
+        ],
+        "farm": [
+          [
+            3468,
+            977
+          ],
+          [
+            3519,
+            1000
+          ],
+          [
+            3541,
+            977
+          ],
+          [
+            3498,
+            1005
+          ],
+          [
+            3474,
+            997
+          ]
+        ],
+        "village": [
+          [
+            3062,
+            1063
+          ],
+          [
+            3215,
+            1048
+          ],
+          [
+            3192,
+            899
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_merchant_0026_vela",
+      "display_name": "Nula do Norte",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "velados",
+      "sex": "f",
+      "age": 22,
+      "personality": {
+        "courage": 0.45,
+        "humor": 0.72,
+        "sociability": 0.93,
+        "honesty": 0.37,
+        "temper": 0.31,
+        "generosity": 0.47
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "longo",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            3196,
+            1187
+          ]
+        ],
+        "market": [
+          [
+            3193,
+            977
+          ],
+          [
+            3173,
+            955
+          ]
+        ],
+        "village": [
+          [
+            3091,
+            1067
+          ],
+          [
+            3213,
+            1039
+          ],
+          [
+            3246,
+            981
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_farmer_0040_ferra",
+      "display_name": "Tina da Colina",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ferrugem",
+      "sex": "f",
+      "age": 34,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.5,
+        "sociability": 0.58,
+        "honesty": 0.7,
+        "temper": 0.37,
+        "generosity": 0.45
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3285,
+            1116
+          ]
+        ],
+        "farm": [
+          [
+            3476,
+            951
+          ],
+          [
+            3506,
+            1005
+          ],
+          [
+            3499,
+            985
+          ],
+          [
+            3486,
+            1013
+          ],
+          [
+            3500,
+            994
+          ]
+        ],
+        "village": [
+          [
+            3140,
+            985
+          ],
+          [
+            3239,
+            1020
+          ],
+          [
+            3218,
+            926
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_fisher_0081_faísca",
+      "display_name": "Cindra",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "ignari",
+      "sex": "f",
+      "age": 76,
+      "personality": {
+        "courage": 0.74,
+        "humor": 0.62,
+        "sociability": 0.47,
+        "honesty": 0.59,
+        "temper": 0.6,
+        "generosity": 0.5
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            3347,
+            1015
+          ]
+        ],
+        "river": [
+          [
+            2783,
+            1318
+          ],
+          [
+            2785,
+            1344
+          ]
+        ],
+        "market": [
+          [
+            3131,
+            954
+          ],
+          [
+            3146,
+            1018
+          ]
+        ],
+        "village": [
+          [
+            3076,
+            1051
+          ],
+          [
+            3206,
+            1044
+          ],
+          [
+            3206,
+            909
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_merchant_0173_siss",
+      "display_name": "Kobra da Areia",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "sibilantes",
+      "sex": "m",
+      "age": 17,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.81,
+        "sociability": 0.83,
+        "honesty": 0.52,
+        "temper": 0.34,
+        "generosity": 0.28
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "espetado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            3597,
+            725
+          ]
+        ],
+        "market": [
+          [
+            3132,
+            965
+          ],
+          [
+            3194,
+            963
+          ]
+        ],
+        "village": [
+          [
+            3138,
+            1025
+          ],
+          [
+            3243,
+            1025
+          ],
+          [
+            3190,
+            883
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_villager_0218_wyn",
+      "display_name": "Aeria",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "vultari",
+      "sex": "f",
+      "age": 37,
+      "personality": {
+        "courage": 0.59,
+        "humor": 0.49,
+        "sociability": 0.48,
+        "honesty": 0.46,
+        "temper": 0.39,
+        "generosity": 0.49
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "trancas",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            2882,
+            794
+          ]
+        ],
+        "village": [
+          [
+            3072,
+            1079
+          ],
+          [
+            3246,
+            1030
+          ],
+          [
+            3232,
+            955
+          ]
+        ],
+        "market": [
+          [
+            3190,
+            961
+          ],
+          [
+            3160,
+            982
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_lider",
+      "display_name": "Cassiano",
+      "role": "leader",
+      "role_label": "Chefe da aldeia",
+      "species": "human",
+      "sex": "m",
+      "age": 55,
+      "personality": {
+        "courage": 0.9,
+        "humor": 0.2,
+        "sociability": 0.3,
+        "honesty": 0.7,
+        "temper": 0.8,
+        "generosity": 0.3
+      },
+      "values": [
+        "força",
+        "ofício",
+        "protecao"
+      ],
+      "bonds": {
+        "forjapreta_guard_0001_gema": "confia",
+        "forjapreta_villager_0002_vera": "consulta"
+      },
+      "knowledge": [
+        "village_affairs",
+        "metais",
+        "armas"
+      ],
+      "limits": [
+        "não abandona a vila"
+      ],
+      "seed_phrases": [
+        "Metal bom nasce de pressão.",
+        "Não traga fraqueza para minha porta."
+      ],
+      "story": "Cassiano dirige Forja Preta como se cada decisão fosse um golpe de martelo. Ele não aceita fraqueza.",
+      "secret": "Uma lâmina antiga foi escondida por sua ordem.",
+      "rumor_lines": [
+        "A forja não descansa.",
+        "A vila só fica forte quando a gente suporta o calor."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair_style": "raspado",
+        "outfit": "tunica",
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ]
+      },
+      "places": {
+        "hall": [
+          [
+            3200,
+            1000
+          ]
+        ],
+        "village": [
+          [
+            3120,
+            1000
+          ],
+          [
+            3280,
+            1000
+          ]
+        ],
+        "home": [
+          [
+            3320,
+            1080
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    }
+  ]
+}

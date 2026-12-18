@@ -1,0 +1,522 @@
+{
+  "intent": "wary_greeting",
+  "count": 36,
+  "entries": [
+    {
+      "id": "wary_e3789a7476",
+      "intent": "wary_greeting",
+      "text": "Oi. Fala baixo.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_991d93be3c",
+      "intent": "wary_greeting",
+      "text": "Olá. Você de novo.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_13d8003350",
+      "intent": "wary_greeting",
+      "text": "Hm. O que foi?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_fb5897cf14",
+      "intent": "wary_greeting",
+      "text": "Oi. Vai com calma.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_5b39ef7b9e",
+      "intent": "wary_greeting",
+      "text": "Tô te ouvindo.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_7940456f28",
+      "intent": "wary_greeting",
+      "text": "Ah, é você.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_d1655f71f8",
+      "intent": "wary_greeting",
+      "text": "Opa. Ainda por aqui?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_f86c5db7c6",
+      "intent": "wary_greeting",
+      "text": "Oi. Não vim conversar muito.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_6970e1b1bf",
+      "intent": "wary_greeting",
+      "text": "Você anda aparecendo muito.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_da081bfbe6",
+      "intent": "wary_greeting",
+      "text": "Tá, o que quer?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_52c3b1ffba",
+      "intent": "wary_greeting",
+      "text": "Não sou de confiar de primeira.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_21489781d7",
+      "intent": "wary_greeting",
+      "text": "Olha, eu te conheço pouco.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_fc0ac5ffe5",
+      "intent": "wary_greeting",
+      "text": "Fala o que precisa.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_9e68318849",
+      "intent": "wary_greeting",
+      "text": "Oi. Sem enrolação, por favor.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_a8a74079f6",
+      "intent": "wary_greeting",
+      "text": "Ainda te observando.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_ead17e8ca6",
+      "intent": "wary_greeting",
+      "text": "Não me leve a mal, mas... oi.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_a08d048d94",
+      "intent": "wary_greeting",
+      "text": "Você ainda tá aqui, né.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_b6150ae75a",
+      "intent": "wary_greeting",
+      "text": "Tá bom. O que foi agora?",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_1db364a702",
+      "intent": "wary_greeting",
+      "text": "Oi. Eu não disse nada.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_63b4c6153e",
+      "intent": "wary_greeting",
+      "text": "Vamos por partes.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_liv_9d6dc292ca",
+      "intent": "wary_greeting",
+      "text": "Hm. Tô de olho. Fala logo o que quer.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_liv_846185f22f",
+      "intent": "wary_greeting",
+      "text": "Você de novo. Que assunto é esse?",
+      "tags": {
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_liv_0d9afbdc6c",
+      "intent": "wary_greeting",
+      "text": "Devagar. Não sou de conversa com estranho.",
+      "tags": {
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_liv_5843551cd8",
+      "intent": "wary_greeting",
+      "text": "Pode falar, mas não se aproxime muito.",
+      "tags": {
+        "role": [
+          "blacksmith"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_liv_0c5ee4ddd1",
+      "intent": "wary_greeting",
+      "text": "Hm. O que você quer aqui?",
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_liv_64565e1a75",
+      "intent": "wary_greeting",
+      "text": "Olha o jeito de falar comigo.",
+      "tags": {
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_liv_49b92246b5",
+      "intent": "wary_greeting",
+      "text": "Tô ocupado. Fala curto.",
+      "tags": {
+        "phase": [
+          "night"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_liv_66db419f4b",
+      "intent": "wary_greeting",
+      "text": "Estranho na vila? Explica logo.",
+      "tags": {
+        "role": [
+          "villager"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_liv_a13da9a041",
+      "intent": "wary_greeting",
+      "text": "Se veio pedir, já vou dizendo: não tenho tempo.",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_liv_5554e70edf",
+      "intent": "wary_greeting",
+      "text": "Cuidado por onde anda. Aqui todo mundo repara.",
+      "tags": {
+        "village": [
+          "porto_sal"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "wary_name_01",
+      "intent": "wary_greeting",
+      "text": "{player}. De novo por aqui.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ]
+      },
+      "weight": 2,
+      "actions": [],
+      "conditions": {
+        "player_name_known": true,
+        "knows_player_name": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "wary_name_02",
+      "intent": "wary_greeting",
+      "text": "Você de novo, {player}. O que quer?",
+      "tags": {
+        "relation": [
+          "stranger"
+        ],
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 2,
+      "actions": [],
+      "conditions": {
+        "player_name_known": true,
+        "knows_player_name": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "wary_name_03",
+      "intent": "wary_greeting",
+      "text": "{player}. Ainda tô de olho.",
+      "tags": {
+        "relation": [
+          "stranger"
+        ],
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 2,
+      "actions": [],
+      "conditions": {
+        "player_name_known": true,
+        "knows_player_name": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "wary_name_04",
+      "intent": "wary_greeting",
+      "text": "Já sei seu nome, {player}. Isso não muda minha cautela.",
+      "tags": {
+        "relation": [
+          "stranger"
+        ],
+        "personality": [
+          "grumpy"
+        ]
+      },
+      "weight": 2,
+      "actions": [],
+      "conditions": {
+        "player_name_known": true,
+        "knows_player_name": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "wary_name_05",
+      "intent": "wary_greeting",
+      "text": "Ouvi falar de você, {player}. Agora tô vendo.",
+      "tags": {
+        "relation": [
+          "stranger"
+        ],
+        "heard_player_name": true
+      },
+      "weight": 2,
+      "actions": [],
+      "conditions": {
+        "player_name_known": true,
+        "heard_player_name": true
+      },
+      "effects": {}
+    },
+    {
+      "id": "wary_name_06",
+      "intent": "wary_greeting",
+      "text": "{player}. Você aparece mesmo quando não é chamado.",
+      "tags": {
+        "relation": [
+          "rival"
+        ],
+        "personality": [
+          "sarcastic"
+        ]
+      },
+      "weight": 2,
+      "actions": [],
+      "conditions": {
+        "player_name_known": true,
+        "knows_player_name": true
+      },
+      "effects": {}
+    }
+  ]
+}

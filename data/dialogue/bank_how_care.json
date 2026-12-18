@@ -1,0 +1,116 @@
+{
+  "intent": "how_care",
+  "count": 8,
+  "entries": [
+    {
+      "id": "care_01",
+      "intent": "how_care",
+      "text": "Agora não. Mas obrigado por perguntar.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "care_02",
+      "intent": "how_care",
+      "text": "Nada, não. Só de perguntar já ajudou.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "care_03",
+      "intent": "how_care",
+      "text": "Tenho um problema, mas consigo resolver.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "care_04",
+      "intent": "how_care",
+      "text": "Se puder trazer água, eu agradeço.",
+      "tags": {
+        "role": [
+          "farmer"
+        ],
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "care_05",
+      "intent": "how_care",
+      "text": "Nada urgente. Só me faça companhia.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "care_06",
+      "intent": "how_care",
+      "text": "Não agora. A gente conversa depois.",
+      "tags": {
+        "personality": [
+          "grumpy"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "care_07",
+      "intent": "how_care",
+      "text": "Preciso de paz. Isso já ajuda.",
+      "tags": {
+        "mood": [
+          "sad"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "care_08",
+      "intent": "how_care",
+      "text": "Você já fez bastante. Deixa comigo.",
+      "tags": {
+        "relation": [
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

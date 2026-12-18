@@ -1,0 +1,560 @@
+{
+  "version": 1,
+  "species": "umbrali",
+  "count": 7,
+  "npcs": [
+    {
+      "id": "brasa_umbrali_healer_00006_morna",
+      "display_name": "Vesper",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "umbrali",
+      "sex": "f",
+      "age": 23,
+      "personality": {
+        "courage": 0.63,
+        "humor": 0.33,
+        "sociability": 0.83,
+        "honesty": 0.77,
+        "temper": 0.14,
+        "generosity": 0.79
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4102,
+            4137
+          ]
+        ],
+        "clinic": [
+          [
+            4372,
+            3906
+          ]
+        ],
+        "village": [
+          [
+            4155,
+            4093
+          ],
+          [
+            4337,
+            4068
+          ],
+          [
+            4227,
+            3995
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "raiz_umbrali_villager_00002_vesper",
+      "display_name": "Morna",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "umbrali",
+      "sex": "f",
+      "age": 65,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.52,
+        "sociability": 0.7,
+        "honesty": 0.55,
+        "temper": 0.32,
+        "generosity": 0.57
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            6221,
+            1379
+          ]
+        ],
+        "village": [
+          [
+            6081,
+            1631
+          ],
+          [
+            6262,
+            1638
+          ],
+          [
+            6168,
+            1565
+          ]
+        ],
+        "market": [
+          [
+            6127,
+            1632
+          ],
+          [
+            6165,
+            1600
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "brisa_umbrali_villager_00005_lysa",
+      "display_name": "Moro",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "umbrali",
+      "sex": "m",
+      "age": 36,
+      "personality": {
+        "courage": 0.34,
+        "humor": 0.45,
+        "sociability": 0.56,
+        "honesty": 0.53,
+        "temper": 0.45,
+        "generosity": 0.63
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo_m",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7049,
+            5401
+          ]
+        ],
+        "village": [
+          [
+            6868,
+            5221
+          ],
+          [
+            7042,
+            5232
+          ],
+          [
+            6975,
+            5143
+          ]
+        ],
+        "market": [
+          [
+            6934,
+            5154
+          ],
+          [
+            6995,
+            5177
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_umbrali_villager_00001_cair",
+      "display_name": "Nox",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "umbrali",
+      "sex": "m",
+      "age": 78,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.54,
+        "sociability": 0.51,
+        "honesty": 0.47,
+        "temper": 0.31,
+        "generosity": 0.48
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            924,
+            1205
+          ]
+        ],
+        "village": [
+          [
+            767,
+            1208
+          ],
+          [
+            910,
+            1225
+          ],
+          [
+            871,
+            1147
+          ]
+        ],
+        "market": [
+          [
+            832,
+            1196
+          ],
+          [
+            915,
+            1191
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "vale_lua_umbrali_merchant_00012_lysa",
+      "display_name": "Dusk da Névoa",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "umbrali",
+      "sex": "m",
+      "age": 76,
+      "personality": {
+        "courage": 0.15,
+        "humor": 0.83,
+        "sociability": 0.85,
+        "honesty": 0.51,
+        "temper": 0.34,
+        "generosity": 0.54
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5610,
+            6403
+          ]
+        ],
+        "market": [
+          [
+            5558,
+            6225
+          ],
+          [
+            5623,
+            6147
+          ]
+        ],
+        "village": [
+          [
+            5456,
+            6194
+          ],
+          [
+            5652,
+            6197
+          ],
+          [
+            5597,
+            6080
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_umbrali_healer_00002_sable",
+      "display_name": "Kerr",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "umbrali",
+      "sex": "m",
+      "age": 35,
+      "personality": {
+        "courage": 0.56,
+        "humor": 0.36,
+        "sociability": 0.84,
+        "honesty": 0.88,
+        "temper": 0.23,
+        "generosity": 0.95
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "rabo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            3084,
+            923
+          ]
+        ],
+        "clinic": [
+          [
+            3289,
+            891
+          ]
+        ],
+        "village": [
+          [
+            3075,
+            1066
+          ],
+          [
+            3295,
+            1011
+          ],
+          [
+            3199,
+            935
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_umbrali_villager_00002_nox",
+      "display_name": "Dusk",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "umbrali",
+      "sex": "m",
+      "age": 24,
+      "personality": {
+        "courage": 0.44,
+        "humor": 0.61,
+        "sociability": 0.57,
+        "honesty": 0.62,
+        "temper": 0.47,
+        "generosity": 0.43
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo_m",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8207,
+            6592
+          ]
+        ],
+        "village": [
+          [
+            8080,
+            6482
+          ],
+          [
+            8295,
+            6448
+          ],
+          [
+            8199,
+            6335
+          ]
+        ],
+        "market": [
+          [
+            8180,
+            6420
+          ],
+          [
+            8225,
+            6439
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

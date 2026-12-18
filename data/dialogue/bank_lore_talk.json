@@ -1,0 +1,390 @@
+{
+  "intent": "lore_talk",
+  "count": 12,
+  "entries": [
+    {
+      "id": "lore_4633b5f56a",
+      "intent": "lore_talk",
+      "text": "O Fluxo tá em tudo. Até na gente.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_1ee19c71f1",
+      "intent": "lore_talk",
+      "text": "Minha avó falava da Era das Rupturas como se fosse ontem.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_a527852102",
+      "intent": "lore_talk",
+      "text": "Tem ruína que ninguém sabe quem fez.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_63f8c83d64",
+      "intent": "lore_talk",
+      "text": "Dizem que antes da Ruptura o mundo era outro.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_a3686d3031",
+      "intent": "lore_talk",
+      "text": "Magia existe, sim. Usar bem é que é difícil.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_b0fd0be352",
+      "intent": "lore_talk",
+      "text": "Ninguém manda no mundo todo. Nunca mandou.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_2f3e21b821",
+      "intent": "lore_talk",
+      "text": "Cada vila tem seu jeito.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_09b05f39ab",
+      "intent": "lore_talk",
+      "text": "Já vi objeto mágico que ninguém explica.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_f1ddb77bbd",
+      "intent": "lore_talk",
+      "text": "Draco é o que sobrou de elfos que tentaram roubar o poder dos dragões.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_a8c601d971",
+      "intent": "lore_talk",
+      "text": "Fada não é conto. Eu já vi... acho.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_193625c9a0",
+      "intent": "lore_talk",
+      "text": "Nem todo mago é igual.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    },
+    {
+      "id": "lore_d6608f8f78",
+      "intent": "lore_talk",
+      "text": "Gente é gente, não importa a espécie.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "shrug"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "intent": "refuse_soft",
+  "count": 26,
+  "entries": [
+    {
+      "id": "refu_17308e6849",
+      "intent": "refuse_soft",
+      "text": "Agora não, desculpa.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_90006a8268",
+      "intent": "refuse_soft",
+      "text": "Não posso falar disso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_5b243bd39e",
+      "intent": "refuse_soft",
+      "text": "Deixa pra próxima.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_5274943621",
+      "intent": "refuse_soft",
+      "text": "Prefiro não dizer.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_52ff971555",
+      "intent": "refuse_soft",
+      "text": "Não é o momento.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_7b54fc8187",
+      "intent": "refuse_soft",
+      "text": "Não vou entrar nisso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_2dab10867a",
+      "intent": "refuse_soft",
+      "text": "Tô com a cabeça cheia.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_29cc480519",
+      "intent": "refuse_soft",
+      "text": "Outro dia, vai.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_fe86ede0d5",
+      "intent": "refuse_soft",
+      "text": "Sinto muito, mas não.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_746deb8e08",
+      "intent": "refuse_soft",
+      "text": "Não me peça isso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_3f4459536f",
+      "intent": "refuse_soft",
+      "text": "A gente fala depois.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_0c26d37e7b",
+      "intent": "refuse_soft",
+      "text": "Não quero criar caso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_a54bc8dc95",
+      "intent": "refuse_soft",
+      "text": "É melhor parar por aqui.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_6df5fc4ede",
+      "intent": "refuse_soft",
+      "text": "Tenho minhas razões.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_dd9ffd48a1",
+      "intent": "refuse_soft",
+      "text": "Acho que não.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_59455830d7",
+      "intent": "refuse_soft",
+      "text": "Não vou mudar de ideia.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_4f3ed61504",
+      "intent": "refuse_soft",
+      "text": "Pode insistir, mas não adianta.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_70de79b2c3",
+      "intent": "refuse_soft",
+      "text": "Isso fica entre o que não digo.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_29b7d0b7f0",
+      "intent": "refuse_soft",
+      "text": "Tô te devendo uma resposta, não hoje.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_282af7e7df",
+      "intent": "refuse_soft",
+      "text": "Confia em mim: é melhor assim.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_liv_9f15a28194",
+      "intent": "refuse_soft",
+      "text": "Agora não. Estou de serviço.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_liv_4b0d3e474f",
+      "intent": "refuse_soft",
+      "text": "Fala com outro. Comigo não.",
+      "tags": {
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_liv_48d40ec7ce",
+      "intent": "refuse_soft",
+      "text": "Agora não, por favor.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_liv_7c524b0013",
+      "intent": "refuse_soft",
+      "text": "Tô cansado. Deixa pra depois.",
+      "tags": {
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_liv_649d01e2e2",
+      "intent": "refuse_soft",
+      "text": "De noite eu evito assunto sério.",
+      "tags": {
+        "village": [
+          "vale_lua"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "refu_liv_ffc3431343",
+      "intent": "refuse_soft",
+      "text": "Não, obrigado.",
+      "tags": {
+        "trust_max": 9
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

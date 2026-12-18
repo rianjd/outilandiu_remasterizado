@@ -1,0 +1,212 @@
+{
+  "intent": "request_reminder",
+  "count": 19,
+  "entries": [
+    {
+      "id": "requ_a4e89f484f",
+      "intent": "request_reminder",
+      "text": "Ainda preciso daquele {item}.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_cec0731b58",
+      "intent": "request_reminder",
+      "text": "E o pedido? Ainda tô esperando.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_78501ba74b",
+      "intent": "request_reminder",
+      "text": "Não esqueceu de mim, né? Ainda preciso disso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_5b223e66b7",
+      "intent": "request_reminder",
+      "text": "Aquele favor ainda tá em pé.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_2a26911af9",
+      "intent": "request_reminder",
+      "text": "Ainda tô sem o que pedi.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_ba79e4cffb",
+      "intent": "request_reminder",
+      "text": "Volte quando tiver o {item}.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_f8118d2339",
+      "intent": "request_reminder",
+      "text": "O pedido continua aberto.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_3a0f69a1ed",
+      "intent": "request_reminder",
+      "text": "Ainda não chegou, hein.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_db2a4fe6b5",
+      "intent": "request_reminder",
+      "text": "Continuo precisando. Sem pressa, mas preciso.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_185741308b",
+      "intent": "request_reminder",
+      "text": "Lembra do que eu te pedi? Pois é.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_508ce2d0f1",
+      "intent": "request_reminder",
+      "text": "Tô contando com você ainda.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_eed1a83169",
+      "intent": "request_reminder",
+      "text": "Confio que você traz.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_aa52e46eb8",
+      "intent": "request_reminder",
+      "text": "Não insisto, mas ainda preciso.",
+      "tags": {
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_622dcdb8ab",
+      "intent": "request_reminder",
+      "text": "Antes do escuro, se puder.",
+      "tags": {
+        "phase": [
+          "dusk"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_4e5313cc12",
+      "intent": "request_reminder",
+      "text": "Amanhã de manhã eu preciso disso.",
+      "tags": {
+        "phase": [
+          "night"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_liv_6836fe9461",
+      "intent": "request_reminder",
+      "text": "Você ainda tá com o pedido, né?",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_liv_147ee53fb8",
+      "intent": "request_reminder",
+      "text": "Sobre aquilo que eu pedi…",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_liv_c3b926a9dc",
+      "intent": "request_reminder",
+      "text": "Já chegou perto do que eu preciso?",
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "requ_liv_87a3b6366a",
+      "intent": "request_reminder",
+      "text": "O pedido ainda de pé.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

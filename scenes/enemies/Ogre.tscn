@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cogre0000001"]
+
+[ext_resource type="Script" uid="uid://dda2i1r4ogjg0" path="res://scenes/enemies/Enemy.gd" id="1_enemy"]
+[ext_resource type="AudioStream" uid="uid://bh5s7g3nbaxdl" path="res://audio/enemies/ogre_roar.mp3" id="2_roar"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ogre"]
+radius = 12.0
+height = 24.0
+
+[node name="Ogre" type="CharacterBody2D" unique_id=52104010]
+script = ExtResource("1_enemy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=451227790]
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=32872520]
+offset_left = -25.0
+offset_top = -44.0
+offset_right = 25.0
+offset_bottom = -36.0
+show_percentage = false
+
+[node name="RoarSound" type="AudioStreamPlayer2D" parent="." unique_id=1177863997]
+stream = ExtResource("2_roar")
+bus = &"SFX"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=22538990]
+shape = SubResource("CapsuleShape2D_ogre")

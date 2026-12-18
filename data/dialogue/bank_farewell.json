@@ -1,0 +1,825 @@
+{
+  "intent": "farewell",
+  "count": 26,
+  "entries": [
+    {
+      "id": "bye_88769afab4",
+      "intent": "farewell",
+      "text": "Até.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": "stranger",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_1093ca51ac",
+      "intent": "farewell",
+      "text": "Falou.",
+      "tags": {
+        "sex": "m",
+        "relation": "stranger",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_d46449acc3",
+      "intent": "farewell",
+      "text": "Fica bem.",
+      "tags": {
+        "sex": "m",
+        "relation": "stranger",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_f9b288c2e2",
+      "intent": "farewell",
+      "text": "Até mais.",
+      "tags": {
+        "sex": "m",
+        "relation": "acquaintance",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_9367c41170",
+      "intent": "farewell",
+      "text": "Falou, se cuida.",
+      "tags": {
+        "sex": "m",
+        "relation": "acquaintance",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_b04d3e1759",
+      "intent": "farewell",
+      "text": "A gente se vê.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": "acquaintance",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_b1e466d6a1",
+      "intent": "farewell",
+      "text": "Falou! Se cuida.",
+      "tags": {
+        "sex": "m",
+        "relation": "friend",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "wave"
+      ]
+    },
+    {
+      "id": "bye_831b140950",
+      "intent": "farewell",
+      "text": "Até mais, viu.",
+      "tags": {
+        "sex": "m",
+        "relation": "friend",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "wave"
+      ]
+    },
+    {
+      "id": "bye_99a950384e",
+      "intent": "farewell",
+      "text": "Vai lá. A gente se tromba.",
+      "tags": {
+        "sex": "m",
+        "relation": "friend",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "nod",
+        "wave"
+      ]
+    },
+    {
+      "id": "bye_6d18f97822",
+      "intent": "farewell",
+      "text": "Vai com cuidado, tá?",
+      "tags": {
+        "sex": "m",
+        "relation": "close",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bye_be16379484",
+      "intent": "farewell",
+      "text": "Até já. Volta inteiro.",
+      "tags": {
+        "sex": "m",
+        "relation": "close",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bye_8248708d2d",
+      "intent": "farewell",
+      "text": "Falou, irmão. Se cuida.",
+      "tags": {
+        "sex": "m",
+        "relation": "close",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bye_eb65d5b7a3",
+      "intent": "farewell",
+      "text": "Vai logo.",
+      "tags": {
+        "sex": "m",
+        "relation": "rival",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "none"
+      ]
+    },
+    {
+      "id": "bye_9646c2cf64",
+      "intent": "farewell",
+      "text": "Tchau.",
+      "tags": {
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "rival",
+          "stranger"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "none",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_ab4df160ca",
+      "intent": "farewell",
+      "text": "Some.",
+      "tags": {
+        "sex": "m",
+        "relation": "rival",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "none"
+      ]
+    },
+    {
+      "id": "bye_760accaaa0",
+      "intent": "farewell",
+      "text": "Se cuida.",
+      "tags": {
+        "sex": "f",
+        "relation": "stranger",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "none",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_0ee5dd0fa8",
+      "intent": "farewell",
+      "text": "Até mais!",
+      "tags": {
+        "sex": "f",
+        "relation": "acquaintance",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_5ab2de9b1d",
+      "intent": "farewell",
+      "text": "Tchau, se cuida.",
+      "tags": {
+        "sex": "f",
+        "relation": "acquaintance",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_fc919d8a56",
+      "intent": "farewell",
+      "text": "Até! Se cuida, tá?",
+      "tags": {
+        "sex": "f",
+        "relation": "friend",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_7b9da635b8",
+      "intent": "farewell",
+      "text": "Vai lá! Volta depois.",
+      "tags": {
+        "sex": "f",
+        "relation": "friend",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_d4a2113c4b",
+      "intent": "farewell",
+      "text": "Tchau! Boa sorte.",
+      "tags": {
+        "sex": "f",
+        "relation": "friend",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "wave",
+        "nod"
+      ]
+    },
+    {
+      "id": "bye_e9925ddc90",
+      "intent": "farewell",
+      "text": "Se cuida mesmo, tá?",
+      "tags": {
+        "sex": "f",
+        "relation": "close",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer",
+        "wave"
+      ]
+    },
+    {
+      "id": "bye_f5f1e82cd4",
+      "intent": "farewell",
+      "text": "Volta logo.",
+      "tags": {
+        "sex": "f",
+        "relation": "close",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer",
+        "wave"
+      ]
+    },
+    {
+      "id": "bye_da15e241c8",
+      "intent": "farewell",
+      "text": "Até já. Fico esperando.",
+      "tags": {
+        "sex": "f",
+        "relation": "close",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer",
+        "wave"
+      ]
+    },
+    {
+      "id": "bye_e0519dead7",
+      "intent": "farewell",
+      "text": "Tá.",
+      "tags": {
+        "sex": "f",
+        "relation": "rival",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "none"
+      ]
+    },
+    {
+      "id": "bye_96ea22b90c",
+      "intent": "farewell",
+      "text": "Vai.",
+      "tags": {
+        "sex": "f",
+        "relation": "rival",
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "role": [
+          "farmer",
+          "fisher",
+          "guard",
+          "merchant",
+          "innkeeper",
+          "villager",
+          "blacksmith",
+          "healer"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "cross_arms",
+        "none"
+      ]
+    }
+  ]
+}

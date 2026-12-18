@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cworldscene01"]
+
+[ext_resource type="Script" uid="uid://dk6ckhkn05crh" path="res://scenes/world/World.gd" id="1_world"]
+[ext_resource type="Script" path="res://scenes/world/EnemySpawner.gd" id="2_spawner"]
+[ext_resource type="Script" uid="uid://bh6wvdkbnn4s2" path="res://scenes/world/NpcManager.gd" id="3_npcmgr"]
+[ext_resource type="Script" uid="uid://di2rladcr8sgv" path="res://scenes/world/DayNightCycle.gd" id="4_daynite"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="5_player"]
+[ext_resource type="PackedScene" uid="uid://chudscene0001" path="res://scenes/ui/HUD.tscn" id="6_hud"]
+[ext_resource type="AudioStream" uid="uid://bk1xrgg3u0284" path="res://audio/ambient/ambient.wav" id="7_ambient"]
+[ext_resource type="AudioStream" uid="uid://dn5aic7lks830" path="res://audio/ambient/night-ambience.mp3" id="8_night"]
+[ext_resource type="AudioStream" uid="uid://b0hm2ifa27yuy" path="res://audio/ambient/song.mp3" id="9_song"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="10_pause"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+
+[node name="EnemySpawner" type="Node" parent="."]
+script = ExtResource("2_spawner")
+
+[node name="NpcManager" type="Node" parent="."]
+script = ExtResource("3_npcmgr")
+
+[node name="DayNightCycle" type="Node" parent="."]
+script = ExtResource("4_daynite")
+
+[node name="AmbientPlayer" type="AudioStreamPlayer" parent="DayNightCycle"]
+stream = ExtResource("7_ambient")
+volume_db = -10.0
+bus = &"Music"
+
+[node name="NightPlayer" type="AudioStreamPlayer" parent="DayNightCycle"]
+stream = ExtResource("8_night")
+volume_db = -10.0
+bus = &"Music"
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="DayNightCycle"]
+stream = ExtResource("9_song")
+volume_db = -14.0
+bus = &"Music"
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("10_pause")]

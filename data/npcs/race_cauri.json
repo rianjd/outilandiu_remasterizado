@@ -1,0 +1,1603 @@
+{
+  "version": 1,
+  "species": "cauri",
+  "count": 19,
+  "npcs": [
+    {
+      "id": "brasa_cauri_farmer_00002_kira",
+      "display_name": "Dun",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cauri",
+      "sex": "m",
+      "age": 18,
+      "personality": {
+        "courage": 0.52,
+        "humor": 0.64,
+        "sociability": 0.63,
+        "honesty": 0.75,
+        "temper": 0.44,
+        "generosity": 0.58
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "moicano",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3926,
+            4264
+          ]
+        ],
+        "farm": [
+          [
+            4523,
+            4009
+          ],
+          [
+            4549,
+            4029
+          ],
+          [
+            4601,
+            4033
+          ],
+          [
+            4538,
+            3994
+          ],
+          [
+            4594,
+            4019
+          ]
+        ],
+        "village": [
+          [
+            4104,
+            4051
+          ],
+          [
+            4309,
+            4123
+          ],
+          [
+            4294,
+            3995
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_cauri_villager_00011_sahara",
+      "display_name": "Sahara",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "f",
+      "age": 19,
+      "personality": {
+        "courage": 0.31,
+        "humor": 0.55,
+        "sociability": 0.6,
+        "honesty": 0.58,
+        "temper": 0.34,
+        "generosity": 0.41
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4458,
+            3975
+          ]
+        ],
+        "village": [
+          [
+            4155,
+            4029
+          ],
+          [
+            4362,
+            4007
+          ],
+          [
+            4308,
+            3961
+          ]
+        ],
+        "market": [
+          [
+            4223,
+            4053
+          ],
+          [
+            4254,
+            4028
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_cauri_villager_00020_sahara",
+      "display_name": "Kira",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "f",
+      "age": 40,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.46,
+        "sociability": 0.68,
+        "honesty": 0.74,
+        "temper": 0.34,
+        "generosity": 0.58
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4017,
+            4251
+          ]
+        ],
+        "village": [
+          [
+            4210,
+            4108
+          ],
+          [
+            4307,
+            4012
+          ],
+          [
+            4242,
+            3959
+          ]
+        ],
+        "market": [
+          [
+            4258,
+            4068
+          ],
+          [
+            4300,
+            3990
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "mare_cauri_villager_00003_rim",
+      "display_name": "Amara da Lua",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "f",
+      "age": 64,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.41,
+        "sociability": 0.59,
+        "honesty": 0.47,
+        "temper": 0.34,
+        "generosity": 0.44
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1167,
+            4961
+          ]
+        ],
+        "village": [
+          [
+            1094,
+            5202
+          ],
+          [
+            1292,
+            5258
+          ],
+          [
+            1256,
+            5116
+          ]
+        ],
+        "market": [
+          [
+            1150,
+            5197
+          ],
+          [
+            1147,
+            5194
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_cauri_villager_00005_rashid",
+      "display_name": "Rim",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "f",
+      "age": 44,
+      "personality": {
+        "courage": 0.55,
+        "humor": 0.52,
+        "sociability": 0.52,
+        "honesty": 0.74,
+        "temper": 0.52,
+        "generosity": 0.38
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            859,
+            5245
+          ]
+        ],
+        "village": [
+          [
+            1067,
+            5255
+          ],
+          [
+            1193,
+            5297
+          ],
+          [
+            1249,
+            5183
+          ]
+        ],
+        "market": [
+          [
+            1117,
+            5243
+          ],
+          [
+            1147,
+            5173
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_cauri_villager_00007_zahir",
+      "display_name": "Obru",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "m",
+      "age": 53,
+      "personality": {
+        "courage": 0.41,
+        "humor": 0.52,
+        "sociability": 0.69,
+        "honesty": 0.73,
+        "temper": 0.4,
+        "generosity": 0.59
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1451,
+            4986
+          ]
+        ],
+        "village": [
+          [
+            1110,
+            5261
+          ],
+          [
+            1233,
+            5270
+          ],
+          [
+            1193,
+            5141
+          ]
+        ],
+        "market": [
+          [
+            1145,
+            5206
+          ],
+          [
+            1178,
+            5225
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_cauri_blacksmith_00008_zahir",
+      "display_name": "Dun da Serra",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "cauri",
+      "sex": "m",
+      "age": 35,
+      "personality": {
+        "courage": 0.56,
+        "humor": 0.54,
+        "sociability": 0.25,
+        "honesty": 0.76,
+        "temper": 0.53,
+        "generosity": 0.49
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1100,
+            5018
+          ]
+        ],
+        "forge": [
+          [
+            1382,
+            4983
+          ]
+        ],
+        "village": [
+          [
+            1077,
+            5224
+          ],
+          [
+            1192,
+            5241
+          ],
+          [
+            1174,
+            5182
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "raiz_cauri_farmer_00007_zahir",
+      "display_name": "Rashid",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cauri",
+      "sex": "m",
+      "age": 22,
+      "personality": {
+        "courage": 0.51,
+        "humor": 0.64,
+        "sociability": 0.57,
+        "honesty": 0.83,
+        "temper": 0.33,
+        "generosity": 0.6
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6335,
+            1598
+          ]
+        ],
+        "farm": [
+          [
+            6480,
+            1588
+          ],
+          [
+            6502,
+            1567
+          ],
+          [
+            6526,
+            1556
+          ],
+          [
+            6453,
+            1575
+          ],
+          [
+            6530,
+            1606
+          ]
+        ],
+        "village": [
+          [
+            6057,
+            1654
+          ],
+          [
+            6186,
+            1618
+          ],
+          [
+            6196,
+            1499
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_cauri_villager_00012_skar",
+      "display_name": "Dun do Vento",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "m",
+      "age": 49,
+      "personality": {
+        "courage": 0.46,
+        "humor": 0.47,
+        "sociability": 0.52,
+        "honesty": 0.57,
+        "temper": 0.44,
+        "generosity": 0.57
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6053,
+            1733
+          ]
+        ],
+        "village": [
+          [
+            6082,
+            1629
+          ],
+          [
+            6201,
+            1593
+          ],
+          [
+            6141,
+            1529
+          ]
+        ],
+        "market": [
+          [
+            6147,
+            1561
+          ],
+          [
+            6184,
+            1614
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "raiz_cauri_villager_00015_kira",
+      "display_name": "Zara",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "f",
+      "age": 27,
+      "personality": {
+        "courage": 0.29,
+        "humor": 0.47,
+        "sociability": 0.61,
+        "honesty": 0.56,
+        "temper": 0.47,
+        "generosity": 0.4
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6008,
+            1311
+          ]
+        ],
+        "village": [
+          [
+            6080,
+            1676
+          ],
+          [
+            6280,
+            1673
+          ],
+          [
+            6194,
+            1514
+          ]
+        ],
+        "market": [
+          [
+            6137,
+            1615
+          ],
+          [
+            6164,
+            1572
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "brisa_cauri_farmer_00001_naja",
+      "display_name": "Sahara da Lua",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cauri",
+      "sex": "f",
+      "age": 74,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.51,
+        "sociability": 0.48,
+        "honesty": 0.86,
+        "temper": 0.27,
+        "generosity": 0.68
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "chanel",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6792,
+            5116
+          ]
+        ],
+        "farm": [
+          [
+            7272,
+            5192
+          ],
+          [
+            7314,
+            5164
+          ],
+          [
+            7331,
+            5202
+          ],
+          [
+            7305,
+            5170
+          ],
+          [
+            7288,
+            5209
+          ]
+        ],
+        "village": [
+          [
+            6928,
+            5292
+          ],
+          [
+            7040,
+            5193
+          ],
+          [
+            7000,
+            5170
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "brisa_cauri_villager_00020_amara",
+      "display_name": "Duna",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "f",
+      "age": 41,
+      "personality": {
+        "courage": 0.37,
+        "humor": 0.63,
+        "sociability": 0.52,
+        "honesty": 0.64,
+        "temper": 0.34,
+        "generosity": 0.59
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7237,
+            5419
+          ]
+        ],
+        "village": [
+          [
+            6950,
+            5233
+          ],
+          [
+            7072,
+            5284
+          ],
+          [
+            7060,
+            5128
+          ]
+        ],
+        "market": [
+          [
+            6939,
+            5162
+          ],
+          [
+            7010,
+            5225
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_cauri_farmer_00001_kira",
+      "display_name": "Rim da Pedra",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cauri",
+      "sex": "f",
+      "age": 32,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.65,
+        "sociability": 0.5,
+        "honesty": 0.92,
+        "temper": 0.28,
+        "generosity": 0.58
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1105,
+            942
+          ]
+        ],
+        "farm": [
+          [
+            1195,
+            1161
+          ],
+          [
+            1216,
+            1196
+          ],
+          [
+            1215,
+            1200
+          ],
+          [
+            1154,
+            1185
+          ],
+          [
+            1208,
+            1180
+          ]
+        ],
+        "village": [
+          [
+            845,
+            1207
+          ],
+          [
+            949,
+            1285
+          ],
+          [
+            843,
+            1178
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "limoeiro_cauri_farmer_00005_zara",
+      "display_name": "Amara",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cauri",
+      "sex": "f",
+      "age": 25,
+      "personality": {
+        "courage": 0.55,
+        "humor": 0.54,
+        "sociability": 0.64,
+        "honesty": 0.93,
+        "temper": 0.34,
+        "generosity": 0.67
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            2262,
+            1708
+          ]
+        ],
+        "farm": [
+          [
+            2052,
+            1584
+          ],
+          [
+            2103,
+            1555
+          ],
+          [
+            2124,
+            1610
+          ],
+          [
+            2104,
+            1607
+          ],
+          [
+            2117,
+            1572
+          ]
+        ],
+        "village": [
+          [
+            1708,
+            1698
+          ],
+          [
+            1810,
+            1658
+          ],
+          [
+            1783,
+            1534
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_cauri_farmer_00005_dun",
+      "display_name": "Kash",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cauri",
+      "sex": "m",
+      "age": 29,
+      "personality": {
+        "courage": 0.46,
+        "humor": 0.52,
+        "sociability": 0.58,
+        "honesty": 0.76,
+        "temper": 0.42,
+        "generosity": 0.52
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5572,
+            5831
+          ]
+        ],
+        "farm": [
+          [
+            5876,
+            6160
+          ],
+          [
+            5929,
+            6207
+          ],
+          [
+            5890,
+            6191
+          ],
+          [
+            5881,
+            6196
+          ],
+          [
+            5928,
+            6183
+          ]
+        ],
+        "village": [
+          [
+            5531,
+            6188
+          ],
+          [
+            5637,
+            6237
+          ],
+          [
+            5584,
+            6142
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_cauri_farmer_00002_zahir",
+      "display_name": "Skar",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cauri",
+      "sex": "m",
+      "age": 20,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.67,
+        "sociability": 0.43,
+        "honesty": 0.92,
+        "temper": 0.19,
+        "generosity": 0.63
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "espetado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3057,
+            1117
+          ]
+        ],
+        "farm": [
+          [
+            3451,
+            962
+          ],
+          [
+            3471,
+            978
+          ],
+          [
+            3536,
+            969
+          ],
+          [
+            3451,
+            998
+          ],
+          [
+            3481,
+            983
+          ]
+        ],
+        "village": [
+          [
+            3095,
+            1029
+          ],
+          [
+            3210,
+            1099
+          ],
+          [
+            3242,
+            997
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_cauri_villager_00003_duna",
+      "display_name": "Sahara do Vale",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "f",
+      "age": 48,
+      "personality": {
+        "courage": 0.49,
+        "humor": 0.4,
+        "sociability": 0.67,
+        "honesty": 0.63,
+        "temper": 0.37,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            2748,
+            724
+          ]
+        ],
+        "village": [
+          [
+            3108,
+            1087
+          ],
+          [
+            3287,
+            1072
+          ],
+          [
+            3234,
+            979
+          ]
+        ],
+        "market": [
+          [
+            3114,
+            964
+          ],
+          [
+            3178,
+            967
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "forjapreta_cauri_villager_00014_zara",
+      "display_name": "Duna do Sal",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "f",
+      "age": 16,
+      "personality": {
+        "courage": 0.53,
+        "humor": 0.35,
+        "sociability": 0.62,
+        "honesty": 0.67,
+        "temper": 0.52,
+        "generosity": 0.37
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3283,
+            1105
+          ]
+        ],
+        "village": [
+          [
+            3060,
+            982
+          ],
+          [
+            3296,
+            1050
+          ],
+          [
+            3250,
+            922
+          ]
+        ],
+        "market": [
+          [
+            3174,
+            1005
+          ],
+          [
+            3207,
+            1013
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_cauri_farmer_00007_naja",
+      "display_name": "Sahara do Poço",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "cauri",
+      "sex": "f",
+      "age": 41,
+      "personality": {
+        "courage": 0.27,
+        "humor": 0.58,
+        "sociability": 0.57,
+        "honesty": 0.88,
+        "temper": 0.16,
+        "generosity": 0.46
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8538,
+            6444
+          ]
+        ],
+        "farm": [
+          [
+            8495,
+            6401
+          ],
+          [
+            8501,
+            6403
+          ],
+          [
+            8532,
+            6409
+          ],
+          [
+            8501,
+            6418
+          ],
+          [
+            8487,
+            6402
+          ]
+        ],
+        "village": [
+          [
+            8139,
+            6399
+          ],
+          [
+            8206,
+            6493
+          ],
+          [
+            8209,
+            6355
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

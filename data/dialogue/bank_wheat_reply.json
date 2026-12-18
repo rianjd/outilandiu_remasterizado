@@ -1,0 +1,188 @@
+{
+  "intent": "wheat_reply",
+  "count": 18,
+  "entries": [
+    {
+      "id": "wh_merch_01",
+      "intent": "wheat_reply",
+      "text": "Isso é mentira. Meu trigo é seco. Pode conferir.",
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "wh_merch_02",
+      "intent": "wheat_reply",
+      "text": "Quem fala isso nunca comprou de mim.",
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "wh_merch_03",
+      "intent": "wheat_reply",
+      "text": "Eu vivo disso. Não ia queimar meu nome por meia saca.",
+      "tags": {
+        "role": [
+          "merchant"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "id": "wh_guard_01",
+      "intent": "wheat_reply",
+      "text": "Não vou acusar ninguém sem prova. Mas que pesa mais, pesa.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "wh_guard_02",
+      "intent": "wheat_reply",
+      "text": "O Osvaldo jura que é mentira. Eu não boto a mão no fogo.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "wh_guard_03",
+      "intent": "wheat_reply",
+      "text": "Se tiver prova, me traz. Sem prova, não posso fazer nada.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "id": "wh_farm_01",
+      "intent": "wheat_reply",
+      "text": "Eu vendo trigo também. Nunca molhei o meu.",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "wh_farm_02",
+      "intent": "wheat_reply",
+      "text": "Se ele molha, é sacanagem com o povo.",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "wh_farm_03",
+      "intent": "wheat_reply",
+      "text": "Trigo molhado pesa. E estraga. Todo mundo sabe.",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "id": "wh_vill_01",
+      "intent": "wheat_reply",
+      "text": "É o que dizem. Não juraria.",
+      "tags": {
+        "role": [
+          "villager"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "wh_vill_02",
+      "intent": "wheat_reply",
+      "text": "Na balança dele, sempre dá um pouco mais.",
+      "tags": {
+        "role": [
+          "villager"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "wh_vill_03",
+      "intent": "wheat_reply",
+      "text": "Eu compro lá. Nunca tive problema. Mas nunca pesei.",
+      "tags": {
+        "role": [
+          "villager"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "id": "wh_inn_01",
+      "intent": "wheat_reply",
+      "text": "Eu compro trigo dele. Nunca vi molhado. Mas nunca pesei.",
+      "tags": {
+        "role": [
+          "innkeeper"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "wh_inn_02",
+      "intent": "wheat_reply",
+      "text": "No fim, quem paga é o cliente. Sempre.",
+      "tags": {
+        "role": [
+          "innkeeper"
+        ]
+      },
+      "weight": 1
+    },
+    {
+      "id": "wh_g_01",
+      "intent": "wheat_reply",
+      "text": "Não vou acusar ninguém.",
+      "tags": {},
+      "weight": 1
+    },
+    {
+      "id": "wh_g_02",
+      "intent": "wheat_reply",
+      "text": "Eu vi a saca molhada, só isso.",
+      "tags": {},
+      "weight": 1
+    },
+    {
+      "id": "wh_g_03",
+      "intent": "wheat_reply",
+      "text": "Se for verdade, é muita cara de pau.",
+      "tags": {},
+      "weight": 1
+    },
+    {
+      "id": "wh_g_04",
+      "intent": "wheat_reply",
+      "text": "O Osvaldo é esperto. Esperto demais, às vezes.",
+      "tags": {},
+      "weight": 1
+    }
+  ]
+}

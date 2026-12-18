@@ -1,0 +1,672 @@
+{
+  "version": 1,
+  "species": "musgari",
+  "count": 8,
+  "npcs": [
+    {
+      "id": "brasa_musgari_guard_00015_mora",
+      "display_name": "Mora do Rio",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "musgari",
+      "sex": "f",
+      "age": 162,
+      "personality": {
+        "courage": 0.72,
+        "humor": 0.3,
+        "sociability": 0.52,
+        "honesty": 0.81,
+        "temper": 0.52,
+        "generosity": 0.43
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4596,
+            3912
+          ]
+        ],
+        "gate": [
+          [
+            4257,
+            4383
+          ],
+          [
+            3844,
+            3927
+          ],
+          [
+            4691,
+            3931
+          ],
+          [
+            4248,
+            4099
+          ]
+        ],
+        "village": [
+          [
+            4199,
+            4124
+          ],
+          [
+            4332,
+            4112
+          ],
+          [
+            4298,
+            3920
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "mare_musgari_healer_00019_mossu",
+      "display_name": "Mossu do Sal",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "musgari",
+      "sex": "m",
+      "age": 128,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.3,
+        "sociability": 0.79,
+        "honesty": 0.95,
+        "temper": 0.06,
+        "generosity": 0.91
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1149,
+            5177
+          ]
+        ],
+        "clinic": [
+          [
+            1288,
+            5095
+          ]
+        ],
+        "village": [
+          [
+            1059,
+            5232
+          ],
+          [
+            1264,
+            5232
+          ],
+          [
+            1243,
+            5096
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "brisa_musgari_innkeeper_00012_raizel",
+      "display_name": "Mossu",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "musgari",
+      "sex": "m",
+      "age": 218,
+      "personality": {
+        "courage": 0.28,
+        "humor": 0.7,
+        "sociability": 0.85,
+        "honesty": 0.73,
+        "temper": 0.2,
+        "generosity": 0.63
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6909,
+            4992
+          ]
+        ],
+        "inn": [
+          [
+            6905,
+            5077
+          ],
+          [
+            6904,
+            5110
+          ]
+        ],
+        "village": [
+          [
+            6886,
+            5283
+          ],
+          [
+            7027,
+            5253
+          ],
+          [
+            6957,
+            5118
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_musgari_innkeeper_00016_lodo",
+      "display_name": "Raizel da Brasa",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "musgari",
+      "sex": "m",
+      "age": 135,
+      "personality": {
+        "courage": 0.55,
+        "humor": 0.78,
+        "sociability": 0.95,
+        "honesty": 0.49,
+        "temper": 0.41,
+        "generosity": 0.65
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "raspado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            547,
+            966
+          ]
+        ],
+        "inn": [
+          [
+            818,
+            1115
+          ],
+          [
+            825,
+            1075
+          ]
+        ],
+        "village": [
+          [
+            820,
+            1196
+          ],
+          [
+            881,
+            1213
+          ],
+          [
+            859,
+            1139
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "areal_musgari_villager_00012_linae",
+      "display_name": "Mora",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "musgari",
+      "sex": "f",
+      "age": 145,
+      "personality": {
+        "courage": 0.3,
+        "humor": 0.58,
+        "sociability": 0.52,
+        "honesty": 0.73,
+        "temper": 0.41,
+        "generosity": 0.63
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            7491,
+            1923
+          ]
+        ],
+        "village": [
+          [
+            7457,
+            1894
+          ],
+          [
+            7627,
+            1867
+          ],
+          [
+            7558,
+            1713
+          ]
+        ],
+        "market": [
+          [
+            7522,
+            1760
+          ],
+          [
+            7579,
+            1820
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "vale_lua_musgari_innkeeper_00003_mora",
+      "display_name": "Savia da Colina",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "musgari",
+      "sex": "f",
+      "age": 64,
+      "personality": {
+        "courage": 0.27,
+        "humor": 0.85,
+        "sociability": 0.95,
+        "honesty": 0.58,
+        "temper": 0.31,
+        "generosity": 0.58
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "chanel",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            5782,
+            6444
+          ]
+        ],
+        "inn": [
+          [
+            5446,
+            6063
+          ],
+          [
+            5498,
+            6067
+          ]
+        ],
+        "village": [
+          [
+            5508,
+            6251
+          ],
+          [
+            5697,
+            6185
+          ],
+          [
+            5579,
+            6198
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_musgari_guard_00002_musga",
+      "display_name": "Raizel",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "musgari",
+      "sex": "m",
+      "age": 122,
+      "personality": {
+        "courage": 0.9,
+        "humor": 0.26,
+        "sociability": 0.45,
+        "honesty": 0.74,
+        "temper": 0.58,
+        "generosity": 0.41
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            3486,
+            701
+          ]
+        ],
+        "gate": [
+          [
+            3197,
+            1357
+          ],
+          [
+            2739,
+            917
+          ],
+          [
+            3664,
+            964
+          ],
+          [
+            3223,
+            1020
+          ]
+        ],
+        "village": [
+          [
+            3109,
+            1099
+          ],
+          [
+            3191,
+            1099
+          ],
+          [
+            3234,
+            928
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_musgari_innkeeper_00007_folha",
+      "display_name": "Linae da Lua",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "musgari",
+      "sex": "f",
+      "age": 171,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.72,
+        "sociability": 0.95,
+        "honesty": 0.5,
+        "temper": 0.3,
+        "generosity": 0.75
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8278,
+            6332
+          ]
+        ],
+        "inn": [
+          [
+            8095,
+            6284
+          ],
+          [
+            8114,
+            6316
+          ]
+        ],
+        "village": [
+          [
+            8074,
+            6380
+          ],
+          [
+            8239,
+            6411
+          ],
+          [
+            8226,
+            6284
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

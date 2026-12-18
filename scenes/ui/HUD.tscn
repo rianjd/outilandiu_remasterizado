@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://chudscene0001"]
+
+[ext_resource type="Script" uid="uid://d4fkmh7dkay41" path="res://scenes/ui/HUD.gd" id="1_hud"]
+[ext_resource type="Shader" path="res://ui/shaders/vignette.gdshader" id="2_vig"]
+[ext_resource type="Script" path="res://ui/components/OrnateBar.gd" id="3_bar"]
+[ext_resource type="Script" path="res://ui/components/ActionSlot.gd" id="4_slot"]
+[ext_resource type="Texture2D" path="res://images/gui/coin.png" id="5_coin"]
+[ext_resource type="Texture2D" path="res://images/sword_wooden.png" id="6_sword"]
+[ext_resource type="Texture2D" path="res://images/fireball.png" id="7_fire"]
+[ext_resource type="Texture2D" path="res://images/dash_smoke.png" id="8_dash"]
+[ext_resource type="Texture2D" path="res://images/gui/life_potion.png" id="9_potion"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vig"]
+shader = ExtResource("2_vig")
+shader_parameter/tint = Color(0.45, 0.0, 0.03, 1)
+shader_parameter/intensity = 0.0
+shader_parameter/inner = 0.6
+shader_parameter/outer = 1.15
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire"]
+atlas = ExtResource("7_fire")
+region = Rect2(6, 28, 28, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dash"]
+atlas = ExtResource("8_dash")
+region = Rect2(96, 0, 48, 32)
+
+[node name="HUD" type="CanvasLayer" groups=["hud"]]
+script = ExtResource("1_hud")
+
+[node name="Vignette" type="ColorRect" parent="."]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_vig")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="HBoxContainer" parent="."]
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 300.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Portrait" type="PanelContainer" parent="TopLeft"]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"InsetPanel"
+
+[node name="PortraitTex" type="TextureRect" parent="TopLeft/Portrait"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Stats" type="VBoxContainer" parent="TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="NameRow" type="HBoxContainer" parent="TopLeft/Stats"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="TopLeft/Stats/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+text = "Aventureiro"
+
+[node name="LevelLabel" type="Label" parent="TopLeft/Stats/NameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"HudLabel"
+theme_override_colors/font_color = Color(0.941, 0.827, 0.541, 1)
+theme_override_font_sizes/font_size = 13
+text = "Nv 1"
+
+[node name="HealthBar" type="Control" parent="TopLeft/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(192, 24)
+layout_mode = 2
+script = ExtResource("3_bar")
+fill_color = Color(0.784, 0.263, 0.227, 1)
+
+[node name="HungerBar" type="Control" parent="TopLeft/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(192, 24)
+layout_mode = 2
+script = ExtResource("3_bar")
+fill_color = Color(0.851, 0.565, 0.18, 1)
+
+[node name="StaminaBar" type="Control" parent="TopLeft/Stats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(192, 24)
+layout_mode = 2
+script = ExtResource("3_bar")
+fill_color = Color(0.435, 0.682, 0.333, 1)
+
+[node name="TopRight" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 110.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="MoneyPanel" type="PanelContainer" parent="TopRight"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"HudPanel"
+
+[node name="Row" type="HBoxContainer" parent="TopRight/MoneyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CoinIcon" type="TextureRect" parent="TopRight/MoneyPanel/Row"]
+texture_filter = 1
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+texture = ExtResource("5_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="TopRight/MoneyPanel/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+text = "0"
+
+[node name="TimePanel" type="PanelContainer" parent="TopRight"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"HudPanel"
+
+[node name="TimeLabel" type="Label" parent="TopRight/TimePanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudLabel"
+theme_override_font_sizes/font_size = 13
+text = "Dia"
+
+[node name="ActionBar" type="VBoxContainer" parent="."]
+modulate = Color(1, 1, 1, 0.82)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -90.0
+offset_right = 50.0
+offset_bottom = 90.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="SwordSlot" type="Control" parent="ActionBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(37, 37)
+layout_mode = 2
+tooltip_text = "Espada"
+script = ExtResource("4_slot")
+icon = ExtResource("6_sword")
+key_text = "Z"
+
+[node name="FireSlot" type="Control" parent="ActionBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(37, 37)
+layout_mode = 2
+tooltip_text = "Bola de fogo"
+script = ExtResource("4_slot")
+icon = SubResource("AtlasTexture_fire")
+key_text = "X"
+
+[node name="DashSlot" type="Control" parent="ActionBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(37, 37)
+layout_mode = 2
+tooltip_text = "Esquiva"
+script = ExtResource("4_slot")
+icon = SubResource("AtlasTexture_dash")
+key_text = "F"
+
+[node name="PotionSlot" type="Control" parent="ActionBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(37, 37)
+layout_mode = 2
+tooltip_text = "Poção de vida"
+script = ExtResource("4_slot")
+icon = ExtResource("9_potion")
+key_text = "E"
+count = 0
+
+[node name="InteractHint" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -104.0
+offset_right = 150.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"HudLabel"
+text = "Pressione F para interagir"
+horizontal_alignment = 1
+
+[node name="ItemLog" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -260.0
+offset_right = -14.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 2
+
+[node name="MessageArea" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 120.0
+offset_right = 260.0
+offset_bottom = 320.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 8

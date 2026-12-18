@@ -1,0 +1,81 @@
+{
+  "intent": "request_ready_open",
+  "count": 8,
+  "entries": [
+    {
+      "id": "reqo_01",
+      "intent": "request_ready_open",
+      "text": "Trouxe o {item}? Tô esperando.",
+      "tags": {},
+      "weight": 2,
+      "actions": [
+        "nod"
+      ]
+    },
+    {
+      "id": "reqo_02",
+      "intent": "request_ready_open",
+      "text": "E aí, conseguiu o {item}?",
+      "tags": {},
+      "weight": 2
+    },
+    {
+      "id": "reqo_03",
+      "intent": "request_ready_open",
+      "text": "Se trouxe o {item}, pode entregar.",
+      "tags": {},
+      "weight": 1
+    },
+    {
+      "id": "reqo_04",
+      "intent": "request_ready_open",
+      "text": "Tá com o {item}? Tô precisando.",
+      "tags": {},
+      "weight": 1
+    },
+    {
+      "id": "reqo_05",
+      "intent": "request_ready_open",
+      "text": "Lembrou do {item}? Que bom.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "reqo_06",
+      "intent": "request_ready_open",
+      "text": "Põe aqui o {item} que eu vejo.",
+      "tags": {},
+      "weight": 1
+    },
+    {
+      "id": "reqo_07",
+      "intent": "request_ready_open",
+      "text": "Opa, chegou. Tava esperando.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 2
+    },
+    {
+      "id": "reqo_08",
+      "intent": "request_ready_open",
+      "text": "Você trouxe? Fala sério.",
+      "tags": {
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1
+    }
+  ]
+}

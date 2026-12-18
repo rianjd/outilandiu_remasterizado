@@ -1,0 +1,714 @@
+{
+  "version": 1,
+  "species": "velados",
+  "count": 9,
+  "npcs": [
+    {
+      "id": "brasa_velados_healer_00004_mim",
+      "display_name": "Mim",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "velados",
+      "sex": "f",
+      "age": 51,
+      "personality": {
+        "courage": 0.42,
+        "humor": 0.51,
+        "sociability": 0.72,
+        "honesty": 0.84,
+        "temper": 0.06,
+        "generosity": 0.95
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4095,
+            4352
+          ]
+        ],
+        "clinic": [
+          [
+            4352,
+            3889
+          ]
+        ],
+        "village": [
+          [
+            4114,
+            4045
+          ],
+          [
+            4363,
+            4076
+          ],
+          [
+            4246,
+            3935
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "mare_velados_villager_00001_vago",
+      "display_name": "Nil da Mata",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "velados",
+      "sex": "m",
+      "age": 39,
+      "personality": {
+        "courage": 0.34,
+        "humor": 0.58,
+        "sociability": 0.52,
+        "honesty": 0.63,
+        "temper": 0.45,
+        "generosity": 0.49
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "cacheado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1307,
+            5539
+          ]
+        ],
+        "village": [
+          [
+            1072,
+            5195
+          ],
+          [
+            1277,
+            5228
+          ],
+          [
+            1169,
+            5140
+          ]
+        ],
+        "market": [
+          [
+            1118,
+            5164
+          ],
+          [
+            1167,
+            5172
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "raiz_velados_villager_00001_nemo",
+      "display_name": "Sussur",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "velados",
+      "sex": "m",
+      "age": 16,
+      "personality": {
+        "courage": 0.37,
+        "humor": 0.59,
+        "sociability": 0.66,
+        "honesty": 0.61,
+        "temper": 0.53,
+        "generosity": 0.56
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6026,
+            1455
+          ]
+        ],
+        "village": [
+          [
+            6128,
+            1656
+          ],
+          [
+            6294,
+            1654
+          ],
+          [
+            6253,
+            1533
+          ]
+        ],
+        "market": [
+          [
+            6162,
+            1557
+          ],
+          [
+            6161,
+            1586
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "brisa_velados_villager_00004_vago",
+      "display_name": "Nil",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "velados",
+      "sex": "m",
+      "age": 46,
+      "personality": {
+        "courage": 0.38,
+        "humor": 0.35,
+        "sociability": 0.75,
+        "honesty": 0.64,
+        "temper": 0.38,
+        "generosity": 0.61
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7227,
+            4990
+          ]
+        ],
+        "village": [
+          [
+            6888,
+            5211
+          ],
+          [
+            7012,
+            5285
+          ],
+          [
+            6962,
+            5099
+          ]
+        ],
+        "market": [
+          [
+            6948,
+            5199
+          ],
+          [
+            7023,
+            5169
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "pedrafria_velados_villager_00003_nula",
+      "display_name": "Nil do Norte",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "velados",
+      "sex": "m",
+      "age": 38,
+      "personality": {
+        "courage": 0.49,
+        "humor": 0.43,
+        "sociability": 0.53,
+        "honesty": 0.56,
+        "temper": 0.54,
+        "generosity": 0.47
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "longo_m",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            780,
+            1177
+          ]
+        ],
+        "village": [
+          [
+            751,
+            1186
+          ],
+          [
+            964,
+            1215
+          ],
+          [
+            907,
+            1097
+          ]
+        ],
+        "market": [
+          [
+            824,
+            1174
+          ],
+          [
+            878,
+            1234
+          ]
+        ]
+      },
+      "village": "pedrafria"
+    },
+    {
+      "id": "areal_velados_blacksmith_00002_sablea",
+      "display_name": "Nula",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "velados",
+      "sex": "f",
+      "age": 23,
+      "personality": {
+        "courage": 0.69,
+        "humor": 0.41,
+        "sociability": 0.43,
+        "honesty": 0.84,
+        "temper": 0.43,
+        "generosity": 0.48
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7368,
+            1602
+          ]
+        ],
+        "forge": [
+          [
+            7778,
+            1604
+          ]
+        ],
+        "village": [
+          [
+            7477,
+            1894
+          ],
+          [
+            7655,
+            1788
+          ],
+          [
+            7564,
+            1715
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "limoeiro_velados_blacksmith_00002_nula",
+      "display_name": "Nula da Brasa",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "velados",
+      "sex": "f",
+      "age": 58,
+      "personality": {
+        "courage": 0.57,
+        "humor": 0.33,
+        "sociability": 0.49,
+        "honesty": 0.84,
+        "temper": 0.45,
+        "generosity": 0.36
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            2077,
+            1226
+          ]
+        ],
+        "forge": [
+          [
+            2030,
+            1446
+          ]
+        ],
+        "village": [
+          [
+            1753,
+            1583
+          ],
+          [
+            1822,
+            1638
+          ],
+          [
+            1790,
+            1581
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_velados_blacksmith_00007_mim",
+      "display_name": "Vela",
+      "role": "blacksmith",
+      "role_label": "ferreiro",
+      "species": "velados",
+      "sex": "f",
+      "age": 70,
+      "personality": {
+        "courage": 0.61,
+        "humor": 0.35,
+        "sociability": 0.3,
+        "honesty": 0.92,
+        "temper": 0.39,
+        "generosity": 0.4
+      },
+      "values": [
+        "ofício",
+        "qualidade",
+        "força"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "metais",
+        "armas",
+        "ferramentas"
+      ],
+      "limits": [
+        "não entrega arma ruim"
+      ],
+      "seed_phrases": [
+        "Metal não mente.",
+        "Bom aço leva tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 102
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5868,
+            5883
+          ]
+        ],
+        "forge": [
+          [
+            5764,
+            6047
+          ]
+        ],
+        "village": [
+          [
+            5485,
+            6183
+          ],
+          [
+            5600,
+            6240
+          ],
+          [
+            5622,
+            6170
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "porto_sal_velados_villager_00015_nemo",
+      "display_name": "Vago",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "velados",
+      "sex": "m",
+      "age": 61,
+      "personality": {
+        "courage": 0.39,
+        "humor": 0.52,
+        "sociability": 0.71,
+        "honesty": 0.49,
+        "temper": 0.27,
+        "generosity": 0.45
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8361,
+            6522
+          ]
+        ],
+        "village": [
+          [
+            8143,
+            6398
+          ],
+          [
+            8233,
+            6387
+          ],
+          [
+            8243,
+            6365
+          ]
+        ],
+        "market": [
+          [
+            8200,
+            6379
+          ],
+          [
+            8213,
+            6390
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

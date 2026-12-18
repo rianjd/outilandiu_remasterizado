@@ -1,0 +1,105 @@
+{
+ "id": "goblin_king",
+ "cell": [
+  84,
+  58
+ ],
+ "anchor": [
+  42,
+  56
+ ],
+ "body_height": 40,
+ "anims": {
+  "idle_right": {
+   "row": 0,
+   "frames": 6,
+   "fps": 6,
+   "loop": true
+  },
+  "attack_right": {
+   "row": 1,
+   "frames": 12,
+   "fps": 12,
+   "loop": false
+  },
+  "walk_right": {
+   "row": 2,
+   "frames": 6,
+   "fps": 9,
+   "loop": true
+  },
+  "idle_down": {
+   "row": 3,
+   "frames": 6,
+   "fps": 6,
+   "loop": true
+  },
+  "attack_down": {
+   "row": 4,
+   "frames": 12,
+   "fps": 12,
+   "loop": false
+  },
+  "walk_down": {
+   "row": 5,
+   "frames": 6,
+   "fps": 9,
+   "loop": true
+  },
+  "idle_up": {
+   "row": 6,
+   "frames": 6,
+   "fps": 6,
+   "loop": true
+  },
+  "attack_up": {
+   "row": 7,
+   "frames": 12,
+   "fps": 12,
+   "loop": false
+  },
+  "walk_up": {
+   "row": 8,
+   "frames": 6,
+   "fps": 9,
+   "loop": true
+  },
+  "idle_left": {
+   "row": 9,
+   "frames": 6,
+   "fps": 6,
+   "loop": true
+  },
+  "attack_left": {
+   "row": 10,
+   "frames": 12,
+   "fps": 12,
+   "loop": false
+  },
+  "walk_left": {
+   "row": 11,
+   "frames": 6,
+   "fps": 9,
+   "loop": true
+  },
+  "hurt_right": {
+   "row": 12,
+   "frames": 3,
+   "fps": 12,
+   "loop": false
+  },
+  "hurt_left": {
+   "row": 13,
+   "frames": 3,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 14,
+   "frames": 5,
+   "fps": 8,
+   "loop": false
+  }
+ },
+ "generated_by": "tools/sprites/build_sprites.py"
+}

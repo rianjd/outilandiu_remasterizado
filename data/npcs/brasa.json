@@ -1,0 +1,721 @@
+{
+  "version": 1,
+  "description": "NPCs únicos da vila central (piloto do sistema vivo, .claude/TODO_NPC_SISTEMA.md). Cada um tem identidade (personalidade, valores, vínculos), visual (corpo + peças do SpriteLibrary, cor do cabelo) e lugares da vila em px do mundo. A rotina vem de data/world/routines.json pelo papel (role); a chave de 'places' é o 'location' do bloco da rotina. Vários pontos num lugar = o NPC alterna entre eles.",
+  "village_center": [
+    4264,
+    4024
+  ],
+  "npcs": [
+    {
+      "id": "brasa_tome",
+      "display_name": "Tomé",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "human",
+      "sex": "m",
+      "age": 52,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.7,
+        "sociability": 0.6,
+        "honesty": 0.9,
+        "temper": 0.3,
+        "generosity": 0.7
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho honesto"
+      ],
+      "bonds": {
+        "brasa_osvaldo": "amigo de infância",
+        "brasa_brida": "confia"
+      },
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "nunca rouba",
+        "não sai da vila à noite"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Chuva boa é chuva na hora certa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4597,
+            3898
+          ]
+        ],
+        "farm": [
+          [
+            4552,
+            4002
+          ],
+          [
+            4572,
+            4002
+          ],
+          [
+            4592,
+            4002
+          ],
+          [
+            4552,
+            4022
+          ],
+          [
+            4572,
+            4022
+          ]
+        ],
+        "village": [
+          [
+            4176,
+            4060
+          ],
+          [
+            4300,
+            4060
+          ]
+        ]
+      },
+      "village": "brasa",
+      "story": "Tomé conhece brasa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A terra guarda o que ninguém conta.",
+      "rumor_lines": [
+        "Ouvi dizer que o Tomé viu uma luz estranha na mina velha. Desde então ele anda calado.",
+        "Você já falou com o Tomé? Dizem que ele viu uma luz na mina velha de noite."
+      ],
+      "rumor_fact": "luz_mina_velha"
+    },
+    {
+      "id": "brasa_brida",
+      "display_name": "Brida",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "human",
+      "sex": "f",
+      "age": 34,
+      "rumor_lines": [
+        "A Brida não deixa passar nada na porteira. Dizem que ela conhece cada marca de bota da vila.",
+        "Se algo some, é melhor falar com a Brida antes que ela descubra sozinha."
+      ],
+      "personality": {
+        "courage": 0.9,
+        "humor": 0.3,
+        "sociability": 0.4,
+        "honesty": 0.8,
+        "temper": 0.6,
+        "generosity": 0.5
+      },
+      "values": [
+        "dever",
+        "a vila acima de tudo"
+      ],
+      "bonds": {
+        "brasa_tome": "protege",
+        "brasa_osvaldo": "confia"
+      },
+      "knowledge": [
+        "monstros",
+        "caminhos",
+        "fronteira"
+      ],
+      "limits": [
+        "nunca abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Ogro não bate na porta."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            3976,
+            4282
+          ]
+        ],
+        "gate": [
+          [
+            4264,
+            4400
+          ],
+          [
+            3830,
+            3970
+          ],
+          [
+            4700,
+            3990
+          ],
+          [
+            4264,
+            4060
+          ]
+        ],
+        "village": [
+          [
+            4230,
+            4100
+          ]
+        ]
+      },
+      "village": "brasa",
+      "story": "Brida conhece brasa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "O posto vê mais do que a praça."
+    },
+    {
+      "id": "brasa_osvaldo",
+      "display_name": "Osvaldo",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "human",
+      "sex": "m",
+      "age": 45,
+      "rumor_lines": [
+        "O Osvaldo tem conversa para tudo. Dizem que as contas dele nunca fecham do mesmo jeito.",
+        "Se precisa de qualquer coisa, o Osvaldo vende. Só confira o troco."
+      ],
+      "personality": {
+        "courage": 0.3,
+        "humor": 0.8,
+        "sociability": 0.9,
+        "honesty": 0.5,
+        "temper": 0.4,
+        "generosity": 0.4
+      },
+      "values": [
+        "lucro",
+        "boa conversa"
+      ],
+      "bonds": {
+        "brasa_tome": "amigo de infância",
+        "brasa_brida": "acha que ela exagera"
+      },
+      "knowledge": [
+        "preços",
+        "viajantes",
+        "rumores"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço, até conversa.",
+        "Viajante traz notícia e moeda."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4432,
+            3914
+          ]
+        ],
+        "market": [
+          [
+            4320,
+            4020
+          ],
+          [
+            4350,
+            4010
+          ]
+        ],
+        "village": [
+          [
+            4200,
+            4000
+          ]
+        ]
+      },
+      "village": "brasa",
+      "story": "Osvaldo conhece brasa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "Cada preço esconde uma promessa."
+    },
+    {
+      "id": "brasa_seer_sera",
+      "display_name": "Sera",
+      "role": "seer",
+      "role_label": "vidente",
+      "species": "mage",
+      "sex": "f",
+      "age": 68,
+      "rumor_lines": [
+        "A Sera sabe mais do que diz. Dizem que ela sente quando o ar muda.",
+        "Quando a Sera fica calada, é porque já viu alguma coisa."
+      ],
+      "personality": {
+        "courage": 0.6,
+        "humor": 0.4,
+        "sociability": 0.5,
+        "honesty": 0.9,
+        "temper": 0.3,
+        "generosity": 0.7
+      },
+      "values": [
+        "verdade",
+        "memória",
+        "vizinhança"
+      ],
+      "bonds": {
+        "brasa_brida": "confia"
+      },
+      "knowledge": [
+        "all_seeing",
+        "rumores",
+        "passado"
+      ],
+      "limits": [
+        "não revela tudo de uma vez"
+      ],
+      "seed_phrases": [
+        "O mundo deixa marcas.",
+        "Eu vejo o que volta."
+      ],
+      "story": "Sera chegou a Brasa depois da Ruptura e passou anos ouvindo os moradores. Hoje guarda relatos antigos perto da praça.",
+      "secret": "Ela sabe que a luz da mina acompanha quem tenta esconder a verdade.",
+      "look": {
+        "body": "mage",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "chanel",
+        "outfit": "gorro"
+      },
+      "places": {
+        "home": [
+          [
+            4310,
+            4040
+          ]
+        ],
+        "village": [
+          [
+            4264,
+            4024
+          ],
+          [
+            4300,
+            4060
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_villager_lia",
+      "display_name": "LiaHuma",
+      "role": "villager",
+      "role_label": "moradora",
+      "species": "human",
+      "sex": "f",
+      "age": 29,
+      "personality": {
+        "courage": 0.6,
+        "humor": 0.7,
+        "sociability": 0.8,
+        "honesty": 0.8,
+        "temper": 0.3,
+        "generosity": 0.7
+      },
+      "values": [
+        "vizinhança",
+        "família"
+      ],
+      "bonds": {
+        "brasa_tome": "ajuda na roça"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "não abandona ninguém"
+      ],
+      "seed_phrases": [
+        "A vila se ajuda.",
+        "Quem cala também conta."
+      ],
+      "story": "LiaHuma nasceu em Brasa e conhece cada porta da praça. Ela ajuda Tomé quando a colheita aperta.",
+      "secret": "Ela viu alguém apagar pegadas perto da cerca.",
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4250,
+            4080
+          ]
+        ],
+        "village": [
+          [
+            4200,
+            4040
+          ],
+          [
+            4300,
+            4020
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_fisher_nico",
+      "display_name": "NicoHuma",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "human",
+      "sex": "m",
+      "age": 38,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.6,
+        "sociability": 0.6,
+        "honesty": 0.8,
+        "temper": 0.4,
+        "generosity": 0.6
+      },
+      "values": [
+        "rio",
+        "família",
+        "paciência"
+      ],
+      "bonds": {
+        "brasa_seer_sera": "confia"
+      },
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não pesca água escura"
+      ],
+      "seed_phrases": [
+        "Rio fala baixo.",
+        "Peixe some antes da tempestade."
+      ],
+      "story": "NicoHuma aprendeu a pescar com o pai e conhece o rio melhor que a estrada. Hoje evita a parte escura.",
+      "secret": "Ele viu uma luz subir da água durante a noite.",
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "raspado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4350,
+            4100
+          ]
+        ],
+        "village": [
+          [
+            4320,
+            4060
+          ]
+        ],
+        "river": [
+          [
+            4380,
+            4140
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_lider",
+      "display_name": "Doran",
+      "role": "leader",
+      "role_label": "Prefeito",
+      "species": "human",
+      "sex": "m",
+      "age": 58,
+      "personality": {
+        "courage": 0.6,
+        "humor": 0.4,
+        "sociability": 0.5,
+        "honesty": 0.9,
+        "temper": 0.4,
+        "generosity": 0.6
+      },
+      "values": [
+        "ordem",
+        "trabalho honesto",
+        "a vila"
+      ],
+      "bonds": {
+        "brasa_brida": "confia",
+        "brasa_tome": "consulta"
+      },
+      "knowledge": [
+        "village_affairs",
+        "rumores",
+        "decreto"
+      ],
+      "limits": [
+        "não abandona a vila"
+      ],
+      "seed_phrases": [
+        "A vila vem antes do orgulho.",
+        "Trabalho sem palavra não vale."
+      ],
+      "story": "Doran governa Brasa desde que a antiga sede caiu. Ele carrega o peso de cada colheita ruim.",
+      "secret": "Ele sabe que a cerca foi arrombada por alguém com chave.",
+      "rumor_lines": [
+        "A vila precisa de mãos firmes.",
+        "Quem ajuda Brasa ganha meu respeito."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair_style": "curto",
+        "outfit": "tunica",
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ]
+      },
+      "places": {
+        "hall": [
+          [
+            4264,
+            4024
+          ]
+        ],
+        "village": [
+          [
+            4184,
+            4024
+          ],
+          [
+            4344,
+            4024
+          ]
+        ],
+        "home": [
+          [
+            4384,
+            4104
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_mira",
+      "display_name": "Mira",
+      "role": "villager",
+      "role_label": "estudiosa",
+      "species": "human",
+      "sex": "f",
+      "age": 29,
+      "personality": {
+        "courage": 0.6,
+        "humor": 0.5,
+        "sociability": 0.7,
+        "honesty": 0.9,
+        "temper": 0.3,
+        "generosity": 0.6
+      },
+      "values": [
+        "conhecimento",
+        "rio",
+        "verdade"
+      ],
+      "bonds": {
+        "brasa_lider": "confia",
+        "brasa_bruno": "amiga de infância",
+        "brasa_seer_sera": "mestra"
+      },
+      "knowledge": [
+        "água",
+        "minerais",
+        "histórias antigas",
+        "ervas"
+      ],
+      "limits": [
+        "não mente sobre descobertas",
+        "não entra na mina sem luz"
+      ],
+      "seed_phrases": [
+        "A água lembra o que a pedra esconde.",
+        "Um rio escuro é um aviso, não um mistério."
+      ],
+      "story": "Mira estuda as águas de Brasa desde criança. Aprendeu com a vidente Sera a ouvir as pedras e desconfia que a mina velha e o rio sempre estiveram ligados.",
+      "secret": "Ela já viu marcas de ferrugem e metais na água muito antes de a mina reabrir, mas tinha medo de que ninguém acreditasse.",
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.2,
+          0.12,
+          0.08
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4200,
+            4020
+          ]
+        ],
+        "village": [
+          [
+            4264,
+            4024
+          ],
+          [
+            4300,
+            4060
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brasa_bruno",
+      "display_name": "Bruno",
+      "role": "villager",
+      "role_label": "minerador",
+      "species": "human",
+      "sex": "m",
+      "age": 41,
+      "personality": {
+        "courage": 0.7,
+        "humor": 0.4,
+        "sociability": 0.4,
+        "honesty": 0.8,
+        "temper": 0.5,
+        "generosity": 0.5
+      },
+      "values": [
+        "trabalho",
+        "lealdade",
+        "segurança da mina"
+      ],
+      "bonds": {
+        "brasa_mira": "amiga de infância",
+        "brasa_brida": "confia",
+        "brasa_lider": "respeita"
+      },
+      "knowledge": [
+        "mineração",
+        "túneis",
+        "pedras",
+        "contrabando"
+      ],
+      "limits": [
+        "não abandona companheiro na mina",
+        "não confia em Osvaldo"
+      ],
+      "seed_phrases": [
+        "A pedra range antes de cair.",
+        "Quem desce na mina sabe quem é quem."
+      ],
+      "story": "Bruno trabalhou na mina velha até o desabamento. Conhece cada galeria e passagem de Brasa e ficou preso na fenda quando tentou marcar o caminho.",
+      "secret": "Ele viu Osvaldo e homens armados passando caixas sem registro pela Fenda do Fluxo e guardou uma marca de carvão no mapa antigo.",
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.15,
+          0.1,
+          0.08
+        ],
+        "hair_style": "raspado",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4330,
+            4050
+          ]
+        ],
+        "village": [
+          [
+            4300,
+            4060
+          ],
+          [
+            4176,
+            4060
+          ]
+        ]
+      },
+      "village": "brasa"
+    }
+  ]
+}

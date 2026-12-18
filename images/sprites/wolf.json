@@ -1,0 +1,93 @@
+{
+ "id": "wolf",
+ "cell": [
+  44,
+  58
+ ],
+ "anchor": [
+  22,
+  56
+ ],
+ "body_height": 38,
+ "anims": {
+  "idle_down": {
+   "row": 0,
+   "frames": 1,
+   "fps": 1,
+   "loop": true
+  },
+  "idle_left": {
+   "row": 1,
+   "frames": 1,
+   "fps": 1,
+   "loop": true
+  },
+  "idle_right": {
+   "row": 2,
+   "frames": 1,
+   "fps": 1,
+   "loop": true
+  },
+  "idle_up": {
+   "row": 3,
+   "frames": 1,
+   "fps": 1,
+   "loop": true
+  },
+  "walk_down": {
+   "row": 4,
+   "frames": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "walk_left": {
+   "row": 5,
+   "frames": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "walk_right": {
+   "row": 6,
+   "frames": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "walk_up": {
+   "row": 7,
+   "frames": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "attack_up": {
+   "row": 8,
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  "attack_left": {
+   "row": 9,
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  "attack_right": {
+   "row": 10,
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  "attack_down": {
+   "row": 11,
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  "death": {
+   "row": 12,
+   "frames": 6,
+   "fps": 8,
+   "loop": false
+  }
+ },
+ "generated_by": "tools/sprites/build_sprites.py"
+}

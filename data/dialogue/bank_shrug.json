@@ -1,0 +1,402 @@
+{
+  "intent": "shrug",
+  "count": 26,
+  "entries": [
+    {
+      "id": "shru_8200ea7d66",
+      "intent": "shrug",
+      "text": "Tá.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_5e5599799b",
+      "intent": "shrug",
+      "text": "Certo.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_e42ee82e60",
+      "intent": "shrug",
+      "text": "Beleza.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_ed7e72a666",
+      "intent": "shrug",
+      "text": "Deixa assim então.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_97c0164713",
+      "intent": "shrug",
+      "text": "Como quiser.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_b514985ea4",
+      "intent": "shrug",
+      "text": "Tanto faz.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_c373753c5b",
+      "intent": "shrug",
+      "text": "Não era importante.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_6fb5d895dd",
+      "intent": "shrug",
+      "text": "Tá bom, tá bom.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_8e0721ad59",
+      "intent": "shrug",
+      "text": "Sei lá.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_6c5ae3c780",
+      "intent": "shrug",
+      "text": "Vamos deixar isso pra lá.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_230a9d627a",
+      "intent": "shrug",
+      "text": "Pronto, então.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_6d1ca1a201",
+      "intent": "shrug",
+      "text": "Não vou insistir.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_d265cb191a",
+      "intent": "shrug",
+      "text": "Amanhã a gente vê.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_2ef83dfca3",
+      "intent": "shrug",
+      "text": "Tá resolvido.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_926339bf8f",
+      "intent": "shrug",
+      "text": "Melhor mesmo.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_cd3b9177c1",
+      "intent": "shrug",
+      "text": "Não tinha nada demais.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_2875ce307d",
+      "intent": "shrug",
+      "text": "Fica quieto, então.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_04754a1d0f",
+      "intent": "shrug",
+      "text": "Certo, esquece.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_40e0549ac2",
+      "intent": "shrug",
+      "text": "Tá tudo bem.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_a7ea6fc3ec",
+      "intent": "shrug",
+      "text": "Valeu de todo jeito.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "shru_liv_a30b1ed76b",
+      "intent": "shrug",
+      "text": "Sei lá. Pergunta pra quem entende.",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "next": [
+        {
+          "label": "Tá.",
+          "replies": [
+            {
+              "text": "Boa sorte.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        },
+        {
+          "label": "Valeu.",
+          "replies": [
+            {
+              "text": "Tanto faz.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shru_liv_3364f026fb",
+      "intent": "shrug",
+      "text": "Não sei, viu. Sério.",
+      "tags": {
+        "relation": [
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "next": [
+        {
+          "label": "Tudo bem.",
+          "replies": [
+            {
+              "text": "Se eu souber, te falo.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        },
+        {
+          "label": "Obrigado.",
+          "replies": [
+            {
+              "text": "Tanto faz.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shru_liv_5e47cf2ed0",
+      "intent": "shrug",
+      "text": "Não sei.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "next": [
+        {
+          "label": "Tá bom.",
+          "replies": [
+            {
+              "text": "Pois é.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        },
+        {
+          "label": "Até.",
+          "replies": [
+            {
+              "text": "Tanto faz.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shru_liv_b1c9deef11",
+      "intent": "shrug",
+      "text": "Não tenho resposta pra isso hoje.",
+      "tags": {
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "next": [
+        {
+          "label": "Descansa.",
+          "replies": [
+            {
+              "text": "Vou tentar.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        },
+        {
+          "label": "Boa noite.",
+          "replies": [
+            {
+              "text": "Tanto faz.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shru_liv_85e9e23b9e",
+      "intent": "shrug",
+      "text": "Aqui as coisas mudam. Não dá pra saber.",
+      "tags": {
+        "village": [
+          "areal"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "next": [
+        {
+          "label": "Entendo.",
+          "replies": [
+            {
+              "text": "Pois é.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        },
+        {
+          "label": "Até.",
+          "replies": [
+            {
+              "text": "Tanto faz.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shru_liv_6943c231ef",
+      "intent": "shrug",
+      "text": "Shh. Não é hora.",
+      "tags": {
+        "trust_max": 9
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "next": [
+        {
+          "label": "Tá.",
+          "replies": [
+            {
+              "text": "Bom.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        },
+        {
+          "label": "Até.",
+          "replies": [
+            {
+              "text": "Tanto faz.",
+              "effects": {
+                "trust": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

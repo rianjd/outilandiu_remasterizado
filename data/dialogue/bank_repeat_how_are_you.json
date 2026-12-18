@@ -1,0 +1,134 @@
+{
+  "intent": "repeat_how_are_you",
+  "count": 8,
+  "entries": [
+    {
+      "id": "repe_liv_3989dce98f",
+      "intent": "repeat_how_are_you",
+      "text": "Como eu disse, cansado,",
+      "tags": {
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "mood": [
+          "tired"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_23e4c3ad61",
+      "intent": "repeat_how_are_you",
+      "text": "Como eu falei, tô bem:",
+      "tags": {
+        "mood": [
+          "happy"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "mood": [
+          "happy"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_42d7aba0ce",
+      "intent": "repeat_how_are_you",
+      "text": "De novo? Tô bem, obrigado.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_a6869007c1",
+      "intent": "repeat_how_are_you",
+      "text": "Como eu disse,",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1
+      }
+    },
+    {
+      "id": "repe_liv_3829623c7f",
+      "intent": "repeat_how_are_you",
+      "text": "Você tá bem? Já perguntou isso!",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_9739939c44",
+      "intent": "repeat_how_are_you",
+      "text": "Já respondi. Ainda estou do mesmo jeito.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    },
+    {
+      "id": "repe_liv_16f4f7ba0a",
+      "intent": "repeat_how_are_you",
+      "text": "Pergunta outra coisa, vai.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    },
+    {
+      "id": "repe_liv_23d244d1ac",
+      "intent": "repeat_how_are_you",
+      "text": "Mais uma vez? Tô bem. Sério.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    }
+  ]
+}

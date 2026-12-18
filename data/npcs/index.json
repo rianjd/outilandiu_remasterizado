@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "villages": [
+    "brasa",
+    "mare",
+    "raiz",
+    "brisa",
+    "pedrafria",
+    "areal",
+    "limoeiro",
+    "vale_lua",
+    "forjapreta",
+    "porto_sal"
+  ],
+  "total_npcs": 422,
+  "by_species": {
+    "ambaro": 38,
+    "aurino": 35,
+    "brennan": 33,
+    "cauri": 24,
+    "cinzento": 21,
+    "dragon": 14,
+    "dwarf": 15,
+    "fairy": 15,
+    "ferano": 16,
+    "ferrugem": 13,
+    "glaciani": 10,
+    "human": 30,
+    "ignari": 11,
+    "lunari": 11,
+    "mage": 14,
+    "marechal": 10,
+    "musgari": 11,
+    "pedrino": 10,
+    "ribeirino": 14,
+    "salino": 13,
+    "sibilantes": 12,
+    "umbrali": 13,
+    "velados": 12,
+    "verdanos": 13,
+    "vultari": 14
+  },
+  "by_village": {
+    "brasa": 51,
+    "mare": 35,
+    "raiz": 35,
+    "brisa": 35,
+    "pedrafria": 35,
+    "areal": 35,
+    "limoeiro": 35,
+    "vale_lua": 29,
+    "forjapreta": 35,
+    "porto_sal": 29,
+    "porto": 34,
+    "vale": 34
+  },
+  "race_files": [
+    "race_ambaro.json",
+    "race_aurino.json",
+    "race_brennan.json",
+    "race_cauri.json",
+    "race_cinzento.json",
+    "race_dragon.json",
+    "race_dwarf.json",
+    "race_fairy.json",
+    "race_ferano.json",
+    "race_ferrugem.json",
+    "race_glaciani.json",
+    "race_human.json",
+    "race_ignari.json",
+    "race_lunari.json",
+    "race_mage.json",
+    "race_marechal.json",
+    "race_musgari.json",
+    "race_pedrino.json",
+    "race_ribeirino.json",
+    "race_salino.json",
+    "race_sibilantes.json",
+    "race_umbrali.json",
+    "race_velados.json",
+    "race_verdanos.json",
+    "race_vultari.json"
+  ],
+  "villages_meta": [
+    {
+      "id": "areal",
+      "name": "Posto Areal",
+      "center": [
+        7600,
+        1800
+      ],
+      "biome": "desert",
+      "file": "areal.json",
+      "count": 35
+    },
+    {
+      "id": "brasa",
+      "name": "brasa",
+      "center": [
+        4264,
+        4024
+      ],
+      "biome": "grass",
+      "file": "brasa.json",
+      "count": 51
+    },
+    {
+      "id": "brisa",
+      "name": "Vila Brisa",
+      "center": [
+        7000,
+        5200
+      ],
+      "biome": "grass",
+      "file": "brisa.json",
+      "count": 35
+    },
+    {
+      "id": "forjapreta",
+      "name": "Forja Preta",
+      "center": [
+        3200,
+        1000
+      ],
+      "biome": "grass",
+      "file": "forjapreta.json",
+      "count": 35
+    },
+    {
+      "id": "limoeiro",
+      "name": "Vila Limoeiro",
+      "center": [
+        1800,
+        1600
+      ],
+      "biome": "swamp",
+      "file": "limoeiro.json",
+      "count": 35
+    },
+    {
+      "id": "mare",
+      "name": "Vila Maré",
+      "center": [
+        1200,
+        5200
+      ],
+      "biome": "grass",
+      "file": "mare.json",
+      "count": 35
+    },
+    {
+      "id": "pedrafria",
+      "name": "Aldeia Pedrafria",
+      "center": [
+        900,
+        1200
+      ],
+      "biome": "snow",
+      "file": "pedrafria.json",
+      "count": 35
+    },
+    {
+      "id": "porto_sal",
+      "name": "Porto Sal",
+      "center": [
+        8200,
+        6400
+      ],
+      "biome": "grass",
+      "file": "porto_sal.json",
+      "count": 29
+    },
+    {
+      "id": "raiz",
+      "name": "Vila Raiz",
+      "center": [
+        6200,
+        1600
+      ],
+      "biome": "grass",
+      "file": "raiz.json",
+      "count": 35
+    },
+    {
+      "id": "vale_lua",
+      "name": "Vale da Lua",
+      "center": [
+        5600,
+        6200
+      ],
+      "biome": "grass",
+      "file": "vale_lua.json",
+      "count": 29
+    }
+  ]
+}

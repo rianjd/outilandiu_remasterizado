@@ -1,0 +1,174 @@
+{
+  "intent": "who_suspicious",
+  "count": 14,
+  "entries": [
+    {
+      "id": "whos_01",
+      "intent": "who_suspicious",
+      "text": "Por que você quer saber?",
+      "tags": {},
+      "weight": 2,
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "whos_02",
+      "intent": "who_suspicious",
+      "text": "E você, quem é?",
+      "tags": {},
+      "weight": 2,
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "whos_03",
+      "intent": "who_suspicious",
+      "text": "Primeiro diz teu nome.",
+      "tags": {},
+      "weight": 1,
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "whos_04",
+      "intent": "who_suspicious",
+      "text": "Não te conheço. Fala.",
+      "tags": {},
+      "weight": 1,
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "whos_05",
+      "intent": "who_suspicious",
+      "text": "Quem tá perguntando?",
+      "tags": {},
+      "weight": 1,
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "whos_06",
+      "intent": "who_suspicious",
+      "text": "Isso depende. Quem é você?",
+      "tags": {},
+      "weight": 1,
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "whos_07",
+      "intent": "who_suspicious",
+      "text": "Hm. Por quê?",
+      "tags": {},
+      "weight": 1,
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "whos_08",
+      "intent": "who_suspicious",
+      "text": "Não gosto de pergunta sem motivo.",
+      "tags": {},
+      "weight": 1,
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "whos_09",
+      "intent": "who_suspicious",
+      "text": "Você não é daqui. Quem é você?",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 2,
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "whos_10",
+      "intent": "who_suspicious",
+      "text": "Calma. Primeiro, seu nome.",
+      "tags": {
+        "personality": [
+          "grumpy"
+        ]
+      },
+      "weight": 2,
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "who__liv_d984f33e99",
+      "intent": "who_suspicious",
+      "text": "Sou da guarda. Não preciso dar meu nome a estranho.",
+      "tags": {
+        "role": [
+          "guard"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "who__liv_d951450ae3",
+      "intent": "who_suspicious",
+      "text": "Você já sabe quem eu sou.",
+      "tags": {
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "who__liv_ffffc5064a",
+      "intent": "who_suspicious",
+      "text": "Primeiro me diga quem é você.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    },
+    {
+      "id": "who__liv_5232c091f1",
+      "intent": "who_suspicious",
+      "text": "Sou daqui. Trabalho na vila.",
+      "tags": {
+        "age_group": [
+          "young"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "player_name_known": false
+      }
+    }
+  ]
+}

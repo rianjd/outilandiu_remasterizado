@@ -1,0 +1,220 @@
+{
+  "intent": "guard_escort_fled",
+  "count": 12,
+  "entries": [
+    {
+      "id": "guar_fbbec479d1",
+      "intent": "guard_escort_fled",
+      "text": "Fugiu! Peguem!",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "hated",
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_f065201823",
+      "intent": "guard_escort_fled",
+      "text": "Volte aqui! A escolta acabou.",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_cf5dd91843",
+      "intent": "guard_escort_fled",
+      "text": "Correu? Então a caçada começa.",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_137b6af9f9",
+      "intent": "guard_escort_fled",
+      "text": "Não deixe ele sumir!",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_b6ecd40c4a",
+      "intent": "guard_escort_fled",
+      "text": "Ele fugiu da escolta!",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_2092e3cfbc",
+      "intent": "guard_escort_fled",
+      "text": "Volte agora. Não é brincadeira.",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "liked"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_eb38640aab",
+      "intent": "guard_escort_fled",
+      "text": "A fuga foi clara. Atrás dele!",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "hated"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_2d26c14cee",
+      "intent": "guard_escort_fled",
+      "text": "Não deixe a trilha esfriar!",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_5152232bf6",
+      "intent": "guard_escort_fled",
+      "text": "Ele tentou escapar. Sigam!",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "sociability"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_9190fc2dcf",
+      "intent": "guard_escort_fled",
+      "text": "Fugiu. Agora a vila sabe.",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "hero"
+        ],
+        "personality": [
+          "humor"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_f42139aea9",
+      "intent": "guard_escort_fled",
+      "text": "A escolta perdeu o preso!",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "guar_d3846cf092",
+      "intent": "guard_escort_fled",
+      "text": "Volte! A lei não corre.",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

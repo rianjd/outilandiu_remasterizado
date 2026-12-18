@@ -1,0 +1,1017 @@
+{
+  "version": 1,
+  "village_id": "mare",
+  "village_name": "Vila Maré",
+  "biome": "grass",
+  "element": "agua",
+  "village_center": [
+    1200,
+    5200
+  ],
+  "npcs": [
+    {
+      "id": "mare_villager_0001_miri",
+      "display_name": "Dunaorbren",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "brennan",
+      "sex": "f",
+      "age": 70,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.41,
+        "sociability": 0.51,
+        "honesty": 0.46,
+        "temper": 0.42,
+        "generosity": 0.45
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "mare_guard_0002_vanda": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "longo",
+        "outfit": "saia"
+      },
+      "places": {
+        "home": [
+          [
+            797,
+            5569
+          ]
+        ],
+        "village": [
+          [
+            1113,
+            5262
+          ],
+          [
+            1204,
+            5255
+          ],
+          [
+            1174,
+            5129
+          ]
+        ],
+        "market": [
+          [
+            1132,
+            5152
+          ],
+          [
+            1237,
+            5143
+          ]
+        ]
+      },
+      "village": "mare",
+      "story": "Dunaorbren conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "mare_guard_0002_vanda",
+      "display_name": "Eldaorbren",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "brennan",
+      "sex": "f",
+      "age": 62,
+      "personality": {
+        "courage": 0.69,
+        "humor": 0.25,
+        "sociability": 0.45,
+        "honesty": 0.66,
+        "temper": 0.63,
+        "generosity": 0.37
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {
+        "mare_villager_0003_orien": "confia"
+      },
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1523,
+            4971
+          ]
+        ],
+        "gate": [
+          [
+            1164,
+            5603
+          ],
+          [
+            737,
+            5152
+          ],
+          [
+            1615,
+            5176
+          ],
+          [
+            1217,
+            5227
+          ]
+        ],
+        "village": [
+          [
+            1112,
+            5264
+          ],
+          [
+            1284,
+            5200
+          ],
+          [
+            1255,
+            5195
+          ]
+        ]
+      },
+      "village": "mare",
+      "story": "Eldaorbren conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "O posto vê mais do que a praça."
+    },
+    {
+      "id": "mare_villager_0003_orien",
+      "display_name": "Doraaauri",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "aurino",
+      "sex": "m",
+      "age": 62,
+      "personality": {
+        "courage": 0.33,
+        "humor": 0.44,
+        "sociability": 0.7,
+        "honesty": 0.53,
+        "temper": 0.29,
+        "generosity": 0.57
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "mare_healer_0004_aura": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            965,
+            5010
+          ]
+        ],
+        "village": [
+          [
+            1077,
+            5205
+          ],
+          [
+            1246,
+            5282
+          ],
+          [
+            1189,
+            5096
+          ]
+        ],
+        "market": [
+          [
+            1114,
+            5241
+          ],
+          [
+            1213,
+            5193
+          ]
+        ]
+      },
+      "village": "mare",
+      "story": "Doraaauri conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "mare_healer_0004_aura",
+      "display_name": "Eliaauri",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "aurino",
+      "sex": "f",
+      "age": 69,
+      "personality": {
+        "courage": 0.47,
+        "humor": 0.49,
+        "sociability": 0.64,
+        "honesty": 0.95,
+        "temper": 0.24,
+        "generosity": 0.95
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {
+        "mare_farmer_0005_nala": "confia"
+      },
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "weapon": 103
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "longo",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            1384,
+            5086
+          ]
+        ],
+        "clinic": [
+          [
+            1342,
+            5092
+          ]
+        ],
+        "village": [
+          [
+            1111,
+            5269
+          ],
+          [
+            1285,
+            5281
+          ],
+          [
+            1236,
+            5142
+          ]
+        ]
+      },
+      "village": "mare",
+      "story": "Eliaauri conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A doença chega antes da notícia."
+    },
+    {
+      "id": "mare_farmer_0005_nala",
+      "display_name": "Jolainfera",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ferano",
+      "sex": "f",
+      "age": 22,
+      "personality": {
+        "courage": 0.47,
+        "humor": 0.69,
+        "sociability": 0.61,
+        "honesty": 0.81,
+        "temper": 0.46,
+        "generosity": 0.54
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "trancas",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            851,
+            5074
+          ]
+        ],
+        "farm": [
+          [
+            1496,
+            5180
+          ],
+          [
+            1528,
+            5187
+          ],
+          [
+            1544,
+            5185
+          ],
+          [
+            1501,
+            5201
+          ],
+          [
+            1477,
+            5206
+          ]
+        ],
+        "village": [
+          [
+            1111,
+            5211
+          ],
+          [
+            1218,
+            5280
+          ],
+          [
+            1216,
+            5163
+          ]
+        ]
+      },
+      "village": "mare",
+      "story": "Jolainfera conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A terra guarda o que ninguém conta."
+    },
+    {
+      "id": "mare_merchant_0017_lina",
+      "display_name": "Sela",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "ribeirino",
+      "sex": "f",
+      "age": 18,
+      "personality": {
+        "courage": 0.23,
+        "humor": 0.56,
+        "sociability": 0.95,
+        "honesty": 0.5,
+        "temper": 0.55,
+        "generosity": 0.42
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1027,
+            5047
+          ]
+        ],
+        "market": [
+          [
+            1171,
+            5223
+          ],
+          [
+            1226,
+            5166
+          ]
+        ],
+        "village": [
+          [
+            1146,
+            5219
+          ],
+          [
+            1277,
+            5215
+          ],
+          [
+            1238,
+            5193
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_innkeeper_0056_ondina",
+      "display_name": "Sal",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "salino",
+      "sex": "f",
+      "age": 56,
+      "personality": {
+        "courage": 0.32,
+        "humor": 0.75,
+        "sociability": 0.86,
+        "honesty": 0.71,
+        "temper": 0.29,
+        "generosity": 0.6
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": "vestido"
+      },
+      "places": {
+        "home": [
+          [
+            1006,
+            4861
+          ]
+        ],
+        "inn": [
+          [
+            1103,
+            5102
+          ],
+          [
+            1087,
+            5088
+          ]
+        ],
+        "village": [
+          [
+            1058,
+            5229
+          ],
+          [
+            1277,
+            5198
+          ],
+          [
+            1188,
+            5119
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_fisher_0074_darian",
+      "display_name": "Elio",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "human",
+      "sex": "m",
+      "age": 63,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.5,
+        "sociability": 0.44,
+        "honesty": 0.56,
+        "temper": 0.25,
+        "generosity": 0.59
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            879,
+            5184
+          ]
+        ],
+        "river": [
+          [
+            739,
+            5557
+          ],
+          [
+            827,
+            5529
+          ]
+        ],
+        "market": [
+          [
+            1123,
+            5164
+          ],
+          [
+            1166,
+            5221
+          ]
+        ],
+        "village": [
+          [
+            1105,
+            5260
+          ],
+          [
+            1198,
+            5300
+          ],
+          [
+            1190,
+            5107
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_villager_0109_wyn",
+      "display_name": "Kira do Sal",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "vultari",
+      "sex": "f",
+      "age": 36,
+      "personality": {
+        "courage": 0.54,
+        "humor": 0.41,
+        "sociability": 0.47,
+        "honesty": 0.65,
+        "temper": 0.33,
+        "generosity": 0.54
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1297,
+            5361
+          ]
+        ],
+        "village": [
+          [
+            1057,
+            5261
+          ],
+          [
+            1235,
+            5280
+          ],
+          [
+            1218,
+            5177
+          ]
+        ],
+        "market": [
+          [
+            1180,
+            5240
+          ],
+          [
+            1149,
+            5208
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_merchant_0214_sable",
+      "display_name": "Noira do Rio",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "umbrali",
+      "sex": "f",
+      "age": 67,
+      "personality": {
+        "courage": 0.55,
+        "humor": 0.55,
+        "sociability": 0.78,
+        "honesty": 0.54,
+        "temper": 0.45,
+        "generosity": 0.32
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            904,
+            4912
+          ]
+        ],
+        "market": [
+          [
+            1188,
+            5163
+          ],
+          [
+            1223,
+            5194
+          ]
+        ],
+        "village": [
+          [
+            1118,
+            5202
+          ],
+          [
+            1291,
+            5181
+          ],
+          [
+            1179,
+            5163
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_seer_orla",
+      "display_name": "Orla",
+      "role": "seer",
+      "role_label": "vidente",
+      "species": "mage",
+      "sex": "f",
+      "age": 61,
+      "personality": {
+        "courage": 0.7,
+        "humor": 0.3,
+        "sociability": 0.4,
+        "honesty": 0.9,
+        "temper": 0.4,
+        "generosity": 0.6
+      },
+      "values": [
+        "maré",
+        "verdade",
+        "paciência"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "all_seeing",
+        "marés",
+        "rumores"
+      ],
+      "limits": [
+        "não interfere no destino"
+      ],
+      "seed_phrases": [
+        "A maré também leva notícias.",
+        "Nenhum passo fica sem rastro."
+      ],
+      "story": "Orla vive perto da costa e lê sinais na espuma. Quem perde algo costuma procurar sua casa.",
+      "secret": "Ela viu o barco sumido cruzar a névoa antes de desaparecer.",
+      "look": {
+        "body": "mage",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": "gorro"
+      },
+      "places": {
+        "home": [
+          [
+            1200,
+            5120
+          ]
+        ],
+        "village": [
+          [
+            1160,
+            5200
+          ],
+          [
+            1240,
+            5200
+          ]
+        ],
+        "market": [
+          [
+            1180,
+            5160
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "mare_lider",
+      "display_name": "Lauro",
+      "role": "leader",
+      "role_label": "Chefe da aldeia",
+      "species": "human",
+      "sex": "m",
+      "age": 45,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.7,
+        "sociability": 0.9,
+        "honesty": 0.5,
+        "temper": 0.4,
+        "generosity": 0.4
+      },
+      "values": [
+        "porto",
+        "comércio",
+        "contatos"
+      ],
+      "bonds": {
+        "mare_guard_0002_vanda": "confia",
+        "mare_villager_0001_miri": "consulta"
+      },
+      "knowledge": [
+        "village_affairs",
+        "preços",
+        "viajantes"
+      ],
+      "limits": [
+        "não abandona a vila"
+      ],
+      "seed_phrases": [
+        "Negócio é conversa com prazo.",
+        "A vila vive do que chega."
+      ],
+      "story": "Lauro sabe o nome de todo barco que chega a Maré. Sua mesa vira tribunal e mercado.",
+      "secret": "Ele mantém um mapa antigo escondido atrás do mercado.",
+      "rumor_lines": [
+        "Toda chegada traz notícia.",
+        "O porto gosta de quem paga em tempo."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair_style": "cacheado",
+        "outfit": "tunica",
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ]
+      },
+      "places": {
+        "hall": [
+          [
+            1200,
+            5200
+          ]
+        ],
+        "village": [
+          [
+            1120,
+            5200
+          ],
+          [
+            1280,
+            5200
+          ]
+        ],
+        "home": [
+          [
+            1320,
+            5280
+          ]
+        ]
+      },
+      "village": "mare"
+    }
+  ]
+}

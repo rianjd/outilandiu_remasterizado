@@ -1,0 +1,825 @@
+{
+  "version": 1,
+  "species": "glaciani",
+  "count": 9,
+  "npcs": [
+    {
+      "id": "brasa_glaciani_farmer_00014_borel",
+      "display_name": "Frost",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "glaciani",
+      "sex": "m",
+      "age": 43,
+      "personality": {
+        "courage": 0.49,
+        "humor": 0.47,
+        "sociability": 0.52,
+        "honesty": 0.88,
+        "temper": 0.39,
+        "generosity": 0.59
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            4356,
+            3790
+          ]
+        ],
+        "farm": [
+          [
+            4517,
+            4024
+          ],
+          [
+            4550,
+            3995
+          ],
+          [
+            4604,
+            3991
+          ],
+          [
+            4527,
+            4054
+          ],
+          [
+            4573,
+            4015
+          ]
+        ],
+        "village": [
+          [
+            4160,
+            4087
+          ],
+          [
+            4257,
+            4095
+          ],
+          [
+            4293,
+            3969
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "mare_glaciani_fisher_00004_irik",
+      "display_name": "Lumi",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "glaciani",
+      "sex": "f",
+      "age": 165,
+      "personality": {
+        "courage": 0.43,
+        "humor": 0.52,
+        "sociability": 0.54,
+        "honesty": 0.7,
+        "temper": 0.27,
+        "generosity": 0.53
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1192,
+            5432
+          ]
+        ],
+        "river": [
+          [
+            696,
+            5555
+          ],
+          [
+            749,
+            5513
+          ]
+        ],
+        "market": [
+          [
+            1200,
+            5165
+          ],
+          [
+            1185,
+            5221
+          ]
+        ],
+        "village": [
+          [
+            1104,
+            5293
+          ],
+          [
+            1219,
+            5190
+          ],
+          [
+            1252,
+            5127
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "raiz_glaciani_fisher_00004_iska",
+      "display_name": "Neve",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "glaciani",
+      "sex": "f",
+      "age": 205,
+      "personality": {
+        "courage": 0.57,
+        "humor": 0.47,
+        "sociability": 0.48,
+        "honesty": 0.78,
+        "temper": 0.31,
+        "generosity": 0.46
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6127,
+            1545
+          ]
+        ],
+        "river": [
+          [
+            5727,
+            1923
+          ],
+          [
+            5755,
+            1973
+          ]
+        ],
+        "market": [
+          [
+            6137,
+            1623
+          ],
+          [
+            6227,
+            1630
+          ]
+        ],
+        "village": [
+          [
+            6119,
+            1659
+          ],
+          [
+            6201,
+            1686
+          ],
+          [
+            6161,
+            1575
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "brisa_glaciani_guard_00012_fria",
+      "display_name": "Frost da Névoa",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "glaciani",
+      "sex": "m",
+      "age": 40,
+      "personality": {
+        "courage": 0.72,
+        "humor": 0.35,
+        "sociability": 0.45,
+        "honesty": 0.78,
+        "temper": 0.7,
+        "generosity": 0.43
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7217,
+            5314
+          ]
+        ],
+        "gate": [
+          [
+            6973,
+            5614
+          ],
+          [
+            6590,
+            5134
+          ],
+          [
+            7452,
+            5154
+          ],
+          [
+            7000,
+            5206
+          ]
+        ],
+        "village": [
+          [
+            6956,
+            5300
+          ],
+          [
+            7052,
+            5181
+          ],
+          [
+            7039,
+            5189
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "areal_glaciani_guard_00001_irik",
+      "display_name": "Nevan",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "glaciani",
+      "sex": "m",
+      "age": 85,
+      "personality": {
+        "courage": 0.8,
+        "humor": 0.32,
+        "sociability": 0.46,
+        "honesty": 0.63,
+        "temper": 0.72,
+        "generosity": 0.54
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7542,
+            1792
+          ]
+        ],
+        "gate": [
+          [
+            7626,
+            2164
+          ],
+          [
+            7180,
+            1745
+          ],
+          [
+            8008,
+            1766
+          ],
+          [
+            7612,
+            1879
+          ]
+        ],
+        "village": [
+          [
+            7481,
+            1799
+          ],
+          [
+            7585,
+            1818
+          ],
+          [
+            7649,
+            1743
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "limoeiro_glaciani_guard_00006_lumi",
+      "display_name": "Iska",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "glaciani",
+      "sex": "f",
+      "age": 43,
+      "personality": {
+        "courage": 0.84,
+        "humor": 0.31,
+        "sociability": 0.31,
+        "honesty": 0.62,
+        "temper": 0.56,
+        "generosity": 0.47
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1422,
+            1562
+          ]
+        ],
+        "gate": [
+          [
+            1782,
+            1948
+          ],
+          [
+            1347,
+            1501
+          ],
+          [
+            2194,
+            1520
+          ],
+          [
+            1761,
+            1608
+          ]
+        ],
+        "village": [
+          [
+            1737,
+            1600
+          ],
+          [
+            1818,
+            1630
+          ],
+          [
+            1850,
+            1580
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_glaciani_guard_00009_lumi",
+      "display_name": "Fria",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "glaciani",
+      "sex": "f",
+      "age": 70,
+      "personality": {
+        "courage": 0.8,
+        "humor": 0.19,
+        "sociability": 0.26,
+        "honesty": 0.62,
+        "temper": 0.64,
+        "generosity": 0.41
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "chanel",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6019,
+            6117
+          ]
+        ],
+        "gate": [
+          [
+            5617,
+            6553
+          ],
+          [
+            5184,
+            6121
+          ],
+          [
+            6061,
+            6101
+          ],
+          [
+            5564,
+            6266
+          ]
+        ],
+        "village": [
+          [
+            5476,
+            6300
+          ],
+          [
+            5613,
+            6225
+          ],
+          [
+            5554,
+            6103
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "forjapreta_glaciani_fisher_00019_crista",
+      "display_name": "Borel",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "glaciani",
+      "sex": "m",
+      "age": 181,
+      "personality": {
+        "courage": 0.4,
+        "humor": 0.54,
+        "sociability": 0.49,
+        "honesty": 0.7,
+        "temper": 0.21,
+        "generosity": 0.43
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            3169,
+            830
+          ]
+        ],
+        "river": [
+          [
+            2708,
+            1312
+          ],
+          [
+            2732,
+            1323
+          ]
+        ],
+        "market": [
+          [
+            3113,
+            1018
+          ],
+          [
+            3204,
+            1018
+          ]
+        ],
+        "village": [
+          [
+            3090,
+            1002
+          ],
+          [
+            3209,
+            1095
+          ],
+          [
+            3242,
+            915
+          ]
+        ]
+      },
+      "village": "forjapreta"
+    },
+    {
+      "id": "porto_sal_glaciani_guard_00008_neve",
+      "display_name": "Lumi da Névoa",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "glaciani",
+      "sex": "f",
+      "age": 120,
+      "personality": {
+        "courage": 0.76,
+        "humor": 0.19,
+        "sociability": 0.54,
+        "honesty": 0.83,
+        "temper": 0.7,
+        "generosity": 0.5
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "chanel",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8585,
+            6300
+          ]
+        ],
+        "gate": [
+          [
+            8205,
+            6793
+          ],
+          [
+            7785,
+            6301
+          ],
+          [
+            8603,
+            6310
+          ],
+          [
+            8216,
+            6428
+          ]
+        ],
+        "village": [
+          [
+            8093,
+            6493
+          ],
+          [
+            8275,
+            6387
+          ],
+          [
+            8223,
+            6364
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

@@ -1,0 +1,2099 @@
+{
+  "id": "main_fenda_fluxo",
+  "title": "A Fenda do Fluxo",
+  "kind": "main",
+  "anonymous": true,
+  "can_abandon": false,
+  "summary": "Uma mancha escura no rio de Brasa leva a uma fenda antiga ligada à mina velha e a um contrabando que Osvaldo tentou enterrar.",
+  "actors": {
+    "lider": {
+      "npc": "brasa_lider",
+      "label": "Doran"
+    },
+    "estudiosa": {
+      "npc": "brasa_mira",
+      "label": "Mira"
+    },
+    "minerador": {
+      "npc": "brasa_bruno",
+      "label": "Bruno"
+    },
+    "guarda": {
+      "npc": "brasa_brida",
+      "label": "Brida"
+    },
+    "mercador": {
+      "npc": "brasa_osvaldo",
+      "label": "Osvaldo"
+    },
+    "pescador": {
+      "npc": "brasa_fisher_nico",
+      "label": "Nico"
+    }
+  },
+  "vars": {
+    "aliado_brasa": 0,
+    "rota": 0,
+    "prova_fenda": 0
+  },
+  "start_node": "descoberta_rio",
+  "fail_node": "fenda_perdida",
+  "triggers": [
+    {
+      "reach": {
+        "x": 16940,
+        "y": 9200,
+        "radius": 170
+      },
+      "node": "descoberta_rio",
+      "unknown": true
+    }
+  ],
+  "facts": [
+    {
+      "id": "fenda_sinais",
+      "title": "Sinais no rio de Brasa",
+      "text": "A água na curva do rio de Brasa está escura e morna; uma erva-luar cresce onde não deveria.",
+      "map": {
+        "x": 16940,
+        "y": 9200
+      }
+    },
+    {
+      "id": "fenda_mira",
+      "title": "A amostra de Mira",
+      "text": "Mira reconhece na água a assinatura mineral da mina velha e suspeita de uma fenda antiga.",
+      "map": {
+        "x": 17176,
+        "y": 9576
+      }
+    },
+    {
+      "id": "fenda_mapa",
+      "title": "O mapa antigo",
+      "text": "O mapa antigo de Osvaldo marca uma fenda subterrânea entre a mina velha e a nascente do rio.",
+      "map": {
+        "x": 17464,
+        "y": 9753
+      }
+    },
+    {
+      "id": "fenda_fluxo",
+      "title": "A Fenda do Fluxo",
+      "text": "Sob a mina velha corre uma fenda que alimenta o rio de Brasa; contrabandistas usaram a passagem durante anos.",
+      "map": {
+        "x": 16440,
+        "y": 8230
+      }
+    },
+    {
+      "id": "segredo_contrabando_fenda",
+      "title": "O contrabando da fenda",
+      "text": "Bruno viu Osvaldo e homens armados passando caixas sem registro pela fenda até o porto.",
+      "map": {
+        "x": 16440,
+        "y": 8230
+      }
+    },
+    {
+      "id": "fenda_fluxo_selada",
+      "title": "A fenda selada",
+      "text": "A Fenda do Fluxo foi fechada e o rio de Brasa voltou a correr claro.",
+      "map": {
+        "x": 16440,
+        "y": 8230
+      }
+    },
+    {
+      "id": "fenda_fluxo_exposta",
+      "title": "A fenda exposta",
+      "text": "A verdade sobre a fenda e o contrabando foi levada ao povo de Brasa.",
+      "map": {
+        "x": 16440,
+        "y": 8230
+      }
+    },
+    {
+      "id": "fenda_fluxo_alianca",
+      "title": "A aliança da fenda",
+      "text": "Brasa e os mineiros passaram a vigiar a fenda em comum acordo.",
+      "map": {
+        "x": 16440,
+        "y": 8230
+      }
+    }
+  ],
+  "nodes": {
+    "descoberta_rio": {
+      "title": "Algo estranho no rio",
+      "done_text": "Recolhi uma amostra da água escura do rio.",
+      "text": "A água na curva do rio está escura e morna. Uma erva-luar cresce na margem como se algo no fundo a alimentasse.",
+      "places": {
+        "rio": {
+          "x": 16940,
+          "y": 9200
+        }
+      },
+      "on_enter": {
+        "hint": "Siga até a curva do rio, recolha a amostra de erva-luar e leve-a a Mira, em Brasa.",
+        "spawn": [
+          {
+            "item": "ERVA_LUAR",
+            "qty": 1,
+            "place": "rio",
+            "spread": 40
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "chegar_rio",
+          "type": "reach",
+          "place": "rio",
+          "radius": 160,
+          "text": "Examinar a curva do rio {dir:rio}"
+        },
+        {
+          "id": "amostra",
+          "type": "pick",
+          "item": "ERVA_LUAR",
+          "qty": 1,
+          "text": "Recolher uma amostra de erva-luar"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato1_mira"
+        }
+      ]
+    },
+    "ato1_mira": {
+      "title": "A Fenda do Fluxo",
+      "reveal_title": true,
+      "done_text": "Mira examinou a amostra e apontou a mina velha.",
+      "text": "Mira, estudiosa de Brasa, examina a amostra e reconhece a assinatura mineral da mina velha. Ela fala de uma Fenda do Fluxo sob a rocha.",
+      "on_enter": {
+        "hint": "Mostre a amostra a Mira, a estudiosa de Brasa.",
+        "interact": [
+          {
+            "id": "diario_mira",
+            "kind": "note",
+            "label": "Ler",
+            "building": "home:estudiosa",
+            "title": "Caderno de Mira",
+            "text": "A luz do rio não é fogo nem magia comum.\n\nEm toda Era das Rupturas, a fenda só se abriu quando alguém tentou usar o Fluxo como arma.\n\nDoran acha que é lenda. Osvaldo vende mapas para quem acredita nela.",
+            "fact": "leu_diario_mira",
+            "think": "Mira estuda a fenda há anos... e Doran não acredita nela.",
+            "effects": {
+              "hint": "O caderno de Mira explica que a fenda está ligada ao Fluxo.",
+              "set": {
+                "pistas": 1
+              }
+            }
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "falar_mira",
+          "type": "talk",
+          "actor": "estudiosa",
+          "topic": "q_fenda_mira",
+          "text": "Mostrar a amostra a Mira"
+        },
+        {
+          "id": "ler_diario_mira",
+          "type": "event",
+          "event": "read_note",
+          "ref": "diario_mira",
+          "optional": true,
+          "text": "Ler o caderno de Mira (opcional)"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato1_busca"
+        }
+      ]
+    },
+    "ato1_busca": {
+      "title": "Rastros na margem",
+      "done_text": "Colhi duas flores-de-brasa na margem.",
+      "text": "Mira precisa de flores-de-brasa para comparar com a amostra e de um mapa antigo para localizar a fenda.",
+      "places": {
+        "margem": {
+          "x": 16720,
+          "y": 9040
+        }
+      },
+      "on_enter": {
+        "hint": "Colha 2 flores-de-brasa na margem (ou plante sementes e colha) e depois fale com Osvaldo no mercado.",
+        "spawn": [
+          {
+            "item": "FLOR_BRASA",
+            "qty": 2,
+            "place": "margem",
+            "spread": 60
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "margem",
+          "type": "reach",
+          "place": "margem",
+          "radius": 160,
+          "text": "Ir à margem {dir:margem}"
+        },
+        {
+          "id": "flores",
+          "type": "pick",
+          "item": "FLOR_BRASA",
+          "qty": 2,
+          "text": "Colher 2 flores-de-brasa"
+        },
+        {
+          "id": "colheita_flor",
+          "type": "event",
+          "event": "harvest",
+          "qty": 1,
+          "match": {
+            "crop": "flor_brasa"
+          },
+          "optional": true,
+          "text": "Colher flor-de-brasa plantada (opcional)"
+        },
+        {
+          "id": "notar_luz_rio",
+          "type": "event",
+          "event": "noticed",
+          "ref": "luz_fenda",
+          "optional": true,
+          "text": "Notar o brilho no rio (opcional)"
+        },
+        {
+          "id": "pistas_fenda",
+          "type": "know",
+          "fact": [
+            "viu_luz_fenda",
+            "leu_diario_mira",
+            "ouviu_acordo_mercado"
+          ],
+          "optional": true,
+          "text": "Reunir pistas sobre a fenda (opcional)"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato1_emboscada"
+        }
+      ]
+    },
+    "ato1_emboscada": {
+      "title": "Sombras na margem",
+      "done_text": "Os goblins que seguiam a amostra foram derrotados.",
+      "text": "Goblins saem do capim e cercam a margem. Eles também querem o que brilha na água.",
+      "places": {
+        "margem": {
+          "x": 16720,
+          "y": 9040
+        }
+      },
+      "on_enter": {
+        "hint": "Derrote os goblins que emboscaram você na margem.",
+        "spawn_enemy": [
+          {
+            "enemy": "goblin",
+            "qty": 3,
+            "place": "margem",
+            "spread": 80,
+            "tag": "fenda_ato1_goblins"
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "goblins_ato1",
+          "type": "kill",
+          "enemy": "goblin",
+          "tag": "fenda_ato1_goblins",
+          "qty": 3,
+          "text": "Derrotar os 3 goblins da margem"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato1_mercado"
+        }
+      ]
+    },
+    "ato1_mercado": {
+      "title": "O mapa de Osvaldo",
+      "done_text": "Osvaldo entregou o mapa antigo.",
+      "text": "No mercado de Brasa, Osvaldo ouve sobre a fenda e tenta diminuir o caso. Ele guarda um mapa antigo que mostra a passagem.",
+      "places": {
+        "mercado": {
+          "x": 17464,
+          "y": 9753
+        }
+      },
+      "on_enter": {
+        "hint": "Fale com Osvaldo no mercado e consiga o mapa antigo."
+      },
+      "objectives": [
+        {
+          "id": "falar_osvaldo",
+          "type": "talk",
+          "actor": "mercador",
+          "topic": "q_fenda_mapa",
+          "text": "Pedir o mapa antigo a Osvaldo"
+        },
+        {
+          "id": "ouvir_acordo_mercado",
+          "type": "event",
+          "event": "overheard",
+          "ref": "acordo_mercado",
+          "optional": true,
+          "text": "Ouvir Osvaldo e Nico à noite (opcional)"
+        },
+        {
+          "id": "flagrar_osvaldo",
+          "type": "event",
+          "event": "spotted",
+          "ref": "mercador",
+          "optional": true,
+          "text": "Ser flagrado por Osvaldo (opcional)"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato1_doran"
+        }
+      ]
+    },
+    "ato1_doran": {
+      "title": "O prefeito e a fenda",
+      "done_text": "Doran ouviu o relato sobre a fenda.",
+      "text": "Doran, prefeito de Brasa, quer saber se a fenda ameaça a vila. Ele oferece a guarda de Brida, mas quer decidir como agir.",
+      "places": {
+        "posto": {
+          "x": 17176,
+          "y": 9576
+        }
+      },
+      "on_enter": {
+        "hint": "Leve o mapa a Doran no posto da vila."
+      },
+      "objectives": [
+        {
+          "id": "falar_doran",
+          "type": "talk",
+          "actor": "lider",
+          "topic": "q_fenda_doran",
+          "text": "Falar com o prefeito Doran"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato1_decisao"
+        }
+      ]
+    },
+    "ato1_decisao": {
+      "title": "O acordo com Doran",
+      "done_text": "Decidi como agir com Doran.",
+      "text": "Doran espera uma resposta. Aceitar a guarda de Brida dá apoio à investigação; recusar mantém a fenda em segredo.",
+      "on_enter": {
+        "hint": "Diga a Doran se aceita ou recusa o apoio da vila."
+      },
+      "objectives": [
+        {
+          "id": "decidir_doran",
+          "type": "manual",
+          "text": "Decidir como agir com Doran"
+        }
+      ]
+    },
+    "ato2_descida": {
+      "title": "Descida à fenda",
+      "done_text": "Desci até a fenda e derrotei o chefe goblin.",
+      "text": "A passagem desce pela rocha. Goblins e um chefe guardam a entrada; ossos antigos marcam o caminho.",
+      "places": {
+        "fenda": {
+          "x": 16440,
+          "y": 8230
+        }
+      },
+      "on_enter": {
+        "hint": "Desça até a fenda, derrote o chefe goblin e recolha a prova óssea.",
+        "spawn": [
+          {
+            "item": "BONE",
+            "qty": 2,
+            "place": "fenda",
+            "spread": 70
+          }
+        ],
+        "spawn_enemy": [
+          {
+            "enemy": "goblin",
+            "qty": 3,
+            "place": "fenda",
+            "spread": 85,
+            "tag": "fenda_ato2_goblins"
+          },
+          {
+            "enemy": "goblin_chief",
+            "qty": 1,
+            "place": "fenda",
+            "spread": 65,
+            "tag": "fenda_ato2_chefe",
+            "boss": true,
+            "hp_mult": 4,
+            "dmg_mult": 1.5,
+            "scale": 1.3
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "fenda",
+          "type": "reach",
+          "place": "fenda",
+          "radius": 170,
+          "text": "Chegar à fenda {dir:fenda}"
+        },
+        {
+          "id": "goblins_ato2",
+          "type": "kill",
+          "enemy": "goblin",
+          "tag": "fenda_ato2_goblins",
+          "qty": 3,
+          "text": "Derrotar os 3 goblins da entrada"
+        },
+        {
+          "id": "chefe_ato2",
+          "type": "boss",
+          "enemy": "goblin_chief",
+          "tag": "fenda_ato2_chefe",
+          "qty": 1,
+          "text": "Derrotar o chefe goblin da fenda"
+        },
+        {
+          "id": "osso_ato2",
+          "type": "pick",
+          "item": "BONE",
+          "qty": 1,
+          "text": "Recolher um osso antigo da fenda"
+        },
+        {
+          "id": "notar_marca",
+          "type": "event",
+          "event": "noticed",
+          "ref": "marca_fenda",
+          "optional": true,
+          "text": "Notar as runas na fenda (opcional)"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "node_hours_min": 120
+          },
+          "to": "fenda_perdida"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato2_bruno"
+        }
+      ]
+    },
+    "ato2_bruno": {
+      "title": "O mineiro que ficou",
+      "done_text": "Bruno contou o que viu na fenda.",
+      "text": "Bruno, minerador de Brasa, ficou preso na fenda quando a passagem desabou. Ele conhece o caminho e viu caixas demais passando por ali.",
+      "places": {
+        "fenda": {
+          "x": 16440,
+          "y": 8230
+        }
+      },
+      "on_enter": {
+        "hint": "Fale com Bruno, o minerador, na fenda."
+      },
+      "objectives": [
+        {
+          "id": "falar_bruno",
+          "type": "talk",
+          "actor": "minerador",
+          "topic": "q_fenda_bruno",
+          "text": "Ouvir Bruno sobre a fenda"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato2_galeria"
+        }
+      ]
+    },
+    "ato2_galeria": {
+      "title": "A galeria submersa",
+      "done_text": "Explorei a galeria e colhi uma erva-luar.",
+      "text": "A água escura corre por uma galeria de pedra. Ervas-luar crescem onde a luz da fenda não deveria chegar.",
+      "places": {
+        "galeria": {
+          "x": 16360,
+          "y": 8120
+        }
+      },
+      "on_enter": {
+        "hint": "Siga pela galeria submersa e colha uma erva-luar.",
+        "spawn": [
+          {
+            "item": "ERVA_LUAR",
+            "qty": 2,
+            "place": "galeria",
+            "spread": 60
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "galeria",
+          "type": "reach",
+          "place": "galeria",
+          "radius": 160,
+          "text": "Chegar à galeria {dir:galeria}"
+        },
+        {
+          "id": "erva_galeria",
+          "type": "pick",
+          "item": "ERVA_LUAR",
+          "qty": 1,
+          "text": "Colher uma erva-luar na galeria"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato2_camara"
+        }
+      ]
+    },
+    "ato2_camara": {
+      "title": "A câmara dos ecos",
+      "done_text": "A câmara dos ecos ficou silenciosa.",
+      "text": "Esqueletos guardam uma câmara cheia de ossos e caixas apodrecidas. O caminho para o fundo da fenda está logo além.",
+      "places": {
+        "camara": {
+          "x": 16280,
+          "y": 8040
+        }
+      },
+      "on_enter": {
+        "hint": "Derrote os esqueletos da câmara dos ecos e recolha um osso.",
+        "spawn": [
+          {
+            "item": "BONE",
+            "qty": 2,
+            "place": "camara",
+            "spread": 60
+          }
+        ],
+        "spawn_enemy": [
+          {
+            "enemy": "skeleton",
+            "qty": 2,
+            "place": "camara",
+            "spread": 80,
+            "tag": "fenda_ato2_esqueletos"
+          }
+        ],
+        "interact": [
+          {
+            "id": "placa_fenda",
+            "kind": "note",
+            "label": "Ler inscrição",
+            "place": "camara",
+            "title": "Inscrição na pedra",
+            "text": "ONDE O FLUXO CORRE, A PEDRA ESCUTA.\n\nSE O SELO QUEBRAR, O RIO LEMBRARÁ O QUE FOI FEITO.",
+            "fact": "leu_placa_fenda",
+            "think": "Isto foi escrito por quem selou a fenda.",
+            "effects": {
+              "hint": "A inscrição fala de um selo que não pode ser quebrado."
+            }
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "camara",
+          "type": "reach",
+          "place": "camara",
+          "radius": 160,
+          "text": "Chegar à câmara {dir:camara}"
+        },
+        {
+          "id": "esqueletos_ato2",
+          "type": "kill",
+          "enemy": "skeleton",
+          "tag": "fenda_ato2_esqueletos",
+          "qty": 2,
+          "text": "Derrotar os 2 esqueletos da câmara"
+        },
+        {
+          "id": "osso_camara",
+          "type": "pick",
+          "item": "BONE",
+          "qty": 1,
+          "text": "Recolher um osso da câmara"
+        },
+        {
+          "id": "ler_placa",
+          "type": "event",
+          "event": "read_note",
+          "ref": "placa_fenda",
+          "optional": true,
+          "text": "Ler a inscrição da fenda (opcional)"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "quest_ending": {
+              "sombras_mina": [
+                "mina_provada",
+                "mina_selada",
+                "mina_vendida"
+              ]
+            }
+          },
+          "to": "ato2_atalho"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato2_decisao"
+        }
+      ]
+    },
+    "ato2_atalho": {
+      "title": "O atalho de Brida",
+      "done_text": "Usei o atalho aberto pela guarda.",
+      "text": "A passagem que Brida limpou na mina velha dá acesso direto ao fundo da fenda, sem acordar os esqueletos.",
+      "places": {
+        "atalho": {
+          "x": 16310,
+          "y": 8100
+        }
+      },
+      "on_enter": {
+        "hint": "Siga pelo atalho de Brida até o fundo da fenda."
+      },
+      "objectives": [
+        {
+          "id": "atalho",
+          "type": "reach",
+          "place": "atalho",
+          "radius": 150,
+          "text": "Seguir pelo atalho {dir:atalho}"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato2_decisao"
+        }
+      ]
+    },
+    "ato2_decisao": {
+      "title": "O plano de Bruno",
+      "done_text": "Bruno explicou a rota até o fundo da fenda.",
+      "text": "Bruno conhece duas rotas: seguir o fluxo e expor o contrabando, ou selar a fenda antes que mais alguém a use.",
+      "places": {
+        "fenda": {
+          "x": 16440,
+          "y": 8230
+        }
+      },
+      "on_enter": {
+        "hint": "Fale com Bruno sobre o caminho pela fenda."
+      },
+      "objectives": [
+        {
+          "id": "falar_plano",
+          "type": "talk",
+          "actor": "minerador",
+          "topic": "q_fenda_plano",
+          "text": "Ouvir o plano de Bruno"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato2_escolha"
+        }
+      ]
+    },
+    "ato2_escolha": {
+      "title": "A rota da fenda",
+      "done_text": "Escolhi como atravessar o fundo da fenda.",
+      "text": "Bruno espera a decisão: seguir o fluxo para expor o contrabando ou usar a passagem para selar a fenda.",
+      "on_enter": {
+        "hint": "Diga a Bruno qual rota seguir."
+      },
+      "objectives": [
+        {
+          "id": "decidir_rota",
+          "type": "manual",
+          "text": "Escolher a rota da fenda"
+        }
+      ]
+    },
+    "ato3_abertura": {
+      "title": "A boca da fenda",
+      "done_text": "Cheguei à boca da fenda.",
+      "text": "A fenda se abre numa ponte subterrânea. O fluxo escuro pulsa como se respirasse e ervas-luar brilham nas pedras.",
+      "places": {
+        "boca": {
+          "x": 16180,
+          "y": 7960
+        }
+      },
+      "on_enter": {
+        "hint": "Desça até a boca da fenda e colha uma erva-luar.",
+        "spawn": [
+          {
+            "item": "ERVA_LUAR",
+            "qty": 2,
+            "place": "boca",
+            "spread": 60
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "boca",
+          "type": "reach",
+          "place": "boca",
+          "radius": 150,
+          "text": "Chegar à boca da fenda {dir:boca}"
+        },
+        {
+          "id": "erva_boca",
+          "type": "pick",
+          "item": "ERVA_LUAR",
+          "qty": 1,
+          "text": "Colher uma erva-luar na boca da fenda"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato3_ponte"
+        }
+      ]
+    },
+    "ato3_ponte": {
+      "title": "A ponte de ossos",
+      "done_text": "A ponte de ossos foi atravessada.",
+      "text": "Uma ponte de ossos cruza o fluxo. Esqueletos se erguem e um ogro toma a saída.",
+      "places": {
+        "ponte_fenda": {
+          "x": 16080,
+          "y": 7880
+        }
+      },
+      "on_enter": {
+        "hint": "Atravesse a ponte de ossos, derrote os esqueletos e o ogro.",
+        "spawn_enemy": [
+          {
+            "enemy": "skeleton",
+            "qty": 3,
+            "place": "ponte_fenda",
+            "spread": 85,
+            "tag": "fenda_ato3_esqueletos"
+          },
+          {
+            "enemy": "ogre",
+            "qty": 1,
+            "place": "ponte_fenda",
+            "spread": 65,
+            "tag": "fenda_ato3_ogro",
+            "boss": true,
+            "hp_mult": 4,
+            "dmg_mult": 1.5,
+            "scale": 1.3
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "ponte_fenda",
+          "type": "reach",
+          "place": "ponte_fenda",
+          "radius": 160,
+          "text": "Chegar à ponte de ossos {dir:ponte_fenda}"
+        },
+        {
+          "id": "esqueletos_ato3",
+          "type": "kill",
+          "enemy": "skeleton",
+          "tag": "fenda_ato3_esqueletos",
+          "qty": 3,
+          "text": "Derrotar os 3 esqueletos da ponte"
+        },
+        {
+          "id": "ogro_ato3",
+          "type": "boss",
+          "enemy": "ogre",
+          "tag": "fenda_ato3_ogro",
+          "qty": 1,
+          "text": "Derrotar o ogro da ponte"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "node_hours_min": 144
+          },
+          "to": "fenda_perdida"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato3_julgamento"
+        }
+      ]
+    },
+    "ato3_julgamento": {
+      "title": "A escolha de Doran",
+      "done_text": "Doran ouviu o relato do fundo da fenda.",
+      "text": "Doran quer saber o que você encontrou. A guarda de Brasa aguarda uma palavra sua para agir.",
+      "places": {
+        "posto": {
+          "x": 17176,
+          "y": 9576
+        }
+      },
+      "on_enter": {
+        "hint": "Volte a Doran no posto e conte o que viu na fenda."
+      },
+      "objectives": [
+        {
+          "id": "falar_doran_final",
+          "type": "talk",
+          "actor": "lider",
+          "topic": "q_fenda_doran_final",
+          "text": "Falar com Doran sobre a fenda"
+        }
+      ],
+      "watch": [
+        {
+          "when": {
+            "village_rep_max": -5
+          },
+          "to": "ato3_alternativo"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato3_prova"
+        }
+      ]
+    },
+    "ato3_alternativo": {
+      "title": "Julgamento na praça",
+      "done_text": "Enfrentei o julgamento em Brasa.",
+      "text": "Sua fama em Brasa fechou as portas do posto. Brida leva você ao julgamento, e o que disser ali ainda pode abrir outro caminho.",
+      "places": {
+        "posto": {
+          "x": 17176,
+          "y": 9576
+        }
+      },
+      "on_enter": {
+        "hint": "Deixe a guarda levar você ao julgamento e aceite a rendição."
+      },
+      "objectives": [
+        {
+          "id": "julgado",
+          "type": "judged",
+          "qty": 1,
+          "text": "Enfrentar o julgamento em Brasa"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato3_prova"
+        }
+      ]
+    },
+    "ato3_prova": {
+      "title": "A prova do contrabando",
+      "done_text": "A prova do contrabando foi obtida.",
+      "text": "Osvaldo guarda o registro das caixas. Dá para roubá-lo de vez ou pedir que Doran o confronte com o que já sabe.",
+      "places": {
+        "mercado": {
+          "x": 17464,
+          "y": 9753
+        },
+        "posto": {
+          "x": 17176,
+          "y": 9576
+        }
+      },
+      "on_enter": {
+        "hint": "Roube o registro de Osvaldo ou peça a Doran que o confronte."
+      },
+      "complete": "any",
+      "objectives": [
+        {
+          "id": "roubar_registro",
+          "type": "steal",
+          "actor": "mercador",
+          "qty": 1,
+          "text": "Roubar o registro de Osvaldo"
+        },
+        {
+          "id": "falar_registro",
+          "type": "talk",
+          "actor": "lider",
+          "topic": "q_fenda_registro_doran",
+          "qty": 1,
+          "text": "Pedir a Doran que confronte Osvaldo"
+        }
+      ],
+      "next": [
+        {
+          "to": "ato3_escolha"
+        }
+      ]
+    },
+    "ato3_escolha": {
+      "title": "O destino da fenda",
+      "done_text": "Escolhi o destino da Fenda do Fluxo.",
+      "text": "Mira espera no fundo da fenda. Selar, expor ou transformar a passagem em aliança: cada escolha mudará o que Brasa lembrará de você.",
+      "places": {
+        "fenda": {
+          "x": 16440,
+          "y": 8230
+        }
+      },
+      "on_enter": {
+        "hint": "Fale com Mira e escolha o destino da fenda.",
+        "interact": [
+          {
+            "id": "selo_fenda",
+            "place": "fenda",
+            "label": "Examinar o selo da fenda",
+            "anim": "plant",
+            "time": 1.2,
+            "toast": "Runas antigas brilham na pedra da fenda.",
+            "effects": {
+              "hint": "Fale com Mira e escolha o destino da fenda."
+            }
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "escolha_final",
+          "type": "manual",
+          "text": "Decidir o destino da fenda"
+        },
+        {
+          "id": "selo_fenda",
+          "type": "interact",
+          "target": "selo_fenda",
+          "optional": true,
+          "text": "Examinar o selo da fenda (opcional)"
+        }
+      ]
+    },
+    "final_selar": {
+      "end": "success",
+      "title": "A fenda selada",
+      "text": "A Fenda do Fluxo foi fechada com pedra e palavra. O rio de Brasa voltou a correr claro, e ninguém mais atravessará aquela passagem.",
+      "rewards": {
+        "xp": 250,
+        "money": 150,
+        "give": {
+          "HEALTH_POTION": 2
+        },
+        "learn": [
+          "fenda_fluxo",
+          "fenda_fluxo_selada"
+        ],
+        "world_flag": {
+          "fenda_fluxo_selada": true,
+          "fenda_fluxo_exposta": false,
+          "fenda_fluxo_alianca": false,
+          "fenda_fluxo_resolvida": true
+        },
+        "relation": {
+          "lider": 8,
+          "estudiosa": 6,
+          "minerador": 4,
+          "guarda": 5,
+          "mercador": -6
+        },
+        "trust": {
+          "lider": 5,
+          "estudiosa": 6,
+          "minerador": 4,
+          "guarda": 4
+        }
+      }
+    },
+    "final_expor": {
+      "end": "success",
+      "title": "A fenda exposta",
+      "text": "A verdade sobre a fenda e as caixas de Osvaldo foi levada ao povo de Brasa. O contrabando acabou, mas a passagem continua aberta e vigiada.",
+      "rewards": {
+        "xp": 230,
+        "money": 120,
+        "give": {
+          "HEALTH_POTION": 2
+        },
+        "learn": [
+          "fenda_fluxo",
+          "fenda_fluxo_exposta",
+          "segredo_contrabando_fenda"
+        ],
+        "world_flag": {
+          "fenda_fluxo_selada": false,
+          "fenda_fluxo_exposta": true,
+          "fenda_fluxo_alianca": false,
+          "fenda_fluxo_resolvida": true
+        },
+        "relation": {
+          "lider": 4,
+          "estudiosa": 7,
+          "minerador": 5,
+          "guarda": 3,
+          "mercador": -8
+        },
+        "trust": {
+          "lider": 3,
+          "estudiosa": 7,
+          "minerador": 5,
+          "guarda": 3
+        }
+      }
+    },
+    "final_aliar": {
+      "end": "success",
+      "title": "A aliança da fenda",
+      "text": "Brasa, os mineiros e a guarda passaram a dividir a vigilância da fenda. O contrabando perdeu a estrada e o rio ganhou quem cuide dele.",
+      "rewards": {
+        "xp": 240,
+        "money": 140,
+        "give": {
+          "HEALTH_POTION": 2,
+          "ERVA_LUAR": 2
+        },
+        "learn": [
+          "fenda_fluxo",
+          "fenda_fluxo_alianca",
+          "segredo_contrabando_fenda"
+        ],
+        "world_flag": {
+          "fenda_fluxo_selada": false,
+          "fenda_fluxo_exposta": false,
+          "fenda_fluxo_alianca": true,
+          "fenda_fluxo_resolvida": true
+        },
+        "relation": {
+          "lider": 6,
+          "estudiosa": 6,
+          "minerador": 7,
+          "guarda": 5,
+          "mercador": -4
+        },
+        "trust": {
+          "lider": 5,
+          "estudiosa": 6,
+          "minerador": 6,
+          "guarda": 4
+        }
+      }
+    },
+    "fenda_perdida": {
+      "end": "fail",
+      "title": "A fenda se fechou",
+      "text": "Demorei demais. A fenda desabou sobre o fluxo escuro, e o que havia para descobrir ficou enterrado com ela.",
+      "rewards": {
+        "relation": {
+          "lider": -3,
+          "estudiosa": -2,
+          "minerador": -2
+        },
+        "trust": {
+          "lider": -2,
+          "estudiosa": -2
+        }
+      }
+    }
+  },
+  "topics": [
+    {
+      "id": "q_fenda_mira",
+      "label": "Mira, examinei o rio.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "descoberta_rio"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "estudiosa"
+        }
+      },
+      "replies": [
+        {
+          "text": "Essa água tem a mesma assinatura da mina velha. Se o rio está escuro, a passagem lá embaixo reabriu.",
+          "effects": {
+            "learn": [
+              "fenda_sinais",
+              "fenda_mira"
+            ],
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Colha 2 flores-de-brasa na margem para Mira."
+            },
+            "trust": 2
+          },
+          "next": [
+            "q_fenda_mira_2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_mira_2",
+      "label": "O que é a Fenda do Fluxo?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "estudiosa"
+        }
+      },
+      "replies": [
+        {
+          "text": "Uma rachadura antiga que liga a mina velha à nascente. Os antigos a chamavam de Fenda do Fluxo, porque era por ela que a água achava caminho.",
+          "next": [
+            "q_fenda_mira_3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_mira_3",
+      "label": "Por que ninguém falou dela?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "estudiosa"
+        }
+      },
+      "replies": [
+        {
+          "text": "Porque quem lucrava com a passagem preferia o silêncio. As flores-de-brasa na margem guardam a mesma marca mineral.",
+          "next": [
+            "q_fenda_mira_4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_mira_4",
+      "label": "E o que devo fazer agora?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "estudiosa"
+        }
+      },
+      "replies": [
+        {
+          "text": "Colha duas flores-de-brasa na margem. Depois procure Osvaldo no mercado: ele tem um mapa antigo que não deveria ter guardado.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Colha 2 flores-de-brasa (pode plantar a semente) e depois fale com Osvaldo no mercado.",
+              "give": {
+                "SEED_BRASA": 1
+              }
+            },
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_mapa",
+      "label": "Osvaldo, preciso do mapa antigo.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato1_mercado"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "mercador"
+        }
+      },
+      "replies": [
+        {
+          "text": "O mapa antigo? Isso não é coisa para se espalhar. Fique com ele, mas não diga que fui eu quem entregou.",
+          "effects": {
+            "learn": [
+              "fenda_mapa"
+            ],
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "give": {
+                "MAPA": 1
+              },
+              "hint": "Leve o mapa a Doran no posto da vila."
+            },
+            "trust": 1
+          },
+          "next": [
+            "q_fenda_mapa_2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_mapa_2",
+      "label": "O que o mapa mostra?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "mercador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Uma linha entre a mina velha e a nascente. Se a fenda abriu, a água passou a beber metais de lá.",
+          "next": [
+            "q_fenda_mapa_3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_mapa_3",
+      "label": "Por que você tinha esse mapa?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "mercador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Todo mercador guarda um mapa que não deve. Não me faça perguntas sobre caixas velhas.",
+          "next": [
+            "q_fenda_mapa_4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_mapa_4",
+      "label": "Vou mostrar a Doran.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "mercador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Mostre. Só não diga que o mapa saiu das minhas mãos.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Leve o mapa a Doran no posto da vila."
+            },
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_doran",
+      "label": "Doran, a fenda é real.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato1_doran"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Se a fenda ameaça o rio, Brasa precisa agir. Brida pode acompanhar você, mas eu quero saber de cada passo.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Diga a Doran se aceita ou recusa o apoio da vila."
+            },
+            "trust": 1
+          },
+          "next": [
+            "q_fenda_doran_2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_doran_2",
+      "label": "O que a vila ganha com isso?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Água limpa e um rio que não seja estrada de contrabandista. Sei que Osvaldo tem negócios que não passam pelo meu registro.",
+          "next": [
+            "q_fenda_doran_3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_doran_3",
+      "label": "E se eu não aceitar a guarda?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então desça sozinho. Mas se algo sair da fenda e chegar à vila, a responsabilidade será sua também.",
+          "next": [
+            "q_fenda_doran_4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_doran_4",
+      "label": "Entendido, prefeito.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Escolha com cuidado. A vila se lembra de quem a protege — e de quem a coloca em risco.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Diga a Doran se aceita ou recusa o apoio da vila."
+            },
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_aceitar_doran",
+      "label": "Aceito a guarda de Brida.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato1_decisao"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então Brida vai com você até a mina. Traga a verdade inteira, não só o que for conveniente.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "complete_obj": "decidir_doran",
+              "set": {
+                "aliado_brasa": 1
+              },
+              "goto": "ato2_descida",
+              "hint": "Desça até a fenda e enfrente o chefe goblin."
+            },
+            "trust": 2,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_recusar_doran",
+      "label": "Prefiro agir sem a guarda.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato1_decisao"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Como quiser. Mas não volte pedindo ajuda quando a fenda cobrar o preço.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "complete_obj": "decidir_doran",
+              "set": {
+                "aliado_brasa": 0
+              },
+              "goto": "ato2_descida",
+              "hint": "Desça até a fenda e enfrente o chefe goblin."
+            },
+            "rep": -2,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_bruno",
+      "label": "Bruno, você está vivo!",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato2_bruno"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "minerador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Vivo e com raiva. Vi Osvaldo e homens armados passando caixas por essa fenda. A mina velha e o porto sempre tiveram uma estrada escondida.",
+          "effects": {
+            "learn": [
+              "segredo_contrabando_fenda",
+              "fenda_fluxo"
+            ],
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Siga pela galeria submersa e colha uma erva-luar."
+            },
+            "trust": 2
+          },
+          "next": [
+            "q_fenda_bruno_2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_bruno_2",
+      "label": "Quem mais sabia disso?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "minerador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Osvaldo, claro. E talvez alguém da guarda que olhava para o outro lado. Brida nunca gostou daquelas caixas.",
+          "next": [
+            "q_fenda_bruno_3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_bruno_3",
+      "label": "Por que você ficou aqui?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "minerador"
+        }
+      },
+      "replies": [
+        {
+          "text": "A passagem desabou quando eu tentei marcar o caminho. Achei que morreria aqui, até você abrir a entrada.",
+          "next": [
+            "q_fenda_bruno_4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_bruno_4",
+      "label": "Vamos sair desta fenda.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "minerador"
+        }
+      },
+      "replies": [
+        {
+          "text": "A galeria submersa leva ao fundo. Vá com cuidado: os mortos que guardam a câmara não gostam de visita.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Siga pela galeria submersa e colha uma erva-luar."
+            },
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_plano",
+      "label": "Qual é o caminho pela fenda?",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato2_decisao"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "minerador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Tem duas rotas: seguir o fluxo até a câmara e expor o contrabando, ou usar a passagem antiga para selar a fenda de vez.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Diga a Bruno qual rota seguir."
+            },
+            "trust": 1
+          },
+          "next": [
+            "q_fenda_plano_2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_plano_2",
+      "label": "Qual é mais segura?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "minerador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Nenhuma. Expor é barulhento; selar é definitivo. Escolha o que você consegue defender depois.",
+          "next": [
+            "q_fenda_plano_3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_plano_3",
+      "label": "Obrigado, Bruno.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "minerador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Só não deixe Osvaldo rir por último.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Diga a Bruno qual rota seguir."
+            },
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_rota_expor",
+      "label": "Vamos expor o contrabando.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato2_escolha"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "minerador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então seguimos o fluxo. Que a verdade chegue à vila antes que Osvaldo enterre as caixas de novo.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "complete_obj": "decidir_rota",
+              "set": {
+                "rota": 1
+              },
+              "goto": "ato3_abertura",
+              "hint": "Siga até a boca da fenda."
+            },
+            "trust": 2,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_rota_selar",
+      "label": "Vamos selar a fenda.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato2_escolha"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "minerador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Melhor fechar do que alimentar o contrabando. Vou marcar as pedras para você.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "complete_obj": "decidir_rota",
+              "set": {
+                "rota": 2
+              },
+              "goto": "ato3_abertura",
+              "hint": "Siga até a boca da fenda."
+            },
+            "trust": 1,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_doran_final",
+      "label": "Doran, chegamos à fenda.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato3_julgamento"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então me diga o que há lá embaixo. A guarda está pronta para agir, mas eu não movo um homem sem saber a verdade.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Roube o registro de Osvaldo ou peça a Doran que o confronte."
+            },
+            "trust": 1
+          },
+          "next": [
+            "q_fenda_doran_final_2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_doran_final_2",
+      "label": "Osvaldo lucrava com a fenda.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Se for verdade, ele responderá perante a vila. Mas precisamos de uma prova que não seja só palavra.",
+          "next": [
+            "q_fenda_doran_final_3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_doran_final_3",
+      "label": "Vou conseguir a prova.",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Faça o que precisa. Só lembre: roubar de Osvaldo também é um ato que Brasa vai julgar.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Roube o registro de Osvaldo ou peça a Doran que o confronte."
+            },
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_registro_doran",
+      "label": "Doran, prefiro justiça ao roubo.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato3_prova"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "lider"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então eu mesmo confronto Osvaldo. Isso vai abalar o mercado, mas a vila precisa saber.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Fale com Mira e decida o destino da fenda."
+            },
+            "trust": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_registro_osvaldo",
+      "label": "Osvaldo, o registro das caixas.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato3_prova"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "mercador"
+        }
+      },
+      "replies": [
+        {
+          "text": "Registro? Não sei do que você está falando. Se quer mexer nas minhas coisas, vai ter que fazer isso sem meu consentimento.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Roube o registro de Osvaldo ou peça a Doran que o confronte."
+            },
+            "trust": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_final_selar",
+      "label": "Vamos selar a fenda para sempre.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato3_escolha"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "estudiosa"
+        }
+      },
+      "replies": [
+        {
+          "text": "Então fechamos a boca da fenda e deixamos o rio respirar. Brasa vai lembrar de quem teve coragem de encerrar isto.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "complete_obj": "escolha_final",
+              "goto": "final_selar"
+            },
+            "trust": 1,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_final_expor",
+      "label": "Vamos expor toda a verdade.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato3_escolha"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "estudiosa"
+        }
+      },
+      "replies": [
+        {
+          "text": "Que o povo saiba o que estava debaixo de suas casas. A fenda continua aberta, mas ninguém mais poderá usá-la em segredo.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "complete_obj": "escolha_final",
+              "goto": "final_expor"
+            },
+            "trust": 1,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_final_aliar",
+      "label": "Vamos transformar a fenda em aliança.",
+      "important": true,
+      "requires": {
+        "quest_node": {
+          "main_fenda_fluxo": [
+            "ato3_escolha"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "estudiosa"
+        }
+      },
+      "replies": [
+        {
+          "text": "Brasa, os mineiros e a guarda vigiando juntos. É mais trabalho, mas também é a única forma de o rio não voltar a escurecer.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "complete_obj": "escolha_final",
+              "goto": "final_aliar"
+            },
+            "trust": 1,
+            "end": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_depois",
+      "label": "O que sobrou da fenda?",
+      "requires": {
+        "quest": {
+          "main_fenda_fluxo": [
+            "done"
+          ]
+        },
+        "quest_actor": {
+          "main_fenda_fluxo": "estudiosa"
+        }
+      },
+      "replies": [
+        {
+          "when": {
+            "world_flag": {
+              "fenda_fluxo_selada": true
+            }
+          },
+          "text": "Só pedra e silêncio. O rio agradece."
+        },
+        {
+          "when": {
+            "world_flag": {
+              "fenda_fluxo_exposta": true
+            }
+          },
+          "text": "A passagem continua aberta, mas agora todos sabem o que passa por ela."
+        },
+        {
+          "when": {
+            "world_flag": {
+              "fenda_fluxo_alianca": true
+            }
+          },
+          "text": "Virou posto de vigilância. Ninguém entra sem que a vila saiba."
+        },
+        {
+          "text": "Ainda está lá, à espera de quem olhe com cuidado."
+        }
+      ]
+    },
+    {
+      "id": "q_fenda_flagrado",
+      "label": "Você estava me seguindo?",
+      "say": "Você estava me seguindo?",
+      "priority": 45,
+      "requires": {
+        "quest_actor": {
+          "main_fenda_fluxo": "mercador"
+        },
+        "spied_on_me": true,
+        "quest": {
+          "main_fenda_fluxo": [
+            "active"
+          ]
+        }
+      },
+      "replies": [
+        {
+          "text": "Você estava me seguindo? O mercado fecha à noite por um motivo. Não se meta no que não entende.",
+          "effects": {
+            "quest": {
+              "id": "main_fenda_fluxo",
+              "hint": "Osvaldo percebeu que eu o espionava no mercado."
+            },
+            "trust": -2
+          }
+        }
+      ]
+    }
+  ],
+  "schedules": [
+    {
+      "actor": "mercador",
+      "nodes": [
+        "ato1_mercado"
+      ],
+      "from": 20,
+      "to": 24,
+      "place": "mercado",
+      "offset": [
+        -14,
+        6
+      ],
+      "actions": [
+        "small_talk",
+        "look_around"
+      ],
+      "secret": true,
+      "with": "pescador",
+      "convo": "acordo_mercado",
+      "on_spotted": {
+        "hint": "Osvaldo me viu rondando o mercado à noite. Ele ficou desconfiado.",
+        "set": {
+          "alerta": 1
+        }
+      }
+    },
+    {
+      "actor": "pescador",
+      "nodes": [
+        "ato1_mercado"
+      ],
+      "from": 20,
+      "to": 24,
+      "place": "mercado",
+      "offset": [
+        14,
+        6
+      ],
+      "actions": [
+        "look_around"
+      ],
+      "secret": true,
+      "with": "mercador"
+    }
+  ],
+  "convos": {
+    "acordo_mercado": {
+      "radius": 150,
+      "fact": "ouviu_acordo_mercado",
+      "effects": {
+        "hint": "Osvaldo e Nico falaram de um mapa e de uma fenda que não deveria ser aberta.",
+        "set": {
+          "alerta": 1
+        }
+      },
+      "lines": [
+        {
+          "who": "pescador",
+          "text": "Você vendeu o mapa para o forasteiro?"
+        },
+        {
+          "who": "mercador",
+          "text": "Vendi. Ele não sabe o que tem embaixo do rio."
+        },
+        {
+          "who": "pescador",
+          "text": "E se a fenda abrir de novo?"
+        },
+        {
+          "who": "mercador",
+          "text": "Aí a culpa é de quem desceu até lá."
+        },
+        {
+          "who": "pescador",
+          "text": "Não quero meu nome nisso, Osvaldo."
+        }
+      ]
+    }
+  },
+  "notices": [
+    {
+      "id": "luz_fenda",
+      "place": "rio",
+      "radius": 90,
+      "nodes": [
+        "descoberta_rio"
+      ],
+      "from": 20,
+      "to": 4,
+      "text": "Há um brilho azulado sob a água do rio...",
+      "fact": "viu_luz_fenda",
+      "effects": {
+        "hint": "Vi um brilho estranho no rio. Talvez Mira saiba o que é."
+      }
+    },
+    {
+      "id": "marca_fenda",
+      "place": "fenda",
+      "radius": 100,
+      "nodes": [
+        "ato2_descida"
+      ],
+      "text": "Runas antigas marcam a pedra da fenda...",
+      "fact": "viu_marca_fenda"
+    }
+  ]
+}

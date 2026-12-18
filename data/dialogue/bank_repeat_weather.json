@@ -1,0 +1,203 @@
+{
+  "intent": "repeat_weather",
+  "count": 12,
+  "entries": [
+    {
+      "id": "repe_liv_2f37ca59a1",
+      "intent": "repeat_weather",
+      "text": "Como eu disse, com esse frio,",
+      "tags": {
+        "weather": [
+          "snow"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "weather": [
+          "snow"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_956f1fdc94",
+      "intent": "repeat_weather",
+      "text": "Como eu falei do tempo,",
+      "tags": {
+        "weather": [
+          "clear"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "weather": [
+          "clear"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_e2b4f74cb1",
+      "intent": "repeat_weather",
+      "text": "Olha, do céu eu já falei:",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "role": [
+          "farmer"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_b4cb2f61ab",
+      "intent": "repeat_weather",
+      "text": "Ha, o tempo de novo? Tá:",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_429397fd3c",
+      "intent": "repeat_weather",
+      "text": "Já te falei do tempo:",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1
+      }
+    },
+    {
+      "id": "repe_liv_8679a9a32f",
+      "intent": "repeat_weather",
+      "text": "Como eu disse,",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 1
+      }
+    },
+    {
+      "id": "repe_liv_2a2eb97d56",
+      "intent": "repeat_weather",
+      "text": "Já falei: tá frio e vai continuar frio.",
+      "tags": {
+        "weather": [
+          "snow"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2,
+        "weather": [
+          "snow"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_b4f9ba90cd",
+      "intent": "repeat_weather",
+      "text": "O céu continua o mesmo. Eu também não mudei.",
+      "tags": {
+        "weather": [
+          "clear"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2,
+        "weather": [
+          "clear"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_0c88484936",
+      "intent": "repeat_weather",
+      "text": "Você tá bem? Já falamos do tempo!",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2,
+        "relation": [
+          "friend",
+          "close"
+        ]
+      }
+    },
+    {
+      "id": "repe_liv_24e03302d7",
+      "intent": "repeat_weather",
+      "text": "Já respondi sobre o tempo. Duas vezes.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    },
+    {
+      "id": "repe_liv_56492b2f3c",
+      "intent": "repeat_weather",
+      "text": "O tempo não mudou. Pergunta outra coisa.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    },
+    {
+      "id": "repe_liv_05b300d095",
+      "intent": "repeat_weather",
+      "text": "Muda de assunto, vai.",
+      "tags": {},
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "repeat_level": 2
+      }
+    }
+  ]
+}

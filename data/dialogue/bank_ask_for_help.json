@@ -1,0 +1,869 @@
+{
+  "intent": "ask_for_help",
+  "count": 25,
+  "entries": [
+    {
+      "id": "ask_68933e7f04",
+      "intent": "ask_for_help",
+      "text": "Me ajuda com a colheita?",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "point_direction",
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "harvest"
+      }
+    },
+    {
+      "id": "ask_ed3d4d55d9",
+      "intent": "ask_for_help",
+      "text": "Tem bicho mexendo na plantação. Dá uma olhada?",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "point_direction",
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "clear_pests"
+      }
+    },
+    {
+      "id": "ask_01937a88e7",
+      "intent": "ask_for_help",
+      "text": "Tô precisando de umas tábuas. Consegue?",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "shrug",
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "request_item_id": 1
+      }
+    },
+    {
+      "id": "ask_9427ee21e3",
+      "intent": "ask_for_help",
+      "text": "Me dá uma mão aqui rapidinho?",
+      "tags": {
+        "role": "farmer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "point_direction",
+        "beg"
+      ],
+      "effects": {
+        "offer_quest": "help_farm"
+      }
+    },
+    {
+      "id": "ask_c2f7fce107",
+      "intent": "ask_for_help",
+      "text": "Me falta isca. Tem carne aí?",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "shrug",
+        "nod",
+        "point_direction",
+        "beg"
+      ],
+      "effects": {
+        "request_item_id": 4
+      }
+    },
+    {
+      "id": "ask_d718700a3c",
+      "intent": "ask_for_help",
+      "text": "Vi algo estranho no rio. Vai olhar?",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "point_direction",
+        "look_around",
+        "nod",
+        "beg"
+      ],
+      "effects": {
+        "offer_quest": "check_river"
+      }
+    },
+    {
+      "id": "ask_47d0ffa722",
+      "intent": "ask_for_help",
+      "text": "Os peixes sumiram. Isso tá errado.",
+      "tags": {
+        "role": "fisher",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "nod",
+        "point_direction",
+        "beg"
+      ],
+      "effects": {
+        "offer_quest": "investigate_river"
+      }
+    },
+    {
+      "id": "ask_92b580c635",
+      "intent": "ask_for_help",
+      "text": "Vi pegada estranha perto da vila. Confere pra mim?",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "point_direction",
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "investigate_tracks"
+      }
+    },
+    {
+      "id": "ask_1bfa0568bb",
+      "intent": "ask_for_help",
+      "text": "Me ajuda na ronda?",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "point_direction",
+        "beg"
+      ],
+      "effects": {
+        "offer_quest": "patrol"
+      }
+    },
+    {
+      "id": "ask_34493e8a85",
+      "intent": "ask_for_help",
+      "text": "Um viajante sumiu na estrada. Procura ele.",
+      "tags": {
+        "role": "guard",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "point_direction",
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "find_traveler"
+      }
+    },
+    {
+      "id": "ask_88c991d328",
+      "intent": "ask_for_help",
+      "text": "Tô esperando uma entrega. Busca pra mim?",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "point_direction",
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "delivery"
+      }
+    },
+    {
+      "id": "ask_119651f561",
+      "intent": "ask_for_help",
+      "text": "Preciso de couro. Você tem?",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "point_direction",
+        "beg"
+      ],
+      "effects": {
+        "request_item_id": 4
+      }
+    },
+    {
+      "id": "ask_d8a6b7b976",
+      "intent": "ask_for_help",
+      "text": "Tem ladrão de carga por aí. Fica ligado.",
+      "tags": {
+        "role": "merchant",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "point_direction",
+        "beg",
+        "nod"
+      ]
+    },
+    {
+      "id": "ask_9e0d905964",
+      "intent": "ask_for_help",
+      "text": "Acabou a lenha. Traz umas toras?",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "shrug",
+        "beg",
+        "nod",
+        "point_direction"
+      ],
+      "effects": {
+        "request_item_id": 1
+      }
+    },
+    {
+      "id": "ask_b5bb8a138e",
+      "intent": "ask_for_help",
+      "text": "Preciso de ervas pro caldo. Pega pra mim?",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "beg",
+        "point_direction"
+      ],
+      "effects": {
+        "offer_quest": "gather_herbs"
+      }
+    },
+    {
+      "id": "ask_33823be981",
+      "intent": "ask_for_help",
+      "text": "Um hóspede esqueceu uma bolsa na estrada. Acha?",
+      "tags": {
+        "role": "innkeeper",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "lost_bag"
+      }
+    },
+    {
+      "id": "ask_474d397460",
+      "intent": "ask_for_help",
+      "text": "Meu gato sumiu. Viu ele?",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "find_cat"
+      }
+    },
+    {
+      "id": "ask_5e352f9a68",
+      "intent": "ask_for_help",
+      "text": "Pode levar isso pro vizinho?",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "give_item",
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "deliver_message"
+      }
+    },
+    {
+      "id": "ask_a6cea3f13b",
+      "intent": "ask_for_help",
+      "text": "Tô preocupado com um parente no bosque.",
+      "tags": {
+        "role": "villager",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "point_direction",
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "check_woods"
+      }
+    },
+    {
+      "id": "ask_74900a67e6",
+      "intent": "ask_for_help",
+      "text": "Tô sem minério. Se achar, me traz.",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "beg",
+        "point_direction"
+      ],
+      "effects": {
+        "request_item_id": 1
+      }
+    },
+    {
+      "id": "ask_7f3e4e00b9",
+      "intent": "ask_for_help",
+      "text": "Quero testar essa lâmina. Mata uns bichos com ela?",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "offer_quest",
+        "beg",
+        "nod",
+        "point_direction"
+      ],
+      "effects": {
+        "offer_quest": "test_weapon"
+      }
+    },
+    {
+      "id": "ask_a37a1709ee",
+      "intent": "ask_for_help",
+      "text": "Traz couro bom que eu te faço algo.",
+      "tags": {
+        "role": "blacksmith",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "beg",
+        "point_direction"
+      ],
+      "effects": {
+        "offer_quest": "bring_leather"
+      }
+    },
+    {
+      "id": "ask_4ef34449a7",
+      "intent": "ask_for_help",
+      "text": "Preciso de erva rara. Procura pra mim?",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "gather_rare_herb"
+      }
+    },
+    {
+      "id": "ask_15565987b4",
+      "intent": "ask_for_help",
+      "text": "Traz água limpa, rápido.",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "fetch_water"
+      }
+    },
+    {
+      "id": "ask_9dc45e9650",
+      "intent": "ask_for_help",
+      "text": "Vi um cogumelo vermelho no pântano. Pega com cuidado.",
+      "tags": {
+        "role": "healer",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "point_direction",
+        "beg",
+        "nod"
+      ],
+      "effects": {
+        "offer_quest": "swamp_mushroom"
+      }
+    }
+  ]
+}

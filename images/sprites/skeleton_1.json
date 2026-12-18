@@ -1,0 +1,105 @@
+{
+ "id": "skeleton_1",
+ "cell": [
+  38,
+  46
+ ],
+ "anchor": [
+  19,
+  44
+ ],
+ "body_height": 33,
+ "anims": {
+  "idle_down": {
+   "row": 0,
+   "frames": 4,
+   "fps": 5,
+   "loop": true
+  },
+  "idle_left": {
+   "row": 1,
+   "frames": 4,
+   "fps": 5,
+   "loop": true
+  },
+  "idle_right": {
+   "row": 2,
+   "frames": 4,
+   "fps": 5,
+   "loop": true
+  },
+  "idle_up": {
+   "row": 3,
+   "frames": 4,
+   "fps": 5,
+   "loop": true
+  },
+  "walk_down": {
+   "row": 4,
+   "frames": 6,
+   "fps": 9,
+   "loop": true
+  },
+  "walk_left": {
+   "row": 5,
+   "frames": 6,
+   "fps": 9,
+   "loop": true
+  },
+  "walk_right": {
+   "row": 6,
+   "frames": 6,
+   "fps": 9,
+   "loop": true
+  },
+  "walk_up": {
+   "row": 7,
+   "frames": 6,
+   "fps": 9,
+   "loop": true
+  },
+  "attack_down": {
+   "row": 8,
+   "frames": 6,
+   "fps": 12,
+   "loop": false
+  },
+  "attack_left": {
+   "row": 9,
+   "frames": 6,
+   "fps": 12,
+   "loop": false
+  },
+  "attack_right": {
+   "row": 10,
+   "frames": 6,
+   "fps": 12,
+   "loop": false
+  },
+  "attack_up": {
+   "row": 11,
+   "frames": 6,
+   "fps": 12,
+   "loop": false
+  },
+  "hurt_left": {
+   "row": 12,
+   "frames": 3,
+   "fps": 12,
+   "loop": false
+  },
+  "hurt_right": {
+   "row": 13,
+   "frames": 3,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 14,
+   "frames": 5,
+   "fps": 8,
+   "loop": false
+  }
+ },
+ "generated_by": "tools/sprites/build_sprites.py"
+}

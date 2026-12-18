@@ -1,0 +1,220 @@
+{
+  "intent": "leader_refused",
+  "count": 12,
+  "entries": [
+    {
+      "id": "lead_442316b697",
+      "intent": "leader_refused",
+      "text": "Então que os guardas resolvam. Prendam!",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated",
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_2972552826",
+      "intent": "leader_refused",
+      "text": "Recusou o julgamento. A prisão vem.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_5a501ad7f7",
+      "intent": "leader_refused",
+      "text": "Você escolheu a fuga. Guardas, atrás dele!",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_5ce06f3805",
+      "intent": "leader_refused",
+      "text": "Não há acordo. Levem-no.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_f3229ac426",
+      "intent": "leader_refused",
+      "text": "A recusa custa. Prendam!",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_7f8b621715",
+      "intent": "leader_refused",
+      "text": "Você rejeitou a justiça. Agora, obedeça.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_9739e76391",
+      "intent": "leader_refused",
+      "text": "A vila não vai deixar você andar.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_8ca26a6c8a",
+      "intent": "leader_refused",
+      "text": "Então a escolta volta. Prendam!",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_495b8126ea",
+      "intent": "leader_refused",
+      "text": "A decisão foi sua. Guardas, façam o trabalho.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "sociability"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_f49d75b52c",
+      "intent": "leader_refused",
+      "text": "Recusou a paz. A caçada retorna.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "humor"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_d910ac74cd",
+      "intent": "leader_refused",
+      "text": "A lei não aceita desafio. Levem!",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_408d89524b",
+      "intent": "leader_refused",
+      "text": "Prendam-no. Amanhã ele responde.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

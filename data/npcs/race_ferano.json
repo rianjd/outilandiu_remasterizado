@@ -1,0 +1,454 @@
+{
+  "version": 1,
+  "species": "ferano",
+  "count": 5,
+  "npcs": [
+    {
+      "id": "brasa_ferano_farmer_00006_lobo",
+      "display_name": "Garr",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ferano",
+      "sex": "m",
+      "age": 30,
+      "personality": {
+        "courage": 0.31,
+        "humor": 0.46,
+        "sociability": 0.62,
+        "honesty": 0.84,
+        "temper": 0.17,
+        "generosity": 0.75
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            3870,
+            4281
+          ]
+        ],
+        "farm": [
+          [
+            4526,
+            4001
+          ],
+          [
+            4574,
+            3981
+          ],
+          [
+            4588,
+            4025
+          ],
+          [
+            4553,
+            4038
+          ],
+          [
+            4586,
+            3998
+          ]
+        ],
+        "village": [
+          [
+            4113,
+            4096
+          ],
+          [
+            4330,
+            4015
+          ],
+          [
+            4275,
+            3940
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "brisa_ferano_fisher_00005_garr",
+      "display_name": "Lobo",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "ferano",
+      "sex": "m",
+      "age": 19,
+      "personality": {
+        "courage": 0.64,
+        "humor": 0.39,
+        "sociability": 0.44,
+        "honesty": 0.74,
+        "temper": 0.42,
+        "generosity": 0.43
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "rabo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6672,
+            5277
+          ]
+        ],
+        "river": [
+          [
+            6561,
+            5488
+          ],
+          [
+            6520,
+            5575
+          ]
+        ],
+        "market": [
+          [
+            6944,
+            5247
+          ],
+          [
+            6958,
+            5175
+          ]
+        ],
+        "village": [
+          [
+            6901,
+            5182
+          ],
+          [
+            6996,
+            5210
+          ],
+          [
+            7032,
+            5138
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "limoeiro_ferano_fisher_00004_rina",
+      "display_name": "Mika",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "ferano",
+      "sex": "f",
+      "age": 78,
+      "personality": {
+        "courage": 0.51,
+        "humor": 0.56,
+        "sociability": 0.36,
+        "honesty": 0.72,
+        "temper": 0.33,
+        "generosity": 0.64
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "chanel",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            1901,
+            1402
+          ]
+        ],
+        "river": [
+          [
+            1391,
+            1935
+          ],
+          [
+            1387,
+            1909
+          ]
+        ],
+        "market": [
+          [
+            1809,
+            1589
+          ],
+          [
+            1766,
+            1547
+          ]
+        ],
+        "village": [
+          [
+            1678,
+            1659
+          ],
+          [
+            1895,
+            1681
+          ],
+          [
+            1753,
+            1492
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_ferano_fisher_00020_garr",
+      "display_name": "Garr da Ferrugem",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "ferano",
+      "sex": "m",
+      "age": 37,
+      "personality": {
+        "courage": 0.5,
+        "humor": 0.45,
+        "sociability": 0.35,
+        "honesty": 0.67,
+        "temper": 0.43,
+        "generosity": 0.45
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "moicano",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            5716,
+            6056
+          ]
+        ],
+        "river": [
+          [
+            5155,
+            6536
+          ],
+          [
+            5219,
+            6510
+          ]
+        ],
+        "market": [
+          [
+            5600,
+            6219
+          ],
+          [
+            5593,
+            6238
+          ]
+        ],
+        "village": [
+          [
+            5499,
+            6206
+          ],
+          [
+            5687,
+            6294
+          ],
+          [
+            5587,
+            6170
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "porto_sal_ferano_fisher_00001_garr",
+      "display_name": "Fang do Sal",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "ferano",
+      "sex": "m",
+      "age": 57,
+      "personality": {
+        "courage": 0.64,
+        "humor": 0.53,
+        "sociability": 0.44,
+        "honesty": 0.82,
+        "temper": 0.15,
+        "generosity": 0.53
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            8651,
+            6139
+          ]
+        ],
+        "river": [
+          [
+            7711,
+            6734
+          ],
+          [
+            7823,
+            6693
+          ]
+        ],
+        "market": [
+          [
+            8112,
+            6350
+          ],
+          [
+            8184,
+            6430
+          ]
+        ],
+        "village": [
+          [
+            8094,
+            6417
+          ],
+          [
+            8270,
+            6487
+          ],
+          [
+            8201,
+            6298
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+extends Node
+# Autoload "GameData": estado da partida em andamento.
+# A tela inicial preenche (novo jogo ou save carregado), o Player lê no _ready,
+# e o SaveManager grava a partir daqui.
+
+var is_loaded: bool = true
+var current_slot: int = -1        # -1 = sem slot (cena rodada direto pelo editor)
+var in_game: bool = false         # conta tempo de jogo só dentro do mundo
+
+# Mundo do jogo: continente gerado por tools/world/gen_continent.py.
+# Teste/benchmark com outro mundo: -- --world-dir=<pasta>
+const WORLD_DIR := "res://world_data/continent"
+const WORLD_ID := "continent-1"     # muda quando o mapa muda de forma incompatível com saves antigos
+# Reserva se o manifesto não tiver "spawn"
+const START_POSITION := Vector2(4264, 4024)
+static var _manifest_cache := {}
+
+static func world_dir() -> String:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--world-dir="):
+			return arg.get_slice("=", 1)
+	return WORLD_DIR
+
+# world.json do mundo atual (spawn, vilas, regiões): lido uma vez
+static func world_manifest() -> Dictionary:
+	var dir := world_dir()
+	if not _manifest_cache.has(dir):
+		var m = JSON.parse_string(FileAccess.get_file_as_string(dir.path_join("world.json")))
+		_manifest_cache[dir] = m if m is Dictionary else {}
+	return _manifest_cache[dir]
+
+static func start_position() -> Vector2:
+	var s = world_manifest().get("spawn")
+	return Vector2(float(s[0]), float(s[1])) if s is Array and s.size() == 2 else START_POSITION
+
+var player_name: String = "Aventureiro"
+var player_species: String = "dude"
+var player_outfit: String = ""       # roupa opcional da espécie (SpeciesConfig.OUTFITS)
+var player_x: float = start_position().x
+var player_y: float = start_position().y
+var player_max_health: float = 100.0
+var player_health: float = 100.0
+var player_hunger: float = 100.0
+var player_attack: float = 10.0
+var player_defense: float = 5.0
+var player_power: float = 5.0
+var player_attack_speed: float = 500.0
+var player_speed: float = 100.0
+var player_money: int = 0
+var player_level: int = 1
+var player_xp: int = 0
+var player_inventory: Dictionary = {15: 3}   # 15 = poção de vida
+var player_equip: Dictionary = {}           # espaço ("weapon", "armor"...) -> id do item
+var player_village: String = "brasa"        # onde nasceu (define o elemento)
+var player_element: String = "fogo"
+var player_spells: Array = ["bola_fogo"]    # feitiços conhecidos (grimório): ids de SpellConfig
+var player_spell_slots: Array = ["bola_fogo", ""]   # feitiço escolhido para cada botão (X, C)
+var player_runes: Array = [0, 0, 0]          # espaços de runa (ids de item; 0 = vazio)
+var player_grimoire: int = 0                 # grimório equipado (id de item; 0 = nenhum)
+var playtime: float = 0.0          # segundos
+var clock_offset: float = 0.0      # horas puladas (dormir, cela, debug) sobre o relógio do playtime
+var npc_states: Dictionary = {}    # id do NPC -> NpcState.to_dict() (relação, humor, memória...)
+var knows: Dictionary = {}         # fatos descobertos conversando (id -> dia)
+var known_people: Dictionary = {}  # pessoas mencionadas em fofoca (id -> {day, from})
+var world_flags: Dictionary = {}   # marcadores globais definidos por falas
+var world_log: Array = []          # a "matriz": tudo que aconteceu (WorldMemory)
+var world_log_seq: int = 0
+var world_tally: Dictionary = {}   # índice da matriz: lugar -> tipo -> {n, first, last, w, days} (nunca truncado)
+var player_log: Array = []         # registro completo do que o jogador fez (PlayerLog)
+var player_counts: Dictionary = {} # totais por tipo de ação ("kill:ogre" -> 12)
+var player_tags: Dictionary = {}   # tag -> {n, first, last, place} (PlayerLog.tag_info; nunca truncado)
+var player_fame: Dictionary = {}   # índice leve: vila -> {"good", "bad", tipo: n} (PlayerLog.renown)
+var world_actors: Dictionary = {}  # id -> {kind: visitor|baby, village, day, until, def} (WorldDirector)
+var village_sim: Dictionary = {}   # vila -> {last_day, last_playtime, food} (WorldDirector)
+var last_sim_playtime: float = 0.0 # playtime da última simulação do mundo
+var village_rep: Dictionary = {}   # vila -> reputação do jogador (-100..100)
+var quests: Dictionary = {}        # id da missão -> estado (QuestSystem: nó, vars, atores...)
+var quest_tracked: String = ""
+var seed_choice: String = ""      # semente escolhida para plantar (FarmPlot, tecla T)
+var farm_plots: Dictionary = {}    # "x,y" do canteiro -> hora de jogo do plantio (FarmPlot)
+var quest_hints: Dictionary = {}   # missão -> pista mostrada no diário (antes ou durante a missão)     # missão mostrada na HUD
+
+signal stats_loaded
+
+func _process(delta: float) -> void:
+	if in_game:
+		playtime += delta
+
+func new_game(slot: int, hero_name: String, species: String, village: String = "brasa", outfit: String = "") -> void:
+	var stats := SpeciesConfig.stats_for(species)
+	current_slot      = slot
+	player_name       = hero_name
+	player_species    = species
+	player_outfit     = outfit if outfit in SpeciesConfig.outfits(species) else ""
+	player_x          = start_position().x
+	player_y          = start_position().y
+	player_max_health = stats.max_health
+	player_health     = stats.max_health
+	player_hunger     = 100.0
+	player_attack     = stats.attack
+	player_defense    = stats.defense
+	player_power      = stats.power
+	player_speed      = stats.speed
+	player_money      = 0
+	player_level      = 1
+	player_xp         = 0
+	player_inventory  = {15: 3}
+	player_equip      = SpeciesConfig.starter_equip(species)
+	player_village    = village
+	player_element    = VillageConfig.element_of(village)
+	# quem usa magia já nasce sabendo a do seu elemento
+	player_spells     = SpeciesConfig.starting_spells(species, player_element)
+	player_spell_slots = default_slots(player_spells)
+	player_runes      = [0, 0, 0]
+	player_grimoire   = 0
+	for gear_slot in player_equip:
+		player_inventory[player_equip[gear_slot]] = 1
+	playtime          = 0.0
+	npc_states        = {}
+	knows             = {}
+	known_people      = {}
+	world_flags       = {}
+	world_log         = []
+	world_log_seq     = 0
+	world_tally       = {}
+	player_log        = []
+	player_counts     = {}
+	player_tags       = {}
+	clock_offset      = 0.0
+	player_fame       = {}
+	village_sim       = {}
+	world_actors      = {}
+	last_sim_playtime = 0.0
+	village_rep       = {}
+	quests            = {}
+	quest_tracked     = ""
+	quest_hints       = {}
+	farm_plots        = {}
+	seed_choice       = ""
+
+# Lê o estado atual do player vivo no mundo
+func capture_from(player: Node) -> void:
+	# dentro de uma construção: salva na porta (o interior fica fora do mapa)
+	var w := player.get_tree().get_first_node_in_group("world") if player.is_inside_tree() else null
+	var pos: Vector2 = w.call("outside_position") if w and w.has_method("outside_position") else player.global_position
+	player_x       = pos.x
+	player_y       = pos.y
+	player_health  = player.health
+	player_max_health = player.max_health
+	player_hunger  = player.hungry_percentage
+	player_money   = player.money
+	player_inventory = player.inventory.duplicate()
+	player_equip     = player.equip.duplicate()
+	player_level     = player.level
+	player_xp        = player.xp
+
+func to_dict() -> Dictionary:
+	return {
+		"name": player_name,
+		"species": player_species,
+		"outfit": player_outfit,
+		"position": {"x": player_x, "y": player_y},
+		"world": WORLD_ID,
+		"stats": {
+			"max_health": player_max_health,
+			"health": player_health,
+			"hunger": player_hunger,
+			"attack": player_attack,
+			"defense": player_defense,
+			"power": player_power,
+			"speed": player_speed,
+			"attack_speed": player_attack_speed,
+		},
+		"money": player_money,
+		"level": player_level,
+		"xp": player_xp,
+		"inventory": player_inventory,
+		"equip": player_equip,
+		"village": player_village,
+		"element": player_element,
+		"spells": player_spells,
+		"spell_slots": player_spell_slots,
+		"runes": player_runes,
+		"grimoire": player_grimoire,
+		"playtime": playtime,
+		"npcs": npc_states,
+		"knows": knows,
+		"known_people": known_people,
+		"world_flags": world_flags,
+		"world_log": world_log,
+		"world_log_seq": world_log_seq,
+		"world_tally": world_tally,
+		"player_log": player_log,
+		"player_counts": player_counts,
+		"player_tags": player_tags,
+		"clock_offset": clock_offset,
+		"player_fame": player_fame,
+		"village_sim": village_sim,
+		"world_actors": world_actors,
+		"last_sim_playtime": last_sim_playtime,
+		"village_rep": village_rep,
+		"quests": quests,
+		"quest_tracked": quest_tracked,
+		"quest_hints": quest_hints,
+		"farm_plots": farm_plots,
+		"seed_choice": seed_choice,
+	}
+
+func apply_dict(d: Dictionary) -> void:
+	var pos: Dictionary = d.get("position", {})
+	var st: Dictionary = d.get("stats", {})
+	player_name       = d.get("name", "Aventureiro")
+	player_species    = d.get("species", "dude")
+	player_outfit     = str(d.get("outfit", ""))
+	if not player_outfit in SpeciesConfig.outfits(player_species):
+		player_outfit = ""
+	player_x          = pos.get("x", start_position().x)
+	player_y          = pos.get("y", start_position().y)
+	if str(d.get("world", "")) != WORLD_ID:
+		# save de um mapa antigo: a posição não vale mais, volta para a vila inicial
+		player_x = start_position().x
+		player_y = start_position().y
+	player_max_health = st.get("max_health", 100.0)
+	player_health     = st.get("health", player_max_health)
+	player_hunger     = st.get("hunger", 100.0)
+	player_attack     = st.get("attack", 10.0)
+	player_defense    = st.get("defense", 5.0)
+	player_power      = st.get("power", 5.0)
+	player_speed      = st.get("speed", 100.0)
+	player_attack_speed = st.get("attack_speed", 500.0)
+	player_money      = int(d.get("money", 0))
+	player_level      = int(d.get("level", 1))
+	player_xp         = int(d.get("xp", 0))
+	player_inventory  = d.get("inventory", {})
+	player_equip      = read_equip(d.get("equip"), player_species)
+	player_village    = str(d.get("village", "brasa"))
+	player_element    = ElementConfig.valid(str(d.get("element", VillageConfig.element_of(player_village))))
+	var spells = d.get("spells")
+	if spells is Array:
+		player_spells = SpellConfig.migrate(spells)
+	else:
+		player_spells = SpeciesConfig.starting_spells(player_species, player_element)
+	var slots = d.get("spell_slots")
+	player_spell_slots = default_slots(player_spells)
+	if slots is Array:
+		for i in mini(slots.size(), SpellConfig.BUTTONS):
+			var sid := str(slots[i])
+			player_spell_slots[i] = sid if player_spells.has(sid) else ""
+	var runes = d.get("runes")
+	player_runes = [0, 0, 0]
+	if runes is Array:
+		for i in mini(runes.size(), SpellConfig.RUNE_SLOTS):
+			player_runes[i] = int(runes[i])
+	player_grimoire = int(d.get("grimoire", 0))
+	playtime          = d.get("playtime", 0.0)
+	var npcs = d.get("npcs", {})
+	npc_states        = npcs.duplicate(true) if npcs is Dictionary else {}
+	var kn = d.get("knows", {})
+	knows             = kn.duplicate(true) if kn is Dictionary else {}
+	var kp = d.get("known_people", {})
+	known_people      = kp.duplicate(true) if kp is Dictionary else {}
+	var wf = d.get("world_flags", {})
+	world_flags       = wf.duplicate(true) if wf is Dictionary else {}
+	var wl = d.get("world_log", [])
+	world_log         = wl.duplicate(true) if wl is Array else []
+	world_log_seq     = int(d.get("world_log_seq", world_log.size()))
+	var wt = d.get("world_tally", {})
+	world_tally       = wt.duplicate(true) if wt is Dictionary else {}
+	if world_tally.is_empty():
+		for ev in world_log:     # saves antigos: monta o índice a partir do log
+			WorldMemory.tally_add(ev)
+	var pl = d.get("player_log", [])
+	player_log        = pl.duplicate(true) if pl is Array else []
+	var pc = d.get("player_counts", {})
+	player_counts     = pc.duplicate(true) if pc is Dictionary else {}
+	var ptg = d.get("player_tags", {})
+	player_tags       = ptg.duplicate(true) if ptg is Dictionary else {}
+	clock_offset      = float(d.get("clock_offset", 0.0))
+	var pf = d.get("player_fame", {})
+	player_fame       = pf.duplicate(true) if pf is Dictionary else {}
+	var vs = d.get("village_sim", {})
+	village_sim       = vs.duplicate(true) if vs is Dictionary else {}
+	var wa = d.get("world_actors", {})
+	world_actors      = wa.duplicate(true) if wa is Dictionary else {}
+	last_sim_playtime = float(d.get("last_sim_playtime", playtime))
+	var vr = d.get("village_rep", {})
+	village_rep       = vr.duplicate(true) if vr is Dictionary else {}
+	var qs = d.get("quests", {})
+	quests            = qs.duplicate(true) if qs is Dictionary else {}
+	quest_tracked     = str(d.get("quest_tracked", ""))
+	var qh = d.get("quest_hints", {})
+	quest_hints       = qh.duplicate(true) if qh is Dictionary else {}
+	var fp = d.get("farm_plots", {})
+	farm_plots        = fp.duplicate(true) if fp is Dictionary else {}
+	seed_choice       = str(d.get("seed_choice", ""))
+	# saves antigos não tinham a arma no inventário
+	for slot in player_equip:
+		var id := int(player_equip[slot])
+		if int(player_inventory.get(id, player_inventory.get(str(id), 0))) <= 0:
+			player_inventory[id] = 1
+	# Um save de quem morreu não deve começar morto
+	if player_health <= 0.0:
+		player_health = player_max_health
+
+# ─── Nível e evolução ────────────────────────────────────────────────────────
+
+func stage() -> int:
+	return SpeciesConfig.stage_for_level(player_species, player_level)
+
+static func xp_to_next(level: int) -> int:
+	return 20 + level * 10
+
+# O equipamento vem do JSON (chaves texto, números float). Saves antigos
+# guardavam uma lista vazia: esses ganham a arma da espécie, como antes.
+func read_equip(raw, species: String) -> Dictionary:
+	if not raw is Dictionary:
+		return SpeciesConfig.starter_equip(species)
+	var out := {}
+	for slot in raw:
+		var id := int(raw[slot])
+		if id != 0 and ItemConfig.can_equip(id, species):
+			out[str(slot)] = id
+	return out
+
+# Botões de feitiço: o 1º recebe o primeiro feitiço conhecido, o 2º o segundo
+static func default_slots(spells: Array) -> Array:
+	var out := []
+	for i in SpellConfig.BUTTONS:
+		out.append(str(spells[i]) if i < spells.size() else "")
+	return out
+
+# Aprende um feitiço (grimório) e põe num botão vazio
+func learn_spell(id: String) -> void:
+	if not SpellConfig.exists(id) or player_spells.has(id):
+		return
+	player_spells.append(id)
+	var i := player_spell_slots.find("")
+	if i >= 0:
+		player_spell_slots[i] = id

@@ -1,0 +1,52 @@
+{
+  "intent": "react_player_explore",
+  "count": 2,
+  "entries": [
+    {
+      "id": "react_7f07adab63",
+      "intent": "react_player_explore",
+      "text": "Você anda muito por aí. Cuidado.",
+      "tags": {
+        "sex": "m",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "conditions": {
+        "player_recent": "explore"
+      }
+    },
+    {
+      "id": "react_eb0d3b55f5",
+      "intent": "react_player_explore",
+      "text": "Você explora demais. Se cuida.",
+      "tags": {
+        "sex": "f",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [
+        "look_around",
+        "point_direction"
+      ],
+      "conditions": {
+        "player_recent": "explore"
+      }
+    }
+  ]
+}

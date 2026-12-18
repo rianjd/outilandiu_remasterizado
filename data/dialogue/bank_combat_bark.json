@@ -1,0 +1,2271 @@
+{
+  "intent": "combat_bark",
+  "count": 120,
+  "entries": [
+    {
+      "id": "bark_5f1ba59db8",
+      "intent": "combat_bark",
+      "text": "GRRR!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_01a6170131",
+      "intent": "combat_bark",
+      "text": "Sai daí!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_442f952f7c",
+      "intent": "combat_bark",
+      "text": "Te vi!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_72536b14d5",
+      "intent": "combat_bark",
+      "text": "Hora de esmagar!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_80f9e9aa97",
+      "intent": "combat_bark",
+      "text": "TOMA!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_742b95e2bc",
+      "intent": "combat_bark",
+      "text": "QUEBRA!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_f72bfa976b",
+      "intent": "combat_bark",
+      "text": "CALA!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_03dfa8275f",
+      "intent": "combat_bark",
+      "text": "ARGH!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_33e98dd18e",
+      "intent": "combat_bark",
+      "text": "Você paga!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_ba65d1e01e",
+      "intent": "combat_bark",
+      "text": "DÓI!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_a8fc54aaa2",
+      "intent": "combat_bark",
+      "text": "Não caio!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten"
+      ]
+    },
+    {
+      "id": "bark_07a6de214c",
+      "intent": "combat_bark",
+      "text": "RAIVA!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten"
+      ]
+    },
+    {
+      "id": "bark_1e91875c73",
+      "intent": "combat_bark",
+      "text": "urgh...",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "none"
+      ]
+    },
+    {
+      "id": "bark_974113846f",
+      "intent": "combat_bark",
+      "text": "não...",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "none"
+      ]
+    },
+    {
+      "id": "bark_165ccb8055",
+      "intent": "combat_bark",
+      "text": "*rosna*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer",
+        "look_around"
+      ]
+    },
+    {
+      "id": "bark_08793473a0",
+      "intent": "combat_bark",
+      "text": "*fareja*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer",
+        "look_around"
+      ]
+    },
+    {
+      "id": "bark_39abaac338",
+      "intent": "combat_bark",
+      "text": "Grrr...",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer",
+        "look_around"
+      ]
+    },
+    {
+      "id": "bark_29c91f1429",
+      "intent": "combat_bark",
+      "text": "*morde*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_bdea97380e",
+      "intent": "combat_bark",
+      "text": "*avança*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_96e44f32ef",
+      "intent": "combat_bark",
+      "text": "Auu!",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_66c9510de9",
+      "intent": "combat_bark",
+      "text": "*ganido*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_c66ac3cce8",
+      "intent": "combat_bark",
+      "text": "*rosna baixo*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff",
+        "flee"
+      ]
+    },
+    {
+      "id": "bark_dc0982696f",
+      "intent": "combat_bark",
+      "text": "*ganido fraco*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "none"
+      ]
+    },
+    {
+      "id": "bark_f5abef4f94",
+      "intent": "combat_bark",
+      "text": "Passa tudo!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "point_direction"
+      ]
+    },
+    {
+      "id": "bark_7033f6fe2b",
+      "intent": "combat_bark",
+      "text": "Olha só...",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "point_direction"
+      ]
+    },
+    {
+      "id": "bark_affe804aec",
+      "intent": "combat_bark",
+      "text": "Errado de lugar, hein.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "point_direction"
+      ]
+    },
+    {
+      "id": "bark_3cfc8b4ae6",
+      "intent": "combat_bark",
+      "text": "Quieto!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_d9a8585a44",
+      "intent": "combat_bark",
+      "text": "Sem herói!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_64f435765b",
+      "intent": "combat_bark",
+      "text": "Toma!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_03af49ac7a",
+      "intent": "combat_bark",
+      "text": "Droga!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_0a5e0a1495",
+      "intent": "combat_bark",
+      "text": "Vai pagar!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_ca98017490",
+      "intent": "combat_bark",
+      "text": "Ferrou...",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee",
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_885fe4b1ba",
+      "intent": "combat_bark",
+      "text": "Recuar!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "flee",
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_720632aa2a",
+      "intent": "combat_bark",
+      "text": "Maldito...",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "none"
+      ]
+    },
+    {
+      "id": "bark_166436a15d",
+      "intent": "combat_bark",
+      "text": "*clack*",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_c448592311",
+      "intent": "combat_bark",
+      "text": "...",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_cc9a9538ab",
+      "intent": "combat_bark",
+      "text": "*ossos rangendo*",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_ed35646551",
+      "intent": "combat_bark",
+      "text": "*golpe seco*",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_d19544824b",
+      "intent": "combat_bark",
+      "text": "*estalo*",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ]
+    },
+    {
+      "id": "bark_5ef73de779",
+      "intent": "combat_bark",
+      "text": "*racha*",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_b3df85a2ad",
+      "intent": "combat_bark",
+      "text": "*desmorona*",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "bark_2b435d28b0",
+      "intent": "combat_bark",
+      "text": "*ossos ao chão*",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "none"
+      ]
+    },
+    {
+      "id": "comb_5ce2e286df",
+      "intent": "combat_bark",
+      "text": "Te achei!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_8679c8b562",
+      "intent": "combat_bark",
+      "text": "Você não passa!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_00d6549ca7",
+      "intent": "combat_bark",
+      "text": "GRRR! Sai daí!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_69209ccd3d",
+      "intent": "combat_bark",
+      "text": "MACHUCAR!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_7ce59f565b",
+      "intent": "combat_bark",
+      "text": "Isso dói!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_aa790b1f1f",
+      "intent": "combat_bark",
+      "text": "Ainda forte!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_35d188c9cc",
+      "intent": "combat_bark",
+      "text": "Quase!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_a4bb1d6ff1",
+      "intent": "combat_bark",
+      "text": "Não acaba!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_012c48fbd7",
+      "intent": "combat_bark",
+      "text": "Ogro não cai!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_431ca4dad0",
+      "intent": "combat_bark",
+      "text": "Mais um golpe!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_f1be05af6e",
+      "intent": "combat_bark",
+      "text": "GRR... cai.",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_7f31e43724",
+      "intent": "combat_bark",
+      "text": "Ogro... quebra.",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_e9af8c43a5",
+      "intent": "combat_bark",
+      "text": "Não...",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_b96d891421",
+      "intent": "combat_bark",
+      "text": "Você venceu.",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_6ec21b9753",
+      "intent": "combat_bark",
+      "text": "Essa estrada é minha.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_f520a70aea",
+      "intent": "combat_bark",
+      "text": "Você escolheu o lugar errado.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_e75a0c620a",
+      "intent": "combat_bark",
+      "text": "Passeiro, entrega o bolso.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_86e7c1b314",
+      "intent": "combat_bark",
+      "text": "Te vi antes de você ver.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_c76e1e9463",
+      "intent": "combat_bark",
+      "text": "Não corre de mim!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_93384dcc52",
+      "intent": "combat_bark",
+      "text": "Essa é sua parte.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_70df7dc511",
+      "intent": "combat_bark",
+      "text": "Me paga!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_3bd795f6df",
+      "intent": "combat_bark",
+      "text": "Fica quieto!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_78f522f289",
+      "intent": "combat_bark",
+      "text": "Você vai se arrepender!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_c7da3febca",
+      "intent": "combat_bark",
+      "text": "Nada mal.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_198e096074",
+      "intent": "combat_bark",
+      "text": "Isso não fecha a conta!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_1167154201",
+      "intent": "combat_bark",
+      "text": "Eu conheço truque!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_16d9cb296b",
+      "intent": "combat_bark",
+      "text": "Não acabou!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_f922fd92c6",
+      "intent": "combat_bark",
+      "text": "Ainda tenho faca!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_de8a0ddc23",
+      "intent": "combat_bark",
+      "text": "Você não me leva!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_70b08a45b4",
+      "intent": "combat_bark",
+      "text": "Só mais uma chance!",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_25d1ea1f86",
+      "intent": "combat_bark",
+      "text": "Maldita sorte...",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_82f3558fdc",
+      "intent": "combat_bark",
+      "text": "Você... ganhou.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_4800c594de",
+      "intent": "combat_bark",
+      "text": "Não termina assim.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_73a288db65",
+      "intent": "combat_bark",
+      "text": "Guarde o bolso.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_09f30943c7",
+      "intent": "combat_bark",
+      "text": "*fareja o ar*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_3249f46d78",
+      "intent": "combat_bark",
+      "text": "*uivo distante*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_c1868d0e9f",
+      "intent": "combat_bark",
+      "text": "*mostra os dentes*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_8f1945279c",
+      "intent": "combat_bark",
+      "text": "*salto curto*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_466aeb2807",
+      "intent": "combat_bark",
+      "text": "*morde no ar*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_68010319ed",
+      "intent": "combat_bark",
+      "text": "*uivo feroz*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_df33bae4cd",
+      "intent": "combat_bark",
+      "text": "*ganido ameaçador*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_91f3d49cfe",
+      "intent": "combat_bark",
+      "text": "*grunhido de dor*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_34bab7a05c",
+      "intent": "combat_bark",
+      "text": "*late seco*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_e523367038",
+      "intent": "combat_bark",
+      "text": "*recua e rosna*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_767df65dc2",
+      "intent": "combat_bark",
+      "text": "*pata bate o chão*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_11cf185950",
+      "intent": "combat_bark",
+      "text": "*uivo fraco*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_df1e095f70",
+      "intent": "combat_bark",
+      "text": "*respira fundo*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_a4634ce079",
+      "intent": "combat_bark",
+      "text": "*olhos fixos*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_32b75ad9ba",
+      "intent": "combat_bark",
+      "text": "*rosna apesar da dor*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_cb43b24b4c",
+      "intent": "combat_bark",
+      "text": "*uivo longo*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_742bbd4a00",
+      "intent": "combat_bark",
+      "text": "*cai no chão*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_4bbcc73a17",
+      "intent": "combat_bark",
+      "text": "*latido final*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_d012fcaba0",
+      "intent": "combat_bark",
+      "text": "*silêncio*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_b33eec01bb",
+      "intent": "combat_bark",
+      "text": "Osso novo.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_7b440d17e0",
+      "intent": "combat_bark",
+      "text": "Sua carne faz barulho.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_0199ad5c85",
+      "intent": "combat_bark",
+      "text": "Você me acordou.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_42487541d2",
+      "intent": "combat_bark",
+      "text": "Ranger... visitante.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "spot",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_7d2411c476",
+      "intent": "combat_bark",
+      "text": "Range!",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_dc73976a1e",
+      "intent": "combat_bark",
+      "text": "Quebre-se!",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_0744892c38",
+      "intent": "combat_bark",
+      "text": "Corte antigo!",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_0c86ca59df",
+      "intent": "combat_bark",
+      "text": "A morte volta!",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "attack",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "step_closer"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_7000c8fff6",
+      "intent": "combat_bark",
+      "text": "Crack!",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_6aedc57dde",
+      "intent": "combat_bark",
+      "text": "Meu osso!",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_e8c6f8ee72",
+      "intent": "combat_bark",
+      "text": "Isso não me mata.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_0b7dc755a3",
+      "intent": "combat_bark",
+      "text": "Ranger... ainda.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "hurt",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_98d424e468",
+      "intent": "combat_bark",
+      "text": "Poucos ossos.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_46db9f51c0",
+      "intent": "combat_bark",
+      "text": "A alma aguenta.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_deb4f1a66d",
+      "intent": "combat_bark",
+      "text": "Não me desfaz.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_77a1a65732",
+      "intent": "combat_bark",
+      "text": "Ranger... fim?",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_3911da6176",
+      "intent": "combat_bark",
+      "text": "Clack... silêncio.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_f8b6ab7bf9",
+      "intent": "combat_bark",
+      "text": "Pó outra vez.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_340f3c1712",
+      "intent": "combat_bark",
+      "text": "Sem nome.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "comb_61e4b70b76",
+      "intent": "combat_bark",
+      "text": "O último osso cai.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "bark_extra_1",
+      "intent": "combat_bark",
+      "text": "Ainda tenho força!",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "bark_extra_2",
+      "intent": "combat_bark",
+      "text": "A rua venceu.",
+      "tags": {
+        "speaker": "bandit",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "bark_extra_3",
+      "intent": "combat_bark",
+      "text": "*uivo se perde na noite*",
+      "tags": {
+        "speaker": "wolf",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "bark_extra_4",
+      "intent": "combat_bark",
+      "text": "A morte ainda espera.",
+      "tags": {
+        "speaker": "skeleton",
+        "bark": "low_hp",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "groan"
+      ],
+      "effects": {}
+    },
+    {
+      "id": "bark_extra_5",
+      "intent": "combat_bark",
+      "text": "Ogro cai, mas lembra.",
+      "tags": {
+        "speaker": "ogre",
+        "bark": "die",
+        "hp_state": [
+          "high",
+          "mid",
+          "low"
+        ]
+      },
+      "weight": 1,
+      "actions": [
+        "collapse"
+      ],
+      "effects": {}
+    }
+  ]
+}

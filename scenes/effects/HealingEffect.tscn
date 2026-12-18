@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://chealeffect01"]
+
+[ext_resource type="Script" uid="uid://dy1oy8oo8fgih" path="res://scenes/effects/HealingEffect.gd" id="1_heal"]
+
+[node name="HealingEffect" type="Node2D" unique_id=380989997]
+script = ExtResource("1_heal")

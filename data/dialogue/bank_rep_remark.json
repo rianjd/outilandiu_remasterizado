@@ -1,0 +1,1073 @@
+{
+  "intent": "rep_remark",
+  "count": 60,
+  "entries": [
+    {
+      "id": "repm_hated_01",
+      "intent": "rep_remark",
+      "text": "Saia da minha frente antes que eu grite.",
+      "tags": {
+        "rep": "hated"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_02",
+      "intent": "rep_remark",
+      "text": "Você não é bem-vindo em {village}.",
+      "tags": {
+        "rep": "hated",
+        "phase": [
+          "night"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_03",
+      "intent": "rep_remark",
+      "text": "Ainda respira por aqui? Que pena.",
+      "tags": {
+        "rep": "hated",
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_04",
+      "intent": "rep_remark",
+      "text": "Nem olhe para a minha banca.",
+      "tags": {
+        "rep": "hated",
+        "role": "merchant"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_05",
+      "intent": "rep_remark",
+      "text": "Se aparecer de novo, chamo os guardas.",
+      "tags": {
+        "rep": "hated",
+        "role": "farmer"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_06",
+      "intent": "rep_remark",
+      "text": "Sua presença aqui estraga o meu dia.",
+      "tags": {
+        "rep": "hated",
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_07",
+      "intent": "rep_remark",
+      "text": "Não confio em você nem um pouco.",
+      "tags": {
+        "rep": "hated",
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_08",
+      "intent": "rep_remark",
+      "text": "Pode ir embora, ninguém quer papo.",
+      "tags": {
+        "rep": "hated",
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_09",
+      "intent": "rep_remark",
+      "text": "Depois do que fez, suma daqui.",
+      "tags": {
+        "rep": "hated",
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_10",
+      "intent": "rep_remark",
+      "text": "Um passo em falso e você vai preso.",
+      "tags": {
+        "rep": "hated",
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_11",
+      "intent": "rep_remark",
+      "text": "Nem chegue perto da minha porta.",
+      "tags": {
+        "rep": "hated",
+        "role": "innkeeper"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_12",
+      "intent": "rep_remark",
+      "text": "A vila inteira sabe o que você é.",
+      "tags": {
+        "rep": "hated",
+        "phase": [
+          "dusk"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_13",
+      "intent": "rep_remark",
+      "text": "Fale rápido e desapareça.",
+      "tags": {
+        "rep": "hated",
+        "role": "villager"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_14",
+      "intent": "rep_remark",
+      "text": "Você tem coragem de mostrar essa cara.",
+      "tags": {
+        "rep": "hated",
+        "species": "dwarf"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_hated_15",
+      "intent": "rep_remark",
+      "text": "Aqui não vendemos nada para você.",
+      "tags": {
+        "rep": "hated",
+        "role": "merchant"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hated"
+      },
+      "effects": {
+        "relation_delta": -2
+      }
+    },
+    {
+      "id": "repm_distrusted_01",
+      "intent": "rep_remark",
+      "text": "Ouvi coisas sobre você. Mantenha distância.",
+      "tags": {
+        "rep": "distrusted",
+        "phase": [
+          "night"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_02",
+      "intent": "rep_remark",
+      "text": "Não sei se posso confiar em você.",
+      "tags": {
+        "rep": "distrusted",
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_03",
+      "intent": "rep_remark",
+      "text": "Fique onde eu possa ver, por favor.",
+      "tags": {
+        "rep": "distrusted",
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_04",
+      "intent": "rep_remark",
+      "text": "Sua fama chegou antes de você.",
+      "tags": {
+        "rep": "distrusted",
+        "species": "fairy"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_05",
+      "intent": "rep_remark",
+      "text": "Não gosto do jeito que você olha.",
+      "tags": {
+        "rep": "distrusted",
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_06",
+      "intent": "rep_remark",
+      "text": "Ainda estou em dúvida sobre você.",
+      "tags": {
+        "rep": "distrusted",
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_07",
+      "intent": "rep_remark",
+      "text": "Cuidado com o que faz por aqui.",
+      "tags": {
+        "rep": "distrusted",
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_08",
+      "intent": "rep_remark",
+      "text": "Não me peça nada que exija confiança.",
+      "tags": {
+        "rep": "distrusted",
+        "role": "merchant"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_09",
+      "intent": "rep_remark",
+      "text": "Dizem coisas ruins sobre você.",
+      "tags": {
+        "rep": "distrusted",
+        "role": "farmer"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_10",
+      "intent": "rep_remark",
+      "text": "Vou ficar de olho, sem ofensa.",
+      "tags": {
+        "rep": "distrusted",
+        "role": "innkeeper"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_11",
+      "intent": "rep_remark",
+      "text": "Não é bem-vindo, mas pode falar.",
+      "tags": {
+        "rep": "distrusted",
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_12",
+      "intent": "rep_remark",
+      "text": "Suas atitudes deixam a vila desconfiada.",
+      "tags": {
+        "rep": "distrusted",
+        "phase": [
+          "dusk"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_13",
+      "intent": "rep_remark",
+      "text": "Não espero muito de você.",
+      "tags": {
+        "rep": "distrusted",
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_14",
+      "intent": "rep_remark",
+      "text": "Mantenha as mãos longe das minhas coisas.",
+      "tags": {
+        "rep": "distrusted",
+        "role": "merchant"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_distrusted_15",
+      "intent": "rep_remark",
+      "text": "Prefiro não saber dos seus planos.",
+      "tags": {
+        "rep": "distrusted",
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "distrusted"
+      },
+      "effects": {
+        "relation_delta": -1
+      }
+    },
+    {
+      "id": "repm_liked_01",
+      "intent": "rep_remark",
+      "text": "Que bom te ver por aqui de novo.",
+      "tags": {
+        "rep": "liked",
+        "relation": [
+          "friend"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_02",
+      "intent": "rep_remark",
+      "text": "O dia fica melhor com você por perto.",
+      "tags": {
+        "rep": "liked",
+        "mood": [
+          "happy"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_03",
+      "intent": "rep_remark",
+      "text": "Pode chegar, você é sempre bem-vindo.",
+      "tags": {
+        "rep": "liked",
+        "role": "innkeeper"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_04",
+      "intent": "rep_remark",
+      "text": "Sempre tem um lugar para você aqui.",
+      "tags": {
+        "rep": "liked",
+        "role": "innkeeper"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_05",
+      "intent": "rep_remark",
+      "text": "Fico feliz que tenha voltado à vila.",
+      "tags": {
+        "rep": "liked",
+        "phase": [
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_06",
+      "intent": "rep_remark",
+      "text": "Sua companhia alegra essa vizinhança toda.",
+      "tags": {
+        "rep": "liked",
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_07",
+      "intent": "rep_remark",
+      "text": "O povo fala bem de você, sabia?",
+      "tags": {
+        "rep": "liked",
+        "role": "villager"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_08",
+      "intent": "rep_remark",
+      "text": "Chegou na hora certa, amigo.",
+      "tags": {
+        "rep": "liked",
+        "role": "merchant"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_09",
+      "intent": "rep_remark",
+      "text": "Pode pedir, que eu ajudo no que der.",
+      "tags": {
+        "rep": "liked",
+        "role": "farmer"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_10",
+      "intent": "rep_remark",
+      "text": "Gosto quando você passa por aqui.",
+      "tags": {
+        "rep": "liked",
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_11",
+      "intent": "rep_remark",
+      "text": "Você já faz parte da nossa rotina.",
+      "tags": {
+        "rep": "liked",
+        "phase": [
+          "dusk"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_12",
+      "intent": "rep_remark",
+      "text": "Seja bem-vindo, sempre há espaço.",
+      "tags": {
+        "rep": "liked",
+        "species": "dwarf"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_13",
+      "intent": "rep_remark",
+      "text": "Trouxe boas notícias? Que bom te ver.",
+      "tags": {
+        "rep": "liked",
+        "mood": [
+          "happy"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_14",
+      "intent": "rep_remark",
+      "text": "Sua visita melhorou o meu dia.",
+      "tags": {
+        "rep": "liked",
+        "mood": [
+          "happy"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_liked_15",
+      "intent": "rep_remark",
+      "text": "Conte comigo para o que precisar.",
+      "tags": {
+        "rep": "liked",
+        "relation": [
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "liked"
+      },
+      "effects": {
+        "relation_delta": 1
+      }
+    },
+    {
+      "id": "repm_hero_01",
+      "intent": "rep_remark",
+      "text": "As crianças contam histórias suas na praça!",
+      "tags": {
+        "rep": "hero",
+        "phase": [
+          "day"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_02",
+      "intent": "rep_remark",
+      "text": "Para você, o melhor da banca.",
+      "tags": {
+        "rep": "hero",
+        "role": "merchant"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_03",
+      "intent": "rep_remark",
+      "text": "O herói de {village} deu as caras!",
+      "tags": {
+        "rep": "hero",
+        "mood": [
+          "happy"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_04",
+      "intent": "rep_remark",
+      "text": "Sua coragem inspira a vila inteira.",
+      "tags": {
+        "rep": "hero",
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_05",
+      "intent": "rep_remark",
+      "text": "Pode pedir qualquer coisa, você merece.",
+      "tags": {
+        "rep": "hero",
+        "role": "merchant"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_06",
+      "intent": "rep_remark",
+      "text": "Fizeram uma canção sobre você, sabia?",
+      "tags": {
+        "rep": "hero",
+        "role": "innkeeper"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_07",
+      "intent": "rep_remark",
+      "text": "Se precisar de abrigo, a porta é sua.",
+      "tags": {
+        "rep": "hero",
+        "role": "innkeeper"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_08",
+      "intent": "rep_remark",
+      "text": "Ninguém aqui esquece o que você fez.",
+      "tags": {
+        "rep": "hero",
+        "relation": [
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_09",
+      "intent": "rep_remark",
+      "text": "É uma honra receber você em casa.",
+      "tags": {
+        "rep": "hero",
+        "species": "human"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_10",
+      "intent": "rep_remark",
+      "text": "A vila está mais segura por sua causa.",
+      "tags": {
+        "rep": "hero",
+        "role": "guard"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_11",
+      "intent": "rep_remark",
+      "text": "Você é motivo de orgulho para todos.",
+      "tags": {
+        "rep": "hero",
+        "species": "fairy"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_12",
+      "intent": "rep_remark",
+      "text": "O que você quiser, eu arrumo na hora.",
+      "tags": {
+        "rep": "hero",
+        "role": "merchant"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_13",
+      "intent": "rep_remark",
+      "text": "Seus feitos já correm de boca em boca.",
+      "tags": {
+        "rep": "hero",
+        "role": "villager"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_14",
+      "intent": "rep_remark",
+      "text": "Guardamos sempre um lugar para você.",
+      "tags": {
+        "rep": "hero",
+        "role": "farmer"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    },
+    {
+      "id": "repm_hero_15",
+      "intent": "rep_remark",
+      "text": "Sua presença traz sorte para nós.",
+      "tags": {
+        "rep": "hero",
+        "phase": [
+          "night"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "rep": "hero"
+      },
+      "effects": {
+        "relation_delta": 2
+      }
+    }
+  ]
+}

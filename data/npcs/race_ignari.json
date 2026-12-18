@@ -1,0 +1,648 @@
+{
+  "version": 1,
+  "species": "ignari",
+  "count": 7,
+  "npcs": [
+    {
+      "id": "brasa_ignari_fisher_00008_faísca",
+      "display_name": "Flint",
+      "role": "fisher",
+      "role_label": "pescador",
+      "species": "ignari",
+      "sex": "m",
+      "age": 30,
+      "personality": {
+        "courage": 0.36,
+        "humor": 0.46,
+        "sociability": 0.29,
+        "honesty": 0.76,
+        "temper": 0.21,
+        "generosity": 0.49
+      },
+      "values": [
+        "rio",
+        "paciência",
+        "família"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "rio",
+        "peixes",
+        "tempo"
+      ],
+      "limits": [
+        "não entra em água desconhecida à noite"
+      ],
+      "seed_phrases": [
+        "O rio avisa antes.",
+        "Peixe gosta de silêncio."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "careca",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            4246,
+            4303
+          ]
+        ],
+        "river": [
+          [
+            3782,
+            4270
+          ],
+          [
+            3863,
+            4365
+          ]
+        ],
+        "market": [
+          [
+            4262,
+            3977
+          ],
+          [
+            4275,
+            4029
+          ]
+        ],
+        "village": [
+          [
+            4198,
+            4036
+          ],
+          [
+            4287,
+            4054
+          ],
+          [
+            4276,
+            3957
+          ]
+        ]
+      },
+      "village": "brasa"
+    },
+    {
+      "id": "mare_ignari_guard_00003_cinder",
+      "display_name": "Cinder",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "ignari",
+      "sex": "m",
+      "age": 66,
+      "personality": {
+        "courage": 0.8,
+        "humor": 0.33,
+        "sociability": 0.25,
+        "honesty": 0.82,
+        "temper": 0.71,
+        "generosity": 0.49
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            1094,
+            5121
+          ]
+        ],
+        "gate": [
+          [
+            1201,
+            5551
+          ],
+          [
+            779,
+            5130
+          ],
+          [
+            1645,
+            5133
+          ],
+          [
+            1200,
+            5238
+          ]
+        ],
+        "village": [
+          [
+            1143,
+            5187
+          ],
+          [
+            1232,
+            5297
+          ],
+          [
+            1214,
+            5154
+          ]
+        ]
+      },
+      "village": "mare"
+    },
+    {
+      "id": "raiz_ignari_guard_00007_pira",
+      "display_name": "Faísca do Carvalho",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "ignari",
+      "sex": "f",
+      "age": 71,
+      "personality": {
+        "courage": 0.76,
+        "humor": 0.37,
+        "sociability": 0.52,
+        "honesty": 0.78,
+        "temper": 0.49,
+        "generosity": 0.55
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "longo",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            6246,
+            1611
+          ]
+        ],
+        "gate": [
+          [
+            6170,
+            1990
+          ],
+          [
+            5753,
+            1518
+          ],
+          [
+            6654,
+            1559
+          ],
+          [
+            6193,
+            1673
+          ]
+        ],
+        "village": [
+          [
+            6128,
+            1607
+          ],
+          [
+            6245,
+            1660
+          ],
+          [
+            6201,
+            1578
+          ]
+        ]
+      },
+      "village": "raiz"
+    },
+    {
+      "id": "brisa_ignari_guard_00002_faísca",
+      "display_name": "Faísca",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "ignari",
+      "sex": "f",
+      "age": 66,
+      "personality": {
+        "courage": 0.79,
+        "humor": 0.44,
+        "sociability": 0.52,
+        "honesty": 0.69,
+        "temper": 0.6,
+        "generosity": 0.48
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            6827,
+            5477
+          ]
+        ],
+        "gate": [
+          [
+            7026,
+            5581
+          ],
+          [
+            6591,
+            5112
+          ],
+          [
+            7410,
+            5148
+          ],
+          [
+            7036,
+            5272
+          ]
+        ],
+        "village": [
+          [
+            6909,
+            5274
+          ],
+          [
+            6990,
+            5277
+          ],
+          [
+            6961,
+            5164
+          ]
+        ]
+      },
+      "village": "brisa"
+    },
+    {
+      "id": "limoeiro_ignari_guard_00003_fumar",
+      "display_name": "Flint da Sombra",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "ignari",
+      "sex": "m",
+      "age": 42,
+      "personality": {
+        "courage": 0.76,
+        "humor": 0.23,
+        "sociability": 0.38,
+        "honesty": 0.59,
+        "temper": 0.72,
+        "generosity": 0.39
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            2081,
+            1388
+          ]
+        ],
+        "gate": [
+          [
+            1763,
+            2009
+          ],
+          [
+            1344,
+            1534
+          ],
+          [
+            2201,
+            1555
+          ],
+          [
+            1783,
+            1600
+          ]
+        ],
+        "village": [
+          [
+            1669,
+            1640
+          ],
+          [
+            1823,
+            1600
+          ],
+          [
+            1801,
+            1567
+          ]
+        ]
+      },
+      "village": "limoeiro"
+    },
+    {
+      "id": "vale_lua_ignari_guard_00003_kala",
+      "display_name": "Pira",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "ignari",
+      "sex": "f",
+      "age": 64,
+      "personality": {
+        "courage": 0.69,
+        "humor": 0.38,
+        "sociability": 0.29,
+        "honesty": 0.62,
+        "temper": 0.47,
+        "generosity": 0.34
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "longo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            5954,
+            5944
+          ]
+        ],
+        "gate": [
+          [
+            5614,
+            6610
+          ],
+          [
+            5178,
+            6143
+          ],
+          [
+            5990,
+            6114
+          ],
+          [
+            5628,
+            6230
+          ]
+        ],
+        "village": [
+          [
+            5458,
+            6230
+          ],
+          [
+            5634,
+            6276
+          ],
+          [
+            5649,
+            6106
+          ]
+        ]
+      },
+      "village": "vale"
+    },
+    {
+      "id": "porto_sal_ignari_guard_00009_brasek",
+      "display_name": "Brasek",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "ignari",
+      "sex": "m",
+      "age": 18,
+      "personality": {
+        "courage": 0.7,
+        "humor": 0.4,
+        "sociability": 0.51,
+        "honesty": 0.64,
+        "temper": 0.54,
+        "generosity": 0.45
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            8349,
+            6663
+          ]
+        ],
+        "gate": [
+          [
+            8206,
+            6762
+          ],
+          [
+            7765,
+            6306
+          ],
+          [
+            8662,
+            6325
+          ],
+          [
+            8189,
+            6401
+          ]
+        ],
+        "village": [
+          [
+            8159,
+            6488
+          ],
+          [
+            8222,
+            6401
+          ],
+          [
+            8236,
+            6297
+          ]
+        ]
+      },
+      "village": "porto"
+    }
+  ]
+}

@@ -1,0 +1,3438 @@
+{
+  "intent": "world_reaction",
+  "count": 170,
+  "entries": [
+    {
+      "id": "ev_e4c578d791",
+      "intent": "world_reaction",
+      "text": "Você soube do Tomas? Morreu.",
+      "tags": {
+        "event": "npc_died",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "cry",
+        "pray"
+      ],
+      "conditions": {
+        "event_recent": "npc_died"
+      }
+    },
+    {
+      "id": "ev_b1bce8810a",
+      "intent": "world_reaction",
+      "text": "Você soube do {about_name}? Morreu.",
+      "tags": {
+        "event": "npc_died",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "cry",
+        "pray"
+      ],
+      "conditions": {
+        "event_recent": "npc_died"
+      }
+    },
+    {
+      "id": "ev_50585a3b24",
+      "intent": "world_reaction",
+      "text": "Mataram o Tomas... quer dizer, acharam morto.",
+      "tags": {
+        "event": "npc_died",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "cry",
+        "pray"
+      ],
+      "conditions": {
+        "event_recent": "npc_died"
+      }
+    },
+    {
+      "id": "ev_3aabac5c97",
+      "intent": "world_reaction",
+      "text": "Mataram o {about_name}... quer dizer, acharam morto.",
+      "tags": {
+        "event": "npc_died",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "cry",
+        "pray"
+      ],
+      "conditions": {
+        "event_recent": "npc_died"
+      }
+    },
+    {
+      "id": "ev_f9ee1c1871",
+      "intent": "world_reaction",
+      "text": "O Tomas se foi. Tá pesado aqui.",
+      "tags": {
+        "event": "npc_died",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "cry",
+        "pray"
+      ],
+      "conditions": {
+        "event_recent": "npc_died"
+      }
+    },
+    {
+      "id": "ev_575060ef1e",
+      "intent": "world_reaction",
+      "text": "O {about_name} se foi. Tá pesado aqui.",
+      "tags": {
+        "event": "npc_died",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "cry",
+        "pray"
+      ],
+      "conditions": {
+        "event_recent": "npc_died"
+      }
+    },
+    {
+      "id": "ev_542f9b7634",
+      "intent": "world_reaction",
+      "text": "Pois é... o Tomas morreu enquanto você tava fora.",
+      "tags": {
+        "event": "npc_died",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "cry",
+        "pray"
+      ],
+      "conditions": {
+        "event_recent": "npc_died"
+      }
+    },
+    {
+      "id": "ev_d679651450",
+      "intent": "world_reaction",
+      "text": "Pois é... o {about_name} morreu enquanto você tava fora.",
+      "tags": {
+        "event": "npc_died",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "cry",
+        "pray"
+      ],
+      "conditions": {
+        "event_recent": "npc_died"
+      }
+    },
+    {
+      "id": "ev_85206ef6be",
+      "intent": "world_reaction",
+      "text": "Um bicho entrou aqui e feriu o Tomas.",
+      "tags": {
+        "event": "monster_attack",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "backoff",
+        "scared_startle",
+        "look_around"
+      ],
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "ev_47159f671a",
+      "intent": "world_reaction",
+      "text": "Um bicho entrou aqui e feriu o {about_name}.",
+      "tags": {
+        "event": "monster_attack",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "backoff",
+        "scared_startle",
+        "look_around"
+      ],
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "ev_8110edc2c8",
+      "intent": "world_reaction",
+      "text": "Teve ataque enquanto você tava fora. Foi feio.",
+      "tags": {
+        "event": "monster_attack",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "backoff",
+        "scared_startle",
+        "look_around"
+      ],
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "ev_a9d058b161",
+      "intent": "world_reaction",
+      "text": "Quase deu ruim. Monstro apareceu do nada.",
+      "tags": {
+        "event": "monster_attack",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "backoff",
+        "scared_startle",
+        "look_around"
+      ],
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "ev_4ce4cbaee1",
+      "intent": "world_reaction",
+      "text": "A gente se virou, mas o susto foi grande.",
+      "tags": {
+        "event": "monster_attack",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "backoff",
+        "scared_startle",
+        "look_around"
+      ],
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "ev_29243a876b",
+      "intent": "world_reaction",
+      "text": "A colheita rendeu bem.",
+      "tags": {
+        "event": "harvest_good",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "nod",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "harvest_good"
+      }
+    },
+    {
+      "id": "ev_d1053d44e1",
+      "intent": "world_reaction",
+      "text": "Conseguimos juntar bastante.",
+      "tags": {
+        "event": "harvest_good",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "nod",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "harvest_good"
+      }
+    },
+    {
+      "id": "ev_2f7d4c6752",
+      "intent": "world_reaction",
+      "text": "Dessa vez a terra ajudou.",
+      "tags": {
+        "event": "harvest_good",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "nod",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "harvest_good"
+      }
+    },
+    {
+      "id": "ev_4564a7b935",
+      "intent": "world_reaction",
+      "text": "A colheita foi uma droga.",
+      "tags": {
+        "event": "harvest_bad",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "look_around",
+        "nod"
+      ],
+      "conditions": {
+        "event_recent": "harvest_bad"
+      }
+    },
+    {
+      "id": "ev_f35681678d",
+      "intent": "world_reaction",
+      "text": "Perdemos boa parte da plantação.",
+      "tags": {
+        "event": "harvest_bad",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "look_around",
+        "nod"
+      ],
+      "conditions": {
+        "event_recent": "harvest_bad"
+      }
+    },
+    {
+      "id": "ev_327584d61f",
+      "intent": "world_reaction",
+      "text": "Vai faltar coisa esse mês.",
+      "tags": {
+        "event": "harvest_bad",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "sigh",
+        "look_around",
+        "nod"
+      ],
+      "conditions": {
+        "event_recent": "harvest_bad"
+      }
+    },
+    {
+      "id": "ev_b0c341fb97",
+      "intent": "world_reaction",
+      "text": "Passou um estranho por aqui.",
+      "tags": {
+        "event": "stranger_arrived",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "nod",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "ev_07f0c1321e",
+      "intent": "world_reaction",
+      "text": "Chegou gente nova. Ninguém conhece.",
+      "tags": {
+        "event": "stranger_arrived",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "nod",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "ev_e77d4d915a",
+      "intent": "world_reaction",
+      "text": "Um viajante dormiu aqui. Falou pouco.",
+      "tags": {
+        "event": "stranger_arrived",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "nod",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "ev_6f3f6355a0",
+      "intent": "world_reaction",
+      "text": "Roubaram coisa no armazém.",
+      "tags": {
+        "event": "theft",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ],
+      "conditions": {
+        "event_recent": "theft"
+      }
+    },
+    {
+      "id": "ev_da6f7d1e26",
+      "intent": "world_reaction",
+      "text": "Sumiu mercadoria. Ninguém viu nada.",
+      "tags": {
+        "event": "theft",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ],
+      "conditions": {
+        "event_recent": "theft"
+      }
+    },
+    {
+      "id": "ev_61c19afa46",
+      "intent": "world_reaction",
+      "text": "Tem ladrão por aqui.",
+      "tags": {
+        "event": "theft",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "cross_arms",
+        "look_around"
+      ],
+      "conditions": {
+        "event_recent": "theft"
+      }
+    },
+    {
+      "id": "ev_0e1cf426fe",
+      "intent": "world_reaction",
+      "text": "Nasceu um bebê na vila!",
+      "tags": {
+        "event": "birth",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "look_around",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "birth"
+      }
+    },
+    {
+      "id": "ev_1fdea0667c",
+      "intent": "world_reaction",
+      "text": "Teve nascimento enquanto você tava fora.",
+      "tags": {
+        "event": "birth",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "look_around",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "birth"
+      }
+    },
+    {
+      "id": "ev_5ebc7a9617",
+      "intent": "world_reaction",
+      "text": "Tem criança nova por aqui.",
+      "tags": {
+        "event": "birth",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "nod",
+        "look_around",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "birth"
+      }
+    },
+    {
+      "id": "ev_d51d4fa713",
+      "intent": "world_reaction",
+      "text": "Teve festa na praça. Foi boa.",
+      "tags": {
+        "event": "festival",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "nod",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "festival"
+      }
+    },
+    {
+      "id": "ev_a264f650a6",
+      "intent": "world_reaction",
+      "text": "A vila comemorou. Você perdeu.",
+      "tags": {
+        "event": "festival",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "nod",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "festival"
+      }
+    },
+    {
+      "id": "ev_a1d5f7a289",
+      "intent": "world_reaction",
+      "text": "Rolou uma festa por aqui.",
+      "tags": {
+        "event": "festival",
+        "sex": [
+          "m",
+          "f"
+        ],
+        "relation": [
+          "acquaintance",
+          "friend",
+          "close"
+        ],
+        "phase": [
+          "dawn",
+          "day",
+          "dusk",
+          "night"
+        ],
+        "species": "human"
+      },
+      "weight": 2,
+      "actions": [
+        "look_around",
+        "nod",
+        "sigh"
+      ],
+      "conditions": {
+        "event_recent": "festival"
+      }
+    },
+    {
+      "id": "ev_arrival_01",
+      "intent": "world_reaction",
+      "text": "Vi você chegar. Não parece perdido.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_02",
+      "intent": "world_reaction",
+      "text": "Você entrou aqui como quem já conhece o caminho.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_03",
+      "intent": "world_reaction",
+      "text": "{player} chegou. A vila está reparando.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_04",
+      "intent": "world_reaction",
+      "text": "Ouvi dizer que {player} passou pelo portão.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_05",
+      "intent": "world_reaction",
+      "text": "Você é {player}? Já falaram de você.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_06",
+      "intent": "world_reaction",
+      "text": "Vi {player} olhando a vila. Parece cauteloso.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_07",
+      "intent": "world_reaction",
+      "text": "A vila comentou sua chegada, {player}.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_08",
+      "intent": "world_reaction",
+      "text": "Você chegou sem avisar. Isso chama atenção.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_09",
+      "intent": "world_reaction",
+      "text": "Vi você entrar. Só não sei por que veio.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_10",
+      "intent": "world_reaction",
+      "text": "A primeira impressão foi boa, {player}.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_11",
+      "intent": "world_reaction",
+      "text": "A primeira impressão foi ruim. Tome cuidado.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_12",
+      "intent": "world_reaction",
+      "text": "Você veio de longe? Dá pra notar.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_13",
+      "intent": "world_reaction",
+      "text": "Um rosto novo apareceu hoje.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_14",
+      "intent": "world_reaction",
+      "text": "Vi você passar pela praça.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_15",
+      "intent": "world_reaction",
+      "text": "Você passou por mim sem falar.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_16",
+      "intent": "world_reaction",
+      "text": "Talvez você traga problema. Espero que não.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "rival"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_17",
+      "intent": "world_reaction",
+      "text": "A vila gosta de gente que escuta.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_18",
+      "intent": "world_reaction",
+      "text": "A vila desconfia de quem chega sem história.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_19",
+      "intent": "world_reaction",
+      "text": "Chegou na hora certa, parece.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_20",
+      "intent": "world_reaction",
+      "text": "Alguém viu {player} cruzar o portão.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_21",
+      "intent": "world_reaction",
+      "text": "Seu nome passou de boca em boca.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_22",
+      "intent": "world_reaction",
+      "text": "Já sei o que ouvi falar de você.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_23",
+      "intent": "world_reaction",
+      "text": "Você é novo, mas já chamou atenção.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_arrival_24",
+      "intent": "world_reaction",
+      "text": "Vi você chegar. Espero que fique muito.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "worl_b3b1da42da",
+      "intent": "world_reaction",
+      "text": "A coisa saiu da mata. Eu vi.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_24b9d1f2d8",
+      "intent": "world_reaction",
+      "text": "A guarda encontrou marcas novas.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_8105449de3",
+      "intent": "world_reaction",
+      "text": "O monstro passou perto das casas.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_571b6de720",
+      "intent": "world_reaction",
+      "text": "A vila ouviu o rugido.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_924d196c60",
+      "intent": "world_reaction",
+      "text": "Eu vi o bicho cair.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_9439ff2cbb",
+      "intent": "world_reaction",
+      "text": "Aquela luta foi perto demais.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_bc0963775b",
+      "intent": "world_reaction",
+      "text": "Ninguém saiu ileso.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_c9cc68b658",
+      "intent": "world_reaction",
+      "text": "O chão ficou marcado.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_867c2d9018",
+      "intent": "world_reaction",
+      "text": "A guarda pediu mais vigia.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_565c03b5ff",
+      "intent": "world_reaction",
+      "text": "A fera veio pelo norte.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_573e855625",
+      "intent": "world_reaction",
+      "text": "A fera veio pelo sul.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_69aa0955a1",
+      "intent": "world_reaction",
+      "text": "O povo ainda comenta o ataque.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_5c1bb94eb5",
+      "intent": "world_reaction",
+      "text": "Eu não quero ver isso de novo.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_fc99d9ff84",
+      "intent": "world_reaction",
+      "text": "O monstro deixou sangue na trilha.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_0058e3a8b2",
+      "intent": "world_reaction",
+      "text": "A vila ficou em silêncio.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_dc927a5e35",
+      "intent": "world_reaction",
+      "text": "Você derrubou aquele bicho. O povo viu.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_344f2fbc7e",
+      "intent": "world_reaction",
+      "text": "A criatura não era comum.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_bd154b3b23",
+      "intent": "world_reaction",
+      "text": "O sino tocou por causa dela.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "monster_attack"
+      }
+    },
+    {
+      "id": "worl_ffc7484afc",
+      "intent": "world_reaction",
+      "text": "Um visitante novo passou pela praça.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_814ea63937",
+      "intent": "world_reaction",
+      "text": "A vila viu alguém chegar.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_d76b5e1313",
+      "intent": "world_reaction",
+      "text": "Ouvi falar do novo rosto.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_92772c0b4f",
+      "intent": "world_reaction",
+      "text": "O portão recebeu outro viajante.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_766fb51930",
+      "intent": "world_reaction",
+      "text": "A chegada trouxe conversa.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_c6164d836c",
+      "intent": "world_reaction",
+      "text": "Ninguém sabe de onde veio.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_04698e947b",
+      "intent": "world_reaction",
+      "text": "A pessoa chegou sem bagagem.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_7db8e64981",
+      "intent": "world_reaction",
+      "text": "O visitante pediu água.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_dce9dea888",
+      "intent": "world_reaction",
+      "text": "A vila está observando.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_bef70bf570",
+      "intent": "world_reaction",
+      "text": "Vi alguém cruzar o portão.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_692a3cadfa",
+      "intent": "world_reaction",
+      "text": "O novo rosto apareceu cedo.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_91439eaaaf",
+      "intent": "world_reaction",
+      "text": "A chegada foi quieta.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_0fc0756a55",
+      "intent": "world_reaction",
+      "text": "A pessoa pediu direção.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_9de2eb8d6a",
+      "intent": "world_reaction",
+      "text": "A vila ganhou assunto novo.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_edace9dbb5",
+      "intent": "world_reaction",
+      "text": "Ouvi passos novos na rua.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_8d7167ef99",
+      "intent": "world_reaction",
+      "text": "O visitante não falou muito.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "worl_d4edf1cedb",
+      "intent": "world_reaction",
+      "text": "A vila recebeu um estranho.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {},
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      }
+    },
+    {
+      "id": "ev_supported_01",
+      "intent": "world_reaction",
+      "text": "O ataque deixou marcas na estrada.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_02",
+      "intent": "world_reaction",
+      "text": "A vila ouviu passos grandes.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_03",
+      "intent": "world_reaction",
+      "text": "A guarda viu a criatura fugir.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_04",
+      "intent": "world_reaction",
+      "text": "O monstro chegou pelo lado do rio.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_05",
+      "intent": "world_reaction",
+      "text": "Alguém perdeu a casa naquela luta.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_06",
+      "intent": "world_reaction",
+      "text": "O bicho ficou perto da praça.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_07",
+      "intent": "world_reaction",
+      "text": "A gente encontrou sangue na cerca.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_08",
+      "intent": "world_reaction",
+      "text": "A criatura voltou ao bosque.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_09",
+      "intent": "world_reaction",
+      "text": "A vila passou a noite acordada.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_10",
+      "intent": "world_reaction",
+      "text": "O ataque começou antes do sino.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_11",
+      "intent": "world_reaction",
+      "text": "A besta tentou entrar no mercado.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_12",
+      "intent": "world_reaction",
+      "text": "A guarda fechou a rua.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_13",
+      "intent": "world_reaction",
+      "text": "O monstro caiu perto do poço.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_14",
+      "intent": "world_reaction",
+      "text": "Ainda há pegadas grandes.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_15",
+      "intent": "world_reaction",
+      "text": "A luta acabou, mas o medo ficou.",
+      "tags": {
+        "event": "monster_attack",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "monster_attack"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_16",
+      "intent": "world_reaction",
+      "text": "A porta do portão abriu para alguém novo.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_17",
+      "intent": "world_reaction",
+      "text": "A vila comentou o visitante.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_18",
+      "intent": "world_reaction",
+      "text": "O novo rosto perguntou pelo mercado.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_19",
+      "intent": "world_reaction",
+      "text": "Vi alguém chegar sem pressa.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_20",
+      "intent": "world_reaction",
+      "text": "A pessoa veio com uma mochila.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_21",
+      "intent": "world_reaction",
+      "text": "O viajante passou pela fonte.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_22",
+      "intent": "world_reaction",
+      "text": "A chegada deixou a praça curiosa.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_23",
+      "intent": "world_reaction",
+      "text": "Alguém novo entrou na vila.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_24",
+      "intent": "world_reaction",
+      "text": "O visitante parece conhecer o caminho.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_25",
+      "intent": "world_reaction",
+      "text": "A vila viu o rosto novo.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_26",
+      "intent": "world_reaction",
+      "text": "A pessoa chegou antes do almoço.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_27",
+      "intent": "world_reaction",
+      "text": "Ouvi perguntas novas na rua.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_28",
+      "intent": "world_reaction",
+      "text": "O viajante parou perto da casa.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_29",
+      "intent": "world_reaction",
+      "text": "A chegada foi sem festa.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_supported_30",
+      "intent": "world_reaction",
+      "text": "Ninguém sabia quem era.",
+      "tags": {
+        "event": "stranger_arrived",
+        "relation": [
+          "stranger",
+          "acquaintance",
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "stranger_arrived"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_01",
+      "intent": "world_reaction",
+      "text": "Dizem que tem ladrão rondando à noite.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_02",
+      "intent": "world_reaction",
+      "text": "Alguém andou mexendo nas coisas da vila.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_03",
+      "intent": "world_reaction",
+      "text": "Ouvi passos estranhos perto das casas.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_04",
+      "intent": "world_reaction",
+      "text": "Parece que alguém sumiu sem explicação.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_05",
+      "intent": "world_reaction",
+      "text": "Andam acontecendo coisas estranhas por aqui.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_06",
+      "intent": "world_reaction",
+      "text": "Tem alguém causando medo na vizinhança.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_07",
+      "intent": "world_reaction",
+      "text": "Dizem que viram uma sombra fugindo.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_08",
+      "intent": "world_reaction",
+      "text": "Não sei quem foi, mas algo aconteceu.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_09",
+      "intent": "world_reaction",
+      "text": "A vila está desconfiada de tudo ultimamente.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_10",
+      "intent": "world_reaction",
+      "text": "Alguém apareceu ferido perto do caminho.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_11",
+      "intent": "world_reaction",
+      "text": "Melhor trancar as portas esta noite.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_12",
+      "intent": "world_reaction",
+      "text": "Tem mistério demais no ar hoje.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_13",
+      "intent": "world_reaction",
+      "text": "Ouvi dizer que algo foi levado.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_14",
+      "intent": "world_reaction",
+      "text": "Ninguém sabe explicar o que houve.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_15",
+      "intent": "world_reaction",
+      "text": "O medo tomou conta da vizinhança.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_16",
+      "intent": "world_reaction",
+      "text": "Dizem que alguém ronda por essas bandas.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_17",
+      "intent": "world_reaction",
+      "text": "Algo estranho ocorreu na madrugada passada.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_18",
+      "intent": "world_reaction",
+      "text": "As pessoas estão com medo de sair.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_19",
+      "intent": "world_reaction",
+      "text": "Não sabemos quem causou o problema.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_unseen_20",
+      "intent": "world_reaction",
+      "text": "Tem gente falando de um vulto estranho.",
+      "tags": {
+        "event": "crime_unseen"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_unseen"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_01",
+      "intent": "world_reaction",
+      "text": "Soube da denúncia contra você.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_02",
+      "intent": "world_reaction",
+      "text": "A vila toda comentou sua denúncia.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_03",
+      "intent": "world_reaction",
+      "text": "Viram você cometer aquilo, não foi?",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_04",
+      "intent": "world_reaction",
+      "text": "A guarda já sabe o que você fez.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_05",
+      "intent": "world_reaction",
+      "text": "Sua reputação aqui despencou.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_06",
+      "intent": "world_reaction",
+      "text": "As testemunhas contaram tudo aos guardas.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_07",
+      "intent": "world_reaction",
+      "text": "Você não devia mostrar a cara aqui.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_08",
+      "intent": "world_reaction",
+      "text": "O povo anda comentando suas atitudes.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_09",
+      "intent": "world_reaction",
+      "text": "Depois da denúncia, tudo mudou.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_10",
+      "intent": "world_reaction",
+      "text": "A vila não esquece o que você fez.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_11",
+      "intent": "world_reaction",
+      "text": "Guardas estão de olho em você.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_12",
+      "intent": "world_reaction",
+      "text": "Sua fama aqui não é boa.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_13",
+      "intent": "world_reaction",
+      "text": "As pessoas têm medo de você agora.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_14",
+      "intent": "world_reaction",
+      "text": "O que você fez virou assunto geral.",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_crime_reported_15",
+      "intent": "world_reaction",
+      "text": "Alguém viu e contou tudo, sabia?",
+      "tags": {
+        "event": "crime_reported"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "crime_reported"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_01",
+      "intent": "world_reaction",
+      "text": "Você salvou uma vida hoje!",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_02",
+      "intent": "world_reaction",
+      "text": "O povo comenta sua coragem!",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_03",
+      "intent": "world_reaction",
+      "text": "Viram você enfrentar aquele monstro!",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_04",
+      "intent": "world_reaction",
+      "text": "A vila ganhou um novo herói.",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_05",
+      "intent": "world_reaction",
+      "text": "Obrigado por salvar um dos nossos.",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_06",
+      "intent": "world_reaction",
+      "text": "Sua atitude deixou todos orgulhosos.",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_07",
+      "intent": "world_reaction",
+      "text": "Aquela pessoa nunca esquecerá você.",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_08",
+      "intent": "world_reaction",
+      "text": "Você arriscou tudo por alguém.",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_09",
+      "intent": "world_reaction",
+      "text": "A vila está em dívida com você.",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_10",
+      "intent": "world_reaction",
+      "text": "Que coragem, enfrentar aquilo sozinho!",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_11",
+      "intent": "world_reaction",
+      "text": "Seu gesto emocionou a vizinhança.",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_12",
+      "intent": "world_reaction",
+      "text": "Hoje você provou quem é.",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_13",
+      "intent": "world_reaction",
+      "text": "O povo fala só disso hoje.",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_14",
+      "intent": "world_reaction",
+      "text": "Alguém deve a vida a você.",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    },
+    {
+      "id": "ev_saved_npc_15",
+      "intent": "world_reaction",
+      "text": "Sua coragem correu pela vila toda!",
+      "tags": {
+        "event": "saved_npc"
+      },
+      "weight": 1,
+      "actions": [],
+      "conditions": {
+        "event_recent": "saved_npc"
+      },
+      "effects": {}
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "intent": "accept_request",
+  "count": 8,
+  "entries": [
+    {
+      "id": "acc_01",
+      "intent": "accept_request",
+      "text": "Valeu. Não esquece.",
+      "tags": {
+        "relation": [
+          "stranger",
+          "acquaintance"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "acc_02",
+      "intent": "accept_request",
+      "text": "Tá bom. Te espero.",
+      "tags": {
+        "relation": [
+          "stranger"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "acc_03",
+      "intent": "accept_request",
+      "text": "Isso. Obrigado.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "acc_04",
+      "intent": "accept_request",
+      "text": "Não demore, por favor.",
+      "tags": {
+        "role": [
+          "guard"
+        ],
+        "mood": [
+          "tired"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "acc_05",
+      "intent": "accept_request",
+      "text": "Se conseguir, eu fico agradecido.",
+      "tags": {
+        "role": [
+          "farmer"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "acc_06",
+      "intent": "accept_request",
+      "text": "Você vai me salvar desse trabalho.",
+      "tags": {
+        "role": [
+          "merchant"
+        ],
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "acc_07",
+      "intent": "accept_request",
+      "text": "Confio em você. Não me faça arrepender.",
+      "tags": {
+        "relation": [
+          "friend",
+          "close"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "acc_08",
+      "intent": "accept_request",
+      "text": "É. Já tava perdendo a esperança.",
+      "tags": {
+        "personality": [
+          "grumpy"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

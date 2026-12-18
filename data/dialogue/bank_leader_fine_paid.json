@@ -1,0 +1,215 @@
+{
+  "intent": "leader_fine_paid",
+  "count": 12,
+  "entries": [
+    {
+      "id": "lead_9d636e3bce",
+      "intent": "leader_fine_paid",
+      "text": "Pago. Está livre, mas estou de olho.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated",
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_a58ab494f4",
+      "intent": "leader_fine_paid",
+      "text": "A multa foi paga. Não repita o erro.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_c35dd78f3e",
+      "intent": "leader_fine_paid",
+      "text": "Pagamento recebido. A vila pode respirar.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked",
+          "hero"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_e6bf8264f5",
+      "intent": "leader_fine_paid",
+      "text": "Moeda certa, problema encerrado.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "humor"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_4925a8c353",
+      "intent": "leader_fine_paid",
+      "text": "A multa foi justa. Vá com cuidado.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ],
+        "personality": [
+          "honesty"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_7a631b417c",
+      "intent": "leader_fine_paid",
+      "text": "Você pagou. Ainda deve a confiança.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ],
+        "personality": [
+          "temper"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_da4aa029c3",
+      "intent": "leader_fine_paid",
+      "text": "A conta está quitada. Não vire outra.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_b14ec5dfaa",
+      "intent": "leader_fine_paid",
+      "text": "Pago. Agora saia sem levantar poeira.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hated"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_07325f5f4c",
+      "intent": "leader_fine_paid",
+      "text": "A vila recebeu. Você ganhou uma chance.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "liked"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_2ac5395f82",
+      "intent": "leader_fine_paid",
+      "text": "A multa fechou a questão. Por enquanto.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "neutral"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_5c4d5ff953",
+      "intent": "leader_fine_paid",
+      "text": "Moeda em mãos. Justiça feita.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "hero"
+        ],
+        "personality": [
+          "courage"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    },
+    {
+      "id": "lead_c47cdf0b33",
+      "intent": "leader_fine_paid",
+      "text": "Está pago. Não me faça cobrar de novo.",
+      "tags": {
+        "role": [
+          "leader"
+        ],
+        "rep": [
+          "distrusted"
+        ],
+        "personality": [
+          "sociability"
+        ]
+      },
+      "weight": 1,
+      "actions": [],
+      "effects": {}
+    }
+  ]
+}

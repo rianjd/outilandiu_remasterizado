@@ -1,0 +1,87 @@
+{
+  "intent": "boss_line",
+  "count": 6,
+  "entries": [
+    {
+      "id": "boss_c84835b101",
+      "intent": "boss_line",
+      "text": "Então você chegou.",
+      "tags": {
+        "speaker": "boss_generic",
+        "phase_kind": "intro"
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "look_around"
+      ]
+    },
+    {
+      "id": "boss_2050cb669f",
+      "intent": "boss_line",
+      "text": "Poucos passam daqui.",
+      "tags": {
+        "speaker": "boss_generic",
+        "phase_kind": "intro"
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "look_around"
+      ]
+    },
+    {
+      "id": "boss_f494fcec22",
+      "intent": "boss_line",
+      "text": "Tá bom. Agora é sério.",
+      "tags": {
+        "speaker": "boss_generic",
+        "phase_kind": "phase2"
+      },
+      "weight": 1,
+      "actions": [
+        "threaten"
+      ]
+    },
+    {
+      "id": "boss_a6eb6a1cc5",
+      "intent": "boss_line",
+      "text": "Chega!",
+      "tags": {
+        "speaker": "boss_generic",
+        "phase_kind": "phase3"
+      },
+      "weight": 1,
+      "actions": [
+        "threaten",
+        "step_closer"
+      ]
+    },
+    {
+      "id": "boss_1cab863a2d",
+      "intent": "boss_line",
+      "text": "Impossível...",
+      "tags": {
+        "speaker": "boss_generic",
+        "phase_kind": "defeat"
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    },
+    {
+      "id": "boss_d007a5b7ab",
+      "intent": "boss_line",
+      "text": "Isso não acaba aqui...",
+      "tags": {
+        "speaker": "boss_generic",
+        "phase_kind": "defeat"
+      },
+      "weight": 1,
+      "actions": [
+        "backoff"
+      ]
+    }
+  ]
+}

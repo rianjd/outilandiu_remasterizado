@@ -1,0 +1,943 @@
+{
+  "version": 1,
+  "village_id": "areal",
+  "village_name": "Posto Areal",
+  "biome": "desert",
+  "element": "fogo",
+  "village_center": [
+    7600,
+    1800
+  ],
+  "npcs": [
+    {
+      "id": "areal_guard_0001_obru",
+      "display_name": "Cauracaur",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "cauri",
+      "sex": "m",
+      "age": 45,
+      "personality": {
+        "courage": 0.67,
+        "humor": 0.44,
+        "sociability": 0.46,
+        "honesty": 0.76,
+        "temper": 0.64,
+        "generosity": 0.47
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {
+        "areal_innkeeper_0002_sahara": "confia"
+      },
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.12,
+          0.11,
+          0.12
+        ],
+        "hair_style": "rabo",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7836,
+            1892
+          ]
+        ],
+        "gate": [
+          [
+            7589,
+            2209
+          ],
+          [
+            7170,
+            1718
+          ],
+          [
+            8036,
+            1756
+          ],
+          [
+            7630,
+            1873
+          ]
+        ],
+        "village": [
+          [
+            7552,
+            1883
+          ],
+          [
+            7623,
+            1787
+          ],
+          [
+            7549,
+            1700
+          ]
+        ]
+      },
+      "village": "areal",
+      "story": "Cauracaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "O posto vê mais do que a praça."
+    },
+    {
+      "id": "areal_innkeeper_0002_sahara",
+      "display_name": "Daraacaur",
+      "role": "innkeeper",
+      "role_label": "estalajadeiro",
+      "species": "cauri",
+      "sex": "f",
+      "age": 64,
+      "personality": {
+        "courage": 0.37,
+        "humor": 0.6,
+        "sociability": 0.82,
+        "honesty": 0.76,
+        "temper": 0.29,
+        "generosity": 0.61
+      },
+      "values": [
+        "hospitalidade",
+        "paz",
+        "moeda"
+      ],
+      "bonds": {
+        "areal_villager_0003_khet": "confia"
+      },
+      "knowledge": [
+        "rumores",
+        "viajantes",
+        "comida"
+      ],
+      "limits": [
+        "não tolera briga dentro da estalagem"
+      ],
+      "seed_phrases": [
+        "Casa cheia, coração quente.",
+        "Come e descansa."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "curto",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7417,
+            1921
+          ]
+        ],
+        "inn": [
+          [
+            7509,
+            1686
+          ],
+          [
+            7497,
+            1708
+          ]
+        ],
+        "village": [
+          [
+            7481,
+            1800
+          ],
+          [
+            7622,
+            1840
+          ],
+          [
+            7562,
+            1691
+          ]
+        ]
+      },
+      "village": "areal",
+      "story": "Daraacaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A estalagem ouve quem passa."
+    },
+    {
+      "id": "areal_villager_0003_khet",
+      "display_name": "Eliacaur",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "cauri",
+      "sex": "m",
+      "age": 74,
+      "personality": {
+        "courage": 0.47,
+        "humor": 0.58,
+        "sociability": 0.46,
+        "honesty": 0.69,
+        "temper": 0.39,
+        "generosity": 0.6
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {
+        "areal_guard_0004_tess": "confia"
+      },
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {},
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7970,
+            1915
+          ]
+        ],
+        "village": [
+          [
+            7543,
+            1895
+          ],
+          [
+            7649,
+            1798
+          ],
+          [
+            7606,
+            1757
+          ]
+        ],
+        "market": [
+          [
+            7584,
+            1817
+          ],
+          [
+            7640,
+            1795
+          ]
+        ]
+      },
+      "village": "areal",
+      "story": "Eliacaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "A vila muda quando ninguém olha."
+    },
+    {
+      "id": "areal_guard_0004_tess",
+      "display_name": "Brenabren",
+      "role": "guard",
+      "role_label": "guarda",
+      "species": "brennan",
+      "sex": "f",
+      "age": 30,
+      "personality": {
+        "courage": 0.83,
+        "humor": 0.24,
+        "sociability": 0.35,
+        "honesty": 0.82,
+        "temper": 0.66,
+        "generosity": 0.5
+      },
+      "values": [
+        "dever",
+        "ordem",
+        "coragem"
+      ],
+      "bonds": {
+        "areal_merchant_0005_rim": "confia"
+      },
+      "knowledge": [
+        "monstros",
+        "rotas",
+        "armas"
+      ],
+      "limits": [
+        "não abandona o posto em ataque"
+      ],
+      "seed_phrases": [
+        "Olho aberto.",
+        "Melhor prevenir."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 110,
+          "helmet": 111,
+          "weapon": 101,
+          "shield": 112
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "coque",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7318,
+            2068
+          ]
+        ],
+        "gate": [
+          [
+            7603,
+            2153
+          ],
+          [
+            7168,
+            1757
+          ],
+          [
+            8048,
+            1723
+          ],
+          [
+            7632,
+            1860
+          ]
+        ],
+        "village": [
+          [
+            7448,
+            1848
+          ],
+          [
+            7599,
+            1892
+          ],
+          [
+            7570,
+            1773
+          ]
+        ]
+      },
+      "village": "areal",
+      "story": "Brenabren conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "O posto vê mais do que a praça."
+    },
+    {
+      "id": "areal_merchant_0005_rim",
+      "display_name": "Foraacaur",
+      "role": "merchant",
+      "role_label": "mercador",
+      "species": "cauri",
+      "sex": "f",
+      "age": 39,
+      "personality": {
+        "courage": 0.31,
+        "humor": 0.73,
+        "sociability": 0.77,
+        "honesty": 0.68,
+        "temper": 0.18,
+        "generosity": 0.39
+      },
+      "values": [
+        "lucro",
+        "liberdade",
+        "contatos"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "preços",
+        "rumores",
+        "rotas"
+      ],
+      "limits": [
+        "não vende fiado para estranho"
+      ],
+      "seed_phrases": [
+        "Tudo tem preço.",
+        "Notícia boa vende."
+      ],
+      "look": {
+        "body": "anao",
+        "equip": {
+          "armor": 115
+        },
+        "hair": [
+          0.42,
+          0.2,
+          0.12
+        ],
+        "hair_style": "chanel",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7207,
+            2077
+          ]
+        ],
+        "market": [
+          [
+            7593,
+            1846
+          ],
+          [
+            7577,
+            1761
+          ]
+        ],
+        "village": [
+          [
+            7467,
+            1807
+          ],
+          [
+            7617,
+            1858
+          ],
+          [
+            7635,
+            1749
+          ]
+        ]
+      },
+      "village": "areal",
+      "story": "Foraacaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "secret": "Cada preço esconde uma promessa."
+    },
+    {
+      "id": "areal_healer_0017_rafael",
+      "display_name": "Ivo",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "human",
+      "sex": "m",
+      "age": 26,
+      "personality": {
+        "courage": 0.41,
+        "humor": 0.37,
+        "sociability": 0.76,
+        "honesty": 0.8,
+        "temper": 0.11,
+        "generosity": 0.78
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "careca",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7433,
+            1945
+          ]
+        ],
+        "clinic": [
+          [
+            7704,
+            1683
+          ]
+        ],
+        "village": [
+          [
+            7533,
+            1800
+          ],
+          [
+            7691,
+            1854
+          ],
+          [
+            7622,
+            1799
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_villager_0029_lysa",
+      "display_name": "Noira",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "umbrali",
+      "sex": "f",
+      "age": 53,
+      "personality": {
+        "courage": 0.36,
+        "humor": 0.61,
+        "sociability": 0.47,
+        "honesty": 0.52,
+        "temper": 0.31,
+        "generosity": 0.48
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "chanel",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7512,
+            1926
+          ]
+        ],
+        "village": [
+          [
+            7479,
+            1871
+          ],
+          [
+            7601,
+            1828
+          ],
+          [
+            7608,
+            1741
+          ]
+        ],
+        "market": [
+          [
+            7588,
+            1840
+          ],
+          [
+            7609,
+            1807
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_farmer_0130_garr",
+      "display_name": "Raku",
+      "role": "farmer",
+      "role_label": "lavrador",
+      "species": "ferano",
+      "sex": "m",
+      "age": 17,
+      "personality": {
+        "courage": 0.56,
+        "humor": 0.62,
+        "sociability": 0.56,
+        "honesty": 0.76,
+        "temper": 0.28,
+        "generosity": 0.51
+      },
+      "values": [
+        "terra",
+        "família",
+        "trabalho"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "clima",
+        "colheita",
+        "pragas"
+      ],
+      "limits": [
+        "não abandona a plantação"
+      ],
+      "seed_phrases": [
+        "A terra devolve o que a gente dá.",
+        "Dia bom é dia de colheita."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "raspado",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7783,
+            1833
+          ]
+        ],
+        "farm": [
+          [
+            7879,
+            1750
+          ],
+          [
+            7919,
+            1798
+          ],
+          [
+            7899,
+            1808
+          ],
+          [
+            7863,
+            1780
+          ],
+          [
+            7888,
+            1802
+          ]
+        ],
+        "village": [
+          [
+            7542,
+            1784
+          ],
+          [
+            7619,
+            1885
+          ],
+          [
+            7656,
+            1681
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_villager_0138_wyn",
+      "display_name": "Pluma",
+      "role": "villager",
+      "role_label": "aldeão",
+      "species": "vultari",
+      "sex": "f",
+      "age": 64,
+      "personality": {
+        "courage": 0.56,
+        "humor": 0.55,
+        "sociability": 0.47,
+        "honesty": 0.56,
+        "temper": 0.52,
+        "generosity": 0.53
+      },
+      "values": [
+        "família",
+        "vizinhança",
+        "paz"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "vizinhos",
+        "rotina",
+        "boatos"
+      ],
+      "limits": [
+        "evita confusão"
+      ],
+      "seed_phrases": [
+        "Aqui a gente se conhece.",
+        "Vida simples."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {},
+        "hair": [
+          0.45,
+          0.38,
+          0.22
+        ],
+        "hair_style": "chanel",
+        "outfit": "tunica"
+      },
+      "places": {
+        "home": [
+          [
+            7433,
+            1742
+          ]
+        ],
+        "village": [
+          [
+            7456,
+            1854
+          ],
+          [
+            7691,
+            1842
+          ],
+          [
+            7583,
+            1688
+          ]
+        ],
+        "market": [
+          [
+            7536,
+            1805
+          ],
+          [
+            7555,
+            1786
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_healer_0197_pira",
+      "display_name": "Brasa",
+      "role": "healer",
+      "role_label": "curandeiro",
+      "species": "ignari",
+      "sex": "f",
+      "age": 35,
+      "personality": {
+        "courage": 0.48,
+        "humor": 0.51,
+        "sociability": 0.61,
+        "honesty": 0.95,
+        "temper": 0.5,
+        "generosity": 0.79
+      },
+      "values": [
+        "vida",
+        "compaixão",
+        "conhecimento"
+      ],
+      "bonds": {},
+      "knowledge": [
+        "ervas",
+        "ferimentos",
+        "doenças"
+      ],
+      "limits": [
+        "não nega socorro"
+      ],
+      "seed_phrases": [
+        "Ferida feia precisa de calma.",
+        "Erva certa salva."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115,
+          "weapon": 103
+        },
+        "hair": [
+          0.25,
+          0.18,
+          0.14
+        ],
+        "hair_style": "trancas",
+        "outfit": ""
+      },
+      "places": {
+        "home": [
+          [
+            7182,
+            2025
+          ]
+        ],
+        "clinic": [
+          [
+            7759,
+            1689
+          ]
+        ],
+        "village": [
+          [
+            7531,
+            1888
+          ],
+          [
+            7676,
+            1818
+          ],
+          [
+            7541,
+            1772
+          ]
+        ]
+      },
+      "village": "areal"
+    },
+    {
+      "id": "areal_lider",
+      "display_name": "Dalva",
+      "role": "leader",
+      "role_label": "Chefe da aldeia",
+      "species": "human",
+      "sex": "f",
+      "age": 69,
+      "personality": {
+        "courage": 0.6,
+        "humor": 0.3,
+        "sociability": 0.5,
+        "honesty": 0.8,
+        "temper": 0.2,
+        "generosity": 0.8
+      },
+      "values": [
+        "água",
+        "memória",
+        "sobrevivência"
+      ],
+      "bonds": {
+        "areal_guard_0001_obru": "confia",
+        "areal_innkeeper_0002_sahara": "consulta"
+      },
+      "knowledge": [
+        "village_affairs",
+        "areia",
+        "cisterna"
+      ],
+      "limits": [
+        "não abandona a vila"
+      ],
+      "seed_phrases": [
+        "Não ande sem levar água.",
+        "O deserto testa quem manda."
+      ],
+      "story": "Dalva cresceu contando poços no deserto. Ela sabe quando a areia mente.",
+      "secret": "Ela sabe onde fica a cisterna antiga que ninguém mais encontra.",
+      "rumor_lines": [
+        "Água vale mais que ouro.",
+        "A areia muda, mas a palavra fica."
+      ],
+      "look": {
+        "body": "dude",
+        "equip": {
+          "armor": 115
+        },
+        "hair_style": "coque",
+        "outfit": "saia",
+        "hair": [
+          0.4,
+          0.4,
+          0.42
+        ]
+      },
+      "places": {
+        "hall": [
+          [
+            7600,
+            1800
+          ]
+        ],
+        "village": [
+          [
+            7520,
+            1800
+          ],
+          [
+            7680,
+            1800
+          ]
+        ],
+        "home": [
+          [
+            7720,
+            1880
+          ]
+        ]
+      },
+      "village": "areal"
+    }
+  ]
+}
