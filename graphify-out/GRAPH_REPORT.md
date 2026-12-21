@@ -1,7 +1,7 @@
-# Graph Report - outilandiu_remasterizado  (2026-12-19)
+# Graph Report - outilandiu_remasterizado  (2026-12-20)
 
 ## Corpus Check
-- 521 files · ~7,076,486 words
+- 521 files · ~7,076,832 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1190 file(s) not represented in the graph (top: .import 853, .uid 124, .gd 114)
 - WARNING: 1190 of 2806 files seen (42%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
@@ -12,7 +12,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `96d95791`
+- Built from commit: `e857629c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -94,7 +94,7 @@
 7. `fn()` - 18 edges
 8. `main()` - 17 edges
 9. `draw_house()` - 16 edges
-10. `draw_house_front()` - 15 edges
+10. `TODO` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `1.7 A matriz sabe de tudo, em qualquer vila` --references--> `mage()`  [INFERRED]
@@ -367,16 +367,16 @@ Nodes (8): _hand(), main(), rows_for(), _visible(), build(), _layers(), main(), 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `mage()` connect `mage` to `chibi.py`, `Rig`, `fn`, `props.py`, `fairy`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+- **Why does `Rig` connect `Rig` to `chibi.py`, `add`, `fn`, `Roupas soltas: passo a passo (capa, manto, casaco, camisa larga)`, `mage`, `fx`, `fairy`?**
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Should `chibi.py` be split into smaller, more focused modules?**
   _Cohesion score 0.07641196013289037 - nodes in this community are weakly interconnected._
-- **Why does `plant()` connect `Prompt para a IA de falas: conversas que evoluem` to `props.py`, `json`, `random`, `chibify.py`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Why does `mage()` connect `mage` to `chibi.py`, `Rig`, `fn`, `props.py`, `fairy`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
 - **Should `Rig` be split into smaller, more focused modules?**
   _Cohesion score 0.07400555041628122 - nodes in this community are weakly interconnected._
-- **Why does `hidden()` connect `props.py` to `props.py`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+- **Why does `dragon()` connect `fx` to `chibi.py`, `Rig`, `Novas raças / povos (candidatos canônicos)`, `fairy`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Should `draco_ref.py` be split into smaller, more focused modules?**
   _Cohesion score 0.0946969696969697 - nodes in this community are weakly interconnected._
 - **Should `Prompt para a IA de falas: conversas que evoluem` be split into smaller, more focused modules?**

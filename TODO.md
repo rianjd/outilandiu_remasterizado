@@ -30,7 +30,16 @@ Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_S
 ## Caminhos: NavService (2026-12-19)
 - [x] **(a) Grade global** (`scripts/world/NavService.gd`, `NavAgent.gd`): AStarGrid2D de 9x9 chunks que segue o jogador (montada aos poucos e trocada quando fica pronta; info dos chunks guardada), classe pequena/grande (corpo > 1 tile não passa em fresta), tile colado em parede custa mais, caminho suavizado por linha de visão com a largura do corpo, orçamento por quadro; fixo = info dos chunks, o que muda em jogo (árvore em pé/cortada) via `set_obstacle`. Inimigos e chefes já usam (perseguição contorna; passeio só para direção livre). F1 › Mundo › "Mostrar caminhos". Smoke: 423 OK.
   - [x] Validado no jogo (2026-12-20): contorno de casa, árvore e água melhorou.
-- [ ] **(b) Flow field** para perseguição em grupo (um mapa de distâncias por alvo, todos os monstros usam).
+- [~] **(b) Flow field** para perseguição em grupo (um mapa de distâncias por alvo, todos os monstros usam).
+  - **PAROU AQUI (2026-12-20).** Código começado em `NavService.gd`, seção "Flow field": classes `Field` (Dijkstra com filas por custo/Dial, montado aos poucos) e `FieldSlot`, `_build_fields()` (já chamado no `_process`), `build_field_now()` (testes), `_fields_touch()`, `flow_waypoint()` (desce o mapa até 10 tiles e pega o ponto mais longe visível). Ainda NÃO usado por ninguém (inofensivo: sem pedido, `_build_fields` sai na hora).
+  - Consertar antes de ligar:
+    1. `Field.buckets` é Array de `PackedInt32Array`: ler, mexer e regravar copia o vetor (cópia na escrita) → montagem quadrática. Trocar por Array de Array comum.
+    2. "Mapa velho" compara `want` com `src`, mas `src` é o `free_near(want)`: alvo em tile bloqueado → remonta sem parar e `build_field_now` entra em laço infinito. Guardar no `Field` o `want` do pedido e comparar com ele; limitar as voltas do `build_field_now`; se `free_near` der NONE, sair.
+    3. Chave do dicionário `_fields` é `[key, large]` (Array): trocar por String `"%d%s"` e guardar `large` no `FieldSlot`.
+    4. `set_obstacle` ainda não chama `_fields_touch(cell)`.
+  - Falta depois: `NavAgent.steer` ganhar parâmetro `key` (instance_id do alvo) e usar `flow_waypoint` a cada ~0,15 s quando não há linha livre; se der INF ou empacar, cai no A* atual. `Enemy._chase` passa `target.get_instance_id()`. Testes no `smoke.gd` (`_check_nav`): agente pelo mapa chega, não entra em tile bloqueado, montagem < X ms, vários monstros = 1 mapa. Depois (c) e (d).
+  - Base do smoke antes de mexer: 423 OK, 1 FAIL já existente ("npcs: ao se cruzarem não tremem", 3 trocas/s; olhar depois).
+  - Rodar: `G=/c/Users/rianj/Godot/Godot_v4.6.3-stable_win64_console.exe; $G --headless --path . res://tests/Smoke.tscn -- --saves-dir=<pasta temporária>`
 - [ ] **(c) NPCs da vila no NavService** (trocar `NpcNav` por vila e os desvios manuais do `VillagerNpc` por desvio local/separação).
 - [ ] **(d) HPA\*** (portais entre chunks) para viagens longas fora da janela.
 - [x] Árvores nos caminhos (2026-12-19): tronco em pé bloqueia o tile (`ChoppableTree._set_solid` → `NavService.set_obstacle`); cortada libera, rebrotou bloqueia.

@@ -214,6 +214,7 @@ func _process(_delta: float) -> void:
 			_pending = null
 			generation += 1
 			_trim_cache(pc)
+	_build_fields()
 	if debug:
 		queue_redraw()
 
@@ -444,6 +445,255 @@ func _smooth(g: Grid, from: Vector2, ids: Array[Vector2i], big: bool) -> PackedV
 	if pts.is_empty() or pts[pts.size() - 1] != end:
 		pts.append(end)
 	return pts
+
+# ─── Flow field (perseguição em grupo) ────────────────────────────────────────
+#
+# Um mapa de distâncias por alvo (e por classe de corpo): todos os monstros que
+# perseguem o mesmo alvo leem o mesmo mapa, em vez de cada um pedir um A*.
+#  ● Dijkstra a partir do tile do alvo numa caixa de FIELD_R tiles em volta
+#    dele, custo 10 reto / 14 diagonal, x3 colado em parede (como no A*).
+#  ● Montado aos poucos (FIELD_BUDGET_MS por quadro, todos os mapas juntos)
+#    com filas por custo (Dial): sem heap, cada passo é O(1).
+#  ● O alvo andou FIELD_MOVED tiles, a grade trocou ou um obstáculo mudou na
+#    caixa: monta outro; o antigo responde até o novo ficar pronto.
+#  ● Mapa que ninguém lê há FIELD_TTL s é apagado.
+#  ● flow_waypoint desce o mapa (vizinho de menor distância) por até FIELD_LOOK
+#    tiles e devolve o ponto mais longe dessa descida que se vê com a largura
+#    do corpo: anda reto entre as quinas, como o caminho suavizado.
+
+const FIELD_R := 32               # caixa de 65x65 tiles em volta do alvo
+const FIELD_MOVED := 2
+const FIELD_TTL := 2.0
+const FIELD_BUDGET_MS := 1.5
+const FIELD_LOOK := 10
+const FIELD_INF := 1 << 30
+const _BUCKETS := 64              # > maior passo (14 * WALL_COST = 42)
+const _DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1),
+	Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]
+
+class Field:
+	var large := false
+	var grid: Grid                # grade usada na montagem
+	var gen := 0                  # generation da grade naquele momento
+	var src: Vector2i             # tile do alvo
+	var rect: Rect2i              # tiles cobertos
+	var w := 0
+	var dist := PackedInt32Array()
+	var buckets: Array = []       # Array[PackedInt32Array], índice = custo % _BUCKETS
+	var cur := 0
+	var left := 0                 # itens nas filas
+	var done := false
+	var usec := 0
+
+	func _init(g: Grid, gen_: int, s: Vector2i, big: bool) -> void:
+		grid = g
+		gen = gen_
+		src = s
+		large = big
+		rect = Rect2i(s - Vector2i(NavService.FIELD_R, NavService.FIELD_R),
+			Vector2i.ONE * (2 * NavService.FIELD_R + 1))
+		w = rect.size.x
+		dist.resize(w * rect.size.y)
+		dist.fill(NavService.FIELD_INF)
+		for i in NavService._BUCKETS:
+			buckets.append(PackedInt32Array())
+		var i0 := _idx(s)
+		dist[i0] = 0
+		buckets[0].append(i0)
+		left = 1
+
+	func _idx(c: Vector2i) -> int:
+		return (c.y - rect.position.y) * w + (c.x - rect.position.x)
+
+	func value(c: Vector2i) -> int:
+		if not rect.has_point(c):
+			return NavService.FIELD_INF
+		return dist[_idx(c)]
+
+	# Avança a montagem até `deadline` (usec); true = terminou
+	func step(deadline: int) -> bool:
+		var g := grid
+		var big := large
+		var rx := rect.position.x
+		var ry := rect.position.y
+		var h := rect.size.y
+		var n := 0
+		while left > 0:
+			n += 1
+			if (n & 63) == 0 and Time.get_ticks_usec() >= deadline:
+				return false
+			var b: PackedInt32Array = buckets[cur % NavService._BUCKETS]
+			if b.is_empty():
+				cur += 1
+				continue
+			var i := b[b.size() - 1]
+			b.resize(b.size() - 1)
+			buckets[cur % NavService._BUCKETS] = b
+			left -= 1
+			if dist[i] != cur:
+				continue              # já saiu da fila com custo menor
+			var lx := i % w
+			var ly := i / w
+			var x := lx + rx
+			var y := ly + ry
+			for k in 8:
+				var d: Vector2i = NavService._DIRS[k]
+				var nlx := lx + d.x
+				var nly := ly + d.y
+				if nlx < 0 or nly < 0 or nlx >= w or nly >= h:
+					continue
+				var nx := x + d.x
+				var ny := y + d.y
+				if g.blocked(nx, ny, big):
+					continue
+				var step_cost := 10
+				if k >= 4:
+					if g.blocked(x + d.x, y, big) or g.blocked(x, y + d.y, big):
+						continue      # diagonal só sem quina no meio
+					step_cost = 14
+				if g.blocked(nx - 1, ny, false) or g.blocked(nx + 1, ny, false) \
+						or g.blocked(nx, ny - 1, false) or g.blocked(nx, ny + 1, false):
+					step_cost = int(step_cost * NavService.WALL_COST)
+				var nd := cur + step_cost
+				var j := nly * w + nlx
+				if nd < dist[j]:
+					dist[j] = nd
+					var q: PackedInt32Array = buckets[nd % NavService._BUCKETS]
+					q.append(j)
+					buckets[nd % NavService._BUCKETS] = q
+					left += 1
+		done = true
+		buckets.clear()
+		return true
+
+class FieldSlot:
+	var ready: Field              # o que responde
+	var building: Field           # sendo montado
+	var want: Vector2i            # tile atual do alvo
+	var dirty := false            # obstáculo mudou na caixa
+	var used_msec := 0
+
+var _fields := {}                 # [key, large] -> FieldSlot
+var stat_field_builds := 0
+var stat_field_usec := 0          # tempo da última montagem inteira
+
+# Pede (ou renova) o mapa do alvo `key` (ex.: instance_id do nó) em `pos`
+func _slot(key: int, pos: Vector2, large: bool) -> FieldSlot:
+	var id := [key, large]
+	var s: FieldSlot = _fields.get(id)
+	if s == null:
+		s = FieldSlot.new()
+		_fields[id] = s
+	s.want = cell_of(pos)
+	s.used_msec = Time.get_ticks_msec()
+	return s
+
+func _build_fields() -> void:
+	if _fields.is_empty() or _grid == null:
+		return
+	var now := Time.get_ticks_msec()
+	var deadline := Time.get_ticks_usec() + int(FIELD_BUDGET_MS * 1000.0)
+	for id in _fields.keys():
+		var s: FieldSlot = _fields[id]
+		if now - s.used_msec > int(FIELD_TTL * 1000.0):
+			_fields.erase(id)
+			continue
+		var r := s.ready
+		var stale := r == null or r.gen != generation or s.dirty \
+			or _cheb(s.want - r.src) >= FIELD_MOVED
+		if stale and s.building == null:
+			var big: bool = id[1]
+			var c := _grid.free_near(s.want, big)
+			if big and c == NONE:
+				c = _grid.free_near(s.want, false)
+			if c == NONE:
+				continue
+			s.building = Field.new(_grid, generation, c, big)
+			s.dirty = false
+		if s.building and Time.get_ticks_usec() < deadline:
+			var t0 := Time.get_ticks_usec()
+			var f := s.building
+			var fin := f.step(deadline)
+			f.usec += Time.get_ticks_usec() - t0
+			if fin:
+				if f.gen == generation:
+					s.ready = f
+					stat_field_builds += 1
+					stat_field_usec = f.usec
+				s.building = null
+
+# Monta o mapa inteiro na hora (testes)
+func build_field_now(key: int, pos: Vector2, large := false) -> void:
+	var s := _slot(key, pos, large)
+	s.ready = null
+	s.building = null
+	s.dirty = true
+	while true:
+		_build_fields()
+		if s.ready and s.building == null and _cheb(s.want - s.ready.src) < FIELD_MOVED:
+			return
+		if _grid == null:
+			return
+
+func _fields_touch(cell: Vector2i) -> void:
+	for id in _fields:
+		var s: FieldSlot = _fields[id]
+		if s.ready and s.ready.rect.has_point(cell):
+			s.dirty = true
+
+# Próximo ponto para ir até o alvo `key` em target_pos pelo mapa dele.
+# INF = ainda sem mapa, fora da caixa ou sem saída (quem pede usa o A*).
+func flow_waypoint(key: int, pos: Vector2, target_pos: Vector2, large := false) -> Vector2:
+	var s := _slot(key, target_pos, large)
+	var f := s.ready
+	if f == null or _grid == null or f.gen != generation:
+		return Vector2.INF
+	var t0 := Time.get_ticks_usec()
+	var big := f.large
+	var c := cell_of(pos)
+	if f.value(c) >= FIELD_INF:
+		c = _grid.free_near(c, big, 2)
+		if c == NONE or f.value(c) >= FIELD_INF:
+			_spent_usec += Time.get_ticks_usec() - t0
+			return Vector2.INF
+	# descida: vizinho de menor distância, sem cortar quina
+	var chain: Array[Vector2i] = []
+	var cur := c
+	var cv := f.value(c)
+	for _i in FIELD_LOOK:
+		if cv == 0:
+			break
+		var best := cur
+		var best_v := cv
+		for k in 8:
+			var d: Vector2i = _DIRS[k]
+			var q := cur + d
+			if k >= 4 and (_grid.blocked(cur.x + d.x, cur.y, big) or _grid.blocked(cur.x, cur.y + d.y, big)):
+				continue
+			var v := f.value(q)
+			if v < best_v:
+				best_v = v
+				best = q
+		if best == cur:
+			break
+		chain.append(best)
+		cur = best
+		cv = best_v
+	var out := Vector2.INF
+	if cv == 0 and _grid.line_free(pos, target_pos, big, RADIUS_LARGE if big else RADIUS_SMALL):
+		out = target_pos
+	else:
+		var radius := RADIUS_LARGE if big else RADIUS_SMALL
+		for i in range(chain.size() - 1, -1, -1):
+			var p := center_of(chain[i])
+			if i == 0 or _grid.line_free(pos, p, big, radius):
+				out = p
+				break
+	_spent_usec += Time.get_ticks_usec() - t0
+	return out
+
+func field_count() -> int:
+	return _fields.size()
 
 # ─── Debug ────────────────────────────────────────────────────────────────────
 
