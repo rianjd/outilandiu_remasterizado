@@ -145,6 +145,12 @@ func _spawn(id: String, from_door: bool) -> void:
 	add_child(n)
 	_people[id] = n
 	n.enter_room(self, from_door)
+	# convidado (líder esperando o jogador rendido): no fundo da sala, de frente para a porta
+	if manager.is_room_guest(id, str(building.get("id", ""))):
+		n.global_position = spot_pos("") + Vector2(0, 18)
+		n.direction = "down"
+		n.talking = true
+		n._play("idle")
 
 func people() -> Array:
 	return _people.values().filter(func(n): return is_instance_valid(n))

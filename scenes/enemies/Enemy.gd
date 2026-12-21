@@ -35,6 +35,11 @@ var killed_by_player := true     # guarda que mata não dá XP nem vira "feito" 
 var _scan_left := 0.0
 const NPC_SIGHT := 0.75          # vê NPC a 75% do alcance com que vê o jogador
 
+# Caminhos (NavService): corpo mais largo que um tile não passa em fresta de 1 tile
+var nav_agent: NavAgent
+var _nav: NavService
+var _foot_off := Vector2.ZERO    # centro da pegada em relação à origem (pés)
+
 signal died(drop_position: Vector2, item_id: int)
 
 func _ready() -> void:
@@ -43,8 +48,8 @@ func _ready() -> void:
 	max_health      = cfg.get("max_health", 25.0)
 	health          = max_health
 	attack_damage   = cfg.get("attack_damage", 10.0)
-	move_speed      = cfg.get("move_speed", 20.0)
-	chase_speed     = cfg.get("chase_speed", 50.0)
+	move_speed      = cfg.get("move_speed", 20.0) * MoveConfig.SCALE
+	chase_speed     = cfg.get("chase_speed", 50.0) * MoveConfig.SCALE
 	detection_range = cfg.get("detection_range", 200.0)
 	attack_range    = cfg.get("attack_range", 28.0)
 
@@ -60,6 +65,9 @@ func _ready() -> void:
 	rect.size = cfg.get("footprint", Vector2(20, 10))
 	body_shape.shape = rect
 	body_shape.position = Vector2(0, -rect.size.y / 2.0)
+	_foot_off = body_shape.position
+	nav_agent = NavAgent.new(rect.size.x > 16.0)
+	add_to_group("nav_agents")
 	GroundShadow.attach(self, sprite, rect.size.x * 0.8)
 	_make_hurtbox(chr.body_height, rect.size)
 	var bar_w := health_bar.size.x
@@ -152,24 +160,42 @@ func _target_ok(t) -> bool:
 	return t.has_method("can_be_hit") and t.can_be_hit() \
 		and global_position.distance_to(t.global_position) < detection_range * 1.5
 
+func _nav_service() -> NavService:
+	if not is_instance_valid(_nav):
+		_nav = NavService.find(get_tree())
+	return _nav
+
 func _chase(dist: float) -> void:
-	direction = global_position.direction_to(target.global_position)
 	if dist < attack_range:
+		direction = global_position.direction_to(target.global_position)
 		velocity = Vector2.ZERO
 		_attack()
-	else:
-		velocity = direction * chase_speed
+		return
+	# desvia de casa, árvore, pedra e água pelo NavService (alvo à vista: vai reto)
+	var dir := nav_agent.steer(_nav_service(), global_position + _foot_off,
+		target.global_position + _foot_off, get_physics_process_delta_time())
+	if dir != Vector2.ZERO:
+		direction = dir
+	velocity = dir * chase_speed
 
 func _wander(delta: float) -> void:
+	if nav_agent.goal != Vector2.INF:
+		nav_agent.reset()             # perdeu o alvo: esquece o caminho
 	_wander_left -= delta
 	if _wander_left <= 0.0:
 		_wander_left = randf_range(1.5, 4.0)
-		# Às vezes fica parado, às vezes anda numa direção aleatória
-		if randf() < 0.35:
-			velocity = Vector2.ZERO
-		else:
-			direction = Vector2.from_angle(randf() * TAU)
-			velocity = direction * move_speed
+		# Às vezes fica parado, às vezes anda numa direção aleatória (livre)
+		velocity = Vector2.ZERO
+		if randf() >= 0.35:
+			var nav := _nav_service()
+			var foot := global_position + _foot_off
+			for _try in 4:
+				var d := Vector2.from_angle(randf() * TAU)
+				if nav == null or not nav.covers(foot) \
+						or nav.clear_line(foot, foot + d * 48.0, nav_agent.large):
+					direction = d
+					velocity = direction * move_speed
+					break
 	if get_slide_collision_count() > 0:
 		_wander_left = 0.0
 
@@ -191,7 +217,8 @@ func _play(anim: String, restart: bool = false) -> void:
 func _play_move_anim() -> void:
 	if is_attacking:
 		return
-	_play(_anim("idle" if velocity == Vector2.ZERO else "walk"))
+	# perseguindo: corre (folha sem "run" cai no "walk")
+	_play(_anim("idle" if velocity == Vector2.ZERO else ("run" if target else "walk")))
 
 # ─── Combate ──────────────────────────────────────────────────────────────────
 

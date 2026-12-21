@@ -101,6 +101,119 @@ func _check_gear(player: Player) -> void:
 	player.gain_xp(1000)
 	_check("XP sobe de nível", player.level > lvl, player.level)
 
+# NavService: grade única dos caminhos. Pares aleatórios perto do jogador:
+# todo trecho do caminho suavizado passa só por tiles livres, e um agente
+# simulado (NavAgent) chega ao destino contornando o que há no meio.
+func _check_nav(world: Node, player: Player) -> void:
+	var nav: NavService = world.nav
+	_check("NavService existe", nav != null and NavService.find(get_tree()) == nav)
+	if nav == null:
+		return
+	_check("NavService montou a grade", nav.has_grid(), "%.1f ms" % (nav.stat_build_usec / 1000.0))
+	if not nav.has_grid():
+		return
+	while not nav._grid.queue.is_empty():     # chunks que chegaram nestes quadros
+		nav._write_chunk(nav._grid, nav._grid.queue.pop_front())
+	_check("spawn do player na grade", nav.covers(player.global_position) and nav.walkable(nav.nearest_free(player.global_position)))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1234
+	var base := player.global_position
+	var tried := 0
+	var blocked_pairs := 0
+	var bad_seg := 0
+	var no_path := 0
+	var worst_ms := 0.0
+	var sims := 0
+	var sim_ok := 0
+	var sim_wall := 0
+	for i in 400:
+		if tried >= 40:
+			break
+		var a := base + Vector2(rng.randf_range(-600, 600), rng.randf_range(-600, 600))
+		var b := base + Vector2(rng.randf_range(-600, 600), rng.randf_range(-600, 600))
+		if not nav.walkable(a) or not nav.walkable(b) or a.distance_to(b) < 200.0:
+			continue
+		nav._spent_usec = 0
+		if nav.clear_line(a, b):
+			continue                  # só interessa quem tem obstáculo no meio
+		tried += 1
+		var t0 := Time.get_ticks_usec()
+		var pts := nav.find_path(a, b)
+		worst_ms = maxf(worst_ms, (Time.get_ticks_usec() - t0) / 1000.0)
+		if pts.is_empty() or pts[pts.size() - 1].distance_to(b) > 24.0:
+			no_path += 1              # destino num bolsão fechado: aceitável
+			continue
+		blocked_pairs += 1
+		var prev := a
+		for p in pts:
+			if not nav._grid.ray_free(prev, p, false):
+				bad_seg += 1
+			prev = p
+		# agente simulado a 60 px/s, 60 quadros/s
+		if sims < 12:
+			sims += 1
+			var ag := NavAgent.new()
+			var pos := a
+			for step in 4000:
+				nav._spent_usec = 0
+				var dir := ag.steer(nav, pos, b, 1.0 / 60.0)
+				if dir == Vector2.ZERO:
+					break
+				pos += dir
+				if not nav.walkable(pos):
+					sim_wall += 1
+			if pos.distance_to(b) <= 8.0:
+				sim_ok += 1
+	_check("caminhos com obstáculo no meio testados", blocked_pairs >= 5, "%d de %d pares (sem saída: %d)" % [blocked_pairs, tried, no_path])
+	_check("caminho suavizado só por tiles livres", bad_seg == 0, bad_seg)
+	_check("find_path rápido (pior < 25 ms)", worst_ms < 25.0, "%.2f ms" % worst_ms)
+	_check("agente contorna e chega", sims > 0 and sim_ok == sims, "%d/%d" % [sim_ok, sims])
+	_check("agente não entra em tile bloqueado", sim_wall == 0, sim_wall)
+	# grande (ogro/chefe): rota pela grade grande também só por tiles livres dela
+	var big_bad := 0
+	var big_n := 0
+	var big_strict := 0
+	for i in 200:
+		if big_n >= 10:
+			break
+		var a := base + Vector2(rng.randf_range(-500, 500), rng.randf_range(-500, 500))
+		var b := base + Vector2(rng.randf_range(-500, 500), rng.randf_range(-500, 500))
+		if not nav.walkable(a, true) or not nav.walkable(b, true):
+			continue
+		nav._spent_usec = 0
+		var pts := nav.find_path(a, b, true)
+		if pts.is_empty():
+			continue
+		big_n += 1
+		# pela grade grande; sem passagem larga cai para a pequena (vale nela)
+		var prev := a
+		var ok_big := true
+		for p in pts:
+			ok_big = ok_big and nav._grid.ray_free(prev, p, true)
+			if not nav._grid.ray_free(prev, p, false):
+				big_bad += 1
+			prev = p
+		if ok_big:
+			big_strict += 1
+	_check("caminho de corpo grande válido", big_n > 0 and big_bad == 0 and big_strict > 0,
+		"%d rotas (%d só por passagem larga), %d trechos ruins" % [big_n, big_strict, big_bad])
+	# árvore em pé bloqueia o tile do tronco nos caminhos; cortada, libera
+	var tree: ChoppableTree = null
+	for t in get_tree().get_nodes_in_group("trees"):
+		var tp: Vector2 = t.global_position + Vector2(0, -3)
+		if t.is_standing() and nav.covers(tp) and world.is_walkable(tp):
+			tree = t
+			break
+	if tree:
+		var tp := tree.global_position + Vector2(0, -3)
+		var blocked_up := not nav.walkable(tp)
+		tree._set_solid(false)
+		var free_down := nav.walkable(tp)
+		tree._set_solid(true)
+		_check("árvore em pé bloqueia o caminho e cortada libera", blocked_up and free_down and not nav.walkable(tp), tp)
+	else:
+		_check("árvore em pé bloqueia o caminho e cortada libera", false, "nenhuma árvore perto")
+
 func _run() -> void:
 	var world: Node2D = load("res://scenes/world/World.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(world)
@@ -148,6 +261,7 @@ func _run() -> void:
 	for c in streamer.loaded_chunks():
 		objs += streamer.chunk_objects(c).size()
 	_check("objetos do Tiled nos chunks carregados", objs > 0, objs)
+	_check_nav(world, player)
 
 	# Força um spawn e testa o combate
 	var spawner = world.get_node("EnemySpawner")
@@ -484,6 +598,34 @@ func _check_npcs(world: Node, player: Player) -> void:
 		_check("interior: sai pela porta e o mundo volta", not world.is_in_interior() and player.global_position.distance_to(door0.global_position) < 8.0
 			and world.streamer.is_in_group(ChunkStreamer.GROUP) and world.work_spots.visible and player.modulate.a > 0.99, player.global_position - door0.global_position)
 		player.global_position = back_pos
+	# continuidade: quem acabou de sair de casa/loja (sem nó aqui fora, ex.: o
+	# jogador estava dentro) nasce na porta, não direto no destino da rotina
+	var ex_ok := false
+	var ex_info := []
+	for vd in mgr.villages.get("brasa", {}).get("npcs", []):
+		if vd.building == "" or ex_ok:
+			continue
+		var bl: Array = NpcRoutine.blocks(vd.role)
+		for b in bl:
+			var start := float(b.from)
+			var prev := mgr.block_for(vd, fposmod(start - 0.01, 24.0))
+			var cur := mgr.block_for(vd, fposmod(start + 0.05, 24.0))
+			if not NpcRoutine.inside_for(vd, prev) or NpcRoutine.inside_for(vd, cur) or cur.get("from") != b.from:
+				continue
+			var hh := fposmod(start + 0.1, 24.0)          # 0,1 h = 2 s reais
+			var exr: Dictionary = mgr.recent_exit(vd, hh)
+			var exl: Dictionary = mgr.recent_exit(vd, fposmod(start + 3.0, 24.0))
+			if exr.is_empty():
+				ex_info = [vd.id, b.id, "sem saída"]
+				break
+			var ne: VillagerNpc = mgr._make_spawn(vd)
+			ne.come_out_from(str(exr.building), exr.door, float(exr.elapsed))
+			var dist: float = ne.position.distance_to(exr.door)
+			ex_info = [vd.id, b.id, dist, exr.elapsed]
+			ex_ok = exl.is_empty() and dist < 90.0 and not ne.inside and ne.visible
+			ne.queue_free()
+			break
+	_check("continuidade: saiu de casa há pouco nasce perto da porta", ex_ok, ex_info)
 	var dn = world.day_night
 	dn.set_hour(10.0)
 	# sem quadros no meio: mede onde eles aparecem (andando, dois podem se cruzar)
@@ -565,9 +707,18 @@ func _check_npcs(world: Node, player: Player) -> void:
 		a._detours = 0; b._detours = 0
 		var walked := 0.0
 		var pa0 := a.global_position
+		# tremido: trocas de animação (direção ou andar/parado) por segundo
+		var changes := {a: [], b: []}
+		var seq := {a: [], b: []}
+		var last_anim := {a: a.sprite.animation, b: b.sprite.animation}
 		for f in 600:
 			a._process(1.0 / 60.0)
 			b._process(1.0 / 60.0)
+			for x in [a, b]:
+				if x.sprite.animation != last_anim[x]:
+					last_anim[x] = x.sprite.animation
+					changes[x].append(f)
+					seq[x].append("%d:%s" % [f, x.sprite.animation])
 			walked += a.global_position.distance_to(pa0)
 			pa0 = a.global_position
 			if a._path.is_empty() and b._path.is_empty():
@@ -575,6 +726,76 @@ func _check_npcs(world: Node, player: Player) -> void:
 		_check("npcs: de frente passam um pelo outro (sem círculo)",
 			a.global_position.distance_to(r) < 30.0 and b.global_position.distance_to(l) < 30.0 and walked < 140.0 * 1.8,
 			[a.global_position.distance_to(r), b.global_position.distance_to(l), walked])
+		var worst_flick := 0
+		for x in [a, b]:
+			var fr: Array = changes[x]
+			for i in fr.size():
+				var n_in := 0
+				for j in range(i, fr.size()):
+					if fr[j] - fr[i] < 60:
+						n_in += 1
+				worst_flick = maxi(worst_flick, n_in)
+		_check("npcs: ao se cruzarem não tremem (≤ 2 trocas de animação por segundo)", worst_flick <= 2, [worst_flick, seq[a], seq[b]])
+		# em cruz (um na horizontal, outro na vertical, chegam juntos ao meio):
+		# um refaz o caminho em volta do outro; nunca se encostam nem tremem
+		var cross_ok := false
+		var cross := spot
+		for tries in 400:
+			var c := player.global_position + Vector2(randf_range(-400, 400), randf_range(-400, 400))
+			var free := true
+			for k in 13:
+				for d in [Vector2(-72 + k * 12, 0), Vector2(0, -72 + k * 12)]:
+					for s in [-24, 0, 24]:
+						var q: Vector2 = c + d + (Vector2(0, s) if d.y == 0 else Vector2(s, 0))
+						if not a.nav.walkable(q):
+							free = false
+			for id in mgr.npcs:
+				var o2 = mgr.npcs[id]
+				if o2 != a and o2 != b and o2.global_position.distance_to(c) < 140:
+					free = false
+			if free:
+				cross = c
+				cross_ok = true
+				break
+		if cross_ok:
+			for x in [a, b]:
+				x._wait_left = 0.0
+				x._scan_t = 0.0
+				x._detours = 0
+				x._stepping_aside = false
+				x._heading = Vector2.ZERO
+			a.global_position = cross + Vector2(-64, 0)
+			b.global_position = cross + Vector2(0, -64)
+			a._path = PackedVector2Array([cross + Vector2(64, 0)]); a._goal = cross + Vector2(64, 0)
+			b._path = PackedVector2Array([cross + Vector2(0, 64)]); b._goal = cross + Vector2(0, 64)
+			var closest := INF
+			var cch := {a: [], b: []}
+			var cseq := []
+			var clast := {a: a.sprite.animation, b: b.sprite.animation}
+			for f in 600:
+				a._process(1.0 / 60.0)
+				b._process(1.0 / 60.0)
+				closest = minf(closest, a.global_position.distance_to(b.global_position))
+				for x in [a, b]:
+					if x.sprite.animation != clast[x]:
+						clast[x] = x.sprite.animation
+						cch[x].append(f)
+						cseq.append("%s%d:%s" % ["a" if x == a else "b", f, x.sprite.animation])
+				if a._path.is_empty() and b._path.is_empty():
+					break
+			var cflick := 0
+			for x in [a, b]:
+				var fr: Array = cch[x]
+				for i in fr.size():
+					var n_in := 0
+					for j in range(i, fr.size()):
+						if fr[j] - fr[i] < 60:
+							n_in += 1
+					cflick = maxi(cflick, n_in)
+			_check("npcs: em cruz chegam sem se encostar e sem tremer",
+				a.global_position.distance_to(cross + Vector2(64, 0)) < 30.0 and b.global_position.distance_to(cross + Vector2(0, 64)) < 30.0
+					and closest >= NpcManager.NPC_RADIUS - 2.0 and cflick <= 2,
+				[a.global_position.distance_to(cross + Vector2(64, 0)), b.global_position.distance_to(cross + Vector2(0, 64)), closest, cflick, cseq])
 		# porta: entra subindo e sumindo (animação), depois fica dentro
 		var vis0 := a.visible
 		a._go_inside()
@@ -594,6 +815,19 @@ func _check_npcs(world: Node, player: Player) -> void:
 			if a._path.is_empty():
 				break
 		_check("npcs: quem está parado no caminho abre passagem", a.global_position.distance_to(r) < 30.0, a.global_position.distance_to(r))
+		# colado em outro, parado: sai ANDANDO (caminho + animação), não é empurrado
+		a._path = PackedVector2Array(); a._goal = spot; a.global_position = spot
+		b._path = PackedVector2Array(); b._goal = spot + Vector2(3, 0); b.global_position = spot + Vector2(3, 0)
+		var p_before := a.global_position
+		a._unstack(1.0 / 60.0)
+		var walks_off: bool = not a._path.is_empty() and a.global_position == p_before
+		var max_gap := 0.0
+		for f in 120:
+			a._process(1.0 / 60.0)
+			b._process(1.0 / 60.0)
+			max_gap = maxf(max_gap, a.global_position.distance_to(b.global_position))
+		_check("npcs: colado em outro sai andando, sem deslizar", walks_off and max_gap >= NpcManager.NPC_RADIUS * 0.75,
+			[walks_off, max_gap])
 		a.global_position = pa
 		b.global_position = pb
 		# combate: jogador bate num NPC -> ele perde vida, guardas ficam hostis
@@ -910,8 +1144,32 @@ func _check_npcs(world: Node, player: Player) -> void:
 	_check("mina: local existe e mancha ativa", mine != null and MineSite.river_stained()
 		and is_equal_approx(float(gm.get_shader_parameter("stain_amount")), 1.0)
 		and gm.get_shader_parameter("stain_mask") != null)
-	_check("mina: sem árvore em cima do monte", MineSite.blocks_tree(Vector2(16700, 8450))
-		and not MineSite.blocks_tree(Vector2(16400, 8450)))
+	# o monte vem do gerador (gen_continent.py lê mina.json): tiles sólidos nos
+	# chunks, sem árvore/objeto em cima, frente da boca livre; nenhum corpo à parte
+	var mm := MineSite.meta()
+	var wd: WorldData = (world.get("streamer") as ChunkStreamer).data
+	var files := wd.open_files()
+	var info_at := func(p: Vector2) -> int:
+		var c := Vector2i((p / float(wd.chunk_px())).floor())
+		var t := Vector2i((p / float(wd.tile_size)).floor()) - c * wd.chunk_size
+		return int(wd.read_chunk(c, files).info[t.y * wd.chunk_size + t.x])
+	var big: Array = mm.solid[0]
+	for r in mm.solid:
+		if r[2] * r[3] > big[2] * big[3]:
+			big = r
+	var mid := Vector2(mm.origin[0] + big[0] + big[2] / 2.0, mm.origin[1] + big[1] + big[3] / 2.0)
+	var front := Vector2(mm.hole[0], mm.hole[1] + 32)
+	var clear := Rect2(mm.clear[0], mm.clear[1], mm.clear[2], mm.clear[3])
+	var on_top := 0
+	for cy in range(int(clear.position.y) / wd.chunk_px(), int(clear.end.y) / wd.chunk_px() + 1):
+		for cx in range(int(clear.position.x) / wd.chunk_px(), int(clear.end.x) / wd.chunk_px() + 1):
+			for o in wd.read_chunk(Vector2i(cx, cy), files).objects:
+				if o.kind in ["tree", "prop"] and clear.has_point(o.position):
+					on_top += 1
+	_check("mina: monte sólido nos chunks, sem árvore em cima, boca alcançável",
+		info_at.call(mid) & WorldData.INFO_SOLID != 0 and info_at.call(front) & WorldData.INFO_SOLID == 0
+		and on_top == 0 and mine.find_children("*", "StaticBody2D", true, false).is_empty(),
+		[mid, front, on_top])
 	var mq: Dictionary = GameData.quests["sombras_mina"].duplicate(true)
 	var mflags: Dictionary = GameData.world_flags.duplicate()
 	var mnodes: Dictionary = QuestDB.get_quest("sombras_mina").nodes
@@ -1351,6 +1609,43 @@ func _check_npcs(world: Node, player: Player) -> void:
 		_check("rendição: aceita, guarda escolta e ninguém ataca",
 			ok_s and jus.escorting() and g.escort_to != Vector2.INF and g.fight_target == null
 			and not mgr.player_hostile_to(g))
+		var hq: String = mgr.hq_of(npc.def.village)
+		if hq != "":
+			var hq_door: Vector2 = mgr.door_of(hq)
+			var locked_other := true
+			var hq_open := false
+			for dd in get_tree().get_nodes_in_group("interactables"):
+				if dd is BuildingDoor and mgr.buildings.get(dd.building_id, {}).get("village", "") == npc.def.village:
+					if dd.building_id == hq:
+						hq_open = not dd.blocked()
+					else:
+						locked_other = locked_other and dd.blocked()
+			_check("rendição: escolta vai até a porta do quartel e o líder espera lá dentro",
+				jus.hq_id() == hq and g.escort_to.distance_to(hq_door) < 48.0
+				and ldr.id in mgr.building_inside(hq) and not mgr.npcs.has(ldr.id), [hq, g.escort_to - hq_door])
+			_check("rendição: só a porta do quartel abre", hq_open and locked_other)
+			# entra no quartel: o líder está lá dentro, parado; não conta como fuga
+			var back: Vector2 = pl.global_position
+			var npc_def: NpcDef = npc.def
+			world.enter_building.call_deferred(hq)
+			for i in 300:
+				if world.is_in_interior() and not world._entering:
+					break
+				await get_tree().process_frame
+			await get_tree().create_timer(0.5).timeout
+			var room_ldr = null
+			if world.is_in_interior():
+				for rn in world.interior.people():
+					if rn.def.id == ldr.id:
+						room_ldr = rn
+			_check("quartel: o líder está lá dentro esperando",
+				room_ldr != null and room_ldr.talking and jus._leader == room_ldr and jus.escorting() and jus._far_t == 0.0,
+				[world.is_in_interior(), room_ldr])
+			if world.is_in_interior():
+				await world.exit_building()
+			pl.global_position = back
+			if not is_instance_valid(npc):          # o vaivém até o quartel pode tirar o NPC de teste
+				npc = mgr.force_spawn(npc_def, back + Vector2(40, 0))
 		var m0 := int(pl.money)
 		pl.money = 1000
 		var leader: VillagerNpc = mgr.force_spawn(ldr, pl.global_position + Vector2(10, 0))
@@ -1371,6 +1666,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 		_check("julgamento: multa paga, escolta encerrada, rep >= -10",
 			not jus.escorting() and int(pl.money) < 1000 and NpcManager.rep_of(npc.def.village) >= -10
 			and g.escort_to == Vector2.INF)
+		_check("julgamento: líder deixa de ser convidado do quartel", not mgr.is_room_guest(ldr.id))
 		_check("julgamento: ações do jogador são liberadas ao terminar",
 			not get_tree().paused and not pl.is_attacking and not pl.is_charging
 			and not pl.is_dodging and not pl.is_noc and pl.velocity == Vector2.ZERO)

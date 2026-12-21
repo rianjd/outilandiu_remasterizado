@@ -76,6 +76,30 @@ func _ready() -> void:
 	shape.position = Vector2(0, -3)
 	_body.add_child(shape)
 	add_child(_body)
+	_set_solid(true)
+
+# Tronco em pé bloqueia (física e caminhos do NavService); toco não
+var _nav_cell := Vector2i(1 << 30, 0)
+
+func _set_solid(on: bool) -> void:
+	_body.process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
+	var nav := NavService.find(get_tree())
+	if nav == null:
+		return
+	var cell := nav.cell_of(global_position + Vector2(0, -3))
+	if on and _nav_cell != cell:
+		nav.set_obstacle(cell, true)
+		_nav_cell = cell
+	elif not on and _nav_cell.x != 1 << 30:
+		nav.set_obstacle(_nav_cell, false)
+		_nav_cell = Vector2i(1 << 30, 0)
+
+func _exit_tree() -> void:
+	if _nav_cell.x != 1 << 30:
+		var nav := NavService.find(get_tree())
+		if nav:
+			nav.set_obstacle(_nav_cell, false)
+		_nav_cell = Vector2i(1 << 30, 0)
 
 # ─── Arte ─────────────────────────────────────────────────────────────────────
 
@@ -190,7 +214,7 @@ func chop_hit(player: Node2D) -> void:
 		return
 	_fall(side)
 	felled_msec = Time.get_ticks_msec()
-	_body.process_mode = Node.PROCESS_MODE_DISABLED
+	_set_solid(false)
 	var world := get_tree().get_first_node_in_group("world")
 	for i in WOOD_DROPS:
 		var off := Vector2(randf_range(-12, 12), randf_range(4, 10))
@@ -217,7 +241,7 @@ func restore_felled(elapsed: float) -> void:
 		return
 	hits_left = 0
 	felled_msec = Time.get_ticks_msec() - int(elapsed * 1000.0)
-	_body.process_mode = Node.PROCESS_MODE_DISABLED
+	_set_solid(false)
 	_show_stump()
 	get_tree().create_timer(REGROW_TIME - elapsed).timeout.connect(_regrow)
 
@@ -232,7 +256,7 @@ func _regrow() -> void:
 	t.tween_property(sprite, "scale", Vector2.ONE / _res, 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	t.tween_callback(func():
 		hits_left = HITS
-		_body.process_mode = Node.PROCESS_MODE_INHERIT
+		_set_solid(true)
 		_show_standing())
 
 # ─── Partículas ───────────────────────────────────────────────────────────────

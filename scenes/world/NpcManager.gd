@@ -331,14 +331,52 @@ func door_of(bid: String) -> Vector2:
 func building_of(def: NpcDef) -> Dictionary:
 	return buildings.get(def.building, {})
 
+# Sede da vila (julgamento lá dentro): "hall" ou "barracks"; "" = não tem
+func hq_of(vid: String) -> String:
+	for e in buildings.values():
+		if e.village == vid and e.use in ["hall", "barracks"]:
+			return e.id
+	return ""
+
+# Quem fica dentro de uma construção fora da rotina (o líder esperando o
+# jogador rendido na sede). Some lá de fora enquanto for convidado.
+var room_guests := {}      # bid -> [ids]
+
+func set_room_guest(bid: String, id: String, on: bool) -> void:
+	var list: Array = room_guests.get(bid, [])
+	if on and not id in list:
+		list.append(id)
+	elif not on:
+		list.erase(id)
+	if list.is_empty():
+		room_guests.erase(bid)
+	else:
+		room_guests[bid] = list
+	if on and npcs.has(id):
+		if is_instance_valid(npcs[id]):
+			npcs[id].queue_free()
+		npcs.erase(id)
+
+func is_room_guest(id: String, bid := "") -> bool:
+	if bid != "":
+		return id in room_guests.get(bid, [])
+	for l in room_guests.values():
+		if id in l:
+			return true
+	return false
+
 # quem está dentro agora (pela rotina): para a cena do interior
 func building_inside(bid: String) -> Array:
 	var b: Dictionary = buildings.get(bid, {})
 	var out: Array = []
+	for id in room_guests.get(bid, []):
+		if state(id).alive:
+			out.append(id)
 	var h := hour()
 	for d in villages.get(b.get("village", ""), {}).get("npcs", []):
 		var bl := block_for(d, h)
-		if NpcRoutine.inside_for(d, bl) and NpcRoutine.building_for(d, bl) == bid and state(d.id).alive:
+		if NpcRoutine.inside_for(d, bl) and NpcRoutine.building_for(d, bl) == bid and state(d.id).alive \
+				and not d.id in out:
 			out.append(d.id)
 	return out
 
@@ -688,7 +726,30 @@ func crowded(npc: VillagerNpc) -> bool:
 			return true
 	return false
 
+# Passo reto até o alvo (NPC andando na rotina). Quem desvia é o caminho
+# (VillagerNpc._yield_scan); aqui só não entra em outro NPC nem no jogador:
+# se entraria, fica parado. Já colado em alguém: só aceita passo que afasta.
+func free_step(npc: VillagerNpc, target: Vector2, step: float) -> Vector2:
+	var origin := npc.global_position
+	var cand := origin.move_toward(target, step)
+	for id in npcs:
+		var o: VillagerNpc = npcs[id]
+		if o == npc or not is_instance_valid(o) or not o.visible or o.inside:
+			continue
+		var d := cand.distance_to(o.global_position)
+		if d < NPC_RADIUS and d < origin.distance_to(o.global_position):
+			return origin
+	if player and is_instance_valid(player):
+		var pp := player.global_position
+		var d := cand.distance_to(pp)
+		if d < NPC_RADIUS and d < origin.distance_to(pp):
+			return origin
+	if npc.nav and not npc.nav.walkable(cand) and npc.nav.walkable(origin):
+		return origin
+	return cand
+
 # Evita que dois NPCs atravessem um ao outro sem criar corpos físicos para todos.
+# (escolta, fuga e guarda; a rotina usa free_step + caminhos que não se cruzam)
 func separated_step(npc: VillagerNpc, target: Vector2, step: float) -> Vector2:
 	var origin := npc.global_position
 	var direction := (target - origin).normalized()
@@ -787,7 +848,8 @@ func _tick() -> void:
 		var n: VillagerNpc = npcs[id]
 		if not is_instance_valid(n):
 			npcs.erase(id)
-		elif (n.inside or n.global_position.distance_to(p) > DESPAWN_RANGE) and not n.talking:
+		elif (n.inside or n.global_position.distance_to(p) > DESPAWN_RANGE) and not n.talking \
+				and n.escort_to == Vector2.INF:     # guarda da escolta fica até o fim
 			n.queue_free()
 			npcs.erase(id)
 	_update_crowd()
@@ -819,7 +881,7 @@ func _tick() -> void:
 		if made >= SPAWNS_PER_TICK or tried >= MAX_TRIES_PER_TICK:
 			break
 		var d: NpcDef = c[1]
-		if npcs.has(d.id) or int(_skip_until.get(d.id, 0)) > now:
+		if npcs.has(d.id) or int(_skip_until.get(d.id, 0)) > now or is_room_guest(d.id):
 			continue
 		var anchored := float(c[0]) < ANCHOR_RANGE
 		if not anchored and (limited or npcs.size() >= MAX_ACTIVE):
@@ -836,6 +898,16 @@ func _tick() -> void:
 		if not st.alive or int(st.flags.get("down_day", -999)) == day_number():
 			continue
 		tried += 1
+		# saiu há pouco de casa/loja: nasce na porta, já andando o que andou
+		var ex := recent_exit(d, h)
+		if not ex.is_empty() and (not world.has_method("is_area_loaded") or world.is_area_loaded(ex.door)):
+			var ne := _make_spawn(d)
+			ne.come_out_from(str(ex.building), ex.door, float(ex.elapsed))
+			taken.append(ne.global_position)
+			npcs[d.id] = ne
+			role_count[d.role] = role_count.get(d.role, 0) + 1
+			made += 1
+			continue
 		# confere o lugar ANTES de criar o nó (criar e descartar custa ~1 ms cada)
 		var target := spawn_target(d, h)
 		var moved := false
@@ -876,7 +948,7 @@ func _evict_far(p: Vector2) -> bool:
 	var fd := ANCHOR_RANGE
 	for id in npcs:
 		var n: VillagerNpc = npcs[id]
-		if not is_instance_valid(n) or n.talking or vis.has_point(n.global_position):
+		if not is_instance_valid(n) or n.talking or n.escort_to != Vector2.INF or vis.has_point(n.global_position):
 			continue
 		var dd := n.global_position.distance_to(p)
 		if dd > fd:
@@ -901,6 +973,10 @@ func _gather(p: Vector2, h: float) -> Array:
 			var vp = virtual_pos(d, h, blocks)
 			if vp == null:
 				continue
+			# acabou de sair de uma construção: conta a porta, que é onde ele está
+			var ex := recent_exit(d, h)
+			if not ex.is_empty() and p.distance_to(ex.door) < p.distance_to(vp):
+				vp = ex.door
 			var dist := p.distance_to(vp)
 			if dist < SPAWN_RANGE:
 				cands.append([dist, d, vp])
@@ -935,6 +1011,31 @@ static func _mix_roles(cands: Array) -> Array:
 				out.append(by_role[r][i])
 		i += 1
 	return out
+
+# Saída recente de uma construção: a rotina passou de "dentro" para "fora" há
+# até EXIT_RECENT_S segundos reais. Quem está dentro não tem nó lá fora, então
+# sem isto o NPC que o jogador viu sair (da sala, ou da rua) aparecia direto no
+# destino da rotina. {door, building, elapsed (s)} ou {}.
+const EXIT_RECENT_S := 30.0
+
+func recent_exit(d: NpcDef, h: float) -> Dictionary:
+	var b := block_for(d, h)
+	if b.is_empty() or not b.has("from") or NpcRoutine.inside_for(d, b):
+		return {}
+	var start := float(b.from)
+	var dn = world.get("day_night")
+	var secs_per_hour: float = float(dn.day_length) / 24.0 if dn and "day_length" in dn else 20.0
+	var elapsed := fposmod(h - start, 24.0) * secs_per_hour
+	if elapsed > EXIT_RECENT_S:
+		return {}
+	var prev := block_for(d, fposmod(start - 0.01, 24.0))
+	if prev.is_empty() or not NpcRoutine.inside_for(d, prev) or bool(prev.get("away", false)):
+		return {}
+	var bid := NpcRoutine.building_for(d, prev)
+	var door := door_of(bid) if bid != "" else Vector2.INF
+	if door == Vector2.INF:
+		return {}
+	return {"door": door, "building": bid, "elapsed": elapsed}
 
 # Onde o NPC aparece (mesmo cálculo de VillagerNpc.place_for_hour, sem criar o nó)
 func spawn_target(d: NpcDef, h: float) -> Vector2:

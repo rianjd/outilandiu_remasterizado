@@ -259,12 +259,14 @@ def build_site(world, depth):
         a[..., :3] = a[..., :3] * 0.5 + np.array([96, 122, 68.0]) * 0.5
         ground.alpha_composite(Image.fromarray(a.astype(np.uint8)),
                                (int(x + rng.normal(0, 4) - st.width / 2), int(y + rng.normal(0, 3) - st.height / 2)))
+    # pedras em pé (perto da trilha): camada ordenada pela base, não o chão
+    strays = Image.new("RGBA", CANVAS)
     for _ in range(12):
         t = rng.random() ** 0.4
         x, y = path[int(t * (len(path) - 1))]
         x += rng.normal(0, 30)
         y += rng.normal(0, 18)
-        ground.alpha_composite(recolor(small[rng.integers(len(small))]), (int(x), int(y)))
+        strays.alpha_composite(recolor(small[rng.integers(len(small))]), (int(x), int(y)))
 
     back = natural(W.crop((1120, 64, 1376, 318)), seed=3, edge=True)
     b1 = recolor(back.transpose(Image.FLIP_LEFT_RIGHT))
@@ -335,7 +337,7 @@ def build_site(world, depth):
             break
     cands = [(y, x, "s") for y, x in cands + top_band] + far
     bigs = [b for b in [nofringe(r) for r in small if r.width > 24] + [nofringe(PR.crop((2, 376, 61, 446)))] if b.getbbox()]
-    base_y = EY + 262                   # linha da base: o que fica abaixo vai para o chão
+    base_y = EY + 262                   # linha da base do monte (MineSite / mina.json)
     loose = Image.new("RGBA", CANVAS)
     for py, px, kind in sorted(cands):
         pool = bigs if kind == "big" else smalls
@@ -343,9 +345,12 @@ def build_site(world, depth):
         bb = im.getbbox()
         qx, qy = int(px - im.width / 2), int(py - im.height * 0.7)
         t = tree_shadow((bb[2] - bb[0]) * 0.9)
-        dst = ground if py > base_y else loose
-        dst.alpha_composite(t, (int(qx + (bb[0] + bb[2]) / 2 - t.width / 2), int(qy + bb[3] - t.height * 0.65)))
-        dst.alpha_composite(recolor(im), (qx, qy))
+        # toda pedra em pé vai para a camada ordenada (mina_pecas.py corta cada
+        # uma pela própria base); longe do monte, a sombra fica no chão
+        (ground if py > base_y else loose).alpha_composite(
+            t, (int(qx + (bb[0] + bb[2]) / 2 - t.width / 2), int(qy + bb[3] - t.height * 0.65)))
+        loose.alpha_composite(recolor(im), (qx, qy))
+    loose.alpha_composite(strays)
     tops = Image.new("RGBA", CANVAS)
     for dx, dy in [(60, 118), (150, 108), (205, 124), (30, 150), (226, 160)]:
         tops.alpha_composite(recolor(small[rng.integers(len(small))]), (EX + dx, EY + dy))
@@ -433,17 +438,42 @@ def build_stain(world, depth, entry_world):
     return img, [x0, y0, w * STAIN_RES, h * STAIN_RES]
 
 
-# Colisão tirada da arte final, uma regra para tudo: cada corpo opaco (pedra,
-# monte) bloqueia a silhueta inteira. Sombra (semitransparente) e grama não contam.
+# Colisão tirada da arte final (camada ordenada: monte + pedras em pé; o chão
+# só tem trilha e sombras). Sombra (semitransparente) e grama não contam.
+#   monte (o maior pedaço): a silhueta inteira bloqueia ("solid", px em faixas G)
+#   pedra solta ou grupo de pedras: a silhueta inteira também bloqueia
+#                ("rocks", px em faixas G; "rock_feet": centro de cada
+#                pedaço, que sempre vira tile sólido, para pedra pequena não
+#                ficar sem colisão)
+# gen_continent.py converte tudo em tiles sólidos dos chunks.
 G = 4
 
-def collision_rects(layers):
-    m = np.zeros((CANVAS[1], CANVAS[0]), bool)
-    for im in layers:
-        a = np.asarray(im.convert("RGBA")).astype(int)
-        green = (a[..., 1] > a[..., 0] + 5) & (a[..., 1] > a[..., 2])
-        m |= (a[..., 3] == 255) & ~green
-    sol = nd.binary_fill_holes(m)       # buracos entre as pedras do monte também
+def opaque_mask(im):
+    a = np.asarray(im.convert("RGBA")).astype(int)
+    green = (a[..., 1] > a[..., 0] + 5) & (a[..., 1] > a[..., 2])
+    return (a[..., 3] == 255) & ~green
+
+def split_collision(im):
+    m = nd.binary_fill_holes(opaque_mask(im))   # buracos entre as pedras do monte também
+    lab, n = nd.label(m, structure=np.ones((3, 3)))
+    mound = np.zeros_like(m)
+    rocks = np.zeros_like(m)
+    feet = []
+    sizes = nd.sum(m, lab, range(1, n + 1))
+    biggest = int(np.argmax(sizes)) + 1
+    for i, sl in enumerate(nd.find_objects(lab), 1):
+        comp = lab[sl] == i
+        if i == biggest:
+            mound[sl] |= comp
+            continue
+        if comp.sum() < 12:
+            continue                    # lasca de poucos pixels
+        rocks[sl] |= comp
+        ys, xs = np.nonzero(comp)
+        feet.append([int(sl[1].start + xs.mean()), int(sl[0].start + ys.mean())])
+    return mound, rocks, feet
+
+def collision_rects(sol):
     runs = {}
     for y in range(0, sol.shape[0], G):
         x = 0
@@ -475,15 +505,17 @@ def main():
     entry_world = (ORIGIN[0] + s["entry"][0], ORIGIN[1] + s["entry"][1])
     mask, rect = build_stain(world, depth, entry_world)
     mask.save(os.path.join(OUT, "mancha_rio.png"))
-    rects = collision_rects([s["chao"], s["aberta"]])
+    mound, rock_mask, feet = split_collision(s["aberta"])
+    rects = collision_rects(mound)
+    rocks = collision_rects(rock_mask)
     meta = {
         "origin": list(ORIGIN), "size": list(CANVAS), "base_y": s["base_y"],
         "hole": [ORIGIN[0] + EX + 130, ORIGIN[1] + EY + 236],
         "clear": [ORIGIN[0] + 180, ORIGIN[1], CANVAS[0] - 180, CANVAS[1]],
-        "solid": rects, "stain_rect": rect, "town": TOWN,
+        "solid": rects, "rocks": rocks, "rock_feet": feet, "stain_rect": rect, "town": TOWN,
     }
     json.dump(meta, open(os.path.join(OUT, "mina.json"), "w"), indent=1)
-    print("ok", rect, len(rects), "retângulos")
+    print("ok", rect, len(rects), "retângulos do monte,", len(feet), "pedras soltas")
 
 
 if __name__ == "__main__":

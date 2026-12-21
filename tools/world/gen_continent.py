@@ -68,6 +68,10 @@ RAMPS = {
 # cor da árvore (paleta da região) -> cor do arbusto em images/pack/fm.json (tools/world/pack_fm.py)
 BUSH_OF = {"green": "green", "dark": "green", "olive": "olive", "willow": "olive", "yellow": "yellow",
            "birch": "yellow", "autumn": "red", "rust": "red", "teal": "teal"}
+# Mina velha (tools/world/mina_site.py): monte de pedra com colisão própria e
+# área sem árvores. mina_site.py só lê a água deste mundo (que a mina não muda),
+# então a ordem é: mina_site.py (quando a arte mudar) -> gen_continent.py.
+MINE_JSON = os.path.join(ROOT, "images", "world", "mina", "mina.json")
 TREES_JSON = os.path.join(ROOT, "images", "pack", "trees.json")
 HOUSES_JSON = os.path.join(ROOT, "images", "pack", "houses.json")
 # capacidade (moradores) por tipo de casa; o resto da vila mora na mais perto
@@ -150,6 +154,9 @@ class Continent:
         self.rng = np.random.default_rng(cfg.get("seed", 1))
         rw, rh = cfg["ref_size"]
         self.sx, self.sy = self.W / rw, self.H / rh
+        self.mine = json.load(open(MINE_JSON)) if os.path.exists(MINE_JSON) else None
+        c = self.mine["clear"] if self.mine else None
+        self.mine_clear = (c[0], c[1], c[0] + c[2], c[1] + c[3]) if c else None   # px do mundo
 
     def ref(self, p):
         return (p[0] * self.sx, p[1] * self.sy)
@@ -650,6 +657,35 @@ class Continent:
         log("casas: %d" % total)
         return total
 
+    def mine_site(self):
+        """Silhueta do monte da mina (px, retângulos de mina.json) -> tiles
+        sólidos: o tile coberto pela metade ou mais vira sólido, como casa e
+        pedra. A colisão e os caminhos (NavService) leem isto dos chunks."""
+        if not self.mine:
+            log("mina: sem %s" % MINE_JSON)
+            return
+        ox, oy = self.mine["origin"]
+        cw, ch = self.mine["size"]
+        tx0, ty0 = ox // TILE, oy // TILE
+        tx1, ty1 = -(-(ox + cw) // TILE), -(-(oy + ch) // TILE)
+        px = np.zeros(((ty1 - ty0) * TILE, (tx1 - tx0) * TILE), bool)
+        dx, dy = ox - tx0 * TILE, oy - ty0 * TILE
+        for x, y, w, h in self.mine["solid"]:
+            px[dy + y:dy + y + h, dx + x:dx + x + w] = True
+        cover = px.reshape(ty1 - ty0, TILE, tx1 - tx0, TILE).mean(axis=(1, 3))
+        block = cover >= 0.5
+        # pedras soltas / grupos: silhueta inteira, mesma regra do monte
+        # (tile coberto em 50% ou mais), e o centro de cada pedra sempre
+        rk = np.zeros_like(px)
+        for x, y, w, h in self.mine.get("rocks", []):
+            rk[dy + y:dy + y + h, dx + x:dx + x + w] = True
+        block |= rk.reshape(ty1 - ty0, TILE, tx1 - tx0, TILE).mean(axis=(1, 3)) >= 0.5
+        feet = self.mine.get("rock_feet", [])
+        for fx, fy in feet:
+            block[(oy + fy) // TILE - ty0, (ox + fx) // TILE - tx0] = True
+        self.solid[ty0:ty1, tx0:tx1] |= block
+        log("mina: %d tiles sólidos (%d pedras soltas)" % (int(block.sum()), len(feet)))
+
     def _build_town(self, s, hv):
         rng = np.random.default_rng(self.cfg.get("seed", 1) * 31 + len(s["id"]))
         H, W = self.H, self.W
@@ -840,6 +876,13 @@ class Continent:
         rec["cell"] = [lx, ly]
         rec["x"] = lx * TILE + TILE / 2 + int(rng.integers(-4, 5))
         rec["y"] = ly * TILE + TILE - 1
+        # o monte da mina ocupa esse lugar (o sorteio acima continua igual: o
+        # resto do mundo não muda)
+        if self.mine_clear and rec.get("kind") in ("tree", "prop"):
+            wx, wy = c[0] * CS * TILE + rec["x"], c[1] * CS * TILE + rec["y"]
+            x0, y0, x1, y1 = self.mine_clear
+            if x0 <= wx < x1 and y0 <= wy < y1:
+                return
         objs.setdefault(c, []).append(rec)
         if solid:
             self.solid[y, max(0, x - 1):x + 2] = True
@@ -1014,6 +1057,7 @@ def main():
     c.biomes()
     totals = c.objects()
     totals["houses"] = c.towns()
+    c.mine_site()
     c.write(totals)
     c.preview()
     log("pronto:", OUT)

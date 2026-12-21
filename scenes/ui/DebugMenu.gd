@@ -287,6 +287,13 @@ func _tab_world() -> void:
 		for e in get_tree().get_nodes_in_group("enemies"):
 			if is_instance_valid(e) and not e.is_dead:
 				e.take_damage(999999))
+	var nav := NavService.find(get_tree())
+	if nav:
+		var nd := CheckBox.new()
+		nd.text = "Mostrar caminhos (bloqueios e rotas)"
+		nd.button_pressed = nav.debug
+		nd.toggled.connect(func(on): nav.debug = on)
+		p.add_child(nd)
 	var sp: Node = world.get_node_or_null("EnemySpawner")
 	if sp:
 		var cb := CheckBox.new()

@@ -192,6 +192,11 @@ func layer_root(layer_name: String) -> Node2D:
 func loaded_chunks() -> Array:
 	return _chunks.keys()
 
+# Bytes de info do chunk (chunk_size² células, linha a linha) ou vazio se não carregado
+func chunk_info(c: Vector2i) -> PackedByteArray:
+	var ch = _chunks.get(c)
+	return ch.info if ch else PackedByteArray()
+
 func chunk_objects(c: Vector2i) -> Array:
 	var ch = _chunks.get(c)
 	return ch.objects if ch else []

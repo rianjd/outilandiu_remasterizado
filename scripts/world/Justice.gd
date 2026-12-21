@@ -5,6 +5,11 @@ class_name Justice
 #    guardas te escoltam até o líder da vila (NpcManager.leader_of). Você tem
 #    que seguir: ficar longe deles por FLEE_SECONDS = fuga (reputação cai e a
 #    caçada volta).
+#  - Vila com sede (construção "hall"/"barracks"): os guardas levam até a
+#    porta e ficam de guarda dos lados; o jogador entra e o líder está lá
+#    dentro esperando (NpcManager.room_guests). Durante a escolta as outras
+#    portas ficam trancadas e, dentro da sede, não conta como fuga.
+#    Vila sem sede: o líder aparece no meio da vila, como antes.
 #  - Ao chegar, você fala com o líder via ESPAÇO; só então aparecem as opções
 #    de multa, perdão, cela ou recusa. A conversa não pausa o mundo.
 # Log/matriz: "surrender", "escort_fled" e "judged" (outcome) entram na matriz
@@ -17,6 +22,7 @@ const ARRIVE_DIST := 96.0
 const SURRENDER_RANGE := 260.0
 const CELL_WAKE_HOUR := 7.0
 const ESCORT_SLOTS := [Vector2(-34, 26), Vector2(34, 26)]   # guardas ao lado do líder, não em cima
+const HQ_SLOTS := [Vector2(-30, 16), Vector2(30, 16)]       # guardas dos lados da porta da sede
 
 var mgr: NpcManager
 var player: Node2D
@@ -29,6 +35,9 @@ var _far_t := 0.0
 var _leader: VillagerNpc
 var _court_open := false
 var _leader_prompted := false
+var _door_prompted := false
+var _hq := ""                 # sede da vila (id da construção); "" = julgamento lá fora
+var _leader_id := ""
 var _t := 0.0
 
 var _panel: PanelContainer
@@ -47,6 +56,11 @@ func setup(w: Node, m: NpcManager, p: Node2D) -> void:
 
 func escorting() -> bool:
 	return not _escorts.is_empty() or _court_open
+
+# Sede para onde a escolta leva ("" = sem sede ou sem escolta); a porta dela
+# é a única que abre enquanto o jogador está rendido
+func hq_id() -> String:
+	return _hq if escorting() else ""
 
 func leader_interaction_target() -> VillagerNpc:
 	if _court_open or _leader == null or not is_instance_valid(_leader):
@@ -83,21 +97,31 @@ func surrender() -> bool:
 	ch.sort_custom(func(a, b): return a.global_position.distance_to(player.global_position) < b.global_position.distance_to(player.global_position))
 	_vid = ch[0].def.village
 	var ld := mgr.leader_of(_vid)
-	_dest = _leader_point(ld)
+	_leader_id = ld.id if ld else ""
+	_hq = mgr.hq_of(_vid) if ld else ""
+	_dest = mgr.door_of(_hq) + Vector2(0, 20) if _hq != "" else _leader_point(ld)
 	mgr.end_hostility()
 	# todos param de bater; os 2 mais perto escoltam
 	for g in ch:
 		g.fight_target = null
 	_escorts = ch.slice(0, 2)
-	# cada guarda tem seu lugar ao lado do líder (o líder fica em _dest)
-	for i in _escorts.size():
-		_escorts[i].start_escort(_dest + ESCORT_SLOTS[i], i)
+	if _hq != "":
+		# o líder espera dentro da sede; os guardas ficam dos lados da porta
+		mgr.set_room_guest(_hq, _leader_id, true)
+		for i in _escorts.size():
+			_escorts[i].start_escort(mgr.door_of(_hq) + HQ_SLOTS[i], i)
+	else:
+		# cada guarda tem seu lugar ao lado do líder (o líder fica em _dest)
+		for i in _escorts.size():
+			_escorts[i].start_escort(_dest + ESCORT_SLOTS[i], i)
 	_escorts[0].say(mgr._line_or(_escorts[0], "guard_surrender_accept",
 		["Sábia escolha. Mãos para cima e siga-me.", "Rendido? Então anda. O %s vai decidir." % (ld.role_label.to_lower() if ld else "líder")]), 3.0)
 	_far_t = 0.0
 	_leader_prompted = false
+	_door_prompted = false
 	mgr.record_event("surrender", {"village": _vid, "leader": ld.id if ld else ""}, player.global_position)
-	get_tree().call_group("hud", "show_message", "Você se rendeu. Siga os guardas.", 3.0)
+	get_tree().call_group("hud", "show_message", "Você se rendeu. Siga os guardas%s." % \
+		(" até o quartel" if _hq != "" else ""), 3.0)
 	return true
 
 func _leader_point(ld: NpcDef) -> Vector2:
@@ -116,6 +140,20 @@ func _process(delta: float) -> void:
 		return
 	var dt := _t
 	_t = 0.0
+	if _hq != "" and _inside_hq():
+		# dentro da sede: o mundo (e os guardas) está pausado; não é fuga
+		_far_t = 0.0
+		_leader = _room_leader()
+		if _leader and not _leader_prompted:
+			_leader_prompted = true
+			_leader.talking = true          # fica parado esperando
+			_leader.direction = "down"
+			get_tree().call_group("hud", "show_message", "Fale com o %s usando Espaço." % \
+				_leader.def.role_label.to_lower(), 3.0)
+		return
+	if _hq != "":
+		_leader = null                      # o nó da sala some quando o jogador sai
+		_leader_prompted = false
 	_escorts = _escorts.filter(func(g): return is_instance_valid(g) and g.state.alive and g.state.health > 0.0)
 	if _escorts.is_empty():
 		_end_escort()
@@ -130,6 +168,16 @@ func _process(delta: float) -> void:
 		return
 	_far_t = 0.0
 	var lead: VillagerNpc = _escorts[0]
+	if _hq != "":
+		# chegou à porta da sede: o jogador entra sozinho
+		if (lead.escort_arrived() or lead._path.is_empty()) and player.global_position.distance_to(_dest) < ARRIVE_DIST \
+				and not _door_prompted:
+			_door_prompted = true
+			var ld := mgr.leader_of(_vid)
+			lead.say(mgr._line_or(lead, "guard_escort_enter", ["Entre. O %s está te esperando." % \
+				(ld.role_label.to_lower() if ld else "líder")]), 3.0)
+			get_tree().call_group("hud", "show_message", "Entre no quartel.", 3.0)
+		return
 	# perto do destino: o líder aparece; o julgamento só começa quando o
 	# jogador falar com ele via Espaço.
 	if lead.global_position.distance_to(_dest) < ARRIVE_DIST * 2.0 and _leader == null:
@@ -142,6 +190,19 @@ func _process(delta: float) -> void:
 			_leader_prompted = true
 			get_tree().call_group("hud", "show_message", "Fale com o %s usando Espaço." % \
 				(_leader.def.role_label.to_lower() if _leader else "prefeito"), 3.0)
+
+func _inside_hq() -> bool:
+	var it = world.get("interior")
+	return it != null and is_instance_valid(it) and str(it.building.get("id", "")) == _hq
+
+func _room_leader() -> VillagerNpc:
+	var it = world.get("interior")
+	if it == null or not is_instance_valid(it):
+		return null
+	for n in it.people():
+		if n.def.id == _leader_id:
+			return n
+	return null
 
 func _fled() -> void:
 	var vid := _vid
@@ -164,6 +225,11 @@ func _end_escort() -> void:
 		_leader.talking = false
 	_leader = null
 	_leader_prompted = false
+	_door_prompted = false
+	if _hq != "":
+		mgr.set_room_guest(_hq, _leader_id, false)
+	_hq = ""
+	_leader_id = ""
 
 # ─── Julgamento ──────────────────────────────────────────────────────────────
 

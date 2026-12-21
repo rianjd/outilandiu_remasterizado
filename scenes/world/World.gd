@@ -14,6 +14,7 @@ var quests: QuestSystem
 @onready var day_night: Node      = $DayNightCycle
 var tilemap_root: Node2D          # = streamer (nó "TileMap")
 var streamer: ChunkStreamer
+var nav: NavService               # caminhos (scripts/world/NavService.gd)
 var tile_set: TileSet             # TileSet único de todos os chunks
 var work_spots: Node2D
 var _spot_nodes := {}             # chunk -> [ChoppableTree/FarmPlot]
@@ -138,6 +139,13 @@ func _make_doors() -> void:
 		d.world = self
 		d.position = b.door
 		d.name = "Door_" + str(b.id)
+		# rendido: só a porta da sede (onde o líder espera) abre
+		var bid := str(b.id)
+		d.lock = func() -> String:
+			var j = get_tree().get_first_node_in_group("justice")
+			if j and j.escorting() and j.hq_id() != bid:
+				return "Os guardas não me deixam entrar aí."
+			return ""
 		add_child(d)
 
 # Abre a porta da construção (sprite da casa carregada no chunk) por um tempo
@@ -330,11 +338,17 @@ func _setup_tilemap() -> void:
 	move_child(streamer, $CanvasModulate.get_index() + 1)  # abaixo do player
 	add_child(work_spots)
 	move_child(work_spots, streamer.get_index() + 1)
+	# caminhos (grade única que segue os chunks): existe antes do 1º chunk,
+	# porque as árvores do chunk avisam o NavService ao nascer
+	nav = NavService.new()
+	nav.name = "Nav"
+	add_child(nav)
 	streamer.chunk_loaded.connect(_on_chunk_loaded)
 	streamer.chunk_unloaded.connect(_on_chunk_unloaded)
 	if not streamer.setup(_world_dir(), player):
 		return
 	tile_set = streamer.tile_set
+	nav.setup(streamer, player)
 	# câmera presa ao tamanho do mundo (que agora pode ter dezenas de milhares de tiles)
 	var cam := player.get_node_or_null("Camera2D") as Camera2D
 	if cam:
@@ -349,8 +363,6 @@ func _on_chunk_loaded(coord: Vector2i, layers: Dictionary) -> void:
 	for o in streamer.chunk_objects(coord):
 		var key := Vector2i(o.position.round())
 		if o.kind == "tree":
-			if MineSite.blocks_tree(o.position):
-				continue                  # o monte da mina velha ocupa esse lugar
 			var tree := ChoppableTree.new()
 			tree.variant = str(o.get("v", ChoppableTree.DEFAULT_VARIANT))
 			tree.position = o.position
@@ -360,8 +372,6 @@ func _on_chunk_loaded(coord: Vector2i, layers: Dictionary) -> void:
 				tree.restore_felled((Time.get_ticks_msec() - int(felled)) / 1000.0)
 			nodes.append(tree)
 		elif o.kind == "house" or o.kind == "prop":
-			if o.kind == "prop" and MineSite.blocks_tree(o.position):
-				continue
 			var house := PackSprite.new()
 			house.sheet_id = "houses" if o.kind == "house" else str(o.get("s", "props"))
 			house.variant = str(o.get("v", ""))

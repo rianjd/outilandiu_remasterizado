@@ -8,8 +8,8 @@ class_name Player
 # - Input via Input Map (Project Settings > Input Map)
 
 const DASH_SPEED_MULT := 4.0
-const RUN_SPEED_MULT := 1.7   # segurando Ctrl (ação "run")
-const WALK_SPEED_MULT := 0.85 # andar um pouco mais devagar que a velocidade base
+const RUN_SPEED_MULT := 1.2   # correndo (Ctrl liga/desliga)
+const WALK_SPEED_MULT := 0.4 # andar um pouco mais devagar que a velocidade base
 const TURN_STEP := 0.06       # s por direção intermediária ao virar (S -> SE -> L)
 const DASH_TIME := 0.15
 const DASH_COOLDOWN := 3.0
@@ -346,7 +346,7 @@ func _physics_process(delta: float) -> void:
 		_run_blend = move_toward(_run_blend, 1.0 if want_run else 0.0, delta / RUN_BLEND_TIME)
 		var running := _run_blend >= 0.5
 		var mult := lerpf(WALK_SPEED_MULT, RUN_SPEED_MULT, _run_blend)
-		velocity = _limit_water(input_dir * speed * mult * _water_speed(), delta)
+		velocity = _limit_water(input_dir * speed * mult * MoveConfig.SCALE * _water_speed(), delta)
 		_update_direction(input_dir)
 		_play_anim(_anim("swim" if swimming else ("run" if running else "walk")))
 	else:
@@ -376,6 +376,8 @@ func _handle_actions(input_dir: Vector2) -> void:
 	if justice and justice.escorting():   # rendido: sem golpes nem feitiços
 		if Input.is_action_just_pressed("use_potion"):
 			cure("max")
+		elif Input.is_action_just_pressed(INTERACT_ACTION) and interact_target is BuildingDoor:
+			interact_target.interact(self)   # porta da sede (as outras ficam trancadas)
 		return
 	if Input.is_action_just_pressed(INTERACT_ACTION) and justice and justice.can_surrender():
 		justice.surrender()               # guardas atrás + ESPAÇO: se rende

@@ -3,7 +3,7 @@
 Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_SISTEMA.md`; foi juntado aqui.)
 
 ## NPCs no jogo
-- [~] **Movimento:** escolta: guardas com lugar próprio ao lado do líder, o de trás cede, travado dá passo ao lado (sem atravessar). Feito (separação, desvio, sem oscilar, pés sólidos, entram pela porta). Falta validar no jogo, não só no headless: travar, zigue-zague, amontoar, atravessar casas.
+- [~] **Movimento:** (2026-12-19) NPC colado em outro sai ANDANDO até um ponto livre (não é mais empurrado parado) e todos viram para onde de fato andam (sem andar de lado), sem tremer ao se cruzarem (média do movimento, direção segura por 0,35 s, meia-volta vira na hora, andar/parado com folga de 0,25 s). Velocidade global `MoveConfig.SCALE` = 0,8 (jogador, NPCs, monstros; corrida 1,5x). Escolta: guardas com lugar próprio ao lado do líder, o de trás cede, travado dá passo ao lado (sem atravessar). Feito (separação, desvio, sem oscilar, pés sólidos, entram pela porta). Falta validar no jogo, não só no headless: travar, zigue-zague, amontoar, atravessar casas.
 - [x] **Fazenda:** campo cercado 6x4 com porteira, caminho, espantalho e feno (`gen_continent.py _farm`, arte `tools/world/pack_farm.py`); lavrador planta e colhe nos canteiros e mora na casa da roça.
 - [x] **Construções com categoria** (`use` no world.json): loja, estalagem, clínica, forja, quartel, casa da roça e moradia, com placa na porta. Mercador, estalajadeiro, curandeiro e ferreiro saem de casa e entram na construção de trabalho pela porta.
 - [ ] Enquanto não há interiores, quem está dentro da loja não pode ser atendido: decidir (balcão na porta? falar pela porta?).
@@ -22,9 +22,20 @@ Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_S
 - [~] **Interiores:** porta em toda construção (`BuildingDoor`), animação de entrar/sair (jogador e NPCs), sala comum vazia (`scenes/interior/Interior.gd`, arte `tools/world/pack_interior.py`). O mundo fica escondido e pausado lá dentro; o save guarda a porta.
   - [ ] Sala por categoria e tamanho (loja, estalagem, forja...), móveis.
   - [x] Quem a rotina põe na construção aparece dentro (`Interior._spawn`, modo sala do `VillagerNpc`), conversa normal; entra e sai pela porta com o jogador lá dentro.
+  - [x] Continuidade (2026-12-19): quem saiu de uma construção há até 30 s (sem nó lá fora: o jogador estava dentro ou longe) nasce na porta e já avançado no caminho (`NpcManager.recent_exit`, `VillagerNpc.come_out_from`), não mais direto no destino da rotina.
   - [x] Porta da casa abre (sprite `images/pack/doors.png`, `tools/world/pack_doors.py`) quando o jogador ou um NPC entra/sai.
   - [ ] Lojista atrás de um balcão (hoje fica andando pela sala); vários do mesmo papel na mesma loja (Brasa tem 5 mercadores).
   - [ ] Luz de noite lá dentro; folhas do vento aparecem no fundo preto.
+
+## Caminhos: NavService (2026-12-19)
+- [x] **(a) Grade global** (`scripts/world/NavService.gd`, `NavAgent.gd`): AStarGrid2D de 9x9 chunks que segue o jogador (montada aos poucos e trocada quando fica pronta; info dos chunks guardada), classe pequena/grande (corpo > 1 tile não passa em fresta), tile colado em parede custa mais, caminho suavizado por linha de visão com a largura do corpo, orçamento por quadro; fixo = info dos chunks, o que muda em jogo (árvore em pé/cortada) via `set_obstacle`. Inimigos e chefes já usam (perseguição contorna; passeio só para direção livre). F1 › Mundo › "Mostrar caminhos". Smoke: 423 OK.
+  - [x] Validado no jogo (2026-12-20): contorno de casa, árvore e água melhorou.
+- [ ] **(b) Flow field** para perseguição em grupo (um mapa de distâncias por alvo, todos os monstros usam).
+- [ ] **(c) NPCs da vila no NavService** (trocar `NpcNav` por vila e os desvios manuais do `VillagerNpc` por desvio local/separação).
+- [ ] **(d) HPA\*** (portais entre chunks) para viagens longas fora da janela.
+- [x] Árvores nos caminhos (2026-12-19): tronco em pé bloqueia o tile (`ChoppableTree._set_solid` → `NavService.set_obstacle`); cortada libera, rebrotou bloqueia.
+- [x] Mina no gerador (2026-12-19): `gen_continent.py` lê `images/world/mina/mina.json`, grava o monte como tiles sólidos (cobertura ≥ 50%) e não põe árvore/objeto em cima (sorteio igual: só 3 chunks mudam). Apagados os remendos: corpo próprio da `MineSite`, `MineSite.blocks_tree` no `World` e `NavService.set_blocker`. Colisão por pedra (2026-12-19): o monte (maior pedaço) bloqueia a silhueta; pedra solta ou grupo: a silhueta inteira também (mesma regra de 50%), e o tile do centro de cada pedra sempre (pedra pequena não fica sem colisão); todas as pedras em pé vão para a camada ordenada pela base (antes as de baixo iam para o chão e o jogador ficava por cima). Arte mudou: `mina_site.py`, `mina_pecas.py` e depois `gen_continent.py`.
+- [x] NPCs não se cruzam (2026-12-19): cada NPC andando conhece o trecho à frente dos outros (`VillagerNpc.ahead_points`, ~64 px). Se os trechos se encostam no mesmo instante, o de id menor refaz o caminho uma vez em volta do outro (`NpcNav.path_avoiding`, custo nas células) e segue reto; sem volta, espera parado. Passo da rotina agora é reto (`NpcManager.free_step`), sem escolher ângulo por quadro (era o tremido). Caminhos do `NpcNav` suavizados por linha de visão (a escada de tiles fazia trocar de direção). `separated_step` ficou só para escolta, fuga e guarda. Perseguição usa a animação `run` (inimigo e guarda; folha sem `run` anda).
 
 ## Missões v2 (2026-12-18)
 - [x] Objetivos por qualquer ação (PlayerLog → `QuestSystem.on_log`): pick, boss, kill (tag/where), kill_npc, steal, enter, use_item, equip, spell, learn_spell, level, surrender, judged, deal, save_npc, help, say, event genérico.
@@ -44,7 +55,8 @@ Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_S
       aceitável. Hoje a reputação só sobe ajudando, cumprindo pedidos e
       salvando moradores (`NpcManager.REP`), e com "odiado" ninguém conversa.
 - [~] **Rendição e líder (2026-12-17):** guardas atrás + Espaço = rendição; escolta até o líder (seguir ou é fuga: −10 rep e caçada); julgamento: multa, perdão (1x por vila), noite na cela, recusar. Líder por vila (`role: leader`: chefe/prefeito/rei; provisório `<vila>_lider` até a IA escrever). Matriz: `surrender`, `escort_fled`, `judged`, `deal`. Efeitos de fala `pay`/`rep`/`rep_min`; condições `village_rep_min/max`, `player_money_min`.
-  - Falta: falas/tópicos/missões do líder (pedido em `docs/prompts/ia_lider.md`), cela de verdade (hoje só pula a noite), escolta dentro de interiores, sede própria ("hall") nas vilas, `_offset` do relógio (cela) não vai no save.
+  - [x] 2026-12-19: vila com sede (quartel/hall): guardas levam até a porta e ficam dos lados; o líder espera DENTRO (`NpcManager.room_guests`), parado no fundo da sala; só a porta da sede abre durante a escolta; dentro dela não conta como fuga; guarda escoltando não é removido pelo spawn. Vila sem sede: como antes (líder lá fora). Fala `guard_escort_enter` (fallback no código) para a IA escritora.
+  - Falta: falas/tópicos/missões do líder (pedido em `docs/prompts/ia_lider.md`), cela de verdade (hoje só pula a noite, e acorda dentro do quartel), sede nas outras vilas (só Brasa tem quartel), sala própria do quartel, `_offset` do relógio (cela) não vai no save.
 - [ ] **Vila sem guardas:** hoje a testemunha denuncia sozinha depois do prazo mesmo sem guarda vivo. Decidir se vira "vila sem lei" e se dá para tomar a vila.
 
 ## Mapa e cidades

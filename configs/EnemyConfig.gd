@@ -13,7 +13,7 @@ const ENEMIES: Dictionary = {
 		"max_health":     25.0,
 		"attack_damage":  10.0,
 		"move_speed":     20.0,
-		"chase_speed":    50.0,
+		"chase_speed":    80.0,
 		"detection_range": 200.0,
 		"attack_range":   20.0,
 		"drop_item_id":   4,     # couro
@@ -26,7 +26,7 @@ const ENEMIES: Dictionary = {
 		"max_health":     20.0,
 		"attack_damage":  8.0,
 		"move_speed":     30.0,
-		"chase_speed":    70.0,
+		"chase_speed":    100.0,
 		"detection_range": 250.0,
 		"attack_range":   18.0,
 		"drop_item_id":   4,

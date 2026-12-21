@@ -109,8 +109,24 @@ func nearest_free(p: Vector2) -> Vector2:
 					return Vector2(q) * TILE + Vector2(TILE / 2.0, TILE / 2.0)
 	return p
 
-# Pontos do caminho (px do mundo), sem o ponto de partida; [] = sem caminho
-func path(from: Vector2, to: Vector2) -> PackedVector2Array:
+# Caminho que evita células (o trecho à frente de outro NPC): {célula: custo}.
+# Custo, não bloqueio: sem outra saída ele ainda passa por elas. Os pesos
+# voltam a 1 logo depois (a grade é da vila toda).
+func path_avoiding(from: Vector2, to: Vector2, costs: Dictionary) -> PackedVector2Array:
+	var changed: Array[Vector2i] = []
+	for c: Vector2i in costs:
+		if region.has_point(c) and not astar.is_point_solid(c):
+			astar.set_point_weight_scale(c, float(costs[c]))
+			changed.append(c)
+	var pts := path(from, to, costs)
+	for c in changed:
+		astar.set_point_weight_scale(c, 1.0)
+	return pts
+
+# Pontos do caminho (px do mundo), sem o ponto de partida; [] = sem caminho.
+# Suavizado: a escada de tiles do A* (reto, diagonal, reto...) vira retas,
+# senão o NPC troca de direção a cada degrau.
+func path(from: Vector2, to: Vector2, avoid := {}) -> PackedVector2Array:
 	var a := cell_of(nearest_free(from))
 	var b := cell_of(nearest_free(to))
 	if not region.has_point(a) or not region.has_point(b):
@@ -119,4 +135,33 @@ func path(from: Vector2, to: Vector2) -> PackedVector2Array:
 	if pts.size() > 0:
 		pts.remove_at(0)
 		pts.append(to if walkable(to) else nearest_free(to))
-	return pts
+	return _smooth(from, pts, avoid)
+
+# Corta pontos do meio enquanto a reta até o ponto seguinte é livre
+const CLEAR_HALF := 6.0     # folga de cada lado da reta (px)
+func _smooth(from: Vector2, pts: PackedVector2Array, avoid: Dictionary) -> PackedVector2Array:
+	if pts.size() < 2:
+		return pts
+	var out := PackedVector2Array()
+	var cur := from
+	var i := 0
+	while i < pts.size():
+		var j := i
+		while j + 1 < pts.size() and _clear(cur, pts[j + 1], avoid):
+			j += 1
+		out.append(pts[j])
+		cur = pts[j]
+		i = j + 1
+	return out
+
+func _clear(a: Vector2, b: Vector2, avoid: Dictionary) -> bool:
+	var d := b - a
+	var n := int(ceil(d.length() / 4.0))
+	var side := d.normalized().orthogonal() * CLEAR_HALF
+	for k in range(1, n + 1):
+		var p := a.lerp(b, float(k) / n)
+		if not walkable(p) or not walkable(p + side) or not walkable(p - side):
+			return false
+		if avoid.has(cell_of(p)):
+			return false
+	return true

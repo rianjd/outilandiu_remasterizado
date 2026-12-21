@@ -9,6 +9,10 @@ extends Node2D
 #
 # A mancha fica enquanto a mina não for fechada: some quando o mundo marca
 # SEALED_FLAG (quem marca é a missão, no JSON). O código não conhece a missão.
+#
+# Colisão e área sem árvores NÃO são daqui: tools/world/gen_continent.py lê
+# mina.json e grava o monte como tiles sólidos nos chunks (e não põe árvore em
+# cima). Mudou a arte: rodar mina_site.py e depois gen_continent.py.
 
 const DIR := "res://images/world/mina/"
 const SEALED_FLAG := "mina_velha_selada"
@@ -16,7 +20,6 @@ const OPEN_FLAG := "mina_portao_aberto"
 const FADE_TIME := 8.0
 
 static var _meta: Dictionary
-static var _clear := Rect2()
 
 var _pieces: Node2D          # pedaços da montanha (tools/world/mina_pecas.py), cada um pela própria base
 var _origin := Vector2.ZERO
@@ -31,13 +34,7 @@ static func meta() -> Dictionary:
 		var f := FileAccess.open(DIR + "mina.json", FileAccess.READ)
 		if f:
 			_meta = JSON.parse_string(f.get_as_text())
-			var c: Array = _meta.clear
-			_clear = Rect2(c[0], c[1], c[2], c[3])
 	return _meta
-
-# Árvores do mapa que cairiam em cima do monte não nascem.
-static func blocks_tree(pos: Vector2) -> bool:
-	return not meta().is_empty() and _clear.has_point(pos)
 
 static func is_sealed() -> bool:
 	return bool(GameData.world_flags.get(SEALED_FLAG, false))
@@ -64,16 +61,6 @@ func setup(work_spots: Node2D, ground_mat: ShaderMaterial, quests: QuestSystem) 
 	_pieces = Node2D.new()
 	_pieces.y_sort_enabled = true
 	work_spots.add_child(_pieces)
-	var body := StaticBody2D.new()
-	body.position = origin
-	for r in m.solid:
-		var shape := RectangleShape2D.new()
-		shape.size = Vector2(r[2], r[3])
-		var cs := CollisionShape2D.new()
-		cs.shape = shape
-		cs.position = Vector2(r[0], r[1]) + shape.size / 2.0
-		body.add_child(cs)
-	add_child(body)
 
 	_ground_mat = ground_mat
 	if _ground_mat:
