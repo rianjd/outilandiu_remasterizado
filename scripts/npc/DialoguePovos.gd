@@ -14,12 +14,30 @@ func _init(fl) -> void:
 	mgr = fl.mgr
 	textos = fl.textos.povos
 
-func _fala(npc: VillagerNpc, lista: Array) -> String:
-	return str(fluxo.escolhe(DialogueFlow._variantes(lista), mgr.context(npc), npc).get("text", ""))
+func _fala(npc: VillagerNpc, lista: Array, mais := {}) -> String:
+	return str(fluxo.escolhe(DialogueFlow._variantes(lista), mgr.context(npc).merged(mais, true), npc).get("text", ""))
 
 # Quem não fala responde com um gesto, na legenda ("" = fala normalmente)
-func gesto(npc: VillagerNpc, ctx: Dictionary, qual: String) -> String:
-	return _fala(npc, textos.gestos[Relacoes.temperamento(npc.def.species).fala][qual]) if ctx.fechado else ""
+func gesto(npc: VillagerNpc, ctx: Dictionary, qual: String, mais := {}) -> String:
+	return _fala(npc, textos.gestos[Relacoes.temperamento(npc.def.species).fala][qual], mais) if ctx.fechado else ""
+
+# Pediu desconto na banca: a resposta vale para este item até o fim do dia
+func pechincha(npc: VillagerNpc, item: int) -> String:
+	var x := Relacoes.pechincha(mgr, npc.def)
+	var ctx := mgr.context(npc)
+	var de := {"como": x.r.id, "motivo": x.motivo}
+	var fl: Dictionary = npc.state.flags
+	if int(fl.get("pechincha", {}).get("dia", -1)) != int(ctx.today):
+		fl["pechincha"] = {"dia": int(ctx.today), "itens": {}}
+	var preco := maxi(1, roundi(Relacoes.preco(mgr, npc.def, item, true) * float(x.r.preco)))
+	fl.pechincha.itens[str(item)] = {"como": x.r.id, "preco": preco}
+	var t := gesto(npc, ctx, "pechincha", de)
+	t = (t if t != "" else mgr.fala(npc, _fala(npc, textos.pechincha[x.r.id], de))).format({"preco": "%d moeda%s" % [preco, "" if preco == 1 else "s"]})
+	npc.state.relation_to_player += int(x.r.relacao)
+	npc.reage(str(x.r.get("gesto", "")), mgr.player.global_position)
+	mgr.commit(npc.state)
+	PlayerLog.add("pechinchou", {"npc": npc.def.id, "village": npc.def.village, "item": item, "como": x.r.id, "mestre": x.mestre})
+	return t[0].to_upper() + t.substr(1)
 
 # ─── O que o jogador pode puxar ──────────────────────────────────────────────
 

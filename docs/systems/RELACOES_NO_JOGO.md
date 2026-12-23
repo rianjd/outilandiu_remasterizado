@@ -131,7 +131,7 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 16 | fala | | |
 | 17 | jogo | reação a `talk` | |
 | 18 | fala | | |
-| 19 | falta | não há pechincha: o preço é fixo | |
+| 19 | jogo | pechinchar + reação a `pechinchou` | |
 | 20 | jogo | reação a `helped` sem cobrança | o livro de dívidas |
 | 21 | fala | | |
 | 22 | jogo | reação a `action` | |
@@ -214,4 +214,4 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 99 | falta | o jogo não tem calendário com aniversário | |
 | 100 | jogo | lados no diário; a prova só vale na vida em que foi ouvida | |
 
-Funcionam 43, esperam a fala 49, não cabem ainda 8.
+Funcionam 44, esperam a fala 49, não cabem ainda 7.

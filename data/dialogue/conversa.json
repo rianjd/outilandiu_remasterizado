@@ -49,13 +49,30 @@
  "prova": {"fala": "E o que quase ninguém conta disso?"},
  "noticia": {"fala": "Trago notícia de {lugar}.", "r": ["Senta e conta desde o começo. Notícia de {lugar} vale o meu tempo.", "De {lugar}? Isso ninguém tinha me dito ainda. Bom saber."]},
  "mostrou": {"fala": "Pode olhar a minha bolsa.", "r": ["Está certo. Fecha isso e anda em paz. Hoje eu não vou atrás.", "Você abriu antes de eu pedir. Quase ninguém faz isso."]},
+ "pechincha": {
+  "aceita": ["Por ser você, {preco}. Não conta para ninguém.", "Está bem, {preco}. Você já levou tanta coisa daqui.", {"when": {"do_povo": "ambaro"}, "text": "{preco}, e amanhã você volta. Assim os dois ganham."}],
+  "contra": ["Tudo isso não dá. {preco}, e hoje eu fico só com o do pão.", "Encontro você no meio do caminho: {preco}.", "{preco}. Leva outras vezes, e a gente volta a conversar."],
+  "recusa": [
+   {"when": {"motivo": "oficio"}, "text": ["O preço é o do trabalho, e o trabalho foi inteiro.", "Pede desconto no que eu compro pronto. Nisto aqui, não."]},
+   {"when": {"motivo": "afeicao"}, "text": ["A gente mal se conhece. Compra mais umas vezes, depois me pede.", "Desconto eu dou para quem volta. Volta."]},
+   {"when": {"motivo": "jeito"}, "text": ["O preço está dito. Eu não repito.", "Aqui não se regateia. Leva ou deixa."]}
+  ],
+  "ofende": [
+   {"when": {"motivo": "oficio"}, "text": ["Minha mão ficou nisso três dias. Agora custa {preco}.", "Você olhou direito para a peça? Olha outra vez. {preco}."]},
+   {"when": {"motivo": "oficio", "do_povo": "dwarf"}, "text": ["Uma moeda é o carvão. Outra, o ferro. O resto é o meu braço. Dá {preco}, contando a ofensa.", "Esta paga o fole, esta paga o aprendiz, esta paga a minha vista. Qual você quer tirar? {preco}."]},
+   {"when": {"motivo": "afeicao"}, "text": ["Para você, {preco}. E agradece que eu ainda vendo.", "Quem não é bem-vindo não pede favor. {preco}."]},
+   {"when": {"motivo": "jeito"}, "text": ["Está me chamando de ladrão? {preco}, então.", "Isso não se pede. {preco}, até amanhã."]}
+  ]
+ },
  "avisos": ["Este chão tem dono. O portão fica atrás de você.", "É a segunda vez que eu digo. Sai por onde entrou.", "Esta é a última. Depois dela, eu levo você até o portão."],
  "segue": ["Pode passar. Eu vou atrás, e vou olhando.", "Anda onde quiser. Eu ando junto."],
  "escolta": ["Acabou a conversa. Anda, que eu vou do seu lado até o portão."],
  "fora": ["Daqui para lá, o mundo é seu. Para cá, hoje não.", "Pronto. Não volta hoje."],
  "gestos": {
-  "gesto": {"oi": ["Duas batidas no peito, e uma espera. É assim que se cumprimenta aqui.", "Nenhuma palavra. Só a mão aberta, esperando a sua."], "servico": ["Um dedo aponta a mercadoria. Outro mostra o preço."], "presente": ["As duas mãos recebem com cuidado. Depois, uma batida: sim."], "nada": ["A cabeça balança devagar. Isso não se diz com gestos."]},
-  "silencio": {"oi": ["Ninguém responde. Só o vento nas folhas.", "Os olhos passam por você como passam por uma árvore."], "servico": ["Nada é dito. Mas o que você procura está ao alcance da mão."], "presente": ["O vento para um instante. Alguém olha para você, enfim."], "nada": ["Só o vento, outra vez."]}
+  "gesto": {"oi": ["Duas batidas no peito, e uma espera. É assim que se cumprimenta aqui.", "Nenhuma palavra. Só a mão aberta, esperando a sua."], "pechincha": [{"when": {"como": ["aceita", "contra"]}, "text": "Os dedos mostram outro número: {preco}. E uma batida, sim."}, {"when": {"como": "recusa"}, "text": "O dedo volta ao mesmo preço, e fica ali, sem pressa."}, {"when": {"como": "ofende"}, "text": "O número sobe nos dedos: {preco}. E a peça muda de lado."}],
+   "servico": ["Um dedo aponta a mercadoria. Outro mostra o preço."], "presente": ["As duas mãos recebem com cuidado. Depois, uma batida: sim."], "nada": ["A cabeça balança devagar. Isso não se diz com gestos."]},
+  "silencio": {"oi": ["Ninguém responde. Só o vento nas folhas.", "Os olhos passam por você como passam por uma árvore."], "pechincha": [{"when": {"como": ["aceita", "contra"]}, "text": "Uma parte das moedas volta para a sua mão. Fica {preco}."}, {"when": {"como": "recusa"}, "text": "Nada muda. Nem o preço, nem o vento."}, {"when": {"como": "ofende"}, "text": "As folhas se fecham um pouco. Agora são {preco}."}],
+   "servico": ["Nada é dito. Mas o que você procura está ao alcance da mão."], "presente": ["O vento para um instante. Alguém olha para você, enfim."], "nada": ["Só o vento, outra vez."]}
  }
 },
 "cobra_de_novo": ["Não quero ser chat{o}, mas ainda estou esperando {pedido}.", "Eu ainda conto com {pedido}, viu?", {"when": {"jeito": ["bravo"]}, "text": "E {pedido}? Quantas vezes eu vou ter que lembrar?"}, {"when": {"jeito": ["calado"]}, "text": "E {pedido}?"}, {"when": {"jeito": ["falante"]}, "text": "Olha, eu não ia falar, mas vou falar: {pedido}!"}],

@@ -196,6 +196,8 @@ static func describe(e: Dictionary) -> String:
 		"ouviu_lado": s = "Ouviu de %s: %s" % [_npc(d.get("npc", "")), Relacoes.dados().acontecimentos[str(d.id).get_slice(".", 0)].nome]
 		"prova", "verdade": s = "%s uma verdade: %s" % ["Ouviu" if str(e.t) == "prova" else "Contou", _prova(str(d.get("prova", d.get("id", ""))))]
 		"noticia": s = "Levou notícia a %s" % _npc(d.get("npc", ""))
+		"pechinchou": s = "Pediu desconto a %s em %s: %s" % [_npc(d.get("npc", "")), item, {"aceita": "conseguiu", "contra": "conseguiu um pouco",
+			"recusa": "não conseguiu", "ofende": "ofendeu, e o preço subiu"}[str(d.como)]]
 		"mostrou": s = "Abriu a bolsa para %s" % _npc(d.get("npc", ""))
 		"avisado": s = "Ouviu um aviso para sair de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"recuou": s = "Ouviu o aviso e saiu de %s" % WorldMemory.place_name(str(d.get("village", "")))

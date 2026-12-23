@@ -20,7 +20,7 @@ ESTADOS = ("jogo", "fala", "falta")
 REACAO = {"ponto", "povo", "tipo", "gatilho", "quando", "valor", "vale", "cada", "gesto", "diz", "ouve", "aviso"}
 # o que uma reação pode olhar: NpcManager._ato e o que vem em cada gatilho (_min e _max valem para número)
 OLHA = {"talk_days", "role", "phase", "threat_nearby", "em_vila", "perto", "comida", "fregues", "compras_hoje", "item", "lugar", "action", "cobrou",
-        "avisos", "no_meio", "como", "id", "morto", "arma", "luz", "correndo", "parado", "madeira", "horas_aqui"}
+        "avisos", "no_meio", "como", "id", "morto", "arma", "luz", "correndo", "parado", "madeira", "horas_aqui", "mestre"}
 
 
 def le():
@@ -84,6 +84,10 @@ def confere(d, racas, cidades, oficios, itens):
         out.append(("faixas fora de ordem ou incompletas", "faixas", de))
     if regras["aviso_espera"] <= 0:
         out.append(("aviso sem tempo de sair", "regras", regras["aviso_espera"]))
+    r = d["pechincha"]["respostas"]
+    if [x["de"] for x in r] != sorted({x["de"] for x in r}) or {x["id"] for x in r} != {"ofende", "recusa", "contra", "aceita"} or r[0]["de"] > 3 * regras["minimo"]:
+        out.append(("pechincha fora de ordem ou incompleta", "pechincha", r))
+    um_de([k for k, t in temps.items() if "pechincha" not in t], [], "temperamento sem pechincha", "pechincha")
     for k, c in d["chaves"].items():
         um_de(c["vale"], VALE, "alcance que não existe", k)
     for k, t in temps.items():

@@ -723,6 +723,7 @@ func _run() -> void:
 	preload("res://tests/fluxo_regras.gd").new(_check, world.npc_manager).roda()
 	preload("res://tests/lacos_regras.gd").new(_check, world.npc_manager).roda()
 	preload("res://tests/povos_regras.gd").new(_check, world.npc_manager).roda()
+	preload("res://tests/povos_vida.gd").new(_check, world.npc_manager).roda()
 	await _check_hold(world, player)
 
 	# Streaming: vai para o outro lado do mapa e volta; a árvore derrubada continua toco

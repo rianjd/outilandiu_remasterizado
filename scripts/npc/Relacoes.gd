@@ -90,10 +90,10 @@ static func afeicao(mgr: NpcManager, d: NpcDef) -> float:
 # Lê sem criar estado de quem o jogador nunca encontrou
 static func _estado(mgr: NpcManager, id: String) -> Dictionary:
 	var s: NpcState = mgr.states.get(id)
-	if s:
-		return {"relacao": float(s.relation_to_player), "provas": s.flags.get("provas", [])}
 	var g: Dictionary = GameData.npc_states.get(id, {})
-	return {"relacao": float(g.get("relation_to_player", 0)), "provas": g.get("flags", {}).get("provas", [])}
+	var f: Dictionary = s.flags if s else g.get("flags", {})
+	return {"relacao": float(s.relation_to_player if s else g.get("relation_to_player", 0)), "provas": f.get("provas", []),
+		"pechincha": f.get("pechincha", {}), "fregues": int(f.get("fregues", {}).get("dias", 0))}
 
 # Alguém da casa ou dos laços dele é amigo do jogador
 static func _apresentado(mgr: NpcManager, d: NpcDef) -> bool:
@@ -172,8 +172,27 @@ static func _interprete(mgr: NpcManager, npc: VillagerNpc) -> VillagerNpc:
 
 # Preço na banca deste NPC: quem é benquisto paga menos e recebe mais
 static func preco(mgr: NpcManager, d: NpcDef, item: int, comprando: bool) -> int:
+	var dito := pechinchado(mgr, d, item) if comprando else {}
+	if not dito.is_empty():      # preço combinado não muda no mesmo dia
+		return int(dito.preco)
 	var k := float(faixa(afeicao(mgr, d)).preco)
 	return maxi(1, roundi(ShopConfig.buy_price(item, d.village) * k if comprando else ShopConfig.sell_price(item, d.village) / k))
+
+# O que ele já respondeu hoje a quem pediu desconto neste item: {como, preco} ({} = ninguém pediu)
+static func pechinchado(mgr: NpcManager, d: NpcDef, item: int) -> Dictionary:
+	var p: Dictionary = _estado(mgr, d.id).pechincha
+	return p.itens.get(str(item), {}) if int(p.get("dia", -1)) == mgr.day_number() else {}
+
+# Pedir desconto, sem sorteio: a afeição, o jeito dele, o freguês e o ofício de quem vende o que fez.
+# `motivo` é o que mais puxou para baixo: a fala nasce dele, e é a pista para a próxima vez.
+static func pechincha(mgr: NpcManager, d: NpcDef) -> Dictionary:
+	var r: Dictionary = dados().pechincha
+	var af := afeicao(mgr, d)
+	var mestre: bool = (d.shop if d.shop != "" else d.role) in r.mestres
+	var pesa := {"oficio": float(r.oficio) if mestre else 0.0, "jeito": float(temperamento(d.species).pechincha), "afeicao": af - float(r.intimo)}
+	var conta: float = af + pesa.jeito + pesa.oficio + minf(_estado(mgr, d.id).fregues * r.fregues, r.fregues_max)
+	var como: Dictionary = r.respostas.filter(func(x): return conta >= x.de)[-1]
+	return {"r": como, "motivo": pesa.find_key(pesa.values().min()), "mestre": mestre}
 
 # ─── O que o jogador ouviu dos povos ─────────────────────────────────────────
 
