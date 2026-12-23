@@ -28,7 +28,7 @@ static func regras(species: String) -> Dictionary:
 	if not _regras.has(species):
 		var r := SEM_REGRAS.merged(_le("criaturas").get(species, _le("especies").get(species, {})), true)
 		for t in r.varia:
-			r.varia[t].merge({"opcoes": _dados.tons})
+			r.varia[t].merge({"opcoes": _dados.tons_cinza if r.varia[t].get("quase_cinza", false) else _dados.tons})
 		_regras[species] = r
 	return _regras[species]
 
@@ -86,7 +86,10 @@ static func escolhas(species: String, look: Dictionary) -> Array:
 static func _escolhe(opcoes: Array, pedido, semente: String) -> String:
 	if opcoes.is_empty():
 		return ""
-	return str(pedido) if pedido in opcoes else str(opcoes[absi(hash(semente)) % opcoes.size()])
+	for id in [pedido, _le("trocados").get(pedido)]:      # a opção pedida, ou a que entrou no lugar dela
+		if id in opcoes:
+			return str(id)
+	return str(opcoes[absi(hash(semente)) % opcoes.size()])
 
 # ─── Folhas e cores ──────────────────────────────────────────────────────────
 

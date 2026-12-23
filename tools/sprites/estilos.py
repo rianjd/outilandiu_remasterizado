@@ -3,7 +3,8 @@ separada do corpo. PECAS é a tabela: que funções do corpo são a peça (sai) 
 a 1ª opção é a da folha de hoje. O resto do arquivo é o desenho de cada opção.
 A camada é o que muda no boneco pronto quando a peça entra, como o cabelo do humano; no jogo
 ela é um traço com "peca" em data/world/especies.json (Aparencia.pecas).
-Uso: python tools/sprites/estilos.py <saída> [povo ...]   só a prévia e as medidas; nada é gravado no jogo"""
+Uso: python tools/sprites/estilos.py <saída> [povo ...]   só a prévia (povo: as medidas; ferano: a folha dos
+animais dele); nada é gravado no jogo"""
 import colorsys
 import json
 import math
@@ -359,52 +360,6 @@ def gelo_ourico(rig, pose):
         lasca(rig, (x, y, -0.85), (x * 1.8, y + 0.35, -2.1), 1.1, "ourt%d" % i, off=0.15)
 
 
-# ─── Ferano: orelha e crina ───
-
-def _crina(rig, n=5, larg=0.2):
-    r, hy, pal, _ = cab(rig)
-    for i in range(n):
-        t = math.radians(8 + 27 * i)
-        rig.ellipsoid((0, hy + r * 0.9 * math.cos(t), -r * 0.98 * math.sin(t)), (r * (larg + 0.03 * i), r * 0.26, r * 0.26), pal["tip"], head_off=0.05, group="mane")
-
-
-def juba(rig, pose):
-    r, hy, pal, k = cab(rig)
-    sw = swing(rig, pose, 0.06, 0.8)
-    for s in (-1, 1):
-        c = pt(rig, (s * 0.78, 1.12, 0.1))
-        rig.ellipsoid(c, (1.6, 1.6, 0.8), pal["skin"], head_off=0.24, group="ear%d" % s)
-        if rig.facing_cam((0, 0, 1)) > 0.05:
-            rig.ellipsoid(add(c, (0, -0.1, 0.5)), (0.75, 0.8, 0.3), (pal["ear"][0],) * 2, head_off=0.26, group="ear%d" % s, shade=False)
-    for i, g in enumerate((0, -30, 30, -60, 60, -90, 90, -120, 120, -150, 150)):          # tufos em volta do rosto, em duas camadas
-        a, b = polar(g, 0.75, -0.3), polar(g, 1.62 if i % 2 else 1.5, -0.45)
-        rig.capsule(pt(rig, a), add(pt(rig, b, a), mul(sw, 0.6)), 2.0, (pal["tip"][0],) * 2, head_off=-0.12, group="juba", shade=False)
-        rig.capsule(pt(rig, polar(g + 15, 0.75, -0.4)), add(pt(rig, polar(g + 15, 1.72, -0.6), a), mul(sw, 0.6)), 1.3, (pal["tip"][1],) * 2, head_off=-0.2, group="juba", shade=False)
-    if rig.facing_cam((0, 0, -1)) > 0:                          # de costas a juba cobre a nuca
-        rig.ellipsoid(pt(rig, (0, 0.1, -0.5)), (r * 1.15, r * 1.2, r * 0.8), pal["tip"], head_off=0.12, group="juba")
-        for x in (-0.55, 0.0, 0.55):
-            tubo(rig, pose, [(x, 0.0, -1.1), (x * 1.1, -0.7, -1.2), (x * 1.2, -1.45, -1.1)], (1.5, 1.6, 0.6), (pal["tip"][0 if x else 1],) * 2, "jubac%d" % (x * 10), off=0.16, solto=1.0)
-
-
-def orelha_mole(rig, pose):
-    pal = rig.o["pal"]
-    _crina(rig)
-    cor = (pal["skin"][rig.facing_cam((0, 0, 1)) < 0],) * 2
-    par(rig, pose, [(0.5, 0.86, 0.05), (1.05, 0.98, 0.1), (1.34, 0.3, 0.15), (1.32, -0.5, 0.2)], (1.1, 1.7, 1.15), cor, "ear", off=0.26, solto=1.6, bands=[(99, 99, 6.4, pal["tip"], False)])
-
-
-def lince(rig, pose):
-    r, hy, pal, k = cab(rig)
-    cor = (pal["skin"][rig.facing_cam((0, 0, 1)) < 0],) * 2
-    par(rig, pose, [(0.6, 0.6, 0.0), (0.82, 1.45, -0.1), (0.95, 2.0, -0.15), (1.15, 2.65, -0.25)], (1.9, 1.05, 0.38), cor, "ear", off=0.22, bands=[(99, 99, 5.2, pal["tip"], False)])
-    if rig.facing_cam((0, 0, 1)) > 0.05:
-        for s in (-1, 1):
-            chapa(rig, [(s * 0.48, 0.92, 0.2), (s * 0.9, 0.95, 0.2), (s * 0.84, 1.62, 0.1)], pal["ear"][0], "ear%d" % s, 0.27, (s * 0.6, 0.6, 0))
-    sw = swing(rig, pose, 0.05, 0.6)
-    for s in (-1, 1):                                           # suíças compridas, em duas pontas
-        chapa(rig, [(s * 0.86, 0.25, 0.1), (s * 1.62, -0.35, 0.0), (s * 1.2, -0.42, 0.1), (s * 1.35, -1.15, 0.05), (s * 0.55, -0.8, 0.4)], pal["tip"][0], "suica%d" % s, 0.06, None, sw, lambda p: abs(p[0]) - 0.8)
-
-
 # ─── Lunari: a lua que paira ───
 
 def lua(discos):
@@ -613,18 +568,20 @@ def chamine(rig, pose):
             rig.capsule(add(c, (-w * 0.55, 0, 0)), add(c, (w * 0.55, 0, 0)), w * 0.62, cor, head_off=0.32 - 0.02 * i, group="cham%d" % i)
 
 
-def chave_corda(rig, pose):
-    """A chave que dá corda nele: haste e duas argolas, de frente para a câmera."""
+def lampada(rig, pose):
+    """Lâmpada acesa no alto da cabeça, na cor dos olhos, com aro de latão."""
     r, hy, pal, k = cab(rig)
-    a, c = pt(rig, (0, 1.0, -0.1)), pt(rig, (0, 1.75, -0.1), (0, 1.0, -0.1))
-    rig.capsule(a, c, 0.95, pal["cano"], head_off=0.28, group="chave")
-    x, y = rig.P(c)
-    for s in (-1, 1):
-        e = rig.ellipsoid(c, (1, 1, 1), pal["latao"], head_off=0.3, group="chave%d" % s)
-        R = 0.62 * r * LARGO * (0.5 + 0.5 * k)
-        e.c, e.rx, e.ry = (x + s * R * 1.05, y - 1.0), R, R * 0.86
-        e.minus = (e.c, R * 0.46, R * 0.4)
-    rig.ellipsoid(add(c, (0, 0.5, 0)), (1.25, 1.25, 1.0), pal["oxido"], head_off=0.32, group="chave")
+    luz, claro = pal["eye"], tuple(min(255, c + 70) for c in pal["eye"])
+    raiz = (0, 0.9, -0.05)
+    a, b, c, topo = (pt(rig, (0, y, -0.05), raiz) for y in (0.9, 1.12, 1.78, 2.42))
+    R = r * 0.62 * k
+    rig.capsule(add(a, (-1.1, 0, 0)), add(a, (1.1, 0, 0)), 1.2, pal["cano"], head_off=0.26, group="lamp")
+    rig.capsule(add(b, (-1.0, 0, 0)), add(b, (1.0, 0, 0)), 0.9, pal["latao"], head_off=0.27, group="lamp")
+    rig.ellipsoid(c, (R + 0.7, R * 1.12 + 0.7, R + 0.7), pal["latao"], head_off=0.275, group="lamp")
+    rig.ellipsoid(c, (R, R * 1.12, R), (luz, luz), head_off=0.28, group="lampv", shade=False)
+    e = rig.ellipsoid(c, (R * 0.55, R * 0.66, R * 0.55), (claro, claro), head_off=0.3, group="lampv", shade=False)
+    e.c = (e.c[0] - R * 0.16, e.c[1] - R * 0.14)
+    rig.capsule(add(topo, (-0.5, 0, 0)), add(topo, (0.5, 0, 0)), 0.8, pal["oxido"], head_off=0.34, group="lamp")
     for s in (-1, 1):                                           # tampa no lugar da orelha
         rig.ellipsoid(pt(rig, (s * 1.08, 0.1, 0)), (1.0, 1.5, 1.5), pal["latao"], head_off=0.24 if rig.facing_cam((s, 0, 0.15)) > 0 else -0.3, group="tampa%d" % s)
 
@@ -873,8 +830,6 @@ PECAS = {
                      opcoes=(("abertas", "Abertas", C.bat_ears), ("compridas", "Compridas", orelha_comprida), ("caidas", "Caídas", orelha_caida), ("redondas", "Redondas", orelha_redonda))),
     "glaciani": dict(traco="gelo", nome="Gelo", sai=("ice_crown",),
                      opcoes=(("leque", "Leque", C.ice_crown), ("lanca", "Lança", gelo_lanca), ("chifres", "Chifres", gelo_chifres), ("ourico", "Ouriço", gelo_ourico))),
-    "ferano": dict(traco="orelhas", nome="Orelhas e crina", sai=("beast_ears",),
-                   opcoes=(("lobo", "Lobo", C.beast_ears), ("juba", "Juba", juba), ("mole", "Orelha mole", orelha_mole), ("lince", "Lince", lince))),
     "lunari": dict(traco="lua", nome="Lua", sai=("moon_crest",), solta=True,
                    opcoes=(("crescente", "Crescente", C.moon_crest), ("berco", "Berço e estrela", lua_berco), ("eclipse", "Eclipse", lua_eclipse), ("fases", "Três fases", lua_fases))),
     "vultari": dict(traco="crista", nome="Crista", sai=("crista_leque",),
@@ -889,7 +844,7 @@ PECAS = {
     "ignari": dict(traco="chama", nome="Chama", sai=("chama",),
                    opcoes=(("fogueira", "Fogueira", C.chama), ("vela", "Vela", fogo_vela), ("chifres", "Chifres", fogo_chifres), ("juba", "Juba", fogo_juba))),
     "ferrugem": dict(traco="engrenagem", nome="Máquina", sai=("canos", "engrenagens"),
-                     opcoes=(("engrenagem", "Engrenagens", junto(C.canos, C.engrenagens)), ("chamine", "Chaminé", chamine), ("chave", "Chave de corda", chave_corda), ("antenas", "Antenas", antenas))),
+                     opcoes=(("engrenagem", "Engrenagens", junto(C.canos, C.engrenagens)), ("chamine", "Chaminé", chamine), ("lampada", "Lâmpada", lampada), ("antenas", "Antenas", antenas))),
     "umbrali": dict(traco="cacos", nome="Cacos", sai=("cacos",), solta=True,
                     opcoes=(("soltos", "Soltos", C.cacos), ("chifres", "Chifres", cacos_chifre), ("halo", "Halo", cacos_halo), ("coluna", "Coluna", cacos_coluna))),
     "velados": dict(traco="chapeu", nome="Chapéu do véu", sai=("disco",),
@@ -957,7 +912,7 @@ CABELO = {"dude": ("dude", ("curto", "Curto"), ("moicano", "Moicano"), ("cachead
           "anao": ("anao", ("", "Natural"), ("careca", "Careca")),
           "mage": ("mage_1", ("curto", "Curto"), ("longo_m", "Longo"), ("espetado", "Espetado"), ("coque", "Coque"))}
 FOLHAS = (("dude", "anao", "mage", "fairy", "dragon", "ribeirino", "salino", "cauri"),
-          ("verdanos", "ambaro", "cinzento", "glaciani", "ferano", "lunari", "vultari", "sibilantes"),
+          ("verdanos", "ambaro", "cinzento", "glaciani", "lunari", "vultari", "sibilantes"),
           ("musgari", "pedrino", "ignari", "ferrugem", "umbrali", "velados", "brennan", "marechal", "aurino"))
 CEL, PE, ZOOM, GRAMA = (44, 58), (22, 52), 3, (104, 140, 84, 255)       # chão de cada boneco; o pé cai em PE
 FOLGA = 14                         # a asa que passa do próprio chão aparece por cima do vizinho
@@ -972,27 +927,33 @@ def _hex(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
+def _opcoes(traco):
+    return traco.get("opcoes", _DADOS["tons_cinza" if traco.get("quase_cinza") else "tons"])
+
+
+def tom(c, v, base):
+    """A cor c na opção v (hex ou [saturação, brilho]), como Aparencia._nova."""
+    if isinstance(v, str):
+        return tuple(min(255, round(a * n / max(1, b))) for a, b, n in zip(c, base, _hex(v)))
+    m, s, w = colorsys.rgb_to_hsv(*(q / 255 for q in c))
+    return tuple(round(q * 255) for q in colorsys.hsv_to_rgb(m, min(1.0, s * v[0]), min(1.0, w * v[1])))
+
+
 def tons(sid):
     """[(nome, {cor da folha: cor nova})]: as opções de "pele"; os outros traços (menos os olhos)
-    acompanham quando têm a opção de mesmo id, e ficam naturais quando não. Conta de Aparencia._nova."""
+    acompanham quando têm a opção de mesmo id, e ficam naturais quando não."""
     varia = _DADOS["especies"][sid]["varia"]
-    out, peles = [], varia["pele"].get("opcoes", _DADOS["tons"]) + TOM_NOVO.get(sid, [])
+    out, peles = [], _opcoes(varia["pele"]) + TOM_NOVO.get(sid, [])
     for oid, nome, valor in peles:
         tab = {}
         for t, x in varia.items():
-            ops = x.get("opcoes", _DADOS["tons"])
-            v = valor if t == "pele" else next((x[2] for x in ops if x[0] == oid), None)
+            v = valor if t == "pele" else next((x[2] for x in _opcoes(x) if x[0] == oid), None)
             if t == "olhos" or v is None:
                 continue
             base = _hex(x["de"][0][0])
             for rampa in x["de"]:
                 for h in rampa:
-                    c = _hex(h)
-                    if isinstance(v, str):
-                        tab[c] = tuple(min(255, round(a * n / max(1, b))) for a, b, n in zip(c, base, _hex(v)))
-                    else:
-                        m, s, w = colorsys.rgb_to_hsv(*(q / 255 for q in c))
-                        tab[c] = tuple(round(q * 255) for q in colorsys.hsv_to_rgb(m, min(1.0, s * v[0]), min(1.0, w * v[1])))
+                    tab[_hex(h)] = tom(_hex(h), v, base)
         out.append((nome.replace("Tom ", ""), tab))
     return out
 
@@ -1090,6 +1051,66 @@ def folha(ids, arquivo):
     o.save(arquivo, optimize=True)
 
 
+ANIMAIS = (("", "Lobo (o de hoje)"), ("felino", "Felino"), ("cervo", "Cervo"), ("javali", "Javali"), ("urso", "Urso"), ("raposa", "Raposa"))
+
+
+def ferano(animal, sexo):
+    rig = C.SPECIES["ferano"]["make"](1)
+    of = "_".join(q for q in ("f" if sexo == "f" else "", animal) if q)
+    if of:
+        C.OUTFITS["ferano"][of](rig)
+    return rig
+
+
+def folha_feranos(saida):
+    """feranos.png: cada animal nas 8 direções (m e f) e nos 5 tons, e a máquina do Ferrugem; feranos.gif: andando."""
+    vazio, spec, z, (w, h), vao = lambda rig, pose: None, C.SPECIES["ferano"], ZOOM, (44, 54), 8
+    dirs = ("down", "down_left", "left", "up_left", "up", "up_right", "right", "down_right")
+    larg = 8 * w * z + 2 * vao
+
+    def cela(ims, corte=(w, h)):
+        t = Image.new("RGBA", (corte[0] * len(ims), corte[1]), GRAMA)
+        for i, im in enumerate(ims):
+            x, y = C.FOOT_PX
+            t.alpha_composite(im.crop((x - corte[0] // 2, y - corte[1] + 5, x + corte[0] // 2, y + 5)), (i * corte[0], 0))
+        return t.convert("RGB").resize((t.width * z, t.height * z), 0)
+
+    faixas = []                                                 # (altura, título, [(x, imagem, rótulo)])
+    for animal, nome in ANIMAIS:
+        m = ferano(animal, "m")
+        for sexo, rig in (("Macho", m), ("Fêmea", ferano(animal, "f"))):
+            faixas.append((nome if sexo == "Macho" else "", [(vao, cela([quadro(rig, spec, "idle", d, 0, vazio)[0] for d in dirs]), sexo)]))
+        pele = [c for k in C.TRACOS["ferano"]["pele"] for c in m.o["pal"][k]]
+        frente, passo = quadro(m, spec, "idle", "down", 0, vazio)[0], (larg - vao) // 5
+        faixas.append(("", [(vao + i * passo, cela([pinta(frente, {c: tom(c, v, c) for c in pele})]), rot.replace("Tom ", "")) for i, (_, rot, v) in enumerate(_opcoes(_DADOS["especies"]["ferano"]["varia"]["pele"]))]))
+    rig, vistas = boneco("ferrugem"), ("down", "left", "up")
+    for i, (_, nome, fn) in enumerate(PECAS["ferrugem"]["opcoes"]):
+        pares = [quadro(rig, C.SPECIES["ferrugem"], "idle", d, 0, fn) for d in vistas]
+        im = cela([Image.alpha_composite(a, b) for a, b in pares])
+        if i % 2 == 0:
+            faixas.append(("" if i else "Ferrugem: Lâmpada no lugar da Chave de corda", []))
+        faixas[-1][1].append((vao + (i % 2) * (im.width + 2 * w * z), im, nome))
+    o = Image.new("RGB", (larg, sum(h * z + 38 + (52 if t else 0) for t, _ in faixas)), (24, 24, 30))
+    dr, y = ImageDraw.Draw(o), 0
+    for titulo, ims in faixas:
+        if titulo:
+            dr.text((10, y + 6), titulo, font=_fonte(36), fill=(246, 226, 180))
+            y += 52
+        for x, im, rot in ims:
+            o.paste(im, (x, y))
+            dr.text((x + (min(im.width, larg) - dr.textlength(rot, font=_fonte(26))) / 2, y + h * z + 2), rot, font=_fonte(26), fill=(220, 224, 230))
+        y += h * z + 38
+    o.save(os.path.join(saida, "feranos.png"), optimize=True)
+    n, fps = next((n, f) for a, n, f, _, _ in C.species_actions(spec) if a == "walk")
+    rigs, quadros = [ferano(a, "mf"[i % 2]) for i, (a, _) in enumerate(ANIMAIS)], []
+    for i in range(n):
+        q = Image.new("RGB", (6 * w * z, 3 * h * z))
+        for j, d in enumerate(("down", "left", "up_right")):
+            q.paste(cela([quadro(r, spec, "walk", d, i, vazio)[0] for r in rigs]), (0, j * h * z))
+        quadros.append(q.quantize(128, dither=0))
+    quadros[0].save(os.path.join(saida, "feranos.gif"), save_all=True, append_images=quadros[1:], duration=round(1000 / fps), loop=0)
+
+
 def _ilhas(a, b):
     """Pixels da peça em pedaços que não encostam no corpo (nem, por outro pedaço, nele)."""
     pa, pb, (w, h) = a.load(), b.load(), a.size
@@ -1157,7 +1178,7 @@ def main(saida, ids):
     os.makedirs(saida, exist_ok=True)
     if ids:
         for sid in ids:
-            mede(sid)
+            folha_feranos(saida) if sid == "ferano" else mede(sid)
         return
     for n, grupo in enumerate(FOLHAS):
         folha(grupo, os.path.join(saida, f"estilos_25_{n + 1}.png"))

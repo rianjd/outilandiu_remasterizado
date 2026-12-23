@@ -1,5 +1,5 @@
 {
- "_doc": "Regras de aparência e de equipamento por espécie. usa: o que cabe em cada vaga (weapon: tipos de ItemConfig.WEAPON_KINDS; armor, helmet e shield: 'peso' do item); porque: o que o painel diz do que não cabe; golpe: o de quem não usa arma (Player.STRIKES; sem a chave: soco); cabelo: estilos por sexo (sem a chave: não tem cabelo para escolher); roupas: folhas de roupa por sexo; corpo_f: tem corpo feminino próprio. varia: cada traço que muda de um indivíduo para outro. 'de': cores das folhas que são desse traço, em rampas (uma por estágio, elemento ou peça que tem a sua); a 1ª de cada rampa é a principal: a opção dá a nova cor principal e as outras acompanham na mesma proporção (as rampas são partes da mesma folha: todas acompanham a 1ª cor da 1ª rampa, e a parte escura continua escura; com 'estagios': cada rampa é uma folha, e a opção vale para a 1ª cor de cada uma); sem 'de', 'folha' é a cor principal da folha de cabelo, que é tingida por inteiro; 'peca': a opção é uma folha própria (equip/<traço>_<corpo>_<opção>). A 1ª opção é a da folha. Lido por scripts/common/Aparencia.gd. criaturas: o mesmo varia, por folha de inimigo. tons: [id, nome, [saturação, brilho]], multiplicados sobre cada cor da própria folha; é o que vale para todo traço de cor sem 'opcoes' (a espécie muda de tom, nunca de cor). renascer: false = só morador tem; não aparece na tela de renascer.",
+ "_doc": "Regras de aparência e de equipamento por espécie. usa: o que cabe em cada vaga (weapon: tipos de ItemConfig.WEAPON_KINDS; armor, helmet e shield: 'peso' do item); porque: o que o painel diz do que não cabe; golpe: o de quem não usa arma (Player.STRIKES; sem a chave: soco); cabelo: estilos por sexo (sem a chave: não tem cabelo para escolher); roupas: folhas de roupa por sexo; corpo_f: tem corpo feminino próprio. varia: cada traço que muda de um indivíduo para outro. 'de': cores das folhas que são desse traço, em rampas (uma por estágio, elemento ou peça que tem a sua); a 1ª de cada rampa é a principal: a opção dá a nova cor principal e as outras acompanham na mesma proporção (as rampas são partes da mesma folha: todas acompanham a 1ª cor da 1ª rampa, e a parte escura continua escura; com 'estagios': cada rampa é uma folha, e a opção vale para a 1ª cor de cada uma); sem 'de', 'folha' é a cor principal da folha de cabelo, que é tingida por inteiro; 'peca': a opção é uma folha própria (equip/<traço>_<corpo>_<opção>). A 1ª opção é a da folha. Lido por scripts/common/Aparencia.gd. criaturas: o mesmo varia, por folha de inimigo. tons: [id, nome, [saturação, brilho]], multiplicados sobre cada cor da própria folha; é o que vale para todo traço de cor sem 'opcoes' (a espécie muda de tom, nunca de cor). tons_cinza: os mesmos tons para material quase sem cor (traço com quase_cinza), onde os comuns ficariam iguais. trocados: opção que saiu -> a que um save antigo passa a mostrar. renascer: false = só morador tem; não aparece na tela de renascer.",
  "nomes": {
   "m": "Masculino",
   "f": "Feminino",
@@ -19,6 +19,8 @@
   "trancas": "Tranças"
  },
  "tons": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["acinzentado", "Tom cinza", [0.58, 1.0]], ["vivo", "Tom vivo", [1.28, 1.08]]],
+ "tons_cinza": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["acinzentado", "Tom cinza", [0.25, 0.85]], ["vivo", "Tom vivo", [1.45, 1.13]]],
+ "trocados": {"azulado": "vivo", "amarronzado": "acinzentado"},
  "especies": {
   "dude": {
    "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": ["leve", "pesada"], "helmet": ["leve", "pesada"], "shield": ["leve", "pesada"]},
@@ -203,7 +205,7 @@
    "porque": "As orelhas guiam no escuro e não cabem em elmo; ferro e escudo fazem barulho demais.",
    "corpo_f": true,
    "varia": {
-    "pele": {"nome": "Pelagem", "de": [["949ca8", "6e7886"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "6f8fc4"], ["amarronzado", "Tom amarronzado", "b08d72"]]},
+    "pele": {"nome": "Pelagem", "de": [["949ca8", "6e7886"]], "quase_cinza": true},
     "olhos": {"nome": "Olhos", "de": [["e2c365", "ffffab"]], "opcoes": [["amarelo", "Amarelos", "e2c365"], ["rubro", "Rubros", "c04038"], ["gelo", "Gelo", "8cc8dc"]]}
    }
   },
@@ -223,7 +225,7 @@
    "corpo_f": true,
    "golpe": "claw",
    "varia": {
-    "pele": {"nome": "Pelagem", "de": [["798493", "5c626e"], ["424854", "373e4d"], ["8a96a8"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "5c7fae"], ["amarronzado", "Tom amarronzado", "9c7a60"]]},
+    "pele": {"nome": "Pelagem", "de": [["798493", "5c626e"], ["424854", "373e4d"], ["8a96a8"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["acinzentado", "Tom cinza", [0.45, 0.88]], ["vivo", "Tom vivo", [1.2, 1.12]]]},
     "olhos": {"nome": "Olhos", "de": [["c4a449", "ffea8f"]], "opcoes": [["amarelo", "Amarelos", "c4a449"], ["azul", "Azuis", "4a8ac8"], ["verde", "Verdes", "5a9a4a"]]}
    }
   },
@@ -272,7 +274,7 @@
    "porque": "A pele de pedra já é a armadura, e a mão grossa quebra adaga, arco e cajado.",
    "corpo_f": true,
    "varia": {
-    "pele": {"nome": "Rocha", "de": [["969492", "6c6a70"], ["707076", "52525c"], ["7e7c80", "5e5c64"], ["868486", "605e66"], ["4a4854"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "708aaa"], ["amarronzado", "Tom amarronzado", "b09274"]]},
+    "pele": {"nome": "Rocha", "de": [["969492", "6c6a70"], ["707076", "52525c"], ["7e7c80", "5e5c64"], ["868486", "605e66"], ["4a4854"]], "quase_cinza": true},
     "cor_cristal": {"nome": "Cor do cristal", "de": [["c494d6", "784e9e"]]},
     "olhos": {"nome": "Olhos", "de": [["deb2f0", "fff8ff"]], "opcoes": [["violeta", "Violeta", "deb2f0"], ["ciano", "Ciano", "9ae0e4"], ["ambar", "Âmbar", "f0c070"]]}
    }
@@ -292,7 +294,7 @@
    "porque": "O corpo de metal já é a armadura, e os canos da cabeça não deixam pôr elmo.",
    "corpo_f": true,
    "varia": {
-    "pele": {"nome": "Metal", "de": [["849296", "5c6a72"], ["3e4650", "2e343e"], ["68747a", "4a545c"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "6890a8"], ["amarronzado", "Tom amarronzado", "a08a6c"]]},
+    "pele": {"nome": "Metal", "de": [["849296", "5c6a72"], ["3e4650", "2e343e"], ["68747a", "4a545c"]], "quase_cinza": true},
     "cor_oxido": {"nome": "Cor da ferrugem", "de": [["be6838", "8c4830"]]},
     "olhos": {"nome": "Olhos", "de": [["6ee2cc", "b4ffff"]], "opcoes": [["luz", "Acesos", "6ee2cc"], ["ciano", "Ciano", "7adce0"], ["verde", "Verdes", "9ade7a"]]}
    }
@@ -302,7 +304,7 @@
    "porque": "Os cacos que flutuam em volta dele não aceitam elmo, escudo nem ferro pesado.",
    "corpo_f": true,
    "varia": {
-    "pele": {"nome": "Pele", "de": [["948a98", "70667a"], ["544a62", "3a324a"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "828cb2"], ["amarronzado", "Tom amarronzado", "b08e80"]]},
+    "pele": {"nome": "Pele", "de": [["948a98", "70667a"], ["544a62", "3a324a"]], "quase_cinza": true},
     "cor_luz": {"nome": "Cor da fenda", "de": [["ceaaff", "f6eaff"], ["dec4ff"]]},
     "olhos": {"nome": "Olhos", "de": [["eee2ff", "ffffff"]], "opcoes": [["luz", "Violeta", "eee2ff"], ["ciano", "Ciano", "8ae4e8"], ["branco", "Brancos", "e8e4f0"]]}
    }
@@ -312,8 +314,8 @@
    "porque": "O véu cobre o rosto e não aceita elmo; ferro faz barulho, e velado não quer ser notado.",
    "corpo_f": true,
    "varia": {
-    "pele": {"nome": "Pele", "de": [["a69ea0", "827a82"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "8c9eb8"], ["amarronzado", "Tom amarronzado", "b69684"]]},
-    "cor_veu": {"nome": "Cor do véu", "de": [["c4c0cc", "9c98aa"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "a6bcd4"], ["amarronzado", "Tom amarronzado", "d6bea4"]]},
+    "pele": {"nome": "Pele", "de": [["a69ea0", "827a82"]], "quase_cinza": true},
+    "cor_veu": {"nome": "Cor do véu", "de": [["c4c0cc", "9c98aa"]], "quase_cinza": true},
     "cor_barra": {"nome": "Cor da barra", "de": [["703a4e", "522a3e"]]}
    }
   },

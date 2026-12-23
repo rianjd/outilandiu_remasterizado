@@ -290,6 +290,8 @@ func _test_aparencia() -> void:
 	var salvo := Aparencia.completa("dude", {"sexo": "f"}, "salvo")
 	_check("aparência: o save guarda o look", GameData.look_de(JSON.parse_string(JSON.stringify({"species": "dude", "look": salvo}))) == salvo)
 	_check("aparência: save antigo fica como era", GameData.look_de({"species": "dude"}) == Aparencia.natural("dude"))
+	var velho := GameData.look_de({"species": "pedrino", "look": {"sexo": "m", "estilo": "", "pele": "azulado"}})
+	_check("aparência: tom que saiu vira o que entrou no lugar, e traço novo fica natural", velho == Aparencia.natural("pedrino").merged({"pele": "vivo"}, true), velho)
 
 func _check_actions(player: Player) -> void:
 	var tree := Node2D.new()
