@@ -1,5 +1,10 @@
 {"_nota": "Formato em docs/systems/NPC_DIALOGUE_SYSTEM.md. Vale o texto com mais condições atendidas; 'peso' desempata a favor.",
 "cumprimentos": [
+ {"when": {"cumprimento": ["hostil"]}, "peso": 4, "text": ["Fala dali mesmo. Não chega mais perto.", "Diz o que veio dizer e vai."], "tipo": "pergunta_quer"},
+ {"when": {"cumprimento": ["hostil"]}, "peso": 4, "text": ["Você. Aqui.", "Eu não te chamei."], "tipo": "cumprimento"},
+ {"when": {"cumprimento": ["frio"]}, "peso": 2, "text": ["Hm. O que foi?", "Diz. Eu estou ouvindo daqui."], "tipo": "pergunta_quer"},
+ {"when": {"cumprimento": ["frio"]}, "peso": 2, "text": ["Hm.", "Está bem. Mas sem demora."], "tipo": "cumprimento"},
+ {"when": {"cumprimento": ["de_casa"], "relation_min": "friend"}, "peso": 2, "text": ["Entra, que a casa é sua.", "Você chegou. Agora está todo mundo."], "tipo": "cumprimento"},
  {"when": {"relation": ["rival"]}, "peso": 4, "text": ["O que você quer?", "Fala logo e vai."], "tipo": "pergunta_quer"},
  {"when": {"relation": ["rival"]}, "peso": 4, "text": ["Você tem coragem de vir aqui."], "tipo": "acusacao", "sobre": ["nos"]},
  {"when": {"relation": ["rival"], "village_mood": ["hostile"]}, "peso": 4, "text": ["Eu não devia nem estar falando com você.", "Ninguém aqui quer conversa com você. Fala baixo."], "tipo": "acusacao", "sobre": ["nos"]},
@@ -35,6 +40,24 @@
  {"when": {"relation_min": "friend", "jeito": ["calado"], "talk_days_min": 2}, "peso": 2, "text": ["Você. Bom.", "Senta aí."], "tipo": "cumprimento"}
 ],
 "pedido": {"nome": "o que você me pediu", "cobra": "E aquilo que eu te pedi, deu para arranjar?", "obrigado": "Você lembrou! Toma, isto é pelo trabalho.", "desiste": "Aquilo que eu te pedi, deixa. Já me virei de outro jeito."},
+"povos": {
+ "recusa": ["Para você, hoje não tem nada.", "Guarda a sua moeda. Aqui ela não serve.", "Está fechado. Para você, está fechado."],
+ "presente": {"fala": "Trouxe isto para você. ({item})", "r": ["Para mim? Eu não esperava. Obrigad{o}.", "Isso é daqui. Como você sabia?", "Eu aceito. E não vou esquecer de quem veio."]},
+ "sinais": {"fala": "Me ensina os sinais do povo {povo}?", "r": ["Mão aberta é paz. Duas batidas, sim. Uma só, não. O resto você pega olhando.", "Primeiro o peito, depois a palma. Isso. Agora eles sabem que você quer ouvir."]},
+ "verdade": {"fala": "Me contaram uma coisa sobre o povo {povo}.", "r": ["Isso não foi o que me ensinaram. Repete, por favor. Devagar.", "Então a gente ficou com raiva de quem não devia, esse tempo todo.", "Eu não queria acreditar. Mas encaixa. Encaixa tudo."], "recusa": ["Não quero ouvir isso. Muito menos de você.", "Eu mal te conheço, e você vem falar disso?"]},
+ "lado": {"fala": "O que o seu povo conta dos tempos antigos?", "outro": "E tem mais alguma história dessas?"},
+ "prova": {"fala": "E o que quase ninguém conta disso?"},
+ "noticia": {"fala": "Trago notícia de {lugar}.", "r": ["Senta e conta desde o começo. Notícia de {lugar} vale o meu tempo.", "De {lugar}? Isso ninguém tinha me dito ainda. Bom saber."]},
+ "mostrou": {"fala": "Pode olhar a minha bolsa.", "r": ["Está certo. Fecha isso e anda em paz. Hoje eu não vou atrás.", "Você abriu antes de eu pedir. Quase ninguém faz isso."]},
+ "avisos": ["Este chão tem dono. O portão fica atrás de você.", "É a segunda vez que eu digo. Sai por onde entrou.", "Esta é a última. Depois dela, eu levo você até o portão."],
+ "segue": ["Pode passar. Eu vou atrás, e vou olhando.", "Anda onde quiser. Eu ando junto."],
+ "escolta": ["Acabou a conversa. Anda, que eu vou do seu lado até o portão."],
+ "fora": ["Daqui para lá, o mundo é seu. Para cá, hoje não.", "Pronto. Não volta hoje."],
+ "gestos": {
+  "gesto": {"oi": ["Duas batidas no peito, e uma espera. É assim que se cumprimenta aqui.", "Nenhuma palavra. Só a mão aberta, esperando a sua."], "servico": ["Um dedo aponta a mercadoria. Outro mostra o preço."], "presente": ["As duas mãos recebem com cuidado. Depois, uma batida: sim."], "nada": ["A cabeça balança devagar. Isso não se diz com gestos."]},
+  "silencio": {"oi": ["Ninguém responde. Só o vento nas folhas.", "Os olhos passam por você como passam por uma árvore."], "servico": ["Nada é dito. Mas o que você procura está ao alcance da mão."], "presente": ["O vento para um instante. Alguém olha para você, enfim."], "nada": ["Só o vento, outra vez."]}
+ }
+},
 "cobra_de_novo": ["Não quero ser chat{o}, mas ainda estou esperando {pedido}.", "Eu ainda conto com {pedido}, viu?", {"when": {"jeito": ["bravo"]}, "text": "E {pedido}? Quantas vezes eu vou ter que lembrar?"}, {"when": {"jeito": ["calado"]}, "text": "E {pedido}?"}, {"when": {"jeito": ["falante"]}, "text": "Olha, eu não ia falar, mas vou falar: {pedido}!"}],
 "convites": {"farmer": "E a roça, como anda?", "fisher": "E a pesca, como está?", "guard": "E o serviço, muito puxado?", "merchant": "E o movimento, tem sido bom?", "blacksmith": "Muito trabalho na forja?", "innkeeper": "E a casa, cheia?", "healer": "Muita gente doente ultimamente?", "villager": "E você, como tem passado?", "leader": "Pesa cuidar de uma vila inteira?", "seer": "Você está com cara de quem não dormiu.", "casa": "E em casa, tudo bem?"},
 "saidas": [

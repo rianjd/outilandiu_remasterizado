@@ -1,0 +1,130 @@
+extends RefCounted
+class_name DialoguePovos
+# O que se conversa por causa da relação entre os povos: presente, sinais, a verdade que muda
+# uma opinião, o lado de cada povo, notícia de longe, mostrar a bolsa. As falas estão em
+# conversa.json ("povos"); quem gosta do quê e quem sabe o quê, em data/world/relacoes.json.
+# Cada escolha é um gatilho (PlayerLog) que as reações escutam: NpcManager.on_act.
+
+var fluxo                          # DialogueFlow (sem tipo: um usa o outro)
+var mgr: NpcManager
+var textos: Dictionary
+
+func _init(fl) -> void:
+	fluxo = fl
+	mgr = fl.mgr
+	textos = fl.textos.povos
+
+func _fala(npc: VillagerNpc, lista: Array) -> String:
+	return str(fluxo.escolhe(DialogueFlow._variantes(lista), mgr.context(npc), npc).get("text", ""))
+
+# Quem não fala responde com um gesto, na legenda ("" = fala normalmente)
+func gesto(npc: VillagerNpc, ctx: Dictionary, qual: String) -> String:
+	return _fala(npc, textos.gestos[Relacoes.temperamento(npc.def.species).fala][qual]) if ctx.fechado else ""
+
+# ─── O que o jogador pode puxar ──────────────────────────────────────────────
+
+func _topico(id: String, fala: String, mais := {}) -> Dictionary:
+	return mgr.topics().add({"id": "povo:" + id, "fio": "povo:" + id, "label": fala, "repeatable": true, "sobre": ["povos"]}.merged(mais))
+
+# Um de cada vez, o mais útil primeiro
+func menu(npc: VillagerNpc, ctx: Dictionary) -> Array:
+	for f in [_presente, _bolsa, _verdade, _sinais, _noticia]:
+		var t: Dictionary = f.call(npc, ctx)
+		if not t.is_empty() and npc.state.asked_today_n(str(t.id), int(ctx.today)) == 0:
+			return [t]
+	return []
+
+# Uma vez por dia por pessoa, só o que o povo dela gosta
+func _presente(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	if int(npc.state.flags.get("presente_dia", -1)) == int(ctx.today) or not ctx.forasteiro:
+		return {}
+	var it := aceita(npc.def.species)
+	return {} if it < 0 else _topico("presente", textos.presente.fala.format({"item": ItemConfig.item_name(it)}))
+
+# O que o jogador tem na mochila que este povo aceita (-1 = nada)
+func aceita(especie: String) -> int:
+	for it in Relacoes.povo(especie).get("presente", []):
+		if mgr.player.item_count(int(it)) > 0:
+			return int(it)
+	return -1
+
+func _bolsa(npc: VillagerNpc, _ctx: Dictionary) -> Dictionary:
+	return _topico("mostrou", textos.mostrou.fala) if mgr.rua.seguindo() == npc else {}
+
+func _verdade(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	for p in Relacoes.dados().provas:
+		if ctx.do_povo in p.aos_olhos_de and Relacoes.tem_prova(p.id) and not p.id in npc.state.flags.get("provas", []) and not ctx.fechado:
+			return _topico("verdade:" + p.id, textos.verdade.fala.format({"povo": Relacoes.povo(p.melhora).nome}), {"say": p.texto})
+	return {}
+
+# Ensina os sinais de um povo que fala por gestos
+func _sinais(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	if ctx.afeicao < Relacoes.dados().regras.interprete.min:
+		return {}
+	for k in Relacoes.dados().povos:
+		if ctx.do_povo in Relacoes.povo(k).get("interpretes", []) and "sinais" in Relacoes.temperamento(k).destrava \
+				and k != Relacoes.jogador() and not PlayerLog.has_tag("sinais:" + k):
+			return _topico("sinais:" + k, textos.sinais.fala.format({"povo": Relacoes.povo(k).nome}))
+	return {}
+
+# Só para o povo que gosta de notícia, e só a que ele ainda não ouviu
+func _noticia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	if not Relacoes.reacoes("noticia").any(func(r): return r.povo == ctx.do_povo):
+		return {}
+	for i in range(GameData.world_log.size() - 1, -1, -1):
+		var ev: Dictionary = GameData.world_log[i]
+		var de := WorldMemory.town_of(ev)
+		if de != "" and de != npc.def.village and WorldMemory.by_player(ev) and not WorldMemory.knows(npc.def, ev, mgr.abs_hour()):
+			return _topico("noticia:" + de, textos.noticia.fala.format({"lugar": WorldMemory.place_name(de)}))
+	return {}
+
+# O que o povo dele guarda: o acontecimento que o jogador ainda não ouviu deste povo
+func lado(npc: VillagerNpc, ctx: Dictionary) -> Array:
+	var ev: Dictionary = Relacoes.dados().acontecimentos
+	var tem: Array = ev.keys().filter(func(e): return ev[e].lados.has(ctx.do_povo))
+	var falta := tem.filter(func(e): return not PlayerLog.has_tag("ouviu_lado:%s.%s" % [e, ctx.do_povo]))
+	if falta.is_empty() or not Relacoes.pode(ctx, "povos"):
+		return []
+	return [_topico("lado:" + falta[0], textos.lado.fala if falta.size() == tem.size() else textos.lado.outro)]
+
+# ─── A resposta ──────────────────────────────────────────────────────────────
+
+func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
+	var p := fio.split(":")
+	var id := p[2] if p.size() > 2 else ""
+	var out := {"text": "", "next": [], "tipo": "fecha", "sobre": ["povos"], "gesto": ""}
+	match p[1]:
+		"presente":
+			var it := aceita(npc.def.species)
+			out.gesto = gesto(npc, ctx, "presente")
+			out.text = _fala(npc, textos.presente.r) if out.gesto == "" else ""
+			out.tipo = "agradece"
+			mgr.player.remove_item(it, 1)
+			npc.state.flags["presente_dia"] = int(ctx.today)
+			mgr.da_presente({"npc": npc.def.id, "item": it, "povo": ctx.do_povo, "village": npc.def.village}, npc.global_position)
+		"verdade":
+			# quem odeia não ouve: antes, é preciso ter feito algo por ela
+			if npc.state.relation_to_player < int(Relacoes.dados().regras.prova_min):
+				out.text = _fala(npc, textos.verdade.recusa)
+				return out
+			out.text = _fala(npc, textos.verdade.r)
+			npc.state.flags["provas"] = npc.state.flags.get("provas", []) + [id]
+			mgr.record_event("verdade", {"npc": npc.def.id, "prova": id}, npc.global_position, [npc.def.id])
+		"prova":
+			out.text = Relacoes.dados().provas.filter(func(x): return x.id == id)[0].texto
+			PlayerLog.add("prova", {"id": id, "npc": npc.def.id})
+		"lado":
+			out.text = Relacoes.dados().acontecimentos[id].lados[ctx.do_povo]
+			PlayerLog.add("ouviu_lado", {"id": "%s.%s" % [id, ctx.do_povo], "npc": npc.def.id})
+			for x in Relacoes.dados().provas:
+				if x.evento == id and ctx.do_povo in x.quem_sabe and not Relacoes.tem_prova(x.id):
+					out.next = [_topico("prova:" + x.id, textos.prova.fala).id]
+		"sinais":
+			out.text = _fala(npc, textos.sinais.r)
+			PlayerLog.add("sinais", {"id": id, "npc": npc.def.id})
+		_:
+			out.text = _fala(npc, textos[p[1]].r).format({"lugar": WorldMemory.place_name(id)})
+			PlayerLog.add(p[1], {"npc": npc.def.id, "de": id})
+			if p[1] == "mostrou":
+				mgr.rua.passe(npc.def.village)
+	return out

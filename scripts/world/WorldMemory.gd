@@ -22,7 +22,7 @@ const MATRIX_TYPES := [
 	"kill", "boss_kill", "npc_dead", "crime_unseen", "crime_reported", "theft",
 	"saved_npc", "helped", "deal", "surrender", "escort_fled", "judged",
 	"quest_done", "world_event", "player_down", "hated", "introduced", "fed_village", "spied", "promise_broken",
-	"asked_flux", "estranhou"
+	"asked_flux", "estranhou", "agradou", "ofendeu", "presente", "avisado", "expulso", "verdade"
 ]
 const RULES := "res://data/world/boatos.json"
 
@@ -122,6 +122,15 @@ static func add_person(d: NpcDef) -> void:
 		if not _people.has(other):
 			_people[other] = {"v": "", "g": [], "l": {}, "conta": 0.0, "ouve": 0.0}
 		_people[other].l[d.id] = p.l[other]      # laço vale nos dois sentidos
+
+# Quem mora com ele e quem tem laço com ele
+static func proximos(id: String) -> Array:
+	var p: Dictionary = _people.get(id, {})
+	var out: Array = p.get("l", {}).keys()
+	for g in p.get("g", []):
+		if str(g[0]).begins_with("casa:"):
+			out += _groups[g[0]]
+	return out
 
 static func bound(a: String, b: String) -> bool:
 	return _people.get(a, {}).get("l", {}).has(b)

@@ -28,6 +28,7 @@ static func add(type: String, data: Dictionary = {}, qty := 1.0) -> Dictionary:
 		tree.call_group("quest_system", "on_log", type, data, qty)
 		if data.has("text"):
 			tree.call_group("world_memory", "perceive", data)
+		tree.call_group("world_memory", "on_act", type, data)
 	var log: Array = GameData.player_log
 	if not log.is_empty():
 		var last: Dictionary = log[log.size() - 1]
@@ -122,6 +123,9 @@ static func _quest(d: Dictionary) -> String:
 	var id := str(d.get("quest", ""))
 	return str(d.get("title", QuestDB.get_quest(id).get("title", id)))
 
+static func _prova(id: String) -> String:
+	return "".join(Relacoes.dados().provas.filter(func(p): return p.id == id).map(func(p): return p.titulo))
+
 static func describe(e: Dictionary) -> String:
 	var d: Dictionary = e.get("d", {})
 	var q := float(e.get("q", 1.0))
@@ -185,6 +189,18 @@ static func describe(e: Dictionary) -> String:
 			{"fine": "pagou multa de %d" % int(d.get("fine", 0)), "pardon": "perdoado", "pardon_denied": "perdão negado",
 			"cell": "noite na cela", "refuse": "recusou e fugiu"}.get(str(d.get("outcome", "")), str(d.get("outcome", "")))]
 		"deal": s = "Acordo com %s (reputação %+d%s)" % [_npc(d.get("npc", "")), int(d.get("rep", 0)), ", pagou %d" % int(d.pay) if int(d.get("pay", 0)) > 0 else ""]
+		"arvore": s = "Derrubou uma árvore"
+		"largou": s = "Deixou %s falando" % _npc(d.get("npc", ""))
+		"presente": s = "Deu %s de presente" % item
+		"sinais": s = "Aprendeu os sinais do povo %s" % str(Relacoes.povo(str(d.get("id", ""))).get("nome", ""))
+		"ouviu_lado": s = "Ouviu de %s: %s" % [_npc(d.get("npc", "")), Relacoes.dados().acontecimentos[str(d.id).get_slice(".", 0)].nome]
+		"prova", "verdade": s = "%s uma verdade: %s" % ["Ouviu" if str(e.t) == "prova" else "Contou", _prova(str(d.get("prova", d.get("id", ""))))]
+		"noticia": s = "Levou notícia a %s" % _npc(d.get("npc", ""))
+		"mostrou": s = "Abriu a bolsa para %s" % _npc(d.get("npc", ""))
+		"avisado": s = "Ouviu um aviso para sair de %s" % WorldMemory.place_name(str(d.get("village", "")))
+		"recuou": s = "Ouviu o aviso e saiu de %s" % WorldMemory.place_name(str(d.get("village", "")))
+		"expulso": s = "Foi levado até o portão de %s" % WorldMemory.place_name(str(d.get("village", "")))
+		"agradou", "ofendeu": s = "%s o povo %s" % ["Agradou" if str(e.t) == "agradou" else "Ofendeu", str(Relacoes.povo(str(d.get("povo", ""))).get("nome", ""))]
 		"new_day": s = "Começou o dia %d" % int(d.get("day", 0))
 		"saved": s = "Salvou o jogo"
 		_: s = "%s %s" % [str(e.get("t", "")), JSON.stringify(d)]

@@ -239,7 +239,7 @@ func _input(event: InputEvent) -> void:
 
 func _refresh_journal(to_top := false) -> void:
 	for i in _tabs.size():
-		_tabs[i].visible = TABS[i][0] != "achados" or not GameData.discoveries.descoberta.is_empty()
+		_tabs[i].visible = TABS[i][0] != "achados" or not GameData.discoveries.descoberta.is_empty() or not _versoes().is_empty()
 		_tabs[i].position.y = -30.0 if TABS[i][0] == _mode else -24.0
 	_clear(_list, to_top)
 	_clear(_detail, to_top)
@@ -363,9 +363,25 @@ const COUNT_PT := {"kill": "Inimigos mortos", "talk": "Conversas", "ask": "Pergu
 # entendeu, o que combina com o quê. Sem tarefa nem contagem. A aba só existe
 # depois da primeira descoberta.
 func _show_achados() -> void:
-	_close_page(_list, _anotacoes(_list, "O que eu vi", "descoberta", PAGE_TOP))
-	var y := _anotacoes(_detail, "O que eu entendi", "conhecimento", PAGE_TOP)
+	var y := _anotacoes(_list, "O que eu vi", "descoberta", PAGE_TOP)
+	var tinta := Folha.cor("tinta")
+	for e in _versoes():
+		var ev: Dictionary = Relacoes.dados().acontecimentos[e]
+		y = Folha.escreve(_list, str(ev.nome), 0, y, Folha.PAGINA_W, Folha.cor("destaque"), Folha.TITULO)
+		for p in _versoes()[e]:
+			y = Folha.escreve(_list, "O povo %s: \"%s\"" % [Relacoes.povo(p).nome, ev.lados[p]], 0, y + Folha.PAUTA, Folha.PAGINA_W, tinta)
+		y += Folha.PAUTA
+	_close_page(_list, y)
+	y = _anotacoes(_detail, "O que eu entendi", "conhecimento", PAGE_TOP)
 	_close_page(_detail, _anotacoes(_detail, "O que combina", "conexao", y))
+
+# A mesma história contada por mais de um povo: só aí vale anotar
+func _versoes() -> Dictionary:
+	var l := Relacoes.lados_ouvidos()
+	for e in l.keys():
+		if l[e].size() < 2:
+			l.erase(e)
+	return l
 
 func _anotacoes(pagina: Control, titulo: String, registro: String, y: float) -> float:
 	var ids: Array = GameData.discoveries[registro].keys()

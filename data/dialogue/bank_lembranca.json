@@ -1,6 +1,6 @@
 {
  "intent": "lembranca",
- "count": 83,
+ "count": 91,
  "entries": [
   {
    "id": "lemb_01",
@@ -909,6 +909,94 @@
    },
    "weight": 1,
    "tipo": "noticia"
+  },
+  {
+   "id": "lemb_povo_01",
+   "intent": "lembranca",
+   "text": "Ainda tenho guardado o que você me deu {mem_when}.",
+   "tags": {
+    "mem": "self",
+    "deed": "presente"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_povo_02",
+   "intent": "lembranca",
+   "text": "Aquilo que você me trouxe {mem_when}... Foi bom. Pronto, falei.",
+   "tags": {
+    "mem": "self",
+    "deed": "presente"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_povo_03",
+   "intent": "lembranca",
+   "text": "Contaram que você anda deixando presente por aí. Gostei de saber.",
+   "tags": {
+    "mem": "other",
+    "deed": "presente"
+   },
+   "weight": 1,
+   "tipo": "noticia"
+  },
+  {
+   "id": "lemb_povo_04",
+   "intent": "lembranca",
+   "text": "Falaram bem de você. Por uma coisa pequena, mas falaram.",
+   "tags": {
+    "mem": "other",
+    "deed": "agradou"
+   },
+   "weight": 1,
+   "tipo": "noticia"
+  },
+  {
+   "id": "lemb_povo_05",
+   "intent": "lembranca",
+   "text": "Soube do que você fez {mem_when}. Por aqui, isso conta.",
+   "tags": {
+    "mem": "other",
+    "deed": "agradou"
+   },
+   "weight": 1,
+   "tipo": "noticia"
+  },
+  {
+   "id": "lemb_povo_06",
+   "intent": "lembranca",
+   "text": "Andam comentando uma coisa que você fez. E não foi elogio.",
+   "tags": {
+    "mem": "other",
+    "deed": "ofendeu"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_povo_07",
+   "intent": "lembranca",
+   "text": "Teve gente que não gostou do que você fez {mem_when}. Presta atenção onde pisa.",
+   "tags": {
+    "mem": "other",
+    "deed": "ofendeu"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_povo_08",
+   "intent": "lembranca",
+   "text": "Disseram que você saiu de {mem_place} com guarda dos dois lados.",
+   "tags": {
+    "mem": "other",
+    "deed": "expulso"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
   }
  ]
 }

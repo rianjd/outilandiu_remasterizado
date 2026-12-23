@@ -161,6 +161,7 @@ func show_message(text: String, duration: float = 2.0) -> void:
 	lbl.add_theme_color_override("font_outline_color", Color("0b090e"))
 	lbl.add_theme_constant_override("outline_size", 8)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_pop_in(lbl, duration)
 
 # Aviso pequeno e discreto (ex.: "Jogo salvo")

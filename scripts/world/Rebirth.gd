@@ -23,6 +23,7 @@ static func renasce(mgr: NpcManager) -> void:
 	GameData.village_rep = {}
 	GameData.village_grave = {}
 	GameData.rep_day = -1
+	GameData.world_flags.erase("avisos")
 	# o feito continua na boca do povo, mas foi outra pessoa que fez
 	for ev in GameData.world_log:
 		if WorldMemory.about_player(ev):

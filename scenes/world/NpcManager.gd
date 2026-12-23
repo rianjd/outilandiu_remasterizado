@@ -45,6 +45,7 @@ var npcs := {}                    # id -> VillagerNpc (nós ativos)
 var bank: DialogueBank
 var dialogue: DialogueBox
 var quests: QuestSystem            # posto pelo World depois do setup
+var rua := Forasteiros.new(self)   # guarda e forasteiro, o que se vê na rua, encontros
 var total_defs := 0
 var loaded := false               # identidades já lidas (a leitura roda numa thread)
 var ready_for_game := false       # recursos visuais e caminhos iniciais preparados
@@ -867,6 +868,7 @@ func _tick() -> void:
 		_day = day_number()
 		new_day(_day)
 	_update_wary()
+	rua.tick(TICK)
 	_update_ambient_chat()
 	_track_place(p)
 	# remove: longe, ou entrou em casa
@@ -1269,6 +1271,7 @@ func context(npc: VillagerNpc) -> Dictionary:
 		ctx["player_recent"] = "helped_npc"
 	# estado para as condições de conversa (DialogueRules)
 	var req = s.flags.get("request")
+	Relacoes.contexto(self, npc, ctx)
 	ctx["trust"] = s.trust
 	ctx["grieving"] = lost != null
 	ctx["talk_days"] = s.talk_days
@@ -1353,6 +1356,8 @@ static func _fits(e: Dictionary, ctx: Dictionary) -> bool:
 
 # Fala solta ao passar perto (balão): tópico _idle, se houver
 func bark_line(npc: VillagerNpc) -> String:
+	if context(npc).fechado:      # não fala com quem é de fora
+		return ""
 	var sit := situation_line(npc)
 	return fala(npc, sit) if sit != "" else str(run_topic(npc, "_idle", false).get("text", ""))
 
@@ -1659,6 +1664,10 @@ var _chat_cd := {}
 # conversas marcadas na missão (convos do QuestSystem).
 const AMBIENT_CHAT := false
 
+func livre_para_falar(n: VillagerNpc) -> bool:
+	return n.visible and not n.inside and not n.talking and n.state.alive and not n.bubble.showing() \
+		and not n.block.has("quest") and n.fight_target == null and n.escort_to == Vector2.INF
+
 func _update_ambient_chat() -> void:
 	if not AMBIENT_CHAT:
 		return
@@ -1669,9 +1678,7 @@ func _update_ambient_chat() -> void:
 	var pp := player.global_position
 	var now := Time.get_ticks_msec()
 	var free := func(n) -> bool:
-		return is_instance_valid(n) and n.visible and not n.inside and not n.talking and n.state.alive \
-			and n._path.is_empty() and not n.bubble.showing() and not n.block.has("quest") \
-			and n.fight_target == null and int(_chat_cd.get(n.def.id, 0)) < now
+		return is_instance_valid(n) and livre_para_falar(n) and n._path.is_empty() and int(_chat_cd.get(n.def.id, 0)) < now
 	for id in npcs:
 		var a: VillagerNpc = npcs[id]
 		if not free.call(a) or a.global_position.distance_to(pp) > CHAT_HEAR:
@@ -1854,6 +1861,15 @@ func resume_hostility(vid: String, ms := HOSTILE_MS) -> void:
 	_hostile_village = vid
 	_hostile_until = Time.get_ticks_msec() + ms
 	_call_guards(null)
+
+# Fugiu dos guardas que o levavam (rendido ou posto para fora): cai a reputação e volta a caçada
+func escort_fled(vid: String, guardas: Array) -> void:
+	for g in guardas:
+		g.say(_line_or(g, "guard_escort_fled", ["Fugiu! Peguem!", "Volte aqui!"]), 2.5)
+	record_event("escort_fled", {"village": vid}, player.global_position)
+	add_rep(vid, "fled_escort")
+	resume_hostility(vid, HOSTILE_KILL_MS)
+	get_tree().call_group("hud", "show_message", "Você fugiu da escolta! Os guardas estão atrás de você.", 3.0)
 
 # Cria (ou traz) um NPC num ponto agora, fora da rotina de spawn
 func force_spawn(d: NpcDef, at: Vector2) -> VillagerNpc:
@@ -2046,6 +2062,18 @@ func _make_ask_topic(d: NpcDef) -> Dictionary:
 		"label": _ask_label(d),
 		"replies": [{"intent": "person_where", "target": d.id}],
 	})
+
+# O jogador tem missão com alguém desta vila (ou perguntando por ela)
+func quest_in(vid: String) -> bool:
+	if quests == null:
+		return false
+	for qid in quests.active_ids():
+		var de: Array = QuestDB.get_quest(str(qid)).get("actors", {}).values().map(func(a): return str(a.get("npc", "")))
+		for id in de + GameData.quests[qid].get("actors", {}).values():
+			var d := def_of(str(id))
+			if d and d.village == vid:
+				return true
+	return false
 
 func _quest_talk_people(vid: String) -> Array:
 	var out: Array = []
@@ -2386,6 +2414,9 @@ func run_topic(npc: VillagerNpc, topic_id: String, apply := true) -> Dictionary:
 	if t.is_empty():
 		return out
 	out.sobre = flow.sobre_de(t)
+	if apply and bool(t.get("service", false)) and not ctx.serve:      # não atende gente assim
+		out.text = fala(npc, fresh_text(npc, flow.textos.povos.recusa))
+		return out
 	var estranha: Dictionary = flow.fluxo.estranha(npc, ctx, t) if apply else {}
 	if not estranha.is_empty():      # a pergunta continua por responder
 		estranha.text = fala(npc, estranha.text)
@@ -2409,6 +2440,9 @@ func run_topic(npc: VillagerNpc, topic_id: String, apply := true) -> Dictionary:
 				fx["_quest"] = t.quest_id
 			out.end = bool(fx.get("end", false))
 			out.text = (out.text + " " + apply_effects(npc, fx, entry)).strip_edges()
+			if bool(t.get("service", false)) and ctx.fechado:      # atende sem uma palavra
+				out.gesto = flow.povos.gesto(npc, ctx, "servico")
+				out.text = ""
 		break
 	# já tinha perguntado isso: ele nota
 	if apply and npc.state.asked.has(topic_id) and not bool(t.get("repeatable", false)) and not topic_id.begins_with("ask_about:"):
@@ -2418,6 +2452,8 @@ func run_topic(npc: VillagerNpc, topic_id: String, apply := true) -> Dictionary:
 			quests.on_event("talk", {"npc": npc, "topic": topic_id, "env": ctx})
 		npc.state.mark_asked(topic_id, day_number())
 		commit(npc.state)
+		on_act("ask", {"npc": npc.def.id, "morto": out.sobre.any(func(x): return _person_dead(str(x))) \
+			or topic_id.begins_with("ask_about:") and _person_dead(topic_id.trim_prefix("ask_about:"))})
 	return out
 
 # A fala de uma resposta: do banco (intent) ou, se ele não tiver nenhuma que
@@ -2510,6 +2546,8 @@ func apply_effects(npc: VillagerNpc, fx: Dictionary, entry: Dictionary = {}) -> 
 		s.mark_asked(str(fx.vale_por), day_number())
 	if fx.has("evento"):
 		record_event(str(fx.evento), {"npc": npc.def.id}, npc.global_position, [npc.def.id])
+	if fx.has("gatilho"):       # uma fala que ofende ou conquista (reacoes em relacoes.json)
+		PlayerLog.add(str(fx.gatilho), {"npc": npc.def.id})
 	if fx.has("versao"):
 		Discovery.ouviu_versao(str(fx.versao[0]), str(fx.versao[1]), npc.def.id)
 	# promessa de levar o que ele pediu numa história ({"promete": id da história})
@@ -2600,7 +2638,7 @@ func complete_request(npc: VillagerNpc) -> int:
 	s.flags["helped_day"] = day_number()
 	s.relation_to_player += 5
 	s.mood = "happy"
-	record_event("helped", {"npc": npc.def.id, "item": item, "qty": qty}, player.global_position, [npc.def.id])
+	record_event("helped", {"npc": npc.def.id, "item": item, "qty": qty, "cobrou": bool(req.get("cobrou", false))}, player.global_position, [npc.def.id])
 	add_rep(npc.def.village, "helped")
 	commit(s)
 	request_paid.emit(npc.def.id, coins)
@@ -2704,6 +2742,71 @@ func record_event(type: String, data: Dictionary, pos: Vector2, extra_witness: A
 		s.remember({"type": type, "day": day_number()}.merged(data))
 		commit(s)
 	return ev
+
+# ─── Ofensas e conquistas (reacoes e chaves em data/world/relacoes.json) ─────
+# Uma regra para tudo o que o jogador faz: PlayerLog.add chama aqui. Quem sente é a pessoa com
+# quem foi, ou quem é daquele povo e viu; a relação dela muda, e o que vale para o povo vira notícia.
+func on_act(tipo: String, data: Dictionary) -> void:
+	for r in Relacoes.reacoes(tipo):
+		var sentiu: Array = []
+		for id in _quem_sente(r, data):
+			var s := state(id)
+			var feitas: Dictionary = s.flags.get("reacoes", {})
+			if feitas.has(r.marca) and (r.cada == "vida" or int(feitas[r.marca]) == day_number()) \
+					or not DialogueRules.check(r.quando, data.merged(_ato(def_of(id), s, data))):
+				continue
+			feitas[r.marca] = day_number()
+			s.flags["reacoes"] = feitas
+			s.relation_to_player += int(r.valor)
+			commit(s)
+			sentiu.append(id)
+			var n = npcs.get(id)
+			if is_instance_valid(n):
+				n.reage(str(r.get("gesto", "")), player.global_position)
+		if sentiu.is_empty():
+			continue
+		if r.has("diz"):
+			Caption.say(str(r.diz))
+		if r.get("aviso", false):
+			rua.gasta_aviso()
+		if r.vale == "povo":
+			_noticia_do_povo(r, sentiu)
+
+func _quem_sente(r: Dictionary, data: Dictionary) -> Array:
+	var serve := func(d: NpcDef) -> bool:
+		return d != null and Relacoes.forasteiro(d) and (r.povo == Relacoes.canon(d.species) if r.has("povo") else r.chave in Relacoes.temperamento(d.species).destrava)
+	var out: Array = [str(data.npc)] if data.has("npc") and serve.call(def_of(str(data.npc))) else []
+	if data.has("npc") and (r.vale == "pessoa" or out.is_empty()):
+		return out
+	var p: Vector2 = player.global_position
+	for id in npcs:
+		var n: VillagerNpc = npcs[id]
+		if is_instance_valid(n) and not id in out and serve.call(n.def) and n.visible and not n.inside and is_awake(n) \
+				and (n.global_position.distance_to(p) < r.ouve if r.has("ouve") else sees(n, p, WorldMemory.WITNESS_RANGE)):
+			out.append(id)
+	return out
+
+# O que as condições de uma reação podem olhar, além do que veio no gatilho
+func _ato(d: NpcDef, s: NpcState, data: Dictionary) -> Dictionary:
+	var p: Vector2 = player.global_position
+	var n = npcs.get(d.id)
+	var freg: Dictionary = s.flags.get("fregues", {})
+	return {"talk_days": s.talk_days, "role": d.role, "phase": phase_tag(hour()), "threat_nearby": _threat_near(p),
+		"em_vila": village_at(p) == d.village, "perto": n.global_position.distance_to(p) if is_instance_valid(n) else 0.0,
+		"comida": int(data.get("item", 0)) in ShopConfig.FOOD, "fregues": int(freg.get("dias", 0)), "compras_hoje": int(freg.get("hoje", 0))}
+
+# Uma notícia por dia de cada coisa, em cada vila
+func _noticia_do_povo(r: Dictionary, sentiu: Array) -> void:
+	var d := def_of(sentiu[0])
+	var tipo := "agradou" if r.tipo == "conquista" else "ofendeu"
+	var dados := {"povo": Relacoes.canon(d.species), "valor": int(r.valor), "marca": r.marca, "village": d.village}
+	if not GameData.world_log.any(func(ev): return ev.type == tipo and int(ev.day) == day_number() and ev.data == dados):
+		record_event(tipo, dados, player.global_position, sentiu)
+
+# Presente aceito: conta para quem viu e vale passe livre na vila até o fim do dia
+func da_presente(data: Dictionary, onde: Vector2) -> void:
+	rua.passe(str(data.village))
+	record_event("presente", data, onde, [data.npc] if data.has("npc") else [])
 
 func is_awake(n: VillagerNpc) -> bool:
 	return n.state.alive and n.state.health > 0.0
@@ -3127,22 +3230,22 @@ func shop_wants(npc: VillagerNpc) -> Dictionary:
 
 func shop_buy(npc: VillagerNpc, id: int) -> bool:
 	var vid: String = npc.def.village
-	var price := ShopConfig.buy_price(id, vid)
+	var price := Relacoes.preco(self, npc.def, id, true)
 	if int(shop_stock(npc).get(id, 0)) <= 0 or player.money < price:
 		return false
 	player.money -= price
 	var st: Dictionary = npc.state.flags.shop.stock
 	st[id] = int(st.get(id, st.get(str(id), 0))) - 1
 	player.call("collect_item", id, 1)
-	PlayerLog.add("buy", {"village": vid, "npc": npc.def.id, "item": id}, 1)
 	_shop_customer(npc)
+	PlayerLog.add("buy", {"village": vid, "npc": npc.def.id, "item": id}, 1)
 	return true
 
 func shop_sell(npc: VillagerNpc, id: int) -> bool:
 	var vid: String = npc.def.village
 	if not id in ShopConfig.of(npc.def).get("buys", []) or not player.remove_item(id, 1):
 		return false
-	player.money += ShopConfig.sell_price(id, vid)
+	player.money += Relacoes.preco(self, npc.def, id, false)
 	PlayerLog.add("sell", {"village": vid, "npc": npc.def.id, "item": id}, 1)
 	# comida vendida enche a despensa da vila (3 = +1); na fome conta como ajuda
 	if id in ShopConfig.FOOD and GameData.village_sim.has(vid):
@@ -3159,6 +3262,11 @@ func shop_sell(npc: VillagerNpc, id: int) -> bool:
 # freguês: uma vez por dia, a relação sobe um pouco
 func _shop_customer(npc: VillagerNpc) -> void:
 	var today := day_number()
+	var freg: Dictionary = npc.state.flags.get("fregues", {"dias": 0, "dia": -1, "hoje": 0})
+	if int(freg.dia) != today:
+		freg = {"dias": int(freg.dias) + 1, "dia": today, "hoje": 0}
+	freg.hoje = int(freg.hoje) + 1
+	npc.state.flags["fregues"] = freg
 	if int(npc.state.flags.get("customer_day", -1)) != today:
 		npc.state.flags["customer_day"] = today
 		npc.state.relation_to_player += 1

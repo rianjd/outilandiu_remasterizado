@@ -100,7 +100,7 @@ MAPAS = {"nodes", "actors", "vars", "places", "convos", "quest", "quest_node", "
          "fatos", "volta", "rede", "lacos", "routines", "biomas", "tipos", "dentro", "simples", "lembrancas", "geral", "notas", "pontes", "convites", "padrao", "pedido", "equip",
          "descoberta", "conhecimento", "conexao",
          "especies", "nomes", "varia",
-         "chaves", "temperamentos", "povos", "tons", "acontecimentos", "lados", "aliases"}
+         "quando", "chaves", "temperamentos", "povos", "tons", "acontecimentos", "lados", "aliases"}
 TIPOS = {  # nome do campo -> tipos aceitos, em qualquer arquivo
     "id": (str,), "x": (int, float), "y": (int, float), "radius": (int, float), "qty": (int,), "text": (str, list), "label": (str, list), "title": (str,),
     "place": (str,), "from": (int, float, str), "to": (int, float, str), "weight": (int, float), "kind": (str,), "desde": (int,), "mem": (list, str), "mora": (bool,),
@@ -221,7 +221,7 @@ def casas():
 
 # ─── Condições e efeitos (falas e missões) ───────────────────────────────────
 
-_regras = fonte("scenes/world/NpcManager.gd", "scenes/world/QuestSystem.gd", "scripts/npc/Dialogue*.gd", "scripts/quest/QuestRules.gd")
+_regras = fonte("scenes/world/NpcManager.gd", "scenes/world/QuestSystem.gd", "scripts/npc/Dialogue*.gd", "scripts/npc/Relacoes.gd", "scripts/quest/QuestRules.gd")
 COND = set(re.findall(r'"(\w+)":|\bctx\["(\w+)"\] =|\b(?:ctx|env)\.(\w+) =', _regras))
 COND = {k for tres in COND for k in tres if k} | {k for l in re.findall(r'^\t+((?:"\w+",? ?)+):', _regras, re.M) for k in re.findall(r"\w+", l)}
 FLUXO = ARQ["data/world/descobertas.json"]
@@ -401,6 +401,8 @@ def povos():
     import relacoes
     cidades = {v: l.get("especie") for v, l in ARQ["data/world/nascimentos.json"]["lugares"].items()}
     for x in relacoes.confere(ARQ["data/world/relacoes.json"], RACAS, cidades, OFICIOS, NUM_ITENS):
+        acha(*x)
+    for x in relacoes.confere_reacoes(ARQ["data/world/relacoes.json"], NO_CODIGO, NUM_ITENS):
         acha(*x)
 
 

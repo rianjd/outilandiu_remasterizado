@@ -179,6 +179,7 @@ func chop_hit(player: Node2D) -> void:
 		t.tween_property(sprite, "rotation", 0.0, 0.1)
 		return
 	_fall(side)
+	PlayerLog.add("arvore")
 	felled_msec = Time.get_ticks_msec()
 	_set_solid(false)
 	var world := get_tree().get_first_node_in_group("world")
