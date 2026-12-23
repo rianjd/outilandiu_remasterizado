@@ -2,6 +2,7 @@
 
 Como cada povo trata os outros antes de conhecer a pessoa, e por quê. Os números, os pares e as frases ficam em
 `data/world/relacoes.json`; este texto conta a história por trás deles. Povos e corpos: `RACAS_E_POVOS.md`.
+O que isso muda no dia a dia, em cem pontos: `CEM_PONTOS_DOS_POVOS.md`.
 
 - **Isto é costume, não destino.** Um povo não é bom nem mau, e a pessoa vale mais que o povo dela. Tharion está cheia de
   amizades que esta tabela não prevê: a guarda Vera, humana, é amiga da Ala, vultari.

@@ -3,15 +3,10 @@
 ## >>> PAROU AQUI (23/12/2026, fim do expediente)
 **No jogo e testado (640 OK, save antigo abre):** 25 espécies com corpo próprio, uma espécie por cidade (só a capital mistura), machado novo, desenho novo dos goblins, queda da morte corrigida, conversa de longe com quem atende em balcão, bancada ou barraca.
 
-**Pronto pela metade, só nas cópias da máquina do trabalho (`~/.cache/outilandiu-agentes`, não vão para o GitHub):**
-- `criaturas` (branch criaturas, 02a70d9): ogro, minotauro, morte dos esqueletos e goblins ligados na mina, dano no quadro do acerto. Falta UM teste: "golpe de ogre tira vida no quadro do acerto" (o ogro fica parado a 39 px e não alcança o jogador).
-- `relacoes` (branch relacoes, 9033501): lore e tabela dos 25 povos (parte 1). Mostrar a grade ao usuário antes de seguir; faltam parte 2 (no jogo) e parte 3 (falas por espécie).
-  Grade: `~/.cache/outilandiu-backup/previas_23/relacoes.png`. Perguntas ao usuário (vale a primeira opção até ele responder):
-  1. Humano começa em -40 com vultari e pode virar amigo, ou nunca vira?
-  2. Só o draco é hostil. Quer um segundo povo hostil (sairia da capital)?
-  3. Fada e musgari não falam com mortais até um presente ou cuidado com a mata. Pode?
-  4. Ferrugem (Forjapreta) atende por gesto até a primeira troca, menos o líder. Pode?
-  5. O desprezo aos vultari vem de uma represa que a coroa antiga de Tharion fez e rompeu. Combina com a origem da capital?
+**Juntado em 23/12 à noite (casa):**
+- `criaturas`: ogro, minotauro, morte dos esqueletos e goblins na mina, com o dano no quadro do acerto.
+- `relacoes`, parte 1: lore e tabela dos 25 povos. **Grade aprovada pelo usuário.** Ele achou pouco só 5 pontos e pediu uns 100: estão em `docs/lore/CEM_PONTOS_DOS_POVOS.md`, esperando ele ler.
+- Falta: parte 2 (no jogo, com os 100 pontos virando dado) e parte 3 (falas por espécie). Instruções em `docs/agentes/TAREFA_RELACOES.md`.
 
 Tudo sobre os agentes (regras, tarefas, estado): `docs/agentes/PASSAGEM.md`.
 

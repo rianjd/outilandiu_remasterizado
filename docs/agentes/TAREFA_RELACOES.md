@@ -30,3 +30,6 @@ Leia antes: `REGRAS.md` (mesma pasta). **Exceção às regras: você PODE editar
 ## Conferir
 `tools/check_dados.py` e `tools/check_dialogos.py` em 0 (acrescente: toda espécie com temperamento e voz; todo par com razão; nenhuma espécie sem fala; nenhuma missão bloqueada pela relação). `rodar.sh smoke` sem FAIL, com testes novos de: valor inicial por par, teto, melhora, mesma espécie, save antigo.
 Leia pouco: consulte com `graphify query`, `grep` e `jq`, imprima totais, nunca um banco inteiro. Commit por parte.
+
+## Depois da parte 1 (23/12, usuário)
+Grade aprovada. Ele quer cerca de 100 pontos, não 5: `docs/lore/CEM_PONTOS_DOS_POVOS.md`. Nas partes 2 e 3 eles viram dado (o que ofende, o que conquista, o que não conta), lido por uma regra só, sem caso por povo no código.
