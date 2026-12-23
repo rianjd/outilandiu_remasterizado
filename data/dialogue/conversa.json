@@ -43,8 +43,8 @@
 "povos": {
  "recusa": ["Para você, hoje não tem nada.", "Guarda a sua moeda. Aqui ela não serve.", "Está fechado. Para você, está fechado."],
  "presente": {"fala": "Trouxe isto para você. ({item})", "r": ["Para mim? Eu não esperava. Obrigad{o}.", "Isso é daqui. Como você sabia?", "Eu aceito. E não vou esquecer de quem veio."]},
- "sinais": {"fala": "Me ensina os sinais dos {muitos}?", "r": ["Mão aberta é paz. Duas batidas, sim. Uma só, não. O resto você pega olhando.", "Primeiro o peito, depois a palma. Isso. Agora eles sabem que você quer ouvir."]},
- "verdade": {"fala": "Me contaram uma coisa sobre os {muitos}.", "r": ["Isso não foi o que me ensinaram. Repete, por favor. Devagar.", "Então a gente ficou com raiva de quem não devia, esse tempo todo.", "Eu não queria acreditar. Mas encaixa. Encaixa tudo."], "recusa": ["Não quero ouvir isso. Muito menos de você.", "Eu mal te conheço, e você vem falar disso?"]},
+ "sinais": {"fala": "Me ensina os sinais do povo {povo}?", "r": ["Mão aberta é paz. Duas batidas, sim. Uma só, não. O resto você pega olhando.", "Primeiro o peito, depois a palma. Isso. Agora eles sabem que você quer ouvir."]},
+ "verdade": {"fala": "Me contaram uma coisa sobre o povo {povo}.", "r": ["Isso não foi o que me ensinaram. Repete, por favor. Devagar.", "Então a gente ficou com raiva de quem não devia, esse tempo todo.", "Eu não queria acreditar. Mas encaixa. Encaixa tudo."], "recusa": ["Não quero ouvir isso. Muito menos de você.", "Eu mal te conheço, e você vem falar disso?"]},
  "lado": {"fala": "O que o seu povo conta dos tempos antigos?", "outro": "E tem mais alguma história dessas?"},
  "prova": {"fala": "E o que quase ninguém conta disso?"},
  "noticia": {"fala": "Trago notícia de {lugar}.", "r": ["Senta e conta desde o começo. Notícia de {lugar} vale o meu tempo.", "De {lugar}? Isso ninguém tinha me dito ainda. Bom saber."]},

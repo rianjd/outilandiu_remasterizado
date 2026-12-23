@@ -313,10 +313,11 @@ func _process(delta: float) -> void:
 		return
 	var hour: float = manager.hour()
 	var b: Dictionary = manager.block_for(def, hour)
-	if _block_key(b) != _block_id:
+	var escoltando := escort_to != Vector2.INF and not inside and state.alive
+	if _block_key(b) != _block_id and not escoltando:      # a rotina espera: trocaria o caminho da escolta
 		_change_block(b)
 	_update_player_proximity(delta)
-	if escort_to != Vector2.INF and not inside and state.alive:
+	if escoltando:
 		_escort_step(delta)
 		return
 	if inside or not state.alive:
@@ -758,7 +759,7 @@ func talk_range() -> float:
 	return ATTEND_RANGE if attending() else TALK_RANGE
 
 func can_interact(player: Node2D) -> bool:
-	return visible and not inside and not talking and global_position.distance_to(player.global_position) < talk_range()
+	return visible and not inside and not talking and not manager.dialogue.is_open() and global_position.distance_to(player.global_position) < talk_range()
 
 func interact(player: Node2D) -> void:
 	_face(player.global_position)

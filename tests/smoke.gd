@@ -75,6 +75,9 @@ func _check_lados() -> void:
 # corpo fica até a morte acabar
 func _test_golpes(player: Player, spawner: Node) -> void:
 	_check_lados()
+	var mgr = spawner.world.npc_manager       # só os dois na luta: guarda de passagem vira alvo da criatura
+	mgr.process_mode = Node.PROCESS_MODE_DISABLED
+	mgr._despawn_all()
 	for t in EnemyConfig.ENEMIES:
 		player.health = player.max_health
 		player.is_noc = false
@@ -114,6 +117,7 @@ func _test_golpes(player: Player, spawner: Node) -> void:
 			e.queue_free()
 	player.health = player.max_health
 	player.is_noc = false
+	mgr.process_mode = Node.PROCESS_MODE_INHERIT
 
 # Corpo mais largo que um tile (ogro, minotauro): a pegada inteira cabe no caminho
 func _check_pegadas(nav: NavService, base: Vector2, rng: RandomNumberGenerator) -> void:

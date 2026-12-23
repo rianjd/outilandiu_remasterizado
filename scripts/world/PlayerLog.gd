@@ -192,15 +192,15 @@ static func describe(e: Dictionary) -> String:
 		"arvore": s = "Derrubou uma árvore"
 		"largou": s = "Deixou %s falando" % _npc(d.get("npc", ""))
 		"presente": s = "Deu %s de presente" % item
-		"sinais": s = "Aprendeu os sinais dos %s" % str(Relacoes.povo(str(d.get("id", ""))).get("muitos", ""))
-		"ouviu_lado": s = "Ouviu de %s uma história antiga" % _npc(d.get("npc", ""))
+		"sinais": s = "Aprendeu os sinais do povo %s" % str(Relacoes.povo(str(d.get("id", ""))).get("nome", ""))
+		"ouviu_lado": s = "Ouviu de %s: %s" % [_npc(d.get("npc", "")), Relacoes.dados().acontecimentos[str(d.id).get_slice(".", 0)].nome]
 		"prova", "verdade": s = "%s uma verdade: %s" % ["Ouviu" if str(e.t) == "prova" else "Contou", _prova(str(d.get("prova", d.get("id", ""))))]
 		"noticia": s = "Levou notícia a %s" % _npc(d.get("npc", ""))
 		"mostrou": s = "Abriu a bolsa para %s" % _npc(d.get("npc", ""))
 		"avisado": s = "Ouviu um aviso para sair de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"recuou": s = "Ouviu o aviso e saiu de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"expulso": s = "Foi levado até o portão de %s" % WorldMemory.place_name(str(d.get("village", "")))
-		"agradou", "ofendeu": s = "%s os %s" % ["Agradou" if str(e.t) == "agradou" else "Ofendeu", str(Relacoes.povo(str(d.get("povo", ""))).get("muitos", ""))]
+		"agradou", "ofendeu": s = "%s o povo %s" % ["Agradou" if str(e.t) == "agradou" else "Ofendeu", str(Relacoes.povo(str(d.get("povo", ""))).get("nome", ""))]
 		"new_day": s = "Começou o dia %d" % int(d.get("day", 0))
 		"saved": s = "Salvou o jogo"
 		_: s = "%s %s" % [str(e.get("t", "")), JSON.stringify(d)]

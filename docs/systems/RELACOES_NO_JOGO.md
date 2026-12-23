@@ -55,7 +55,7 @@ forasteiro: ninguém barra, segue nem escolta.
 | Aviso | `avisado` {village, n} | `avisado` (quem viu; perto; 5) | nada | o guarda conta para a casa e o trabalho |
 | Recuou depois do aviso | `recuou` {village, avisos, npc} | `agradou`, se o povo escuta | relação do guarda | idem |
 | Escolta para fora | `expulso` {village} | `expulso` (quem viu; ligadas; 20) | nada | a vila e as ligadas comentam; naquele dia, um aviso só |
-| Ficar depois da escolta | `escort_fled` (já existia) | `escort_fled` (já existia) | nada | reputação cai e os guardas caçam; render-se continua valendo |
+| Fugir da escolta, ou deixar os guardas esperando 20 s | `escort_fled` (já existia) | `escort_fled` (já existia) | nada | reputação cai e os guardas caçam; render-se continua valendo |
 | Largar a conversa | `largou` {npc, como, no_meio} | nada | `flags.largou` (já existia) | só a pessoa |
 | Notícia de fora | `noticia` {npc, de} | nada | relação | só a pessoa |
 | Mostrar a bolsa | `mostrou` {npc} | nada | relação | passe livre na vila naquele dia |

@@ -54,7 +54,7 @@ func _bolsa(npc: VillagerNpc, _ctx: Dictionary) -> Dictionary:
 func _verdade(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	for p in Relacoes.dados().provas:
 		if ctx.do_povo in p.aos_olhos_de and Relacoes.tem_prova(p.id) and not p.id in npc.state.flags.get("provas", []) and not ctx.fechado:
-			return _topico("verdade:" + p.id, textos.verdade.fala.format({"muitos": Relacoes.povo(p.melhora).muitos}), {"say": p.texto})
+			return _topico("verdade:" + p.id, textos.verdade.fala.format({"povo": Relacoes.povo(p.melhora).nome}), {"say": p.texto})
 	return {}
 
 # Ensina os sinais de um povo que fala por gestos
@@ -64,7 +64,7 @@ func _sinais(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	for k in Relacoes.dados().povos:
 		if ctx.do_povo in Relacoes.povo(k).get("interpretes", []) and "sinais" in Relacoes.temperamento(k).destrava \
 				and k != Relacoes.jogador() and not PlayerLog.has_tag("sinais:" + k):
-			return _topico("sinais:" + k, textos.sinais.fala.format({"muitos": Relacoes.povo(k).muitos}))
+			return _topico("sinais:" + k, textos.sinais.fala.format({"povo": Relacoes.povo(k).nome}))
 	return {}
 
 # Só para o povo que gosta de notícia, e só a que ele ainda não ouviu

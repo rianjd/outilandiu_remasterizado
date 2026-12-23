@@ -285,6 +285,13 @@ func escolta() -> void:
 		var portao: Vector2 = r._portao
 		ck.call("povos: depois do terceiro aviso, dois guardas levam ao portão", r.escolta.size() == 2 and r.escolta.all(func(g): return g.escort_to.distance_to(portao) < 60.0)
 			and portao in WorldPlaces.pontos("drakthar.gate") and mgr.hostile_village() == "", [r.escolta.size(), portao])
+		for i in 10:
+			for g in r.escolta:
+				g._process(0.1)
+		ck.call("povos: a rotina não tira a escolta do caminho do portão", r.escolta.all(func(g): return not g._path.is_empty() and g._path[-1].distance_to(portao) < 90.0),
+			r.escolta.map(func(g): return g._path))
+		passa(30.0)
+		ck.call("povos: quem está ao lado dos guardas não foge, por mais volta que o caminho dê", r.escolta.size() == 2 and mgr.hostile_village() == "")
 		if foge:
 			mgr.player.global_position += Vector2(0, 500)
 			passa(2.0)
@@ -297,6 +304,22 @@ func escolta() -> void:
 			ck.call("povos: chegar ao portão encerra, sem briga e sem perder reputação", r.escolta.is_empty() and gs.all(func(g): return g.escort_to == Vector2.INF)
 				and mgr.hostile_village() == "" and NpcManager.rep_of("drakthar") == 0 and r.registro("drakthar").fora)
 			ck.call("povos: quem voltar hoje tem um aviso só", int(r.registro("drakthar").n) == 2)
+	mgr.end_hostility()
+	# parado: os guardas esperam, e a espera tem fim
+	GameData.world_flags.clear()
+	mgr.rua = Forasteiros.new(mgr)
+	r = mgr.rua
+	mgr.player.global_position = centro("drakthar")
+	guardas("drakthar")
+	passa(1.0)
+	r.registro("drakthar").n = 3
+	passa(25.0)
+	for g in r.escolta:
+		g.global_position = mgr.player.global_position + Vector2(VillagerNpc.ESCORT_WAIT_DIST + 10.0, 0)
+	passa(Relacoes.dados().regras.aviso_espera - 2.0)
+	ck.call("povos: os guardas esperam quem ficou parado", mgr.hostile_village() == "" and r.escolta.size() == 2)
+	passa(3.0)
+	ck.call("povos: não acompanhar a escolta também é fugir", mgr.hostile_village() == "drakthar")
 	mgr.end_hostility()
 
 # 9. presente, bolsa aberta e afeição desarmam o guarda

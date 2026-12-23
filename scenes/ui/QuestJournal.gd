@@ -363,17 +363,17 @@ const COUNT_PT := {"kill": "Inimigos mortos", "talk": "Conversas", "ask": "Pergu
 # entendeu, o que combina com o quê. Sem tarefa nem contagem. A aba só existe
 # depois da primeira descoberta.
 func _show_achados() -> void:
-	_close_page(_list, _anotacoes(_list, "O que eu vi", "descoberta", PAGE_TOP))
-	var y := _anotacoes(_detail, "O que eu entendi", "conhecimento", PAGE_TOP)
-	y = _anotacoes(_detail, "O que combina", "conexao", y)
+	var y := _anotacoes(_list, "O que eu vi", "descoberta", PAGE_TOP)
 	var tinta := Folha.cor("tinta")
 	for e in _versoes():
 		var ev: Dictionary = Relacoes.dados().acontecimentos[e]
-		y = Folha.escreve(_detail, str(ev.nome), 0, y, Folha.PAGINA_W, Folha.cor("destaque"), Folha.TITULO)
+		y = Folha.escreve(_list, str(ev.nome), 0, y, Folha.PAGINA_W, Folha.cor("destaque"), Folha.TITULO)
 		for p in _versoes()[e]:
-			y = Folha.escreve(_detail, "Os %s: %s" % [Relacoes.povo(p).muitos, ev.lados[p]], 0, y + Folha.PAUTA, Folha.PAGINA_W, tinta)
+			y = Folha.escreve(_list, "O povo %s: \"%s\"" % [Relacoes.povo(p).nome, ev.lados[p]], 0, y + Folha.PAUTA, Folha.PAGINA_W, tinta)
 		y += Folha.PAUTA
-	_close_page(_detail, y)
+	_close_page(_list, y)
+	y = _anotacoes(_detail, "O que eu entendi", "conhecimento", PAGE_TOP)
+	_close_page(_detail, _anotacoes(_detail, "O que combina", "conexao", y))
 
 # A mesma história contada por mais de um povo: só aí vale anotar
 func _versoes() -> Dictionary:

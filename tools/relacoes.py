@@ -107,7 +107,7 @@ def confere(d, racas, cidades, oficios, itens):
         # presente: quem destrava com ele tem de gostar de alguma coisa, e quem tem lugar para deixar também
         if ("presente" in temps[p["temperamento"]]["destrava"] or "deixa" in p) and not p.get("presente"):
             out.append(("povo sem presente", k, ""))
-        if not (p["nome"] and p["muitos"]):
+        if not p["nome"]:
             out.append(("povo sem nome", k, ""))
         if p["cidade"] and cidades.get(p["cidade"]) != k:
             out.append(("cidade de outro povo", k, p["cidade"]))

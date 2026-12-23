@@ -14,7 +14,6 @@ const FALA_PERTO := 120.0          # o aviso é dado de perto
 const VER := 1.0                   # s entre duas olhadas
 const ENCONTRO := 6.0              # s entre dois encontros
 const DESCANSO_MS := 60000         # o mesmo NPC não volta a puxar conversa antes disto
-const ANDOU := 16.0                # menos que isto não é sair do lugar
 
 var mgr: NpcManager
 var vila := ""
@@ -25,8 +24,7 @@ var escolta: Array = []
 var _portao := Vector2.INF
 var _espera := 0.0                 # s até o próximo aviso
 var _longe := 0.0
-var _parado := 0.0                 # escolta: s sem chegar mais perto do portão
-var _falta := INF                  # escolta: menor distância até o portão
+var _parado := 0.0                 # escolta: s com os guardas parados à espera dele
 var _ver := 0.0
 var _encontro := 0.0
 var _quieto := 0.0                 # s que o jogador está parado
@@ -187,7 +185,6 @@ func _escolta() -> void:
 	escolta = quem
 	_longe = 0.0
 	_parado = 0.0
-	_falta = INF
 	for i in escolta.size():
 		escolta[i].start_escort(_portao + Justice.ESCORT_SLOTS[i], i)
 	_diz(escolta[0], "escolta")
@@ -204,9 +201,7 @@ func _leva(dt: float) -> void:
 		return
 	var perto: float = escolta.map(func(n): return n.global_position.distance_to(p)).min()
 	_longe = _longe + dt if perto > Justice.FLEE_DIST else 0.0
-	var d := p.distance_to(_portao)
-	_parado = 0.0 if d < _falta - ANDOU or mgr.dialogue.is_open() else _parado + dt
-	_falta = minf(_falta, d) if _parado == 0.0 else _falta
+	_parado = _parado + dt if perto > VillagerNpc.ESCORT_WAIT_DIST and not mgr.dialogue.is_open() else 0.0
 	if _longe >= Justice.FLEE_SECONDS or _parado >= float(Relacoes.dados().regras.aviso_espera):
 		var quem := escolta.duplicate()
 		_fim()
