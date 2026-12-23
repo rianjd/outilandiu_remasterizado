@@ -85,6 +85,14 @@ Variáveis: `{player}`, `{village}`, `{o}` (o/a de quem fala), `{pedido}`, `{abo
 - Chama pelo vínculo ("minha mulher"); pelo nome, só depois que o jogador sabe quem é.
 - Código: `NpcBonds.gd` (carga e casa) e `DialogueBonds.gd` (fala). Regras em `tests/lacos_regras.gd`.
 
+## Os povos
+
+A relação entre as espécies (`docs/systems/RELACOES_NO_JOGO.md`) dá às condições: `afeicao_min`/`afeicao_max` (número),
+`faixa` (odiado, malvisto, neutro, benquisto, de_casa), `cumprimento` (hostil, frio, comum, bom, de_casa), `do_povo` (povo de
+quem fala), `forasteiro`, `fechado` (só gestos). Qualquer número do contexto aceita `_min` e `_max`. O efeito
+`{"gatilho": "nome"}` numa resposta dispara a ofensa ou conquista escrita em `reacoes` (`data/world/relacoes.json`).
+As falas de presente, sinais, verdade, avisos e os gestos ficam em `conversa.json`, `povos`.
+
 ## O Fluxo (descoberta progressiva)
 
 - `data/world/descobertas.json` + `Discovery.gd`: três registros separados. `descoberta` (achou uma referência: nasce de
