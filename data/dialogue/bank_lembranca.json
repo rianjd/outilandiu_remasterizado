@@ -997,6 +997,28 @@
    },
    "weight": 1,
    "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_recado_01",
+   "intent": "lembranca",
+   "text": "Dizem que recado na sua mão chega torto.",
+   "tags": {
+    "mem": "other",
+    "deed": "recado_torto"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_recado_02",
+   "intent": "lembranca",
+   "text": "Soube de um recado que você levou pela metade. A casa inteira comentou.",
+   "tags": {
+    "mem": "other",
+    "deed": "recado_torto"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
   }
  ]
 }

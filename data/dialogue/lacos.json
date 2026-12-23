@@ -1,5 +1,5 @@
 {
- "_nota": "Laços entre NPCs: como um fala do outro. Quem é ligado a quem está em data/world/lacos.json. Em 'lembrancas', a e b contam a mesma coisa cada um do seu jeito (em 'filho', a é quem criou). segredo = um não sabe que o outro conta. Marcas: {outro}/{Outro} minha mulher ou a Lia, {do_outro} {ao_outro}, {ele} {dele} {x}, {teu} sua mulher.",
+ "_nota": "Laços entre NPCs: como um fala do outro. Quem é ligado a quem está em data/world/lacos.json. Em 'lembrancas', a e b contam a mesma coisa cada um do seu jeito (em 'filho', a é quem criou). segredo = um não sabe que o outro conta. Marcas: {outro}/{Outro} minha mulher ou a Lia, {do_outro} {ao_outro}, {ele} {dele} {x}, {teu} sua mulher. recados = o que um pede para levar ao outro (DialogueRecados): diz é quem manda; tudo/boa/outra é o jogador na entrega (sobre quem mandou: {Teu} seu amigo); r_* é quem recebe. so = só entre estes povos.",
  "tipos": {
   "casal": {
    "volta": "casal",
@@ -1284,6 +1284,225 @@
   ],
   "sócio": [
    "Fiz as contas {do_outro} hoje, por costume. Deram certo, e não tinha para quem mostrar."
+  ]
+ },
+ "recados": {
+  "pede": [
+   "Você leva um recado meu {ao_outro}?",
+   {
+    "when": {
+     "jeito": [
+      "calado"
+     ]
+    },
+    "text": "Tenho um recado para {outro}. Você leva?"
+   },
+   {
+    "when": {
+     "jeito": [
+      "falante"
+     ]
+    },
+    "text": "Você que anda por aí tudo: leva um recado meu {ao_outro}?"
+   }
+  ],
+  "levo": {
+   "fala": "Levo. O que eu digo?",
+   "r": [
+    "É {nome}, {oficio}, em {lugar}.",
+    "Procura por {nome}, {oficio}. Mora em {lugar}."
+   ]
+  },
+  "nao": {
+   "fala": "Hoje eu não posso.",
+   "r": [
+    "Tudo bem. Alguém passa por lá.",
+    "Sem problema. Recado sabe esperar."
+   ]
+  },
+  "trago": {
+   "fala": "Trago um recado de {nome}.",
+   "r": [
+    "Recado {do_outro}? Fala.",
+    "{Outro} mandou recado? Estou ouvindo.",
+    {
+     "when": {
+      "jeito": [
+       "medroso"
+      ]
+     },
+     "text": "{Outro}? Aconteceu alguma coisa?"
+    }
+   ]
+  },
+  "cala": {
+   "fala": "Nada, não. Depois eu conto direito.",
+   "r": [
+    "Agora não durmo. Volta logo com isso.",
+    "Recado não se começa e larga no meio. Mas está bem."
+   ]
+  },
+  "soube": [
+   "Seu recado chegou inteiro. {Outro} me contou. Muito obrigad{o}.",
+   "{Outro} soube de tudo por você, até da parte ruim. Fico devendo.",
+   "Você disse tudo, do jeito que eu pedi. Pouca gente faz isso."
+  ],
+  "cobra_mandou": {
+   "boa": [
+    "Você só contou a parte boa. A outra, quem teve de contar fui eu.",
+    "Eu pedi para dizer tudo. Metade do recado ficou no seu bolso."
+   ],
+   "outra": [
+    "{Outro} ouviu de você uma coisa que eu nunca disse. Por quê?",
+    "Eu mandei um recado, e chegou outro. Não te peço mais nada."
+   ],
+   "sumiu": [
+    "O recado não chegou nunca. Se era não, bastava dizer.",
+    "{Outro} não ouviu nada. Eu fiquei esperando resposta feito bob{o}."
+   ]
+  },
+  "cobra_recebeu": {
+   "boa": [
+    "Faltou a metade do recado. A pior. Eu descobri por último.",
+    "Você me poupou, e eu fiz papel de quem não sabia. Não faz mais isso."
+   ],
+   "outra": [
+    "Era tudo mentira, o que você disse {do_outro}. Eu acreditei.",
+    "{Outro} nunca mandou dizer aquilo. Você inventou, e olhando para mim."
+   ],
+   "sumiu": [
+    "Você tinha um recado para mim e não me disse. Soube por outra boca."
+   ]
+  },
+  "textos": [
+   {
+    "id": "divida",
+    "laco": [
+     "amigo",
+     "sócio"
+    ],
+    "diz": "Diz que eu guardei a parte {dele}. E que a metade eu gastei. Diz as duas coisas.",
+    "tudo": "{Teu} guardou a sua parte. Mas gastou a metade.",
+    "boa": "{Teu} guardou a sua parte.",
+    "outra": "{Teu} guardou tudo, e ainda juntou mais.",
+    "r_tudo": "Metade. É mais do que eu esperava. E você me disse as duas coisas.",
+    "r_boa": "Guardou? Então eu já posso contar com isso.",
+    "r_outra": "Juntou mais? {Ele}? Que notícia boa. Vou até comprar uma cabra."
+   },
+   {
+    "id": "visita",
+    "laco": [
+     "amigo",
+     "irmão",
+     "filho",
+     "pai"
+    ],
+    "fora": true,
+    "diz": "Diz que eu penso em ir. E que este ano eu não vou. O joelho não deixa.",
+    "tudo": "{Teu} pensa em vir. Mas este ano não vem. O joelho não deixa.",
+    "boa": "{Teu} pensa em vir.",
+    "outra": "{Teu} vem na próxima lua. Já arrumou as coisas.",
+    "r_tudo": "Eu já tinha arrumado a cama. Tudo bem. Melhor saber agora.",
+    "r_boa": "Pensa em vir? Hoje mesmo eu arrumo a cama.",
+    "r_outra": "Na próxima lua! Vou varrer a casa inteira."
+   },
+   {
+    "id": "cachorro",
+    "laco": [
+     "amigo",
+     "irmão",
+     "filho",
+     "pai",
+     "ex"
+    ],
+    "diz": "Diz que a cadela velha teve cria. E que ela não aguentou. Foi dormindo.",
+    "tudo": "A cadela velha teve cria. Mas ela não aguentou. Foi dormindo.",
+    "boa": "A cadela velha teve cria.",
+    "outra": "A cadela velha teve cria, e corre atrás deles o dia inteiro.",
+    "r_tudo": "Ah. Ela dormia no meu pé. Que bom que você não escondeu.",
+    "r_boa": "Teve cria? Naquela idade? Queria ver a cara dela.",
+    "r_outra": "Correndo! Aquela ali vai enterrar todos nós."
+   },
+   {
+    "id": "razao",
+    "laco": [
+     "rival",
+     "ex"
+    ],
+    "diz": "Diz que {ele} tinha razão daquela vez. E que eu ainda não perdoei.",
+    "tudo": "{Teu} diz que você tinha razão. E que ainda não perdoou.",
+    "boa": "{Teu} diz que você tinha razão.",
+    "outra": "{Teu} diz que já esqueceu tudo.",
+    "r_tudo": "As duas coisas juntas. É a cara {dele}. Pelo menos veio inteiro.",
+    "r_boa": "Disse isso? Com essas palavras? Preciso sentar.",
+    "r_outra": "Esqueceu? {Ele}? Então eu também posso esquecer."
+   },
+   {
+    "id": "martelo",
+    "laco": [
+     "amigo",
+     "sócio",
+     "irmão",
+     "rival"
+    ],
+    "diz": "Diz que eu achei o martelo {dele}. E que o cabo fui eu que quebrei, faz três anos.",
+    "tudo": "{Teu} achou o seu martelo. E confessa que foi quem quebrou o cabo.",
+    "boa": "{Teu} achou o seu martelo.",
+    "outra": "{Teu} diz que o seu martelo sumiu de vez.",
+    "r_tudo": "Três anos me dizendo que era cupim. Conta que eu ri.",
+    "r_boa": "Achou? Eu já comprei outro por causa disso.",
+    "r_outra": "Paciência. Eu gostava daquele martelo."
+   },
+   {
+    "id": "mao",
+    "laco": [
+     "irmão",
+     "filho",
+     "pai",
+     "amigo"
+    ],
+    "diz": "Diz que a tosse passou. E que a minha mão esquerda não fecha mais.",
+    "tudo": "{Teu} não tosse mais. Mas a mão esquerda não fecha.",
+    "boa": "{Teu} não tosse mais.",
+    "outra": "{Teu} nunca teve tanta saúde.",
+    "r_tudo": "A esquerda. É a mão que {ele} usa para tudo. Vou lá esta semana.",
+    "r_boa": "Passou? Que alívio. Eu ia levar remédio, então não levo.",
+    "r_outra": "Saúde, {ele}? Então parou de reclamar. Graças."
+   },
+   {
+    "id": "peixe_cheia",
+    "so": [
+     "dwarf",
+     "ribeirino"
+    ],
+    "laco": [
+     "amigo"
+    ],
+    "diz": "Diz que eu pago o peixe da cheia, com juro. E que me ofendo se a moeda voltar.",
+    "tudo": "{Teu} quer pagar o peixe da cheia, com juro. E se ofende se a moeda voltar.",
+    "boa": "{Teu} manda agradecer o peixe da cheia.",
+    "outra": "{Teu} diz que vocês estão quites.",
+    "r_tudo": "Peixe de cheia não se cobra. A moeda volta, e {ele} que venha brigar aqui.",
+    "r_boa": "Agradecer? Gente de Nerath? Então {ele} adoeceu.",
+    "r_outra": "Quites? Que bom. Eu já não sabia como recusar."
+   },
+   {
+    "id": "moeda_rio",
+    "so": [
+     "ribeirino",
+     "dwarf"
+    ],
+    "laco": [
+     "amigo"
+    ],
+    "diz": "Diz que peixe de cheia não se cobra. E que a moeda {dele} eu joguei no rio.",
+    "tudo": "{Teu} diz que peixe de cheia não se cobra. E jogou a sua moeda no rio.",
+    "boa": "{Teu} diz que peixe de cheia não se cobra.",
+    "outra": "{Teu} guardou a sua moeda, e agradece.",
+    "r_tudo": "No rio? Uma moeda inteira? Agora vou ter de mandar duas.",
+    "r_boa": "Tudo se cobra. Quem não cobra quer alguma coisa, ou é de casa.",
+    "r_outra": "Guardou! Pronto. Hoje eu durmo."
+   }
   ]
  }
 }

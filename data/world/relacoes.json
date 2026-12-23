@@ -106,6 +106,7 @@
 		{"ponto": 31, "povo": "umbrali", "tipo": "ofende", "gatilho": "largou", "quando": {"talk_days_max": 1}, "valor": -3, "vale": "pessoa", "cada": "vida"},
 		{"ponto": 32, "povo": "umbrali", "tipo": "conquista", "gatilho": "visto", "quando": {"parado_min": 20, "perto_max": 64}, "valor": 3, "vale": "pessoa", "cada": "dia", "diz": "Ninguém disse nada, e não fez falta."},
 		{"ponto": 35, "povo": "ribeirino", "tipo": "conquista", "gatilho": "presente", "quando": {"item": 62}, "valor": 4, "vale": "pessoa", "cada": "dia"},
+		{"ponto": 38, "povo": "vultari", "tipo": "conquista", "gatilho": "recado", "quando": {"como": "tudo"}, "valor": 5, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 40, "povo": "musgari", "tipo": "ofende", "gatilho": "arvore", "quando": {}, "valor": -4, "vale": "povo", "cada": "dia", "ouve": 420, "gesto": "para", "diz": "A vila inteira para e se vira para o som."},
 		{"ponto": 41, "povo": "musgari", "tipo": "conquista", "gatilho": "plant", "quando": {}, "valor": 2, "vale": "povo", "cada": "dia"},
 		{"ponto": 47, "povo": "ferano", "tipo": "conquista", "gatilho": "buy", "quando": {"role": "innkeeper", "comida": true, "compras_hoje_min": 2}, "valor": 3, "vale": "pessoa", "cada": "dia"},

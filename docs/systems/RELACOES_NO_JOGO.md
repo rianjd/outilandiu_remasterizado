@@ -150,7 +150,7 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 35 | jogo | presente (peixe) | o jogador ainda não pesca |
 | 36 | fala | | |
 | 37 | fala | | |
-| 38 | falta | não há recado para levar fora de missão | |
+| 38 | jogo | recado + reação a `recado` | |
 | 39 | fala | | |
 | 40 | jogo | reação a `arvore` | |
 | 41 | jogo | reação a `plant` | plantar no toco e regar não existem |
@@ -207,11 +207,11 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 92 | fala | | |
 | 93 | fala | a verdade contada já muda o encontro dos dois | |
 | 94 | jogo | teto do par | |
-| 95 | fala | | |
+| 95 | jogo | recado do anão e do ribeirino | a moeda não vai junto, só o recado |
 | 96 | jogo | teto do par + encontros | |
 | 97 | fala | | |
 | 98 | falta | o teto vale; pôr o nome certo no frasco não existe | |
 | 99 | falta | o jogo não tem calendário com aniversário | |
 | 100 | jogo | lados no diário; a prova só vale na vida em que foi ouvida | |
 
-Funcionam 44, esperam a fala 49, não cabem ainda 7.
+Funcionam 46, esperam a fala 48, não cabem ainda 6.

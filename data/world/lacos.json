@@ -3,6 +3,7 @@
  "simples": {"confia": "confia", "protege": "confia", "consulta": "respeita", "respeita": "confia", "ajuda na roça": "ajuda na roça", "aprendiz": "mestra", "amigo de infância": "amigo de infância", "amiga de infância": "amiga de infância", "acha que ela exagera": "confia"},
  "lacos": [
   {"a": "brasa_tome", "b": "brasa_osvaldo", "kind": "amigo de infância"},
+  {"a": "nerath_villager_16_dunni", "b": "mare_casa_0031_velia", "kind": "amigo", "desde": 9, "mem": ["estrada", "ponte"]},
   {"a": "brasa_brida", "b": "brasa_tome", "kind": "protege"},
   {"a": "brasa_tome", "b": "brasa_villager_lia", "kind": "ajuda na roça"},
   {"a": "brasa_osvaldo", "b": "brasa_brida", "kind": "acha que ela exagera"},

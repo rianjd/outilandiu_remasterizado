@@ -198,6 +198,10 @@ static func describe(e: Dictionary) -> String:
 		"noticia": s = "Levou notícia a %s" % _npc(d.get("npc", ""))
 		"pechinchou": s = "Pediu desconto a %s em %s: %s" % [_npc(d.get("npc", "")), item, {"aceita": "conseguiu", "contra": "conseguiu um pouco",
 			"recusa": "não conseguiu", "ofende": "ofendeu, e o preço subiu"}[str(d.como)]]
+		"recado_pego": s = "Ficou de levar a %s um recado de %s" % [_npc(d.get("other", "")), _npc(d.get("npc", ""))]
+		"recado": s = "Levou a %s o recado de %s, %s" % [_npc(d.get("npc", "")), _npc(d.get("de", "")),
+			{"tudo": "inteiro", "boa": "sem a parte ruim", "outra": "com outras palavras"}[str(d.como)]]
+		"recado_torto": s = "%s soube que o recado de %s não chegou como devia" % [_npc(d.get("npc", "")), _npc(d.get("de", ""))]
 		"mostrou": s = "Abriu a bolsa para %s" % _npc(d.get("npc", ""))
 		"avisado": s = "Ouviu um aviso para sair de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"recuou": s = "Ouviu o aviso e saiu de %s" % WorldMemory.place_name(str(d.get("village", "")))

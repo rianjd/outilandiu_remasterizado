@@ -60,10 +60,10 @@ func _anota(npc: VillagerNpc, id: String, mem: String, sabe := false) -> void:
 func _sabe(npc: VillagerNpc, id: String) -> bool:
 	return bool(contou(npc, id).sabe) or bool(mgr.state(id).flags.get("laco", {}).get(npc.def.id, {}).get("sabe", false))
 
-# Pelo vínculo; pelo nome, só quando o jogador já sabe de quem se trata
-func texto(npc: VillagerNpc, d: NpcDef, s: String, mais := {}) -> String:
+# Pelo vínculo; pelo nome, só quando o jogador já sabe de quem se trata (ou acabou de dizer: `dito`)
+func texto(npc: VillagerNpc, d: NpcDef, s: String, mais := {}, dito := false) -> String:
 	var a := d.article()
-	var nome := mgr.knows_name(d.id) and _sabe(npc, d.id)
+	var nome := dito or mgr.knows_name(d.id) and _sabe(npc, d.id)
 	var dele := chama(npc.def, d)
 	var com := a + " " + (d.display_name if nome else dele)
 	if not nome and dele.begins_with("um"):

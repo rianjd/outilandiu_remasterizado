@@ -32,6 +32,7 @@ var respostas: DialogueReplies
 var fluxo: DialogueFlux            # o Fluxo: o que se descobre e se pergunta
 var lacos: DialogueBonds           # a gente dele (casal, família, amigos)
 var povos: DialoguePovos           # a relação entre os povos (presente, verdade, sinais...)
+var recados: DialogueRecados     # levar notícia de um a outro
 var de_missao := {}                # fatos de que alguma missão precisa: nunca bloqueados
 
 func _init(manager: NpcManager, topicos: DialogueTopics) -> void:
@@ -47,6 +48,7 @@ func _init(manager: NpcManager, topicos: DialogueTopics) -> void:
 	lacos = DialogueBonds.new(self)
 	fluxo = DialogueFlux.new(self, topicos)
 	povos = DialoguePovos.new(self)
+	recados = DialogueRecados.new(self)
 	_fatos_de(QuestDB.all().values())
 
 # Junta os fatos citados em condições e efeitos das missões
@@ -226,8 +228,8 @@ func _materia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	var m := _m_missao(npc, ctx)
 	if not m.is_empty() or str(ctx.relation) == "rival":
 		return NADA if m.is_empty() else m
-	for f in [["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", _m_feito], ["missao", _m_testemunho], ["aviso", _m_vila],
-			["lugar", fluxo.lenda], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]:
+	for f in [["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["aviso", _m_vila],
+			["oficio", recados.pede], ["lugar", fluxo.lenda], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]:
 		m = f[1].call(npc, ctx) if Relacoes.pode(ctx, f[0]) else {}
 		if str(m.get("text", "")) != "":
 			return m
@@ -480,6 +482,7 @@ func menu(npc: VillagerNpc, conversa := {}) -> Array:
 	var out := missoes(npc, ctx)
 	if bool(ctx.request_ready):
 		out.append(mgr.topics().get_topic("entregar"))
+	out.append_array(recados.menu(npc))
 	var aguenta := paciencia(npc) - int(ctx.fala_curta)
 	if n < aguenta and str(ctx.relation) != "rival":
 		out.append_array(povos.menu(npc, ctx))
@@ -556,6 +559,8 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 		return lacos.responde(npc, ctx, fio)
 	if fio.begins_with("povo:"):
 		return povos.responde(npc, ctx, fio)
+	if fio.begins_with("recado:"):
+		return recados.responde(npc, ctx, fio)
 	match fio:
 		"capitulo": return _conta_capitulo(npc, ctx, capitulo(npc, ctx))
 		"novidade": return _conta_fato(npc, ctx, _novos(npc, ctx, ["fonte", "boato"])[0])

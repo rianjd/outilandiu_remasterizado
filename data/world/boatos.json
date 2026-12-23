@@ -28,6 +28,7 @@
 		"presente:lugar": {"peso": 2, "dias": 20, "publico": true},
 		"avisado": {"peso": 1, "dias": 5, "alcance": "perto"},
 		"expulso": {"peso": 3, "dias": 20, "alcance": "ligadas"},
+		"recado_torto": {"peso": 3, "dias": 20, "alcance": "perto"},
 		"verdade": {"peso": 1, "dias": 30, "alcance": "perto"},
 		"spied": {"peso": 1, "dias": 5, "alcance": "perto"},
 		"theft": {"peso": 4, "dias": 30, "fama": -3},
@@ -55,6 +56,12 @@
 		"dias_por_ponto": 1,
 		"dias_por_ponto_grave": 5,
 		"graves": ["kill_npc"]
+	},
+	"recado": {
+		"_nota": "Recado pego (DialogueRecados). prazo: dias até contar como não entregue. descobre: dias até os dois se falarem, na mesma vila e entre vilas. espera: dias até a mesma pessoa pedir outro.",
+		"prazo": 10, "descobre": [3, 6], "espera": 8, "ao_todo": 2, "conversas": 2,
+		"tudo": {"relation": 3, "trust": 5}, "boa": {"relation": 1, "trust": 1}, "outra": {"relation": 1, "trust": 1}, "agradece": {"relation": 3, "trust": 5},
+		"torto": {"boa": {"relation": -2, "trust": -8}, "outra": {"relation": -4, "trust": -15}, "sumiu": {"relation": -2, "trust": -6}}
 	},
 	"promessa": {
 		"_nota": "Pedido aceito: dias combinados e dias a mais em que só cobra. Depois disso é promessa quebrada.",
