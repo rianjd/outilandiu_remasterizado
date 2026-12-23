@@ -1,0 +1,196 @@
+@1;Torak;m;56;ferano;leader;chefe do clã;kb;conta
+>Três famílias querem a mesma pele de urso. Mandei cortar em três. Agora as três estão com raiva de mim, juntas. Resolvido.
+1 Isso funciona sempre? = Funciona enquanto eu for mais fácil de odiar que o vizinho. É o trabalho.
+2 E a sua família? = Minha família dorme na parte de baixo da fila. Chefe que come primeiro, come uma vez só.
+!não enxerga mais de longe e se guia pelo cheiro
+@1;Freya;f;53;ferano;villager;caçadora velha;kh;piada
+>Meu joelho disse que chove. Meu marido disse que não. Já botei a roupa para dentro.
+1 Quem acerta mais? = O joelho. O marido é chefe, o joelho é honesto.
+2 Você ainda caça? = Caço sentada. Escolho bem a pedra, espero. O bicho cansa antes de mim. Não conta que é assim, que perde a graça.
+!caça escondida para não admitir que a perna não aguenta
+@1;Kiro;m;19;ferano;villager;filho do chefe;fk;queixa
+>Todo mundo me dá conselho. Come mais, fala menos, senta reto. Ninguém dá conselho para o filho do ferreiro!
+1 O que você queria fazer? = Correr. Só correr. Sem ser atrás de nada.
+2 Você vai ser chefe depois? = É o que o cheiro da casa diz. Eu mudo de assunto toda vez. Olha, mudei.
+!não quer ser chefe e ainda não achou a hora de falar
+@2;Safa;f;43;ferano;villager;curtidora;bh;queixa
+>Couro novo no varal. Fica do lado de cá, que o vento hoje está contra você.
+1 Que cheiro é esse? = Casca, cinza e coisa que você não quer saber. Depois de vinte anos eu só sinto falta quando viajo.
+2 Qual o segredo do couro bom? = Paciência e uma mentira. A mentira é dizer que está pronto na semana que vem.
+!as mãos estão perdendo a sensibilidade por causa do curtume
+@2;Garr;m;45;ferano;villager;seleiro;cg;conta
+>Costuro sela. Também costuro bola, quando alguém deixa a dele no telhado.
+1 Vocês montam aqui? = Quem tem quatro patas não quer carregar quem tem duas. Vendo para fora.
+2 E as bolas? = São de criança. Digo que sobrou couro. Nunca sobra couro.
+!não tem filhos e queria ter
+@3;Lupa;f;38;ferano;healer;curandeira;fb;irritado
+>Lamber ferida não é tratamento! Digo isso todo santo dia para gente adulta.
+1 E eles escutam? = Escutam. Têm um ouvido ótimo. Obedecer é que é outro órgão.
+2 O que você usa? = Erva amarga e um cone de couro no pescoço. O cone foi ideia minha. Não me agradeceram.
+!lambe as próprias feridas quando ninguém vê
+@4;Ashen;m;41;ferano;innkeeper;estalajadeiro;hf;conta
+>Aqui se come no chão, em roda, da mesma panela. Quem quer mesa está triste ou é de fora.
+1 E quem não gosta de dividir? = Aprende. Ou come o canto frio. Já vi rei comer o canto frio e pedir mais.
+2 O que tem na panela? = O que a caça trouxe. Se perguntam o nome do bicho, eu digo janta.
+!não come carne há três anos
+@4;Mika;f;37;ferano;villager;cozinheira;c;conta
+>Panela no fogo desde ontem. Mexe para lá. Isso.
+1 Desde ontem? = Nunca apago. Esta panela tem doze anos. Só vou pondo.
+2 Doze anos sem lavar? = Eu lavo por fora. Seja feliz e coma.
+!pôs na panela a aliança da mãe, sem querer, e está à espera de quem a encontre
+@5;Brak;m;64;ferano;blacksmith;ferreiro;cb;conta
+>Ponta de lança. Curva não. Reta. Bicho grande não dá tempo de arte.
+1 Faz só arma? = Arma e panela. Panela salva mais gente e ninguém canta sobre ela.
+2 Quantas lanças voltam? = As lanças voltam todas. Eu conto quem vem trazendo.
+!guarda a lança de cada um que não voltou
+@5;Nira;f;24;ferano;villager;aprendiz de ferreira;hk;piada
+>Queimei o rabo na forja. De novo. Não ri. ...Está bem, ri. Todo mundo já riu.
+1 Dói? = No orgulho. E no rabo. Mais no rabo.
+2 Seu mestre ficou bravo? = É meu pai. Ele virou de costas para rir. Achou que eu não vi os ombros.
+!fez uma lança melhor que as do pai e disse que foi sorte
+@6;Rasga;f;33;ferano;guard;guarda do portão;kb;aviso
+>Chega devagar, com as mãos à vista e sem correr. Não é ameaça. É que correr dá vontade.
+1 Vontade de quê? = De correr atrás. A gente se segura, é gente educada. Mas não precisa provocar.
+2 Já correu atrás de alguém? = De um mercador. Meia légua. Ele deixou cair o chapéu e eu só queria devolver.
+!ainda tem o chapéu
+@6;Dente;m;35;ferano;guard;guarda;hs;piada
+>Minha mulher late com os visitantes, eu fico com a parte de sorrir. Olha. Assim. As pessoas correm do mesmo jeito.
+1 É um belo sorriso. = Agradeço a tentativa. São muitos dentes, eu sei. Eu durmo com todos.
+2 Vocês guardam o portão juntos? = Ela guarda o portão. Eu guardo o lanche. Cada um no seu posto.
+!perdeu dois dentes numa queda e pôs dentes de osso no lugar
+@7;Raposa Velha;f;69;ferano;merchant;mercadora;eh;conta
+>Bom preço, garantia nenhuma, histórias de graça. Aceito moeda, pele e fofoca.
+1 Quanto vale uma fofoca? = Depende de quem é a prima. Se for a minha, eu pago em dobro para você esquecer.
+2 Já enganou alguém? = Nunca. As pessoas se enganam na minha frente. Eu só não interrompo.
+!empresta dinheiro sem juros às viúvas do clã
+@8;Farejo;m;47;ferano;villager;rastreador;c;conta
+>Você passou por capim molhado. E por pão. O pão foi há pouco.
+1 Sente tudo isso? = E que dormiu mal. Não precisa contar, eu não pergunto.
+2 Já perdeu um rastro? = Um. O do meu irmão. Choveu três dias.
+!ainda sai a cada chuva para procurar
+@8;Orla;f;44;human;villager;parteira;fg;alegria
+>Nasceram quatro de uma vez! Quatro! O pai desmaiou no segundo e perdeu a melhor parte.
+1 Você não é ferana. = Reparou! Casei com um. No começo eu ouvia metade do que diziam. Agora ouço com o nariz também, só que errado.
+2 Já teve parto difícil? = Já. Falo dos que choram ao nascer. Dos outros eu falo com as mães, e só com elas.
+!perdeu um bebê faz muitos anos e o marido ainda leva flor
+@9;Lobato;m;29;ferano;guard;guarda;kf;alegria
+>Ganhei a corrida do clã! Por um focinho. Literalmente. Mediram.
+1 Quem ficou em segundo? = Minha irmã. Ela diz que espirrou. Ela sempre espirra.
+2 O que ganhou? = O direito de lavar as tigelas de todo mundo. O prêmio é uma lição de humildade. Ninguém me avisou.
+!a irmã deixou ele ganhar
+@9;Rina;f;31;ferano;villager;tamboreira;cg;conta
+>Couro frouxo, som triste. Estou esticando. Põe a mão aqui. Sentiu?
+1 O que o tambor diz? = Três toques, comida. Dois, reunião. Um comprido, nasceu gente.
+2 Aprendeu com quem? = Com a minha avó. Ela batia na mesa e me mandava responder. Ainda respondo, às vezes. Mesa vazia.
+!não corre mais por causa do coração e só a curandeira sabe
+@10;Bodo;m;50;brennan;villager;artesão de botas;fh;piada
+>Fazer bota para ferano é uma aventura. Um tem garra, outro tem casco, e a senhora ali tem opinião.
+1 Como você faz? = Peço para pisar no barro. Copio o buraco. Nunca perguntei o que cada um é, só quanto calça.
+2 Por que ficou aqui? = Meu povo anda. Eu ando nos pés dos outros. É quase igual e molha menos.
+!tem saudade da caravana e guarda a roda da antiga carroça
+@11;Nala;f;27;ferano;villager;pastora;kc;queixa
+>Ovelha não gosta de mim. Olha bem para mim e para a minha família. Eu também não gostaria.
+1 E como pastoreia? = De longe e contra o vento. Elas acham que eu sou uma árvore com fome.
+2 Já teve vontade? = Uma vez. Comi três cebolas até passar. Não ri, foi uma noite longa.
+!deu nome a todas e chora na época da venda
+@12;Turo;m;72;ferano;villager;guardião do totem;cg;conta
+>Cada geração talha uma cara nova. A de baixo ninguém lembra de quem é. Por isso ela é a que segura.
+1 Quem escolhe a cara? = O clã. Briga-se uma lua inteira. Depois eu talho quem eu acho, e todos dizem que ganharam.
+2 A sua vai estar aí? = Quem talha não entra. Mas a cara do meio tem a minha orelha. Olha a esquerda.
+!deixou uma pessoa de fora do totem de propósito e se arrepende
+@12;Miu;f;65;ferano;villager;contadora de linhagens;fb;irritado
+>Não casa com ele! Eu digo sempre! É primo! Todo mundo aqui é primo, por isso eu existo.
+1 Você sabe todas as famílias? = Sete gerações. Pergunta quem é a tataravó de qualquer um. Aposto uma galinha.
+2 Já escondeu um parentesco? = Já fiquei calada diante de um amor bonito. Era primo de longe. Bem de longe. Quase.
+!dois casados do clã são mais próximos do que pensam, e ela não contou
+@13;Zarif;m;40;cauri;villager;caravaneiro;cs;conta
+>Passo três meses aqui, três na estrada. Aqui descanso as costas. Lá descanso os ouvidos.
+1 Eles falam muito? = Falam com o corpo todo. No deserto se gasta uma palavra por dia, e já é festa.
+2 O que você traz? = Sal, vidro, tecido. E uma encomenda que eu nunca abri. Pagam bem para eu não perguntar.
+!a encomenda é remédio para o chefe do clã
+@14;Hiena;f;36;ferano;guard;guarda;hf;piada
+>Rio quando fico nervosa. Imagina o que foi o meu juramento diante do clã inteiro.
+1 Riu muito? = Até a sobremesa. Acharam que era coragem e me deram o posto da muralha.
+2 E na hora do perigo? = Rio mais alto. O bicho não entende e vai embora. Nunca contei que é medo.
+!não riu no dia em que o parceiro morreu e desde então desconfia do próprio riso
+@14;Caco;m;38;ferano;villager;ajudante de cozinha;mg;confissao
+>Todo mundo aqui caça. Eu descasco. Alguém tem que descascar, não é? Diz que sim.
+1 Alguém tem que descascar. = Viu? Eu falo isso em casa. Minha mulher enfrenta javali e eu enfrento cebola. Nós dois choramos.
+2 Nunca quis caçar? = Fui uma vez. O bicho olhou para mim. Pedi desculpa. Fomos embora, cada um para um lado.
+!alimenta uma raposa selvagem atrás do depósito
+@15;Uivo;m;58;ferano;villager;cantador;fg;saudade
+>Ontem cantei a música da minha mãe. A muralha inteira respondeu. Até quem não sabia a letra.
+1 Do que ela fala? = De voltar para casa pelo cheiro da sopa. Toda música boa fala disso, repara.
+2 Ela cantava para você? = Cantava para o meu pai voltar. Ele não voltou. Mas os vizinhos vinham, e a sopa acabava.
+!está ficando surdo
+@16;Corta-Vento;f;34;ferano;guard;guarda da muralha;kc;aviso
+>Da muralha se vê tempestade um dia antes. Hoje não tem. Hoje tem poeira. Amarra um pano.
+1 Quanto tempo fica lá em cima? = Até trocarem. Durmo sentada. Uma orelha dorme, a outra trabalha, e elas revezam.
+2 O que mais se vê de lá? = Quem sai cedo de casa que não é a sua. Eu olho para o horizonte. É para isso que me pagam.
+!sabe de um namoro proibido entre dois clãs
+@F;Mourão;m;48;ferano;farmer;lavrador;bk;queixa
+>Terra vermelha mancha tudo. Planta sai vermelha, mão sai vermelha, e o visitante olha para mim e corre.
+1 O que dá nessa terra? = Pimenta. Abóbora. Teimosia. A teimosia dá o ano inteiro.
+2 Sempre foi lavrador? = Fui caçador. Um dia o bicho era uma mãe com filhote. Voltei, pedi uma enxada. Não gosto de contar.
+!os antigos companheiros de caça ainda o chamam de desertor
+@F;Suma;f;45;ferano;farmer;lavradora;fg;alegria
+>Olha o tamanho desta abóbora! Dormi do lado dela três noites. Mais um pouco e ela paga aluguel.
+1 Dormiu do lado? = Javali. Ele quer a abóbora, eu quero a abóbora. Ganhou quem tem cobertor.
+2 Vão comer quando? = Na festa. Já prometi para cinco famílias. São cinco pedaços do mesmo tamanho, ou tem guerra.
+!prometeu para seis
+casal Torak+Freya 32
+filho Torak+Kiro
+filho Freya+Kiro
+casal Safa+Garr 19
+casal Ashen+Mika 13
+filho Brak+Nira
+casal Rasga+Dente 9
+casal Farejo+Orla 20
+irmao Lobato+Rina
+casal Turo+Miu 44
+casal Hiena+Caco 10
+casal Mourão+Suma 22
+viuvo Brak
+amigo Freya+Raposa Velha 40
+amigo Kiro+Nira 12
+amigo Lupa+Orla 11
+amigo Bodo+Garr 8
+amigo Zarif+Ashen 10
+amigo Nala+Rina 9
+amigo Uivo+Turo 30
+amigo Corta-Vento+Rasga 7
+amigo Mourão+Farejo 18
+rival Raposa Velha+Ashen 9
+%roda;A panela em roda;comida passado;alegria
+f Em Forte Rubro se come em roda, da mesma panela, e quem chega de fora come primeiro.
+>Se te chamarem para a roda da panela, vai. Visita come primeiro. Recusar é dizer que a comida cheira mal, e aqui isso é grave.
+1 Por que a visita primeiro? = Para ela saber que não tem veneno. E para nós sabermos se ela tem modos.
+2 E se eu não tiver fome? = Põe a mão na panela e tira vazia. Todo mundo entende. O que não pode é ficar de pé.
+? De onde vem o costume da roda?
+leader: De um inverno em que dois clãs só tinham uma panela. Comeram juntos de raiva. Na primavera era um clã só.
+innkeeper: Da falta de prato. O resto inventaram depois, porque ficou bonito.
+guard: Quem come de costas para a porta confia em quem está de frente. Eu sento de frente. Alguém tem que sentar.
+*: Ninguém briga com a boca cheia, e todos ouvem o que os outros mastigam. É difícil guardar segredo assim.
++ Já brigaram na roda? = Já. Quem começa lava a panela sem ajuda. É uma panela muito grande.
+%poeira;Terra vermelha;estrada roca;queixa
+f A poeira vermelha das planícies cobre Forte Rubro, e ninguém ali tem roupa branca.
+>Você veio de roupa clara? Olha bem para ela. Despede.
+1 Não sai mais? = Sai para rosa. Tem quem goste. Aqui não se comenta.
+2 Sempre venta assim? = Quando não venta a gente estranha e fica em casa.
+? O que a terra vermelha tem de especial?
+farmer: Segura água embaixo e mente em cima. Parece morta. Cava um braço e está fresca. É boa terra, só é tímida.
+healer: Entra em tudo que é corte. Passo o dia lavando joelho. A cor assusta, a infecção assusta mais.
+blacksmith: Tem ferro nela. Pouco. Já tentei tirar. Gastei mais carvão que o ferro valia, mas a teima estava paga.
+*: Dizem que é de batalha antiga. Minha avó dizia que é só terra, e que gente gosta de pôr sangue em tudo.
++ E como vocês lavam roupa? = Com terra seca, esfregando e sacudindo. Funciona. Não me pergunta por quê.
+%corrida;A corrida do clã;musica;alegria
+f Forte Rubro faz corridas em volta das casas, e quem ganha lava as tigelas de todos.
+>Escuta passo correndo atrás de você? Encosta na parede e deixa passar. É treino, não é ataque.
+1 Treino para quê? = Para a corrida do clã. Uma volta por fora das casas. Vale empurrão, não vale mordida.
+2 Mordida já valeu? = Já. Por isso agora não vale.
+? Quem costuma ganhar a corrida?
+guard: Quem está de folga e dormiu. Eu nunca estou de folga e nunca dormi. Acho muito injusto.
+leader: Ganhei quatro vezes. Contam que me deixaram ganhar. Lavei as tigelas quatro vezes, então alguém riu por último.
+healer: Ninguém. Todos aparecem aqui no dia seguinte. A corrida, quem ganha sou eu, em visita.
+*: Este ano foi por um focinho. Mediram com barbante e discutiram o barbante.
++ Por que o prêmio é lavar tigela? = Porque ganhar sobe à cabeça, e água fria desce.

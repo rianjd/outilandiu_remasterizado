@@ -77,7 +77,7 @@ func _on_quest(qid: String) -> void:
 	var lines: Array = [str(n.get("text", ""))]
 	for o in n.get("objectives", []):
 		lines.append(str(o.get("text", "")))
-	PlayerLog.add("quest", {"quest": qid, "status": st, "node": node, "text": "\n".join(lines)})
+	PlayerLog.add("quest", {"quest": qid, "title": quests.display_title(qid), "status": st, "node": node, "text": "\n".join(lines)})
 
 func _process(delta: float) -> void:
 	if player == null or not is_instance_valid(player):
@@ -115,7 +115,7 @@ func _poll_place(pos: Vector2) -> void:
 			var use := ""
 			var it = world.get("interior")
 			if it and it.get("building") is Dictionary:
-				use = str(it.building.get("kind", it.building.get("use", "")))
+				use = str(it.building.get("use", ""))      # categoria (objetivo "enter" com "building")
 			PlayerLog.add("enter_building", {"use": use})
 		else:
 			PlayerLog.add("exit_building")

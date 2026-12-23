@@ -60,7 +60,7 @@ func connect_to_player(p: Player) -> void:
 
 # Retrato e ícone do golpe acompanham o equipamento (arma ou punho)
 func _refresh_equipment() -> void:
-	portrait.texture = SpeciesConfig.portrait(player.species, player.stage, player.element, player.equip, GameData.player_outfit)
+	portrait.texture = SpeciesConfig.portrait(player.species, player.stage, player.element, player.equip, GameData.player_folha(), GameData.player_look)
 	var weapon := player.equipped("weapon")
 	var icon_path := ItemConfig.get_icon(weapon) if weapon != 0 else ItemConfig.FIST_ICON
 	if ResourceLoader.exists(icon_path):

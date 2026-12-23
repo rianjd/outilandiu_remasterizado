@@ -1,0 +1,1342 @@
+{
+ "version": 1,
+ "village_id": "velmora",
+ "element": "ar",
+ "npcs": [
+  {
+   "id": "velmora_lider",
+   "display_name": "Althea",
+   "role": "leader",
+   "role_label": "reitora",
+   "species": "mage",
+   "sex": "f",
+   "age": 67,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.48,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.55,
+    "generosity": 0.57
+   },
+   "values": [
+    "cidade",
+    "palavra",
+    "paz"
+   ],
+   "knowledge": [
+    "village_affairs",
+    "vizinhos",
+    "rotas"
+   ],
+   "limits": [
+    "não abandona a cidade"
+   ],
+   "seed_phrases": [
+    "Convoquei uma reunião para decidir quando seria a próxima reunião. Ficou para a próxima."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ]
+   },
+   "village": "velmora",
+   "_secret": "não consegue mais fazer nenhum feitiço há um ano",
+   "casa": "velmora_b05"
+  },
+  {
+   "id": "velmora_villager_02_corin",
+   "display_name": "Corin",
+   "role": "villager",
+   "role_label": "catalogador",
+   "species": "mage",
+   "sex": "m",
+   "age": 70,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.48,
+    "temper": 0.55,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pus os livros em ordem de altura. Minha mulher chorou. Não sei se foi de emoção."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ]
+   },
+   "village": "velmora",
+   "_secret": "sabe que a esposa perdeu a magia e finge que não sabe",
+   "casa": "velmora_b05"
+  },
+  {
+   "id": "velmora_merchant_03_edris",
+   "display_name": "Edris",
+   "role": "merchant",
+   "role_label": "livreiro",
+   "species": "mage",
+   "sex": "m",
+   "age": 44,
+   "personality": {
+    "courage": 0.57,
+    "humor": 0.52,
+    "sociability": 0.82,
+    "honesty": 0.3,
+    "temper": 0.54,
+    "generosity": 0.46
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Este aqui é raro. Aquele também. O que está segurando a mesa é comum, e é o melhor dos três."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.1,
+     0.1,
+     0.12
+    ]
+   },
+   "village": "velmora",
+   "_secret": "vende ao mesmo freguês, todo ano, o livro que comprou dele",
+   "casa": "velmora_b07",
+   "trabalho": "velmora_b02"
+  },
+  {
+   "id": "velmora_merchant_04_neris",
+   "display_name": "Neris",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "mage",
+   "sex": "f",
+   "age": 41,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.82,
+    "sociability": 0.5,
+    "honesty": 0.54,
+    "temper": 0.55,
+    "generosity": 0.24
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Mago compra uma pena e quer desconto. Mago compra doze penas e quer entender por que não são treze."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 115
+    },
+    "hair_style": "coque",
+    "outfit": "saia",
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ]
+   },
+   "village": "velmora",
+   "_secret": "guarda dinheiro escondido do marido para comprar uma casa no litoral",
+   "casa": "velmora_b07",
+   "trabalho": "velmora_b02"
+  },
+  {
+   "id": "velmora_villager_05_selene",
+   "display_name": "Selene",
+   "role": "villager",
+   "role_label": "copista",
+   "species": "mage",
+   "sex": "f",
+   "age": 38,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.52,
+    "sociability": 0.27,
+    "honesty": 0.56,
+    "temper": 0.51,
+    "generosity": 0.57
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Não encosta na mesa. A tinta leva um dia para secar e uma respirada para borrar."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.5,
+     0.35,
+     0.45
+    ]
+   },
+   "village": "velmora",
+   "_secret": "escreve poemas nas margens e raspa antes de entregar",
+   "casa": "velmora_b09"
+  },
+  {
+   "id": "velmora_villager_06_lucan",
+   "display_name": "Lucan",
+   "role": "villager",
+   "role_label": "copista",
+   "species": "mage",
+   "sex": "m",
+   "age": 35,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.49,
+    "temper": 0.45,
+    "generosity": 0.45
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Copio com as duas mãos. A direita é mais bonita, a esquerda é mais rápida. As duas têm sono depois do almoço."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "velmora",
+   "_secret": "aceita encomenda de carta de amor e escreve para os dois lados do casal",
+   "casa": "velmora_b10"
+  },
+  {
+   "id": "velmora_villager_07_tavin",
+   "display_name": "Tavin",
+   "role": "villager",
+   "role_label": "encadernador",
+   "species": "mage",
+   "sex": "m",
+   "age": 33,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.49,
+    "sociability": 0.27,
+    "honesty": 0.5,
+    "temper": 0.5,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Costuro livro. Couro de cabra, linha encerada, sete furos. Com seis ele se abre e fala com qualquer um."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "curto",
+    "outfit": "tunica"
+   },
+   "village": "velmora",
+   "_secret": "tem alergia a cola e esconde as mãos",
+   "casa": "velmora_b10"
+  },
+  {
+   "id": "velmora_healer_08_ione",
+   "display_name": "Ione",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "mage",
+   "sex": "f",
+   "age": 48,
+   "personality": {
+    "courage": 0.57,
+    "humor": 0.45,
+    "sociability": 0.45,
+    "honesty": 0.48,
+    "temper": 0.75,
+    "generosity": 0.84
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Atendi três queimaduras e uma sobrancelha. A sobrancelha estava na parede. O dono veio buscar."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "longo",
+    "outfit": "capuz"
+   },
+   "village": "velmora",
+   "_secret": "errou uma dose uma vez e visita a família até hoje sem dizer por quê",
+   "casa": "velmora_b11",
+   "trabalho": "velmora_b04"
+  },
+  {
+   "id": "velmora_villager_09_cyria",
+   "display_name": "Cyria",
+   "role": "villager",
+   "role_label": "aluna",
+   "species": "mage",
+   "sex": "f",
+   "age": 19,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.55,
+    "sociability": 0.82,
+    "honesty": 0.51,
+    "temper": 0.51,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Tenho prova de levitar. Levito a pena, levito a xícara. Só não levito com alguém olhando."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "capuz"
+   },
+   "village": "velmora",
+   "_secret": "já reprovou duas vezes e mandou carta para casa dizendo que passou",
+   "casa": "velmora_b12"
+  },
+  {
+   "id": "velmora_villager_10_nolan",
+   "display_name": "Nolan",
+   "role": "villager",
+   "role_label": "aluno",
+   "species": "mage",
+   "sex": "m",
+   "age": 20,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.55,
+    "honesty": 0.45,
+    "temper": 0.49,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Descobri que dá para dormir de olho aberto. É a coisa mais útil que aprendi aqui."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "velmora",
+   "_secret": "faz as tarefas da colega de casa em troca de comida",
+   "casa": "velmora_b12"
+  },
+  {
+   "id": "velmora_villager_11_rivelia",
+   "display_name": "Rivelia",
+   "role": "villager",
+   "role_label": "dona da pensão",
+   "species": "mage",
+   "sex": "f",
+   "age": 63,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.53,
+    "sociability": 0.43,
+    "honesty": 0.45,
+    "temper": 0.75,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Dois alunos em casa e nenhuma xícara inteira. Compro de madeira agora. Já me puseram fogo em uma."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ]
+   },
+   "village": "velmora",
+   "_secret": "os quartos eram dos filhos, que se mudaram e não escrevem",
+   "casa": "velmora_b12"
+  },
+  {
+   "id": "velmora_innkeeper_12_orsino",
+   "display_name": "Orsino",
+   "role": "innkeeper",
+   "role_label": "estalajadeiro",
+   "species": "mage",
+   "sex": "m",
+   "age": 52,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.47,
+    "temper": 0.46,
+    "generosity": 0.53
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Tenho quarto com janela, quarto sem janela e quarto que às vezes tem janela. O terceiro é mais barato."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "careca",
+    "outfit": "tunica"
+   },
+   "village": "velmora",
+   "_secret": "viu a própria casa de infância pela janela e agora dorme lá às vezes",
+   "casa": "velmora_b13",
+   "trabalho": "velmora_b01"
+  },
+  {
+   "id": "velmora_villager_13_pia",
+   "display_name": "Pia",
+   "role": "villager",
+   "role_label": "cozinheira",
+   "species": "mage",
+   "sex": "f",
+   "age": 47,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.48,
+    "sociability": 0.47,
+    "honesty": 0.45,
+    "temper": 0.75,
+    "generosity": 0.45
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pediram um chá que não fosse muito chá. Servi água quente. Elogiaram."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "tunica"
+   },
+   "village": "velmora",
+   "_secret": "sabe mais de ervas do que a curandeira e nunca disse a ninguém",
+   "casa": "velmora_b13"
+  },
+  {
+   "id": "velmora_blacksmith_14_varek",
+   "display_name": "Varek",
+   "role": "blacksmith",
+   "role_label": "ferreiro de instrumentos",
+   "species": "mage",
+   "sex": "m",
+   "age": 55,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.52,
+    "sociability": 0.27,
+    "honesty": 0.45,
+    "temper": 0.46,
+    "generosity": 0.24
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Não faço espada. Faço compasso, régua, dobradiça de caixa. Espada qualquer um torce."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "careca",
+    "outfit": "capuz"
+   },
+   "village": "velmora",
+   "_secret": "guarda uma espada que fez quando jovem e que matou alguém",
+   "casa": "velmora_b14",
+   "trabalho": "velmora_b03"
+  },
+  {
+   "id": "velmora_guard_15_mirela",
+   "display_name": "Mirela",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "mage",
+   "sex": "f",
+   "age": 31,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.53,
+    "sociability": 0.46,
+    "honesty": 0.57,
+    "temper": 0.75,
+    "generosity": 0.43
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Proibido flutuar acima dos telhados. Está escrito. Em letra grande. E mesmo assim eu passo o dia olhando para cima."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "velmora",
+   "_secret": "pediu aulas em segredo e aprendeu a acender uma vela",
+   "casa": "velmora_b15"
+  },
+  {
+   "id": "velmora_guard_16_tomaz",
+   "display_name": "Tomaz",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "mage",
+   "sex": "m",
+   "age": 37,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.44,
+    "sociability": 0.27,
+    "honesty": 0.56,
+    "temper": 0.45,
+    "generosity": 0.5
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Guardo a porta da biblioteca. Entrou um gato. Não está na lista. Deixei."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.6,
+     0.4,
+     0.3
+    ]
+   },
+   "village": "velmora",
+   "_secret": "nunca entrou na biblioteca porque tem vergonha de não ter estudo",
+   "casa": "velmora_b15"
+  },
+  {
+   "id": "velmora_villager_17_ophelia",
+   "display_name": "Ophelia",
+   "role": "villager",
+   "role_label": "astrônoma",
+   "species": "mage",
+   "sex": "f",
+   "age": 76,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.55,
+    "sociability": 0.82,
+    "honesty": 0.57,
+    "temper": 0.56,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Dormi de dia, vigiei de noite. Uma estrela nova! Ou poeira na lente. Amanhã eu limpo e te digo."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ],
+    "hair_style": "coque",
+    "outfit": "gorro"
+   },
+   "village": "velmora",
+   "_secret": "está perdendo a vista e decorou o mapa do céu para continuar trabalhando",
+   "casa": "velmora_b16"
+  },
+  {
+   "id": "velmora_villager_18_cassian",
+   "display_name": "Cassian",
+   "role": "villager",
+   "role_label": "professor",
+   "species": "mage",
+   "sex": "m",
+   "age": 40,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.53,
+    "sociability": 0.82,
+    "honesty": 0.56,
+    "temper": 0.75,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Um aluno escreveu que a gravidade é um costume. Dei zero. Passei a noite acordando para ver se eu ainda estava na cama."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "velmora",
+   "_secret": "escreveu uma carta de desculpas ao aluno e nunca enviou",
+   "casa": "velmora_b17"
+  },
+  {
+   "id": "velmora_villager_19_elara",
+   "display_name": "Elara",
+   "role": "villager",
+   "role_label": "professora",
+   "species": "mage",
+   "sex": "f",
+   "age": 36,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.82,
+    "sociability": 0.45,
+    "honesty": 0.46,
+    "temper": 0.47,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Meu marido corrige prova gritando. Eu corrijo rindo. As notas dão iguais, mas os meus alunos cumprimentam."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.5,
+     0.35,
+     0.45
+    ]
+   },
+   "village": "velmora",
+   "_secret": "pensa em aceitar um convite para ensinar longe e ainda não contou em casa",
+   "casa": "velmora_b17"
+  },
+  {
+   "id": "velmora_villager_20_vesper_vago",
+   "display_name": "Vesper Vago",
+   "role": "villager",
+   "role_label": "zelador",
+   "species": "mage",
+   "sex": "m",
+   "age": 45,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.51,
+    "sociability": 0.27,
+    "honesty": 0.56,
+    "temper": 0.51,
+    "generosity": 0.54
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Eu trabalho aqui há onze anos. Você é a primeira pessoa que pergunta."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "velmora",
+   "_secret": "já sabe fazer todos os feitiços do primeiro ano",
+   "casa": "velmora_b18"
+  },
+  {
+   "id": "velmora_villager_21_solene",
+   "display_name": "Solene",
+   "role": "villager",
+   "role_label": "acendedora de luzes",
+   "species": "mage",
+   "sex": "f",
+   "age": 29,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.43,
+    "sociability": 0.27,
+    "honesty": 0.49,
+    "temper": 0.53,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Passo pano nos cristais das ruas. Sujos, eles fazem sombra verde e as pessoas ficam com cara de enjoo."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": "tunica"
+   },
+   "village": "velmora",
+   "_secret": "recebeu proposta de um templo e tem medo de que não aceitem um não",
+   "casa": "velmora_b19"
+  },
+  {
+   "id": "velmora_villager_22_amberk",
+   "display_name": "Amberk",
+   "role": "villager",
+   "role_label": "tintureiro",
+   "species": "mage",
+   "sex": "m",
+   "age": 58,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.54,
+    "sociability": 0.56,
+    "honesty": 0.3,
+    "temper": 0.49,
+    "generosity": 0.24
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Tinta preta, três cobres. Preta que não some, dez. Preta que some quando você quiser, a gente conversa lá dentro."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "espetado",
+    "outfit": "tunica"
+   },
+   "village": "velmora",
+   "_secret": "usa o próprio sangue na tinta melhor e isso está fazendo mal a ele",
+   "casa": "velmora_b20"
+  },
+  {
+   "id": "velmora_guard_23_hesper",
+   "display_name": "Hesper",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "mage",
+   "sex": "f",
+   "age": 26,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.44,
+    "honesty": 0.5,
+    "temper": 0.44,
+    "generosity": 0.46
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Prendi uma vassoura. Sério. Estava correndo atrás de um velho. O velho disse que era dele, então soltei os dois."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "trancas",
+    "outfit": ""
+   },
+   "village": "velmora",
+   "_secret": "escreve um livro de casos da guarda e já tem quem queira publicar",
+   "casa": "velmora_b21"
+  },
+  {
+   "id": "velmora_villager_24_lisandro",
+   "display_name": "Lisandro",
+   "role": "villager",
+   "role_label": "carteiro",
+   "species": "mage",
+   "sex": "m",
+   "age": 28,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.53,
+    "sociability": 0.82,
+    "honesty": 0.55,
+    "temper": 0.46,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Levo cartas. Os endereços mudam de lugar. Rua Torta, casa que era azul. Era!"
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.15,
+     0.1,
+     0.08
+    ],
+    "hair_style": "raspado",
+    "outfit": "tunica"
+   },
+   "village": "velmora",
+   "_secret": "guarda uma carta que não teve coragem de entregar",
+   "casa": "velmora_b21"
+  },
+  {
+   "id": "velmora_guard_25_mirael",
+   "display_name": "Mirael",
+   "role": "guard",
+   "role_label": "capitã da guarda",
+   "species": "mage",
+   "sex": "f",
+   "age": 50,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.43,
+    "sociability": 0.27,
+    "honesty": 0.51,
+    "temper": 0.49,
+    "generosity": 0.48
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Regra da cidade: porta com luz por baixo não se abre. Nem para ajudar. Principalmente para ajudar."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "velmora",
+   "_secret": "a porta era da filha dela, que não quis mais falar de magia",
+   "casa": "velmora_b22"
+  },
+  {
+   "id": "velmora_farmer_26_sulco",
+   "display_name": "Sulco",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "mage",
+   "sex": "m",
+   "age": 43,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.53,
+    "temper": 0.56,
+    "generosity": 0.57
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Me deram um feitiço de crescer cenoura. Cresceu. Não sai mais da terra. Virou poste."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "velmora",
+   "_secret": "cobra dos alunos para deixar treinarem na terra dele",
+   "casa": "velmora_b06"
+  },
+  {
+   "id": "velmora_farmer_27_melis",
+   "display_name": "Melis",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "mage",
+   "sex": "f",
+   "age": 40,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.5,
+    "sociability": 0.82,
+    "honesty": 0.55,
+    "temper": 0.75,
+    "generosity": 0.45
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Os alunos pisam na alface olhando para o céu. Um dia eu planto urtiga na beira e viro professora."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "velmora",
+   "_secret": "mistura capim na lavanda quando a colheita é fraca",
+   "casa": "velmora_b06"
+  },
+  {
+   "id": "velmora_farmer_28_colme",
+   "display_name": "Colme",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "mage",
+   "sex": "f",
+   "age": 21,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.51,
+    "sociability": 0.82,
+    "honesty": 0.46,
+    "temper": 0.45,
+    "generosity": 0.47
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Eu queria estudar lá em cima. Meu pai diz que quem estuda esquece até como se carrega balde. Tem razão, mas eu queria."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "velmora",
+   "_secret": "assiste às aulas escondida atrás da estante",
+   "casa": "velmora_b06"
+  }
+ ]
+}

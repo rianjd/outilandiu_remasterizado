@@ -22,6 +22,7 @@ const SWORD_COST := 10.0
 const STRIKES := {
 	"":       {"reach": 9.0, "mult": 0.6, "delay": 0.17, "cost": 8.0},    # soco
 	"sword":  {"reach": 15.0, "mult": 1.0, "delay": 0.17, "cost": 10.0},
+	"axe":    {"reach": 15.0, "mult": 1.0, "delay": 0.17, "cost": 10.0},
 	"dagger": {"reach": 12.0, "mult": 0.85, "delay": 0.07, "cost": 6.0},
 	"staff":  {"reach": 17.0, "mult": 1.1, "delay": 0.2, "cost": 12.0},
 	"bow":    {"reach": 0.0, "mult": 1.0, "delay": 0.2, "cost": 10.0},     # atira uma flecha
@@ -68,8 +69,7 @@ var body_height: float = 32.0
 var _chr: SpriteLibrary.CharacterData
 
 # Água (Water.gd): profundidade sob os pés, nadando (humanoides no fundo), corte do
-# corpo na linha d'água (shaders/water_clip.gdshader) e anel de ondinhas
-const WATER_CLIP := preload("res://shaders/water_clip.gdshader")
+# corpo na linha d'água (shaders/personagem.gdshader) e anel de ondinhas
 var water_depth: float = 1.0
 var _shadow := GroundShadow.new()
 var _step_dist := 0.0          # distância andada desde a última pegada
@@ -107,7 +107,7 @@ signal evolved(stage: int)
 signal interact_target_changed(label: String)   # "" = nada por perto
 
 const INTERACT_ACTION := &"interact"
-const CHOP_IMPACT := 0.2      # quadro 2 da animação de cortar (10 fps)
+const CHOP_IMPACT := 0.2      # instante do acerto na animação de cortar ("hit" da folha)
 const CHOP_TIME := 0.45
 const PLANT_TIME := 0.6
 var interact_target: Node2D
@@ -148,21 +148,19 @@ func _ready() -> void:
 func _setup_sprite() -> void:
 	var current := sprite.animation
 	var frame := sprite.frame
-	# segurando algo (tocha): o corpo "com tocha" (tools/sprites/torch_arm.py), se a folha existir
-	var bid := SpeciesConfig.body_id(species, stage, element, GameData.player_outfit)
-	if holds_item() and SpriteLibrary.exists(bid + HELD_BODY):
-		bid += HELD_BODY
-	_chr = SpriteLibrary.load_character(bid)
+	var progress := sprite.frame_progress
+	_chr = SpriteLibrary.load_character(SpeciesConfig.body_id(species, stage, element, GameData.player_folha(), equip))
 	sprite.sprite_frames = _chr.frames
 	sprite.offset = _chr.offset
 	sprite.scale = _chr.scale
 	body_height = _chr.body_height
 	if current != &"" and _chr.frames.has_animation(current):
 		sprite.play(current)
-		sprite.frame = frame
+		sprite.set_frame_and_progress(frame, progress)
 	else:
 		_play_anim(_anim("idle"))
-	SpriteLibrary.set_layers(sprite, SpeciesConfig.layer_ids(species, stage, element, equip, GameData.player_outfit))
+	SpriteLibrary.set_layers(sprite, SpeciesConfig.layer_ids(species, stage, element, equip, GameData.player_folha(), GameData.player_look))
+	Aparencia.pinta(sprite, species, GameData.player_look)
 
 	# Sombra no chão (a fada já traz a dela desenhada no sprite)
 	if _shadow.get_parent() == null:
@@ -177,72 +175,6 @@ func _setup_sprite() -> void:
 	collision.shape = rect
 	collision.position = Vector2(0, -rect.size.y / 2.0)
 	sword.center = Vector2(0, -body_height / 2.0)
-	_update_held()
-
-# ─── Tocha na mão ─────────────────────────────────────────────────────────────
-# Item "held" (ItemConfig): sem folha no corpo; a tocha de parede animada do
-# dungeontileset (colunas 10-15, 16x24 a partir de y 354) vai na mão do lado para onde ele olha.
-const TORCH_TILE := "res://images/items/tocha_mao.png"   # 6 quadros 16x24, sem contorno
-const HELD_BODY := "_tocha"
-var _held: AnimatedSprite2D
-var _held_hand: AnimatedSprite2D   # a mão por cima do cabo
-
-func holds_item() -> bool:
-	return held_item() != 0
-
-func held_item() -> int:
-	for slot in equip:
-		if ItemConfig.is_held(int(equip[slot])):
-			return int(equip[slot])
-	return 0
-
-func _update_held() -> void:
-	if not holds_item():
-		if _held:
-			_held.visible = false
-			_held_hand.visible = false
-		return
-	if _held == null:
-		_held = AnimatedSprite2D.new()
-		_held.name = "HeldTorch"
-		var sf := SpriteFrames.new()
-		sf.set_animation_speed("default", 6.0)
-		var tex: Texture2D = load(TORCH_TILE)
-		for i in 6:
-			var at := AtlasTexture.new()
-			at.atlas = tex
-			at.region = Rect2(i * 16, 0, 16, 24)
-			sf.add_frame("default", at)
-		_held.sprite_frames = sf
-		add_child(_held)
-		_held.play("default")
-		_held_hand = AnimatedSprite2D.new()
-		_held_hand.name = "HeldHand"
-		add_child(_held_hand)
-	_held.visible = true
-	_held_hand.sprite_frames = _chr.hand_frames
-	_held_hand.offset = _chr.offset
-	_held_hand.scale = _chr.scale
-	_place_held()
-
-func _place_held() -> void:
-	if _held == null or not _held.visible:
-		return
-	# a mão vem da própria folha, quadro a quadro ("hands" do manifesto); o cabo
-	# (7,16) do quadro 16x24 fica nela, então o centro da tocha = mão + (1,-4).
-	# Corpo sem mão (dragão refeito à mão): segura no meio do corpo, na frente.
-	# cada item vai na mão que ItemConfig.hands_of diz ("main" = arma, "off" = escudo/tocha)
-	var side: Dictionary = _chr.hands.get(ItemConfig.hands_of(held_item())[0], {}) if _chr else {}
-	var row: Array = side.get(String(sprite.animation), [])
-	var h: Array = row[mini(sprite.frame, row.size() - 1)] if not row.is_empty() else [0.0, -_chr.body_height * 0.4 if _chr else -10.0, 1]
-	_held.position = (Vector2(float(h[0]), float(h[1])) / (_chr.res if _chr else 1.0) + Vector2(1, -4)).round()
-	_held.z_index = 1 if int(h[2]) == 1 else -1
-	var hf := _held_hand.sprite_frames
-	_held_hand.visible = hf != null and hf.has_animation(sprite.animation) and _held.z_index > 0
-	if _held_hand.visible:
-		_held_hand.animation = sprite.animation
-		_held_hand.frame = sprite.frame
-		_held_hand.z_index = _held.z_index + 1
 
 # ─── Equipamento ──────────────────────────────────────────────────────────────
 
@@ -295,7 +227,6 @@ func body_center() -> Vector2:
 	return global_position + Vector2(0, -body_height / 2.0)
 
 func _process(delta: float) -> void:
-	_place_held()
 	if dash_cooldown_left > 0.0:
 		dash_cooldown_left = maxf(0.0, dash_cooldown_left - delta)
 	if stamina_percentage < 100.0:
@@ -314,7 +245,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		run_toggled = not run_toggled
 		get_tree().call_group("hud", "show_toast", "Correr: ligado" if run_toggled else "Correr: desligado")
 
+# Corpo na multidão (NavService): NPCs e inimigos desviam dele como de qualquer corpo
+var nav_body := NavAgent.new()
+
+func _join_crowd() -> void:
+	var ns := NavService.find(get_tree())
+	if ns == null:
+		return
+	nav_body.body = self
+	nav_body.id = "player"
+	nav_body.radius = NpcManager.NPC_RADIUS
+	nav_body.yields = false
+	nav_body.guiado = true
+	ns.register(nav_body)
+
 func _physics_process(delta: float) -> void:
+	if nav_body.nav == null:
+		_join_crowd()
 	if is_dead:
 		return
 	_step_turn(delta)
@@ -459,7 +406,7 @@ func _water_speed() -> float:
 
 func _setup_water() -> void:
 	_water_mat = ShaderMaterial.new()
-	_water_mat.shader = WATER_CLIP
+	_water_mat.shader = Aparencia.SHADER
 	sprite.material = _water_mat
 	_ripple_back = WaterRipple.new()
 	_ripple_back.name = "RippleBack"
@@ -952,11 +899,8 @@ func _cast_fireball(dir: Vector2 = Vector2.ZERO, k: float = 0.35, pay: bool = tr
 
 # Tipo de golpe: o da arma equipada; sem arma, soco (ou garras/magia nos místicos)
 func strike_kind() -> String:
-	if species == "dragon":
-		return "claw"
-	if species == "fairy":
-		return "magic"
-	return ItemConfig.weapon_kind(equipped("weapon"))
+	var kind := ItemConfig.weapon_kind(equipped("weapon"))
+	return kind if kind != "" else str(Aparencia.regras(species).get("golpe", ""))
 
 func _strike() -> Dictionary:
 	return STRIKES[strike_kind()]
@@ -968,8 +912,7 @@ func _sword_attack(aim: Vector2 = Vector2.ZERO) -> void:
 	is_attacking = true
 	take_stamina(s.cost)
 	action_used.emit("sword")
-	var action: String = ItemConfig.WEAPON_KINDS[kind].anim if ItemConfig.WEAPON_KINDS.has(kind) else "attack"
-	_play_anim(_anim(action), true)
+	_play_anim(_anim(ItemConfig.attack_anim(equipped("weapon"))), true)
 	var dmg: float = stat_total("attack") * float(s.mult)
 	if kind == "bow":                 # clique rápido (ou testes): flecha sem puxar
 		await _shoot_arrow(aim_dir)
@@ -1053,7 +996,7 @@ func _update_interact_target() -> void:
 func _face(target: Vector2) -> void:
 	var v := target - position
 	if v.length() > 1.0:
-		_update_direction(v.normalized())
+		_face_now(v)
 
 func _refuse_work(what: String) -> bool:
 	if can_work():
@@ -1080,10 +1023,10 @@ func plant(plot: Node2D) -> void:
 		return
 	is_attacking = true
 	_face(plot.position)
-	_play_anim(_anim("plant"), true)
+	var harvesting: bool = plot.grow == 2
+	_play_anim(_anim("harvest" if harvesting else "plant"), true)
 	await get_tree().create_timer(PLANT_TIME).timeout
 	if is_instance_valid(plot):
-		var harvesting: bool = plot.grow == 2
 		plot.work_done(self)
 		if harvesting:
 			_play_sfx("collect", "res://audio/world/collectable_item.wav")

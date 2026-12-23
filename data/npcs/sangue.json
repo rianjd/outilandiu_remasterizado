@@ -1,0 +1,1350 @@
+{
+ "version": 1,
+ "village_id": "sangue",
+ "element": "terra",
+ "npcs": [
+  {
+   "id": "sangue_lider",
+   "display_name": "Torak",
+   "role": "leader",
+   "role_label": "chefe do clã",
+   "species": "ferano",
+   "sex": "m",
+   "age": 56,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.52,
+    "sociability": 0.44,
+    "honesty": 0.47,
+    "temper": 0.75,
+    "generosity": 0.47
+   },
+   "values": [
+    "cidade",
+    "palavra",
+    "paz"
+   ],
+   "knowledge": [
+    "village_affairs",
+    "vizinhos",
+    "rotas"
+   ],
+   "limits": [
+    "não abandona a cidade"
+   ],
+   "seed_phrases": [
+    "Três famílias querem a mesma pele de urso. Mandei cortar em três. Agora as três estão com raiva de mim, juntas. Resolvido."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "sangue",
+   "_secret": "não enxerga mais de longe e se guia pelo cheiro",
+   "casa": "sangue_b03"
+  },
+  {
+   "id": "sangue_villager_02_freya",
+   "display_name": "Freya",
+   "role": "villager",
+   "role_label": "caçadora velha",
+   "species": "ferano",
+   "sex": "f",
+   "age": 53,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.43,
+    "honesty": 0.49,
+    "temper": 0.54,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Meu joelho disse que chove. Meu marido disse que não. Já botei a roupa para dentro."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "chanel",
+    "outfit": ""
+   },
+   "village": "sangue",
+   "_secret": "caça escondida para não admitir que a perna não aguenta",
+   "casa": "sangue_b03"
+  },
+  {
+   "id": "sangue_villager_03_kiro",
+   "display_name": "Kiro",
+   "role": "villager",
+   "role_label": "filho do chefe",
+   "species": "ferano",
+   "sex": "m",
+   "age": 19,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.45,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.45,
+    "generosity": 0.54
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Todo mundo me dá conselho. Come mais, fala menos, senta reto. Ninguém dá conselho para o filho do ferreiro!"
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "moicano",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "não quer ser chefe e ainda não achou a hora de falar",
+   "casa": "sangue_b03"
+  },
+  {
+   "id": "sangue_villager_04_safa",
+   "display_name": "Safa",
+   "role": "villager",
+   "role_label": "curtidora",
+   "species": "ferano",
+   "sex": "f",
+   "age": 43,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.82,
+    "sociability": 0.57,
+    "honesty": 0.46,
+    "temper": 0.75,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Couro novo no varal. Fica do lado de cá, que o vento hoje está contra você."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "sangue",
+   "_secret": "as mãos estão perdendo a sensibilidade por causa do curtume",
+   "casa": "sangue_b04"
+  },
+  {
+   "id": "sangue_villager_05_garr",
+   "display_name": "Garr",
+   "role": "villager",
+   "role_label": "seleiro",
+   "species": "ferano",
+   "sex": "m",
+   "age": 45,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.57,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.52,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Costuro sela. Também costuro bola, quando alguém deixa a dele no telhado."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "rabo",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "não tem filhos e queria ter",
+   "casa": "sangue_b04"
+  },
+  {
+   "id": "sangue_healer_06_lupa",
+   "display_name": "Lupa",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "ferano",
+   "sex": "f",
+   "age": 38,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.52,
+    "sociability": 0.82,
+    "honesty": 0.44,
+    "temper": 0.75,
+    "generosity": 0.48
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Lamber ferida não é tratamento! Digo isso todo santo dia para gente adulta."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "chanel",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "lambe as próprias feridas quando ninguém vê",
+   "casa": "sangue_b06",
+   "trabalho": "sangue_b05"
+  },
+  {
+   "id": "sangue_innkeeper_07_ashen",
+   "display_name": "Ashen",
+   "role": "innkeeper",
+   "role_label": "estalajadeiro",
+   "species": "ferano",
+   "sex": "m",
+   "age": 41,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.46,
+    "temper": 0.57,
+    "generosity": 0.45
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Aqui se come no chão, em roda, da mesma panela. Quem quer mesa está triste ou é de fora."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "rabo",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "não come carne há três anos",
+   "casa": "sangue_b09",
+   "trabalho": "sangue_b01"
+  },
+  {
+   "id": "sangue_villager_08_mika",
+   "display_name": "Mika",
+   "role": "villager",
+   "role_label": "cozinheira",
+   "species": "ferano",
+   "sex": "f",
+   "age": 37,
+   "personality": {
+    "courage": 0.57,
+    "humor": 0.48,
+    "sociability": 0.27,
+    "honesty": 0.55,
+    "temper": 0.54,
+    "generosity": 0.44
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Panela no fogo desde ontem. Mexe para lá. Isso."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "chanel",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "pôs na panela a aliança da mãe, sem querer, e está à espera de quem a encontre",
+   "casa": "sangue_b09"
+  },
+  {
+   "id": "sangue_blacksmith_09_brak",
+   "display_name": "Brak",
+   "role": "blacksmith",
+   "role_label": "ferreiro",
+   "species": "ferano",
+   "sex": "m",
+   "age": 64,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.54,
+    "sociability": 0.27,
+    "honesty": 0.53,
+    "temper": 0.75,
+    "generosity": 0.52
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Ponta de lança. Curva não. Reta. Bicho grande não dá tempo de arte."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "sangue",
+   "_secret": "guarda a lança de cada um que não voltou",
+   "casa": "sangue_b10",
+   "trabalho": "sangue_b07"
+  },
+  {
+   "id": "sangue_villager_10_nira",
+   "display_name": "Nira",
+   "role": "villager",
+   "role_label": "aprendiz de ferreira",
+   "species": "ferano",
+   "sex": "f",
+   "age": 24,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.56,
+    "honesty": 0.46,
+    "temper": 0.52,
+    "generosity": 0.56
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Queimei o rabo na forja. De novo. Não ri. ...Está bem, ri. Todo mundo já riu."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "sangue",
+   "_secret": "fez uma lança melhor que as do pai e disse que foi sorte",
+   "casa": "sangue_b10"
+  },
+  {
+   "id": "sangue_guard_11_rasga",
+   "display_name": "Rasga",
+   "role": "guard",
+   "role_label": "guarda do portão",
+   "species": "ferano",
+   "sex": "f",
+   "age": 33,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.44,
+    "sociability": 0.48,
+    "honesty": 0.54,
+    "temper": 0.75,
+    "generosity": 0.54
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Chega devagar, com as mãos à vista e sem correr. Não é ameaça. É que correr dá vontade."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "trancas",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "ainda tem o chapéu",
+   "casa": "sangue_b11"
+  },
+  {
+   "id": "sangue_guard_12_dente",
+   "display_name": "Dente",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "ferano",
+   "sex": "m",
+   "age": 35,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.82,
+    "sociability": 0.48,
+    "honesty": 0.56,
+    "temper": 0.47,
+    "generosity": 0.24
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Minha mulher late com os visitantes, eu fico com a parte de sorrir. Olha. Assim. As pessoas correm do mesmo jeito."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "moicano",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "perdeu dois dentes numa queda e pôs dentes de osso no lugar",
+   "casa": "sangue_b11"
+  },
+  {
+   "id": "sangue_merchant_13_raposa_velha",
+   "display_name": "Raposa Velha",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "ferano",
+   "sex": "f",
+   "age": 69,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.82,
+    "sociability": 0.44,
+    "honesty": 0.3,
+    "temper": 0.53,
+    "generosity": 0.56
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Bom preço, garantia nenhuma, histórias de graça. Aceito moeda, pele e fofoca."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "empresta dinheiro sem juros às viúvas do clã",
+   "casa": "sangue_b12",
+   "trabalho": "sangue_b02"
+  },
+  {
+   "id": "sangue_villager_14_farejo",
+   "display_name": "Farejo",
+   "role": "villager",
+   "role_label": "rastreador",
+   "species": "ferano",
+   "sex": "m",
+   "age": 47,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.53,
+    "sociability": 0.27,
+    "honesty": 0.44,
+    "temper": 0.48,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Você passou por capim molhado. E por pão. O pão foi há pouco."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "sangue",
+   "_secret": "ainda sai a cada chuva para procurar",
+   "casa": "sangue_b13"
+  },
+  {
+   "id": "sangue_villager_15_orla",
+   "display_name": "Orla",
+   "role": "villager",
+   "role_label": "parteira",
+   "species": "ferano",
+   "sex": "f",
+   "age": 44,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.47,
+    "sociability": 0.82,
+    "honesty": 0.54,
+    "temper": 0.52,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Nasceram quatro de uma vez! Quatro! O pai desmaiou no segundo e perdeu a melhor parte."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "perdeu um bebê faz muitos anos e o marido ainda leva flor",
+   "casa": "sangue_b13"
+  },
+  {
+   "id": "sangue_guard_16_lobato",
+   "display_name": "Lobato",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "ferano",
+   "sex": "m",
+   "age": 29,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.45,
+    "sociability": 0.82,
+    "honesty": 0.46,
+    "temper": 0.47,
+    "generosity": 0.46
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Ganhei a corrida do clã! Por um focinho. Literalmente. Mediram."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "moicano",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "a irmã deixou ele ganhar",
+   "casa": "sangue_b14"
+  },
+  {
+   "id": "sangue_villager_17_rina",
+   "display_name": "Rina",
+   "role": "villager",
+   "role_label": "tamboreira",
+   "species": "ferano",
+   "sex": "f",
+   "age": 31,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.52,
+    "sociability": 0.27,
+    "honesty": 0.44,
+    "temper": 0.47,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Couro frouxo, som triste. Estou esticando. Põe a mão aqui. Sentiu?"
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "chanel",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "não corre mais por causa do coração e só a curandeira sabe",
+   "casa": "sangue_b14"
+  },
+  {
+   "id": "sangue_villager_18_bodo",
+   "display_name": "Bodo",
+   "role": "villager",
+   "role_label": "artesão de botas",
+   "species": "ferano",
+   "sex": "m",
+   "age": 50,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.44,
+    "generosity": 0.51
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fazer bota para ferano é uma aventura. Um tem garra, outro tem casco, e a senhora ali tem opinião."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "sangue",
+   "_secret": "tem saudade da caravana e guarda a roda da antiga carroça",
+   "casa": "sangue_b15"
+  },
+  {
+   "id": "sangue_villager_19_nala",
+   "display_name": "Nala",
+   "role": "villager",
+   "role_label": "pastora",
+   "species": "ferano",
+   "sex": "f",
+   "age": 27,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.47,
+    "sociability": 0.27,
+    "honesty": 0.45,
+    "temper": 0.55,
+    "generosity": 0.56
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Ovelha não gosta de mim. Olha bem para mim e para a minha família. Eu também não gostaria."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "trancas",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "deu nome a todas e chora na época da venda",
+   "casa": "sangue_b16"
+  },
+  {
+   "id": "sangue_villager_20_turo",
+   "display_name": "Turo",
+   "role": "villager",
+   "role_label": "guardião do totem",
+   "species": "ferano",
+   "sex": "m",
+   "age": 72,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.43,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.55,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Cada geração talha uma cara nova. A de baixo ninguém lembra de quem é. Por isso ela é a que segura."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "careca",
+    "outfit": "tunica"
+   },
+   "village": "sangue",
+   "_secret": "deixou uma pessoa de fora do totem de propósito e se arrepende",
+   "casa": "sangue_b17"
+  },
+  {
+   "id": "sangue_villager_21_miu",
+   "display_name": "Miu",
+   "role": "villager",
+   "role_label": "contadora de linhagens",
+   "species": "ferano",
+   "sex": "f",
+   "age": 65,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.45,
+    "sociability": 0.82,
+    "honesty": 0.56,
+    "temper": 0.75,
+    "generosity": 0.51
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Não casa com ele! Eu digo sempre! É primo! Todo mundo aqui é primo, por isso eu existo."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "sangue",
+   "_secret": "dois casados do clã são mais próximos do que pensam, e ela não contou",
+   "casa": "sangue_b17"
+  },
+  {
+   "id": "sangue_villager_22_zarif",
+   "display_name": "Zarif",
+   "role": "villager",
+   "role_label": "caravaneiro",
+   "species": "ferano",
+   "sex": "m",
+   "age": 40,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.57,
+    "sociability": 0.27,
+    "honesty": 0.45,
+    "temper": 0.54,
+    "generosity": 0.24
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Passo três meses aqui, três na estrada. Aqui descanso as costas. Lá descanso os ouvidos."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.72,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "sangue",
+   "_secret": "a encomenda é remédio para o chefe do clã",
+   "casa": "sangue_b18"
+  },
+  {
+   "id": "sangue_guard_23_hiena",
+   "display_name": "Hiena",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "ferano",
+   "sex": "f",
+   "age": 36,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.44,
+    "generosity": 0.48
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Rio quando fico nervosa. Imagina o que foi o meu juramento diante do clã inteiro."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "sangue",
+   "_secret": "não riu no dia em que o parceiro morreu e desde então desconfia do próprio riso",
+   "casa": "sangue_b20"
+  },
+  {
+   "id": "sangue_villager_24_caco",
+   "display_name": "Caco",
+   "role": "villager",
+   "role_label": "ajudante de cozinha",
+   "species": "ferano",
+   "sex": "m",
+   "age": 38,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.56,
+    "sociability": 0.54,
+    "honesty": 0.56,
+    "temper": 0.44,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Todo mundo aqui caça. Eu descasco. Alguém tem que descascar, não é? Diz que sim."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "sangue",
+   "_secret": "alimenta uma raposa selvagem atrás do depósito",
+   "casa": "sangue_b20"
+  },
+  {
+   "id": "sangue_villager_25_uivo",
+   "display_name": "Uivo",
+   "role": "villager",
+   "role_label": "cantador",
+   "species": "ferano",
+   "sex": "m",
+   "age": 58,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.53,
+    "sociability": 0.82,
+    "honesty": 0.43,
+    "temper": 0.45,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Ontem cantei a música da minha mãe. A muralha inteira respondeu. Até quem não sabia a letra."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "careca",
+    "outfit": ""
+   },
+   "village": "sangue",
+   "_secret": "está ficando surdo",
+   "casa": "sangue_b21"
+  },
+  {
+   "id": "sangue_guard_26_corta_vento",
+   "display_name": "Corta-Vento",
+   "role": "guard",
+   "role_label": "guarda da muralha",
+   "species": "ferano",
+   "sex": "f",
+   "age": 34,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.49,
+    "sociability": 0.27,
+    "honesty": 0.52,
+    "temper": 0.48,
+    "generosity": 0.56
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Da muralha se vê tempestade um dia antes. Hoje não tem. Hoje tem poeira. Amarra um pano."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "chanel",
+    "outfit": ""
+   },
+   "village": "sangue",
+   "_secret": "sabe de um namoro proibido entre dois clãs",
+   "casa": "sangue_b22"
+  },
+  {
+   "id": "sangue_farmer_27_mourão",
+   "display_name": "Mourão",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "ferano",
+   "sex": "m",
+   "age": 48,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.46,
+    "sociability": 0.55,
+    "honesty": 0.54,
+    "temper": 0.75,
+    "generosity": 0.45
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Terra vermelha mancha tudo. Planta sai vermelha, mão sai vermelha, e o visitante olha para mim e corre."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "careca",
+    "outfit": ""
+   },
+   "village": "sangue",
+   "_secret": "os antigos companheiros de caça ainda o chamam de desertor",
+   "casa": "sangue_b19"
+  },
+  {
+   "id": "sangue_farmer_28_suma",
+   "display_name": "Suma",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "ferano",
+   "sex": "f",
+   "age": 45,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.49,
+    "sociability": 0.82,
+    "honesty": 0.5,
+    "temper": 0.48,
+    "generosity": 0.84
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Olha o tamanho desta abóbora! Dormi do lado dela três noites. Mais um pouco e ela paga aluguel."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "sangue",
+   "_secret": "prometeu para seis",
+   "casa": "sangue_b19"
+  }
+ ]
+}

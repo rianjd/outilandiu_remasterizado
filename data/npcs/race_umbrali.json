@@ -7,8 +7,8 @@
       "id": "brasa_umbrali_healer_00006_morna",
       "display_name": "Vesper",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "umbrali",
+      "role_label": "curandeira",
+      "species": "human",
       "sex": "f",
       "age": 23,
       "personality": {
@@ -24,7 +24,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -51,42 +50,16 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4102,
-            4137
-          ]
-        ],
-        "clinic": [
-          [
-            4372,
-            3906
-          ]
-        ],
-        "village": [
-          [
-            4155,
-            4093
-          ],
-          [
-            4337,
-            4068
-          ],
-          [
-            4227,
-            3995
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b09",
+      "trabalho": "brasa_b05"
     },
     {
       "id": "raiz_umbrali_villager_00002_vesper",
       "display_name": "Morna",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "umbrali",
+      "role_label": "aldeã",
+      "species": "musgari",
       "sex": "f",
       "age": 65,
       "personality": {
@@ -102,7 +75,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -126,46 +98,15 @@
         "hair_style": "coque",
         "outfit": "saia"
       },
-      "places": {
-        "home": [
-          [
-            6221,
-            1379
-          ]
-        ],
-        "village": [
-          [
-            6081,
-            1631
-          ],
-          [
-            6262,
-            1638
-          ],
-          [
-            6168,
-            1565
-          ]
-        ],
-        "market": [
-          [
-            6127,
-            1632
-          ],
-          [
-            6165,
-            1600
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b13"
     },
     {
       "id": "brisa_umbrali_villager_00005_lysa",
       "display_name": "Moro",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "umbrali",
+      "species": "verdanos",
       "sex": "m",
       "age": 36,
       "personality": {
@@ -181,7 +122,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -205,46 +145,15 @@
         "hair_style": "longo_m",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7049,
-            5401
-          ]
-        ],
-        "village": [
-          [
-            6868,
-            5221
-          ],
-          [
-            7042,
-            5232
-          ],
-          [
-            6975,
-            5143
-          ]
-        ],
-        "market": [
-          [
-            6934,
-            5154
-          ],
-          [
-            6995,
-            5177
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b04"
     },
     {
       "id": "pedrafria_umbrali_villager_00001_cair",
       "display_name": "Nox",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "umbrali",
+      "species": "glaciani",
       "sex": "m",
       "age": 78,
       "personality": {
@@ -260,7 +169,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -284,46 +192,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            924,
-            1205
-          ]
-        ],
-        "village": [
-          [
-            767,
-            1208
-          ],
-          [
-            910,
-            1225
-          ],
-          [
-            871,
-            1147
-          ]
-        ],
-        "market": [
-          [
-            832,
-            1196
-          ],
-          [
-            915,
-            1191
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b09"
     },
     {
       "id": "vale_lua_umbrali_merchant_00012_lysa",
       "display_name": "Dusk da Névoa",
       "role": "merchant",
       "role_label": "mercador",
-      "species": "umbrali",
+      "species": "lunari",
       "sex": "m",
       "age": 76,
       "personality": {
@@ -339,7 +216,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -365,46 +241,16 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            5610,
-            6403
-          ]
-        ],
-        "market": [
-          [
-            5558,
-            6225
-          ],
-          [
-            5623,
-            6147
-          ]
-        ],
-        "village": [
-          [
-            5456,
-            6194
-          ],
-          [
-            5652,
-            6197
-          ],
-          [
-            5597,
-            6080
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b19",
+      "trabalho": "vale_lua_b07"
     },
     {
       "id": "forjapreta_umbrali_healer_00002_sable",
       "display_name": "Kerr",
       "role": "healer",
       "role_label": "curandeiro",
-      "species": "umbrali",
+      "species": "ferrugem",
       "sex": "m",
       "age": 35,
       "personality": {
@@ -420,7 +266,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -447,42 +292,16 @@
         "hair_style": "rabo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            3084,
-            923
-          ]
-        ],
-        "clinic": [
-          [
-            3289,
-            891
-          ]
-        ],
-        "village": [
-          [
-            3075,
-            1066
-          ],
-          [
-            3295,
-            1011
-          ],
-          [
-            3199,
-            935
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b04",
+      "trabalho": "forjapreta_b03"
     },
     {
       "id": "porto_sal_umbrali_villager_00002_nox",
       "display_name": "Dusk",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "umbrali",
+      "species": "salino",
       "sex": "m",
       "age": 24,
       "personality": {
@@ -498,7 +317,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -522,39 +340,8 @@
         "hair_style": "longo_m",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8207,
-            6592
-          ]
-        ],
-        "village": [
-          [
-            8080,
-            6482
-          ],
-          [
-            8295,
-            6448
-          ],
-          [
-            8199,
-            6335
-          ]
-        ],
-        "market": [
-          [
-            8180,
-            6420
-          ],
-          [
-            8225,
-            6439
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b08"
     }
   ]
 }

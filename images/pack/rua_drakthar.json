@@ -1,0 +1,199 @@
+{
+ "res": 1,
+ "sheet": "rua_drakthar.png",
+ "night": "rua_drakthar_night.png",
+ "variants": [
+  {
+   "id": "luz_garra",
+   "width": 36,
+   "rect": [
+    0,
+    0,
+    36,
+    65
+   ],
+   "base": [
+    17,
+    61
+   ],
+   "foot": [
+    28,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -50
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "dragao_partido",
+   "width": 129,
+   "rect": [
+    38,
+    0,
+    129,
+    142
+   ],
+   "base": [
+    59,
+    130
+   ],
+   "foot": [
+    104,
+    44
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "ossada",
+   "width": 71,
+   "rect": [
+    169,
+    0,
+    71,
+    40
+   ],
+   "base": [
+    26,
+    33
+   ],
+   "foot": [
+    56,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "estandarte",
+   "width": 30,
+   "rect": [
+    242,
+    0,
+    30,
+    97
+   ],
+   "base": [
+    15,
+    93
+   ],
+   "foot": [
+    18,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "coluna_partida",
+   "width": 54,
+   "rect": [
+    274,
+    0,
+    54,
+    51
+   ],
+   "base": [
+    18,
+    41
+   ],
+   "foot": [
+    34,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_chifre",
+   "width": 70,
+   "rect": [
+    330,
+    0,
+    70,
+    30
+   ],
+   "base": [
+    34,
+    26
+   ],
+   "foot": [
+    56,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "urna_escama",
+   "width": 32,
+   "rect": [
+    402,
+    0,
+    32,
+    58
+   ],
+   "base": [
+    13,
+    50
+   ],
+   "foot": [
+    24,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "grade_lancas",
+   "width": 71,
+   "rect": [
+    436,
+    0,
+    71,
+    42
+   ],
+   "base": [
+    32,
+    38
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

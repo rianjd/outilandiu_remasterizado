@@ -1,106 +1,106 @@
 {
-  "intent": "spotted_spy",
-  "count": 10,
-  "entries": [
-    {
-      "id": "spy_01",
-      "intent": "spotted_spy",
-      "text": "Quem está aí?!",
-      "tags": {},
-      "weight": 2,
-      "actions": [
-        "scared_startle"
-      ]
-    },
-    {
-      "id": "spy_02",
-      "intent": "spotted_spy",
-      "text": "Apareça! Eu vi você!",
-      "tags": {},
-      "weight": 2,
-      "actions": [
-        "look_around"
-      ]
-    },
-    {
-      "id": "spy_03",
-      "intent": "spotted_spy",
-      "text": "Você estava me seguindo?",
-      "tags": {},
-      "weight": 2,
-      "actions": [
-        "look_around"
-      ]
-    },
-    {
-      "id": "spy_04",
-      "intent": "spotted_spy",
-      "text": "O que faz escondido aí atrás?",
-      "tags": {},
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ]
-    },
-    {
-      "id": "spy_05",
-      "intent": "spotted_spy",
-      "text": "Saia daí agora!",
-      "tags": {},
-      "weight": 1,
-      "actions": [
-        "threaten"
-      ]
-    },
-    {
-      "id": "spy_06",
-      "intent": "spotted_spy",
-      "text": "Você não devia estar aqui.",
-      "tags": {},
-      "weight": 2,
-      "actions": [
-        "threaten"
-      ]
-    },
-    {
-      "id": "spy_07",
-      "intent": "spotted_spy",
-      "text": "Eu sabia que tinha alguém me olhando.",
-      "tags": {},
-      "weight": 1,
-      "actions": [
-        "cross_arms"
-      ]
-    },
-    {
-      "id": "spy_08",
-      "intent": "spotted_spy",
-      "text": "Fale o que quer, e rápido.",
-      "tags": {},
-      "weight": 1,
-      "actions": [
-        "threaten"
-      ]
-    },
-    {
-      "id": "spy_09",
-      "intent": "spotted_spy",
-      "text": "Não se esconda de mim!",
-      "tags": {},
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ]
-    },
-    {
-      "id": "spy_10",
-      "intent": "spotted_spy",
-      "text": "Da próxima vez, não venha bisbilhotar.",
-      "tags": {},
-      "weight": 1,
-      "actions": [
-        "cross_arms"
-      ]
-    }
-  ]
+ "intent": "spotted_spy",
+ "count": 10,
+ "entries": [
+  {
+   "id": "spy_01",
+   "intent": "spotted_spy",
+   "text": "Quem está aí?!",
+   "tags": {},
+   "weight": 2,
+   "actions": [
+    "scared_startle"
+   ]
+  },
+  {
+   "id": "spy_02",
+   "intent": "spotted_spy",
+   "text": "Apareça! Eu vi você!",
+   "tags": {},
+   "weight": 2,
+   "actions": [
+    "look_around"
+   ]
+  },
+  {
+   "id": "spy_03",
+   "intent": "spotted_spy",
+   "text": "Você estava me seguindo?",
+   "tags": {},
+   "weight": 2,
+   "actions": [
+    "look_around"
+   ]
+  },
+  {
+   "id": "spy_04",
+   "intent": "spotted_spy",
+   "text": "O que faz escondido aí atrás?",
+   "tags": {},
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ]
+  },
+  {
+   "id": "spy_05",
+   "intent": "spotted_spy",
+   "text": "Saia daí agora!",
+   "tags": {},
+   "weight": 1,
+   "actions": [
+    "threaten"
+   ]
+  },
+  {
+   "id": "spy_06",
+   "intent": "spotted_spy",
+   "text": "Você não devia estar aqui.",
+   "tags": {},
+   "weight": 2,
+   "actions": [
+    "threaten"
+   ]
+  },
+  {
+   "id": "spy_07",
+   "intent": "spotted_spy",
+   "text": "Eu sabia que tinha alguém me olhando.",
+   "tags": {},
+   "weight": 1,
+   "actions": [
+    "cross_arms"
+   ]
+  },
+  {
+   "id": "spy_08",
+   "intent": "spotted_spy",
+   "text": "Fale o que quer, e rápido.",
+   "tags": {},
+   "weight": 1,
+   "actions": [
+    "threaten"
+   ]
+  },
+  {
+   "id": "spy_09",
+   "intent": "spotted_spy",
+   "text": "Não se esconda de mim!",
+   "tags": {},
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ]
+  },
+  {
+   "id": "spy_10",
+   "intent": "spotted_spy",
+   "text": "Da próxima vez, não venha bisbilhotar.",
+   "tags": {},
+   "weight": 1,
+   "actions": [
+    "cross_arms"
+   ]
+  }
+ ]
 }

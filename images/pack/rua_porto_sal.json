@@ -1,0 +1,268 @@
+{
+ "res": 1,
+ "sheet": "rua_porto_sal.png",
+ "night": "rua_porto_sal_night.png",
+ "variants": [
+  {
+   "id": "luz_farolete",
+   "width": 24,
+   "rect": [
+    0,
+    0,
+    24,
+    66
+   ],
+   "base": [
+    8,
+    57
+   ],
+   "foot": [
+    20,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -43
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ancora_porto",
+   "width": 83,
+   "rect": [
+    26,
+    0,
+    83,
+    130
+   ],
+   "base": [
+    39,
+    105
+   ],
+   "foot": [
+    80,
+    36
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "rolo_corda",
+   "width": 47,
+   "rect": [
+    111,
+    0,
+    47,
+    32
+   ],
+   "base": [
+    21,
+    21
+   ],
+   "foot": [
+    34,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "monte_sal",
+   "width": 53,
+   "rect": [
+    160,
+    0,
+    53,
+    51
+   ],
+   "base": [
+    23,
+    38
+   ],
+   "foot": [
+    44,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "barris_sal",
+   "width": 43,
+   "rect": [
+    215,
+    0,
+    43,
+    41
+   ],
+   "base": [
+    18,
+    32
+   ],
+   "foot": [
+    38,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "ancora_velha",
+   "width": 56,
+   "rect": [
+    260,
+    0,
+    56,
+    40
+   ],
+   "base": [
+    22,
+    30
+   ],
+   "foot": [
+    36,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_casco",
+   "width": 57,
+   "rect": [
+    318,
+    0,
+    57,
+    29
+   ],
+   "base": [
+    28,
+    25
+   ],
+   "foot": [
+    56,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "rede_boias",
+   "width": 57,
+   "rect": [
+    377,
+    0,
+    57,
+    42
+   ],
+   "base": [
+    26,
+    37
+   ],
+   "foot": [
+    52,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "caixa_peixe",
+   "width": 40,
+   "rect": [
+    436,
+    0,
+    40,
+    28
+   ],
+   "base": [
+    17,
+    24
+   ],
+   "foot": [
+    36,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "mastro_sinal",
+   "width": 35,
+   "rect": [
+    0,
+    132,
+    35,
+    81
+   ],
+   "base": [
+    12,
+    76
+   ],
+   "foot": [
+    16,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cerca_corda_porto",
+   "width": 74,
+   "rect": [
+    37,
+    132,
+    74,
+    29
+   ],
+   "base": [
+    35,
+    22
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

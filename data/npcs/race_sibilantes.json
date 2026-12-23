@@ -8,7 +8,7 @@
       "display_name": "Viper",
       "role": "guard",
       "role_label": "guarda",
-      "species": "sibilantes",
+      "species": "human",
       "sex": "m",
       "age": 78,
       "personality": {
@@ -24,7 +24,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -53,54 +52,15 @@
         "hair_style": "raspado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4293,
-            4229
-          ]
-        ],
-        "gate": [
-          [
-            4245,
-            4410
-          ],
-          [
-            3852,
-            3995
-          ],
-          [
-            4731,
-            3981
-          ],
-          [
-            4259,
-            4103
-          ]
-        ],
-        "village": [
-          [
-            4121,
-            4053
-          ],
-          [
-            4337,
-            4061
-          ],
-          [
-            4251,
-            3960
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b15"
     },
     {
       "id": "mare_sibilantes_merchant_00014_lamia",
       "display_name": "Ssis da Ponte",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "sibilantes",
+      "role_label": "mercadora",
+      "species": "ribeirino",
       "sex": "f",
       "age": 50,
       "personality": {
@@ -116,7 +76,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -142,46 +101,16 @@
         "hair_style": "longo",
         "outfit": "saia"
       },
-      "places": {
-        "home": [
-          [
-            1310,
-            5480
-          ]
-        ],
-        "market": [
-          [
-            1187,
-            5201
-          ],
-          [
-            1198,
-            5153
-          ]
-        ],
-        "village": [
-          [
-            1042,
-            5241
-          ],
-          [
-            1274,
-            5288
-          ],
-          [
-            1232,
-            5158
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b09",
+      "trabalho": "mare_b01"
     },
     {
       "id": "raiz_sibilantes_innkeeper_00005_sethis",
       "display_name": "Sethis",
       "role": "innkeeper",
       "role_label": "estalajadeiro",
-      "species": "sibilantes",
+      "species": "musgari",
       "sex": "m",
       "age": 18,
       "personality": {
@@ -197,7 +126,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -223,46 +151,16 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6167,
-            1690
-          ]
-        ],
-        "inn": [
-          [
-            6064,
-            1453
-          ],
-          [
-            6102,
-            1507
-          ]
-        ],
-        "village": [
-          [
-            6042,
-            1679
-          ],
-          [
-            6292,
-            1593
-          ],
-          [
-            6183,
-            1526
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b07",
+      "trabalho": "raiz_b02"
     },
     {
       "id": "brisa_sibilantes_villager_00002_viper",
       "display_name": "Kobra",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "sibilantes",
+      "species": "verdanos",
       "sex": "m",
       "age": 44,
       "personality": {
@@ -278,7 +176,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -302,46 +199,15 @@
         "hair_style": "cacheado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6930,
-            5183
-          ]
-        ],
-        "village": [
-          [
-            6917,
-            5256
-          ],
-          [
-            7028,
-            5276
-          ],
-          [
-            6973,
-            5181
-          ]
-        ],
-        "market": [
-          [
-            6948,
-            5201
-          ],
-          [
-            6978,
-            5213
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b17"
     },
     {
       "id": "pedrafria_sibilantes_merchant_00010_ssis",
       "display_name": "Ssis da Lua",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "sibilantes",
+      "role_label": "mercadora",
+      "species": "glaciani",
       "sex": "f",
       "age": 77,
       "personality": {
@@ -357,7 +223,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -383,46 +248,16 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            702,
-            998
-          ]
-        ],
-        "market": [
-          [
-            870,
-            1176
-          ],
-          [
-            908,
-            1196
-          ]
-        ],
-        "village": [
-          [
-            820,
-            1236
-          ],
-          [
-            910,
-            1195
-          ],
-          [
-            891,
-            1138
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b09",
+      "trabalho": "pedrafria_b03"
     },
     {
       "id": "areal_sibilantes_villager_00012_ssis",
       "display_name": "Ssis",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "sibilantes",
+      "role_label": "aldeã",
+      "species": "cauri",
       "sex": "f",
       "age": 17,
       "personality": {
@@ -438,7 +273,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -462,46 +296,15 @@
         "hair_style": "trancas",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7763,
-            1712
-          ]
-        ],
-        "village": [
-          [
-            7546,
-            1844
-          ],
-          [
-            7670,
-            1895
-          ],
-          [
-            7606,
-            1690
-          ]
-        ],
-        "market": [
-          [
-            7539,
-            1812
-          ],
-          [
-            7577,
-            1828
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b09"
     },
     {
       "id": "vale_lua_sibilantes_merchant_00006_vesha",
       "display_name": "Lamia",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "sibilantes",
+      "role_label": "mercadora",
+      "species": "lunari",
       "sex": "f",
       "age": 51,
       "personality": {
@@ -517,7 +320,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -543,46 +345,16 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5628,
-            5941
-          ]
-        ],
-        "market": [
-          [
-            5563,
-            6160
-          ],
-          [
-            5574,
-            6181
-          ]
-        ],
-        "village": [
-          [
-            5440,
-            6225
-          ],
-          [
-            5589,
-            6221
-          ],
-          [
-            5551,
-            6081
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b04",
+      "trabalho": "vale_lua_b07"
     },
     {
       "id": "porto_sal_sibilantes_merchant_00010_viper",
       "display_name": "Siss",
       "role": "merchant",
       "role_label": "mercador",
-      "species": "sibilantes",
+      "species": "salino",
       "sex": "m",
       "age": 59,
       "personality": {
@@ -598,7 +370,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -624,39 +395,9 @@
         "hair_style": "moicano",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8092,
-            6569
-          ]
-        ],
-        "market": [
-          [
-            8150,
-            6410
-          ],
-          [
-            8172,
-            6350
-          ]
-        ],
-        "village": [
-          [
-            8086,
-            6436
-          ],
-          [
-            8208,
-            6493
-          ],
-          [
-            8141,
-            6307
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b08",
+      "trabalho": "porto_sal_b01"
     }
   ]
 }

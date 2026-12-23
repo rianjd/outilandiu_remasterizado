@@ -2366,7 +2366,23 @@
         ]
       },
       "anim": "beg"
+    },
+    {
+      "id": "groan",
+      "type": "emote",
+      "label": "Gemer",
+      "weight": 0,
+      "tags": {},
+      "anim": "groan"
+    },
+    {
+      "id": "collapse",
+      "type": "move",
+      "label": "Cair",
+      "weight": 0,
+      "tags": {},
+      "anim": "collapse"
     }
   ],
-  "count": 153
+  "count": 155
 }

@@ -1,0 +1,52 @@
+{
+	"_doc": "Quem nasce onde. 'modos': o que cada modo de jogo deixa (??? sorteia uma linha de 'nascimentos', chance em %, soma 100; 'escolhe' = o jogador escolhe espécie e lugar). 'lugares': nome que aparece e elemento de quem nasce ali. 'especie': a única que mora ali; sem ela (só a capital), moram todas. Só é jogável no modo quem estiver na lista dele.",
+	"modos": {
+		"misterio": {
+			"nome": "???",
+			"texto": "Ninguém escolhe onde renasce. A espécie, a cidade e o elemento são do destino.",
+			"nascimentos": [
+				{"lugar": "brasa", "especie": "dude", "chance": 20},
+				{"lugar": "nerath", "especie": "anao", "chance": 12},
+				{"lugar": "velmora", "especie": "mage", "chance": 12},
+				{"lugar": "mare", "especie": "ribeirino", "chance": 9},
+				{"lugar": "porto_sal", "especie": "salino", "chance": 8},
+				{"lugar": "areal", "especie": "cauri", "chance": 7},
+				{"lugar": "brisa", "especie": "verdanos", "chance": 7},
+				{"lugar": "limoeiro", "especie": "ambaro", "chance": 6},
+				{"lugar": "ravendell", "especie": "cinzento", "chance": 5},
+				{"lugar": "pedrafria", "especie": "glaciani", "chance": 5},
+				{"lugar": "sangue", "especie": "ferano", "chance": 5},
+				{"lugar": "vale_lua", "especie": "lunari", "chance": 4}
+			]
+		},
+		"arcade": {
+			"nome": "Arcade",
+			"texto": "Viva Outlandiu do seu jeito: escolha a espécie e onde começar.",
+			"escolhe": true,
+			"especies": ["dude", "anao", "mage", "ribeirino", "salino", "cauri", "verdanos", "ambaro", "cinzento", "glaciani", "ferano", "lunari", "fairy", "dragon"]
+		}
+	},
+	"lugares": {
+		"brasa": {"nome": "Vila Brasa", "elemento": "fogo", "especie": "human"},
+		"nerath": {"nome": "Nerath", "elemento": "terra", "especie": "dwarf"},
+		"velmora": {"nome": "Velmora", "elemento": "ar", "especie": "mage"},
+		"mare": {"nome": "Vila Maré", "elemento": "agua", "especie": "ribeirino"},
+		"porto_sal": {"nome": "Porto do Sal", "elemento": "agua", "especie": "salino"},
+		"areal": {"nome": "Areal", "elemento": "terra", "especie": "cauri"},
+		"brisa": {"nome": "Vila Brisa", "elemento": "ar", "especie": "verdanos"},
+		"limoeiro": {"nome": "Limoeiro", "elemento": "terra", "especie": "ambaro"},
+		"ravendell": {"nome": "Ravendell", "elemento": "ar", "especie": "cinzento"},
+		"pedrafria": {"nome": "Pedrafria", "elemento": "agua", "especie": "glaciani"},
+		"sangue": {"nome": "Forte Rubro", "elemento": "fogo", "especie": "ferano"},
+		"vale_lua": {"nome": "Vale da Lua", "elemento": "ar", "especie": "lunari"},
+		"eterna": {"nome": "Coração da Floresta", "elemento": "terra", "especie": "fairy"},
+		"drakthar": {"nome": "Drakthar", "elemento": "fogo", "especie": "dragon"},
+		"raiz": {"nome": "Vila Raiz", "elemento": "terra", "especie": "musgari"},
+		"forjapreta": {"nome": "Forjapreta", "elemento": "fogo", "especie": "ferrugem"},
+		"tharion": {"nome": "Tharion", "elemento": "terra"},
+		"boreal": {"nome": "Fortaleza Boreal", "elemento": "agua", "especie": "vultari"},
+		"kragdor": {"nome": "Kragdor", "elemento": "terra", "especie": "marechal"},
+		"azhara": {"nome": "Azhara", "elemento": "agua", "especie": "sibilantes"},
+		"cinzas": {"nome": "Cidade das Cinzas", "elemento": "fogo", "especie": "ignari"}
+	}
+}

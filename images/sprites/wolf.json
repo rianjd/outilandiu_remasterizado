@@ -2,11 +2,11 @@
  "id": "wolf",
  "cell": [
   44,
-  58
+  42
  ],
  "anchor": [
   22,
-  56
+  40
  ],
  "body_height": 38,
  "anims": {
@@ -58,29 +58,33 @@
    "fps": 8,
    "loop": true
   },
-  "attack_up": {
+  "attack_down": {
    "row": 8,
    "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "hit": 4
   },
   "attack_left": {
    "row": 9,
    "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "hit": 4
   },
   "attack_right": {
    "row": 10,
    "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "hit": 4
   },
-  "attack_down": {
+  "attack_up": {
    "row": 11,
    "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "hit": 4
   },
   "death": {
    "row": 12,

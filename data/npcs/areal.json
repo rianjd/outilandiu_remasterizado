@@ -4,14 +4,10 @@
   "village_name": "Posto Areal",
   "biome": "desert",
   "element": "fogo",
-  "village_center": [
-    7600,
-    1800
-  ],
   "npcs": [
     {
       "id": "areal_guard_0001_obru",
-      "display_name": "Cauracaur",
+      "display_name": "Obru",
       "role": "guard",
       "role_label": "guarda",
       "species": "cauri",
@@ -30,9 +26,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {
-        "areal_innkeeper_0002_sahara": "confia"
-      },
       "knowledge": [
         "monstros",
         "rotas",
@@ -61,55 +54,16 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7836,
-            1892
-          ]
-        ],
-        "gate": [
-          [
-            7589,
-            2209
-          ],
-          [
-            7170,
-            1718
-          ],
-          [
-            8036,
-            1756
-          ],
-          [
-            7630,
-            1873
-          ]
-        ],
-        "village": [
-          [
-            7552,
-            1883
-          ],
-          [
-            7623,
-            1787
-          ],
-          [
-            7549,
-            1700
-          ]
-        ]
-      },
       "village": "areal",
-      "story": "Cauracaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "O posto vê mais do que a praça."
+      "_story": "Cauracaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "O posto vê mais do que a praça.",
+      "casa": "areal_b07"
     },
     {
       "id": "areal_innkeeper_0002_sahara",
-      "display_name": "Daraacaur",
+      "display_name": "Sahara",
       "role": "innkeeper",
-      "role_label": "estalajadeiro",
+      "role_label": "estalajadeira",
       "species": "cauri",
       "sex": "f",
       "age": 64,
@@ -126,9 +80,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {
-        "areal_villager_0003_khet": "confia"
-      },
       "knowledge": [
         "rumores",
         "viajantes",
@@ -154,45 +105,15 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7417,
-            1921
-          ]
-        ],
-        "inn": [
-          [
-            7509,
-            1686
-          ],
-          [
-            7497,
-            1708
-          ]
-        ],
-        "village": [
-          [
-            7481,
-            1800
-          ],
-          [
-            7622,
-            1840
-          ],
-          [
-            7562,
-            1691
-          ]
-        ]
-      },
       "village": "areal",
-      "story": "Daraacaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "A estalagem ouve quem passa."
+      "_story": "Daraacaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "A estalagem ouve quem passa.",
+      "casa": "areal_b06",
+      "trabalho": "areal_b02"
     },
     {
       "id": "areal_villager_0003_khet",
-      "display_name": "Eliacaur",
+      "display_name": "Khet",
       "role": "villager",
       "role_label": "aldeão",
       "species": "cauri",
@@ -211,9 +132,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {
-        "areal_guard_0004_tess": "confia"
-      },
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -237,48 +155,17 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7970,
-            1915
-          ]
-        ],
-        "village": [
-          [
-            7543,
-            1895
-          ],
-          [
-            7649,
-            1798
-          ],
-          [
-            7606,
-            1757
-          ]
-        ],
-        "market": [
-          [
-            7584,
-            1817
-          ],
-          [
-            7640,
-            1795
-          ]
-        ]
-      },
       "village": "areal",
-      "story": "Eliacaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "A vila muda quando ninguém olha."
+      "_story": "Eliacaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "A vila muda quando ninguém olha.",
+      "casa": "areal_b06"
     },
     {
       "id": "areal_guard_0004_tess",
-      "display_name": "Brenabren",
+      "display_name": "Tess",
       "role": "guard",
       "role_label": "guarda",
-      "species": "brennan",
+      "species": "cauri",
       "sex": "f",
       "age": 30,
       "personality": {
@@ -294,9 +181,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {
-        "areal_merchant_0005_rim": "confia"
-      },
       "knowledge": [
         "monstros",
         "rotas",
@@ -325,55 +209,16 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7318,
-            2068
-          ]
-        ],
-        "gate": [
-          [
-            7603,
-            2153
-          ],
-          [
-            7168,
-            1757
-          ],
-          [
-            8048,
-            1723
-          ],
-          [
-            7632,
-            1860
-          ]
-        ],
-        "village": [
-          [
-            7448,
-            1848
-          ],
-          [
-            7599,
-            1892
-          ],
-          [
-            7570,
-            1773
-          ]
-        ]
-      },
       "village": "areal",
-      "story": "Brenabren conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "O posto vê mais do que a praça."
+      "_story": "Brenabren conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "O posto vê mais do que a praça.",
+      "casa": "areal_b05"
     },
     {
       "id": "areal_merchant_0005_rim",
-      "display_name": "Foraacaur",
+      "display_name": "Rim",
       "role": "merchant",
-      "role_label": "mercador",
+      "role_label": "mercadora",
       "species": "cauri",
       "sex": "f",
       "age": 39,
@@ -390,7 +235,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -416,48 +260,18 @@
         "hair_style": "chanel",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7207,
-            2077
-          ]
-        ],
-        "market": [
-          [
-            7593,
-            1846
-          ],
-          [
-            7577,
-            1761
-          ]
-        ],
-        "village": [
-          [
-            7467,
-            1807
-          ],
-          [
-            7617,
-            1858
-          ],
-          [
-            7635,
-            1749
-          ]
-        ]
-      },
       "village": "areal",
-      "story": "Foraacaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "Cada preço esconde uma promessa."
+      "_story": "Foraacaur conhece Posto Areal desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "Cada preço esconde uma promessa.",
+      "casa": "areal_b06",
+      "trabalho": "areal_b01"
     },
     {
       "id": "areal_healer_0017_rafael",
       "display_name": "Ivo",
       "role": "healer",
       "role_label": "curandeiro",
-      "species": "human",
+      "species": "cauri",
       "sex": "m",
       "age": 26,
       "personality": {
@@ -473,7 +287,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -500,42 +313,16 @@
         "hair_style": "careca",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7433,
-            1945
-          ]
-        ],
-        "clinic": [
-          [
-            7704,
-            1683
-          ]
-        ],
-        "village": [
-          [
-            7533,
-            1800
-          ],
-          [
-            7691,
-            1854
-          ],
-          [
-            7622,
-            1799
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b10",
+      "trabalho": "areal_b04"
     },
     {
       "id": "areal_villager_0029_lysa",
       "display_name": "Noira",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "umbrali",
+      "role_label": "aldeã",
+      "species": "cauri",
       "sex": "f",
       "age": 53,
       "personality": {
@@ -551,7 +338,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -575,46 +361,15 @@
         "hair_style": "chanel",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7512,
-            1926
-          ]
-        ],
-        "village": [
-          [
-            7479,
-            1871
-          ],
-          [
-            7601,
-            1828
-          ],
-          [
-            7608,
-            1741
-          ]
-        ],
-        "market": [
-          [
-            7588,
-            1840
-          ],
-          [
-            7609,
-            1807
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b12"
     },
     {
       "id": "areal_farmer_0130_garr",
       "display_name": "Raku",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "ferano",
+      "species": "cauri",
       "sex": "m",
       "age": 17,
       "personality": {
@@ -630,7 +385,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -654,58 +408,15 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7783,
-            1833
-          ]
-        ],
-        "farm": [
-          [
-            7879,
-            1750
-          ],
-          [
-            7919,
-            1798
-          ],
-          [
-            7899,
-            1808
-          ],
-          [
-            7863,
-            1780
-          ],
-          [
-            7888,
-            1802
-          ]
-        ],
-        "village": [
-          [
-            7542,
-            1784
-          ],
-          [
-            7619,
-            1885
-          ],
-          [
-            7656,
-            1681
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b08"
     },
     {
       "id": "areal_villager_0138_wyn",
       "display_name": "Pluma",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "vultari",
+      "role_label": "aldeã",
+      "species": "cauri",
       "sex": "f",
       "age": 64,
       "personality": {
@@ -721,7 +432,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -745,46 +455,15 @@
         "hair_style": "chanel",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7433,
-            1742
-          ]
-        ],
-        "village": [
-          [
-            7456,
-            1854
-          ],
-          [
-            7691,
-            1842
-          ],
-          [
-            7583,
-            1688
-          ]
-        ],
-        "market": [
-          [
-            7536,
-            1805
-          ],
-          [
-            7555,
-            1786
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b09"
     },
     {
       "id": "areal_healer_0197_pira",
-      "display_name": "Brasa",
+      "display_name": "Cinira",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "ignari",
+      "role_label": "curandeira",
+      "species": "cauri",
       "sex": "f",
       "age": 35,
       "personality": {
@@ -800,7 +479,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -827,42 +505,16 @@
         "hair_style": "trancas",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7182,
-            2025
-          ]
-        ],
-        "clinic": [
-          [
-            7759,
-            1689
-          ]
-        ],
-        "village": [
-          [
-            7531,
-            1888
-          ],
-          [
-            7676,
-            1818
-          ],
-          [
-            7541,
-            1772
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b13",
+      "trabalho": "areal_b04"
     },
     {
       "id": "areal_lider",
       "display_name": "Dalva",
       "role": "leader",
       "role_label": "Chefe da aldeia",
-      "species": "human",
+      "species": "cauri",
       "sex": "f",
       "age": 69,
       "personality": {
@@ -878,10 +530,6 @@
         "memória",
         "sobrevivência"
       ],
-      "bonds": {
-        "areal_guard_0001_obru": "confia",
-        "areal_innkeeper_0002_sahara": "consulta"
-      },
       "knowledge": [
         "village_affairs",
         "areia",
@@ -894,8 +542,6 @@
         "Não ande sem levar água.",
         "O deserto testa quem manda."
       ],
-      "story": "Dalva cresceu contando poços no deserto. Ela sabe quando a areia mente.",
-      "secret": "Ela sabe onde fica a cisterna antiga que ninguém mais encontra.",
       "rumor_lines": [
         "Água vale mais que ouro.",
         "A areia muda, mas a palavra fica."
@@ -913,31 +559,10 @@
           0.42
         ]
       },
-      "places": {
-        "hall": [
-          [
-            7600,
-            1800
-          ]
-        ],
-        "village": [
-          [
-            7520,
-            1800
-          ],
-          [
-            7680,
-            1800
-          ]
-        ],
-        "home": [
-          [
-            7720,
-            1880
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "_story": "Dalva cresceu contando poços no deserto. Ela sabe quando a areia mente.",
+      "_secret": "Ela sabe onde fica a cisterna antiga que ninguém mais encontra.",
+      "casa": "areal_b05"
     }
   ]
 }

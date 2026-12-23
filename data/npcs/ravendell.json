@@ -1,0 +1,1352 @@
+{
+ "version": 1,
+ "village_id": "ravendell",
+ "element": "agua",
+ "npcs": [
+  {
+   "id": "ravendell_lider",
+   "display_name": "Velia",
+   "role": "leader",
+   "role_label": "senhora da mata",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 59,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.46,
+    "sociability": 0.27,
+    "honesty": 0.5,
+    "temper": 0.46,
+    "generosity": 0.48
+   },
+   "values": [
+    "cidade",
+    "palavra",
+    "paz"
+   ],
+   "knowledge": [
+    "village_affairs",
+    "vizinhos",
+    "rotas"
+   ],
+   "limits": [
+    "não abandona a cidade"
+   ],
+   "seed_phrases": [
+    "Os corvos voltaram para a árvore. Todos. Eu conto antes de tomar qualquer decisão."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "ravendell",
+   "_secret": "ficou no lugar da irmã, que ainda manda cartas pedindo a cadeira de volta",
+   "casa": "ravendell_b06"
+  },
+  {
+   "id": "ravendell_villager_02_noct",
+   "display_name": "Noct",
+   "role": "villager",
+   "role_label": "marceneiro de caixões",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 62,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.82,
+    "sociability": 0.56,
+    "honesty": 0.56,
+    "temper": 0.46,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Meus fregueses nunca reclamam. A família, às vezes, acha o caixão estreito. Eu digo que ele vai emagrecer."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "fez também o da esposa e escondeu atrás da lenha",
+   "casa": "ravendell_b06"
+  },
+  {
+   "id": "ravendell_villager_03_gris",
+   "display_name": "Gris",
+   "role": "villager",
+   "role_label": "coveiro",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 54,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.51,
+    "sociability": 0.27,
+    "honesty": 0.5,
+    "temper": 0.55,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Chão mole hoje. Cava bem. Amanhã gela e a pá volta."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "moicano",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "planta flor nas covas que ninguém visita e deixa que pensem que são os parentes",
+   "casa": "ravendell_b07"
+  },
+  {
+   "id": "ravendell_villager_04_bruma",
+   "display_name": "Bruma",
+   "role": "villager",
+   "role_label": "carpideira",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 49,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.51,
+    "temper": 0.5,
+    "generosity": 0.5
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Hoje chorei em dois enterros. Num deles me emocionei de verdade e nem cobrei a mais."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "chanel",
+    "outfit": "tunica"
+   },
+   "village": "ravendell",
+   "_secret": "não chorou no enterro da mãe e a cidade ainda comenta",
+   "casa": "ravendell_b07"
+  },
+  {
+   "id": "ravendell_innkeeper_05_murk",
+   "display_name": "Murk",
+   "role": "innkeeper",
+   "role_label": "estalajadeiro",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 46,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.49,
+    "sociability": 0.27,
+    "honesty": 0.53,
+    "temper": 0.55,
+    "generosity": 0.24
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Quarto tem. Vela é à parte. Espelho está coberto e fica coberto."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "careca",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "foi ladrão em outra cidade e reconhece hóspede que está fugindo",
+   "casa": "ravendell_b08",
+   "trabalho": "ravendell_b02"
+  },
+  {
+   "id": "ravendell_villager_06_lumira",
+   "display_name": "Lumira",
+   "role": "villager",
+   "role_label": "cozinheira",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 39,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.47,
+    "sociability": 0.82,
+    "honesty": 0.51,
+    "temper": 0.46,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fiz caldo preto. É só feijão e tinta de cogumelo, mas o pessoal de fora come com um medo tão bonito!"
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "tunica"
+   },
+   "village": "ravendell",
+   "_secret": "sente falta do povo dela e canta baixo quando acha que a cozinha está vazia",
+   "casa": "ravendell_b08"
+  },
+  {
+   "id": "ravendell_healer_07_ashel",
+   "display_name": "Ashel",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 34,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.48,
+    "sociability": 0.54,
+    "honesty": 0.45,
+    "temper": 0.75,
+    "generosity": 0.84
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Me chamam quando já está frio e perguntam se tem jeito. Me chamem quente! É tão difícil?"
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "ravendell",
+   "_secret": "tem medo de sangue e nunca contou a ninguém",
+   "casa": "ravendell_b09",
+   "trabalho": "ravendell_b05"
+  },
+  {
+   "id": "ravendell_blacksmith_08_varn",
+   "display_name": "Varn",
+   "role": "blacksmith",
+   "role_label": "ferreiro",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 41,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.46,
+    "sociability": 0.27,
+    "honesty": 0.51,
+    "temper": 0.75,
+    "generosity": 0.54
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Grade, trinco, dobradiça. Aqui ninguém compra espada. Compram porta."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "fez cópia da chave de quase todas as casas e nunca usou",
+   "casa": "ravendell_b10",
+   "trabalho": "ravendell_b03"
+  },
+  {
+   "id": "ravendell_merchant_09_sable",
+   "display_name": "Sable",
+   "role": "merchant",
+   "role_label": "mercador",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 50,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.82,
+    "sociability": 0.43,
+    "honesty": 0.3,
+    "temper": 0.51,
+    "generosity": 0.46
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Compro coisa de quem partiu. Relógio, casaco, dentadura. A dentadura é a que mais demora a sair."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.2,
+     0.2,
+     0.25
+    ]
+   },
+   "village": "ravendell",
+   "_secret": "devolve de graça quando é criança que pede",
+   "casa": "ravendell_b11",
+   "trabalho": "ravendell_b01"
+  },
+  {
+   "id": "ravendell_guard_10_morna",
+   "display_name": "Morna",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 28,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.5,
+    "sociability": 0.27,
+    "honesty": 0.47,
+    "temper": 0.52,
+    "generosity": 0.51
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Portão fecha com o sino. Depois do sino, ele não abre. Nem para mim."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.2,
+     0.2,
+     0.25
+    ]
+   },
+   "village": "ravendell",
+   "_secret": "ouve melhor que os outros por causa das marcas e isso não a deixa dormir",
+   "casa": "ravendell_b12"
+  },
+  {
+   "id": "ravendell_guard_11_riven",
+   "display_name": "Riven",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 30,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.43,
+    "temper": 0.5,
+    "generosity": 0.57
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Minha irmã leva o portão a sério. Eu levo o almoço dela. Cada um defende a cidade como pode."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.2,
+     0.2,
+     0.25
+    ]
+   },
+   "village": "ravendell",
+   "_secret": "vendeu uma cópia do mapa falso e o comprador nunca mais voltou",
+   "casa": "ravendell_b12"
+  },
+  {
+   "id": "ravendell_villager_12_nula",
+   "display_name": "Nula",
+   "role": "villager",
+   "role_label": "guardiã de retratos",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 60,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.5,
+    "sociability": 0.27,
+    "honesty": 0.46,
+    "temper": 0.52,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pinto quem ainda está aqui. Depois é tarde, cada um lembra de um nariz."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.2,
+     0.28
+    ]
+   },
+   "village": "ravendell",
+   "_secret": "pinta o marido de memória, e cada retrato sai com um homem diferente",
+   "casa": "ravendell_b13"
+  },
+  {
+   "id": "ravendell_villager_13_soot",
+   "display_name": "Soot",
+   "role": "villager",
+   "role_label": "limpador de chaminés",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 37,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.51,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.55,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Tem ninho de corvo na chaminé da curandeira. Não posso tirar, é proibido. Não posso acender, é cruel. Então limpo em volta e peço licença."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "careca",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "tem pavor de altura",
+   "casa": "ravendell_b14"
+  },
+  {
+   "id": "ravendell_villager_14_cinzia",
+   "display_name": "Cinzia",
+   "role": "villager",
+   "role_label": "costureira de mortalhas",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 35,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.53,
+    "temper": 0.46,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Mortalha não tem bolso. Todo mundo pede, eu explico: não tem nada para guardar lá. E todo mundo pede."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "está costurando em segredo um vestido vermelho para si mesma",
+   "casa": "ravendell_b14"
+  },
+  {
+   "id": "ravendell_villager_15_eron",
+   "display_name": "Eron",
+   "role": "villager",
+   "role_label": "contador de histórias",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 68,
+   "personality": {
+    "courage": 0.43,
+    "humor": 0.49,
+    "sociability": 0.82,
+    "honesty": 0.56,
+    "temper": 0.52,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Contei hoje a história do homem que pediu sombra emprestada. Ninguém tossiu. É o maior aplauso daqui."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "está esquecendo o fim das histórias e inventa na hora",
+   "casa": "ravendell_b16"
+  },
+  {
+   "id": "ravendell_villager_16_vesna",
+   "display_name": "Vesna",
+   "role": "villager",
+   "role_label": "criadora de corvos",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 27,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.44,
+    "honesty": 0.45,
+    "temper": 0.53,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "O pequeno aprendeu a dizer o meu nome! E o preço do pão. Diz os dois juntos, então agora eu custo dois cobres."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "ensinou um deles a imitar a voz do irmão que foi embora",
+   "casa": "ravendell_b17"
+  },
+  {
+   "id": "ravendell_villager_17_dusko",
+   "display_name": "Dusko",
+   "role": "villager",
+   "role_label": "lenhador",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 44,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.55,
+    "sociability": 0.27,
+    "honesty": 0.55,
+    "temper": 0.75,
+    "generosity": 0.45
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Só corto as caídas. Árvore em pé aqui tem nome, e eu não quero discutir com a senhora da mata."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.5,
+     0.5,
+     0.55
+    ]
+   },
+   "village": "ravendell",
+   "_secret": "a multa ainda não foi paga e a senhora da mata finge que esqueceu",
+   "casa": "ravendell_b18"
+  },
+  {
+   "id": "ravendell_villager_18_morena",
+   "display_name": "Morena",
+   "role": "villager",
+   "role_label": "lavadeira",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 42,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.47,
+    "sociability": 0.82,
+    "honesty": 0.5,
+    "temper": 0.75,
+    "generosity": 0.5
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Lavo preto o dia inteiro. Preto! Sabe o que é provar para alguém que preto está limpo?"
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "ravendell",
+   "_secret": "nunca disse à família que casou com um cinzento",
+   "casa": "ravendell_b18"
+  },
+  {
+   "id": "ravendell_villager_19_kerrin",
+   "display_name": "Kerrin",
+   "role": "villager",
+   "role_label": "aprendiz de costura",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 18,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.54,
+    "sociability": 0.27,
+    "honesty": 0.48,
+    "temper": 0.5,
+    "generosity": 0.51
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Eu costuro mortalha com a vizinha. Sonho com os números depois. Altura, largura. Gente vira número."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "já fez três chapéus e escondeu no poço seco",
+   "casa": "ravendell_b18"
+  },
+  {
+   "id": "ravendell_guard_20_hollis",
+   "display_name": "Hollis",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 33,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.51,
+    "sociability": 0.82,
+    "honesty": 0.54,
+    "temper": 0.56,
+    "generosity": 0.55
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Vim passar uma semana. Faz oito anos. Esta cidade não prende ninguém, só não lembra a gente de sair."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "foi noivo de alguém em Brasa",
+   "casa": "ravendell_b19"
+  },
+  {
+   "id": "ravendell_villager_21_umbra",
+   "display_name": "Umbra",
+   "role": "villager",
+   "role_label": "leiteira",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 71,
+   "personality": {
+    "courage": 0.43,
+    "humor": 0.82,
+    "sociability": 0.47,
+    "honesty": 0.56,
+    "temper": 0.75,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Leite preto não existe, já expliquei. É a jarra que é preta! Todo visitante, a mesma cara."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "põe mel no leite das crianças do lenhador e cobra dos pais como leite comum",
+   "casa": "ravendell_b20"
+  },
+  {
+   "id": "ravendell_guard_22_moren",
+   "display_name": "Moren",
+   "role": "guard",
+   "role_label": "guarda da noite",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 52,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.5,
+    "sociability": 0.27,
+    "honesty": 0.56,
+    "temper": 0.44,
+    "generosity": 0.84
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Durmo quando os outros acordam. Não faço cara feia, é a minha cara de dia."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "o menino hoje come na casa dele uma vez por semana",
+   "casa": "ravendell_b21"
+  },
+  {
+   "id": "ravendell_villager_23_selena",
+   "display_name": "Selena",
+   "role": "villager",
+   "role_label": "fazedora de velas",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 48,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.48,
+    "sociability": 0.82,
+    "honesty": 0.51,
+    "temper": 0.48,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fiz uma vela que dura três noites! Ninguém quer. Dizem que três noites é promessa demais."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "chanel",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "tem uma tosse que não melhora e ainda não falou em casa",
+   "casa": "ravendell_b21"
+  },
+  {
+   "id": "ravendell_guard_24_gloomis",
+   "display_name": "Gloomis",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 29,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.82,
+    "sociability": 0.55,
+    "honesty": 0.56,
+    "temper": 0.46,
+    "generosity": 0.55
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Entrei na guarda porque fecham o portão com a guarda do lado de dentro. Achei uma ótima ideia."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "é ele quem deixa comida para a coruja, para ela gostar dele",
+   "casa": "ravendell_b22"
+  },
+  {
+   "id": "ravendell_villager_25_nevoa",
+   "display_name": "Nevoa",
+   "role": "villager",
+   "role_label": "vendedora de flores secas",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 26,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.45,
+    "temper": 0.54,
+    "generosity": 0.46
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Flor seca não morre. Já morreu. É a única flor com garantia que você vai achar."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "ravendell",
+   "_secret": "quer sair da cidade e ainda não achou jeito de dizer ao marido, que tem medo de tudo",
+   "casa": "ravendell_b22"
+  },
+  {
+   "id": "ravendell_farmer_26_torvin",
+   "display_name": "Torvin",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 51,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.52,
+    "sociability": 0.27,
+    "honesty": 0.55,
+    "temper": 0.45,
+    "generosity": 0.24
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Beterraba. É o que dá na sombra. Beterraba e silêncio."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "ravendell",
+   "_secret": "guardou uma semente de girassol e planta uma por ano, escondida atrás do celeiro",
+   "casa": "ravendell_b15"
+  },
+  {
+   "id": "ravendell_farmer_27_ilda",
+   "display_name": "Ilda",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 47,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.55,
+    "sociability": 0.82,
+    "honesty": 0.49,
+    "temper": 0.52,
+    "generosity": 0.84
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Nasceu um bezerro branco! Branquinho! Aqui, já pensou? A rua inteira veio ver e ninguém quis chegar perto."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair_style": "rabo",
+    "outfit": "tunica",
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ]
+   },
+   "village": "ravendell",
+   "_secret": "está ensinando o bezerro a dormir dentro de casa",
+   "casa": "ravendell_b15"
+  },
+  {
+   "id": "ravendell_farmer_28_aldo",
+   "display_name": "Aldo",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 23,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.57,
+    "sociability": 0.82,
+    "honesty": 0.56,
+    "temper": 0.54,
+    "generosity": 0.52
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Entrego beterraba, volto roxo. Sou o único da cidade que parece ter cometido alguma coisa."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair_style": "curto",
+    "outfit": "tunica",
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "ravendell",
+   "_secret": "deixa beterraba boa na porta da criadora de corvos e diz que é sobra",
+   "casa": "ravendell_b15"
+  }
+ ]
+}

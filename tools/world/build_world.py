@@ -24,7 +24,7 @@ Formato
                  coordenadas LOCAIS ao chunk => o jogo só atribui os bytes
               chunk_size² bytes de "info" por célula: bits 0-5 = bioma
                  (índice+1 em world.json "biomes", 0 = sem chão), bit 7 = sólido
-              u16 n_retângulos, e n * (u8 x, u8 y, u8 w, u8 h) em tiles:
+              u16 n_retângulos, e n * (u16 x, u16 y, u16 w, u16 h) em px do chunk:
                  colisão já mesclada (um retângulo cobre vários tiles)
               u32 n, n bytes de JSON: objetos do chunk (posições locais em px)
                  - objetos do Tiled (Limiter, Trabalho, Spawn, Boss...)
@@ -48,6 +48,10 @@ import struct
 import sys
 import time
 import zlib
+
+import numpy as np
+
+import grids
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
@@ -409,7 +413,7 @@ class Builder:
         out += info
         out += struct.pack("<H", len(rects))
         for r in rects:
-            out += struct.pack("<BBBB", *r)
+            out += struct.pack("<HHHH", *(v * TILE for v in r))
         js = json.dumps(objs, separators=(",", ":"), ensure_ascii=False).encode() if objs else b""
         out += struct.pack("<I", len(js)) + js
         farms = sum(1 for o in objs if o["kind"] == "object" and o["layer"] == "Trabalho"
@@ -721,13 +725,9 @@ def main():
         fi.write(table)
 
     wbytes, nwater = water_field(src, b)
-    with open(os.path.join(args.out, "water.bin"), "wb") as fw:
-        fw.write(wbytes)
-    with open(os.path.join(args.out, "snow.bin"), "wb") as fw:
-        fw.write(snow_field(src, b))
     pbytes, npath = path_field(src, b)
-    with open(os.path.join(args.out, "path.bin"), "wb") as fw:
-        fw.write(pbytes)
+    packed = grids.save(args.out, **{k: np.frombuffer(v, np.uint8).reshape(src.h, src.w)
+                                     for k, v in (("water", wbytes), ("snow", snow_field(src, b)), ("path", pbytes))})
     print("células de caminho (lajes do shader):", npath)
 
     reps = args.repeat * args.repeat
@@ -743,9 +743,9 @@ def main():
         "ground_layer": GROUND_LAYER,
         "layers": b.layer_info,
         "biomes": b.biomes,
-        "water": {"file": "water.bin", "width": src.w, "height": src.h,
+        "water": {"width": src.w, "height": src.h,
                   "min": WATER_MIN, "max": WATER_MAX, "info_bit": INFO_WATER,
-                  "snow": "snow.bin", "path": "path.bin"},
+                  "grids": packed},
         "tilesets": b.tileset_manifest(),
         "totals": {"tree": trees * reps, "farm": farms * reps, "chunks": nonempty},
         "bytes": {"stored": sum(l for _, l in offsets.values()), "undeduplicated": raw_total},

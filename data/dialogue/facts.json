@@ -94,7 +94,7 @@
     {
       "id": "pedrafria_anão_ouro",
       "title": "Ouro em Pedrafria",
-      "text": "Um anão de Pedrafria achou ouro velho dentro da forja.",
+      "text": "Um anão de passagem por Pedrafria achou ouro velho dentro da forja.",
       "village": "pedrafria"
     },
     {
@@ -174,6 +174,60 @@
       "title": "Navio sem bandeira",
       "text": "Um navio escuro, sem bandeira, atracou de madrugada em Porto Sal e descarregou caixas sem registro.",
       "village": "porto_sal"
-    }
+    },
+    {
+      "id": "marcas_carroca",
+      "title": "Marcas de roda perto do rio",
+      "text": "Marcas novas de carroça pesada na lama, perto do rio.",
+      "village": "brasa"
+    },
+    {
+      "id": "passagem_mina_rio",
+      "title": "Um caminho por baixo da terra",
+      "text": "Diziam que da mina velha saía um caminho por baixo da terra até o rio, talvez até o porto.",
+      "village": "brasa"
+    },
+    {
+      "id": "osvaldo_desconversou",
+      "title": "Osvaldo mudou de assunto",
+      "text": "Osvaldo não quis falar da mina velha.",
+      "village": "brasa"
+    },
+    {
+      "id": "ouviu_acordo_mina",
+      "title": "Um acordo na mina",
+      "text": "Osvaldo combinou na mina, de noite, quanto paga para levarem a carga.",
+      "village": "brasa"
+    },
+    {"id": "nerath_farinha", "title": "Farinha que sobe a serra", "text": "Em Nerath a farinha sobe a serra no lombo das mulas, e cada inverno custa mais pedra.", "village": "nerath"},
+    {"id": "nerath_po", "title": "O pó da pedreira", "text": "O pó da pedreira de Nerath entra nas casas e na garganta, e muita gente tosse.", "village": "nerath"},
+    {"id": "nerath_bigorna", "title": "A batida da bigorna", "text": "Em Nerath, quem fica adulto dá uma batida na bigorna da praça, e a cidade ouve que som ela faz.", "village": "nerath"},
+    {"id": "velmora_telhado", "title": "Gente nos telhados", "text": "Em Velmora os alunos levitam e caem nos telhados, e a cidade guarda uma escada em cada esquina.", "village": "velmora"},
+    {"id": "velmora_relogio", "title": "O relógio de sol atrasado", "text": "O relógio de sol da praça de Velmora está virado um pouco para o lado errado, e a cidade inteira vive atrasada com gosto.", "village": "velmora"},
+    {"id": "velmora_livros", "title": "Estante na rua", "text": "Em Velmora há uma estante na rua de onde qualquer um leva um livro, desde que deixe outro.", "village": "velmora"},
+    {"id": "ravendell_corvos", "title": "A contagem dos corvos", "text": "Em Ravendell contam os corvos da árvore da praça antes de qualquer decisão importante.", "village": "ravendell"},
+    {"id": "ravendell_visita", "title": "O chá dos ausentes", "text": "Uma vez por mês, em Ravendell, se põe uma xícara a mais na mesa para quem já morreu.", "village": "ravendell"},
+    {"id": "ravendell_sombra", "title": "Pouco sol", "text": "O sol só alcança a praça de Ravendell por uma hora, e a cidade toda aparece nessa hora.", "village": "ravendell"},
+    {"id": "sangue_roda", "title": "A panela em roda", "text": "Em Forte Rubro se come em roda, da mesma panela, e quem chega de fora come primeiro.", "village": "sangue"},
+    {"id": "sangue_poeira", "title": "Terra vermelha", "text": "A poeira vermelha das planícies cobre Forte Rubro, e ninguém ali tem roupa branca.", "village": "sangue"},
+    {"id": "sangue_corrida", "title": "A corrida do clã", "text": "Forte Rubro faz corridas em volta das casas, e quem ganha lava as tigelas de todos.", "village": "sangue"},
+    {"id": "kragdor_pedra_rei", "title": "A pedra do trono", "text": "Em Kragdor governa quem levantar a pedra da praça, e qualquer um pode tentar uma vez na vida.", "village": "kragdor"},
+    {"id": "kragdor_pequenos", "title": "Vida de gente pequena", "text": "Em Kragdor há degraus, portas e canecas em dois tamanhos, para gigantes e para o resto.", "village": "kragdor"},
+    {"id": "kragdor_fome", "title": "Apetite de gigante", "text": "Kragdor come mais do que planta, e troca trabalho de força por comida com as terras vizinhas.", "village": "kragdor"},
+    {"id": "boreal_mastro", "title": "O mastro dos ventos", "text": "Na Fortaleza Boreal o mastro da praça diz, com flâmulas, se é dia de sair ou de ficar em casa.", "village": "boreal"},
+    {"id": "boreal_corda", "title": "As cordas da rua", "text": "Na Fortaleza Boreal há cordas entre as casas, para ninguém se perder na nevasca a caminho da porta.", "village": "boreal"},
+    {"id": "boreal_cabra_neve", "title": "A cabra da estalagem", "text": "Uma cabra entrou na estalagem da Fortaleza Boreal numa nevasca e só saiu em março.", "village": "boreal"},
+    {"id": "drakthar_partido", "title": "O dragão partido", "text": "No meio de Drakthar há um dragão de pedra partido, e nenhum clã aceita que seja consertado do jeito do outro.", "village": "drakthar"},
+    {"id": "drakthar_presente", "title": "Presente na porta", "text": "Em Drakthar não se pede desculpa com palavras. Deixa-se um presente na porta.", "village": "drakthar"},
+    {"id": "drakthar_frio_draco", "title": "Dracos com frio", "text": "Os dracos de Drakthar detestam o frio e se amontoam perto da forja quando venta.", "village": "drakthar"},
+    {"id": "azhara_agua_sobe", "title": "A cidade de baixo", "text": "Azhara já subiu de andar três vezes por causa da água, e as casas antigas estão debaixo da lagoa.", "village": "azhara"},
+    {"id": "azhara_lingua", "title": "Fama ruim dos sibilantes", "text": "Os sibilantes de Azhara são barrados em muitas cidades por fama de mentir e envenenar.", "village": "azhara"},
+    {"id": "azhara_nenufar", "title": "Andar no nenúfar", "text": "Em Azhara as crianças aprendem a atravessar a lagoa pisando nas folhas grandes de nenúfar.", "village": "azhara"},
+    {"id": "cinzas_leste", "title": "Porta para o leste", "text": "Na Cidade das Cinzas toda casa tem a porta para o leste, que é para onde se corre quando o vulcão acorda.", "village": "cinzas"},
+    {"id": "cinzas_tomate", "title": "Tomate de cinza", "text": "A cinza do vulcão deixa a terra da Cidade das Cinzas tão boa que o tomate cresce do tamanho de uma cabeça.", "village": "cinzas"},
+    {"id": "cinzas_chama", "title": "A vez da chama", "text": "A chama da praça da Cidade das Cinzas é vigiada toda noite, e cada morador tem a sua vez.", "village": "cinzas"},
+    {"id": "eterna_lanternas", "title": "Uma lanterna para cada um", "text": "No Coração da Floresta cada morador tem uma lanterna na árvore da praça, acesa no dia em que nasceu.", "village": "eterna"},
+    {"id": "eterna_bolota", "title": "Correio em bolota", "text": "No Coração da Floresta as cartas vão dentro de bolotas, e às vezes um esquilo entrega antes ou nunca.", "village": "eterna"},
+    {"id": "eterna_pequeno", "title": "Casas pequenas", "text": "As casinhas do Coração da Floresta são feitas em cogumelo e madeira caída, porque ali não se corta árvore em pé.", "village": "eterna"}
   ]
 }

@@ -1,0 +1,1298 @@
+{
+ "version": 1,
+ "village_id": "cinzas",
+ "element": "fogo",
+ "npcs": [
+  {
+   "id": "cinzas_lider",
+   "display_name": "Cindra",
+   "role": "leader",
+   "role_label": "guardiã da chama",
+   "species": "ignari",
+   "sex": "f",
+   "age": 57,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.52,
+    "sociability": 0.51,
+    "honesty": 0.55,
+    "temper": 0.75,
+    "generosity": 0.51
+   },
+   "values": [
+    "cidade",
+    "palavra",
+    "paz"
+   ],
+   "knowledge": [
+    "village_affairs",
+    "vizinhos",
+    "rotas"
+   ],
+   "limits": [
+    "não abandona a cidade"
+   ],
+   "seed_phrases": [
+    "A chama está acesa. Pronto, é a pergunta que todos fazem. Agora podemos falar do telhado do mercado, que ninguém pergunta."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.9,
+     0.35,
+     0.15
+    ]
+   },
+   "village": "cinzas",
+   "_secret": "só o marido sabe que a chama já apagou uma vez",
+   "casa": "cinzas_b05"
+  },
+  {
+   "id": "cinzas_villager_02_flint",
+   "display_name": "Flint",
+   "role": "villager",
+   "role_label": "fazedor de pavios",
+   "species": "ignari",
+   "sex": "m",
+   "age": 59,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.82,
+    "sociability": 0.43,
+    "honesty": 0.46,
+    "temper": 0.47,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Trinta e oito anos fazendo pavio para uma chama que dizem que é eterna. Eu não corrijo. É emprego."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "treina uma substituta porque anda esquecendo a hora",
+   "casa": "cinzas_b05"
+  },
+  {
+   "id": "cinzas_blacksmith_03_ingo",
+   "display_name": "Ingo",
+   "role": "blacksmith",
+   "role_label": "ferreiro",
+   "species": "ignari",
+   "sex": "m",
+   "age": 36,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.49,
+    "sociability": 0.43,
+    "honesty": 0.56,
+    "temper": 0.75,
+    "generosity": 0.54
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Encostaram na minha bigorna e saíram gritando. Está em brasa! É bigorna de basalto na boca do vulcão! O que esperavam, veludo?"
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "as peças que ele quebra são as que o pai elogiou",
+   "casa": "cinzas_b06",
+   "trabalho": "cinzas_b04"
+  },
+  {
+   "id": "cinzas_villager_04_kala",
+   "display_name": "Kala",
+   "role": "villager",
+   "role_label": "sopradora de vidro",
+   "species": "ignari",
+   "sex": "f",
+   "age": 34,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.5,
+    "temper": 0.44,
+    "generosity": 0.43
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Olha! Um peixe de vidro! Era para ser uma garrafa. A garrafa quis ser peixe e eu não discuto com vidro quente."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.35,
+     0.15
+    ]
+   },
+   "village": "cinzas",
+   "_secret": "perdeu parte do fôlego por causa da cinza",
+   "casa": "cinzas_b06"
+  },
+  {
+   "id": "cinzas_villager_05_brasek",
+   "display_name": "Brasek",
+   "role": "villager",
+   "role_label": "ferreiro aposentado",
+   "species": "ignari",
+   "sex": "m",
+   "age": 65,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.54,
+    "sociability": 0.43,
+    "honesty": 0.5,
+    "temper": 0.75,
+    "generosity": 0.24
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Meu filho bate o ferro às três da tarde. Três! No meu tempo se batia de madrugada, com respeito."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "vai às terças porque é o dia em que a esposa morreu",
+   "casa": "cinzas_b08"
+  },
+  {
+   "id": "cinzas_healer_06_pirrah",
+   "display_name": "Pirrah",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "ignari",
+   "sex": "f",
+   "age": 44,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.54,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.5,
+    "generosity": 0.84
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Pulmão de cinza a gente lava com vapor de folha. Senta, respira, conta até cem. Quem mente a conta tosse."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.9,
+     0.35,
+     0.15
+    ]
+   },
+   "village": "cinzas",
+   "_secret": "tosse sangue às vezes",
+   "casa": "cinzas_b09",
+   "trabalho": "cinzas_b03"
+  },
+  {
+   "id": "cinzas_innkeeper_07_fumaro",
+   "display_name": "Fumaro",
+   "role": "innkeeper",
+   "role_label": "estalajadeiro",
+   "species": "ignari",
+   "sex": "m",
+   "age": 48,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.54,
+    "temper": 0.46,
+    "generosity": 0.47
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Cama quente, sopa quente, banho quente. Pedem algo frio e eu mostro a conta."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "foi a sogra quem pagou a estalagem e ele cuida dela como mãe",
+   "casa": "cinzas_b10",
+   "trabalho": "cinzas_b02"
+  },
+  {
+   "id": "cinzas_villager_08_faísca",
+   "display_name": "Faísca",
+   "role": "villager",
+   "role_label": "cozinheira",
+   "species": "ignari",
+   "sex": "f",
+   "age": 45,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.56,
+    "sociability": 0.45,
+    "honesty": 0.56,
+    "temper": 0.75,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pedra quente, massa em cima, conta dez. Quem tira no nove come cru, quem tira no onze come telha."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "quer abrir uma cozinha só dela em outra cidade",
+   "casa": "cinzas_b10"
+  },
+  {
+   "id": "cinzas_villager_09_dona_brasa",
+   "display_name": "Dona Brasa",
+   "role": "villager",
+   "role_label": "sogra do estalajadeiro",
+   "species": "ignari",
+   "sex": "f",
+   "age": 74,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.82,
+    "sociability": 0.56,
+    "honesty": 0.53,
+    "temper": 0.75,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Bato no chão com a bengala e eles sobem. Dois toques é chá. Três toques é que eu ouvi o que disseram de mim."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "tunica"
+   },
+   "village": "cinzas",
+   "_secret": "deixou a estalagem para o genro no testamento, não para a filha",
+   "casa": "cinzas_b10"
+  },
+  {
+   "id": "cinzas_villager_10_carvão",
+   "display_name": "Carvão",
+   "role": "villager",
+   "role_label": "limpador de cinza",
+   "species": "ignari",
+   "sex": "m",
+   "age": 41,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.47,
+    "temper": 0.45,
+    "generosity": 0.44
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Varro a rua. Cai de novo. Varro a rua. É como arrumar a cama, só que a cama é o céu."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "acha objetos na cinza e devolve pela janela",
+   "casa": "cinzas_b11"
+  },
+  {
+   "id": "cinzas_merchant_11_samira",
+   "display_name": "Samira",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "ignari",
+   "sex": "f",
+   "age": 33,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.52,
+    "sociability": 0.27,
+    "honesty": 0.45,
+    "temper": 0.57,
+    "generosity": 0.24
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Pedra-pomes, enxofre, vidro negro. Tudo que a montanha joga fora eu recolho e ponho preço."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "junta dinheiro para trazer a irmã do deserto",
+   "casa": "cinzas_b12",
+   "trabalho": "cinzas_b01"
+  },
+  {
+   "id": "cinzas_guard_12_tição",
+   "display_name": "Tição",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "ignari",
+   "sex": "m",
+   "age": 29,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.52,
+    "sociability": 0.54,
+    "honesty": 0.52,
+    "temper": 0.75,
+    "generosity": 0.44
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Perguntaram se o vulcão é perigoso. É um vulcão! ...Desculpa. É a sétima pessoa hoje. Está escrito vulcão na placa."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "respira fundo num saco de papel antes de cada turno",
+   "casa": "cinzas_b13"
+  },
+  {
+   "id": "cinzas_guard_13_calda",
+   "display_name": "Calda",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "ignari",
+   "sex": "f",
+   "age": 31,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.49,
+    "temper": 0.55,
+    "generosity": 0.49
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Anoto cada vez que o meu irmão grita. Este mês são quarenta e dois. Se passar de cinquenta, ele paga o jantar."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.9,
+     0.35,
+     0.15
+    ]
+   },
+   "village": "cinzas",
+   "_secret": "pediu para trabalhar com o irmão para ele não ser dispensado",
+   "casa": "cinzas_b13"
+  },
+  {
+   "id": "cinzas_villager_14_rescaldo",
+   "display_name": "Rescaldo",
+   "role": "villager",
+   "role_label": "vigia da cratera",
+   "species": "ignari",
+   "sex": "m",
+   "age": 53,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.48,
+    "sociability": 0.27,
+    "honesty": 0.5,
+    "temper": 0.56,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Encosto o ouvido na rocha. Hoje ela ronrona. Ronronar é bom. Quando ela se cala é que eu pego a mochila."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "curto",
+    "outfit": "tunica"
+   },
+   "village": "cinzas",
+   "_secret": "a rocha tem se calado por minutos e ele ainda não contou",
+   "casa": "cinzas_b14"
+  },
+  {
+   "id": "cinzas_villager_15_aurora",
+   "display_name": "Aurora",
+   "role": "villager",
+   "role_label": "pintora de cinza",
+   "species": "ignari",
+   "sex": "f",
+   "age": 50,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.44,
+    "sociability": 0.82,
+    "honesty": 0.46,
+    "temper": 0.47,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pinto só com cinza. Tem onze cores de cinza. O meu marido vê uma. Pobre homem, casou na escuridão."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "rabo",
+    "outfit": "vestido"
+   },
+   "village": "cinzas",
+   "_secret": "recebeu outra carta da mesma pessoa",
+   "casa": "cinzas_b14"
+  },
+  {
+   "id": "cinzas_villager_16_rubro",
+   "display_name": "Rubro",
+   "role": "villager",
+   "role_label": "carregador de basalto",
+   "species": "ignari",
+   "sex": "m",
+   "age": 38,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.5,
+    "sociability": 0.82,
+    "honesty": 0.55,
+    "temper": 0.51,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Coluna de basalto. Seis lados. A natureza faz pronta e eu ainda tenho que carregar com cuidado, para não ofender o arquiteto."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "curto",
+    "outfit": "tunica"
+   },
+   "village": "cinzas",
+   "_secret": "mandou fazer um pé de basalto para o caso de precisar",
+   "casa": "cinzas_b15"
+  },
+  {
+   "id": "cinzas_villager_17_olegária",
+   "display_name": "Olegária",
+   "role": "villager",
+   "role_label": "fazedora de sabão",
+   "species": "ignari",
+   "sex": "f",
+   "age": 68,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.56,
+    "temper": 0.54,
+    "generosity": 0.54
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Sabão se faz com cinza e gordura. Aqui sobra cinza, e com esse apetite do povo, gordura não falta. Fiquei rica sem querer."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ]
+   },
+   "village": "cinzas",
+   "_secret": "o noivo escreve todo ano e ela responde com um sabão",
+   "casa": "cinzas_b16"
+  },
+  {
+   "id": "cinzas_villager_18_escória",
+   "display_name": "Escória",
+   "role": "villager",
+   "role_label": "aprendiz de pavio",
+   "species": "ignari",
+   "sex": "f",
+   "age": 26,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.52,
+    "sociability": 0.82,
+    "honesty": 0.54,
+    "temper": 0.56,
+    "generosity": 0.47
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Hoje é a minha primeira noite cuidando da chama. Já fui lá olhar nove vezes e ainda nem é a minha hora."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "tunica"
+   },
+   "village": "cinzas",
+   "_secret": "o mestre já dormiu no turno e ela cobriu sem dizer nada",
+   "casa": "cinzas_b17"
+  },
+  {
+   "id": "cinzas_villager_19_tostão",
+   "display_name": "Tostão",
+   "role": "villager",
+   "role_label": "vendedor de castanha",
+   "species": "ignari",
+   "sex": "m",
+   "age": 28,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.51,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.53,
+    "generosity": 0.24
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Castanha assada! Assada na calçada mesmo. Não gasto nem lenha. Melhor ponto da rua: em cima da fenda."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "espetado",
+    "outfit": "tunica"
+   },
+   "village": "cinzas",
+   "_secret": "guarda as moedas dentro da parede da casa e a parede é quente demais",
+   "casa": "cinzas_b17"
+  },
+  {
+   "id": "cinzas_villager_20_obrun",
+   "display_name": "Obrun",
+   "role": "villager",
+   "role_label": "cavador de fendas",
+   "species": "ignari",
+   "sex": "m",
+   "age": 55,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.5,
+    "sociability": 0.27,
+    "honesty": 0.53,
+    "temper": 0.55,
+    "generosity": 0.46
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Cavo canal para a lava. Se ela vier, vai por ali. Se não for por ali, eu já vou estar por lá."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "cinzas",
+   "_secret": "um canal passa por baixo da casa da guardiã e está rachado",
+   "casa": "cinzas_b18"
+  },
+  {
+   "id": "cinzas_guard_21_labareda",
+   "display_name": "Labareda",
+   "role": "guard",
+   "role_label": "capitã da guarda",
+   "species": "ignari",
+   "sex": "f",
+   "age": 40,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.5,
+    "sociability": 0.82,
+    "honesty": 0.54,
+    "temper": 0.53,
+    "generosity": 0.51
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Se o sino tocar três vezes, larga tudo e sobe para o leste. Larga a bolsa também. Já vi gente morrer de bolsa."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "voltou por uma pessoa e não achou, o gato era dela",
+   "casa": "cinzas_b19"
+  },
+  {
+   "id": "cinzas_villager_22_tufo",
+   "display_name": "Tufo",
+   "role": "villager",
+   "role_label": "construtor",
+   "species": "ignari",
+   "sex": "m",
+   "age": 62,
+   "personality": {
+    "courage": 0.57,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.49,
+    "temper": 0.57,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Parede grossa, telhado inclinado, porta para o leste. Se alguém fizer porta para o oeste eu derrubo de graça."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "careca",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "refaz a mesma casa toda vez que o vulcão a leva",
+   "casa": "cinzas_b20"
+  },
+  {
+   "id": "cinzas_villager_23_tremília",
+   "display_name": "Tremília",
+   "role": "villager",
+   "role_label": "contadora de tremores",
+   "species": "ignari",
+   "sex": "f",
+   "age": 58,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.54,
+    "sociability": 0.82,
+    "honesty": 0.55,
+    "temper": 0.75,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Tremeu quatro vezes! Eu contei. Meu marido diz que três. A quarta era ele descendo a escada, e eu mantenho."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "cinzas",
+   "_secret": "as marcas do caderno dela mostram que os tremores estão mais juntos",
+   "casa": "cinzas_b20"
+  },
+  {
+   "id": "cinzas_villager_24_fuligem",
+   "display_name": "Fuligem",
+   "role": "villager",
+   "role_label": "entregador",
+   "species": "ignari",
+   "sex": "m",
+   "age": 33,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.48,
+    "sociability": 0.56,
+    "honesty": 0.49,
+    "temper": 0.53,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Entrego carvão em casa. Na sua cara está escrito: por que carvão, num vulcão? Porque o vulcão não cabe no fogão."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "espetado",
+    "outfit": "tunica"
+   },
+   "village": "cinzas",
+   "_secret": "entrega de graça na casa dos velhos e diz que é amostra",
+   "casa": "cinzas_b21"
+  },
+  {
+   "id": "cinzas_guard_25_pavia",
+   "display_name": "Pavia",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "ignari",
+   "sex": "f",
+   "age": 32,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.49,
+    "sociability": 0.27,
+    "honesty": 0.56,
+    "temper": 0.43,
+    "generosity": 0.55
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Guardo a escada do leste. Ninguém mexe nela, ninguém senta nela. Parece bobagem até o dia em que não é."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "tunica"
+   },
+   "village": "cinzas",
+   "_secret": "perdeu o pai naquele dia",
+   "casa": "cinzas_b21"
+  },
+  {
+   "id": "cinzas_farmer_26_adubo",
+   "display_name": "Adubo",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "ignari",
+   "sex": "m",
+   "age": 46,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.53,
+    "temper": 0.56,
+    "generosity": 0.49
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Tomate do tamanho da sua cabeça! Cinza é o melhor adubo que existe. Cinza e medo. A planta cresce depressa para ver o mundo."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "careca",
+    "outfit": "tunica"
+   },
+   "village": "cinzas",
+   "_secret": "não consegue voltar à terra natal porque vendeu um terreno que não era dele",
+   "casa": "cinzas_b22"
+  },
+  {
+   "id": "cinzas_farmer_27_nina",
+   "display_name": "Nina",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "ignari",
+   "sex": "f",
+   "age": 43,
+   "personality": {
+    "courage": 0.57,
+    "humor": 0.56,
+    "sociability": 0.55,
+    "honesty": 0.46,
+    "temper": 0.75,
+    "generosity": 0.84
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Meu marido fala com o tomate. Eu falo com ele. O tomate responde mais."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.35,
+     0.15
+    ]
+   },
+   "village": "cinzas",
+   "_secret": "sabe do terreno e está juntando dinheiro para pagar o dono",
+   "casa": "cinzas_b22"
+  }
+ ]
+}

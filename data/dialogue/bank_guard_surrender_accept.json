@@ -1,218 +1,212 @@
 {
-  "intent": "guard_surrender_accept",
-  "count": 12,
-  "entries": [
-    {
-      "id": "guar_685c9f71d1",
-      "intent": "guard_surrender_accept",
-      "text": "Sábia escolha. Mãos para cima e siga-me.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "neutral",
-          "liked"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_e4f9530b42",
-      "intent": "guard_surrender_accept",
-      "text": "Rendido? Então anda. O líder vai decidir.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "distrusted",
-          "hated"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_317bee78c7",
-      "intent": "guard_surrender_accept",
-      "text": "Mãos para cima. Não faça besteira.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "neutral"
-        ],
-        "personality": [
-          "temper"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_57171d35e1",
-      "intent": "guard_surrender_accept",
-      "text": "Certo. Siga-me e não corra.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "liked"
-        ],
-        "personality": [
-          "honesty"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_ef4f66fd7b",
-      "intent": "guard_surrender_accept",
-      "text": "Você fez bem. Caminhe devagar.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "hero"
-        ],
-        "personality": [
-          "sociability"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_65e151dc21",
-      "intent": "guard_surrender_accept",
-      "text": "Sem armas. Agora, siga.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "distrusted"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_aa30ab42d9",
-      "intent": "guard_surrender_accept",
-      "text": "Rende-se? Então obedeça.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "hated"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_20fdb65f80",
-      "intent": "guard_surrender_accept",
-      "text": "Mãos onde eu vejo. Vamos.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "neutral"
-        ],
-        "personality": [
-          "courage"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_42f910f912",
-      "intent": "guard_surrender_accept",
-      "text": "Boa escolha. A vila prefere isso.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "liked"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_37a937c83c",
-      "intent": "guard_surrender_accept",
-      "text": "Fique quieto e siga os passos.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "personality": [
-          "honesty"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_71accc8e38",
-      "intent": "guard_surrender_accept",
-      "text": "Mãos para cima. O líder espera.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "neutral"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_c1aeb2bf36",
-      "intent": "guard_surrender_accept",
-      "text": "Você veio de livre vontade. Então anda.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "hero"
-        ],
-        "personality": [
-          "humor"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    }
-  ]
+ "intent": "guard_surrender_accept",
+ "count": 12,
+ "entries": [
+  {
+   "id": "guar_685c9f71d1",
+   "intent": "guard_surrender_accept",
+   "text": "Sábia escolha. Mãos para cima e siga-me.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "neutral",
+     "liked"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_e4f9530b42",
+   "intent": "guard_surrender_accept",
+   "text": "Rendido? Então anda. O líder vai decidir.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "distrusted",
+     "hated"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_317bee78c7",
+   "intent": "guard_surrender_accept",
+   "text": "Mãos para cima. Não faça besteira.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "neutral"
+    ],
+    "jeito": [
+     "bravo"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_57171d35e1",
+   "intent": "guard_surrender_accept",
+   "text": "Certo. Siga-me e não corra.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "liked"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_ef4f66fd7b",
+   "intent": "guard_surrender_accept",
+   "text": "Você fez bem. Caminhe devagar.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "hero"
+    ],
+    "jeito": [
+     "falante"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_65e151dc21",
+   "intent": "guard_surrender_accept",
+   "text": "Sem armas. Agora, siga.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_aa30ab42d9",
+   "intent": "guard_surrender_accept",
+   "text": "Rende-se? Então obedeça.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "hated"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_20fdb65f80",
+   "intent": "guard_surrender_accept",
+   "text": "Mãos onde eu vejo. Vamos.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "neutral"
+    ],
+    "jeito": [
+     "corajoso"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_42f910f912",
+   "intent": "guard_surrender_accept",
+   "text": "Boa escolha. A vila prefere isso.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "liked"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_37a937c83c",
+   "intent": "guard_surrender_accept",
+   "text": "Fique quieto e siga os passos.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_71accc8e38",
+   "intent": "guard_surrender_accept",
+   "text": "Mãos para cima. O líder espera.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_c1aeb2bf36",
+   "intent": "guard_surrender_accept",
+   "text": "Você veio de livre vontade. Então anda.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "hero"
+    ],
+    "jeito": [
+     "brincalhão"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  }
+ ]
 }

@@ -1,0 +1,1379 @@
+{
+ "version": 1,
+ "village_id": "nerath",
+ "element": "terra",
+ "npcs": [
+  {
+   "id": "nerath_lider",
+   "display_name": "Durgan",
+   "role": "leader",
+   "role_label": "mestre da serra",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 71,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.45,
+    "sociability": 0.27,
+    "honesty": 0.56,
+    "temper": 0.56,
+    "generosity": 0.53
+   },
+   "values": [
+    "cidade",
+    "palavra",
+    "paz"
+   ],
+   "knowledge": [
+    "village_affairs",
+    "vizinhos",
+    "rotas"
+   ],
+   "limits": [
+    "não abandona a cidade"
+   ],
+   "seed_phrases": [
+    "Assinei hoje a conta da farinha. Assinei duas vezes, porque na primeira a mão não quis."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "já vendeu a própria coleção de martelos para pagar a farinha do inverno passado",
+   "casa": "nerath_b03"
+  },
+  {
+   "id": "nerath_villager_02_kelda",
+   "display_name": "Kelda",
+   "role": "villager",
+   "role_label": "contadora",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 66,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.49,
+    "temper": 0.56,
+    "generosity": 0.56
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Conto moeda, conto saco, conto degrau. Meu marido diz que eu conto até as palavras dele. São poucas, dá para contar."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ]
+   },
+   "village": "nerath",
+   "_secret": "sabe que o cofre da cidade só aguenta mais dois invernos",
+   "casa": "nerath_b03"
+  },
+  {
+   "id": "nerath_blacksmith_03_brunna",
+   "display_name": "Brunna",
+   "role": "blacksmith",
+   "role_label": "ferreira",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 39,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.56,
+    "sociability": 0.49,
+    "honesty": 0.46,
+    "temper": 0.75,
+    "generosity": 0.45
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Me trouxeram quarenta picaretas para apontar. Quarenta! E todas com o cabo virado para o lado errado."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "chora quando apaga a forja, desde que o pai morreu",
+   "casa": "nerath_b05",
+   "trabalho": "nerath_b12"
+  },
+  {
+   "id": "nerath_villager_04_oskar",
+   "display_name": "Oskar",
+   "role": "villager",
+   "role_label": "carvoeiro",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 42,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.49,
+    "sociability": 0.27,
+    "honesty": 0.44,
+    "temper": 0.54,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Trouxe carvão. É da encosta de lá. O de cá faz fumaça."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "nerath",
+   "_secret": "para uma hora no caminho para desenhar passarinho",
+   "casa": "nerath_b05"
+  },
+  {
+   "id": "nerath_villager_05_varr",
+   "display_name": "Varr",
+   "role": "villager",
+   "role_label": "cortador de pedra",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 47,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.54,
+    "temper": 0.56,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pedra é igual a sogra: você bate no lugar errado e quem racha é você. Hoje eu bati no lugar certo, pode anotar."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "perdeu a visão de um olho e ninguém da turma sabe",
+   "casa": "nerath_b06"
+  },
+  {
+   "id": "nerath_villager_06_frida",
+   "display_name": "Frida",
+   "role": "villager",
+   "role_label": "polidora",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 45,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.46,
+    "sociability": 0.27,
+    "honesty": 0.46,
+    "temper": 0.54,
+    "generosity": 0.43
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Este bloco vai para uma ponte. Vou polir a face que ninguém vai ver."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "grava uma folhinha em toda pedra que poli",
+   "casa": "nerath_b06"
+  },
+  {
+   "id": "nerath_villager_07_rurik",
+   "display_name": "Rurik",
+   "role": "villager",
+   "role_label": "aprendiz de cortador",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 19,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.47,
+    "sociability": 0.82,
+    "honesty": 0.49,
+    "temper": 0.45,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Amanhã eu corto o meu primeiro bloco grande. Já afiei a cunha tanto que ela está menor que a minha coragem."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "nerath",
+   "_secret": "não quer ser cortador, quer ir embora com as mulas",
+   "casa": "nerath_b06"
+  },
+  {
+   "id": "nerath_villager_08_granna",
+   "display_name": "Granna",
+   "role": "villager",
+   "role_label": "medidora de paredes",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 83,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.51,
+    "sociability": 0.27,
+    "honesty": 0.46,
+    "temper": 0.56,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Encostei a mão na muralha. Continua de pé. Eu também."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "enxerga muito mal e se guia pelo toque",
+   "casa": "nerath_b08"
+  },
+  {
+   "id": "nerath_innkeeper_09_hildra",
+   "display_name": "Hildra",
+   "role": "innkeeper",
+   "role_label": "estalajadeira",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 52,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.45,
+    "sociability": 0.82,
+    "honesty": 0.46,
+    "temper": 0.44,
+    "generosity": 0.84
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Chegaram seis tropeiros e as botas de seis tropeiros. Os homens eu ponho para dormir. As botas eu ponho na rua."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "deixa um quarto sempre vazio, à espera da irmã que desceu a serra",
+   "casa": "nerath_b09",
+   "trabalho": "nerath_b07"
+  },
+  {
+   "id": "nerath_villager_10_torv",
+   "display_name": "Torv",
+   "role": "villager",
+   "role_label": "cozinheiro",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 55,
+   "personality": {
+    "courage": 0.57,
+    "humor": 0.82,
+    "sociability": 0.53,
+    "honesty": 0.45,
+    "temper": 0.75,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Me pediram sopa leve. Leve! Nesta altura, sopa que não segura a colher em pé é água com saudade."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "nerath",
+   "_secret": "perdeu o olfato faz dois anos",
+   "casa": "nerath_b09"
+  },
+  {
+   "id": "nerath_healer_11_mestra_yrsa",
+   "display_name": "Mestra Yrsa",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 61,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.56,
+    "sociability": 0.27,
+    "honesty": 0.43,
+    "temper": 0.49,
+    "generosity": 0.84
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Ouvi doze tosses antes do almoço. Onze eram de pó. Uma era de medo de voltar para o corte."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ]
+   },
+   "village": "nerath",
+   "_secret": "escreve atestado falso para quem não aguenta mais a pedreira",
+   "casa": "nerath_b11",
+   "trabalho": "nerath_b01"
+  },
+  {
+   "id": "nerath_villager_12_ferro_velho",
+   "display_name": "Ferro Velho",
+   "role": "villager",
+   "role_label": "guarda-ferramentas",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 90,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.49,
+    "temper": 0.45,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Falta um martelo na parede. O número nove. Quem levou devolve. Sempre devolvem."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "anota o nome de quem rouba e apaga quando sabe que tem criança em casa",
+   "casa": "nerath_b13"
+  },
+  {
+   "id": "nerath_guard_13_borgil",
+   "display_name": "Borgil",
+   "role": "guard",
+   "role_label": "guarda do passo",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 36,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.53,
+    "sociability": 0.51,
+    "honesty": 0.51,
+    "temper": 0.75,
+    "generosity": 0.44
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Se for subir, sobe agora. Se for descer, desce agora. No meio da serra ninguém para, que o vento não respeita conversa."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "passou uma noite perdido e foi achado por uma criança",
+   "casa": "nerath_b14"
+  },
+  {
+   "id": "nerath_guard_14_signa",
+   "display_name": "Signa",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 34,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.54,
+    "honesty": 0.51,
+    "temper": 0.47,
+    "generosity": 0.43
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Troquei de turno com o meu marido. Ele fica com o vento, eu fico com os bêbados. Acho que saí ganhando."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "nerath",
+   "_secret": "pediu transferência para o mesmo turno e recusaram",
+   "casa": "nerath_b14"
+  },
+  {
+   "id": "nerath_guard_15_kragna",
+   "display_name": "Kragna",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 29,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.47,
+    "sociability": 0.53,
+    "honesty": 0.57,
+    "temper": 0.75,
+    "generosity": 0.24
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Alguém deixou um vagonete no meio da rua outra vez. Eu multo. Não quero saber de quem é."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.6,
+     0.4,
+     0.3
+    ]
+   },
+   "village": "nerath",
+   "_secret": "paga do próprio bolso a multa dos mais pobres",
+   "casa": "nerath_b15"
+  },
+  {
+   "id": "nerath_villager_16_dunni",
+   "display_name": "Dunni",
+   "role": "villager",
+   "role_label": "condutora de vagonete",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 31,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.44,
+    "sociability": 0.82,
+    "honesty": 0.43,
+    "temper": 0.57,
+    "generosity": 0.56
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Desci a rampa inteira sem frear! Não conta para a guarda que mora comigo. Ela é minha irmã e tem um bloco de multas."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.6,
+     0.4,
+     0.3
+    ]
+   },
+   "village": "nerath",
+   "_secret": "desenha um vagonete com freio melhor e tem vergonha de mostrar",
+   "casa": "nerath_b15"
+  },
+  {
+   "id": "nerath_merchant_17_bram",
+   "display_name": "Bram",
+   "role": "merchant",
+   "role_label": "mercador",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 50,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.52,
+    "sociability": 0.82,
+    "honesty": 0.3,
+    "temper": 0.47,
+    "generosity": 0.54
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Subo com vinho, chego com vinagre. Subo com ovos, chego com omelete. Esta serra cobra imposto em tudo."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "curto",
+    "outfit": "tunica"
+   },
+   "village": "nerath",
+   "_secret": "vende como novo o ferro que compra de quem está devendo",
+   "casa": "nerath_b16",
+   "trabalho": "nerath_b02"
+  },
+  {
+   "id": "nerath_villager_18_agda",
+   "display_name": "Agda",
+   "role": "villager",
+   "role_label": "tecelã",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 74,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.53,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.54,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Estou tecendo a corda do sino. A última durou quarenta anos. Eu tinha as mãos melhores, mas esta tem mais paciência."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ]
+   },
+   "village": "nerath",
+   "_secret": "pôs na corda uma trança do filho que morreu",
+   "casa": "nerath_b17"
+  },
+  {
+   "id": "nerath_villager_19_gund",
+   "display_name": "Gund",
+   "role": "villager",
+   "role_label": "minerador",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 33,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.57,
+    "sociability": 0.27,
+    "honesty": 0.48,
+    "temper": 0.75,
+    "generosity": 0.46
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Hoje saiu ferro ruim. Quebra na mão. Cavei doze horas para isso."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "nerath",
+   "_secret": "guarda uma pedra bonita que não sabe o que é e não quis mostrar ao mestre",
+   "casa": "nerath_b18"
+  },
+  {
+   "id": "nerath_villager_20_runa",
+   "display_name": "Runa",
+   "role": "villager",
+   "role_label": "peneiradora",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 30,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.82,
+    "sociability": 0.53,
+    "honesty": 0.51,
+    "temper": 0.46,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Peneiro o que meu marido cava. Ele tira a montanha de lá, eu devolvo a montanha para cá. Fica o que presta."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.72,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "nerath",
+   "_secret": "o dente era do antigo mestre da serra",
+   "casa": "nerath_b18"
+  },
+  {
+   "id": "nerath_villager_21_obsidia",
+   "display_name": "Obsidia",
+   "role": "villager",
+   "role_label": "escultora",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 120,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.51,
+    "sociability": 0.27,
+    "honesty": 0.55,
+    "temper": 0.46,
+    "generosity": 0.51
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Esta estátua vai levar nove anos. Estou no quarto. Não me apressa."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "já sabe que o rosto é o dela mesma",
+   "casa": "nerath_b19"
+  },
+  {
+   "id": "nerath_villager_22_haldis",
+   "display_name": "Haldis",
+   "role": "villager",
+   "role_label": "professora de contas",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 58,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.5,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.75,
+    "generosity": 0.44
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Ensinei hoje que dois e dois são quatro. Um menino perguntou: quatro o quê? Fiquei sem resposta até agora."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "foi noiva do carvoeiro antes de ele casar",
+   "casa": "nerath_b20"
+  },
+  {
+   "id": "nerath_villager_23_marnik",
+   "display_name": "Marnik",
+   "role": "villager",
+   "role_label": "tocador de sino",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 24,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.82,
+    "sociability": 0.47,
+    "honesty": 0.46,
+    "temper": 0.49,
+    "generosity": 0.5
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Toco o sino há dois anos e ainda levo susto. Eu mesmo puxo a corda, eu mesmo pulo."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "nerath",
+   "_secret": "toca fora de hora quando quer que a filha da vizinha olhe para cima",
+   "casa": "nerath_b20"
+  },
+  {
+   "id": "nerath_villager_24_gabbro",
+   "display_name": "Gabbro",
+   "role": "villager",
+   "role_label": "assentador de lajes",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 140,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.54,
+    "sociability": 0.27,
+    "honesty": 0.48,
+    "temper": 0.52,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Laje nova. Pisa. Balançou?"
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "a rua que afundou levou uma casa vazia, e ele não tinha certeza de que estava vazia",
+   "casa": "nerath_b21"
+  },
+  {
+   "id": "nerath_guard_25_jorun",
+   "display_name": "Jorun",
+   "role": "guard",
+   "role_label": "sargenta do quartel",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 44,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.48,
+    "sociability": 0.27,
+    "honesty": 0.47,
+    "temper": 0.47,
+    "generosity": 0.5
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Quartel limpo, armas contadas, gente dormida. Dia bom é dia sem história."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "nerath",
+   "_secret": "não sabe ler e disfarça mandando os outros lerem em voz alta",
+   "casa": "nerath_b22"
+  },
+  {
+   "id": "nerath_guard_26_eikar",
+   "display_name": "Eikar",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 27,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.49,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.48,
+    "generosity": 0.48
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Vim da planície. Aqui o chão fica de pé. Ainda acordo segurando a cama."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.6,
+     0.4,
+     0.3
+    ]
+   },
+   "village": "nerath",
+   "_secret": "deixou uma dívida de jogo na planície",
+   "casa": "nerath_b22"
+  },
+  {
+   "id": "nerath_farmer_27_nabor",
+   "display_name": "Nabor",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 49,
+   "personality": {
+    "courage": 0.57,
+    "humor": 0.82,
+    "sociability": 0.45,
+    "honesty": 0.52,
+    "temper": 0.54,
+    "generosity": 0.24
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Planto nabo em cima de pedra. Se um dia der trigo aqui, eu desconfio e não como."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "nerath",
+   "_secret": "esconde uma segunda cova de nabos para o caso de a farinha acabar",
+   "casa": "nerath_b10"
+  },
+  {
+   "id": "nerath_farmer_28_tilda",
+   "display_name": "Tilda",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 46,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.57,
+    "sociability": 0.82,
+    "honesty": 0.5,
+    "temper": 0.55,
+    "generosity": 0.84
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A cabra preta deu cria em cima do telhado. Dois! Meu marido foi buscar com escada e ela desceu sozinha, atrás dele, rindo."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "nerath",
+   "_secret": "dá leite escondido para as crianças dos tropeiros",
+   "casa": "nerath_b10"
+  },
+  {
+   "id": "nerath_farmer_29_osmund",
+   "display_name": "Osmund",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 22,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.55,
+    "sociability": 0.82,
+    "honesty": 0.49,
+    "temper": 0.55,
+    "generosity": 0.45
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Meu pai diz que nabo não tem mistério. Eu achei um com duas pernas. Botei chapéu nele e pus na porta."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "nerath",
+   "_secret": "já combinou com o mercador de ver um terreno na planície",
+   "casa": "nerath_b10"
+  }
+ ]
+}

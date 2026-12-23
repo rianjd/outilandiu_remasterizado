@@ -1,0 +1,3325 @@
+{
+ "_nota": "Tipo da fala do NPC -> o que se responde a ela; tipos.assunto: o que se pergunta de cada `sobre`. um_de: jeitos de dizer a mesma coisa, cada um com as respostas que só cabem nele. Formato em docs/systems/NPC_DIALOGUE_SYSTEM.md.",
+ "padrao": {
+  "missao": "trato",
+  "servico": "servico",
+  "resposta": "fecha"
+ },
+ "livres": [
+  "cumprimento",
+  "pergunta_quer"
+ ],
+ "esfriam": [
+  "fecha",
+  "conta"
+ ],
+ "uma_vez": [
+  "conta"
+ ],
+ "pontes": {
+  "pessoa": [
+   "Falando {em} {quem}...",
+   "Já que você falou {de} {quem}..."
+  ],
+  "ligado": [
+   "Falando nisso...",
+   "Já que tocou no assunto...",
+   "E por falar nisso..."
+  ],
+  "solto": [
+   "Mudando de assunto...",
+   "Outra coisa...",
+   "Antes que eu esqueça...",
+   "Me diz uma coisa...",
+   "Deixa eu aproveitar e perguntar...",
+   "Ah, e queria saber..."
+  ],
+  "nota": "pessoa: a fala e o assunto têm a mesma pessoa; ligado: outra marca de 'sobre' em comum; solto: um assunto em aberto e outro diferente. Assunto que já fechou, ou tópico sem 'sobre' (serviço, nome), não pede ponte."
+ },
+ "devolve": [
+  {
+   "id": "nome",
+   "tipo": "pergunta_nome",
+   "requer": {
+    "player_name_known": false
+   },
+   "text": [
+    "Eu falo, falo, e nem sei o seu nome.",
+    "E você, quem é? A gente conversa e eu nem sei com quem.",
+    "E como é que eu te chamo?",
+    "Ainda não me disse o seu nome, sabia?",
+    "Se perguntarem com quem eu estava, digo o quê?",
+    "Você tem nome, ou eu invento um?",
+    "Seu rosto eu já guardei. Falta o nome.",
+    "Como te chamam lá de onde você vem?",
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "E você, tem nome?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "E você é...?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "Seu nome?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "bravo"
+      ]
+     },
+     "text": "E você? Nome."
+    },
+    {
+     "when": {
+      "jeito": [
+       "bravo"
+      ]
+     },
+     "text": "Já falei demais. Quem é você?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "bravo"
+      ]
+     },
+     "text": "Conversa comigo e nem diz quem é?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "Ai, nem perguntei o seu nome! Qual é?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "Espera, eu aqui falando, e você é quem?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "Me diz o seu nome, que amanhã eu conto que te conheci!"
+    }
+   ]
+  },
+  {
+   "id": "opiniao",
+   "mesmo_assunto": true,
+   "tipo": "pergunta_opiniao",
+   "depois_de": [
+    "misterio"
+   ],
+   "text": [
+    "E você, o que acha que é?",
+    "Você que anda por aí, o que me diz disso?",
+    "Me diz você, que vê de fora: o que pode ser?",
+    "Você acredita nessas coisas?"
+   ]
+  },
+  {
+   "id": "casa",
+   "mesmo_assunto": true,
+   "tipo": "pergunta_casa",
+   "sobre": [
+    "familia"
+   ],
+   "depois_de": [
+    "saudade",
+    "luto"
+   ],
+   "text": [
+    "E você, tem alguém te esperando em algum lugar?",
+    "E você, deixou alguém para trás?",
+    "E a sua gente, sabe por onde você anda?"
+   ]
+  },
+  {
+   "id": "medo",
+   "mesmo_assunto": true,
+   "tipo": "pergunta_medo",
+   "sobre": [
+    "estrada",
+    "noite",
+    "bicho"
+   ],
+   "depois_de": [
+    "aviso"
+   ],
+   "text": [
+    "E você, anda por essas estradas sem medo?",
+    "Você não tem medo, não?",
+    "Me diz uma coisa: você nunca sente medo?"
+   ]
+  },
+  {
+   "id": "origem",
+   "tipo": "pergunta_origem",
+   "requer": {
+    "talk_days_min": 1
+   },
+   "text": [
+    "E você, de onde é?",
+    "E você, veio de onde?",
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "Mas me conta de você. Veio de onde?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "bravo"
+      ]
+     },
+     "text": "E você, saiu de onde?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "Você é de onde?"
+    },
+    "Seu jeito de falar não é daqui. De onde é?",
+    "E você nasceu onde, afinal?",
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "E você, é de que terra? Conta!"
+    },
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "Vão me perguntar de onde você é. Digo o quê?"
+    }
+   ]
+  },
+  {
+   "id": "rumo",
+   "tipo": "pergunta_rumo",
+   "requer": {
+    "talk_days_min": 2
+   },
+   "text": [
+    "E você, o que procura por aqui?",
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "Agora é a sua vez. O que você veio procurar aqui?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "E você, procura o quê?"
+    },
+    {
+     "when": {
+      "jeito": [
+       "bravo"
+      ]
+     },
+     "text": "E você, está atrás do quê, afinal?"
+    },
+    "E você, afinal, veio atrás do quê?"
+   ]
+  },
+  {
+   "id": "comida",
+   "mesmo_assunto": true,
+   "tipo": "pergunta_comida",
+   "sobre": [
+    "comida",
+    "estalagem",
+    "pesca"
+   ],
+   "text": [
+    "E você, já comeu hoje?",
+    "Você está com cara de quem não comeu. Comeu?",
+    "E você, se vira na cozinha ou come o que aparece?"
+   ],
+   "depois_de": []
+  },
+  {
+   "id": "mao",
+   "mesmo_assunto": true,
+   "tipo": "pergunta_mao",
+   "sobre": [
+    "roca",
+    "forja",
+    "casa",
+    "trabalho",
+    "comercio"
+   ],
+   "text": [
+    "E você, trabalha com quê?",
+    "E essas mãos, sabem fazer o quê?",
+    "Você vive do quê, por essas estradas?"
+   ],
+   "depois_de": []
+  },
+  {
+   "id": "cantar",
+   "mesmo_assunto": true,
+   "tipo": "pergunta_cantar",
+   "sobre": [
+    "musica",
+    "festa"
+   ],
+   "text": [
+    "E você, canta alguma coisa?",
+    "Lá de onde você vem também se canta?"
+   ],
+   "depois_de": []
+  }
+ ],
+ "tipos": {
+  "parabens": [
+   {
+    "um_de": [
+     {
+      "fala": "Agradeço. De verdade.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "Hm. Não se acostuma."
+       },
+       {
+        "when": {
+         "jeito": [
+          "generoso"
+         ]
+        },
+        "text": "Agradece ficando por perto. A vila precisa de gente assim!"
+       },
+       "Quem agradece sou eu.",
+       "Merecido. Aqui a gente não elogia à toa.",
+       "Está agradecido. Agora aguenta, que ainda vão te contar isso muitas vezes."
+      ]
+     },
+     {
+      "fala": "Que bom ouvir isso.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "Então guarda. Eu não repito."
+       },
+       "Bom é ter o que elogiar. Nem todo dia tem.",
+       "Eu também gostei de dizer. Aqui se reclama mais do que se elogia.",
+       "Ouve direito, que amanhã eu já estou reclamando de novo."
+      ]
+     }
+    ]
+   },
+   {
+    "um_de": [
+     {
+      "fala": "Não foi nada.",
+      "r": [
+       "Foi, sim. Eu conheço muita gente que teria corrido.",
+       "Não foi nada para você. Para a gente, foi.",
+       {
+        "when": {
+         "jeito": [
+          "bravo"
+         ]
+        },
+        "text": "Se não foi nada, faz de novo amanhã."
+       },
+       "Quem diz isso é porque ainda está com o corpo doendo."
+      ]
+     },
+     {
+      "fala": "Qualquer pessoa faria o mesmo.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "medroso"
+         ]
+        },
+        "text": "Qualquer pessoa? Eu estava lá embaixo da cama."
+       },
+       "Qualquer pessoa teve a chance. Foi você.",
+       "Eu queria acreditar nisso. Durmo melhor quando acredito."
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "Quer saber como foi?",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Conta tudo! Não pula nada. ...Ah, eu ia ficar com medo só de olhar."
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Outra hora. Mas quero."
+     },
+     "Quero. ...Do jeito que você conta parece fácil. Não deve ter sido."
+    ]
+   },
+   {
+    "fala": "Foi fácil. Eu nem suei.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Então da próxima eu mando o pior deles atrás de você."
+     },
+     "Fácil, é? Cuidado. O bicho que ouve isso volta maior.",
+     "Ha! Isso você conta na taverna, não para mim."
+    ],
+    "fx": {
+     "trust": 0
+    }
+   },
+   {
+    "fala": "Tem mais desses por perto?",
+    "r": [
+     {
+      "when": {
+       "role": [
+        "guard"
+       ]
+      },
+      "text": "Sempre tem. Chegam mais na borda do mato, de noite. Se vir pegada fresca, me avisa.",
+      "tipo": "aviso"
+     },
+     {
+      "text": "Do mato para lá, eu não ponho o pé para saber. Pergunta a um guarda.",
+      "tipo": "aviso"
+     }
+    ],
+    "sobre": [
+     "kill",
+     "boss_kill"
+    ]
+   },
+   {
+    "fala": "Quase que não volto.",
+    "r": [
+     "E voltou. Da próxima vez, leva alguém junto. Ou pelo menos avisa."
+    ],
+    "sobre": [
+     "boss_kill"
+    ]
+   },
+   {
+    "fala": "E você sabe se ficou tudo bem depois?",
+    "r": [
+     "Pelo que ouvi, sim. Ninguém reclamou, e aqui isso é o maior elogio que existe."
+    ],
+    "sobre": [
+     "quest_done",
+     "saved_npc"
+    ]
+   }
+  ],
+  "agradece": [
+   {
+    "um_de": [
+     {
+      "fala": "De nada. Precisando, é só chamar.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "Chamo."
+       },
+       {
+        "when": {
+         "jeito": [
+          "brincalhão"
+         ]
+        },
+        "text": "Cuidado que eu chamo mesmo."
+       },
+       "Olha que eu chamo, hein.",
+       "Bom saber que tem alguém para chamar."
+      ]
+     },
+     {
+      "fala": "Não tem de quê.",
+      "r": [
+       "Tem, sim. Mas eu entendi.",
+       "Para você, talvez. Eu sei o que isso me poupou.",
+       {
+        "when": {
+         "jeito": [
+          "bravo"
+         ]
+        },
+        "text": "Tem. Eu é que sei. Aceita e pronto."
+       },
+       "Então fica por isso. Mas eu lembro."
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "Você faria o mesmo por mim.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "sovina"
+       ]
+      },
+      "text": "Faria um preço bom, isso sim."
+     },
+     "Faria. Agora faria mesmo.",
+     "Eu gosto de pensar que sim."
+    ]
+   },
+   {
+    "fala": "Fiz pelo pagamento.",
+    "r": [
+     "Pelo menos você diz na cara. Prefiro assim."
+    ],
+    "fx": {
+     "trust": 0
+    },
+    "sobre": [
+     "helped",
+     "deal"
+    ]
+   },
+   {
+    "fala": "E você, está bem agora?",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Estou. Ainda pulo quando um galho estala, mas passa."
+     },
+     "Agora estou. Uns dias mais que outros."
+    ],
+    "sobre": [
+     "saved_npc"
+    ]
+   }
+  ],
+  "acusacao": [
+   {
+    "fala": "Eu errei. Quero consertar isso.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Conserta ficando longe. Por um bom tempo."
+     },
+     "Palavra é barata. Mas é um começo.",
+     "Então começa por não repetir."
+    ],
+    "fx": {
+     "trust": 2
+    }
+   },
+   {
+    "fala": [
+     "Não foi do jeito que contam.",
+     "A história chegou torta aqui."
+    ],
+    "r": [
+     "Sempre chega torta. E quase sempre é verdade no meio.",
+     "Então conta direito para quem se machucou, não para mim."
+    ],
+    "fx": {
+     "trust": 0
+    }
+   },
+   {
+    "fala": "Isso não é da sua conta.",
+    "r": [
+     "A vila é pequena. Tudo aqui é da conta de alguém.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "É agora. Vai andando."
+     }
+    ],
+    "fx": {
+     "trust": -3,
+     "relation": -1
+    }
+   },
+   {
+    "fala": "Me desculpa. Não devia ter feito aquilo.",
+    "r": [
+     "Não devia. Eu ouvi. Agora me deixa um tempo para acreditar."
+    ],
+    "fx": {
+     "trust": 2,
+     "relation": 1
+    },
+    "sobre": [
+     "hit",
+     "theft"
+    ]
+   },
+   {
+    "fala": "Eu só estava passando.",
+    "r": [
+     "Muita gente passa. Só você estava perto quando acharam."
+    ],
+    "fx": {
+     "trust": 0
+    },
+    "sobre": [
+     "crime_unseen"
+    ]
+   },
+   {
+    "fala": "Eu carrego isso todo dia.",
+    "r": [
+     "Tomara que pese. É só o que eu tenho para te dizer."
+    ],
+    "fx": {
+     "trust": 0
+    },
+    "sobre": [
+     "npc_dead"
+    ]
+   },
+   {
+    "fala": "Paguei o que devia.",
+    "r": [
+     "Então está pago. Para o líder, pelo menos. O povo demora mais."
+    ],
+    "sobre": [
+     "judged",
+     "surrender"
+    ]
+   },
+   {
+    "fala": "Eu não tive escolha. Tive que fugir.",
+    "r": [
+     "Todo mundo que foge diz isso. Alguns com razão."
+    ],
+    "fx": {
+     "trust": 0
+    },
+    "sobre": [
+     "escort_fled"
+    ]
+   }
+  ],
+  "cobranca": [
+   {
+    "um_de": [
+     {
+      "fala": "Tem razão. Eu falhei com você.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "bravo"
+         ]
+        },
+        "text": "Falhou. E eu não esqueço fácil."
+       },
+       "Falhou. Mas dizer isso olhando na cara já é mais do que eu esperava.",
+       "Eu preferia não ter razão."
+      ]
+     },
+     {
+      "fala": "Desculpa. Eu devia ter vindo antes.",
+      "r": [
+       "Devia. Mas veio. Tem gente que nem isso.",
+       {
+        "when": {
+         "jeito": [
+          "bravo"
+         ]
+        },
+        "text": "Antes era quando eu precisava."
+       },
+       "Eu já tinha parado de olhar para a rua. Entra na conta."
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "Apareceu coisa mais importante.",
+    "r": [
+     "Para você. Entendi.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Mais importante que a sua palavra. Certo."
+     }
+    ],
+    "fx": {
+     "trust": -2
+    }
+   },
+   {
+    "fala": "Eu ainda vou resolver isso.",
+    "r": [
+     "Vamos ver. Eu gosto de ver.",
+     "Então resolve primeiro e me conta depois."
+    ],
+    "fx": {
+     "trust": 0
+    }
+   }
+  ],
+  "combinado": [
+   {
+    "um_de": [
+     {
+      "fala": "Combinado.",
+      "r": [
+       "Então está combinado.",
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "Bom."
+       },
+       "Olha que palavra aqui vale mais que papel.",
+       "Vou cobrar com educação. A primeira vez."
+      ]
+     },
+     {
+      "fala": "Pode contar comigo.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "brincalhão"
+         ]
+        },
+        "text": "Vou contar. Nos dedos."
+       },
+       "Já estou contando.",
+       "Faz tempo que ninguém me diz isso. Tomara que seja verdade."
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "E se eu não conseguir?",
+    "r": [
+     "Aí você vem e me diz. O que eu não aguento é gente que some."
+    ]
+   }
+  ],
+  "luto": [
+   {
+    "fala": [
+     "Sinto muito.",
+     "Meus pêsames. De coração."
+    ],
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Está bem. ...Fica mais um pouco, se puder."
+     },
+     "Eu sei. Todo mundo diz isso, e ainda assim ajuda.",
+     "Agradeço. É estranho falar disso em voz alta."
+    ],
+    "fx": {
+     "trust": 3
+    }
+   },
+   {
+    "fala": "Como foi?",
+    "r": [
+     {
+      "text": "Rápido demais para eu entender. É só o que eu consigo dizer agora.",
+      "tipo": "confissao"
+     },
+     {
+      "text": "Eu ainda conto de um jeito diferente cada vez. Acho que é porque não aceitei.",
+      "tipo": "confissao"
+     }
+    ]
+   },
+   {
+    "fala": "(Ficar em silêncio ao lado)",
+    "r": [
+     "...Você é das poucas pessoas que não tentou consertar isso. Fico feliz.",
+     "...É. É isso mesmo."
+    ],
+    "say": "...",
+    "fx": {
+     "trust": 4
+    }
+   }
+  ],
+  "tristeza": [
+   {
+    "um_de": [
+     {
+      "fala": "Que triste.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "É."
+       },
+       "É. A gente se acostuma a dizer, não a sentir.",
+       {
+        "when": {
+         "jeito": [
+          "falante"
+         ]
+        },
+        "text": "É triste, sim. Eu falo, falo, e não melhora."
+       },
+       "Um pouco menos a cada vez que eu conto."
+      ]
+     },
+     {
+      "fala": "Sinto muito por isso.",
+      "r": [
+       "Agradeço. Faz bem alguém parar para ouvir.",
+       "Eu sei que sente. Dá para ver na sua cara.",
+       {
+        "when": {
+         "jeito": [
+          "bravo"
+         ]
+        },
+        "text": "Sentir não conserta. Mas está bem."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "Ainda dá para ter esperança?",
+    "r": [
+     "Dá. Ela só fica mais cansada a cada dia.",
+     {
+      "when": {
+       "jeito": [
+        "corajoso"
+       ]
+      },
+      "text": "Eu tenho. Alguém precisa ter."
+     },
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Eu digo que sim. De noite, não sei."
+     }
+    ]
+   },
+   {
+    "fala": "E como vocês aguentam?",
+    "r": [
+     "Um dia de cada vez. E trabalhando, que a mão ocupada pensa menos.",
+     {
+      "when": {
+       "jeito": [
+        "generoso"
+       ]
+      },
+      "text": "Um segura o outro. É para isso que serve vila."
+     }
+    ]
+   }
+  ],
+  "saudade": [
+   {
+    "fala": "Dá para ver que faz falta.",
+    "r": [
+     "Faz. E no dia em que não fizer, eu vou achar pior.",
+     "Todo dia um pouco. Menos quando tem trabalho."
+    ]
+   },
+   {
+    "fala": "Você ainda pensa nisso com frequência?",
+    "r": [
+     "Quando o dia fica quieto. Por isso eu não deixo ficar.",
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Mais do que eu digo."
+     }
+    ]
+   },
+   {
+    "fala": "Pelo menos ficou uma lembrança boa.",
+    "r": [
+     "Ficou. A gente vai gastando devagar, para durar."
+    ]
+   }
+  ],
+  "queixa": [
+   {
+    "um_de": [
+     {
+      "fala": "Que dia difícil.",
+      "r": [
+       "Difícil é elogio. Mas passa, sempre passa.",
+       "E ainda não acabou. Me deseja sorte.",
+       {
+        "when": {
+         "jeito": [
+          "brincalhão"
+         ]
+        },
+        "text": "Teve pior. No pior, chovia."
+       },
+       "Agradeço por ouvir. Já melhorou um pouco."
+      ]
+     },
+     {
+      "fala": "Isso cansa qualquer um.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "Cansa. E amanhã tem mais."
+       },
+       "Cansa. O pior é que eu deito e continuo pensando nisso.",
+       "Qualquer um tem quem reveze. Eu tenho a mim."
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "Tem alguma coisa que eu possa fazer?",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Pode. Sai da frente do sol."
+     },
+     "Ouvir já é bastante coisa. O resto eu resolvo.",
+     "Hoje não. Mas guardo a oferta."
+    ]
+   },
+   {
+    "fala": "Podia ser pior.",
+    "r": [
+     "Podia. E amanhã eu descubro como.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Você fala isso porque não é com você."
+     }
+    ],
+    "fx": {
+     "trust": 0
+    }
+   },
+   {
+    "fala": "Vai dar para passar o inverno?",
+    "r": [
+     "Vai. Com sopa rala e bom humor, um dos dois acaba antes.",
+     "Se ninguém adoecer, vai. A gente já fez conta pior."
+    ],
+    "sobre": [
+     "harvest_bad"
+    ]
+   },
+   {
+    "fala": "O que estragou a plantação?",
+    "r": [
+     "Cada um diz uma coisa. Bicho, água, azar. Para mim foram os três.",
+     "Se eu soubesse, ia ter com quem brigar."
+    ],
+    "sobre": [
+     "harvest_bad"
+    ]
+   }
+  ],
+  "confissao": [
+   {
+    "fala": "Isso fica entre nós.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Bom."
+     },
+     "Eu sei. Foi por isso que eu falei.",
+     "Assim espero. Aqui até a parede tem prima."
+    ],
+    "fx": {
+     "trust": 2
+    }
+   },
+   {
+    "um_de": [
+     {
+      "fala": "Isso não é vergonha nenhuma.",
+      "r": [
+       "Eu sei disso de dia. De noite eu esqueço.",
+       "Dita por você parece até bonito.",
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "Hm. Se você diz."
+       }
+      ]
+     },
+     {
+      "fala": "Acho que muita gente sente a mesma coisa.",
+      "r": [
+       "Será? Então a gente disfarça muito bem.",
+       "Então por que ninguém fala? ...Eu também não falava.",
+       {
+        "when": {
+         "jeito": [
+          "brincalhão"
+         ]
+        },
+        "text": "Tomara. Assim eu passo por gente normal."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "E por que você me contou?",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Porque você perguntou. Ninguém pergunta."
+     },
+     "Porque você vai embora, e o segredo vai junto.",
+     "Não sei. Você tem cara de quem escuta."
+    ]
+   },
+   {
+    "fala": "Se eu fosse você, faria alguma coisa a respeito.",
+    "r": [
+     "Se você fosse eu, também ia deixar para amanhã.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Se você fosse eu, ouvia menos conselho."
+     }
+    ],
+    "fx": {
+     "trust": 0
+    }
+   }
+  ],
+  "piada": [
+   {
+    "fala": "Essa foi boa.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Eu não estava brincando."
+     },
+     "Eu tenho outras. Quase todas piores.",
+     "Conto há anos. Só agora riram."
+    ]
+   },
+   {
+    "fala": "Você inventou isso agora.",
+    "r": [
+     "Metade. A outra metade aconteceu.",
+     "Inventei, não. Enfeitei."
+    ]
+   },
+   {
+    "fala": "Falando sério, é assim mesmo?",
+    "r": [
+     "Falando sério? É. O riso é para descer melhor."
+    ]
+   }
+  ],
+  "alegria": [
+   {
+    "um_de": [
+     {
+      "fala": "Que notícia boa!",
+      "r": [
+       "Não é? Notícia boa, dividida, dura mais.",
+       {
+        "when": {
+         "jeito": [
+          "falante"
+         ]
+        },
+        "text": "Boa demais! Olha, estou até sem assunto."
+       },
+       "Eu estava esperando alguém para contar. Sobrou para você.",
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "É. Faz falta uma dessas."
+       }
+      ]
+     },
+     {
+      "fala": "Fico feliz de ouvir isso.",
+      "r": [
+       "Eu também. Fazia tempo que eu não dizia isso.",
+       "Então já somos dois. Dá para chamar de festa.",
+       "Obrigad{o}. Nem todo mundo fica."
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "E vai comemorar como?",
+    "r": [
+     "Dormindo cedo. Não ria, é o meu luxo.",
+     "Com sopa e sem visita. Bom, você pode vir.",
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Não vou. Comemorar dá azar."
+     }
+    ]
+   },
+   {
+    "fala": "Aproveita, que não é todo dia.",
+    "r": [
+     "Isso eu sei. Por isso já aproveitei a manhã.",
+     "Pode deixar. Amanhã tem conta para pagar, mas hoje não."
+    ]
+   },
+   {
+    "fala": "E já tem nome?",
+    "r": [
+     "Tem três. Cada avó deu um, e a mãe escolheu outro.",
+     "Ainda não. Estão brigando por isso, e a criança dorme."
+    ],
+    "sobre": [
+     "birth"
+    ]
+   },
+   {
+    "fala": "E a mãe, está bem?",
+    "r": [
+     "Está. Já mandou todo mundo sair do quarto. É bom sinal.",
+     "Está cansada e mandona. Então está ótima."
+    ],
+    "sobre": [
+     "birth"
+    ]
+   },
+   {
+    "fala": "Que pena que eu perdi a festa.",
+    "r": [
+     "Tem outra. Aqui a gente arranja motivo.",
+     "Perdeu nada. Ainda tem gente dormindo na praça."
+    ],
+    "sobre": [
+     "festival"
+    ]
+   },
+   {
+    "fala": "Quem dançou melhor?",
+    "r": [
+     "Quem dançou pior, você quer dizer. Eu não digo nomes.",
+     "Uma velha de bengala. Largou a bengala e ninguém mais viu."
+    ],
+    "sobre": [
+     "festival"
+    ]
+   },
+   {
+    "fala": "Então este ano sobra comida?",
+    "r": [
+     "Sobra se ninguém contar para o vizinho. Ele come com os olhos.",
+     "Sobra um pouco. Depois de tanto ano curto, um pouco é festa."
+    ],
+    "sobre": [
+     "harvest_good"
+    ]
+   }
+  ],
+  "aviso": [
+   {
+    "um_de": [
+     {
+      "fala": "Vou tomar cuidado.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "Bom."
+       },
+       "Assim eu durmo melhor.",
+       "Toma. Aqui a gente já perdeu gente cuidadosa também."
+      ]
+     },
+     {
+      "fala": "Vou me lembrar disso.",
+      "r": [
+       "Lembra na hora, que é quando todo mundo esquece.",
+       "Se esquecer, volta e pergunta. Não tem vergonha."
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "Você já passou por isso?",
+    "r": [
+     {
+      "text": "Já. E ninguém tinha me avisado.",
+      "tipo": "confissao"
+     },
+     {
+      "text": "Eu, não. Quem me ensinou, sim. Por isso ensinou.",
+      "tipo": "conta"
+     }
+    ]
+   },
+   {
+    "fala": "Eu sei me cuidar.",
+    "r": [
+     "Todo mundo sabe, até a hora em que não sabe.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Então por que ainda está aqui conversando? Vai."
+     }
+    ],
+    "fx": {
+     "trust": 0
+    }
+   }
+  ],
+  "misterio": [
+   {
+    "fala": "Isso é muito estranho.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Estranho é elogio. Eu nem passo mais por perto."
+     },
+     "É. E quanto mais eu penso, mais fica.",
+     "Fico feliz de não ser só eu que acho."
+    ]
+   },
+   {
+    "fala": "Deve ter uma explicação simples.",
+    "r": [
+     "Tomara. Só que ninguém achou, e já procuraram.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Então acha. Eu espero aqui."
+     }
+    ]
+   },
+   {
+    "fala": "E você, o que acha que é?",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Eu acho que é melhor não achar nada."
+     },
+     "Acho que tem coisa mais velha que esta vila, e que ela não gosta de barulho.",
+     "Eu acho que quem sabe não conta. É só o que eu acho.",
+     "Tem dia que eu acho uma coisa, tem dia que acho outra. De noite, acho a pior das duas.",
+     "Acho que um dia alguém vai explicar em duas palavras, e eu vou me sentir tol{o}."
+    ]
+   },
+   {
+    "fala": "Vou ficar de olho.",
+    "r": [
+     "Fica. Dois olhos novos veem o que a gente já se acostumou a não ver."
+    ],
+    "fx": {
+     "trust": 2
+    }
+   },
+   {
+    "fala": "A que horas isso costuma ser?",
+    "r": [
+     "Quando a última janela apaga. Parece que espera.",
+     "Nunca olho a hora. Eu cubro a cabeça."
+    ],
+    "sobre": [
+     "noite"
+    ]
+   },
+   {
+    "fala": "E você consegue dormir com isso?",
+    "r": [
+     "Consigo. Com um ouvido só.",
+     "Durmo quando o galo acorda. Um de nós tem que ficar."
+    ],
+    "sobre": [
+     "noite"
+    ]
+   }
+  ],
+  "conta": [
+   {
+    "um_de": [
+     {
+      "fala": "Não sabia disso.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "Agora sabe."
+       },
+       "Quase ninguém daqui sabe também.",
+       "Nem eu, até precisar.",
+       {
+        "when": {
+         "jeito": [
+          "falante"
+         ]
+        },
+        "text": "Pois é. E olha que eu ainda resumi!"
+       },
+       "Demorei uns anos para reparar."
+      ]
+     },
+     {
+      "fala": "Nunca tinha pensado por esse lado.",
+      "r": [
+       "A gente só pensa depois que acontece.",
+       {
+        "when": {
+         "jeito": [
+          "brincalhão"
+         ]
+        },
+        "text": "Eu também não. Inventei agora. Brincadeira."
+       },
+       "É o lado de quem mora aqui. De fora não se vê.",
+       "Pensa agora, e me diz se eu estou errad{o}."
+      ]
+     },
+     {
+      "fala": "Dá para ver que você entende disso.",
+      "r": [
+       "De tanto errar. É a única escola que eu tive.",
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "Um pouco."
+       },
+       "Entendo o bastante para saber quando calar.",
+       {
+        "when": {
+         "jeito": [
+          "falante"
+         ]
+        },
+        "text": "Entendo e falo. Uma coisa puxa a outra."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "Quem te ensinou isso?",
+    "r": [
+     "A vida, e ela cobra caro a aula.",
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Aprendi olhando. Falar atrapalha."
+     },
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Todo mundo um pouco. Eu pergunto muito!"
+     },
+     "Uma pessoa mais velha, que também não gostava de repetir.",
+     "Ninguém ensinou. Errei até acertar."
+    ]
+   },
+   {
+    "fala": "Faz sentido.",
+    "r": [
+     "Faz? Então explica para o resto da vila.",
+     "Demorou uns anos para fazer.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Claro que faz. Fui eu que falei."
+     },
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Que bom. Achei que era só na minha cabeça."
+     }
+    ]
+   },
+   {
+    "fala": "Dá trabalho cuidar de terra.",
+    "r": [
+     "Dá. E ela não agradece, só dá comida. Pensando bem, é um jeito de agradecer."
+    ],
+    "sobre": [
+     "roca"
+    ]
+   },
+   {
+    "fala": "E de noite, você não estranha o silêncio?",
+    "r": [
+     {
+      "text": "Silêncio eu gosto. Estranho é quando ele para de repente.",
+      "tipo": "misterio"
+     },
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Estranho. Por isso eu falo sozinh{o}."
+     }
+    ],
+    "sobre": [
+     "noite"
+    ]
+   },
+   {
+    "fala": "Muita gente passa por essas estradas?",
+    "r": [
+     "Menos do que antes. E mais depressa."
+    ],
+    "sobre": [
+     "estrada"
+    ]
+   },
+   {
+    "fala": "Deve fazer um calor perto desse fogo.",
+    "r": [
+     "Faz. No inverno todo mundo descobre que é meu amigo."
+    ],
+    "sobre": [
+     "forja"
+    ],
+    "requer": {
+     "role": [
+      "blacksmith"
+     ]
+    }
+   },
+   {
+    "fala": "Bicho entende mais do que parece.",
+    "r": [
+     "Entende. Só não discute, que é mais do que eu posso dizer de gente."
+    ],
+    "sobre": [
+     "bicho"
+    ]
+   },
+   {
+    "fala": "Não deve ser fácil vigiar uma vila inteira.",
+    "r": [
+     "Fácil é. Difícil é não dormir em pé."
+    ],
+    "sobre": [
+     "guarda"
+    ],
+    "requer": {
+     "role": [
+      "guard"
+     ]
+    }
+   },
+   {
+    "fala": "Você sente falta de antigamente?",
+    "r": [
+     {
+      "text": "Sinto falta de quem eu era. Do tempo, nem tanto. Fazia mais frio.",
+      "tipo": "saudade"
+     }
+    ],
+    "sobre": [
+     "passado"
+    ]
+   },
+   {
+    "fala": "Faz tempo que você trata das pessoas?",
+    "r": [
+     "O bastante para saber quem está doente e quem só quer companhia. Os dois eu atendo."
+    ],
+    "sobre": [
+     "doenca"
+    ],
+    "requer": {
+     "role": [
+      "healer"
+     ]
+    }
+   },
+   {
+    "fala": "A água manda em tudo por aqui.",
+    "r": [
+     "Manda. A gente só finge que escolheu o lugar."
+    ],
+    "sobre": [
+     "agua",
+     "pesca"
+    ]
+   }
+  ],
+  "irritado": [
+   {
+    "fala": "Calma. Falei sem pensar.",
+    "r": [
+     "Pensa antes. Economiza os dois lados.",
+     "Está bem. Eu também acordei torto hoje."
+    ],
+    "fx": {
+     "trust": 1
+    }
+   },
+   {
+    "fala": "Só estou dizendo o que eu vejo.",
+    "r": [
+     "E eu estou dizendo o que eu sinto. Ficamos assim."
+    ],
+    "fx": {
+     "trust": -1
+    }
+   }
+  ],
+  "preocupacao": [
+   {
+    "fala": "E dá para fazer alguma coisa?",
+    "r": [
+     "Prestar atenção. É pouco, mas é o que eu tenho.",
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Eu tranco a porta. Não sei se adianta, mas eu tranco."
+     },
+     "Se eu soubesse o quê, já tinha feito.",
+     "Contar para quem escuta. Já fiz a minha parte, então."
+    ]
+   },
+   {
+    "fala": "Isso já aconteceu antes?",
+    "r": [
+     "Dizem que sim, faz muito tempo. Quem contava já não está aqui para eu perguntar.",
+     "Que eu tenha visto, não. E é isso que me tira o sono."
+    ]
+   },
+   {
+    "fala": "Mais alguém reparou?",
+    "r": [
+     "Se reparou, não disse. Aqui a gente guarda essas coisas até virar problema.",
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Contei para seis pessoas. Seis riram. Uma riu pouco."
+     }
+    ]
+   },
+   {
+    "fala": "Vou ficar de olho.",
+    "r": [
+     "Fica. Quatro olhos veem mais que dois.",
+     "Se vir alguma coisa, me conta. Mesmo que seja ruim."
+    ]
+   }
+  ],
+  "noticia": [
+   {
+    "fala": "E o que a vila acha disso?",
+    "r": [
+     {
+      "text": "Metade acha uma coisa, metade acha outra. E as duas metades falam alto.",
+      "tipo": "conta"
+     },
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Pergunta na taverna. Eu acho que é problema."
+     }
+    ]
+   },
+   {
+    "fala": "Isso muda alguma coisa para você?",
+    "r": [
+     "Para mim? O pão continua o mesmo preço. Por enquanto.",
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Muda. Agora eu tranco a porta duas vezes."
+     }
+    ]
+   },
+   {
+    "fala": "Obrigação de quem, resolver isso?",
+    "r": [
+     "Do líder, no papel. Na prática, de quem aparecer primeiro."
+    ]
+   },
+   {
+    "fala": "E como é essa pessoa?",
+    "r": [
+     "De longe, igual a todo mundo. De perto, ninguém chegou.",
+     "Quieta. E quem é quieto, aqui, vira história em dois dias."
+    ],
+    "sobre": [
+     "stranger_arrived"
+    ]
+   },
+   {
+    "fala": "Quem salvou?",
+    "r": [
+     "Cada um conta de um jeito. No meu, foi alguém que saiu antes de ouvir um agradecimento."
+    ],
+    "sobre": [
+     "saved_npc"
+    ]
+   }
+  ],
+  "noticia_ruim": [
+   {
+    "um_de": [
+     {
+      "fala": "Alguém se machucou?",
+      "r": [
+       "Desta vez foi mais susto. Desta vez.",
+       {
+        "when": {
+         "jeito": [
+          "medroso"
+         ]
+        },
+        "text": "Eu quase, de tanto correr."
+       }
+      ]
+     },
+     {
+      "fala": "Todo mundo ficou bem?",
+      "r": [
+       "De corpo, ficou. O sono é que não voltou ainda.",
+       "Ficou. Contaram as cabeças duas vezes, por garantia."
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "Que coisa ruim de ouvir.",
+    "r": [
+     "Pior foi de ver. Mas a gente levanta, varre e continua."
+    ]
+   },
+   {
+    "fala": "Posso ajudar em alguma coisa?",
+    "r": [
+     "Anda pela vila de olho aberto. Já é uma ajuda."
+    ],
+    "fx": {
+     "trust": 2
+    }
+   },
+   {
+    "fala": "Que bicho era?",
+    "r": [
+     "Uns dizem que era lobo, outros juram que era maior. Quem viu de perto não quer falar.",
+     "No escuro, todo bicho é grande. Mas a marca na porta é de verdade."
+    ],
+    "sobre": [
+     "monster_attack"
+    ]
+   },
+   {
+    "fala": "Já desconfiam de alguém?",
+    "r": [
+     "De todo mundo, que é o mesmo que de ninguém.",
+     "De quem não estava aqui. Então, no fundo, de você também."
+    ],
+    "sobre": [
+     "theft",
+     "crime_unseen",
+     "crime_reported"
+    ]
+   },
+   {
+    "fala": "Levaram muita coisa?",
+    "r": [
+     "O bastante para doer, não o bastante para sair correndo atrás."
+    ],
+    "sobre": [
+     "theft"
+    ]
+   }
+  ],
+  "indicacao": [
+   {
+    "fala": "Vou até lá, então.",
+    "r": [
+     "Vai. E se não achar, espera um pouco. Todo mundo volta.",
+     "Boa sorte. Diz que fui eu que mandei. Ou não diz.",
+     "Vai lá. A essa hora costuma estar.",
+     "Chega com calma, que ninguém gosta de susto."
+    ]
+   },
+   {
+    "fala": "Que tipo de pessoa é?",
+    "r": [
+     {
+      "text": "Do tipo que você tem que conhecer para saber. Eu não falo de quem não está.",
+      "tipo": "conta"
+     },
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Gente boa! Fala menos que eu, mas isso é fácil."
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Trabalha. É o que eu sei."
+     }
+    ]
+   }
+  ],
+  "trato": [
+   {
+    "fala": [
+     "Entendi.",
+     "Certo. Vou ver isso."
+    ],
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Vai com calma. E de dia, de preferência."
+     },
+     "Vai com cuidado.",
+     "Me conta depois."
+    ]
+   }
+  ],
+  "oferta": [
+   {
+    "fala": "Hoje não. Quem sabe outro dia.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Então não me faz perder tempo."
+     },
+     "Está guardado. Quando puder, me procura.",
+     "Tudo bem. Não estraga."
+    ]
+   },
+   {
+    "fala": "Por que custa isso?",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Porque eu disse."
+     },
+     {
+      "text": "Porque dá trabalho, e trabalho a gente não guarda em caixa.",
+      "tipo": "conta"
+     }
+    ]
+   }
+  ],
+  "pedido": [
+   {
+    "fala": "Vou pensar.",
+    "r": [
+     "Pensa. Mas pensa andando.",
+     "Está bem. Eu não tenho pressa. Quer dizer, tenho."
+    ]
+   }
+  ],
+  "cumprimento": [
+   {
+    "fala": "Oi. Como vão as coisas?",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Indo. Devagar, mas indo."
+     },
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Hoje? Hoje vão bem!"
+     },
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Já foram melhores."
+     },
+     "Indo, que é para a frente que se anda.",
+     "Vão. Eu só tento não ficar no caminho delas.",
+     "Hoje, sem novidade. É como eu gosto."
+    ]
+   }
+  ],
+  "pergunta_dia": [
+   {
+    "fala": "Tudo certo. E com você?",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Tudo certo também."
+     },
+     "Vou levando. Obrigad{o} por perguntar.",
+     "Melhor agora, que parei um pouco."
+    ]
+   },
+   {
+    "fala": "Já tive dias melhores.",
+    "r": [
+     "Quem não teve? Bebe uma água, respira. O dia ainda vira.",
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Senta, me conta! Bom, outra hora, que você está com pressa."
+     }
+    ]
+   },
+   {
+    "fala": "Dia comprido.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Aqui também."
+     },
+     "Nem me fala. O meu começou ontem."
+    ]
+   }
+  ],
+  "pergunta_quer": [
+   {
+    "um_de": [
+     {
+      "fala": "Nada. Só passei para dar um oi.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "bravo"
+         ]
+        },
+        "text": "Já deu. Agora circula."
+       },
+       {
+        "when": {
+         "jeito": [
+          "calado"
+         ]
+        },
+        "text": "Então oi."
+       },
+       "Isso também conta. Oi."
+      ]
+     },
+     {
+      "fala": "Só queria saber como você está.",
+      "r": [
+       "Estou melhor agora que alguém perguntou.",
+       {
+        "when": {
+         "jeito": [
+          "bravo"
+         ]
+        },
+        "text": "Estou de pé. Já é bastante."
+       },
+       "Sem novidade. Obrigad{o} por perguntar."
+      ]
+     }
+    ]
+   }
+  ],
+  "pergunta_sumiu": [
+   {
+    "fala": "Andei longe. Mas voltei.",
+    "r": [
+     "E inteiro. É o que importa.",
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Conta tudo! Não, espera, começa pelo começo."
+     }
+    ],
+    "fx": {
+     "trust": 2
+    }
+   },
+   {
+    "fala": "Sentiu minha falta?",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Eu? Não. ...Um pouco."
+     },
+     "Senti foi do sossego. Mentira. Senti."
+    ]
+   },
+   {
+    "fala": "Quase não volto desta vez.",
+    "r": [
+     {
+      "text": "Não brinca com isso. Aqui já se espera gente demais.",
+      "tipo": "confissao"
+     }
+    ]
+   }
+  ],
+  "pergunta_vem": [
+   {
+    "fala": "Só de passagem.",
+    "r": [
+     "Todo mundo começa assim. Depois compra uma panela e fica."
+    ]
+   },
+   {
+    "fala": "Vim para ficar um tempo.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Então a gente vai se ver muito. Que bom!"
+     },
+     "Então aprende logo o nome das ruas. Elas mudam de humor."
+    ],
+    "fx": {
+     "trust": 2
+    }
+   },
+   {
+    "fala": "Ainda não sei.",
+    "r": [
+     "Resposta honesta. Gosto mais dessa."
+    ]
+   }
+  ],
+  "pergunta_nome": [
+   {
+    "fala": [
+     "{player}. E você?",
+     "Sou {player}. E o seu nome, qual é?"
+    ],
+    "r": [
+     {
+      "when": {
+       "introduced": false,
+       "talk_days_max": 1,
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Hm. {player}. O meu, eu digo quando te conhecer melhor."
+     },
+     {
+      "when": {
+       "introduced": false
+      },
+      "text": "{name}. Prazer, {player}."
+     },
+     {
+      "when": {
+       "introduced": false
+      },
+      "text": "Me chamam de {name}. {player}, então. Não vou esquecer."
+     }
+    ],
+    "fx": {
+     "trust": 2,
+     "introduce": true,
+     "flag": {
+      "knows_player_name": true
+     }
+    },
+    "requer": {
+     "introduced": false
+    }
+   },
+   {
+    "fala": [
+     "Sou {player}.",
+     "{player}."
+    ],
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Hm. {player}."
+     },
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "{player}! Vou usar tanto que você vai enjoar."
+     },
+     {
+      "when": {
+       "jeito": [
+        "brincalhão"
+       ]
+      },
+      "text": "{player}. Já sei de quem reclamar."
+     },
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "{player}. Vou lembrar disso, se der problema."
+     },
+     {
+      "when": {
+       "jeito": [
+        "generoso"
+       ]
+      },
+      "text": "{player}. Se faltar cama ou prato, diz esse nome na minha porta."
+     },
+     {
+      "when": {
+       "jeito": [
+        "sovina"
+       ]
+      },
+      "text": "{player}. É assim que eu escrevo na conta, então."
+     },
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "{player}. Está certo. Eu fico mais tranquil{o} sabendo."
+     },
+     "{player}. Agora sim, sei com quem estou falando.",
+     "{player}... Combina com você.",
+     "{player}. Nome bom de chamar de longe.",
+     "{player}. Guardei."
+    ],
+    "fx": {
+     "trust": 2,
+     "flag": {
+      "knows_player_name": true
+     }
+    }
+   },
+   {
+    "fala": "Prefiro não dizer.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Então tá. Eu te chamo de Ei."
+     },
+     "Está no seu direito. Vou te chamar de Viajante, até lá.",
+     "Quem não diz o nome tem história. Um dia você conta."
+    ],
+    "fx": {
+     "trust": -1
+    }
+   }
+  ],
+  "reconhece": [
+   {
+    "fala": [
+     "Sou eu.",
+     "Em pessoa."
+    ],
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Eu sabia! Rosto eu não esqueço."
+     },
+     "Prazer em ver de perto. De longe a história é maior.",
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Hm. Bom saber."
+     }
+    ]
+   },
+   {
+    "fala": "Depende do que falaram.",
+    "r": [
+     "Falaram bem e falaram mal. Eu espero para ver qual metade aparece."
+    ],
+    "fx": {
+     "trust": 2
+    }
+   },
+   {
+    "fala": "Você me confundiu com alguém.",
+    "r": [
+     "Confundi, é? Está bem. Eu não ouvi nada."
+    ],
+    "fx": {
+     "trust": -1
+    }
+   }
+  ],
+  "pergunta_origem": [
+   {
+    "fala": "De uma vila. Parecida com esta.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Então você já conhece a gente. É só trocar os nomes!"
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Então sabe como é."
+     },
+     {
+      "when": {
+       "jeito": [
+        "brincalhão"
+       ]
+      },
+      "text": "Parecida? Então você já sabe onde se esconder."
+     },
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Parecida não é igual. Aqui, comporte-se."
+     },
+     {
+      "when": {
+       "jeito": [
+        "generoso"
+       ]
+      },
+      "text": "Então vai se sentir em casa. Se faltar alguma coisa, bate na minha porta."
+     },
+     {
+      "when": {
+       "jeito": [
+        "sovina"
+       ]
+      },
+      "text": "Parecida até no preço das coisas? Depois me conta."
+     },
+     "Então você já sabe onde fica tudo: no lugar errado.",
+     "Vila é bom. A gente reclama, mas não troca.",
+     "Então você sabe que notícia aqui chega antes da pessoa."
+    ]
+   },
+   {
+    "fala": "De longe. Nem sei se volto.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "De longe quanto? Não, não me diz, eu ia querer ir junto!"
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Longe é bom."
+     },
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Eu, se fosse longe assim, já tinha me perdido na primeira curva."
+     },
+     {
+      "when": {
+       "jeito": [
+        "corajoso"
+       ]
+      },
+      "text": "Quem sai sem saber se volta tem coragem. Gosto disso."
+     },
+     {
+      "when": {
+       "jeito": [
+        "esperto"
+       ]
+      },
+      "text": "Deve alguma coisa por lá? Pode dizer, eu não julgo."
+     },
+     "Quem diz isso quase sempre volta. Nem que seja em sonho.",
+     "Longe só é longe até alguém te oferecer um prato."
+    ],
+    "fx": {
+     "trust": 2
+    }
+   },
+   {
+    "fala": "Prefiro não falar disso.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Tudo bem. Eu também tenho as minhas."
+     },
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Hm. Quem esconde a vila esconde mais coisa."
+     },
+     {
+      "when": {
+       "jeito": [
+        "esperto"
+       ]
+      },
+      "text": "Nem precisa. Eu também mudo de assunto quando convém."
+     },
+     "Certo. Não pergunto mais.",
+     "Está bem. Fica para o dia em que você quiser."
+    ],
+    "fx": {
+     "trust": 0
+    }
+   }
+  ],
+  "pergunta_rumo": [
+   {
+    "fala": "Trabalho, se tiver.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Procura quem está suando. Esse precisa de ajuda."
+     },
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Tem! Pergunta de porta em porta. Eu te digo quem paga: quase ninguém."
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Tem. Pouco."
+     },
+     {
+      "when": {
+       "jeito": [
+        "sovina"
+       ]
+      },
+      "text": "Trabalho tem. Se for de graça, então, eu te arrumo um monte."
+     },
+     {
+      "when": {
+       "jeito": [
+        "generoso"
+       ]
+      },
+      "text": "Aqui ninguém fica sem ter o que fazer. Nem sem comer."
+     },
+     "Trabalho sempre tem. Pagamento é que aparece menos.",
+     "Olha para as mãos do povo. As mais sujas são as que precisam de outras."
+    ]
+   },
+   {
+    "fala": "Estou conhecendo o mundo.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Que inveja. Me traz uma pedra de cada lugar!"
+     },
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Eu conheço até a cerca. Para mim já é mundo demais."
+     },
+     {
+      "when": {
+       "jeito": [
+        "brincalhão"
+       ]
+      },
+      "text": "Começou pelo pedaço mais parado. Escolha sua."
+     },
+     {
+      "when": {
+       "jeito": [
+        "corajoso"
+       ]
+      },
+      "text": "Quando achar um lugar que valha a pena, me avisa."
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Hm. Ele é grande."
+     },
+     "O mundo é grande. Começa pela parte que tem comida.",
+     "Conhecer é bom. Só não esquece o caminho de volta."
+    ]
+   },
+   {
+    "fala": "Respostas.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Hm. Cuidado com as que você acha."
+     },
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Se eu souber, conto. Se eu não souber, conto também!"
+     },
+     {
+      "when": {
+       "jeito": [
+        "esperto"
+       ]
+      },
+      "text": "Resposta não falta. Falta alguém fazer a pergunta certa em voz alta."
+     },
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Tem pergunta que é melhor deixar dormindo."
+     },
+     "Então faz como eu: aprende a gostar das perguntas.",
+     "E qual é a pergunta? ...Está bem. Um dia você me diz."
+    ],
+    "fx": {
+     "trust": 2
+    }
+   }
+  ],
+  "pergunta_casa": [
+   {
+    "fala": "Tenho gente me esperando, sim.",
+    "r": [
+     "Então não deixa esperar demais. Espera azeda."
+    ],
+    "guarda": true
+   },
+   {
+    "fala": "Não. Ninguém.",
+    "r": [
+     "Hm. Sopa a gente sempre faz a mais. Fica sabendo.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Melhor sem ninguém do que com meu cunhado."
+     }
+    ],
+    "fx": {
+     "trust": 3
+    },
+    "guarda": true
+   },
+   {
+    "fala": "Já tive.",
+    "r": [
+     {
+      "text": "...Entendi. Então você sabe como é.",
+      "tipo": "saudade"
+     }
+    ],
+    "fx": {
+     "trust": 3
+    },
+    "guarda": true
+   }
+  ],
+  "pergunta_medo": [
+   {
+    "fala": "Medo eu tenho. Vou assim mesmo.",
+    "r": [
+     "É o único jeito que eu conheço de ir."
+    ],
+    "fx": {
+     "trust": 2
+    }
+   },
+   {
+    "fala": "Não tenho medo de nada.",
+    "r": [
+     "Então fica atrás de alguém que tenha. Esse volta vivo."
+    ],
+    "fx": {
+     "trust": 0
+    }
+   },
+   {
+    "fala": "De noite eu prefiro uma porta fechada.",
+    "r": [
+     "Somos dois.",
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Somos dois! Eu fecho às seis."
+     }
+    ]
+   }
+  ],
+  "pergunta_opiniao": [
+   {
+    "fala": "Acho que tem coisa grande por trás.",
+    "r": [
+     {
+      "text": "Era isso que eu tinha medo de ouvir.",
+      "tipo": "fecha"
+     },
+     "Fala baixo. Coisa grande tem ouvido grande."
+    ],
+    "fx": {
+     "trust": 2
+    },
+    "guarda": true
+   },
+   {
+    "fala": "Acho que é coisa da cabeça do povo.",
+    "r": [
+     "Pode ser. A cabeça do povo já acertou antes.",
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Tomara que você tenha razão. Tomara."
+     }
+    ],
+    "guarda": true
+   },
+   {
+    "fala": "Não sei. Mas quero descobrir.",
+    "r": [
+     "Se descobrir, me conta primeiro. Eu gosto de saber antes dos outros."
+    ],
+    "fx": {
+     "trust": 2
+    },
+    "guarda": true
+   }
+  ],
+  "pergunta_lembra": [
+   {
+    "fala": "Falei, e continuo achando isso.",
+    "r": [
+     "Bom. Gente que muda de ideia todo dia me cansa."
+    ]
+   },
+   {
+    "fala": "Eu disse isso?",
+    "r": [
+     "Disse. Eu posso esquecer onde pus a chave, mas conversa eu guardo."
+    ],
+    "fx": {
+     "trust": 0
+    }
+   },
+   {
+    "fala": "Mudei de ideia desde então.",
+    "r": [
+     "Então me avisa da próxima. Eu já estava concordando."
+    ]
+   }
+  ],
+  "pergunta_largou": [
+   {
+    "fala": "Desculpa. Tive que correr.",
+    "r": [
+     "Todo mundo corre. Da próxima, corre depois do ponto final."
+    ],
+    "fx": {
+     "trust": 2
+    }
+   },
+   {
+    "fala": "Hoje eu fico até o fim.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Então puxa um banco!"
+     },
+     "Vou acreditar. Uma vez."
+    ]
+   }
+  ],
+  "ferido": [
+   {
+    "um_de": [
+     {
+      "fala": "Foi por pouco.",
+      "r": [
+       "Descansa hoje. O perigo não vai a lugar nenhum, ele te espera.",
+       "Por pouco ainda é vivo. Já serve."
+      ]
+     },
+     {
+      "fala": "Estou melhor do que pareço.",
+      "r": [
+       {
+        "when": {
+         "jeito": [
+          "bravo"
+         ]
+        },
+        "text": "Tomara, porque você está horrível."
+       },
+       "Então senta um pouco, só para eu acreditar.",
+       "A cara não mente. Descansa."
+      ]
+     }
+    ]
+   },
+   {
+    "fala": "Tem quem cuide disso por aqui?",
+    "r": [
+     {
+      "when": {
+       "role": [
+        "healer"
+       ]
+      },
+      "text": "Tem. Eu. Mostra onde dói."
+     },
+     "Procura quem cura. Toda vila tem alguém com erva e paciência.",
+     "Água limpa, pano limpo e cama. O resto é com quem cura."
+    ]
+   },
+   {
+    "fala": "Não é nada.",
+    "r": [
+     "É o que todo mundo diz antes de cair.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Então anda em linha reta até ali. Vai."
+     }
+    ]
+   }
+  ],
+  "assunto": [
+   {
+    "fala": "E este ano a terra está ajudando?",
+    "r": [
+     "Está. Não fala alto, que ela ouve.",
+     "Nem ajuda nem atrapalha. É o jeito dela de ser educada."
+    ],
+    "sobre": [
+     "roca"
+    ]
+   },
+   {
+    "fala": "O que dá melhor por aqui?",
+    "r": [
+     "Raiz. O que cresce escondido ninguém rouba.",
+     "Mato. O resto a gente convence."
+    ],
+    "sobre": [
+     "roca"
+    ]
+   },
+   {
+    "fala": "O que mais dá trabalho na guarda?",
+    "r": [
+     "Gente conhecida. Bandido, pelo menos, sabe que é bandido.",
+     "O frio dos pés. Do resto a gente se defende."
+    ],
+    "sobre": [
+     "guarda"
+    ],
+    "requer": {
+     "role": [
+      "guard"
+     ]
+    }
+   },
+   {
+    "fala": "E à noite, aparece muita coisa?",
+    "r": [
+     "Barulho, muito. Coisa, pouca. O problema é não saber qual é qual.",
+     "Gato, bêbado e vento. O dia em que não for um dos três, eu te conto."
+    ],
+    "sobre": [
+     "guarda",
+     "noite"
+    ]
+   },
+   {
+    "fala": "De onde vem a água daqui?",
+    "r": [
+     "De longe e de baixo. Quando ela muda de gosto, a gente reza e ferve.",
+     "Os velhos dizem que ela já estava aqui antes da primeira casa. A gente é que veio atrás."
+    ],
+    "sobre": [
+     "agua"
+    ]
+   },
+   {
+    "fala": "A água já fez estrago por aqui?",
+    "r": [
+     "Já. Ela não pede licença nem desculpa.",
+     "Uma vez. Até hoje tem marca de lama onde eu guardo os pratos."
+    ],
+    "sobre": [
+     "agua",
+     "pesca"
+    ]
+   },
+   {
+    "fala": "Tem aparecido muito doente?",
+    "r": [
+     "Mais do que o normal, menos do que o medo.",
+     "Tem semana. Quando um tosse, a rua inteira tosse por educação."
+    ],
+    "sobre": [
+     "doenca"
+    ]
+   },
+   {
+    "fala": "E as ervas, onde se acha?",
+    "r": [
+     "As boas, longe. As ruins nascem na porta.",
+     "No mato, de manhã, antes do sol secar a folha."
+    ],
+    "sobre": [
+     "doenca"
+    ]
+   },
+   {
+    "fala": "Você dorme bem à noite?",
+    "r": [
+     "Durmo. Com um ouvido só.",
+     "Durmo quando o galo acorda. Um de nós tem que ficar."
+    ],
+    "sobre": [
+     "noite"
+    ]
+   },
+   {
+    "fala": "O fogo não te cansa?",
+    "r": [
+     "Ele cansa antes. Aí eu ponho mais lenha.",
+     "Cansa os olhos. A mão a gente nem sente mais."
+    ],
+    "sobre": [
+     "forja"
+    ],
+    "requer": {
+     "role": [
+      "blacksmith"
+     ]
+    }
+   },
+   {
+    "fala": "Qual é a parte mais difícil da forja?",
+    "r": [
+     "Saber a hora de parar de bater.",
+     "A espera. Todo mundo acha que é a força."
+    ],
+    "sobre": [
+     "forja"
+    ],
+    "requer": {
+     "role": [
+      "blacksmith"
+     ]
+    }
+   },
+   {
+    "fala": "E o povo tem comprado?",
+    "r": [
+     "Olhado, muito. Comprado, o que não dá para fazer em casa.",
+     "Compra na ida, reclama na volta. É assim que eu sei que vai bem."
+    ],
+    "sobre": [
+     "comercio"
+    ],
+    "requer": {
+     "role": [
+      "merchant"
+     ]
+    }
+   },
+   {
+    "fala": "O que vende mais?",
+    "r": [
+     "O que acabou. Sempre pedem o que acabou.",
+     "Sal, corda e desculpa. As desculpas são de graça."
+    ],
+    "sobre": [
+     "comercio"
+    ],
+    "requer": {
+     "role": [
+      "merchant"
+     ]
+    }
+   },
+   {
+    "fala": "Que tipo de gente passa por aqui?",
+    "r": [
+     "Gente com pressa, gente sem rumo, e gente que diz que tem pressa para esconder que não tem rumo.",
+     "De todo tipo. O travesseiro sabe mais do que eu."
+    ],
+    "sobre": [
+     "estalagem"
+    ]
+   },
+   {
+    "fala": "Já apareceu hóspede estranho?",
+    "r": [
+     "O estranho é aparecer um comum.",
+     "Um pagou para dormir no estábulo. Disse que a cama fazia perguntas."
+    ],
+    "sobre": [
+     "estalagem"
+    ]
+   },
+   {
+    "fala": "Como era isto aqui antigamente?",
+    "r": [
+     "Igual, com menos gente. E mais frio.",
+     "Pior. Mas quem conta jura que era melhor.",
+     "Mais quieto. Ou eu é que ouvia menos."
+    ],
+    "sobre": [
+     "passado"
+    ]
+   },
+   {
+    "fala": "Ainda sobrou coisa antiga por aqui?",
+    "r": [
+     "Pedra e mania. As duas a gente herda sem querer.",
+     "Um muro aqui, uma palavra ali. Ninguém junta os pedaços."
+    ],
+    "sobre": [
+     "passado",
+     "ruina"
+    ]
+   },
+   {
+    "fala": "As pedras daqui são muito antigas?",
+    "r": [
+     "Mais que o nome da vila. Quem pôs não deixou recado.",
+     "A minha avó já dizia que eram velhas, e a avó dela também."
+    ],
+    "sobre": [
+     "pedra",
+     "ruina"
+    ]
+   },
+   {
+    "fala": "Você mexe com pedra?",
+    "r": [
+     "Só para tirar do caminho. Quando ela não quer, eu dou a volta.",
+     "Mexo. Ela é que não se mexe comigo."
+    ],
+    "sobre": [
+     "pedra"
+    ]
+   },
+   {
+    "fala": "E a estrada, está segura?",
+    "r": [
+     "De dia, sim. De noite ela tem dono, e não sou eu.",
+     "Mais que no ano passado. No ano passado, não estava nada."
+    ],
+    "sobre": [
+     "estrada"
+    ]
+   },
+   {
+    "fala": "Até onde você já foi?",
+    "r": [
+     "Até a segunda curva depois da ponte. Voltei porque deu fome.",
+     "Longe o bastante para gostar daqui."
+    ],
+    "sobre": [
+     "estrada"
+    ]
+   },
+   {
+    "fala": "E o povo, colabora?",
+    "r": [
+     "Colabora em dia de festa. Nos outros, opina.",
+     "Uns puxam, outros empurram. Às vezes para lados diferentes."
+    ],
+    "sobre": [
+     "vila"
+    ]
+   },
+   {
+    "fala": "Sempre foi assim por aqui?",
+    "r": [
+     "Desde que eu me lembro. E eu me lembro de mais do que eu queria.",
+     "Piorou e melhorou tantas vezes que eu parei de anotar.",
+     "Já foi mais quieto. Mas eu também já fui."
+    ],
+    "sobre": [
+     "vila",
+     "vizinhanca"
+    ]
+   },
+   {
+    "fala": "E qual é o seu prato preferido?",
+    "r": [
+     "O que outra pessoa cozinhou.",
+     "Pão do dia, com qualquer coisa do dia anterior."
+    ],
+    "sobre": [
+     "comida"
+    ]
+   },
+   {
+    "fala": "Falta alguma coisa na mesa?",
+    "r": [
+     "Falta sal e falta tempo. O tempo faz mais falta.",
+     "Hoje, não. E eu aprendi a dizer hoje bem alto."
+    ],
+    "sobre": [
+     "comida"
+    ]
+   },
+   {
+    "fala": "Tem muito bicho por essas bandas?",
+    "r": [
+     "Mais do que gente. E reclamam menos.",
+     "Tem. Os de quatro patas são os educados."
+    ],
+    "sobre": [
+     "bicho"
+    ]
+   },
+   {
+    "fala": "Já te morderam?",
+    "r": [
+     "Já. Tenho a marca. Quer dizer, o bicho também tem a dele.",
+     "Só gente. Bicho avisa antes."
+    ],
+    "sobre": [
+     "bicho"
+    ]
+   },
+   {
+    "fala": "A sua família é daqui mesmo?",
+    "r": [
+     "Quase toda. Metade embaixo da terra, metade em cima de mim.",
+     "Vieram atrás de trabalho e ficaram por causa da teimosia."
+    ],
+    "sobre": [
+     "familia"
+    ]
+   },
+   {
+    "fala": "E vocês se dão bem?",
+    "r": [
+     "Nos dias em que cada um come num canto, muito.",
+     "Brigamos alto e fazemos as pazes baixo. A rua só ouve a primeira parte."
+    ],
+    "sobre": [
+     "familia"
+    ]
+   },
+   {
+    "fala": "Você toca ou canta?",
+    "r": [
+     "Bato palma fora do tempo. Já me pediram para parar.",
+     "Canto quando estou só. As paredes nunca reclamaram."
+    ],
+    "sobre": [
+     "musica",
+     "festa"
+    ]
+   },
+   {
+    "fala": "Quando tem música aqui?",
+    "r": [
+     "Quando alguém bebe ou alguém casa. Às vezes é a mesma noite.",
+     "Fim de tarde, se o dia foi bom. Você vai ouvir. Não tem como não ouvir."
+    ],
+    "sobre": [
+     "musica",
+     "festa"
+    ]
+   },
+   {
+    "fala": "E o que se pega por aqui?",
+    "r": [
+     "Resfriado, principalmente. Peixe, quando ele quer.",
+     "Depende de quem conta. Na minha boca, só peixe grande."
+    ],
+    "sobre": [
+     "pesca"
+    ]
+   },
+   {
+    "fala": "Faz tempo que você mora na mesma casa?",
+    "r": [
+     "O bastante para saber qual tábua não pisar.",
+     "Desde sempre. Ela range, eu ranjo, a gente se entende."
+    ],
+    "sobre": [
+     "casa"
+    ]
+   },
+   {
+    "fala": "E ninguém ajuda com a casa?",
+    "r": [
+     "Ajuda quem dá palpite. Palpite não segura parede.",
+     "Ajudam. Depois eu conserto a ajuda."
+    ],
+    "sobre": [
+     "casa"
+    ]
+   },
+   {
+    "fala": "Você sempre teve esse trabalho?",
+    "r": [
+     "Já tentei outra coisa. Durou uma manhã.",
+     "Desde que eu alcancei a mesa."
+    ],
+    "sobre": [
+     "trabalho"
+    ]
+   },
+   {
+    "fala": "E dá para viver do seu trabalho?",
+    "r": [
+     "Dá para viver. Para guardar, não dá.",
+     "Vivo, eu estou. Então deve dar."
+    ],
+    "sobre": [
+     "trabalho"
+    ]
+   },
+   {
+    "fala": "Você sonha muito?",
+    "r": [
+     "Mais do que eu conto. Já me olham torto pelo que eu conto.",
+     "Quando durmo de barriga vazia. Então, sim."
+    ],
+    "sobre": [
+     "sonho"
+    ]
+   },
+   {
+    "fala": "Ainda entra gente na mina?",
+    "r": [
+     "Quem precisa. Precisar dá uma coragem danada.",
+     "Entra. Sai menos conversador."
+    ],
+    "sobre": [
+     "mina"
+    ]
+   },
+   {
+    "fala": "Isso te assusta?",
+    "r": [
+     "Assusta menos do que o silêncio de quem sabe e não fala.",
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Muito. Pronto, falei."
+     },
+     "Eu trabalho o dia todo para não ter tempo de me assustar."
+    ],
+    "sobre": [
+     "fluxo"
+    ]
+   },
+   {
+    "fala": "Com quem mais você falou disso?",
+    "r": [
+     "Com ninguém que ficasse até o fim da frase.",
+     "Só com você. Não me pergunta por quê."
+    ],
+    "sobre": [
+     "fluxo"
+    ]
+   }
+  ],
+  "pergunta_comida": [
+   {
+    "fala": "Já comi, sim.",
+    "r": [
+     "Então hoje você está na frente de muita gente.",
+     "Bom. Barriga cheia pensa melhor."
+    ]
+   },
+   {
+    "fala": "Ainda não.",
+    "r": [
+     "Então não demora. Fome dá coragem errada.",
+     {
+      "when": {
+       "jeito": [
+        "generoso"
+       ]
+      },
+      "text": "Passa lá em casa depois. Não é muito, mas é quente."
+     }
+    ]
+   },
+   {
+    "fala": "Como o que aparece.",
+    "r": [
+     "Cuidado, que às vezes o que aparece também quer comer você.",
+     "Em casa também é assim. A gente chama de jantar."
+    ]
+   }
+  ],
+  "pergunta_mao": [
+   {
+    "fala": "De um pouco de tudo.",
+    "r": [
+     "É o que dá para fazer quando não se fica em lugar nenhum.",
+     "Então você nunca passa fome. Nem fica rico."
+    ]
+   },
+   {
+    "fala": "Ajudo quem precisa e vou embora.",
+    "r": [
+     {
+      "when": {
+       "jeito": [
+        "brincalhão"
+       ]
+      },
+      "text": "E ainda paga a própria comida? Então está explicada a magreza."
+     },
+     "É um bom ofício. Só não tem velhice."
+    ]
+   },
+   {
+    "fala": "Ainda estou aprendendo.",
+    "r": [
+     "Todo mundo está. Uns é que não contam.",
+     "Aprende com as mãos dos outros. Dói menos."
+    ]
+   }
+  ],
+  "pergunta_cantar": [
+   {
+    "fala": "Só quando ninguém está ouvindo.",
+    "r": [
+     "Então a gente é igual. Um dia combinamos de não ouvir um ao outro."
+    ]
+   },
+   {
+    "fala": "Canto mal e canto alto.",
+    "r": [
+     "É assim que se canta em festa. Afinado é para enterro.",
+     "Então você já tem lugar aqui."
+    ]
+   },
+   {
+    "fala": "Nunca aprendi nenhuma.",
+    "r": [
+     "Fica até escurecer que alguém te ensina. Querendo ou não."
+    ]
+   }
+  ]
+ },
+ "com_assunto": [
+  "conta",
+  "misterio",
+  "queixa",
+  "piada",
+  "confissao",
+  "aviso",
+  "saudade",
+  "preocupacao",
+  "irritado"
+ ]
+}

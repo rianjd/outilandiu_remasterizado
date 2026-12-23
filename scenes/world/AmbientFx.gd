@@ -27,6 +27,7 @@ static var _classes: Dictionary = {}
 static var _materials: Dictionary = {}          # classe -> ShaderMaterial
 static var _tilesets: Dictionary = {}           # TileSet -> [[TileData, classe], ...]
 static var _sprites: Array = []                 # WeakRef de CanvasItems com vento
+static var _sprite_mats: Dictionary = {}        # textura -> ShaderMaterial do vento
 static var _leaves: Array = []                  # WeakRef das partículas de folhas
 static var _ground: Array = []                 # WeakRef dos materiais do chão
 
@@ -52,15 +53,24 @@ static func register_ground(mat: ShaderMaterial) -> void:
 
 static func apply_to_sprite(item: CanvasItem, anchor_y: float) -> void:
 	if not item.has_meta("ambient_material"):
-		var mat := ShaderMaterial.new()
+		item.set_meta("ambient_material", _sprite_material(item.texture, anchor_y))
+		_sprites.append(weakref(item))
+	item.set_meta("ambient_active", true)
+	item.material = item.get_meta("ambient_material") if enabled else null
+
+# Um material por desenho: todas as árvores da mesma variante dividem o mesmo
+static func _sprite_material(tex: Texture2D, anchor_y: float) -> ShaderMaterial:
+	var mat: ShaderMaterial = _sprite_mats.get(tex)
+	if mat == null:
+		var r := SheetCut.region_of(tex)
+		mat = ShaderMaterial.new()
 		mat.shader = WIND_SHADER
 		mat.set_shader_parameter("mode", 2)
 		mat.set_shader_parameter("anchor_y", anchor_y)
 		mat.set_shader_parameter("amplitude", 2.0)
-		item.set_meta("ambient_material", mat)
-		_sprites.append(weakref(item))
-	item.set_meta("ambient_active", true)
-	item.material = item.get_meta("ambient_material") if enabled else null
+		mat.set_shader_parameter("region", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
+		_sprite_mats[tex] = mat
+	return mat
 
 static func remove_from_sprite(item: CanvasItem) -> void:
 	if item.has_meta("ambient_material"):

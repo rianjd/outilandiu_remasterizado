@@ -1,0 +1,222 @@
+{
+ "res": 1,
+ "sheet": "rua_nerath.png",
+ "night": "rua_nerath_night.png",
+ "variants": [
+  {
+   "id": "luz_pilar",
+   "width": 25,
+   "rect": [
+    0,
+    0,
+    25,
+    79
+   ],
+   "base": [
+    9,
+    75
+   ],
+   "foot": [
+    20,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -54
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bigorna",
+   "width": 83,
+   "rect": [
+    27,
+    0,
+    83,
+    68
+   ],
+   "base": [
+    41,
+    67
+   ],
+   "foot": [
+    78,
+    34
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "vagonete",
+   "width": 51,
+   "rect": [
+    112,
+    0,
+    51,
+    62
+   ],
+   "base": [
+    23,
+    54
+   ],
+   "foot": [
+    44,
+    20
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "monte_minerio",
+   "width": 68,
+   "rect": [
+    165,
+    0,
+    68,
+    45
+   ],
+   "base": [
+    30,
+    38
+   ],
+   "foot": [
+    50,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "barris_ferro",
+   "width": 42,
+   "rect": [
+    235,
+    0,
+    42,
+    44
+   ],
+   "base": [
+    18,
+    35
+   ],
+   "foot": [
+    36,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_laje",
+   "width": 56,
+   "rect": [
+    279,
+    0,
+    56,
+    26
+   ],
+   "base": [
+    25,
+    22
+   ],
+   "foot": [
+    50,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "picaretas",
+   "width": 50,
+   "rect": [
+    337,
+    0,
+    50,
+    42
+   ],
+   "base": [
+    21,
+    36
+   ],
+   "foot": [
+    44,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "marco_anao",
+   "width": 31,
+   "rect": [
+    389,
+    0,
+    31,
+    50
+   ],
+   "base": [
+    12,
+    46
+   ],
+   "foot": [
+    24,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "mureta_corrente",
+   "width": 70,
+   "rect": [
+    422,
+    0,
+    70,
+    26
+   ],
+   "base": [
+    32,
+    22
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

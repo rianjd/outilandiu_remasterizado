@@ -4,7 +4,7 @@ Copie o bloco abaixo e mande para a IA que cuida de `data/npcs`.
 
 ---
 
-Atualize todos os NPCs em `data/npcs/*.json` (menos `index.json`) com a aparência nova.
+Atualize todos os NPCs em `data/npcs/*.json` com a aparência nova.
 Mude só os campos listados aqui. Falas, história, lugares, vínculos e o resto ficam como estão.
 
 ## Campos
@@ -24,6 +24,22 @@ Em cada NPC:
   - Grisalho (idosos): `[0.4, 0.4, 0.42]`
 
 Fadas e dracos não levam `hair_style` nem `outfit`.
+
+## Pele, olhos e cor da roupa (opcionais)
+
+O jogo já sorteia os três, fixo por pessoa e com a pele parecida entre quem mora junto (`mora_com`).
+Escreva `look.pele`, `look.olhos` ou `look.cor_roupa` só quando a história ou a fala citar a cor.
+Fada e draco mudam de tom, nunca de cor.
+
+| `body` | `pele` | `olhos` | `cor_roupa` |
+|---|---|---|---|
+| `dude` | `rosada`, `clara`, `dourada`, `morena`, `parda`, `escura`, `retinta` | `preto`, `castanho`, `verde`, `azul`, `cinza`, `ambar` | `verde_agua`, `vinho`, `azul`, `ocre`, `marrom`, `cinza`, `oliva`, `roxo`, `cru`, `ferrugem` |
+| `mage` | `rosada`, `clara`, `dourada`, `morena`, `parda`, `escura`, `retinta` | `preto`, `castanho`, `verde`, `azul`, `cinza`, `ambar` | `azul_cinza`, `verde_agua`, `vinho`, `azul`, `ocre`, `marrom`, `cinza`, `oliva`, `roxo`, `cru` |
+| `anao` | `rosada`, `clara`, `bronze`, `terra` | `preto`, `castanho`, `azul`, `cinza` | `couro`, `verde_agua`, `vinho`, `azul`, `ocre`, `marrom`, `cinza`, `oliva`, `roxo`, `cru` |
+| `fairy` | `natural`, `escuro`, `claro`, `acinzentado`, `vivo` | `preto`, `verde`, `ambar` | `natural`, `escuro`, `claro`, `acinzentado`, `vivo` |
+| `dragon` | `natural`, `escuro`, `claro`, `acinzentado`, `vivo` | `rubro`, `ambar`, `verde` | `natural`, `escuro`, `claro`, `acinzentado`, `vivo` |
+
+A lista que vale é a de `data/world/especies.json`.
 
 ## Cabelos
 
@@ -65,4 +81,4 @@ Fadas e dracos não levam `hair_style` nem `outfit`.
 }
 ```
 
-O JSON tem que continuar válido. Não crie outros campos de aparência.
+O JSON tem que continuar válido. Não crie outros campos de aparência além destes.

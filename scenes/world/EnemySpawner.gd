@@ -11,13 +11,10 @@ const SAFE_MARGIN := 200.0           # px além do raio de cada vila/cidade do m
 
 const OGRE := preload("res://scenes/enemies/Ogre.tscn")
 const WOLF := preload("res://scenes/enemies/Wolf.tscn")
-const SKELETON := preload("res://scenes/enemies/Skeleton.tscn")
-const GOBLIN := preload("res://scenes/enemies/Goblin.tscn")
-const GOBLIN_CHIEF := preload("res://scenes/enemies/GoblinChief.tscn")
-# bioma -> inimigos possíveis (sorteia um)
+# bioma -> inimigos possíveis (sorteia um); só os de arte oficial (ver EnemyConfig)
 const ENEMY_SCENES := {
-	"grass": [OGRE, GOBLIN], "forest": [GOBLIN, GOBLIN, OGRE], "meadow": [OGRE, GOBLIN], "darkwood": [OGRE, SKELETON, GOBLIN], "cursed": [SKELETON, SKELETON, OGRE],
-	"hills": [GOBLIN, GOBLIN, GOBLIN_CHIEF, OGRE], "redland": [OGRE, GOBLIN, GOBLIN_CHIEF], "desert": [OGRE, SKELETON], "ash": [SKELETON, OGRE], "rock": [OGRE], "swamp": [OGRE, SKELETON],
+	"grass": [OGRE], "forest": [OGRE, WOLF], "meadow": [OGRE], "darkwood": [OGRE, WOLF, WOLF], "cursed": [OGRE, WOLF],
+	"hills": [OGRE, WOLF], "redland": [OGRE], "desert": [OGRE], "ash": [OGRE], "rock": [OGRE, WOLF], "swamp": [OGRE],
 	"snow": [WOLF],
 }
 

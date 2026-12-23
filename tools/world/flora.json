@@ -1,0 +1,166 @@
+{
+ "cores": {
+  "t_marrom": [[52, 38, 42], [72, 52, 54], [96, 70, 66], [120, 92, 80], [146, 116, 96]],
+  "t_escuro": [[34, 34, 42], [48, 46, 54], [64, 60, 66], [82, 78, 80], [104, 100, 98]],
+  "t_roxo": [[52, 42, 58], [74, 62, 78], [98, 84, 100], [124, 110, 122], [152, 140, 144]],
+  "t_vermelho": [[72, 36, 36], [104, 54, 46], [138, 76, 58], [168, 104, 76], [194, 134, 100]],
+  "t_osso": [[124, 100, 78], [158, 132, 102], [188, 164, 130], [212, 192, 158], [232, 216, 188]],
+  "t_queimado": [[26, 22, 25], [36, 31, 34], [48, 42, 44], [62, 56, 56], [80, 73, 71]],
+  "t_cinza": [[62, 56, 60], [84, 76, 78], [108, 99, 97], [132, 122, 116], [156, 146, 136]],
+  "f_floresta": [[36, 54, 56], [46, 76, 66], [58, 98, 70], [74, 120, 76], [112, 148, 88]],
+  "f_clara": [[62, 96, 72], [86, 124, 78], [114, 150, 86], [142, 172, 96], [168, 188, 110]],
+  "f_sombria": [[28, 34, 44], [36, 48, 56], [46, 62, 66], [58, 78, 76], [76, 98, 90]],
+  "f_ouro": [[92, 62, 46], [136, 92, 50], [172, 122, 58], [198, 152, 72], [218, 182, 100]],
+  "f_ferrugem": [[84, 46, 46], [122, 62, 48], [156, 84, 54], [184, 112, 68], [204, 142, 90]],
+  "f_seca": [[96, 80, 54], [126, 106, 66], [152, 130, 80], [176, 154, 98], [196, 176, 122]],
+  "f_rubra": [[88, 58, 44], [122, 86, 52], [146, 112, 60], [168, 138, 78], [188, 162, 100]],
+  "f_rocha": [[44, 56, 58], [58, 74, 68], [76, 94, 76], [98, 116, 86], [122, 138, 100]],
+  "f_brejo": [[46, 56, 42], [62, 76, 48], [82, 98, 56], [104, 120, 66], [130, 142, 82]],
+  "f_carvao": [[30, 26, 29], [44, 38, 40], [60, 53, 53], [84, 76, 73]],
+  "musgo_v": [[58, 88, 60], [74, 108, 66], [96, 132, 74], [124, 156, 88]],
+  "liquen": [[78, 96, 90], [104, 122, 106], [132, 148, 124], [158, 170, 142]],
+  "neve_c": [[138, 150, 168], [186, 196, 210], [214, 222, 230], [238, 242, 246]],
+  "cinza_c": [[84, 77, 75], [112, 104, 100], [138, 129, 124], [160, 151, 145]],
+  "areia_c": [[200, 156, 100], [222, 176, 112], [235, 194, 130], [242, 207, 146]],
+  "rosa": [[168, 104, 112], [206, 146, 146], [230, 184, 176]],
+  "branca": [[176, 166, 140], [214, 206, 180], [236, 230, 210]],
+  "amarela": [[186, 146, 72], [220, 186, 96], [238, 214, 132]],
+  "cog_ocre": [[108, 58, 55], [131, 96, 66], [155, 116, 77], [186, 139, 94], [206, 176, 122]],
+  "cog_claro": [[118, 104, 96], [150, 136, 122], [180, 166, 146], [206, 194, 170], [222, 214, 186]]
+ },
+ "biomas": {
+  "forest": {
+   "toco": [{"op": "tronco", "cor": "t_marrom"}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.5}],
+   "arvores": [
+    {"passos": [{"op": "arvore", "de": "green_tree0"}, {"op": "alongar", "px": 34}, {"op": "copa", "de": "green_tree3", "em": [-30, -64], "atras": true}, {"op": "copa", "de": "green_tree3", "em": [34, -78], "atras": true, "espelho": true}, {"op": "folha", "cor": "f_floresta"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "raizes", "n": 4, "grosso": 7, "cor": "t_marrom"}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.5}]},
+    {"passos": [{"op": "arvore", "de": "green_tree1"}, {"op": "alongar", "px": 26}, {"op": "copa", "de": "green_tree4", "em": [6, -104], "atras": true}, {"op": "folha", "cor": "f_floresta"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.55}, {"op": "cogumelos", "lista": [[-9, -24, 6], [8, -34, 5], [-7, -42, 4]]}]},
+    {"passos": [{"op": "arvore", "de": "green_tree5"}, {"op": "alongar", "px": 16}, {"op": "folha", "cor": "f_floresta"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "pendurar", "cor": "f_floresta", "comp": 18, "grupos": 4, "semente": 6}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.6}]},
+    {"passos": [{"op": "seca", "semente": 4, "alto": 92, "grosso": 9, "cor": "t_marrom", "galhos": 3, "niveis": 1, "torce": 0.18, "abre": 0.8, "comeca": 0.55}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.8}, {"op": "cobrir", "cor": "musgo_v", "quanto": 0.6, "onde": "tronco"}, {"op": "cogumelos", "lista": [[-10, -22, 7], [9, -34, 6], [-8, -46, 5], [7, -56, 4]]}]}],
+   "plantas": [
+    [{"op": "arte", "folha": "epic_atlas", "caixa": [354, 64, 390, 90]}, {"op": "folha", "cor": "f_floresta", "tudo": true}],
+    [{"op": "arte", "folha": "plantas", "caixa": [766, 42, 807, 78]}, {"op": "folha", "cor": "f_floresta", "tudo": true}],
+    [{"op": "tronco_caido", "comp": 62, "grosso": 8, "cor": "t_marrom"}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.6}, {"op": "cobrir", "cor": "musgo_v", "quanto": 0.6, "onde": "tronco"}, {"op": "cogumelos", "lista": [[2, -18, 6], [14, -20, 5]]}],
+    [{"op": "arte", "folha": "maga", "caixa": [64, 32, 96, 64]}, {"op": "folha", "cor": "f_floresta", "tudo": true}]]},
+  "meadow": {
+   "toco": [{"op": "tronco", "cor": "t_marrom"}],
+   "arvores": [
+    {"passos": [{"op": "arvore", "de": "green_tree1"}, {"op": "folha", "cor": "f_clara"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "cobrir", "cor": "rosa", "quanto": 0.34}, {"op": "flores", "cor": "rosa", "n": 70}]},
+    {"passos": [{"op": "arvore", "de": "green_tree3"}, {"op": "folha", "cor": "f_clara"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "cobrir", "cor": "branca", "quanto": 0.34}, {"op": "flores", "cor": "branca", "n": 40}]},
+    {"passos": [{"op": "arvore", "de": "green_tree5"}, {"op": "folha", "cor": "f_clara"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "cobrir", "cor": "amarela", "quanto": 0.28}, {"op": "flores", "cor": "amarela", "n": 60}]},
+    {"passos": [{"op": "arvore", "de": "green_tree4"}, {"op": "folha", "cor": "f_clara"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "cobrir", "cor": "rosa", "quanto": 0.34}, {"op": "flores", "cor": "rosa", "n": 24}]}],
+   "plantas": [
+    [{"op": "arte", "folha": "plantas", "caixa": [705, 48, 740, 74]}, {"op": "folha", "cor": "f_clara", "tudo": true}, {"op": "flores", "cor": "rosa", "n": 9}],
+    [{"op": "arte", "folha": "maga", "caixa": [64, 0, 96, 28]}, {"op": "folha", "cor": "f_clara", "tudo": true}, {"op": "flores", "cor": "amarela", "n": 7}],
+    [{"op": "arte", "folha": "plantas", "caixa": [884, 38, 942, 84]}, {"op": "folha", "cor": "f_clara", "tudo": true}, {"op": "flores", "cor": "branca", "n": 26}],
+    [{"op": "arte", "folha": "plantas", "caixa": [766, 42, 807, 78]}, {"op": "folha", "cor": "f_clara", "tudo": true}, {"op": "flores", "cor": "amarela", "n": 14}]]},
+  "darkwood": {
+   "toco": [{"op": "tronco", "cor": "t_escuro"}, {"op": "musgo", "cor": "liquen", "quanto": 0.4}],
+   "arvores": [
+    {"passos": [{"op": "arvore", "de": "green_tree2"}, {"op": "alongar", "px": 66}, {"op": "copa", "de": "green_tree4", "em": [-2, -108], "atras": true}, {"op": "folha", "cor": "f_sombria"}, {"op": "tronco", "cor": "t_escuro"}, {"op": "pendurar", "cor": "f_sombria", "comp": 28, "grupos": 5, "semente": 11}]},
+    {"passos": [{"op": "arvore", "de": "green_tree0"}, {"op": "alongar", "px": 48}, {"op": "folha", "cor": "f_sombria"}, {"op": "tronco", "cor": "t_escuro"}, {"op": "pendurar", "cor": "f_sombria", "comp": 32, "grupos": 5, "semente": 12}]},
+    {"passos": [{"op": "seca", "semente": 21, "alto": 150, "grosso": 7, "cor": "t_escuro", "galhos": 6, "niveis": 1, "torce": 0.12, "abre": 1.0, "comeca": 0.35}, {"op": "pendurar", "cor": "f_sombria", "comp": 30, "grupos": 5, "semente": 13}]},
+    {"passos": [{"op": "arvore", "de": "rust_pine9"}, {"op": "alongar", "px": 22, "pe": 5, "miolo": 5}, {"op": "copa", "de": "rust_pine9", "em": [0, -52]}, {"op": "folha", "cor": "f_sombria"}, {"op": "tronco", "cor": "t_escuro"}]}],
+   "plantas": [
+    [{"op": "arte", "folha": "epic_atlas", "caixa": [354, 64, 390, 90]}, {"op": "folha", "cor": "f_sombria", "tudo": true}],
+    [{"op": "arte", "folha": "plantas", "caixa": [766, 42, 807, 78]}, {"op": "folha", "cor": "f_sombria", "tudo": true}, {"op": "cobrir", "cor": "liquen", "quanto": 0.14}],
+    [{"op": "tronco_caido", "comp": 60, "grosso": 7, "cor": "t_escuro"}, {"op": "cobrir", "cor": "liquen", "quanto": 0.4, "onde": "tronco"}, {"op": "cogumelos", "lista": [[4, -16, 5], [-10, -14, 4]], "cor": "cog_claro"}],
+    [{"op": "moita", "n": 6, "alto": 26, "cor": "t_escuro", "semente": 3, "meia": 11}]]},
+  "cursed": {
+   "toco": [{"op": "folha", "cor": "t_roxo"}, {"op": "tronco", "cor": "t_roxo"}],
+   "arvores": [
+    {"passos": [{"op": "seca", "semente": 8, "alto": 104, "grosso": 9, "cor": "t_roxo", "torce": 0.75, "abre": 0.95, "galhos": 4, "niveis": 2, "comeca": 0.35, "raizes": 4}]},
+    {"passos": [{"op": "seca", "semente": 33, "alto": 84, "grosso": 10, "cor": "t_roxo", "torce": 0.95, "abre": 1.1, "galhos": 5, "niveis": 2, "rumo": 0.35, "comeca": 0.3, "raizes": 4}]},
+    {"passos": [{"op": "arte", "folha": "maga", "caixa": [64, 476, 132, 592]}, {"op": "tronco", "cor": "t_roxo"}, {"op": "folha", "cor": "t_roxo", "tudo": true}, {"op": "raizes", "n": 3, "grosso": 8, "cor": "t_roxo"}]},
+    {"passos": [{"op": "seca", "semente": 52, "alto": 62, "grosso": 8, "cor": "t_roxo", "torce": 0.6, "abre": 0.9, "galhos": 3, "niveis": 1, "rumo": -0.25, "comeca": 0.5, "raizes": 3}]}],
+   "plantas": [
+    [{"op": "moita", "n": 7, "alto": 22, "cor": "t_roxo", "semente": 5, "meia": 14}],
+    [{"op": "arte", "folha": "maga", "caixa": [128, 1184, 160, 1248]}, {"op": "folha", "cor": "t_roxo", "tudo": true}],
+    [{"op": "tronco_caido", "comp": 58, "grosso": 7, "cor": "t_roxo"}],
+    [{"op": "seca", "semente": 12, "alto": 26, "grosso": 3, "cor": "t_roxo", "torce": 0.9, "abre": 1.0, "galhos": 4, "niveis": 1, "comeca": 0.2, "raizes": 2}]]},
+  "hills": {
+   "toco": [{"op": "tronco", "cor": "t_marrom"}],
+   "arvores": [
+    {"passos": [{"op": "arvore", "de": "green_tree5"}, {"op": "copa", "de": "green_tree5", "em": [-34, 8], "atras": true}, {"op": "copa", "de": "green_tree5", "em": [36, 10], "atras": true, "espelho": true}, {"op": "alongar", "px": -10}, {"op": "folha", "cor": "f_ouro"}, {"op": "tronco", "cor": "t_marrom"}]},
+    {"passos": [{"op": "arvore", "de": "green_tree1"}, {"op": "alongar", "px": -8}, {"op": "copa", "de": "green_tree3", "em": [-40, -12], "atras": true}, {"op": "folha", "cor": "f_ferrugem"}, {"op": "tronco", "cor": "t_marrom"}]},
+    {"passos": [{"op": "arvore", "de": "green_tree3"}, {"op": "copa", "de": "green_tree3", "em": [26, 4], "atras": true, "espelho": true}, {"op": "inclinar", "px": 12}, {"op": "folha", "cor": "f_brejo"}, {"op": "tronco", "cor": "t_marrom"}]},
+    {"passos": [{"op": "arvore", "de": "green_tree4"}, {"op": "folha", "cor": "f_ouro"}, {"op": "tronco", "cor": "t_marrom"}]}],
+   "plantas": [
+    [{"op": "arte", "folha": "plantas", "caixa": [705, 48, 740, 74]}, {"op": "folha", "cor": "f_ouro", "tudo": true}],
+    [{"op": "arte", "folha": "maga", "caixa": [64, 0, 96, 28]}, {"op": "folha", "cor": "f_seca", "tudo": true}],
+    [{"op": "arte", "folha": "plantas", "caixa": [884, 38, 942, 84]}, {"op": "folha", "cor": "f_ferrugem", "tudo": true}],
+    [{"op": "arte", "folha": "plantas", "caixa": [824, 38, 874, 80]}, {"op": "folha", "cor": "f_brejo", "tudo": true}]]},
+  "redland": {
+   "toco": [{"op": "folha", "cor": "t_vermelho"}, {"op": "tronco", "cor": "t_vermelho"}],
+   "arvores": [
+    {"passos": [{"op": "seca", "semente": 61, "alto": 88, "grosso": 8, "cor": "t_vermelho", "torce": 0.35, "abre": 0.85, "galhos": 4, "niveis": 1, "comeca": 0.55}, {"op": "tufos", "cor": "f_rubra", "tipos": "mpg"}]},
+    {"passos": [{"op": "seca", "semente": 72, "alto": 74, "grosso": 8, "cor": "t_vermelho", "torce": 0.5, "abre": 0.8, "galhos": 4, "niveis": 2, "rumo": 0.2, "comeca": 0.45}]},
+    {"passos": [{"op": "seca", "semente": 83, "alto": 66, "grosso": 7, "cor": "t_vermelho", "torce": 0.4, "abre": 1.05, "galhos": 3, "niveis": 1, "rumo": -0.35, "comeca": 0.6}, {"op": "tufos", "cor": "f_ferrugem", "tipos": "pm"}]},
+    {"passos": [{"op": "seca", "semente": 94, "alto": 110, "grosso": 8, "cor": "t_vermelho", "torce": 0.25, "abre": 0.9, "galhos": 5, "niveis": 1, "comeca": 0.6}, {"op": "tufos", "cor": "f_rubra", "tipos": "pmp"}]}],
+   "plantas": [
+    [{"op": "moita", "n": 7, "alto": 20, "cor": "t_vermelho", "semente": 4, "meia": 13}],
+    [{"op": "arte", "folha": "maga", "caixa": [64, 0, 96, 28]}, {"op": "folha", "cor": "f_rubra", "tudo": true}],
+    [{"op": "tronco_caido", "comp": 56, "grosso": 7, "cor": "t_vermelho"}],
+    [{"op": "moita", "n": 5, "alto": 18, "cor": "t_vermelho", "semente": 9, "meia": 10}, {"op": "tufos", "cor": "f_rubra", "tipos": "p", "passo": 3, "sobe": 10}]]},
+  "desert": {
+   "toco": [{"op": "folha", "cor": "t_osso"}, {"op": "tronco", "cor": "t_osso"}, {"op": "cobrir", "cor": "areia_c", "quanto": 0.3, "onde": "tronco", "grosso": 1}],
+   "arvores": [
+    {"passos": [{"op": "seca", "semente": 101, "alto": 70, "grosso": 7, "cor": "t_osso", "torce": 0.55, "abre": 0.9, "galhos": 4, "niveis": 2, "comeca": 0.4}]},
+    {"passos": [{"op": "seca", "semente": 113, "alto": 54, "grosso": 7, "cor": "t_osso", "torce": 0.7, "abre": 1.1, "galhos": 4, "niveis": 1, "rumo": 0.55, "comeca": 0.35}]},
+    {"passos": [{"op": "seca", "semente": 127, "alto": 48, "grosso": 6, "cor": "t_osso", "torce": 0.4, "abre": 1.0, "galhos": 4, "niveis": 1, "rumo": -0.2, "comeca": 0.5}, {"op": "tufos", "cor": "f_seca", "tipos": "p", "passo": 2}]}],
+   "plantas": [
+    [{"op": "moita", "n": 8, "alto": 18, "cor": "t_osso", "semente": 6, "meia": 14}],
+    [{"op": "arte", "folha": "maga", "caixa": [64, 0, 96, 28]}, {"op": "folha", "cor": "f_seca", "tudo": true}],
+    [{"op": "tronco_caido", "comp": 54, "grosso": 6, "cor": "t_osso"}, {"op": "cobrir", "cor": "areia_c", "quanto": 0.5, "onde": "tronco"}],
+    [{"op": "arte", "folha": "maga", "caixa": [64, 32, 96, 64]}, {"op": "folha", "cor": "f_rocha", "tudo": true}]]},
+  "ash": {
+   "toco": [{"op": "folha", "cor": "t_queimado"}, {"op": "tronco", "cor": "t_queimado"}, {"op": "cobrir", "cor": "cinza_c", "quanto": 0.55, "onde": "tronco", "grosso": 2}],
+   "arvores": [
+    {"passos": [{"op": "seca", "semente": 131, "alto": 96, "grosso": 8, "cor": "t_queimado", "torce": 0.25, "abre": 0.8, "galhos": 4, "niveis": 1, "comeca": 0.4}, {"op": "cobrir", "cor": "cinza_c", "quanto": 0.55, "onde": "tronco", "grosso": 2}, {"op": "brasa", "n": 7}]},
+    {"passos": [{"op": "seca", "semente": 142, "alto": 58, "grosso": 11, "cor": "t_queimado", "torce": 0.15, "abre": 0.9, "galhos": 2, "niveis": 1, "comeca": 0.6, "raizes": 4}, {"op": "cobrir", "cor": "cinza_c", "quanto": 0.55, "onde": "tronco", "grosso": 2}, {"op": "brasa", "n": 9}]},
+    {"passos": [{"op": "seca", "semente": 153, "alto": 112, "grosso": 7, "cor": "t_queimado", "torce": 0.3, "abre": 0.6, "galhos": 5, "niveis": 2, "rumo": -0.15, "comeca": 0.5}, {"op": "cobrir", "cor": "cinza_c", "quanto": 0.55, "onde": "tronco", "grosso": 2}]},
+    {"passos": [{"op": "seca", "semente": 164, "alto": 80, "grosso": 8, "cor": "t_queimado", "torce": 0.4, "abre": 0.8, "galhos": 4, "niveis": 2, "rumo": 0.3, "comeca": 0.45}, {"op": "cobrir", "cor": "cinza_c", "quanto": 0.55, "onde": "tronco", "grosso": 2}]}],
+   "plantas": [
+    [{"op": "moita", "n": 6, "alto": 20, "cor": "t_queimado", "semente": 7, "meia": 12}, {"op": "cobrir", "cor": "cinza_c", "quanto": 0.4, "onde": "tronco", "grosso": 1}],
+    [{"op": "arte", "folha": "plantas", "caixa": [705, 48, 740, 74]}, {"op": "folha", "cor": "f_carvao", "tudo": true}, {"op": "cobrir", "cor": "cinza_c", "quanto": 0.3}],
+    [{"op": "tronco_caido", "comp": 60, "grosso": 7, "cor": "t_queimado"}, {"op": "cobrir", "cor": "cinza_c", "quanto": 0.55, "onde": "tronco", "grosso": 2}, {"op": "brasa", "n": 6}],
+    [{"op": "seca", "semente": 175, "alto": 24, "grosso": 5, "cor": "t_queimado", "torce": 0.2, "abre": 0.8, "galhos": 2, "niveis": 1, "comeca": 0.5, "raizes": 3}, {"op": "cobrir", "cor": "cinza_c", "quanto": 0.55, "onde": "tronco", "grosso": 2}]]},
+  "rock": {
+   "toco": [{"op": "tronco", "cor": "t_cinza"}],
+   "arvores": [
+    {"tipo": "pine", "passos": [{"op": "arvore", "de": "rust_pine9"}, {"op": "inclinar", "px": 16}, {"op": "folha", "cor": "f_rocha"}, {"op": "tronco", "cor": "t_cinza"}]},
+    {"tipo": "pine", "passos": [{"op": "arvore", "de": "rust_pine9"}, {"op": "copa", "de": "rust_pine9", "em": [-15, 12], "atras": true}, {"op": "copa", "de": "rust_pine9", "em": [16, 16], "atras": true, "espelho": true}, {"op": "inclinar", "px": -8}, {"op": "folha", "cor": "f_rocha"}, {"op": "tronco", "cor": "t_cinza"}]},
+    {"passos": [{"op": "seca", "semente": 181, "alto": 58, "grosso": 7, "cor": "t_cinza", "torce": 0.45, "abre": 0.9, "galhos": 4, "niveis": 1, "rumo": 0.5, "comeca": 0.45}, {"op": "tufos", "cor": "f_rocha", "tipos": "pm"}]},
+    {"passos": [{"op": "seca", "semente": 192, "alto": 70, "grosso": 7, "cor": "t_cinza", "torce": 0.55, "abre": 0.85, "galhos": 4, "niveis": 1, "rumo": -0.4, "comeca": 0.4}]},
+    {"passos": [{"op": "arvore", "de": "green_tree4"}, {"op": "inclinar", "px": -14}, {"op": "folha", "cor": "f_rocha"}, {"op": "tronco", "cor": "t_cinza"}]}],
+   "plantas": [
+    [{"op": "arte", "folha": "plantas", "caixa": [705, 48, 740, 74]}, {"op": "folha", "cor": "f_rocha", "tudo": true}],
+    [{"op": "arte", "folha": "maga", "caixa": [64, 0, 96, 28]}, {"op": "folha", "cor": "f_seca", "tudo": true}],
+    [{"op": "arte", "folha": "plantas", "caixa": [884, 38, 942, 84]}, {"op": "folha", "cor": "f_rocha", "tudo": true}],
+    [{"op": "moita", "n": 6, "alto": 18, "cor": "t_cinza", "semente": 2, "meia": 12}]]},
+  "snow": {
+   "de": 10,
+   "toco": [{"op": "folha", "cor": "t_marrom"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "cobrir", "cor": "neve_c", "quanto": 0.7, "onde": "tronco", "grosso": 3}],
+   "arvores": [
+    {"tipo": "pine", "passos": [{"op": "arvore", "de": "rust_pine9"}, {"op": "alongar", "px": 10, "pe": 5, "miolo": 5}, {"op": "copa", "de": "rust_pine9", "em": [0, -44]}, {"op": "folha", "cor": "f_sombria"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "cobrir", "cor": "neve_c", "quanto": 0.5, "onde": "tudo", "grosso": 3}]},
+    {"passos": [{"op": "seca", "semente": 201, "alto": 92, "grosso": 8, "cor": "t_cinza", "torce": 0.35, "abre": 0.8, "galhos": 4, "niveis": 2, "comeca": 0.4}, {"op": "cobrir", "cor": "neve_c", "quanto": 0.75, "onde": "tronco", "grosso": 3}]},
+    {"passos": [{"op": "arvore", "de": "green_tree3"}, {"op": "alongar", "px": 18}, {"op": "inclinar", "px": 14}, {"op": "folha", "cor": "f_sombria"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "cobrir", "cor": "neve_c", "quanto": 0.5, "onde": "tudo", "grosso": 3}]},
+    {"tipo": "pine", "passos": [{"op": "arvore", "de": "rust_pine9"}, {"op": "folha", "cor": "f_sombria"}, {"op": "tronco", "cor": "t_marrom"}, {"op": "cobrir", "cor": "neve_c", "quanto": 0.5, "onde": "tudo", "grosso": 3}]}],
+   "plantas": [
+    [{"op": "arte", "folha": "plantas", "caixa": [705, 48, 740, 74]}, {"op": "folha", "cor": "f_sombria", "tudo": true}, {"op": "cobrir", "cor": "neve_c", "quanto": 0.55}],
+    [{"op": "moita", "n": 6, "alto": 20, "cor": "t_cinza", "semente": 8, "meia": 12}, {"op": "cobrir", "cor": "neve_c", "quanto": 0.5, "onde": "tronco", "grosso": 1}],
+    [{"op": "tronco_caido", "comp": 60, "grosso": 8, "cor": "t_marrom"}, {"op": "cobrir", "cor": "neve_c", "quanto": 0.9, "onde": "tronco", "grosso": 4}],
+    [{"op": "arte", "folha": "plantas", "caixa": [766, 42, 807, 78]}, {"op": "folha", "cor": "f_sombria", "tudo": true}, {"op": "cobrir", "cor": "neve_c", "quanto": 0.5}]]},
+  "swamp": {
+   "toco": [{"op": "tronco", "cor": "t_escuro"}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.6}],
+   "arvores": [
+    {"passos": [{"op": "arvore", "de": "willow_tree0"}, {"op": "alongar", "px": 14, "pe": 8, "miolo": 8}, {"op": "folha", "cor": "f_brejo"}, {"op": "tronco", "cor": "t_escuro"}, {"op": "raizes", "n": 6, "grosso": 15, "cor": "t_escuro", "abre": 0.9}, {"op": "pendurar", "cor": "f_sombria", "comp": 26, "grupos": 5, "semente": 14}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.45}]},
+    {"passos": [{"op": "arvore", "de": "green_tree5"}, {"op": "alongar", "px": 42}, {"op": "folha", "cor": "f_brejo"}, {"op": "tronco", "cor": "t_escuro"}, {"op": "raizes", "n": 5, "grosso": 10, "cor": "t_escuro"}, {"op": "pendurar", "cor": "f_sombria", "comp": 36, "grupos": 5, "semente": 15}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.5}]},
+    {"passos": [{"op": "seca", "semente": 211, "alto": 96, "grosso": 10, "cor": "t_escuro", "torce": 0.35, "abre": 0.95, "galhos": 4, "niveis": 1, "comeca": 0.5, "raizes": 5}, {"op": "pendurar", "cor": "f_brejo", "comp": 32, "grupos": 5, "semente": 16}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.6}]},
+    {"passos": [{"op": "arvore", "de": "green_tree3"}, {"op": "alongar", "px": 30}, {"op": "inclinar", "px": -16}, {"op": "folha", "cor": "f_brejo"}, {"op": "tronco", "cor": "t_escuro"}, {"op": "raizes", "n": 5, "grosso": 7, "cor": "t_escuro", "abre": 1.2}, {"op": "pendurar", "cor": "f_sombria", "comp": 28, "grupos": 5, "semente": 17}]}],
+   "plantas": [
+    [{"op": "arte", "folha": "maga", "caixa": [64, 0, 96, 28]}, {"op": "folha", "cor": "f_brejo", "tudo": true}],
+    [{"op": "arte", "folha": "maga", "caixa": [64, 32, 96, 64]}, {"op": "folha", "cor": "f_brejo", "tudo": true}],
+    [{"op": "tronco_caido", "comp": 62, "grosso": 8, "cor": "t_escuro"}, {"op": "musgo", "cor": "musgo_v", "quanto": 0.7}, {"op": "cobrir", "cor": "musgo_v", "quanto": 0.6, "onde": "tronco"}],
+    [{"op": "arte", "folha": "epic_atlas", "caixa": [354, 64, 390, 90]}, {"op": "folha", "cor": "f_brejo", "tudo": true}]]}
+ }
+}

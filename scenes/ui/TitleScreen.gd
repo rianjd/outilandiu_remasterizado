@@ -49,6 +49,7 @@ func _ready() -> void:
 	_refresh_continue()
 	_show_main()
 	_intro_animation()
+	Transition.prepare(WORLD_SCENE)
 
 	music.volume_db = -40.0
 	music.play()
@@ -200,7 +201,8 @@ func _make_slot_card(slot: int, data: Dictionary) -> Button:
 	var lvl := int(data.get("level", 1))
 	var el := ElementConfig.valid(str(data.get("element", VillageConfig.element_of(str(data.get("village", ""))))))
 	portrait.texture = SpeciesConfig.portrait(sp, SpeciesConfig.stage_for_level(sp, lvl), el,
-		GameData.read_equip(data.get("equip"), sp), str(data.get("outfit", "")))
+		GameData.read_equip(data.get("equip"), sp),
+		SpeciesConfig.outfit_key(sp, GameData.look_de(data).sexo, str(data.get("outfit", ""))), GameData.look_de(data))
 	portrait.custom_minimum_size = Vector2(56, 56)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -278,8 +280,8 @@ func _on_continue() -> void:
 	if slot >= 0 and SaveManager.load_game(slot):
 		_start_game()
 
-func _on_character_created(hero_name: String, species: String, village: String, outfit: String = "") -> void:
-	GameData.new_game(_new_game_slot, hero_name, species, village, outfit)
+func _on_character_created(hero_name: String, species: String, village: String, outfit: String, look: Dictionary, modo: String) -> void:
+	GameData.new_game(_new_game_slot, hero_name, species, village, outfit, look, modo)
 	SaveManager.save_game()      # cria o save já no início
 	_start_game()
 

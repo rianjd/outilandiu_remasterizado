@@ -7,8 +7,8 @@
       "id": "brasa_ferrugem_farmer_00006_roxa",
       "display_name": "Tina",
       "role": "farmer",
-      "role_label": "lavrador",
-      "species": "ferrugem",
+      "role_label": "lavradora",
+      "species": "human",
       "sex": "f",
       "age": 50,
       "personality": {
@@ -24,7 +24,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -48,58 +47,15 @@
         "hair_style": "rabo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4458,
-            3754
-          ]
-        ],
-        "farm": [
-          [
-            4553,
-            3987
-          ],
-          [
-            4582,
-            3978
-          ],
-          [
-            4610,
-            4030
-          ],
-          [
-            4541,
-            3998
-          ],
-          [
-            4562,
-            4024
-          ]
-        ],
-        "village": [
-          [
-            4193,
-            4071
-          ],
-          [
-            4244,
-            4043
-          ],
-          [
-            4211,
-            3943
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b07"
     },
     {
       "id": "brasa_ferrugem_innkeeper_00007_açoa",
       "display_name": "Platina",
       "role": "innkeeper",
-      "role_label": "estalajadeiro",
-      "species": "ferrugem",
+      "role_label": "estalajadeira",
+      "species": "human",
       "sex": "f",
       "age": 51,
       "personality": {
@@ -115,7 +71,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -141,46 +96,16 @@
         "hair_style": "longo",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            4402,
-            3994
-          ]
-        ],
-        "inn": [
-          [
-            4154,
-            3882
-          ],
-          [
-            4140,
-            3930
-          ]
-        ],
-        "village": [
-          [
-            4117,
-            4083
-          ],
-          [
-            4322,
-            4028
-          ],
-          [
-            4231,
-            3968
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b07",
+      "trabalho": "brasa_b02"
     },
     {
       "id": "brasa_ferrugem_innkeeper_00009_cobrex",
       "display_name": "Oxid",
       "role": "innkeeper",
       "role_label": "estalajadeiro",
-      "species": "ferrugem",
+      "species": "human",
       "sex": "m",
       "age": 62,
       "personality": {
@@ -196,7 +121,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -222,46 +146,16 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4021,
-            3887
-          ]
-        ],
-        "inn": [
-          [
-            4109,
-            3926
-          ],
-          [
-            4157,
-            3931
-          ]
-        ],
-        "village": [
-          [
-            4159,
-            4122
-          ],
-          [
-            4293,
-            4015
-          ],
-          [
-            4212,
-            4015
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b07",
+      "trabalho": "brasa_b02"
     },
     {
       "id": "mare_ferrugem_fisher_00001_platina",
       "display_name": "Açoa",
       "role": "fisher",
-      "role_label": "pescador",
-      "species": "ferrugem",
+      "role_label": "pescadora",
+      "species": "ribeirino",
       "sex": "f",
       "age": 64,
       "personality": {
@@ -277,7 +171,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -301,56 +194,15 @@
         "hair_style": "chanel",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            937,
-            5442
-          ]
-        ],
-        "river": [
-          [
-            781,
-            5492
-          ],
-          [
-            762,
-            5541
-          ]
-        ],
-        "market": [
-          [
-            1113,
-            5180
-          ],
-          [
-            1191,
-            5205
-          ]
-        ],
-        "village": [
-          [
-            1141,
-            5208
-          ],
-          [
-            1229,
-            5196
-          ],
-          [
-            1231,
-            5147
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b11"
     },
     {
       "id": "raiz_ferrugem_farmer_00003_oxid",
       "display_name": "Ferro",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "ferrugem",
+      "species": "musgari",
       "sex": "m",
       "age": 74,
       "personality": {
@@ -366,7 +218,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -390,58 +241,15 @@
         "hair_style": "raspado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6045,
-            1857
-          ]
-        ],
-        "farm": [
-          [
-            6488,
-            1574
-          ],
-          [
-            6479,
-            1575
-          ],
-          [
-            6533,
-            1574
-          ],
-          [
-            6477,
-            1579
-          ],
-          [
-            6523,
-            1591
-          ]
-        ],
-        "village": [
-          [
-            6094,
-            1612
-          ],
-          [
-            6219,
-            1700
-          ],
-          [
-            6174,
-            1499
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b14"
     },
     {
       "id": "brisa_ferrugem_guard_00004_oxid",
       "display_name": "Anvil",
       "role": "guard",
       "role_label": "guarda",
-      "species": "ferrugem",
+      "species": "verdanos",
       "sex": "m",
       "age": 78,
       "personality": {
@@ -457,7 +265,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -486,54 +293,15 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7342,
-            5136
-          ]
-        ],
-        "gate": [
-          [
-            7032,
-            5560
-          ],
-          [
-            6539,
-            5133
-          ],
-          [
-            7407,
-            5110
-          ],
-          [
-            7007,
-            5240
-          ]
-        ],
-        "village": [
-          [
-            6944,
-            5281
-          ],
-          [
-            7081,
-            5181
-          ],
-          [
-            6990,
-            5151
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b06"
     },
     {
       "id": "pedrafria_ferrugem_fisher_00017_açoa",
       "display_name": "Açoa do Poço",
       "role": "fisher",
-      "role_label": "pescador",
-      "species": "ferrugem",
+      "role_label": "pescadora",
+      "species": "glaciani",
       "sex": "f",
       "age": 21,
       "personality": {
@@ -549,7 +317,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -573,56 +340,15 @@
         "hair_style": "longo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            724,
-            970
-          ]
-        ],
-        "river": [
-          [
-            437,
-            1468
-          ],
-          [
-            514,
-            1484
-          ]
-        ],
-        "market": [
-          [
-            820,
-            1216
-          ],
-          [
-            879,
-            1186
-          ]
-        ],
-        "village": [
-          [
-            831,
-            1210
-          ],
-          [
-            974,
-            1262
-          ],
-          [
-            942,
-            1161
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b06"
     },
     {
       "id": "areal_ferrugem_guard_00009_anvil",
       "display_name": "Ruste",
       "role": "guard",
       "role_label": "guarda",
-      "species": "ferrugem",
+      "species": "cauri",
       "sex": "m",
       "age": 45,
       "personality": {
@@ -638,7 +364,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -667,54 +392,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7651,
-            1609
-          ]
-        ],
-        "gate": [
-          [
-            7600,
-            2156
-          ],
-          [
-            7193,
-            1712
-          ],
-          [
-            8035,
-            1768
-          ],
-          [
-            7581,
-            1829
-          ]
-        ],
-        "village": [
-          [
-            7517,
-            1788
-          ],
-          [
-            7653,
-            1867
-          ],
-          [
-            7607,
-            1747
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b07"
     },
     {
       "id": "limoeiro_ferrugem_fisher_00009_ferro",
       "display_name": "Oxid do Poço",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "ferrugem",
+      "species": "ambaro",
       "sex": "m",
       "age": 34,
       "personality": {
@@ -730,7 +416,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -754,56 +439,15 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            2087,
-            1425
-          ]
-        ],
-        "river": [
-          [
-            1294,
-            1941
-          ],
-          [
-            1376,
-            1963
-          ]
-        ],
-        "market": [
-          [
-            1768,
-            1627
-          ],
-          [
-            1788,
-            1593
-          ]
-        ],
-        "village": [
-          [
-            1657,
-            1588
-          ],
-          [
-            1808,
-            1669
-          ],
-          [
-            1830,
-            1555
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b07"
     },
     {
       "id": "vale_lua_ferrugem_fisher_00015_ferro",
       "display_name": "Oxid da Lua",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "ferrugem",
+      "species": "lunari",
       "sex": "m",
       "age": 44,
       "personality": {
@@ -819,7 +463,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -843,56 +486,15 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5806,
-            6013
-          ]
-        ],
-        "river": [
-          [
-            5136,
-            6548
-          ],
-          [
-            5133,
-            6484
-          ]
-        ],
-        "market": [
-          [
-            5519,
-            6223
-          ],
-          [
-            5637,
-            6174
-          ]
-        ],
-        "village": [
-          [
-            5441,
-            6195
-          ],
-          [
-            5627,
-            6191
-          ],
-          [
-            5586,
-            6122
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b08"
     },
     {
       "id": "porto_sal_ferrugem_fisher_00014_ferro",
       "display_name": "Anvil do Norte",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "ferrugem",
+      "species": "salino",
       "sex": "m",
       "age": 64,
       "personality": {
@@ -908,7 +510,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -932,49 +533,8 @@
         "hair_style": "raspado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            8341,
-            6612
-          ]
-        ],
-        "river": [
-          [
-            7691,
-            6707
-          ],
-          [
-            7827,
-            6767
-          ]
-        ],
-        "market": [
-          [
-            8143,
-            6388
-          ],
-          [
-            8175,
-            6346
-          ]
-        ],
-        "village": [
-          [
-            8071,
-            6444
-          ],
-          [
-            8255,
-            6493
-          ],
-          [
-            8143,
-            6385
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b11"
     }
   ]
 }

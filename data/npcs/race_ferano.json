@@ -8,7 +8,7 @@
       "display_name": "Garr",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "ferano",
+      "species": "human",
       "sex": "m",
       "age": 30,
       "personality": {
@@ -24,7 +24,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -48,58 +47,15 @@
         "hair_style": "careca",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            3870,
-            4281
-          ]
-        ],
-        "farm": [
-          [
-            4526,
-            4001
-          ],
-          [
-            4574,
-            3981
-          ],
-          [
-            4588,
-            4025
-          ],
-          [
-            4553,
-            4038
-          ],
-          [
-            4586,
-            3998
-          ]
-        ],
-        "village": [
-          [
-            4113,
-            4096
-          ],
-          [
-            4330,
-            4015
-          ],
-          [
-            4275,
-            3940
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b09"
     },
     {
       "id": "brisa_ferano_fisher_00005_garr",
       "display_name": "Lobo",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "ferano",
+      "species": "verdanos",
       "sex": "m",
       "age": 19,
       "personality": {
@@ -115,7 +71,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -139,56 +94,15 @@
         "hair_style": "rabo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6672,
-            5277
-          ]
-        ],
-        "river": [
-          [
-            6561,
-            5488
-          ],
-          [
-            6520,
-            5575
-          ]
-        ],
-        "market": [
-          [
-            6944,
-            5247
-          ],
-          [
-            6958,
-            5175
-          ]
-        ],
-        "village": [
-          [
-            6901,
-            5182
-          ],
-          [
-            6996,
-            5210
-          ],
-          [
-            7032,
-            5138
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b13"
     },
     {
       "id": "limoeiro_ferano_fisher_00004_rina",
       "display_name": "Mika",
       "role": "fisher",
-      "role_label": "pescador",
-      "species": "ferano",
+      "role_label": "pescadora",
+      "species": "ambaro",
       "sex": "f",
       "age": 78,
       "personality": {
@@ -204,7 +118,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -228,56 +141,15 @@
         "hair_style": "chanel",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            1901,
-            1402
-          ]
-        ],
-        "river": [
-          [
-            1391,
-            1935
-          ],
-          [
-            1387,
-            1909
-          ]
-        ],
-        "market": [
-          [
-            1809,
-            1589
-          ],
-          [
-            1766,
-            1547
-          ]
-        ],
-        "village": [
-          [
-            1678,
-            1659
-          ],
-          [
-            1895,
-            1681
-          ],
-          [
-            1753,
-            1492
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b12"
     },
     {
       "id": "vale_lua_ferano_fisher_00020_garr",
       "display_name": "Garr da Ferrugem",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "ferano",
+      "species": "lunari",
       "sex": "m",
       "age": 37,
       "personality": {
@@ -293,7 +165,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -317,56 +188,15 @@
         "hair_style": "moicano",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            5716,
-            6056
-          ]
-        ],
-        "river": [
-          [
-            5155,
-            6536
-          ],
-          [
-            5219,
-            6510
-          ]
-        ],
-        "market": [
-          [
-            5600,
-            6219
-          ],
-          [
-            5593,
-            6238
-          ]
-        ],
-        "village": [
-          [
-            5499,
-            6206
-          ],
-          [
-            5687,
-            6294
-          ],
-          [
-            5587,
-            6170
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b08"
     },
     {
       "id": "porto_sal_ferano_fisher_00001_garr",
       "display_name": "Fang do Sal",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "ferano",
+      "species": "salino",
       "sex": "m",
       "age": 57,
       "personality": {
@@ -382,7 +212,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -406,49 +235,8 @@
         "hair_style": "careca",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            8651,
-            6139
-          ]
-        ],
-        "river": [
-          [
-            7711,
-            6734
-          ],
-          [
-            7823,
-            6693
-          ]
-        ],
-        "market": [
-          [
-            8112,
-            6350
-          ],
-          [
-            8184,
-            6430
-          ]
-        ],
-        "village": [
-          [
-            8094,
-            6417
-          ],
-          [
-            8270,
-            6487
-          ],
-          [
-            8201,
-            6298
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b20"
     }
   ]
 }

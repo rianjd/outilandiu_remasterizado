@@ -1,146 +1,58 @@
 {
-  "intent": "night_warning",
-  "count": 4,
-  "entries": [
-    {
-      "id": "night_708d5038da",
-      "intent": "night_warning",
-      "text": "De noite os bicho fica ousado.",
-      "tags": {
-        "phase": "night",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "sex": [
-          "m",
-          "f"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close",
-          "rival"
-        ],
-        "species": "human"
-      },
-      "weight": 2,
-      "actions": [
-        "look_around",
-        "point_direction"
-      ]
-    },
-    {
-      "id": "night_e648aa244f",
-      "intent": "night_warning",
-      "text": "Não pega estrada depois do escuro.",
-      "tags": {
-        "phase": "night",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "sex": [
-          "m",
-          "f"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close",
-          "rival"
-        ],
-        "species": "human"
-      },
-      "weight": 2,
-      "actions": [
-        "look_around",
-        "point_direction"
-      ]
-    },
-    {
-      "id": "night_44a1c999ca",
-      "intent": "night_warning",
-      "text": "Ouvi grito na floresta de noite. Não fui ver.",
-      "tags": {
-        "phase": "night",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "sex": [
-          "m",
-          "f"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close",
-          "rival"
-        ],
-        "species": "human"
-      },
-      "weight": 2,
-      "actions": [
-        "look_around",
-        "point_direction"
-      ]
-    },
-    {
-      "id": "night_76a0a5a08c",
-      "intent": "night_warning",
-      "text": "Leva tocha. E arma.",
-      "tags": {
-        "phase": "night",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "sex": [
-          "m",
-          "f"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close",
-          "rival"
-        ],
-        "species": "human"
-      },
-      "weight": 2,
-      "actions": [
-        "look_around",
-        "point_direction"
-      ]
-    }
-  ]
+ "intent": "night_warning",
+ "count": 4,
+ "entries": [
+  {
+   "id": "night_708d5038da",
+   "intent": "night_warning",
+   "text": "De noite os bicho fica ousado.",
+   "tags": {
+    "phase": "night"
+   },
+   "weight": 2,
+   "actions": [
+    "look_around",
+    "point_direction"
+   ]
+  },
+  {
+   "id": "night_e648aa244f",
+   "intent": "night_warning",
+   "text": "Não pega estrada depois do escuro.",
+   "tags": {
+    "phase": "night"
+   },
+   "weight": 2,
+   "actions": [
+    "look_around",
+    "point_direction"
+   ]
+  },
+  {
+   "id": "night_44a1c999ca",
+   "intent": "night_warning",
+   "text": "Ouvi grito na floresta de noite. Não fui ver.",
+   "tags": {
+    "phase": "night"
+   },
+   "weight": 2,
+   "actions": [
+    "look_around",
+    "point_direction"
+   ]
+  },
+  {
+   "id": "night_76a0a5a08c",
+   "intent": "night_warning",
+   "text": "Leva tocha. E arma.",
+   "tags": {
+    "phase": "night"
+   },
+   "weight": 2,
+   "actions": [
+    "look_around",
+    "point_direction"
+   ]
+  }
+ ]
 }

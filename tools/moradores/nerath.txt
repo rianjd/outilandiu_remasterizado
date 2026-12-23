@@ -1,0 +1,201 @@
+@1;Durgan;m;71;dwarf;leader;mestre da serra;ck;preocupacao
+>Assinei hoje a conta da farinha. Assinei duas vezes, porque na primeira a mão não quis.
+1 Está tão cara assim? = Uma carroça de pedra por uma de farinha. Meu avô trocava uma por três.
+2 E a cidade sabe disso? = Sabe que está cara. O resto da conta fica comigo, que é para isso que me sentaram nesta cadeira.
+!já vendeu a própria coleção de martelos para pagar a farinha do inverno passado
+@1;Kelda;f;66;dwarf;villager;contadora;fh;piada
+>Conto moeda, conto saco, conto degrau. Meu marido diz que eu conto até as palavras dele. São poucas, dá para contar.
+1 Quantos degraus tem a cidade? = Da feira ao quartel, cento e doze. Eram cento e treze. Um deles virou soleira de alguém, e eu sei de quem.
+2 De quem é a soleira? = De quem me vende queijo. Então por enquanto eu não sei de nada.
+!sabe que o cofre da cidade só aguenta mais dois invernos
+@2;Brunna;f;39;dwarf;blacksmith;ferreira;bk;queixa
+>Me trouxeram quarenta picaretas para apontar. Quarenta! E todas com o cabo virado para o lado errado.
+1 Tem lado certo? = Tem. A madeira empena para onde pega sol. Quem guarda na parede do norte não perde o cabo. Eu falo, eles acenam, e voltam.
+2 Você não tem ajudante? = Tive três. Dois foram embora e o terceiro aprendeu. Não vou dizer qual deles me fez falta.
+!chora quando apaga a forja, desde que o pai morreu
+@2;Oskar;m;42;dwarf;villager;carvoeiro;cg;conta
+>Trouxe carvão. É da encosta de lá. O de cá faz fumaça.
+1 Qual a diferença? = O de lá é de árvore que cresceu devagar. Queima devagar também. Gente é igual.
+2 É longe a encosta? = Três horas. Minha mulher acha que são duas. Deixa ela achar.
+!para uma hora no caminho para desenhar passarinho
+@3;Varr;m;47;dwarf;villager;cortador de pedra;hf;piada
+>Pedra é igual a sogra: você bate no lugar errado e quem racha é você. Hoje eu bati no lugar certo, pode anotar.
+1 Como você acha o lugar certo? = Molha a pedra e espera. Onde seca por último tem veio. Aí é cunha, não é força.
+2 Já se machucou? = Uma vez. Digo para todo mundo que foi heroico. Foi escorregando em casca de nabo.
+!perdeu a visão de um olho e ninguém da turma sabe
+@3;Frida;f;45;dwarf;villager;polidora;c;conta
+>Este bloco vai para uma ponte. Vou polir a face que ninguém vai ver.
+1 Por que essa face? = Porque eu vou saber.
+2 Já assinou alguma? = Mestre assina. Polidora passa pano. Mas olha embaixo da ponte do rio, um dia.
+!grava uma folhinha em toda pedra que poli
+@3;Rurik;m;19;dwarf;villager;aprendiz de cortador;fm;preocupacao
+>Amanhã eu corto o meu primeiro bloco grande. Já afiei a cunha tanto que ela está menor que a minha coragem.
+1 O que assusta mais? = Meu pai olhando. Pedra a gente erra e troca. Pai não troca.
+2 E se você errar? = Aí eu digo que era para ser um banco. Já decorei a frase.
+!não quer ser cortador, quer ir embora com as mulas
+@4;Granna;f;83;pedrino;villager;medidora de paredes;cg;conta
+>Encostei a mão na muralha. Continua de pé. Eu também.
+1 Você faz isso todo dia? = Toda parede gosta de companhia. Há sessenta anos eu passo, e nenhuma delas reclamou.
+2 Alguma já lhe deu trabalho? = Uma. Mandei escorar, disseram que eu era velha. Escorei com o meu dinheiro. É o que dizem quando você tem razão cedo.
+!enxerga muito mal e se guia pelo toque
+@5;Hildra;f;52;dwarf;innkeeper;estalajadeira;fg;queixa
+>Chegaram seis tropeiros e as botas de seis tropeiros. Os homens eu ponho para dormir. As botas eu ponho na rua.
+1 Dormem bem, pelo menos? = Aqui em cima todo mundo dorme. O ar é fino, o corpo desiste. Cobro o mesmo.
+2 E o que eles contam? = Contam de estrada, de mulher e de dívida. Eu esqueço tudo quando lavo os copos. É por isso que voltam.
+!deixa um quarto sempre vazio, à espera da irmã que desceu a serra
+@5;Torv;m;55;dwarf;villager;cozinheiro;hb;queixa
+>Me pediram sopa leve. Leve! Nesta altura, sopa que não segura a colher em pé é água com saudade.
+1 O que vai na sua sopa? = Nabo, osso, cevada e raiva. A raiva sai no vapor.
+2 Qual é o segredo dela? = O segredo é que a minha mulher prova antes. Se ela faz careta, vira ração. Fim da conversa.
+!perdeu o olfato faz dois anos
+@6;Mestra Yrsa;f;61;human;healer;curandeira;gc;preocupacao
+>Ouvi doze tosses antes do almoço. Onze eram de pó. Uma era de medo de voltar para o corte.
+1 Pó tem cura? = Tem pano molhado na boca e tem descer a serra no verão. Remédio é o que eu dou para quem não faz nenhum dos dois.
+2 E a de medo? = Essa eu tratei com uma cadeira perto do fogo e a porta fechada. O nome eu não digo.
+!escreve atestado falso para quem não aguenta mais a pedreira
+@7;Ferro Velho;m;90;ferrugem;villager;guarda-ferramentas;ch;conta
+>Falta um martelo na parede. O número nove. Quem levou devolve. Sempre devolvem.
+1 Como tem tanta certeza? = Porque eu fico olhando. Olhar pesa mais que martelo.
+2 E se não devolverem? = Então a pessoa precisava mais. Aí eu mudo os números de lugar e ninguém nota.
+!anota o nome de quem rouba e apaga quando sabe que tem criança em casa
+@8;Borgil;m;36;dwarf;guard;guarda do passo;kb;aviso
+>Se for subir, sobe agora. Se for descer, desce agora. No meio da serra ninguém para, que o vento não respeita conversa.
+1 O vento é tão forte? = Já levou uma cabra. Ela voltou no outro dia, ofendida.
+2 Já se perdeu lá? = Guarda não se perde. Guarda demora.
+!passou uma noite perdido e foi achado por uma criança
+@8;Signa;f;34;dwarf;guard;guarda;kh;piada
+>Troquei de turno com o meu marido. Ele fica com o vento, eu fico com os bêbados. Acho que saí ganhando.
+1 Dão muito trabalho? = Anão bêbado canta. Só fico brava quando desafina.
+2 Vocês dois se veem quando? = Na troca do turno. Quatro minutos. Dá para muita coisa, inclusive para brigar.
+!pediu transferência para o mesmo turno e recusaram
+@9;Kragna;f;29;dwarf;guard;guarda;bs;queixa
+>Alguém deixou um vagonete no meio da rua outra vez. Eu multo. Não quero saber de quem é.
+1 E de quem é? = Do primo do quartel. Por isso eu multo dobrado.
+2 Para onde vai o dinheiro da multa? = Para a caixa. Tem recibo. Você é a primeira pessoa que pergunta, e eu gostei e não gostei.
+!paga do próprio bolso a multa dos mais pobres
+@9;Dunni;f;31;dwarf;villager;condutora de vagonete;kf;alegria
+>Desci a rampa inteira sem frear! Não conta para a guarda que mora comigo. Ela é minha irmã e tem um bloco de multas.
+1 Não tem medo de virar? = Vira quem olha para a roda. Eu olho para onde quero chegar.
+2 Quem ensinou você? = Um velho que dizia para nunca fazer isso. Reparei em tudo o que ele mandava não fazer.
+!desenha um vagonete com freio melhor e tem vergonha de mostrar
+@10;Bram;m;50;human;merchant;mercador;fe;queixa
+>Subo com vinho, chego com vinagre. Subo com ovos, chego com omelete. Esta serra cobra imposto em tudo.
+1 E por que continua? = Porque aqui pagam em prata e não pechincham. Anão acha pechincha falta de educação. Eu acho lindo.
+2 Dá muito lucro, então? = Dá para o chá. É o que eu digo em casa, na estalagem e para quem cobra a taxa.
+!vende como novo o ferro que compra de quem está devendo
+@11;Agda;f;74;dwarf;villager;tecelã;fg;saudade
+>Estou tecendo a corda do sino. A última durou quarenta anos. Eu tinha as mãos melhores, mas esta tem mais paciência.
+1 De que é feita? = Lã de cabra, tripa e cabelo. Cabelo de quem quiser dar. Pega um pouco de todo mundo quando toca.
+2 Tem cabelo de quem aí? = De gente que já foi. Não pergunto se posso. Pergunto se querem ficar.
+!pôs na corda uma trança do filho que morreu
+@12;Gund;m;33;dwarf;villager;minerador;cb;queixa
+>Hoje saiu ferro ruim. Quebra na mão. Cavei doze horas para isso.
+1 O que fazem com ele? = Prego. Prego ninguém olha. Metade desta cidade está presa com ferro ruim.
+2 Já pensou em parar? = Todo dia, às onze. Às onze e meia tem comida e passa.
+!guarda uma pedra bonita que não sabe o que é e não quis mostrar ao mestre
+@12;Runa;f;30;dwarf;villager;peneiradora;hg;piada
+>Peneiro o que meu marido cava. Ele tira a montanha de lá, eu devolvo a montanha para cá. Fica o que presta.
+1 E o que presta? = Um punhado por dia. No casamento é a mesma conta.
+2 Já achou algo bom? = Um dente de ouro. Ninguém reclamou, então todo mundo desconfia de todo mundo. Tem sido ótimo.
+!o dente era do antigo mestre da serra
+@13;Obsidia;f;120;pedrino;villager;escultora;c;conta
+>Esta estátua vai levar nove anos. Estou no quarto. Não me apressa.
+1 De quem é? = Ainda não disse. Quando o nariz sair eu fico sabendo.
+2 Quem encomendou? = Alguém que não vai estar vivo no nono ano. A gente não toca nesse assunto.
+!já sabe que o rosto é o dela mesma
+@14;Haldis;f;58;dwarf;villager;professora de contas;bf;queixa
+>Ensinei hoje que dois e dois são quatro. Um menino perguntou: quatro o quê? Fiquei sem resposta até agora.
+1 O que você vai dizer a ele? = Quatro nabos. Tudo aqui acaba em nabo, ele vai entender.
+2 Gosta do ofício? = Gosto do silêncio depois que eles saem. Dura pouco. Eu vou até a janela ver se já vêm.
+!foi noiva do carvoeiro antes de ele casar
+@14;Marnik;m;24;dwarf;villager;tocador de sino;hm;preocupacao
+>Toco o sino há dois anos e ainda levo susto. Eu mesmo puxo a corda, eu mesmo pulo.
+1 Por que não troca de serviço? = Minha mãe diz que coragem é repetir. Já repeti setecentas vezes. Está demorando.
+2 Você sobe lá de noite? = Subo. Canto alto na escada para o escuro saber que não é visita de surpresa.
+!toca fora de hora quando quer que a filha da vizinha olhe para cima
+@15;Gabbro;m;140;pedrino;villager;assentador de lajes;cg;conta
+>Laje nova. Pisa. Balançou?
+1 Está firme. = Então volta daqui a cem anos e me diz de novo.
+2 Quantas já assentou? = Esta rua. A de baixo. A que tinha antes da de baixo. A outra eu não falo, que afundou.
+!a rua que afundou levou uma casa vazia, e ele não tinha certeza de que estava vazia
+@16;Jorun;f;44;dwarf;guard;sargenta do quartel;kc;aviso
+>Quartel limpo, armas contadas, gente dormida. Dia bom é dia sem história.
+1 E os dias ruins? = Têm história. Pergunta na estalagem, que lá melhoram ela.
+2 Já teve medo? = Tive. Dei nome a ele. Quando aparece, eu chamo pelo nome e mando varrer o pátio.
+!não sabe ler e disfarça mandando os outros lerem em voz alta
+@16;Eikar;m;27;human;guard;guarda;fm;confissao
+>Vim da planície. Aqui o chão fica de pé. Ainda acordo segurando a cama.
+1 Por que veio? = Pagavam bem e ninguém me conhecia. As duas coisas eram verdade, e uma delas era a que importava.
+2 De quem você fugia? = Fugir é palavra grande. Eu me mudei depressa.
+!deixou uma dívida de jogo na planície
+@F;Nabor;m;49;dwarf;farmer;lavrador;hs;queixa
+>Planto nabo em cima de pedra. Se um dia der trigo aqui, eu desconfio e não como.
+1 Como planta em pedra? = Subo a terra em cesto, da beira do riacho. Um cesto por dia, há vinte anos. Este canteiro sou eu que conheço pelo nome.
+2 Sobra para vender? = Sobra a conta certa. Mais que isso eu digo que a geada levou.
+!esconde uma segunda cova de nabos para o caso de a farinha acabar
+@F;Tilda;f;46;dwarf;farmer;lavradora;gf;alegria
+>A cabra preta deu cria em cima do telhado. Dois! Meu marido foi buscar com escada e ela desceu sozinha, atrás dele, rindo.
+1 Cabra ri? = A nossa ri. É a única da família que acha graça nele.
+2 E como chamam os filhotes? = Prejuízo e Prejuízo Pequeno. Ele que escolheu. Vai ficar com os dois, eu conheço.
+!dá leite escondido para as crianças dos tropeiros
+@F;Osmund;m;22;dwarf;farmer;lavrador;fk;piada
+>Meu pai diz que nabo não tem mistério. Eu achei um com duas pernas. Botei chapéu nele e pus na porta.
+1 Alguém reclamou? = A guarda pediu documento. Acho que era piada. Com ela nunca se sabe.
+2 Vai seguir com a roça? = Vou. Mas eu queria uma terra que não precisasse subir em cesto. Não fala isso perto dele.
+!já combinou com o mercador de ver um terreno na planície
+casal Durgan+Kelda 41
+casal Brunna+Oskar 12
+casal Varr+Frida 22
+filho Varr+Rurik
+filho Frida+Rurik
+casal Hildra+Torv 25
+casal Borgil+Signa 6
+irmao Kragna+Dunni
+casal Gund+Runa 7
+filho Haldis+Marnik
+casal Nabor+Tilda 24
+filho Nabor+Osmund
+filho Tilda+Osmund
+viuvo Agda
+viuvo Mestra Yrsa
+amigo Granna+Gabbro 50
+amigo Mestra Yrsa+Hildra 14
+amigo Ferro Velho+Agda 30
+amigo Obsidia+Granna 45
+amigo Jorun+Kragna 6
+amigo Eikar+Rurik 2
+amigo Bram+Torv 11
+rival Bram+Brunna 8
+%farinha;Farinha que sobe a serra;comida estrada;queixa
+f Em Nerath a farinha sobe a serra no lombo das mulas, e cada inverno custa mais pedra.
+>Repara no tamanho do pão. Era do tamanho de uma bota. Agora é do tamanho de um sapato de criança.
+1 O pão encolheu? = O pão, não. A farinha é que ficou mais longe.
+2 Por que não plantam aqui? = Onde? Tudo que é plano nesta cidade é telhado.
+? Por que a farinha ficou tão cara?
+merchant: São cinco dias de subida, e a mula come no caminho. Quando ela chega, você está pagando o pão e o almoço da mula.
+farmer: Porque ninguém respeita nabo. Nabo cresce aqui, não paga pedágio, e olham para ele como se fosse castigo.
+guard: O passo fecha com neve e só abre quando quer. Carroça parada é farinha que sobe de preço parada.
+*: Porque sabem que a gente compra. Pedra não se come, já tentaram.
++ E se o passo fechar de vez? = Aí a gente descobre quantas receitas existem com nabo. Minha avó sabia quarenta. Nenhuma boa.
+%po;O pó da pedreira;pedra doenca;preocupacao
+f O pó da pedreira de Nerath entra nas casas e na garganta, e muita gente tosse.
+>Não limpa a mesa com pano seco. Aqui é pano molhado, sempre. O pó só obedece água.
+1 Vem da pedreira? = Vem. Desce no fim da tarde, dourado, bonito de ver. Prende o ar quando achar bonito.
+2 Dá para viver assim? = Dá. A gente vive bastante. Só não vive calado, que a tosse não deixa.
+? O pó faz mal a muita gente?
+healer: A quem corta sem pano na boca. Eu dou o pano. Eles usam para limpar o suor e voltam aqui tossindo.
+blacksmith: O pior não é o pó da pedra. É o orgulho. Ninguém quer ser o primeiro a amarrar pano na cara.
+innkeeper: Lavo lençol duas vezes e ele sai cinza. Já pensei em comprar tudo cinza e chamar de luxo.
+*: Conheço quem parou cedo e conheço quem não parou. A diferença se ouve de longe, à noite.
++ Não dá para molhar a pedra? = Dá, e agora estão fazendo isso no corte grande. Melhorou. Quem reclama agora é quem escorrega.
+%bigorna;A batida da bigorna;forja familia;alegria
+f Em Nerath, quem fica adulto dá uma batida na bigorna da praça, e a cidade ouve que som ela faz.
+>Se ouvir uma batida na praça e todo mundo calar a boca, não se assusta. Foi alguém que virou gente grande.
+1 Como assim? = No dia em que a pessoa faz dezoito, bate uma vez na bigorna. Uma só. A cidade inteira para e escuta.
+2 E quem não é daqui? = Já deixaram bater. Mas tem que avisar antes, que os velhos gostam de estar sentados.
+? O que a batida diz sobre a pessoa?
+blacksmith: Diz se a pessoa sabe segurar um martelo. O resto é conversa de avó. Mas eu escuto também.
+leader: A minha saiu torta. Riram um ano. Hoje quem marca o dia da batida sou eu.
+guard: Batida forte, dizem que a pessoa é teimosa. Batida fraca, dizem que ela é esperta. Ninguém sai perdendo.
+*: Nada. Mas ninguém esquece a sua. Pergunta a qualquer um, a qualquer idade, e a pessoa faz o som com a boca.
++ Pode bater mais de uma vez? = Só quem volta depois de muito tempo longe. Aí bate de novo, para a cidade saber que continua contando com ela.

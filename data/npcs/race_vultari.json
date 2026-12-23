@@ -8,7 +8,7 @@
       "display_name": "Rook",
       "role": "innkeeper",
       "role_label": "estalajadeiro",
-      "species": "vultari",
+      "species": "human",
       "sex": "m",
       "age": 26,
       "personality": {
@@ -24,7 +24,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -50,46 +49,16 @@
         "hair_style": "moicano",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4351,
-            4041
-          ]
-        ],
-        "inn": [
-          [
-            4140,
-            3937
-          ],
-          [
-            4144,
-            3921
-          ]
-        ],
-        "village": [
-          [
-            4190,
-            4118
-          ],
-          [
-            4286,
-            4120
-          ],
-          [
-            4263,
-            3976
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b10",
+      "trabalho": "brasa_b02"
     },
     {
       "id": "limoeiro_vultari_villager_00004_kira",
       "display_name": "Suri",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "vultari",
+      "role_label": "aldeã",
+      "species": "ambaro",
       "sex": "f",
       "age": 46,
       "personality": {
@@ -105,7 +74,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -129,46 +97,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1776,
-            1711
-          ]
-        ],
-        "village": [
-          [
-            1670,
-            1616
-          ],
-          [
-            1869,
-            1611
-          ],
-          [
-            1851,
-            1489
-          ]
-        ],
-        "market": [
-          [
-            1779,
-            1601
-          ],
-          [
-            1783,
-            1582
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b04"
     },
     {
       "id": "vale_lua_vultari_villager_00002_branoc",
       "display_name": "Rook da Lua",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "vultari",
+      "species": "lunari",
       "sex": "m",
       "age": 40,
       "personality": {
@@ -184,7 +121,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -208,46 +144,15 @@
         "hair_style": "espetado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            5731,
-            6360
-          ]
-        ],
-        "village": [
-          [
-            5454,
-            6298
-          ],
-          [
-            5607,
-            6204
-          ],
-          [
-            5597,
-            6158
-          ]
-        ],
-        "market": [
-          [
-            5586,
-            6160
-          ],
-          [
-            5544,
-            6210
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b09"
     },
     {
       "id": "porto_sal_vultari_villager_00006_wyn",
       "display_name": "Wyn",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "vultari",
+      "role_label": "aldeã",
+      "species": "salino",
       "sex": "f",
       "age": 54,
       "personality": {
@@ -263,7 +168,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -287,39 +191,8 @@
         "hair_style": "chanel",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            7914,
-            6460
-          ]
-        ],
-        "village": [
-          [
-            8061,
-            6393
-          ],
-          [
-            8205,
-            6437
-          ],
-          [
-            8228,
-            6291
-          ]
-        ],
-        "market": [
-          [
-            8176,
-            6352
-          ],
-          [
-            8191,
-            6417
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b15"
     }
   ]
 }

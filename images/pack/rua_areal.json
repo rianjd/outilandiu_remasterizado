@@ -1,0 +1,222 @@
+{
+ "res": 1,
+ "sheet": "rua_areal.png",
+ "night": "rua_areal_night.png",
+ "variants": [
+  {
+   "id": "luz_concha",
+   "width": 33,
+   "rect": [
+    0,
+    0,
+    33,
+    59
+   ],
+   "base": [
+    16,
+    50
+   ],
+   "foot": [
+    20,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -40
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fonte_concha",
+   "width": 100,
+   "rect": [
+    35,
+    0,
+    100,
+    87
+   ],
+   "base": [
+    46,
+    60
+   ],
+   "foot": [
+    92,
+    48
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "jarros",
+   "width": 43,
+   "rect": [
+    137,
+    0,
+    43,
+    45
+   ],
+   "base": [
+    18,
+    38
+   ],
+   "foot": [
+    38,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "tapete",
+   "width": 53,
+   "rect": [
+    182,
+    0,
+    53,
+    24
+   ],
+   "base": [
+    26,
+    23
+   ],
+   "foot": [
+    50,
+    22
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "toldo_sombra",
+   "width": 74,
+   "rect": [
+    237,
+    0,
+    74,
+    61
+   ],
+   "base": [
+    34,
+    56
+   ],
+   "foot": [
+    72,
+    20
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cacto_flor",
+   "width": 40,
+   "rect": [
+    313,
+    0,
+    40,
+    48
+   ],
+   "base": [
+    20,
+    40
+   ],
+   "foot": [
+    22,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_reboco",
+   "width": 59,
+   "rect": [
+    355,
+    0,
+    59,
+    25
+   ],
+   "base": [
+    27,
+    21
+   ],
+   "foot": [
+    54,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "conchas_soltas",
+   "width": 54,
+   "rect": [
+    416,
+    0,
+    54,
+    21
+   ],
+   "base": [
+    23,
+    14
+   ],
+   "foot": [
+    36,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "mureta_barro",
+   "width": 71,
+   "rect": [
+    0,
+    89,
+    71,
+    25
+   ],
+   "base": [
+    32,
+    21
+   ],
+   "foot": [
+    64,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

@@ -1,0 +1,1308 @@
+{
+ "version": 1,
+ "village_id": "azhara",
+ "element": "agua",
+ "npcs": [
+  {
+   "id": "azhara_lider",
+   "display_name": "Lamia",
+   "role": "leader",
+   "role_label": "sacerdotisa maior",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 63,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.56,
+    "sociability": 0.27,
+    "honesty": 0.56,
+    "temper": 0.49,
+    "generosity": 0.57
+   },
+   "values": [
+    "cidade",
+    "palavra",
+    "paz"
+   ],
+   "knowledge": [
+    "village_affairs",
+    "vizinhos",
+    "rotas"
+   ],
+   "limits": [
+    "não abandona a cidade"
+   ],
+   "seed_phrases": [
+    "A água do templo subiu um dedo. Marquei na pedra. A marca da minha mãe está dois palmos abaixo."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "chanel",
+    "outfit": "vestido"
+   },
+   "village": "azhara",
+   "_secret": "o degrau de baixo cedeu e só ela e o construtor sabem",
+   "casa": "azhara_b02"
+  },
+  {
+   "id": "azhara_villager_02_sethis",
+   "display_name": "Sethis",
+   "role": "villager",
+   "role_label": "oleiro do templo",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 66,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.82,
+    "sociability": 0.49,
+    "honesty": 0.47,
+    "temper": 0.56,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fiz sete jarros iguais. O oitavo saiu com orelha. Pus no altar assim mesmo, já veio gente agradecer."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "cacheado",
+    "outfit": "tunica"
+   },
+   "village": "azhara",
+   "_secret": "faz os jarros ocos com um bilhete dentro para o futuro",
+   "casa": "azhara_b02"
+  },
+  {
+   "id": "azhara_healer_03_vesha",
+   "display_name": "Vesha",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 45,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.57,
+    "sociability": 0.48,
+    "honesty": 0.3,
+    "temper": 0.54,
+    "generosity": 0.53
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Veneno é remédio com pressa. Pinga três gotas, a dor vai. Pinga seis, vai todo o resto."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "chanel",
+    "outfit": "vestido"
+   },
+   "village": "azhara",
+   "_secret": "usa o próprio sangue no antídoto e está fraca",
+   "casa": "azhara_b06",
+   "trabalho": "azhara_b03"
+  },
+  {
+   "id": "azhara_villager_04_nago",
+   "display_name": "Nago",
+   "role": "villager",
+   "role_label": "ordenhador de serpentes",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 43,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.49,
+    "temper": 0.44,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fui mordido hoje. Duas vezes. A segunda foi por ciúme."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "azhara",
+   "_secret": "a cobra parda mordeu um colega que não era sibilante",
+   "casa": "azhara_b06"
+  },
+  {
+   "id": "azhara_merchant_05_siss",
+   "display_name": "Siss",
+   "role": "merchant",
+   "role_label": "mercador",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 39,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.82,
+    "sociability": 0.45,
+    "honesty": 0.3,
+    "temper": 0.51,
+    "generosity": 0.45
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Muita gente guarda distância. Ótimo. Eu deixo os preços em letra bem pequena, para chegarem perto."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "raspado",
+    "outfit": "tunica"
+   },
+   "village": "azhara",
+   "_secret": "ajuda sibilantes expulsos de outras cidades a recomeçar",
+   "casa": "azhara_b08",
+   "trabalho": "azhara_b01"
+  },
+  {
+   "id": "azhara_innkeeper_06_najae",
+   "display_name": "Najae",
+   "role": "innkeeper",
+   "role_label": "estalajadeira",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 52,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.49,
+    "sociability": 0.82,
+    "honesty": 0.5,
+    "temper": 0.47,
+    "generosity": 0.84
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Olha dentro da bota antes de calçar. Sempre. Não é superstição, é educação com quem dormiu lá."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "tem uma dívida com um contrabandista de ervas",
+   "casa": "azhara_b09",
+   "trabalho": "azhara_b05"
+  },
+  {
+   "id": "azhara_villager_07_koral",
+   "display_name": "Koral",
+   "role": "villager",
+   "role_label": "barqueiro",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 50,
+   "personality": {
+    "courage": 0.43,
+    "humor": 0.45,
+    "sociability": 0.27,
+    "honesty": 0.56,
+    "temper": 0.44,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "O canal da esquerda está raso. O da direita está mal-humorado. Vamos pela direita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "careca",
+    "outfit": "tunica"
+   },
+   "village": "azhara",
+   "_secret": "aprendeu o nó só para dizer isso",
+   "casa": "azhara_b09"
+  },
+  {
+   "id": "azhara_blacksmith_08_kobra",
+   "display_name": "Kobra",
+   "role": "blacksmith",
+   "role_label": "ferreiro",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 34,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.51,
+    "sociability": 0.47,
+    "honesty": 0.5,
+    "temper": 0.75,
+    "generosity": 0.55
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Ferrugem! Tudo aqui enferruja! Faço um prego de manhã e à tarde ele já está velho."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "longo_m",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "fez uma lâmina que não enferruja e perdeu a receita",
+   "casa": "azhara_b10",
+   "trabalho": "azhara_b07"
+  },
+  {
+   "id": "azhara_villager_09_sira",
+   "display_name": "Sira",
+   "role": "villager",
+   "role_label": "dançarina do templo",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 32,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.56,
+    "sociability": 0.82,
+    "honesty": 0.56,
+    "temper": 0.52,
+    "generosity": 0.51
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Dancei com nove cobras! Uma dormiu no meu braço no meio da dança. É o maior elogio que elas fazem."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "torceu o tornozelo e dança com dor",
+   "casa": "azhara_b10"
+  },
+  {
+   "id": "azhara_villager_10_ovídia",
+   "display_name": "Ovídia",
+   "role": "villager",
+   "role_label": "guardiã dos ovos",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 70,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.52,
+    "sociability": 0.27,
+    "honesty": 0.53,
+    "temper": 0.75,
+    "generosity": 0.43
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fala baixo. Estão quase. Este aqui mexeu ontem, quando eu contei uma piada."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "pôs ovos de pato no meio por engano e já não sabe quais são",
+   "casa": "azhara_b12"
+  },
+  {
+   "id": "azhara_villager_11_tiquinho",
+   "display_name": "Tiquinho",
+   "role": "villager",
+   "role_label": "ajudante do ninho",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 17,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.55,
+    "sociability": 0.82,
+    "honesty": 0.55,
+    "temper": 0.52,
+    "generosity": 0.44
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Minha avó saiu e me deixou com os ovos. Setenta e dois. Eu espirrei. Agora são setenta e dois e eu não sei se estão bravos."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "cacheado",
+    "outfit": "tunica"
+   },
+   "village": "azhara",
+   "_secret": "quer ser barqueiro",
+   "casa": "azhara_b12"
+  },
+  {
+   "id": "azhara_villager_12_mossu",
+   "display_name": "Mossu",
+   "role": "villager",
+   "role_label": "cuidador de nenúfares",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 88,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.44,
+    "sociability": 0.27,
+    "honesty": 0.45,
+    "temper": 0.55,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pisa na folha grande. Pode. Ela aguenta uma criança, um cachorro ou uma pessoa que não duvide."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "azhara",
+   "_secret": "está criando raiz no pé e acha que falta pouco",
+   "casa": "azhara_b13"
+  },
+  {
+   "id": "azhara_guard_13_viperina",
+   "display_name": "Viperina",
+   "role": "guard",
+   "role_label": "guarda do templo",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 37,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.49,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.55,
+    "generosity": 0.51
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Lava as mãos antes de entrar. Lava os pés. O que você fez ontem não precisa lavar, isso é lá dentro."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "o homem hoje é o esposo dela",
+   "casa": "azhara_b14"
+  },
+  {
+   "id": "azhara_villager_14_tamar",
+   "display_name": "Tamar",
+   "role": "villager",
+   "role_label": "pescador de enguia",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 41,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.48,
+    "sociability": 0.27,
+    "honesty": 0.46,
+    "temper": 0.52,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Enguia se pega com a mão aberta. Fecha a mão, ela foge. Levei anos para aprender isso com gente também."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.35,
+     0.5
+    ]
+   },
+   "village": "azhara",
+   "_secret": "veio ao templo para se vingar do antigo sacerdote",
+   "casa": "azhara_b14"
+  },
+  {
+   "id": "azhara_villager_15_umbrício",
+   "display_name": "Umbrício",
+   "role": "villager",
+   "role_label": "guia do brejo",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 48,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.47,
+    "sociability": 0.27,
+    "honesty": 0.49,
+    "temper": 0.49,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pisa onde eu piso. Se eu parar, para. Se eu correr, já devia ter corrido."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.35,
+     0.3,
+     0.4
+    ]
+   },
+   "village": "azhara",
+   "_secret": "vende o passeio aos curiosos e devolve o dinheiro a quem tem cara de querer sumir",
+   "casa": "azhara_b15"
+  },
+  {
+   "id": "azhara_villager_16_resina",
+   "display_name": "Resina",
+   "role": "villager",
+   "role_label": "perfumista",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 55,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.52,
+    "sociability": 0.82,
+    "honesty": 0.3,
+    "temper": 0.57,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Cheira. Isto é lótus. Isto é lama com nome bonito. A lama vende mais."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "trancas",
+    "outfit": "tunica"
+   },
+   "village": "azhara",
+   "_secret": "perdeu o marido no brejo e contrata o guia para passar pelo mesmo lugar",
+   "casa": "azhara_b16"
+  },
+  {
+   "id": "azhara_villager_17_kamal",
+   "display_name": "Kamal",
+   "role": "villager",
+   "role_label": "copista de paredes",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 60,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.48,
+    "sociability": 0.82,
+    "honesty": 0.51,
+    "temper": 0.54,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Achei uma parede inteira escrita atrás do musgo! Copiei três linhas. Duas são uma receita e a outra é uma ofensa."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "inventou uma tradução inteira que hoje se canta no templo",
+   "casa": "azhara_b17"
+  },
+  {
+   "id": "azhara_guard_18_zahra",
+   "display_name": "Zahra",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 29,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.5,
+    "temper": 0.55,
+    "generosity": 0.48
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Me puseram para vigiar o lago. Contei onze jacarés. Depois contei dez. Depois resolvi vigiar de um lugar mais alto."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "chanel",
+    "outfit": "vestido"
+   },
+   "village": "azhara",
+   "_secret": "deu nome ao jacaré, e é o nome do antigo noivo",
+   "casa": "azhara_b18"
+  },
+  {
+   "id": "azhara_villager_19_ssura",
+   "display_name": "Ssura",
+   "role": "villager",
+   "role_label": "lavadeira",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 58,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.49,
+    "sociability": 0.45,
+    "honesty": 0.44,
+    "temper": 0.75,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Lavo na água parada, seca com cheiro de sapo. Lavo na corrente, vai embora. Escolho o sapo."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "sabe do jacaré e também leva comida para ele",
+   "casa": "azhara_b18"
+  },
+  {
+   "id": "azhara_villager_20_ezran",
+   "display_name": "Ezran",
+   "role": "villager",
+   "role_label": "entalhador de colunas",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 36,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.56,
+    "sociability": 0.27,
+    "honesty": 0.43,
+    "temper": 0.44,
+    "generosity": 0.56
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Entalho cobra em coluna. Cento e quarenta até agora. Sonho que elas descem."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "moicano",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "põe em cada coluna um defeito escondido, assinatura dele",
+   "casa": "azhara_b19"
+  },
+  {
+   "id": "azhara_villager_21_rasha",
+   "display_name": "Rasha",
+   "role": "villager",
+   "role_label": "caçadora de pragas",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 40,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.52,
+    "sociability": 0.44,
+    "honesty": 0.48,
+    "temper": 0.75,
+    "generosity": 0.44
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Me chamam para tirar rato. Tiro. Depois reclamam que as cobras foram embora. Mas é claro, comiam o quê?"
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "viaja às cidades que expulsam sibilantes e livra as plantações deles assim mesmo",
+   "casa": "azhara_b20"
+  },
+  {
+   "id": "azhara_guard_22_ofir",
+   "display_name": "Ofir",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 42,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.51,
+    "sociability": 0.27,
+    "honesty": 0.56,
+    "temper": 0.54,
+    "generosity": 0.84
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "De dia eu guardo a ponte. De noite a ponte me guarda, eu durmo embaixo quando minha mulher está de viagem."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "moicano",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "tem medo de que um dia não a deixem voltar",
+   "casa": "azhara_b20"
+  },
+  {
+   "id": "azhara_villager_23_dona_lótus",
+   "display_name": "Dona Lótus",
+   "role": "villager",
+   "role_label": "contadora do tempo",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 78,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.43,
+    "sociability": 0.82,
+    "honesty": 0.45,
+    "temper": 0.47,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Conto o tempo pela flor. Abre, é manhã. Fecha, é hora de falar mal dos vizinhos. Já está quase fechando."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "azhara",
+   "_secret": "troca as flores de lugar quando quer que o dia dure mais",
+   "casa": "azhara_b21"
+  },
+  {
+   "id": "azhara_guard_24_nilus",
+   "display_name": "Nilus",
+   "role": "guard",
+   "role_label": "capitão",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 46,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.53,
+    "sociability": 0.49,
+    "honesty": 0.53,
+    "temper": 0.75,
+    "generosity": 0.55
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Somem os pães do quartel. Faz um mês. Tenho nove guardas e nenhum ladrão. Estranho, não acha?"
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "raspado",
+    "outfit": "tunica"
+   },
+   "village": "azhara",
+   "_secret": "foi ele quem criou o jacaré quando era filhote",
+   "casa": "azhara_b22"
+  },
+  {
+   "id": "azhara_farmer_25_verdiana",
+   "display_name": "Verdiana",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 42,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.54,
+    "honesty": 0.47,
+    "temper": 0.54,
+    "generosity": 0.51
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Arroz se planta com água no joelho e sapo na opinião. Hoje tinha um em cada fileira, comentando."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "chanel",
+    "outfit": "vestido"
+   },
+   "village": "azhara",
+   "_secret": "vendeu a aliança para comprar sementes e disse que perdeu na lama",
+   "casa": "azhara_b04"
+  },
+  {
+   "id": "azhara_farmer_26_baruk",
+   "display_name": "Baruk",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 47,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.52,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.44,
+    "generosity": 0.84
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Estou procurando a aliança da minha mulher. Na lama. Faz três semanas. Vou achar."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "raspado",
+    "outfit": "tunica"
+   },
+   "village": "azhara",
+   "_secret": "está juntando moeda para comprar a aliança de volta",
+   "casa": "azhara_b04"
+  },
+  {
+   "id": "azhara_farmer_27_pipa",
+   "display_name": "Pipa",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "sibilantes",
+   "sex": "f",
+   "age": 20,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.45,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.52,
+    "generosity": 0.48
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Fiz um barco com folha de nenúfar! Navegou! Um pouco. Bastante para eu saber que dá."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "saia"
+   },
+   "village": "azhara",
+   "_secret": "já combinou com o barqueiro uma viagem até a foz",
+   "casa": "azhara_b04"
+  }
+ ]
+}

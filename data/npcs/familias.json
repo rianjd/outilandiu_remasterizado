@@ -1,0 +1,3298 @@
+{
+ "version": 1,
+ "description": "Quem mora com alguém que já existia (tools/gen_familias.py).",
+ "npcs": [
+  {
+   "id": "areal_casa_0001_vanda",
+   "display_name": "Vanda",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "cauri",
+   "sex": "f",
+   "age": 34,
+   "personality": {
+    "courage": 0.4,
+    "humor": 0.51,
+    "sociability": 0.57,
+    "honesty": 0.71,
+    "temper": 0.45,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "areal",
+   "mora_com": "areal_guard_0004_tess",
+   "casa": "areal_b05"
+  },
+  {
+   "id": "brasa_casa_0002_suri",
+   "display_name": "Suri",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "human",
+   "sex": "f",
+   "age": 25,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.36,
+    "sociability": 0.45,
+    "honesty": 0.67,
+    "temper": 0.33,
+    "generosity": 0.58
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "brasa",
+   "mora_com": "brasa_vultari_innkeeper_00010_nessa",
+   "casa": "brasa_b10"
+  },
+  {
+   "id": "brasa_casa_0003_verdo",
+   "display_name": "Verdo",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "human",
+   "sex": "m",
+   "age": 70,
+   "personality": {
+    "courage": 0.37,
+    "humor": 0.48,
+    "sociability": 0.54,
+    "honesty": 0.53,
+    "temper": 0.3,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "brasa",
+   "mora_com": "brasa_verdanos_healer_00007_liaf",
+   "casa": "brasa_b13"
+  },
+  {
+   "id": "brasa_casa_0004_melis",
+   "display_name": "Melis",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "human",
+   "sex": "f",
+   "age": 29,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.57,
+    "sociability": 0.36,
+    "honesty": 0.87,
+    "temper": 0.31,
+    "generosity": 0.73
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "brasa",
+   "mora_com": "brasa_ambaro_villager_00007_âmbra",
+   "casa": "brasa_b19"
+  },
+  {
+   "id": "brasa_casa_0005_zahir",
+   "display_name": "Zahir",
+   "role": "fisher",
+   "role_label": "pescador",
+   "species": "human",
+   "sex": "m",
+   "age": 34,
+   "personality": {
+    "courage": 0.38,
+    "humor": 0.43,
+    "sociability": 0.38,
+    "honesty": 0.79,
+    "temper": 0.34,
+    "generosity": 0.56
+   },
+   "values": [
+    "rio",
+    "paciência",
+    "família"
+   ],
+   "knowledge": [
+    "rio",
+    "peixes",
+    "tempo"
+   ],
+   "limits": [
+    "não entra em água desconhecida à noite"
+   ],
+   "seed_phrases": [
+    "O rio avisa antes.",
+    "Peixe gosta de silêncio."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "careca",
+    "outfit": ""
+   },
+   "village": "brasa",
+   "mora_com": "brasa_cauri_villager_00020_sahara",
+   "casa": "brasa_b09"
+  },
+  {
+   "id": "brasa_casa_0006_nil",
+   "display_name": "Nil",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "human",
+   "sex": "m",
+   "age": 55,
+   "personality": {
+    "courage": 0.27,
+    "humor": 0.58,
+    "sociability": 0.51,
+    "honesty": 0.69,
+    "temper": 0.39,
+    "generosity": 0.69
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "longo_m",
+    "outfit": "tunica"
+   },
+   "village": "brasa",
+   "mora_com": "brasa_velados_healer_00004_mim",
+   "casa": "brasa_b14"
+  },
+  {
+   "id": "brasa_casa_0007_gloom",
+   "display_name": "Gloom",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "human",
+   "sex": "f",
+   "age": 77,
+   "personality": {
+    "courage": 0.37,
+    "humor": 0.34,
+    "sociability": 0.7,
+    "honesty": 0.75,
+    "temper": 0.23,
+    "generosity": 0.81
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Ferida feia precisa de calma.",
+    "Erva certa salva."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "brasa",
+   "mora_com": "brasa_cinzento_farmer_00002_noct",
+   "casa": "brasa_b19",
+   "trabalho": "brasa_b05"
+  },
+  {
+   "id": "brasa_casa_0008_lodo",
+   "display_name": "Lodo",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "human",
+   "sex": "m",
+   "age": 164,
+   "personality": {
+    "courage": 0.39,
+    "humor": 0.6,
+    "sociability": 0.57,
+    "honesty": 0.54,
+    "temper": 0.43,
+    "generosity": 0.6
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.35,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "brasa",
+   "mora_com": "brasa_musgari_guard_00015_mora",
+   "casa": "brasa_b06"
+  },
+  {
+   "id": "brasa_casa_0009_dorel",
+   "display_name": "Dorel",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "human",
+   "sex": "m",
+   "age": 40,
+   "personality": {
+    "courage": 0.28,
+    "humor": 0.42,
+    "sociability": 0.49,
+    "honesty": 0.65,
+    "temper": 0.55,
+    "generosity": 0.38
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "brasa",
+   "mora_com": "brasa_dwarf_villager_00006_kelda",
+   "casa": "brasa_b11"
+  },
+  {
+   "id": "brisa_casa_0010_hul",
+   "display_name": "Hul",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "verdanos",
+   "sex": "m",
+   "age": 64,
+   "personality": {
+    "courage": 0.25,
+    "humor": 0.42,
+    "sociability": 0.58,
+    "honesty": 0.49,
+    "temper": 0.48,
+    "generosity": 0.63
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "brisa",
+   "mora_com": "brisa_marechal_innkeeper_00014_gora",
+   "casa": "brisa_b11"
+  },
+  {
+   "id": "brisa_casa_0011_linae",
+   "display_name": "Linae",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "verdanos",
+   "sex": "f",
+   "age": 218,
+   "personality": {
+    "courage": 0.42,
+    "humor": 0.72,
+    "sociability": 0.56,
+    "honesty": 0.86,
+    "temper": 0.15,
+    "generosity": 0.56
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "brisa",
+   "mora_com": "brisa_musgari_innkeeper_00012_raizel",
+   "casa": "brisa_b17"
+  },
+  {
+   "id": "brisa_casa_0012_mella",
+   "display_name": "Mella",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "verdanos",
+   "sex": "f",
+   "age": 52,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.62,
+    "sociability": 0.54,
+    "honesty": 0.71,
+    "temper": 0.2,
+    "generosity": 0.67
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "brisa",
+   "mora_com": "brisa_ambaro_villager_00006_mella",
+   "casa": "brisa_b15"
+  },
+  {
+   "id": "brisa_casa_0013_orien",
+   "display_name": "Orien",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "verdanos",
+   "sex": "m",
+   "age": 21,
+   "personality": {
+    "courage": 0.41,
+    "humor": 0.49,
+    "sociability": 0.59,
+    "honesty": 0.92,
+    "temper": 0.45,
+    "generosity": 0.84
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "careca",
+    "outfit": ""
+   },
+   "village": "brisa",
+   "mora_com": "brisa_aurino_villager_00017_luzia",
+   "casa": "brisa_b10"
+  },
+  {
+   "id": "brisa_casa_0014_samuel",
+   "display_name": "Samuel",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "verdanos",
+   "sex": "m",
+   "age": 20,
+   "personality": {
+    "courage": 0.27,
+    "humor": 0.55,
+    "sociability": 0.52,
+    "honesty": 0.59,
+    "temper": 0.53,
+    "generosity": 0.62
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.1,
+     0.1,
+     0.12
+    ]
+   },
+   "village": "brisa",
+   "mora_com": "brisa_merchant_0003_tara",
+   "casa": "brisa_b08"
+  },
+  {
+   "id": "brisa_casa_0015_torin",
+   "display_name": "Torin",
+   "role": "fisher",
+   "role_label": "pescador",
+   "species": "verdanos",
+   "sex": "m",
+   "age": 60,
+   "personality": {
+    "courage": 0.41,
+    "humor": 0.61,
+    "sociability": 0.48,
+    "honesty": 0.74,
+    "temper": 0.23,
+    "generosity": 0.35
+   },
+   "values": [
+    "rio",
+    "paciência",
+    "família"
+   ],
+   "knowledge": [
+    "rio",
+    "peixes",
+    "tempo"
+   ],
+   "limits": [
+    "não entra em água desconhecida à noite"
+   ],
+   "seed_phrases": [
+    "O rio avisa antes.",
+    "Peixe gosta de silêncio."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "brisa",
+   "mora_com": "brisa_dwarf_fisher_00003_runa",
+   "casa": "brisa_b06"
+  },
+  {
+   "id": "brisa_casa_0016_solene",
+   "display_name": "Solene",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "verdanos",
+   "sex": "f",
+   "age": 70,
+   "personality": {
+    "courage": 0.41,
+    "humor": 0.65,
+    "sociability": 0.49,
+    "honesty": 0.94,
+    "temper": 0.16,
+    "generosity": 0.57
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "brisa",
+   "mora_com": "brisa_aurino_blacksmith_00002_aurel",
+   "casa": "brisa_b15"
+  },
+  {
+   "id": "brisa_casa_0017_bramo",
+   "display_name": "Bramo",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "verdanos",
+   "sex": "m",
+   "age": 26,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.4,
+    "sociability": 0.74,
+    "honesty": 0.46,
+    "temper": 0.33,
+    "generosity": 0.63
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "brisa",
+   "mora_com": "brisa_farmer_0005_carro",
+   "casa": "brisa_b05"
+  },
+  {
+   "id": "forjapreta_casa_0018_elion",
+   "display_name": "Elion",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "ferrugem",
+   "sex": "f",
+   "age": 61,
+   "personality": {
+    "courage": 0.3,
+    "humor": 0.43,
+    "sociability": 0.64,
+    "honesty": 0.49,
+    "temper": 0.34,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "trancas",
+    "outfit": ""
+   },
+   "village": "forjapreta",
+   "mora_com": "forjapreta_aurino_blacksmith_00002_elion",
+   "casa": "forjapreta_b16"
+  },
+  {
+   "id": "forjapreta_casa_0019_ruste",
+   "display_name": "Ruste",
+   "role": "fisher",
+   "role_label": "pescador",
+   "species": "ferrugem",
+   "sex": "m",
+   "age": 33,
+   "personality": {
+    "courage": 0.64,
+    "humor": 0.59,
+    "sociability": 0.35,
+    "honesty": 0.76,
+    "temper": 0.23,
+    "generosity": 0.46
+   },
+   "values": [
+    "rio",
+    "paciência",
+    "família"
+   ],
+   "knowledge": [
+    "rio",
+    "peixes",
+    "tempo"
+   ],
+   "limits": [
+    "não entra em água desconhecida à noite"
+   ],
+   "seed_phrases": [
+    "O rio avisa antes.",
+    "Peixe gosta de silêncio."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "forjapreta",
+   "mora_com": "forjapreta_farmer_0040_ferra",
+   "casa": "forjapreta_b14"
+  },
+  {
+   "id": "forjapreta_casa_0020_copa",
+   "display_name": "Copa",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ferrugem",
+   "sex": "m",
+   "age": 37,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.56,
+    "sociability": 0.75,
+    "honesty": 0.63,
+    "temper": 0.46,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "forjapreta",
+   "mora_com": "forjapreta_ambaro_villager_00019_colme",
+   "casa": "forjapreta_b07"
+  },
+  {
+   "id": "forjapreta_casa_0021_aurel",
+   "display_name": "Aurel",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "ferrugem",
+   "sex": "m",
+   "age": 34,
+   "personality": {
+    "courage": 0.29,
+    "humor": 0.71,
+    "sociability": 0.59,
+    "honesty": 0.85,
+    "temper": 0.27,
+    "generosity": 0.78
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "longo_m",
+    "outfit": ""
+   },
+   "village": "forjapreta",
+   "mora_com": "forjapreta_aurino_villager_00011_luzia",
+   "casa": "forjapreta_b14"
+  },
+  {
+   "id": "forjapreta_casa_0022_solis",
+   "display_name": "Solis",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ferrugem",
+   "sex": "m",
+   "age": 20,
+   "personality": {
+    "courage": 0.27,
+    "humor": 0.54,
+    "sociability": 0.65,
+    "honesty": 0.47,
+    "temper": 0.26,
+    "generosity": 0.68
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "raspado",
+    "outfit": "tunica"
+   },
+   "village": "forjapreta",
+   "mora_com": "forjapreta_aurino_villager_00016_luzia",
+   "casa": "forjapreta_b04"
+  },
+  {
+   "id": "forjapreta_casa_0023_lina",
+   "display_name": "Lina",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "ferrugem",
+   "sex": "f",
+   "age": 46,
+   "personality": {
+    "courage": 0.41,
+    "humor": 0.48,
+    "sociability": 0.43,
+    "honesty": 0.8,
+    "temper": 0.44,
+    "generosity": 0.51
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "forjapreta",
+   "mora_com": "forjapreta_innkeeper_0003_ilan",
+   "casa": "forjapreta_b11"
+  },
+  {
+   "id": "forjapreta_casa_0024_melis",
+   "display_name": "Melis",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "ferrugem",
+   "sex": "f",
+   "age": 71,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.52,
+    "sociability": 0.65,
+    "honesty": 0.59,
+    "temper": 0.54,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "tunica"
+   },
+   "village": "forjapreta",
+   "mora_com": "forjapreta_ambaro_villager_00008_copa",
+   "casa": "forjapreta_b06"
+  },
+  {
+   "id": "limoeiro_casa_0025_talon",
+   "display_name": "Talon",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ambaro",
+   "sex": "m",
+   "age": 40,
+   "personality": {
+    "courage": 0.39,
+    "humor": 0.56,
+    "sociability": 0.48,
+    "honesty": 0.63,
+    "temper": 0.28,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "limoeiro",
+   "mora_com": "limoeiro_vultari_villager_00004_kira",
+   "casa": "limoeiro_b04"
+  },
+  {
+   "id": "limoeiro_casa_0026_açoa",
+   "display_name": "Açoa",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "ambaro",
+   "sex": "f",
+   "age": 31,
+   "personality": {
+    "courage": 0.36,
+    "humor": 0.56,
+    "sociability": 0.64,
+    "honesty": 0.74,
+    "temper": 0.49,
+    "generosity": 0.51
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": "vestido"
+   },
+   "village": "limoeiro",
+   "mora_com": "limoeiro_ferrugem_fisher_00009_ferro",
+   "casa": "limoeiro_b07"
+  },
+  {
+   "id": "limoeiro_casa_0027_rolo",
+   "display_name": "Rolo",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "ambaro",
+   "sex": "m",
+   "age": 78,
+   "personality": {
+    "courage": 0.31,
+    "humor": 0.54,
+    "sociability": 0.58,
+    "honesty": 0.67,
+    "temper": 0.44,
+    "generosity": 0.59
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": "tunica"
+   },
+   "village": "limoeiro",
+   "mora_com": "limoeiro_brennan_villager_00005_roda",
+   "casa": "limoeiro_b10"
+  },
+  {
+   "id": "mare_casa_0028_runa",
+   "display_name": "Runa",
+   "role": "fisher",
+   "role_label": "pescadora",
+   "species": "ribeirino",
+   "sex": "f",
+   "age": 82,
+   "personality": {
+    "courage": 0.4,
+    "humor": 0.59,
+    "sociability": 0.42,
+    "honesty": 0.77,
+    "temper": 0.15,
+    "generosity": 0.63
+   },
+   "values": [
+    "rio",
+    "paciência",
+    "família"
+   ],
+   "knowledge": [
+    "rio",
+    "peixes",
+    "tempo"
+   ],
+   "limits": [
+    "não entra em água desconhecida à noite"
+   ],
+   "seed_phrases": [
+    "O rio avisa antes.",
+    "Peixe gosta de silêncio."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "chanel",
+    "outfit": ""
+   },
+   "village": "mare",
+   "mora_com": "mare_dwarf_farmer_00005_dorel",
+   "casa": "mare_b10"
+  },
+  {
+   "id": "mare_casa_0029_gel",
+   "display_name": "Gel",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "ribeirino",
+   "sex": "m",
+   "age": 172,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.5,
+    "sociability": 0.65,
+    "honesty": 0.83,
+    "temper": 0.11,
+    "generosity": 0.5
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "careca",
+    "outfit": "tunica"
+   },
+   "village": "mare",
+   "mora_com": "mare_glaciani_fisher_00004_irik",
+   "casa": "mare_b10"
+  },
+  {
+   "id": "mare_casa_0030_savia",
+   "display_name": "Savia",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "ribeirino",
+   "sex": "f",
+   "age": 126,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.58,
+    "sociability": 0.58,
+    "honesty": 0.87,
+    "temper": 0.24,
+    "generosity": 0.73
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": "vestido"
+   },
+   "village": "mare",
+   "mora_com": "mare_musgari_healer_00019_mossu",
+   "casa": "mare_b11"
+  },
+  {
+   "id": "mare_casa_0031_velia",
+   "display_name": "Velia",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "ribeirino",
+   "sex": "f",
+   "age": 33,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.62,
+    "sociability": 0.42,
+    "honesty": 0.69,
+    "temper": 0.34,
+    "generosity": 0.61
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": "vestido"
+   },
+   "village": "mare",
+   "mora_com": "mare_cinzento_villager_00002_varn",
+   "casa": "mare_b06"
+  },
+  {
+   "id": "mare_casa_0032_verda",
+   "display_name": "Verda",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "ribeirino",
+   "sex": "f",
+   "age": 47,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.65,
+    "sociability": 0.5,
+    "honesty": 0.68,
+    "temper": 0.29,
+    "generosity": 0.7
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "longo",
+    "outfit": "saia"
+   },
+   "village": "mare",
+   "mora_com": "mare_verdanos_villager_00015_cedro",
+   "casa": "mare_b07"
+  },
+  {
+   "id": "mare_casa_0033_murk",
+   "display_name": "Murk",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ribeirino",
+   "sex": "m",
+   "age": 52,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.54,
+    "sociability": 0.42,
+    "honesty": 0.68,
+    "temper": 0.27,
+    "generosity": 0.5
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "moicano",
+    "outfit": ""
+   },
+   "village": "mare",
+   "mora_com": "mare_cinzento_villager_00008_cinza",
+   "casa": "mare_b15"
+  },
+  {
+   "id": "mare_casa_0034_kaer",
+   "display_name": "Kaer",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ribeirino",
+   "sex": "m",
+   "age": 42,
+   "personality": {
+    "courage": 0.59,
+    "humor": 0.4,
+    "sociability": 0.64,
+    "honesty": 0.51,
+    "temper": 0.4,
+    "generosity": 0.38
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "mare",
+   "mora_com": "mare_villager_0109_wyn",
+   "casa": "mare_b09"
+  },
+  {
+   "id": "pedrafria_casa_0035_bael",
+   "display_name": "Bael",
+   "role": "healer",
+   "role_label": "curandeiro",
+   "species": "glaciani",
+   "sex": "m",
+   "age": 54,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.28,
+    "sociability": 0.69,
+    "honesty": 0.94,
+    "temper": 0.17,
+    "generosity": 0.76
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Ferida feia precisa de calma.",
+    "Erva certa salva."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "pedrafria",
+   "mora_com": "pedrafria_villager_0005_vesna",
+   "casa": "pedrafria_b12",
+   "trabalho": "pedrafria_b02"
+  },
+  {
+   "id": "pedrafria_casa_0036_torak",
+   "display_name": "Torak",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "glaciani",
+   "sex": "m",
+   "age": 73,
+   "personality": {
+    "courage": 0.61,
+    "humor": 0.52,
+    "sociability": 0.61,
+    "honesty": 0.69,
+    "temper": 0.4,
+    "generosity": 0.6
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "pedrafria",
+   "mora_com": "pedrafria_farmer_0001_kira",
+   "casa": "pedrafria_b06"
+  },
+  {
+   "id": "pedrafria_casa_0037_talon",
+   "display_name": "Talon",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "glaciani",
+   "sex": "m",
+   "age": 47,
+   "personality": {
+    "courage": 0.63,
+    "humor": 0.57,
+    "sociability": 0.48,
+    "honesty": 0.67,
+    "temper": 0.29,
+    "generosity": 0.39
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "pedrafria",
+   "mora_com": "pedrafria_villager_0129_kira",
+   "casa": "pedrafria_b14"
+  },
+  {
+   "id": "porto_sal_casa_0038_mirae",
+   "display_name": "Mirae",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "salino",
+   "sex": "f",
+   "age": 62,
+   "personality": {
+    "courage": 0.4,
+    "humor": 0.38,
+    "sociability": 0.74,
+    "honesty": 0.68,
+    "temper": 0.34,
+    "generosity": 0.58
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "longo",
+    "outfit": "tunica"
+   },
+   "village": "porto_sal",
+   "mora_com": "porto_sal_lunari_guard_00006_moren",
+   "casa": "porto_sal_b07"
+  },
+  {
+   "id": "porto_sal_casa_0039_najae",
+   "display_name": "Najae",
+   "role": "fisher",
+   "role_label": "pescadora",
+   "species": "salino",
+   "sex": "f",
+   "age": 46,
+   "personality": {
+    "courage": 0.62,
+    "humor": 0.57,
+    "sociability": 0.28,
+    "honesty": 0.67,
+    "temper": 0.4,
+    "generosity": 0.55
+   },
+   "values": [
+    "rio",
+    "paciência",
+    "família"
+   ],
+   "knowledge": [
+    "rio",
+    "peixes",
+    "tempo"
+   ],
+   "limits": [
+    "não entra em água desconhecida à noite"
+   ],
+   "seed_phrases": [
+    "O rio avisa antes.",
+    "Peixe gosta de silêncio."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "porto_sal",
+   "mora_com": "porto_sal_healer_0168_kobra",
+   "casa": "porto_sal_b05"
+  },
+  {
+   "id": "porto_sal_casa_0040_runa",
+   "display_name": "Runa",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "salino",
+   "sex": "f",
+   "age": 64,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.58,
+    "sociability": 0.46,
+    "honesty": 0.53,
+    "temper": 0.28,
+    "generosity": 0.6
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "porto_sal",
+   "mora_com": "porto_sal_farmer_0095_vesna",
+   "casa": "porto_sal_b14"
+  },
+  {
+   "id": "porto_sal_casa_0041_ash",
+   "display_name": "Ash",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "salino",
+   "sex": "m",
+   "age": 43,
+   "personality": {
+    "courage": 0.36,
+    "humor": 0.37,
+    "sociability": 0.35,
+    "honesty": 0.67,
+    "temper": 0.41,
+    "generosity": 0.6
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "porto_sal",
+   "mora_com": "porto_sal_villager_0003_cinza",
+   "casa": "porto_sal_b17"
+  },
+  {
+   "id": "porto_sal_casa_0042_tenda",
+   "display_name": "Tenda",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "salino",
+   "sex": "m",
+   "age": 24,
+   "personality": {
+    "courage": 0.31,
+    "humor": 0.54,
+    "sociability": 0.48,
+    "honesty": 0.5,
+    "temper": 0.4,
+    "generosity": 0.4
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "careca",
+    "outfit": ""
+   },
+   "village": "porto_sal",
+   "mora_com": "porto_sal_brennan_farmer_00015_miri",
+   "casa": "porto_sal_b22"
+  },
+  {
+   "id": "porto_sal_casa_0043_liaf",
+   "display_name": "Liaf",
+   "role": "fisher",
+   "role_label": "pescadora",
+   "species": "salino",
+   "sex": "f",
+   "age": 20,
+   "personality": {
+    "courage": 0.43,
+    "humor": 0.53,
+    "sociability": 0.31,
+    "honesty": 0.68,
+    "temper": 0.34,
+    "generosity": 0.48
+   },
+   "values": [
+    "rio",
+    "paciência",
+    "família"
+   ],
+   "knowledge": [
+    "rio",
+    "peixes",
+    "tempo"
+   ],
+   "limits": [
+    "não entra em água desconhecida à noite"
+   ],
+   "seed_phrases": [
+    "O rio avisa antes.",
+    "Peixe gosta de silêncio."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "porto_sal",
+   "mora_com": "porto_sal_verdanos_villager_00002_verda",
+   "casa": "porto_sal_b03"
+  },
+  {
+   "id": "porto_sal_casa_0044_edris",
+   "display_name": "Edris",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "salino",
+   "sex": "m",
+   "age": 53,
+   "personality": {
+    "courage": 0.26,
+    "humor": 0.6,
+    "sociability": 0.64,
+    "honesty": 0.56,
+    "temper": 0.54,
+    "generosity": 0.44
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "porto_sal",
+   "mora_com": "porto_sal_merchant_0113_lyra",
+   "casa": "porto_sal_b11"
+  },
+  {
+   "id": "raiz_casa_0045_riven",
+   "display_name": "Riven",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "musgari",
+   "sex": "m",
+   "age": 60,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.54,
+    "sociability": 0.48,
+    "honesty": 0.57,
+    "temper": 0.33,
+    "generosity": 0.42
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.2,
+     0.25
+    ]
+   },
+   "village": "raiz",
+   "mora_com": "raiz_umbrali_villager_00002_vesper",
+   "casa": "raiz_b13"
+  },
+  {
+   "id": "raiz_casa_0046_solene",
+   "display_name": "Solene",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "musgari",
+   "sex": "f",
+   "age": 34,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.29,
+    "sociability": 0.78,
+    "honesty": 0.79,
+    "temper": 0.07,
+    "generosity": 0.95
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Ferida feia precisa de calma.",
+    "Erva certa salva."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": "tunica"
+   },
+   "village": "raiz",
+   "mora_com": "raiz_aurino_villager_00015_aurel",
+   "casa": "raiz_b08",
+   "trabalho": "raiz_b01"
+  },
+  {
+   "id": "raiz_casa_0047_fang",
+   "display_name": "Fang",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "musgari",
+   "sex": "m",
+   "age": 63,
+   "personality": {
+    "courage": 0.64,
+    "humor": 0.42,
+    "sociability": 0.5,
+    "honesty": 0.74,
+    "temper": 0.59,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "raiz",
+   "mora_com": "raiz_farmer_0106_freya",
+   "casa": "raiz_b06"
+  },
+  {
+   "id": "tharion_casa_0048_timon",
+   "display_name": "Timon",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "mage",
+   "sex": "m",
+   "age": 38,
+   "personality": {
+    "courage": 0.37,
+    "humor": 0.64,
+    "sociability": 0.56,
+    "honesty": 0.66,
+    "temper": 0.26,
+    "generosity": 0.59
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "mora_com": "tharion_villager_0085_ophelia",
+   "casa": "tharion_b61"
+  },
+  {
+   "id": "tharion_casa_0049_soren",
+   "display_name": "Soren",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "mage",
+   "sex": "m",
+   "age": 50,
+   "personality": {
+    "courage": 0.33,
+    "humor": 0.44,
+    "sociability": 0.61,
+    "honesty": 0.61,
+    "temper": 0.42,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "mora_com": "tharion_villager_0054_mirael",
+   "casa": "tharion_b38"
+  },
+  {
+   "id": "tharion_casa_0050_torga",
+   "display_name": "Torga",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "marechal",
+   "sex": "f",
+   "age": 58,
+   "personality": {
+    "courage": 0.42,
+    "humor": 0.42,
+    "sociability": 0.54,
+    "honesty": 0.57,
+    "temper": 0.38,
+    "generosity": 0.61
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "tharion",
+   "mora_com": "tharion_villager_0068_brak",
+   "casa": "tharion_b50"
+  },
+  {
+   "id": "tharion_casa_0051_mica",
+   "display_name": "Mica",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "pedrino",
+   "sex": "f",
+   "age": 159,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.44,
+    "sociability": 0.66,
+    "honesty": 0.53,
+    "temper": 0.49,
+    "generosity": 0.43
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "tharion",
+   "mora_com": "tharion_merchant_0011_jadea",
+   "casa": "tharion_b22"
+  },
+  {
+   "id": "tharion_casa_0052_thorin",
+   "display_name": "Thorin",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 57,
+   "personality": {
+    "courage": 0.38,
+    "humor": 0.44,
+    "sociability": 0.71,
+    "honesty": 0.69,
+    "temper": 0.52,
+    "generosity": 0.5
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "tharion",
+   "mora_com": "tharion_villager_0058_mara",
+   "casa": "tharion_b40"
+  },
+  {
+   "id": "tharion_casa_0053_hul",
+   "display_name": "Hul",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "marechal",
+   "sex": "m",
+   "age": 43,
+   "personality": {
+    "courage": 0.37,
+    "humor": 0.57,
+    "sociability": 0.46,
+    "honesty": 0.69,
+    "temper": 0.5,
+    "generosity": 0.51
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "tharion",
+   "mora_com": "tharion_guard_0030_maga",
+   "casa": "tharion_b16"
+  },
+  {
+   "id": "tharion_casa_0054_naja",
+   "display_name": "Naja",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "cauri",
+   "sex": "f",
+   "age": 65,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.56,
+    "sociability": 0.69,
+    "honesty": 0.83,
+    "temper": 0.37,
+    "generosity": 0.51
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "tharion",
+   "mora_com": "tharion_villager_0091_kash",
+   "casa": "tharion_b72"
+  },
+  {
+   "id": "tharion_casa_0055_resin",
+   "display_name": "Resin",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ambaro",
+   "sex": "m",
+   "age": 22,
+   "personality": {
+    "courage": 0.39,
+    "humor": 0.48,
+    "sociability": 0.58,
+    "honesty": 0.5,
+    "temper": 0.38,
+    "generosity": 0.37
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "tharion",
+   "mora_com": "tharion_guard_0035_colme",
+   "casa": "tharion_b67"
+  },
+  {
+   "id": "tharion_casa_0056_lysa",
+   "display_name": "Lysa",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "umbrali",
+   "sex": "f",
+   "age": 31,
+   "personality": {
+    "courage": 0.41,
+    "humor": 0.56,
+    "sociability": 0.45,
+    "honesty": 0.72,
+    "temper": 0.55,
+    "generosity": 0.37
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": "saia"
+   },
+   "village": "tharion",
+   "mora_com": "tharion_villager_0090_cair",
+   "casa": "tharion_b71"
+  },
+  {
+   "id": "tharion_casa_0057_gund",
+   "display_name": "Gund",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 64,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.39,
+    "sociability": 0.52,
+    "honesty": 0.73,
+    "temper": 0.52,
+    "generosity": 0.64
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "mora_com": "tharion_merchant_0027_brunna",
+   "casa": "tharion_b20"
+  },
+  {
+   "id": "tharion_casa_0058_lumen",
+   "display_name": "Lumen",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "aurino",
+   "sex": "m",
+   "age": 67,
+   "personality": {
+    "courage": 0.34,
+    "humor": 0.46,
+    "sociability": 0.67,
+    "honesty": 0.45,
+    "temper": 0.28,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "espetado",
+    "outfit": "tunica"
+   },
+   "village": "tharion",
+   "mora_com": "tharion_guard_0039_elion",
+   "casa": "tharion_b48"
+  },
+  {
+   "id": "vale_lua_casa_0059_sal",
+   "display_name": "Sal",
+   "role": "fisher",
+   "role_label": "pescadora",
+   "species": "lunari",
+   "sex": "f",
+   "age": 41,
+   "personality": {
+    "courage": 0.63,
+    "humor": 0.44,
+    "sociability": 0.28,
+    "honesty": 0.75,
+    "temper": 0.2,
+    "generosity": 0.64
+   },
+   "values": [
+    "rio",
+    "paciência",
+    "família"
+   ],
+   "knowledge": [
+    "rio",
+    "peixes",
+    "tempo"
+   ],
+   "limits": [
+    "não entra em água desconhecida à noite"
+   ],
+   "seed_phrases": [
+    "O rio avisa antes.",
+    "Peixe gosta de silêncio."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "longo",
+    "outfit": ""
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_salino_merchant_00006_nerina",
+   "casa": "vale_lua_b12"
+  },
+  {
+   "id": "vale_lua_casa_0060_pelor",
+   "display_name": "Pelor",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "lunari",
+   "sex": "m",
+   "age": 46,
+   "personality": {
+    "courage": 0.35,
+    "humor": 0.57,
+    "sociability": 0.47,
+    "honesty": 0.7,
+    "temper": 0.44,
+    "generosity": 0.46
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.35,
+     0.5
+    ]
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_farmer_0007_maree",
+   "casa": "vale_lua_b23"
+  },
+  {
+   "id": "vale_lua_casa_0061_timon",
+   "display_name": "Timon",
+   "role": "healer",
+   "role_label": "curandeiro",
+   "species": "lunari",
+   "sex": "m",
+   "age": 58,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.53,
+    "sociability": 0.75,
+    "honesty": 0.86,
+    "temper": 0.08,
+    "generosity": 0.9
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Ferida feia precisa de calma.",
+    "Erva certa salva."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_farmer_0208_lyra",
+   "casa": "vale_lua_b16",
+   "trabalho": "vale_lua_b01"
+  },
+  {
+   "id": "vale_lua_casa_0062_açoa",
+   "display_name": "Açoa",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "lunari",
+   "sex": "f",
+   "age": 44,
+   "personality": {
+    "courage": 0.36,
+    "humor": 0.75,
+    "sociability": 0.57,
+    "honesty": 0.95,
+    "temper": 0.3,
+    "generosity": 0.62
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "A terra devolve o que a gente dá.",
+    "Dia bom é dia de colheita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_ferrugem_fisher_00015_ferro",
+   "casa": "vale_lua_b08"
+  },
+  {
+   "id": "vale_lua_casa_0063_dun",
+   "display_name": "Dun",
+   "role": "healer",
+   "role_label": "curandeiro",
+   "species": "lunari",
+   "sex": "m",
+   "age": 78,
+   "personality": {
+    "courage": 0.63,
+    "humor": 0.49,
+    "sociability": 0.83,
+    "honesty": 0.95,
+    "temper": 0.15,
+    "generosity": 0.8
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Ferida feia precisa de calma.",
+    "Erva certa salva."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_guard_0094_rim",
+   "casa": "vale_lua_b10",
+   "trabalho": "vale_lua_b01"
+  },
+  {
+   "id": "vale_lua_casa_0064_lucen",
+   "display_name": "Lucen",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "lunari",
+   "sex": "m",
+   "age": 35,
+   "personality": {
+    "courage": 0.32,
+    "humor": 0.46,
+    "sociability": 0.59,
+    "honesty": 0.64,
+    "temper": 0.54,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "longo_m",
+    "outfit": ""
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_aurino_villager_00008_nivea",
+   "casa": "vale_lua_b20"
+  },
+  {
+   "id": "vale_lua_casa_0065_sablea",
+   "display_name": "Sablea",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "lunari",
+   "sex": "f",
+   "age": 43,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.36,
+    "sociability": 0.47,
+    "honesty": 0.55,
+    "temper": 0.26,
+    "generosity": 0.42
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.2,
+     0.28
+    ]
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_villager_0009_vela",
+   "casa": "vale_lua_b14"
+  },
+  {
+   "id": "vale_lua_casa_0066_lodo",
+   "display_name": "Lodo",
+   "role": "fisher",
+   "role_label": "pescador",
+   "species": "lunari",
+   "sex": "m",
+   "age": 69,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.55,
+    "sociability": 0.29,
+    "honesty": 0.72,
+    "temper": 0.05,
+    "generosity": 0.58
+   },
+   "values": [
+    "rio",
+    "paciência",
+    "família"
+   ],
+   "knowledge": [
+    "rio",
+    "peixes",
+    "tempo"
+   ],
+   "limits": [
+    "não entra em água desconhecida à noite"
+   ],
+   "seed_phrases": [
+    "O rio avisa antes.",
+    "Peixe gosta de silêncio."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.35,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_musgari_innkeeper_00003_mora",
+   "casa": "vale_lua_b09"
+  },
+  {
+   "id": "vale_lua_casa_0067_suri",
+   "display_name": "Suri",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "lunari",
+   "sex": "f",
+   "age": 58,
+   "personality": {
+    "courage": 0.73,
+    "humor": 0.36,
+    "sociability": 0.78,
+    "honesty": 0.88,
+    "temper": 0.25,
+    "generosity": 0.89
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Ferida feia precisa de calma.",
+    "Erva certa salva."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_villager_0041_skir",
+   "casa": "vale_lua_b21",
+   "trabalho": "vale_lua_b01"
+  },
+  {
+   "id": "vale_lua_casa_0068_shade",
+   "display_name": "Shade",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "lunari",
+   "sex": "f",
+   "age": 68,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.57,
+    "sociability": 0.45,
+    "honesty": 0.47,
+    "temper": 0.38,
+    "generosity": 0.59
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.2,
+     0.25
+    ]
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_innkeeper_0016_moro",
+   "casa": "vale_lua_b04"
+  },
+  {
+   "id": "vale_lua_casa_0069_lysa",
+   "display_name": "Lysa",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "lunari",
+   "sex": "f",
+   "age": 70,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.64,
+    "sociability": 0.28,
+    "honesty": 0.51,
+    "temper": 0.33,
+    "generosity": 0.47
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": "saia"
+   },
+   "village": "vale_lua",
+   "mora_com": "vale_lua_umbrali_merchant_00012_lysa",
+   "casa": "vale_lua_b19"
+  }
+ ]
+}

@@ -21,6 +21,8 @@ class_name NavService
 #    bloqueia para sempre entra no gerador (gen_continent.py), não aqui.
 #  ● O que muda em jogo (árvore em pé / cortada) avisa set_obstacle(tile):
 #    entra na hora nas duas grades e vale também para chunks montados depois.
+#  ● Interior (setup_room): grade fixa do piso da sala menos os móveis; caminho
+#    e multidão são os mesmos, sem chunks.
 #  ● debug = true desenha tiles bloqueados na tela e o caminho de cada nó do
 #    grupo "nav_agents" (propriedade nav_agent: NavAgent). Menu F1 › Mundo.
 
@@ -71,6 +73,23 @@ func setup(s: ChunkStreamer, follow: Node2D) -> void:
 		_cache[k] = s.chunk_info(k)
 	s.chunk_loaded.connect(_on_chunk_loaded)
 
+# Sala de um interior (Interior.gd): tile livre = o corpo cabe no centro dele sem
+# encostar em móvel. `room` e `solids` em px do mundo. find() continua no do mundo.
+const ROOM_CHUNK := 32            # 3x3 "chunks": sala de até 64 tiles de lado
+
+func setup_room(room: Rect2, solids: Array[Rect2]) -> void:
+	remove_from_group(GROUP)
+	var tiles := Rect2i(cell_of(room.position), Vector2i.ZERO).expand(cell_of(room.end - Vector2.ONE) + Vector2i.ONE)
+	_grid = Grid.new(Vector2i((Vector2(tiles.position) / ROOM_CHUNK).floor()) + Vector2i.ONE, ROOM_CHUNK, 1)
+	for y in range(tiles.position.y, tiles.end.y):
+		for x in range(tiles.position.x, tiles.end.x):
+			var c := center_of(Vector2i(x, y))
+			if solids.all(func(r: Rect2): return not r.grow(RADIUS_SMALL).has_point(c)):
+				_grid.solid[(y - _grid.region.position.y) * _grid.w + x - _grid.region.position.x] = 0
+	_apply_rect(_grid, tiles)
+	_grid.label_step(1 << 62)
+	generation += 1
+
 # ─── Grade ────────────────────────────────────────────────────────────────────
 
 class Grid:
@@ -84,6 +103,66 @@ class Grid:
 	var lsolid := PackedByteArray()   # 1 = bloqueado (grande)
 	var queue: Array[Vector2i] = []   # chunks a (re)escrever
 	var build_usec := 0
+	# Áreas conectadas (grade pequena): tile livre fora da área principal (a
+	# maior) é bolsão — atrás de casa, entre muro e telhado. free_near só devolve
+	# tile da área principal, então ninguém nasce nem para onde não sai.
+	var area := PackedInt32Array()    # pronta: rótulo por tile (0 = bloqueado)
+	var main := 0
+	var areas_dirty := true
+	var _lab := PackedInt32Array()    # rótulos sendo feitos aos poucos
+	var _lab_i := 0
+	var _lab_n := 0
+	var _lab_sizes := PackedInt32Array()
+	var _lab_q := PackedInt32Array()
+
+	func in_main(x: int, y: int) -> bool:
+		if area.is_empty():
+			return true                  # rótulos ainda não feitos: qualquer livre serve
+		var lx := x - region.position.x
+		var ly := y - region.position.y
+		return area[ly * w + lx] == main
+
+	# Rotula as áreas até `deadline` (usec); true = terminou e trocou
+	func label_step(deadline: int) -> bool:
+		if _lab.is_empty():
+			_lab.resize(w * h)
+			_lab.fill(0)
+			_lab_i = 0
+			_lab_n = 0
+			_lab_sizes = PackedInt32Array([0])
+		while _lab_i < w * h:
+			if Time.get_ticks_usec() > deadline:
+				return false
+			var i := _lab_i
+			_lab_i += 1
+			if _lab[i] != 0 or solid[i] != 0:
+				continue
+			_lab_n += 1
+			var n := 0
+			_lab_q.resize(0)
+			_lab_q.append(i)
+			_lab[i] = _lab_n
+			var head := 0
+			while head < _lab_q.size():
+				var k := _lab_q[head]
+				head += 1
+				n += 1
+				var x := k % w
+				for j in [k - 1 if x > 0 else -1, k + 1 if x < w - 1 else -1, k - w, k + w]:
+					if j >= 0 and j < w * h and _lab[j] == 0 and solid[j] == 0:
+						_lab[j] = _lab_n
+						_lab_q.append(j)
+			_lab_sizes.append(n)
+		main = 0
+		var best := 0
+		for l in range(1, _lab_sizes.size()):
+			if _lab_sizes[l] > best:
+				best = _lab_sizes[l]
+				main = l
+		area = _lab
+		_lab = PackedInt32Array()
+		areas_dirty = false
+		return true
 
 	func _init(c: Vector2i, cs: int, r: int) -> void:
 		center = c
@@ -116,7 +195,7 @@ class Grid:
 
 	# Tile livre mais perto de c (anel por anel); NONE se não houver
 	func free_near(c: Vector2i, big: bool, max_r := 8) -> Vector2i:
-		if not blocked(c.x, c.y, big):
+		if not blocked(c.x, c.y, big) and in_main(c.x, c.y):
 			return c
 		for r in range(1, max_r + 1):
 			var best := NavService.NONE
@@ -125,7 +204,7 @@ class Grid:
 				for dx in range(-r, r + 1):
 					if maxi(absi(dx), absi(dy)) != r:
 						continue
-					if not blocked(c.x + dx, c.y + dy, big):
+					if not blocked(c.x + dx, c.y + dy, big) and in_main(c.x + dx, c.y + dy):
 						var d := float(dx * dx + dy * dy)
 						if d < best_d:
 							best_d = d
@@ -195,6 +274,7 @@ func _process(_delta: float) -> void:
 		var t0 := Time.get_ticks_usec()
 		while not _grid.queue.is_empty():
 			_write_chunk(_grid, _grid.queue.pop_front())
+		_grid.label_step(1 << 62)
 		stat_build_usec = Time.get_ticks_usec() - t0
 		generation += 1
 	elif _pending == null and _cheb(pc - _grid.center) >= RECENTER:
@@ -208,12 +288,14 @@ func _process(_delta: float) -> void:
 		while not _pending.queue.is_empty() and Time.get_ticks_usec() - t0 < budget:
 			_write_chunk(_pending, _pending.queue.pop_front())
 		_pending.build_usec += Time.get_ticks_usec() - t1
-		if _pending.queue.is_empty():
+		if _pending.queue.is_empty() and (not _pending.areas_dirty or _pending.label_step(t0 + budget)):
 			stat_build_usec = _pending.build_usec
 			_grid = _pending
 			_pending = null
 			generation += 1
 			_trim_cache(pc)
+	if _grid.queue.is_empty() and _grid.areas_dirty:
+		_grid.label_step(t0 + budget)
 	_build_fields()
 	if debug:
 		queue_redraw()
@@ -274,6 +356,15 @@ func _write_chunk(g: Grid, k: Vector2i) -> void:
 
 # Tile bloqueado por algo que aparece/some (tronco de árvore). Contagem: dois
 # objetos no mesmo tile só liberam quando os dois saírem.
+# Tiles em que um corpo parado no meio encosta em r (px): a mesma conta de
+# gen_continent.py (_sem_passo) para as peças que não mudam.
+func cells_of(r: Rect2) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y in range(floori((r.position.y - 11.0) / T) + 1, ceili((r.end.y - 2.0) / T)):
+		for x in range(floori((r.position.x - 14.0) / T) + 1, ceili((r.end.x - 2.0) / T)):
+			out.append(Vector2i(x, y))
+	return out
+
 func set_obstacle(cell: Vector2i, on: bool) -> void:
 	var k := Vector2i(floori(float(cell.x) / _cs), floori(float(cell.y) / _cs))
 	var per: Dictionary = _dyn.get(k, {})
@@ -303,6 +394,8 @@ func set_obstacle(cell: Vector2i, on: bool) -> void:
 		_apply_rect(g, Rect2i(cell - Vector2i.ONE, Vector2i(3, 3)).intersection(g.region))
 
 func _apply_rect(g: Grid, r: Rect2i) -> void:
+	g.areas_dirty = true              # tile mudou: as áreas conectadas são refeitas aos poucos
+	g._lab = PackedInt32Array()
 	var w := g.w
 	var h := g.h
 	var s := g.solid
@@ -330,6 +423,45 @@ func _apply_rect(g: Grid, r: Rect2i) -> void:
 			if not lb:
 				g.large.set_point_weight_scale(c, cost)
 
+# ─── Corpos que andam (multidão: NavAgent) ────────────────────────────────────
+
+var bodies: Array[NavAgent] = []
+
+func register(a: NavAgent) -> void:
+	a.nav = self
+	if not bodies.has(a):
+		bodies.append(a)
+
+func unregister(a: NavAgent) -> void:
+	bodies.erase(a)
+
+# Corpos ativos até r de p (sem `except`)
+func near(p: Vector2, r: float, except: NavAgent = null) -> Array[NavAgent]:
+	var out: Array[NavAgent] = []
+	for a in bodies:
+		if a != except and a.active() and a.pos().distance_to(p) < r + a.radius:
+			out.append(a)
+	return out
+
+# Corpo que ocupa o ponto (distância < r), ou null
+func body_at(p: Vector2, r: float, except: NavAgent = null) -> NavAgent:
+	for a in bodies:
+		if a != except and a.active() and a.body != (except.ignore if except else null) \
+				and a.pos().distance_to(p) < r:
+			return a
+	return null
+
+# Onde um corpo pode nascer: p, ou o ponto mais perto sem parede e sem outro corpo
+# em cima (anéis de um raio, até 4). Regra única de quem aparece no mundo.
+func landing(p: Vector2, who: NavAgent) -> Vector2:
+	var at := nearest_free(p)
+	for ring in range(0, 5):
+		for k in maxi(1, ring * 8):
+			var q := at + Vector2.from_angle(k * TAU / maxf(1.0, ring * 8.0)) * who.radius * ring
+			if walkable(q) and body_at(q, who.radius, who) == null:
+				return q
+	return at
+
 # ─── Consultas ────────────────────────────────────────────────────────────────
 
 func has_grid() -> bool:
@@ -344,6 +476,10 @@ func center_of(c: Vector2i) -> Vector2:
 # A grade cobre este ponto (fora dela, quem anda vai reto)
 func covers(p: Vector2) -> bool:
 	return _grid != null and _grid.region.has_point(cell_of(p))
+
+# Grade pronta em volta deste ponto (depois de um salto do alvo ela é remontada aos poucos)
+func ready_at(p: Vector2) -> bool:
+	return covers(p) and _pending == null and _grid.queue.is_empty()
 
 func walkable(p: Vector2, large := false) -> bool:
 	if _grid == null:
@@ -374,11 +510,36 @@ func budget_left() -> bool:
 # Caminho de from até to (px do mundo), sem o ponto de partida e já suavizado.
 # Sem caminho completo, vai até o tile alcançável mais perto do destino.
 # [] = sem grade, ou partida/destino fora dela.
-func find_path(from: Vector2, to: Vector2, large := false) -> PackedVector2Array:
+#  avoid: {tile: custo} (o trecho à frente de outro NPC): custo, não bloqueio;
+#  sem outra saída ainda passa por eles. Os pesos voltam logo depois.
+func find_path(from: Vector2, to: Vector2, large := false, avoid := {}) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	var g := _grid
 	if g == null:
 		return out
+	var old := {}
+	for c: Vector2i in avoid:
+		if g.region.has_point(c) and not g.blocked(c.x, c.y, false):
+			old[c] = [g.small.get_point_weight_scale(c), g.large.get_point_weight_scale(c)]
+			g.small.set_point_weight_scale(c, old[c][0] * float(avoid[c]))
+			g.large.set_point_weight_scale(c, old[c][1] * float(avoid[c]))
+	out = _find(g, from, to, large, avoid)
+	for c: Vector2i in old:
+		g.small.set_point_weight_scale(c, old[c][0])
+		g.large.set_point_weight_scale(c, old[c][1])
+	return out
+
+# Quem anda pela vila (NPC): mesma grade; fora dela vai reto até o destino
+func path(from: Vector2, to: Vector2, avoid := {}) -> PackedVector2Array:
+	if not covers(from) or not covers(to):
+		return PackedVector2Array([to])
+	return find_path(from, to, false, avoid)
+
+func path_avoiding(from: Vector2, to: Vector2, costs: Dictionary) -> PackedVector2Array:
+	return path(from, to, costs)
+
+func _find(g: Grid, from: Vector2, to: Vector2, large: bool, avoid: Dictionary) -> PackedVector2Array:
+	var out := PackedVector2Array()
 	var t0 := Time.get_ticks_usec()
 	stat_queries += 1
 	var big := large
@@ -403,15 +564,25 @@ func find_path(from: Vector2, to: Vector2, large := false) -> PackedVector2Array
 			big = false
 	if not ids.is_empty():
 		var reached := ids[ids.size() - 1] == b
-		out = _smooth(g, from, ids, big)
+		out = _smooth(g, from, ids, big, avoid)
 		if reached and not out.is_empty() and g.line_free(out[out.size() - 1], to, big, 0.0) \
 				and walkable(to, big):
 			out[out.size() - 1] = to
 	_spent_usec += Time.get_ticks_usec() - t0
 	return out
 
+# A reta a→b passa por algum tile de `avoid` (o atalho não corta o trecho do outro)
+func _crosses(a: Vector2, b: Vector2, avoid: Dictionary) -> bool:
+	if avoid.is_empty():
+		return false
+	var n := int(ceil(a.distance_to(b) / 4.0))
+	for k in range(1, n + 1):
+		if avoid.has(cell_of(a.lerp(b, float(k) / n))):
+			return true
+	return false
+
 # Linha de visão gulosa: de cada ponto, pula até o tile mais longe que se vê
-func _smooth(g: Grid, from: Vector2, ids: Array[Vector2i], big: bool) -> PackedVector2Array:
+func _smooth(g: Grid, from: Vector2, ids: Array[Vector2i], big: bool, avoid := {}) -> PackedVector2Array:
 	var pts := PackedVector2Array()
 	var n := ids.size()
 	if n <= 1:
@@ -425,7 +596,7 @@ func _smooth(g: Grid, from: Vector2, ids: Array[Vector2i], big: bool) -> PackedV
 	var k := 1
 	while k < n:
 		var p := center_of(ids[k])
-		if k - anchor_i <= MAX_SKIP and g.line_free(anchor, p, big, radius):
+		if k - anchor_i <= MAX_SKIP and g.line_free(anchor, p, big, radius) and not _crosses(anchor, p, avoid):
 			last_ok = k
 			k += 1
 			continue

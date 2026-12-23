@@ -1,219 +1,216 @@
 {
-  "intent": "leader_pardon_denied",
-  "count": 12,
-  "entries": [
-    {
-      "id": "lead_5826508c33",
-      "intent": "leader_pardon_denied",
-      "text": "Perdão? Não desta vez. Pague ou vá para a cela.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated",
-          "distrusted"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_100f9fa8cd",
-      "intent": "leader_pardon_denied",
-      "text": "Não vou perdoar. Escolha multa ou cela.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "neutral"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_41a8f85055",
-      "intent": "leader_pardon_denied",
-      "text": "Você já teve sua chance. Agora, responda.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "pardoned_here": true
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_f4a6cb55b5",
-      "intent": "leader_pardon_denied",
-      "text": "A morte denunciada fecha a porta ao perdão.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "remembers": [
-          "crime_reported"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_19939768cc",
-      "intent": "leader_pardon_denied",
-      "text": "Sua reputação está baixa demais.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "village_rep_max": -80
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_5dc22ce2f2",
-      "intent": "leader_pardon_denied",
-      "text": "Não existe perdão sem confiança.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "personality": [
-          "honesty"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_250d557a33",
-      "intent": "leader_pardon_denied",
-      "text": "A vila não aceita esse pedido agora.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "personality": [
-          "sociability"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_1dd7144318",
-      "intent": "leader_pardon_denied",
-      "text": "Pague a multa ou passe uma noite na cela.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "neutral"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_435f5b6f70",
-      "intent": "leader_pardon_denied",
-      "text": "Você pediu tarde demais.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "personality": [
-          "temper"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_12db55b599",
-      "intent": "leader_pardon_denied",
-      "text": "Perdão negado. Escolha o preço.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "distrusted"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_b8fefabf7f",
-      "intent": "leader_pardon_denied",
-      "text": "A lei não muda por pedido.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "neutral"
-        ],
-        "personality": [
-          "courage"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_6e89a498d5",
-      "intent": "leader_pardon_denied",
-      "text": "Não há perdão hoje. Só consequência.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "personality": [
-          "humor"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    }
-  ]
+ "intent": "leader_pardon_denied",
+ "count": 12,
+ "entries": [
+  {
+   "id": "lead_5826508c33",
+   "intent": "leader_pardon_denied",
+   "text": "Perdão? Não desta vez. Pague ou vá para a cela.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated",
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_100f9fa8cd",
+   "intent": "leader_pardon_denied",
+   "text": "Não vou perdoar. Escolha multa ou cela.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_41a8f85055",
+   "intent": "leader_pardon_denied",
+   "text": "Você já teve sua chance. Agora, responda.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "pardoned_here": true
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_f4a6cb55b5",
+   "intent": "leader_pardon_denied",
+   "text": "A morte denunciada fecha a porta ao perdão.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "remembers": [
+     "crime_reported"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_19939768cc",
+   "intent": "leader_pardon_denied",
+   "text": "Sua reputação está baixa demais.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "village_rep_max": -80
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_5dc22ce2f2",
+   "intent": "leader_pardon_denied",
+   "text": "Não existe perdão sem confiança.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_250d557a33",
+   "intent": "leader_pardon_denied",
+   "text": "A vila não aceita esse pedido agora.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "distrusted"
+    ],
+    "jeito": [
+     "falante"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_1dd7144318",
+   "intent": "leader_pardon_denied",
+   "text": "Pague a multa ou passe uma noite na cela.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_435f5b6f70",
+   "intent": "leader_pardon_denied",
+   "text": "Você pediu tarde demais.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "jeito": [
+     "bravo"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_12db55b599",
+   "intent": "leader_pardon_denied",
+   "text": "Perdão negado. Escolha o preço.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_b8fefabf7f",
+   "intent": "leader_pardon_denied",
+   "text": "A lei não muda por pedido.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "neutral"
+    ],
+    "jeito": [
+     "corajoso"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_6e89a498d5",
+   "intent": "leader_pardon_denied",
+   "text": "Não há perdão hoje. Só consequência.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "jeito": [
+     "brincalhão"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  }
+ ]
 }

@@ -165,10 +165,10 @@ func refresh() -> void:
 		var icon_path := ItemConfig.get_icon(id) if id != 0 else (ItemConfig.FIST_ICON if slot == "weapon" else "")
 		r.icon.texture = load(icon_path) if icon_path != "" and ResourceLoader.exists(icon_path) else null
 		r.icon.modulate = Color.WHITE if on != 0 else Color(1, 1, 1, 0.45)
-		if not SpeciesConfig.can_equip(player.species):
+		if Aparencia.usa(player.species, slot).is_empty() and id == 0:
 			r.icon.texture = null
 			r.name.text = "—"
-			r.bonus.text = "Seres místicos não usam equipamento"
+			r.bonus.text = Aparencia.porque(player.species)
 			r.button.text = "—"
 			r.button.disabled = true
 		elif id == 0:
@@ -191,7 +191,7 @@ func refresh() -> void:
 
 	_refresh_magic()
 
-	var chr := SpriteLibrary.load_character(SpeciesConfig.body_id(player.species, player.stage, player.element, GameData.player_outfit))
+	var chr := SpriteLibrary.load_character(SpeciesConfig.body_id(player.species, player.stage, player.element, GameData.player_folha(), player.equip))
 	var anim := _preview.animation
 	_preview.sprite_frames = chr.frames
 	_preview.offset = chr.offset
@@ -200,7 +200,8 @@ func refresh() -> void:
 		_preview.play(anim)
 	else:
 		_preview.play(SpriteLibrary.resolve(chr.frames, "idle", "down"))
-	SpriteLibrary.set_layers(_preview, SpeciesConfig.layer_ids(player.species, player.stage, player.element, player.equip, GameData.player_outfit))
+	SpriteLibrary.set_layers(_preview, SpeciesConfig.layer_ids(player.species, player.stage, player.element, player.equip, GameData.player_folha(), GameData.player_look))
+	Aparencia.pinta(_preview, player.species, GameData.player_look)
 
 # ─── Magia: grimório, runas e o feitiço de cada botão ────────────────────────
 var _grimoire_l: Label

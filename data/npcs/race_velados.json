@@ -7,8 +7,8 @@
       "id": "brasa_velados_healer_00004_mim",
       "display_name": "Mim",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "velados",
+      "role_label": "curandeira",
+      "species": "human",
       "sex": "f",
       "age": 51,
       "personality": {
@@ -24,7 +24,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -51,42 +50,16 @@
         "hair_style": "curto",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4095,
-            4352
-          ]
-        ],
-        "clinic": [
-          [
-            4352,
-            3889
-          ]
-        ],
-        "village": [
-          [
-            4114,
-            4045
-          ],
-          [
-            4363,
-            4076
-          ],
-          [
-            4246,
-            3935
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b14",
+      "trabalho": "brasa_b05"
     },
     {
       "id": "mare_velados_villager_00001_vago",
       "display_name": "Nil da Mata",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "velados",
+      "species": "ribeirino",
       "sex": "m",
       "age": 39,
       "personality": {
@@ -102,7 +75,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -126,46 +98,15 @@
         "hair_style": "cacheado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1307,
-            5539
-          ]
-        ],
-        "village": [
-          [
-            1072,
-            5195
-          ],
-          [
-            1277,
-            5228
-          ],
-          [
-            1169,
-            5140
-          ]
-        ],
-        "market": [
-          [
-            1118,
-            5164
-          ],
-          [
-            1167,
-            5172
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b13"
     },
     {
       "id": "raiz_velados_villager_00001_nemo",
       "display_name": "Sussur",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "velados",
+      "species": "musgari",
       "sex": "m",
       "age": 16,
       "personality": {
@@ -181,7 +122,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -205,46 +145,15 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            6026,
-            1455
-          ]
-        ],
-        "village": [
-          [
-            6128,
-            1656
-          ],
-          [
-            6294,
-            1654
-          ],
-          [
-            6253,
-            1533
-          ]
-        ],
-        "market": [
-          [
-            6162,
-            1557
-          ],
-          [
-            6161,
-            1586
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b09"
     },
     {
       "id": "brisa_velados_villager_00004_vago",
       "display_name": "Nil",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "velados",
+      "species": "verdanos",
       "sex": "m",
       "age": 46,
       "personality": {
@@ -260,7 +169,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -284,46 +192,15 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7227,
-            4990
-          ]
-        ],
-        "village": [
-          [
-            6888,
-            5211
-          ],
-          [
-            7012,
-            5285
-          ],
-          [
-            6962,
-            5099
-          ]
-        ],
-        "market": [
-          [
-            6948,
-            5199
-          ],
-          [
-            7023,
-            5169
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b08"
     },
     {
       "id": "pedrafria_velados_villager_00003_nula",
       "display_name": "Nil do Norte",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "velados",
+      "species": "glaciani",
       "sex": "m",
       "age": 38,
       "personality": {
@@ -339,7 +216,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -363,46 +239,15 @@
         "hair_style": "longo_m",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            780,
-            1177
-          ]
-        ],
-        "village": [
-          [
-            751,
-            1186
-          ],
-          [
-            964,
-            1215
-          ],
-          [
-            907,
-            1097
-          ]
-        ],
-        "market": [
-          [
-            824,
-            1174
-          ],
-          [
-            878,
-            1234
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b09"
     },
     {
       "id": "areal_velados_blacksmith_00002_sablea",
       "display_name": "Nula",
       "role": "blacksmith",
-      "role_label": "ferreiro",
-      "species": "velados",
+      "role_label": "ferreira",
+      "species": "cauri",
       "sex": "f",
       "age": 23,
       "personality": {
@@ -418,7 +263,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -445,42 +289,16 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7368,
-            1602
-          ]
-        ],
-        "forge": [
-          [
-            7778,
-            1604
-          ]
-        ],
-        "village": [
-          [
-            7477,
-            1894
-          ],
-          [
-            7655,
-            1788
-          ],
-          [
-            7564,
-            1715
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b07",
+      "trabalho": "areal_b03"
     },
     {
       "id": "limoeiro_velados_blacksmith_00002_nula",
       "display_name": "Nula da Brasa",
       "role": "blacksmith",
-      "role_label": "ferreiro",
-      "species": "velados",
+      "role_label": "ferreira",
+      "species": "ambaro",
       "sex": "f",
       "age": 58,
       "personality": {
@@ -496,7 +314,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -523,42 +340,16 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            2077,
-            1226
-          ]
-        ],
-        "forge": [
-          [
-            2030,
-            1446
-          ]
-        ],
-        "village": [
-          [
-            1753,
-            1583
-          ],
-          [
-            1822,
-            1638
-          ],
-          [
-            1790,
-            1581
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b13",
+      "trabalho": "limoeiro_b03"
     },
     {
       "id": "vale_lua_velados_blacksmith_00007_mim",
       "display_name": "Vela",
       "role": "blacksmith",
-      "role_label": "ferreiro",
-      "species": "velados",
+      "role_label": "ferreira",
+      "species": "lunari",
       "sex": "f",
       "age": 70,
       "personality": {
@@ -574,7 +365,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -601,42 +391,16 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5868,
-            5883
-          ]
-        ],
-        "forge": [
-          [
-            5764,
-            6047
-          ]
-        ],
-        "village": [
-          [
-            5485,
-            6183
-          ],
-          [
-            5600,
-            6240
-          ],
-          [
-            5622,
-            6170
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b13",
+      "trabalho": "vale_lua_b03"
     },
     {
       "id": "porto_sal_velados_villager_00015_nemo",
       "display_name": "Vago",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "velados",
+      "species": "salino",
       "sex": "m",
       "age": 61,
       "personality": {
@@ -652,7 +416,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -676,39 +439,8 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            8361,
-            6522
-          ]
-        ],
-        "village": [
-          [
-            8143,
-            6398
-          ],
-          [
-            8233,
-            6387
-          ],
-          [
-            8243,
-            6365
-          ]
-        ],
-        "market": [
-          [
-            8200,
-            6379
-          ],
-          [
-            8213,
-            6390
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b08"
     }
   ]
 }

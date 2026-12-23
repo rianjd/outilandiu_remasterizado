@@ -1,0 +1,105 @@
+{
+ "res": 1,
+ "sheet": "houses_tharion_centro.png",
+ "night": "houses_tharion_centro_night.png",
+ "variants": [
+  {
+   "id": "th_rei",
+   "width": 909,
+   "rect": [
+    0,
+    0,
+    909,
+    490
+   ],
+   "base": [
+    454,
+    490
+   ],
+   "foot": [
+    890,
+    356
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "door",
+     [
+      0,
+      10
+     ]
+    ],
+    [
+     "lamp",
+     [
+      -62,
+      -72
+     ]
+    ],
+    [
+     "lamp",
+     [
+      62,
+      -72
+     ]
+    ]
+   ],
+   "solids": [
+    [
+     -449,
+     -30,
+     4,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "th_catedral",
+   "width": 422,
+   "rect": [
+    911,
+    0,
+    422,
+    513
+   ],
+   "base": [
+    208,
+    513
+   ],
+   "foot": [
+    412,
+    374
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "door",
+     [
+      0,
+      10
+     ]
+    ],
+    [
+     "lamp",
+     [
+      -46,
+      -61
+     ]
+    ],
+    [
+     "lamp",
+     [
+      46,
+      -61
+     ]
+    ]
+   ]
+  }
+ ]
+}

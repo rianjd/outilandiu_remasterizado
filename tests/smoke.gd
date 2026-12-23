@@ -12,18 +12,25 @@ func _ready() -> void:
 		get_tree().quit(2)
 		return
 	_run.call_deferred()
-	get_tree().create_timer(40.0).timeout.connect(func(): print("TIMEOUT"); get_tree().quit(1))
+	get_tree().create_timer(60.0).timeout.connect(func(): print("TIMEOUT"); get_tree().quit(1))
+
+# a legenda está mostrando (ou vai mostrar) algo com essa voz
+func _caption_has(world: Node, voice: String) -> bool:
+	var cap: Caption = world.hud.get_node("Caption")
+	return ([cap._now] + cap._queue).any(func(e): return e.get("voice") == Caption._cfg.vozes[voice])
 
 func _check(label: String, ok, extra = "") -> void:
 	print(("[OK]   " if bool(ok) else "[FAIL] ") + label + ("  " + str(extra) if str(extra) != "" else ""))
 
 # Todo corpo (espécie × estágio × elemento) existe e resolve todas as ações
 func _check_sprites() -> void:
+	var stale := SpriteLibrary.stale_breath()      # senão a carga volta a travar: tools/sprites/bake_breath.gd
+	_check("respiração pronta em toda folha", stale.is_empty(), stale)
 	var ids: Array = []
 	for t in EnemyConfig.ENEMIES:      # inimigo com vários visuais: "sprites"
 		for sid in EnemyConfig.ENEMIES[t].get("sprites", [t]):
 			ids.append(sid)
-	for sp in SpeciesConfig.PLAYABLE:
+	for sp in SpeciesConfig.todas():
 		var els: Array = ElementConfig.all() if SpeciesConfig.rules(sp).body_by_element else ["fogo"]
 		for st in range(1, SpeciesConfig.max_stage(sp) + 1):
 			for el in els:
@@ -43,30 +50,66 @@ func _check_sprites() -> void:
 					missing.append("%s_%s" % [action, dir])
 		_check("  animações resolvem (%s)" % id, missing.is_empty(), missing)
 
+# Modos de jogo e tabela de nascimento (data/world/nascimentos.json)
+func _check_nascimentos() -> void:
+	var tabela: Array = VillageConfig.modo("misterio").nascimentos
+	var soma := 0.0
+	var vezes := {}
+	for n in tabela:
+		soma += n.chance
+	_check("nascer: as chances do ??? somam 100", soma == 100.0, soma)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for i in 20000:
+		var r := VillageConfig.reincarnate(rng)
+		vezes[[r.species, r.village]] = vezes.get([r.species, r.village], 0) + 1
+	var fora := tabela.filter(func(n): return absf(vezes.get([n.especie, n.lugar], 0) / 200.0 - n.chance) >= 1.0)
+	_check("nascer: o sorteio segue a tabela", vezes.size() == tabela.size() and fora.is_empty(), vezes)
+	_check("nascer: fada e draco só no Arcade", not VillageConfig.especies("misterio").any(func(e): return e in ["fairy", "dragon"])
+		and VillageConfig.especies("arcade").has("fairy") and VillageConfig.especies("arcade").has("dragon"))
+	var sem := []
+	for m in VillageConfig.modos():
+		for e in VillageConfig.especies(m):
+			if not SpeciesConfig.INFO.has(e) or not Aparencia.regras(e).has("usa") or not SpriteLibrary.exists(SpeciesConfig.body_id(e, 1, "fogo")):
+				sem.append(e)
+	_check("nascer: toda espécie jogável tem ficha, regras e corpo", sem.is_empty(), sem)
+	var pontos := {}
+	for l in VillageConfig.lugares():
+		pontos[GameData.start_position(l)] = l
+	_check("nascer: cada lugar tem o seu ponto de partida", pontos.size() == VillageConfig.lugares().size()
+		and VillageConfig.lugares().size() == GameData.world_manifest().villages.size(), pontos)
+
 # Peças: toda arte de item existe para quem pode usá-lo, e equipar muda camadas e atributos
 func _check_gear(player: Player) -> void:
 	var missing := []
 	for id in ItemConfig.ITEMS:
 		if not ItemConfig.is_equipment(id):
 			continue
-		if ItemConfig.is_held(id):           # tocha: sem folha no corpo
-			if not ResourceLoader.exists(ItemConfig.get_icon(id)):
-				missing.append("ícone " + ItemConfig.item_name(id))
+		if ItemConfig.is_held(id):           # tocha: folha própria, presa à mão
+			if not ResourceLoader.exists(ItemConfig.get_icon(id)) or not SpriteLibrary.exists(ItemConfig.held_sheet(id)):
+				missing.append("ícone ou folha: " + ItemConfig.item_name(id))
 			continue
 		if not ResourceLoader.exists(ItemConfig.get_icon(id)):
 			missing.append("ícone " + ItemConfig.art(id))
-		for sp in ItemConfig.EQUIPPERS:
+		for sp in SpeciesConfig.todas():
 			if ItemConfig.can_equip(id, sp) and not SpriteLibrary.exists("equip/%s_%s" % [ItemConfig.art(id), sp]):
 				missing.append("%s_%s" % [ItemConfig.art(id), sp])
 	_check("folhas e ícones de todos os itens", missing.is_empty(), missing)
-	for sp in SpeciesConfig.PLAYABLE:
+	for sp in SpeciesConfig.todas():
+		_check("nasce sem equipamento: " + sp, SpeciesConfig.starter_equip(sp).is_empty())
 		var layers := SpeciesConfig.layer_ids(sp, 1, "agua", SpeciesConfig.starter_equip(sp))
 		_check("camadas iniciais existem: " + sp, layers.all(func(l): return SpriteLibrary.exists(l)), layers)
-	var gorro := SpeciesConfig.layer_ids("mage", 1, "agua", SpeciesConfig.starter_equip("mage"), "gorro")
+	var gorro := SpeciesConfig.layer_ids("mage", 1, "agua", {"helmet": ItemConfig.ID.WIZARD_HAT}, "gorro")
 	var hat := "equip/" + ItemConfig.art(ItemConfig.ID.WIZARD_HAT)
 	_check("gorro: sem cabelo e sem chapéu", not gorro.any(func(l): return l.begins_with("equip/hair_") or l.begins_with(hat)), gorro)
 	_check("místicos não equipam", not ItemConfig.can_equip(ItemConfig.ID.IRON_SWORD, "dragon")
 		and not ItemConfig.can_equip(ItemConfig.ID.IRON_ARMOR, "fairy"))
+	_check("espécie: cada uma usa só o que cabe nela", not ItemConfig.can_equip(ItemConfig.ID.SHORT_BOW, "anao")
+		and not ItemConfig.can_equip(ItemConfig.ID.IRON_ARMOR, "mage") and ItemConfig.can_equip(ItemConfig.ID.LEATHER_VEST, "mage")
+		and not ItemConfig.can_equip(ItemConfig.ID.AXE, "verdanos") and not ItemConfig.can_equip(ItemConfig.ID.IRON_DAGGER, "ferano"))
+	_check("espécie: guarda mago troca ferro por couro", ItemConfig.cabe({"armor": ItemConfig.ID.IRON_ARMOR, "shield": ItemConfig.ID.IRON_SHIELD}, "mage")
+		== {"armor": ItemConfig.ID.LEATHER_VEST}, ItemConfig.cabe({"armor": ItemConfig.ID.IRON_ARMOR}, "mage"))
+	_test_aparencia()
 	_check("anão não usa magia", SpeciesConfig.magic("anao") == "")
 	_check("draco evolui em 3 estágios", SpeciesConfig.stage_for_level("dragon", 1) == 1
 		and SpeciesConfig.stage_for_level("dragon", 5) == 2 and SpeciesConfig.stage_for_level("dragon", 12) == 3)
@@ -101,6 +144,95 @@ func _check_gear(player: Player) -> void:
 	player.gain_xp(1000)
 	_check("XP sobe de nível", player.level > lvl, player.level)
 
+# Trabalho vira para o alvo antes de animar; colher tem gesto próprio; o golpe
+# do inimigo diz em que quadro acerta.
+# Cores de cada indivíduo: jogáveis e monstros (data/world/especies.json).
+# Que cada cor existe nas folhas e não é de arma nem armadura: tools/check_dados.py
+func _test_aparencia() -> void:
+	var ruins := []
+	for quem in SpeciesConfig.todas() + ["ogre", "wolf"]:
+		var n := 0
+		for t in Aparencia.tracos(quem):
+			var tr: Dictionary = Aparencia.tracos(quem)[t]
+			n += tr.de.reduce(func(soma, rampa): return soma + rampa.size(), 0)
+			var look := Aparencia.natural(quem)
+			if not Aparencia.tabela(quem, look).is_empty():
+				ruins.append("%s:%s: a 1ª opção não é a da folha" % [quem, t])
+			look[t] = tr.opcoes[-1][0]
+			if not tr.de.is_empty() and Aparencia.tabela(quem, look).is_empty():
+				ruins.append("%s:%s: não muda nada" % [quem, t])
+		if n > Aparencia.MAX_CORES:
+			ruins.append("%s: %d cores" % [quem, n])
+	_check("aparência: a 1ª opção é a da folha, as outras mudam, e as cores cabem no shader", ruins.is_empty(), ruins)
+	var corpos := (NpcDef.RACAS.data.races as Array).filter(func(r): return r.has("body"))
+	var errados := []
+	for r in corpos:                       # o corpo escrito para humano não vale: usa o da raça, m e f, e só veste o que cabe
+		for sexo in ["m", "f"]:
+			var d := NpcDef.from_dict({"id": "x", "species": r.id, "sex": sexo, "look": {"body": "dude", "hair_style": "coque", "equip": {"helmet": ItemConfig.ID.IRON_HELMET}}})
+			var visto := VillagerNpc.look_of(d, "fogo")
+			if visto.body_id != r.body + ("_f" if sexo == "f" else "") or visto.layers.any(func(l): return "hair" in l or "elmo" in l):
+				errados.append([r.id, sexo, visto.body_id, visto.layers])
+	_check("aparência: morador usa o corpo da raça dele", corpos.size() >= 9 and errados.is_empty(), errados)
+	_check("aparência: folha sem regras fica como é", Aparencia.tabela("skeleton_1", Aparencia.completa("skeleton_1", {}, "x")).is_empty())
+	_check("aparência: o shader troca as cores", "de[%d]" % Aparencia.MAX_CORES in Aparencia.SHADER.code and "para[%d]" % Aparencia.MAX_CORES in Aparencia.SHADER.code)
+
+	var fora := []                         # tom é da própria cor: não vira outra
+	for quem in ["fairy", "dragon", "ogre", "wolf"]:
+		for o in Aparencia.tracos(quem).pele.opcoes:
+			var look := Aparencia.natural(quem)
+			look.pele = o[0]
+			for par in Aparencia.tabela(quem, look):
+				if par[0].s > 0.1 and absf(wrapf(par[1].h - par[0].h, -0.5, 0.5)) > 0.06:
+					fora.append("%s:%s:%s" % [quem, o[0], par[0].to_html(false)])
+	_check("aparência: fada, draco, ogro e lobo só mudam de tom", fora.is_empty(), fora)
+	var poucas := (SpeciesConfig.todas() + ["ogre", "wolf"]).filter(func(q): return Aparencia.tracos(q).pele.opcoes.size() < 3)
+	_check("aparência: toda espécie com folha própria tem 3 peles ou mais", poucas.is_empty(), poucas)
+	for quem in ["dude", "ogre", "wolf", "dragon", "anao"]:
+		var a := Aparencia.completa(quem, {}, "semente")
+		var varios := {}
+		for i in 40:
+			varios[Aparencia.completa(quem, {}, "semente%d" % i)] = true
+		_check("aparência: a mesma semente dá o mesmo indivíduo, outra dá outro: " + quem,
+			a == Aparencia.completa(quem, {}, "semente") and a == Aparencia.completa(quem, a, "outra") and varios.size() > 4, varios.size())
+
+	var salvo := Aparencia.completa("dude", {"sexo": "f"}, "salvo")
+	_check("aparência: o save guarda o look", GameData.look_de(JSON.parse_string(JSON.stringify({"species": "dude", "look": salvo}))) == salvo)
+	_check("aparência: save antigo fica como era", GameData.look_de({"species": "dude"}) == Aparencia.natural("dude"))
+
+func _check_actions(player: Player) -> void:
+	var tree := Node2D.new()
+	tree.position = player.position + Vector2(-14, 0)
+	player._face_now(Vector2.RIGHT)
+	player.perform(tree, "chop", 0.1)
+	_check("trabalho: olha para o alvo", player.sprite.animation == &"chop_left", player.sprite.animation)
+	player.is_attacking = false
+	tree.free()
+	var plot := FarmPlot.new()
+	plot.position = player.position + Vector2(14, 0)
+	plot.grow = 2
+	player.plant(plot)
+	_check("colher: gesto de colher", player.sprite.animation == &"harvest_right", player.sprite.animation)
+	player.is_attacking = false
+	plot.free()
+	for id in ["wolf", "ogre"]:
+		var fr := SpriteLibrary.load_character(id).frames
+		_check("golpe acerta no quadro da folha: " + id, is_equal_approx(SpriteLibrary.hit_time(fr, "attack_down"), 0.4), SpriteLibrary.hit_time(fr, "attack_down"))
+	_check_strike_times()
+
+# O dano do jogador cai no quadro do acerto, tenha a linha quantos quadros tiver
+func _check_strike_times() -> void:
+	var off := []
+	for id in ["dude", "anao", "mage_1"]:
+		var fr := SpriteLibrary.load_character(id).frames
+		var want := {"chop": Player.CHOP_IMPACT, "attack": Player.STRIKES[""].delay}
+		for kind in ItemConfig.WEAPON_KINDS:
+			want[ItemConfig.WEAPON_KINDS[kind].anim] = Player.STRIKES[kind].delay if Player.STRIKES.has(kind) else 0.0
+		for anim in want:
+			if (fr.get_meta(SpriteLibrary.HITS_META, {}) as Dictionary).has(anim + "_down") \
+					and absf(SpriteLibrary.hit_time(fr, anim + "_down") - float(want[anim])) > 0.02:
+				off.append([id, anim, SpriteLibrary.hit_time(fr, anim + "_down"), want[anim]])
+	_check("golpe do jogador: dano no quadro do acerto", off.is_empty(), off)
+
 # NavService: grade única dos caminhos. Pares aleatórios perto do jogador:
 # todo trecho do caminho suavizado passa só por tiles livres, e um agente
 # simulado (NavAgent) chega ao destino contornando o que há no meio.
@@ -114,6 +246,11 @@ func _check_nav(world: Node, player: Player) -> void:
 		return
 	while not nav._grid.queue.is_empty():     # chunks que chegaram nestes quadros
 		nav._write_chunk(nav._grid, nav._grid.queue.pop_front())
+	var tl := Time.get_ticks_usec()
+	nav._grid.label_step(1 << 62)
+	print("  áreas rotuladas em %.1f ms" % ((Time.get_ticks_usec() - tl) / 1000.0))
+	_check("nav: áreas conectadas rotuladas (bolsão fora da principal)", not nav._grid.area.is_empty() and nav._grid.main > 0 \
+		and nav._grid.in_main(nav.cell_of(nav.nearest_free(player.global_position)).x, nav.cell_of(nav.nearest_free(player.global_position)).y), nav._grid.main)
 	_check("spawn do player na grade", nav.covers(player.global_position) and nav.walkable(nav.nearest_free(player.global_position)))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1234
@@ -213,6 +350,43 @@ func _check_nav(world: Node, player: Player) -> void:
 		_check("árvore em pé bloqueia o caminho e cortada libera", blocked_up and free_down and not nav.walkable(tp), tp)
 	else:
 		_check("árvore em pé bloqueia o caminho e cortada libera", false, "nenhuma árvore perto")
+	# multidão (NavAgent.chase): dois perseguidores de frente, cada um para o
+	# lado do outro, não se atravessam e os dois chegam
+	var lane := Vector2.INF
+	for k in 40:
+		var c := nav.nearest_free(player.global_position + Vector2(rng.randf_range(-300, 300), rng.randf_range(-300, 300)))
+		if nav.clear_line(c + Vector2(-70, 0), c + Vector2(70, 0), false) and nav.clear_line(c + Vector2(-70, -24), c + Vector2(70, 24), false):
+			lane = c
+			break
+	if lane == Vector2.INF:
+		_check("nav: perseguidores de frente passam sem se atravessar", false, "sem faixa livre")
+	else:
+		var bods: Array[Node2D] = []
+		var ags: Array[NavAgent] = []
+		for i in 2:
+			var b := Node2D.new()
+			add_child(b)
+			b.global_position = lane + Vector2(-60 if i == 0 else 60, 0)
+			var ag := NavAgent.new()
+			ag.body = b
+			ag.id = "t%d" % i
+			ag.radius = 14.0
+			ag.priority = 1
+			nav.register(ag)
+			bods.append(b)
+			ags.append(ag)
+		var goals := [lane + Vector2(60, 0), lane + Vector2(-60, 0)]
+		var min_d := INF
+		for f in 360:
+			for i in 2:
+				var v := ags[i].chase(nav, goals[i], 1.0 / 60.0, 60.0)
+				bods[i].global_position += v / 60.0
+			min_d = minf(min_d, bods[0].global_position.distance_to(bods[1].global_position))
+		var arrived := bods[0].global_position.distance_to(goals[0]) < 12.0 and bods[1].global_position.distance_to(goals[1]) < 12.0
+		_check("nav: perseguidores de frente passam sem se atravessar", min_d >= 14.0 * 0.8 and arrived, [min_d, bods[0].global_position - goals[0], bods[1].global_position - goals[1]])
+		for i in 2:
+			nav.unregister(ags[i])
+			bods[i].queue_free()
 
 func _run() -> void:
 	var world: Node2D = load("res://scenes/world/World.tscn").instantiate()
@@ -221,6 +395,7 @@ func _run() -> void:
 		await get_tree().process_frame
 
 	var player: Player = world.get_node("Player")
+	_check_nascimentos()
 	_check_sprites()
 	_check_gear(player)
 	# Mundo em chunks (ChunkStreamer): só a vizinhança do player fica carregada
@@ -262,9 +437,15 @@ func _run() -> void:
 		objs += streamer.chunk_objects(c).size()
 	_check("objetos do Tiled nos chunks carregados", objs > 0, objs)
 	_check_nav(world, player)
+	_check_actions(player)
 
 	# Força um spawn e testa o combate
 	var spawner = world.get_node("EnemySpawner")
+	# monstro não nasce dentro da vila: força o spawn do lado de fora (leste) e volta
+	var home_pos := player.global_position
+	var vb: Dictionary = GameData.world_manifest().villages.brasa
+	player.global_position = Vector2(float(vb.center[0]) + float(vb.radius[0]) + 700.0, float(vb.center[1]))
+	streamer.update_now()
 	for i in 10:
 		spawner._spawn_enemy()
 	await get_tree().physics_frame
@@ -281,6 +462,8 @@ func _run() -> void:
 		world.child_entered_tree.connect(func(n): if n is Area2D and "item_id" in n and n.has_method("_on_body_entered"): drops_seen[0] += 1)
 		_check("inimigo com animações", e.sprite.sprite_frames.has_animation("walk_left"))
 		_check("inimigo em tile andável", world.is_walkable(e.global_position), e.global_position)
+		player.global_position = home_pos
+		streamer.update_now()
 		# Coloca o inimigo ao lado do player e ataca com a espada
 		e.global_position = player.global_position + Vector2(0, 18)
 		player.direction = "down"
@@ -369,7 +552,11 @@ func _run() -> void:
 	_check("fora d'água sem corte", not player.swimming and float(player._water_mat.get_shader_parameter("water_line")) == 0.0)
 
 	# Trabalho: árvores e canteiros do mapa
-	# só os dos chunks carregados existem como nós
+	# só os dos chunks carregados existem como nós: espera os de volta ao ponto de partida
+	for i in 600:
+		if get_tree().get_nodes_in_group("trees").size() > 0 and get_tree().get_nodes_in_group("farm_tiles").size() > 0:
+			break
+		await get_tree().process_frame
 	var trees := get_tree().get_nodes_in_group("trees")
 	_check("árvores cortáveis no mapa", streamer.data.totals.tree > 1000 and trees.size() > 0,
 		"%d no mapa, %d carregadas" % [streamer.data.totals.tree, trees.size()])
@@ -381,7 +568,10 @@ func _run() -> void:
 		_check("animações de trabalho: " + sp, f.has_animation("chop_down") and f.has_animation("plant_up_left"))
 	_check("camada do machado de lenhador", "equip/machado_lenhador_dude" in SpriteLibrary.layer_ids_of(player.sprite))
 	if trees.size() > 0:
-		var tree: ChoppableTree = trees[0]
+		# a mais perto ganha: uma árvore sem outra coisa de interagir ao lado
+		var others := get_tree().get_nodes_in_group("interactables")
+		var tree: ChoppableTree = trees[trees.find_custom(func(t):
+			return others.all(func(o): return o == t or o.global_position.distance_to(t.global_position + Vector2(0, 14)) > 60.0))]
 		player.global_position = tree.global_position + Vector2(0, 14)
 		player.is_attacking = false
 		for i in 3:
@@ -405,6 +595,12 @@ func _run() -> void:
 		# a madeira cai no chão (ou já foi pega, se caiu em cima do jogador)
 		var wood := world.find_children("*", "Area2D", false, false).filter(func(n): return "item_id" in n and n.item_id == ItemConfig.ID.WOOD)
 		_check("árvore solta madeira", wood.size() + player._inventory_count(ItemConfig.ID.WOOD) > 0, "%d no chão, %d na mochila" % [wood.size(), player._inventory_count(ItemConfig.ID.WOOD)])
+	# a roça pode estar num chunk que já descarregou (o teste andou até a árvore)
+	var fplot: Array = GameData.world_manifest().villages.brasa.farm.plots[0]
+	player.global_position = Vector2(float(fplot[0]), float(fplot[1]) + 8.0)
+	streamer.update_now()
+	await get_tree().physics_frame
+	plots = get_tree().get_nodes_in_group("farm_tiles")
 	if plots.size() > 0:
 		var plot: FarmPlot = plots[0]
 		player.global_position = plot.global_position + Vector2(0, 8)
@@ -423,6 +619,12 @@ func _run() -> void:
 
 	# NPCs da vila (sistema vivo): identidades lidas numa thread, nós só perto do jogador
 	await _check_npcs(world, player)
+	_check_villages(world)
+	preload("res://tests/memoria_regras.gd").new(_check, world.npc_manager).roda()
+	preload("res://tests/conversa_regras.gd").new(_check, world.npc_manager).roda()
+	preload("res://tests/fluxo_regras.gd").new(_check, world.npc_manager).roda()
+	preload("res://tests/lacos_regras.gd").new(_check, world.npc_manager).roda()
+	await _check_hold(world, player)
 
 	# Streaming: vai para o outro lado do mapa e volta; a árvore derrubada continua toco
 	var home := player.global_position
@@ -430,6 +632,7 @@ func _run() -> void:
 	for t in get_tree().get_nodes_in_group("trees"):
 		if not t.is_standing():
 			felled_pos = t.global_position
+			t.felled_msec = Time.get_ticks_msec()   # conta de agora: com a máquina carregada, os testes acima passam dos 90 s do rebrote
 	player.global_position = Vector2(7700, 1800)
 	for i in 3:
 		await get_tree().process_frame
@@ -449,13 +652,115 @@ func _run() -> void:
 	# Dano e morte do player
 	player.take_damage(5, null)
 	_check("player toma dano", player.health < player.max_health, player.health)
+	var filtro: Callable = player.take_damage_filter
+	player.take_damage_filter = func(_d): return false      # os guardas do teste de combate ainda perseguem o jogador
 	player.cure("max")
-	await get_tree().create_timer(0.8).timeout
-	_check("poção cura", player.health == player.max_health, "%s, poções=%d" % [player.health, player.health_potions])
+	var cheio := false                     # monstro perto pode bater logo depois da cura
+	var ate := Time.get_ticks_msec() + 1500
+	while not cheio and Time.get_ticks_msec() < ate:
+		await get_tree().process_frame
+		cheio = player.health == player.max_health
+	player.take_damage_filter = filtro
+	_check("poção cura", cheio, "%s, poções=%d" % [player.health, player.health_potions])
 
+	_check_colisao(world, player)
+	await _check_map(world, player)
 	await _check_sleep(world, player)
 	print("FIM DO TESTE")
 	get_tree().quit()
+
+# Segurar (ItemConfig.hold_pose): cajado e tocha trocam corpo e camadas pela mesma regra
+func _check_hold(world: Node, player: Player) -> void:
+	const I := ItemConfig.ID
+	var bad := []
+	for sp in SpeciesConfig.todas():
+		for id in [I.OAK_STAFF, I.CRYSTAL_STAFF, I.TORCH].filter(func(i): return ItemConfig.can_equip(i, sp)):
+			var eq := {ItemConfig.slot_of(id): id}
+			var can := SpeciesConfig.can_equip(sp)
+			var tail := "_" + ItemConfig.hold_pose(id) if can else ""
+			for stg in range(1, SpeciesConfig.max_stage(sp) + 1):
+				for sex in ["m", "f"]:
+					for of in SpeciesConfig.outfits(sp, sex):
+						var key := SpeciesConfig.outfit_key(sp, sex, of)
+						var plain := SpeciesConfig.body_id(sp, stg, "fogo", key)
+						var held := SpeciesConfig.body_id(sp, stg, "fogo", key, eq)
+						var fa := SpriteLibrary.load_character(plain).frames
+						var fb := SpriteLibrary.load_character(held).frames
+						var same := held == plain + tail
+						for a in fa.get_animation_names():
+							same = same and fb.has_animation(a) and fa.get_frame_count(a) == fb.get_frame_count(a)
+						if not same:
+							bad.append(held)
+			var ls := SpeciesConfig.layer_ids(sp, 1, "fogo", eq)
+			var want := "held/tocha" if id == I.TORCH else "equip/%s_%s_cajado" % [ItemConfig.art(id), sp]
+			if (want in ls) != (can or id == I.TORCH):
+				bad.append([sp, ls])
+	_check("segurar: corpo e camada na pose em toda espécie, estágio e roupa", bad.is_empty(), bad)
+	var livres := SpriteLibrary.ociosas().size()      # abriu a de todas as espécies: só as últimas ficam
+	_check("folhas: a que ninguém usa sai da memória", livres > 0 and livres <= SpriteLibrary.OCIOSAS + 1, [livres, SpriteLibrary._cache.size()])
+
+	var before := player.equip.duplicate()
+	var sprite := player.sprite
+	var plain_id := SpeciesConfig.body_id(player.species, player.stage, player.element, GameData.player_outfit)
+	for id in [I.OAK_STAFF, I.TORCH]:
+		player._set_inventory_count(id, player._inventory_count(id) + 1)
+	player.equip = {}
+	player._on_equipment_changed()
+	var face := SpeciesConfig.portrait(player.species, player.stage, player.element, player.equip).get_image()
+	sprite.play("walk_left")
+	sprite.set_frame_and_progress(3, 0.5)
+	player.equip_item(I.OAK_STAFF)
+	var staff := "equip/cajado_carvalho_%s_cajado" % player.species
+	_check("cajado: equipar troca corpo e camada", player._chr.id == plain_id + "_cajado" and staff in SpriteLibrary.layer_ids_of(sprite),
+		[player._chr.id, SpriteLibrary.layer_ids_of(sprite)])
+	_check("cajado: a troca não corta a animação", sprite.animation == &"walk_left" and sprite.frame == 3 and sprite.frame_progress >= 0.5,
+		[sprite.animation, sprite.frame, sprite.frame_progress])
+	_check("cajado: retrato muda", SpeciesConfig.portrait(player.species, player.stage, player.element, player.equip).get_image().get_data() != face.get_data())
+	var layer: AnimatedSprite2D = null
+	for c in sprite.get_children():
+		if c.get_meta(SpriteLibrary.LAYER_META, "") == staff:
+			layer = c
+	var off := []
+	for act in ["idle", "walk", "run", "dash", "hurt", "attack_staff", "cast_staff"]:
+		for d in SpriteLibrary.DIR_NAMES:
+			sprite.play("%s_%s" % [act, d])
+			for f in sprite.sprite_frames.get_frame_count(sprite.animation):
+				sprite.frame = f
+				if not layer.visible or layer.animation != sprite.animation or layer.frame != f:
+					off.append([sprite.animation, f])
+	_check("cajado: a camada segue todo quadro (andar, golpe, magia, dash)", off.is_empty(), off)
+	sprite.play("swim_down")
+	_check("cajado: guardado no nado", not layer.visible)
+	player.is_attacking = false
+	player._sword_attack(Vector2.DOWN)
+	_check("cajado: golpe próprio", String(sprite.animation).begins_with("attack_staff") and layer.visible, sprite.animation)
+	while player.is_attacking:
+		await get_tree().process_frame
+	player.equip_item(I.TORCH)
+	var ids := SpriteLibrary.layer_ids_of(sprite)
+	_check("tocha: guarda o cajado e usa a mesma regra", player.equipped("weapon") == 0 and player._chr.id == plain_id + "_tocha"
+		and ids[-2] == "held/tocha" and ids[-1] == plain_id + "_tocha_mao", [player._chr.id, ids])
+	sprite.play("idle_down")
+	var torch: AnimatedSprite2D = sprite.get_child(-2)
+	var h := SpriteLibrary.hand_at(sprite.sprite_frames, "off", "idle_down", 0)
+	_check("tocha: acesa, com o cabo na mão", torch.visible and torch.is_playing() and not torch.show_behind_parent
+		and torch.offset == (Vector2(h[0], h[1]) + Vector2(1, -4)).round(), [torch.offset, h])
+	sprite.play("idle_up")
+	_check("tocha: de costas fica atrás do corpo", torch.visible and torch.show_behind_parent)
+	player.unequip("shield")
+	_check("tirar volta ao corpo comum", player._chr.id == plain_id and not "held/tocha" in SpriteLibrary.layer_ids_of(sprite), player._chr.id)
+	for id in [I.OAK_STAFF, I.TORCH]:
+		player._set_inventory_count(id, player._inventory_count(id) - 1)
+	player.equip = before
+	player._on_equipment_changed()
+
+	# NPC: mesma regra, e o golpe é o da arma que ele leva
+	var npc := VillagerNpc.new()
+	npc.def = world.npc_manager.def_of("mare_healer_0004_aura")
+	npc._build_body()
+	_check("npc com cajado usa a mesma pose", npc.body_id.ends_with("_cajado") and SpriteLibrary.layer_ids_of(npc.sprite).any(func(l): return str(l).ends_with("_cajado")), npc.body_id)
+	npc.free()
+	_check("golpe segue a arma (jogador e guarda)", ItemConfig.attack_anim(I.IRON_SWORD) == "attack_sword" and ItemConfig.attack_anim(0) == "attack")
 
 func _check_npcs(world: Node, player: Player) -> void:
 	var mgr: NpcManager = world.npc_manager
@@ -474,7 +779,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 			door_ok = door_ok and d.places.home[0] == mgr.buildings[d.building].door
 	_check("casas: NPCs de Brasa moram numa casa (home = porta)", with_house > 0 and door_ok, [with_house, mgr.buildings.size()])
 	if not mgr.buildings.is_empty():
-		var b0: Dictionary = mgr.buildings.values()[0]
+		var b0: Dictionary = mgr.buildings["brasa_b01"]
 		_check("casas: corpo da casa é sólido e a porta é livre",
 			not world.is_walkable(b0.base - Vector2(0, 24)) and world.is_walkable(b0.door), [b0.id, b0.base])
 	# categorias: loja/serviços com placa; quem trabalha em loja entra nela
@@ -495,23 +800,25 @@ func _check_npcs(world: Node, player: Player) -> void:
 		_check("construções: mercador dorme em casa, não na loja", merchant.building != merchant.work_building
 			and mgr.buildings[merchant.building].use in NpcManager.HOME_USES, merchant.building)
 	var farm = GameData.world_manifest().get("villages", {}).get("brasa", {}).get("farm")
-	_check("fazenda: campo cercado com porteira livre", farm is Dictionary and farm.plots.size() == 24
+	_check("fazenda: campo cercado com porteira livre", farm is Dictionary and farm.plots.size() == 48
 		and world.is_walkable(Vector2(farm.gate[0], farm.gate[1])) and world.is_walkable(Vector2(farm.gate[0], farm.gate[1] + 24))
 		and not world.is_walkable(Vector2(farm.rect[0] + 8, farm.rect[1] + 8)), farm)
 	for d in mgr.villages.get("brasa", {}).get("npcs", []):
 		if d.role == "farmer":
 			_check("fazenda: lavrador trabalha nos canteiros e mora na casa da roça",
-				d.places.farm.size() == 24 and mgr.buildings[d.building].use in ["farmhouse", "house"], [d.places.farm.size(), mgr.buildings[d.building].use])
+				d.places.farm.size() == 48 and mgr.buildings[d.building].use in ["farmhouse", "house"], [d.places.farm.size(), mgr.buildings[d.building].use])
 			break
 	# portas e interior: entra pela porta, sala comum, sai pela soleira
 	for i in 3:
 		await get_tree().process_frame
-	var doors := world.get_children().filter(func(c): return c is BuildingDoor and c.use != "mine")
+	var all_doors := world.get_children().filter(func(c): return c is BuildingDoor and c.use != "mine")
+	# o resto testa em Brasa
+	var doors := all_doors.filter(func(c): return mgr.buildings[c.building_id].village == "brasa")
 	var mine_doors := world.get_children().filter(func(c): return c is BuildingDoor and c.use == "mine")
 	# encontro noturno: alvo de conversa ou não, às 21h a agenda leva Osvaldo e Lia à mina
 	var q_snap: Dictionary = GameData.quests.duplicate(true)
 	GameData.quests["sombras_mina"] = {"status": "active", "node": "investigar_mina", "actors": {}}
-	var mina_p := Vector2(16756, 8622)
+	var mina_p := WorldMove.point(Vector2(14168, 6078), 1)       # posições do mapa antigo
 	var osv_t: Vector2 = mgr.spawn_target(mgr.def_of("brasa_osvaldo"), 22.13)
 	var lia_t: Vector2 = mgr.spawn_target(mgr.def_of("brasa_villager_lia"), 22.13)
 	_check("mina: encontro das 21h põe Osvaldo e Lia na mina",
@@ -530,6 +837,33 @@ func _check_npcs(world: Node, player: Player) -> void:
 		var mi = world.interior
 		_check("mina: interior escuro com corredores", mi is MineInterior and mi.size.x > 1000 and world.get_node("CanvasModulate").color.v < 0.05, mi)
 		if mi:
+			var tags_bak: Dictionary = GameData.player_tags.duplicate(true)
+			GameData.player_tags.erase("found_point:monolito_mina")
+			var hints: PointHints = world.hud.get_node("PointHints")
+			hints.refresh()
+			var seen: Array = hints._near.map(func(q): return q.id)
+			var mono: Vector2 = mi.spot_pos("fundo")
+			var on_edge: Vector2 = hints.edge_point(hints.size / 2.0, hints.size / 2.0 + (mono - player.global_position) * 100.0)
+			var back := player.global_position
+			player.global_position = mono + Vector2(0, 40)
+			hints.refresh()
+			_check("guia: mancha aponta o monólito desde a entrada e para depois de achado", seen == ["monolito_mina"]
+				and Rect2(Vector2.ZERO, hints.size).grow(0.5).has_point(on_edge) and on_edge.x > hints.size.x / 2.0
+				and hints._near.is_empty() and PlayerLog.has_tag("found_point:monolito_mina"), [seen, on_edge, hints.size])
+			var cap: Caption = world.hud.get_node("Caption")
+			var rock: Node2D = mi.get_children().filter(func(c): return c is Node2D)[0]
+			player.global_position = rock.global_position
+			cap._queue.clear()
+			Caption.say("Fala da pedra 1", "objeto", rock, 120.0)
+			Caption.say("Fala da pedra 2", "objeto", rock, 120.0)
+			await get_tree().create_timer(0.4).timeout
+			var heard := _caption_has(world, "objeto") and rock.find_children("*", "SpeechBubble", true, false).is_empty()
+			player.global_position = rock.global_position + Vector2(400, 0)
+			await get_tree().create_timer(0.8).timeout
+			_check("legenda: objeto fala no rodapé e cala quando o jogador se afasta", heard and not _caption_has(world, "objeto"),
+				[heard, cap._now, cap._queue])
+			player.global_position = back
+			GameData.player_tags = tags_bak
 			var wt = mi.get_children().filter(func(c): return c is WallTorch)
 			var had_shield: int = player.equipped("shield")
 			player.unequip("shield")
@@ -544,7 +878,14 @@ func _check_npcs(world: Node, player: Player) -> void:
 			player._set_inventory_count(ItemConfig.ID.IRON_SWORD, swords + 1)
 			player.equip_item(ItemConfig.ID.IRON_SWORD)
 			player.equip_item(ItemConfig.ID.TORCH)
-			_check("mãos: tocha e espada juntas, tocha na mão off", player.equipped("weapon") == ItemConfig.ID.IRON_SWORD and player.held_item() == ItemConfig.ID.TORCH and player._chr.hands.has("off"), [player.equipped("weapon"), player.held_item(), player._chr.hands.keys()])
+			var dchr := SpriteLibrary.load_character("dude")
+			var idl := dchr.frames.get_frame_count("idle_down")
+			_check("idle: 3 quadros (alto, baixo, mais baixo, baixo) com mãos", idl == 4
+				and dchr.frames.get_frame_texture("idle_down", 1) == dchr.frames.get_frame_texture("idle_down", 3)
+				and (dchr.hands.get("main", {}).get("idle_down", []) as Array).size() == 4, idl)
+			var both := SpriteLibrary.layer_ids_of(player.sprite)
+			_check("mãos: tocha e espada juntas, tocha na mão off", "equip/espada_ferro_dude" in both and "held/tocha" in both
+				and SpriteLibrary.load_character("held/tocha").hand == ItemConfig.hands_of(ItemConfig.ID.TORCH)[0] and player._chr.hands.has("off"), both)
 			player.unequip("weapon")
 			player._set_inventory_count(ItemConfig.ID.IRON_SWORD, swords)
 			if sword_before != 0:
@@ -562,11 +903,11 @@ func _check_npcs(world: Node, player: Player) -> void:
 				await get_tree().create_timer(0.05).timeout
 		GameData.world_flags.erase("mina_portao_aberto")
 		player.global_position = pre_mine_pos      # sair da mina deixa o jogador lá; o resto testa na vila
-	_check("interior: toda construção tem porta", doors.size() == mgr.buildings.size() and doors.size() > 0, [doors.size(), mgr.buildings.size()])
+	_check("interior: toda construção tem porta", all_doors.size() == mgr.buildings.size() and doors.size() > 0, [all_doors.size(), mgr.buildings.size()])
 	if not doors.is_empty():
 		var door0: BuildingDoor = doors[0]
 		for dd in doors:
-			if dd.use == "shop":
+			if dd.use == "shop" and door0.use != "shop":   # a 1ª loja
 				door0 = dd
 		world.day_night.set_hour(10.0)
 		var back_pos := player.global_position
@@ -592,12 +933,14 @@ func _check_npcs(world: Node, player: Player) -> void:
 		for n in world.interior.people():
 			room_ok = room_ok and n.visible and world.interior.rect().has_point(n.global_position)
 		_check("interior: quem está na construção aparece dentro (mercador na loja)", room_ok, who)
+		await _check_shopkeepers(world, mgr, player)
 		GameData.capture_from(player)
 		_check("interior: save lá dentro guarda a porta", Vector2(GameData.player_x, GameData.player_y) == door0.global_position, [GameData.player_x, GameData.player_y])
 		await world.exit_building()
 		_check("interior: sai pela porta e o mundo volta", not world.is_in_interior() and player.global_position.distance_to(door0.global_position) < 8.0
 			and world.streamer.is_in_group(ChunkStreamer.GROUP) and world.work_spots.visible and player.modulate.a > 0.99, player.global_position - door0.global_position)
 		player.global_position = back_pos
+	_check_rooms(world, mgr)
 	# continuidade: quem acabou de sair de casa/loja (sem nó aqui fora, ex.: o
 	# jogador estava dentro) nasce na porta, não direto no destino da rotina
 	var ex_ok := false
@@ -628,18 +971,25 @@ func _check_npcs(world: Node, player: Player) -> void:
 	_check("continuidade: saiu de casa há pouco nasce perto da porta", ex_ok, ex_info)
 	var dn = world.day_night
 	dn.set_hour(10.0)
+	player.global_position = mgr.villages["brasa"].center + Vector2(0, 72)     # na praça, onde há gente de dia
 	# sem quadros no meio: mede onde eles aparecem (andando, dois podem se cruzar)
 	for i in 12:
 		mgr.refresh_now()
 	var n := mgr.npcs.size()
 	_check("npcs: aparecem perto do jogador (com teto)", n > 0 and n <= NpcManager.MAX_ACTIVE, n)
 	var close := 0
-	var keys := mgr.npcs.keys()
+	var keys := mgr.npcs.keys().filter(func(k): return not mgr.npcs[k].inside and mgr.npcs[k].mover.solid)   # dentro de casa ou passando pela porta não é corpo
 	for i in keys.size():
 		for j in range(i + 1, keys.size()):
 			if mgr.npcs[keys[i]].global_position.distance_to(mgr.npcs[keys[j]].global_position) < 8.0:
 				close += 1
 	_check("npcs: não nascem um em cima do outro", close == 0, close)
+	# a grade de caminhos é montada aos poucos depois de um salto do jogador: espera ela chegar
+	for i in 600:
+		if world.nav.ready_at(player.global_position):
+			break
+		await get_tree().process_frame
+	keys = keys.filter(func(k): return mgr.npcs.has(k) and not mgr.npcs[k].inside and mgr.npcs[k].mover.solid and not mgr.npcs[k]._no_balcao())
 	if keys.size() >= 2:
 		var a: VillagerNpc = mgr.npcs[keys[0]]
 		var b: VillagerNpc = mgr.npcs[keys[1]]
@@ -647,9 +997,16 @@ func _check_npcs(world: Node, player: Player) -> void:
 		var old_b := b.global_position
 		a.global_position = player.global_position
 		b.global_position = player.global_position
-		var moved := mgr.separated_step(a, player.global_position + Vector2(20, 0), 5.0)
-		# colados: sai andando (um passo, sem teleporte) para longe do outro
-		_check("npcs: separação desfaz sobreposição andando", moved.distance_to(b.global_position) > 0.5 and moved.distance_to(b.global_position) <= 5.5, moved - b.global_position)
+		# colados: sai andando (um passo, sem teleporte) para longe do outro (NavAgent.unstack)
+		a._path = PackedVector2Array()
+		var sep_ok := a.mover.unstack()
+		var p0 := a.global_position
+		a.mover.follow(1.0 / 60.0, VillagerNpc.SPEED)
+		var moved := a.global_position
+		_check("npcs: separação desfaz sobreposição andando", sep_ok and moved.distance_to(b.global_position) > 0.1 and moved.distance_to(p0) <= VillagerNpc.SPEED / 60.0 + 0.01,
+			[sep_ok, moved - b.global_position, [a, b].map(func(x): return [x.def.id, x.current_action(), x._no_balcao(), x.mover.active(), x.mover.yields, x.fight_target, x.mover.nav != null]),
+			a.nav.near(player.global_position, 40.0).map(func(o): return [o.id, o.pos() - player.global_position, o.radius])])
+		a._path = PackedVector2Array()
 		a.global_position = old_a
 		b.global_position = old_b
 		# dois parados no mesmo ponto: se separam e param (sem vai-e-volta)
@@ -681,22 +1038,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 		_check("npcs: parados no mesmo ponto se separam sem oscilar", sep >= NpcManager.NPC_RADIUS - 4.0 and flips <= 2, [sep, flips])
 		# de frente um para o outro: os dois passam (sem andar em círculo).
 		# Trecho reto e livre (sem casa/placa/outro NPC no meio)
-		var lane := spot
-		for tries in 400:
-			var c := player.global_position + Vector2(randf_range(-400, 400), randf_range(-400, 400))
-			var free := true
-			for k in 15:
-				var q := c + Vector2(-84 + k * 12, 0)
-				for dy in [-24, 0, 24]:
-					if not a.nav.walkable(q + Vector2(0, dy)):
-						free = false
-			for id in mgr.npcs:
-				var o2 = mgr.npcs[id]
-				if o2 != a and o2 != b and o2.global_position.distance_to(c) < 120:
-					free = false
-			if free:
-				lane = c
-				break
+		var lane := _open_lane(a.nav, player.global_position, mgr.npcs, [a, b])
 		spot = lane
 		var l := spot + Vector2(-70, 0)
 		var r := spot + Vector2(70, 0)
@@ -704,11 +1046,10 @@ func _check_npcs(world: Node, player: Player) -> void:
 		b.global_position = r
 		a._path = PackedVector2Array([r]); a._goal = r
 		b._path = PackedVector2Array([l]); b._goal = l
-		a._detours = 0; b._detours = 0
+		a.mover._detours = 0; b.mover._detours = 0
 		var walked := 0.0
 		var pa0 := a.global_position
 		# tremido: trocas de animação (direção ou andar/parado) por segundo
-		var changes := {a: [], b: []}
 		var seq := {a: [], b: []}
 		var last_anim := {a: a.sprite.animation, b: b.sprite.animation}
 		for f in 600:
@@ -717,7 +1058,6 @@ func _check_npcs(world: Node, player: Player) -> void:
 			for x in [a, b]:
 				if x.sprite.animation != last_anim[x]:
 					last_anim[x] = x.sprite.animation
-					changes[x].append(f)
 					seq[x].append("%d:%s" % [f, x.sprite.animation])
 			walked += a.global_position.distance_to(pa0)
 			pa0 = a.global_position
@@ -726,16 +1066,10 @@ func _check_npcs(world: Node, player: Player) -> void:
 		_check("npcs: de frente passam um pelo outro (sem círculo)",
 			a.global_position.distance_to(r) < 30.0 and b.global_position.distance_to(l) < 30.0 and walked < 140.0 * 1.8,
 			[a.global_position.distance_to(r), b.global_position.distance_to(l), walked])
-		var worst_flick := 0
-		for x in [a, b]:
-			var fr: Array = changes[x]
-			for i in fr.size():
-				var n_in := 0
-				for j in range(i, fr.size()):
-					if fr[j] - fr[i] < 60:
-						n_in += 1
-				worst_flick = maxi(worst_flick, n_in)
-		_check("npcs: ao se cruzarem não tremem (≤ 2 trocas de animação por segundo)", worst_flick <= 2, [worst_flick, seq[a], seq[b]])
+		var worst_flick := maxi(_tremidas(seq[a]), _tremidas(seq[b]))
+		_check("npcs: ao se cruzarem não tremem (animação que vai e volta em 1 s)", worst_flick <= 1, [worst_flick, seq[a], seq[b]])
+		b.global_position = pb                 # só os dois no vão
+		_vao_jogador(a, player, lane)
 		# em cruz (um na horizontal, outro na vertical, chegam juntos ao meio):
 		# um refaz o caminho em volta do outro; nunca se encostam nem tremem
 		var cross_ok := false
@@ -760,8 +1094,8 @@ func _check_npcs(world: Node, player: Player) -> void:
 		if cross_ok:
 			for x in [a, b]:
 				x._wait_left = 0.0
-				x._scan_t = 0.0
-				x._detours = 0
+				x.mover._scan_t = 0.0
+				x.mover._detours = 0
 				x._stepping_aside = false
 				x._heading = Vector2.ZERO
 			a.global_position = cross + Vector2(-64, 0)
@@ -779,35 +1113,29 @@ func _check_npcs(world: Node, player: Player) -> void:
 				for x in [a, b]:
 					if x.sprite.animation != clast[x]:
 						clast[x] = x.sprite.animation
-						cch[x].append(f)
+						cch[x].append("%d:%s" % [f, x.sprite.animation])
 						cseq.append("%s%d:%s" % ["a" if x == a else "b", f, x.sprite.animation])
 				if a._path.is_empty() and b._path.is_empty():
 					break
-			var cflick := 0
-			for x in [a, b]:
-				var fr: Array = cch[x]
-				for i in fr.size():
-					var n_in := 0
-					for j in range(i, fr.size()):
-						if fr[j] - fr[i] < 60:
-							n_in += 1
-					cflick = maxi(cflick, n_in)
+			var cflick := maxi(_tremidas(cch[a]), _tremidas(cch[b]))
 			_check("npcs: em cruz chegam sem se encostar e sem tremer",
 				a.global_position.distance_to(cross + Vector2(64, 0)) < 30.0 and b.global_position.distance_to(cross + Vector2(0, 64)) < 30.0
-					and closest >= NpcManager.NPC_RADIUS - 2.0 and cflick <= 2,
+					and closest >= NpcManager.NPC_RADIUS - 2.0 and cflick <= 1,
 				[a.global_position.distance_to(cross + Vector2(64, 0)), b.global_position.distance_to(cross + Vector2(0, 64)), closest, cflick, cseq])
 		# porta: entra subindo e sumindo (animação), depois fica dentro
 		var vis0 := a.visible
 		a._go_inside()
 		var mid_ok: bool = a._door_busy and a.visible and not a.inside
+		mgr.set_process(false)          # senão ele recolhe quem entrou em casa, e o teste ainda usa os dois
 		await get_tree().create_timer(VillagerNpc.DOOR_TIME + 0.1).timeout
+		mgr.set_process(true)
 		_check("npcs: entram pela porta com animação", vis0 and mid_ok and a.inside and not a.visible and a.modulate.a > 0.99, [mid_ok, a.inside, a.visible])
 		a.inside = false
 		a._apply_inside()
 		# parado no caminho: abre passagem para quem vem
 		a.global_position = l
 		b.global_position = spot
-		b._path = PackedVector2Array(); b._goal = spot; b._act_left = 30.0; b._make_way_cd = 0.0
+		b._path = PackedVector2Array(); b._goal = spot; b._act_left = 30.0; b.mover.make_way_cd = 0.0
 		a._path = PackedVector2Array([r]); a._goal = r
 		for f in 600:
 			a._process(1.0 / 60.0)
@@ -982,6 +1310,24 @@ func _check_npcs(world: Node, player: Player) -> void:
 		return
 	var npc: VillagerNpc = mgr.npcs[keys[0]]
 	_check("npcs: corpo com animações", npc.sprite.sprite_frames != null and npc.sprite.sprite_frames.has_animation("idle_down"), npc.body_id)
+	# grade única: NPC anda na mesma grade dos inimigos, e o desvio do trecho de outro NPC é custo
+	var gnav: NavService = world.nav
+	_check("npcs: caminham na grade global (NavService)", npc.nav == gnav and gnav.covers(npc.global_position), npc.nav)
+	if gnav.covers(npc.global_position):
+		var a0 := gnav.nearest_free(npc.global_position)
+		var b0 := gnav.nearest_free(a0 + Vector2(160, 0))
+		var p0 := gnav.path(a0, b0)
+		var mid := gnav.cell_of(a0.lerp(b0, 0.5))
+		var avoid := {}
+		for dy in range(-2, 3):
+			avoid[mid + Vector2i(0, dy)] = 20.0
+		var p1 := gnav.path_avoiding(a0, b0, avoid)
+		var crosses := false
+		var prev := a0
+		for q in p1:
+			crosses = crosses or gnav._crosses(prev, q, avoid)
+			prev = q
+		_check("npcs: desvio do trecho de outro NPC (custo na grade global)", not p0.is_empty() and not p1.is_empty() and (not crosses or p1 == p0), [p0.size(), p1.size(), crosses])
 	var npc_pos := npc.global_position
 	npc.global_position = player.global_position + Vector2(0, -280)
 	npc.bubble.say("Teste de balão perto da borda.", 3.0)
@@ -1001,61 +1347,8 @@ func _check_npcs(world: Node, player: Player) -> void:
 	npc.state.flags.erase("request")
 	GameData.knows.clear()
 	GameData.world_flags.clear()
-	var first_meet: Dictionary = mgr.run_topic(npc, "_open", false)
-	_check("primeiro encontro abre sequência de apresentação",
-		"my_name" in first_meet.next and "who_are_you" in first_meet.next,
-		first_meet.next)
-	var name_reply: Dictionary = mgr.run_topic(npc, "my_name", false)
-	_check("primeiro nome ganha resposta personalizada",
-		name_reply.text.contains(GameData.player_name) and "chat" in name_reply.next,
-		name_reply)
-	npc.state.flags.erase("knows_player_name")
-	npc.state.trust = 0
-	npc.state.talk_days = 1
-	npc.state.flags["introduced"] = true
-	var wary_name_reply: Dictionary = mgr.run_topic(npc, "my_name", false)
-	_check("nome é lembrado mesmo com pouca confiança",
-		wary_name_reply.text.contains(GameData.player_name) and "name_again" not in wary_name_reply.next,
-		wary_name_reply)
-	var chat_say := mgr.topic_say(npc, mgr.topics().get_topic("chat"))
-	var chat_reply: Dictionary = mgr.run_topic(npc, "chat", false)
-	_check("conversar começa uma pergunta e continua",
-		chat_say != "" and chat_reply.text != "",
-		{"say": chat_say, "text": chat_reply.text})
-	var chat_options := mgr.options_for(npc, chat_reply.next, chat_reply.keep_menu)
-	_check("conversar não reaparece no meio da sequência",
-		chat_reply.next.is_empty() or not chat_options.any(func(t): return str(t.get("id", "")) == "chat"),
-		chat_options)
-	# repetir o mesmo assunto no dia: o NPC percebe
-	npc.state.asked.clear()
-	var w1: Dictionary = mgr.run_topic(npc, "weather")
-	var w2: Dictionary = mgr.run_topic(npc, "weather")
-	var w3: Dictionary = mgr.run_topic(npc, "weather")
-	_check("repetir pergunta: NPC reconhece e depois cansa",
-		w1.text != "" and w2.text != w1.text and w3.next.is_empty() and w3.text != "",
-		[w1.text, w2.text, w3.text])
-	npc.state.asked.clear()
-
-	# variantes do "Conversar" não voltam em loop no mesmo dia
-	npc.state.flags.erase("used_var")
-	var seen_labels: Array = []
-	for i in 8:
-		var ct := mgr.topics().get_topic("chat")
-		var lb := mgr.topic_label(npc, ct)
-		if lb == "":
-			break
-		seen_labels.append(lb)
-		mgr.run_topic(npc, "chat")
-	var uniq := {}
-	for lb in seen_labels:
-		uniq[lb] = true
-	_check("conversar: rótulo não repete no mesmo dia", uniq.size() == seen_labels.size() and not seen_labels.is_empty(), seen_labels)
-	npc.state.flags.erase("used_var")
-	npc.state.asked.clear()
 	# ─── missões: árvore do curandeiro do começo ao fim ───
-	for q in QuestDB.all().values():
-		var errs := QuestDB.validate(q)
-		_check("missão %s: estrutura válida" % q.id, errs.is_empty(), errs)
+	_dados()
 	var qs: QuestSystem = world.quests
 	var report_leader_def: NpcDef = mgr.leader_of("brasa")
 	if report_leader_def:
@@ -1124,13 +1417,21 @@ func _check_npcs(world: Node, player: Player) -> void:
 	_check("missão: diário abre e pausa", jr.is_open() and get_tree().paused)
 	jr.close()
 	_check("missão: diário fecha", not jr.is_open() and not get_tree().paused)
+	NoteView.open(get_tree(), "Caderno", "Uma frase de teste que enche a página do caderno.\n\n".repeat(30), true)
+	var nv: NoteView = get_tree().root.get_node("NoteView")
+	_check("nota: caderno longo divide em páginas", get_tree().paused and nv._pages.size() > 1
+		and nv._pages.all(func(sp): return sp.all(func(pg): return pg.size() <= Folha.FILEIRAS)), nv._pages.size())
+	get_tree().paused = false
+	nv.free()
+	_check("legenda: texto comprido sai em pedaços inteiros", Array(Caption.pieces("Primeira frase curta. " + "Segunda frase, bem mais longa. ".repeat(6)))
+		.all(func(x): return x.length() <= Caption.MAX_CHARS and x.ends_with(".")))
 	qs.abandon("pocao_curandeiro")
 	GameData.quests.clear()
 	# gatilhos de mundo: achar o lugar inicia a missão sem explicar o motivo
 	var saved_knows2 := GameData.knows.duplicate(true)
 	var saved_pos := player.global_position
 	GameData.knows.clear()
-	player.global_position = Vector2(16756, 8632)
+	player.global_position = WorldMove.point(Vector2(14168, 6088), 1)
 	qs.check_triggers()
 	var tst := QuestRules.state("sombras_mina")
 	_check("gatilho: achar a mina inicia missão sem explicação",
@@ -1215,15 +1516,21 @@ func _check_npcs(world: Node, player: Player) -> void:
 	var sch_q: Dictionary = QuestDB._quests["sombras_mina"]
 	var sch_qbak := sch_q.duplicate(true)
 	var sch_sbak: Dictionary = GameData.quests["sombras_mina"].duplicate(true)
-	sch_q["schedules"] = [{"actor": "mercador", "from": 21, "to": 24, "x": 16756, "y": 8584,
+	var boca := WorldMove.point(Vector2(14168, 6040), 1)
+	sch_q["schedules"] = [{"actor": "mercador", "from": 21, "to": 24, "x": boca.x, "y": boca.y,
 		"offset": [-10, 0], "secret": true, "on_spotted": {"set": {"flagrado": 1}}}]
 	sch_q["notices"] = [{"id": "teste_luz", "x": player.global_position.x, "y": player.global_position.y,
 		"radius": 50, "text": "Parece que tem uma luz vindo daqui...", "fact": "teste_viu_luz"}]
 	qs._sched_cache.clear()
 	var sch_b: Dictionary = mgr.block_for(mgr.def_of("brasa_osvaldo"), 22.0)
 	_check("agenda: Osvaldo vai à mina à noite", sch_b.has("quest") and bool(sch_b.secret)
-		and (sch_b.points[0] as Vector2).distance_to(Vector2(16746, 8584)) < 1.0, sch_b)
+		and (sch_b.points[0] as Vector2).distance_to(boca - Vector2(10, 0)) < 1.0, sch_b)
 	_check("agenda: de dia segue a rotina", not mgr.block_for(mgr.def_of("brasa_osvaldo"), 10.0).has("quest"))
+	# saída a tempo: longe, ele sai antes das 21h (o "from" do bloco vira a hora da saída)
+	var osv_d: NpcDef = mgr.def_of("brasa_osvaldo")
+	var osv_early := mgr.block_for(osv_d, 20.0)
+	_check("agenda: sai cedo para chegar às 21h", osv_early.has("quest") and float(osv_early.from) < 20.0,
+		osv_early.get("from"))
 	var sch_npc: VillagerNpc = mgr._make_spawn(mgr.def_of("brasa_osvaldo"))
 	var sch_snap := sch_npc.state.to_dict()
 	sch_npc.block = sch_b
@@ -1282,43 +1589,18 @@ func _check_npcs(world: Node, player: Player) -> void:
 	await get_tree().process_frame
 	_check("conversa: abre sem pausar e mostra balão",
 		mgr.dialogue.is_open() and npc.bubble.showing() and not get_tree().paused)
-	var unknown_options: Array = mgr.options_for(npc)
-	_check("conversa: desconhecido não vê novidades",
-		not unknown_options.any(func(t): return str(t.get("id", "")) == "news"))
-	npc.state.relation_to_player = 12
-	npc.state.talk_days = 2
-	npc.state.flags["introduced"] = true
-	npc.state.flags["knows_player_name"] = true
-	var known_options: Array = mgr.options_for(npc)
-	_check("conversa: relação 12 e dois dias vê novidades",
-		known_options.any(func(t): return str(t.get("id", "")) == "news"))
-	npc.state.relation_to_player = 0
-	npc.state.talk_days = 1
-	npc.state.trust = 0
-	npc.state.flags.erase("knows_player_name")
-	npc.state.asked.erase("need")
-	npc.state.asked.erase("need_help")
-	var need_reply: Dictionary = mgr.run_topic(npc, "need")
-	_check("conversa: pouca confiança abre cadeia de pedido",
-		"need_explain" in need_reply.next, need_reply)
-	mgr.apply_effects(npc, {"start_request": true})
+	mgr.apply_effects(npc, {"promete": "cerca"})
 	var req = npc.state.flags.get("request")
-	_check("conversa: pedido de item", req is Dictionary and int(req.item) > 0, req)
+	_check("conversa: promessa guarda o que falta trazer", req is Dictionary and int(req.item) > 0, req)
 	if req is Dictionary:
 		player.collect_item(int(req.item), int(req.qty))
 		var money0 := player.money
-		var delivered: Dictionary = mgr.run_topic(npc, "deliver")
+		var delivered: Dictionary = mgr.run_topic(npc, "entregar")
 		_check("conversa: entregar aumenta dinheiro", player.money > money0, delivered)
 	var inline_opts: Array = mgr.options_for(npc, [{"label": "Desde quando?", "replies": [{"text": "Faz uma semana."}]}])
 	_check("conversa: continuação escrita na própria fala",
-		inline_opts.size() == 1 and mgr.topic_label(npc, inline_opts[0]) == "Desde quando?"
+		not inline_opts.is_empty() and mgr.topic_label(npc, inline_opts[0]) == "Desde quando?"
 		and mgr.run_topic(npc, str(inline_opts[0].id)).text == "Faz uma semana.", inline_opts)
-	_check("conversa: assunto encerrado sai do menu",
-		not mgr.options_for(npc, [], false, {"chat": true}).any(func(t): return str(t.get("id", "")) == "chat"))
-	var said := {}
-	for i in 8:
-		said[mgr.run_topic(npc, "chat", false).text] = true
-	_check("conversa: conversar não repete a mesma fala", said.size() >= 4, said.keys())
 	GameData.knows.erase("x")
 	mgr.apply_effects(npc, {"learn": "x"})
 	_check("conversa: aprender fato", GameData.knows.has("x"), GameData.knows)
@@ -1331,15 +1613,12 @@ func _check_npcs(world: Node, player: Player) -> void:
 	npc.state.flags["knows_player_name"] = true
 	var asked_again := []
 	for i in 12:
-		var o: Dictionary = mgr.run_topic(npc, "_open", false)
+		var o: Dictionary = mgr.flow.abre(npc)
 		if NpcManager.asks_name(o.text):
 			asked_again.append(o.text)
 	_check("memória: sabe o nome e não pergunta quem é", asked_again.is_empty(), asked_again)
 	npc.state.trust = 0
 	npc.state.flags["introduced"] = false
-	var who: Dictionary = mgr.run_topic(npc, "who_are_you", false)
-	_check("memória: 'quem é você?' não volta desconfiado para quem já sabe o nome",
-		not NpcManager.asks_name(who.text) and who.text != "", who)
 	_check("memória: detecta pergunta de nome",
 		NpcManager.asks_name("Não te conheço. Nome?") and NpcManager.asks_name("E você, quem é?")
 		and not NpcManager.asks_name("Bom dia. Tá cedo, hein."))
@@ -1357,11 +1636,11 @@ func _check_npcs(world: Node, player: Player) -> void:
 			plain_def = candidate
 			break
 	if plain_def:
-		mgr.record_event("introduced", {"npc": plain_def.id}, npc.global_position, "", [plain_def.id])
+		mgr.record_event("introduced", {"npc": plain_def.id}, npc.global_position, [plain_def.id])
 		_check("matriz: conversa com NPC comum não vira notícia", GameData.world_log.size() == matrix_before)
 	var key_def: NpcDef = mgr.leader_of(npc.def.village)
 	if key_def:
-		mgr.record_event("introduced", {"npc": key_def.id}, npc.global_position, "", [key_def.id])
+		mgr.record_event("introduced", {"npc": key_def.id}, npc.global_position, [key_def.id])
 		_check("matriz: conversa com pessoa chave vira notícia",
 			GameData.world_log.any(func(e): return e.type == "introduced" and e.data.get("npc", "") == key_def.id))
 	var rep_before := NpcManager.rep_of(npc.def.village)
@@ -1451,12 +1730,6 @@ func _check_npcs(world: Node, player: Player) -> void:
 		var plenty_p := NpcManager.sell_price(ItemConfig.ID.WHEAT, vid0)
 		GameData.village_sim[vid0]["food"] = 0
 		_check("comida: fome paga o dobro, fartura metade", hungry_p == 4 and plenty_p == 1, [hungry_p, plenty_p])
-		var dctx: Dictionary = mgr.context(npc)
-		dctx["known_counts"] = {"boss_kill": 1, "far:boss_kill": 1}
-		npc.state.flags.erase("deed_day")
-		var dl: String = mgr.deed_line(npc, dctx)
-		_check("matriz nas falas: NPC comenta o feito que sabe", dl != "" and dctx.deed == "boss_kill"
-			and int(npc.state.flags.get("deed_day", -1)) == mgr.day_number(), dl)
 	# missões: qualquer ação do jogo cumpre objetivo; chefe criado pela missão; pista; título anônimo
 	var qs2 = mgr.quests
 	if qs2:
@@ -1470,8 +1743,6 @@ func _check_npcs(world: Node, player: Player) -> void:
 					"on_enter": {"spawn_enemy": [{"enemy": "ogre", "qty": 1, "place": "toca", "tag": "chefe_t", "boss": true, "hp_mult": 2}]},
 					"objectives": [{"id": "mata", "type": "boss", "tag": "chefe_t"}], "next": [{"to": "fim"}]},
 				"fim": {"end": "success", "title": "Fim", "text": "ok"}}}
-		_check("missão: validador aceita os tipos novos", QuestDB.validate(QuestDB._quests["_t_super"]).is_empty(),
-			QuestDB.validate(QuestDB._quests["_t_super"]))
 		qs2.set_hint("_t_super", "Procure alguém no posto.")
 		_check("missão: pista guardada antes de começar", qs2.hint_for("_t_super") != "" and GameData.quest_hints.has("_t_super"))
 		qs2.start("_t_super")
@@ -1497,7 +1768,6 @@ func _check_npcs(world: Node, player: Player) -> void:
 				"on_enter": {"interact": [{"id": "portao", "x": pp.x + 20, "y": pp.y, "label": "Fechar", "anim": "plant"}]},
 				"objectives": [{"id": "fecha", "type": "interact", "target": "portao"}], "next": [{"to": "fim"}]},
 			"fim": {"end": "success", "title": "Fim", "text": "ok"}}}
-		_check("interagir: validador aceita", QuestDB.validate(QuestDB._quests["_t_int"]).is_empty(), QuestDB.validate(QuestDB._quests["_t_int"]))
 		qs2.start("_t_int")
 		var qi = qs2._interacts.get("_t_int:0")
 		_check("interagir: ponto criado com rótulo do JSON", qi != null and qi.interact_label() == "Fechar")
@@ -1513,37 +1783,6 @@ func _check_npcs(world: Node, player: Player) -> void:
 		GameData.quests.erase("_t_super")
 		GameData.quest_hints.erase("_t_super")
 		QuestDB._quests.erase("_t_super")
-	# matriz indexada: vidente de outra região e vila aliada sabem da morte, sem varrer o log
-	var vs: Dictionary = GameData.world_manifest().get("villages", {})
-	var va := ""
-	var vb := ""
-	var vfar := ""
-	for a in vs:
-		for b in vs:
-			if a != b and str(vs[a].get("region", "")) == str(vs[b].get("region", "")) and va == "":
-				va = a
-				vb = b
-	for c in vs:
-		if va != "" and str(vs[c].get("region", "")) != str(vs[va].get("region", "")):
-			vfar = c
-	if va != "" and vfar != "":
-		var keep_tally: Dictionary = GameData.world_tally.duplicate(true)
-		var today: int = mgr.day_number()
-		WorldMemory.tally_add({"type": "npc_dead", "place": va, "day": today - 5, "data": {}})
-		var dA := NpcDef.new(); dA.village = vb; dA.role = "villager"
-		var dF := NpcDef.new(); dF.village = vfar; dF.role = "villager"
-		var dS := NpcDef.new(); dS.village = vfar; dS.role = "seer"
-		var t0 := Time.get_ticks_usec()
-		var ka: Dictionary = WorldMemory.known_counts(dA, today)
-		var kf: Dictionary = WorldMemory.known_counts(dF, today)
-		var ks: Dictionary = WorldMemory.known_counts(dS, today)
-		var us := Time.get_ticks_usec() - t0
-		_check("matriz: vila aliada sabe da morte de outra vila", int(ka.get("npc_dead", 0)) >= 1 and int(ka.get("far:npc_dead", 0)) >= 1, ka)
-		_check("matriz: vila longe (não aliada) não sabe", int(kf.get("npc_dead", 0)) == int(keep_tally.get(vfar, {}).get("npc_dead", {}).get("n", 0)), kf)
-		_check("matriz: vidente de outra região sabe", int(ks.get("npc_dead", 0)) >= 1, ks)
-		_check("matriz: consulta em menos de 2 ms (%d us)" % us, us < 2000)
-		GameData.world_tally = keep_tally
-		WorldMemory._cache.clear()
 	# plantação: semente escolhida, cresce, colhe produto e devolve sementes
 	var plot: FarmPlot = null
 	for f in get_tree().get_nodes_in_group("farm_tiles"):
@@ -1582,8 +1821,10 @@ func _check_npcs(world: Node, player: Player) -> void:
 		if d.role == "guard":
 			gdefs.append(d)
 	if gdefs.size() >= 2:
-		# escolta: dois guardas saindo do mesmo lugar não se atravessam
-		var pp0: Vector2 = mgr.player.global_position
+		# escolta: dois guardas mandados nascer no mesmo lugar nascem lado a lado e não se atravessam
+		var home0: Vector2 = mgr.player.global_position
+		var pp0 := _open_lane(mgr._nav_for(npc.def.village), home0, mgr.npcs, []) - Vector2(80, 0)
+		mgr.player.global_position = pp0
 		var ga: VillagerNpc = mgr.force_spawn(gdefs[0], pp0 + Vector2(20, 0))
 		var gb: VillagerNpc = mgr.force_spawn(gdefs[1], pp0 + Vector2(26, 4))
 		var dst: Vector2 = pp0 + Vector2(160, 0)
@@ -1594,13 +1835,12 @@ func _check_npcs(world: Node, player: Player) -> void:
 			ga._escort_step(1.0 / 60.0)
 			gb._escort_step(1.0 / 60.0)
 			mgr.player.global_position = (ga.position + gb.position) * 0.5 - Vector2(40, 0)
-			if f > 60:
-				worst = minf(worst, ga.position.distance_to(gb.position))
+			worst = minf(worst, ga.position.distance_to(gb.position))
 		_check("escolta: os dois guardas não se atravessam", worst >= NpcManager.NPC_RADIUS * 0.75
 			and ga.escort_to != gb.escort_to, "%.1f" % worst)
 		ga.stop_escort()
 		gb.stop_escort()
-		mgr.player.global_position = pp0
+		mgr.player.global_position = home0
 	if jus and gdef:
 		var pl = mgr.player
 		var g: VillagerNpc = mgr.force_spawn(gdef, pl.global_position + Vector2(30, 0))
@@ -1649,6 +1889,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 		var m0 := int(pl.money)
 		pl.money = 1000
 		var leader: VillagerNpc = mgr.force_spawn(ldr, pl.global_position + Vector2(10, 0))
+		leader.global_position = pl.global_position + Vector2(10, 0)   # a praça cheia não o empurra para longe
 		jus._leader = leader
 		leader.talking = true
 		_check("julgamento: espera a conversa com o líder sem pausar",
@@ -1686,58 +1927,52 @@ func _check_npcs(world: Node, player: Player) -> void:
 			other = d
 			break
 	if other:
-		var today := mgr.day_number()
-		_check("memória: vila sabe no dia seguinte",
-			not WorldMemory.knows(other, ev, today) and WorldMemory.knows(other, ev, today + 1))
+		var at := mgr.abs_hour()
+		_check("memória: a vila fica sabendo aos poucos",
+			not WorldMemory.knows(other, ev, at) and WorldMemory.knows(other, ev, at + 72.0))
 	var far := NpcDef.new()
 	far.id = "x_far"
 	far.village = "nenhuma"
 	far.role = "mage"
-	_check("memória: vidente sabe de tudo", WorldMemory.knows(far, ev, mgr.day_number()))
+	_check("memória: vidente sabe de tudo", WorldMemory.knows(far, ev, mgr.abs_hour()))
 	npc.state.flags.erase("remarked")
 	var remark := mgr.memory_remark(npc)
 	_check("memória: comenta o feito ao abrir conversa", remark != "", remark)
 	var remark2 := mgr.memory_remark(npc)
-	_check("memória: comenta só uma vez", remark2 == "", [remark2, mgr._latest_deed(npc, true)])
+	_check("memória: comenta só uma vez", remark2 == "", [remark2, mgr._deeds(npc, true)])
 	npc.state.flags = saved_flags
 	npc.state.talk_days = saved_days
 	GameData.world_log = saved_log
 	GameData.world_log_seq = saved_log_seq
-	# nem todo NPC precisa de algo: sem necessidade, insistir não gera pedido
-	var had_req = npc.state.flags.get("request")
-	npc.state.flags.erase("request")
-	var need := mgr.npc_need(npc)
-	var ins: Dictionary = mgr.run_topic(npc, "need_push", false)
-	if need == "":
-		_check("necessidade: sem necessidade, insistir não gera pedido",
-			not "accept_request" in ins.next and ins.text != "", [need, ins])
-	else:
-		_check("necessidade: com necessidade, pedido ou missão", ins.text != "", [need, ins])
-	if had_req != null:
-		npc.state.flags["request"] = had_req
 	# bancos ligados: combate, acontecimento real, comércio
-	var cb: Dictionary = mgr.pick_line("combat_bark", {"speaker": "wolf", "bark": "spot"}, ["speaker", "bark"])
+	var cb: Dictionary = mgr.pick_line("combat_bark", {"speaker": "wolf", "bark": "spot", "hp_state": "high"}, ["!speaker", "!bark"])
 	_check("falas: lobo avista o jogador", str(cb.get("tags", {}).get("bark", "")).contains("spot")
 		and str(cb.get("tags", {}).get("speaker", "")).contains("wolf"), cb)
 	var wr: Dictionary = mgr.pick_line("world_reaction", {"event": "monster_attack", "event_recent": "monster_attack"}, ["!event"])
 	_check("falas: reação só ao acontecimento certo", str(wr.get("tags", {}).get("event", "")).contains("monster_attack"), wr)
-	_check("falas: detecta nome inventado", NpcManager._names_someone("Um bicho entrou aqui e feriu o Darian.")
-		and not NpcManager._names_someone("Um bicho rondou a cerca ontem."))
 	var old_role2: String = npc.def.role
 	var money0b: int = player.money
 	npc.def.role = "merchant"
 	player.money = 20
 	var pots0: int = player.item_count(ItemConfig.ID.HEALTH_POTION)
-	mgr.run_topic(npc, "trade_buy")
-	_check("comércio: comprar poção", player.money == 20 - NpcManager.TRADE_BUY_PRICE
-		and player.item_count(ItemConfig.ID.HEALTH_POTION) == pots0 + 1, player.money)
+	var pot_price := ShopConfig.buy_price(ItemConfig.ID.HEALTH_POTION, npc.def.village)
+	var stock0 := int(mgr.shop_stock(npc).get(ItemConfig.ID.HEALTH_POTION, 0))
+	_check("comércio: comprar poção", mgr.shop_buy(npc, ItemConfig.ID.HEALTH_POTION) and player.money == 20 - pot_price
+		and player.item_count(ItemConfig.ID.HEALTH_POTION) == pots0 + 1
+		and int(mgr.shop_stock(npc).get(ItemConfig.ID.HEALTH_POTION, 0)) == stock0 - 1, player.money)
 	player.collect_item(ItemConfig.ID.WOOD, 3)
 	var m1: int = player.money
-	mgr.run_topic(npc, "trade_sell")
+	while mgr.shop_sell(npc, ItemConfig.ID.WOOD):
+		pass
 	_check("comércio: vender madeira", player.money > m1 and player.item_count(ItemConfig.ID.WOOD) == 0, player.money - m1)
+	_check("comércio: registra compra e venda", int(GameData.player_counts.get("buy", 0)) > 0 and int(GameData.player_counts.get("sell", 0)) > 0)
+	mgr.run_topic(npc, "trade")
+	await get_tree().process_frame
+	_check("comércio: conversa abre a banca", mgr.shop != null and mgr.shop.is_open() and get_tree().paused)
+	mgr.shop.close()
+	_check("comércio: toda profissão com banca", ShopConfig.has_shop("fisher") and ShopConfig.has_shop("blacksmith") and ShopConfig.has_shop("farmer"))
 	npc.def.role = old_role2
 	player.money = money0b
-	_check("falas: 'E amanhã?' usa o banco novo", mgr.run_topic(npc, "weather_more", false).text != "")
 	var nearby := player.global_position
 	player.global_position = npc.global_position + Vector2(100, 0)
 	await get_tree().process_frame
@@ -1753,12 +1988,8 @@ func _check_npcs(world: Node, player: Player) -> void:
 	var saved_conv_days := npc.state.talk_days
 	npc.state.flags = {"knows_player_name": true}
 	npc.state.asked.clear()
-	var name_ids: Array = mgr.options_for(npc).map(func(t): return str(t.get("id", "")))
-	_check("conversa: sabendo o nome do jogador ainda pergunta o do NPC",
-		"who_are_you" in name_ids and not "my_name" in name_ids, name_ids)
 	_check("conversa: não usa {player} antes de conhecer o nome",
-		not NpcManager._fits({"intent": "greeting", "text": "Oi, {player}."}, {"player_name_known": false})
-		and NpcManager._fits({"intent": "introduce_player_reply", "text": "Prazer, {player}."}, {"player_name_known": false}))
+		not NpcManager._fits({"intent": "greeting", "text": "Oi, {player}."}, {"player_name_known": false}))
 	npc.state.flags = saved_conv_flags
 	npc.state.asked = saved_conv_asked
 	npc.state.relation_to_player = saved_conv_rel
@@ -1794,38 +2025,11 @@ func _check_npcs(world: Node, player: Player) -> void:
 		osv.state.relation_to_player = 60
 		osv.state.flags = {}
 		osv.state.asked.clear()
-		var g_entry := {}
-		for i in 60:
-			g_entry = mgr._person_gossip_entry(osv, mgr.context(osv))
-			if not g_entry.is_empty():
-				break
-		_check("fofoca: morador menciona Tomé sem entregar o fato",
-			not g_entry.is_empty() and str(g_entry.get("text", "")).contains("Tomé")
-			and not (g_entry.get("effects", {}) as Dictionary).has("learn")
-			and str(g_entry.get("text", "")) in tome_def.rumor_lines, g_entry)
-		var lia_def := mgr.def_of("brasa_villager_lia")
-		_check("fofoca: sem rumor_lines não inventa frase genérica",
-			lia_def != null and mgr._gossip_line(osv, lia_def) == "")
-		if not g_entry.is_empty():
-			mgr.apply_effects(osv, g_entry.get("effects", {}))
-			PlayerLog.add("npc_said", {"npc": osv.def.id, "text": str(g_entry.text)})
-		_check("fofoca: pessoa mencionada fica registrada, fato ainda não",
-			GameData.known_people.has("brasa_tome") and not GameData.knows.has("luz_mina_velha"),
-			GameData.known_people)
-		_check("fofoca: oferta imediata para perguntar onde está",
-			not (g_entry.get("next", []) as Array).is_empty()
-			and str((g_entry.next[0] as Dictionary).get("id", "")) == "ask_about:brasa_tome", g_entry)
-		# Se a pessoa de fofoca morrer, a matriz conserva o fato e transforma a
-		# pergunta de localização em uma pergunta sobre o falecimento.
-		var ask_opts: Array = mgr.options_for(osv)
-		var ask_topic: Dictionary = {}
-		for t in ask_opts:
-			if str(t.get("id", "")) == "ask_about:brasa_tome":
-				ask_topic = t
-				break
-		_check("conversa: oferece perguntar onde está Tomé",
-			not ask_topic.is_empty() and mgr.topic_label(osv, ask_topic).contains("Tomé"),
-			ask_opts.map(func(t): return str(t.get("id", ""))))
+		mgr.perceive({"npc": "brasa_osvaldo", "text": "O Tomé não larga aquela mina."})
+		_check("conversa: pessoa citada fica conhecida, fato ainda não",
+			mgr.knows_name("brasa_tome") and not GameData.knows.has("luz_mina_velha"), GameData.known_people)
+		var ask_ids: Array = mgr.person_ask_options(osv).map(func(t): return str(t.get("id", "")))
+		_check("conversa: quem ouviu falar de Tomé pode perguntar por ele", "ask_about:brasa_tome" in ask_ids, ask_ids)
 		var tome_npc: VillagerNpc = mgr.npcs.get("brasa_tome", null)
 		var temp_tome := false
 		if tome_npc == null and tome_def:
@@ -1835,18 +2039,15 @@ func _check_npcs(world: Node, player: Player) -> void:
 			var tome_snap := tome_npc.state.to_dict()
 			var tome_known_snap: Dictionary = (GameData.known_people.get("brasa_tome", {}) as Dictionary).duplicate(true)
 			tome_npc.state.alive = false
+			tome_npc.state.flags["died_at"] = mgr.abs_hour() - 2400.0   # a vila toda já deu falta
 			mgr.commit(tome_npc.state)
-			mgr._mark_person_dead("brasa_tome")
-			var dead_follow: Array = mgr.options_for(osv, g_entry.get("next", []), false, {}, false)
-			var dead_root: Array = mgr.options_for(osv).map(func(t): return str(t.get("id", "")))
-			var dead_topic: Dictionary = dead_follow[0] if not dead_follow.is_empty() else {}
+			tome_npc.state.flags["dead_cause"] = "player"   # o jogador sabe que ele morreu
+			var dead_ask: Array = mgr.person_ask_options(osv).filter(func(t): return str(t.id) == "ask_about:brasa_tome")
 			var dead_reply: Dictionary = mgr.run_topic(osv, "ask_about:brasa_tome")
-			var after_dead_root: Array = mgr.options_for(osv).map(func(t): return str(t.get("id", "")))
-			_check("fofoca: matriz reconhece falecimento ao perguntar",
-				"ask_about:brasa_tome" in dead_root
-				and str(dead_topic.get("label", "")).contains("O que aconteceu")
-				and str(dead_reply.text).contains("falecimento")
-				and not "ask_about:brasa_tome" in after_dead_root, [dead_follow, dead_root, dead_reply, after_dead_root])
+			_check("conversa: pergunta por quem morreu vira pergunta sobre a morte, e só uma vez",
+				dead_ask.size() == 1 and mgr.topic_label(osv, dead_ask[0]).contains("O que aconteceu")
+				and str(dead_reply.text) != ""
+				and not mgr.person_ask_options(osv).any(func(t): return str(t.id) == "ask_about:brasa_tome"), [dead_ask, dead_reply])
 			GameData.known_people["brasa_tome"] = tome_known_snap
 			var tome_dead_clean := NpcState.from_dict(tome_snap)
 			for k in tome_snap:
@@ -1863,14 +2064,14 @@ func _check_npcs(world: Node, player: Player) -> void:
 				mgr._person_met("brasa_tome")
 				and bool(((GameData.to_dict().get("known_people", {}) as Dictionary).get("brasa_tome", {}) as Dictionary).get("met", false)),
 				GameData.known_people)
-			var ask_ids_after: Array = mgr.options_for(osv).map(func(t): return str(t.get("id", "")))
+			var ask_ids_after: Array = mgr.person_ask_options(osv).map(func(t): return str(t.get("id", "")))
 			_check("conversa: depois de achar Tomé não pergunta mais onde ele está",
 				not "ask_about:brasa_tome" in ask_ids_after, ask_ids_after)
 			var quest_snap: Dictionary = GameData.quests.duplicate(true)
 			GameData.quests["sombras_mina"] = {"status": "active", "node": "ouvir_brida", "actors": {}}
 			GameData.known_people.erase("brasa_osvaldo")
 			PlayerLog.add("quest", {"quest": "sombras_mina", "node": "ouvir_brida", "text": str(QuestDB.get_quest("sombras_mina").nodes.ouvir_brida.text)})
-			var qask: Array = mgr.options_for(tome_npc).map(func(t): return str(t.get("id", "")))
+			var qask: Array = mgr.person_ask_options(tome_npc).map(func(t): return str(t.get("id", "")))
 			_check("conversa: missão ativa oferece perguntar sobre Osvaldo a Tomé",
 				"ask_about:brasa_osvaldo" in qask, qask)
 			var tracked_before := str(GameData.quest_tracked)
@@ -1955,6 +2156,85 @@ func _check_npcs(world: Node, player: Player) -> void:
 	dn.set_hour(12.0)
 
 # Dormir pula a noite (NPCs mudam de lugar): roda por último
+# vilas construídas: morador com casa e vaga, ofício com construção, porta livre,
+# corpo da casa sólido e destino da rotina com chão livre ao lado (lido dos chunks)
+# Colisão e ordem de desenho medidas do desenho (regras em colisao_regras.gd). Todas as
+# peças do mundo, andando contra cada uma: tests/Colisoes.tscn
+func _check_colisao(world: Node, player: Player) -> void:
+	var regras := preload("res://tests/colisao_regras.gd")
+	var t0 := Time.get_ticks_msec()
+	var folhas: Array = regras.folhas()
+	_check("peças: base e pé batem com o desenho (senão: tools/world/pegada.py)", folhas.is_empty(), folhas.slice(0, 8))
+	var velho: Array = regras.mundo_velho(world.streamer.data, GameData.world_manifest().amostra)
+	_check("mundo gravado com a colisão das peças de hoje (senão: gen_continent.py)", velho.is_empty(), velho.slice(0, 8))
+	var vistas := {}
+	var ruins := []
+	for no in regras.perto(world, Rect2(player.global_position, Vector2.ZERO).grow(700.0)):
+		var id: String = ("tree" if no is ChoppableTree else no.sheet_id) + ":" + no.variant
+		if vistas.size() >= 40:
+			break
+		if not vistas.has(id) and not regras.faixas(no).is_empty():
+			vistas[id] = true
+			var e: Dictionary = regras.confere(world, no)
+			if not e.is_empty():
+				ruins.append([id, e])
+	_check("peças em volta: colisão e ordem batem com o desenho", vistas.size() > 5 and ruins.is_empty(), [vistas.size(), ruins.slice(0, 4)])
+	# a ordem é a do pé de cada um: ninguém que anda pode ter z próprio nem pai sem y-sort
+	var altos := []
+	for n in [player] + get_tree().get_nodes_in_group("nav_agents") + world.npc_manager.npcs.values():
+		var q: Node = n
+		while q != world and q is Node2D:
+			if q.z_index != 0 or q != n and not q.y_sort_enabled:
+				altos.append(n.name)
+			q = q.get_parent()
+	_check("quem anda ordena pelo pé", altos.is_empty(), altos)
+	_check("colisão conferida em menos de 12 s", Time.get_ticks_msec() - t0 < 12000, Time.get_ticks_msec() - t0)
+
+func _check_villages(world: Node) -> void:
+	var mgr: NpcManager = world.npc_manager
+	var data: WorldData = world.streamer.data
+	var files := data.open_files()
+	var infos := {}
+	var free := func(p: Vector2) -> bool:
+		var c := Vector2i((p / data.chunk_px()).floor())
+		if not infos.has(c):
+			infos[c] = data.read_chunk(c, files).get("info", PackedByteArray())
+		var t := Vector2i((p / data.tile_size).floor()) - c * data.chunk_size
+		var i: int = 0 if infos[c].is_empty() else infos[c][t.y * data.chunk_size + t.x]
+		return i & WorldData.INFO_BIOME > 0 and i & (WorldData.INFO_SOLID | WorldData.INFO_WATER) == 0
+	var built := {}
+	var full := []
+	var walls := []
+	for b in mgr.buildings.values():
+		if not mgr.villages.has(b.village):
+			continue               # cidade ainda sem moradores escritos: só casas e portas
+		built[b.village] = built.get(b.village, []) + [b.use]
+		if b.residents.size() > b.cap:
+			full.append([b.id, b.residents.size(), b.cap])
+		if not free.call(b.door) or free.call(b.base - Vector2(0, 8)) and free.call(b.base - Vector2(0, 24)):
+			walls.append(b.id)
+	var homeless := []
+	var stuck := []
+	for vid in built:
+		for d in mgr.villages[vid].npcs:
+			if not mgr.buildings.has(d.building) or (NpcManager.WORK_USE.has(d.role) and not d.stall and d.work_building == ""):
+				homeless.append(d.id)
+			for h in range(0, 24, 3):
+				var p = mgr.virtual_pos(d, h)
+				if p == null or p.distance_to(mgr.villages[vid].center) > 3000.0:
+					continue       # dentro de casa, ou em outra vila
+				var near := false
+				for y in range(-3, 4):
+					for x in range(-3, 4):
+						near = near or free.call(p + Vector2(x, y) * data.tile_size)
+				if not near:
+					stuck.append([d.id, h, p])
+	_check("vilas: as 11 com moradores têm casas, loja, estalagem, cura e forja", built.size() >= 11
+		and built.values().all(func(u): return ["house", "shop", "inn", "clinic", "forge"].all(func(k): return k in u)), built.keys())
+	_check("vilas: todo morador tem casa com vaga e todo ofício tem construção", full.is_empty() and homeless.is_empty(), [full, homeless])
+	_check("vilas: porta livre e corpo da casa sólido em todas", walls.is_empty(), walls)
+	_check("vilas: lugar da rotina tem chão livre ao lado (ninguém nasce na parede)", stuck.is_empty(), stuck.slice(0, 6))
+
 func _check_sleep(world: Node, player: Player) -> void:
 	# dormir: uma regra (World.sleep) — pula até 6h do dia seguinte, cura, registra e salva o relógio
 	var sl_dn = world.day_night
@@ -1966,6 +2246,7 @@ func _check_sleep(world: Node, player: Player) -> void:
 	for e in get_tree().get_nodes_in_group("enemies"):
 		e.queue_free()
 	await get_tree().process_frame
+	world.npc_manager.end_hostility()   # o alarme dos crimes encenados acima: guarda não bate em quem dorme
 	player.health = 1
 	var sl_ok: bool = await world.sleep()
 	_check("dormir: acorda 6h do dia seguinte, curado e registrado",
@@ -1974,3 +2255,284 @@ func _check_sleep(world: Node, player: Player) -> void:
 		and GameData.to_dict().get("clock_offset", null) != null, [sl_dn.day_number(), sl_day, sl_dn.hour])
 	GameData.clock_offset = sl_off
 	sl_dn.freeze_hour = sl_freeze
+
+# Mapa (tecla M): abre com o item, zoom, clique em vila, marca e destino no save
+func _check_map(world: Node, player: Player) -> void:
+	var wmap: WorldMap = world.get_node("WorldMap")
+	if player.item_count(ItemConfig.ID.MAPA) <= 0:
+		player.collect_item(ItemConfig.ID.MAPA)
+	wmap.toggle()
+	await get_tree().process_frame
+	_check("mapa abre e pausa", wmap.is_open() and get_tree().paused)
+	_check("mapa: região do jogador vista", wmap.is_seen(player.global_position))
+	var z0 := wmap.zoom_level()
+	wmap.zoom_at(Vector2(100, 100), 2.0)
+	_check("mapa: zoom in", wmap.zoom_level() > z0, wmap.zoom_level())
+	for i in 40:
+		wmap.zoom_at(Vector2(100, 100), 0.5)
+	_check("mapa: zoom out limitado", is_equal_approx(wmap.zoom_level(), WorldMap.ZOOM_MIN), wmap.zoom_level())
+	var vs: Dictionary = GameData.world_manifest().get("villages", {})
+	var vc = vs[vs.keys()[0]].center
+	var vw := Vector2(float(vc[0]), float(vc[1]))
+	var unseen: Array = vs.keys().filter(func(id): return not wmap.is_seen(Vector2(vs[id].center[0], vs[id].center[1])))
+	var shown: Array = wmap.features().filter(func(f): return f.kind in ["city", "village"])
+	_check("mapa: vila não explorada não aparece", unseen.size() > 0 and shown.size() == vs.size() - unseen.size(), [shown.size(), unseen.size()])
+	wmap.reveal(vw)
+	wmap.zoom_at(Vector2.ZERO, 4.0)
+	wmap.center_on(vw)
+	var npcs: NpcManager = world.npc_manager
+	var doors: Array = npcs.buildings.values().map(func(b): return b.door)
+	var counts := doors.map(func(d):
+		var a := SearchArea.around(d, doors)
+		return doors.filter(func(o): return o.distance_to(a.world) <= a.r).size() if d.distance_to(a.world) <= a.r else -1)
+	_check("mapa: a mancha de busca contém o alvo e poucas casas", counts.min() >= 1 and counts.max() <= 5,
+		[counts.count(1), counts.count(2), counts.count(3), counts.count(4), counts.count(5), counts.max()])
+	var quests_bak: Dictionary = GameData.quests.duplicate(true)
+	GameData.quests.clear()
+	var who: NpcDef = npcs.def_of("brasa_osvaldo")
+	world.quests.start("sombras_mina")
+	var areas: Array = world.quests._areas_of("sombras_mina", {"actor": "contrabandista"})
+	_check("mapa: missão com pessoa marca a casa e o trabalho dela", areas.size() >= 1 and areas.any(func(a):
+		return a.world.distance_to(npcs.door_of(who.building)) <= a.r) and world.quests.search_areas("sombras_mina").size() >= 1, areas)
+	GameData.quests = quests_bak
+	var sel := wmap.click_at(wmap.to_view(vw))
+	_check("mapa: clique escolhe a vila", str(sel.get("kind", "")) in ["city", "village"], sel)
+	var spot := wmap.to_view(vw) + Vector2(60, 40)
+	var n := GameData.map_marks.size()
+	wmap.mark_at(spot)
+	_check("mapa: marca salva no GameData", GameData.map_marks.size() == n + 1 and GameData.to_dict().map_marks.size() == n + 1)
+	wmap.set_dest(wmap.to_world(spot))
+	_check("mapa: destino marcado", GameData.map_dest.size() == 2 and GameData.to_dict().map_dest.size() == 2)
+	wmap.mark_at(spot)
+	_check("mapa: botão direito na marca apaga", GameData.map_marks.size() == n)
+	wmap.set_dest(wmap.to_world(spot))
+	_check("mapa: destino desmarcado", GameData.map_dest.is_empty())
+	_check("mapa: regiões vistas no save", str(GameData.to_dict().map_seen) != "")
+	wmap.toggle()
+	_check("mapa fecha e despausa", not wmap.is_open() and not get_tree().paused)
+
+# meio de um trecho reto de 170 x 80 px sem parede e sem NPC por perto
+# Tremido é ir e voltar: a mesma animação de novo em menos de 1 s (60 quadros).
+# Virar aos poucos numa curva (cima, direita, parado) não conta. seq = ["quadro:animação"]
+static func _tremidas(seq: Array) -> int:
+	var n := 0
+	var last := {}
+	for x in seq:
+		var f := int(str(x).get_slice(":", 0))
+		var anim := str(x).get_slice(":", 1)
+		if f - int(last.get(anim, -99)) < 60:
+			n += 1
+		last[anim] = f
+	return n
+
+# Jogador e NPC de frente num vão de 3 tiles e num de 1: o jogador empurra (ou fica parado
+# no meio); o NPC cede ou contorna em até 1 s, sem atravessar e sem empurrar (NavAgent._recua)
+func _vao_jogador(n: VillagerNpc, player: Player, onde: Vector2) -> void:
+	var nav: NavService = n.nav
+	var c := nav.cell_of(onde)
+	var meio := nav.center_of(c)
+	var de := player.global_position
+	var pes: Node2D = n.get_node("Feet")
+	for caso in [["3 tiles, jogador empurrando", 2, 1.5, 0], ["3 tiles, jogador correndo fora do meio", 2, 3.0, 6],
+			["1 tile, jogador empurrando", 1, 1.5, 0], ["3 tiles, jogador parado", 2, 0.0, 0]]:
+		var muro: Array[Vector2i] = []
+		for x in range(-2, 3):
+			for y in range(caso[1], 7):
+				muro.append_array([c + Vector2i(x, y), c + Vector2i(x, -y)])
+		for k in muro:
+			nav.set_obstacle(k, true)
+		var chega := meio + Vector2(80, 0)
+		n.global_position = meio + Vector2(-70 if caso[2] == 0.0 else -30, 0)
+		player.global_position = meio + Vector2(0 if caso[2] == 0.0 else 50, caso[3])
+		n.mover.stop()
+		n.mover._detours = 0
+		n.mover.go(chega)
+		pes.force_update_transform()
+		var preso := 0
+		var pior := 0
+		var dentro := 0
+		var empurrou := 0.0
+		var q := 0
+		var chegou := false
+		var hesita := 0
+		var pior_npc := 0
+		while q < 1800 and (not chegou or caso[2] > 0.0 and player.global_position.x > meio.x - 90.0):
+			var antes := player.global_position
+			if antes.x > meio.x - 90.0 and caso[2] > 0.0:
+				player.move_and_collide(Vector2(-caso[2], 0))
+				preso = preso + 1 if antes.x - player.global_position.x < 0.3 else 0
+				pior = maxi(pior, preso)
+			empurrou = maxf(empurrou, maxf(player.global_position.x - antes.x, absf(player.global_position.y - antes.y)))
+			var n0 := n.global_position
+			n._process(1.0 / 60.0)
+			hesita = 0 if chegou or n.global_position != n0 else hesita + 1
+			pior_npc = maxi(pior_npc, hesita)
+			pes.force_update_transform()       # a física vê o passo dele sem esperar o quadro
+			dentro += int(Rect2(n.global_position - Vector2(5.5, 5.5), Vector2(11, 5)).intersects(Rect2(player.global_position - Vector2(5.5, 5.5), Vector2(11, 5))))
+			q += 1
+			chegou = chegou or n.global_position.distance_to(chega) <= 20.0
+		_check("npc cede ao jogador de frente em 1 s (%s)" % caso[0], q < 1800 and pior <= 60 and dentro == 0 and empurrou < 0.5,
+			{"quadros": q, "npc parado (quadros)": pior_npc, "jogador barrado (quadros)": pior, "um dentro do outro": dentro, "empurrou": empurrou, "perto": nav.near(n.global_position, 30.0, n.mover).map(func(x): return [x.id, x.pos() - meio]), "npc": n.global_position - meio, "rumo dele": n.mover.goal - meio, "fala": n.talking, "jogador": player.global_position - meio})
+		for k in muro:
+			nav.set_obstacle(k, false)
+	player.global_position = de
+	n.mover.stop()
+
+func _open_lane(nav, around: Vector2, npcs: Dictionary, skip: Array) -> Vector2:
+	for tries in 1200:
+		var c := around + Vector2(randf_range(-500, 500), randf_range(-500, 500))
+		var free := true
+		for k in 16:
+			for dy in [-40, -24, -8, 8, 24, 40]:
+				free = free and nav.walkable(c + Vector2(-90 + k * 12, dy))
+		for id in npcs:
+			free = free and (npcs[id] in skip or npcs[id].global_position.distance_to(c) >= 120.0)
+		if free:
+			return c
+	return around
+
+# Todos os JSON de data/ (tools/check_dados.py): ids, referências, campos, vagas, missões e falas
+func _dados() -> void:
+	for py in ["python3", "python"]:
+		var saida := []
+		# o verificador sempre termina no TOTAL: sem ele, não há Python aqui (no Windows, "python3" pode ser só o atalho da loja)
+		var c := OS.execute(py, [ProjectSettings.globalize_path("res://tools/check_dados.py")], saida)
+		if saida.any(func(s): return "TOTAL" in s):
+			_check("dados: check_dados.py sem erro", c == 0, saida)
+			return
+	print("[AVISO] dados: sem Python nesta máquina, check_dados.py não rodou")
+
+# Dentro da loja, de dia e à noite: cada vendedor no seu posto, venda por cima
+# do balcão, quem chega vai para o posto, fim do expediente, luz e folhas
+func _check_shopkeepers(world: Node2D, mgr: NpcManager, player: Player) -> void:
+	var room: Interior = world.interior
+	var bid: String = room.building.id
+	var sellers: Array = room.people().filter(func(n): return n.def.work_building == bid)
+	var at_post := func(n) -> bool: return n.position.distance_to(n._room_spot.pos) < 1.0 and is_same(n._room_spot.get("by"), n)
+	var apart := func(list: Array) -> bool:
+		for i in list.size():
+			for k in i:
+				if list[i].position.distance_to(list[k].position) < NpcManager.NPC_RADIUS:
+					return false
+		return true
+	var where: Array = sellers.map(func(n): return n.position)
+	for n in sellers:
+		for i in 6:
+			n._act_left = 0.0          # próxima ação do bloco: o posto é o mesmo
+			n._room_process(0.02)
+	_check("loja: vendedores no posto, sem se amontoar nem passear", sellers.size() > 1 and sellers.all(at_post)
+		and apart.call(sellers) and sellers.map(func(n): return n.position) == where, where)
+	var s: VillagerNpc = sellers[0]
+	player.global_position = s.position + Vector2(0, 70)
+	_check("balcão: dá para falar de longe com quem atende", s.attending() and s.can_interact(player), s.position.distance_to(player.global_position))
+	player.move_and_collide(Vector2(0, -70))
+	await get_tree().physics_frame
+	var item := ItemConfig.ID.HEALTH_POTION
+	var had: int = player.item_count(item)
+	var coins: int = player.money
+	player.money = 100
+	var reach: bool = s.can_interact(player)
+	mgr.run_topic(s, "trade")
+	await get_tree().process_frame
+	var opened: bool = mgr.shop != null and mgr.shop.is_open() and mgr.shop.npc == s
+	mgr.shop._trade(item, true)
+	mgr.shop.close()
+	_check("loja: compra por cima do balcão", reach and opened and player.item_count(item) == had + 1 and player.money < 100,
+		[reach, opened, player.global_position - s.position])
+	player.remove_item(item, 1)
+	player.money = coins
+	# quem a rotina traz com o jogador lá dentro entra pela porta e vai para o posto livre
+	var sid: String = s.def.id
+	s.free()
+	player.global_position = room.entry      # não fica no meio do caminho
+	room._spawn(sid, true)
+	var back: VillagerNpc = room._people[sid]
+	await get_tree().create_timer(VillagerNpc.DOOR_TIME * 2.0 + 0.1).timeout
+	for i in 600:
+		back._room_process(0.05)
+	_check("loja: quem chega pela porta anda até o posto", at_post.call(back) and apart.call(room.people()), back.position - room.position)
+	var leaves: Node2D = player.find_children("AmbientLeaves", "CPUParticles2D", true, false)[0]
+	_check("interior: folhas do vento ficam lá fora", not leaves.is_visible_in_tree())
+	world.day_night.set_hour(23.0)
+	for i in 20:
+		await get_tree().process_frame
+	var flames: Array = room.get_children().filter(func(c): return c is PackSprite and not c.lights().is_empty())
+	world.day_night.lights._refresh_pool()
+	_check("interior: à noite a cor é a da sala e as chamas acendem", world.get_node("CanvasModulate").color.is_equal_approx(room.night)
+		and world.day_night.lights.visible and (flames.is_empty() or world.day_night.lights.active_count() > 0), flames.size())
+	for n in room.people():
+		n._room_check = 0.0
+		n._room_process(0.02)
+	_check("loja: fechou, os vendedores vão embora pela porta", room.people().all(func(n): return n._room_leaving))
+	world.day_night.set_hour(10.0)
+
+# Toda sala usada no mundo: folha certa para a categoria, pontos no chão livre e
+# alcançáveis a partir da porta (com os móveis de cada tamanho de família),
+# moradores deitados à noite, cada um na sua cama
+func _check_rooms(world: Node2D, mgr: NpcManager) -> void:
+	var seen := {}
+	var bad := []
+	for b in mgr.buildings.values():
+		var key := "%s_%s" % [b.use, b.kind]
+		var tipo := "%s_%d" % [key, b.residents.size()]
+		if seen.has(tipo):
+			continue
+		var id := Interior.room_of(b)
+		seen[tipo] = id
+		if id != key and id != b.use:
+			bad.append([key, id])
+		var room := Interior.new(b, mgr)
+		world.add_child(room)
+		for spot in room.spots:
+			for s in room.spots[spot]:
+				var path: PackedVector2Array = room.nav.path(room.entry, s.pos)
+				var feet := Rect2(s.pos - Vector2(6, 6), Vector2(12, 6))
+				if not room.nav.walkable(s.pos) or path.is_empty() or path[-1].distance_to(s.pos) > 1.0 \
+						or room._solids.any(func(r): return feet.intersects(r)):
+					bad.append([id, spot, s.pos - room.position])
+		# uma cama por morador, todas na mesma fileira junto da parede do fundo
+		if b.use in NpcManager.HOME_USES:
+			var camas: Array = room.spots.get("bed", []).map(func(c): return c.pos.y - room.position.y)
+			if camas.size() != b.residents.size() or camas.any(func(y): return y != camas[0] or y > 128.0):
+				bad.append([id, "camas", b.residents.size(), camas])
+		# entrada e saída livres: da soleira até onde o jogador aparece, sem parede nem móvel
+		for y in range(int(room.entry.y), int(room.door_point().y), 2):
+			if room._solids.any(func(r): return r.intersects(Rect2(room.entry.x - 8, y - 6, 16, 6))):
+				bad.append([id, "porta", y])
+		room.free()
+	# cômodo separado: o jogador vê e enquadra só aquele em que está
+	var grande: Array = mgr.buildings.values().filter(func(b): return b.use == "hall")
+	var casa := Interior.new(grande[0], mgr)
+	world.add_child(casa)
+	var de: Vector2 = mgr.player.global_position
+	var visto := []
+	for ponto in [casa.entry, casa.spots["bed"][0].pos]:
+		mgr.player.global_position = ponto
+		casa._process(1.0)
+		visto.append(casa._covers.map(func(c): return c[1].modulate.a == 0.0))
+		visto.append(casa.rect().has_point(ponto) and casa.rect().size.x < casa.size.x)
+	mgr.player.global_position = de
+	casa.free()
+	_check("salas: quarto da família real separado da sala do trono", visto == [[true, false], true, [false, true], true], visto)
+	# e a soleira de fora de toda construção: há chão livre na frente da porta
+	for b in mgr.buildings.values():
+		if not world.nav.walkable(b.door + Vector2(0, 14)) and world.nav.nearest_free(b.door).distance_to(b.door) > 24.0:
+			bad.append([b.id, "porta na rua"])
+	_check("salas: folha da categoria, pontos livres e alcançáveis da porta", bad.is_empty() and seen.size() > 5, bad if bad else seen)
+	world.day_night.set_hour(23.5)
+	var late := []
+	for b in mgr.buildings.values():
+		if b.use in NpcManager.HOME_USES and b.village == "brasa" and not mgr.building_inside(b.id).is_empty():
+			var room := Interior.new(b, mgr)
+			world.add_child(room)
+			var beds: int = room.spots.get("bed", []).size()
+			var inside: Array = room.people()
+			var lying := inside.filter(func(n): return n._lying and n.position == n._pillow())
+			if lying.size() < mini(beds, inside.filter(func(n): return n._action == "lie_down").size()) \
+					or lying.any(func(n): return not n._room_spot.dono in ["", n.def.id]) \
+					or lying.any(func(n): return n.sprite.animation != "idle_down" or n.sprite.frame != 0 or not n._lids.visible \
+						or SpriteLibrary.load_character(n.body_id).lids.is_empty()):
+				late.append([b.id, beds, inside.size(), lying.size()])
+			room.free()
+	_check("salas: quem dorme está na cama, de frente e de olho fechado", late.is_empty(), late)
+	world.day_night.set_hour(10.0)

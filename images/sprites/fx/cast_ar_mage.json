@@ -2,11 +2,11 @@
  "id": "cast_ar_mage",
  "cell": [
   80,
-  79
+  78
  ],
  "anchor": [
   40,
-  62
+  61
  ],
  "anims": {
   "cast_down": {

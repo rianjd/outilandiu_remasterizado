@@ -1,0 +1,222 @@
+{
+ "res": 1,
+ "sheet": "rua_boreal.png",
+ "night": "rua_boreal_night.png",
+ "variants": [
+  {
+   "id": "luz_ninho",
+   "width": 51,
+   "rect": [
+    0,
+    0,
+    51,
+    114
+   ],
+   "base": [
+    26,
+    109
+   ],
+   "foot": [
+    16,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      14,
+      -66
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mastro_ventos",
+   "width": 95,
+   "rect": [
+    53,
+    0,
+    95,
+    165
+   ],
+   "base": [
+    47,
+    160
+   ],
+   "foot": [
+    60,
+    30
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "poleiro",
+   "width": 39,
+   "rect": [
+    150,
+    0,
+    39,
+    56
+   ],
+   "base": [
+    19,
+    51
+   ],
+   "foot": [
+    20,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cesto_penas",
+   "width": 50,
+   "rect": [
+    191,
+    0,
+    50,
+    43
+   ],
+   "base": [
+    15,
+    34
+   ],
+   "foot": [
+    28,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "flamula",
+   "width": 35,
+   "rect": [
+    243,
+    0,
+    35,
+    79
+   ],
+   "base": [
+    4,
+    74
+   ],
+   "foot": [
+    12,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "caixa_ninho",
+   "width": 32,
+   "rect": [
+    280,
+    0,
+    32,
+    67
+   ],
+   "base": [
+    16,
+    62
+   ],
+   "foot": [
+    18,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_tora",
+   "width": 66,
+   "rect": [
+    314,
+    0,
+    66,
+    29
+   ],
+   "base": [
+    33,
+    24
+   ],
+   "foot": [
+    50,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "roda_vento",
+   "width": 47,
+   "rect": [
+    382,
+    0,
+    47,
+    74
+   ],
+   "base": [
+    20,
+    67
+   ],
+   "foot": [
+    26,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cerca_corda",
+   "width": 70,
+   "rect": [
+    431,
+    0,
+    70,
+    32
+   ],
+   "base": [
+    31,
+    27
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

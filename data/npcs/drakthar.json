@@ -1,0 +1,1168 @@
+{
+ "version": 1,
+ "village_id": "drakthar",
+ "element": "fogo",
+ "npcs": [
+  {
+   "id": "drakthar_lider",
+   "display_name": "Vulka",
+   "role": "leader",
+   "role_label": "matriarca",
+   "species": "dragon",
+   "sex": "f",
+   "age": 210,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.45,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.45,
+    "generosity": 0.48
+   },
+   "values": [
+    "cidade",
+    "palavra",
+    "paz"
+   ],
+   "knowledge": [
+    "village_affairs",
+    "vizinhos",
+    "rotas"
+   ],
+   "limits": [
+    "não abandona a cidade"
+   ],
+   "seed_phrases": [
+    "Dois clãs, um poço, duzentos anos de mágoa. Marquei a reunião ao lado do poço. Com sede se escuta melhor."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.72,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "sabe que os dois clãs descendem do mesmo ovo",
+   "casa": "drakthar_b06"
+  },
+  {
+   "id": "drakthar_villager_02_kaarno",
+   "display_name": "Kaarno",
+   "role": "villager",
+   "role_label": "cronista",
+   "species": "dragon",
+   "sex": "m",
+   "age": 232,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.52,
+    "sociability": 0.82,
+    "honesty": 0.51,
+    "temper": 0.75,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Escrevo a história do nosso povo. Estou no segundo século. Já fui ameaçado por seis famílias e elogiado por nenhuma."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "a página conta uma covardia do avô da matriarca",
+   "casa": "drakthar_b06"
+  },
+  {
+   "id": "drakthar_guard_03_ashra",
+   "display_name": "Ashra",
+   "role": "guard",
+   "role_label": "capitã da escama",
+   "species": "dragon",
+   "sex": "f",
+   "age": 95,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.48,
+    "sociability": 0.49,
+    "honesty": 0.52,
+    "temper": 0.75,
+    "generosity": 0.52
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Aviso uma vez. É mais do que meu pai fazia. Não toque nos estandartes."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.35,
+     0.5,
+     0.35
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "culpa a matriarca pela morte do pai e continua servindo",
+   "casa": "drakthar_b08"
+  },
+  {
+   "id": "drakthar_guard_04_ember",
+   "display_name": "Ember",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "dragon",
+   "sex": "m",
+   "age": 102,
+   "personality": {
+    "courage": 0.43,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.55,
+    "generosity": 0.57
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Minha mulher avisa uma vez. Eu aviso três, com piada no meio. Ela diz que eu estrago a fama do povo."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "perdeu o sopro faz anos e esconde uma pederneira na luva",
+   "casa": "drakthar_b08"
+  },
+  {
+   "id": "drakthar_blacksmith_05_basalto",
+   "display_name": "Basalto",
+   "role": "blacksmith",
+   "role_label": "ferreiro",
+   "species": "dragon",
+   "sex": "m",
+   "age": 180,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.51,
+    "sociability": 0.27,
+    "honesty": 0.55,
+    "temper": 0.75,
+    "generosity": 0.52
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Não uso fole. Uso o peito. Por isso cobro caro: cada peça leva um pouco do meu inverno."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "o fôlego está falhando e ele começou a comprar carvão em segredo",
+   "casa": "drakthar_b09",
+   "trabalho": "drakthar_b03"
+  },
+  {
+   "id": "drakthar_healer_06_nyrassa",
+   "display_name": "Nyrassa",
+   "role": "healer",
+   "role_label": "curandeira de escamas",
+   "species": "dragon",
+   "sex": "f",
+   "age": 88,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.47,
+    "sociability": 0.27,
+    "honesty": 0.43,
+    "temper": 0.46,
+    "generosity": 0.84
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Escama solta não se arranca. Se espera. O corpo sabe se despedir melhor que nós."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "perdeu um ovo na primavera",
+   "casa": "drakthar_b10",
+   "trabalho": "drakthar_b04"
+  },
+  {
+   "id": "drakthar_villager_07_pyros",
+   "display_name": "Pyros",
+   "role": "villager",
+   "role_label": "guardião das urnas",
+   "species": "dragon",
+   "sex": "m",
+   "age": 91,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.47,
+    "temper": 0.51,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Cada urna guarda a primeira escama de alguém. Quando a pessoa parte, devolvemos ao fogo. Tem dia em que eu só tiro o pó."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "a urna vazia é a do filho que não nasceu",
+   "casa": "drakthar_b10"
+  },
+  {
+   "id": "drakthar_innkeeper_08_sarith",
+   "display_name": "Sarith",
+   "role": "innkeeper",
+   "role_label": "estalajadeiro",
+   "species": "dragon",
+   "sex": "m",
+   "age": 130,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.53,
+    "sociability": 0.82,
+    "honesty": 0.43,
+    "temper": 0.52,
+    "generosity": 0.24
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Hóspede humano pede cobertor. Hóspede draco pede que tirem a parede. Prefiro o humano, a parede é minha."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "foi expulso de um clã e aceito por outro, e serve os dois",
+   "casa": "drakthar_b11",
+   "trabalho": "drakthar_b01"
+  },
+  {
+   "id": "drakthar_villager_09_tiama",
+   "display_name": "Tiama",
+   "role": "villager",
+   "role_label": "cozinheira",
+   "species": "dragon",
+   "sex": "f",
+   "age": 118,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.48,
+    "honesty": 0.43,
+    "temper": 0.53,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a carne vem crua e o freguês assa. Economizo lenha e ninguém reclama do ponto."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "escreve receitas numa língua que só ela ainda lê",
+   "casa": "drakthar_b11"
+  },
+  {
+   "id": "drakthar_merchant_10_rustor",
+   "display_name": "Rustor",
+   "role": "merchant",
+   "role_label": "mercador",
+   "species": "dragon",
+   "sex": "m",
+   "age": 64,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.82,
+    "sociability": 0.45,
+    "honesty": 0.3,
+    "temper": 0.53,
+    "generosity": 0.5
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Compro escama caída, com papel assinado. Sem papel, chamo a guarda. Já chamei três vezes e apanhei uma."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "informa a capitã sobre caçadores de escamas",
+   "casa": "drakthar_b12",
+   "trabalho": "drakthar_b02"
+  },
+  {
+   "id": "drakthar_villager_11_gema",
+   "display_name": "Gema",
+   "role": "villager",
+   "role_label": "restauradora",
+   "species": "dragon",
+   "sex": "f",
+   "age": 150,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.54,
+    "sociability": 0.27,
+    "honesty": 0.53,
+    "temper": 0.5,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "O dragão da praça está partido há trezentos anos. Me chamaram para consertar. Eu disse que ele está pronto."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "acha que a estátua é um pedido de desculpas",
+   "casa": "drakthar_b13"
+  },
+  {
+   "id": "drakthar_guard_12_kalith",
+   "display_name": "Kalith",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "dragon",
+   "sex": "f",
+   "age": 62,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.54,
+    "sociability": 0.27,
+    "honesty": 0.49,
+    "temper": 0.51,
+    "generosity": 0.54
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Treze horas olhando para uma estrada. Passou uma cabra. Anotei a cabra."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.15,
+     0.12,
+     0.1
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "escreve para a família do homem que matou",
+   "casa": "drakthar_b14"
+  },
+  {
+   "id": "drakthar_villager_13_dravo",
+   "display_name": "Dravo",
+   "role": "villager",
+   "role_label": "professor de sopro",
+   "species": "dragon",
+   "sex": "m",
+   "age": 70,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.46,
+    "sociability": 0.82,
+    "honesty": 0.55,
+    "temper": 0.45,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "A menorzinha soltou a primeira faísca! Queimou o meu bigode. Eu não tinha bigode, era desenho dela. Também queimou."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "nunca mais dorme sem contar as crianças de cabeça",
+   "casa": "drakthar_b14"
+  },
+  {
+   "id": "drakthar_villager_14_ignácio",
+   "display_name": "Ignácio",
+   "role": "villager",
+   "role_label": "carvoeiro",
+   "species": "dragon",
+   "sex": "m",
+   "age": 47,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.53,
+    "sociability": 0.82,
+    "honesty": 0.54,
+    "temper": 0.75,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Trabalho com fogo no meio de gente que respira fogo. Sabe o que é ser o sujeito mais frio da rua?"
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "sabe do fôlego do ferreiro",
+   "casa": "drakthar_b15"
+  },
+  {
+   "id": "drakthar_villager_15_coralina",
+   "display_name": "Coralina",
+   "role": "villager",
+   "role_label": "vendedora de peixe",
+   "species": "dragon",
+   "sex": "f",
+   "age": 35,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.52,
+    "sociability": 0.82,
+    "honesty": 0.43,
+    "temper": 0.55,
+    "generosity": 0.56
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Subo da costa com peixe fresco. Quando chego já está assado. Economia de tempo."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "é o marido da capitã",
+   "casa": "drakthar_b16"
+  },
+  {
+   "id": "drakthar_villager_16_vorun",
+   "display_name": "Vorun",
+   "role": "villager",
+   "role_label": "ancião",
+   "species": "dragon",
+   "sex": "m",
+   "age": 300,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.45,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.5,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fala mais alto. Ou mais baixo. Escolhe um e fica nele."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.15,
+     0.12,
+     0.1
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "esquece o nome da esposa morta e repete baixinho para não perder",
+   "casa": "drakthar_b17"
+  },
+  {
+   "id": "drakthar_villager_17_embera",
+   "display_name": "Embera",
+   "role": "villager",
+   "role_label": "cuidadora",
+   "species": "dragon",
+   "sex": "f",
+   "age": 55,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.55,
+    "sociability": 0.53,
+    "honesty": 0.55,
+    "temper": 0.75,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Meu avô saiu para passear e sentou no meio da estrada. Fecharam a estrada. Ninguém teve coragem de pedir licença."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.72,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "recebeu convite para viajar e recusou sem contar ao avô",
+   "casa": "drakthar_b17"
+  },
+  {
+   "id": "drakthar_villager_18_syra",
+   "display_name": "Syra",
+   "role": "villager",
+   "role_label": "tecelã de estandartes",
+   "species": "dragon",
+   "sex": "f",
+   "age": 78,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.45,
+    "sociability": 0.27,
+    "honesty": 0.43,
+    "temper": 0.5,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Este fio é cinza de osso. Este é lã. De longe parecem iguais, e é assim que deve ser."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "faz os estandartes dos dois clãs com o mesmo fio",
+   "casa": "drakthar_b18"
+  },
+  {
+   "id": "drakthar_villager_19_drakar",
+   "display_name": "Drakar",
+   "role": "villager",
+   "role_label": "pedreiro",
+   "species": "dragon",
+   "sex": "m",
+   "age": 74,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.46,
+    "sociability": 0.54,
+    "honesty": 0.46,
+    "temper": 0.75,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Me mandaram erguer um muro entre as duas metades da rua. Ergui com um portão. Reclamaram os dois lados. Bom sinal."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "namora uma mulher do outro lado do muro",
+   "casa": "drakthar_b19"
+  },
+  {
+   "id": "drakthar_guard_20_obrana",
+   "display_name": "Obrana",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "dragon",
+   "sex": "f",
+   "age": 69,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.54,
+    "sociability": 0.27,
+    "honesty": 0.44,
+    "temper": 0.52,
+    "generosity": 0.44
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Faço ronda pelos telhados. É mais curto. As telhas é que não acham."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "treina toda noite sem lua",
+   "casa": "drakthar_b20"
+  },
+  {
+   "id": "drakthar_villager_21_fagul",
+   "display_name": "Fagul",
+   "role": "villager",
+   "role_label": "aprendiz de cronista",
+   "species": "dragon",
+   "sex": "m",
+   "age": 29,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.51,
+    "sociability": 0.82,
+    "honesty": 0.44,
+    "temper": 0.49,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "O mestre me mandou copiar os nomes das batalhas. São duzentas. E eu desmaio com a palavra sangue. Viu? Tive que sentar."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "mudou o final de uma batalha para que um menino sobrevivesse",
+   "casa": "drakthar_b20"
+  },
+  {
+   "id": "drakthar_villager_22_olho_turvo",
+   "display_name": "Olho-Turvo",
+   "role": "villager",
+   "role_label": "vigia aposentado",
+   "species": "dragon",
+   "sex": "m",
+   "age": 160,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.5,
+    "temper": 0.53,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Vigiei o desfiladeiro noventa anos. Aposentei. Venho aqui olhar a rua. Corre mais risco."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "tinha dormido e só acordou com o exército já indo embora",
+   "casa": "drakthar_b21"
+  },
+  {
+   "id": "drakthar_villager_23_nadir",
+   "display_name": "Nadir",
+   "role": "villager",
+   "role_label": "tradutora",
+   "species": "dragon",
+   "sex": "f",
+   "age": 33,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.49,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.51,
+    "generosity": 0.54
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "A gente usa a mesma palavra para agradecer e para dizer eu lembro. Leva um tempo até quem chega não sentir ameaça."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "veio como espiã de um rei e parou de mandar relatórios",
+   "casa": "drakthar_b22"
+  },
+  {
+   "id": "drakthar_farmer_24_terracor",
+   "display_name": "Terracor",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "dragon",
+   "sex": "m",
+   "age": 83,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.48,
+    "sociability": 0.27,
+    "honesty": 0.44,
+    "temper": 0.75,
+    "generosity": 0.5
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Riram quando eu disse que ia plantar. Draco não planta, disseram. Hoje fazem fila com cesto."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.15,
+     0.12,
+     0.1
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "foi o maior guerreiro da geração dele e não fala nisso",
+   "casa": "drakthar_b07"
+  },
+  {
+   "id": "drakthar_farmer_25_lavínia",
+   "display_name": "Lavínia",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "dragon",
+   "sex": "f",
+   "age": 79,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.82,
+    "sociability": 0.48,
+    "honesty": 0.54,
+    "temper": 0.43,
+    "generosity": 0.84
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Meu marido deita na horta para esquentar as mudas. Na semana passada nasceu uma abóbora nas costas dele. Estamos esperando amadurecer."
+   ],
+   "look": {
+    "body": "dragon",
+    "equip": {},
+    "hair": [
+     0.15,
+     0.12,
+     0.1
+    ]
+   },
+   "village": "drakthar",
+   "_secret": "quer um filho e está juntando coragem para falar",
+   "casa": "drakthar_b07"
+  }
+ ]
+}

@@ -187,3 +187,8 @@ colunas: left andar, left correr, down andar, down correr) e `roupas_anim_frames
 - Carga do draco: `magic_orb` entre as mãos (como o mago), não mais o sopro com rastro. `hand_of` agora soma `arm_fwd`.
 - Cajado: `CAST_STAFF_STEPS` ergue o cajado na vertical acima da cabeça; a esfera junta 2.2 acima da ponta e sai para frente no quadro 6. Cajado de cristal: ponta em volume (2 cápsulas) em vez de polígono.
 - Arco (Player.gd): segurar o clique puxa a corda (quadro 1), solta = flecha para o mouse; alcance 110-320, velocidade 430-640, dano x0.7-1.6, arte 0.6.
+- Segurar um item (2026-12-22): uma regra só. O item diz a pose (`ItemConfig.hold_pose`: tocha, cajado); `SpeciesConfig.posed` usa `<folha>_<pose>` se existir, senão a comum. Vale para corpo, camadas e brilho da magia, em jogador, NPC, retrato e telas.
+- Item preso à mão (tocha): folha própria em `images/sprites/held/`, com `"hand"` no JSON; o SpriteLibrary põe na âncora da mão de cada quadro.
+- Mudou corpo ou cajado: `hold_arm.py` refaz as folhas `_tocha`/`_cajado` (só lê a folha comum, nunca grava nela).
+- Mudou o `chibi.py` (pose, olho, franja): `repaint.py <versão do git> <espécies>` leva para as folhas só os pixels que o gerador mudou; depois `hand_anchors.py`, `same_hand.items` e `hold_arm.py`. Espécie com `keep_body` (anão) não tem o corpo regravado.
+- Mudou o NÚMERO de quadros de uma ação: `reframe.py <versão do git> <espécies>`; cada quadro novo é cópia de um quadro da folha (tabela `FROM`) só com os pixels da pose nova. O tempo de cada quadro e o quadro do acerto ficam em `TIMING` (`chibi.py`) e vão no manifesto (`times`, `hit`).

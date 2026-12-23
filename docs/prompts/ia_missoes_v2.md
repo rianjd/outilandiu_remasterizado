@@ -96,9 +96,9 @@ Funciona em qualquer efeito de missão, até numa fala de tópico comum e até *
 - **Item Mapa:** `MAPA`, abre com a tecla M.
   - Quem não tem o mapa não consegue abrir.
   - Dê o mapa por `give` (recompensa ou compra).
-  - Fatos com `"map": {"x", "y"}` aparecem como "?" no mapa.
+  - Fatos com `"map": {"at": lugar}` aparecem como "?" no mapa.
 - **Assuntos que não ficam escondidos:**
-  - tópicos com `quest_id`, `"important": true` ou `priority` ≥ 90 aparecem logo depois de cada resposta, sem passar por "Outro assunto…";
+  - tópicos com `quest_id` ou `priority` ≥ 90 aparecem logo depois de cada resposta, sem passar por "Outro assunto…";
   - use isso para todo passo de missão.
 - **Respostas dos NPCs no registro:** tudo o que o NPC diz fica no registro (`npc_said`). Com isso dá para ler onde uma conversa travou.
 - **Plantação:** o trigo leva cerca de 1,7 dia de jogo para amadurecer. Dá para usar `{"type": "event", "event": "harvest", "qty": 5}`.
@@ -138,7 +138,6 @@ Culturas: `trigo`, `nabo`, `erva_luar`, `flor_brasa`, `mandragora`. Itens de sem
 2. **Brida vira a porta da missão.**
    - Depois da pista de Tomé, o tópico sobre a luz com Brida (`requires.knows` do fato de Tomé, `quest_actor` = Brida) leva direto a "Investigar a mina": `{"quest": {"start": true, "bind": "guarda"}}`.
    - Ele não pode cair numa resposta genérica.
-   - Marque o tópico com `"important": true`.
 3. **A mina precisa ter ação.** Novo nó depois de "ir até a mina":
    - `on_enter` com `spawn_enemy` de goblins e um chefe (`boss`) na entrada;
    - objetivos `kill` (tag) e `boss`;

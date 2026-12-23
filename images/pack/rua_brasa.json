@@ -1,0 +1,245 @@
+{
+ "res": 1,
+ "sheet": "rua_brasa.png",
+ "night": "rua_brasa_night.png",
+ "variants": [
+  {
+   "id": "luz_lampiao",
+   "width": 20,
+   "rect": [
+    0,
+    0,
+    20,
+    62
+   ],
+   "base": [
+    2,
+    57
+   ],
+   "foot": [
+    16,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      13,
+      -40
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "poco",
+   "width": 109,
+   "rect": [
+    22,
+    0,
+    109,
+    95
+   ],
+   "base": [
+    57,
+    88
+   ],
+   "foot": [
+    60,
+    30
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "carroca",
+   "width": 81,
+   "rect": [
+    133,
+    0,
+    81,
+    49
+   ],
+   "base": [
+    30,
+    43
+   ],
+   "foot": [
+    60,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "bebedouro",
+   "width": 64,
+   "rect": [
+    216,
+    0,
+    64,
+    29
+   ],
+   "base": [
+    31,
+    24
+   ],
+   "foot": [
+    50,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "floreira_chao",
+   "width": 53,
+   "rect": [
+    282,
+    0,
+    53,
+    32
+   ],
+   "base": [
+    28,
+    28
+   ],
+   "foot": [
+    40,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_rustico",
+   "width": 50,
+   "rect": [
+    337,
+    0,
+    50,
+    36
+   ],
+   "base": [
+    24,
+    31
+   ],
+   "foot": [
+    46,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "moinho_vento",
+   "width": 47,
+   "rect": [
+    389,
+    0,
+    47,
+    82
+   ],
+   "base": [
+    23,
+    77
+   ],
+   "foot": [
+    26,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "barril_macas",
+   "width": 40,
+   "rect": [
+    438,
+    0,
+    40,
+    43
+   ],
+   "base": [
+    11,
+    33
+   ],
+   "foot": [
+    24,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "feixe_trigo",
+   "width": 45,
+   "rect": [
+    0,
+    97,
+    45,
+    48
+   ],
+   "base": [
+    19,
+    37
+   ],
+   "foot": [
+    38,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cerca_vara",
+   "width": 79,
+   "rect": [
+    47,
+    97,
+    79,
+    27
+   ],
+   "base": [
+    39,
+    22
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

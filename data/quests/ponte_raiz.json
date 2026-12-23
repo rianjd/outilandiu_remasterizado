@@ -21,8 +21,8 @@
   "triggers": [
     {
       "reach": {
-        "x": 6268,
-        "y": 7304,
+        "at": "raiz",
+        "off": [900, 0],
         "radius": 170
       },
       "node": "ponte_encontrada",
@@ -55,8 +55,8 @@
       "text": "A ponte está {dir:ponte}. Preciso de quatro tábuas firmes.",
       "places": {
         "ponte": {
-          "x": 6268,
-          "y": 7304
+          "at": "raiz",
+          "off": [900, 0]
         }
       },
       "on_enter": {

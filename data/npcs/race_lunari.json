@@ -7,8 +7,8 @@
       "id": "brasa_lunari_fisher_00006_vespera",
       "display_name": "Selena",
       "role": "fisher",
-      "role_label": "pescador",
-      "species": "lunari",
+      "role_label": "pescadora",
+      "species": "human",
       "sex": "f",
       "age": 123,
       "personality": {
@@ -24,7 +24,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -48,56 +47,15 @@
         "hair_style": "longo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4333,
-            3962
-          ]
-        ],
-        "river": [
-          [
-            3850,
-            4281
-          ],
-          [
-            3861,
-            4389
-          ]
-        ],
-        "market": [
-          [
-            4250,
-            4031
-          ],
-          [
-            4218,
-            4022
-          ]
-        ],
-        "village": [
-          [
-            4135,
-            4110
-          ],
-          [
-            4354,
-            4118
-          ],
-          [
-            4310,
-            3962
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b13"
     },
     {
       "id": "mare_lunari_guard_00001_moren",
       "display_name": "Eron",
       "role": "guard",
       "role_label": "guarda",
-      "species": "lunari",
+      "species": "ribeirino",
       "sex": "m",
       "age": 109,
       "personality": {
@@ -113,7 +71,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -142,54 +99,15 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1488,
-            5363
-          ]
-        ],
-        "gate": [
-          [
-            1232,
-            5542
-          ],
-          [
-            774,
-            5111
-          ],
-          [
-            1604,
-            5121
-          ],
-          [
-            1186,
-            5259
-          ]
-        ],
-        "village": [
-          [
-            1127,
-            5267
-          ],
-          [
-            1285,
-            5261
-          ],
-          [
-            1183,
-            5097
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b07"
     },
     {
       "id": "raiz_lunari_guard_00004_luna",
       "display_name": "Mirae do Fogo",
       "role": "guard",
       "role_label": "guarda",
-      "species": "lunari",
+      "species": "musgari",
       "sex": "f",
       "age": 179,
       "personality": {
@@ -205,7 +123,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -234,54 +151,15 @@
         "hair_style": "chanel",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6527,
-            1691
-          ]
-        ],
-        "gate": [
-          [
-            6176,
-            1988
-          ],
-          [
-            5736,
-            1539
-          ],
-          [
-            6618,
-            1536
-          ],
-          [
-            6208,
-            1626
-          ]
-        ],
-        "village": [
-          [
-            6131,
-            1668
-          ],
-          [
-            6220,
-            1670
-          ],
-          [
-            6192,
-            1529
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b11"
     },
     {
       "id": "brisa_lunari_healer_00003_luno",
       "display_name": "Noctis da Areia",
       "role": "healer",
       "role_label": "curandeiro",
-      "species": "lunari",
+      "species": "verdanos",
       "sex": "m",
       "age": 132,
       "personality": {
@@ -297,7 +175,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -324,42 +201,16 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            6694,
-            5541
-          ]
-        ],
-        "clinic": [
-          [
-            7117,
-            5038
-          ]
-        ],
-        "village": [
-          [
-            6876,
-            5216
-          ],
-          [
-            6982,
-            5242
-          ],
-          [
-            7009,
-            5155
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b09",
+      "trabalho": "brisa_b03"
     },
     {
       "id": "pedrafria_lunari_guard_00001_selena",
       "display_name": "Vespera",
       "role": "guard",
       "role_label": "guarda",
-      "species": "lunari",
+      "species": "glaciani",
       "sex": "f",
       "age": 189,
       "personality": {
@@ -375,7 +226,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -404,54 +254,15 @@
         "hair_style": "chanel",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            1160,
-            1522
-          ]
-        ],
-        "gate": [
-          [
-            865,
-            1541
-          ],
-          [
-            498,
-            1152
-          ],
-          [
-            1321,
-            1154
-          ],
-          [
-            935,
-            1231
-          ]
-        ],
-        "village": [
-          [
-            834,
-            1206
-          ],
-          [
-            995,
-            1274
-          ],
-          [
-            907,
-            1171
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b11"
     },
     {
       "id": "areal_lunari_innkeeper_00003_luno",
       "display_name": "Noctis",
       "role": "innkeeper",
       "role_label": "estalajadeiro",
-      "species": "lunari",
+      "species": "cauri",
       "sex": "m",
       "age": 51,
       "personality": {
@@ -467,7 +278,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -493,46 +303,16 @@
         "hair_style": "cacheado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7430,
-            1728
-          ]
-        ],
-        "inn": [
-          [
-            7476,
-            1640
-          ],
-          [
-            7529,
-            1688
-          ]
-        ],
-        "village": [
-          [
-            7525,
-            1896
-          ],
-          [
-            7614,
-            1849
-          ],
-          [
-            7626,
-            1794
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b12",
+      "trabalho": "areal_b02"
     },
     {
       "id": "limoeiro_lunari_guard_00004_vespera",
       "display_name": "Mirae",
       "role": "guard",
       "role_label": "guarda",
-      "species": "lunari",
+      "species": "ambaro",
       "sex": "f",
       "age": 73,
       "personality": {
@@ -548,7 +328,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -577,51 +356,12 @@
         "hair_style": "chanel",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1440,
-            1748
-          ]
-        ],
-        "gate": [
-          [
-            1800,
-            1972
-          ],
-          [
-            1355,
-            1515
-          ],
-          [
-            2242,
-            1515
-          ],
-          [
-            1839,
-            1628
-          ]
-        ],
-        "village": [
-          [
-            1655,
-            1642
-          ],
-          [
-            1784,
-            1682
-          ],
-          [
-            1843,
-            1492
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b06"
     },
     {
       "id": "vale_lua_lunari_guard_00010_luno",
-      "display_name": "Noctis 2",
+      "display_name": "Noctis",
       "role": "guard",
       "role_label": "guarda",
       "species": "lunari",
@@ -640,7 +380,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -669,54 +408,15 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            5465,
-            6318
-          ]
-        ],
-        "gate": [
-          [
-            5568,
-            6602
-          ],
-          [
-            5138,
-            6107
-          ],
-          [
-            6004,
-            6123
-          ],
-          [
-            5587,
-            6202
-          ]
-        ],
-        "village": [
-          [
-            5534,
-            6180
-          ],
-          [
-            5601,
-            6191
-          ],
-          [
-            5561,
-            6200
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b15"
     },
     {
       "id": "forjapreta_lunari_guard_00019_vespera",
       "display_name": "Selena do Norte",
       "role": "guard",
       "role_label": "guarda",
-      "species": "lunari",
+      "species": "ferrugem",
       "sex": "f",
       "age": 158,
       "personality": {
@@ -732,7 +432,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -761,54 +460,15 @@
         "hair_style": "chanel",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            2738,
-            665
-          ]
-        ],
-        "gate": [
-          [
-            3214,
-            1390
-          ],
-          [
-            2756,
-            946
-          ],
-          [
-            3660,
-            914
-          ],
-          [
-            3214,
-            1017
-          ]
-        ],
-        "village": [
-          [
-            3084,
-            989
-          ],
-          [
-            3207,
-            1059
-          ],
-          [
-            3198,
-            919
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b11"
     },
     {
       "id": "porto_sal_lunari_guard_00006_moren",
       "display_name": "Moren",
       "role": "guard",
       "role_label": "guarda",
-      "species": "lunari",
+      "species": "salino",
       "sex": "m",
       "age": 64,
       "personality": {
@@ -824,7 +484,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -853,47 +512,8 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8445,
-            6085
-          ]
-        ],
-        "gate": [
-          [
-            8216,
-            6803
-          ],
-          [
-            7749,
-            6323
-          ],
-          [
-            8619,
-            6306
-          ],
-          [
-            8221,
-            6480
-          ]
-        ],
-        "village": [
-          [
-            8099,
-            6425
-          ],
-          [
-            8253,
-            6470
-          ],
-          [
-            8185,
-            6372
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b07"
     }
   ]
 }

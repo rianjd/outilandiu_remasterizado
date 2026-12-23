@@ -8,7 +8,7 @@
       "display_name": "Oren do Carvalho",
       "role": "blacksmith",
       "role_label": "ferreiro",
-      "species": "ambaro",
+      "species": "human",
       "sex": "m",
       "age": 52,
       "personality": {
@@ -24,7 +24,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -51,42 +50,16 @@
         "hair_style": "espetado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4212,
-            4242
-          ]
-        ],
-        "forge": [
-          [
-            4489,
-            3845
-          ]
-        ],
-        "village": [
-          [
-            4212,
-            4037
-          ],
-          [
-            4357,
-            4086
-          ],
-          [
-            4307,
-            4016
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b22",
+      "trabalho": "brasa_b04"
     },
     {
       "id": "brasa_ambaro_villager_00007_âmbra",
       "display_name": "Sulco da Brasa",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "human",
       "sex": "m",
       "age": 24,
       "personality": {
@@ -102,7 +75,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -126,46 +98,15 @@
         "hair_style": "careca",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4230,
-            4262
-          ]
-        ],
-        "village": [
-          [
-            4196,
-            4040
-          ],
-          [
-            4278,
-            4100
-          ],
-          [
-            4271,
-            4011
-          ]
-        ],
-        "market": [
-          [
-            4245,
-            4027
-          ],
-          [
-            4261,
-            4004
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b19"
     },
     {
       "id": "brasa_ambaro_villager_00018_resina",
       "display_name": "Mella",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "human",
       "sex": "f",
       "age": 44,
       "personality": {
@@ -181,7 +122,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -205,46 +145,15 @@
         "hair_style": "coque",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            3978,
-            4190
-          ]
-        ],
-        "village": [
-          [
-            4128,
-            4111
-          ],
-          [
-            4359,
-            4087
-          ],
-          [
-            4210,
-            3988
-          ]
-        ],
-        "market": [
-          [
-            4244,
-            4023
-          ],
-          [
-            4276,
-            4056
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b08"
     },
     {
       "id": "mare_ambaro_blacksmith_00002_mella",
       "display_name": "Suma",
       "role": "blacksmith",
-      "role_label": "ferreiro",
-      "species": "ambaro",
+      "role_label": "ferreira",
+      "species": "ribeirino",
       "sex": "f",
       "age": 58,
       "personality": {
@@ -260,7 +169,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -287,42 +195,16 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            989,
-            5165
-          ]
-        ],
-        "forge": [
-          [
-            1439,
-            5056
-          ]
-        ],
-        "village": [
-          [
-            1151,
-            5267
-          ],
-          [
-            1181,
-            5297
-          ],
-          [
-            1140,
-            5083
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b08",
+      "trabalho": "mare_b03"
     },
     {
       "id": "mare_ambaro_villager_00014_resin",
       "display_name": "Sulco do Carvalho",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "ribeirino",
       "sex": "m",
       "age": 77,
       "personality": {
@@ -338,7 +220,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -362,46 +243,15 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1149,
-            4867
-          ]
-        ],
-        "village": [
-          [
-            1088,
-            5278
-          ],
-          [
-            1280,
-            5233
-          ],
-          [
-            1213,
-            5126
-          ]
-        ],
-        "market": [
-          [
-            1143,
-            5204
-          ],
-          [
-            1188,
-            5233
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b12"
     },
     {
       "id": "raiz_ambaro_villager_00015_copa",
       "display_name": "Amberk do Poço",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "musgari",
       "sex": "m",
       "age": 23,
       "personality": {
@@ -417,7 +267,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -441,46 +290,15 @@
         "hair_style": "moicano",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6199,
-            1649
-          ]
-        ],
-        "village": [
-          [
-            6082,
-            1656
-          ],
-          [
-            6250,
-            1684
-          ],
-          [
-            6188,
-            1496
-          ]
-        ],
-        "market": [
-          [
-            6110,
-            1563
-          ],
-          [
-            6162,
-            1626
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b14"
     },
     {
       "id": "brisa_ambaro_villager_00006_mella",
       "display_name": "Colme",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "verdanos",
       "sex": "f",
       "age": 50,
       "personality": {
@@ -496,7 +314,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -520,46 +337,15 @@
         "hair_style": "chanel",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            7184,
-            5088
-          ]
-        ],
-        "village": [
-          [
-            6865,
-            5197
-          ],
-          [
-            7048,
-            5300
-          ],
-          [
-            7042,
-            5113
-          ]
-        ],
-        "market": [
-          [
-            6935,
-            5191
-          ],
-          [
-            6955,
-            5220
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b15"
     },
     {
       "id": "brisa_ambaro_villager_00012_mella",
       "display_name": "Colme da Ferrugem",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "verdanos",
       "sex": "f",
       "age": 18,
       "personality": {
@@ -575,7 +361,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -599,46 +384,15 @@
         "hair_style": "chanel",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7061,
-            4846
-          ]
-        ],
-        "village": [
-          [
-            6927,
-            5200
-          ],
-          [
-            7008,
-            5238
-          ],
-          [
-            7037,
-            5107
-          ]
-        ],
-        "market": [
-          [
-            6928,
-            5157
-          ],
-          [
-            7033,
-            5146
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b12"
     },
     {
       "id": "brisa_ambaro_villager_00013_mella",
       "display_name": "Resin",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "verdanos",
       "sex": "m",
       "age": 76,
       "personality": {
@@ -654,7 +408,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -678,46 +431,15 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7001,
-            5125
-          ]
-        ],
-        "village": [
-          [
-            6858,
-            5186
-          ],
-          [
-            7096,
-            5188
-          ],
-          [
-            7053,
-            5080
-          ]
-        ],
-        "market": [
-          [
-            6929,
-            5199
-          ],
-          [
-            7010,
-            5174
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b09"
     },
     {
       "id": "pedrafria_ambaro_blacksmith_00001_colme",
       "display_name": "Suma do Norte",
       "role": "blacksmith",
-      "role_label": "ferreiro",
-      "species": "ambaro",
+      "role_label": "ferreira",
+      "species": "glaciani",
       "sex": "f",
       "age": 47,
       "personality": {
@@ -733,7 +455,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -760,42 +481,16 @@
         "hair_style": "rabo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            762,
-            1476
-          ]
-        ],
-        "forge": [
-          [
-            1140,
-            1021
-          ]
-        ],
-        "village": [
-          [
-            838,
-            1250
-          ],
-          [
-            986,
-            1250
-          ],
-          [
-            843,
-            1191
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b08",
+      "trabalho": "pedrafria_b04"
     },
     {
       "id": "pedrafria_ambaro_villager_00007_amberk",
       "display_name": "Resin do Fogo",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "glaciani",
       "sex": "m",
       "age": 33,
       "personality": {
@@ -811,7 +506,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -835,46 +529,15 @@
         "hair_style": "raspado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            925,
-            1088
-          ]
-        ],
-        "village": [
-          [
-            802,
-            1236
-          ],
-          [
-            901,
-            1289
-          ],
-          [
-            929,
-            1127
-          ]
-        ],
-        "market": [
-          [
-            879,
-            1181
-          ],
-          [
-            932,
-            1169
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b08"
     },
     {
       "id": "pedrafria_ambaro_villager_00012_copa",
       "display_name": "Resin da Brasa",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "glaciani",
       "sex": "m",
       "age": 41,
       "personality": {
@@ -890,7 +553,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -914,46 +576,15 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            911,
-            1056
-          ]
-        ],
-        "village": [
-          [
-            807,
-            1292
-          ],
-          [
-            940,
-            1294
-          ],
-          [
-            888,
-            1151
-          ]
-        ],
-        "market": [
-          [
-            816,
-            1232
-          ],
-          [
-            893,
-            1222
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b13"
     },
     {
       "id": "pedrafria_ambaro_villager_00015_melis",
-      "display_name": "Âmbra 2",
+      "display_name": "Âmbra",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "glaciani",
       "sex": "f",
       "age": 22,
       "personality": {
@@ -969,7 +600,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -993,46 +623,15 @@
         "hair_style": "longo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            1109,
-            1094
-          ]
-        ],
-        "village": [
-          [
-            857,
-            1256
-          ],
-          [
-            958,
-            1238
-          ],
-          [
-            939,
-            1174
-          ]
-        ],
-        "market": [
-          [
-            821,
-            1194
-          ],
-          [
-            890,
-            1237
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b05"
     },
     {
       "id": "pedrafria_ambaro_villager_00016_mella",
       "display_name": "Mella da Lua",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "glaciani",
       "sex": "f",
       "age": 40,
       "personality": {
@@ -1048,7 +647,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1072,46 +670,15 @@
         "hair_style": "longo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            1230,
-            1467
-          ]
-        ],
-        "village": [
-          [
-            763,
-            1190
-          ],
-          [
-            880,
-            1240
-          ],
-          [
-            884,
-            1181
-          ]
-        ],
-        "market": [
-          [
-            837,
-            1192
-          ],
-          [
-            869,
-            1160
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b08"
     },
     {
       "id": "pedrafria_ambaro_villager_00020_amberk",
       "display_name": "Sulco da Ferrugem",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "glaciani",
       "sex": "m",
       "age": 22,
       "personality": {
@@ -1127,7 +694,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1151,46 +717,15 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1230,
-            1000
-          ]
-        ],
-        "village": [
-          [
-            752,
-            1291
-          ],
-          [
-            953,
-            1256
-          ],
-          [
-            840,
-            1122
-          ]
-        ],
-        "market": [
-          [
-            875,
-            1152
-          ],
-          [
-            902,
-            1190
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b05"
     },
     {
       "id": "areal_ambaro_farmer_00001_mella",
       "display_name": "Âmbra",
       "role": "farmer",
-      "role_label": "lavrador",
-      "species": "ambaro",
+      "role_label": "lavradora",
+      "species": "cauri",
       "sex": "f",
       "age": 78,
       "personality": {
@@ -1206,7 +741,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -1230,58 +764,15 @@
         "hair_style": "longo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7929,
-            1912
-          ]
-        ],
-        "farm": [
-          [
-            7858,
-            1754
-          ],
-          [
-            7902,
-            1802
-          ],
-          [
-            7899,
-            1780
-          ],
-          [
-            7882,
-            1798
-          ],
-          [
-            7904,
-            1784
-          ]
-        ],
-        "village": [
-          [
-            7533,
-            1887
-          ],
-          [
-            7687,
-            1823
-          ],
-          [
-            7620,
-            1697
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b11"
     },
     {
       "id": "areal_ambaro_villager_00012_oren",
       "display_name": "Amberk",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "cauri",
       "sex": "m",
       "age": 18,
       "personality": {
@@ -1297,7 +788,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1321,46 +811,15 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7249,
-            1700
-          ]
-        ],
-        "village": [
-          [
-            7450,
-            1794
-          ],
-          [
-            7608,
-            1828
-          ],
-          [
-            7592,
-            1785
-          ]
-        ],
-        "market": [
-          [
-            7524,
-            1799
-          ],
-          [
-            7571,
-            1807
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b13"
     },
     {
       "id": "areal_ambaro_villager_00013_sulco",
       "display_name": "Sulco",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "cauri",
       "sex": "m",
       "age": 50,
       "personality": {
@@ -1376,7 +835,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1400,46 +858,15 @@
         "hair_style": "espetado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7203,
-            1622
-          ]
-        ],
-        "village": [
-          [
-            7467,
-            1802
-          ],
-          [
-            7628,
-            1853
-          ],
-          [
-            7639,
-            1774
-          ]
-        ],
-        "market": [
-          [
-            7567,
-            1782
-          ],
-          [
-            7598,
-            1804
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b08"
     },
     {
       "id": "areal_ambaro_villager_00015_copa",
       "display_name": "Sulco da Pedra",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "cauri",
       "sex": "m",
       "age": 36,
       "personality": {
@@ -1455,7 +882,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1479,46 +905,15 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7390,
-            1625
-          ]
-        ],
-        "village": [
-          [
-            7550,
-            1782
-          ],
-          [
-            7645,
-            1797
-          ],
-          [
-            7635,
-            1769
-          ]
-        ],
-        "market": [
-          [
-            7576,
-            1791
-          ],
-          [
-            7582,
-            1800
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b13"
     },
     {
       "id": "areal_ambaro_villager_00016_oren",
       "display_name": "Oren",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "cauri",
       "sex": "m",
       "age": 69,
       "personality": {
@@ -1534,7 +929,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1558,46 +952,15 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7626,
-            1776
-          ]
-        ],
-        "village": [
-          [
-            7558,
-            1810
-          ],
-          [
-            7689,
-            1817
-          ],
-          [
-            7651,
-            1712
-          ]
-        ],
-        "market": [
-          [
-            7528,
-            1774
-          ],
-          [
-            7613,
-            1839
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b11"
     },
     {
       "id": "areal_ambaro_villager_00019_resin",
       "display_name": "Sulco do Poço",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "cauri",
       "sex": "m",
       "age": 42,
       "personality": {
@@ -1613,7 +976,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1637,46 +999,15 @@
         "hair_style": "espetado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7775,
-            1505
-          ]
-        ],
-        "village": [
-          [
-            7546,
-            1794
-          ],
-          [
-            7655,
-            1894
-          ],
-          [
-            7634,
-            1694
-          ]
-        ],
-        "market": [
-          [
-            7591,
-            1802
-          ],
-          [
-            7560,
-            1828
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b08"
     },
     {
       "id": "areal_ambaro_villager_00020_copa",
       "display_name": "Copa",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "cauri",
       "sex": "m",
       "age": 31,
       "personality": {
@@ -1692,7 +1023,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1716,39 +1046,8 @@
         "hair_style": "espetado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7901,
-            1775
-          ]
-        ],
-        "village": [
-          [
-            7532,
-            1826
-          ],
-          [
-            7592,
-            1868
-          ],
-          [
-            7607,
-            1800
-          ]
-        ],
-        "market": [
-          [
-            7561,
-            1755
-          ],
-          [
-            7610,
-            1817
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b08"
     },
     {
       "id": "limoeiro_ambaro_villager_00001_oren",
@@ -1771,7 +1070,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1795,45 +1093,14 @@
         "hair_style": "moicano",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            1806,
-            1569
-          ]
-        ],
-        "village": [
-          [
-            1738,
-            1691
-          ],
-          [
-            1803,
-            1580
-          ],
-          [
-            1794,
-            1562
-          ]
-        ],
-        "market": [
-          [
-            1731,
-            1556
-          ],
-          [
-            1760,
-            1564
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b11"
     },
     {
       "id": "limoeiro_ambaro_villager_00008_suma",
       "display_name": "Âmbra da Serra",
       "role": "villager",
-      "role_label": "aldeão",
+      "role_label": "aldeã",
       "species": "ambaro",
       "sex": "f",
       "age": 28,
@@ -1850,7 +1117,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1874,46 +1140,15 @@
         "hair_style": "chanel",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            1514,
-            1569
-          ]
-        ],
-        "village": [
-          [
-            1676,
-            1586
-          ],
-          [
-            1808,
-            1670
-          ],
-          [
-            1852,
-            1507
-          ]
-        ],
-        "market": [
-          [
-            1788,
-            1577
-          ],
-          [
-            1791,
-            1608
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b14"
     },
     {
       "id": "vale_lua_ambaro_villager_00003_amberk",
       "display_name": "Sulco do Norte",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "lunari",
       "sex": "m",
       "age": 56,
       "personality": {
@@ -1929,7 +1164,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1953,46 +1187,15 @@
         "hair_style": "longo_m",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            5482,
-            6072
-          ]
-        ],
-        "village": [
-          [
-            5545,
-            6263
-          ],
-          [
-            5668,
-            6187
-          ],
-          [
-            5638,
-            6170
-          ]
-        ],
-        "market": [
-          [
-            5532,
-            6171
-          ],
-          [
-            5545,
-            6229
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b15"
     },
     {
       "id": "vale_lua_ambaro_villager_00013_melis",
       "display_name": "Melis do Campo",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "lunari",
       "sex": "f",
       "age": 44,
       "personality": {
@@ -2008,7 +1211,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -2032,46 +1234,15 @@
         "hair_style": "rabo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            5454,
-            6218
-          ]
-        ],
-        "village": [
-          [
-            5451,
-            6289
-          ],
-          [
-            5660,
-            6226
-          ],
-          [
-            5544,
-            6131
-          ]
-        ],
-        "market": [
-          [
-            5589,
-            6200
-          ],
-          [
-            5555,
-            6153
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b18"
     },
     {
       "id": "vale_lua_ambaro_villager_00015_colme",
       "display_name": "Melis da Ferrugem",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "lunari",
       "sex": "f",
       "age": 69,
       "personality": {
@@ -2087,7 +1258,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -2111,46 +1281,15 @@
         "hair_style": "coque",
         "outfit": "saia"
       },
-      "places": {
-        "home": [
-          [
-            5990,
-            6427
-          ]
-        ],
-        "village": [
-          [
-            5554,
-            6213
-          ],
-          [
-            5659,
-            6197
-          ],
-          [
-            5598,
-            6193
-          ]
-        ],
-        "market": [
-          [
-            5544,
-            6247
-          ],
-          [
-            5622,
-            6155
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b22"
     },
     {
       "id": "vale_lua_ambaro_villager_00020_colme",
       "display_name": "Suma do Vale",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "lunari",
       "sex": "f",
       "age": 55,
       "personality": {
@@ -2166,7 +1305,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -2190,46 +1328,15 @@
         "hair_style": "coque",
         "outfit": "saia"
       },
-      "places": {
-        "home": [
-          [
-            5779,
-            6500
-          ]
-        ],
-        "village": [
-          [
-            5535,
-            6253
-          ],
-          [
-            5591,
-            6244
-          ],
-          [
-            5556,
-            6127
-          ]
-        ],
-        "market": [
-          [
-            5511,
-            6188
-          ],
-          [
-            5613,
-            6233
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b17"
     },
     {
       "id": "forjapreta_ambaro_villager_00008_copa",
       "display_name": "Oren do Campo",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "ferrugem",
       "sex": "m",
       "age": 75,
       "personality": {
@@ -2245,7 +1352,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -2269,46 +1375,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            3050,
-            640
-          ]
-        ],
-        "village": [
-          [
-            3078,
-            1049
-          ],
-          [
-            3203,
-            1091
-          ],
-          [
-            3248,
-            953
-          ]
-        ],
-        "market": [
-          [
-            3195,
-            983
-          ],
-          [
-            3198,
-            1019
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b06"
     },
     {
       "id": "forjapreta_ambaro_blacksmith_00015_copa",
       "display_name": "Amberk da Brasa",
       "role": "blacksmith",
       "role_label": "ferreiro",
-      "species": "ambaro",
+      "species": "ferrugem",
       "sex": "m",
       "age": 57,
       "personality": {
@@ -2324,7 +1399,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -2351,42 +1425,16 @@
         "hair_style": "curto",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            2911,
-            1260
-          ]
-        ],
-        "forge": [
-          [
-            3401,
-            814
-          ]
-        ],
-        "village": [
-          [
-            3056,
-            1040
-          ],
-          [
-            3255,
-            1045
-          ],
-          [
-            3250,
-            883
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b15",
+      "trabalho": "forjapreta_b01"
     },
     {
       "id": "forjapreta_ambaro_villager_00019_colme",
       "display_name": "Colme do Rio",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "ferrugem",
       "sex": "f",
       "age": 30,
       "personality": {
@@ -2402,7 +1450,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -2426,46 +1473,15 @@
         "hair_style": "trancas",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            2897,
-            764
-          ]
-        ],
-        "village": [
-          [
-            3103,
-            1052
-          ],
-          [
-            3219,
-            1049
-          ],
-          [
-            3203,
-            976
-          ]
-        ],
-        "market": [
-          [
-            3149,
-            1043
-          ],
-          [
-            3199,
-            944
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b07"
     },
     {
       "id": "porto_sal_ambaro_blacksmith_00001_âmbra",
       "display_name": "Mella da Pedra",
       "role": "blacksmith",
-      "role_label": "ferreiro",
-      "species": "ambaro",
+      "role_label": "ferreira",
+      "species": "salino",
       "sex": "f",
       "age": 66,
       "personality": {
@@ -2481,7 +1497,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -2508,42 +1523,16 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            8584,
-            6106
-          ]
-        ],
-        "forge": [
-          [
-            8435,
-            6245
-          ]
-        ],
-        "village": [
-          [
-            8133,
-            6452
-          ],
-          [
-            8240,
-            6460
-          ],
-          [
-            8256,
-            6341
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b19",
+      "trabalho": "porto_sal_b10"
     },
     {
       "id": "porto_sal_ambaro_villager_00010_melis",
-      "display_name": "Suma 2",
+      "display_name": "Suma",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "salino",
       "sex": "f",
       "age": 26,
       "personality": {
@@ -2559,7 +1548,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -2583,46 +1571,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8252,
-            6668
-          ]
-        ],
-        "village": [
-          [
-            8063,
-            6419
-          ],
-          [
-            8246,
-            6425
-          ],
-          [
-            8247,
-            6292
-          ]
-        ],
-        "market": [
-          [
-            8153,
-            6443
-          ],
-          [
-            8202,
-            6353
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b08"
     },
     {
       "id": "porto_sal_ambaro_villager_00011_resin",
       "display_name": "Oren do Poço",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "salino",
       "sex": "m",
       "age": 17,
       "personality": {
@@ -2638,7 +1595,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -2662,46 +1618,15 @@
         "hair_style": "cacheado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            8157,
-            6401
-          ]
-        ],
-        "village": [
-          [
-            8058,
-            6390
-          ],
-          [
-            8180,
-            6478
-          ],
-          [
-            8209,
-            6358
-          ]
-        ],
-        "market": [
-          [
-            8180,
-            6404
-          ],
-          [
-            8162,
-            6409
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b09"
     },
     {
       "id": "porto_sal_ambaro_villager_00016_colme",
       "display_name": "Melis",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "salino",
       "sex": "f",
       "age": 20,
       "personality": {
@@ -2717,7 +1642,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -2741,46 +1665,15 @@
         "hair_style": "trancas",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8307,
-            6159
-          ]
-        ],
-        "village": [
-          [
-            8050,
-            6399
-          ],
-          [
-            8267,
-            6491
-          ],
-          [
-            8249,
-            6348
-          ]
-        ],
-        "market": [
-          [
-            8189,
-            6409
-          ],
-          [
-            8220,
-            6375
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b04"
     },
     {
       "id": "porto_sal_ambaro_villager_00017_amberk",
       "display_name": "Resin da Pedra",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ambaro",
+      "species": "salino",
       "sex": "m",
       "age": 28,
       "personality": {
@@ -2796,7 +1689,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -2820,46 +1712,15 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8033,
-            6224
-          ]
-        ],
-        "village": [
-          [
-            8073,
-            6442
-          ],
-          [
-            8185,
-            6399
-          ],
-          [
-            8203,
-            6381
-          ]
-        ],
-        "market": [
-          [
-            8207,
-            6357
-          ],
-          [
-            8239,
-            6386
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b04"
     },
     {
       "id": "porto_sal_ambaro_villager_00020_suma",
       "display_name": "Melis da Mata",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ambaro",
+      "role_label": "aldeã",
+      "species": "salino",
       "sex": "f",
       "age": 39,
       "personality": {
@@ -2875,7 +1736,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -2899,39 +1759,8 @@
         "hair_style": "longo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7998,
-            6573
-          ]
-        ],
-        "village": [
-          [
-            8107,
-            6393
-          ],
-          [
-            8230,
-            6386
-          ],
-          [
-            8215,
-            6373
-          ]
-        ],
-        "market": [
-          [
-            8169,
-            6369
-          ],
-          [
-            8193,
-            6360
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b15"
     }
   ]
 }

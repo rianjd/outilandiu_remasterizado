@@ -4,17 +4,13 @@
   "village_name": "Vila Brisa",
   "biome": "grass",
   "element": "ar",
-  "village_center": [
-    7000,
-    5200
-  ],
   "npcs": [
     {
       "id": "brisa_farmer_0001_suri",
-      "display_name": "Firaavult",
+      "display_name": "Suri",
       "role": "farmer",
-      "role_label": "lavrador",
-      "species": "vultari",
+      "role_label": "lavradora",
+      "species": "verdanos",
       "sex": "f",
       "age": 18,
       "personality": {
@@ -30,9 +26,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {
-        "brisa_guard_0002_zeph": "confia"
-      },
       "knowledge": [
         "clima",
         "colheita",
@@ -56,60 +49,17 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7146,
-            5502
-          ]
-        ],
-        "farm": [
-          [
-            7268,
-            5207
-          ],
-          [
-            7306,
-            5170
-          ],
-          [
-            7335,
-            5173
-          ],
-          [
-            7309,
-            5182
-          ],
-          [
-            7322,
-            5219
-          ]
-        ],
-        "village": [
-          [
-            6948,
-            5265
-          ],
-          [
-            7044,
-            5235
-          ],
-          [
-            7028,
-            5091
-          ]
-        ]
-      },
       "village": "brisa",
-      "story": "Firaavult conhece Vila Brisa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "A terra guarda o que ninguém conta."
+      "_story": "Firaavult conhece Vila Brisa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "A terra guarda o que ninguém conta.",
+      "casa": "brisa_b09"
     },
     {
       "id": "brisa_guard_0002_zeph",
-      "display_name": "Golaavult",
+      "display_name": "Zeph",
       "role": "guard",
       "role_label": "guarda",
-      "species": "vultari",
+      "species": "verdanos",
       "sex": "m",
       "age": 37,
       "personality": {
@@ -125,9 +75,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {
-        "brisa_merchant_0003_tara": "confia"
-      },
       "knowledge": [
         "monstros",
         "rotas",
@@ -156,56 +103,17 @@
         "hair_style": "raspado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6631,
-            5460
-          ]
-        ],
-        "gate": [
-          [
-            6963,
-            5616
-          ],
-          [
-            6561,
-            5105
-          ],
-          [
-            7457,
-            5180
-          ],
-          [
-            6965,
-            5247
-          ]
-        ],
-        "village": [
-          [
-            6857,
-            5207
-          ],
-          [
-            7078,
-            5231
-          ],
-          [
-            6998,
-            5100
-          ]
-        ]
-      },
       "village": "brisa",
-      "story": "Golaavult conhece Vila Brisa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "O posto vê mais do que a praça."
+      "_story": "Golaavult conhece Vila Brisa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "O posto vê mais do que a praça.",
+      "casa": "brisa_b13"
     },
     {
       "id": "brisa_merchant_0003_tara",
-      "display_name": "Saraohuma",
+      "display_name": "Tara",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "human",
+      "role_label": "mercadora",
+      "species": "verdanos",
       "sex": "f",
       "age": 23,
       "personality": {
@@ -221,9 +129,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {
-        "brisa_farmer_0004_cinza": "confia"
-      },
       "knowledge": [
         "preços",
         "rumores",
@@ -249,48 +154,18 @@
         "hair_style": "rabo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7469,
-            4944
-          ]
-        ],
-        "market": [
-          [
-            6971,
-            5213
-          ],
-          [
-            6997,
-            5203
-          ]
-        ],
-        "village": [
-          [
-            6916,
-            5282
-          ],
-          [
-            7095,
-            5197
-          ],
-          [
-            7053,
-            5191
-          ]
-        ]
-      },
       "village": "brisa",
-      "story": "Saraohuma conhece Vila Brisa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "Cada preço esconde uma promessa."
+      "_story": "Saraohuma conhece Vila Brisa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "Cada preço esconde uma promessa.",
+      "casa": "brisa_b08",
+      "trabalho": "brisa_b01"
     },
     {
       "id": "brisa_farmer_0004_cinza",
-      "display_name": "Eloacinz",
+      "display_name": "Cinza",
       "role": "farmer",
-      "role_label": "lavrador",
-      "species": "cinzento",
+      "role_label": "lavradora",
+      "species": "verdanos",
       "sex": "f",
       "age": 62,
       "personality": {
@@ -306,9 +181,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {
-        "brisa_farmer_0005_carro": "confia"
-      },
       "knowledge": [
         "clima",
         "colheita",
@@ -332,60 +204,17 @@
         "hair_style": "longo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            6972,
-            5318
-          ]
-        ],
-        "farm": [
-          [
-            7259,
-            5188
-          ],
-          [
-            7326,
-            5188
-          ],
-          [
-            7331,
-            5197
-          ],
-          [
-            7250,
-            5208
-          ],
-          [
-            7322,
-            5186
-          ]
-        ],
-        "village": [
-          [
-            6871,
-            5260
-          ],
-          [
-            7048,
-            5216
-          ],
-          [
-            7052,
-            5114
-          ]
-        ]
-      },
       "village": "brisa",
-      "story": "Eloacinz conhece Vila Brisa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "A terra guarda o que ninguém conta."
+      "_story": "Eloacinz conhece Vila Brisa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "A terra guarda o que ninguém conta.",
+      "casa": "brisa_b10"
     },
     {
       "id": "brisa_farmer_0005_carro",
-      "display_name": "Yaraobren",
+      "display_name": "Carro",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "brennan",
+      "species": "verdanos",
       "sex": "m",
       "age": 32,
       "personality": {
@@ -401,7 +230,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -425,60 +253,17 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7211,
-            5224
-          ]
-        ],
-        "farm": [
-          [
-            7307,
-            5166
-          ],
-          [
-            7306,
-            5207
-          ],
-          [
-            7316,
-            5202
-          ],
-          [
-            7262,
-            5188
-          ],
-          [
-            7272,
-            5182
-          ]
-        ],
-        "village": [
-          [
-            6933,
-            5265
-          ],
-          [
-            7065,
-            5270
-          ],
-          [
-            7051,
-            5185
-          ]
-        ]
-      },
       "village": "brisa",
-      "story": "Yaraobren conhece Vila Brisa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "A terra guarda o que ninguém conta."
+      "_story": "Yaraobren conhece Vila Brisa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "A terra guarda o que ninguém conta.",
+      "casa": "brisa_b05"
     },
     {
       "id": "brisa_merchant_0132_talia",
       "display_name": "Talia",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "ribeirino",
+      "role_label": "mercadora",
+      "species": "verdanos",
       "sex": "f",
       "age": 69,
       "personality": {
@@ -494,7 +279,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -520,46 +304,16 @@
         "hair_style": "chanel",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            6899,
-            5219
-          ]
-        ],
-        "market": [
-          [
-            6916,
-            5181
-          ],
-          [
-            7011,
-            5237
-          ]
-        ],
-        "village": [
-          [
-            6941,
-            5189
-          ],
-          [
-            7082,
-            5256
-          ],
-          [
-            6950,
-            5136
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b11",
+      "trabalho": "brisa_b01"
     },
     {
       "id": "brisa_lider",
       "display_name": "Celina",
       "role": "leader",
       "role_label": "Chefe da aldeia",
-      "species": "human",
+      "species": "verdanos",
       "sex": "f",
       "age": 51,
       "personality": {
@@ -575,10 +329,6 @@
         "fronteira",
         "ordem"
       ],
-      "bonds": {
-        "brisa_guard_0002_zeph": "confia",
-        "brisa_farmer_0001_suri": "consulta"
-      },
       "knowledge": [
         "village_affairs",
         "rotas",
@@ -591,8 +341,6 @@
         "Olho aberto, palavra curta.",
         "Brisa não negocia com perigo."
       ],
-      "story": "Celina guarda Brisa com mão dura e coração cansado. Ela prefere lei clara a favor.",
-      "secret": "Ela deixou uma rota aberta para proteger alguém da vila.",
       "rumor_lines": [
         "A fronteira não se fecha sozinha.",
         "A lei vale para todos, inclusive para mim."
@@ -610,31 +358,10 @@
           0.12
         ]
       },
-      "places": {
-        "hall": [
-          [
-            7000,
-            5200
-          ]
-        ],
-        "village": [
-          [
-            6920,
-            5200
-          ],
-          [
-            7080,
-            5200
-          ]
-        ],
-        "home": [
-          [
-            7120,
-            5280
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "_story": "Celina guarda Brisa com mão dura e coração cansado. Ela prefere lei clara a favor.",
+      "_secret": "Ela deixou uma rota aberta para proteger alguém da vila.",
+      "casa": "brisa_b09"
     }
   ]
 }

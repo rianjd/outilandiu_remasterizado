@@ -1,238 +1,238 @@
 {
-  "intent": "refuse",
-  "count": 20,
-  "entries": [
-    {
-      "id": "refu_fe21bce86d",
-      "intent": "refuse",
-      "text": "Não.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_433142d0f1",
-      "intent": "refuse",
-      "text": "Não vou fazer isso.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_52fa56af0f",
-      "intent": "refuse",
-      "text": "Esquece.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_cf701a25e9",
-      "intent": "refuse",
-      "text": "Fora de questão.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_5e49590182",
-      "intent": "refuse",
-      "text": "Não aceito.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_d4cdddf153",
-      "intent": "refuse",
-      "text": "Tô fora.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_478314ba35",
-      "intent": "refuse",
-      "text": "Vai procurar outro.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_8fa0361420",
-      "intent": "refuse",
-      "text": "Não me peça isso.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_f011b9937c",
-      "intent": "refuse",
-      "text": "Não, e não vou mudar de ideia.",
-      "tags": {
-        "relation": [
-          "rival"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_512751ef4f",
-      "intent": "refuse",
-      "text": "Poupa o fôlego.",
-      "tags": {
-        "relation": [
-          "rival"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_91b20ab932",
-      "intent": "refuse",
-      "text": "Não confio em você pra isso.",
-      "tags": {
-        "relation": [
-          "rival"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_0e70c46e01",
-      "intent": "refuse",
-      "text": "Isso não, desculpa.",
-      "tags": {
-        "relation": [
-          "acquaintance",
-          "friend"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_a9ab5ba53a",
-      "intent": "refuse",
-      "text": "Gostaria de ajudar, mas não posso.",
-      "tags": {
-        "relation": [
-          "friend",
-          "close"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_20b8008554",
-      "intent": "refuse",
-      "text": "Negado. Próximo assunto.",
-      "tags": {
-        "relation": [
-          "rival"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_2754e1ffda",
-      "intent": "refuse",
-      "text": "Anão não quebra palavra. E não aceito isso.",
-      "tags": {
-        "species": [
-          "dwarf"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_66616cd800",
-      "intent": "refuse",
-      "text": "O Fluxo não pede isso.",
-      "tags": {
-        "species": [
-          "mage"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_d09b32b5a8",
-      "intent": "refuse",
-      "text": "A vila não paga esse preço.",
-      "tags": {
-        "role": [
-          "guard",
-          "merchant"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_e0707fc85d",
-      "intent": "refuse",
-      "text": "Não vou deixar você fazer isso.",
-      "tags": {
-        "role": [
-          "guard"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_0b5c929d85",
-      "intent": "refuse",
-      "text": "Recebo ordens, mas não essa.",
-      "tags": {
-        "role": [
-          "guard"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "refu_7c783a3412",
-      "intent": "refuse",
-      "text": "Não ponho a mão nisso.",
-      "tags": {
-        "role": [
-          "healer",
-          "blacksmith"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    }
-  ]
+ "intent": "refuse",
+ "count": 20,
+ "entries": [
+  {
+   "id": "refu_fe21bce86d",
+   "intent": "refuse",
+   "text": "Não.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_433142d0f1",
+   "intent": "refuse",
+   "text": "Não vou fazer isso.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_52fa56af0f",
+   "intent": "refuse",
+   "text": "Esquece.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_cf701a25e9",
+   "intent": "refuse",
+   "text": "Fora de questão.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_5e49590182",
+   "intent": "refuse",
+   "text": "Não aceito.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_d4cdddf153",
+   "intent": "refuse",
+   "text": "Tô fora.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_478314ba35",
+   "intent": "refuse",
+   "text": "Vai procurar outro.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_8fa0361420",
+   "intent": "refuse",
+   "text": "Não me peça isso.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_f011b9937c",
+   "intent": "refuse",
+   "text": "Não, e não vou mudar de ideia.",
+   "tags": {
+    "relation": [
+     "rival"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_512751ef4f",
+   "intent": "refuse",
+   "text": "Poupa o fôlego.",
+   "tags": {
+    "relation": [
+     "rival"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_91b20ab932",
+   "intent": "refuse",
+   "text": "Não confio em você pra isso.",
+   "tags": {
+    "relation": [
+     "rival"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_0e70c46e01",
+   "intent": "refuse",
+   "text": "Isso não, desculpa.",
+   "tags": {
+    "relation": [
+     "acquaintance",
+     "friend"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_a9ab5ba53a",
+   "intent": "refuse",
+   "text": "Gostaria de ajudar, mas não posso.",
+   "tags": {
+    "relation": [
+     "friend",
+     "close"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_20b8008554",
+   "intent": "refuse",
+   "text": "Negado. Próximo assunto.",
+   "tags": {
+    "relation": [
+     "rival"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_2754e1ffda",
+   "intent": "refuse",
+   "text": "Anão não quebra palavra. E não aceito isso.",
+   "tags": {
+    "species": [
+     "dwarf"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_66616cd800",
+   "intent": "refuse",
+   "text": "O Fluxo não pede isso.",
+   "tags": {
+    "species": [
+     "mage"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_d09b32b5a8",
+   "intent": "refuse",
+   "text": "A vila não paga esse preço.",
+   "tags": {
+    "role": [
+     "guard",
+     "merchant"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_e0707fc85d",
+   "intent": "refuse",
+   "text": "Não vou deixar você fazer isso.",
+   "tags": {
+    "role": [
+     "guard"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_0b5c929d85",
+   "intent": "refuse",
+   "text": "Recebo ordens, mas não essa.",
+   "tags": {
+    "role": [
+     "guard"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "refu_7c783a3412",
+   "intent": "refuse",
+   "text": "Não ponho a mão nisso.",
+   "tags": {
+    "role": [
+     "healer",
+     "blacksmith"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  }
+ ]
 }

@@ -16,9 +16,11 @@ from PIL import Image  # noqa: E402
 HANDS = {"main": 1, "off": -1}   # lado do rig: 1 = draw_blade/draw_staff, -1 = draw_shield
 
 
-def _hand(rig, ang, pose, side_view=False, side=1):
+def _hand(rig, ang, pose, side_view=False, side=1, mirror=False):
     rig.side_view = side_view
+    rig.mirror = mirror
     rig.build(ang, pose)
+    rig.mirror = False
     h = getattr(rig, "hands", {}).get(side)
     if h is None:
         return None
@@ -51,16 +53,18 @@ def rows_for(rig, spec, hand=1):
     side = rig.o.get("side_diag")
     out = {}
     for action, n, fps, loop, fn in C.species_actions(spec):
-        left = None
         for dname, ang in C.DIRS.items():
             row = f"{action}_{dname}"
             if side and dname == "left":
-                hs = left = [_hand(rig, C.DIRS["down_left"], C.decorate(fn(i, rig), rig, action, i), True, hand)
-                             for i in range(n)]
-            elif side and dname == "right":
-                hs = [None if h is None else [-h[0], h[1], [-h[2][0], h[2][1], h[2][2]]] for h in left]
+                hs = [_hand(rig, C.DIRS["down_left"], C.decorate(fn(i, rig), rig, action, i), True, hand)
+                      for i in range(n)]
+            elif side and dname == "right":   # esqueleto espelhado (C.right_pose): mesma mão de verdade
+                hs = [_hand(rig, C.DIRS["down_left"], C.right_pose(C.decorate(fn(i, rig), rig, action, i), action),
+                            True, hand, True) for i in range(n)]
+                hs = [None if h is None else [-h[0], h[1], [-h[2][0], h[2][1], h[2][2]]] for h in hs]
             else:
-                hs = [_hand(rig, ang, C.decorate(fn(i, rig), rig, action, i), False, hand) for i in range(n)]
+                turn = C.item_ahead if dname in C.HAND_BEHIND else dict
+                hs = [_hand(rig, ang, turn(C.decorate(fn(i, rig), rig, action, i)), False, hand) for i in range(n)]
             if all(h is not None for h in hs):
                 out[row] = hs
     return out
@@ -69,6 +73,8 @@ def rows_for(rig, spec, hand=1):
 def main(ids):
     for sid in ids:
         spec = C.SPECIES[sid]
+        if spec.get("keep_body"):
+            continue
         stages = spec.get("built_stages") or range(1, spec["stages"] + 1)
         elements = list(C.ELEMENTS) if spec["elements"] else [None]
         outfits = [None] + list(C.OUTFITS.get(sid, {}))

@@ -1,0 +1,1506 @@
+{
+ "nerath": {
+  "piso": {
+   "folha": "images/pack/piso_nerath.png",
+   "peca": "images/pack/piso_nerath_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_nerath",
+  "luz": "luz_pilar",
+  "centro": "bigorna",
+  "cerca": [
+   "mureta_corrente"
+  ],
+  "moveis": [
+   {
+    "id": "luz_pilar",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "bigorna",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "vagonete",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "monte_minerio",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "barris_ferro",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "banco_laje",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "picaretas",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "marco_anao",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "mureta_corrente",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "boreal": {
+  "piso": {
+   "folha": "images/pack/piso_boreal.png",
+   "peca": "images/pack/piso_boreal_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1,
+    "sombra": false
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_boreal",
+  "luz": "luz_ninho",
+  "centro": "mastro_ventos",
+  "cerca": [
+   "cerca_corda"
+  ],
+  "moveis": [
+   {
+    "id": "luz_ninho",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "mastro_ventos",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "poleiro",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "cesto_penas",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "flamula",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "caixa_ninho",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "banco_tora",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "roda_vento",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "cerca_corda",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "kragdor": {
+  "piso": {
+   "folha": "images/pack/piso_kragdor.png",
+   "peca": "images/pack/piso_kragdor_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_kragdor",
+  "luz": "luz_bacia",
+  "centro": "martelo_rei",
+  "cerca": [
+   "muro_menir"
+  ],
+  "moveis": [
+   {
+    "id": "luz_bacia",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "martelo_rei",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "menir",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "banco_gigante",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "caneca_gigante",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "pedra_forca",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "tambor_guerra",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "muro_menir",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "drakthar": {
+  "piso": {
+   "folha": "images/pack/piso_drakthar.png",
+   "peca": "images/pack/piso_drakthar_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_drakthar",
+  "luz": "luz_garra",
+  "centro": "dragao_partido",
+  "cerca": [
+   "grade_lancas"
+  ],
+  "moveis": [
+   {
+    "id": "luz_garra",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "dragao_partido",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "ossada",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "estandarte",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "coluna_partida",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "banco_chifre",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "urna_escama",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "grade_lancas",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "eterna": {
+  "piso": {
+   "folha": "images/pack/piso_eterna.png",
+   "peca": "images/pack/piso_eterna_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1,
+    "sombra": false
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_eterna",
+  "luz": "luz_cogumelo",
+  "centro": "arvore_lanternas",
+  "cerca": [
+   "cerca_galho"
+  ],
+  "moveis": [
+   {
+    "id": "luz_cogumelo",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "arvore_lanternas",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "casinha",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "sino_fada",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "roda_cogumelo",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "folha_banco",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "vaso_flor",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "bolota_correio",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "cerca_galho",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "mare": {
+  "piso": {
+   "folha": "images/pack/piso_mare.png",
+   "peca": "images/pack/piso_mare_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 0.36
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_mare",
+  "luz": "luz_cabaca",
+  "centro": "canoa_ancestral",
+  "cerca": [
+   "cerca_remo"
+  ],
+  "moveis": [
+   {
+    "id": "luz_cabaca",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "canoa_ancestral",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "rede_vara",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "canoa",
+    "peso": 3,
+    "onde": "agua"
+   },
+   {
+    "id": "cesto_peixe",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "remos",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "banco_prancha",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "nassa",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "cerca_remo",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "areal": {
+  "piso": {
+   "folha": "images/pack/piso_areal.png",
+   "peca": "images/pack/piso_areal_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_areal",
+  "luz": "luz_concha",
+  "centro": "fonte_concha",
+  "cerca": [
+   "mureta_barro"
+  ],
+  "moveis": [
+   {
+    "id": "luz_concha",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "fonte_concha",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "jarros",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "tapete",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "toldo_sombra",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "cacto_flor",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "banco_reboco",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "conchas_soltas",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "mureta_barro",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "brasa": {
+  "piso": {
+   "folha": "images/pack/piso_brasa.png",
+   "peca": "images/pack/piso_brasa_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1,
+    "sombra": false
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_brasa",
+  "luz": "luz_lampiao",
+  "centro": "poco",
+  "cerca": [
+   "cerca_vara"
+  ],
+  "moveis": [
+   {
+    "id": "luz_lampiao",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "poco",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "carroca",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "bebedouro",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "floreira_chao",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "banco_rustico",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "moinho_vento",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "barril_macas",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "feixe_trigo",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "cerca_vara",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "forjapreta": {
+  "piso": {
+   "folha": "images/pack/piso_forjapreta.png",
+   "peca": "images/pack/piso_forjapreta_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1,
+    "sombra": false
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_forjapreta",
+  "luz": "luz_cano",
+  "centro": "caldeira_praca",
+  "cerca": [
+   "grade_cano"
+  ],
+  "moveis": [
+   {
+    "id": "luz_cano",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "caldeira_praca",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "engrenagens",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "sucata",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "tambor_oleo",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "valvula",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "banco_viga",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "prensa",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "grade_cano",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "pedrafria": {
+  "piso": {
+   "folha": "images/pack/piso_pedrafria.png",
+   "peca": "images/pack/piso_pedrafria_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_pedrafria",
+  "luz": "luz_cristal",
+  "centro": "estatua_gelo",
+  "cerca": [
+   "muro_gelo"
+  ],
+  "moveis": [
+   {
+    "id": "luz_cristal",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "estatua_gelo",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "blocos_gelo",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "treno",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "varal_pele",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "urso_neve",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "furo_pesca",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "banco_gelo",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "muro_gelo",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "sangue": {
+  "piso": {
+   "folha": "images/pack/piso_sangue.png",
+   "peca": "images/pack/piso_sangue_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1,
+    "sombra": false
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_sangue",
+  "luz": "luz_osso",
+  "centro": "totem_cla",
+  "cerca": [
+   "cerca_estaca"
+  ],
+  "moveis": [
+   {
+    "id": "luz_osso",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "totem_cla",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "varal_couro",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "tambor_cla",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "estaca_cla",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "caveira_bicho",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "fogueira_cla",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "banco_pele",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "cesto_ossos",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "cerca_estaca",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "cinzas": {
+  "piso": {
+   "folha": "images/pack/piso_cinzas.png",
+   "peca": "images/pack/piso_cinzas_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_cinzas",
+  "luz": "luz_tigela",
+  "centro": "chama_eterna",
+  "cerca": [
+   "cerca_basalto"
+  ],
+  "moveis": [
+   {
+    "id": "luz_tigela",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "chama_eterna",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "fole",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "colunas",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "carvao",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "bigorna_basalto",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "vaso_cinza",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "banco_basalto",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "fornalha_rua",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "cerca_basalto",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "raiz": {
+  "piso": {
+   "folha": "images/pack/piso_raiz.png",
+   "peca": "images/pack/piso_raiz_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1,
+    "sombra": false
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_raiz",
+  "luz": "luz_vagalume",
+  "centro": "toco_coracao",
+  "cerca": [
+   "cerca_raiz"
+  ],
+  "moveis": [
+   {
+    "id": "luz_vagalume",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "toco_coracao",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "tronco_oco",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "samambaias",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "pedra_musgo",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "cocho_agua",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "banco_raiz",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "cabacas",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "altar_musgo",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "cerca_raiz",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "azhara": {
+  "piso": {
+   "folha": "images/pack/piso_azhara.png",
+   "peca": "images/pack/piso_azhara_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_azhara",
+  "luz": "luz_taca",
+  "centro": "serpentes",
+  "cerca": [
+   "mureta_templo"
+  ],
+  "moveis": [
+   {
+    "id": "luz_taca",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "serpentes",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "urna",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "naja_pedra",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "vitoria_regia",
+    "peso": 3,
+    "onde": "agua"
+   },
+   {
+    "id": "banco_templo",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "espelho_oferenda",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "coluna_cobra",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "ovos",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "mureta_templo",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "vale_lua": {
+  "piso": {
+   "folha": "images/pack/piso_vale_lua.png",
+   "peca": "images/pack/piso_vale_lua_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_vale_lua",
+  "luz": "luz_esfera",
+  "centro": "espelho_lua",
+  "cerca": [
+   "mureta_lua"
+  ],
+  "moveis": [
+   {
+    "id": "luz_esfera",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "espelho_lua",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "obelisco",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "banco_lua",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "espelho_agua",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "vaso_lua",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "relogio_lua",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "gongo_lua",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "mureta_lua",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "ravendell": {
+  "piso": {
+   "folha": "images/pack/piso_ravendell.png",
+   "peca": "images/pack/piso_ravendell_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_ravendell",
+  "luz": "luz_ferro_torto",
+  "centro": "arvore_corvos",
+  "cerca": [
+   "grade_ferro"
+  ],
+  "moveis": [
+   {
+    "id": "luz_ferro_torto",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "arvore_corvos",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "poste_corvo",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "cruz",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "lapide",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "banco_ferro",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "vaso_morto",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "folhas_secas",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "caixa_corvo",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "poco_seco",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "grade_ferro",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "brisa": {
+  "piso": {
+   "folha": "images/pack/piso_brisa.png",
+   "peca": "images/pack/piso_brisa_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_brisa",
+  "luz": "luz_galho",
+  "centro": "arvore_balanco",
+  "cerca": [
+   "cerca_viva"
+  ],
+  "moveis": [
+   {
+    "id": "luz_galho",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "arvore_balanco",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "arco_trepadeira",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "canteiro",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "banco_vivo",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "bebe_passaro",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "vaso_broto",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "cesta_frutas",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "ninho_flor",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "cerca_viva",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "limoeiro": {
+  "piso": {
+   "folha": "images/pack/piso_limoeiro.png",
+   "peca": "images/pack/piso_limoeiro_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1,
+    "sombra": false,
+    "teto": 0.52
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_limoeiro",
+  "luz": "luz_resina",
+  "centro": "alambique",
+  "cerca": [
+   "cerca_tijolo"
+  ],
+  "moveis": [
+   {
+    "id": "luz_resina",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "alambique",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "secador_ervas",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "colmeias",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "vaso_limao",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "prensa_mel",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "banco_tijolo",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "potes_resina",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "pilao",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "cerca_tijolo",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "velmora": {
+  "piso": {
+   "folha": "images/pack/piso_velmora.png",
+   "peca": "images/pack/piso_velmora_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_velmora",
+  "luz": "luz_cristal_mago",
+  "centro": "astrolabio",
+  "cerca": [
+   "cerca_runa"
+  ],
+  "moveis": [
+   {
+    "id": "luz_cristal_mago",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "astrolabio",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "pilha_livros",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "relogio_sol",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "globo",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "banco_mago",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "caldeirao",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "estante_rua",
+    "peso": 2,
+    "onde": "porta"
+   },
+   {
+    "id": "cristais",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "cerca_runa",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "porto_sal": {
+  "piso": {
+   "folha": "images/pack/piso_porto_sal.png",
+   "peca": "images/pack/piso_porto_sal_peca.png",
+   "celula": 256,
+   "principal_lo": 0,
+   "principal_ns": 1,
+   "ruela_lo": 2,
+   "ruela_ns": 3,
+   "praca": 4,
+   "borda": 5,
+   "beira": {
+    "leito": 1.1
+   }
+  },
+  "estrada": 20,
+  "objetos": "rua_porto_sal",
+  "luz": "luz_farolete",
+  "centro": "ancora_porto",
+  "cerca": [
+   "cerca_corda_porto"
+  ],
+  "moveis": [
+   {
+    "id": "luz_farolete",
+    "peso": 0,
+    "onde": "luz"
+   },
+   {
+    "id": "ancora_porto",
+    "peso": 0,
+    "onde": "centro"
+   },
+   {
+    "id": "rolo_corda",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "monte_sal",
+    "peso": 3,
+    "onde": "canto"
+   },
+   {
+    "id": "barris_sal",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "ancora_velha",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "banco_casco",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "rede_boias",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "caixa_peixe",
+    "peso": 2,
+    "onde": "rua"
+   },
+   {
+    "id": "mastro_sinal",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "cerca_corda_porto",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ },
+ "tharion": {
+  "estrada": 20,
+  "objetos": "rua_tharion",
+  "luz": null,
+  "centro": null,
+  "cerca": [
+   "balaustra"
+  ],
+  "moveis": [
+   {
+    "id": "banco_nobre",
+    "peso": 4,
+    "onde": "rua"
+   },
+   {
+    "id": "urna_flor",
+    "peso": 3,
+    "onde": "porta"
+   },
+   {
+    "id": "estandarte_rei",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "canteiro_rosas",
+    "peso": 3,
+    "onde": "rua"
+   },
+   {
+    "id": "bica_leao",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "busto_rei",
+    "peso": 2,
+    "onde": "canto"
+   },
+   {
+    "id": "balaustra",
+    "peso": 0,
+    "onde": "cerca"
+   }
+  ]
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "res": 1,
+ "sheet": "rua_vale_lua.png",
+ "night": "rua_vale_lua_night.png",
+ "variants": [
+  {
+   "id": "luz_esfera",
+   "width": 27,
+   "rect": [
+    0,
+    0,
+    27,
+    66
+   ],
+   "base": [
+    12,
+    62
+   ],
+   "foot": [
+    18,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -53
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "espelho_lua",
+   "width": 100,
+   "rect": [
+    29,
+    0,
+    100,
+    126
+   ],
+   "base": [
+    46,
+    98
+   ],
+   "foot": [
+    96,
+    50
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "obelisco",
+   "width": 43,
+   "rect": [
+    131,
+    0,
+    43,
+    64
+   ],
+   "base": [
+    25,
+    55
+   ],
+   "foot": [
+    26,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_lua",
+   "width": 60,
+   "rect": [
+    176,
+    0,
+    60,
+    23
+   ],
+   "base": [
+    29,
+    21
+   ],
+   "foot": [
+    56,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "espelho_agua",
+   "width": 58,
+   "rect": [
+    238,
+    0,
+    58,
+    33
+   ],
+   "base": [
+    30,
+    19
+   ],
+   "foot": [
+    44,
+    20
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "vaso_lua",
+   "width": 30,
+   "rect": [
+    298,
+    0,
+    30,
+    53
+   ],
+   "base": [
+    13,
+    46
+   ],
+   "foot": [
+    24,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "relogio_lua",
+   "width": 30,
+   "rect": [
+    330,
+    0,
+    30,
+    38
+   ],
+   "base": [
+    14,
+    29
+   ],
+   "foot": [
+    30,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "gongo_lua",
+   "width": 45,
+   "rect": [
+    362,
+    0,
+    45,
+    52
+   ],
+   "base": [
+    19,
+    47
+   ],
+   "foot": [
+    36,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "mureta_lua",
+   "width": 73,
+   "rect": [
+    409,
+    0,
+    73,
+    31
+   ],
+   "base": [
+    34,
+    26
+   ],
+   "foot": [
+    64,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

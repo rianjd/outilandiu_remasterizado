@@ -55,11 +55,5 @@
       {"from":18.0,"to":22.0,"id":"home","actions":["cook","sit_down"],"location":"home"},
       {"from":22.0,"to":7.0,"id":"sleep","actions":["lie_down"],"location":"home"}
     ]
-  },
-  "conditions": {
-    "rain": {"override_action":"seek_shelter","mood":"tired"},
-    "storm": {"override_action":"run_inside","mood":"scared"},
-    "monster_attack": {"override_routine":"panic","mood":"scared"},
-    "npc_died_recent": {"mood":"sad","add_actions":["pray","cry","sigh"]}
   }
 }

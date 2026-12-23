@@ -1,217 +1,214 @@
 {
-  "intent": "guard_escort_wait",
-  "count": 12,
-  "entries": [
-    {
-      "id": "guar_4d3f5d4a8f",
-      "intent": "guard_escort_wait",
-      "text": "Anda!",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "hated",
-          "distrusted"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_35670eb2fa",
-      "intent": "guard_escort_wait",
-      "text": "Não fique para trás!",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "neutral"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_ef5b1ea472",
-      "intent": "guard_escort_wait",
-      "text": "Acelera. Não quero correr.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "liked"
-        ],
-        "personality": [
-          "humor"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_ae097c6c06",
-      "intent": "guard_escort_wait",
-      "text": "Fique perto. Agora.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "personality": [
-          "temper"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_26b4e6cb70",
-      "intent": "guard_escort_wait",
-      "text": "Você está longe demais.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "neutral"
-        ],
-        "personality": [
-          "courage"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_21a5b71176",
-      "intent": "guard_escort_wait",
-      "text": "Não me faça parar.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "hated"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_338b489b05",
-      "intent": "guard_escort_wait",
-      "text": "Vem comigo. Sem atraso.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "neutral"
-        ],
-        "personality": [
-          "honesty"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_b6ce56fd41",
-      "intent": "guard_escort_wait",
-      "text": "Passo rápido. O líder espera.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "liked"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_91ca0a6d03",
-      "intent": "guard_escort_wait",
-      "text": "Não tente fugir.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "distrusted"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_d88de58c6e",
-      "intent": "guard_escort_wait",
-      "text": "Mais perto. Anda!",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "personality": [
-          "temper"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_eb851cfaa5",
-      "intent": "guard_escort_wait",
-      "text": "Você está atrasando a escolta.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "neutral"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "guar_3b53ef10c3",
-      "intent": "guard_escort_wait",
-      "text": "Fique comigo. Vou contar até três.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "rep": [
-          "hero"
-        ],
-        "personality": [
-          "sociability"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    }
-  ]
+ "intent": "guard_escort_wait",
+ "count": 12,
+ "entries": [
+  {
+   "id": "guar_4d3f5d4a8f",
+   "intent": "guard_escort_wait",
+   "text": "Anda!",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "hated",
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_35670eb2fa",
+   "intent": "guard_escort_wait",
+   "text": "Não fique para trás!",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_ef5b1ea472",
+   "intent": "guard_escort_wait",
+   "text": "Acelera. Não quero correr.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "liked"
+    ],
+    "jeito": [
+     "brincalhão"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_ae097c6c06",
+   "intent": "guard_escort_wait",
+   "text": "Fique perto. Agora.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "distrusted"
+    ],
+    "jeito": [
+     "bravo"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_26b4e6cb70",
+   "intent": "guard_escort_wait",
+   "text": "Você está longe demais.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "neutral"
+    ],
+    "jeito": [
+     "corajoso"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_21a5b71176",
+   "intent": "guard_escort_wait",
+   "text": "Não me faça parar.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "hated"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_338b489b05",
+   "intent": "guard_escort_wait",
+   "text": "Vem comigo. Sem atraso.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_b6ce56fd41",
+   "intent": "guard_escort_wait",
+   "text": "Passo rápido. O líder espera.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "liked"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_91ca0a6d03",
+   "intent": "guard_escort_wait",
+   "text": "Não tente fugir.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_d88de58c6e",
+   "intent": "guard_escort_wait",
+   "text": "Mais perto. Anda!",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "jeito": [
+     "bravo"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_eb851cfaa5",
+   "intent": "guard_escort_wait",
+   "text": "Você está atrasando a escolta.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "guar_3b53ef10c3",
+   "intent": "guard_escort_wait",
+   "text": "Fique comigo. Vou contar até três.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "rep": [
+     "hero"
+    ],
+    "jeito": [
+     "falante"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  }
+ ]
 }

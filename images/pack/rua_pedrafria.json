@@ -1,0 +1,222 @@
+{
+ "res": 1,
+ "sheet": "rua_pedrafria.png",
+ "night": "rua_pedrafria_night.png",
+ "variants": [
+  {
+   "id": "luz_cristal",
+   "width": 28,
+   "rect": [
+    0,
+    0,
+    28,
+    55
+   ],
+   "base": [
+    11,
+    51
+   ],
+   "foot": [
+    22,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -34
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "estatua_gelo",
+   "width": 82,
+   "rect": [
+    30,
+    0,
+    82,
+    112
+   ],
+   "base": [
+    41,
+    111
+   ],
+   "foot": [
+    80,
+    36
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "blocos_gelo",
+   "width": 49,
+   "rect": [
+    114,
+    0,
+    49,
+    46
+   ],
+   "base": [
+    18,
+    40
+   ],
+   "foot": [
+    40,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "treno",
+   "width": 64,
+   "rect": [
+    165,
+    0,
+    64,
+    41
+   ],
+   "base": [
+    28,
+    35
+   ],
+   "foot": [
+    56,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "varal_pele",
+   "width": 61,
+   "rect": [
+    231,
+    0,
+    61,
+    45
+   ],
+   "base": [
+    27,
+    40
+   ],
+   "foot": [
+    52,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "urso_neve",
+   "width": 51,
+   "rect": [
+    294,
+    0,
+    51,
+    47
+   ],
+   "base": [
+    22,
+    36
+   ],
+   "foot": [
+    34,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "furo_pesca",
+   "width": 54,
+   "rect": [
+    347,
+    0,
+    54,
+    52
+   ],
+   "base": [
+    17,
+    39
+   ],
+   "foot": [
+    34,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_gelo",
+   "width": 54,
+   "rect": [
+    403,
+    0,
+    54,
+    26
+   ],
+   "base": [
+    24,
+    22
+   ],
+   "foot": [
+    48,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "muro_gelo",
+   "width": 70,
+   "rect": [
+    0,
+    114,
+    70,
+    29
+   ],
+   "base": [
+    32,
+    25
+   ],
+   "foot": [
+    64,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

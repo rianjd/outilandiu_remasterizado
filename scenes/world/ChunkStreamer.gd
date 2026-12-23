@@ -15,8 +15,8 @@ class_name ChunkStreamer
 #     WorkerThreadPool; no Web (sem threads) roda no quadro, no mesmo orçamento.
 #   ● cada camada do Tiled vira um nó-raiz (layer_root(nome)); cada chunk põe
 #     nele um TileMapLayer (reaproveitado de um pool) já com tile_map_data
-#     pronto do disco. A colisão é um StaticBody2D por chunk com retângulos já
-#     mesclados (bem menos formas que um quadrado por tile).
+#     pronto do disco. A colisão é um StaticBody2D por chunk, com os retângulos
+#     em px que o gerador mediu do desenho de cada peça (tools/world/pegada.py).
 #
 # Ganchos para outros sistemas:
 #   signal chunk_loaded(coord: Vector2i, layers: Dictionary)
@@ -49,6 +49,7 @@ var target: Node2D
 var data: WorldData
 var tile_set: TileSet
 var ground_material: ShaderMaterial   # chão: grama contínua, costa, praias, água (shaders/ground.gdshader)
+var town_floor: TownFloor             # piso das ruas da cidade por perto
 
 var _roots: Array[Node2D] = []
 var _bodies_root: Node2D
@@ -62,7 +63,7 @@ var _files: Array[FileAccess] = []
 var _center := Vector2i(-99999, -99999)
 var _pool_layers: Array[TileMapLayer] = []
 var _pool_bodies: Array[StaticBody2D] = []
-var _rect_shapes := {}            # Vector2i(w, h) -> RectangleShape2D compartilhado
+static var _rect_shapes := {}     # Vector2i(w, h) px -> RectangleShape2D compartilhado
 var _empty := {}                  # Vector2i -> true: chunk sem nada (fora do mapa / vazio)
 
 # métricas (bench e testes)
@@ -100,29 +101,21 @@ func setup(world_dir: String, follow: Node2D) -> bool:
 			ground_material.set_shader_parameter("beach_decor", BEACH_DECOR)
 			ground_material.set_shader_parameter("water_fm", WATER_FM)
 			ground_material.set_shader_parameter("has_water_fm", true)
-			if data.water_texture():
-				ground_material.set_shader_parameter("water_sdf", data.water_texture())
+			if data.has_grid("water"):
 				ground_material.set_shader_parameter("water_cells", Vector2(data.water_size))
 				ground_material.set_shader_parameter("water_range", Vector2(data.water_min, data.water_max))
-				ground_material.set_shader_parameter("has_water", true)
 			ground_material.set_shader_parameter("snow_tex", SNOW_TEX)
-			if data.snow_texture():
-				ground_material.set_shader_parameter("snow_mask", data.snow_texture())
-				ground_material.set_shader_parameter("has_snow", true)
-			if data.path_texture():
-				ground_material.set_shader_parameter("path_mask", data.path_texture())
-				ground_material.set_shader_parameter("has_path", true)
-			if data.biome_texture() and data.height_texture():
-				ground_material.set_shader_parameter("biome_mask", data.biome_texture())
-				ground_material.set_shader_parameter("height_map", data.height_texture())
-				ground_material.set_shader_parameter("biome_atlas", BIOME_ATLAS)
-				for b in ["grass", "snow", "lava", "peak", "ash"]:
-					ground_material.set_shader_parameter("b_" + b, data.biome_index(b))
-				ground_material.set_shader_parameter("has_biome", true)
-			if data.trail_texture():
-				ground_material.set_shader_parameter("trail_mask", data.trail_texture())
-				ground_material.set_shader_parameter("has_trail", true)
+			ground_material.set_shader_parameter("road_fringe", ROAD_FRINGE)
+			ground_material.set_shader_parameter("biome_atlas", BIOME_ATLAS)
+			for b in ["grass", "snow", "lava", "peak", "ash"]:
+				ground_material.set_shader_parameter("b_" + b, data.biome_index(b))
+			for grid in GRID_PARAMS:
+				if data.has_grid(grid):
+					ground_material.set_shader_parameter(GRID_PARAMS[grid][0], data.grid_texture(grid))
+					ground_material.set_shader_parameter(GRID_PARAMS[grid][1], true)
+			BiomeAmbience.apply(ground_material, data.biomes, data.grid_image("biome") if data.has_grid("biome") else null)
 			AmbientFx.register_ground(ground_material)
+			town_floor = TownFloor.new(data, ground_material)
 			root.material = ground_material
 		add_child(root)
 		_roots.append(root)
@@ -136,6 +129,8 @@ func _exit_tree() -> void:
 	for id in _tasks.values():
 		WorkerThreadPool.wait_for_task_completion(id)
 	_tasks.clear()
+	if town_floor:
+		town_floor.finish()
 
 func _notification(what: int) -> void:
 	# nós do pool ficam fora da árvore: liberar junto com o streamer
@@ -167,6 +162,20 @@ func cell_info(world_pos: Vector2) -> int:
 		return -1
 	var t := Vector2i((world_pos / data.tile_size).floor()) - c * data.chunk_size
 	return ch.info[t.y * data.chunk_size + t.x]
+
+# O próprio ponto ou o meio do tile mais perto sem casa, muro ou pedra (água vale: dá para nadar)
+func open_spot(world_pos: Vector2, reach := 16) -> Vector2:
+	var ts := float(data.tile_size)
+	var best := world_pos
+	var best_d := INF if cell_info(world_pos) & WorldData.INFO_SOLID else 0.0
+	for y in range(-reach, reach + 1):
+		for x in range(-reach, reach + 1):
+			var p := ((world_pos / ts).floor() + Vector2(x + 0.5, y + 0.5)) * ts
+			var info := cell_info(p)
+			if world_pos.distance_squared_to(p) < best_d and info >= 0 and not info & WorldData.INFO_SOLID:
+				best_d = world_pos.distance_squared_to(p)
+				best = p
+	return best
 
 func biome_at(world_pos: Vector2) -> String:
 	var i := cell_info(world_pos)
@@ -242,6 +251,8 @@ func update_now(full := true) -> void:
 			_ensure_now(k)
 	else:
 		_pump()
+	if town_floor:
+		town_floor.follow(target.global_position, use_threads, full)
 
 func _refresh_wanted() -> void:
 	_wanted.clear()
@@ -334,13 +345,12 @@ func _apply(d: Dictionary) -> void:
 	if collision and rects.size() > 0:
 		body = _take_body()
 		body.position = origin
-		var ts := float(data.tile_size)
-		for i in range(0, rects.size(), 4):
-			var size := Vector2(rects[i + 2], rects[i + 3])
+		for i in range(0, rects.size(), 8):      # x, y, w, h em px do chunk
+			var size := Vector2(rects.decode_u16(i + 4), rects.decode_u16(i + 6))
 			var owner_id := body.create_shape_owner(body)
-			body.shape_owner_add_shape(owner_id, _rect_shape(size))
+			body.shape_owner_add_shape(owner_id, rect_shape(size))
 			body.shape_owner_set_transform(owner_id,
-				Transform2D(0.0, (Vector2(rects[i], rects[i + 1]) + size / 2.0) * ts))
+				Transform2D(0.0, Vector2(rects.decode_u16(i), rects.decode_u16(i + 2)) + size / 2.0))
 		_bodies_root.add_child(body)
 	_chunks[k] = {"layers": layers, "body": body, "info": d.info, "objects": d.objects}
 	var dt := Time.get_ticks_usec() - t0
@@ -374,9 +384,16 @@ const FLAT_LAYERS := ["Kachelebene 1", "Npc Things"]
 const GROUND_SHADER := preload("res://shaders/ground.gdshader")
 const WATER_FM := preload("res://images/TilesetGrass/water_fm.png")   # Forgotten Memories (assets_src/)
 const BEACH_DECOR := preload("res://images/TilesetGrass/beach_decor.png")   # tools/tiles/beach_decor.py
+const ROAD_FRINGE := preload("res://images/pack/road_fringe.png")   # tools/world/pack_epic.py
 const GROUP := &"chunk_streamer"
 const GRASS_TEX := preload("res://images/TilesetGrass/grass_world.png")
 const SNOW_TEX := preload("res://images/TilesetGrass/snow_world.png")
+# grade do mundo -> [textura, liga] no shader do chão
+const GRID_PARAMS := {
+	"water": ["water_sdf", "has_water"], "snow": ["snow_mask", "has_snow"],
+	"biome": ["biome_mask", "has_biome"], "height": ["height_map", "has_biome"],
+	"trail": ["trail_mask", "has_trail"],
+}
 const BIOME_ATLAS := preload("res://images/TilesetGrass/biomes_world.png")   # tools/tiles/biome_textures.py   # tools/tiles/grass_texture.py   # tools/tiles/grass_texture.py
 
 func _take_layer() -> TileMapLayer:
@@ -402,11 +419,11 @@ func _take_body() -> StaticBody2D:
 	b.set_meta("chunk_collision", true)
 	return b
 
-func _rect_shape(size_tiles: Vector2) -> RectangleShape2D:
-	var key := Vector2i(size_tiles)
+static func rect_shape(size: Vector2) -> RectangleShape2D:
+	var key := Vector2i(size)
 	var s: RectangleShape2D = _rect_shapes.get(key)
 	if s == null:
 		s = RectangleShape2D.new()
-		s.size = size_tiles * data.tile_size
+		s.size = size
 		_rect_shapes[key] = s
 	return s

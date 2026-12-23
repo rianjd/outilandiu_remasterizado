@@ -13,7 +13,7 @@ class_name NpcManager
 #     dentro da tela entra andando de fora dela (ou já está em casa, invisível).
 #   - teto na tela (MAX_ON_SCREEN): com a tela cheia, quem está em volta não
 #     entra; recua para longe ou volta para casa até vagar a tela.
-#   - caminhos: uma grade (NpcNav) por vila, criada quando alguém dela aparece
+#   - caminhos: a grade global do mundo (NavService), a mesma dos inimigos
 #   - conversa: DialogueBox (opções discretas, balões, sem pausa) + DialogueTopics
 #     (o que dá pra dizer, topics.json) + DialogueBank (a fala, pelo contexto)
 
@@ -34,15 +34,12 @@ const ANCHOR_RANGE := 380.0       # quem a rotina põe a esta distância sempre 
 const ROLE_CAP := 4               # máximo de cada profissão ativa ao mesmo tempo
 const TICK := 0.25
 const SPATIAL_CELL := 256.0       # índice de NPCs por região do mapa
-const NAV_MARGIN := 8             # tiles em volta dos lugares da vila
-const NAV_MAX := 192              # lado máximo da grade de caminhos (tiles)
-const NAV_REBUILD_EVERY := 2.0
 const ESSENTIAL_HP := 9999999.0
 
 var player: Node2D
 var world: Node2D
 var _npc_root: Node2D
-var villages := {}                # id -> {id, center, bbox: Rect2, npcs: Array[NpcDef], element, nav, nav_dirty}
+var villages := {}                # id -> {id, center, bbox: Rect2, npcs: Array[NpcDef], element}
 var states := {}                  # id -> NpcState
 var npcs := {}                    # id -> VillagerNpc (nós ativos)
 var bank: DialogueBank
@@ -53,7 +50,6 @@ var loaded := false               # identidades já lidas (a leitura roda numa t
 var ready_for_game := false       # recursos visuais e caminhos iniciais preparados
 var _load_task := -1
 var _check_left := 0.0
-var _nav_left := 0.0
 var focus: VillagerNpc            # o NPC mais perto do jogador (só ele mostra o nome)
 var _bark_gate := 0.0             # uma fala solta por vez na vila
 var _crowded := false             # tela no teto: quem está em volta recua
@@ -84,9 +80,6 @@ func setup(p: CharacterBody2D) -> void:
 	dialogue = DialogueBox.new()
 	dialogue.manager = self
 	world.add_child.call_deferred(dialogue)
-	var streamer = world.get("streamer")
-	if streamer:
-		streamer.chunk_loaded.connect(_on_chunk_loaded)
 
 # ─── Dados ───────────────────────────────────────────────────────────────────
 
@@ -104,65 +97,26 @@ func _load_all() -> void:
 		var d = JSON.parse_string(f.get_as_text())
 		if d is Dictionary and d.get("npcs") is Array:
 			docs[fn] = d
-	_compute_relocation(docs)
+	var placed: Dictionary = GameData.world_manifest().get("villages", {})
 	for fn in docs:
 		var d: Dictionary = docs[fn]
-		var file_village := str(d.get("village_id", fn.get_basename() if not fn.begins_with("race_") else ""))
-		var file_center = d.get("village_center")
 		for n in d.npcs:
-			if not n is Dictionary:
-				continue
 			var def := NpcDef.from_dict(n)
-			if def.id == "" or def.places.is_empty():
+			if def.id == "" or not placed.has(def.village):
+				push_warning("%s: morador sem id ou de cidade que não existe: %s" % [fn, def.id])
 				continue
-			_relocate(def)
-			var vid := str(n.get("village", file_village))
-			if vid == "":
-				vid = "brasa"
-			def.village = vid
-			var v := _village(vid)
-			if file_center is Array and str(d.get("village_id", fn.get_basename())) == vid:
-				v.center = Vector2(float(file_center[0]), float(file_center[1])) + _shift.get(vid, Vector2.ZERO)
-			if d.has("element"):
-				v.element = str(d.element)
-			v.npcs.append(def)
-			for loc in def.places:
-				for pt in def.places[loc]:
-					_index_spatial(v, pt, def)
-					if v.has_box:
-						v.bbox = (v.bbox as Rect2).expand(pt)
-					else:
-						v.bbox = Rect2(pt, Vector2.ZERO)
-						v.has_box = true
+			_village(def.village).npcs.append(def)
 			total_defs += 1
-	# vilas sem arquivo próprio (só citadas nos race_*.json, às vezes com outro id,
-	# ex. "vale" x "vale_lua") juntam-se à vila de arquivo que fica no mesmo lugar
-	for vid in villages.keys():
-		var v: Dictionary = villages[vid]
-		if v.center != Vector2.ZERO:
-			continue
-		var c := (v.bbox as Rect2).get_center()
-		var best := ""
-		var best_d := 600.0
-		for other in villages:
-			var o: Dictionary = villages[other]
-			if other != vid and o.center != Vector2.ZERO and o.center.distance_to(c) < best_d:
-				best_d = o.center.distance_to(c)
-				best = other
-		if best == "":
-			v.center = c
-			continue
-		var o: Dictionary = villages[best]
-		for d in v.npcs:
-			d.village = best
-			o.npcs.append(d)
-			for loc in d.places:
-				for pt in d.places[loc]:
-					_index_spatial(o, pt, d)
-		o.bbox = (o.bbox as Rect2).merge(v.bbox)
-		villages.erase(vid)
+		if d.has("element"):
+			_village(str(d.village_id)).element = str(d.element)
 	_ensure_leaders()
+	var todos := {}
+	for vid in villages:
+		for d in villages[vid].npcs:
+			todos[d.id] = d
+	NpcBonds.aplica(todos)
 	_assign_homes()
+	_assign_places(todos)
 	for id in GameData.world_actors:
 		add_world_actor(str(id), GameData.world_actors[id])
 
@@ -186,13 +140,41 @@ static func leader_title(vid: String, sex: String) -> String:
 
 func leader_of(vid: String) -> NpcDef:
 	for d in villages.get(vid, {}).get("npcs", []):
-		if d.role == "leader":
+		if d.role == "leader" and is_alive(d.id):
 			return d
 	return null
+
+# O líder morreu: assume o morador mais velho que não faz falta no ofício (loja,
+# forja, cura) nem na guarda. Quem assumiu fica em world_flags["leader_<vila>"].
+const HEIR_KEEP := ["merchant", "healer", "blacksmith", "innkeeper", "guard", "leader"]
+func crown(vid: String) -> NpcDef:
+	var c := living(vid).filter(func(d): return d.age >= 25 and not GameData.world_actors.has(d.id))
+	if c.is_empty():
+		return null
+	c.sort_custom(func(a, b):
+		var ka: bool = a.role in HEIR_KEEP
+		var kb: bool = b.role in HEIR_KEEP
+		return a.age > b.age if ka == kb else kb)
+	GameData.world_flags["leader_" + vid] = c[0].id
+	_enthrone(vid, c[0])
+	return c[0]
+
+func _enthrone(vid: String, d: NpcDef) -> void:
+	for old in villages[vid].npcs:
+		if old != d and old.role == "leader":
+			for loc in ["hall", "village"]:
+				if old.places.has(loc):
+					d.places[loc] = old.places[loc]
+			old.role = "villager"      # só o cargo passa; quem morreu continua morto
+	d.role = "leader"
+	d.role_label = leader_title(vid, d.sex)
 
 func _ensure_leaders() -> void:
 	for vid in villages:
 		var v: Dictionary = villages[vid]
+		var heir := def_of(str(GameData.world_flags.get("leader_" + vid, "")))
+		if heir:
+			_enthrone(vid, heir)
 		if leader_of(vid) != null or v.npcs.is_empty():
 			continue
 		var count := {}
@@ -205,124 +187,201 @@ func _ensure_leaders() -> void:
 		var h := absi(hash(vid))
 		var sex := "f" if h % 2 == 0 else "m"
 		var names: Array = LEADER_NAMES_F if sex == "f" else LEADER_NAMES_M
-		var c: Vector2 = v.center if v.center != Vector2.ZERO else (v.bbox as Rect2).get_center()
 		var def := NpcDef.from_dict({
 			"id": vid + "_lider", "display_name": names[h % names.size()], "species": sp, "sex": sex,
 			"age": 50 + h % 20, "role": "leader", "role_label": leader_title(vid, sex), "village": vid,
 			"personality": {"honesty": 0.6, "patience": 0.6, "courage": 0.6},
 			"values": ["ordem", "a vila"], "knowledge": ["village_affairs"],
 		})
-		def.places = {"hall": [c], "village": [c], "home": [c]}
 		v.npcs.append(def)
-		_index_spatial(v, c, def)
 		total_defs += 1
 
 # ─── Construções (casas) ─────────────────────────────────────────────────────
 # Cidades com construções (gen_continent.py, "build") listam as casas no
-# world.json: {id, v, kind, cap, base, door}. Cada NPC mora na casa mais perto
-# do seu "home" que ainda tiver vaga (lotou: a mais perto mesmo). O "home"
-# dele vira a PORTA: a rotina leva até ela e ele entra (some); sai por ela.
+# world.json: {id, v, kind, cap, base, door}. Cada família (NpcBonds) mora na casa
+# que os dados dizem ("casa"); sem dizer, ou se no mapa de agora ela não serve,
+# na vazia mais perto do trabalho, ou na que tiver vaga para todos. O "home"
+# dele é a PORTA: a rotina leva até ela e ele entra (some); sai por ela.
 # Interiores (cena própria) virão depois e lerão building_residents/inside.
 var buildings := {}        # id -> {id, village, kind, cap, base, door, residents: [def ids]}
 
 func _assign_homes() -> void:
 	buildings.clear()
+	_fica.clear()
 	var placed: Dictionary = GameData.world_manifest().get("villages", {})
-	for vid in villages:
-		var bs: Array = placed.get(vid, {}).get("buildings", [])
+	for vid in placed:
+		var bs: Array = placed[vid].get("buildings", [])
 		if bs.is_empty():
 			continue
 		var list: Array = []
 		for b in bs:
 			var e := {"id": str(b.id), "village": vid, "kind": str(b.get("kind", "cottage")), "cap": int(b.get("cap", 4)),
 				"base": Vector2(float(b.base[0]), float(b.base[1])), "door": Vector2(float(b.door[0]), float(b.door[1])),
-				"use": str(b.get("use", "house")), "residents": [], "workers": []}
+				"use": str(b.get("use", "house")), "shop": str(b.get("shop", "")), "residents": [], "workers": []}
 			buildings[e.id] = e
 			if e.use in HOME_USES:
 				list.append(e)
+		if not villages.has(vid):      # cidade que ainda não tem moradores escritos: só as casas
+			continue
 		if list.is_empty():
 			for e in buildings.values():
 				if e.village == vid:
 					list.append(e)
 		var defs: Array = villages[vid].npcs.duplicate()
 		defs.sort_custom(func(a, b): return a.id < b.id)
-		_assign_work(vid, defs, placed.get(vid, {}))
-		for d in defs:
-			var home: Array = d.places.get("home", [])
-			var from: Vector2 = home[0] if not home.is_empty() else villages[vid].center
-			var best = null
-			var best_any = null
-			var bd := INF
-			var bda := INF
-			for e in list:
-				var dd: float = from.distance_squared_to(e.door)
-				if dd < bda:
-					bda = dd
-					best_any = e
-				if e.residents.size() < e.cap and dd < bd:
-					bd = dd
-					best = e
-			if best == null:
-				best = best_any
-			# lavrador mora na casa da roça, se houver vaga
-			if d.role == "farmer":
-				for e in list:
-					if e.use == "farmhouse" and e.residents.size() < e.cap:
-						best = e
-						break
-			if d.role == "leader":
-				# de dia fica em frente à sede (quartel), no meio da vila se não houver
-				for e in buildings.values():
-					if e.village == vid and e.use in ["hall", "barracks"]:
-						d.places["hall"] = [e.door + Vector2(0, 30)]
-						_index_spatial(villages[vid], e.door + Vector2(0, 30), d)
-						break
-			best.residents.append(d.id)
-			d.building = best.id
-			d.places["home"] = [best.door]
-			_index_spatial(villages[vid], best.door, d)
-			villages[vid].bbox = (villages[vid].bbox as Rect2).expand(best.door)
+		var familias := NpcBonds.casas(defs)
+		var marcadas := familias.filter(func(f): return f.any(func(d): return buildings.has(d.casa)))
+		for familia in marcadas + familias.filter(func(f): return not f in marcadas):
+			var casa := _casa_para(vid, familia, list)
+			for d in familia:
+				casa.residents.append(d.id)
+				d.building = casa.id
+				d.places["home"] = [casa.door]
+		_assign_work(vid, defs)
+
+# A casa de uma família: a escrita nos dados; senão uma vazia, senão a que ainda couber
+# todos; das que servem, a mais perto (lotou tudo: a mais perto mesmo). Lavrador mora na
+# roça se houver vaga; o líder, na sede.
+func _casa_para(vid: String, familia: Array, list: Array) -> Dictionary:
+	var from: Vector2 = (WorldPlaces.pontos(familia[0].trabalho) + [villages[vid].center])[0]
+	var marcada: Array = familia.map(func(o): return o.casa).filter(func(c): return buildings.has(c))
+	var roca := familia.any(func(o): return o.role == "farmer")
+	var best := {}
+	var nota := []
+	for e in list:
+		var cabe: bool = e.residents.size() + familia.size() <= e.cap
+		var n := [not cabe, not e.id in marcada, not (cabe and roca and e.use == "farmhouse"), not e.residents.is_empty(), from.distance_squared_to(e.door)]
+		if best.is_empty() or n < nota:
+			best = e
+			nota = n
+	for o in familia:
+		if o.role != "leader":
+			continue
+		var sede: Dictionary = buildings.get(hq_of(vid), {})
+		if sede.get("use", "") == "hall":    # sede própria (casa do rei): mora nela
+			best = sede
+	return best
 
 # categorias de construção (world.json buildings[].use, gen_continent.py)
 const HOME_USES := ["house", "farmhouse"]
 const WORK_USE := {"merchant": "shop", "innkeeper": "inn", "healer": "clinic", "blacksmith": "forge"}
 const WORK_LOC := {"merchant": "market", "innkeeper": "inn", "healer": "clinic", "blacksmith": "forge"}
 
-# Quem trabalha em loja/serviço ganha a construção da categoria (a mais perto
-# do ponto dele no arquivo) e o lugar da rotina vira a porta dela. Lavradores
-# trabalham nos canteiros da fazenda gerada.
-func _assign_work(vid: String, defs: Array, placed: Dictionary) -> void:
-	var farm = placed.get("farm")
-	var plots: Array = []
-	if farm is Dictionary:
-		for p in farm.get("plots", []):
-			plots.append(Vector2(float(p[0]), float(p[1])))
+# Quem trabalha em loja/serviço ganha a construção que os dados dizem ("trabalho") ou,
+# sem ela, a da categoria com menos gente e mais perto de casa; o lugar da rotina vira a
+# porta dela. Quem tem posto (barraca da feira, portão) fica nele.
+func _assign_work(vid: String, defs: Array) -> void:
 	for d in defs:
 		d.work_building = ""
 		d.work_loc = ""
-		if d.role == "farmer" and not plots.is_empty():
-			d.places["farm"] = plots
+		var posto: Dictionary = WorldPlaces.posto(d.trabalho)
+		if not posto.is_empty():
+			d.places[posto.loc] = posto.pts
+			d.shop = posto.shop
+			d.stall = posto.shop != ""
+			d.work_loc = posto.loc if d.stall else ""
 			continue
 		var use: String = WORK_USE.get(d.role, "")
 		if use == "":
 			continue
-		var loc: String = WORK_LOC[d.role]
-		var pts: Array = d.places.get(loc, d.places.get("village", []))
-		var from: Vector2 = pts[0] if not pts.is_empty() else villages[vid].center
-		var best = null
-		var bd := INF
+		var best := {}
+		var nota := []
 		for e in buildings.values():
 			if e.village == vid and e.use == use:
-				var dd: float = from.distance_squared_to(e.door)
-				if dd < bd:
-					bd = dd
+				var n := [e.id != d.trabalho, e.workers.size(), d.places.home[0].distance_squared_to(e.door)]
+				if best.is_empty() or n < nota:
 					best = e
-		if best == null:
+					nota = n
+		if best.is_empty():
 			continue
 		best.workers.append(d.id)
 		d.work_building = best.id
-		d.work_loc = loc
-		d.places[loc] = [best.door]
+		d.work_loc = WORK_LOC[d.role]
+		d.shop = best.shop
+		d.places[d.work_loc] = [best.door]
+
+# O resto da rotina de cada um: os lugares da cidade pelo nome (WorldPlaces). Quem passeia
+# com alguém faz a volta dele.
+func _assign_places(todos: Dictionary) -> void:
+	for vid in villages:
+		var v: Dictionary = villages[vid]
+		for d in v.npcs:
+			d.places.get_or_add("home", [v.center])       # cidade ainda sem casas
+			for loc in ["village"] + NpcRoutine.blocks(d.role).map(func(b): return b.location):
+				if not d.places.has(loc):
+					d.places[loc] = WorldPlaces.de(d, loc)
+		for d in v.npcs:
+			if d.anda_com != "":
+				d.places["village"] = todos[d.anda_com].places.village.duplicate()
+			_index_def(v, d)
+
+# Pescador: o "river" da rotina vira a beira d'água de verdade mais perto de casa
+# (chão firme com água a até FISH_SHORE px). Procura uma vez por vila, numa grade
+# de um tile em volta do centro; sem água por perto, fica o lugar do arquivo.
+const FISH_SCAN := 56            # tiles de raio em volta do centro da vila
+const FISH_SHORE := 20.0
+const FISH_SPOTS := 3            # pontos por pescador
+const FISH_SPACING := 40.0
+const FISH_WET_MAX := 24         # amostras de água (as mais perto) onde procura a margem
+
+func _assign_fishing_spots() -> void:
+	var streamer = world.get("streamer") if world else null
+	if streamer == null or streamer.data == null:
+		return
+	var data: WorldData = streamer.data
+	var shores := {}
+	for vid in villages:
+		for d in villages[vid].npcs:
+			if d.role != "fisher":
+				continue
+			if not shores.has(vid):
+				shores[vid] = _shore_points(data, villages[vid].center)
+			var cand: Array = shores[vid]
+			if cand.is_empty():
+				continue
+			var home: Array = d.places.get("home", [])
+			var from: Vector2 = home[0] if not home.is_empty() else villages[vid].center
+			var by_dist := cand.duplicate()
+			by_dist.sort_custom(func(a, b): return a.distance_squared_to(from) < b.distance_squared_to(from))
+			var pick: Array = []
+			for p in by_dist:
+				if pick.all(func(q): return q.distance_to(p) >= FISH_SPACING):
+					pick.append(p)
+					if pick.size() >= FISH_SPOTS:
+						break
+			d.places["river"] = pick
+			_index_def(villages[vid], d)
+
+func _shore_points(data: WorldData, center: Vector2) -> Array:
+	var ts := float(data.tile_size)
+	var c := (center / ts).floor()
+	# 1) amostra grossa (a cada 2 tiles): onde há água em volta da vila
+	var wet: Array = []
+	for ty in range(-FISH_SCAN, FISH_SCAN + 1, 2):
+		for tx in range(-FISH_SCAN, FISH_SCAN + 1, 2):
+			var p := (c + Vector2(tx, ty)) * ts + Vector2(ts, ts) * 0.5
+			if data.water_depth(p) < 0.0:
+				wet.append(p)
+	wet.sort_custom(func(a, b): return a.distance_squared_to(center) < b.distance_squared_to(center))
+	# 2) nas águas mais perto, o chão firme colado nelas
+	var out: Array = []
+	var seen := {}
+	var nav := _nav_for("")
+	for w in wet.slice(0, FISH_WET_MAX):
+		for oy in range(-2, 3):
+			for ox in range(-2, 3):
+				var p: Vector2 = w + Vector2(ox, oy) * ts
+				var key := Vector2i(p / ts)
+				if seen.has(key):
+					continue
+				seen[key] = true
+				if data.water_depth(p) < 0.5:
+					continue
+				for i in 8:
+					if data.water_depth(p + Vector2.RIGHT.rotated(i * PI / 4.0) * FISH_SHORE) < 0.0:
+						out.append(nav.nearest_free(p) if nav else p)
+						break
+	return out
 
 func door_of(bid: String) -> Vector2:
 	var b = buildings.get(bid)
@@ -380,111 +439,63 @@ func building_inside(bid: String) -> Array:
 			out.append(d.id)
 	return out
 
-# ─── Vilas no continente ─────────────────────────────────────────────────────
-# Os dados dos NPCs (data/npcs) foram escritos com posições do mapa antigo.
-# O mundo (world.json "villages") diz onde cada vila fica agora: todos os
-# pontos de um NPC andam junto com a vila mais perto do seu primeiro ponto.
-var _old_centers := {}     # vid -> centro antigo (village_center do arquivo)
-var _shift := {}           # vid -> deslocamento antigo -> novo
-
-func _compute_relocation(docs: Dictionary) -> void:
-	_old_centers.clear()
-	_shift.clear()
-	var placed: Dictionary = GameData.world_manifest().get("villages", {})
-	for fn in docs:
-		var d: Dictionary = docs[fn]
-		var c = d.get("village_center")
-		if not c is Array or str(fn).begins_with("race_"):
-			continue
-		var vid := str(d.get("village_id", str(fn).get_basename()))
-		_old_centers[vid] = Vector2(float(c[0]), float(c[1]))
-		if placed.has(vid):
-			var nc: Array = placed[vid].center
-			_shift[vid] = Vector2(float(nc[0]), float(nc[1])) - _old_centers[vid]
-
-func _relocate(def: NpcDef) -> void:
-	if _shift.is_empty():
-		return
-	var first := Vector2.INF
-	for loc in def.places:
-		if not (def.places[loc] as Array).is_empty():
-			first = def.places[loc][0]
-			if loc == "home":
-				break
-	if first == Vector2.INF:
-		return
-	var best := ""
-	var best_d := INF
-	for vid in _old_centers:
-		var dd: float = (_old_centers[vid] as Vector2).distance_squared_to(first)
-		if dd < best_d:
-			best_d = dd
-			best = vid
-	var off: Vector2 = _shift.get(best, Vector2.ZERO)
-	if off == Vector2.ZERO:
-		return
-	for loc in def.places:
-		var pts: Array = def.places[loc]
-		for i in pts.size():
-			pts[i] = pts[i] + off
+# A rede por onde as notícias andam (WorldMemory) e quem já morreu
+func link_people() -> void:
+	WorldMemory.clear_people()
+	WorldMemory.reset()
+	for vid in villages:
+		for d in villages[vid].npcs:
+			WorldMemory.add_person(d)
+			if not is_alive(d.id):
+				WorldMemory.person_died(d.id, float(state(d.id).flags.get("died_at", 0.0)))
+	for ev in GameData.world_log:      # na tela de carregamento, para não pesar no jogo
+		WorldMemory.heard(ev)
 
 func _finish_load() -> void:
 	if ready_for_game:
 		return
 	loaded = true
-	_prewarm_visuals()
-	_prepare_nearby_navs()
-	ready_for_game = true
-	assets_ready.emit()
+	link_people()
+	_assign_fishing_spots()
+	_first = _gather(player.global_position, hour()).map(func(c): return c[1])
 
-# Os arquivos de personagem são grandes. Carrega cada variante uma vez enquanto
-# a tela de carregamento cobre o jogo; os NPCs reutilizam o cache depois.
-func _prewarm_visuals() -> void:
-	var ids := {}
-	for vid in villages:
-		var v: Dictionary = villages[vid]
-		for d in v.npcs:
-			var def := d as NpcDef
-			var body := str(def.look.get("body", "dude"))
-			var element := village_element(vid)
-			var app := SpeciesConfig.npc_appearance(body, def.sex, def.look, def.id)
-			var outfit: String = app.outfit
-			var body_id := SpeciesConfig.body_id(body, 1, element, outfit)
-			if not SpriteLibrary.exists(body_id):
-				body_id = body
-			if not SpriteLibrary.exists(body_id):
-				body_id = SpriteLibrary.FALLBACK_ID
-			ids[body_id] = true
-			var equip := {}
-			var eq: Dictionary = def.look.get("equip", {})
-			for slot in eq:
-				equip[str(slot)] = int(eq[slot])
-			var layers := SpeciesConfig.layer_ids(body, 1, element, equip, outfit, app.hair_style, def.sex)
-			for layer_id in layers:
-				ids[str(layer_id)] = true
-	for id in ids:
-		SpriteLibrary.load_character(str(id))
+# A tela de carregamento sai quando quem está em volta do jogador já tem folha
+func _check_ready() -> void:
+	_first = _first.filter(func(d): return not _look_ready(d))
+	if _first.is_empty():
+		ready_for_game = true
+		assets_ready.emit()
 
-func _prepare_nearby_navs() -> void:
-	if player == null or not is_instance_valid(player):
-		return
-	var p := player.global_position
-	for vid in villages:
-		var v: Dictionary = villages[vid]
-		if (v.bbox as Rect2).grow(SPAWN_RANGE).has_point(p):
-			_nav_for(vid)
+# Folhas de um NPC prontas para criar o nó sem travar? Se não, já ficam pedidas
+# às threads. As folhas do mundo todo passam de 2 GB na placa: só entram as de
+# quem está por perto.
+var _wait_looks := false              # refresh_now: carrega na hora
+
+func _look_ready(d: NpcDef) -> bool:
+	if not _looks.has(d.id):
+		var look := VillagerNpc.look_of(d, village_element(d.village))
+		_looks[d.id] = [look.body_id] + look.layers
+	return SpriteLibrary.request(_looks[d.id], _wait_looks)
+
+var _looks := {}                      # id do NPC -> folhas
+var _first := []                      # quem está em volta ao entrar no mundo
 
 func _village(vid: String) -> Dictionary:
 	if not villages.has(vid):
-		villages[vid] = {"id": vid, "center": Vector2.ZERO, "bbox": Rect2(), "has_box": false, "npcs": [],
-			"element": "fogo", "nav": null, "nav_dirty": false, "spatial": {}}
+		var c: Vector2 = (WorldPlaces.pontos(vid) + [Vector2.ZERO])[0]
+		villages[vid] = {"id": vid, "center": c, "bbox": Rect2(c, Vector2.ZERO), "npcs": [],
+			"element": "fogo", "spatial": {}}
 	return villages[vid]
 
-func _index_spatial(v: Dictionary, point: Vector2, def: NpcDef) -> void:
-	var cell := Vector2i((point / SPATIAL_CELL).floor())
-	var defs: Array = v.spatial.get(cell, [])
-	defs.append(def)
-	v.spatial[cell] = defs
+# Põe a pessoa em cada pedaço do mapa por onde ela passa (e estica a área da cidade)
+func _index_def(v: Dictionary, def: NpcDef) -> void:
+	for loc in def.places:
+		for p in def.places[loc]:
+			var cell := Vector2i((p / SPATIAL_CELL).floor())
+			var defs: Array = v.spatial.get_or_add(cell, [])
+			if not def in defs:
+				defs.append(def)
+			v.bbox = (v.bbox as Rect2).expand(p)
 
 func _nearby_defs(v: Dictionary, p: Vector2) -> Array:
 	var center := Vector2i((p / SPATIAL_CELL).floor())
@@ -524,9 +535,8 @@ func add_world_actor(id: String, e: Dictionary) -> NpcDef:
 	def.places = tpl.places.duplicate(true)
 	var v := _village(vid)
 	v.npcs.append(def)
-	for loc in def.places:
-		for pt in def.places[loc]:
-			_index_spatial(v, pt, def)
+	_index_def(v, def)
+	WorldMemory.add_person(def)
 	return def
 
 func remove_world_actor(id: String) -> void:
@@ -534,6 +544,7 @@ func remove_world_actor(id: String) -> void:
 	if d:
 		var v := _village(d.village)
 		v.npcs.erase(d)
+		WorldMemory.remove_person(id)
 		for cell in v.spatial:
 			(v.spatial[cell] as Array).erase(d)
 	var n = npcs.get(id)
@@ -541,21 +552,37 @@ func remove_world_actor(id: String) -> void:
 		n.queue_free()
 	npcs.erase(id)
 
-# Morte fora do combate (WorldDirector): some do mundo e do save
-func kill_by_world(id: String, cause: String) -> void:
+# Morrer: a única marca é state.alive (com quando e de quê). Tudo o mais pergunta
+# is_alive/living. Quem precisa saber fica sabendo pela matriz.
+func die(id: String, cause: String) -> void:
 	var s := state(id)
 	s.alive = false
 	s.health = 0.0
-	s.flags["dead"] = true
+	s.flags["died_at"] = abs_hour()
 	s.flags["dead_cause"] = cause
-	s.flags["dead_day"] = day_number()
 	commit(s)
-	if GameData.known_people.has(id):
-		_mark_person_dead(id, cause)
+	WorldMemory.person_died(id, abs_hour())
+	var d := def_of(id)
+	if d and d.role == "leader":
+		var heir := crown(d.village)
+		if heir:
+			WorldMemory.record("world_event", {"event": "new_leader", "tag": "new_leader", "actor": heir.id, "actor_name": heir.display_name},
+				_village(d.village).center, day_number(), hour())
+
+# Morte fora do combate (WorldDirector): some do mundo
+func kill_by_world(id: String, cause: String) -> void:
+	die(id, cause)
 	var n = npcs.get(id)
 	if is_instance_valid(n):
 		n.queue_free()
 	npcs.erase(id)
+
+func is_alive(id: String) -> bool:
+	return bool(state(id).alive)
+
+# Moradores vivos da vila
+func living(vid: String) -> Array:
+	return _village(vid).npcs.filter(func(d): return is_alive(d.id))
 
 func def_of(id: String) -> NpcDef:
 	for vid in villages:
@@ -573,7 +600,7 @@ func is_quest_essential(id: String) -> bool:
 	var d := def_of(id)
 	if d == null:
 		return false
-	for qid in quests.active_ids():
+	for qid in quests.pending_ids():
 		var q: Dictionary = QuestDB.get_quest(str(qid))
 		var st: Dictionary = GameData.quests.get(str(qid), {})
 		var actors: Dictionary = q.get("actors", {})
@@ -609,12 +636,9 @@ static func _actor_matches_def(spec: Dictionary, d: NpcDef) -> bool:
 
 func ensure_essential_state(id: String) -> void:
 	var s := state(id)
-	var essential := is_quest_essential(id)
+	var essential := s.alive and is_quest_essential(id)      # morto não volta
 	var changed := false
 	if essential:
-		if not s.alive:
-			s.alive = true
-			changed = true
 		if s.health < ESSENTIAL_HP:
 			s.health = ESSENTIAL_HP
 			changed = true
@@ -646,14 +670,17 @@ func hour() -> float:
 	var dn = world.get("day_night")
 	return float(dn.hour) if dn else 12.0
 
+# Hora de jogo desde o começo (dia * 24 + hora)
+func abs_hour() -> float:
+	return day_number() * 24.0 + hour()
+
 func day_number() -> int:
 	var dn = world.get("day_night")
 	return dn.day_number() if dn else 0
 
 # Onde o NPC estaria agora pela rotina; null = em casa (dormindo)
 func virtual_pos(d: NpcDef, h: float, blocks := {}):
-	var qb := _quest_block(d, h)
-	var b: Dictionary = qb if not qb.is_empty() else (blocks[d.role] if blocks.has(d.role) else NpcRoutine.block_at(d.role, h))
+	var b := block_for(d, h, blocks)
 	if NpcRoutine.inside_for(d, b):
 		return null
 	if b.has("points"):
@@ -664,12 +691,83 @@ func virtual_pos(d: NpcDef, h: float, blocks := {}):
 		pts = d.places.get("village", d.places.get("home", []))
 	if pts.is_empty():
 		return null
-	return pts[absi(hash(d.id)) % pts.size()]
+	return pts[d.ponto(pts.size())]
 
-# Bloco da hora: agenda de missão (QuestSystem "schedules") vence a rotina
-func block_for(d: NpcDef, h: float) -> Dictionary:
+# Bloco da hora: agenda de missão (QuestSystem "schedules") vence a rotina.
+# Saída a tempo (regra de toda a agenda): o próximo bloco já vale quando a
+# caminhada de onde ele está até o lugar dele leva mais do que falta para o
+# bloco começar; o bloco devolvido tem "from" = hora da saída.
+const TRAVEL_MARGIN := 1.3      # desvios do caminho e paradas
+const LEAD_STEP := 0.25         # horas de jogo
+const LEAD_MAX := 12.0
+
+func block_for(d: NpcDef, h: float, blocks := {}) -> Dictionary:
+	var cur := _block_now(d, h, blocks)
+	var k := LEAD_STEP
+	while k <= LEAD_MAX:
+		var nb := _block_now(d, fposmod(h + k, 24.0))
+		if str(nb.get("id", "")) != str(cur.get("id", "")):
+			if nb.is_empty() or not nb.has("from"):
+				return cur
+			var t := travel_hours(_block_point(d, cur), _block_point(d, nb))
+			var left := fposmod(float(nb.from) - h, 24.0)
+			if t < left:
+				return cur
+			var early := nb.duplicate()
+			early["from"] = fposmod(float(nb.from) - t, 24.0)
+			return early
+		k += LEAD_STEP
+	return cur
+
+func _block_now(d: NpcDef, h: float, blocks := {}) -> Dictionary:
 	var qb := _quest_block(d, h)
-	return qb if not qb.is_empty() else NpcRoutine.block_at(d.role, h)
+	if not qb.is_empty():
+		return qb
+	var b: Dictionary = blocks[d.role] if blocks.has(d.role) else NpcRoutine.block_at(d.role, h)
+	return _nao_compensa(d).get(str(b.get("id", "")), b)
+
+# Ninguém atravessa a cidade para uma pausa menor que a caminhada: fica onde está.
+# {id do bloco: o bloco anterior, que continua valendo}, por pessoa
+var _fica := {}
+func _nao_compensa(d: NpcDef) -> Dictionary:
+	if _fica.has(d.id):
+		return _fica[d.id]
+	var out := {}
+	var bs := NpcRoutine.blocks(d.role)
+	for i in bs.size():
+		var antes: Dictionary = bs[i - 1]
+		var dura := 0.0
+		for k in bs.size():       # blocos seguidos no mesmo lugar são uma estada só
+			var b: Dictionary = bs[(i + k) % bs.size()]
+			if str(b.location) != str(bs[i].location):
+				break
+			dura += fposmod(float(b.to) - float(b.from), 24.0)
+		if str(antes.location) != str(bs[i].location) and travel_hours(_block_point(d, antes), _block_point(d, bs[i])) > dura:
+			out[str(bs[i].id)] = antes
+	_fica[d.id] = out
+	return out
+
+# Ponto do bloco no mundo: a porta da construção (dentro) ou o lugar da rotina
+func _block_point(d: NpcDef, b: Dictionary) -> Vector2:
+	if bool(b.get("away", false)):
+		return Vector2.INF
+	if NpcRoutine.inside_for(d, b):
+		var bid := NpcRoutine.building_for(d, b)
+		return door_of(bid) if bid != "" else Vector2.INF
+	if b.has("points"):
+		return b.points[0] if not b.points.is_empty() else Vector2.INF
+	var pts: Array = d.places.get(str(b.get("location", "village")), [])
+	if pts.is_empty():
+		pts = d.places.get("village", d.places.get("home", []))
+	return pts[d.ponto(pts.size())] if not pts.is_empty() else Vector2.INF
+
+# Horas de jogo para andar de a até b (linha reta × margem, na velocidade do NPC)
+func travel_hours(a: Vector2, b: Vector2) -> float:
+	if a == Vector2.INF or b == Vector2.INF:
+		return 0.0
+	var dn = world.get("day_night")
+	var secs_per_hour: float = float(dn.day_length) / 24.0 if dn and "day_length" in dn else 20.0
+	return a.distance_to(b) * TRAVEL_MARGIN / VillagerNpc.SPEED / secs_per_hour
 
 func _quest_block(d: NpcDef, h: float) -> Dictionary:
 	if quests == null or d == null:
@@ -687,12 +785,10 @@ func _process(delta: float) -> void:
 		WorkerThreadPool.wait_for_task_completion(_load_task)
 		_load_task = -1
 		_finish_load()
+	if not ready_for_game:
+		_check_ready()
 	_bark_gate -= delta
 	_update_focus()
-	_nav_left -= delta
-	if _nav_left <= 0.0:
-		_nav_left = NAV_REBUILD_EVERY
-		_rebuild_dirty_navs()
 	_check_left -= delta
 	if _check_left > 0.0:
 		return
@@ -718,128 +814,58 @@ func can_bark() -> bool:
 	_bark_gate = BARK_GAP
 	return true
 
-# Outro NPC parado (ou quase) perto demais deste
-func crowded(npc: VillagerNpc) -> bool:
-	for id in npcs:
-		var n: VillagerNpc = npcs[id]
-		if n != npc and is_instance_valid(n) and n.visible and n.global_position.distance_to(npc.global_position) < NPC_RADIUS:
-			return true
-	return false
+# Andar em grupo (passo, desvio, quem cede, desgrudar): NavAgent + NavService,
+# a mesma regra para NPCs, guardas, inimigos e o jogador.
 
-# Passo reto até o alvo (NPC andando na rotina). Quem desvia é o caminho
-# (VillagerNpc._yield_scan); aqui só não entra em outro NPC nem no jogador:
-# se entraria, fica parado. Já colado em alguém: só aceita passo que afasta.
-func free_step(npc: VillagerNpc, target: Vector2, step: float) -> Vector2:
-	var origin := npc.global_position
-	var cand := origin.move_toward(target, step)
-	for id in npcs:
-		var o: VillagerNpc = npcs[id]
-		if o == npc or not is_instance_valid(o) or not o.visible or o.inside:
-			continue
-		var d := cand.distance_to(o.global_position)
-		if d < NPC_RADIUS and d < origin.distance_to(o.global_position):
-			return origin
-	if player and is_instance_valid(player):
-		var pp := player.global_position
-		var d := cand.distance_to(pp)
-		if d < NPC_RADIUS and d < origin.distance_to(pp):
-			return origin
-	if npc.nav and not npc.nav.walkable(cand) and npc.nav.walkable(origin):
-		return origin
-	return cand
+# Uma vez por dia de jogo: o que o tempo muda nas pessoas
+var _day := -1
+func new_day(today: int) -> void:
+	heal_rep(today)
+	check_promises(today)
+	forget()
 
-# Evita que dois NPCs atravessem um ao outro sem criar corpos físicos para todos.
-# (escolta, fuga e guarda; a rotina usa free_step + caminhos que não se cruzam)
-func separated_step(npc: VillagerNpc, target: Vector2, step: float) -> Vector2:
-	var origin := npc.global_position
-	var direction := (target - origin).normalized()
-	if direction == Vector2.ZERO:
-		return origin
-	direction = _steer(npc, origin, direction, origin.distance_to(target))
-	# reto; senão desvia pela direita, depois esquerda. Só ângulos que AVANÇAM
-	# (até 60°): desviar a 90° anda em volta do outro e vira círculo.
-	var candidates := [
-		origin + direction * step,
-		origin + direction.rotated(PI / 6.0) * step,
-		origin + direction.rotated(-PI / 6.0) * step,
-		origin + direction.rotated(PI / 3.0) * step,
-		origin + direction.rotated(-PI / 3.0) * step,
-	]
-	var best := origin
-	var pp: Vector2 = player.global_position if player and is_instance_valid(player) else Vector2.INF
-	for candidate in candidates:
-		if _blocked_by_npc(npc, candidate):
-			continue
-		# desvia do jogador (sem ficar preso se já estiver colado nele)
-		if candidate.distance_to(pp) < NPC_RADIUS and candidate.distance_to(pp) < origin.distance_to(pp):
-			continue
-		if npc.nav and not npc.nav.walkable(candidate):
-			continue
-		best = candidate   # 1º livre ganha (a ordem é a preferência)
-		break
-	# só foge em direção sorteada se já está DENTRO de outro (sobreposto);
-	# bloqueado sem sobrepor: fica parado (o NPC contorna pelo _check_stuck)
-	if best == origin and _blocked_by_npc(npc, origin):
-		var escape := Vector2.from_angle(float(absi(hash(npc.def.id)) % 360) * PI / 180.0)
-		for distance in [NPC_RADIUS, NPC_RADIUS * 2.0, NPC_RADIUS * 3.0]:
-			for i in 16:
-				var candidate: Vector2 = origin + escape.rotated(float(i) * TAU / 16.0) * distance
-				if not _blocked_by_npc(npc, candidate) and (npc.nav == null or npc.nav.walkable(candidate)):
-					return origin + (candidate - origin).normalized() * step   # sai andando, sem teleporte
-	return best
+# A má fama passa com o tempo; a parte que veio de assassinato, bem mais devagar
+func heal_rep(today: int) -> void:
+	var r: Dictionary = WorldMemory.rules().reputacao
+	var from := GameData.rep_day if GameData.rep_day >= 0 else today
+	GameData.rep_day = today
+	for d in range(from + 1, today + 1):
+		for vid in GameData.village_rep:
+			var v := int(GameData.village_rep[vid])
+			if v >= 0:
+				GameData.village_grave.erase(vid)
+				continue
+			var grave := mini(int(GameData.village_grave.get(vid, 0)), -v)
+			if -v > grave:
+				if d % int(r.dias_por_ponto) == 0:
+					v += 1
+			elif d % int(r.dias_por_ponto_grave) == 0:
+				v += 1
+				grave -= 1
+			GameData.village_rep[vid] = v
+			GameData.village_grave[vid] = grave
 
-# Desvio antecipado: alguém à frente (até LOOK_AHEAD) no meu corredor ->
-# já vou abrindo para o lado. Regra de trânsito: mantém a direita (dois de
-# frente vão para lados opostos e passam); se o outro já está à minha
-# direita, abro pela esquerda.
-const LOOK_AHEAD := 52.0
-func _steer(npc: VillagerNpc, origin: Vector2, dir: Vector2, dist_left: float) -> Vector2:
-	var right := dir.rotated(PI * 0.5)
-	var best_t := INF
-	var lateral := 0.0
-	for id in npcs:
-		var o: VillagerNpc = npcs[id]
-		if o == npc or not is_instance_valid(o) or not o.visible or o.inside:
-			continue
-		var rel := o.global_position - origin
-		var t := rel.dot(dir)                     # distância à frente
-		if t <= 0.0 or t > minf(LOOK_AHEAD, dist_left + NPC_RADIUS):
-			continue
-		var lat := rel.dot(right)                 # + = à minha direita
-		if absf(lat) >= NPC_RADIUS * 1.15:
-			continue
-		if t < best_t:
-			best_t = t
-			lateral = lat
-	if best_t == INF:
-		return dir
-	# quanto mais perto, mais abre (até 60°)
-	var k := clampf(1.0 - best_t / LOOK_AHEAD, 0.25, 1.0)
-	var side := -1.0 if lateral > 2.0 else 1.0    # outro à direita: vou pela esquerda
-	return dir.rotated(side * k * PI / 3.0).normalized()
-
-# NPC (visível, fora de casa) que ocupa este ponto, ou null
-func npc_at(npc: VillagerNpc, point: Vector2, r := NPC_RADIUS) -> VillagerNpc:
-	for id in npcs:
-		var other: VillagerNpc = npcs[id]
-		if other == npc or not is_instance_valid(other) or not other.visible or other.inside:
-			continue
-		if point.distance_to(other.global_position) < r:
-			return other
-	return null
-
-func _blocked_by_npc(npc: VillagerNpc, point: Vector2) -> bool:
-	for id in npcs:
-		var other: VillagerNpc = npcs[id]
-		if other == npc or not is_instance_valid(other) or not other.visible or other.inside:
-			continue
-		if point.distance_to(other.global_position) < NPC_RADIUS:
-			return true
-	return false
+# O que ninguém mais lembra sai da matriz, e das listas do que cada um já disse
+func forget() -> void:
+	WorldMemory.prune(abs_hour())
+	var alive := {}
+	for ev in GameData.world_log:
+		alive[str(int(ev.n))] = true
+	for id in GameData.npc_states:
+		var said = GameData.npc_states[id].get("flags", {}).get("remarked")
+		if said is Dictionary and said.keys().any(func(k): return not alive.has(k)):
+			var s := state(id)
+			for k in s.flags.remarked.keys():
+				if not alive.has(k):
+					s.flags.remarked.erase(k)
+			commit(s)
 
 func _tick() -> void:
 	var p := player.global_position
 	_update_crimes()
+	if day_number() != _day:
+		_day = day_number()
+		new_day(_day)
 	_update_wary()
 	_update_ambient_chat()
 	_track_place(p)
@@ -896,6 +922,8 @@ func _tick() -> void:
 		var st := state(d.id)
 		ensure_essential_state(d.id)
 		if not st.alive or int(st.flags.get("down_day", -999)) == day_number():
+			continue
+		if not _look_ready(d):
 			continue
 		tried += 1
 		# saiu há pouco de casa/loja: nasce na porta, já andando o que andou
@@ -1048,19 +1076,24 @@ func spawn_target(d: NpcDef, h: float) -> Vector2:
 		pts = d.places.get("village", d.places.get("home", []))
 	if pts.is_empty():
 		return Vector2.INF
-	var pt: Vector2 = pts[absi(hash(d.id)) % pts.size()]
-	if loc != "home" and loc != "farm":
+	var pt: Vector2 = pts[d.ponto(pts.size())]
+	if not VillagerNpc.exact_place(d, loc):
 		pt += VillagerNpc.jitter_of(d.id)
 	var nav := _nav_for(d.village)
 	return nav.nearest_free(pt) if nav else pt
 
 # Escolhe um ponto fora da tela (em volta dela) de onde o NPC entra andando
-# até o lugar da rotina; INF = nenhum com caminho
+# até o lugar da rotina: o primeiro sem volta grande (muralha no meio), senão o
+# de caminho mais curto; INF = nenhum com caminho
+const DETOUR := 1.5             # caminho até tantas vezes a linha reta não é volta
+
 func _approach_start(d: NpcDef, vis: Rect2, target: Vector2, taken: Array) -> Vector2:
 	var nav := _nav_for(d.village)
 	if nav == null:
 		return Vector2.INF
 	var try_i := 0
+	var best := Vector2.INF
+	var best_len := INF
 	for off in [0.0, 0.45, -0.45, 0.9, -0.9, 1.4, -1.4, 2.0, -2.0, PI]:
 		try_i += 1
 		var from := _offscreen_point(vis, target, off, absi(hash(d.id)) + try_i)
@@ -1071,10 +1104,18 @@ func _approach_start(d: NpcDef, vis: Rect2, target: Vector2, taken: Array) -> Ve
 			continue
 		if taken.any(func(t): return t.distance_to(from) < MIN_SPACING):
 			continue
-		if nav.path(from, target).is_empty():
+		var path := nav.path(from, target)
+		if path.is_empty():
 			continue
-		return from
-	return Vector2.INF
+		var length := from.distance_to(path[0])
+		for i in range(1, path.size()):
+			length += path[i - 1].distance_to(path[i])
+		if length <= from.distance_to(target) * DETOUR:
+			return from
+		if length < best_len:
+			best_len = length
+			best = from
+	return best
 
 func _offscreen_point(vis: Rect2, target: Vector2, off: float, salt: int) -> Vector2:
 	var center := vis.get_center()
@@ -1167,38 +1208,15 @@ func _despawn_all() -> void:
 # Força uma verificação agora (testes, teleporte)
 func refresh_now() -> void:
 	_check_left = 0.0
+	_wait_looks = true
 	_process(0.0)
+	_wait_looks = false
 
-# ─── Caminhos (uma grade por vila) ───────────────────────────────────────────
+# ─── Caminhos (grade global: NavService) ───────────────────────────────────────────
 
-func _nav_for(vid: String) -> NpcNav:
-	var v := _village(vid)
-	if v.nav == null:
-		var b: Rect2 = v.bbox
-		var r := Rect2i(Vector2i((b.position / 16.0).floor()) - Vector2i(NAV_MARGIN, NAV_MARGIN),
-			Vector2i((b.size / 16.0).ceil()) + Vector2i(NAV_MARGIN * 2, NAV_MARGIN * 2))
-		if r.size.x > NAV_MAX or r.size.y > NAV_MAX:
-			var c := Vector2i((v.center / 16.0).floor())
-			r = Rect2i(c - Vector2i(NAV_MAX / 2, NAV_MAX / 2), Vector2i(NAV_MAX, NAV_MAX)).intersection(r)
-		v.nav = NpcNav.new(r)
-		v.nav.rebuild(world)
-	return v.nav
-
-func _on_chunk_loaded(coord: Vector2i, _layers) -> void:
-	var streamer = world.get("streamer")
-	var cs: int = streamer.data.chunk_size if streamer and streamer.data else 32
-	var chunk := Rect2i(coord * cs, Vector2i(cs, cs))
-	for vid in villages:
-		var v: Dictionary = villages[vid]
-		if v.nav and (v.nav as NpcNav).region.intersects(chunk):
-			v.nav_dirty = true
-
-func _rebuild_dirty_navs() -> void:
-	for vid in villages:
-		var v: Dictionary = villages[vid]
-		if v.nav and v.nav_dirty:
-			v.nav_dirty = false
-			(v.nav as NpcNav).rebuild(world)
+# Uma grade só para todo mundo (NavService do World): NPCs, inimigos, chefes.
+func _nav_for(_vid: String) -> NavService:
+	return world.nav
 
 # ─── Fala ────────────────────────────────────────────────────────────────────
 
@@ -1227,6 +1245,9 @@ func context(npc: VillagerNpc) -> Dictionary:
 	var mood := s.mood
 	if mood == "neutral" and (h >= 21.0 or h < 6.0):
 		mood = "tired"
+	var lost := grief(npc)
+	if lost:
+		mood = "sad"
 	var ctx := {
 		"species": d.species,
 		"sex": d.sex,
@@ -1249,6 +1270,7 @@ func context(npc: VillagerNpc) -> Dictionary:
 	# estado para as condições de conversa (DialogueRules)
 	var req = s.flags.get("request")
 	ctx["trust"] = s.trust
+	ctx["grieving"] = lost != null
 	ctx["talk_days"] = s.talk_days
 	ctx["asked"] = s.asked
 	ctx["today"] = today
@@ -1256,7 +1278,10 @@ func context(npc: VillagerNpc) -> Dictionary:
 	ctx["introduced"] = bool(s.flags.get("introduced", false))
 	ctx["knows"] = GameData.knows
 	ctx["player_tags"] = GameData.player_tags
-	ctx["heard_people"] = GameData.known_people.keys()
+	Discovery.contexto(ctx)
+	flow.fluxo.contexto(d, ctx)
+	ctx["heard_people"] = GameData.known_people.keys().filter(knows_name)
+	ctx["jeito"] = d.jeito()
 	ctx["world_flags"] = GameData.world_flags
 	ctx["has_request"] = req is Dictionary
 	ctx["request_ready"] = req is Dictionary and player.has_method("item_count") \
@@ -1266,9 +1291,9 @@ func context(npc: VillagerNpc) -> Dictionary:
 	# quem é o NPC (história dele, dos dados)
 	ctx["knowledge"] = Array(d.knowledge)
 	ctx["values"] = Array(d.values)
-	ctx["bond_kinds"] = d.bonds.values().map(func(b): return str(b.get("kind", b)) if b is Dictionary else str(b))
+	ctx["bond_kinds"] = d.bonds.values().map(func(b): return b.kind)
 	ctx["bonds"] = d.bonds.keys()
-	ctx["age_group"] = "young" if d.age < 20 else ("old" if d.age >= 60 else "adult")
+	ctx["age_group"] = d.age_group()
 	# o que ele está fazendo agora (rotina)
 	ctx["activity"] = npc.current_action()
 	ctx["location"] = str(npc.block.get("location", ""))
@@ -1288,8 +1313,8 @@ func context(npc: VillagerNpc) -> Dictionary:
 	_memory_ctx(npc, ctx)
 	ctx["village_rep"] = rep_of(d.village)
 	ctx["player_money"] = int(player.money)
-	ctx["known_counts"] = WorldMemory.known_counts(d, day_number())
-	var fame := PlayerLog.renown(d.village)
+	ctx["known_counts"] = WorldMemory.known_counts(d, abs_hour())
+	var fame := WorldMemory.fame(d, abs_hour())
 	ctx["fame"] = fame.score
 	ctx["fame_good"] = fame.good
 	ctx["fame_bad"] = fame.bad
@@ -1304,10 +1329,7 @@ func context(npc: VillagerNpc) -> Dictionary:
 	ctx["visitor"] = GameData.world_actors.has(d.id)
 	var nb = s.flags.get("newborn")
 	ctx["has_newborn"] = nb is Dictionary and today - int(nb.get("day", -99)) <= 7
-	if d.role == "merchant":
-		ctx["no_stock"] = WorldDirector.no_stock(d.village, today)
-		ctx["can_buy"] = player.money >= TRADE_BUY_PRICE and not ctx.no_stock
-		ctx["can_sell"] = not _sellable().is_empty()
+	ctx["no_stock"] = WorldDirector.no_stock(d.village, today)
 	return ctx
 
 func _threat_near(p: Vector2) -> bool:
@@ -1316,21 +1338,11 @@ func _threat_near(p: Vector2) -> bool:
 			return true
 	return false
 
-# Uma fala do banco (intent) para este NPC
-func line(npc: VillagerNpc, intent: String, extra := {}) -> Dictionary:
-	var ctx := context(npc)
-	ctx.merge(extra, true)
-	var picks := _bank().pick_many(intent, ctx, 5, randi() % 100000)
-	for e in picks:
-		if _fits(e, ctx):
-			return e
-	return picks[0] if not picks.is_empty() else {}
-
 # Fala de recusa/grosseria ("Não.", ação refuse) só para quem é rival
 static func _fits(e: Dictionary, ctx: Dictionary) -> bool:
 	var text := str(e.get("text", ""))
 	var known_name := bool(ctx.get("player_name_known", false))
-	if not known_name and text.find("{player}") >= 0 and str(e.get("intent", "")) != "introduce_player_reply":
+	if not known_name and text.find("{player}") >= 0:
 		return false
 	if known_name and asks_name(text):
 		return false
@@ -1339,59 +1351,10 @@ static func _fits(e: Dictionary, ctx: Dictionary) -> bool:
 		return str(ctx.get("relation", "")) == "rival"
 	return true
 
-func line_text(npc: VillagerNpc, intent: String, extra := {}) -> String:
-	return fill(npc, str(line(npc, intent, extra).get("text", "")))
-
-const ROLE_PT := {"farmer": "fazendeiro", "guard": "guarda", "merchant": "mercador", "blacksmith": "ferreiro",
-	"innkeeper": "estalajadeiro", "healer": "curandeiro", "fisher": "pescador", "villager": "viajante"}
-
-# Rumor/fofoca: se a linha for só a abertura ("Ei, psiu.", "Te conto uma
-# coisa..."), junta com uma que tenha conteúdo
-func news_text(npc: VillagerNpc, intent: String) -> String:
-	return str(news_entry(npc, intent).get("text", ""))
-
-# Fala de novidade com os efeitos da parte que tem conteúdo (ex.: learn)
-func news_entry(npc: VillagerNpc, intent: String) -> Dictionary:
-	var ctx := context(npc)
-	if intent == "gossip":
-		var others: Array = _village(npc.def.village).npcs
-		if others.size() > 1:
-			var o: NpcDef = others[randi() % others.size()]
-			ctx["about_role"] = o.role
-			ctx["about_role_pt"] = ROLE_PT.get(o.role, "viajante")
-	var teaser := ""
-	var content := {}
-	var avoid := _avoid(npc)
-	for which in [intent, "rumor"]:
-		content = _bank().pick_fresh(which, ctx, avoid, func(x): return _fits(x, ctx) and not _is_teaser(str(x.get("text", ""))))
-		if not content.is_empty():
-			if randf() < 0.4:
-				teaser = str(_bank().pick_fresh(which, ctx, avoid, func(x): return _is_teaser(str(x.get("text", "")))).get("text", ""))
-			_said(npc, str(content.get("id", "")))
-			break
-	if content.is_empty():
-		return {"text": teaser} if teaser != "" else {}
-	var out: Dictionary = content.duplicate()
-	if teaser != "":
-		out.text = teaser + " " + str(content.text)
-	return out
-
-static func _is_teaser(t: String) -> bool:
-	return t.ends_with("...") or t.to_lower().contains("psiu")
-
 # Fala solta ao passar perto (balão): tópico _idle, se houver
 func bark_line(npc: VillagerNpc) -> String:
 	var sit := situation_line(npc)
-	if sit != "":
-		return sit
-	if topics().topics.has("_idle"):
-		return str(run_topic(npc, "_idle", false).get("text", ""))
-	var intents := ["greeting", "time_flavor", "mood_line"]
-	if _threat_near(npc.global_position):
-		intents = ["danger_warning"]
-	elif phase_tag(hour()) == "night":
-		intents = ["night_warning", "greeting"]
-	return line_text(npc, intents[randi() % intents.size()])
+	return fala(npc, sit) if sit != "" else str(run_topic(npc, "_idle", false).get("text", ""))
 
 # ─── Combate: jogador agride NPC, guardas respondem ─────────────────────────
 
@@ -1410,7 +1373,7 @@ var _hostile_village := ""
 const REP := {
 	"hit_npc": -5, "kill_npc": -40, "steal_caught": -15, "steal_seen": -10,
 	"kill_monster": 3, "quest_done": 8, "helped": 4, "saved_npc": 6,
-	"fled_escort": -10,
+	"fled_escort": -10, "promise_broken": -3,
 }
 const REP_HOSTILE := -60           # guardas atacam ao ver o jogador
 const STEAL_KEY := KEY_R
@@ -1440,6 +1403,8 @@ func add_rep(village: String, reason: String, mult := 1.0) -> void:
 	var dlt := int(round(float(REP[reason]) * mult))
 	var v := clampi(old + dlt, -100, 100)
 	GameData.village_rep[village] = v
+	if reason in WorldMemory.rules().reputacao.graves:
+		GameData.village_grave[village] = int(GameData.village_grave.get(village, 0)) - dlt
 	reputation_changed.emit(village, v, dlt, reason)
 	if rep_label(old) != "hated" and rep_label(v) == "hated":
 		var at: Vector2 = Vector2.ZERO
@@ -1449,7 +1414,7 @@ func add_rep(village: String, reason: String, mult := 1.0) -> void:
 			var center: Variant = _village(village).get("center", Vector2.ZERO)
 			if center is Vector2:
 				at = center
-		record_event("hated", {"village": village, "rep": v, "reason": reason}, at, "")
+		record_event("hated", {"village": village, "rep": v, "reason": reason}, at)
 
 # vila onde fica este ponto ("" = fora de vila)
 func village_at(pos: Vector2) -> String:
@@ -1497,7 +1462,7 @@ func try_steal(npc: VillagerNpc, roll := -1.0) -> String:
 		s.relation_to_player -= 20
 		s.trust = maxi(0, s.trust - 25)
 		commit(s)
-		record_event("theft", {"npc": npc.def.id, "caught": true}, npc.global_position, "", [npc.def.id])
+		record_event("theft", {"npc": npc.def.id, "caught": true}, npc.global_position, [npc.def.id])
 		npc.say(_line_or(npc, "steal_caught", ["Ladrão! Guardas!", "Tira a mão daí!"]), 2.5)
 		commit_crime(npc, "steal_caught", npc.global_position)
 		return "caught"
@@ -1509,12 +1474,12 @@ func try_steal(npc: VillagerNpc, roll := -1.0) -> String:
 	for id in npcs:
 		var w: VillagerNpc = npcs[id]
 		if is_instance_valid(w) and w != npc and w.visible and not w.inside \
-				and w.global_position.distance_to(npc.global_position) < STEAL_SEE and randf() < 0.5:
-			record_event("theft", {"npc": npc.def.id, "caught": false, "seen_by": w.def.id}, npc.global_position, "", [w.def.id])
+				and is_awake(w) and sees(w, npc.global_position, STEAL_SEE) and randf() < 0.5:
+			record_event("theft", {"npc": npc.def.id, "caught": false, "seen_by": w.def.id}, npc.global_position, [w.def.id], true)
 			w.say(_line_or(w, "steal_seen", ["Eu vi isso!", "Ei! Vi o que você fez."]), 2.5)
 			commit_crime(npc, "steal_seen", npc.global_position, [w])
 			return "ok"
-	record_event("crime_unseen", {"reason": "steal", "npc": npc.def.id, "by": "unknown"}, npc.global_position, "", [])
+	record_event("crime_unseen", {"reason": "steal", "npc": npc.def.id, "by": "unknown"}, npc.global_position, [npc.def.id], true)
 	return "ok"
 
 func on_saved_npc(npc) -> void:
@@ -1524,7 +1489,7 @@ func on_saved_npc(npc) -> void:
 	npc.state.trust = mini(100, npc.state.trust + 10)
 	commit(npc.state)
 	add_rep(npc.def.village, "saved_npc")
-	record_event("saved_npc", {"npc": npc.def.id}, npc.global_position, "", [npc.def.id])
+	record_event("saved_npc", {"npc": npc.def.id}, npc.global_position, [npc.def.id])
 	npc.say(_line_or(npc, "saved_thanks", ["Você me salvou! Obrigado!", "Ufa... devo minha vida a você."]), 3.0)
 
 func _call_guards(victim: VillagerNpc) -> void:
@@ -1549,6 +1514,7 @@ func on_npc_hit_by_player(npc: VillagerNpc) -> void:
 	var s := npc.state
 	s.relation_to_player -= 8
 	s.trust = maxi(0, s.trust - 10)
+	s.remember({"type": "hit", "day": day_number()})
 	commit(s)
 	if not bool(s.flags.get("hit_said", false)) or randf() < 0.4:
 		s.flags["hit_said"] = true
@@ -1558,8 +1524,15 @@ func on_npc_hit_by_player(npc: VillagerNpc) -> void:
 
 func on_npc_down(npc: VillagerNpc, by_player: bool) -> void:
 	if by_player:
-		_mark_person_dead(npc.def.id, "player")
-		record_event("npc_dead", {"npc": npc.def.id, "by": "player"}, npc.global_position, "")
+		die(npc.def.id, "player")
+		record_event("npc_dead", {"npc": npc.def.id, "by": "player"}, npc.global_position,
+			witnesses_of(npc.global_position).map(func(w): return w.def.id), true)
+		# o corpo é achado horas depois por quem é próximo, sem culpado; se o
+		# jogador foi visto por perto, a notícia corre com a desconfiança
+		var body := {"reason": "kill_npc", "npc": npc.def.id, "by": "unknown"}
+		if seen_near():
+			body["suspect"] = "player"
+		record_event("crime_unseen", body, npc.global_position, finders(npc.def), true)
 		commit_crime(npc, "kill_npc", npc.global_position)
 	else:
 		npc.state.flags["down_day"] = day_number()
@@ -1671,7 +1644,7 @@ func spotted(n: VillagerNpc) -> void:
 		if i >= 0 and i < list.size():
 			actor = str(list[i].get("actor", ""))
 			fx = list[i].get("on_spotted")
-	record_event("spied", {"npc": n.def.id, "quest": qid}, player.global_position, "village", [n.def.id])
+	record_event("spied", {"npc": n.def.id, "quest": qid}, player.global_position, [n.def.id])
 	PlayerLog.add("spotted", {"npc": n.def.id, "ref": actor, "quest": qid})
 	if fx != null:
 		quests.apply(fx, n, qid)
@@ -1744,9 +1717,7 @@ func chat_lines(a: VillagerNpc, b: VillagerNpc) -> Array:
 					return false
 				continue
 			if k == "bond":
-				var bd = a.def.bonds.get(b.def.id, "")
-				var rel := str(bd.get("kind", "")) if bd is Dictionary else str(bd)
-				if not rel in (w[k] if w[k] is Array else [w[k]]):
+				if not a.def.bonds.get(b.def.id, {}).get("kind", "") in (w[k] if w[k] is Array else [w[k]]):
 					return false
 				continue
 			var got = bctx.get(k)
@@ -1764,8 +1735,6 @@ func commit_crime(victim: VillagerNpc, reason: String, pos: Vector2, seen: Array
 	var vid := victim.def.village if victim else village_at(pos)
 	var ws: Array = seen if not seen.is_empty() else witnesses_of(pos, victim if victim and victim.state.health > 0.0 else null)
 	if ws.is_empty():
-		# ninguém viu: só um corpo/um sumiço, sem culpado
-		record_event("crime_unseen", {"reason": reason, "npc": victim.def.id if victim else "", "by": "unknown"}, pos, "", [])
 		return "unseen"
 	var crime: Dictionary = {}
 	for c in crimes:
@@ -1801,6 +1770,24 @@ func commit_crime(victim: VillagerNpc, reason: String, pos: Vector2, seen: Array
 			w.say(_line_or(w, "witness_flee", ["Vou chamar os guardas!", "Socorro! Guardas!"]), 2.5)
 		break
 	return "pending"
+
+# Alguém viu o jogador por aqui há pouco (de longe, ou conversou com ele)?
+const NEAR_SIGHT := 2.2         # vezes a distância de ver um crime
+const NEAR_HOURS := 3.0
+func seen_near() -> bool:
+	var r := WITNESS_SIGHT_NIGHT if phase_tag(hour()) == "night" else WITNESS_SIGHT
+	return npcs.values().any(func(n): return is_instance_valid(n) and n.visible and not n.inside and is_awake(n) \
+		and (sees(n, player.global_position, r * NEAR_SIGHT) or abs_hour() - float(n.state.flags.get("talked_at", -INF)) < NEAR_HOURS))
+
+# Quem dá falta de alguém primeiro: quem mora com ele, os laços, um vizinho
+func finders(d: NpcDef) -> Array:
+	var near := living(d.village).filter(func(o): return o != d)
+	for test in [func(o): return d.building != "" and o.building == d.building,
+			func(o): return d.bonds.has(o.id) or o.bonds.has(d.id), func(_o): return true]:
+		var found := near.filter(test)
+		if not found.is_empty():
+			return [found[absi(hash(d.id)) % found.size()].id]
+	return []
 
 func _nearest_guard(n: VillagerNpc) -> VillagerNpc:
 	var best: VillagerNpc = null
@@ -1845,7 +1832,8 @@ func _report(c: Dictionary, guard: VillagerNpc) -> void:
 	for r in c.reasons:
 		add_rep(vid, str(r))
 	var worst := "kill_npc" if "kill_npc" in c.reasons else str(c.reasons[0])
-	record_event("crime_reported", {"reason": worst, "witnesses": c.witnesses}, c.pos, "", c.witnesses)
+	record_event("crime_reported", {"reason": worst, "witnesses": c.witnesses, "village": vid}, c.pos,
+		c.witnesses + ([guard.def.id] if guard else []), true)
 	_hostile_village = vid
 	_hostile_until = maxi(_hostile_until, Time.get_ticks_msec() + (HOSTILE_KILL_MS if worst == "kill_npc" else HOSTILE_MS))
 	if guard:
@@ -1876,7 +1864,7 @@ func force_spawn(d: NpcDef, at: Vector2) -> VillagerNpc:
 	if n.inside:
 		n.inside = false
 		n._apply_inside()
-	n.position = n.nav.nearest_free(at) if n.nav else at
+	n.position = n.nav.landing(at, n.mover) if n.nav else at
 	return n
 
 func end_talk_if(npc: VillagerNpc) -> void:
@@ -1945,7 +1933,7 @@ func on_talked(npc: VillagerNpc) -> void:
 	# Isso pertence ao estado deste NPC, não à matriz global. Cada pessoa
 	# lembra individualmente que já conversou com o jogador.
 	s.flags["met_player"] = true
-	s.remember({"type": "talked", "day": day})
+	s.flags["talked_at"] = abs_hour()
 	s.last_seen_playtime = GameData.playtime
 	_remember_met(npc.def.id)
 	commit(s)
@@ -1968,27 +1956,22 @@ func _remember_met(id: String) -> void:
 	e["met"] = true
 	GameData.known_people[id] = e
 
-func _mark_person_dead(id: String, cause := "unknown") -> void:
-	if id == "":
-		return
-	var e = GameData.known_people.get(id, {})
-	if not e is Dictionary:
-		e = {}
-	e["dead"] = true
-	e["dead_day"] = day_number()
-	e["death_cause"] = cause
-	if not e.has("death_heard"):
-		e["death_heard"] = false
-	GameData.known_people[id] = e
-
 func _person_dead(id: String) -> bool:
-	var d := def_of(id)
-	if d == null:
+	return def_of(id) != null and not is_alive(id)
+
+# O jogador sabe que ele morreu: foi ele que matou, ou alguém contou
+func player_knows_death(id: String) -> bool:
+	return _person_dead(id) and (str(state(id).flags.get("dead_cause", "")) == "player"
+		or bool(GameData.known_people.get(id, {}).get("death_heard", false)))
+
+# Este NPC já soube que ele morreu? (depois de muitos dias, a vila toda deu falta)
+const MISSED_DAYS := 10
+func knows_death(npc: VillagerNpc, d: NpcDef) -> bool:
+	if is_alive(d.id):
 		return false
-	if not bool(state(id).alive):
+	if npc.def.village == d.village and abs_hour() - float(state(d.id).flags.get("died_at", 0.0)) > MISSED_DAYS * 24.0:
 		return true
-	var e = GameData.known_people.get(id, {})
-	return e is Dictionary and bool(e.get("dead", false))
+	return WorldMemory.known(npc.def, abs_hour()).any(func(ev): return WorldMemory.who_died(ev) == d.id)
 
 func _person_alive(id: String) -> bool:
 	return not _person_dead(id)
@@ -1999,12 +1982,9 @@ func _person_met(id: String) -> bool:
 
 # ─── Tópicos (topics.json) ───────────────────────────────────────────────────
 
-# item pedido -> quantidade e moedas por unidade
-const REQUESTS := {
-	ItemConfig.ID.WOOD: {"qty": 3, "coins": 4},
-	ItemConfig.ID.LEATHER: {"qty": 2, "coins": 7},
-	ItemConfig.ID.WHEAT: {"qty": 3, "coins": 4},
-	ItemConfig.ID.HEALTH_POTION: {"qty": 1, "coins": 12},
+# coisa pedida -> moedas por unidade
+const REQUEST_COINS := {
+	ItemConfig.ID.WOOD: 4, ItemConfig.ID.LEATHER: 7, ItemConfig.ID.WHEAT: 4, ItemConfig.ID.HEALTH_POTION: 12,
 }
 
 signal learned(fact_id: String, title: String)
@@ -2016,142 +1996,56 @@ func topics() -> DialogueTopics:
 	if _topics == null:
 		_topics = DialogueTopics.new()
 		_add_code_topics(_topics)
+		_flow = DialogueFlow.new(self, _topics)
 	return _topics
 
-# Opções que o jogador vê agora (continuações + raiz)
-func options_for(npc: VillagerNpc, follow: Array = [], keep_menu := false, exclude := {}, root := true) -> Array:
-	# assunto já repetido demais hoje some do menu (o NPC cansou dele)
-	var ex := exclude.duplicate()
-	for id in npc.state.asked:
-		if npc.state.asked_today_n(str(id), day_number()) >= 3 and not REPEAT_OK.has(str(id)) \
-				and not bool(topics().get_topic(str(id)).get("repeatable", false)):
-			ex[str(id)] = true
-	# rótulo vazio = variantes já usadas hoje com este NPC
-	var out: Array = topics().options(context(npc), follow, keep_menu, ex, root).filter(
-		func(t): return _topic_person_alive(t) and topic_label(npc, t) != "" and _quest_topic_in_order(t))
-	# Uma ação de missão ativa é urgente: ela precisa aparecer antes de
-	# fofocas e assuntos comuns, especialmente ao voltar ao prefeito.
-	var mission := _active_quest_options(npc, ex)
-	var mids := {}
-	for t in mission:
-		mids[str(t.get("id", ""))] = true
-	if not mission.is_empty():
-		out = mission + out.filter(func(t): return not mids.has(str(t.get("id", ""))))
-	if root and follow.is_empty():
-		var ask := _person_ask_options(npc, ex)
-		if not ask.is_empty():
-			var aids := {}
-			for t in ask:
-				aids[str(t.get("id", ""))] = true
-			out = out.filter(func(t): return not aids.has(str(t.get("id", ""))))
-			out = mission + ask + out.filter(func(t): return not mids.has(str(t.get("id", "")))) if not mission.is_empty() else ask + out
-			out = out.slice(0, DialogueTopics.MAX_OPTIONS)
-	return out
+var _flow: DialogueFlow
+var flow: DialogueFlow:            # a ordem da conversa; nasce com os tópicos
+	get:
+		topics()
+		return _flow
 
-# Assuntos que não devem ficar escondidos atrás de "Outro assunto…": de missão
-# (ativa ou que pode começar), com prioridade >= 90 ou marcados "important".
-func urgent_options(npc: VillagerNpc, exclude := {}) -> Array:
-	return options_for(npc, [], false, exclude).filter(func(t):
-		return t.has("quest_id") or bool(t.get("important", false)) or float(t.get("priority", 0)) >= 90.0)
+# Opções que o jogador vê agora (DialogueFlow.opcoes)
+func options_for(npc: VillagerNpc, follow: Array = [], conversa := {}) -> Array:
+	return flow.opcoes(npc, follow, conversa)
 
-func _quest_topic_in_order(topic: Dictionary) -> bool:
+func quest_topic_in_order(topic: Dictionary) -> bool:
 	if quests == null or not topic.has("quest_id"):
 		return true
 	var qid := str(topic.get("quest_id", ""))
 	return quests.status(qid) != "none" or quests.can_start_in_order(qid)
 
-func _active_quest_options(npc: VillagerNpc, exclude: Dictionary) -> Array:
-	if quests == null:
-		return []
-	var ctx := context(npc)
-	var out: Array = []
-	for id in topics()._order:
-		var t: Dictionary = topics().topics.get(str(id), {})
-		if t.is_empty() or not t.has("quest_id") or bool(t.get("follow_only", false)):
-			continue
-		if exclude.has(str(id)) or quests.status(str(t.quest_id)) != "active":
-			continue
-		if not DialogueRules.check(t.get("requires", {}), ctx) or not _topic_person_alive(t):
-			continue
-		if topic_label(npc, t) != "":
-			out.append(t)
-	out.sort_custom(func(a, b): return int(a.get("priority", 0)) > int(b.get("priority", 0)))
-	return out
+# Gente da vila por quem o jogador tem motivo para procurar: quem a missão pede ou
+# de quem ouviu falar há pouco, e com quem ainda não conversou. Uma de cada vez,
+# uma vez por dia com cada NPC.
+const LOOK_FOR_DAYS := 3
 
-func _topic_person_alive(topic: Dictionary) -> bool:
-	if not str(topic.get("id", "")).begins_with("ask_about:"):
-		return true
-	var id := str(topic.get("target", ""))
-	if _person_alive(id):
-		return true
-	var info = GameData.known_people.get(id, {})
-	if not _person_dead(id) or not info is Dictionary or bool(info.get("death_heard", false)):
-		return false
-	var d := def_of(id)
-	if d:
-		var question := "O que aconteceu com %s?" % d.display_name
-		topic["label"] = question
-		topic["say"] = question
-	return true
-
-# Pessoas da vila sobre quem o jogador já ouviu falar (ou que são atores de
-# objetivo de conversa de uma missão ativa). "Perguntar sobre X" só aparece na
-# raiz da conversa; se o NPC já foi perguntado hoje, sai do menu até amanhã.
-func _person_ask_options(npc: VillagerNpc, exclude: Dictionary) -> Array:
-	var ids := {}
-	for id in GameData.known_people:
-		ids[str(id)] = true
-	# só pergunta por quem o jogador conhece (viu ou ouviu falar): a missão só
-	# muda a ordem, nunca põe na boca dele um nome que ele não ouviu
-	var active := _quest_talk_people(npc.def.village)
+func person_ask_options(npc: VillagerNpc) -> Array:
+	var today := day_number()
+	var wanted := _quest_talk_people(npc.def.village)
 	var cands: Array = []
-	for id in ids:
-		if id == npc.def.id:
-			continue
+	for id in GameData.known_people:
 		var d := def_of(id)
-		if d == null or d.village != npc.def.village:
+		var info: Dictionary = GameData.known_people[id]
+		if d == null or d == npc.def or d.village != npc.def.village or not knows_name(id) \
+				or npc.state.asked_today_n("ask_about:" + id, today) > 0:
 			continue
-		var dead := _person_dead(str(id))
-		var info = GameData.known_people.get(str(id), {})
-		if dead:
-			if info is Dictionary and bool(info.get("death_heard", false)):
-				continue
-		elif _person_met(id):
-			continue
-		if int(npc.state.asked_today_n("ask_about:" + id, day_number())) > 0:
-			continue
-		cands.append(d)
-	if cands.is_empty():
-		return []
-	cands.sort_custom(func(a, b):
-		var aa := 1 if a.id in active else 0
-		var bb := 1 if b.id in active else 0
-		if aa != bb:
-			return aa > bb
-		var af := 1 if a.rumor_fact != "" else 0
-		var bf := 1 if b.rumor_fact != "" else 0
-		if af != bf:
-			return af > bf
-		return a.id < b.id)
-	var d: NpcDef = cands[0]
-	var t := _make_ask_topic(d)
-	var tid := str(t.id)
-	if exclude.has(tid):
-		return []
-	topics().register_inline(t)
-	return [t]
+		var gone := player_knows_death(id)
+		if gone and not bool(info.get("death_heard", false)) \
+				or not gone and not _person_met(id) and (id in wanted or today - int(info.get("day", 0)) <= LOOK_FOR_DAYS):
+			cands.append(d)
+	cands.sort_custom(func(a, b): return [a.id in wanted, b.id] > [b.id in wanted, a.id])
+	return cands.slice(0, 1).map(_make_ask_topic)
+
+func _ask_label(d: NpcDef) -> String:
+	return ("O que aconteceu com %s?" if player_knows_death(d.id) else "Sabe onde está %s?") % d.display_name
 
 func _make_ask_topic(d: NpcDef) -> Dictionary:
-	var label := "O que aconteceu com %s?" % d.display_name if _person_dead(d.id) else "Sabe onde está %s?" % d.display_name
-	return {
+	return topics().add({
 		"id": "ask_about:" + d.id,
-		"label": label,
-		"say": label,
-		"follow_only": true,
-		"repeat_ok": true,
-		"target": d.id,
+		"label": _ask_label(d),
 		"replies": [{"intent": "person_where", "target": d.id}],
-	}
+	})
 
 func _quest_talk_people(vid: String) -> Array:
 	var out: Array = []
@@ -2200,10 +2094,82 @@ func perceive(data: Dictionary) -> void:
 	if not villages.has(vid):
 		return
 	for d in villages[vid].npcs:
-		if GameData.known_people.has(d.id) or d.id == source or not _person_alive(d.id):
+		if d.id != source and not knows_name(d.id) and _cita(text, d):
+			var e: Dictionary = GameData.known_people.get(d.id, {"day": day_number(), "from": source})
+			e["name"] = true
+			GameData.known_people[d.id] = e
+
+# O jogador sabe o nome desta pessoa? Ela se apresentou ou alguém a citou na
+# frente dele. Ter conversado com ela não basta. (save antigo: sem "name", vale a origem)
+func knows_name(id: String) -> bool:
+	var e: Dictionary = GameData.known_people.get(id, {})
+	return bool(state(id).flags.get("introduced", false)) or bool(e.get("name", str(e.get("from", "met")) != "met"))
+
+# Como o jogador chama esta pessoa: pelo nome, se sabe; senão pelo que se vê ("o ferreiro")
+func name_of(id: String) -> String:
+	var d := def_of(id)
+	return "" if d == null else (d.display_name if knows_name(id) else d.article() + " " + d.role_label.to_lower())
+
+# ─── A frase pronta ──────────────────────────────────────────────────────────
+# Toda fala passa por um destes dois lugares antes de aparecer, e só aqui se
+# decide como uma pessoa é chamada.
+
+const NOME_ACABA := "(?!\\p{L})(?! d[oa] \\p{Lu})"      # "Platina" não é "Platina do Carvalho"
+
+# O nome de d num texto, fora do nome maior de um vizinho: em "Brak do Sal" ninguém citou Sal
+func _nome(d: NpcDef) -> String:
+	var re := "(?<!\\p{L})"
+	for o in _village(d.village).npcs:
+		var i: int = o.display_name.find(d.display_name)
+		if i >= 0 and o.display_name != d.display_name:
+			re += "(?<!%s(?=%s))" % [o.display_name.left(i), o.display_name.substr(i)]
+	return re + d.display_name + NOME_ACABA
+
+# Fala do NPC: na primeira vez que cita alguém, diz quem é ("Osvaldo, o mercador,").
+# Ouvido o nome, perceive() guarda, e daí em diante ele basta.
+func fala(npc: VillagerNpc, text: String) -> String:
+	text = fill(npc, text)
+	for d in _village(npc.def.village).npcs:
+		if d == npc.def or knows_name(d.id) or not text.contains(d.display_name):
 			continue
-		if _names_in(text, d.display_name):
-			GameData.known_people[d.id] = {"day": day_number(), "from": source}
+		var quem := _quem_e(npc.def, d)
+		var re := RegEx.create_from_string(_nome(d) + "(?!, (o|a|meu|minha) )(?<!" + d.role_label + " " + d.display_name + ")([.,;:!?…]|$)?")
+		var m := re.search(text)
+		if m:
+			var fim := m.get_string(2)
+			text = text.substr(0, m.get_start()) + d.display_name + ", " + quem + (fim if fim != "" else ",") + text.substr(m.get_end())
+	return text
+
+# "minha mulher", "meu amigo de infância" quando há laço que o diga; senão o ofício
+func _quem_e(who: NpcDef, d: NpcDef) -> String:
+	var laco: String = flow.lacos.chama(who, d)
+	return laco if laco != "" else d.article() + " " + d.role_label.to_lower()
+
+# Frase do jogador: nome que ele não sabe vira o que ele vê ("a guarda")
+func dita(npc: VillagerNpc, text: String) -> String:
+	text = fill(npc, text)
+	for d in _village(npc.def.village).npcs:
+		if text.contains(d.display_name) and not knows_name(d.id):
+			text = RegEx.create_from_string("(?<!\\p{L})(?:(d|n|a|pel)?[oa] )?" + _nome(d)).sub(text, "$1" + name_of(d.id), true)
+	return text
+
+# Lugar deste NPC entre os da vila com o mesmo ofício (para não repetir histórias)
+func roster_index(d: NpcDef) -> int:
+	return _village(d.village).npcs.filter(func(o): return o.role == d.role).find(d)
+
+# Um texto (ou um da lista) que este NPC não disse há pouco
+func fresh_text(npc: VillagerNpc, tx) -> String:
+	var opts: Array = tx if tx is Array else [tx]
+	var avoid := _avoid(npc)
+	var fresh := opts.filter(func(x): return not avoid.has("txt:" + str(x)))
+	var pool: Array = fresh if not fresh.is_empty() else opts
+	var t := str(pool[randi() % pool.size()])
+	_said(npc, "txt:" + t if t != "" else "")
+	return t
+
+func dita_ha_pouco(npc: VillagerNpc, tx) -> bool:
+	var avoid := _avoid(npc)
+	return tx != null and (tx if tx is Array else [tx]).all(func(x): return avoid.has("txt:" + str(x)))
 
 # Um texto cita gente da vila a que pertence: a de quem fala; sem quem fale,
 # a dos personagens da missão; sem missão, o lugar onde o jogador está.
@@ -2218,85 +2184,16 @@ func _text_village(data: Dictionary) -> String:
 			return d.village
 	return PlayerLog.place
 
-static func _names_in(text: String, name: String) -> bool:
-	var re := RegEx.new()
-	re.compile("(?<!\\p{L})" + name + "(?!\\p{L})")
-	return name != "" and re.search(text) != null
+func _cita(text: String, d: NpcDef) -> bool:
+	return text.contains(d.display_name) and RegEx.create_from_string(_nome(d)).search(text) != null
 
-# ─── Fofoca sobre pessoas e onde estão ──────────────────────────────────────
-# "Você soube de alguém?" entra no papo (chat) como intent person_gossip.
-# Quem ouve fica sabendo da pessoa (GameData.known_people) e pode perguntar
-# "Sabe onde está X?" aos moradores da mesma vila. A localização sai da
-# rotina atual + construção/nome do lugar + direção a partir do centro da vila.
-func _person_gossip_entry(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
-	var rel := str(ctx.get("relation", "stranger"))
-	if rel == "rival":
-		return {}
-	var active := _quest_talk_people(npc.def.village)
-	var cands: Array = []
-	for d in _village(npc.def.village).npcs:
-		if d.id == npc.def.id or not bool(state(d.id).alive):
-			continue
-		if GameData.known_people.has(d.id) or _naming_rumors(d).is_empty():
-			continue
-		cands.append(d)
-	if cands.is_empty():
-		return {}
-	cands.sort_custom(func(a, b):
-		var aa := 2 if a.id in active else (1 if a.rumor_fact != "" else 0)
-		var bb := 2 if b.id in active else (1 if b.rumor_fact != "" else 0)
-		if aa != bb:
-			return aa > bb
-		return a.id < b.id)
-	var best := 2 if str(cands[0].id) in active else (1 if cands[0].rumor_fact != "" else 0)
-	var top: Array = []
-	for d in cands:
-		var sc := 2 if str(d.id) in active else (1 if d.rumor_fact != "" else 0)
-		if sc == best:
-			top.append(d)
-	var d: NpcDef = top[randi() % top.size()]
-	if not _will_gossip_about(npc, d, rel):
-		return {}
-	var line := _gossip_line(npc, d)
-	if line == "":
-		return {}
-	return {"text": line, "next": [_make_ask_topic(d)]}
-
-func _will_gossip_about(npc: VillagerNpc, target: NpcDef, rel: String) -> bool:
-	var k := npc.def
-	var chance := 0.25 + 0.50 * float(k.personality.get("sociability", 0.5))
-	if rel in ["friend", "close"]:
-		chance += 0.10
-	elif rel == "stranger":
-		chance -= 0.10
-	if k.bonds.has(target.id):
-		chance += 0.20
-	if target.rumor_fact != "":
-		chance += 0.10
-	for tag in ["boatos", "rumores", "vizinhos", "rotina"]:
-		if tag in k.knowledge:
-			chance += 0.10
-			break
-	chance = clampf(chance, 0.05, 0.95)
-	return randf() < chance
-
-func _gossip_line(npc: VillagerNpc, target: NpcDef) -> String:
-	# Fofoca é conteúdo autorado: nada de frase genérica repetida por vários NPCs.
-	var lines := _naming_rumors(target)
-	if lines.is_empty():
-		return ""
-	return str(lines[randi() % lines.size()])
-
-# Só vale como fofoca a fala que diz o nome da pessoa: é ela que, ouvida,
-# ensina quem é (perceive). Sem o nome, o jogador não teria por quem perguntar.
-func _naming_rumors(d: NpcDef) -> Array:
-	return d.rumor_lines.filter(func(l): return _names_in(str(l), d.display_name))
-
+# ─── Onde as pessoas estão ───────────────────────────────────────────────────
+# A resposta sai da rotina de agora + lugar + direção a partir do centro da vila.
 func _person_where_entry(npc: VillagerNpc, target_id: String, ctx: Dictionary) -> Dictionary:
 	var d := def_of(target_id)
 	if d == null:
-		return {"text": "Não sei de quem você está falando."}
-	if _person_dead(target_id):
+		return {"text": "Não sei de quem você está falando.", "tipo": "fecha"}
+	if knows_death(npc, d):
 		var info = GameData.known_people.get(target_id, {})
 		if not info is Dictionary:
 			info = {}
@@ -2304,28 +2201,29 @@ func _person_where_entry(npc: VillagerNpc, target_id: String, ctx: Dictionary) -
 		info["death_heard"] = true
 		GameData.known_people[target_id] = info
 		var day_text := ""
-		if info.has("dead_day"):
-			day_text = " Isso aconteceu no dia %d." % int(info.dead_day)
-		var prefix := "Soube do falecimento de %s." if first_notice else "%s já faleceu."
-		return {"text": (prefix % d.display_name) + day_text + " Não há mais uma localização para encontrar."}
+		if state(target_id).flags.has("died_at"):
+			day_text = " Foi %s." % WorldMemory.when_text(int(float(state(target_id).flags.died_at) / 24.0), day_number())
+		var opts := ["%s morreu.%s Ainda custa dizer isso.", "Você não soube? %s se foi.%s", "Não adianta procurar. %s morreu.%s"] if first_notice \
+			else ["%s morreu. Eu já tinha te contado.%s"]
+		return {"text": opts[absi(hash(npc.def.id + target_id)) % opts.size()] % [d.display_name, day_text], "tipo": "luto", "sobre": [target_id]}
 	var t: VillagerNpc = npcs.get(target_id)
 	if is_instance_valid(t) and t != npc and t.visible and not t.inside \
 			and t.global_position.distance_to(npc.global_position) < PERCEIVE_R \
 			and line_clear(npc.global_position + EYE, t.global_position + EYE):
 		t.blink_name()
 		var dir := direction_word(t.global_position - npc.global_position)
-		return {"text": "%s? Está ali, ó%s." % [d.display_name, ", pro " + dir if dir != "" else ""]}
+		return {"text": "%s? Está ali, ó%s." % [d.display_name, ", para o " + dir if dir != "" else ""], "tipo": "indicacao", "sobre": [target_id]}
 	if _person_knows_where(npc, d, str(ctx.get("relation", "stranger"))):
 		var w := whereabout_text(d)
 		if w != "":
-			return {"text": w}
+			return {"text": w, "tipo": "indicacao", "sobre": [target_id]}
 	var pool := [
-		"Não sei onde %s está agora. Pergunta pra outra pessoa da vila." % d.display_name,
+		"Não sei onde %s está agora. Pergunta a outra pessoa da vila." % d.display_name,
 		"Não vi %s hoje. Tenta perguntar por aí." % d.display_name,
 		"Sei não. %s vive mudando de lugar." % d.display_name,
 	]
 	var i := absi(hash(npc.def.id + ":dunno:" + target_id + ":" + str(day_number()))) % pool.size()
-	return {"text": str(pool[i])}
+	return {"text": str(pool[i]), "tipo": "fecha", "sobre": [target_id]}
 
 const PERCEIVE_R := 260.0        # raio de percepção global do NPC (vê quem está perto)
 
@@ -2404,6 +2302,7 @@ func whereabout_text(d: NpcDef) -> String:
 			"clinic": place = "no curandeiro"
 			"forge": place = "na forja"
 			"barracks": place = "no quartel"
+			"hall": place = "na casa do rei"
 			"house", "farmhouse", "": place = "em casa"
 			_: place = "em " + use
 	else:
@@ -2441,7 +2340,7 @@ func _where_dir(d: NpcDef, block: Dictionary, inside: bool, b: Dictionary) -> St
 			if pts.is_empty():
 				pts = d.places.get("village", d.places.get("home", []))
 			if not pts.is_empty():
-				p = pts[absi(hash(d.id)) % pts.size()]
+				p = pts[d.ponto(pts.size())]
 	if p == Vector2.INF:
 		return ""
 	var center: Vector2 = _village(d.village).get("center", Vector2.ZERO)
@@ -2466,227 +2365,73 @@ func _where_dir(d: NpcDef, block: Dictionary, inside: bool, b: Dictionary) -> St
 		diag = "sudeste" if lo == "leste" else "sudoeste"
 	return "ao " + diag + " da vila"
 
+# O que aparece na opção: com a ponte quando ela mostra a ligação com o que foi dito
 func topic_label(npc: VillagerNpc, t: Dictionary) -> String:
-	return fill(npc, _variant(npc, t.get("label", t.get("id", "")), str(t.get("id", ""))))
+	var p: Dictionary = t.get("ponte", {})
+	return (str(p.text) + " " if p.get("tipo", "solto") != "solto" else "") + dita(npc, flow.rotulo(npc, t))
 
+# O que o jogador diz: a mudança de assunto sempre tem ponte
 func topic_say(npc: VillagerNpc, t: Dictionary) -> String:
-	if not t.has("say"):
-		return topic_label(npc, t)
-	return fill(npc, _variant(npc, t.say, str(t.get("id", "")) + ":say", str(t.get("id", ""))))
+	var said := dita(npc, str(t.say) if t.has("say") else flow.rotulo(npc, t))
+	if bool(t.get("guarda", false)):
+		npc.state.remember({"type": "answer", "day": day_number(), "to": str(t.id), "text": said})
+	return (str(t.get("ponte", {}).get("text", "")) + " " + said).strip_edges()
 
-# label/say pode ser lista: textos soltos ou {"when": {...}, "text": "..."}.
-# Vale a primeira com `when` que passar; senão sorteia entre os textos soltos
-# (fixo para este NPC neste dia, para a opção não mudar a cada olhada).
-func _variant(npc: VillagerNpc, v, key: String, base := "") -> String:
-	if not v is Array:
-		return str(v)
-	var i := _variant_pick(npc, v, base if base != "" else key)
-	if i < 0:
-		return ""
-	var x = v[i]
-	return str(x.get("text", "")) if x is Dictionary else str(x)
-
-# Índice da variante: a 1ª com `when` que passa e ainda não foi usada hoje com
-# este NPC; senão uma solta (fixa no dia). Todas usadas = -1 (o assunto some
-# do menu até amanhã: "Você parece cansado." não volta em loop)
-func _variant_pick(npc: VillagerNpc, v: Array, base: String) -> int:
-	var ctx := context(npc)
-	var used := _used_variants(npc, base)
-	var plain: Array = []
-	for i in v.size():
-		var x = v[i]
-		if used.has(i):
-			continue
-		if x is Dictionary and x.has("when"):
-			if DialogueRules.check(x.when, ctx):
-				return i
-		else:
-			plain.append(i)
-	if plain.is_empty():
-		return -1
-	return plain[absi(hash(npc.def.id + base + str(day_number()))) % plain.size()]
-
-func _used_variants(npc: VillagerNpc, base: String) -> Array:
-	var all = npc.state.flags.get("used_var", {})
-	var u = all.get(base, {}) if all is Dictionary else {}
-	if not u is Dictionary or int(u.get("day", -1)) != day_number():
-		return []
-	return u.get("idx", [])
-
-func _mark_variant(npc: VillagerNpc, base: String, i: int) -> void:
-	var all = npc.state.flags.get("used_var", {})
-	if not all is Dictionary:
-		all = {}
-	var idx := _used_variants(npc, base).duplicate()
-	if not i in idx:
-		idx.append(i)
-	all[base] = {"day": day_number(), "idx": idx}
-	npc.state.flags["used_var"] = all
-
-# Roda um tópico: escolhe a 1ª resposta com fala, aplica efeitos e devolve
-# {text, next, keep_menu, end}. apply=false só escolhe a fala (balão solto).
+# Roda um tópico: a 1ª resposta com fala; aplica efeitos e devolve
+# {text, next, end, tipo, sobre}. apply=false só escolhe a fala (balão solto).
 func run_topic(npc: VillagerNpc, topic_id: String, apply := true) -> Dictionary:
-	# O conjunto mínimo usa ids curtos (`need`/`deliver`); o banco completo usa
-	# ids descritivos. Mantemos os aliases para os dois formatos de dados.
-	var aliases := {"need": "need_help", "deliver": "request_status"}
-	var resolved_id := str(aliases.get(topic_id, topic_id)) if topics().get_topic(topic_id).is_empty() else topic_id
-	var t: Dictionary = topics().get_topic(resolved_id)
+	var t: Dictionary = topics().get_topic(topic_id)
 	var ctx := context(npc)
-	var out: Dictionary = {"text": "", "next": [], "keep_menu": false, "end": false}
+	var out: Dictionary = {"text": "", "next": [], "end": false, "tipo": "", "sobre": []}
 	if t.is_empty():
 		return out
-	var rep := _repeat_line(npc, resolved_id, t, ctx) if apply else ""
-	# assunto de missão repetido: o NPC lembra a pista em vez de só repetir
-	var quest_hint := ""
-	if apply and t.has("quest_id") and quests and npc.state.asked.has(resolved_id):
-		quest_hint = quests.hint_for(str(t.quest_id))
-	if rep == "!":
-		# já perguntou demais: só a reação, sem a resposta de novo
-		out.text = _repeat_text(npc, resolved_id, ctx, 2)
-		npc.state.mark_asked(resolved_id, day_number())
-		if npc.state.asked_today_n(resolved_id, day_number()) >= 3:
-			npc.state.relation_to_player -= 1
+	out.sobre = flow.sobre_de(t)
+	var estranha: Dictionary = flow.fluxo.estranha(npc, ctx, t) if apply else {}
+	if not estranha.is_empty():      # a pergunta continua por responder
+		estranha.text = fala(npc, estranha.text)
 		commit(npc.state)
-		return out
-	# a variante escolhida do rótulo pode ter respostas próprias: a pergunta
-	# "Você parece cansado." recebe resposta sobre cansaço, não papo genérico
-	var vi := -1
-	var src := t
-	if t.get("label") is Array:
-		vi = _variant_pick(npc, t.label, resolved_id)
-		if vi >= 0 and t.label[vi] is Dictionary and t.label[vi].has("replies"):
-			src = t.label[vi]
-	if apply and vi >= 0:
-		_mark_variant(npc, resolved_id, vi)
-	for r0 in topics().replies(src, ctx):
-		var r: Dictionary = r0
-		# "Precisa de algo?": nem todo NPC precisa. Quem tem missão secundária
-		# para dar puxa a conversa da missão; quem não precisa diz que não.
-		var rfx = r.get("effects", {})
-		if rfx is Dictionary and bool(rfx.get("start_request", false)) and not npc.state.flags.get("request") is Dictionary:
-			var need := npc_need(npc, ctx)
-			if need.begins_with("quest:"):
-				return run_topic(npc, need.substr(6), apply)
-			if need == "":
-				r = {"intent": "request_none"}
-		if not r.has("intent") and _bank().count(resolved_id) > 0:
-			r = r.duplicate()
-			r["intent"] = resolved_id
-		if bool(ctx.get("player_name_known", false)) and str(r.get("intent", "")) in NAME_ASK_INTENTS:
-			continue
+		return out.merged(estranha, true)
+	if t.has("fio"):
+		out.merge(flow.responde(npc, ctx, t.fio), true)
+		out.text = fala(npc, out.text)
+	for r in flow.vez(npc, topics().replies(t, ctx)):
 		var entry: Dictionary = _reply_line(npc, r, ctx)
 		if entry.is_empty():
 			continue
-		out.text = fill(npc, str(entry.get("text", "")))
-		# continuação: a da própria fala (o que o NPC acabou de dizer) vale mais
-		# que a genérica da resposta
-		var nx = entry.get("next", r.get("next", []))
-		out.next = nx if nx is Array else []
-		out.keep_menu = bool(entry.get("keep_menu", r.get("keep_menu", false)))
+		out.text = fala(npc, str(entry.text))      # antes dos efeitos: o diário de missão também ensina nomes
+		out.next = entry.get("next", r.get("next", []))
+		out.tipo = entry.get("tipo", r.get("tipo", flow.respostas.dados.padrao["missao" if t.has("quest_id") else "servico" if t.get("service", false) else "resposta"]))
+		out.sobre += entry.get("sobre", [])
 		if apply:
-			var fx: Dictionary = {}
-			var response_fx = r.get("effects", {})
-			if response_fx is Dictionary:
-				fx = response_fx.duplicate()
-			var entry_fx = entry.get("effects", {})
-			if entry_fx is Dictionary:
-				fx.merge(entry_fx)
-			out.end = bool(fx.get("end", false))
+			var fx: Dictionary = r.get("effects", {}).duplicate()
+			fx.merge(entry.get("effects", {}))
 			if t.has("quest_id"):
 				fx["_quest"] = t.quest_id
-			var extra := apply_effects(npc, fx, entry)
-			if extra != "":
-				out.text = (out.text + " " + extra).strip_edges()
-		if rep != "":
-			out.text = rep + " " + out.text
-		if quest_hint != "" and out.text.find(quest_hint) < 0:
-			out.text = (out.text + " Já te disse: " + quests.fill(str(t.quest_id), quest_hint)).strip_edges()
+			out.end = bool(fx.get("end", false))
+			out.text = (out.text + " " + apply_effects(npc, fx, entry)).strip_edges()
 		break
-	if apply and quests and not resolved_id.begins_with("_"):
-		quests.on_event("talk", {"npc": npc, "topic": resolved_id, "env": ctx})
-	if apply and not resolved_id.begins_with("_"):
-		npc.state.mark_asked(resolved_id, day_number())
-		if not bool(t.get("follow_only", false)):
-			npc.state.flags["last_topic"] = resolved_id
+	# já tinha perguntado isso: ele nota
+	if apply and npc.state.asked.has(topic_id) and not bool(t.get("repeatable", false)) and not topic_id.begins_with("ask_about:"):
+		out.text = flow.de_novo(npc, ctx) + " " + out.text
+	if apply and not topic_id.begins_with("_"):
+		if quests:
+			quests.on_event("talk", {"npc": npc, "topic": topic_id, "env": ctx})
+		npc.state.mark_asked(topic_id, day_number())
 		commit(npc.state)
 	return out
 
-# Assuntos que o jogador pode puxar quantas vezes quiser
-const REPEAT_OK := {"need_help": true, "request_status": true, "need": true, "deliver": true}
-
-# Repetição no mesmo dia: "" = normal; texto = prefixo ("Como eu disse…");
-# "!" = só a reação, o NPC não responde de novo
-func _repeat_line(npc: VillagerNpc, id: String, t: Dictionary, ctx: Dictionary) -> String:
-	if id.begins_with("_") or bool(t.get("follow_only", false)) or REPEAT_OK.has(id) or bool(t.get("repeat_ok", false)) or t.has("quest_id"):
-		return ""
-	var n := npc.state.asked_today_n(id, day_number())
-	if bool(t.get("repeatable", false)):
-		# papo livre (conversar): continua, mas o NPC nota a insistência
-		return _repeat_text(npc, id, ctx, 1) if n >= 2 and randf() < 0.5 else ""
-	if n == 0:
-		return ""
-	if n == 1:
-		return _repeat_text(npc, id, ctx, 1)
-	return "!"
-
-# Banco: intent "repeat_<topico>" ou "repeat_question" (nível 1 = lembra,
-# 2 = já cansou: ctx.repeat_level); senão frases fixas por relação
-func _repeat_text(npc: VillagerNpc, id: String, ctx: Dictionary, level: int) -> String:
-	var c := ctx.duplicate()
-	c["repeat_level"] = level
-	c["repeat_topic"] = id
-	for intent in ["repeat_" + id, "repeat_question"]:
-		var e: Dictionary = _line_ctx(intent, c, npc)
-		if not e.is_empty() and str(e.get("text", "")) != "":
-			return fill(npc, str(e.text))
-	var close := npc.state.relation_to_player >= 20
-	var pool: Array
-	if level == 1:
-		pool = ["Como eu disse…", "De novo isso? Bom…", "Já te falei, mas vá lá:", "Você já me perguntou isso hoje."] if not close else ["Ha, de novo? Tá bom:", "Esqueceu já? Então:", "Como eu te disse mais cedo:"]
-	else:
-		pool = ["Já respondi isso. Duas vezes.", "Você tá me testando?", "Pergunta outra coisa, vai.", "…", "Não mudou nada desde a última vez."] if not close else ["Você tá bem? Já falamos disso!", "Ha! De novo? Muda de assunto.", "Hoje você tá esquecido, hein."]
-	return str(pool[randi() % pool.size()])
-
-# A fala de uma resposta: do banco (intent, ou um de vários) e, se o banco não
-# tiver nenhuma que sirva, o "text" da resposta
+# A fala de uma resposta: do banco (intent) ou, se ele não tiver nenhuma que
+# sirva, o "text" da resposta
 func _reply_line(npc: VillagerNpc, r: Dictionary, ctx: Dictionary) -> Dictionary:
-	var intents: Array = []
-	var raw_intent = r.get("intent")
-	if raw_intent is Array:
-		intents = raw_intent.duplicate()
-	elif r.has("intent"):
-		intents = [str(raw_intent)]
-	intents = intents.duplicate()
+	if str(r.get("intent", "")) == "person_where":
+		return _person_where_entry(npc, str(r.target), ctx)
+	var intents: Array = r.intent.duplicate() if r.get("intent") is Array else [str(r.get("intent", ""))]
 	intents.shuffle()
 	for intent in intents:
-		var e: Dictionary = {}
-		var intent_id := str(intent)
-		if intent_id == "rumor" or intent_id == "gossip":
-			e = news_entry(npc, intent_id)
-		elif intent_id == "person_gossip":
-			e = _person_gossip_entry(npc, ctx)
-		elif intent_id == "person_where":
-			e = _person_where_entry(npc, str(r.get("target", "")), ctx)
-		else:
-			e = _line_ctx(intent_id, ctx, npc)
-		if not e.is_empty() and str(e.get("text", "")) != "":
+		var e := _line_ctx(str(intent), ctx, npc)
+		if str(e.get("text", "")) != "":
 			return e
-	if r.has("text"):
-		var tx = r.get("text")
-		if tx is Array:
-			var opts: Array = tx.duplicate()
-			if bool(ctx.get("player_name_known", false)):
-				var keep := opts.filter(func(x): return not asks_name(str(x)))
-				if not keep.is_empty():
-					opts = keep
-			var avoid := _avoid(npc)
-			var fresh := opts.filter(func(x): return not avoid.has("txt:" + str(x)))
-			if not fresh.is_empty():
-				opts = fresh
-			tx = opts[randi() % opts.size()] if not opts.is_empty() else ""
-			_said(npc, "txt:" + str(tx))
-		return {"text": str(tx)}
-	return {}
+	return {"text": fresh_text(npc, r.text)} if r.has("text") else {}
 
 func _line_ctx(intent: String, ctx: Dictionary, npc: VillagerNpc = null) -> Dictionary:
 	var e := _bank().pick_fresh(intent, ctx, _avoid(npc), func(x): return _fits(x, ctx))
@@ -2733,7 +2478,7 @@ func apply_effects(npc: VillagerNpc, fx: Dictionary, entry: Dictionary = {}) -> 
 	if fx.get("flag") is Dictionary:
 		if bool(fx.flag.get("knows_player_name", false)) and not bool(s.flags.get("knows_player_name", false)) \
 				and is_key_person(npc.def.id):
-			record_event("introduced", {"npc": npc.def.id}, player.global_position, "", [npc.def.id])
+			record_event("introduced", {"npc": npc.def.id}, player.global_position, [npc.def.id])
 		s.flags.merge(fx.flag, true)
 	if fx.get("world_flag") is Dictionary:
 		GameData.world_flags.merge(fx.world_flag, true)
@@ -2751,27 +2496,44 @@ func apply_effects(npc: VillagerNpc, fx: Dictionary, entry: Dictionary = {}) -> 
 			GameData.village_rep[vid] = v
 			reputation_changed.emit(vid, v, v - old, "deal")
 		record_event("deal", {"npc": npc.def.id, "village": vid, "rep": v - old, "pay": int(fx.get("pay", 0)),
-			"line": str(entry.get("id", ""))}, player.global_position, "", [npc.def.id])
+			"line": str(entry.get("id", ""))}, player.global_position, [npc.def.id])
 	if bool(fx.get("introduce", false)):
 		s.flags["introduced"] = true
 	if fx.has("learn"):
 		for f in (fx.learn if fx.learn is Array else [fx.learn]):
 			learn(str(f), npc)
-	if bool(fx.get("start_request", false)) and not s.flags.get("request") is Dictionary:
-		var item := int(entry.get("effects", {}).get("request_item_id", fx.get("request_item_id", 0)))
-		if not REQUESTS.has(item):
-			item = REQUESTS.keys()[absi(hash(npc.def.id + str(day_number()))) % REQUESTS.size()]
-		s.flags["request"] = {"item": item, "qty": REQUESTS[item].qty}
-		extra = "(%d× %s)" % [REQUESTS[item].qty, ItemConfig.item_name(item)]
-	if bool(fx.get("cancel_request", false)):
+	# o que o jogador entendeu ou ligou a partir desta resposta (Discovery)
+	for k in [["entende", "conhecimento"], ["liga", "conexao"]]:
+		if fx.has(k[0]):
+			Discovery.anota(k[1], str(fx[k[0]]), npc.def.id)
+	if fx.has("vale_por"):      # esta resposta já cobre outra pergunta
+		s.mark_asked(str(fx.vale_por), day_number())
+	if fx.has("evento"):
+		record_event(str(fx.evento), {"npc": npc.def.id}, npc.global_position, [npc.def.id])
+	if fx.has("versao"):
+		Discovery.ouviu_versao(str(fx.versao[0]), str(fx.versao[1]), npc.def.id)
+	# promessa de levar o que ele pediu numa história ({"promete": id da história})
+	if fx.has("promete"):
+		var p: Dictionary = flow.historias[fx.promete].pedido
+		var it := int(ItemConfig.ID[p.item])
+		s.flags["request"] = {"item": it, "qty": int(p.qty), "historia": str(fx.promete), "day": day_number()}
+		extra = "(%d× %s, em até %d dias)" % [int(p.qty), ItemConfig.item_name(it), int(WorldMemory.rules().promessa.prazo)]
+		PlayerLog.add("promise_made", {"npc": npc.def.id, "item": it, "qty": int(p.qty)})
+	if bool(fx.get("cancel_request", false)) and s.flags.get("request") is Dictionary:
+		# recusar na hora não é promessa; desistir dias depois custa, mas avisar custa menos
+		var rq: Dictionary = s.flags.request
+		s.flags["faltou_" + str(rq.get("historia", ""))] = true
+		if int(rq.day) < day_number():
+			s.trust = clampi(s.trust + int(WorldMemory.rules().promessa.avisou.trust), 0, 100)
+			s.remember({"type": "promise_dropped", "day": day_number(), "item": int(rq.item)})
+			PlayerLog.add("promise_dropped", {"npc": npc.def.id, "item": int(rq.item)})
 		s.flags.erase("request")
 	if fx.has("quest") and quests:
 		var qx := quests.apply(fx.quest, npc, str(fx.get("_quest", "")))
 		if qx != "":
 			extra = (extra + " " + qx).strip_edges()
 	if fx.has("trade"):
-		_trade_village = npc.def.village
-		extra = _trade(str(fx.trade))
+		_open_shop.call_deferred(npc)
 	if str(fx.get("action", "")) == "heal" and npc.def.role == "healer":
 		player.health = player.max_health
 		player.emit_signal("health_changed", player.health, player.max_health)
@@ -2783,6 +2545,43 @@ func apply_effects(npc: VillagerNpc, fx: Dictionary, entry: Dictionary = {}) -> 
 	commit(s)
 	return extra
 
+# ─── Promessas ───────────────────────────────────────────────────────────────
+# Pedido aceito e deixado em aberto é promessa: passou do prazo, o NPC cobra;
+# passou da tolerância, está quebrada. Missão abandonada também (QuestSystem).
+func check_promises(today: int) -> void:
+	var r: Dictionary = WorldMemory.rules().promessa
+	for id in GameData.npc_states.keys():
+		var saved = GameData.npc_states[id].get("flags", {}).get("request")
+		if not saved is Dictionary or not is_alive(id):
+			continue
+		var s := state(id)
+		var rq: Dictionary = s.flags.request
+		if not rq.has("day"):      # save antigo: o prazo começa agora
+			rq["day"] = today
+		var late := today - int(rq.day) - int(r.prazo)
+		if late > int(r.tolerancia):
+			s.flags.erase("request")
+			s.flags["faltou_" + str(rq.get("historia", ""))] = true
+			s.flags["desistiu"] = rq
+			break_promise(id, {"item": int(rq.item)})
+		elif late > 0 and not rq.has("late"):
+			rq["late"] = today
+			s.remember({"type": "promise_late", "day": today - 1, "item": int(rq.item)})
+		commit(s)
+
+# data: {"item"} (pedido) ou {"quest"}. Só quem esperava sabe; o resto é boato.
+func break_promise(id: String, data: Dictionary) -> void:
+	var d := def_of(id)
+	if d == null or not is_alive(id):
+		return
+	var fx: Dictionary = WorldMemory.rules().promessa.quebrou
+	var s := state(id)
+	s.relation_to_player += int(fx.relation)
+	s.trust = clampi(s.trust + int(fx.trust), 0, 100)
+	record_event("promise_broken", data.merged({"npc": id, "village": d.village}), _village(d.village).center, [id], true)
+	add_rep(d.village, "promise_broken")
+	commit(s)
+
 # Entrega o pedido: tira os itens, paga, melhora a relação
 func complete_request(npc: VillagerNpc) -> int:
 	var s := npc.state
@@ -2793,30 +2592,35 @@ func complete_request(npc: VillagerNpc) -> int:
 	var qty := int(req.qty)
 	if not player.remove_item(item, qty):
 		return 0
-	var coins: int = int(REQUESTS.get(item, {"coins": 3}).coins) * qty
+	var coins: int = int(REQUEST_COINS[item]) * qty
 	player.money += coins
+	s.flags["cumpriu_" + str(req.get("historia", ""))] = true
 	s.flags.erase("request")
 	s.flags["request_done_day"] = day_number()
 	s.flags["helped_day"] = day_number()
 	s.relation_to_player += 5
 	s.mood = "happy"
-	s.remember({"type": "player_helped", "item": item, "qty": qty, "time": GameData.playtime})
-	record_event("helped", {"npc": npc.def.id, "item": item, "qty": qty}, player.global_position, "", [npc.def.id])
+	record_event("helped", {"npc": npc.def.id, "item": item, "qty": qty}, player.global_position, [npc.def.id])
 	add_rep(npc.def.village, "helped")
 	commit(s)
 	request_paid.emit(npc.def.id, coins)
 	return coins
 
 func learn(fact_id: String, npc: VillagerNpc = null) -> void:
-	if fact_id == "" or GameData.knows.has(fact_id):
+	var antes: Dictionary = GameData.knows.get(fact_id, {})
+	if fact_id == "" or not antes.is_empty() and int(antes.get("vida", 1)) == GameData.life:
 		return
-	GameData.knows[fact_id] = {"day": day_number(), "from": npc.def.id if npc else ""}
+	GameData.knows[fact_id] = {"day": day_number(), "from": npc.def.id if npc else "", "vida": GameData.life}
+	Discovery.confere()
+	if not antes.is_empty():      # já lembrava de outra vida: não é novidade
+		return
 	var title := topics().fact_title(fact_id)
 	learned.emit(fact_id, title)
 	get_tree().call_group("hud", "show_toast", "Você descobriu: " + title)
 
 # Placeholders das falas
-func fill(npc: VillagerNpc, text: String) -> String:
+# about = de quem a fala trata (o morto, o ferido); sem isso, um vizinho vivo
+func fill(npc: VillagerNpc, text: String, about: NpcDef = null) -> String:
 	if text.find("{") < 0:
 		return text
 	var req = npc.state.flags.get("request")
@@ -2824,14 +2628,16 @@ func fill(npc: VillagerNpc, text: String) -> String:
 		"{name}": npc.def.display_name,
 		"{role_label}": npc.def.role_label,
 		"{player}": GameData.player_name,
+		"{o}": "a" if npc.def.sex == "f" else "o",
 	}
 	if req is Dictionary:
 		reps["{item}"] = ItemConfig.item_name(int(req.item))
 		reps["{qty}"] = str(int(req.qty))
+		reps["{pedido}"] = flow.pedido(req).nome
 	reps["{village}"] = VillageConfig.display_name(npc.def.village)
 	if text.find("{healer_name}") >= 0:
 		var hn := "o curandeiro"
-		for o in _village(npc.def.village).get("npcs", []):
+		for o in living(npc.def.village):
 			if o.role == "healer":
 				hn = o.display_name
 				break
@@ -2842,11 +2648,10 @@ func fill(npc: VillagerNpc, text: String) -> String:
 		var bid: String = npc.def.bonds.keys()[0]
 		var bd := def_of(bid)
 		reps["{bond_name}"] = bd.display_name if bd else bid.get_slice("_", bid.get_slice_count("_") - 1).capitalize()
-		var b = npc.def.bonds[bid]
-		reps["{bond_kind}"] = str(b.get("kind", b)) if b is Dictionary else str(b)
+		reps["{bond_kind}"] = npc.def.bonds[bid].kind
 	if text.find("{about_") >= 0:
-		var others: Array = _village(npc.def.village).npcs
-		if others.size() > 1:
+		var others: Array = [about] if about else living(npc.def.village).filter(func(o): return o != npc.def)
+		if not others.is_empty():
 			var o: NpcDef = others[randi() % others.size()]
 			reps["{about_name}"] = o.display_name
 			reps["{about_role}"] = o.role_label
@@ -2865,9 +2670,7 @@ func fill(npc: VillagerNpc, text: String) -> String:
 #              mem_kills_min, seer, saw ["kill", ...]
 #   textos:    {mem_enemy} {mem_place} {mem_when} (último feito que ele sabe)
 
-const MEMORY_DAYS := 7
 # quem já sabe quem é o jogador não desconfia "quem é você?" de volta
-const NAME_ASK_INTENTS := ["first_meet", "who_suspicious"]
 static var _name_re: RegEx
 
 # a fala pede o nome / pergunta quem é o jogador?
@@ -2878,8 +2681,9 @@ static func asks_name(text: String) -> bool:
 
 var _last_place := ""
 
-# Registra um evento na matriz; testemunhas = NPCs ativos perto da posição.
-func record_event(type: String, data: Dictionary, pos: Vector2, spread := "", extra_witness: Array = []) -> Dictionary:
+# Registra um evento na matriz; testemunhas = quem estava perto, na rua, acordado
+# e com visão livre. quiet = passou despercebido: só sabe quem está na lista.
+func record_event(type: String, data: Dictionary, pos: Vector2, extra_witness: Array = [], quiet := false) -> Dictionary:
 	if not WorldMemory.is_significant(type, data):
 		return {}
 	if type == "introduced" and not is_key_person(str(data.get("npc", ""))):
@@ -2887,12 +2691,22 @@ func record_event(type: String, data: Dictionary, pos: Vector2, spread := "", ex
 	var w: Array = extra_witness.duplicate()
 	for id in npcs:
 		var n: VillagerNpc = npcs[id]
-		if is_instance_valid(n) and n.visible and not n.inside and not id in w \
+		if not quiet and is_instance_valid(n) and n.visible and not n.inside and is_awake(n) and not id in w \
 				and sees(n, pos, WorldMemory.WITNESS_RANGE):
 			w.append(id)
 	if type in ["kill", "boss_kill"] and str(data.get("by", "")) == "":
 		_praise(w, pos)
-	return WorldMemory.record(type, data, pos, day_number(), hour(), w, spread)
+	var ev := WorldMemory.record(type, data, pos, day_number(), hour(), w)
+	# foi com ele e ele percebeu: vira lembrança dele, além de notícia
+	var who := str(data.get("npc", ""))
+	if who in w and WorldMemory.by_player(ev):
+		var s := state(who)
+		s.remember({"type": type, "day": day_number()}.merged(data))
+		commit(s)
+	return ev
+
+func is_awake(n: VillagerNpc) -> bool:
+	return n.state.alive and n.state.health > 0.0
 
 func is_key_person(id: String) -> bool:
 	var d := def_of(id)
@@ -2935,13 +2749,17 @@ func _track_place(p: Vector2) -> void:
 func _memory_ctx(npc: VillagerNpc, ctx: Dictionary) -> void:
 	var d := npc.def
 	var today := int(ctx.get("today", day_number()))
-	var evs := WorldMemory.known(d, today, "", MEMORY_DAYS)
+	var evs := WorldMemory.known(d, abs_hour())
 	var types: Array = []
 	var saw: Array = []
 	var kills := 0
 	var heard_name := false
 	for ev in evs:
 		var t := str(ev.type)
+		if not WorldMemory.by_player(ev):      # acontecimento da vila: entra pelo nome dele ("harvest_good")
+			t = str(ev.data.get("event", ""))
+			if t == "" or WorldMemory.is_significant(t):
+				continue
 		if not t in types:
 			types.append(t)
 		if d.id in ev.get("w", []) and not t in saw:
@@ -2959,102 +2777,128 @@ func _memory_ctx(npc: VillagerNpc, ctx: Dictionary) -> void:
 	# para não perguntar o nome: já sabe, ouviu falar, ou é vidente
 	ctx["player_name_known"] = ctx.knows_player_name or heard_name or ctx.seer
 
-# o feito mais recente que o NPC sabe (exceto falar o nome / passar na vila dele)
-func _latest_deed(npc: VillagerNpc, skip_remarked := false) -> Dictionary:
-	var today := day_number()
-	var said: Array = npc.state.flags.get("remarked", [])
-	for ev in WorldMemory.known(npc.def, today, "", MEMORY_DAYS):
+# Feitos do jogador que o NPC sabe, do mais novo ao mais velho, menos o nome dito
+# e o que foi com ele mesmo (isso é lembrança dele: NpcState.memory)
+func _deeds(npc: VillagerNpc, skip_remarked := false, with := "") -> Array:
+	var said := _remarked(npc)
+	var out: Array = []
+	for ev in WorldMemory.known(npc.def, abs_hour()):
 		var t := str(ev.type)
-		if t == "introduced" or t == "helped" and str(ev.data.get("npc", "")) == npc.def.id:
+		if t == "introduced" or str(ev.data.get("npc", "")) == npc.def.id:
 			continue
-		if str(ev.data.get("by", "")) != "":   # feito de outro (guarda), não do jogador
+		if not WorldMemory.about_player(ev) or with != "" and not ev.data.has(with):
 			continue
-		if skip_remarked and int(ev.n) in said:
+		if skip_remarked and said.has(str(int(ev.n))):
 			continue
-		return ev
-	return {}
+		# só desconfia quem não sabe a verdade
+		if ev.data.has("suspect") and WorldMemory.known(npc.def, abs_hour(), "npc_dead").any(func(e): return e.data.npc == ev.data.npc):
+			continue
+		out.append(ev)
+	return out
 
-func _mem_reps(npc: VillagerNpc) -> Dictionary:
-	var ev := _latest_deed(npc)
+# Fatos que este NPC já comentou: número do fato (texto) -> dia. Chave em texto
+# porque o save devolve número com vírgula.
+func _remarked(npc: VillagerNpc) -> Dictionary:
+	var r = npc.state.flags.get("remarked", {})
+	if r is Array:      # save antigo: só a lista dos números
+		var d := {}
+		for n in r:
+			d[str(int(n))] = day_number()
+		r = d
+	npc.state.flags["remarked"] = r
+	return r
+
+func _mem_reps(npc: VillagerNpc, ev := {}) -> Dictionary:
 	if ev.is_empty():
-		return {"{mem_enemy}": "", "{mem_place}": "", "{mem_when}": ""}
+		var l := _deeds(npc, false, "enemy")
+		if l.is_empty():
+			return {"{mem_enemy}": "", "{mem_place}": "", "{mem_when}": ""}
+		ev = l[0]
+	var who := def_of(str(ev.data.get("npc", "")))
 	return {
+		"{mem_name}": who.display_name if who else "",
 		"{mem_enemy}": EnemyConfig.display_name(str(ev.data.get("enemy", ""))) if ev.data.has("enemy") else "",
 		"{mem_place}": WorldMemory.place_name(str(ev.place)),
 		"{mem_when}": WorldMemory.when_text(int(ev.day), day_number()),
 	}
 
 # Ao abrir a conversa: o NPC comenta algo que ficou sabendo (uma vez por fato).
-# Usa o banco (intent "deed_remark", tags remembers/saw) se a IA de falas tiver
-# escrito; senão, uma frase simples montada aqui.
+# Usa o banco (intent "deed_remark"), só com fala daquele tipo de fato; senão,
+# uma frase simples montada aqui.
 func memory_remark(npc: VillagerNpc) -> String:
 	var ctx := context(npc)
 	if str(ctx.get("relation", "")) == "rival":
 		return ""
-	var ev := _latest_deed(npc, true)
 	var text := ""
-	if not ev.is_empty():
-		var t := str(ev.type)
-		var saw: bool = npc.def.id in ev.get("w", [])
-		ctx["deed"] = t
-		ctx["deed_seen"] = saw
-		var e := _bank().pick_fresh("deed_remark", ctx, _avoid(npc), func(x): return _fits(x, ctx))
-		if e.is_empty():
-			# viu a luta / soube que anda explorando: bancos de reação
-			var react := {"kill": "react_player_combat", "boss_kill": "react_player_combat"}
-			if react.has(t) and saw and not bool(ctx.seer):
-				e = pick_line(str(react[t]), ctx, [], npc)
-		text = str(e.get("text", "")) if not e.is_empty() else _deed_fallback(t, saw, bool(ctx.seer))
+	for ev in _deeds(npc, true):
+		text = _deed_text(npc, ctx, ev)
 		if text != "":
-			var said: Array = npc.state.flags.get("remarked", [])
-			said.append(int(ev.n))
-			npc.state.flags["remarked"] = said.slice(maxi(0, said.size() - 30))
-	elif bool(ctx.heard_player_name) and not bool(npc.state.flags.get("heard_name_said", false)):
+			_remarked(npc)[str(int(ev.n))] = day_number()
+			break
+	if text == "" and bool(ctx.heard_player_name) and not bool(npc.state.flags.get("heard_name_said", false)):
 		npc.state.flags["heard_name_said"] = true
-		var e2 := _bank().pick_fresh("heard_of_player", ctx, _avoid(npc), func(x): return _fits(x, ctx))
+		var e2 := pick_line("heard_of_player", ctx, [], npc)
 		text = str(e2.get("text", "")) if not e2.is_empty() else "Você é {player}, não é? Já falaram de você por aqui."
 	return fill(npc, text)
 
-static func _deed_fallback(t: String, saw: bool, seer: bool) -> String:
-	if seer and not saw:
-		match t:
-			"kill", "boss_kill": return "Eu vi, mesmo de longe: um {mem_enemy} caiu pela sua mão em {mem_place}, {mem_when}."
-			"player_down": return "Você caiu em {mem_place} {mem_when}. Eu senti."
+# Como este NPC diz um feito ("" = não tem fala para ele)
+func _deed_text(npc: VillagerNpc, ctx: Dictionary, ev: Dictionary) -> String:
+	var t := str(ev.type)
+	var saw: bool = npc.def.id in ev.get("w", []) and not ev.data.has("suspect")
+	ctx["deed"] = t
+	ctx["deed_seen"] = saw
+	ctx["mem"] = "other"
+	var reps := _mem_reps(npc, ev)
+	var whole := func(x: Dictionary) -> bool:      # nada de fala com buraco no lugar do nome
+		return reps.keys().all(func(k): return reps[k] != "" or not str(x.get("text", "")).contains(k))
+	var e: Dictionary = flow.lacos.feito(npc, ev, saw, reps)      # foi com a gente dele, ou ela que contou
+	dito = e
+	if e.is_empty():
+		e = pick_line("deed_remark", ctx, ["!deed"], npc, whole)
+	if e.is_empty():
+		e = pick_line("lembranca", ctx, ["!mem", "!deed"], npc, whole)
+	if e.is_empty() and t in ["kill", "boss_kill"] and saw and not bool(ctx.seer):
+		e = pick_line("react_player_combat", ctx, [], npc)
+	var text := str(e.get("text", ""))
+	for k in reps:
+		text = text.replace(k, str(reps[k]))
+	return text
+
+# De quem este NPC está de luto: alguém da casa ou com laço, e ele já soube
+const GRIEF_DAYS := 15
+func grief(npc: VillagerNpc) -> NpcDef:
+	for ev in WorldMemory.known(npc.def, abs_hour()):
+		var id := WorldMemory.who_died(ev)
+		if id == "" or id == npc.def.id or abs_hour() - WorldMemory.hour_of(ev) > GRIEF_DAYS * 24.0:
+			continue
+		var d := def_of(id)
+		if d and not is_alive(id) and (WorldMemory.bound(npc.def.id, id) or d.building != "" and d.building == npc.def.building):
+			return d
+	return null
+
+# O NPC retoma algo que viveu com o jogador, uma vez cada: ajuda, roubo, golpe,
+# promessa, o que o jogador respondeu. Vem antes do que ele só ouviu dizer.
+func personal_remark(npc: VillagerNpc) -> String:
+	var lost := grief(npc)
+	if lost and str(npc.state.flags.get("mourned", "")) != lost.id:
+		npc.state.flags["mourned"] = lost.id
+		commit(npc.state)
+		var perda: Dictionary = flow.lacos.perda(npc, lost)
+		if not perda.is_empty():
+			dito = perda
+			return fill(npc, perda.text)
+		return fill(npc, str(pick_line("lembranca", context(npc).merged({"mem": "loss"}, true), ["!mem"], npc).get("text", "")), lost)
+	var m := npc.state.unspoken(day_number())
+	if m.is_empty():
 		return ""
-	match t:
-		"kill", "boss_kill":
-			return "Vi você derrubar aquele {mem_enemy}. Belo golpe." if saw \
-				else "Soube que você derrubou um {mem_enemy} em {mem_place}, {mem_when}."
-		"player_down":
-			return "Você caiu feio {mem_when}. Tá inteiro?" if saw \
-				else "Ouvi que você caiu em {mem_place} {mem_when}. Tá inteiro?"
-	return ""
-
-# ─── Necessidades ────────────────────────────────────────────────────────────
-# O que este NPC precisa agora: "quest:<tópico>" (missão secundária que ele pode
-# dar), "item" (pedido simples) ou "" (nada; insistir não muda). Fixo por semana
-# de jogo, para a resposta não mudar a cada pergunta.
-const NEED_ITEM_PCT := 30
-const NEED_WEEK := 7
-
-func npc_need(npc: VillagerNpc, ctx: Dictionary = {}) -> String:
-	if ctx.is_empty():
-		ctx = context(npc)
-	# missão: a conversa que COMEÇA uma missão (requires quest: none) que este
-	# NPC pode abrir agora
-	for id in topics()._order:
-		var t: Dictionary = topics().topics[id]
-		var rq = t.get("requires", {})
-		if t.has("quest_id") and not bool(t.get("follow_only", false)) and rq is Dictionary \
-				and str(rq.get("quest", {}).get(str(t.quest_id), "")).contains("none") \
-				and DialogueRules.check(rq, ctx):
-			return "quest:" + str(id)
-	var week := day_number() / NEED_WEEK
-	if int(npc.state.flags.get("request_done_day", -999)) / NEED_WEEK == week:
-		return ""      # já ajudou esta semana
-	if absi(hash(npc.def.id + ":need:" + str(week))) % 100 < NEED_ITEM_PCT:
-		return "item"
-	return ""
+	var ctx := context(npc)
+	ctx["mem"] = "self"
+	ctx["deed"] = str(m.type)
+	var e := pick_line("lembranca", ctx, ["!mem", "!deed"], npc, func(x): return m.has("item") or not str(x.text).contains("{mem_item}"))
+	m["said"] = day_number()
+	commit(npc.state)
+	return fill(npc, str(e.get("text", "")).replace("{mem_when}", WorldMemory.when_text(int(m.day), day_number()))
+		.replace("{mem_said}", str(m.get("text", ""))).replace("{mem_item}", ItemConfig.item_name(int(m.get("item", 0))) if m.has("item") else ""))
 
 # ─── Falas de situação (bancos ligados pelo código) ──────────────────────────
 # combat_bark/boss_line: monstros; panic_flee, suspicious_sound, confront,
@@ -3062,27 +2906,15 @@ func npc_need(npc: VillagerNpc, ctx: Dictionary = {}) -> String:
 # react_player_combat/explore, ask_for_help: abertura da conversa;
 # task_complete: missão concluída; merchant_buy/sell: troca com mercador.
 
-# Fala do banco cujas tags em `strict` batem com o contexto (sem isso uma fala
-# de "Tomas morreu" sairia num ataque de monstro). "!chave" = tag obrigatória.
-func pick_line(intent: String, ctx: Dictionary, strict: Array = [], npc: VillagerNpc = null, extra: Callable = Callable()) -> Dictionary:
+var dito := {}                   # a última fala tirada de um banco (o fio da conversa lê o tipo dela)
+
+# Fala do banco que serve ao contexto. "!chave" = a fala TEM que ter essa tag.
+func pick_line(intent: String, ctx: Dictionary, must: Array = [], npc: VillagerNpc = null, extra: Callable = Callable()) -> Dictionary:
 	var accept := func(e: Dictionary) -> bool:
-		var tags: Dictionary = e.get("tags", {})
-		for k0 in strict:
-			# "!chave": a fala TEM que ter a tag (sem ela não vale)
-			var k := str(k0).trim_prefix("!")
-			if not tags.has(k):
-				if str(k0).begins_with("!"):
-					return false
-				continue
-			var want = tags[k]
-			var got = ctx.get(k)
-			var ok: bool = (got in want) if want is Array else (str(got) == str(want))
-			if got == null or not ok:
-				return false
-		if extra.is_valid() and not extra.call(e):
-			return false
-		return _fits(e, ctx)
+		return must.all(func(k): return e.get("tags", {}).has(str(k).trim_prefix("!"))) \
+			and (not extra.is_valid() or extra.call(e)) and _fits(e, ctx)
 	var e := _bank().pick_fresh(intent, ctx, _avoid(npc), accept)
+	dito = e
 	if not e.is_empty() and npc:
 		_said(npc, str(e.get("id", "")))
 	return e
@@ -3107,9 +2939,9 @@ func enemy_bark(enemy: Node2D, kind: String) -> void:
 	var e: Dictionary
 	if bool(cfg.get("boss", false)):
 		var pk := str({"spot": "intro", "die": "defeat"}.get(kind, kind))
-		e = pick_line("boss_line", {"speaker": "boss_generic", "phase_kind": pk}, ["phase_kind"])
+		e = pick_line("boss_line", {"speaker": "boss_generic", "phase_kind": pk}, [])
 	else:
-		e = pick_line("combat_bark", ctx, ["speaker", "bark"])
+		e = pick_line("combat_bark", ctx, ["!speaker", "!bark"])
 	var text := str(e.get("text", ""))
 	if text == "":
 		return
@@ -3136,27 +2968,17 @@ func situation_line(npc: VillagerNpc) -> String:
 	elif ctx.phase == "night" and randf() < 0.15:
 		e = pick_line("suspicious_sound", ctx, [], npc)
 	elif near_player and randf() < 0.5 and int(npc.state.flags.get("deed_day", -1)) != day_number() \
-			and _deed_known(ctx) != "":
-		return deed_line(npc, ctx)
+			and not street_deed(npc).is_empty():
+		return deed_line(npc)
 	else:
-		var ev := _village_event(npc)
+		var ev := str(_village_event(npc).get("tag", ""))
 		var rb := {} if ctx.rep == "neutral" or randf() > 0.25 else pick_line("rep_bark", ctx, ["!rep"], npc)
 		if not rb.is_empty():
 			e = rb
 		elif ev != "" and randf() < 0.35:
-			ctx["event"] = ev
-			ctx["event_recent"] = ev
-			# só fala de acontecimento que houve de verdade
-			# e sem citar gente inventada ("feriu o Darian"): só fala com {placeholder}
-			e = pick_line("world_reaction", ctx, ["!event"], npc, func(x): return not _names_someone(str(x.get("text", ""))))
+			return event_line(npc, ctx)
 		elif ctx.village_food != "normal" and randf() < 0.2:
-			# fome/fartura: fala dos dados (intent food_mood, tag village_food) ou do código
-			e = pick_line("food_mood", ctx, ["!village_food"], npc)
-			if e.is_empty():
-				var opts: Array = FOOD_PT[ctx.village_food]
-				e = {"text": opts[randi() % opts.size()]}
-		elif randf() < 0.2:
-			e = pick_line("species_flavor", ctx, [], npc)
+			e = {"text": FOOD_PT[ctx.village_food].pick_random()}
 	return fill(npc, str(e.get("text", "")))
 
 const FOOD_PT := {
@@ -3164,50 +2986,40 @@ const FOOD_PT := {
 	"plenty": ["Celeiro cheio este ano!", "Comida não falta, graças aos deuses.", "Trigo sobrando: ninguém paga caro."],
 }
 
-# ─── O NPC comenta o que sabe do jogador (pela matriz: known_counts) ─────────
-# Uma vez por dia por NPC, ao passar perto. Dados: intent "player_deed" com
-# ctx "deed" (tipo) e "deed_far" (soube de outra vila); senão a fala do código.
-const DEED_ORDER := ["npc_dead", "boss_kill", "saved_npc", "fed_village", "theft", "crime_reported",
-	"escort_fled", "judged", "quest_done", "helped", "kill"]
-const DEED_MIN := {"kill": 3, "helped": 2}
-const DEED_PT := {
-	"npc_dead": ["Sei o que você fez. Todo mundo sabe.", "Fique longe de mim. Dizem que você matou gente."],
-	"boss_kill": ["É você que derrubou aquela fera? Obrigado.", "Contam por aí da fera que você abateu."],
-	"saved_npc": ["Você salvou um dos nossos. Não esqueço.", "Foi você que salvou aquela gente, não foi?"],
-	"fed_village": ["Você trouxe comida quando faltou. Obrigado.", "Na fome, foi você que encheu a despensa."],
-	"theft": ["Ouvi falar de você... vou cuidar do meu bolso.", "Dizem que você tem a mão leve."],
-	"crime_reported": ["Os guardas falam de você. Cuidado.", "Seu nome anda na boca dos guardas."],
-	"escort_fled": ["Você fugiu dos guardas, não foi?", "Fugitivo, hein? Não quero confusão."],
-	"judged": ["Já esteve diante do líder, hein.", "Soube do seu julgamento."],
-	"quest_done": ["Dizem que você resolve problemas.", "Ouvi que você cumpre o que promete."],
-	"helped": ["Soube que você ajuda o povo.", "Falam bem de você por aqui."],
-	"kill": ["Dizem que você caça monstros por aí.", "Você limpa a estrada dos monstros, né?"],
-}
+# ─── O NPC comenta o que sabe do jogador, ao passar perto ────────────────────
+# Uma vez por dia por NPC. Escolhe o que pesa mais e ainda está fresco; o que já
+# disse (aqui ou na conversa) só volta depois de `volta` dias, se ainda lembrar.
+func street_deed(npc: VillagerNpc) -> Dictionary:
+	var said := _remarked(npc)
+	var best := {}
+	var top := 0.0
+	for ev in _deeds(npc):
+		if day_number() - int(said.get(str(int(ev.n)), -999)) < int(WorldMemory.rules().volta):
+			continue
+		var w := float(WorldMemory.rule(ev).peso) * WorldMemory.freshness(ev, abs_hour())
+		if w > top:
+			top = w
+			best = ev
+	return best
 
-func _deed_known(ctx: Dictionary) -> String:
-	var kc: Dictionary = ctx.get("known_counts", {})
-	for t in DEED_ORDER:
-		if int(kc.get(t, 0)) >= int(DEED_MIN.get(t, 1)):
-			return t
-	return ""
-
-func deed_line(npc: VillagerNpc, ctx: Dictionary) -> String:
-	var t := _deed_known(ctx)
-	if t == "":
+func deed_line(npc: VillagerNpc) -> String:
+	var ev := street_deed(npc)
+	if ev.is_empty():
 		return ""
-	var kc: Dictionary = ctx.known_counts
-	var far := int(kc.get("far:" + t, 0)) >= int(kc.get(t, 0))
-	ctx["deed"] = t
-	ctx["deed_far"] = far
+	var ctx := context(npc)
+	ctx["mem"] = "street"
+	ctx["deed"] = str(ev.type)
+	var e: Dictionary = flow.lacos.feito(npc, ev, npc.def.id in ev.get("w", []), _mem_reps(npc, ev))
+	if e.is_empty():
+		e = pick_line("lembranca", ctx, ["!mem", "!deed"], npc)
+	var text := str(e.get("text", "")) if not e.is_empty() else _deed_text(npc, ctx, ev)
+	if text == "":
+		return ""
+	if not WorldMemory.town_of(ev) in ["", npc.def.village]:
+		text = "Até aqui chegou a notícia. " + text
+	_remarked(npc)[str(int(ev.n))] = day_number()
 	npc.state.flags["deed_day"] = day_number()
 	commit(npc.state)
-	var e := pick_line("player_deed", ctx, ["!deed"], npc)
-	var text := str(e.get("text", ""))
-	if text == "":
-		var opts: Array = DEED_PT[t]
-		text = str(opts[absi(hash(npc.def.id)) % opts.size()])
-		if far:
-			text = "Até aqui chegou a notícia. " + text
 	return fill(npc, text)
 
 func _threat_within(p: Vector2, r: float) -> bool:
@@ -3216,81 +3028,45 @@ func _threat_within(p: Vector2, r: float) -> bool:
 			return true
 	return false
 
-# Acontecimento recente na vila deste NPC, pela matriz
-func _village_event(npc: VillagerNpc) -> String:
+# O NPC comenta o que houve na vila: só acontecimento de verdade, com o nome de
+# quem estava nele
+func event_line(npc: VillagerNpc, ctx: Dictionary) -> String:
+	var ev := _village_event(npc)
+	if ev.is_empty():
+		return ""
+	ctx["event"] = ev.tag
+	ctx["event_recent"] = ev.tag
+	var about: NpcDef = def_of(str(ev.about))
+	var e := pick_line("world_reaction", ctx, ["!event"], npc, func(x):
+		var t := str(x.get("text", ""))
+		return about != null or not t.contains("{about_"))
+	if e.is_empty():
+		e = pick_line("lembranca", ctx.merged({"mem": "village", "deed": ev.tag}, true), ["!mem", "!deed"], npc)
+	return fill(npc, str(e.get("text", "")), about)
+
+# Acontecimento recente na vila deste NPC, pela matriz: {tag, about (id)} ou {}
+func _village_event(npc: VillagerNpc) -> Dictionary:
 	var today := day_number()
 	var v := _village(npc.def.village)
 	var center: Vector2 = v.get("center", npc.global_position)
-	for ev in WorldMemory.known(npc.def, today, "", 3):
+	for ev in WorldMemory.known(npc.def, abs_hour()):
 		var t := str(ev.type)
 		var at := Vector2(float(ev.pos[0]), float(ev.pos[1]))
 		if t == "world_event" and str(ev.place) == npc.def.village:
-			return str(ev.data.get("tag", ev.data.get("event", "")))
+			return {"tag": str(ev.data.get("tag", ev.data.get("event", ""))), "about": ev.data.get("actor", "")}
+		var dead := WorldMemory.who_died(ev)
+		if dead != "" and WorldMemory.town_of(ev) == npc.def.village:
+			return {"tag": "npc_died", "about": dead}
 		if t == "kill" and at.distance_to(center) < 1600.0:
-			return "monster_attack"
+			return {"tag": "monster_attack", "about": ""}
 		if t in ["crime_unseen", "crime_reported", "saved_npc"] and at.distance_to(center) < 1600.0:
-			return t
-	return ""
-
-# Abertura da conversa: o que o NPC tem a dizer além do cumprimento.
-# {text, next} — next não vazio substitui as opções (pedido de ajuda).
-func opening_remark(npc: VillagerNpc) -> Dictionary:
-	var out := {"text": "", "next": []}
-	var ctx := context(npc)
-	var s := npc.state
-	var today := day_number()
-	# o NPC puxa o assunto (tópico "opens"): uma vez por NPC, vem antes de tudo
-	var asked := {}
-	for id in s.asked:
-		asked[str(id)] = true
-	var op: Array = topics().openers(ctx, asked)
-	if not op.is_empty():
-		var t: Dictionary = op[0]
-		s.mark_asked(str(t.id), today)
-		commit(s)
-		out.text = fill(npc, str(t.get("say", "")))
-		out.next = t.get("next", []).duplicate()
-		return out
-	if str(ctx.relation) == "rival":
-		return out
-	# jogador ferido
-	if ctx.player_hp == "low" and int(s.flags.get("hurt_said_day", -1)) != today:
-		s.flags["hurt_said_day"] = today
-		var e := pick_line("player_low_health", ctx, [], npc)
-		if not e.is_empty():
-			var fx = e.get("effects", {})
-			var extra := apply_effects(npc, fx) if fx is Dictionary and not fx.is_empty() else ""
-			out.text = (fill(npc, str(e.text)) + " " + extra).strip_edges()
-			return out
-	# reputação na vila (uma vez por dia, se não for neutra)
-	if ctx.rep != "neutral" and int(s.flags.get("rep_said_day", -1)) != today:
-		var er := pick_line("rep_remark", ctx, ["!rep"], npc)
-		if not er.is_empty():
-			s.flags["rep_said_day"] = today
-			out.text = fill(npc, str(er.text))
-			return out
-	# o que soube pela matriz
-	var m := memory_remark(npc)
-	if m != "":
-		out.text = m
-		return out
-	# pede ajuda por conta própria (só quem precisa de verdade)
-	if not s.flags.get("request") is Dictionary and int(s.flags.get("asked_help_day", -1)) != today \
-			and s.trust >= 10 and npc_need(npc, ctx) == "item":
-		s.flags["asked_help_day"] = today
-		var e2 := pick_line("ask_for_help", ctx, ["role"], npc)
-		if not e2.is_empty() and not e2.get("effects", {}).has("offer_quest"):
-			var fx2: Dictionary = (e2.get("effects", {}) as Dictionary).duplicate()
-			fx2["start_request"] = true
-			apply_effects(npc, fx2, e2)
-			if s.flags.get("request") is Dictionary:
-				out.text = fill(npc, str(e2.text))
-				out.next = ["accept_request", "drop_request"]
-	return out
+			return {"tag": t, "about": ev.data.get("npc", "")}
+	return {}
 
 # Missão concluída: o NPC da missão agradece; vira notícia que corre o mundo
 func on_task_complete(npc: VillagerNpc, qid: String) -> void:
-	record_event("quest_done", {"quest": qid, "npc": npc.def.id if npc else ""}, player.global_position, "world")
+	record_event("quest_done", {"quest": qid, "npc": npc.def.id if npc else ""}, player.global_position,
+		[npc.def.id] if npc else [])
 	if npc:
 		add_rep(npc.def.village, "quest_done")
 	if npc == null or not is_instance_valid(npc):
@@ -3303,80 +3079,94 @@ func on_task_complete(npc: VillagerNpc, qid: String) -> void:
 		commit(npc.state)
 	npc.say(fill(npc, str(e.text)), SpeechBubble.read_time(str(e.text)))
 
-# ─── Comércio (mercador) ─────────────────────────────────────────────────────
-const TRADE_BUY_ITEM := ItemConfig.ID.HEALTH_POTION
-const TRADE_BUY_PRICE := 12
-const TRADE_SELL := {ItemConfig.ID.WOOD: 2, ItemConfig.ID.LEATHER: 4, ItemConfig.ID.WHEAT: 2, ItemConfig.ID.NABO: 2}
-const TRADE_FOOD := [ItemConfig.ID.WHEAT, ItemConfig.ID.NABO]
-var _trade_village := ""   # vila do mercador da conversa atual (preço da comida)
+# ─── Comércio (toda profissão com banca: ShopConfig) ─────────────────────────
+var shop: ShopPanel
 
-# Comida vale o dobro na fome e metade na fartura (WorldDirector.food_state)
+# compatível com o teste da fome/fartura
 static func sell_price(item: int, vid: String) -> int:
-	var p := int(TRADE_SELL.get(item, 0))
-	if item in TRADE_FOOD:
-		match WorldDirector.food_state(vid):
-			"hunger": p *= 2
-			"plenty": p = maxi(1, p / 2)
-	return p
+	return ShopConfig.sell_price(item, vid)
 
 func _add_code_topics(t: DialogueTopics) -> void:
 	var defs := [
-		{"id": "trade_buy", "label": "Quero comprar.", "say": "Quero comprar.", "priority": 88, "repeatable": true,
-			"requires": {"role": ["merchant"]},
+		{"id": "trade", "label": "Vamos negociar.", "say": "Vamos negociar.", "priority": 88, "repeatable": true, "service": true,
+			"requires": {"role": ShopConfig.SHOPS.keys()},
 			"replies": [
-				{"when": {"no_stock": true}, "text": ["Me roubaram o estoque. Volta daqui a uns dias.", "Não tenho nada: levaram tudo da banca."]},
-				{"when": {"can_buy": true}, "intent": "merchant_buy", "text": "Boa escolha.", "effects": {"trade": "buy"}},
-				{"text": ["Poção é %d moedas. Volta quando tiver." % TRADE_BUY_PRICE]}]},
-		{"id": "trade_sell", "label": "Quero vender.", "say": "Quero vender.", "priority": 87, "repeatable": true,
-			"requires": {"role": ["merchant"]},
-			"replies": [
-				{"when": {"can_sell": true}, "intent": "merchant_sell", "text": "Compro.", "effects": {"trade": "sell"}},
-				{"text": ["Você não tem nada que eu compre. Madeira, couro, trigo."]}]},
+				{"when": {"no_stock": true}, "text": ["Me roubaram o estoque. Volta daqui a uns dias.", "Não tenho nada: levaram tudo da banca."],
+					"effects": {"trade": "open"}},
+				{"text": ["Dá uma olhada.", "Vê o que te serve.", "Pode escolher."], "effects": {"trade": "open"}}]},
 	]
 	for d in defs:
 		if not t.topics.has(d.id):
 			t.topics[d.id] = d
 			t._order.append(d.id)
 
-func _sellable() -> Dictionary:
+# estoque do dia do NPC: repõe ao virar o dia; roubo na vila zera
+func shop_stock(npc: VillagerNpc) -> Dictionary:
+	var s := npc.state
+	var today := day_number()
+	var cur = s.flags.get("shop")
+	if not cur is Dictionary or int(cur.get("day", -1)) != today:
+		cur = {"day": today, "stock": ShopConfig.of(npc.def).get("sells", {}).duplicate()}
+		s.flags["shop"] = cur
+	if WorldDirector.no_stock(npc.def.village, today):
+		return {}
 	var out := {}
-	for id in TRADE_SELL:
+	for id in cur.stock:
+		if int(cur.stock[id]) > 0:
+			out[int(id)] = int(cur.stock[id])
+	return out
+
+# o que da mochila o NPC compra
+func shop_wants(npc: VillagerNpc) -> Dictionary:
+	var out := {}
+	for id in ShopConfig.of(npc.def).get("buys", []):
 		var n := int(player.call("item_count", id))
 		if n > 0:
 			out[id] = n
 	return out
 
-func _trade(kind: String) -> String:
-	if kind == "buy":
-		if player.money < TRADE_BUY_PRICE:
-			return ""
-		player.money -= TRADE_BUY_PRICE
-		player.call("collect_item", TRADE_BUY_ITEM, 1)
-		return "(-%d moedas, +1 %s)" % [TRADE_BUY_PRICE, ItemConfig.item_name(TRADE_BUY_ITEM)]
-	var coins := 0
-	var food := 0
-	var vid := _trade_village
-	var hungry := WorldDirector.food_state(vid) == "hunger"
-	for id in _sellable():
-		var n := int(player.call("item_count", id))
-		if player.remove_item(id, n):
-			coins += n * sell_price(id, vid)
-			if id in TRADE_FOOD:
-				food += n
-	player.money += coins
+func shop_buy(npc: VillagerNpc, id: int) -> bool:
+	var vid: String = npc.def.village
+	var price := ShopConfig.buy_price(id, vid)
+	if int(shop_stock(npc).get(id, 0)) <= 0 or player.money < price:
+		return false
+	player.money -= price
+	var st: Dictionary = npc.state.flags.shop.stock
+	st[id] = int(st.get(id, st.get(str(id), 0))) - 1
+	player.call("collect_item", id, 1)
+	PlayerLog.add("buy", {"village": vid, "npc": npc.def.id, "item": id}, 1)
+	_shop_customer(npc)
+	return true
+
+func shop_sell(npc: VillagerNpc, id: int) -> bool:
+	var vid: String = npc.def.village
+	if not id in ShopConfig.of(npc.def).get("buys", []) or not player.remove_item(id, 1):
+		return false
+	player.money += ShopConfig.sell_price(id, vid)
+	PlayerLog.add("sell", {"village": vid, "npc": npc.def.id, "item": id}, 1)
 	# comida vendida enche a despensa da vila (3 = +1); na fome conta como ajuda
-	if food > 0 and vid != "" and GameData.village_sim.has(vid):
+	if id in ShopConfig.FOOD and GameData.village_sim.has(vid):
 		var vs: Dictionary = GameData.village_sim[vid]
-		vs.food = clampi(int(vs.get("food", 0)) + food / 3, -WorldDirector.FOOD_MAX, WorldDirector.FOOD_MAX)
-		if hungry:
-			PlayerLog.add("fed_village", {"village": vid}, food)
-			record_event("fed_village", {"village": vid, "qty": food}, player.global_position)
-	return "(+%d moedas)" % coins if coins > 0 else ""
+		vs["food_sold"] = int(vs.get("food_sold", 0)) + 1
+		if int(vs.food_sold) % 3 == 0:
+			vs.food = clampi(int(vs.get("food", 0)) + 1, -WorldDirector.FOOD_MAX, WorldDirector.FOOD_MAX)
+		if WorldDirector.food_state(vid) == "hunger":
+			PlayerLog.add("fed_village", {"village": vid}, 1)
+			record_event("fed_village", {"village": vid, "qty": 1}, player.global_position)
+	_shop_customer(npc)
+	return true
 
-static var _who_re: RegEx
+# freguês: uma vez por dia, a relação sobe um pouco
+func _shop_customer(npc: VillagerNpc) -> void:
+	var today := day_number()
+	if int(npc.state.flags.get("customer_day", -1)) != today:
+		npc.state.flags["customer_day"] = today
+		npc.state.relation_to_player += 1
+	commit(npc.state)
 
-# a fala cita uma pessoa pelo nome (Nome próprio fora do início da frase)?
-static func _names_someone(text: String) -> bool:
-	if _who_re == null:
-		_who_re = RegEx.create_from_string("(?<![.!?]\\s)(?<!^)\\b(o|a|do|da|ao|à|de|com|pro|pra|e)\\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+")
-	return _who_re.search(text) != null
+func _open_shop(npc: VillagerNpc) -> void:
+	if shop == null:
+		shop = ShopPanel.new()
+		world.add_child(shop)
+	dialogue.close()
+	shop.open(self, npc)

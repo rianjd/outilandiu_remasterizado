@@ -1,0 +1,914 @@
+{
+ "intent": "lembranca",
+ "count": 83,
+ "entries": [
+  {
+   "id": "lemb_01",
+   "intent": "lembranca",
+   "text": "Aquele {mem_item} que você trouxe {mem_when} me salvou a semana.",
+   "tags": {
+    "mem": "self",
+    "deed": "helped"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_02",
+   "intent": "lembranca",
+   "text": "Não esqueci da ajuda de {mem_when}, viu? Obrigad{o} de novo.",
+   "tags": {
+    "mem": "self",
+    "deed": "helped"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_03",
+   "intent": "lembranca",
+   "text": "Olha quem é. Quem me ajudou {mem_when}.",
+   "tags": {
+    "mem": "self",
+    "deed": "helped"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_04",
+   "intent": "lembranca",
+   "text": "Se não fosse você {mem_when}, eu não estava aqui falando.",
+   "tags": {
+    "mem": "self",
+    "deed": "saved_npc"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_05",
+   "intent": "lembranca",
+   "text": "Ainda sonho com aquele bicho. Ainda bem que você apareceu.",
+   "tags": {
+    "mem": "self",
+    "deed": "saved_npc"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_06",
+   "intent": "lembranca",
+   "text": "Devo a vida a você. Isso eu não esqueço.",
+   "tags": {
+    "mem": "self",
+    "deed": "saved_npc"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_07",
+   "intent": "lembranca",
+   "text": "Você meteu a mão no meu bolso {mem_when}. Acha que eu esqueci?",
+   "tags": {
+    "mem": "self",
+    "deed": "theft"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_08",
+   "intent": "lembranca",
+   "text": "De você eu guardo distância. E a bolsa também.",
+   "tags": {
+    "mem": "self",
+    "deed": "theft"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_09",
+   "intent": "lembranca",
+   "text": "Quem rouba uma vez... fala logo o que quer.",
+   "tags": {
+    "mem": "self",
+    "deed": "theft"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_10",
+   "intent": "lembranca",
+   "text": "Você me bateu {mem_when}. Fala daí mesmo, sem chegar perto.",
+   "tags": {
+    "mem": "self",
+    "deed": "hit"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_11",
+   "intent": "lembranca",
+   "text": "Ainda dói onde você me acertou.",
+   "tags": {
+    "mem": "self",
+    "deed": "hit"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_12",
+   "intent": "lembranca",
+   "text": "Eu lembro da sua mão. Lembro bem.",
+   "tags": {
+    "mem": "self",
+    "deed": "hit"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_13",
+   "intent": "lembranca",
+   "text": "Você disse que ia trazer e não trouxe. Eu esperei.",
+   "tags": {
+    "mem": "self",
+    "deed": "promise_broken"
+   },
+   "weight": 1,
+   "tipo": "cobranca"
+  },
+  {
+   "id": "lemb_14",
+   "intent": "lembranca",
+   "text": "Contei com você e fiquei na mão.",
+   "tags": {
+    "mem": "self",
+    "deed": "promise_broken"
+   },
+   "weight": 1,
+   "tipo": "cobranca"
+  },
+  {
+   "id": "lemb_15",
+   "intent": "lembranca",
+   "text": "Promessa sua, agora, eu escuto com um ouvido só.",
+   "tags": {
+    "mem": "self",
+    "deed": "promise_broken"
+   },
+   "weight": 1,
+   "tipo": "cobranca"
+  },
+  {
+   "id": "lemb_16",
+   "intent": "lembranca",
+   "text": "Pelo menos você avisou que não ia dar. Tem gente que nem isso.",
+   "tags": {
+    "mem": "self",
+    "deed": "promise_dropped"
+   },
+   "weight": 1,
+   "tipo": "conta"
+  },
+  {
+   "id": "lemb_17",
+   "intent": "lembranca",
+   "text": "Aquele pedido eu resolvi de outro jeito. Sem mágoa.",
+   "tags": {
+    "mem": "self",
+    "deed": "promise_dropped"
+   },
+   "weight": 1,
+   "tipo": "conta"
+  },
+  {
+   "id": "lemb_18",
+   "intent": "lembranca",
+   "text": "O nosso acordo continua de pé. Do meu lado, pelo menos.",
+   "tags": {
+    "mem": "self",
+    "deed": "deal"
+   },
+   "weight": 1,
+   "tipo": "conta"
+  },
+  {
+   "id": "lemb_19",
+   "intent": "lembranca",
+   "text": "Eu cumpri a minha parte. Espero a sua.",
+   "tags": {
+    "mem": "self",
+    "deed": "deal"
+   },
+   "weight": 1,
+   "tipo": "conta"
+  },
+  {
+   "id": "lemb_20",
+   "intent": "lembranca",
+   "text": "O que você fez por mim {mem_when} não teve preço.",
+   "tags": {
+    "mem": "self",
+    "deed": "quest_done"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_21",
+   "intent": "lembranca",
+   "text": "Aquele problema acabou mesmo. Durmo melhor por sua causa.",
+   "tags": {
+    "mem": "self",
+    "deed": "quest_done"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_22",
+   "intent": "lembranca",
+   "text": "Outro dia você me disse: \"{mem_said}\" Fiquei pensando nisso.",
+   "tags": {
+    "mem": "self",
+    "deed": "answer"
+   },
+   "weight": 1,
+   "tipo": "pergunta_lembra"
+  },
+  {
+   "id": "lemb_23",
+   "intent": "lembranca",
+   "text": "\"{mem_said}\" Foi isso que você falou, não foi? Eu guardo as coisas.",
+   "tags": {
+    "mem": "self",
+    "deed": "answer"
+   },
+   "weight": 1,
+   "tipo": "pergunta_lembra"
+  },
+  {
+   "id": "lemb_24",
+   "intent": "lembranca",
+   "text": "Foi você. {mem_name} não fazia mal a ninguém.",
+   "tags": {
+    "mem": "other",
+    "deed": "npc_dead"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_25",
+   "intent": "lembranca",
+   "text": "Eu sei quem matou {mem_name}. Estou olhando para essa pessoa.",
+   "tags": {
+    "mem": "other",
+    "deed": "npc_dead"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_26",
+   "intent": "lembranca",
+   "text": "{mem_name} morreu pela sua mão. O que você ainda quer aqui?",
+   "tags": {
+    "mem": "other",
+    "deed": "npc_dead"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_27",
+   "intent": "lembranca",
+   "text": "Acharam {mem_name} sem vida. Dizem que você andava por perto.",
+   "tags": {
+    "mem": "other",
+    "deed": "crime_unseen"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_28",
+   "intent": "lembranca",
+   "text": "Você estava por aqui quando {mem_name} morreu, não estava? Só estou perguntando.",
+   "tags": {
+    "mem": "other",
+    "deed": "crime_unseen"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_29",
+   "intent": "lembranca",
+   "text": "Ninguém sabe quem matou {mem_name}. Mas te viram perto. Eu, se fosse você, explicava.",
+   "tags": {
+    "mem": "other",
+    "deed": "crime_unseen"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_30",
+   "intent": "lembranca",
+   "text": "Fiquei sabendo que você mexeu nas coisas de {mem_name}.",
+   "tags": {
+    "mem": "other",
+    "deed": "theft"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_31",
+   "intent": "lembranca",
+   "text": "{mem_name} me contou do roubo. Aqui você não toca em nada.",
+   "tags": {
+    "mem": "other",
+    "deed": "theft"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_32",
+   "intent": "lembranca",
+   "text": "Mão leve, hein? A história de {mem_name} chegou aqui.",
+   "tags": {
+    "mem": "other",
+    "deed": "theft"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_33",
+   "intent": "lembranca",
+   "text": "{mem_name} falou bem de você. Disse que você ajudou.",
+   "tags": {
+    "mem": "other",
+    "deed": "helped"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_34",
+   "intent": "lembranca",
+   "text": "Soube que você deu uma força para {mem_name}. Bonito da sua parte.",
+   "tags": {
+    "mem": "other",
+    "deed": "helped"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_35",
+   "intent": "lembranca",
+   "text": "{mem_enemy}... foi você mesmo? Contam essa história em toda roda.",
+   "tags": {
+    "mem": "other",
+    "deed": "boss_kill"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_36",
+   "intent": "lembranca",
+   "text": "Aquela fera não volta mais, e dizem que é por sua causa.",
+   "tags": {
+    "mem": "other",
+    "deed": "boss_kill"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_37",
+   "intent": "lembranca",
+   "text": "Quando faltou comida, foi você que trouxe. A gente lembra.",
+   "tags": {
+    "mem": "other",
+    "deed": "fed_village"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_38",
+   "intent": "lembranca",
+   "text": "Teve gente que comeu por sua causa. Obrigad{o}.",
+   "tags": {
+    "mem": "other",
+    "deed": "fed_village"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_39",
+   "intent": "lembranca",
+   "text": "Soube que você e {mem_name} se acertaram. Tomara que dure.",
+   "tags": {
+    "mem": "other",
+    "deed": "deal"
+   },
+   "weight": 1,
+   "tipo": "conta"
+  },
+  {
+   "id": "lemb_40",
+   "intent": "lembranca",
+   "text": "Então agora tem acordo entre você e {mem_name}.",
+   "tags": {
+    "mem": "other",
+    "deed": "deal"
+   },
+   "weight": 1,
+   "tipo": "conta"
+  },
+  {
+   "id": "lemb_41",
+   "intent": "lembranca",
+   "text": "{mem_name} ficou esperando você. Esperou à toa.",
+   "tags": {
+    "mem": "other",
+    "deed": "promise_broken"
+   },
+   "weight": 1,
+   "tipo": "cobranca"
+  },
+  {
+   "id": "lemb_42",
+   "intent": "lembranca",
+   "text": "Dizem que você promete e some. {mem_name} que o diga.",
+   "tags": {
+    "mem": "other",
+    "deed": "promise_broken"
+   },
+   "weight": 1,
+   "tipo": "cobranca"
+  },
+  {
+   "id": "lemb_43",
+   "intent": "lembranca",
+   "text": "Falam por aí que você resolveu o problema de {mem_name}.",
+   "tags": {
+    "mem": "other",
+    "deed": "quest_done"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_44",
+   "intent": "lembranca",
+   "text": "{mem_name} anda contando o que você fez. Coisa boa.",
+   "tags": {
+    "mem": "other",
+    "deed": "quest_done"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_45",
+   "intent": "lembranca",
+   "text": "E aquele pedido? Ainda estou esperando.",
+   "tags": {
+    "mem": "self",
+    "deed": "promise_late"
+   },
+   "weight": 1,
+   "tipo": "cobranca"
+  },
+  {
+   "id": "lemb_46",
+   "intent": "lembranca",
+   "text": "Você não esqueceu do que me prometeu, esqueceu?",
+   "tags": {
+    "mem": "self",
+    "deed": "promise_late"
+   },
+   "weight": 1,
+   "tipo": "cobranca"
+  },
+  {
+   "id": "lemb_47",
+   "intent": "lembranca",
+   "text": "Sem pressa... mas eu ainda conto com aquilo que te pedi.",
+   "tags": {
+    "mem": "self",
+    "deed": "promise_late"
+   },
+   "weight": 1,
+   "tipo": "cobranca"
+  },
+  {
+   "id": "lemb_48",
+   "intent": "lembranca",
+   "text": "Sei o que você fez. Todo mundo sabe.",
+   "tags": {
+    "mem": "street",
+    "deed": "npc_dead"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_49",
+   "intent": "lembranca",
+   "text": "Fique longe de mim. Dizem que você matou gente.",
+   "tags": {
+    "mem": "street",
+    "deed": "npc_dead"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_50",
+   "intent": "lembranca",
+   "text": "É você que derrubou aquela fera? Obrigad{o}.",
+   "tags": {
+    "mem": "street",
+    "deed": "boss_kill"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_51",
+   "intent": "lembranca",
+   "text": "Contam por aí da fera que você abateu.",
+   "tags": {
+    "mem": "street",
+    "deed": "boss_kill"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_52",
+   "intent": "lembranca",
+   "text": "Você salvou um dos nossos. Não esqueço.",
+   "tags": {
+    "mem": "street",
+    "deed": "saved_npc"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_53",
+   "intent": "lembranca",
+   "text": "Foi você que salvou aquela gente, não foi?",
+   "tags": {
+    "mem": "street",
+    "deed": "saved_npc"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_54",
+   "intent": "lembranca",
+   "text": "Você trouxe comida quando faltou. Obrigad{o}.",
+   "tags": {
+    "mem": "street",
+    "deed": "fed_village"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_55",
+   "intent": "lembranca",
+   "text": "Na fome, foi você que encheu a despensa.",
+   "tags": {
+    "mem": "street",
+    "deed": "fed_village"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_56",
+   "intent": "lembranca",
+   "text": "Ouvi falar de você... vou cuidar do meu bolso.",
+   "tags": {
+    "mem": "street",
+    "deed": "theft"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_57",
+   "intent": "lembranca",
+   "text": "Dizem que você tem a mão leve.",
+   "tags": {
+    "mem": "street",
+    "deed": "theft"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_58",
+   "intent": "lembranca",
+   "text": "Os guardas falam de você. Cuidado.",
+   "tags": {
+    "mem": "street",
+    "deed": "crime_reported"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_59",
+   "intent": "lembranca",
+   "text": "Seu nome anda na boca dos guardas.",
+   "tags": {
+    "mem": "street",
+    "deed": "crime_reported"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_60",
+   "intent": "lembranca",
+   "text": "Você fugiu dos guardas, não foi?",
+   "tags": {
+    "mem": "street",
+    "deed": "escort_fled"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_61",
+   "intent": "lembranca",
+   "text": "Fugitivo, hein? Não quero confusão.",
+   "tags": {
+    "mem": "street",
+    "deed": "escort_fled"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_62",
+   "intent": "lembranca",
+   "text": "Já esteve diante do líder, hein.",
+   "tags": {
+    "mem": "street",
+    "deed": "judged"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_63",
+   "intent": "lembranca",
+   "text": "Soube do seu julgamento.",
+   "tags": {
+    "mem": "street",
+    "deed": "judged"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_64",
+   "intent": "lembranca",
+   "text": "Dizem que você resolve problemas.",
+   "tags": {
+    "mem": "street",
+    "deed": "quest_done"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_65",
+   "intent": "lembranca",
+   "text": "Ouvi que você cumpre o que promete.",
+   "tags": {
+    "mem": "street",
+    "deed": "quest_done"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_66",
+   "intent": "lembranca",
+   "text": "Soube que você ajuda o povo.",
+   "tags": {
+    "mem": "street",
+    "deed": "helped"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_67",
+   "intent": "lembranca",
+   "text": "Falam bem de você por aqui.",
+   "tags": {
+    "mem": "street",
+    "deed": "helped"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_68",
+   "intent": "lembranca",
+   "text": "Dizem que você caça monstros por aí.",
+   "tags": {
+    "mem": "street",
+    "deed": "kill"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_69",
+   "intent": "lembranca",
+   "text": "Você limpa a estrada dos monstros, né?",
+   "tags": {
+    "mem": "street",
+    "deed": "kill"
+   },
+   "weight": 1,
+   "tipo": "parabens"
+  },
+  {
+   "id": "lemb_70",
+   "intent": "lembranca",
+   "text": "Andam falando de você por causa daquela morte...",
+   "tags": {
+    "mem": "street",
+    "deed": "crime_unseen"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_71",
+   "intent": "lembranca",
+   "text": "Eu, se fosse você, não andava sozinho por aqui hoje.",
+   "tags": {
+    "mem": "street",
+    "deed": "crime_unseen"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_72",
+   "intent": "lembranca",
+   "text": "Olha aí quem promete e não cumpre.",
+   "tags": {
+    "mem": "street",
+    "deed": "promise_broken"
+   },
+   "weight": 1,
+   "tipo": "cobranca"
+  },
+  {
+   "id": "lemb_73",
+   "intent": "lembranca",
+   "text": "Vai prometer o quê hoje?",
+   "tags": {
+    "mem": "street",
+    "deed": "promise_broken"
+   },
+   "weight": 1,
+   "tipo": "cobranca"
+  },
+  {
+   "id": "lemb_74",
+   "intent": "lembranca",
+   "text": "Olha só, já está de pé.",
+   "tags": {
+    "mem": "street",
+    "deed": "player_down"
+   },
+   "weight": 1,
+   "tipo": "ferido"
+  },
+  {
+   "id": "lemb_75",
+   "intent": "lembranca",
+   "text": "Vê se descansa. Você caiu feio.",
+   "tags": {
+    "mem": "street",
+    "deed": "player_down"
+   },
+   "weight": 1,
+   "tipo": "ferido"
+  },
+  {
+   "id": "lemb_76",
+   "intent": "lembranca",
+   "text": "Desculpa, hoje eu não estou bem. {about_name} se foi.",
+   "tags": {
+    "mem": "loss"
+   },
+   "weight": 1,
+   "tipo": "luto"
+  },
+  {
+   "id": "lemb_77",
+   "intent": "lembranca",
+   "text": "A casa ficou grande demais sem {about_name}.",
+   "tags": {
+    "mem": "loss"
+   },
+   "weight": 1,
+   "tipo": "luto"
+  },
+  {
+   "id": "lemb_78",
+   "intent": "lembranca",
+   "text": "Eu ainda separo um prato para {about_name}. Costume.",
+   "tags": {
+    "mem": "loss"
+   },
+   "weight": 1,
+   "tipo": "luto"
+  },
+  {
+   "id": "lemb_79",
+   "intent": "lembranca",
+   "text": "Fala baixo, por favor. Perdemos {about_name}.",
+   "tags": {
+    "mem": "loss"
+   },
+   "weight": 1,
+   "tipo": "luto"
+  },
+  {
+   "id": "lemb_80",
+   "intent": "lembranca",
+   "text": "Não sei o que fazer com as coisas de {about_name}.",
+   "tags": {
+    "mem": "loss"
+   },
+   "weight": 1,
+   "tipo": "luto"
+  },
+  {
+   "id": "lemb_81",
+   "intent": "lembranca",
+   "text": "Agora é {about_name} quem manda aqui. Vamos ver no que dá.",
+   "tags": {
+    "mem": "village",
+    "deed": "new_leader"
+   },
+   "weight": 1,
+   "tipo": "noticia"
+  },
+  {
+   "id": "lemb_82",
+   "intent": "lembranca",
+   "text": "{about_name} assumiu o lugar. Alguém tinha que assumir.",
+   "tags": {
+    "mem": "village",
+    "deed": "new_leader"
+   },
+   "weight": 1,
+   "tipo": "noticia"
+  },
+  {
+   "id": "lemb_83",
+   "intent": "lembranca",
+   "text": "Já foi falar com {about_name}? É quem decide as coisas agora.",
+   "tags": {
+    "mem": "village",
+    "deed": "new_leader"
+   },
+   "weight": 1,
+   "tipo": "noticia"
+  }
+ ]
+}

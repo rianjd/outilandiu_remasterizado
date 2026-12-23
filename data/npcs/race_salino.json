@@ -8,7 +8,7 @@
       "display_name": "Coralia",
       "role": "guard",
       "role_label": "guarda",
-      "species": "salino",
+      "species": "human",
       "sex": "f",
       "age": 71,
       "personality": {
@@ -24,7 +24,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -53,54 +52,15 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4213,
-            4261
-          ]
-        ],
-        "gate": [
-          [
-            4267,
-            4414
-          ],
-          [
-            3870,
-            3995
-          ],
-          [
-            4681,
-            3989
-          ],
-          [
-            4289,
-            4089
-          ]
-        ],
-        "village": [
-          [
-            4152,
-            4009
-          ],
-          [
-            4354,
-            4024
-          ],
-          [
-            4258,
-            4016
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b14"
     },
     {
       "id": "brisa_salino_blacksmith_00003_nerina",
       "display_name": "Marea",
       "role": "blacksmith",
-      "role_label": "ferreiro",
-      "species": "salino",
+      "role_label": "ferreira",
+      "species": "verdanos",
       "sex": "f",
       "age": 61,
       "personality": {
@@ -116,7 +76,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -143,42 +102,16 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            7086,
-            5165
-          ]
-        ],
-        "forge": [
-          [
-            7213,
-            5033
-          ]
-        ],
-        "village": [
-          [
-            6892,
-            5185
-          ],
-          [
-            7087,
-            5278
-          ],
-          [
-            6986,
-            5163
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b08",
+      "trabalho": "brisa_b07"
     },
     {
       "id": "pedrafria_salino_merchant_00011_nerina",
       "display_name": "Coralia da Mata",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "salino",
+      "role_label": "mercadora",
+      "species": "glaciani",
       "sex": "f",
       "age": 21,
       "personality": {
@@ -194,7 +127,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -220,46 +152,16 @@
         "hair_style": "trancas",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            827,
-            1230
-          ]
-        ],
-        "market": [
-          [
-            851,
-            1212
-          ],
-          [
-            860,
-            1151
-          ]
-        ],
-        "village": [
-          [
-            805,
-            1284
-          ],
-          [
-            936,
-            1202
-          ],
-          [
-            921,
-            1108
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b13",
+      "trabalho": "pedrafria_b03"
     },
     {
       "id": "areal_salino_villager_00003_sal",
       "display_name": "Perla",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "salino",
+      "role_label": "aldeã",
+      "species": "cauri",
       "sex": "f",
       "age": 46,
       "personality": {
@@ -275,7 +177,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -299,46 +200,15 @@
         "hair_style": "curto",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            7677,
-            1905
-          ]
-        ],
-        "village": [
-          [
-            7514,
-            1873
-          ],
-          [
-            7609,
-            1803
-          ],
-          [
-            7582,
-            1797
-          ]
-        ],
-        "market": [
-          [
-            7606,
-            1823
-          ],
-          [
-            7561,
-            1781
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b05"
     },
     {
       "id": "vale_lua_salino_merchant_00006_nerina",
       "display_name": "Tide",
       "role": "merchant",
       "role_label": "mercador",
-      "species": "salino",
+      "species": "lunari",
       "sex": "m",
       "age": 40,
       "personality": {
@@ -354,7 +224,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -380,45 +249,15 @@
         "hair_style": "cacheado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5830,
-            5860
-          ]
-        ],
-        "market": [
-          [
-            5554,
-            6245
-          ],
-          [
-            5559,
-            6175
-          ]
-        ],
-        "village": [
-          [
-            5476,
-            6230
-          ],
-          [
-            5646,
-            6257
-          ],
-          [
-            5648,
-            6095
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b12",
+      "trabalho": "vale_lua_b07"
     },
     {
       "id": "porto_sal_salino_merchant_00007_ondina",
       "display_name": "Ondina",
       "role": "merchant",
-      "role_label": "mercador",
+      "role_label": "mercadora",
       "species": "salino",
       "sex": "f",
       "age": 32,
@@ -435,7 +274,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -461,39 +299,9 @@
         "hair_style": "chanel",
         "outfit": "saia"
       },
-      "places": {
-        "home": [
-          [
-            8476,
-            6162
-          ]
-        ],
-        "market": [
-          [
-            8196,
-            6367
-          ],
-          [
-            8236,
-            6356
-          ]
-        ],
-        "village": [
-          [
-            8122,
-            6497
-          ],
-          [
-            8284,
-            6410
-          ],
-          [
-            8149,
-            6288
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b13",
+      "trabalho": "porto_sal_b01"
     }
   ]
 }

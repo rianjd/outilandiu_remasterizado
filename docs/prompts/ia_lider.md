@@ -83,7 +83,7 @@ O efeito também grava um evento `deal` na matriz, e o registro do jogador mostr
 Escreva um líder para **cada vila com NPCs**: brasa, pedrafria, vale_lua, raiz, brisa, mare, limoeiro, areal, forjapreta e porto_sal. Para cada um:
 
 - `role_label` com o título certo da tabela acima;
-- personalidade, `values`, `bonds` com guardas e figuras da vila;
+- personalidade, `values`; os laços com guardas e figuras da vila vão em `data/world/lacos.json`;
 - `story`, `secret`, `rumor_lines`, `seed_phrases`;
 - `look`, com roupa de autoridade.
 

@@ -1,27 +1,47 @@
 extends RefCounted
 class_name VillageConfig
-# Vilas onde se pode nascer. Cada uma tem o seu elemento: quem nasce lá
-# herda esse elemento. Nomes provisórios até a lore das vilas fechar.
+# Onde se nasce, em cada modo de jogo. Tudo vem de data/world/nascimentos.json: as
+# chances do "???", quem é jogável no Arcade, e o nome e o elemento de cada lugar
+# (quem nasce lá herda esse elemento).
 
-const VILLAGES := {
-	"brasa": {"name": "Vila Brasa", "element": "fogo"},
-	"mare":  {"name": "Vila Maré",  "element": "agua"},
-	"raiz":  {"name": "Vila Raiz",  "element": "terra"},
-	"brisa": {"name": "Vila Brisa", "element": "ar"},
-}
+const FILE := "res://data/world/nascimentos.json"
+const MODO_PADRAO := "misterio"
+
+static var _dados := {}
+
+static func dados() -> Dictionary:
+	if _dados.is_empty():
+		_dados = JSON.parse_string(FileAccess.get_file_as_string(FILE))
+	return _dados
+
+static func modos() -> Dictionary:
+	return dados().modos
+
+static func modo(id: String) -> Dictionary:
+	return modos().get(id, modos()[MODO_PADRAO])
+
+# Quem pode ser jogado no modo: a lista dele, ou quem está no sorteio
+static func especies(id_modo: String) -> Array:
+	var m := modo(id_modo)
+	return m.get("especies", m.get("nascimentos", []).map(func(n): return n.especie))
+
+static func lugares() -> Array:
+	return dados().lugares.keys()
 
 static func element_of(village: String) -> String:
-	return VILLAGES.get(village, VILLAGES["brasa"]).element
+	return ElementConfig.valid(str(dados().lugares.get(village, {}).get("elemento", "")))
 
 static func display_name(village: String) -> String:
-	return VILLAGES.get(village, {}).get("name", village.capitalize())
+	return dados().lugares.get(village, {}).get("nome", village.capitalize())
 
-# Ninguém escolhe onde reencarna: sorteia espécie e vila
+static func nascimento(species: String, village: String) -> Dictionary:
+	return {"species": species, "village": village, "element": element_of(village)}
+
+# "???": ninguém escolhe onde reencarna; sorteia uma linha da tabela pelas chances
 static func reincarnate(rng: RandomNumberGenerator = null) -> Dictionary:
 	if rng == null:
 		rng = RandomNumberGenerator.new()
 		rng.randomize()
-	var species: String = SpeciesConfig.PLAYABLE[rng.randi_range(0, SpeciesConfig.PLAYABLE.size() - 1)]
-	var keys := VILLAGES.keys()
-	var village: String = keys[rng.randi_range(0, keys.size() - 1)]
-	return {"species": species, "village": village, "element": element_of(village)}
+	var tabela: Array = modo(MODO_PADRAO).nascimentos
+	var n: Dictionary = tabela[rng.rand_weighted(PackedFloat32Array(tabela.map(func(l): return l.chance)))]
+	return nascimento(n.especie, n.lugar)

@@ -1,0 +1,253 @@
+{
+ "res": 1,
+ "sheet": "rua_raiz.png",
+ "night": "rua_raiz_night.png",
+ "variants": [
+  {
+   "id": "luz_vagalume",
+   "width": 41,
+   "rect": [
+    0,
+    0,
+    41,
+    73
+   ],
+   "base": [
+    20,
+    63
+   ],
+   "foot": [
+    16,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      -11,
+      -42
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "toco_coracao",
+   "width": 123,
+   "rect": [
+    43,
+    0,
+    123,
+    147
+   ],
+   "base": [
+    59,
+    124
+   ],
+   "foot": [
+    96,
+    44
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -20
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "tronco_oco",
+   "width": 70,
+   "rect": [
+    168,
+    0,
+    70,
+    40
+   ],
+   "base": [
+    40,
+    32
+   ],
+   "foot": [
+    56,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "samambaias",
+   "width": 59,
+   "rect": [
+    240,
+    0,
+    59,
+    35
+   ],
+   "base": [
+    28,
+    29
+   ],
+   "foot": [
+    36,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "pedra_musgo",
+   "width": 52,
+   "rect": [
+    301,
+    0,
+    52,
+    38
+   ],
+   "base": [
+    19,
+    29
+   ],
+   "foot": [
+    34,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cocho_agua",
+   "width": 78,
+   "rect": [
+    355,
+    0,
+    78,
+    27
+   ],
+   "base": [
+    37,
+    19
+   ],
+   "foot": [
+    52,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_raiz",
+   "width": 73,
+   "rect": [
+    435,
+    0,
+    73,
+    42
+   ],
+   "base": [
+    35,
+    35
+   ],
+   "foot": [
+    54,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cabacas",
+   "width": 46,
+   "rect": [
+    0,
+    149,
+    46,
+    46
+   ],
+   "base": [
+    19,
+    39
+   ],
+   "foot": [
+    30,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "altar_musgo",
+   "width": 34,
+   "rect": [
+    48,
+    149,
+    34,
+    43
+   ],
+   "base": [
+    13,
+    32
+   ],
+   "foot": [
+    26,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cerca_raiz",
+   "width": 83,
+   "rect": [
+    84,
+    149,
+    83,
+    34
+   ],
+   "base": [
+    41,
+    27
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

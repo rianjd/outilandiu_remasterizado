@@ -72,6 +72,10 @@ func current_node(qid: String) -> Dictionary:
 func active_ids() -> Array:
 	return GameData.quests.keys().filter(func(q): return status(q) == "active")
 
+# Missões que ainda podem acontecer: ativas ou por começar
+func pending_ids() -> Array:
+	return QuestDB.all().keys().filter(func(q): return status(q) in ["active", "none"])
+
 # Missões oferecidas pelo mesmo líder formam uma sequência. A ordem das
 # definições em QuestDB é a ordem narrativa usada pelas conversas.
 func can_start_in_order(qid: String) -> bool:
@@ -131,7 +135,7 @@ func set_hint(qid: String, text: String) -> void:
 		GameData.quest_hints.erase(qid)
 	else:
 		if hint_for(qid) != text:
-			_toast("Pista: " + fill(qid, text))
+			_toast("Nova pista no diário")
 		GameData.quest_hints[qid] = text
 	changed.emit(qid)
 
@@ -192,7 +196,7 @@ func start(qid: String, npc: VillagerNpc = null, node := "", opts: Dictionary = 
 	var start_node := node if node != "" else str(q.start_node)
 	GameData.quests[qid] = {"status": "active", "node": "", "vars": (q.get("vars", {}) as Dictionary).duplicate(true),
 		"actors": {}, "started": now_hours, "path": [], "obj": {}, "count": {}, "spawns": [], "places": {},
-		"unknown": bool(opts.get("unknown", false)), "enemies": []}
+		"unknown": bool(opts.get("unknown", false)), "enemies": [], "giver": npc.def.id if npc else ""}
 	GameData.quest_tracked = qid
 	if not bool(opts.get("silent", false)):
 		var title := str(q.get("title", qid))
@@ -203,10 +207,6 @@ func start(qid: String, npc: VillagerNpc = null, node := "", opts: Dictionary = 
 			title = str(nn.get("title", title))
 		_toast("Nova missão: " + title)
 	goto(qid, start_node, npc)
-	if status(qid) == "active":
-		var instructions := str(current_node(qid).get("text", ""))
-		if instructions != "":
-			_toast(fill(qid, instructions))
 	return true
 
 func goto(qid: String, node_id: String, npc: VillagerNpc = null) -> void:
@@ -265,6 +265,9 @@ func abandon(qid: String) -> void:
 	if status(qid) == "active" and bool(QuestDB.get_quest(qid).get("can_abandon", true)):
 		_finish_plain(qid, "failed")
 		state(qid)["ending"] = "abandonada"
+		var giver := str(state(qid).get("giver", ""))
+		if giver != "":      # largou quem contava com ele
+			get_tree().call_group("world_memory", "break_promise", giver, {"quest": qid})
 
 func _finish_plain(qid: String, how: String) -> void:
 	var st := state(qid)
@@ -353,6 +356,76 @@ func objective_done(qid: String, o: Dictionary, env: Dictionary) -> bool:
 		"manual":
 			return st.obj.has(oid)
 	return false
+
+# implícito: escondido ou opcional só aparece para o jogador depois de feito
+func objective_visible(qid: String, o: Dictionary) -> bool:
+	return state(qid).get("obj", {}).has(str(o.get("id", ""))) \
+		or not (bool(o.get("hidden", false)) or (bool(o.get("optional", false)) and not bool(o.get("show", false))))
+
+# a missão já falou desta pessoa ao jogador (texto dos nós por onde ele passou)
+func _cited(qid: String, actor: String) -> bool:
+	var d: NpcDef = npcs.def_of(actor_id(qid, actor)) if npcs and actor != "" else null
+	if d == null:
+		return false
+	var nodes: Dictionary = QuestDB.get_quest(qid).get("nodes", {})
+	return state(qid).get("path", []).any(func(nid):
+		var text := str(nodes.get(str(nid), {}).get("text", ""))
+		return ("{actor:%s}" % actor) in text or d.display_name.get_slice(" ", 0) in text)
+
+# Onde procurar agora (mapa): [{world, r, what}], uma mancha por lugar possível.
+# Vale para o que o diário mostra e para quem a missão já citou.
+func search_areas(qid: String) -> Array:
+	var out: Array = []
+	var st := state(qid)
+	for o in current_node(qid).get("objectives", []):
+		if not st.get("obj", {}).has(str(o.get("id", ""))) and (objective_visible(qid, o) or _cited(qid, str(o.get("actor", "")))):
+			for a in _areas_of(qid, o):
+				if not out.any(func(b): return b.world == a.world and b.what == a.what):
+					out.append(a)
+	if out.is_empty():
+		for name in st.get("places", {}):
+			out.append_array(_areas_of(qid, {"place": name}))
+	return out
+
+func _areas_of(qid: String, o: Dictionary) -> Array:
+	var st := state(qid)
+	var out: Array = []
+	if o.has("actor"):
+		var d: NpcDef = npcs.def_of(actor_id(qid, str(o.actor))) if npcs else null
+		if d:
+			for e in [[d.building, "casa"], [d.work_building, "trabalho"]]:
+				if e[0] != "" and not (e[1] == "trabalho" and e[0] == d.building):
+					out.append(_area_at({"bid": e[0]}, "%s de %s" % [e[1], actor_name(qid, str(o.actor))]))
+	elif o.has("place") or o.has("x"):
+		var p := place_pos(qid, o)
+		out.append(_area_at({"x": p.x, "y": p.y}, "", maxf(float(o.get("radius", 0)), SearchArea.OPEN_R)))
+	else:
+		var ref := str(o.get("target", o.get("ref", "")))
+		for e in st.get("interacts", []):
+			if ref != "" and str(e.get("id", "")) == ref and not bool(e.get("done", false)):
+				out.append(_area_at(e))
+		for e in st.get("enemies", []):
+			if o.has("tag") and str(e.get("tag", "")) == str(o.tag) and int(e.get("left", 0)) > 0:
+				out.append(_area_at(e))
+		for e in st.get("spawns", []):
+			if str(o.get("type", "")) == "pick" and not bool(e.get("taken", false)):
+				out.append(_area_at(e))
+	return out.filter(func(a): return a.world.is_finite())
+
+func _area_at(e: Dictionary, what := "", open_r := SearchArea.OPEN_R) -> Dictionary:
+	var bid := str(e.get("bid", ""))
+	var at := Vector2(float(e.get("x", INF)), float(e.get("y", INF)))
+	var doors: Array = []
+	if bid != "":
+		at = npcs.door_of(bid)
+		if at == Vector2.INF:
+			at = world.extra_buildings.get(bid, {}).get("door", Vector2.INF)
+		doors = npcs.buildings.values().map(func(b): return b.door)
+	if not at.is_finite():
+		return {"world": Vector2.INF, "r": 0.0, "what": what}
+	var a := SearchArea.around(at, doors, open_r)
+	a["what"] = what
+	return a
 
 # [tem, precisa] para mostrar "2/3"
 func objective_progress(qid: String, o: Dictionary) -> Array:
@@ -470,7 +543,7 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 		if bool(one.get("track", false)):
 			GameData.quest_tracked = qid
 		if one.has("toast"):
-			_toast(fill(qid, str(one.toast)))
+			Caption.say(fill(qid, str(one.toast)))
 		if bool(one.get("fail", false)):
 			fail(qid)
 		if bool(one.get("abandon", false)):
@@ -613,14 +686,16 @@ func _clear_pickups(qid: String) -> void:
 
 # ─── Texto ───────────────────────────────────────────────────────────────────
 # {var:x}, {dir:lugar} ("a nordeste, perto"), {actor:nome} (nome do NPC ligado)
+static var _dir_tag := RegEx.create_from_string("\\{dir:([^}]+)\\}")
+
 func fill(qid: String, text: String) -> String:
 	if not "{" in text:
 		return text
 	var st := state(qid)
 	for k in st.get("vars", {}):
 		text = text.replace("{var:%s}" % k, str(st.vars[k]).trim_suffix(".0"))
-	for k in st.get("places", {}):
-		text = text.replace("{dir:%s}" % k, direction_text(place_pos(qid, {"place": k})))
+	for m in _dir_tag.search_all(text):
+		text = text.replace(m.get_string(), direction_text(place_pos(qid, {"place": m.get_string(1)})))
 	for a in QuestDB.get_quest(qid).get("actors", {}):
 		if text.contains("{actor:%s}" % a):
 			text = text.replace("{actor:%s}" % a, actor_name(qid, str(a)))
@@ -635,8 +710,7 @@ func actor_name(qid: String, actor: String) -> String:
 	if id != null and npcs:
 		var d: NpcDef = npcs.def_of(str(id))
 		if d:
-			# só sabe o nome se o NPC se apresentou
-			return d.display_name if npcs.state(str(id)).flags.get("introduced", false) else d.role_label
+			return d.display_name if npcs.knows_name(d.id) else d.role_label
 		var g = GameData.quests.get(qid, {}).get("actor_names", {}).get(actor)
 		if g != null:
 			return str(g)

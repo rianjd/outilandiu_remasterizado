@@ -1,6 +1,6 @@
 extends RefCounted
 class_name WorldData
-# Leitura dos dados de mundo gerados por tools/world/build_world.py
+# Leitura dos dados de mundo gerados por tools/world/gen_continent.py (e build_world.py)
 # (world.json + index.bin + chunks.bin; formato descrito no script).
 # Não cria nós: read_chunk() pode rodar numa thread do WorkerThreadPool.
 
@@ -25,17 +25,13 @@ var water_bytes: PackedByteArray
 var water_size := Vector2i.ZERO
 var water_min := -8.0
 var water_max := 4.0
-var _water_tex: ImageTexture
-var path_bytes: PackedByteArray      # 255 = caminho (lajes desenhadas pelo shader do chão)
-var _path_tex: ImageTexture
-var snow_bytes: PackedByteArray      # 0..255 fração de chão de neve em volta (snow.bin)
-var _snow_tex: ImageTexture
-var biome_bytes: PackedByteArray     # bioma por célula, índice+1 (biome.bin, continente)
-var height_bytes: PackedByteArray    # altitude 0..255 (height.bin)
-var trail_bytes: PackedByteArray     # 255 = estrada de terra batida (trail.bin)
-var _trail_tex: ImageTexture
-var _biome_tex: ImageTexture
-var _height_tex: ImageTexture
+# Grades do mundo (tools/world/grids.py): nome -> {file, w, h}, um byte por célula, em zlib.
+#   water  distância até a costa    biome  bioma, índice+1     height  altitude (1/2)
+#   trail  estrada de terra (as ruas das cidades: TownFloor.gd)
+#   snow   fração de neve (1/2)
+# Só a água fica na memória (o jogo pergunta a profundidade); as outras viram textura.
+var _grids: Dictionary
+var _textures := {}
 
 static func open(path: String) -> WorldData:
 	var text := FileAccess.get_file_as_string(path.path_join("world.json"))
@@ -59,29 +55,11 @@ static func open(path: String) -> WorldData:
 	w.totals = m.get("totals", {})
 	var wm: Dictionary = m.get("water", {})
 	if not wm.is_empty():
-		w.water_bytes = FileAccess.get_file_as_bytes(path.path_join(str(wm.file)))
+		w._grids = wm.get("grids", {})
 		w.water_size = Vector2i(int(wm.width), int(wm.height))
 		w.water_min = float(wm.min)
 		w.water_max = float(wm.max)
-		if w.water_bytes.size() != w.water_size.x * w.water_size.y:
-			push_error("water.bin com tamanho errado em %s" % path)
-			w.water_bytes = PackedByteArray()
-		if wm.has("snow"):
-			w.snow_bytes = FileAccess.get_file_as_bytes(path.path_join(str(wm.snow)))
-			if w.snow_bytes.size() != w.water_size.x * w.water_size.y:
-				w.snow_bytes = PackedByteArray()
-		for key in ["biome", "height_map", "trail"]:
-			if wm.has(key):
-				var b := FileAccess.get_file_as_bytes(path.path_join(str(wm[key])))
-				if b.size() == w.water_size.x * w.water_size.y:
-					match key:
-						"biome": w.biome_bytes = b
-						"height_map": w.height_bytes = b
-						"trail": w.trail_bytes = b
-		if wm.has("path"):
-			w.path_bytes = FileAccess.get_file_as_bytes(path.path_join(str(wm.path)))
-			if w.path_bytes.size() != w.water_size.x * w.water_size.y:
-				w.path_bytes = PackedByteArray()
+		w.water_bytes = w._grid("water")
 	return w
 
 # Profundidade (tiles) num ponto do mundo, interpolada entre os centros das células
@@ -105,44 +83,24 @@ func _water_cell(x: int, y: int) -> float:
 	y = posmod(y, water_size.y) if int(manifest.get("repeat", 1)) > 1 else clampi(y, 0, water_size.y - 1)
 	return water_min + water_bytes[y * water_size.x + x] * (water_max - water_min) / 255.0
 
-func snow_texture() -> ImageTexture:
-	if _snow_tex == null and not snow_bytes.is_empty():
-		var img := Image.create_from_data(water_size.x, water_size.y, false, Image.FORMAT_L8, snow_bytes)
-		_snow_tex = ImageTexture.create_from_image(img)
-	return _snow_tex
+func has_grid(grid: String) -> bool:
+	return _grids.has(grid)
 
-func path_texture() -> ImageTexture:
-	if _path_tex == null and not path_bytes.is_empty():
-		var img := Image.create_from_data(water_size.x, water_size.y, false, Image.FORMAT_L8, path_bytes)
-		_path_tex = ImageTexture.create_from_image(img)
-	return _path_tex
+func _grid(grid: String) -> PackedByteArray:
+	var g: Dictionary = _grids[grid]
+	return FileAccess.get_file_as_bytes(dir.path_join(str(g.file))).decompress(int(g.w) * int(g.h), FileAccess.COMPRESSION_DEFLATE)
 
-func biome_texture() -> ImageTexture:
-	if _biome_tex == null and not biome_bytes.is_empty():
-		var img := Image.create_from_data(water_size.x, water_size.y, false, Image.FORMAT_L8, biome_bytes)
-		_biome_tex = ImageTexture.create_from_image(img)
-	return _biome_tex
+func grid_image(grid: String) -> Image:
+	var g: Dictionary = _grids[grid]
+	return Image.create_from_data(int(g.w), int(g.h), false, Image.FORMAT_L8, water_bytes if grid == "water" else _grid(grid))
 
-func trail_texture() -> ImageTexture:
-	if _trail_tex == null and not trail_bytes.is_empty():
-		var img := Image.create_from_data(water_size.x, water_size.y, false, Image.FORMAT_L8, trail_bytes)
-		_trail_tex = ImageTexture.create_from_image(img)
-	return _trail_tex
-
-func height_texture() -> ImageTexture:
-	if _height_tex == null and not height_bytes.is_empty():
-		var img := Image.create_from_data(water_size.x, water_size.y, false, Image.FORMAT_L8, height_bytes)
-		_height_tex = ImageTexture.create_from_image(img)
-	return _height_tex
+func grid_texture(grid: String) -> ImageTexture:
+	if not _textures.has(grid):
+		_textures[grid] = ImageTexture.create_from_image(grid_image(grid))
+	return _textures[grid]
 
 func biome_index(name: String) -> int:
 	return biomes.find(name) + 1
-
-func water_texture() -> ImageTexture:
-	if _water_tex == null and not water_bytes.is_empty():
-		var img := Image.create_from_data(water_size.x, water_size.y, false, Image.FORMAT_L8, water_bytes)
-		_water_tex = ImageTexture.create_from_image(img)
-	return _water_tex
 
 func chunk_px() -> int:
 	return chunk_size * tile_size
@@ -188,8 +146,8 @@ func read_chunk(c: Vector2i, files: Array[FileAccess]) -> Dictionary:
 	var info := p.slice(at, at + cells)
 	at += cells
 	var nrects := p.decode_u16(at)
-	var rects := p.slice(at + 2, at + 2 + nrects * 4)
-	at += 2 + nrects * 4
+	var rects := p.slice(at + 2, at + 2 + nrects * 8)
+	at += 2 + nrects * 8
 	var nj := p.decode_u32(at)
 	var objects: Array = []
 	if nj > 0:

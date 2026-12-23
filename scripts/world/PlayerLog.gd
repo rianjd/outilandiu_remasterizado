@@ -54,72 +54,6 @@ static func _count(type: String, data: Dictionary, qty: float) -> void:
 			var key := "%s:%s" % [type, str(data[k])]
 			c[key] = float(c.get(key, 0.0)) + qty
 			break
-	_fame(type, data, qty)
-
-# ─── Fama: índice leve para a matriz ─────────────────────────────────────────
-# Cada ação com peso soma em GameData.player_fame[vila] (good/bad e por tipo).
-# Consulta é O(vilas): renown("x") junta a fama da vila com a das aliadas
-# (mesma região, ou world_flag "ally_a_b"), com peso menor — o rei de uma
-# cidade sabe o que você fez na cidade aliada sem varrer o registro.
-const FAME := {
-	"kill": 1.0, "boss_kill": 6.0, "saved_npc": 4.0, "helped": 2.0, "request_paid": 2.0,
-	"deal": 1.0, "harvest": 0.1, "fed_village": 3.0,
-	"theft": -3.0, "npc_dead": -10.0, "crime_reported": -2.0, "escort_fled": -3.0,
-	"npc_hurt_by_player": -1.0,
-}
-const ALLY_WEIGHT := 0.5
-const FAR_WEIGHT := 0.1
-
-static func _fame(type: String, data: Dictionary, qty: float) -> void:
-	var w := float(FAME.get(type, 0.0))
-	if type == "quest" and str(data.get("status", "")) in ["done", "completed"]:
-		w = 5.0
-	if w == 0.0:
-		return
-	var vid := str(data.get("village", place))
-	if not _villages().has(vid):
-		return
-	var f: Dictionary = GameData.player_fame.get(vid, {})
-	var amt := w * (qty if type == "harvest" else 1.0)
-	var k := "good" if amt > 0 else "bad"
-	f[k] = snappedf(float(f.get(k, 0.0)) + absf(amt), 0.01)
-	f[type] = int(f.get(type, 0)) + 1
-	GameData.player_fame[vid] = f
-
-static func _villages() -> Dictionary:
-	var v = GameData.world_manifest().get("villages", {})
-	return v if v is Dictionary else {}
-
-static func allied(a: String, b: String) -> bool:
-	return WorldMemory.allied(a, b)
-
-# Fama vista de uma vila: {"good", "bad", "score", "from": vila que mais pesou, "deed": ato mais comum}
-static func renown(vid: String) -> Dictionary:
-	var good := 0.0
-	var bad := 0.0
-	var top := ""
-	var top_v := 0.0
-	var deeds := {}
-	for other in GameData.player_fame:
-		var w := 1.0 if other == vid else (ALLY_WEIGHT if allied(vid, str(other)) else FAR_WEIGHT)
-		var f: Dictionary = GameData.player_fame[other]
-		var g := float(f.get("good", 0.0)) * w
-		var b := float(f.get("bad", 0.0)) * w
-		good += g
-		bad += b
-		if g + b > top_v:
-			top_v = g + b
-			top = str(other)
-		for t in f:
-			if t != "good" and t != "bad":
-				deeds[t] = float(deeds.get(t, 0.0)) + float(f[t]) * w
-	var deed := ""
-	var dv := 0.0
-	for t in deeds:
-		if deeds[t] > dv:
-			dv = deeds[t]
-			deed = str(t)
-	return {"good": snappedf(good, 0.1), "bad": snappedf(bad, 0.1), "score": snappedf(good - bad, 0.1), "from": top, "deed": deed}
 
 # ─── Tags: memória permanente de ações especiais ─────────────────────────────
 # Toda entrada marca "tipo:id" (e "tipo:ref") e as "tags" que o JSON deu
@@ -130,12 +64,17 @@ static func _tag(type: String, data: Dictionary) -> void:
 	for k in ["id", "ref"]:
 		if data.has(k):
 			list.append("%s:%s" % [type, str(data[k])])
+	var nova := false             # primeira vez nesta vida
 	for t in list:
 		var r: Dictionary = GameData.player_tags.get(str(t), {"n": 0, "first": day})
+		nova = nova or int(r.get("vida", 0)) != GameData.life
+		r["vida"] = GameData.life
 		r["n"] = int(r.n) + 1
 		r["last"] = day
 		r["place"] = place
 		GameData.player_tags[str(t)] = r
+	if nova:
+		Discovery.confere()
 
 static func has_tag(t: String) -> bool:
 	return GameData.player_tags.has(t)
@@ -177,6 +116,12 @@ static func _npc(id) -> String:
 			return d.display_name
 	return str(id)
 
+const QUEST_PT := {"active": "Anotou no diário", "done": "Concluiu", "failed": "Falhou"}
+
+static func _quest(d: Dictionary) -> String:
+	var id := str(d.get("quest", ""))
+	return str(d.get("title", QuestDB.get_quest(id).get("title", id)))
+
 static func describe(e: Dictionary) -> String:
 	var d: Dictionary = e.get("d", {})
 	var q := float(e.get("q", 1.0))
@@ -209,18 +154,27 @@ static func describe(e: Dictionary) -> String:
 		"plant": s = "Plantou trigo"
 		"harvest": s = "Colheu trigo"
 		"sleep": s = "Dormiu %d h" % roundi(float(d.get("hours", 0.0)))
+		"found_point": s = "Achou um lugar: %s" % str(d.get("kind", ""))
 		"map_open": s = "Abriu o mapa"
 		"npc_dead": s = "Matou %s" % _npc(d.get("npc", ""))
 		"npc_said": s = "%s disse: \"%s\"" % [_npc(d.get("npc", "")), str(d.get("text", ""))]
+		"descoberta", "conhecimento", "conexao": s = Discovery.dados()[str(e.t)][str(d.ref)].nome
+		"asked_flux": s = "Perguntou do Fluxo a %s" % _npc(d.get("npc", ""))
+		"estranhou": s = "%s estranhou uma pergunta sua" % _npc(d.get("npc", ""))
+		"laco": s = "Soube que %s e %s são ligados (%s)" % [_npc(d.get("npc", "")), _npc(d.get("other", "")), str(d.get("kind", ""))]
+		"lembranca": s = "Ouviu de %s uma lembrança de %s" % [_npc(d.get("npc", "")), _npc(d.get("other", ""))]
 		"theft": s = "Roubou de %s%s" % [_npc(d.get("npc", "")), " (pego!)" if d.get("caught", false) else ""]
 		"crime_unseen": s = "Crime sem testemunha (%s)" % str(d.get("reason", ""))
 		"crime_reported": s = "Foi denunciado (%s)" % str(d.get("reason", ""))
 		"saved_npc": s = "Salvou %s" % _npc(d.get("npc", ""))
 		"introduced": s = "Disse o nome a %s" % _npc(d.get("npc", ""))
 		"helped": s = "Ajudou %s" % _npc(d.get("npc", ""))
+		"promise_made": s = "Prometeu %d %s a %s" % [int(d.get("qty", 1)), item, _npc(d.get("npc", ""))]
+		"promise_broken": s = "Quebrou a promessa feita a %s" % _npc(d.get("npc", ""))
+		"promise_dropped": s = "Avisou %s que não vai cumprir" % _npc(d.get("npc", ""))
 		"fed_village": s = "Vendeu comida a %s na fome" % WorldMemory.place_name(str(d.get("village", "")))
-		"quest": s = "Missão %s: %s" % [str(d.get("quest", "")), str(d.get("status", ""))]
-		"quest_done": s = "Concluiu a missão %s" % str(d.get("quest", ""))
+		"quest": s = "%s: %s" % [QUEST_PT.get(str(d.get("status", "")), "Missão"), _quest(d)]
+		"quest_done": s = "Concluiu a missão %s" % _quest(d)
 		"learned_fact": s = "Descobriu: %s" % str(d.get("title", ""))
 		"request_paid": s = "Recebeu %d moedas por um pedido" % int(d.get("coins", 0))
 		"rep": s = "Reputação em %s: %+d (%s)" % [WorldMemory.place_name(str(d.get("village", ""))), int(q), str(d.get("reason", ""))]

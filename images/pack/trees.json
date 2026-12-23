@@ -7,6 +7,7 @@
    "kind": "tree",
    "size": 11060,
    "snow": false,
+   "leaf": "5d8264",
    "rect": [
     0,
     0,
@@ -37,6 +38,7 @@
    "kind": "tree",
    "size": 9249,
    "snow": false,
+   "leaf": "5f8063",
    "rect": [
     151,
     0,
@@ -67,6 +69,7 @@
    "kind": "tree",
    "size": 5993,
    "snow": false,
+   "leaf": "5c8164",
    "rect": [
     311,
     0,
@@ -97,6 +100,7 @@
    "kind": "tree",
    "size": 5114,
    "snow": false,
+   "leaf": "608365",
    "rect": [
     437,
     0,
@@ -127,6 +131,7 @@
    "kind": "tree",
    "size": 4303,
    "snow": false,
+   "leaf": "608164",
    "rect": [
     563,
     0,
@@ -157,6 +162,7 @@
    "kind": "tree",
    "size": 8481,
    "snow": false,
+   "leaf": "597961",
    "rect": [
     678,
     0,
@@ -187,6 +193,7 @@
    "kind": "pine",
    "size": 908,
    "snow": false,
+   "leaf": "688a66",
    "rect": [
     839,
     0,
@@ -217,6 +224,7 @@
    "kind": "pine",
    "size": 1136,
    "snow": false,
+   "leaf": "668a66",
    "rect": [
     914,
     0,
@@ -247,6 +255,7 @@
    "kind": "tree",
    "size": 11060,
    "snow": false,
+   "leaf": "97864b",
    "rect": [
     0,
     191,
@@ -277,6 +286,7 @@
    "kind": "tree",
    "size": 9249,
    "snow": false,
+   "leaf": "9a894f",
    "rect": [
     151,
     191,
@@ -307,6 +317,7 @@
    "kind": "tree",
    "size": 5993,
    "snow": false,
+   "leaf": "96844a",
    "rect": [
     311,
     191,
@@ -337,6 +348,7 @@
    "kind": "tree",
    "size": 5114,
    "snow": false,
+   "leaf": "9a894b",
    "rect": [
     437,
     191,
@@ -367,6 +379,7 @@
    "kind": "tree",
    "size": 4303,
    "snow": false,
+   "leaf": "98874a",
    "rect": [
     563,
     191,
@@ -397,6 +410,7 @@
    "kind": "tree",
    "size": 8481,
    "snow": false,
+   "leaf": "968549",
    "rect": [
     678,
     191,
@@ -427,6 +441,7 @@
    "kind": "pine",
    "size": 908,
    "snow": false,
+   "leaf": "9c8c4e",
    "rect": [
     839,
     191,
@@ -457,6 +472,7 @@
    "kind": "pine",
    "size": 1136,
    "snow": false,
+   "leaf": "9d8c50",
    "rect": [
     914,
     191,
@@ -487,6 +503,7 @@
    "kind": "tree",
    "size": 11060,
    "snow": false,
+   "leaf": "43614f",
    "rect": [
     0,
     382,
@@ -517,6 +534,7 @@
    "kind": "tree",
    "size": 11060,
    "snow": true,
+   "leaf": "9ca8ab",
    "rect": [
     151,
     382,
@@ -547,6 +565,7 @@
    "kind": "tree",
    "size": 9246,
    "snow": false,
+   "leaf": "456051",
    "rect": [
     302,
     382,
@@ -577,6 +596,7 @@
    "kind": "tree",
    "size": 9246,
    "snow": true,
+   "leaf": "93a0a7",
    "rect": [
     461,
     382,
@@ -607,6 +627,7 @@
    "kind": "tree",
    "size": 5993,
    "snow": false,
+   "leaf": "43604f",
    "rect": [
     620,
     382,
@@ -637,6 +658,7 @@
    "kind": "tree",
    "size": 5993,
    "snow": true,
+   "leaf": "93a1a3",
    "rect": [
     746,
     382,
@@ -667,6 +689,7 @@
    "kind": "tree",
    "size": 5114,
    "snow": false,
+   "leaf": "456151",
    "rect": [
     872,
     382,
@@ -697,6 +720,7 @@
    "kind": "tree",
    "size": 5114,
    "snow": true,
+   "leaf": "8d9ca0",
    "rect": [
     0,
     573,
@@ -727,6 +751,7 @@
    "kind": "tree",
    "size": 4303,
    "snow": false,
+   "leaf": "456051",
    "rect": [
     126,
     573,
@@ -757,6 +782,7 @@
    "kind": "tree",
    "size": 4303,
    "snow": true,
+   "leaf": "89989c",
    "rect": [
     241,
     573,
@@ -787,6 +813,7 @@
    "kind": "tree",
    "size": 8481,
    "snow": false,
+   "leaf": "425c4f",
    "rect": [
     356,
     573,
@@ -817,6 +844,7 @@
    "kind": "tree",
    "size": 8481,
    "snow": true,
+   "leaf": "9ca9b3",
    "rect": [
     517,
     573,
@@ -847,6 +875,7 @@
    "kind": "pine",
    "size": 908,
    "snow": false,
+   "leaf": "486553",
    "rect": [
     678,
     573,
@@ -877,6 +906,7 @@
    "kind": "pine",
    "size": 908,
    "snow": true,
+   "leaf": "a3b0b4",
    "rect": [
     753,
     573,
@@ -907,6 +937,7 @@
    "kind": "pine",
    "size": 1136,
    "snow": false,
+   "leaf": "486652",
    "rect": [
     828,
     573,
@@ -937,6 +968,7 @@
    "kind": "pine",
    "size": 1136,
    "snow": true,
+   "leaf": "a6b4b9",
    "rect": [
     904,
     573,
@@ -967,6 +999,7 @@
    "kind": "tree",
    "size": 11060,
    "snow": false,
+   "leaf": "bb855b",
    "rect": [
     0,
     700,
@@ -997,6 +1030,7 @@
    "kind": "tree",
    "size": 9249,
    "snow": false,
+   "leaf": "bb855b",
    "rect": [
     151,
     700,
@@ -1027,6 +1061,7 @@
    "kind": "tree",
    "size": 5993,
    "snow": false,
+   "leaf": "bb865c",
    "rect": [
     311,
     700,
@@ -1057,6 +1092,7 @@
    "kind": "tree",
    "size": 5114,
    "snow": false,
+   "leaf": "bb865c",
    "rect": [
     437,
     700,
@@ -1087,6 +1123,7 @@
    "kind": "tree",
    "size": 4303,
    "snow": false,
+   "leaf": "bb865c",
    "rect": [
     563,
     700,
@@ -1117,6 +1154,7 @@
    "kind": "tree",
    "size": 8481,
    "snow": false,
+   "leaf": "ba865c",
    "rect": [
     678,
     700,
@@ -1147,6 +1185,7 @@
    "kind": "pine",
    "size": 908,
    "snow": false,
+   "leaf": "bb855b",
    "rect": [
     839,
     700,
@@ -1177,6 +1216,7 @@
    "kind": "pine",
    "size": 1136,
    "snow": false,
+   "leaf": "bb855b",
    "rect": [
     914,
     700,
@@ -1207,6 +1247,7 @@
    "kind": "tree",
    "size": 11060,
    "snow": false,
+   "leaf": "637432",
    "rect": [
     0,
     891,
@@ -1237,6 +1278,7 @@
    "kind": "tree",
    "size": 9249,
    "snow": false,
+   "leaf": "647235",
    "rect": [
     151,
     891,
@@ -1267,6 +1309,7 @@
    "kind": "tree",
    "size": 5993,
    "snow": false,
+   "leaf": "617331",
    "rect": [
     311,
     891,
@@ -1297,6 +1340,7 @@
    "kind": "tree",
    "size": 5114,
    "snow": false,
+   "leaf": "657434",
    "rect": [
     437,
     891,
@@ -1327,6 +1371,7 @@
    "kind": "tree",
    "size": 4303,
    "snow": false,
+   "leaf": "637333",
    "rect": [
     563,
     891,
@@ -1357,6 +1402,7 @@
    "kind": "tree",
    "size": 8481,
    "snow": false,
+   "leaf": "5b6b34",
    "rect": [
     678,
     891,
@@ -1387,6 +1433,7 @@
    "kind": "pine",
    "size": 908,
    "snow": false,
+   "leaf": "6f7c34",
    "rect": [
     839,
     891,
@@ -1417,6 +1464,7 @@
    "kind": "pine",
    "size": 1136,
    "snow": false,
+   "leaf": "6f7c34",
    "rect": [
     914,
     891,
@@ -1447,6 +1495,7 @@
    "kind": "tree",
    "size": 5080,
    "snow": false,
+   "leaf": "ab5124",
    "rect": [
     0,
     1082,
@@ -1477,6 +1526,7 @@
    "kind": "tree",
    "size": 6631,
    "snow": false,
+   "leaf": "307e84",
    "rect": [
     104,
     1082,
@@ -1507,6 +1557,7 @@
    "kind": "tree",
    "size": 3382,
    "snow": false,
+   "leaf": "a37025",
    "rect": [
     230,
     1082,
@@ -1526,8 +1577,8 @@
      20
     ],
     "base": [
-     7,
-     17
+     8,
+     16
     ]
    }
   },
@@ -1537,6 +1588,7 @@
    "kind": "pine",
    "size": 1913,
    "snow": false,
+   "leaf": "566647",
    "rect": [
     307,
     1082,
@@ -1557,7 +1609,7 @@
     ],
     "base": [
      8,
-     19
+     18
     ]
    }
   },
@@ -1567,6 +1619,7 @@
    "kind": "pine",
    "size": 1913,
    "snow": false,
+   "leaf": "566647",
    "rect": [
     375,
     1082,
@@ -1587,7 +1640,7 @@
     ],
     "base": [
      8,
-     19
+     18
     ]
    }
   },
@@ -1597,6 +1650,7 @@
    "kind": "pine",
    "size": 1913,
    "snow": false,
+   "leaf": "566647",
    "rect": [
     443,
     1082,
@@ -1617,7 +1671,7 @@
     ],
     "base": [
      8,
-     19
+     18
     ]
    }
   },
@@ -1627,6 +1681,7 @@
    "kind": "tree",
    "size": 20260,
    "snow": false,
+   "leaf": "817826",
    "rect": [
     511,
     1082,
@@ -1646,8 +1701,1434 @@
      53
     ],
     "base": [
-     29,
+     28,
      50
+    ]
+   }
+  },
+  {
+   "id": "gold_tree0",
+   "color": "gold",
+   "kind": "tree",
+   "size": 18952,
+   "snow": false,
+   "leaf": "af9154",
+   "rect": [
+    747,
+    1082,
+    103,
+    184
+   ],
+   "base": [
+    41,
+    166
+   ],
+   "canopy_y": 171,
+   "stump": {
+    "rect": [
+     852,
+     1241,
+     26,
+     25
+    ],
+    "base": [
+     12,
+     22
+    ]
+   }
+  },
+  {
+   "id": "sage_tree0",
+   "color": "sage",
+   "kind": "tree",
+   "size": 18952,
+   "snow": false,
+   "leaf": "907e54",
+   "rect": [
+    880,
+    1082,
+    103,
+    184
+   ],
+   "base": [
+    41,
+    166
+   ],
+   "canopy_y": 171,
+   "stump": {
+    "rect": [
+     985,
+     1241,
+     26,
+     25
+    ],
+    "base": [
+     12,
+     22
+    ]
+   }
+  },
+  {
+   "id": "forest_tree0",
+   "color": "forest",
+   "kind": "tree",
+   "size": 14339,
+   "snow": false,
+   "leaf": "4c724c",
+   "rect": [
+    0,
+    1268,
+    148,
+    224
+   ],
+   "base": [
+    75,
+    220
+   ],
+   "canopy_y": 133,
+   "stump": {
+    "rect": [
+     150,
+     1467,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "forest_tree1",
+   "color": "forest",
+   "kind": "tree",
+   "size": 11558,
+   "snow": false,
+   "leaf": "4f734c",
+   "rect": [
+    190,
+    1268,
+    118,
+    203
+   ],
+   "base": [
+    62,
+    200
+   ],
+   "canopy_y": 130,
+   "stump": {
+    "rect": [
+     310,
+     1446,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "forest_tree2",
+   "color": "forest",
+   "kind": "tree",
+   "size": 8890,
+   "snow": false,
+   "leaf": "466949",
+   "rect": [
+    350,
+    1268,
+    119,
+    141
+   ],
+   "base": [
+    63,
+    138
+   ],
+   "canopy_y": 88,
+   "stump": {
+    "rect": [
+     471,
+     1384,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "forest_tree3",
+   "color": "forest",
+   "kind": "tree",
+   "size": 2482,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    511,
+    1268,
+    68,
+    132
+   ],
+   "base": [
+    43,
+    127
+   ],
+   "canopy_y": 127,
+   "stump": {
+    "rect": [
+     581,
+     1375,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "meadow_tree0",
+   "color": "meadow",
+   "kind": "tree",
+   "size": 9257,
+   "snow": false,
+   "leaf": "969572",
+   "rect": [
+    621,
+    1268,
+    118,
+    150
+   ],
+   "base": [
+    62,
+    147
+   ],
+   "canopy_y": 103,
+   "stump": {
+    "rect": [
+     741,
+     1393,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "meadow_tree1",
+   "color": "meadow",
+   "kind": "tree",
+   "size": 5114,
+   "snow": false,
+   "leaf": "9aac7e",
+   "rect": [
+    781,
+    1268,
+    84,
+    110
+   ],
+   "base": [
+    45,
+    107
+   ],
+   "canopy_y": 75,
+   "stump": {
+    "rect": [
+     867,
+     1353,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "meadow_tree2",
+   "color": "meadow",
+   "kind": "tree",
+   "size": 8481,
+   "snow": false,
+   "leaf": "909c5c",
+   "rect": [
+    0,
+    1494,
+    119,
+    125
+   ],
+   "base": [
+    63,
+    122
+   ],
+   "canopy_y": 87,
+   "stump": {
+    "rect": [
+     121,
+     1594,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "meadow_tree3",
+   "color": "meadow",
+   "kind": "tree",
+   "size": 4303,
+   "snow": false,
+   "leaf": "959671",
+   "rect": [
+    161,
+    1494,
+    73,
+    99
+   ],
+   "base": [
+    35,
+    96
+   ],
+   "canopy_y": 75,
+   "stump": {
+    "rect": [
+     236,
+     1568,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "darkwood_tree0",
+   "color": "darkwood",
+   "kind": "tree",
+   "size": 7689,
+   "snow": false,
+   "leaf": "384a4a",
+   "rect": [
+    276,
+    1494,
+    84,
+    207
+   ],
+   "base": [
+    44,
+    204
+   ],
+   "canopy_y": 111,
+   "stump": {
+    "rect": [
+     362,
+     1676,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "darkwood_tree1",
+   "color": "darkwood",
+   "kind": "tree",
+   "size": 11894,
+   "snow": false,
+   "leaf": "374848",
+   "rect": [
+    402,
+    1494,
+    109,
+    237
+   ],
+   "base": [
+    59,
+    234
+   ],
+   "canopy_y": 141,
+   "stump": {
+    "rect": [
+     513,
+     1706,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "darkwood_tree2",
+   "color": "darkwood",
+   "kind": "tree",
+   "size": 4639,
+   "snow": false,
+   "leaf": "222c34",
+   "rect": [
+    553,
+    1494,
+    131,
+    191
+   ],
+   "base": [
+    55,
+    186
+   ],
+   "canopy_y": 186,
+   "stump": {
+    "rect": [
+     686,
+     1660,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "darkwood_tree3",
+   "color": "darkwood",
+   "kind": "tree",
+   "size": 3109,
+   "snow": false,
+   "leaf": "314143",
+   "rect": [
+    726,
+    1494,
+    47,
+    144
+   ],
+   "base": [
+    23,
+    141
+   ],
+   "canopy_y": 106,
+   "stump": {
+    "rect": [
+     775,
+     1613,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "cursed_tree0",
+   "color": "cursed",
+   "kind": "tree",
+   "size": 3254,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    815,
+    1494,
+    151,
+    86
+   ],
+   "base": [
+    125,
+    82
+   ],
+   "canopy_y": 81,
+   "stump": {
+    "rect": [
+     968,
+     1555,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "cursed_tree1",
+   "color": "cursed",
+   "kind": "tree",
+   "size": 3440,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    0,
+    1733,
+    107,
+    116
+   ],
+   "base": [
+    40,
+    112
+   ],
+   "canopy_y": 112,
+   "stump": {
+    "rect": [
+     109,
+     1824,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "cursed_tree2",
+   "color": "cursed",
+   "kind": "tree",
+   "size": 3265,
+   "snow": false,
+   "leaf": "6a5e6a",
+   "rect": [
+    149,
+    1733,
+    66,
+    116
+   ],
+   "base": [
+    33,
+    111
+   ],
+   "canopy_y": 111,
+   "stump": {
+    "rect": [
+     217,
+     1824,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "cursed_tree3",
+   "color": "cursed",
+   "kind": "tree",
+   "size": 1285,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    257,
+    1733,
+    63,
+    81
+   ],
+   "base": [
+    35,
+    76
+   ],
+   "canopy_y": 77,
+   "stump": {
+    "rect": [
+     322,
+     1789,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "hills_tree0",
+   "color": "hills",
+   "kind": "tree",
+   "size": 13142,
+   "snow": false,
+   "leaf": "ab8245",
+   "rect": [
+    362,
+    1733,
+    189,
+    115
+   ],
+   "base": [
+    97,
+    112
+   ],
+   "canopy_y": 94,
+   "stump": {
+    "rect": [
+     553,
+     1823,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "hills_tree1",
+   "color": "hills",
+   "kind": "tree",
+   "size": 10889,
+   "snow": false,
+   "leaf": "a86945",
+   "rect": [
+    593,
+    1733,
+    141,
+    142
+   ],
+   "base": [
+    85,
+    139
+   ],
+   "canopy_y": 101,
+   "stump": {
+    "rect": [
+     736,
+     1850,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "hills_tree2",
+   "color": "hills",
+   "kind": "tree",
+   "size": 6957,
+   "snow": false,
+   "leaf": "637142",
+   "rect": [
+    776,
+    1733,
+    110,
+    110
+   ],
+   "base": [
+    40,
+    107
+   ],
+   "canopy_y": 77,
+   "stump": {
+    "rect": [
+     888,
+     1818,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "hills_tree3",
+   "color": "hills",
+   "kind": "tree",
+   "size": 4303,
+   "snow": false,
+   "leaf": "b68c4a",
+   "rect": [
+    0,
+    1877,
+    73,
+    99
+   ],
+   "base": [
+    35,
+    96
+   ],
+   "canopy_y": 75,
+   "stump": {
+    "rect": [
+     75,
+     1951,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "redland_tree0",
+   "color": "redland",
+   "kind": "tree",
+   "size": 4650,
+   "snow": false,
+   "leaf": "9f814e",
+   "rect": [
+    115,
+    1877,
+    123,
+    127
+   ],
+   "base": [
+    97,
+    122
+   ],
+   "canopy_y": 120,
+   "stump": {
+    "rect": [
+     240,
+     1979,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "redland_tree1",
+   "color": "redland",
+   "kind": "tree",
+   "size": 2233,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    280,
+    1877,
+    112,
+    91
+   ],
+   "base": [
+    68,
+    86
+   ],
+   "canopy_y": 86,
+   "stump": {
+    "rect": [
+     394,
+     1943,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "redland_tree2",
+   "color": "redland",
+   "kind": "tree",
+   "size": 3534,
+   "snow": false,
+   "leaf": "ab6c47",
+   "rect": [
+    434,
+    1877,
+    108,
+    96
+   ],
+   "base": [
+    86,
+    91
+   ],
+   "canopy_y": 90,
+   "stump": {
+    "rect": [
+     544,
+     1948,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "redland_tree3",
+   "color": "redland",
+   "kind": "tree",
+   "size": 5536,
+   "snow": false,
+   "leaf": "9f814e",
+   "rect": [
+    584,
+    1877,
+    133,
+    178
+   ],
+   "base": [
+    38,
+    173
+   ],
+   "canopy_y": 172,
+   "stump": {
+    "rect": [
+     719,
+     2030,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "desert_tree0",
+   "color": "desert",
+   "kind": "tree",
+   "size": 1859,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    759,
+    1877,
+    90,
+    67
+   ],
+   "base": [
+    66,
+    62
+   ],
+   "canopy_y": 62,
+   "stump": {
+    "rect": [
+     851,
+     1919,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "desert_tree1",
+   "color": "desert",
+   "kind": "tree",
+   "size": 1072,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    891,
+    1877,
+    82,
+    53
+   ],
+   "base": [
+    24,
+    48
+   ],
+   "canopy_y": 49,
+   "stump": {
+    "rect": [
+     975,
+     1905,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "desert_tree2",
+   "color": "desert",
+   "kind": "tree",
+   "size": 1756,
+   "snow": false,
+   "leaf": "a48f5f",
+   "rect": [
+    0,
+    2057,
+    78,
+    69
+   ],
+   "base": [
+    58,
+    64
+   ],
+   "canopy_y": 65,
+   "stump": {
+    "rect": [
+     80,
+     2101,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "ash_tree0",
+   "color": "ash",
+   "kind": "tree",
+   "size": 2362,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    120,
+    2057,
+    106,
+    124
+   ],
+   "base": [
+    33,
+    119
+   ],
+   "canopy_y": 119,
+   "stump": {
+    "rect": [
+     228,
+     2156,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "ash_tree1",
+   "color": "ash",
+   "kind": "tree",
+   "size": 1707,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    268,
+    2057,
+    65,
+    68
+   ],
+   "base": [
+    35,
+    64
+   ],
+   "canopy_y": 64,
+   "stump": {
+    "rect": [
+     335,
+     2100,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "ash_tree2",
+   "color": "ash",
+   "kind": "tree",
+   "size": 3908,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    375,
+    2057,
+    136,
+    167
+   ],
+   "base": [
+    24,
+    162
+   ],
+   "canopy_y": 160,
+   "stump": {
+    "rect": [
+     513,
+     2199,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "ash_tree3",
+   "color": "ash",
+   "kind": "tree",
+   "size": 2270,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    553,
+    2057,
+    88,
+    95
+   ],
+   "base": [
+    21,
+    90
+   ],
+   "canopy_y": 91,
+   "stump": {
+    "rect": [
+     643,
+     2127,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "rock_pine0",
+   "color": "rock",
+   "kind": "pine",
+   "size": 1913,
+   "snow": false,
+   "leaf": "50604e",
+   "rect": [
+    683,
+    2057,
+    47,
+    92
+   ],
+   "base": [
+    21,
+    89
+   ],
+   "canopy_y": 76,
+   "stump": {
+    "rect": [
+     732,
+     2124,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "rock_pine1",
+   "color": "rock",
+   "kind": "pine",
+   "size": 4304,
+   "snow": false,
+   "leaf": "51614e",
+   "rect": [
+    772,
+    2057,
+    78,
+    96
+   ],
+   "base": [
+    38,
+    89
+   ],
+   "canopy_y": 91,
+   "stump": {
+    "rect": [
+     852,
+     2128,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "rock_tree2",
+   "color": "rock",
+   "kind": "tree",
+   "size": 2895,
+   "snow": false,
+   "leaf": "617157",
+   "rect": [
+    892,
+    2057,
+    78,
+    92
+   ],
+   "base": [
+    58,
+    87
+   ],
+   "canopy_y": 87,
+   "stump": {
+    "rect": [
+     972,
+     2124,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "rock_tree3",
+   "color": "rock",
+   "kind": "tree",
+   "size": 1465,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    0,
+    2226,
+    59,
+    80
+   ],
+   "base": [
+    37,
+    75
+   ],
+   "canopy_y": 76,
+   "stump": {
+    "rect": [
+     61,
+     2281,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "rock_tree4",
+   "color": "rock",
+   "kind": "tree",
+   "size": 4303,
+   "snow": false,
+   "leaf": "5c6c54",
+   "rect": [
+    101,
+    2226,
+    73,
+    99
+   ],
+   "base": [
+    39,
+    96
+   ],
+   "canopy_y": 75,
+   "stump": {
+    "rect": [
+     176,
+     2300,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "snow_pine10",
+   "color": "snow",
+   "kind": "pine",
+   "size": 3102,
+   "snow": false,
+   "leaf": "828a91",
+   "rect": [
+    216,
+    2226,
+    47,
+    136
+   ],
+   "base": [
+    23,
+    133
+   ],
+   "canopy_y": 110,
+   "stump": {
+    "rect": [
+     265,
+     2337,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "snow_tree11",
+   "color": "snow",
+   "kind": "tree",
+   "size": 2577,
+   "snow": false,
+   "leaf": "",
+   "rect": [
+    305,
+    2226,
+    94,
+    129
+   ],
+   "base": [
+    44,
+    124
+   ],
+   "canopy_y": 124,
+   "stump": {
+    "rect": [
+     401,
+     2330,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "snow_tree12",
+   "color": "snow",
+   "kind": "tree",
+   "size": 5223,
+   "snow": false,
+   "leaf": "869096",
+   "rect": [
+    441,
+    2226,
+    86,
+    128
+   ],
+   "base": [
+    38,
+    125
+   ],
+   "canopy_y": 75,
+   "stump": {
+    "rect": [
+     529,
+     2329,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "snow_pine13",
+   "color": "snow",
+   "kind": "pine",
+   "size": 1913,
+   "snow": false,
+   "leaf": "828a91",
+   "rect": [
+    569,
+    2226,
+    47,
+    92
+   ],
+   "base": [
+    23,
+    89
+   ],
+   "canopy_y": 76,
+   "stump": {
+    "rect": [
+     618,
+     2293,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "swamp_tree0",
+   "color": "swamp",
+   "kind": "tree",
+   "size": 21681,
+   "snow": false,
+   "leaf": "687545",
+   "rect": [
+    658,
+    2226,
+    179,
+    182
+   ],
+   "base": [
+    99,
+    177
+   ],
+   "canopy_y": 154,
+   "stump": {
+    "rect": [
+     839,
+     2383,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "swamp_tree1",
+   "color": "swamp",
+   "kind": "tree",
+   "size": 9689,
+   "snow": false,
+   "leaf": "5a683d",
+   "rect": [
+    0,
+    2410,
+    119,
+    169
+   ],
+   "base": [
+    63,
+    164
+   ],
+   "canopy_y": 164,
+   "stump": {
+    "rect": [
+     121,
+     2554,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "swamp_tree2",
+   "color": "swamp",
+   "kind": "tree",
+   "size": 3208,
+   "snow": false,
+   "leaf": "3e4b30",
+   "rect": [
+    161,
+    2410,
+    102,
+    131
+   ],
+   "base": [
+    68,
+    126
+   ],
+   "canopy_y": 127,
+   "stump": {
+    "rect": [
+     265,
+     2516,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
+    ]
+   }
+  },
+  {
+   "id": "swamp_tree3",
+   "color": "swamp",
+   "kind": "tree",
+   "size": 5949,
+   "snow": false,
+   "leaf": "616f40",
+   "rect": [
+    305,
+    2410,
+    83,
+    142
+   ],
+   "base": [
+    54,
+    137
+   ],
+   "canopy_y": 137,
+   "stump": {
+    "rect": [
+     390,
+     2527,
+     38,
+     25
+    ],
+    "base": [
+     17,
+     22
     ]
    }
   }

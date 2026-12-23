@@ -1,0 +1,245 @@
+{
+ "res": 1,
+ "sheet": "rua_velmora.png",
+ "night": "rua_velmora_night.png",
+ "variants": [
+  {
+   "id": "luz_cristal_mago",
+   "width": 25,
+   "rect": [
+    0,
+    0,
+    25,
+    69
+   ],
+   "base": [
+    10,
+    65
+   ],
+   "foot": [
+    18,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -53
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "astrolabio",
+   "width": 95,
+   "rect": [
+    27,
+    0,
+    95,
+    132
+   ],
+   "base": [
+    47,
+    107
+   ],
+   "foot": [
+    88,
+    40
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "pilha_livros",
+   "width": 40,
+   "rect": [
+    124,
+    0,
+    40,
+    33
+   ],
+   "base": [
+    16,
+    27
+   ],
+   "foot": [
+    34,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "relogio_sol",
+   "width": 34,
+   "rect": [
+    166,
+    0,
+    34,
+    40
+   ],
+   "base": [
+    16,
+    30
+   ],
+   "foot": [
+    34,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "globo",
+   "width": 30,
+   "rect": [
+    202,
+    0,
+    30,
+    50
+   ],
+   "base": [
+    12,
+    44
+   ],
+   "foot": [
+    26,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_mago",
+   "width": 58,
+   "rect": [
+    234,
+    0,
+    58,
+    32
+   ],
+   "base": [
+    27,
+    28
+   ],
+   "foot": [
+    50,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "caldeirao",
+   "width": 40,
+   "rect": [
+    294,
+    0,
+    40,
+    42
+   ],
+   "base": [
+    16,
+    33
+   ],
+   "foot": [
+    34,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "estante_rua",
+   "width": 40,
+   "rect": [
+    336,
+    0,
+    40,
+    52
+   ],
+   "base": [
+    17,
+    48
+   ],
+   "foot": [
+    36,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cristais",
+   "width": 35,
+   "rect": [
+    378,
+    0,
+    35,
+    40
+   ],
+   "base": [
+    14,
+    35
+   ],
+   "foot": [
+    34,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cerca_runa",
+   "width": 82,
+   "rect": [
+    415,
+    0,
+    82,
+    36
+   ],
+   "base": [
+    42,
+    32
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

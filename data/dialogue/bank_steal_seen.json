@@ -1,156 +1,156 @@
 {
-  "intent": "steal_seen",
-  "count": 15,
-  "entries": [
-    {
-      "id": "seen_01",
-      "intent": "steal_seen",
-      "text": "Eu vi você roubando, sim!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_02",
-      "intent": "steal_seen",
-      "text": "Vi o que você fez ali!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_03",
-      "intent": "steal_seen",
-      "text": "Deixa a bolsa dele em paz!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_04",
-      "intent": "steal_seen",
-      "text": "Você pegou o dinheiro dele!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_05",
-      "intent": "steal_seen",
-      "text": "Vi esse roubo com meus olhos!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_06",
-      "intent": "steal_seen",
-      "text": "Vou contar tudo isso aos guardas!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_07",
-      "intent": "steal_seen",
-      "text": "Você é um ladrão, eu vi!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_08",
-      "intent": "steal_seen",
-      "text": "Não finja que não aconteceu!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_09",
-      "intent": "steal_seen",
-      "text": "Eu vi essa cena toda!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_10",
-      "intent": "steal_seen",
-      "text": "Devolve o que pegou, já!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_11",
-      "intent": "steal_seen",
-      "text": "A vila inteira vai saber!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_12",
-      "intent": "steal_seen",
-      "text": "Você roubou na minha frente!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_13",
-      "intent": "steal_seen",
-      "text": "Que vergonha, você viu?",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_14",
-      "intent": "steal_seen",
-      "text": "Não vou ficar calado sobre isso!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "seen_15",
-      "intent": "steal_seen",
-      "text": "Vi você mexendo onde não devia!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    }
-  ]
+ "intent": "steal_seen",
+ "count": 15,
+ "entries": [
+  {
+   "id": "seen_01",
+   "intent": "steal_seen",
+   "text": "Eu vi você roubando, sim!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_02",
+   "intent": "steal_seen",
+   "text": "Vi o que você fez ali!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_03",
+   "intent": "steal_seen",
+   "text": "Deixa a bolsa dele em paz!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_04",
+   "intent": "steal_seen",
+   "text": "Você pegou o dinheiro dele!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_05",
+   "intent": "steal_seen",
+   "text": "Vi esse roubo com meus olhos!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_06",
+   "intent": "steal_seen",
+   "text": "Vou contar tudo isso aos guardas!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_07",
+   "intent": "steal_seen",
+   "text": "Você é um ladrão, eu vi!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_08",
+   "intent": "steal_seen",
+   "text": "Não finja que não aconteceu!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_09",
+   "intent": "steal_seen",
+   "text": "Eu vi essa cena toda!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_10",
+   "intent": "steal_seen",
+   "text": "Devolve o que pegou, já!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_11",
+   "intent": "steal_seen",
+   "text": "A vila inteira vai saber!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_12",
+   "intent": "steal_seen",
+   "text": "Você roubou na minha frente!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_13",
+   "intent": "steal_seen",
+   "text": "Que vergonha, você viu?",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_14",
+   "intent": "steal_seen",
+   "text": "Não vou ficar calado sobre isso!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "seen_15",
+   "intent": "steal_seen",
+   "text": "Vi você mexendo onde não devia!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  }
+ ]
 }

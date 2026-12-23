@@ -1,0 +1,230 @@
+{
+ "res": 1,
+ "sheet": "rua_forjapreta.png",
+ "night": "rua_forjapreta_night.png",
+ "variants": [
+  {
+   "id": "luz_cano",
+   "width": 31,
+   "rect": [
+    0,
+    0,
+    31,
+    70
+   ],
+   "base": [
+    8,
+    66
+   ],
+   "foot": [
+    20,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      13,
+      -52
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "caldeira_praca",
+   "width": 84,
+   "rect": [
+    33,
+    0,
+    84,
+    89
+   ],
+   "base": [
+    38,
+    65
+   ],
+   "foot": [
+    80,
+    40
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -52
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "engrenagens",
+   "width": 56,
+   "rect": [
+    119,
+    0,
+    56,
+    41
+   ],
+   "base": [
+    25,
+    34
+   ],
+   "foot": [
+    42,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "sucata",
+   "width": 61,
+   "rect": [
+    177,
+    0,
+    61,
+    33
+   ],
+   "base": [
+    24,
+    24
+   ],
+   "foot": [
+    52,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "tambor_oleo",
+   "width": 42,
+   "rect": [
+    240,
+    0,
+    42,
+    43
+   ],
+   "base": [
+    17,
+    34
+   ],
+   "foot": [
+    32,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "valvula",
+   "width": 46,
+   "rect": [
+    284,
+    0,
+    46,
+    59
+   ],
+   "base": [
+    19,
+    54
+   ],
+   "foot": [
+    28,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_viga",
+   "width": 52,
+   "rect": [
+    332,
+    0,
+    52,
+    26
+   ],
+   "base": [
+    25,
+    22
+   ],
+   "foot": [
+    50,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "prensa",
+   "width": 49,
+   "rect": [
+    386,
+    0,
+    49,
+    70
+   ],
+   "base": [
+    18,
+    66
+   ],
+   "foot": [
+    34,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "grade_cano",
+   "width": 73,
+   "rect": [
+    437,
+    0,
+    73,
+    34
+   ],
+   "base": [
+    32,
+    29
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

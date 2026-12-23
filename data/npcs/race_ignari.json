@@ -8,7 +8,7 @@
       "display_name": "Flint",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "ignari",
+      "species": "human",
       "sex": "m",
       "age": 30,
       "personality": {
@@ -24,7 +24,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -48,56 +47,15 @@
         "hair_style": "careca",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4246,
-            4303
-          ]
-        ],
-        "river": [
-          [
-            3782,
-            4270
-          ],
-          [
-            3863,
-            4365
-          ]
-        ],
-        "market": [
-          [
-            4262,
-            3977
-          ],
-          [
-            4275,
-            4029
-          ]
-        ],
-        "village": [
-          [
-            4198,
-            4036
-          ],
-          [
-            4287,
-            4054
-          ],
-          [
-            4276,
-            3957
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b10"
     },
     {
       "id": "mare_ignari_guard_00003_cinder",
       "display_name": "Cinder",
       "role": "guard",
       "role_label": "guarda",
-      "species": "ignari",
+      "species": "ribeirino",
       "sex": "m",
       "age": 66,
       "personality": {
@@ -113,7 +71,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -142,54 +99,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1094,
-            5121
-          ]
-        ],
-        "gate": [
-          [
-            1201,
-            5551
-          ],
-          [
-            779,
-            5130
-          ],
-          [
-            1645,
-            5133
-          ],
-          [
-            1200,
-            5238
-          ]
-        ],
-        "village": [
-          [
-            1143,
-            5187
-          ],
-          [
-            1232,
-            5297
-          ],
-          [
-            1214,
-            5154
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b04"
     },
     {
       "id": "raiz_ignari_guard_00007_pira",
       "display_name": "Faísca do Carvalho",
       "role": "guard",
       "role_label": "guarda",
-      "species": "ignari",
+      "species": "musgari",
       "sex": "f",
       "age": 71,
       "personality": {
@@ -205,7 +123,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -234,54 +151,15 @@
         "hair_style": "longo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6246,
-            1611
-          ]
-        ],
-        "gate": [
-          [
-            6170,
-            1990
-          ],
-          [
-            5753,
-            1518
-          ],
-          [
-            6654,
-            1559
-          ],
-          [
-            6193,
-            1673
-          ]
-        ],
-        "village": [
-          [
-            6128,
-            1607
-          ],
-          [
-            6245,
-            1660
-          ],
-          [
-            6201,
-            1578
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b03"
     },
     {
       "id": "brisa_ignari_guard_00002_faísca",
       "display_name": "Faísca",
       "role": "guard",
       "role_label": "guarda",
-      "species": "ignari",
+      "species": "verdanos",
       "sex": "f",
       "age": 66,
       "personality": {
@@ -297,7 +175,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -326,54 +203,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            6827,
-            5477
-          ]
-        ],
-        "gate": [
-          [
-            7026,
-            5581
-          ],
-          [
-            6591,
-            5112
-          ],
-          [
-            7410,
-            5148
-          ],
-          [
-            7036,
-            5272
-          ]
-        ],
-        "village": [
-          [
-            6909,
-            5274
-          ],
-          [
-            6990,
-            5277
-          ],
-          [
-            6961,
-            5164
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b13"
     },
     {
       "id": "limoeiro_ignari_guard_00003_fumar",
       "display_name": "Flint da Sombra",
       "role": "guard",
       "role_label": "guarda",
-      "species": "ignari",
+      "species": "ambaro",
       "sex": "m",
       "age": 42,
       "personality": {
@@ -389,7 +227,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -418,54 +255,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            2081,
-            1388
-          ]
-        ],
-        "gate": [
-          [
-            1763,
-            2009
-          ],
-          [
-            1344,
-            1534
-          ],
-          [
-            2201,
-            1555
-          ],
-          [
-            1783,
-            1600
-          ]
-        ],
-        "village": [
-          [
-            1669,
-            1640
-          ],
-          [
-            1823,
-            1600
-          ],
-          [
-            1801,
-            1567
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b07"
     },
     {
       "id": "vale_lua_ignari_guard_00003_kala",
       "display_name": "Pira",
       "role": "guard",
       "role_label": "guarda",
-      "species": "ignari",
+      "species": "lunari",
       "sex": "f",
       "age": 64,
       "personality": {
@@ -481,7 +279,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -510,54 +307,15 @@
         "hair_style": "longo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5954,
-            5944
-          ]
-        ],
-        "gate": [
-          [
-            5614,
-            6610
-          ],
-          [
-            5178,
-            6143
-          ],
-          [
-            5990,
-            6114
-          ],
-          [
-            5628,
-            6230
-          ]
-        ],
-        "village": [
-          [
-            5458,
-            6230
-          ],
-          [
-            5634,
-            6276
-          ],
-          [
-            5649,
-            6106
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b12"
     },
     {
       "id": "porto_sal_ignari_guard_00009_brasek",
       "display_name": "Brasek",
       "role": "guard",
       "role_label": "guarda",
-      "species": "ignari",
+      "species": "salino",
       "sex": "m",
       "age": 18,
       "personality": {
@@ -573,7 +331,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -602,47 +359,8 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8349,
-            6663
-          ]
-        ],
-        "gate": [
-          [
-            8206,
-            6762
-          ],
-          [
-            7765,
-            6306
-          ],
-          [
-            8662,
-            6325
-          ],
-          [
-            8189,
-            6401
-          ]
-        ],
-        "village": [
-          [
-            8159,
-            6488
-          ],
-          [
-            8222,
-            6401
-          ],
-          [
-            8236,
-            6297
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b16"
     }
   ]
 }

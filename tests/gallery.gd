@@ -46,13 +46,9 @@ func _ready() -> void:
 		vp.add_child(l)
 	for r in ROWS.size():
 		var row: Array = ROWS[r]
-		var id: String = row[0] if row.size() == 1 else SpeciesConfig.body_id(row[0], row[1], row[2])
+		var id: String = row[0] if row.size() == 1 else SpeciesConfig.body_id(row[0], row[1], row[2], "", row[3])
 		var layers: Array = [] if row.size() == 1 else SpeciesConfig.layer_ids(row[0], row[1], row[2], row[3])
-		var weapon_anim := "attack"
-		if row.size() > 1:
-			var kind := ItemConfig.weapon_kind(int(row[3].get("weapon", 0)))
-			if ItemConfig.WEAPON_KINDS.has(kind):
-				weapon_anim = ItemConfig.WEAPON_KINDS[kind].anim
+		var weapon_anim := ItemConfig.attack_anim(int(row[3].get("weapon", 0))) if row.size() > 1 else "attack"
 		var chr := SpriteLibrary.load_character(id)
 		var l := Label.new()
 		l.text = id

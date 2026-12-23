@@ -5,7 +5,7 @@ shader_type canvas_item;
 //  mode 0 = copa de árvore de vários tiles: o tile inteiro anda `weight * amplitude`
 //           (lê o tile vizinho do atlas, que é a continuação da árvore)
 //  mode 1 = planta de 1 tile: cisalhamento ancorado no pé do tile
-//  mode 2 = sprite (ChoppableTree): cisalhamento acima de `anchor_y` px da textura
+//  mode 2 = sprite (ChoppableTree): cisalhamento acima de `anchor_y` px do pedaço `region`
 // Sem render_mode unshaded: CanvasModulate e Light2D continuam valendo.
 
 uniform int mode = 0;
@@ -13,6 +13,7 @@ uniform float weight = 1.0;
 uniform float amplitude = 2.0;
 uniform float tile_size = 16.0;
 uniform float anchor_y = 30.0;
+uniform vec4 region = vec4(0.0);   // mode 2: pedaço da folha (px: x0, y0, x1, y1)
 
 varying vec2 world;
 varying vec4 vmod;
@@ -44,11 +45,10 @@ void fragment() {
 		lo = tbase;
 		hi = tbase + tile_size;
 	} else if (mode == 2) {
-		vec2 tex = 1.0 / TEXTURE_PIXEL_SIZE;
-		w = weight * clamp((anchor_y - px.y) / anchor_y, 0.0, 1.0);
+		w = weight * clamp((anchor_y - (px.y - region.y)) / anchor_y, 0.0, 1.0);
 		w = sqrt(w);
-		lo = vec2(0.0);
-		hi = tex;
+		lo = region.xy;
+		hi = region.zw;
 	}
 	float s = floor(amplitude * w * wind(wp) + 0.5);
 	vec2 sp = px - vec2(s, 0.0);

@@ -8,7 +8,7 @@
       "display_name": "Naru",
       "role": "guard",
       "role_label": "guarda",
-      "species": "ribeirino",
+      "species": "human",
       "sex": "m",
       "age": 24,
       "personality": {
@@ -24,7 +24,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -53,54 +52,15 @@
         "hair_style": "curto",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4544,
-            3906
-          ]
-        ],
-        "gate": [
-          [
-            4283,
-            4428
-          ],
-          [
-            3838,
-            4004
-          ],
-          [
-            4721,
-            3952
-          ],
-          [
-            4290,
-            4066
-          ]
-        ],
-        "village": [
-          [
-            4133,
-            4022
-          ],
-          [
-            4358,
-            4067
-          ],
-          [
-            4266,
-            3928
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b18"
     },
     {
       "id": "pedrafria_ribeirino_merchant_00010_talia",
       "display_name": "Nai",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "ribeirino",
+      "role_label": "mercadora",
+      "species": "glaciani",
       "sex": "f",
       "age": 77,
       "personality": {
@@ -116,7 +76,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -142,46 +101,16 @@
         "hair_style": "longo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            789,
-            1387
-          ]
-        ],
-        "market": [
-          [
-            821,
-            1242
-          ],
-          [
-            867,
-            1237
-          ]
-        ],
-        "village": [
-          [
-            786,
-            1194
-          ],
-          [
-            1000,
-            1187
-          ],
-          [
-            877,
-            1179
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b13",
+      "trabalho": "pedrafria_b03"
     },
     {
       "id": "areal_ribeirino_villager_00003_naru",
       "display_name": "Tamar",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "ribeirino",
+      "species": "cauri",
       "sex": "m",
       "age": 60,
       "personality": {
@@ -197,7 +126,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -221,46 +149,15 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7395,
-            1902
-          ]
-        ],
-        "village": [
-          [
-            7501,
-            1840
-          ],
-          [
-            7632,
-            1781
-          ],
-          [
-            7568,
-            1706
-          ]
-        ],
-        "market": [
-          [
-            7605,
-            1761
-          ],
-          [
-            7617,
-            1815
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b09"
     },
     {
       "id": "vale_lua_ribeirino_villager_00005_lina",
       "display_name": "Riva",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "ribeirino",
+      "role_label": "aldeã",
+      "species": "lunari",
       "sex": "f",
       "age": 43,
       "personality": {
@@ -276,7 +173,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -300,46 +196,15 @@
         "hair_style": "curto",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            5733,
-            6028
-          ]
-        ],
-        "village": [
-          [
-            5545,
-            6220
-          ],
-          [
-            5693,
-            6185
-          ],
-          [
-            5596,
-            6148
-          ]
-        ],
-        "market": [
-          [
-            5572,
-            6236
-          ],
-          [
-            5601,
-            6219
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b12"
     },
     {
       "id": "porto_sal_ribeirino_merchant_00010_ilan",
       "display_name": "Pelor",
       "role": "merchant",
       "role_label": "mercador",
-      "species": "ribeirino",
+      "species": "salino",
       "sex": "m",
       "age": 37,
       "personality": {
@@ -355,7 +220,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -381,39 +245,9 @@
         "hair_style": "moicano",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            8439,
-            6593
-          ]
-        ],
-        "market": [
-          [
-            8200,
-            6438
-          ],
-          [
-            8199,
-            6365
-          ]
-        ],
-        "village": [
-          [
-            8135,
-            6445
-          ],
-          [
-            8182,
-            6456
-          ],
-          [
-            8260,
-            6292
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b08",
+      "trabalho": "porto_sal_b01"
     }
   ]
 }

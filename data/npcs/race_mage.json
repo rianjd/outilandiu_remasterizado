@@ -7,8 +7,8 @@
       "id": "brisa_mage_healer_00014_lyra",
       "display_name": "Cyria",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "mage",
+      "role_label": "curandeira",
+      "species": "verdanos",
       "sex": "f",
       "age": 39,
       "personality": {
@@ -24,7 +24,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -38,7 +37,7 @@
         "Erva certa salva."
       ],
       "look": {
-        "body": "mage",
+        "body": "dude",
         "equip": {
           "armor": 115,
           "weapon": 103
@@ -51,42 +50,16 @@
         "hair_style": "trancas",
         "outfit": "capuz"
       },
-      "places": {
-        "home": [
-          [
-            6841,
-            5334
-          ]
-        ],
-        "clinic": [
-          [
-            7155,
-            5021
-          ]
-        ],
-        "village": [
-          [
-            6913,
-            5189
-          ],
-          [
-            7082,
-            5237
-          ],
-          [
-            6987,
-            5176
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b04",
+      "trabalho": "brisa_b03"
     },
     {
       "id": "areal_mage_merchant_00004_ione",
       "display_name": "Elara",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "mage",
+      "role_label": "mercadora",
+      "species": "cauri",
       "sex": "f",
       "age": 74,
       "personality": {
@@ -102,7 +75,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -116,7 +88,7 @@
         "Notícia boa vende."
       ],
       "look": {
-        "body": "mage",
+        "body": "dude",
         "equip": {
           "armor": 115
         },
@@ -128,46 +100,16 @@
         "hair_style": "coque",
         "outfit": "gorro"
       },
-      "places": {
-        "home": [
-          [
-            7881,
-            1579
-          ]
-        ],
-        "market": [
-          [
-            7544,
-            1815
-          ],
-          [
-            7581,
-            1791
-          ]
-        ],
-        "village": [
-          [
-            7522,
-            1832
-          ],
-          [
-            7695,
-            1841
-          ],
-          [
-            7564,
-            1749
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b09",
+      "trabalho": "areal_b01"
     },
     {
       "id": "limoeiro_mage_healer_00006_althea",
       "display_name": "Ione",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "mage",
+      "role_label": "curandeira",
+      "species": "ambaro",
       "sex": "f",
       "age": 41,
       "personality": {
@@ -183,7 +125,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -197,7 +138,7 @@
         "Erva certa salva."
       ],
       "look": {
-        "body": "mage",
+        "body": "dude",
         "equip": {
           "weapon": 103
         },
@@ -209,42 +150,16 @@
         "hair_style": "longo",
         "outfit": "capuz"
       },
-      "places": {
-        "home": [
-          [
-            1682,
-            1520
-          ]
-        ],
-        "clinic": [
-          [
-            1902,
-            1438
-          ]
-        ],
-        "village": [
-          [
-            1753,
-            1596
-          ],
-          [
-            1829,
-            1633
-          ],
-          [
-            1782,
-            1574
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b04",
+      "trabalho": "limoeiro_b02"
     },
     {
       "id": "vale_lua_mage_healer_00007_lyra",
       "display_name": "Liora",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "mage",
+      "role_label": "curandeira",
+      "species": "lunari",
       "sex": "f",
       "age": 75,
       "personality": {
@@ -260,7 +175,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -274,7 +188,7 @@
         "Erva certa salva."
       ],
       "look": {
-        "body": "mage",
+        "body": "dude",
         "equip": {
           "weapon": 103
         },
@@ -286,42 +200,16 @@
         "hair_style": "longo",
         "outfit": "capuz"
       },
-      "places": {
-        "home": [
-          [
-            5473,
-            5851
-          ]
-        ],
-        "clinic": [
-          [
-            5693,
-            6097
-          ]
-        ],
-        "village": [
-          [
-            5495,
-            6275
-          ],
-          [
-            5607,
-            6257
-          ],
-          [
-            5657,
-            6097
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b08",
+      "trabalho": "vale_lua_b01"
     },
     {
       "id": "forjapreta_mage_guard_00004_edris",
       "display_name": "Edris",
       "role": "guard",
       "role_label": "guarda",
-      "species": "mage",
+      "species": "ferrugem",
       "sex": "m",
       "age": 64,
       "personality": {
@@ -337,7 +225,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -351,7 +238,7 @@
         "Melhor prevenir."
       ],
       "look": {
-        "body": "mage",
+        "body": "dude",
         "equip": {
           "armor": 110,
           "helmet": 111,
@@ -366,54 +253,15 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            3404,
-            1270
-          ]
-        ],
-        "gate": [
-          [
-            3182,
-            1401
-          ],
-          [
-            2736,
-            917
-          ],
-          [
-            3629,
-            926
-          ],
-          [
-            3215,
-            1030
-          ]
-        ],
-        "village": [
-          [
-            3041,
-            1005
-          ],
-          [
-            3196,
-            1071
-          ],
-          [
-            3236,
-            943
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b13"
     },
     {
       "id": "porto_sal_mage_healer_00010_ione",
       "display_name": "Lyra",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "mage",
+      "role_label": "curandeira",
+      "species": "salino",
       "sex": "f",
       "age": 68,
       "personality": {
@@ -429,7 +277,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -443,7 +290,7 @@
         "Erva certa salva."
       ],
       "look": {
-        "body": "mage",
+        "body": "dude",
         "equip": {
           "weapon": 103
         },
@@ -455,35 +302,9 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8399,
-            6600
-          ]
-        ],
-        "clinic": [
-          [
-            8338,
-            6299
-          ]
-        ],
-        "village": [
-          [
-            8136,
-            6425
-          ],
-          [
-            8219,
-            6492
-          ],
-          [
-            8228,
-            6357
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b12",
+      "trabalho": "porto_sal_b06"
     }
   ]
 }

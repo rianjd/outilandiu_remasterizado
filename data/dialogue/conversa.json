@@ -1,0 +1,72 @@
+{"_nota": "Formato em docs/systems/NPC_DIALOGUE_SYSTEM.md. Vale o texto com mais condições atendidas; 'peso' desempata a favor.",
+"cumprimentos": [
+ {"when": {"relation": ["rival"]}, "peso": 4, "text": ["O que você quer?", "Fala logo e vai."], "tipo": "pergunta_quer"},
+ {"when": {"relation": ["rival"]}, "peso": 4, "text": ["Você tem coragem de vir aqui."], "tipo": "acusacao", "sobre": ["nos"]},
+ {"when": {"relation": ["rival"], "village_mood": ["hostile"]}, "peso": 4, "text": ["Eu não devia nem estar falando com você.", "Ninguém aqui quer conversa com você. Fala baixo."], "tipo": "acusacao", "sobre": ["nos"]},
+ {"when": {"talked_today": true}, "peso": 2, "text": ["Você de novo."], "tipo": "cumprimento"},
+ {"when": {"talked_today": true}, "peso": 2, "text": ["Esqueceu alguma coisa?", "Diz."], "tipo": "pergunta_quer"},
+ {"when": {"talked_today": true, "jeito": ["bravo"]}, "peso": 2, "text": ["De novo? Fala.", "Ainda por aqui?"], "tipo": "pergunta_quer"},
+ {"when": {"talked_today": true, "relation_min": "friend"}, "peso": 2, "text": ["Já estava com saudade?", "Voltou! Diz lá."], "tipo": "pergunta_quer"},
+ {"when": {"days_since_talk_min": 5, "talk_days_min": 1}, "peso": 1, "text": ["Olha quem apareceu. Fazia dias.", "Pensei que você tinha ido embora."], "tipo": "cumprimento"},
+ {"when": {"days_since_talk_min": 5, "talk_days_min": 1, "relation_min": "friend"}, "peso": 1, "text": ["Por onde você andou? Senti falta."], "tipo": "pergunta_sumiu"},
+ {"when": {"days_since_talk_min": 5, "talk_days_min": 1, "relation_min": "friend"}, "peso": 1, "text": ["Até que enfim! Já ia mandar te procurar."], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0}, "text": ["Olá.", "Olá. Rosto novo.", "Oi. Não te conheço, conheço?"], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0}, "text": ["Oi. Está de passagem?", "Olá. Veio a passeio?"], "tipo": "pergunta_vem"},
+ {"when": {"talk_days_max": 0, "phase": ["dawn"]}, "text": ["Bom dia. Cedo, hein.", "Bom dia.", "Bom dia. O sol nem se decidiu ainda.", "Bom dia. Madrugou, é?"], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0, "phase": ["dusk"]}, "text": ["Boa tarde.", "Boa tarde. O dia já está acabando.", "Boa tarde. Chegou na melhor hora da luz."], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0, "phase": ["dusk"]}, "text": ["Boa tarde. Chegando agora?", "Boa tarde. Veio pela estrada?"], "tipo": "pergunta_vem"},
+ {"when": {"talk_days_max": 0, "phase": ["night"]}, "text": ["Boa noite. Quem vem aí?", "Boa noite. Está chegando ou indo embora?", "Boa noite. Veio de longe, a esta hora?"], "tipo": "pergunta_vem"},
+ {"when": {"talk_days_max": 0, "phase": ["night"]}, "text": ["Boa noite. Tarde para andar na rua.", "Boa noite. Pouca gente sai a esta hora.", "Boa noite. Achei que era o vento.", "Boa noite. Anda perto da luz.", "Boa noite. Já ia trancar a porta."], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0, "jeito": ["bravo"], "phase": ["day"]}, "text": ["Pois não?", "Precisa de alguma coisa?"], "tipo": "pergunta_quer"},
+ {"when": {"talk_days_max": 0, "jeito": ["falante"], "phase": ["day"]}, "text": ["Oi! Cara nova por aqui.", "Olá! Chega mais."], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0, "jeito": ["calado"], "phase": ["day"]}, "text": ["Oi.", "Hm. Olá."], "tipo": "cumprimento"},
+ {"when": {"talk_days_min": 1}, "text": ["Olá de novo.", "Você outra vez. Bom.", "Oi. Voltou."], "tipo": "cumprimento"},
+ {"when": {"talk_days_min": 1}, "text": ["Oi. Tudo certo?"], "tipo": "pergunta_dia"},
+ {"when": {"talk_days_min": 1, "phase": ["dawn"]}, "text": ["Bom dia."], "tipo": "cumprimento"},
+ {"when": {"talk_days_min": 1, "phase": ["dawn"]}, "text": ["Bom dia. Dormiu bem?"], "tipo": "pergunta_dia"},
+ {"when": {"talk_days_min": 1, "phase": ["dusk"]}, "text": ["Boa tarde."], "tipo": "cumprimento"},
+ {"when": {"talk_days_min": 1, "phase": ["dusk"]}, "text": ["Boa tarde. Dia comprido, não?"], "tipo": "pergunta_dia"},
+ {"when": {"talk_days_min": 1, "phase": ["night"]}, "text": ["Boa noite."], "tipo": "cumprimento"},
+ {"when": {"talk_days_min": 1, "phase": ["night"]}, "text": ["Boa noite. Ainda de pé?"], "tipo": "pergunta_dia"},
+ {"when": {"talk_days_min": 1, "player_name_known": true, "phase": ["day", "dusk"]}, "text": ["Oi, {player}.", "{player}. Bom te ver."], "tipo": "cumprimento"},
+ {"when": {"talk_days_min": 1, "player_name_known": true, "phase": ["dawn"]}, "text": ["Bom dia, {player}."], "tipo": "cumprimento"},
+ {"when": {"talk_days_min": 1, "player_name_known": true, "phase": ["night"]}, "text": ["Boa noite, {player}."], "tipo": "cumprimento"},
+ {"when": {"relation_min": "friend", "player_name_known": true, "talk_days_min": 2}, "peso": 1, "text": ["{player}! Chega aqui.", "Ah, {player}. Justo quem eu queria ver.", "{player}, que bom. O dia estava comprido.", "{player}! Eu ia mesmo perguntar de você.", "Olha só, {player}. O dia melhorou.", "{player}. Puxa um canto e fica um pouco.", "Que bom, é você, {player}."], "tipo": "cumprimento"},
+ {"when": {"relation_min": "friend", "jeito": ["calado"], "talk_days_min": 2}, "peso": 2, "text": ["Você. Bom.", "Senta aí."], "tipo": "cumprimento"}
+],
+"pedido": {"nome": "o que você me pediu", "cobra": "E aquilo que eu te pedi, deu para arranjar?", "obrigado": "Você lembrou! Toma, isto é pelo trabalho.", "desiste": "Aquilo que eu te pedi, deixa. Já me virei de outro jeito."},
+"cobra_de_novo": ["Não quero ser chat{o}, mas ainda estou esperando {pedido}.", "Eu ainda conto com {pedido}, viu?", {"when": {"jeito": ["bravo"]}, "text": "E {pedido}? Quantas vezes eu vou ter que lembrar?"}, {"when": {"jeito": ["calado"]}, "text": "E {pedido}?"}, {"when": {"jeito": ["falante"]}, "text": "Olha, eu não ia falar, mas vou falar: {pedido}!"}],
+"convites": {"farmer": "E a roça, como anda?", "fisher": "E a pesca, como está?", "guard": "E o serviço, muito puxado?", "merchant": "E o movimento, tem sido bom?", "blacksmith": "Muito trabalho na forja?", "innkeeper": "E a casa, cheia?", "healer": "Muita gente doente ultimamente?", "villager": "E você, como tem passado?", "leader": "Pesa cuidar de uma vila inteira?", "seer": "Você está com cara de quem não dormiu.", "casa": "E em casa, tudo bem?"},
+"saidas": [
+ {"text": ["Tenho que ir. Até mais.", "Já vou indo."]},
+ {"when": {"phase": ["night"]}, "text": ["Vou dormir. Boa noite.", "Boa noite."]},
+ {"when": {"phase": ["dusk"]}, "text": ["Está ficando tarde. Até amanhã."]},
+ {"when": {"has_request": true, "request_ready": false}, "text": ["Vou atrás do que você pediu."]},
+ {"when": {"relation": ["rival"]}, "peso": 1, "text": ["Já entendi. Vou embora."]},
+ {"when": {"relation_min": "friend"}, "text": ["Tenho que ir. Se cuida.", "Até logo. Foi bom te ver."]}
+],
+"despedidas": [
+ {"text": ["Até.", "Vai em paz.", "Até mais ver."]},
+ {"when": {"phase": ["night"]}, "text": ["Boa noite. Cuidado no escuro.", "Boa noite."]},
+ {"when": {"phase": ["dusk"]}, "text": ["Até amanhã.", "Vai antes que escureça."]},
+ {"when": {"weather": ["snow"], "phase": ["day", "dusk", "dawn"]}, "text": ["Cobre as orelhas. Até.", "Até. Pisa onde a neve está marcada."]},
+ {"when": {"has_request": true, "request_ready": false}, "peso": 2, "text": ["Fico esperando, então.", "Conto com você, hein."]},
+ {"when": {"relation": ["rival"]}, "peso": 5, "text": ["Melhor assim.", "Vai."]},
+ {"when": {"talk_days_max": 1, "jeito": ["falante"]}, "text": ["Volta amanhã, que eu ainda tenho muito para contar!", "Já? Bom, você sabe onde me achar."]},
+ {"when": {"jeito": ["calado"]}, "text": ["Hm. Até.", "Até."]},
+ {"when": {"relation_min": "friend"}, "peso": 1, "text": ["Se cuida, viu?", "Vai com calma. E volta.", "Já vai? Fica devendo o resto da conversa."]},
+ {"when": {"relation_min": "friend", "player_name_known": true}, "peso": 1, "text": ["Até logo, {player}.", "Vai com cuidado, {player}.", "Não some, {player}.", "A porta está aberta, {player}.", "Vai, {player}. E me conta depois."]}
+],
+"largou": [
+ {"text": ["Ei... Bom. Até, então.", "E eu aqui, falando para o vento."]},
+ {"when": {"relation": ["rival"]}, "text": ["Isso, vai embora."]},
+ {"when": {"relation_min": "friend"}, "text": ["Já vai? Depois a gente termina.", "Está com pressa? Depois você me conta."]}
+],
+"de_novo": [
+ {"text": ["Como eu te disse:", "Eu já te contei, mas vá lá.", "De novo? Está bem."]},
+ {"when": {"jeito": ["bravo"]}, "text": ["Presta atenção desta vez.", "Já respondi isso."]},
+ {"when": {"relation_min": "friend"}, "text": ["Está com a cabeça longe, hein? Eu disse:", "Conto de novo, não custa."]}
+],
+"largou_ontem": [
+ {"text": ["Da outra vez você saiu andando no meio da conversa.", "Hoje você fica até o fim, ou vai embora de novo no meio?"]}
+]}

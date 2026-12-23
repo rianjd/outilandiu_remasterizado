@@ -1,0 +1,188 @@
+@1;Tilaluz;f;160;fairy;leader;zeladora das lanternas;fg;alegria
+>Acendemos quarenta lanternas novas! Trinta e nove. Uma saiu voando. Era um vagalume muito calmo.
+1 O que as lanternas significam? = Cada uma é alguém que mora aqui. Nasceu, acende. Partiu, a gente deixa acesa mais um pouco.
+2 E a sua, qual é? = A que pisca. Todos acham que é defeito. Eu também achava, até perceber que é quando eu minto. Agora, por exemplo, está ótima.
+!não sabe mais qual lanterna é a da própria mãe
+@1;Fenno;m;155;fairy;villager;fazedor de lanternas;ch;piada
+>Faço lanterna de casca de noz. Fico com as nozes. É um ofício que engorda.
+1 Quanto tempo dura uma? = Uma vida, se for de fada. Se for de humano, duas. Vocês gastam pouco, coitados.
+2 Você e a zeladora discutem? = Por causa da que pisca. Eu ofereço conserto. Ela oferece silêncio.
+!sabe por que a lanterna pisca e acha bonito
+@2;Pip;m;90;fairy;villager;correio de bolota;fk;alegria
+>Correio! Bolota para a rua de cima, bolota para a rua de baixo, e uma que eu comi sem querer. Era conta. Não faz falta.
+1 Você põe carta em bolota? = Enrolada, bem pequena. Quem escreve demais recebe um esquilo em casa para reclamar.
+2 Já perdeu alguma importante? = Plantei uma por engano. Cresceu. Está ali, aquela árvore. Tem um pedido de casamento dentro.
+!nunca contou ao rapaz que esperava a resposta
+@2;Zizi;f;86;fairy;villager;afinadora de sinos;bh;queixa
+>Quem pendurou este sino? Está em fá! A rua inteira está em sol! As abelhas ficaram tontas!
+1 Faz tanta diferença? = Senta aqui. Escuta. Ouviu? Não? Então ótimo, para você a vida é bem mais simples.
+2 Que som tem a sua casa? = Meu companheiro chegando atrasado e rindo. É meio tom acima. Nunca afinei.
+!está perdendo a audição de um lado
+@3;Musgo;m;210;musgari;healer;curandeiro;cg;conta
+>Põe o pé na terra. Os dois. Espera. Pronto, já melhorou, só que você ainda não sabe.
+1 É só isso? = É quase só isso. O resto é folha amarga, para você sentir que valeu o caminho.
+2 O que você não consegue curar? = Pressa. E uma árvore, na clareira de cima. Vou lá toda semana. Ela me consola.
+!está secando por dentro e só a árvore sabe
+@4;Lirial;f;120;fairy;innkeeper;estalajadeira;fh;aviso
+>Regra da casa: não aceite o segundo gole antes de terminar a primeira história. Foi assim que um hóspede ficou até o outono.
+1 O que tem na bebida? = Mel, orvalho e conversa. É a conversa que prende. O mel leva a culpa.
+2 E o hóspede do outono? = É o meu cozinheiro. Pergunta a ele se está preso. Ele ri tanto que queima o pão.
+!tem medo de que um dia ele acorde e vá embora
+@4;Benício;m;41;human;villager;cozinheiro;hg;piada
+>Vim por uma noite. A história dela era comprida. Faz doze anos e ainda não cheguei ao final.
+1 Quer saber o final? = Não! Eu saio da sala quando ela ameaça terminar.
+2 Alguém procura você lá fora? = Um irmão. Mandei uma bolota com o caminho. Deve ter achado que era uma bolota.
+!envelhece e a companheira não, e os dois evitam o espelho
+@5;Cedro;m;130;verdanos;blacksmith;ferreiro de cobre;cb;queixa
+>Ferro não entra na mata. Ferro fere a seiva. Então faço tudo em cobre, e ouço que cobre é mole. Mole é quem reclama.
+1 O que você faz? = Sino, dobradiça, agulha, panela. Espada, nenhuma. Me pediram uma e fiz um sino em forma de espada.
+2 Já trabalhou com ferro? = Antes. Em outro lugar. Os meus chifres ainda têm a marca do calor. Não quero falar do que eu fazia.
+!fez as correntes de um mercador de escravos e fugiu com os escravos
+@5;Ivana;f;115;verdanos;guard;guardiã do bosque;kc;aviso
+>Trilha para lá, trilha para cá. No meio não é trilha. No meio é casa de alguém.
+1 Casa de quem? = De texugo, de cogumelo, de coisa que dorme. Bater na porta não adianta, só não pisa.
+2 O que faz com quem pisa? = Mostro o que ele pisou. De joelho, com calma, um por um. Ninguém pisa duas vezes.
+!já deixou um caçador perdido na mata por três noites, de propósito
+@6;Flora;f;75;fairy;merchant;mercadora;eh;conta
+>Troco, não vendo. Me dá um botão, eu te dou um guarda-chuva. Me dá um segredo, eu te dou dois botões.
+1 Quanto vale uma moeda? = É redonda e brilha. Um botão com dois furos vale mais, dá para costurar.
+2 E o que faz com os segredos? = Conto para as abelhas. É por isso que o mel daqui é tão bom. Quer provar?
+!sabe o final da história da estalajadeira
+@7;Sininha;f;64;fairy;villager;professora das pequenas;fm;preocupacao
+>Tinha onze crianças na aula. Contei doze. Estou tentando descobrir qual delas é um cogumelo de chapéu.
+1 E perguntou a elas? = Todas levantaram a mão. Inclusive o cogumelo. Acho que foi o vento. Tomara.
+2 O que você ensina? = Pousar. Não mentir para as flores. E a pedir desculpa a vaga-lume, que elas sempre confundem com bala.
+!nunca aprendeu a voar direito e ensina no chão
+@7;Nimo;m;68;fairy;villager;pastor de vaga-lumes;cg;conta
+>Quinhentos e seis. Quinhentos e sete. Aquele era uma estrela. Quinhentos e seis.
+1 Não perde a conta? = Perco. Começo de novo. Não tenho nenhum lugar melhor para estar a esta hora.
+2 E para que os conta? = Para eles saberem que alguém ia dar falta. Ninguém gosta de brilhar para nada.
+!ele foi uma criança perdida e ninguém deu falta por dois dias
+@8;Avelã;f;34;verdanos;guard;batedora;kf;conta
+>Segui uma pegada a manhã inteira. Era minha. Mas eu estava muito bem escondida.
+1 Isso é treino? = Agora é. Vou escrever que era treino.
+2 O que você procura por aí? = O que está fora do lugar. Galho quebrado, bicho calado, gente com machado e sorriso.
+!queria sair e conhecer uma cidade de pedra
+@9;Folhinha;f;280;musgari;villager;memória da mata;cg;saudade
+>Esta clareira era um lago. Antes era outra clareira. Eu sentei para descansar e perdi o lago inteiro.
+1 A senhora viu tudo isso? = Vi. Devagar. É o único jeito de ver uma árvore se mexer.
+2 De quem sente falta? = De uma amiga de vida curta. Oitenta anos só. Ria com a boca aberta. Nasce uma flor onde ela sentava, e eu rego.
+!não se lembra mais do nome da amiga
+@10;Orvalho;m;58;fairy;villager;colhedor de orvalho;hm;queixa
+>Orvalho se colhe antes do sol. Isso quer dizer acordar. Eu escolhi este ofício dormindo, só pode.
+1 Para que serve? = Bebida, remédio e lavar rosto de criança. Uma gota por folha. Mil folhas por jarro. Um tropeço por dia.
+2 Tropeçou hoje? = Mil folhas. Não quero falar disso. O chão ficou muito bem hidratado.
+!completa o jarro com água do riacho
+@10;Vivi;f;61;fairy;villager;pintora de asas;fg;alegria
+>Pinto asa para festa. Hoje saiu uma com girassol. A dona atraiu quarenta abelhas e está felicíssima, gritando.
+1 Sai depois? = Na chuva. Por isso ninguém marca festa comigo sem olhar o céu.
+2 Já pintou a sua? = Não alcanço. Meu marido pintou uma vez. Parece um ovo frito. Não lavo desde então.
+!foi ela quem pediu o ovo frito em segredo, para ele não ter vergonha
+@11;Galhardo;m;95;verdanos;villager;enxertador;cb;queixa
+>Pus um galho de pera numa macieira. A macieira está ofendida. Já faz um mês. Não solta uma flor.
+1 Árvore se ofende? = Família nenhuma gosta que chegue um parente sem aviso. Vou lá todo dia apresentar os dois.
+2 Já deu certo antes? = Uma vez. Hoje ninguém sabe onde acaba uma e começa a outra. Falo da árvore, mas pode pensar em gente.
+!tem um filho de outra terra que ainda não apresentou à cidade
+@12;Ambarina;f;66;ambaro;villager;coletora de resina;es;conta
+>Peço licença, faço um corte pequeno, espero a gota. Se a árvore disser não, eu volto com fala mais mansa.
+1 E como ela diz não? = Uma formiga no meu olho. É sempre a mesma formiga.
+2 Para quem vende? = Para fora, gota a gota, e digo que é mais rara do que é. Quanto mais cara, menos pedem. A mata sai ganhando.
+!tem comprador insistindo em quantidade e está com medo de dizer não
+@12;Oren;m;70;ambaro;villager;construtor de casinhas;cg;conta
+>Casa de cogumelo não se constrói. Se convence. Ponho uma porta e espero ele entender.
+1 E se não entender? = Fica com uma porta e cara de surpresa. Uso como banco.
+2 Todas as casas são assim? = As pequenas. As grandes são de madeira caída. Minha mulher anda pela mata perguntando quem já não precisa do tronco.
+!uma das casas começou a crescer com a família dentro e ele acha graça
+@13;Lumena;f;28;aurino;villager;leitora de vagalumes;fm;confissao
+>Todos me perguntam o que os vagalumes dizem. Eu digo coisas bonitas. Eles só dizem: aqui, aqui, aqui.
+1 Só isso? = Aqui. Achei triste, no começo. Depois achei a melhor frase do mundo.
+2 E quando perguntam do futuro? = Digo que vai ter lanterna. Nunca errei.
+!vê coisas de verdade às vezes e não conta para não assustar
+@14;Trevo;m;44;fairy;guard;guarda da ponte;hs;piada
+>Para atravessar a ponte tem que responder uma charada. Não é regra. É que eu fico muito tempo sem companhia.
+1 Pode perguntar. = O que é que entra na água e não se molha? ...Eu também não sei. Esperava que você soubesse.
+2 E quem não responde? = Atravessa também. Mas eu suspiro, e ninguém gosta do meu suspiro.
+!a resposta é a sombra, e ele sabe, mas gosta de ouvir os palpites
+@15;Dalva;f;52;human;villager;tecelã de teias;kf;conta
+>Fio de aranha, com autorização da aranha. Ela tece de noite, eu desfaço de dia. As duas acham que estão ganhando.
+1 Como se pede a uma aranha? = Levando mosca e elogiando o trabalho. Artista é tudo igual.
+2 Veio de longe? = Vim buscar tecido para um enxoval. Fiz o enxoval. Usei como rede. É ótima.
+!o noivo morreu antes do casamento
+@16;Tojo;m;60;verdanos;guard;chefe dos guardiões;kb;aviso
+>Fogo só dentro de casa e com balde do lado. Se eu vir faísca na mata, eu chego antes da fumaça.
+1 Já pegou fogo aqui? = Uma encosta. Levou uma noite para queimar e quarenta anos para voltar a ter sombra. Eu carreguei as mudas.
+2 Quem pôs o fogo? = Um menino com frio. Ele cresceu. Hoje ninguém nesta cidade cuida melhor de um balde.
+!o menino era ele
+@16;Salva;f;57;verdanos;villager;parteira de árvores;gc;conta
+>Nasceu uma faia. Segurei a casca da semente a noite toda, ela é medrosa. Agora está com duas folhas e já quer opinar.
+1 Você segura sementes? = Mão quente ajuda. Metade das árvores novas desta rua já dormiu no meu bolso.
+2 E as que não nascem? = Ponho junto das que nasceram. Nenhuma semente fica só. Nem as pessoas, se eu puder.
+!cuida para que o marido não durma perto de lareira
+@F;Pétala;f;47;fairy;farmer;hortelã;fb;queixa
+>As abóboras querem ir para a esquerda. Eu quero para a direita. Estamos em negociação. Elas têm mais tempo que eu.
+1 Quem costuma ganhar? = Olha para onde elas estão indo. Pois é.
+2 Você não usa magia? = Uso educação, que cansa mais. Magia na horta deixa o tomate vaidoso.
+!usa magia escondida nas cenouras
+@F;Broto;m;50;fairy;farmer;hortelão;hg;piada
+>Hoje conversei com uma cenoura por uma hora. Descobri que era um rabanete. Muito boa pessoa.
+1 E colheu? = Depois da conversa? Que falta de modos. Colhi o do lado, que estava ouvindo atrás da folha.
+2 O que vocês plantam? = O que a cidade pede e o que a terra deixa. Ultimamente ela deixa berinjela. A cidade não pediu.
+!não gosta de nenhum legume
+@F;Relva;f;18;fairy;farmer;ajudante da horta;km;confissao
+>Meus pais falam com os legumes. Eu falo com você, se não se importa. Faz falta alguém que faça pergunta.
+1 Como é crescer aqui? = Todo mundo tem cento e tantos anos e uma história de quando eu nasci. É a mesma história. Eu cuspi numa abelha.
+2 O que você quer ver lá fora? = Uma rua reta. Dizem que existe. A pessoa olha e vê o fim dela.
+!já foi até a beira da mata e voltou correndo
+casal Tilaluz+Fenno 100
+casal Pip+Zizi 40
+casal Lirial+Benício 12
+casal Cedro+Ivana 45
+casal Sininha+Nimo 30
+casal Orvalho+Vivi 25
+casal Ambarina+Oren 35
+casal Tojo+Salva 33
+casal Pétala+Broto 26
+filho Pétala+Relva
+filho Broto+Relva
+viuvo Galhardo
+amigo Musgo+Folhinha 150
+amigo Flora+Lirial 50
+amigo Avelã+Relva 6
+amigo Lumena+Nimo 8
+amigo Trevo+Pip 30
+amigo Dalva+Benício 10
+amigo Galhardo+Oren 40
+amigo Tojo+Ivana 28
+%lanternas;Uma lanterna para cada um;familia;alegria
+f No Coração da Floresta cada morador tem uma lanterna na árvore da praça, acesa no dia em que nasceu.
+>Não assopra as lanternas da árvore. Ninguém morre, mas a pessoa espirra e fica sem jeito.
+1 Cada uma é de alguém? = Cada uma. Tem velha, tem nova, tem uma que pisca e a gente faz de conta que não vê.
+2 E quem não nasceu aqui? = Se ficar um ano, acorda um dia e tem uma lanterna a mais. Ninguém admite quem pôs.
+? O que acontece com a lanterna de quem se foi?
+leader: Fica. A gente deixa apagar sozinha. Algumas levam anos. Uma está acesa há mais tempo do que a pessoa viveu.
+healer: Olho para elas antes de visitar alguém. Luz baixa eu visito primeiro.
+innkeeper: Os hóspedes contam e nunca dá o mesmo número. Eu digo que é o vinho. Não é o vinho.
+*: Dá sombra diferente. Quem é da família sabe qual é, mesmo de longe, mesmo de olho fechado.
++ Alguém já tirou a sua? = Um rapaz, para levar na viagem. Voltou por causa dela. Dizia que puxava para cá.
+%bolota;Correio em bolota;estrada bicho;piada
+f No Coração da Floresta as cartas vão dentro de bolotas, e às vezes um esquilo entrega antes ou nunca.
+>Se te derem uma bolota, sacode antes de jogar fora. Pode ser o seu aluguel.
+1 Carta em bolota? = Bem enrolada. Ensina a escrever pouco. Amor cabe em três palavras, dívida em duas.
+2 E os esquilos? = Metade ajuda. A outra metade está rica e não sabe ler.
+? Muita carta se perde?
+merchant: Eu compro as perdidas. Um botão cada. Leio e devolvo, com a letra corrigida. Quase ninguém reclama.
+guard: Achei um buraco com sessenta. Entreguei todas. Duas brigas acabaram e uma começou, de trinta anos atrás.
+farmer: Uma nasceu no meio do meu canteiro. Uma convocação para reunião. Está com dois metros e ninguém compareceu.
+*: Algumas brotam. A gente rega. Vai que era importante.
++ Como sabem de quem é? = Pela tampinha. Cada família risca a sua. Quem risca parecido casa ou briga.
+%pequeno;Casas pequenas;casa;alegria
+f As casinhas do Coração da Floresta são feitas em cogumelo e madeira caída, porque ali não se corta árvore em pé.
+>Bate de leve nas portinhas da praça. Com um dedo. Com dois você muda a casa de lugar.
+1 Mora gente ali dentro? = Mora. Paga menos vento e tem jardim em volta e em cima.
+2 Eu caibo? = Cabe um braço. Já fizeram festa em que o convidado era só um braço. Foi muito elogiado.
+? Nunca cortam uma árvore?
+guard: Em pé, não. Quem corta planta dez e conta história a elas até a noite cair. Já vi lenhador grande chorar na sétima.
+blacksmith: Cobre no lugar de ferro, casca no lugar de tábua. Dá o dobro do trabalho. Dormir com a mata quieta paga.
+healer: Quando uma cai, eu vou antes de todo mundo. Fico com ela até esfriar. Depois pode vir o carpinteiro.
+*: Ela cai quando está pronta. Tem tronco com fila de espera há vinte anos, e ninguém olha feio para a árvore.
++ E no inverno, o fogo? = Galho seco, pinha, balde do lado. E todo mundo na mesma sala, que sai mais barato.

@@ -21,8 +21,8 @@
   "triggers": [
     {
       "reach": {
-        "x": 29544,
-        "y": 14192,
+        "at": "porto_sal",
+        "off": [0, 1000],
         "radius": 180
       },
       "node": "cais_encontrado",
@@ -55,8 +55,8 @@
       "text": "A carga chega ao cais {dir:cais}. Uma amostra de couro basta para provar o que há nas caixas.",
       "places": {
         "cais": {
-          "x": 29544,
-          "y": 14192
+          "at": "porto_sal",
+          "off": [0, 1000]
         }
       },
       "objectives": [

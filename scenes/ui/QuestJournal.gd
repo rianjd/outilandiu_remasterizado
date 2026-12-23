@@ -3,8 +3,8 @@ class_name QuestJournal
 # Missões na tela:
 #  - rastreador na HUD (canto direito): missão acompanhada + objetivos do nó
 #    atual com caixinha marcada/desmarcada e progresso (2/3)
-#  - diário (tecla J, pausa o jogo): ativas e encerradas; detalhe com o texto
-#    do nó atual, objetivos, o caminho já percorrido na árvore e o final
+#  - diário (tecla J, pausa o jogo), num caderno aberto (Folha): à esquerda a lista,
+#    à direita o texto do nó atual, objetivos, o caminho já percorrido e o final
 
 const KEY := KEY_J
 const TRACK_W := 230.0
@@ -12,9 +12,10 @@ const TRACK_W := 230.0
 var quests: QuestSystem
 var _tracker: PanelContainer
 var _tracker_box: VBoxContainer
-var _journal: PanelContainer
-var _list: VBoxContainer
-var _detail: VBoxContainer
+var _journal: Control
+var _tabs: Array[Button] = []
+var _list: Control             # página esquerda
+var _detail: Control           # página direita
 var _selected := ""
 var _dirty := true
 var _mode := "quests"          # "quests" ou "log" (registro do jogador)
@@ -31,18 +32,18 @@ static func _box(checked: bool, optional := false) -> Control:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
 
-static var _BOX_ON: Texture2D = _make_box(true)
-static var _BOX_OFF: Texture2D = _make_box(false)
+static var _BOX_ON: Texture2D = _make_box(true, Color(0.95, 0.9, 0.75), Color(0, 0, 0, 0.35), Color(0.55, 1.0, 0.55))
+static var _BOX_OFF: Texture2D = _make_box(false, Color(0.95, 0.9, 0.75), Color(0, 0, 0, 0.35))
+static var _INK_ON: Texture2D = _make_box(true, Folha.cor("tinta"), Color.TRANSPARENT, Folha.cor("destaque"), 2)
+static var _INK_OFF: Texture2D = _make_box(false, Folha.cor("tinta"), Color.TRANSPARENT, Color.TRANSPARENT, 2)
 
-static func _make_box(on: bool) -> Texture2D:
+static func _make_box(on: bool, edge: Color, fill: Color, tick := Color.WHITE, border_w := 1) -> Texture2D:
 	var img := Image.create(12, 12, false, Image.FORMAT_RGBA8)
-	var edge := Color(0.95, 0.9, 0.75)
 	for i in 12:
 		for j in 12:
-			var border := i == 0 or j == 0 or i == 11 or j == 11
-			img.set_pixel(i, j, edge if border else Color(0, 0, 0, 0.35))
+			var border := mini(mini(i, j), mini(11 - i, 11 - j)) < border_w
+			img.set_pixel(i, j, edge if border else fill)
 	if on:
-		var tick := Color(0.55, 1.0, 0.55)
 		for p in [Vector2i(2, 6), Vector2i(3, 7), Vector2i(4, 8), Vector2i(5, 7), Vector2i(6, 6), Vector2i(7, 5), Vector2i(8, 4), Vector2i(9, 3),
 				Vector2i(2, 5), Vector2i(3, 6), Vector2i(4, 7), Vector2i(5, 6), Vector2i(6, 5), Vector2i(7, 4), Vector2i(8, 3), Vector2i(9, 2)]:
 			img.set_pixelv(p, tick)
@@ -79,10 +80,10 @@ func _process(delta: float) -> void:
 	if _t < 0.5 and not _dirty:
 		return
 	_t = 0.0
-	_dirty = false
 	_refresh_tracker()
-	if _journal.visible:
+	if _journal.visible and _dirty:
 		_refresh_journal()
+	_dirty = false
 
 # ─── Rastreador ──────────────────────────────────────────────────────────────
 
@@ -102,17 +103,15 @@ func _refresh_tracker() -> void:
 	_objectives(_tracker_box, qid, n, 11)
 	_tracker_box.add_child(_label("J: diário", 9, Color(1, 1, 1, 0.4)))
 
-func _objectives(box: VBoxContainer, qid: String, n: Dictionary, fs: int) -> void:
+# objetivos que o jogador pode ver no nó: [{done, optional, text}]
+func _objective_rows(qid: String, n: Dictionary) -> Array:
+	var rows: Array = []
 	var st := quests.state(qid)
 	for o in n.get("objectives", []):
 		var done: bool = st.get("obj", {}).has(str(o.get("id", "")))
-		# implícito: opcional só aparece depois de feito (registro do que descobri)
 		var opt := bool(o.get("optional", false))
-		if (bool(o.get("hidden", false)) or (opt and not bool(o.get("show", false)))) and not done:
+		if not quests.objective_visible(qid, o):
 			continue
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 5)
-		row.add_child(_box(done, bool(o.get("optional", false))))
 		var txt := quests.fill(qid, str(o.get("text", o.get("id", ""))))
 		var pr := quests.objective_progress(qid, o)
 		if not pr.is_empty() and str(o.get("type")) != "wait":
@@ -121,7 +120,15 @@ func _objectives(box: VBoxContainer, qid: String, n: Dictionary, fs: int) -> voi
 			txt += " (opcional)"
 		if opt and done:
 			txt = txt.replace(" (opcional)", "")
-		var l := _label(txt, fs, Color(0.6, 0.75, 0.6) if done else Color(1, 1, 1))
+		rows.append({"done": done, "optional": opt, "text": txt})
+	return rows
+
+func _objectives(box: VBoxContainer, qid: String, n: Dictionary, fs: int) -> void:
+	for e in _objective_rows(qid, n):
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 5)
+		row.add_child(_box(e.done, e.optional))
+		var l := _label(e.text, fs, Color(0.6, 0.75, 0.6) if e.done else Color(1, 1, 1))
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = TRACK_W - 30
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -130,49 +137,71 @@ func _objectives(box: VBoxContainer, qid: String, n: Dictionary, fs: int) -> voi
 
 # ─── Diário ──────────────────────────────────────────────────────────────────
 
+const TABS := [["quests", "Missões"], ["log", "Registro"], ["achados", "Achados"]]
+const TAB_SIZE := Vector2(104, 50)
+
 func _build_journal() -> void:
-	_journal = PanelContainer.new()
-	_journal.theme_type_variation = &"HudPanel"
-	_journal.set_anchors_preset(Control.PRESET_CENTER)
-	_journal.custom_minimum_size = Vector2(640, 440)
-	_journal.offset_left = -320
-	_journal.offset_right = 320
-	_journal.offset_top = -220
-	_journal.offset_bottom = 220
+	_journal = Control.new()
+	_journal.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_journal.visible = false
-	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 6)
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	for m in [["quests", "Missões"], ["log", "Registro"]]:
-		var b := Button.new()
-		b.text = m[1]
-		b.add_theme_font_size_override("font_size", 15)
-		b.pressed.connect(func(): _mode = m[0]; _refresh_journal())
-		head.add_child(b)
-	root.add_child(head)
-	var cols := HBoxContainer.new()
-	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cols.add_theme_constant_override("separation", 12)
-	var ls := ScrollContainer.new()
-	ls.custom_minimum_size = Vector2(200, 0)
-	_list = VBoxContainer.new()
-	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ls.add_child(_list)
-	cols.add_child(ls)
-	cols.add_child(VSeparator.new())
-	var ds := ScrollContainer.new()
-	ds.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ds.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_detail = VBoxContainer.new()
-	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_detail.add_theme_constant_override("separation", 4)
-	ds.add_child(_detail)
-	cols.add_child(ds)
-	root.add_child(cols)
-	root.add_child(_label("J ou Esc: fechar", 11, Color(1, 1, 1, 0.5)))
-	_journal.add_child(root)
 	add_child(_journal)
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.45)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_journal.add_child(dim)
+	var book := Control.new()
+	Folha.centrar(book, Folha.CADERNO)
+	_journal.add_child(book)
+	for i in TABS.size():
+		var b := Button.new()
+		b.text = TABS[i][1]
+		b.size = TAB_SIZE
+		b.position.x = 36.0 + i * (TAB_SIZE.x + 8.0)
+		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(str(Folha.cfg().abas[i]))
+		sb.border_color = sb.bg_color.darkened(0.3)
+		sb.set_border_width_all(2)
+		sb.content_margin_bottom = 22      # o texto fica na parte que sai do caderno
+		for st in ["normal", "hover", "pressed", "focus"]:
+			b.add_theme_stylebox_override(st, sb)
+		b.add_theme_font_size_override("font_size", Folha.FONTE)
+		b.pressed.connect(func(): _mode = TABS[i][0]; _refresh_journal(true))
+		book.add_child(b)
+		_tabs.append(b)
+	book.add_child(Folha.nova(true, Folha.CADERNO))
+	_list = _page(book, 0)
+	_detail = _page(book, 1)
+	Folha.escreve(book, "J ou Esc: fechar", 0, Folha.CADERNO.y + 8.0, Folha.CADERNO.x,
+		Color(1, 1, 1, 0.75), 14, HORIZONTAL_ALIGNMENT_CENTER)
+
+# página com rolagem de fileira em fileira: o texto nunca sai de cima das linhas
+func _page(book: Control, i: int) -> Control:
+	var sc := ScrollContainer.new()
+	sc.position = Vector2(Folha.PAGINA_X[i], Folha.fileira(0) - PAGE_TOP)
+	sc.size = Vector2(Folha.PAGINA_W + 16.0, PAGE_TOP + Folha.PAUTA * Folha.FILEIRAS)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	var bar := sc.get_v_scroll_bar()
+	bar.step = Folha.PAUTA
+	bar.custom_step = Folha.PAUTA
+	book.add_child(sc)
+	var page := Control.new()
+	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(page)
+	return page
+
+const PAGE_TOP := 4.0      # folga para o alto das letras do título
+
+func _clear(page: Control, to_top: bool) -> void:
+	for c in page.get_children():
+		page.remove_child(c)
+		c.queue_free()
+	if to_top:
+		(page.get_parent() as ScrollContainer).scroll_vertical = 0
+
+func _close_page(page: Control, y: float) -> void:
+	page.custom_minimum_size.y = y
 
 func is_open() -> bool:
 	return _journal.visible
@@ -190,7 +219,7 @@ func open() -> void:
 	get_tree().paused = true
 	if _selected == "" or quests.status(_selected) == "none":
 		_selected = quests.tracked()
-	_refresh_journal()
+	_refresh_journal(true)
 	_refresh_tracker()
 
 func close() -> void:
@@ -208,103 +237,108 @@ func _input(event: InputEvent) -> void:
 		close()
 		get_viewport().set_input_as_handled()
 
-func _refresh_journal() -> void:
-	for c in _list.get_children():
-		c.queue_free()
+func _refresh_journal(to_top := false) -> void:
+	for i in _tabs.size():
+		_tabs[i].visible = TABS[i][0] != "achados" or not GameData.discoveries.descoberta.is_empty()
+		_tabs[i].position.y = -30.0 if TABS[i][0] == _mode else -24.0
+	_clear(_list, to_top)
+	_clear(_detail, to_top)
 	if _mode == "log":
 		_show_log()
 		return
+	if _mode == "achados":
+		_show_achados()
+		return
+	var ink := Folha.cor("tinta")
+	var faint := Folha.cor("fraca")
+	var w := Folha.PAGINA_W
+	var y := PAGE_TOP
 	var active: Array = []
 	var ended: Array = []
 	for qid in GameData.quests:
 		(active if quests.status(qid) == "active" else ended).append(str(qid))
-	if active.is_empty() and ended.is_empty():
-		_list.add_child(_label("Nenhuma missão ainda.\nConverse com as pessoas.", 12, Color(1, 1, 1, 0.6)))
 	var hinted: Array = []
 	for qid in GameData.quest_hints:
 		if quests.status(str(qid)) == "none":
 			hinted.append(str(qid))
-	for group in [["Em andamento", active], ["Pistas", hinted], ["Encerradas", ended]]:
-		if group[1].is_empty():
-			continue
-		_list.add_child(_label(group[0], 11, Color(1, 1, 1, 0.5)))
-		for qid in group[1]:
-			var b := Button.new()
-			var q := QuestDB.get_quest(qid)
-			var mark := "▸ " if qid == quests.tracked() else ""
-			b.text = mark + (str(q.get("hint_title", "???")) if quests.status(qid) == "none" else quests.display_title(qid))
-			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.flat = qid != _selected
-			b.add_theme_font_size_override("font_size", 12)
-			b.pressed.connect(func(): _selected = qid; _refresh_journal())
-			_list.add_child(b)
+	if active.is_empty() and ended.is_empty() and hinted.is_empty():
+		y = Folha.escreve(_list, "Nada anotado ainda.", 0, y, w, faint)
 	if _selected == "" and not active.is_empty():
 		_selected = active[0]
-	_show_detail(_selected)
+	for group in [["Em andamento", active, ink], ["Pistas", hinted, ink], ["Encerradas", ended, faint]]:
+		if group[1].is_empty():
+			continue
+		y = Folha.escreve(_list, group[0], 0, y, w, faint, 14)
+		for qid in group[1]:
+			var mark := "▸ " if qid == quests.tracked() else ""
+			y = Folha.link(_list, mark + _title_of(qid), 0, y, w, Folha.cor("destaque") if qid == _selected else group[2],
+				func(): _selected = qid; _refresh_journal(true))
+		y += Folha.PAUTA
+	_close_page(_list, y)
+	if _selected != "":
+		_close_page(_detail, _show_detail(_selected))
 
-func _show_detail(qid: String) -> void:
-	for c in _detail.get_children():
-		c.queue_free()
-	if qid == "":
-		return
-	if quests.status(qid) == "none":
+func _title_of(qid: String) -> String:
+	return str(QuestDB.get_quest(qid).get("hint_title", "???")) if quests.status(qid) == "none" else quests.display_title(qid)
+
+# escreve a missão na página direita; devolve onde parou
+func _show_detail(qid: String) -> float:
+	var ink := Folha.cor("tinta")
+	var faint := Folha.cor("fraca")
+	var red := Folha.cor("destaque")
+	var w := Folha.PAGINA_W
+	var gap := Folha.PAUTA
+	var y := Folha.escreve(_detail, _title_of(qid), 0, PAGE_TOP, w, red, Folha.TITULO)
+	var status := quests.status(qid)
+	if status == "none":
 		# só uma pista: missão ainda não começou
-		if quests.hint_for(qid) != "":
-			_detail.add_child(_label(str(QuestDB.get_quest(qid).get("hint_title", "???")), 16, Color(1, 0.85, 0.45)))
-			_detail.add_child(_label("Pista", 10, Color(1, 1, 1, 0.5)))
-			_detail.add_child(_wrap(quests.fill(qid, quests.hint_for(qid)), 13, Color(0.9, 0.9, 0.85)))
-		return
+		return Folha.escreve(_detail, quests.fill(qid, quests.hint_for(qid)), 0, y + gap, w, ink)
 	var q := QuestDB.get_quest(qid)
 	var st := quests.state(qid)
-	var unknown: bool = quests.is_unknown(qid)
-	var kinds := {"main": "Missão principal", "side": "Missão secundária"}
-	_detail.add_child(_label(quests.display_title(qid), 16, Color(1, 0.85, 0.45)))
-	_detail.add_child(_label("Descoberta" if unknown else str(kinds.get(str(q.get("kind", "side")), "Missão")), 10, Color(1, 1, 1, 0.5)))
-	if q.has("summary") and not unknown and not quests.is_anonymous(qid):
-		_detail.add_child(_wrap(quests.fill(qid, str(q.summary)), 12, Color(0.9, 0.9, 0.85)))
-	_detail.add_child(HSeparator.new())
-	var status := quests.status(qid)
+	y += gap
+	if q.has("summary") and not quests.is_unknown(qid) and not quests.is_anonymous(qid):
+		y = Folha.escreve(_detail, quests.fill(qid, str(q.summary)), 0, y, w, ink) + gap
 	if status == "active":
 		var n := quests.current_node(qid)
-		_detail.add_child(_label(quests.fill(qid, str(n.get("title", "Agora"))), 13, Color(1, 1, 1)))
+		if n.has("title") and quests.fill(qid, str(n.title)) != quests.display_title(qid):
+			y = Folha.escreve(_detail, quests.fill(qid, str(n.title)), 0, y, w, red)
 		if n.has("text"):
-			_detail.add_child(_wrap(quests.fill(qid, str(n.text)), 12, Color(0.85, 0.85, 0.8)))
+			y = Folha.escreve(_detail, quests.fill(qid, str(n.text)), 0, y, w, ink)
 		if quests.hint_for(qid) != "":
-			_detail.add_child(_wrap("Pista: " + quests.fill(qid, quests.hint_for(qid)), 12, Color(1, 0.9, 0.6)))
-		_objectives(_detail, qid, n, 12)
-		var row := HBoxContainer.new()
-		if qid != quests.tracked():
-			var tb := Button.new()
-			tb.text = "Acompanhar"
-			tb.pressed.connect(func(): GameData.quest_tracked = qid; _refresh_journal())
-			row.add_child(tb)
-		if bool(q.get("can_abandon", true)):
-			var ab := Button.new()
-			ab.text = "Abandonar"
-			ab.pressed.connect(func(): quests.abandon(qid); _refresh_journal())
-			row.add_child(ab)
-		_detail.add_child(row)
+			y = Folha.escreve(_detail, quests.fill(qid, quests.hint_for(qid)), 0, y, w, faint)
+		y += gap
+		for e in _objective_rows(qid, n):
+			y = _tick(e.done, e.text, y)
 	else:
-		var end_id := str(st.get("ending", ""))
-		var end_node: Dictionary = q.get("nodes", {}).get(end_id, {})
-		var col := Color(0.55, 1, 0.55) if status == "done" else Color(1, 0.5, 0.45)
-		_detail.add_child(_label(("Concluída" if status == "done" else "Falhou") + (": " + str(end_node.get("title", "")) if end_node.has("title") else ""), 13, col))
+		var end_node: Dictionary = q.get("nodes", {}).get(str(st.get("ending", "")), {})
+		y = Folha.escreve(_detail, ("Concluída" if status == "done" else "Falhou")
+			+ (": " + str(end_node.title) if end_node.has("title") else ""), 0, y, w, red)
 		if end_node.has("text"):
-			_detail.add_child(_wrap(quests.fill(qid, str(end_node.text)), 12, Color(0.85, 0.85, 0.8)))
+			y = Folha.escreve(_detail, quests.fill(qid, str(end_node.text)), 0, y, w, ink)
 	# caminho na árvore: os nós por onde já passou
 	var path: Array = st.get("path", [])
 	if path.size() > 1:
-		_detail.add_child(HSeparator.new())
-		_detail.add_child(_label("O que aconteceu", 11, Color(1, 1, 1, 0.5)))
+		y = Folha.escreve(_detail, "O que aconteceu", 0, y + gap, w, faint, 14)
 		for i in path.size() - (1 if status == "active" else 0):
 			var pn: Dictionary = q.get("nodes", {}).get(str(path[i]), {})
-			if pn.has("end"):
-				continue
-			var row := HBoxContainer.new()
-			row.add_theme_constant_override("separation", 5)
-			row.add_child(_box(true))
-			row.add_child(_label(quests.fill(qid, str(pn.get("done_text", pn.get("title", path[i])))), 11, Color(0.7, 0.75, 0.7)))
-			_detail.add_child(row)
+			if not pn.has("end"):
+				y = _tick(true, quests.fill(qid, str(pn.get("done_text", pn.get("title", path[i])))), y)
+	if status == "active":
+		y += gap
+		if qid != quests.tracked():
+			y = Folha.link(_detail, "Acompanhar", 0, y, w, ink, func(): GameData.quest_tracked = qid; _refresh_journal())
+		if bool(q.get("can_abandon", true)):
+			y = Folha.link(_detail, "Abandonar", 0, y, w, faint, func(): quests.abandon(qid); _refresh_journal(true))
+	return y
+
+# caixinha a tinta com o texto ao lado
+func _tick(done: bool, text: String, y: float) -> float:
+	var box := TextureRect.new()
+	box.texture = _INK_ON if done else _INK_OFF
+	box.position = Vector2(0, y + 4.0)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_detail.add_child(box)
+	return Folha.escreve(_detail, text, 22, y, Folha.PAGINA_W - 22.0, Folha.cor("fraca" if done else "tinta"))
 
 func _label(text: String, fs: int, col: Color) -> Label:
 	var l := Label.new()
@@ -316,12 +350,6 @@ func _label(text: String, fs: int, col: Color) -> Label:
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
 
-func _wrap(text: String, fs: int, col: Color) -> Label:
-	var l := _label(text, fs, col)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.custom_minimum_size.x = 380
-	return l
-
 # ─── Registro do jogador (PlayerLog) ────────────────────────────────────────
 const LOG_SHOW := 300
 const COUNT_PT := {"kill": "Inimigos mortos", "talk": "Conversas", "ask": "Perguntas",
@@ -331,23 +359,41 @@ const COUNT_PT := {"kill": "Inimigos mortos", "talk": "Conversas", "ask": "Pergu
 	"helped": "Ajudas", "quest_done": "Missões concluídas", "player_down": "Quedas",
 	"level_up": "Níveis", "travel": "Passos andados"}
 
+# O que ele juntou sobre o Fluxo (Discovery), nas palavras dele: o que viu, o que
+# entendeu, o que combina com o quê. Sem tarefa nem contagem. A aba só existe
+# depois da primeira descoberta.
+func _show_achados() -> void:
+	_close_page(_list, _anotacoes(_list, "O que eu vi", "descoberta", PAGE_TOP))
+	var y := _anotacoes(_detail, "O que eu entendi", "conhecimento", PAGE_TOP)
+	_close_page(_detail, _anotacoes(_detail, "O que combina", "conexao", y))
+
+func _anotacoes(pagina: Control, titulo: String, registro: String, y: float) -> float:
+	var ids: Array = GameData.discoveries[registro].keys()
+	if ids.is_empty():
+		return y
+	y = Folha.escreve(pagina, titulo, 0, y, Folha.PAGINA_W, Folha.cor("destaque"), Folha.TITULO)
+	for id in ids:
+		y = Folha.escreve(pagina, str(Discovery.dados()[registro][id].texto), 0, y + Folha.PAUTA, Folha.PAGINA_W, Folha.cor("tinta"))
+	return y + Folha.PAUTA
+
 func _show_log() -> void:
-	for c in _detail.get_children():
-		c.queue_free()
-	_list.add_child(_label("Totais", 13, Color(1, 0.85, 0.45)))
+	var ink := Folha.cor("tinta")
+	var w := Folha.PAGINA_W
+	var y := Folha.escreve(_list, "Totais", 0, PAGE_TOP, w, Folha.cor("destaque"), Folha.TITULO) + Folha.PAUTA
 	for k in COUNT_PT:
 		var v := PlayerLog.count(k)
 		if v <= 0.0:
 			continue
 		if k == "travel":
 			v = roundf(v / 16.0)
-		_list.add_child(_label("%s: %d" % [COUNT_PT[k], int(v)], 12, Color(0.93, 0.88, 0.78)))
-	_detail.add_child(_label("O que você fez (mais recente primeiro)", 14, Color(1, 0.85, 0.45)))
+		y = Folha.escreve(_list, "%s: %d" % [COUNT_PT[k], int(v)], 0, y, w, ink)
+	_close_page(_list, y)
+	y = Folha.escreve(_detail, "O que você fez", 0, PAGE_TOP, w, Folha.cor("destaque"), Folha.TITULO)
 	var day := -9999
 	for e in PlayerLog.recent(LOG_SHOW):
 		if int(e.get("day", 0)) != day:
 			day = int(e.get("day", 0))
-			_detail.add_child(_label("Dia %d" % day, 12, Color(1, 1, 1, 0.5)))
+			y = Folha.escreve(_detail, "Dia %d" % day, 0, y + Folha.PAUTA, w, Folha.cor("fraca"), 14)
 		var h := float(e.get("h", 0.0))
-		var t := "%02d:%02d  %s" % [int(h), int(fmod(h, 1.0) * 60.0), PlayerLog.describe(e)]
-		_detail.add_child(_wrap(t, 12, Color(0.93, 0.88, 0.78)))
+		y = Folha.escreve(_detail, "%02d:%02d  %s" % [int(h), int(fmod(h, 1.0) * 60.0), PlayerLog.describe(e)], 0, y, w, ink)
+	_close_page(_detail, y)

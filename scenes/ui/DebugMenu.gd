@@ -126,7 +126,7 @@ func _spin(parent: Control, lo: float, hi: float, val: float, step := 1.0) -> Sp
 func _tab_character() -> void:
 	var p := _page("Personagem")
 	_species = OptionButton.new()
-	for sp in SpeciesConfig.PLAYABLE:
+	for sp in SpeciesConfig.todas():
 		_species.add_item(SpeciesConfig.display_name(sp))
 		_species.set_item_metadata(_species.item_count - 1, sp)
 	_row(p, "Raça").add_child(_species)
@@ -339,13 +339,11 @@ func _apply_species() -> void:
 	player.element = el
 	player.stage = st
 	GameData.player_species = sp
-	if not GameData.player_outfit in SpeciesConfig.outfits(sp):
+	GameData.player_look = Aparencia.completa(sp, GameData.player_look, sp)
+	if not GameData.player_outfit in SpeciesConfig.outfits(sp, GameData.player_look.sexo):
 		GameData.player_outfit = ""
 	GameData.player_element = el
-	if not SpeciesConfig.can_equip(sp):
-		player.equip = {}
-	elif player.equip.is_empty():
-		player.equip = SpeciesConfig.starter_equip(sp).duplicate()
+	player.equip = ItemConfig.cabe(player.equip, sp)
 	GameData.player_spells = SpeciesConfig.starting_spells(sp, el)
 	GameData.player_spell_slots = GameData.default_slots(GameData.player_spells)
 	player._setup_sprite()

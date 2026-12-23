@@ -191,15 +191,6 @@ SPECS = {
         "sources": {"sheet": (f"assets_src/skeletons/Skeletons/Skeleton_{n}-NoOutline.png", (32, 32), 24)},
         "anims": "skeleton_32",
     } for n in range(1, 5)},
-    # Goblins (Goblin Pack #1 -> tools/sprites/goblin_strips.py): só de lado; menores que um humano
-    **{gid: {
-        "scale": sc,
-        "sources": {"sheet": (f"assets_src/goblin/strips/{gid}.png", size, 0)},
-        "anims": ("side_strip", n),
-    } for gid, size, n, sc in [
-        ("goblin_warrior", (70, 39), 10, 0.75), ("goblin_hunter", (53, 42), 17, 0.75),
-        ("goblin_rogue", (58, 44), 14, 0.75), ("goblin_poison", (58, 44), 14, 0.75),
-        ("goblin_barbarian", (80, 54), 10, 0.85), ("goblin_king", (82, 65), 18, 0.85)]},
 }
 
 
@@ -227,22 +218,6 @@ def skeleton_32(sheet="sheet"):
     }
 
 
-def side_strip(n, sheet="sheet"):
-    """Tira de lado (olha p/ a direita): 0-5 parado, 6.. ataque. Frente/costas usam o lado."""
-    idle, atk = list(range(0, 6)), list(range(6, n))
-    a = {}
-    for d in ("right", "down", "up"):
-        a[f"idle_{d}"] = {"src": sheet, "frames": idle, "fps": 6, "loop": True}
-        a[f"attack_{d}"] = {"src": sheet, "frames": atk, "fps": 12, "loop": False}
-        a[f"walk_{d}"] = {"derive": "hop", "args": {"src": f"idle_{d}"}, "fps": 9, "loop": True}
-    for k in ("idle", "attack", "walk"):
-        a[f"{k}_left"] = {"mirror": f"{k}_right"}
-    a["hurt_right"] = {"derive": "hurt", "args": {"src": "idle_right", "back": -1}, "fps": 12, "loop": False}
-    a["hurt_left"] = {"mirror": "hurt_right"}
-    a["death"] = {"derive": "death", "args": {"src": "idle_right", "seed": 9, "tint": (140, 170, 90)}, "fps": 8, "loop": False}
-    return a
-
-
 def creature_48(sheet="sheet"):
     """Layout 6x9 dos inimigos (enemies/ogre.js): o lado olha para a esquerda."""
     r = lambda a, b: list(range(a, b + 1))
@@ -255,17 +230,18 @@ def creature_48(sheet="sheet"):
         "walk_left": {"src": sheet, "frames": r(6, 11), "fps": 8, "loop": True},
         "walk_right": {"mirror": "walk_left"},
         "walk_up": {"src": sheet, "frames": r(12, 17), "fps": 8, "loop": True},
-        "attack_up": {"src": sheet, "frames": r(18, 23), "fps": 10, "loop": False},
-        "attack_left": {"src": sheet, "frames": r(24, 29), "fps": 10, "loop": False},
+        # "hit": quadro em que o golpe acerta (o jogo tira o dano nele)
+        "attack_down": {"src": sheet, "frames": r(18, 23), "fps": 10, "loop": False, "hit": 4},
+        "attack_left": {"src": sheet, "frames": r(24, 29), "fps": 10, "loop": False, "hit": 4},
         "attack_right": {"mirror": "attack_left"},
-        "attack_down": {"src": sheet, "frames": r(30, 35), "fps": 10, "loop": False},
+        "attack_up": {"src": sheet, "frames": r(30, 35), "fps": 10, "loop": False, "hit": 4},
         # Sem "hurt": os quadros 19-21 que o enemies.js usava como "punch" são
-        # o meio do ataque para cima. O jogo usa idle + piscar vermelho.
+        # o meio do ataque para baixo. O jogo usa idle + piscar vermelho.
         "death": {"src": sheet, "frames": r(42, 47), "fps": 8, "loop": False},
     }
 
 
-ANIM_PRESETS = {"creature_48": creature_48, "skeleton_32": skeleton_32, "side_strip": side_strip}
+ANIM_PRESETS = {"creature_48": creature_48, "skeleton_32": skeleton_32}
 
 
 # ─── Processamento de imagem ─────────────────────────────────────────────────
@@ -290,6 +266,14 @@ def foot_anchor(img):
                 xs.append(x)
     cx = (min(xs) + max(xs) + 1) / 2 if xs else (x0 + x1) / 2
     return (cx, y1), height
+
+
+def on_ground(frames):
+    """O chão de cada ação é o ponto mais baixo que o corpo toca nela: cada vista
+    da folha original foi desenhada numa altura, e com um pé só para todas o
+    bicho flutua. Os saltos dentro da ação continuam."""
+    low = max(opaque_bbox(img)[3] - ay for img, (_, ay) in frames)
+    return [(img, (ax, ay + low)) for img, (ax, ay) in frames]
 
 
 def palette_of(img):
@@ -583,7 +567,7 @@ def build(char_id):
         if "mirror" in a or "derive" in a:
             continue
         src = sources[a["src"]]
-        frames[name] = [src.normalized(i) for i in a["frames"]]
+        frames[name] = on_ground([src.normalized(i) for i in a["frames"]])
     # derivadas e espelhos podem depender umas das outras: resolve em ordem
     pending = [n for n, a in anims_spec.items() if "mirror" in a or "derive" in a]
     while pending:
@@ -645,6 +629,7 @@ def build(char_id):
             "frames": len(frames[name]),
             "fps": base["fps"],
             "loop": base["loop"],
+            **({"hit": base["hit"]} if "hit" in base else {}),
         }
 
     if spec.get("flat"):

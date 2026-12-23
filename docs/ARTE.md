@@ -38,6 +38,10 @@ de mundo) segue **estritamente** a estética do pack que o jogo usa
 Ficam em `assets_src/` (fora do Godot, `.gdignore`); as ferramentas geram `images/`.
 - Forgotten Memories: árvores (`tools/world/pack_trees.py`), arbustos e pedras
   (`tools/world/pack_fm.py`), água (`images/TilesetGrass/water_fm.png`, shader do chão)
+- EPIC RPG World Pack (demo Ancient Ruins, `assets_src/epic_rpg`): pedras, lajes, coluna,
+  bloco de muro, fonte, santuários e torre (`tools/world/pack_epic.py` → images/pack/epic.png/json);
+  lajotas de rua (autotile 16 peças, tile 16 px) → images/pack/epic_terrain.png. Usar sempre
+  que precisar de pedra/calçamento/fonte.
 - Icons32x32: `tools/ui/pack_icons.py`
 - Skeletons / Goblin Pack: `tools/sprites/build_sprites.py`, `tools/sprites/goblin_strips.py`
 
@@ -45,6 +49,9 @@ Ficam em `assets_src/` (fora do Godot, `.gdignore`); as ferramentas geram `image
 - Casas: `tools/world/pack_houses.py`
 - Fazenda e placas: `tools/world/pack_farm.py` (a paleta está no topo do arquivo)
 - Interior: `tools/world/pack_interior.py`
+- Grimórios (ícone, mundo, com vinhas, pedestal, laje), peixe e feixe na mão:
+  `node tools/world/pack_grimorios.js` → images/items/icons/{grimorio_*,peixe*}.png,
+  images/world/grimorios/, images/items/world/ (vara/linha/boia: código em scenes/npc/NpcWorkProp.gd)
 
 ## Personagens a partir das referências do usuário (2026-12-16)
 Novo caminho: os pixels de frente vêm **literalmente** das imagens de referência do usuário

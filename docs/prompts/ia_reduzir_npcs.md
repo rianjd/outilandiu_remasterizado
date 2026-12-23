@@ -35,7 +35,6 @@ O total deve ficar em cerca de 400 NPCs. Quando as outras vilas ganharem casas, 
 4. Prefira manter quem tem nome **único** na vila, e corte os nomes repetidos primeiro (hoje "Bramo" aparece 48 vezes).
 5. Mantenha a variedade de espécies de cada vila.
 6. Não mude o formato dos arquivos nem os campos dos NPCs que ficam (`id`, `places`, `look`…). O `id` de quem fica não pode mudar.
-7. Atualize o `data/npcs/index.json`, se ele tiver contagens.
 
 ## Por que isso importa
 

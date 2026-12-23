@@ -1,126 +1,112 @@
-# Sistema de NPC / Diálogo / Mundo Vivo (design + base implementada)
+# Conversas
 
-## Objetivo
-Dar vida a NPCs únicos (e bosses/monstros) com:
-- identidade fixa (quem o NPC é)
-- rotina por hora/condição
-- árvore de possibilidades de interação (seleção por contexto)
-- memória/estado salvo
-- “consciência do mundo”: eventos continuam enquanto o player está fora (simulação no load)
+Como uma conversa é montada, onde ficam os textos e como escrever mais. Tudo é regra e dado: não existe caso
+especial para um NPC, uma vila ou uma missão.
 
-Decisão de projeto: **híbrido**. O jogo decide o que acontece (determinístico, salvo, offline). O texto é selecionado de um banco tagueado (e no futuro pode ser gerado por IA como ferramenta de autoria/tempero, nunca como fonte de verdade).
+## Quem faz o quê
 
-## Princípios (alinhados à lore)
-- O mundo existe independentemente do jogador (`docs/lore/OUTLANDIU_Biblia_do_Mundo_Volume_I.md`).
-- NPCs têm vida, rotina, objetivos e reagem ao que acontece.
-- Nada de destino central: eventos emergem de regras + seed.
-- **Tom natural**: falas curtas e faladas ("E aí", "Tudo certo?", "Tô sem paciência"), não narração/ambientação literária. O mundo aparece por contexto (bioma/clima/evento), não por texto descritivo genérico.
+| Arquivo | Papel |
+|---|---|
+| `scenes/ui/DialogueBox.gd` | a caixa: abre, mostra as opções, despede |
+| `scripts/npc/DialogueFlow.gd` | o fio: o que o NPC diz ao abrir e o que o jogador tem motivo para dizer |
+| `scripts/npc/DialogueReplies.gd` | a ligação: tipo da fala -> respostas, pergunta de volta, ponte |
+| `scripts/npc/DialogueTopics.gd` | tópicos (`topics.json`, `facts.json`, conversas das missões) |
+| `scripts/npc/DialogueRules.gd` | as condições (`when`, `requires`, `quem`, `tags`) |
+| `scripts/npc/DialogueBank.gd` | bancos de falas soltas (`bank_*.json`) |
+| `scenes/world/NpcManager.gd` | contexto, efeitos, memória, e a frase pronta (`fala` e `dita`) |
+| `tools/check_dialogos.py` | verificador: sem argumento lê os dados; com um `.jsonl` lê conversas simuladas |
 
-## Peças
+## A ordem de uma conversa
 
-### 1) Identidade (estática) — `scripts/npc/NpcDef.gd` (Resource)
-Um `.tres` por NPC. Campos: `id`, `display_name`, `species`, `sex`, `age`, `role`, `village`, `personality` (eixos 0..1: courage/humor/sociability/honesty/temper/generosity), `values`, `bonds`, `knowledge`, `limits`, `seed_phrases`, `schedule` (blocos por hora).
+`DialogueFlow.abre` = cumprimento + **uma** matéria, a primeira que existir: missão; jogador ferido; promessa em
+aberto; o que os dois viveram ou o que ele soube do jogador; o que ele viu; a vida dele; o que a vila comenta;
+como acabou uma história antiga. Quem detesta o jogador só fala de missão.
 
-### 2) Estado (dinâmico, salvo) — `scripts/npc/NpcState.gd`
-Por `npc_id`: `mood`, `relation_to_player`, `health`, `alive`, `location`, `current_routine`, `flags`, `memory[]`, `last_seen_playtime`. Serializa em dict para o save.
+### Da fala dele para a minha
 
-### 3) Banco de diálogo tagueado — `data/dialogue/`
-- `index.json`: índice (total, intents, tag_keys, arquivos).
-- `actions.json`: catálogo de ações (interligado às falas).
-- `bank_<intent>.json`: entradas por intenção.
-- `bank_all.json`: tudo junto (consulta/debug).
-- Gerador: `tools/gen_dialogue_bank.py` (determinístico; re-rodar regenera).
+Toda fala do NPC tem `tipo` (parabens, agradece, acusacao, cobranca, luto, queixa, confissao, piada, alegria, aviso,
+misterio, conta, noticia, pergunta_nome, pergunta_origem...) e `sobre` (pessoas, lugares, temas). É dado da fala, ao
+lado do texto; nunca se adivinha pelo texto. `DialogueFlow.opcoes` monta a lista:
 
-Formato de entrada:
-```json
-{
-  "id": "greet_abcd1234",
-  "intent": "greeting",
-  "text": "E aí! Tudo certo?",
-  "tags": {"species":"human","sex":"m","phase":"day","relation":"friend","biome":"grass","role":"farmer"},
-  "weight": 2,
-  "actions": ["wave", "nod"],
-  "conditions": {"player_hp_below": 0.35},
-  "effects": {"relation_delta": 1, "offer_quest": "generic_fetch"}
-}
-```
+1. as respostas escritas na própria fala (`next`); com duas ou mais, só elas;
+2. senão, as de `respostas.json` para aquele `tipo`: uma pelo tom, depois as que tocam no assunto (`sobre` da fala, em
+   `tipos.assunto`; a pergunta tem que se entender sozinha, sem "isso" nem "ela"). `um_de` = jeitos de dizer a mesma
+   coisa, cada um com as respostas que só cabem nele. `ferido` é o corpo do jogador; `preocupacao` é um assunto;
+3. depois, outros assuntos (`menu`), com ponte: "Falando no Osvaldo..." se a pessoa é a mesma, "Falando nisso..." se
+   há outra marca de `sobre` em comum, "Mudando de assunto..." se não há nada. Sem ponte quando a fala já fechou o assunto (`fecha`) ou quando um dos dois
+   não tem `sobre` (serviço, nome). Se ele fez uma pergunta, só respostas.
 
-Seletor: `scripts/npc/DialogueBank.gd`.
-- `pick(intent, ctx, seed)` filtra por `conditions`, pontua por match de `tags` contra `ctx`, desempata por `weight` com RNG seedado.
-- `pick_many` evita repetição.
-- `actions_for_entry(e)` resolve ids para definições de `actions.json`.
-- Contexto (`ctx`) vem do NPC + mundo: `species,sex,role,biome,phase,weather,relation,mood,personality,event_recent,player_hp_below,threat_nearby,...`
+Quando o assunto esfria (`esfriam`), o NPC pode perguntar algo de volta (`devolve`): uma pergunta por conversa, cada
+uma uma vez na vida; entre as que cabem, a que o jogador menos ouviu.
 
-### 4) Ações (interligadas) — `data/dialogue/actions.json`
-O algoritmo pode disparar ação junto com a fala. Cada ação: `id, type, label, weight, tags, anim, effects`.
-Exemplos: `scared_startle` (susto), `flee` (correr pra longe), `backoff` (recuar), `hide`, `call_guard`, `threaten`, `wave`, `whisper`, `offer_quest`, `trade_open`, `give_item`, etc.
-As entradas do banco trazem `actions: [...]` escolhidas por contexto (medo+coward+ameaça -> `flee`; morte recente -> `cry/pray/sigh`; rival -> `cross_arms/threaten`; etc.). O brain pode também escolher ação direto por score.
+Fala do NPC com mais de um jeito de ser dita: sai a menos ouvida nesta vida, de qualquer boca
+(`DialogueFlow.menos_ouvida`, em `world_flags.ouvidas`). Fala do jogador é fixa por NPC e dia. Resposta com `guarda` ele lembra em outro dia.
 
-### 5) Eventos do mundo — `scripts/world/WorldEvent.gd`
-`{id,time,type,actors,place,data}`. Tipos previstos: `npc_died, monster_attack, harvest_good, harvest_bad, stranger_arrived, theft, birth, festival, npc_helped, item_given,...`
+`DialogueFlow.menu` = missão (sempre no topo, sem gastar paciência), entrega do que foi prometido, convite para a
+história do dia, perguntas sobre fatos que o jogador sabe, gente que ele procura. No máximo 3, fora serviço
+(comprar, hospedar) e despedida. A paciência vem do jeito do NPC (falante 4 assuntos, calado 2, os outros 3).
 
-### 6) (A implementar) WorldDirector
-- Mantém `EventLog` e `last_sim_playtime` (salvo).
-- Tick em jogo: emite eventos reais.
-- No load: simula `delta = now_playtime - last_sim_playtime` em fatias determinísticas (seed = slot+dia) → gera eventos plausíveis (limites: morte rara/causada; NPC essencial protegido).
-- NPC consulta log para reagir (“enquanto você estava fora...”).
+## Nomes
 
-### 7) (A implementar) NpcBrain + DialogueRunner
-- Brain: escolhe rotina atual (schedule + condições) e intenção de fala (score).
-- DialogueRunner/UI: mostra opções, percorre árvore, aplica `effects` (relação, item, flag, quest) e dispara `actions`.
+Só `NpcManager.fala` (NPC) e `dita` (jogador) decidem como alguém é chamado. O NPC que cita um desconhecido diz quem
+é ("a Brida, a guarda,"); o jogador só usa o nome depois de ouvir (`knows_name`). Escreva sempre o nome puro.
 
-## Banco atual (gerado)
-Total: **35596** linhas, 27 intents (ver `data/dialogue/index.json`), + `actions.json` (26 ações).
+## Arquivos de texto (`data/dialogue/`)
 
-| intent | qtd | uso |
-|---|---:|---|
-| weather_talk | 7680 | clima por bioma/tempo/papel/sexo/fase/relação |
-| small_talk | 6336 | conversa natural por papel/humor/fase |
-| mood_line | 5760 | fala por humor (happy/sad/angry/scared/tired/neutral) |
-| greeting | 4352 | saudação natural por fase/relação/papel/bioma/espécie |
-| panic_flee | 1536 | reação de medo com fuga/susto (threat_nearby) |
-| world_reaction | 1464 | reage a eventos “enquanto você estava fora” |
-| request_item | 1024 | pede item (madeira/couro/trigo/poção) |
-| farewell | 960 | despedida natural |
-| ask_for_help | 800 | pedido/quest por papel |
-| rumor | 672 | rumores |
-| gossip | 576 | fofoca sobre outro papel da vila |
-| personal | 576 | relação (amigo/íntimo/rival) |
-| lore_talk | 576 | lore (Fluxo/Ruptura/Eras/espécies) |
-| suspicious_sound | 512 | ouviu algo (noite/bioma) -> olhar/susto/sussurrar |
-| danger_warning | 432 | perigo por bioma |
-| confront | 384 | reação corajosa a ameaça (defender/encarar) |
-| night_warning | 320 | avisos noturnos |
-| merchant_buy/sell | 320 | comércio |
-| task_complete | 240 | conclusão de tarefa |
-| time_flavor | 128 | hora do dia |
-| player_low_health | 120 | reage a player ferido |
-| combat_bark | 126 | barks combate (ogre/wolf/bandit/skeleton) |
-| boss_line | 6 | falas de boss (intro/fases/derrota) |
-| react_player_* | 24 | reage a ações recentes do player |
+* `respostas.json`: `tipos`, `com_assunto` (tipos que aceitam pergunta sobre o assunto), `devolve`, `pontes`.
+* `conversa.json`: cumprimentos (com `tipo`), convites, despedidas. Listas de `texto` ou
+  `{"when": {...}, "text": "...", "peso": n}`; vale a variante mais específica.
+* `historias.json`: a vida do NPC. `grupo` `oficio` ou `casa`, `quem` (condição), `capitulos` (um por dia; `abre`,
+  `next` com `id`, `fala`, `r`, `fx`, `next`; cada `r` com `tipo`), `pedido` (o que ele aceita receber), `depois`. O capítulo seguinte lê
+  o que o jogador respondeu: `"when": {"disse": "id"}`, `{"cumpriu": true}`, `{"faltou": true}`.
+* `assuntos.json`: fatos do mundo. `base` (o que o jogador precisa ter; sem ela, saber o próprio fato), `vila`,
+  `requer`, `fonte` (quem viu), `boato` (quem comenta), `puxa` (como o NPC conta), `reage`, `camadas` (perguntas,
+  cada uma mais funda que a anterior, com respostas por ofício, jeito ou pessoa).
+* `topics.json`: serviços e tópicos fixos. `facts.json`: título dos fatos no diário.
+* `bank_<intenção>.json`: falas soltas. Toda tag é exigência; as que abrem conversa têm `tipo`.
+* Conversas de missão ficam na missão (`data/quests`, `topics`). `puxa` é o que o NPC deixa escapar antes de o
+  jogador perguntar.
 
-## Tags suportadas (ctx)
-`species, sex, role, biome, phase, weather, relation, mood, personality, event, about_role, wants, player_hp_below, player_recent, event_recent, threat_nearby, speaker, bark, hp_state, phase_kind`.
+Variáveis: `{player}`, `{village}`, `{o}` (o/a de quem fala), `{pedido}`, `{about_name}`, `{mem_*}`, `{dir:lugar}`,
+`{actor:papel}`.
 
-## Como expandir
-1. Editar `tools/gen_dialogue_bank.py` (adicionar intent/tags/linhas/ações) e rodar `python3 tools/gen_dialogue_bank.py`.
-2. Ou adicionar JSON manual em `data/dialogue/bank_<intent>.json` e registrar em `index.json`.
-3. Adicionar/ajustar ações em `data/dialogue/actions.json`.
-4. Para fala manual de um NPC único: usar `seed_phrases` no `NpcDef` ou intent específica com tag `npc_id` (convencionar).
+## A gente dele (casais, famílias, amigos)
 
-## Integração prevista no projeto (próximos passos)
-- Hook em `SaveManager`/`GameData` para salvar `npc_states`, `world_event_log`, `last_sim_playtime`.
-- `World`/`DayNightCycle` alimenta ctx (hora/fase/biome/ameaça).
-- `Npc.gd`/`NpcManager.gd` recebem `NpcDef`+`NpcState` e consultam `DialogueBank`.
-- Primeiro piloto: Vila Brasa, 3 NPCs únicos, 1 cadeia de evento offline.
+- `data/world/lacos.json`: quem é ligado a quem. Um registro por laço, vale nos dois sentidos
+  (`kind` = o que b é de a; `desde` = anos; `mem` = lembranças; `mora` = dividem a casa).
+  `tools/gen_familias.py` completa quem é novo e não mexe no que está escrito; quem chegou para
+  morar com alguém fica em `data/npcs/familias.json` (`mora_com`).
+- `data/dialogue/lacos.json`: como se chama (`tipos`), as lembranças com a versão de cada um
+  (`a`/`b`), o que se pergunta (`geral`), o que o jogador fez com a pessoa (`feitos`) e o luto (`perdas`).
+- Tipo novo de laço: uma linha em `tipos`, `lembrancas` e `perdas`, e as horas da notícia em
+  `data/world/boatos.json` (`rede.lacos`).
+- Grava em `NpcState.flags.laco[outro]` o que ele já contou e se já disse quem é; no diário do
+  jogador, `laco` e `lembranca`. Só o que foi ouvido vira pergunta com o outro.
+- Chama pelo vínculo ("minha mulher"); pelo nome, só depois que o jogador sabe quem é.
+- Código: `NpcBonds.gd` (carga e casa) e `DialogueBonds.gd` (fala). Regras em `tests/lacos_regras.gd`.
 
-## Dados de mundo (novos)
-- `data/world/races.json` — catálogo de raças/povos (20+; inclui Umbrali, Ribeirino, Vultari, Musgari, Cauri, Ferano, Pedrino, Âmbaro, Salino, Aurino, Cinzento, Ignari, Glaciani, Lunari, Verdanos, Ferrugem, Velados, Marechal, Sibilantes, Brennan + base).
-- `data/world/events.json` — tipos de evento do mundo + regras de simulação offline (WorldDirector).
-- `data/world/routines.json` — templates de rotina por papel (blocos hora→ação/local), com overrides por condição.
-- `docs/lore/RACAS_E_POVOS.md` — lore das raças/povos (traços, cultura, ganchos).
+## O Fluxo (descoberta progressiva)
 
-## Estado atual do conteúdo
-- Diálogo: 52252 entradas / 28 intents (`data/dialogue/index.json`)
-- Ações: 153 (`data/dialogue/actions.json`)
-- Raças: 25 (`data/world/races.json`)
+- `data/world/descobertas.json` + `Discovery.gd`: três registros separados. `descoberta` (achou uma referência: nasce de
+  uma tag do PlayerLog ou de um fato aprendido; só uma `primeira` abre a trilha), `conhecimento` (alguém explicou; efeito
+  `entende` ou `versao`), `conexao` (o jogador juntou duas descobertas e quem ouviu reconheceu; efeito `liga`).
+  Os marcos (`fluxo_descoberto`, `fluxo_investigacao`, `estruturas_conectadas`, `rede_fluxo_descoberta`) são contas em
+  `progresso`: missão nenhuma os liga à mão. Lugar novo = uma linha em `descoberta` com a tag ou o fato que a missão já grava.
+- `data/dialogue/fluxo.json` + `DialogueFlux.gd`: `visoes` diz de onde cada NPC olha para o assunto (ofício, povo, idade,
+  jeito); `assuntos` é o que o jogador puxa; `lendas`, o que o NPC solta. Antes da primeira descoberta as lendas saem e
+  o jogador pode reagir ao que ouviu, mas nem pergunta nem resposta fala do Fluxo.
+- Condições novas: `descobriu`, `entende`, `ligou` (tem todos), `fluxo` (marco), `visao`, `povo`, `versoes`. `not_` na frente
+  de qualquer condição a inverte.
+- O que grava: PlayerLog `descoberta`, `conhecimento`, `conexao`; WorldMemory `asked_flux` (quem mora ou trabalha com o NPC fica
+  sabendo que o jogador pergunta por isso) e `estranhou`.
+- Outra vida (`Rebirth.renasce`): ficam os três registros, os fatos e os nomes; somem relação, confiança, conversas e
+  reputação. Quem é da vila de uma coisa que o jogador só conhece de outra vida estranha a pergunta antes de responder.
+
+## Regras para escrever
+
+* Opção é uma frase inteira que o jogador diria, nascida do que foi dito ou do que ele sabe.
+* Cada opção de um mesmo nível leva a resposta e consequência diferentes.
+* Fala curta, português simples, sem travessão. Nada de "missão" na tela.
+* Quem não sabe responde do jeito dele; ninguém sabe tudo.
+* Adjetivo de quem fala usa `{o}`.
+* Rode `python3 tools/check_dialogos.py` (tem que dar 0) e o smoke (`tests/conversa_regras.gd`).

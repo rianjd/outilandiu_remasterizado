@@ -54,20 +54,19 @@ static func _plot_set() -> Dictionary:
 						_all_plots[Vector2i(int(p[0]), int(p[1]))] = true
 	return _all_plots
 
+const TUFT_SIDES := {Vector2i(0, -1): "n", Vector2i(0, 1): "s", Vector2i(-1, 0): "w", Vector2i(1, 0): "e"}
+
 func _add_tufts() -> void:
 	var set := _plot_set()
 	var me := Vector2i(position.round())
 	if not set.has(me):
 		return
-	var h: Texture2D = load("res://images/farm/tuft_h.png")
-	var v: Texture2D = load("res://images/farm/tuft_v.png")
-	if h == null or v == null:
-		return
-	for side in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
+	# uma borda por lado (tools/world/pack_farm.py tuft): a grama entra na terra
+	for side: Vector2i in TUFT_SIDES:
 		if set.has(me + side * STEP):
 			continue
 		var t := Sprite2D.new()
-		t.texture = h if side.y != 0 else v
+		t.texture = load("res://images/farm/tuft_%s.png" % TUFT_SIDES[side])
 		# irmão (não filho): não balança com o vento nem pega a cor da cultura
 		t.position = position + Vector2(side) * 16.0
 		t.z_index = 0
@@ -222,6 +221,27 @@ func work_done(player: Node2D) -> void:
 				player.collect_item(int(cd.seed), back)
 			PlayerLog.add("harvest", {"item": int(cd.product), "crop": harvested}, float(got))
 			crop = "trigo"
+
+# Lavrador (NPC) no fim da animação: "farm_plant" semeia trigo na terra arada,
+# "farm_harvest" colhe o maduro (espigas voam até ele, volta a terra arada).
+# Não dá item nem grava PlayerLog: é a rotina da vila, não ação do jogador.
+# true = mudou o canteiro.
+func npc_work(npc: Node2D, action: String) -> bool:
+	match action:
+		"farm_plant":
+			if grow != 0:
+				return false
+			crop = "trigo"
+			grow = 1
+			return true
+		"farm_harvest":
+			if grow != 2:
+				return false
+			_harvest_fx(npc)
+			grow = 0
+			crop = "trigo"
+			return true
+	return false
 
 # espigas saltam do canteiro e voam até quem colheu
 func _harvest_fx(to: Node2D) -> void:

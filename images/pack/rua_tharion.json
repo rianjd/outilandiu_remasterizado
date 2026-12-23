@@ -1,0 +1,168 @@
+{
+ "res": 1,
+ "sheet": "rua_tharion.png",
+ "night": "rua_tharion_night.png",
+ "variants": [
+  {
+   "id": "banco_nobre",
+   "width": 62,
+   "rect": [
+    0,
+    0,
+    62,
+    31
+   ],
+   "base": [
+    30,
+    27
+   ],
+   "foot": [
+    56,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "urna_flor",
+   "width": 32,
+   "rect": [
+    64,
+    0,
+    32,
+    59
+   ],
+   "base": [
+    16,
+    50
+   ],
+   "foot": [
+    24,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "estandarte_rei",
+   "width": 30,
+   "rect": [
+    98,
+    0,
+    30,
+    104
+   ],
+   "base": [
+    15,
+    100
+   ],
+   "foot": [
+    18,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "canteiro_rosas",
+   "width": 75,
+   "rect": [
+    130,
+    0,
+    75,
+    37
+   ],
+   "base": [
+    34,
+    33
+   ],
+   "foot": [
+    60,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "bica_leao",
+   "width": 41,
+   "rect": [
+    207,
+    0,
+    41,
+    75
+   ],
+   "base": [
+    18,
+    63
+   ],
+   "foot": [
+    34,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "busto_rei",
+   "width": 28,
+   "rect": [
+    250,
+    0,
+    28,
+    62
+   ],
+   "base": [
+    12,
+    58
+   ],
+   "foot": [
+    24,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "balaustra",
+   "width": 73,
+   "rect": [
+    280,
+    0,
+    73,
+    25
+   ],
+   "base": [
+    34,
+    20
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

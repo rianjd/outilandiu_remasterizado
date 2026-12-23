@@ -5,13 +5,14 @@ class_name PackSprite
 # obeliscos, pedras recortadas de Props.png). build_world.py troca as peças
 # antigas do mapa por objetos "house"/"prop" (tools/world/houses.py e props.py)
 # e já marca as células sob eles como sólidas: a colisão vem do chunk, este nó
-# só desenha. A base fica na origem do nó, para o y-sort.
+# só desenha. A base fica na origem do nó; a linha do y-sort é a da pegada
+# (images/pack/pegadas.json, medida do desenho por tools/world/pegada.py).
 
 var sheet_id := "houses"            # nome do json em images/pack/
 var variant := ""
+var up := 0.0                       # px que o desenho sobe sem mudar o y-sort (placa pendurada na parede)
 
 static var _metas := {}              # sheet_id -> {"res", "tex", "variants"}
-static var _textures := {}           # "sheet:id" -> ImageTexture
 var sprite: Sprite2D
 
 var night: Node2D                   # vidros acesos (houses_night.png); NightLights controla
@@ -37,12 +38,12 @@ func _ready() -> void:
 			holder.position = Vector2(float(part.sort[0]), float(part.sort[1]))
 			add_child(holder)
 			var off := Vector2(float(part.origin[0]), float(part.origin[1])) - holder.position
-			var s := _sprite(_texture(m, "%s:%s#%d" % [sheet_id, variant, i], part.rect, m.sheet), off, m.res)
+			var s := _sprite(SheetCut.of(m.sheet, part.rect), off, m.res)
 			holder.add_child(s)
 			if sprite == null:
 				sprite = s
 			if night:
-				var ns := _sprite(_texture(m, "%s:%s#%d" % [sheet_id + "_night", variant, i], part.rect, night_tex), off, m.res)
+				var ns := _sprite(SheetCut.of(night_tex, part.rect), off, m.res)
 				ns.material = _unshaded()
 				var nh := Node2D.new()
 				nh.visible = false
@@ -52,14 +53,22 @@ func _ready() -> void:
 		if night:
 			add_child(night)
 		return
-	var off1 := -Vector2(float(v.base[0]), float(v.base[1]))
-	sprite = _sprite(_texture(m, sheet_id + ":" + variant, v.rect, m.sheet), off1, m.res)
-	add_child(sprite)
+	var linha := Node2D.new()
+	linha.position.y = float(pegada(sheet_id + ":" + variant).get("s", 0))
+	y_sort_enabled = true
+	add_child(linha)
+	var off1 := -Vector2(float(v.base[0]), float(v.base[1]) + up) - linha.position
+	sprite = _sprite(SheetCut.of(m.sheet, v.rect), off1, m.res)
+	linha.add_child(sprite)
+	if v.has("anim"):
+		var chama := _flame(m, v.anim)
+		chama.position = -linha.position
+		linha.add_child(chama)
 	if night:
-		var ns := _sprite(_texture(m, sheet_id + "_night:" + variant, v.rect, night_tex), off1, m.res)
+		var ns := _sprite(SheetCut.of(night_tex, v.rect), off1, m.res)
 		ns.material = _unshaded()
 		night.add_child(ns)
-		add_child(night)
+		linha.add_child(night)
 
 func _sprite(tex: Texture2D, off: Vector2, res: float) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -67,6 +76,22 @@ func _sprite(tex: Texture2D, off: Vector2, res: float) -> Sprite2D:
 	s.texture = tex
 	s.offset = off
 	s.scale = Vector2.ONE / res
+	return s
+
+# Chama (lareira, forja, vela): "anim" = {rect do 1º quadro, n quadros lado a
+# lado na folha, fps, at: canto de cima/esquerda em relação à base}
+func _flame(m: Dictionary, a: Dictionary) -> AnimatedSprite2D:
+	var sf := SpriteFrames.new()
+	sf.set_animation_speed("default", float(a.fps))
+	for i in int(a.n):
+		sf.add_frame("default", SheetCut.of(m.sheet, [a.rect[0] + i * a.rect[2], a.rect[1], a.rect[2], a.rect[3]]))
+	var s := AnimatedSprite2D.new()
+	s.sprite_frames = sf
+	s.centered = false
+	s.offset = Vector2(float(a.at[0]), float(a.at[1]))
+	s.scale = Vector2.ONE / float(m.res)
+	s.play("default")
+	s.frame = randi() % int(a.n)
 	return s
 
 static var _unshaded_mat: CanvasItemMaterial
@@ -87,6 +112,13 @@ func set_night(f: float) -> void:
 		nh.visible = on
 		nh.modulate.a = f
 
+# {"r": [[x, y, w, h]] que barram o passo, "s": linha do y-sort}, px a partir da base
+static var _pegadas := {}
+static func pegada(peca: String) -> Dictionary:
+	if _pegadas.is_empty():
+		_pegadas = (load("res://images/pack/pegadas.json") as JSON).data
+	return _pegadas.get(peca, {})
+
 static func _meta(id: String) -> Dictionary:
 	if _metas.has(id):
 		return _metas[id]
@@ -98,15 +130,12 @@ static func _meta(id: String) -> Dictionary:
 	_metas[id] = m
 	return m
 
-static func _texture(_m: Dictionary, key: String, r: Array, path: String) -> Texture2D:
-	if _textures.has(key):
-		return _textures[key]
-	var sheet: Image = (load(path) as Texture2D).get_image()
-	if sheet.is_compressed():
-		sheet.decompress()
-	var tex := ImageTexture.create_from_image(sheet.get_region(Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3]))))
-	_textures[key] = tex
-	return tex
+# Dados de uma peça da folha (colisão, pontos...)
+static func piece(id: String, name: String) -> Dictionary:
+	return _meta(id).variants[name]
+
+static func has_piece(id: String, name: String) -> bool:
+	return ResourceLoader.exists("res://images/pack/%s.json" % id) and _meta(id).variants.has(name)
 
 # Luzes da variante (json "lights": [[kind, [x, y]]], relativo à base) para o NightLights
 func lights() -> Array:
@@ -122,22 +151,22 @@ static var _doors_meta = null
 var _door_sprite: Sprite2D
 var _door_left := 0.0
 
-# Abre a porta por `seconds` (quem entra ou sai). Casa sem porta no mapa: nada.
-func open_door(seconds := 1.0) -> void:
-	if sheet_id != "houses":
-		return
+# Tem porta quem tem variante em doors.json (casas de qualquer folha)
+func has_door() -> bool:
 	if _doors_meta == null:
 		_doors_meta = (load("res://images/pack/doors.json") as JSON).data
+	return _doors_meta.has(variant)
+
+# Abre a porta por `seconds` (quem entra ou sai). Casa sem porta no mapa: nada.
+func open_door(seconds := 1.0) -> void:
+	if not has_door():
+		return
 	var d = _doors_meta.get(variant)
 	if d == null:
 		return
 	if _door_sprite == null:
-		var sheet: Texture2D = load("res://images/pack/doors.png")
-		var at := AtlasTexture.new()
-		at.atlas = sheet
-		at.region = Rect2(float(d.rect[0]), float(d.rect[1]), float(d.rect[2]), float(d.rect[3]))
 		_door_sprite = Sprite2D.new()
-		_door_sprite.texture = at
+		_door_sprite.texture = SheetCut.of("res://images/pack/doors.png", d.rect)
 		_door_sprite.centered = false
 		_door_sprite.offset = Vector2(float(d.off[0]), float(d.off[1]))
 		_door_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

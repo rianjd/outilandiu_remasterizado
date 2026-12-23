@@ -1,0 +1,191 @@
+@1;Althea;f;67;mage;leader;reitora;fk;queixa
+>Convoquei uma reunião para decidir quando seria a próxima reunião. Ficou para a próxima.
+1 Mago discute tanto assim? = Mago não discute. Mago esclarece. Com o dedo levantado, por quatro horas.
+2 E quem decide no fim? = Quem ficar na sala. Eu trago almofada. É o segredo do cargo, e agora você sabe.
+!não consegue mais fazer nenhum feitiço há um ano
+@1;Corin;m;70;mage;villager;catalogador;ch;piada
+>Pus os livros em ordem de altura. Minha mulher chorou. Não sei se foi de emoção.
+1 Não era melhor por assunto? = Era. Mas aí precisaria ler todos. Altura se vê da porta.
+2 Quantos você já leu? = Todos os baixos. Não espalha.
+!sabe que a esposa perdeu a magia e finge que não sabe
+@2;Edris;m;44;human;merchant;livreiro;fe;conta
+>Este aqui é raro. Aquele também. O que está segurando a mesa é comum, e é o melhor dos três.
+1 Do que ele fala? = De como consertar mesa. A vida é assim com os livros.
+2 Como sabe que os outros são raros? = Porque ninguém pediu ainda. Raro é uma palavra muito larga, cabe bastante coisa.
+!vende ao mesmo freguês, todo ano, o livro que comprou dele
+@2;Neris;f;41;human;merchant;mercadora;hs;queixa
+>Mago compra uma pena e quer desconto. Mago compra doze penas e quer entender por que não são treze.
+1 E você dá o desconto? = Dou o preço. Quem fala bonito paga a mais e agradece. É bom negócio, conversar.
+2 Vocês dois dividem a loja? = Ele vende palavra, eu vendo o que se come. Adivinha quem paga as contas.
+!guarda dinheiro escondido do marido para comprar uma casa no litoral
+@3;Selene;f;38;mage;villager;copista;c;queixa
+>Não encosta na mesa. A tinta leva um dia para secar e uma respirada para borrar.
+1 O que você copia? = Um tratado de chuva. Chato como chuva. Mas a letra é minha, e fica.
+2 Já errou uma página? = Já. Recomecei as onze antes dela. Não durmo bem com erro na gaveta.
+!escreve poemas nas margens e raspa antes de entregar
+@4;Lucan;m;35;mage;villager;copista;fh;piada
+>Copio com as duas mãos. A direita é mais bonita, a esquerda é mais rápida. As duas têm sono depois do almoço.
+1 Ganha em dobro? = Ganho uma vez e meia. A outra metade é a cãibra.
+2 E a página sai igual? = Sai com sotaque. Quem conhece sabe qual mão estava com fome.
+!aceita encomenda de carta de amor e escreve para os dois lados do casal
+@4;Tavin;m;33;human;villager;encadernador;cg;conta
+>Costuro livro. Couro de cabra, linha encerada, sete furos. Com seis ele se abre e fala com qualquer um.
+1 Fala? = Modo de dizer. Quase sempre é modo de dizer, por aqui.
+2 E quando não é? = Aí são oito furos e uma fivela. Não pergunta de quais.
+!tem alergia a cola e esconde as mãos
+@5;Ione;f;48;mage;healer;curandeira;gb;queixa
+>Atendi três queimaduras e uma sobrancelha. A sobrancelha estava na parede. O dono veio buscar.
+1 Acontece muito? = Em época de prova, todo dia. Eu devia cobrar por sobrancelha.
+2 E ninguém para com isso? = Pedi regra. Fizeram um seminário sobre a minha regra. Vou ter que atender o seminário também.
+!errou uma dose uma vez e visita a família até hoje sem dizer por quê
+@6;Cyria;f;19;mage;villager;aluna;fm;preocupacao
+>Tenho prova de levitar. Levito a pena, levito a xícara. Só não levito com alguém olhando.
+1 E se eu olhar para lá? = Ajuda! Viu? A xícara... ah. Era a preferida da casa.
+2 O que acontece se não passar? = Nada. Volto para a fazenda da minha tia, que acha que eu já passei no ano passado.
+!já reprovou duas vezes e mandou carta para casa dizendo que passou
+@6;Nolan;m;20;mage;villager;aluno;hk;alegria
+>Descobri que dá para dormir de olho aberto. É a coisa mais útil que aprendi aqui.
+1 Ninguém percebe? = O professor percebeu. Pediu para eu ensinar a ele.
+2 Você gosta de estudar? = Gosto da cidade. Gosto da comida. Estudar é o que eu digo para poder ficar.
+!faz as tarefas da colega de casa em troca de comida
+@6;Rivelia;f;63;mage;villager;dona da pensão;bg;queixa
+>Dois alunos em casa e nenhuma xícara inteira. Compro de madeira agora. Já me puseram fogo em uma.
+1 Por que aluga os quartos? = Porque casa quieta demais fala. Prefiro que quebre xícara.
+2 Eles pagam em dia? = Pagam quando lembram. Eu lembro. Anoto num papel e perco o papel de propósito.
+!os quartos eram dos filhos, que se mudaram e não escrevem
+@7;Orsino;m;52;human;innkeeper;estalajadeiro;hf;conta
+>Tenho quarto com janela, quarto sem janela e quarto que às vezes tem janela. O terceiro é mais barato.
+1 Às vezes? = Um hóspede esqueceu um feitiço lá. A vista é ótima, terça-feira era mar.
+2 E o que tem do outro lado? = Fecho a cortina. Estalajadeiro que faz essa pergunta fica sem estalagem.
+!viu a própria casa de infância pela janela e agora dorme lá às vezes
+@7;Pia;f;47;human;villager;cozinheira;bk;queixa
+>Pediram um chá que não fosse muito chá. Servi água quente. Elogiaram.
+1 Mago é difícil de servir? = Mago come lendo. Já vi um temperar o livro e virar a página da torta.
+2 Você entende de magia? = Entendo de fogo baixo. É a mesma coisa com menos diploma.
+!sabe mais de ervas do que a curandeira e nunca disse a ninguém
+@8;Varek;m;55;mage;blacksmith;ferreiro de instrumentos;cs;conta
+>Não faço espada. Faço compasso, régua, dobradiça de caixa. Espada qualquer um torce.
+1 Dá mais trabalho? = Espada erra por um dedo e serve. Compasso erra por um fio de cabelo e a cidade inteira sai redonda.
+2 Já fizeram pedido estranho? = Um anel sem dentro. Devolvi o dinheiro. Não gosto de pensar em como eu ia medir.
+!guarda uma espada que fez quando jovem e que matou alguém
+@9;Mirela;f;31;human;guard;guarda;kb;queixa
+>Proibido flutuar acima dos telhados. Está escrito. Em letra grande. E mesmo assim eu passo o dia olhando para cima.
+1 O que faz com quem flutua? = Espero. Todo mundo desce. Uns descem mais depressa.
+2 Você queria flutuar? = Eu? Com esta armadura? ...Já perguntei quanto pesa, uma vez. Só por perguntar.
+!pediu aulas em segredo e aprendeu a acender uma vela
+@9;Tomaz;m;37;human;guard;guarda;cm;conta
+>Guardo a porta da biblioteca. Entrou um gato. Não está na lista. Deixei.
+1 É serviço calmo. = É. Uma vez um livro saiu andando. Também não estava na lista.
+2 O que você fez? = Abri a porta. Ele parecia saber aonde ia. Escrevi no relatório que ventava.
+!nunca entrou na biblioteca porque tem vergonha de não ter estudo
+@10;Ophelia;f;76;mage;villager;astrônoma;fg;alegria
+>Dormi de dia, vigiei de noite. Uma estrela nova! Ou poeira na lente. Amanhã eu limpo e te digo.
+1 E se for poeira? = Dou nome a ela também. Já tenho seis poeiras com nome. São ótima companhia.
+2 Há quanto tempo olha para cima? = Desde que cansei de olhar para os lados. Quem estava ao lado foi embora. O céu ficou.
+!está perdendo a vista e decorou o mapa do céu para continuar trabalhando
+@11;Cassian;m;40;mage;villager;professor;fb;irritado
+>Um aluno escreveu que a gravidade é um costume. Dei zero. Passei a noite acordando para ver se eu ainda estava na cama.
+1 E estava? = Estava. Mas dei meio ponto, por precaução.
+2 Você já se enganou com um aluno? = Com um. Era o melhor. Disse que não era. Foi embora e hoje tem uma cadeira maior que a minha, em outra cidade.
+!escreveu uma carta de desculpas ao aluno e nunca enviou
+@11;Elara;f;36;mage;villager;professora;hg;piada
+>Meu marido corrige prova gritando. Eu corrijo rindo. As notas dão iguais, mas os meus alunos cumprimentam.
+1 Qual é a sua matéria? = Luz. Fazer é fácil. Difícil é apagar, ninguém estuda essa parte.
+2 E quando não apaga? = Cobre com um balde e espera. Tenho um balde no porão que eu não levanto há três anos.
+!pensa em aceitar um convite para ensinar longe e ainda não contou em casa
+@12;Vesper Vago;m;45;velados;villager;zelador;c;conta
+>Eu trabalho aqui há onze anos. Você é a primeira pessoa que pergunta.
+1 Ninguém repara em você? = Reparam no chão limpo. É o jeito de saber que eu passei.
+2 Isso não incomoda? = Ouço muita aula. De graça. Se eu fosse visto, cobravam.
+!já sabe fazer todos os feitiços do primeiro ano
+@13;Solene;f;29;aurino;villager;acendedora de luzes;cg;conta
+>Passo pano nos cristais das ruas. Sujos, eles fazem sombra verde e as pessoas ficam com cara de enjoo.
+1 Você brilha um pouco também. = Um pouco. De noite eu uso xale, senão me pedem informação.
+2 Não cansa de luz? = Canso. Em casa eu durmo no armário. É pequeno e escuro, é uma delícia.
+!recebeu proposta de um templo e tem medo de que não aceitem um não
+@14;Amberk;m;58;ambaro;villager;tintureiro;es;conta
+>Tinta preta, três cobres. Preta que não some, dez. Preta que some quando você quiser, a gente conversa lá dentro.
+1 Para que serve a que some? = Para dívida, carta de amor e receita de família. Nessa ordem.
+2 Quem compra? = Gente com boa letra e má memória. Eu tenho as duas ao contrário.
+!usa a própria seiva na tinta melhor e isso está fazendo mal a ele
+@15;Hesper;f;26;human;guard;guarda;hk;piada
+>Prendi uma vassoura. Sério. Estava correndo atrás de um velho. O velho disse que era dele, então soltei os dois.
+1 Isso é comum? = A vassoura, não. O velho, toda semana.
+2 Por que entrou na guarda? = Queria ação. Me mandaram para uma cidade de gente que lê. Aí apareceu a vassoura e eu fiquei.
+!escreve um livro de casos da guarda e já tem quem queira publicar
+@15;Lisandro;m;28;human;villager;carteiro;fm;queixa
+>Levo cartas. Os endereços mudam de lugar. Rua Torta, casa que era azul. Era!
+1 E como você acha? = Pergunto ao zelador. Ele sabe tudo, só que eu nunca lembro da cara dele.
+2 Já abriu alguma? = Nunca! ...Uma se abriu. Cantando. Cobri com o casaco e entreguei morto de vergonha.
+!guarda uma carta que não teve coragem de entregar
+@16;Mirael;f;50;mage;guard;capitã da guarda;kc;aviso
+>Regra da cidade: porta com luz por baixo não se abre. Nem para ajudar. Principalmente para ajudar.
+1 Quem fez essa regra? = Eu. Com um braço na tipoia.
+2 O que havia atrás da porta? = Um aluno que hoje é padeiro. É tudo o que consta.
+!a porta era da filha dela, que não quis mais falar de magia
+@F;Sulco;m;43;ambaro;farmer;lavrador;hc;piada
+>Me deram um feitiço de crescer cenoura. Cresceu. Não sai mais da terra. Virou poste.
+1 E agora? = Amarro a mula nela. Mago ajudar na roça é assim, sempre sobra alguma coisa útil.
+2 Vai deixar tentarem outra vez? = Na horta do vizinho, sempre.
+!cobra dos alunos para deixar treinarem na terra dele
+@F;Melis;f;40;ambaro;farmer;lavradora;fb;queixa
+>Os alunos pisam na alface olhando para o céu. Um dia eu planto urtiga na beira e viro professora.
+1 Já reclamou na escola? = Reclamei. Mandaram um estudo sobre alface. Muito bonito. Usei para acender o fogo.
+2 O que colhe melhor aqui? = Lavanda. Eles compram para dormir. Com tudo que têm na cabeça, eu vendo o ano inteiro.
+!mistura capim na lavanda quando a colheita é fraca
+@F;Colme;f;21;ambaro;farmer;lavradora;kf;confissao
+>Eu queria estudar lá em cima. Meu pai diz que mago não sabe nem carregar balde. Tem razão, mas eu queria.
+1 Precisa nascer com magia? = Dizem que ajuda. Também dizem que eu falo com as abelhas, e eu só fico parada.
+2 Seu pai sabe? = Sabe que eu desço tarde da entrega. O resto ele está fingindo que não viu, e eu agradeço fingindo que não reparei.
+!assiste às aulas escondida atrás da estante
+casal Althea+Corin 39
+casal Edris+Neris 15
+amigo Lucan+Tavin 9
+amigo Selene+Solene 4
+casal Orsino+Pia 20
+casal Cassian+Elara 10
+irmao Mirela+Tomaz
+casal Hesper+Lisandro 3
+casal Sulco+Melis 21
+viuvo Rivelia
+viuvo Ophelia
+amigo Cyria+Nolan 2
+amigo Cyria+Colme 1
+amigo Vesper Vago+Tomaz 8
+amigo Ophelia+Corin 33
+amigo Ione+Pia 12
+amigo Rivelia+Althea 25
+ex Ione+Varek 6
+amigo Mirael+Ione 14
+rival Edris+Amberk 7
+%telhado;Gente nos telhados;vila;piada
+f Em Velmora os alunos levitam e caem nos telhados, e a cidade guarda uma escada em cada esquina.
+>Se vir uma escada encostada na parede, não tira do lugar. Alguém lá em cima está contando com ela.
+1 Alguém no telhado? = Aluno. Subir eles aprendem no primeiro ano. Descer é matéria do segundo.
+2 Caem muito? = Caem baixo. Os telhados daqui são inclinados para o lado da palha. Alguém pensou nisso.
+? Ninguém proíbe levitar na rua?
+guard: É proibido. Tem placa. A placa também já apareceu no telhado.
+healer: Se proibissem de verdade, eu almoçava sentada pela primeira vez em anos.
+innkeeper: Já me entrou um pela chaminé. Cobrei a noite. Ele achou justo.
+*: Proíbem toda primavera. Dura até o primeiro dia de sol.
++ E quem conserta as telhas? = Quem quebrou. Você nunca vai ver tanto mago com martelo na mão. É a melhor vista da cidade.
+%relogio;O relógio de sol atrasado;tempo;conta
+f O relógio de sol da praça de Velmora está virado um pouco para o lado errado, e a cidade inteira vive atrasada com gosto.
+>Você vai achar que chegou cedo. É o relógio da praça. Ele atrasa, e nós também.
+1 Relógio de sol atrasa? = Se puserem torto, atrasa. Puseram na festa de fundação, depois do vinho.
+2 Por que não consertam? = Porque aí todo mundo teria chegado tarde a vida inteira.
+? Quem colocou o relógio torto?
+leader: Três fundadores e uma discussão. Cada um puxou para um lado. O que está aí é a média.
+blacksmith: Eu conserto em uma tarde. Todo ano ofereço. Todo ano me servem um café e mudam de assunto.
+*: Ninguém assume. Mas tem um banco virado para ele, e na sombra desse banco a hora está certa. Alguém sabia.
++ E as aulas começam em que hora? = Na hora do relógio. Se o sol discordar, o sol que estude.
+%livros;Estante na rua;vizinhanca;alegria
+f Em Velmora há uma estante na rua de onde qualquer um leva um livro, desde que deixe outro.
+>Pega um livro da estante da rua, se quiser. A regra é deixar outro no lugar. Vale até caderno de receita.
+1 E ninguém rouba? = Livro roubado por quem lê volta. Por quem não lê, volta também, só que para a loja.
+2 Não tenho livro nenhum. = Escreve uma folha. Já vi gente levar um romance e deixar o jeito certo de dobrar lençol. Foi o mais disputado do mês.
+? Qual foi o melhor livro que saiu dali?
+merchant: O que eu pus de manhã e já não estava à tarde. Não vendo tão depressa nem com desconto. Isso me ofende.
+guard: Um de lendas do mar. Eu devolvi. Peguei de novo. Devolvi. Já sei de cor, mas gosto de segurar.
+*: Um sem capa e sem fim. Cada pessoa que lê escreve uma página a mais. Está enorme e não faz sentido nenhum. Todo mundo ama.
++ E quem cuida da estante? = Ela está sempre limpa e em ordem, e ninguém sabe dizer quem arruma. A gente agradece em voz alta, para garantir.

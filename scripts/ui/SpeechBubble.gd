@@ -115,7 +115,8 @@ func _place() -> void:
 			continue
 		var r: Rect2 = other.screen_rect().grow(GAP)
 		if r.intersects(Rect2(pos, sz)):
-			pos.y = r.position.y - sz.y
+			# sem espaço em cima, fica embaixo
+			pos.y = r.position.y - sz.y if r.position.y - sz.y >= 6.0 else r.end.y
 	pos.y = clampf(pos.y, 6.0, maxf(6.0, vr.y - sz.y - 6.0))
 	_panel.position = pos.round()
 	var tx := clampf(anchor.x, pos.x + 8.0, pos.x + sz.x - 8.0)

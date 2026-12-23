@@ -1,10 +1,6 @@
 {
   "version": 1,
   "description": "NPCs únicos da vila central (piloto do sistema vivo, .claude/TODO_NPC_SISTEMA.md). Cada um tem identidade (personalidade, valores, vínculos), visual (corpo + peças do SpriteLibrary, cor do cabelo) e lugares da vila em px do mundo. A rotina vem de data/world/routines.json pelo papel (role); a chave de 'places' é o 'location' do bloco da rotina. Vários pontos num lugar = o NPC alterna entre eles.",
-  "village_center": [
-    4264,
-    4024
-  ],
   "npcs": [
     {
       "id": "brasa_tome",
@@ -27,10 +23,6 @@
         "família",
         "trabalho honesto"
       ],
-      "bonds": {
-        "brasa_osvaldo": "amigo de infância",
-        "brasa_brida": "confia"
-      },
       "knowledge": [
         "clima",
         "colheita",
@@ -55,54 +47,15 @@
         "hair_style": "careca",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4597,
-            3898
-          ]
-        ],
-        "farm": [
-          [
-            4552,
-            4002
-          ],
-          [
-            4572,
-            4002
-          ],
-          [
-            4592,
-            4002
-          ],
-          [
-            4552,
-            4022
-          ],
-          [
-            4572,
-            4022
-          ]
-        ],
-        "village": [
-          [
-            4176,
-            4060
-          ],
-          [
-            4300,
-            4060
-          ]
-        ]
-      },
       "village": "brasa",
-      "story": "Tomé conhece brasa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "A terra guarda o que ninguém conta.",
       "rumor_lines": [
         "Ouvi dizer que o Tomé viu uma luz estranha na mina velha. Desde então ele anda calado.",
         "Você já falou com o Tomé? Dizem que ele viu uma luz na mina velha de noite."
       ],
-      "rumor_fact": "luz_mina_velha"
+      "rumor_fact": "luz_mina_velha",
+      "_story": "Tomé conhece brasa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "A terra guarda o que ninguém conta.",
+      "casa": "brasa_b23"
     },
     {
       "id": "brasa_brida",
@@ -128,10 +81,6 @@
         "dever",
         "a vila acima de tudo"
       ],
-      "bonds": {
-        "brasa_tome": "protege",
-        "brasa_osvaldo": "confia"
-      },
       "knowledge": [
         "monstros",
         "caminhos",
@@ -160,41 +109,10 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            3976,
-            4282
-          ]
-        ],
-        "gate": [
-          [
-            4264,
-            4400
-          ],
-          [
-            3830,
-            3970
-          ],
-          [
-            4700,
-            3990
-          ],
-          [
-            4264,
-            4060
-          ]
-        ],
-        "village": [
-          [
-            4230,
-            4100
-          ]
-        ]
-      },
       "village": "brasa",
-      "story": "Brida conhece brasa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "O posto vê mais do que a praça."
+      "_story": "Brida conhece brasa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "O posto vê mais do que a praça.",
+      "casa": "brasa_b20"
     },
     {
       "id": "brasa_osvaldo",
@@ -220,10 +138,6 @@
         "lucro",
         "boa conversa"
       ],
-      "bonds": {
-        "brasa_tome": "amigo de infância",
-        "brasa_brida": "acha que ela exagera"
-      },
       "knowledge": [
         "preços",
         "viajantes",
@@ -249,40 +163,18 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4432,
-            3914
-          ]
-        ],
-        "market": [
-          [
-            4320,
-            4020
-          ],
-          [
-            4350,
-            4010
-          ]
-        ],
-        "village": [
-          [
-            4200,
-            4000
-          ]
-        ]
-      },
       "village": "brasa",
-      "story": "Osvaldo conhece brasa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "Cada preço esconde uma promessa."
+      "_story": "Osvaldo conhece brasa desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "Cada preço esconde uma promessa.",
+      "casa": "brasa_b08",
+      "trabalho": "brasa_b01"
     },
     {
       "id": "brasa_seer_sera",
       "display_name": "Sera",
       "role": "seer",
       "role_label": "vidente",
-      "species": "mage",
+      "species": "human",
       "sex": "f",
       "age": 68,
       "rumor_lines": [
@@ -302,9 +194,6 @@
         "memória",
         "vizinhança"
       ],
-      "bonds": {
-        "brasa_brida": "confia"
-      },
       "knowledge": [
         "all_seeing",
         "rumores",
@@ -317,10 +206,8 @@
         "O mundo deixa marcas.",
         "Eu vejo o que volta."
       ],
-      "story": "Sera chegou a Brasa depois da Ruptura e passou anos ouvindo os moradores. Hoje guarda relatos antigos perto da praça.",
-      "secret": "Ela sabe que a luz da mina acompanha quem tenta esconder a verdade.",
       "look": {
-        "body": "mage",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.25,
@@ -330,29 +217,14 @@
         "hair_style": "chanel",
         "outfit": "gorro"
       },
-      "places": {
-        "home": [
-          [
-            4310,
-            4040
-          ]
-        ],
-        "village": [
-          [
-            4264,
-            4024
-          ],
-          [
-            4300,
-            4060
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "_story": "Sera chegou a Brasa depois da Ruptura e passou anos ouvindo os moradores. Hoje guarda relatos antigos perto da praça.",
+      "_secret": "Ela sabe que a luz da mina acompanha quem tenta esconder a verdade.",
+      "casa": "brasa_b21"
     },
     {
       "id": "brasa_villager_lia",
-      "display_name": "LiaHuma",
+      "display_name": "Lia",
       "role": "villager",
       "role_label": "moradora",
       "species": "human",
@@ -370,9 +242,6 @@
         "vizinhança",
         "família"
       ],
-      "bonds": {
-        "brasa_tome": "ajuda na roça"
-      },
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -385,8 +254,6 @@
         "A vila se ajuda.",
         "Quem cala também conta."
       ],
-      "story": "LiaHuma nasceu em Brasa e conhece cada porta da praça. Ela ajuda Tomé quando a colheita aperta.",
-      "secret": "Ela viu alguém apagar pegadas perto da cerca.",
       "look": {
         "body": "dude",
         "equip": {},
@@ -398,29 +265,14 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4250,
-            4080
-          ]
-        ],
-        "village": [
-          [
-            4200,
-            4040
-          ],
-          [
-            4300,
-            4020
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "_story": "LiaHuma nasceu em Brasa e conhece cada porta da praça. Ela ajuda Tomé quando a colheita aperta.",
+      "_secret": "Ela viu alguém apagar pegadas perto da cerca.",
+      "casa": "brasa_b17"
     },
     {
       "id": "brasa_fisher_nico",
-      "display_name": "NicoHuma",
+      "display_name": "Nico",
       "role": "fisher",
       "role_label": "pescador",
       "species": "human",
@@ -439,9 +291,6 @@
         "família",
         "paciência"
       ],
-      "bonds": {
-        "brasa_seer_sera": "confia"
-      },
       "knowledge": [
         "rio",
         "peixes",
@@ -454,8 +303,6 @@
         "Rio fala baixo.",
         "Peixe some antes da tempestade."
       ],
-      "story": "NicoHuma aprendeu a pescar com o pai e conhece o rio melhor que a estrada. Hoje evita a parte escura.",
-      "secret": "Ele viu uma luz subir da água durante a noite.",
       "look": {
         "body": "dude",
         "equip": {},
@@ -467,27 +314,10 @@
         "hair_style": "raspado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4350,
-            4100
-          ]
-        ],
-        "village": [
-          [
-            4320,
-            4060
-          ]
-        ],
-        "river": [
-          [
-            4380,
-            4140
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "_story": "NicoHuma aprendeu a pescar com o pai e conhece o rio melhor que a estrada. Hoje evita a parte escura.",
+      "_secret": "Ele viu uma luz subir da água durante a noite.",
+      "casa": "brasa_b15"
     },
     {
       "id": "brasa_lider",
@@ -510,10 +340,6 @@
         "trabalho honesto",
         "a vila"
       ],
-      "bonds": {
-        "brasa_brida": "confia",
-        "brasa_tome": "consulta"
-      },
       "knowledge": [
         "village_affairs",
         "rumores",
@@ -526,8 +352,6 @@
         "A vila vem antes do orgulho.",
         "Trabalho sem palavra não vale."
       ],
-      "story": "Doran governa Brasa desde que a antiga sede caiu. Ele carrega o peso de cada colheita ruim.",
-      "secret": "Ele sabe que a cerca foi arrombada por alguém com chave.",
       "rumor_lines": [
         "A vila precisa de mãos firmes.",
         "Quem ajuda Brasa ganha meu respeito."
@@ -545,31 +369,10 @@
           0.14
         ]
       },
-      "places": {
-        "hall": [
-          [
-            4264,
-            4024
-          ]
-        ],
-        "village": [
-          [
-            4184,
-            4024
-          ],
-          [
-            4344,
-            4024
-          ]
-        ],
-        "home": [
-          [
-            4384,
-            4104
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "_story": "Doran governa Brasa desde que a antiga sede caiu. Ele carrega o peso de cada colheita ruim.",
+      "_secret": "Ele sabe que a cerca foi arrombada por alguém com chave.",
+      "casa": "brasa_b15"
     },
     {
       "id": "brasa_mira",
@@ -592,11 +395,6 @@
         "rio",
         "verdade"
       ],
-      "bonds": {
-        "brasa_lider": "confia",
-        "brasa_bruno": "amiga de infância",
-        "brasa_seer_sera": "mestra"
-      },
       "knowledge": [
         "água",
         "minerais",
@@ -611,8 +409,6 @@
         "A água lembra o que a pedra esconde.",
         "Um rio escuro é um aviso, não um mistério."
       ],
-      "story": "Mira estuda as águas de Brasa desde criança. Aprendeu com a vidente Sera a ouvir as pedras e desconfia que a mina velha e o rio sempre estiveram ligados.",
-      "secret": "Ela já viu marcas de ferrugem e metais na água muito antes de a mina reabrir, mas tinha medo de que ninguém acreditasse.",
       "look": {
         "body": "dude",
         "equip": {},
@@ -624,25 +420,10 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4200,
-            4020
-          ]
-        ],
-        "village": [
-          [
-            4264,
-            4024
-          ],
-          [
-            4300,
-            4060
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "_story": "Mira estuda as águas de Brasa desde criança. Aprendeu com a vidente Sera a ouvir as pedras e desconfia que a mina velha e o rio sempre estiveram ligados.",
+      "_secret": "Ela já viu marcas de ferrugem e metais na água muito antes de a mina reabrir, mas tinha medo de que ninguém acreditasse.",
+      "casa": "brasa_b22"
     },
     {
       "id": "brasa_bruno",
@@ -665,11 +446,6 @@
         "lealdade",
         "segurança da mina"
       ],
-      "bonds": {
-        "brasa_mira": "amiga de infância",
-        "brasa_brida": "confia",
-        "brasa_lider": "respeita"
-      },
       "knowledge": [
         "mineração",
         "túneis",
@@ -684,8 +460,6 @@
         "A pedra range antes de cair.",
         "Quem desce na mina sabe quem é quem."
       ],
-      "story": "Bruno trabalhou na mina velha até o desabamento. Conhece cada galeria e passagem de Brasa e ficou preso na fenda quando tentou marcar o caminho.",
-      "secret": "Ele viu Osvaldo e homens armados passando caixas sem registro pela Fenda do Fluxo e guardou uma marca de carvão no mapa antigo.",
       "look": {
         "body": "dude",
         "equip": {},
@@ -697,25 +471,10 @@
         "hair_style": "raspado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4330,
-            4050
-          ]
-        ],
-        "village": [
-          [
-            4300,
-            4060
-          ],
-          [
-            4176,
-            4060
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "_story": "Bruno trabalhou na mina velha até o desabamento. Conhece cada galeria e passagem de Brasa e ficou preso na fenda quando tentou marcar o caminho.",
+      "_secret": "Ele viu Osvaldo e homens armados passando caixas sem registro pela Fenda do Fluxo e guardou uma marca de carvão no mapa antigo.",
+      "casa": "brasa_b24"
     }
   ]
 }

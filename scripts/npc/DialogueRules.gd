@@ -3,7 +3,7 @@ class_name DialogueRules
 # Condições de conversa (mesmo vocabulário em topics.json `requires`/`when` e em
 # `conditions` das falas dos bancos). `env` é o contexto montado pelo NpcManager
 # (NpcManager.env): tags de sempre + estado do NPC (trust, talk_days, asked,
-# flags...) + do jogador (knows, world_flags). Formato: docs/prompts/ia_falas_conversas.md
+# flags...) + do jogador (knows, world_flags). Formato: docs/systems/NPC_DIALOGUE_SYSTEM.md
 
 const RELATION_ORDER := ["stranger", "acquaintance", "friend", "close"]
 
@@ -23,6 +23,8 @@ static func _one(key: String, want, env: Dictionary) -> bool:
 		"relation_min":
 			var r := _rank(str(env.get("relation", "stranger")))
 			return r >= 0 and r >= _rank(str(want))
+		"not_npc_id":
+			return not str(env.get("npc_id", "")) in want
 		"relation_max":
 			var r := _rank(str(env.get("relation", "stranger")))
 			return r >= 0 and r <= _rank(str(want))
@@ -48,6 +50,9 @@ static func _one(key: String, want, env: Dictionary) -> bool:
 		"not_knows":
 			var kn: Dictionary = env.get("knows", {})
 			return _all(want, func(f): return not kn.has(str(f)))
+		"descobriu", "entende", "ligou":      # registros do Discovery: tem todos
+			var rg: Dictionary = env.get(key, {})
+			return _all(want, func(x): return rg.has(str(x)))
 		"flag":
 			return _flags_match(want, env.get("flags", {}))
 		"not_flag":
@@ -112,6 +117,9 @@ static func _one(key: String, want, env: Dictionary) -> bool:
 	var qr = QuestRules.check_key(key, want, env)
 	if qr != null:
 		return bool(qr)
+	# not_<condição>: o contrário dela
+	if key.begins_with("not_"):
+		return not _one(key.trim_prefix("not_"), want, env)
 	# genérico: valor do contexto igual (ou dentro da lista)
 	if not env.has(key):
 		return false

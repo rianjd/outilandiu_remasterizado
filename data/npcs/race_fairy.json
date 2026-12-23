@@ -5,10 +5,10 @@
   "npcs": [
     {
       "id": "brasa_fairy_farmer_00002_mora",
-      "display_name": "Xiaenfair",
+      "display_name": "Mora",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "fairy",
+      "species": "human",
       "sex": null,
       "age": 65,
       "personality": {
@@ -24,7 +24,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -38,7 +37,7 @@
         "Dia bom é dia de colheita."
       ],
       "look": {
-        "body": "fairy",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.25,
@@ -46,58 +45,15 @@
           0.14
         ]
       },
-      "places": {
-        "home": [
-          [
-            4419,
-            4024
-          ]
-        ],
-        "farm": [
-          [
-            4570,
-            4026
-          ],
-          [
-            4534,
-            3995
-          ],
-          [
-            4555,
-            3974
-          ],
-          [
-            4529,
-            4017
-          ],
-          [
-            4541,
-            4001
-          ]
-        ],
-        "village": [
-          [
-            4108,
-            4107
-          ],
-          [
-            4340,
-            4077
-          ],
-          [
-            4271,
-            3932
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b07"
     },
     {
       "id": "brasa_fairy_merchant_00005_sininho",
-      "display_name": "Aluainfair",
+      "display_name": "Sininho",
       "role": "merchant",
       "role_label": "mercador",
-      "species": "fairy",
+      "species": "human",
       "sex": null,
       "age": 36,
       "personality": {
@@ -113,7 +69,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -127,7 +82,7 @@
         "Notícia boa vende."
       ],
       "look": {
-        "body": "fairy",
+        "body": "dude",
         "equip": {
           "armor": 115
         },
@@ -137,46 +92,16 @@
           0.1
         ]
       },
-      "places": {
-        "home": [
-          [
-            4542,
-            4239
-          ]
-        ],
-        "market": [
-          [
-            4180,
-            3974
-          ],
-          [
-            4250,
-            3994
-          ]
-        ],
-        "village": [
-          [
-            4174,
-            4009
-          ],
-          [
-            4292,
-            4042
-          ],
-          [
-            4274,
-            3938
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b10",
+      "trabalho": "brasa_b01"
     },
     {
       "id": "mare_fairy_farmer_00002_néa",
-      "display_name": "Soliinfair",
+      "display_name": "Néa",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "fairy",
+      "species": "ribeirino",
       "sex": null,
       "age": 123,
       "personality": {
@@ -192,7 +117,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -206,7 +130,7 @@
         "Dia bom é dia de colheita."
       ],
       "look": {
-        "body": "fairy",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.25,
@@ -214,58 +138,15 @@
           0.14
         ]
       },
-      "places": {
-        "home": [
-          [
-            1496,
-            5306
-          ]
-        ],
-        "farm": [
-          [
-            1508,
-            5181
-          ],
-          [
-            1507,
-            5175
-          ],
-          [
-            1516,
-            5184
-          ],
-          [
-            1494,
-            5173
-          ],
-          [
-            1492,
-            5208
-          ]
-        ],
-        "village": [
-          [
-            1061,
-            5204
-          ],
-          [
-            1234,
-            5292
-          ],
-          [
-            1242,
-            5164
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b04"
     },
     {
       "id": "brisa_fairy_fisher_00006_fia",
-      "display_name": "Lumaelfair",
+      "display_name": "Fia",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "fairy",
+      "species": "verdanos",
       "sex": null,
       "age": 77,
       "personality": {
@@ -281,7 +162,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -295,7 +175,7 @@
         "Peixe gosta de silêncio."
       ],
       "look": {
-        "body": "fairy",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.55,
@@ -303,56 +183,15 @@
           0.18
         ]
       },
-      "places": {
-        "home": [
-          [
-            6791,
-            5318
-          ]
-        ],
-        "river": [
-          [
-            6595,
-            5526
-          ],
-          [
-            6550,
-            5541
-          ]
-        ],
-        "market": [
-          [
-            6986,
-            5168
-          ],
-          [
-            7022,
-            5227
-          ]
-        ],
-        "village": [
-          [
-            6957,
-            5180
-          ],
-          [
-            7089,
-            5260
-          ],
-          [
-            7034,
-            5131
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b10"
     },
     {
       "id": "pedrafria_fairy_guard_00005_thistle",
-      "display_name": "Faeisfair",
+      "display_name": "Thistle",
       "role": "guard",
       "role_label": "guarda",
-      "species": "fairy",
+      "species": "glaciani",
       "sex": null,
       "age": 71,
       "personality": {
@@ -368,7 +207,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -382,7 +220,7 @@
         "Melhor prevenir."
       ],
       "look": {
-        "body": "fairy",
+        "body": "dude",
         "equip": {
           "armor": 110,
           "helmet": 111,
@@ -395,54 +233,15 @@
           0.55
         ]
       },
-      "places": {
-        "home": [
-          [
-            962,
-            1216
-          ]
-        ],
-        "gate": [
-          [
-            884,
-            1592
-          ],
-          [
-            478,
-            1174
-          ],
-          [
-            1355,
-            1166
-          ],
-          [
-            910,
-            1230
-          ]
-        ],
-        "village": [
-          [
-            823,
-            1258
-          ],
-          [
-            890,
-            1279
-          ],
-          [
-            949,
-            1145
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b05"
     },
     {
       "id": "areal_fairy_farmer_00013_nim",
-      "display_name": "Ivianfair",
+      "display_name": "Nim",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "fairy",
+      "species": "cauri",
       "sex": null,
       "age": 70,
       "personality": {
@@ -458,7 +257,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -472,7 +270,7 @@
         "Dia bom é dia de colheita."
       ],
       "look": {
-        "body": "fairy",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.15,
@@ -480,58 +278,15 @@
           0.1
         ]
       },
-      "places": {
-        "home": [
-          [
-            7423,
-            1718
-          ]
-        ],
-        "farm": [
-          [
-            7886,
-            1764
-          ],
-          [
-            7915,
-            1782
-          ],
-          [
-            7931,
-            1771
-          ],
-          [
-            7860,
-            1790
-          ],
-          [
-            7892,
-            1773
-          ]
-        ],
-        "village": [
-          [
-            7555,
-            1808
-          ],
-          [
-            7610,
-            1886
-          ],
-          [
-            7647,
-            1789
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b13"
     },
     {
       "id": "vale_lua_fairy_fisher_00014_pip",
-      "display_name": "Zinirfair",
+      "display_name": "Pip",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "fairy",
+      "species": "lunari",
       "sex": null,
       "age": 72,
       "personality": {
@@ -547,7 +302,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -561,7 +315,7 @@
         "Peixe gosta de silêncio."
       ],
       "look": {
-        "body": "fairy",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.72,
@@ -569,56 +323,15 @@
           0.2
         ]
       },
-      "places": {
-        "home": [
-          [
-            5681,
-            6163
-          ]
-        ],
-        "river": [
-          [
-            5146,
-            6553
-          ],
-          [
-            5137,
-            6566
-          ]
-        ],
-        "market": [
-          [
-            5600,
-            6179
-          ],
-          [
-            5638,
-            6216
-          ]
-        ],
-        "village": [
-          [
-            5511,
-            6260
-          ],
-          [
-            5651,
-            6289
-          ],
-          [
-            5654,
-            6149
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b20"
     },
     {
       "id": "forjapreta_fairy_fisher_00009_nim",
-      "display_name": "Olionfair",
+      "display_name": "Nim",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "fairy",
+      "species": "ferrugem",
       "sex": null,
       "age": 49,
       "personality": {
@@ -634,7 +347,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -648,7 +360,7 @@
         "Peixe gosta de silêncio."
       ],
       "look": {
-        "body": "fairy",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.25,
@@ -656,56 +368,15 @@
           0.14
         ]
       },
-      "places": {
-        "home": [
-          [
-            3290,
-            749
-          ]
-        ],
-        "river": [
-          [
-            2775,
-            1337
-          ],
-          [
-            2822,
-            1305
-          ]
-        ],
-        "market": [
-          [
-            3122,
-            1014
-          ],
-          [
-            3143,
-            957
-          ]
-        ],
-        "village": [
-          [
-            3136,
-            1042
-          ],
-          [
-            3241,
-            1086
-          ],
-          [
-            3146,
-            998
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b06"
     },
     {
       "id": "porto_sal_fairy_fisher_00001_moss",
-      "display_name": "Briefair",
+      "display_name": "Moss",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "fairy",
+      "species": "salino",
       "sex": null,
       "age": 83,
       "personality": {
@@ -721,7 +392,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -735,7 +405,7 @@
         "Peixe gosta de silêncio."
       ],
       "look": {
-        "body": "fairy",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.5,
@@ -743,49 +413,8 @@
           0.45
         ]
       },
-      "places": {
-        "home": [
-          [
-            8486,
-            6362
-          ]
-        ],
-        "river": [
-          [
-            7788,
-            6756
-          ],
-          [
-            7713,
-            6744
-          ]
-        ],
-        "market": [
-          [
-            8142,
-            6407
-          ],
-          [
-            8149,
-            6417
-          ]
-        ],
-        "village": [
-          [
-            8105,
-            6473
-          ],
-          [
-            8251,
-            6486
-          ],
-          [
-            8166,
-            6345
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b21"
     }
   ]
 }

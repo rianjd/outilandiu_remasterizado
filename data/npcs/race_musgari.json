@@ -8,7 +8,7 @@
       "display_name": "Mora do Rio",
       "role": "guard",
       "role_label": "guarda",
-      "species": "musgari",
+      "species": "human",
       "sex": "f",
       "age": 162,
       "personality": {
@@ -24,7 +24,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -53,54 +52,15 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4596,
-            3912
-          ]
-        ],
-        "gate": [
-          [
-            4257,
-            4383
-          ],
-          [
-            3844,
-            3927
-          ],
-          [
-            4691,
-            3931
-          ],
-          [
-            4248,
-            4099
-          ]
-        ],
-        "village": [
-          [
-            4199,
-            4124
-          ],
-          [
-            4332,
-            4112
-          ],
-          [
-            4298,
-            3920
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b06"
     },
     {
       "id": "mare_musgari_healer_00019_mossu",
       "display_name": "Mossu do Sal",
       "role": "healer",
       "role_label": "curandeiro",
-      "species": "musgari",
+      "species": "ribeirino",
       "sex": "m",
       "age": 128,
       "personality": {
@@ -116,7 +76,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -143,42 +102,16 @@
         "hair_style": "careca",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            1149,
-            5177
-          ]
-        ],
-        "clinic": [
-          [
-            1288,
-            5095
-          ]
-        ],
-        "village": [
-          [
-            1059,
-            5232
-          ],
-          [
-            1264,
-            5232
-          ],
-          [
-            1243,
-            5096
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b11",
+      "trabalho": "mare_b05"
     },
     {
       "id": "brisa_musgari_innkeeper_00012_raizel",
       "display_name": "Mossu",
       "role": "innkeeper",
       "role_label": "estalajadeiro",
-      "species": "musgari",
+      "species": "verdanos",
       "sex": "m",
       "age": 218,
       "personality": {
@@ -194,7 +127,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -220,46 +152,16 @@
         "hair_style": "curto",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6909,
-            4992
-          ]
-        ],
-        "inn": [
-          [
-            6905,
-            5077
-          ],
-          [
-            6904,
-            5110
-          ]
-        ],
-        "village": [
-          [
-            6886,
-            5283
-          ],
-          [
-            7027,
-            5253
-          ],
-          [
-            6957,
-            5118
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b17",
+      "trabalho": "brisa_b02"
     },
     {
       "id": "pedrafria_musgari_innkeeper_00016_lodo",
       "display_name": "Raizel da Brasa",
       "role": "innkeeper",
       "role_label": "estalajadeiro",
-      "species": "musgari",
+      "species": "glaciani",
       "sex": "m",
       "age": 135,
       "personality": {
@@ -275,7 +177,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -301,46 +202,16 @@
         "hair_style": "raspado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            547,
-            966
-          ]
-        ],
-        "inn": [
-          [
-            818,
-            1115
-          ],
-          [
-            825,
-            1075
-          ]
-        ],
-        "village": [
-          [
-            820,
-            1196
-          ],
-          [
-            881,
-            1213
-          ],
-          [
-            859,
-            1139
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b09",
+      "trabalho": "pedrafria_b01"
     },
     {
       "id": "areal_musgari_villager_00012_linae",
       "display_name": "Mora",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "musgari",
+      "role_label": "aldeã",
+      "species": "cauri",
       "sex": "f",
       "age": 145,
       "personality": {
@@ -356,7 +227,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -380,46 +250,15 @@
         "hair_style": "curto",
         "outfit": "saia"
       },
-      "places": {
-        "home": [
-          [
-            7491,
-            1923
-          ]
-        ],
-        "village": [
-          [
-            7457,
-            1894
-          ],
-          [
-            7627,
-            1867
-          ],
-          [
-            7558,
-            1713
-          ]
-        ],
-        "market": [
-          [
-            7522,
-            1760
-          ],
-          [
-            7579,
-            1820
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b05"
     },
     {
       "id": "vale_lua_musgari_innkeeper_00003_mora",
       "display_name": "Savia da Colina",
       "role": "innkeeper",
-      "role_label": "estalajadeiro",
-      "species": "musgari",
+      "role_label": "estalajadeira",
+      "species": "lunari",
       "sex": "f",
       "age": 64,
       "personality": {
@@ -435,7 +274,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -461,46 +299,16 @@
         "hair_style": "chanel",
         "outfit": "saia"
       },
-      "places": {
-        "home": [
-          [
-            5782,
-            6444
-          ]
-        ],
-        "inn": [
-          [
-            5446,
-            6063
-          ],
-          [
-            5498,
-            6067
-          ]
-        ],
-        "village": [
-          [
-            5508,
-            6251
-          ],
-          [
-            5697,
-            6185
-          ],
-          [
-            5579,
-            6198
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b09",
+      "trabalho": "vale_lua_b02"
     },
     {
       "id": "forjapreta_musgari_guard_00002_musga",
       "display_name": "Raizel",
       "role": "guard",
       "role_label": "guarda",
-      "species": "musgari",
+      "species": "ferrugem",
       "sex": "m",
       "age": 122,
       "personality": {
@@ -516,7 +324,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -545,54 +352,15 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            3486,
-            701
-          ]
-        ],
-        "gate": [
-          [
-            3197,
-            1357
-          ],
-          [
-            2739,
-            917
-          ],
-          [
-            3664,
-            964
-          ],
-          [
-            3223,
-            1020
-          ]
-        ],
-        "village": [
-          [
-            3109,
-            1099
-          ],
-          [
-            3191,
-            1099
-          ],
-          [
-            3234,
-            928
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b10"
     },
     {
       "id": "porto_sal_musgari_innkeeper_00007_folha",
       "display_name": "Linae da Lua",
       "role": "innkeeper",
-      "role_label": "estalajadeiro",
-      "species": "musgari",
+      "role_label": "estalajadeira",
+      "species": "salino",
       "sex": "f",
       "age": 171,
       "personality": {
@@ -608,7 +376,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -634,39 +401,9 @@
         "hair_style": "curto",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            8278,
-            6332
-          ]
-        ],
-        "inn": [
-          [
-            8095,
-            6284
-          ],
-          [
-            8114,
-            6316
-          ]
-        ],
-        "village": [
-          [
-            8074,
-            6380
-          ],
-          [
-            8239,
-            6411
-          ],
-          [
-            8226,
-            6284
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b07",
+      "trabalho": "porto_sal_b02"
     }
   ]
 }

@@ -1,0 +1,253 @@
+{
+ "res": 1,
+ "sheet": "rua_sangue.png",
+ "night": "rua_sangue_night.png",
+ "variants": [
+  {
+   "id": "luz_osso",
+   "width": 35,
+   "rect": [
+    0,
+    0,
+    35,
+    80
+   ],
+   "base": [
+    23,
+    73
+   ],
+   "foot": [
+    20,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -62
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "totem_cla",
+   "width": 82,
+   "rect": [
+    37,
+    0,
+    82,
+    114
+   ],
+   "base": [
+    41,
+    113
+   ],
+   "foot": [
+    80,
+    34
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "varal_couro",
+   "width": 65,
+   "rect": [
+    121,
+    0,
+    65,
+    49
+   ],
+   "base": [
+    29,
+    44
+   ],
+   "foot": [
+    54,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "tambor_cla",
+   "width": 48,
+   "rect": [
+    188,
+    0,
+    48,
+    49
+   ],
+   "base": [
+    22,
+    38
+   ],
+   "foot": [
+    36,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "estaca_cla",
+   "width": 26,
+   "rect": [
+    238,
+    0,
+    26,
+    78
+   ],
+   "base": [
+    12,
+    73
+   ],
+   "foot": [
+    20,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "caveira_bicho",
+   "width": 47,
+   "rect": [
+    266,
+    0,
+    47,
+    41
+   ],
+   "base": [
+    23,
+    36
+   ],
+   "foot": [
+    40,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "fogueira_cla",
+   "width": 52,
+   "rect": [
+    315,
+    0,
+    52,
+    49
+   ],
+   "base": [
+    22,
+    39
+   ],
+   "foot": [
+    36,
+    20
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -8
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "banco_pele",
+   "width": 59,
+   "rect": [
+    369,
+    0,
+    59,
+    23
+   ],
+   "base": [
+    29,
+    16
+   ],
+   "foot": [
+    46,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cesto_ossos",
+   "width": 34,
+   "rect": [
+    430,
+    0,
+    34,
+    40
+   ],
+   "base": [
+    14,
+    31
+   ],
+   "foot": [
+    26,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cerca_estaca",
+   "width": 69,
+   "rect": [
+    0,
+    116,
+    69,
+    44
+   ],
+   "base": [
+    32,
+    40
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

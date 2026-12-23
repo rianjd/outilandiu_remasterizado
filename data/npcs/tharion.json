@@ -1,0 +1,4316 @@
+{
+ "version": 1,
+ "village_id": "tharion",
+ "village_name": "Tharion",
+ "description": "Moradores da capital Tharion (tools/gen_tharion_npcs.py): todas as raças menos dragão; casa e trabalho nas construções reais do mundo.",
+ "biome": "grass",
+ "npcs": [
+  {
+   "id": "tharion_innkeeper_0001_nai",
+   "display_name": "Nai",
+   "role": "innkeeper",
+   "role_label": "estalajadeira",
+   "species": "ribeirino",
+   "sex": "f",
+   "age": 58,
+   "personality": {
+    "courage": 0.42,
+    "humor": 0.57,
+    "sociability": 0.32,
+    "honesty": 0.8,
+    "temper": 0.31,
+    "generosity": 0.59
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Casa cheia, coração quente.",
+    "Come e descansa."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.15,
+     0.3,
+     0.35
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b55",
+   "trabalho": "tharion_b03"
+  },
+  {
+   "id": "tharion_merchant_0002_sigrun",
+   "display_name": "Sigrun do Poço",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 16,
+   "personality": {
+    "courage": 0.31,
+    "humor": 0.59,
+    "sociability": 0.53,
+    "honesty": 0.45,
+    "temper": 0.28,
+    "generosity": 0.38
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.6,
+     0.4,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b33",
+   "trabalho": "tharion_b07"
+  },
+  {
+   "id": "tharion_innkeeper_0003_faísca",
+   "display_name": "Faísca da Serra",
+   "role": "innkeeper",
+   "role_label": "estalajadeira",
+   "species": "ignari",
+   "sex": "f",
+   "age": 73,
+   "personality": {
+    "courage": 0.4,
+    "humor": 0.61,
+    "sociability": 0.47,
+    "honesty": 0.57,
+    "temper": 0.68,
+    "generosity": 0.54
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Casa cheia, coração quente.",
+    "Come e descansa."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.95,
+     0.6,
+     0.2
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b05",
+   "trabalho": "tharion_b08"
+  },
+  {
+   "id": "tharion_merchant_0004_kala",
+   "display_name": "Kala",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "ignari",
+   "sex": "f",
+   "age": 25,
+   "personality": {
+    "courage": 0.65,
+    "humor": 0.46,
+    "sociability": 0.39,
+    "honesty": 0.73,
+    "temper": 0.58,
+    "generosity": 0.52
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.9,
+     0.35,
+     0.15
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b28",
+   "trabalho": "tharion_b09"
+  },
+  {
+   "id": "tharion_blacksmith_0005_rian",
+   "display_name": "Rian do Fogo",
+   "role": "blacksmith",
+   "role_label": "ferreiro",
+   "species": "ribeirino",
+   "sex": "m",
+   "age": 41,
+   "personality": {
+    "courage": 0.43,
+    "humor": 0.6,
+    "sociability": 0.84,
+    "honesty": 0.49,
+    "temper": 0.36,
+    "generosity": 0.76
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Metal não mente.",
+    "Bom aço leva tempo."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.15,
+     0.3,
+     0.35
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b15",
+   "trabalho": "tharion_b10"
+  },
+  {
+   "id": "tharion_blacksmith_0006_tenda",
+   "display_name": "Tenda",
+   "role": "blacksmith",
+   "role_label": "ferreiro",
+   "species": "brennan",
+   "sex": "m",
+   "age": 48,
+   "personality": {
+    "courage": 0.41,
+    "humor": 0.63,
+    "sociability": 0.65,
+    "honesty": 0.53,
+    "temper": 0.37,
+    "generosity": 0.4
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Metal não mente.",
+    "Bom aço leva tempo."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b06",
+   "trabalho": "tharion_b11"
+  },
+  {
+   "id": "tharion_merchant_0007_flora",
+   "display_name": "Flora",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "human",
+   "sex": "f",
+   "age": 41,
+   "personality": {
+    "courage": 0.38,
+    "humor": 0.72,
+    "sociability": 0.59,
+    "honesty": 0.66,
+    "temper": 0.37,
+    "generosity": 0.59
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b04",
+   "trabalho": "tharion_b12"
+  },
+  {
+   "id": "tharion_merchant_0008_bramo",
+   "display_name": "Bramo",
+   "role": "merchant",
+   "role_label": "mercador",
+   "species": "brennan",
+   "sex": "m",
+   "age": 59,
+   "personality": {
+    "courage": 0.36,
+    "humor": 0.41,
+    "sociability": 0.66,
+    "honesty": 0.95,
+    "temper": 0.17,
+    "generosity": 0.91
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b17",
+   "trabalho": "tharion_b13"
+  },
+  {
+   "id": "tharion_healer_0009_ashen",
+   "display_name": "Ashen",
+   "role": "healer",
+   "role_label": "curandeiro",
+   "species": "ferano",
+   "sex": "m",
+   "age": 59,
+   "personality": {
+    "courage": 0.4,
+    "humor": 0.57,
+    "sociability": 0.63,
+    "honesty": 0.91,
+    "temper": 0.42,
+    "generosity": 0.73
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Ferida feia precisa de calma.",
+    "Erva certa salva."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b23",
+   "trabalho": "tharion_b24"
+  },
+  {
+   "id": "tharion_merchant_0010_selena",
+   "display_name": "Selena",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "lunari",
+   "sex": "f",
+   "age": 27,
+   "personality": {
+    "courage": 0.3,
+    "humor": 0.61,
+    "sociability": 0.63,
+    "honesty": 0.58,
+    "temper": 0.35,
+    "generosity": 0.5
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.1,
+     0.1,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b21",
+   "trabalho": "tharion_b25"
+  },
+  {
+   "id": "tharion_merchant_0011_jadea",
+   "display_name": "Jadea",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "pedrino",
+   "sex": "f",
+   "age": 165,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.59,
+    "sociability": 0.95,
+    "honesty": 0.38,
+    "temper": 0.43,
+    "generosity": 0.45
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.2,
+     0.2,
+     0.28
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b22",
+   "trabalho": "tharion_b26"
+  },
+  {
+   "id": "tharion_blacksmith_0012_solis",
+   "display_name": "Solis",
+   "role": "blacksmith",
+   "role_label": "ferreiro",
+   "species": "aurino",
+   "sex": "m",
+   "age": 73,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.51,
+    "sociability": 0.51,
+    "honesty": 0.72,
+    "temper": 0.2,
+    "generosity": 0.59
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Metal não mente.",
+    "Bom aço leva tempo."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b51",
+   "trabalho": "tharion_b27"
+  },
+  {
+   "id": "tharion_merchant_0013_kira",
+   "display_name": "Kira",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "cauri",
+   "sex": "f",
+   "age": 24,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.73,
+    "sociability": 0.44,
+    "honesty": 0.89,
+    "temper": 0.28,
+    "generosity": 0.48
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b47",
+   "trabalho": "tharion_b29"
+  },
+  {
+   "id": "tharion_merchant_0014_vessa",
+   "display_name": "Vessa",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "mage",
+   "sex": "f",
+   "age": 76,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.36,
+    "sociability": 0.68,
+    "honesty": 0.74,
+    "temper": 0.25,
+    "generosity": 0.35
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.5,
+     0.35,
+     0.45
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b60",
+   "trabalho": "tharion_b30"
+  },
+  {
+   "id": "tharion_merchant_0015_hilda",
+   "display_name": "Hilda do Carvalho",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "marechal",
+   "sex": "f",
+   "age": 29,
+   "personality": {
+    "courage": 0.85,
+    "humor": 0.33,
+    "sociability": 0.53,
+    "honesty": 0.76,
+    "temper": 0.6,
+    "generosity": 0.29
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.15,
+     0.12,
+     0.1
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b54",
+   "trabalho": "tharion_b31"
+  },
+  {
+   "id": "tharion_merchant_0016_kash",
+   "display_name": "Kash do Rio",
+   "role": "merchant",
+   "role_label": "mercador",
+   "species": "cauri",
+   "sex": "m",
+   "age": 71,
+   "personality": {
+    "courage": 0.29,
+    "humor": 0.68,
+    "sociability": 0.49,
+    "honesty": 0.87,
+    "temper": 0.19,
+    "generosity": 0.53
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b41",
+   "trabalho": "tharion_b42"
+  },
+  {
+   "id": "tharion_merchant_0017_crista",
+   "display_name": "Crista",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "glaciani",
+   "sex": "f",
+   "age": 171,
+   "personality": {
+    "courage": 0.43,
+    "humor": 0.55,
+    "sociability": 0.53,
+    "honesty": 0.74,
+    "temper": 0.28,
+    "generosity": 0.49
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.75,
+     0.85,
+     0.95
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b68",
+   "trabalho": "tharion_b43"
+  },
+  {
+   "id": "tharion_healer_0018_koa",
+   "display_name": "Koa",
+   "role": "healer",
+   "role_label": "curandeiro",
+   "species": "ribeirino",
+   "sex": "m",
+   "age": 61,
+   "personality": {
+    "courage": 0.7,
+    "humor": 0.39,
+    "sociability": 0.29,
+    "honesty": 0.8,
+    "temper": 0.36,
+    "generosity": 0.38
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Ferida feia precisa de calma.",
+    "Erva certa salva."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.25,
+     0.35,
+     0.5
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b45",
+   "trabalho": "tharion_b44"
+  },
+  {
+   "id": "tharion_merchant_0019_sablea",
+   "display_name": "Sablea",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "velados",
+   "sex": "f",
+   "age": 78,
+   "personality": {
+    "courage": 0.34,
+    "humor": 0.55,
+    "sociability": 0.94,
+    "honesty": 0.71,
+    "temper": 0.18,
+    "generosity": 0.67
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.5,
+     0.35,
+     0.45
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b58",
+   "trabalho": "tharion_b63"
+  },
+  {
+   "id": "tharion_merchant_0020_helga",
+   "display_name": "Helga",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 50,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.57,
+    "sociability": 0.69,
+    "honesty": 0.49,
+    "temper": 0.28,
+    "generosity": 0.45
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b62",
+   "trabalho": "tharion_b64"
+  },
+  {
+   "id": "tharion_merchant_0021_lona",
+   "display_name": "Lona",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "brennan",
+   "sex": "f",
+   "age": 24,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.63,
+    "sociability": 0.39,
+    "honesty": 0.79,
+    "temper": 0.2,
+    "generosity": 0.55
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.5,
+     0.35,
+     0.45
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b46",
+   "trabalho": "tharion_b65"
+  },
+  {
+   "id": "tharion_innkeeper_0022_osvaldo",
+   "display_name": "Osvaldo do Poço",
+   "role": "innkeeper",
+   "role_label": "estalajadeiro",
+   "species": "human",
+   "sex": "m",
+   "age": 41,
+   "personality": {
+    "courage": 0.74,
+    "humor": 0.41,
+    "sociability": 0.43,
+    "honesty": 0.79,
+    "temper": 0.48,
+    "generosity": 0.37
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Casa cheia, coração quente.",
+    "Come e descansa."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.35,
+     0.5,
+     0.35
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b56",
+   "trabalho": "tharion_b69"
+  },
+  {
+   "id": "tharion_healer_0023_freya",
+   "display_name": "Freya",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "ferano",
+   "sex": "f",
+   "age": 22,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.38,
+    "sociability": 0.74,
+    "honesty": 0.95,
+    "temper": 0.2,
+    "generosity": 0.95
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Ferida feia precisa de calma.",
+    "Erva certa salva."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b35",
+   "trabalho": "tharion_b70"
+  },
+  {
+   "id": "tharion_merchant_0024_nessa",
+   "display_name": "Nessa",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "vultari",
+   "sex": "f",
+   "age": 37,
+   "personality": {
+    "courage": 0.43,
+    "humor": 0.35,
+    "sociability": 0.49,
+    "honesty": 0.58,
+    "temper": 0.34,
+    "generosity": 0.55
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b53",
+   "trabalho": "tharion_barraca_1"
+  },
+  {
+   "id": "tharion_merchant_0025_mim",
+   "display_name": "Mim",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "velados",
+   "sex": "f",
+   "age": 78,
+   "personality": {
+    "courage": 0.31,
+    "humor": 0.58,
+    "sociability": 0.95,
+    "honesty": 0.42,
+    "temper": 0.36,
+    "generosity": 0.47
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b52",
+   "trabalho": "tharion_barraca_2"
+  },
+  {
+   "id": "tharion_merchant_0026_mauro",
+   "display_name": "Mauro",
+   "role": "merchant",
+   "role_label": "mercador",
+   "species": "human",
+   "sex": "m",
+   "age": 30,
+   "personality": {
+    "courage": 0.34,
+    "humor": 0.48,
+    "sociability": 0.6,
+    "honesty": 0.75,
+    "temper": 0.37,
+    "generosity": 0.62
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.6,
+     0.4,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b66",
+   "trabalho": "tharion_barraca_3"
+  },
+  {
+   "id": "tharion_merchant_0027_brunna",
+   "display_name": "Brunna",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 67,
+   "personality": {
+    "courage": 0.35,
+    "humor": 0.65,
+    "sociability": 0.95,
+    "honesty": 0.72,
+    "temper": 0.18,
+    "generosity": 0.8
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b20",
+   "trabalho": "tharion_barraca_4"
+  },
+  {
+   "id": "tharion_merchant_0028_dusk",
+   "display_name": "Dusk",
+   "role": "merchant",
+   "role_label": "mercador",
+   "species": "umbrali",
+   "sex": "m",
+   "age": 51,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.61,
+    "sociability": 0.53,
+    "honesty": 0.66,
+    "temper": 0.39,
+    "generosity": 0.38
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.1,
+     0.1,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b19",
+   "trabalho": "tharion_barraca_5"
+  },
+  {
+   "id": "tharion_merchant_0029_aren",
+   "display_name": "Aren do Sal",
+   "role": "merchant",
+   "role_label": "mercador",
+   "species": "vultari",
+   "sex": "m",
+   "age": 44,
+   "personality": {
+    "courage": 0.38,
+    "humor": 0.44,
+    "sociability": 0.69,
+    "honesty": 0.54,
+    "temper": 0.46,
+    "generosity": 0.52
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Tudo tem preço.",
+    "Notícia boa vende."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.85,
+     0.72,
+     0.55
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b49",
+   "trabalho": "tharion_barraca_6"
+  },
+  {
+   "id": "tharion_guard_0030_maga",
+   "display_name": "Maga",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "marechal",
+   "sex": "f",
+   "age": 45,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.63,
+    "sociability": 0.35,
+    "honesty": 0.74,
+    "temper": 0.41,
+    "generosity": 0.57
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.5,
+     0.35,
+     0.45
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b16",
+   "trabalho": "tharion_portao_1"
+  },
+  {
+   "id": "tharion_guard_0031_raku",
+   "display_name": "Raku",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "ferano",
+   "sex": "m",
+   "age": 66,
+   "personality": {
+    "courage": 0.61,
+    "humor": 0.58,
+    "sociability": 0.36,
+    "honesty": 0.79,
+    "temper": 0.3,
+    "generosity": 0.61
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b23",
+   "trabalho": "tharion_portao_1"
+  },
+  {
+   "id": "tharion_guard_0032_vera",
+   "display_name": "Vera",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "human",
+   "sex": "f",
+   "age": 51,
+   "personality": {
+    "courage": 0.22,
+    "humor": 0.61,
+    "sociability": 0.95,
+    "honesty": 0.53,
+    "temper": 0.48,
+    "generosity": 0.32
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b37",
+   "trabalho": "tharion_portao_1"
+  },
+  {
+   "id": "tharion_guard_0033_vela",
+   "display_name": "Vela do Fogo",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "velados",
+   "sex": "f",
+   "age": 27,
+   "personality": {
+    "courage": 0.38,
+    "humor": 0.64,
+    "sociability": 0.64,
+    "honesty": 0.75,
+    "temper": 0.44,
+    "generosity": 0.6
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b18",
+   "trabalho": "tharion_portao_2"
+  },
+  {
+   "id": "tharion_guard_0034_rolo",
+   "display_name": "Rolo",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "brennan",
+   "sex": "m",
+   "age": 22,
+   "personality": {
+    "courage": 0.28,
+    "humor": 0.46,
+    "sociability": 0.61,
+    "honesty": 0.7,
+    "temper": 0.35,
+    "generosity": 0.51
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b36",
+   "trabalho": "tharion_portao_2"
+  },
+  {
+   "id": "tharion_guard_0035_colme",
+   "display_name": "Colme da Sombra",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "ambaro",
+   "sex": "f",
+   "age": 27,
+   "personality": {
+    "courage": 0.65,
+    "humor": 0.57,
+    "sociability": 0.35,
+    "honesty": 0.62,
+    "temper": 0.43,
+    "generosity": 0.58
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b67",
+   "trabalho": "tharion_portao_2"
+  },
+  {
+   "id": "tharion_guard_0036_naru",
+   "display_name": "Naru do Rio",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "ribeirino",
+   "sex": "m",
+   "age": 61,
+   "personality": {
+    "courage": 0.26,
+    "humor": 0.46,
+    "sociability": 0.7,
+    "honesty": 0.63,
+    "temper": 0.28,
+    "generosity": 0.43
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.25,
+     0.35,
+     0.5
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b55",
+   "trabalho": "tharion_portao_3"
+  },
+  {
+   "id": "tharion_guard_0037_mika",
+   "display_name": "Mika",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "ferano",
+   "sex": "f",
+   "age": 68,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.58,
+    "sociability": 0.39,
+    "honesty": 0.78,
+    "temper": 0.29,
+    "generosity": 0.63
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b57",
+   "trabalho": "tharion_portao_3"
+  },
+  {
+   "id": "tharion_guard_0038_vanda",
+   "display_name": "Vanda do Rio",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "brennan",
+   "sex": "f",
+   "age": 42,
+   "personality": {
+    "courage": 0.64,
+    "humor": 0.32,
+    "sociability": 0.37,
+    "honesty": 0.69,
+    "temper": 0.52,
+    "generosity": 0.39
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.85,
+     0.72,
+     0.55
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b39",
+   "trabalho": "tharion_portao_3"
+  },
+  {
+   "id": "tharion_guard_0039_elion",
+   "display_name": "Elion",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "aurino",
+   "sex": "f",
+   "age": 63,
+   "personality": {
+    "courage": 0.86,
+    "humor": 0.4,
+    "sociability": 0.41,
+    "honesty": 0.61,
+    "temper": 0.72,
+    "generosity": 0.64
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b48",
+   "trabalho": "tharion_portao_4"
+  },
+  {
+   "id": "tharion_guard_0040_kash",
+   "display_name": "Kash",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "cauri",
+   "sex": "m",
+   "age": 23,
+   "personality": {
+    "courage": 0.74,
+    "humor": 0.24,
+    "sociability": 0.37,
+    "honesty": 0.65,
+    "temper": 0.5,
+    "generosity": 0.34
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b47",
+   "trabalho": "tharion_portao_4"
+  },
+  {
+   "id": "tharion_guard_0041_gris",
+   "display_name": "Gris",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "cinzento",
+   "sex": "m",
+   "age": 16,
+   "personality": {
+    "courage": 0.39,
+    "humor": 0.73,
+    "sociability": 0.66,
+    "honesty": 0.63,
+    "temper": 0.38,
+    "generosity": 0.26
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Olho aberto.",
+    "Melhor prevenir."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.5,
+     0.5,
+     0.55
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b59",
+   "trabalho": "tharion_portao_4"
+  },
+  {
+   "id": "tharion_villager_0042_luan",
+   "display_name": "Luan",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "human",
+   "sex": "m",
+   "age": 68,
+   "personality": {
+    "courage": 0.64,
+    "humor": 0.28,
+    "sociability": 0.65,
+    "honesty": 0.9,
+    "temper": 0.33,
+    "generosity": 0.95
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.15,
+     0.12,
+     0.1
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b32"
+  },
+  {
+   "id": "tharion_villager_0043_cora",
+   "display_name": "Cora",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "human",
+   "sex": "f",
+   "age": 61,
+   "personality": {
+    "courage": 0.71,
+    "humor": 0.15,
+    "sociability": 0.46,
+    "honesty": 0.62,
+    "temper": 0.72,
+    "generosity": 0.45
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b32"
+  },
+  {
+   "id": "tharion_villager_0044_bramo",
+   "display_name": "Bramo do Vento",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "brennan",
+   "sex": "m",
+   "age": 40,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.51,
+    "sociability": 0.63,
+    "honesty": 0.81,
+    "temper": 0.27,
+    "generosity": 0.91
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.72,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b33"
+  },
+  {
+   "id": "tharion_villager_0045_carro",
+   "display_name": "Carro",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "brennan",
+   "sex": "m",
+   "age": 76,
+   "personality": {
+    "courage": 0.36,
+    "humor": 0.55,
+    "sociability": 0.79,
+    "honesty": 0.87,
+    "temper": 0.33,
+    "generosity": 0.79
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b34"
+  },
+  {
+   "id": "tharion_villager_0046_fenn",
+   "display_name": "Fenn",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "fairy",
+   "sex": "m",
+   "age": 84,
+   "personality": {
+    "courage": 0.33,
+    "humor": 0.74,
+    "sociability": 0.56,
+    "honesty": 0.95,
+    "temper": 0.27,
+    "generosity": 0.47
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b34"
+  },
+  {
+   "id": "tharion_villager_0047_bramo",
+   "display_name": "Bramo do Campo",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "musgari",
+   "sex": "m",
+   "age": 153,
+   "personality": {
+    "courage": 0.26,
+    "humor": 0.6,
+    "sociability": 0.52,
+    "honesty": 0.48,
+    "temper": 0.37,
+    "generosity": 0.73
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.55,
+     0.2
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b35"
+  },
+  {
+   "id": "tharion_villager_0048_dima",
+   "display_name": "Dima",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "umbrali",
+   "sex": "f",
+   "age": 49,
+   "personality": {
+    "courage": 0.78,
+    "humor": 0.44,
+    "sociability": 0.3,
+    "honesty": 0.69,
+    "temper": 0.59,
+    "generosity": 0.38
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.2,
+     0.25
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b19"
+  },
+  {
+   "id": "tharion_villager_0049_vivi",
+   "display_name": "Vivi",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "fairy",
+   "sex": "f",
+   "age": 100,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.4,
+    "sociability": 0.29,
+    "honesty": 0.92,
+    "temper": 0.41,
+    "generosity": 0.54
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b34"
+  },
+  {
+   "id": "tharion_villager_0050_brunna",
+   "display_name": "Brunna da Sombra",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 19,
+   "personality": {
+    "courage": 0.34,
+    "humor": 0.38,
+    "sociability": 0.73,
+    "honesty": 0.65,
+    "temper": 0.4,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.72,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b36"
+  },
+  {
+   "id": "tharion_villager_0051_pavel",
+   "display_name": "Pavel da Ferrugem",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "human",
+   "sex": "m",
+   "age": 48,
+   "personality": {
+    "courage": 0.57,
+    "humor": 0.31,
+    "sociability": 0.36,
+    "honesty": 0.8,
+    "temper": 0.62,
+    "generosity": 0.37
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.1,
+     0.1,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b37"
+  },
+  {
+   "id": "tharion_villager_0052_garr",
+   "display_name": "Garr",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ferano",
+   "sex": "m",
+   "age": 37,
+   "personality": {
+    "courage": 0.64,
+    "humor": 0.63,
+    "sociability": 0.45,
+    "honesty": 0.67,
+    "temper": 0.35,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b37"
+  },
+  {
+   "id": "tharion_villager_0053_ala",
+   "display_name": "Ala",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "vultari",
+   "sex": "f",
+   "age": 30,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.52,
+    "sociability": 0.57,
+    "honesty": 0.52,
+    "temper": 0.34,
+    "generosity": 0.39
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.35,
+     0.5,
+     0.35
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b38"
+  },
+  {
+   "id": "tharion_villager_0054_mirael",
+   "display_name": "Mirael",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "mage",
+   "sex": "f",
+   "age": 46,
+   "personality": {
+    "courage": 0.27,
+    "humor": 0.59,
+    "sociability": 0.7,
+    "honesty": 0.64,
+    "temper": 0.53,
+    "generosity": 0.45
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {
+     "weapon": 103
+    },
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b38"
+  },
+  {
+   "id": "tharion_villager_0055_delo",
+   "display_name": "Delo",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ribeirino",
+   "sex": "m",
+   "age": 68,
+   "personality": {
+    "courage": 0.58,
+    "humor": 0.34,
+    "sociability": 0.28,
+    "honesty": 0.75,
+    "temper": 0.59,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.45,
+     0.55
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b39"
+  },
+  {
+   "id": "tharion_villager_0056_cinza",
+   "display_name": "Cinza",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "cinzento",
+   "sex": "f",
+   "age": 74,
+   "personality": {
+    "courage": 0.3,
+    "humor": 0.65,
+    "sociability": 0.32,
+    "honesty": 0.86,
+    "temper": 0.15,
+    "generosity": 0.46
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.35,
+     0.35,
+     0.38
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b39"
+  },
+  {
+   "id": "tharion_villager_0057_delo",
+   "display_name": "Delo da Lua",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ribeirino",
+   "sex": "m",
+   "age": 72,
+   "personality": {
+    "courage": 0.34,
+    "humor": 0.46,
+    "sociability": 0.68,
+    "honesty": 0.66,
+    "temper": 0.4,
+    "generosity": 0.54
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.35,
+     0.5
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b40"
+  },
+  {
+   "id": "tharion_villager_0058_mara",
+   "display_name": "Mara",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 60,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.47,
+    "sociability": 0.63,
+    "honesty": 0.68,
+    "temper": 0.46,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b40"
+  },
+  {
+   "id": "tharion_villager_0059_lona",
+   "display_name": "Lona do Vale",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "brennan",
+   "sex": "f",
+   "age": 57,
+   "personality": {
+    "courage": 0.4,
+    "humor": 0.46,
+    "sociability": 0.58,
+    "honesty": 0.76,
+    "temper": 0.26,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b17"
+  },
+  {
+   "id": "tharion_villager_0060_mara",
+   "display_name": "Mara do Norte",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "human",
+   "sex": "f",
+   "age": 58,
+   "personality": {
+    "courage": 0.38,
+    "humor": 0.84,
+    "sociability": 0.91,
+    "honesty": 0.53,
+    "temper": 0.37,
+    "generosity": 0.69
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b45"
+  },
+  {
+   "id": "tharion_villager_0061_colme",
+   "display_name": "Colme",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "ambaro",
+   "sex": "f",
+   "age": 61,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.62,
+    "sociability": 0.64,
+    "honesty": 0.8,
+    "temper": 0.2,
+    "generosity": 0.64
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.2,
+     0.28
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b46"
+  },
+  {
+   "id": "tharion_villager_0062_nula",
+   "display_name": "Nula",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "velados",
+   "sex": "f",
+   "age": 69,
+   "personality": {
+    "courage": 0.31,
+    "humor": 0.51,
+    "sociability": 0.4,
+    "honesty": 0.68,
+    "temper": 0.27,
+    "generosity": 0.74
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.2,
+     0.28
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b46"
+  },
+  {
+   "id": "tharion_villager_0063_dante",
+   "display_name": "Dante",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "human",
+   "sex": "m",
+   "age": 47,
+   "personality": {
+    "courage": 0.33,
+    "humor": 0.55,
+    "sociability": 0.55,
+    "honesty": 0.48,
+    "temper": 0.47,
+    "generosity": 0.49
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b47"
+  },
+  {
+   "id": "tharion_villager_0064_fang",
+   "display_name": "Fang do Fogo",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ferano",
+   "sex": "m",
+   "age": 31,
+   "personality": {
+    "courage": 0.61,
+    "humor": 0.7,
+    "sociability": 0.6,
+    "honesty": 0.66,
+    "temper": 0.34,
+    "generosity": 0.58
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b47"
+  },
+  {
+   "id": "tharion_villager_0065_renan",
+   "display_name": "Renan",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "human",
+   "sex": "m",
+   "age": 47,
+   "personality": {
+    "courage": 0.29,
+    "humor": 0.81,
+    "sociability": 0.95,
+    "honesty": 0.72,
+    "temper": 0.25,
+    "generosity": 0.78
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.6,
+     0.4,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b49"
+  },
+  {
+   "id": "tharion_villager_0066_nolan",
+   "display_name": "Nolan do Vale",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "mage",
+   "sex": "m",
+   "age": 25,
+   "personality": {
+    "courage": 0.9,
+    "humor": 0.29,
+    "sociability": 0.31,
+    "honesty": 0.79,
+    "temper": 0.51,
+    "generosity": 0.42
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b49"
+  },
+  {
+   "id": "tharion_villager_0067_iska",
+   "display_name": "Iska do Campo",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "glaciani",
+   "sex": "f",
+   "age": 129,
+   "personality": {
+    "courage": 0.4,
+    "humor": 0.63,
+    "sociability": 0.85,
+    "honesty": 0.46,
+    "temper": 0.26,
+    "generosity": 0.36
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.6,
+     0.75,
+     0.9
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b50"
+  },
+  {
+   "id": "tharion_villager_0068_brak",
+   "display_name": "Brak",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "marechal",
+   "sex": "m",
+   "age": 63,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.32,
+    "sociability": 0.76,
+    "honesty": 0.88,
+    "temper": 0.07,
+    "generosity": 0.75
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b50"
+  },
+  {
+   "id": "tharion_villager_0069_luzia",
+   "display_name": "Luzia do Vale",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "aurino",
+   "sex": "f",
+   "age": 65,
+   "personality": {
+    "courage": 0.91,
+    "humor": 0.34,
+    "sociability": 0.5,
+    "honesty": 0.56,
+    "temper": 0.49,
+    "generosity": 0.63
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.35,
+     0.5,
+     0.35
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b51"
+  },
+  {
+   "id": "tharion_villager_0070_mossy",
+   "display_name": "Mossy",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "verdanos",
+   "sex": "f",
+   "age": 29,
+   "personality": {
+    "courage": 0.4,
+    "humor": 0.82,
+    "sociability": 0.95,
+    "honesty": 0.63,
+    "temper": 0.34,
+    "generosity": 0.38
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.85,
+     0.72,
+     0.55
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b51"
+  },
+  {
+   "id": "tharion_villager_0071_mara",
+   "display_name": "Mara do Fogo",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 50,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.51,
+    "sociability": 0.42,
+    "honesty": 0.8,
+    "temper": 0.15,
+    "generosity": 0.58
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b52"
+  },
+  {
+   "id": "tharion_villager_0072_nerina",
+   "display_name": "Nerina",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "salino",
+   "sex": "f",
+   "age": 77,
+   "personality": {
+    "courage": 0.35,
+    "humor": 0.85,
+    "sociability": 0.95,
+    "honesty": 0.42,
+    "temper": 0.3,
+    "generosity": 0.25
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.5,
+     0.35,
+     0.45
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b52"
+  },
+  {
+   "id": "tharion_villager_0073_thorn",
+   "display_name": "Thorn",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "musgari",
+   "sex": "m",
+   "age": 81,
+   "personality": {
+    "courage": 0.31,
+    "humor": 0.58,
+    "sociability": 0.43,
+    "honesty": 0.9,
+    "temper": 0.12,
+    "generosity": 0.71
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.35,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b53"
+  },
+  {
+   "id": "tharion_villager_0074_bael",
+   "display_name": "Bael",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 50,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.4,
+    "sociability": 0.36,
+    "honesty": 0.84,
+    "temper": 0.63,
+    "generosity": 0.65
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b62"
+  },
+  {
+   "id": "tharion_villager_0075_kobra",
+   "display_name": "Kobra",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "sibilantes",
+   "sex": "m",
+   "age": 41,
+   "personality": {
+    "courage": 0.32,
+    "humor": 0.61,
+    "sociability": 0.36,
+    "honesty": 0.5,
+    "temper": 0.41,
+    "generosity": 0.64
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b54"
+  },
+  {
+   "id": "tharion_villager_0076_copa",
+   "display_name": "Copa",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "ambaro",
+   "sex": "m",
+   "age": 70,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.59,
+    "sociability": 0.83,
+    "honesty": 0.51,
+    "temper": 0.17,
+    "generosity": 0.7
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b54"
+  },
+  {
+   "id": "tharion_villager_0077_selma",
+   "display_name": "Selma",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "human",
+   "sex": "f",
+   "age": 40,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.6,
+    "sociability": 0.42,
+    "honesty": 0.73,
+    "temper": 0.16,
+    "generosity": 0.63
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b56"
+  },
+  {
+   "id": "tharion_villager_0078_helga",
+   "display_name": "Helga do Poço",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 32,
+   "personality": {
+    "courage": 0.33,
+    "humor": 0.75,
+    "sociability": 0.54,
+    "honesty": 0.79,
+    "temper": 0.2,
+    "generosity": 0.73
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b57"
+  },
+  {
+   "id": "tharion_villager_0079_tess",
+   "display_name": "Tess do Sal",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "brennan",
+   "sex": "f",
+   "age": 44,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.43,
+    "sociability": 0.35,
+    "honesty": 0.84,
+    "temper": 0.29,
+    "generosity": 0.58
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.85,
+     0.72,
+     0.55
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b57"
+  },
+  {
+   "id": "tharion_villager_0080_sibila",
+   "display_name": "Sibila",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "mage",
+   "sex": "f",
+   "age": 50,
+   "personality": {
+    "courage": 0.35,
+    "humor": 0.6,
+    "sociability": 0.75,
+    "honesty": 0.36,
+    "temper": 0.51,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.72,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b58"
+  },
+  {
+   "id": "tharion_villager_0081_liri",
+   "display_name": "Liri",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "fairy",
+   "sex": "m",
+   "age": 120,
+   "personality": {
+    "courage": 0.42,
+    "humor": 0.44,
+    "sociability": 0.49,
+    "honesty": 0.67,
+    "temper": 0.39,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b59"
+  },
+  {
+   "id": "tharion_villager_0082_dusk",
+   "display_name": "Dusk da Lua",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "umbrali",
+   "sex": "m",
+   "age": 38,
+   "personality": {
+    "courage": 0.61,
+    "humor": 0.55,
+    "sociability": 0.41,
+    "honesty": 0.57,
+    "temper": 0.33,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.35,
+     0.3,
+     0.4
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b60"
+  },
+  {
+   "id": "tharion_villager_0083_thistle",
+   "display_name": "Thistle",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "fairy",
+   "sex": "m",
+   "age": 108,
+   "personality": {
+    "courage": 0.68,
+    "humor": 0.23,
+    "sociability": 0.46,
+    "honesty": 0.72,
+    "temper": 0.52,
+    "generosity": 0.4
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b60"
+  },
+  {
+   "id": "tharion_villager_0084_rook",
+   "display_name": "Rook do Carvalho",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "vultari",
+   "sex": "m",
+   "age": 50,
+   "personality": {
+    "courage": 0.95,
+    "humor": 0.35,
+    "sociability": 0.47,
+    "honesty": 0.64,
+    "temper": 0.72,
+    "generosity": 0.37
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b61"
+  },
+  {
+   "id": "tharion_villager_0085_ophelia",
+   "display_name": "Ophelia",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "mage",
+   "sex": "f",
+   "age": 42,
+   "personality": {
+    "courage": 0.36,
+    "humor": 0.55,
+    "sociability": 0.62,
+    "honesty": 0.56,
+    "temper": 0.4,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "mage",
+    "equip": {},
+    "hair": [
+     0.5,
+     0.35,
+     0.45
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b61"
+  },
+  {
+   "id": "tharion_villager_0086_verde",
+   "display_name": "Verde",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "musgari",
+   "sex": "f",
+   "age": 102,
+   "personality": {
+    "courage": 0.33,
+    "humor": 0.47,
+    "sociability": 0.58,
+    "honesty": 0.52,
+    "temper": 0.21,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.4,
+     0.25
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b66"
+  },
+  {
+   "id": "tharion_villager_0087_ada",
+   "display_name": "Ada do Sal",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "human",
+   "sex": "f",
+   "age": 18,
+   "personality": {
+    "courage": 0.61,
+    "humor": 0.54,
+    "sociability": 0.52,
+    "honesty": 0.71,
+    "temper": 0.27,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b66"
+  },
+  {
+   "id": "tharion_villager_0088_sigrun",
+   "display_name": "Sigrun",
+   "role": "villager",
+   "role_label": "aldeã",
+   "species": "dwarf",
+   "sex": "f",
+   "age": 31,
+   "personality": {
+    "courage": 0.74,
+    "humor": 0.2,
+    "sociability": 0.5,
+    "honesty": 0.61,
+    "temper": 0.56,
+    "generosity": 0.34
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.5,
+     0.35,
+     0.45
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b68"
+  },
+  {
+   "id": "tharion_villager_0089_marnik",
+   "display_name": "Marnik",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "dwarf",
+   "sex": "m",
+   "age": 40,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.54,
+    "sociability": 0.48,
+    "honesty": 0.87,
+    "temper": 0.38,
+    "generosity": 0.5
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b68"
+  },
+  {
+   "id": "tharion_villager_0090_cair",
+   "display_name": "Cair",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "umbrali",
+   "sex": "m",
+   "age": 30,
+   "personality": {
+    "courage": 0.81,
+    "humor": 0.27,
+    "sociability": 0.26,
+    "honesty": 0.71,
+    "temper": 0.6,
+    "generosity": 0.38
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.2,
+     0.25
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b71"
+  },
+  {
+   "id": "tharion_villager_0091_kash",
+   "display_name": "Kash da Mata",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "cauri",
+   "sex": "m",
+   "age": 64,
+   "personality": {
+    "courage": 0.42,
+    "humor": 0.64,
+    "sociability": 0.55,
+    "honesty": 0.95,
+    "temper": 0.08,
+    "generosity": 0.54
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.72,
+     0.45,
+     0.2
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b72"
+  },
+  {
+   "id": "tharion_villager_0092_hugo",
+   "display_name": "Hugo da Brasa",
+   "role": "villager",
+   "role_label": "aldeão",
+   "species": "human",
+   "sex": "m",
+   "age": 37,
+   "personality": {
+    "courage": 0.27,
+    "humor": 0.7,
+    "sociability": 0.83,
+    "honesty": 0.6,
+    "temper": 0.31,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Aqui a gente se conhece.",
+    "Vida simples."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "village": "tharion",
+   "casa": "tharion_b04"
+  }
+ ]
+}

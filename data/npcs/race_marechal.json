@@ -7,8 +7,8 @@
       "id": "brasa_marechal_fisher_00001_brumae",
       "display_name": "Gora",
       "role": "fisher",
-      "role_label": "pescador",
-      "species": "marechal",
+      "role_label": "pescadora",
+      "species": "human",
       "sex": "f",
       "age": 154,
       "personality": {
@@ -24,7 +24,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -38,7 +37,7 @@
         "Peixe gosta de silêncio."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.4,
@@ -48,56 +47,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4436,
-            3814
-          ]
-        ],
-        "river": [
-          [
-            3763,
-            4322
-          ],
-          [
-            3850,
-            4402
-          ]
-        ],
-        "market": [
-          [
-            4235,
-            4071
-          ],
-          [
-            4207,
-            4016
-          ]
-        ],
-        "village": [
-          [
-            4106,
-            4062
-          ],
-          [
-            4252,
-            4010
-          ],
-          [
-            4231,
-            3988
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b21"
     },
     {
       "id": "mare_marechal_guard_00003_torg",
       "display_name": "Brak do Sal",
       "role": "guard",
       "role_label": "guarda",
-      "species": "marechal",
+      "species": "ribeirino",
       "sex": "m",
       "age": 81,
       "personality": {
@@ -113,7 +71,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -127,7 +84,7 @@
         "Melhor prevenir."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 110,
           "helmet": 111,
@@ -142,54 +99,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            740,
-            4934
-          ]
-        ],
-        "gate": [
-          [
-            1163,
-            5579
-          ],
-          [
-            787,
-            5165
-          ],
-          [
-            1654,
-            5172
-          ],
-          [
-            1171,
-            5221
-          ]
-        ],
-        "village": [
-          [
-            1130,
-            5187
-          ],
-          [
-            1231,
-            5221
-          ],
-          [
-            1246,
-            5143
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b08"
     },
     {
       "id": "raiz_marechal_guard_00003_gora",
       "display_name": "Brumae",
       "role": "guard",
       "role_label": "guarda",
-      "species": "marechal",
+      "species": "musgari",
       "sex": "f",
       "age": 39,
       "personality": {
@@ -205,7 +123,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -219,7 +136,7 @@
         "Melhor prevenir."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 110,
           "helmet": 111,
@@ -234,54 +151,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5968,
-            1786
-          ]
-        ],
-        "gate": [
-          [
-            6165,
-            1984
-          ],
-          [
-            5730,
-            1551
-          ],
-          [
-            6661,
-            1554
-          ],
-          [
-            6225,
-            1666
-          ]
-        ],
-        "village": [
-          [
-            6139,
-            1621
-          ],
-          [
-            6226,
-            1587
-          ],
-          [
-            6155,
-            1562
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b07"
     },
     {
       "id": "brisa_marechal_innkeeper_00014_gora",
       "display_name": "Mast",
       "role": "innkeeper",
       "role_label": "estalajadeiro",
-      "species": "marechal",
+      "species": "verdanos",
       "sex": "m",
       "age": 68,
       "personality": {
@@ -297,7 +175,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -311,7 +188,7 @@
         "Come e descansa."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115
         },
@@ -323,46 +200,16 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            6945,
-            5034
-          ]
-        ],
-        "inn": [
-          [
-            6840,
-            5055
-          ],
-          [
-            6890,
-            5120
-          ]
-        ],
-        "village": [
-          [
-            6940,
-            5227
-          ],
-          [
-            7038,
-            5233
-          ],
-          [
-            6975,
-            5152
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b11",
+      "trabalho": "brisa_b02"
     },
     {
       "id": "pedrafria_marechal_healer_00002_hilda",
       "display_name": "Torga",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "marechal",
+      "role_label": "curandeira",
+      "species": "glaciani",
       "sex": "f",
       "age": 182,
       "personality": {
@@ -378,7 +225,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -392,7 +238,7 @@
         "Erva certa salva."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115,
           "weapon": 103
@@ -405,42 +251,16 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1293,
-            1287
-          ]
-        ],
-        "clinic": [
-          [
-            1008,
-            1033
-          ]
-        ],
-        "village": [
-          [
-            809,
-            1288
-          ],
-          [
-            951,
-            1267
-          ],
-          [
-            952,
-            1133
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b11",
+      "trabalho": "pedrafria_b02"
     },
     {
       "id": "areal_marechal_merchant_00001_hilda",
       "display_name": "Maga",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "marechal",
+      "role_label": "mercadora",
+      "species": "cauri",
       "sex": "f",
       "age": 114,
       "personality": {
@@ -456,7 +276,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -470,7 +289,7 @@
         "Notícia boa vende."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115
         },
@@ -482,46 +301,16 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7315,
-            1512
-          ]
-        ],
-        "market": [
-          [
-            7519,
-            1777
-          ],
-          [
-            7616,
-            1751
-          ]
-        ],
-        "village": [
-          [
-            7542,
-            1780
-          ],
-          [
-            7657,
-            1819
-          ],
-          [
-            7644,
-            1792
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b10",
+      "trabalho": "areal_b01"
     },
     {
       "id": "limoeiro_marechal_healer_00002_torg",
       "display_name": "Brak",
       "role": "healer",
       "role_label": "curandeiro",
-      "species": "marechal",
+      "species": "ambaro",
       "sex": "m",
       "age": 140,
       "personality": {
@@ -537,7 +326,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -551,7 +339,7 @@
         "Erva certa salva."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115,
           "weapon": 103
@@ -564,42 +352,16 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1985,
-            1523
-          ]
-        ],
-        "clinic": [
-          [
-            1911,
-            1429
-          ]
-        ],
-        "village": [
-          [
-            1744,
-            1663
-          ],
-          [
-            1830,
-            1615
-          ],
-          [
-            1769,
-            1574
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b09",
+      "trabalho": "limoeiro_b02"
     },
     {
       "id": "vale_lua_marechal_healer_00003_brumae",
       "display_name": "Hilda da Ponte",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "marechal",
+      "role_label": "curandeira",
+      "species": "lunari",
       "sex": "f",
       "age": 40,
       "personality": {
@@ -615,7 +377,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -629,7 +390,7 @@
         "Erva certa salva."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115,
           "weapon": 103
@@ -642,42 +403,16 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5990,
-            6309
-          ]
-        ],
-        "clinic": [
-          [
-            5754,
-            6044
-          ]
-        ],
-        "village": [
-          [
-            5557,
-            6213
-          ],
-          [
-            5599,
-            6206
-          ],
-          [
-            5548,
-            6139
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b05",
+      "trabalho": "vale_lua_b01"
     },
     {
       "id": "forjapreta_marechal_healer_00004_hul",
       "display_name": "Goran",
       "role": "healer",
       "role_label": "curandeiro",
-      "species": "marechal",
+      "species": "ferrugem",
       "sex": "m",
       "age": 116,
       "personality": {
@@ -693,7 +428,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -707,7 +441,7 @@
         "Erva certa salva."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115,
           "weapon": 103
@@ -720,42 +454,16 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            2959,
-            766
-          ]
-        ],
-        "clinic": [
-          [
-            3305,
-            884
-          ]
-        ],
-        "village": [
-          [
-            3109,
-            1000
-          ],
-          [
-            3183,
-            1085
-          ],
-          [
-            3149,
-            947
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b11",
+      "trabalho": "forjapreta_b03"
     },
     {
       "id": "porto_sal_marechal_healer_00014_goran",
       "display_name": "Gora do Poço",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "marechal",
+      "role_label": "curandeira",
+      "species": "salino",
       "sex": "f",
       "age": 59,
       "personality": {
@@ -771,7 +479,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {},
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -785,7 +492,7 @@
         "Erva certa salva."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115,
           "weapon": 103
@@ -798,35 +505,9 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7919,
-            6302
-          ]
-        ],
-        "clinic": [
-          [
-            8299,
-            6271
-          ]
-        ],
-        "village": [
-          [
-            8076,
-            6468
-          ],
-          [
-            8243,
-            6384
-          ],
-          [
-            8164,
-            6299
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b17",
+      "trabalho": "porto_sal_b06"
     }
   ]
 }

@@ -5,16 +5,20 @@ class_name BuildingDoor
 
 const REACH := 20.0
 const LABELS := {"shop": "Entrar na loja", "inn": "Entrar na estalagem", "clinic": "Entrar na clínica",
-	"forge": "Entrar na forja", "barracks": "Entrar no quartel", "farmhouse": "Entrar", "house": "Entrar", "mine": "Entrar na mina"}
+	"forge": "Entrar na forja", "barracks": "Entrar no quartel", "farmhouse": "Entrar", "house": "Entrar", "mine": "Entrar na mina",
+	"hall": "Entrar na casa do rei", "church": "Entrar na catedral"}
 
 var building_id := ""
 var use := "house"
+var shop := ""            # tipo da loja (ShopConfig): o rótulo diz qual é
 var world: Node
 
 func _ready() -> void:
 	add_to_group("interactables")
 
 func interact_label() -> String:
+	if shop != "":
+		return "Entrar: " + str(ShopConfig.SHOPS[shop].title)
 	return LABELS.get(use, "Entrar")
 
 # Porta trancada: lock() devolve o que o jogador pensa ao tentar ("" = aberta).

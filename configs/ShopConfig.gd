@@ -1,0 +1,112 @@
+extends RefCounted
+class_name ShopConfig
+# Lojas: cada profissão que vende tem uma banca (o tipo é o papel do NPC). Na
+# capital o NPC diz o tipo ("shop" no data/npcs) e a casa leva a mesma palavra em
+# world.json (tools/world/shops.py KINDS: placa e quem atende). Regra única:
+#  - "sells": item → estoque cheio do dia (o NPC repõe a cada novo dia de jogo)
+#  - "buys":  itens que o NPC aceita comprar do jogador
+#  - o preço vem só de VALUE: o NPC vende pelo valor e compra pela metade
+#  - comida (FOOD) vale o dobro na fome da vila e metade na fartura
+#  - roubo na vila (WorldDirector.no_stock) zera a banca até repor
+# Registro: PlayerLog "buy"/"sell" {village, npc, item} com qty; cada dia com
+# compra deixa o vendedor um pouco mais amigo (relation +1, uma vez por dia).
+
+const VALUE := {
+	ItemConfig.ID.WOOD: 4, ItemConfig.ID.LEATHER: 8, ItemConfig.ID.WHEAT: 4, ItemConfig.ID.NABO: 4,
+	ItemConfig.ID.PEIXE: 5, ItemConfig.ID.PEIXE_ASSADO: 9,
+	ItemConfig.ID.BONE: 3, ItemConfig.ID.GOBLIN_EAR: 6, ItemConfig.ID.HEALTH_POTION: 12,
+	ItemConfig.ID.ERVA_LUAR: 6, ItemConfig.ID.COGUMELO_AZUL: 6, ItemConfig.ID.FLOR_BRASA: 8, ItemConfig.ID.MANDRAGORA: 14,
+	ItemConfig.ID.SEED_TRIGO: 3, ItemConfig.ID.SEED_NABO: 3, ItemConfig.ID.SEED_ERVA: 6, ItemConfig.ID.SEED_BRASA: 8,
+	ItemConfig.ID.SEED_MANDRA: 16, ItemConfig.ID.MAPA: 20,
+	ItemConfig.ID.IRON_DAGGER: 30, ItemConfig.ID.IRON_SWORD: 45, ItemConfig.ID.AXE: 35, ItemConfig.ID.SHORT_BOW: 40,
+	ItemConfig.ID.WOOD_SHIELD: 25, ItemConfig.ID.LEATHER_VEST: 30, ItemConfig.ID.IRON_HELMET: 35, ItemConfig.ID.TORCH: 6,
+	ItemConfig.ID.OAK_STAFF: 40,
+	ItemConfig.ID.EMBER_SWORD: 110, ItemConfig.ID.VENOM_DAGGER: 80, ItemConfig.ID.ELVEN_BOW: 100, ItemConfig.ID.CRYSTAL_STAFF: 120,
+	ItemConfig.ID.IRON_ARMOR: 90, ItemConfig.ID.HORNED_HELMET: 50, ItemConfig.ID.KNIGHT_HELMET: 60, ItemConfig.ID.WIZARD_HAT: 50,
+	ItemConfig.ID.IRON_SHIELD: 55, ItemConfig.ID.GRIMORIO_AGUA: 200, ItemConfig.ID.GRIMORIO_TERRA: 200, ItemConfig.ID.GRIMORIO_AR: 200,
+}
+
+const FOOD := [ItemConfig.ID.WHEAT, ItemConfig.ID.NABO, ItemConfig.ID.PEIXE, ItemConfig.ID.PEIXE_ASSADO]
+
+const SHOPS := {
+	"merchant": {"title": "Mercador",
+		"sells": {ItemConfig.ID.HEALTH_POTION: 3, ItemConfig.ID.TORCH: 2, ItemConfig.ID.MAPA: 1, ItemConfig.ID.SEED_TRIGO: 5},
+		"buys": [ItemConfig.ID.WOOD, ItemConfig.ID.LEATHER, ItemConfig.ID.WHEAT, ItemConfig.ID.NABO, ItemConfig.ID.BONE,
+			ItemConfig.ID.GOBLIN_EAR, ItemConfig.ID.MANDRAGORA]},
+	"farmer": {"title": "Fazendeiro",
+		"sells": {ItemConfig.ID.WHEAT: 6, ItemConfig.ID.NABO: 6, ItemConfig.ID.SEED_TRIGO: 5, ItemConfig.ID.SEED_NABO: 5},
+		"buys": [ItemConfig.ID.SEED_ERVA, ItemConfig.ID.SEED_BRASA, ItemConfig.ID.SEED_MANDRA]},
+	"fisher": {"title": "Pescador",
+		"sells": {ItemConfig.ID.PEIXE: 6},
+		"buys": [ItemConfig.ID.WOOD]},
+	"blacksmith": {"title": "Ferreiro",
+		"sells": {ItemConfig.ID.IRON_DAGGER: 1, ItemConfig.ID.IRON_SWORD: 1, ItemConfig.ID.AXE: 1, ItemConfig.ID.WOOD_SHIELD: 1,
+			ItemConfig.ID.IRON_HELMET: 1, ItemConfig.ID.LEATHER_VEST: 1},
+		"buys": [ItemConfig.ID.WOOD, ItemConfig.ID.LEATHER, ItemConfig.ID.BONE]},
+	"healer": {"title": "Curandeira",
+		"sells": {ItemConfig.ID.HEALTH_POTION: 4, ItemConfig.ID.ERVA_LUAR: 2, ItemConfig.ID.SEED_ERVA: 2},
+		"buys": [ItemConfig.ID.ERVA_LUAR, ItemConfig.ID.COGUMELO_AZUL, ItemConfig.ID.FLOR_BRASA, ItemConfig.ID.MANDRAGORA]},
+	"innkeeper": {"title": "Taverneiro",
+		"sells": {ItemConfig.ID.HEALTH_POTION: 1, ItemConfig.ID.NABO: 3, ItemConfig.ID.PEIXE_ASSADO: 3},
+		"buys": [ItemConfig.ID.WHEAT, ItemConfig.ID.NABO, ItemConfig.ID.PEIXE]},
+	# tipos só da capital
+	"armas": {"title": "Loja de armas",
+		"sells": {ItemConfig.ID.IRON_SWORD: 2, ItemConfig.ID.IRON_DAGGER: 2, ItemConfig.ID.EMBER_SWORD: 1, ItemConfig.ID.VENOM_DAGGER: 1},
+		"buys": [ItemConfig.ID.IRON_SWORD, ItemConfig.ID.IRON_DAGGER, ItemConfig.ID.EMBER_SWORD, ItemConfig.ID.VENOM_DAGGER, ItemConfig.ID.AXE]},
+	"armaduras": {"title": "Armaduras e escudos",
+		"sells": {ItemConfig.ID.IRON_ARMOR: 1, ItemConfig.ID.LEATHER_VEST: 2, ItemConfig.ID.IRON_HELMET: 2, ItemConfig.ID.HORNED_HELMET: 1, ItemConfig.ID.KNIGHT_HELMET: 1, ItemConfig.ID.WOOD_SHIELD: 2, ItemConfig.ID.IRON_SHIELD: 1},
+		"buys": [ItemConfig.ID.IRON_ARMOR, ItemConfig.ID.LEATHER_VEST, ItemConfig.ID.IRON_HELMET, ItemConfig.ID.HORNED_HELMET, ItemConfig.ID.KNIGHT_HELMET, ItemConfig.ID.WOOD_SHIELD, ItemConfig.ID.IRON_SHIELD]},
+	"arcos": {"title": "Arcos",
+		"sells": {ItemConfig.ID.SHORT_BOW: 2, ItemConfig.ID.ELVEN_BOW: 1},
+		"buys": [ItemConfig.ID.SHORT_BOW, ItemConfig.ID.ELVEN_BOW, ItemConfig.ID.WOOD]},
+	"magia": {"title": "Cajados e grimórios",
+		"sells": {ItemConfig.ID.OAK_STAFF: 2, ItemConfig.ID.CRYSTAL_STAFF: 1, ItemConfig.ID.WIZARD_HAT: 1, ItemConfig.ID.GRIMORIO_AGUA: 1, ItemConfig.ID.GRIMORIO_TERRA: 1, ItemConfig.ID.GRIMORIO_AR: 1},
+		"buys": [ItemConfig.ID.OAK_STAFF, ItemConfig.ID.CRYSTAL_STAFF, ItemConfig.ID.WIZARD_HAT, ItemConfig.ID.MANDRAGORA]},
+	"roupas": {"title": "Alfaiate",
+		"sells": {ItemConfig.ID.LEATHER_VEST: 2, ItemConfig.ID.WIZARD_HAT: 1},
+		"buys": [ItemConfig.ID.LEATHER, ItemConfig.ID.LEATHER_VEST, ItemConfig.ID.WIZARD_HAT]},
+	"ferramentas": {"title": "Ferramentas",
+		"sells": {ItemConfig.ID.AXE: 2, ItemConfig.ID.TORCH: 5, ItemConfig.ID.MAPA: 2},
+		"buys": [ItemConfig.ID.AXE, ItemConfig.ID.WOOD, ItemConfig.ID.TORCH]},
+	"pocoes": {"title": "Poções",
+		"sells": {ItemConfig.ID.HEALTH_POTION: 6},
+		"buys": [ItemConfig.ID.HEALTH_POTION, ItemConfig.ID.ERVA_LUAR, ItemConfig.ID.COGUMELO_AZUL, ItemConfig.ID.FLOR_BRASA, ItemConfig.ID.MANDRAGORA]},
+	"peixaria": {"title": "Peixaria",
+		"sells": {ItemConfig.ID.PEIXE: 6, ItemConfig.ID.PEIXE_ASSADO: 4},
+		"buys": [ItemConfig.ID.PEIXE]},
+	"verduras": {"title": "Verduras e grãos",
+		"sells": {ItemConfig.ID.NABO: 8, ItemConfig.ID.WHEAT: 8},
+		"buys": [ItemConfig.ID.NABO, ItemConfig.ID.WHEAT]},
+	"sementes": {"title": "Sementes",
+		"sells": {ItemConfig.ID.SEED_TRIGO: 8, ItemConfig.ID.SEED_NABO: 8, ItemConfig.ID.SEED_ERVA: 3, ItemConfig.ID.SEED_BRASA: 2, ItemConfig.ID.SEED_MANDRA: 1},
+		"buys": [ItemConfig.ID.SEED_ERVA, ItemConfig.ID.SEED_BRASA, ItemConfig.ID.SEED_MANDRA]},
+	"ervas": {"title": "Ervas",
+		"sells": {ItemConfig.ID.ERVA_LUAR: 4, ItemConfig.ID.COGUMELO_AZUL: 4, ItemConfig.ID.FLOR_BRASA: 2, ItemConfig.ID.MANDRAGORA: 1},
+		"buys": [ItemConfig.ID.ERVA_LUAR, ItemConfig.ID.COGUMELO_AZUL, ItemConfig.ID.FLOR_BRASA, ItemConfig.ID.MANDRAGORA]},
+	"couros": {"title": "Couros e lenha",
+		"sells": {ItemConfig.ID.LEATHER: 4, ItemConfig.ID.WOOD: 8, ItemConfig.ID.BONE: 4},
+		"buys": [ItemConfig.ID.LEATHER, ItemConfig.ID.WOOD, ItemConfig.ID.BONE]},
+}
+
+# Banca do NPC: a do tipo dele, ou a do papel
+static func of(def: NpcDef) -> Dictionary:
+	return SHOPS.get(def.shop if def.shop != "" else def.role, {})
+
+static func has_shop(role: String) -> bool:
+	return SHOPS.has(role)
+
+static func value(item: int, vid: String) -> int:
+	var v := int(VALUE.get(item, 0))
+	if item in FOOD:
+		match WorldDirector.food_state(vid):
+			"hunger": v *= 2
+			"plenty": v = maxi(1, v / 2)
+	return v
+
+# preço que o jogador paga
+static func buy_price(item: int, vid: String) -> int:
+	return value(item, vid)
+
+# preço que o NPC paga
+static func sell_price(item: int, vid: String) -> int:
+	return maxi(1, value(item, vid) / 2)

@@ -4,7 +4,7 @@ class_name SwordAttack
 
 const EFFECT_TEXTURE := preload("res://images/effect_sword.png")
 
-const HIT_DELAY := 0.17    # quadro do impacto na animação (3º de 4, a 12 fps)
+const HIT_DELAY := 0.17    # instante do acerto na animação ("hit" e "times" da folha)
 const REACH := 18.0        # distância do centro do player até a hitbox
 const PUNCH_REACH := 11.0  # soco (sem arma)
 

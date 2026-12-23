@@ -1,0 +1,70 @@
+{
+	"_nota": [
+		"Regras da memória do mundo (WorldMemory). Um fato novo só precisa de uma linha em 'fatos'.",
+		"Chave: tipo do fato, ou 'tipo:motivo' (data.reason / data.event), que vale mais que o tipo sozinho.",
+		"dias: por quanto tempo alguém ainda lembra (0 = para sempre).  peso: o que é mais grave é dito primeiro e apagado por último.",
+		"alcance: 'perto' (casa, família, trabalho), 'vila', 'ligadas' (também as vilas ligadas) ou 'mundo'.",
+		"publico: aconteceu à vista de todos, a praça já sabe na hora.  descobre: horas até o primeiro perceber (corpo achado).",
+		"hit, answer, promise_late e promise_dropped só existem na lembrança do próprio NPC (NpcState.memory), não viram notícia.",
+		"volta: dias até alguém repetir na rua um assunto que já comentou.",
+		"fama: quanto pesa para quem fica sabendo (negativo = má fama)."
+	],
+	"padrao": {"peso": 1, "dias": 10, "alcance": "vila"},
+	"fatos": {
+		"kill": {"peso": 1, "dias": 6, "fama": 1},
+		"boss_kill": {"peso": 6, "dias": 60, "alcance": "ligadas", "fama": 6},
+		"player_down": {"peso": 1, "dias": 4, "alcance": "perto"},
+		"introduced": {"peso": 1, "dias": 30},
+		"helped": {"peso": 2, "dias": 15, "fama": 2},
+		"saved_npc": {"peso": 5, "dias": 40, "alcance": "ligadas", "fama": 4},
+		"fed_village": {"peso": 4, "dias": 30, "publico": true, "fama": 3},
+		"deal": {"peso": 2, "dias": 20, "fama": 1},
+		"quest_done": {"peso": 5, "dias": 60, "alcance": "mundo", "fama": 5},
+		"asked_flux": {"peso": 1, "dias": 10, "alcance": "perto"},
+		"estranhou": {"peso": 2, "dias": 15, "alcance": "perto"},
+		"spied": {"peso": 1, "dias": 5, "alcance": "perto"},
+		"theft": {"peso": 4, "dias": 30, "fama": -3},
+		"crime_unseen": {"peso": 2, "dias": 10, "descobre": 2},
+		"crime_unseen:kill_npc": {"peso": 7, "dias": 60, "alcance": "ligadas", "descobre": 6},
+		"crime_reported": {"peso": 4, "dias": 30, "fama": -2},
+		"crime_reported:kill_npc": {"peso": 9, "dias": 0, "alcance": "ligadas", "fama": -4},
+		"npc_dead": {"peso": 10, "dias": 0, "alcance": "ligadas", "fama": -10},
+		"hit": {"peso": 4},
+		"answer": {"peso": 0},
+		"promise_late": {"peso": 2},
+		"promise_dropped": {"peso": 2},
+		"promise_broken": {"peso": 4, "dias": 20, "descobre": 12, "fama": -2},
+		"surrender": {"peso": 2, "dias": 10},
+		"escort_fled": {"peso": 4, "dias": 25, "alcance": "ligadas", "fama": -3},
+		"judged": {"peso": 5, "dias": 40, "alcance": "ligadas", "publico": true},
+		"hated": {"peso": 3, "dias": 20, "alcance": "ligadas", "publico": true},
+		"world_event": {"peso": 1, "dias": 5, "publico": true},
+		"world_event:new_leader": {"peso": 5, "dias": 15, "alcance": "ligadas", "publico": true},
+		"world_event:npc_died": {"peso": 7, "dias": 30, "alcance": "ligadas", "publico": true}
+	},
+	"volta": 12,
+	"reputacao": {
+		"_nota": "A má reputação volta 1 ponto a cada dias_por_ponto; a parte que veio dos motivos graves, a cada dias_por_ponto_grave.",
+		"dias_por_ponto": 1,
+		"dias_por_ponto_grave": 5,
+		"graves": ["kill_npc"]
+	},
+	"promessa": {
+		"_nota": "Pedido aceito: dias combinados e dias a mais em que só cobra. Depois disso é promessa quebrada.",
+		"prazo": 5,
+		"tolerancia": 5,
+		"quebrou": {"relation": -3, "trust": -8},
+		"avisou": {"trust": -3}
+	},
+	"rede": {
+		"_nota": "Horas de jogo que a notícia leva em cada passo. praca_*: [quem é muito sociável, quem é fechado]. Laço novo (casal, irmão...) = uma linha aqui e o par em data/world/lacos.json.",
+		"casa": 3,
+		"trabalho": 8,
+		"lacos": {"padrao": 24, "casal": 2, "pai": 6, "filho": 6, "irmão": 12, "amigo": 14, "sócio": 8, "ex": 48, "rival": 36},
+		"viagem": 48,
+		"praca_conta": [4, 26],
+		"praca_ouve": [4, 40],
+		"ligada": 36,
+		"mundo": 72
+	}
+}

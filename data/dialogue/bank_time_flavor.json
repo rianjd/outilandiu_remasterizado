@@ -1,226 +1,106 @@
 {
-  "intent": "time_flavor",
-  "count": 8,
-  "entries": [
-    {
-      "id": "time_63ae4aa97f",
-      "intent": "time_flavor",
-      "text": "Cedo ainda.",
-      "tags": {
-        "phase": "dawn",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "species": "human"
-      },
-      "weight": 1,
-      "actions": [
-        "nod"
-      ]
-    },
-    {
-      "id": "time_c545e8d9d3",
-      "intent": "time_flavor",
-      "text": "Dia começando.",
-      "tags": {
-        "phase": "dawn",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "species": "human"
-      },
-      "weight": 1,
-      "actions": [
-        "nod"
-      ]
-    },
-    {
-      "id": "time_fbe7018309",
-      "intent": "time_flavor",
-      "text": "Dia cheio.",
-      "tags": {
-        "phase": "day",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "species": "human"
-      },
-      "weight": 1,
-      "actions": [
-        "nod"
-      ]
-    },
-    {
-      "id": "time_b8ada8b1dc",
-      "intent": "time_flavor",
-      "text": "Sol alto.",
-      "tags": {
-        "phase": "day",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "species": "human"
-      },
-      "weight": 1,
-      "actions": [
-        "nod"
-      ]
-    },
-    {
-      "id": "time_8356048455",
-      "intent": "time_flavor",
-      "text": "Tá escurecendo.",
-      "tags": {
-        "phase": "dusk",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "species": "human"
-      },
-      "weight": 1,
-      "actions": [
-        "shrug",
-        "look_around"
-      ]
-    },
-    {
-      "id": "time_59788dc434",
-      "intent": "time_flavor",
-      "text": "Fim de dia.",
-      "tags": {
-        "phase": "dusk",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "species": "human"
-      },
-      "weight": 1,
-      "actions": [
-        "shrug",
-        "look_around"
-      ]
-    },
-    {
-      "id": "time_d808763b02",
-      "intent": "time_flavor",
-      "text": "Tarde pra caramba.",
-      "tags": {
-        "phase": "night",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "species": "human"
-      },
-      "weight": 1,
-      "actions": [
-        "shrug",
-        "look_around"
-      ]
-    },
-    {
-      "id": "time_4b4451fe99",
-      "intent": "time_flavor",
-      "text": "Noite quieta... até demais.",
-      "tags": {
-        "phase": "night",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "species": "human"
-      },
-      "weight": 1,
-      "actions": [
-        "shrug",
-        "look_around"
-      ]
-    }
-  ]
+ "intent": "time_flavor",
+ "count": 8,
+ "entries": [
+  {
+   "id": "time_63ae4aa97f",
+   "intent": "time_flavor",
+   "text": "Cedo ainda.",
+   "tags": {
+    "phase": "dawn"
+   },
+   "weight": 1,
+   "actions": [
+    "nod"
+   ]
+  },
+  {
+   "id": "time_c545e8d9d3",
+   "intent": "time_flavor",
+   "text": "Dia começando.",
+   "tags": {
+    "phase": "dawn"
+   },
+   "weight": 1,
+   "actions": [
+    "nod"
+   ]
+  },
+  {
+   "id": "time_fbe7018309",
+   "intent": "time_flavor",
+   "text": "Dia cheio.",
+   "tags": {
+    "phase": "day"
+   },
+   "weight": 1,
+   "actions": [
+    "nod"
+   ]
+  },
+  {
+   "id": "time_b8ada8b1dc",
+   "intent": "time_flavor",
+   "text": "Sol alto.",
+   "tags": {
+    "phase": "day"
+   },
+   "weight": 1,
+   "actions": [
+    "nod"
+   ]
+  },
+  {
+   "id": "time_8356048455",
+   "intent": "time_flavor",
+   "text": "Tá escurecendo.",
+   "tags": {
+    "phase": "dusk"
+   },
+   "weight": 1,
+   "actions": [
+    "shrug",
+    "look_around"
+   ]
+  },
+  {
+   "id": "time_59788dc434",
+   "intent": "time_flavor",
+   "text": "Fim de dia.",
+   "tags": {
+    "phase": "dusk"
+   },
+   "weight": 1,
+   "actions": [
+    "shrug",
+    "look_around"
+   ]
+  },
+  {
+   "id": "time_d808763b02",
+   "intent": "time_flavor",
+   "text": "Tarde pra caramba.",
+   "tags": {
+    "phase": "night"
+   },
+   "weight": 1,
+   "actions": [
+    "shrug",
+    "look_around"
+   ]
+  },
+  {
+   "id": "time_4b4451fe99",
+   "intent": "time_flavor",
+   "text": "Noite quieta... até demais.",
+   "tags": {
+    "phase": "night"
+   },
+   "weight": 1,
+   "actions": [
+    "shrug",
+    "look_around"
+   ]
+  }
+ ]
 }

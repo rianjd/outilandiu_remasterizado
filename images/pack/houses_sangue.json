@@ -1,0 +1,138 @@
+{
+ "res": 1,
+ "sheet": "houses_sangue.png",
+ "night": "houses_sangue_night.png",
+ "variants": [
+  {
+   "id": "cottage_tenda",
+   "width": 116,
+   "rect": [
+    0,
+    0,
+    116,
+    177
+   ],
+   "base": [
+    57,
+    167
+   ],
+   "foot": [
+    118,
+    54
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "door",
+     [
+      0,
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "cottage_lombo",
+   "width": 151,
+   "rect": [
+    118,
+    0,
+    151,
+    125
+   ],
+   "base": [
+    76,
+    116
+   ],
+   "foot": [
+    140,
+    50
+   ],
+   "door": [
+    -12,
+    0
+   ],
+   "lights": [
+    [
+     "door",
+     [
+      -12,
+      10
+     ]
+    ],
+    [
+     "lamp",
+     [
+      12,
+      -21
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "manor_cla",
+   "width": 203,
+   "rect": [
+    271,
+    0,
+    203,
+    207
+   ],
+   "base": [
+    100,
+    196
+   ],
+   "foot": [
+    196,
+    60
+   ],
+   "door": [
+    -34,
+    0
+   ],
+   "lights": [
+    [
+     "door",
+     [
+      -34,
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "hall_presas",
+   "width": 265,
+   "rect": [
+    476,
+    0,
+    265,
+    230
+   ],
+   "base": [
+    132,
+    216
+   ],
+   "foot": [
+    250,
+    78
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "door",
+     [
+      0,
+      10
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -1,206 +1,206 @@
 {
-  "intent": "witness_flee",
-  "count": 20,
-  "entries": [
-    {
-      "id": "flee_01",
-      "intent": "witness_flee",
-      "text": "Guardas! Socorro, corre aqui!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_02",
-      "intent": "witness_flee",
-      "text": "Socorro! Chamem os guardas!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_03",
-      "intent": "witness_flee",
-      "text": "Vou buscar ajuda agora!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_04",
-      "intent": "witness_flee",
-      "text": "Guardas! Aconteceu algo terrível!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_05",
-      "intent": "witness_flee",
-      "text": "Alguém chame um guarda, rápido!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_06",
-      "intent": "witness_flee",
-      "text": "Preciso avisar a guarda já!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_07",
-      "intent": "witness_flee",
-      "text": "Socorro! Um crime aconteceu!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_08",
-      "intent": "witness_flee",
-      "text": "Guardas! Venham correndo aqui!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_09",
-      "intent": "witness_flee",
-      "text": "Isso não é briga de criança!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_10",
-      "intent": "witness_flee",
-      "text": "Vou chamar as autoridades!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_11",
-      "intent": "witness_flee",
-      "text": "Guardas! Preciso de vocês agora!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_12",
-      "intent": "witness_flee",
-      "text": "Alguém se machucou, socorro!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_13",
-      "intent": "witness_flee",
-      "text": "Isso não pode ficar impune!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_14",
-      "intent": "witness_flee",
-      "text": "Vou contar tudo aos guardas!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_15",
-      "intent": "witness_flee",
-      "text": "A guarda precisa saber disso!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_16",
-      "intent": "witness_flee",
-      "text": "Socorro! Não é uma brincadeira!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_17",
-      "intent": "witness_flee",
-      "text": "Rápido, chamem quem manda!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_18",
-      "intent": "witness_flee",
-      "text": "Guardas! Tem confusão por aqui!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_19",
-      "intent": "witness_flee",
-      "text": "Não posso ficar calado, não!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "flee_20",
-      "intent": "witness_flee",
-      "text": "A vila precisa saber já!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    }
-  ]
+ "intent": "witness_flee",
+ "count": 20,
+ "entries": [
+  {
+   "id": "flee_01",
+   "intent": "witness_flee",
+   "text": "Guardas! Socorro, corre aqui!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_02",
+   "intent": "witness_flee",
+   "text": "Socorro! Chamem os guardas!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_03",
+   "intent": "witness_flee",
+   "text": "Vou buscar ajuda agora!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_04",
+   "intent": "witness_flee",
+   "text": "Guardas! Aconteceu algo terrível!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_05",
+   "intent": "witness_flee",
+   "text": "Alguém chame um guarda, rápido!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_06",
+   "intent": "witness_flee",
+   "text": "Preciso avisar a guarda já!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_07",
+   "intent": "witness_flee",
+   "text": "Socorro! Um crime aconteceu!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_08",
+   "intent": "witness_flee",
+   "text": "Guardas! Venham correndo aqui!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_09",
+   "intent": "witness_flee",
+   "text": "Isso não é briga de criança!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_10",
+   "intent": "witness_flee",
+   "text": "Vou chamar as autoridades!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_11",
+   "intent": "witness_flee",
+   "text": "Guardas! Preciso de vocês agora!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_12",
+   "intent": "witness_flee",
+   "text": "Alguém se machucou, socorro!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_13",
+   "intent": "witness_flee",
+   "text": "Isso não pode ficar impune!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_14",
+   "intent": "witness_flee",
+   "text": "Vou contar tudo aos guardas!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_15",
+   "intent": "witness_flee",
+   "text": "A guarda precisa saber disso!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_16",
+   "intent": "witness_flee",
+   "text": "Socorro! Não é uma brincadeira!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_17",
+   "intent": "witness_flee",
+   "text": "Rápido, chamem quem manda!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_18",
+   "intent": "witness_flee",
+   "text": "Guardas! Tem confusão por aqui!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_19",
+   "intent": "witness_flee",
+   "text": "Não posso ficar calado, não!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "flee_20",
+   "intent": "witness_flee",
+   "text": "A vila precisa saber já!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  }
+ ]
 }

@@ -1,225 +1,219 @@
 {
-  "intent": "leader_judgment",
-  "count": 12,
-  "entries": [
-    {
-      "id": "lead_74813c0936",
-      "intent": "leader_judgment",
-      "text": "Você foi levado até mim. O que tem a dizer?",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated",
-          "distrusted"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_b2920d9bd4",
-      "intent": "leader_judgment",
-      "text": "Os guardas trouxeram você. Explique o que aconteceu.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "neutral"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_51d083d3b6",
-      "intent": "leader_judgment",
-      "text": "Você tem uma chance de falar antes da sentença.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "liked",
-          "hero"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_ce9142e47f",
-      "intent": "leader_judgment",
-      "text": "A vila viu o problema. Agora você me explica.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "remembers": [
-          "judged"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_014cbaad12",
-      "intent": "leader_judgment",
-      "text": "Não vou fingir que não ouvi falar de você.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "personality": [
-          "temper"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_02693d6ba2",
-      "intent": "leader_judgment",
-      "text": "Você veio por sua própria culpa, não por acaso.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "personality": [
-          "honesty"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_319f807d31",
-      "intent": "leader_judgment",
-      "text": "A morte denunciada pesa. Fale com cuidado.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "remembers": [
-          "crime_reported"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_eee9c9338c",
-      "intent": "leader_judgment",
-      "text": "O roubo mudou a vila. Você vai responder.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "remembers": [
-          "theft"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_81760463c9",
-      "intent": "leader_judgment",
-      "text": "A morte de alguém não é assunto pequeno.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "remembers": [
-          "kill"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_b2cc442abe",
-      "intent": "leader_judgment",
-      "text": "Já perdoei uma vez. Hoje haverá outra conta.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "pardoned_here": true
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_d0bbd76487",
-      "intent": "leader_judgment",
-      "text": "Você pode falar. Depois, escolhe a consequência.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "neutral"
-        ],
-        "personality": [
-          "sociability"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    },
-    {
-      "id": "lead_50b0bf9022",
-      "intent": "leader_judgment",
-      "text": "A vila espera justiça. Eu espero a verdade.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "liked"
-        ],
-        "personality": [
-          "honesty"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {}
-    }
-  ]
+ "intent": "leader_judgment",
+ "count": 12,
+ "entries": [
+  {
+   "id": "lead_74813c0936",
+   "intent": "leader_judgment",
+   "text": "Você foi levado até mim. O que tem a dizer?",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated",
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_b2920d9bd4",
+   "intent": "leader_judgment",
+   "text": "Os guardas trouxeram você. Explique o que aconteceu.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_51d083d3b6",
+   "intent": "leader_judgment",
+   "text": "Você tem uma chance de falar antes da sentença.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "liked",
+     "hero"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_ce9142e47f",
+   "intent": "leader_judgment",
+   "text": "A vila viu o problema. Agora você me explica.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "distrusted"
+    ],
+    "remembers": [
+     "judged"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_014cbaad12",
+   "intent": "leader_judgment",
+   "text": "Não vou fingir que não ouvi falar de você.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "jeito": [
+     "bravo"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_02693d6ba2",
+   "intent": "leader_judgment",
+   "text": "Você veio por sua própria culpa, não por acaso.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_319f807d31",
+   "intent": "leader_judgment",
+   "text": "A morte denunciada pesa. Fale com cuidado.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "remembers": [
+     "crime_reported"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_eee9c9338c",
+   "intent": "leader_judgment",
+   "text": "O roubo mudou a vila. Você vai responder.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "distrusted"
+    ],
+    "remembers": [
+     "theft"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_81760463c9",
+   "intent": "leader_judgment",
+   "text": "A morte de alguém não é assunto pequeno.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "remembers": [
+     "kill"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_b2cc442abe",
+   "intent": "leader_judgment",
+   "text": "Já perdoei uma vez. Hoje haverá outra conta.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "distrusted"
+    ],
+    "pardoned_here": true
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_d0bbd76487",
+   "intent": "leader_judgment",
+   "text": "Você pode falar. Depois, escolhe a consequência.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "neutral"
+    ],
+    "jeito": [
+     "falante"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  },
+  {
+   "id": "lead_50b0bf9022",
+   "intent": "leader_judgment",
+   "text": "A vila espera justiça. Eu espero a verdade.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "liked"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {}
+  }
+ ]
 }

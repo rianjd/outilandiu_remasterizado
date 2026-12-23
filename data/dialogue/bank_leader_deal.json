@@ -1,267 +1,261 @@
 {
-  "intent": "leader_deal",
-  "count": 12,
-  "entries": [
-    {
-      "id": "lead_3f5ff02083",
-      "intent": "leader_deal",
-      "text": "Proteção custa cem moedas.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "neutral"
-        ],
-        "personality": [
-          "honesty"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 100
-      }
-    },
-    {
-      "id": "lead_4ab4597f0c",
-      "intent": "leader_deal",
-      "text": "Posso esquecer o crime por oitenta.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "personality": [
-          "humor"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 80
-      }
-    },
-    {
-      "id": "lead_aee88d7635",
-      "intent": "leader_deal",
-      "text": "Passagem segura custa cinquenta.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "neutral"
-        ],
-        "personality": [
-          "sociability"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 50
-      }
-    },
-    {
-      "id": "lead_891ebafcc2",
-      "intent": "leader_deal",
-      "text": "Comércio tranquilo pede uma taxa.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "liked"
-        ],
-        "personality": [
-          "sociability"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 50
-      }
-    },
-    {
-      "id": "lead_1efdaee705",
-      "intent": "leader_deal",
-      "text": "A vila protege quem paga.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "personality": [
-          "temper"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 100
-      }
-    },
-    {
-      "id": "lead_bd6af6b699",
-      "intent": "leader_deal",
-      "text": "O acordo é simples. Moeda por paz.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "personality": [
-          "humor"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 50
-      }
-    },
-    {
-      "id": "lead_f366831c4b",
-      "intent": "leader_deal",
-      "text": "Cem moedas deixam sua passagem clara.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "neutral"
-        ],
-        "personality": [
-          "courage"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 100
-      }
-    },
-    {
-      "id": "lead_77d95aba93",
-      "intent": "leader_deal",
-      "text": "O preço de silêncio é oitenta.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "personality": [
-          "honesty"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 80
-      }
-    },
-    {
-      "id": "lead_d58114022f",
-      "intent": "leader_deal",
-      "text": "Proteja a vila e eu protejo você.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "liked"
-        ],
-        "personality": [
-          "generosity"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 100
-      }
-    },
-    {
-      "id": "lead_cba330b252",
-      "intent": "leader_deal",
-      "text": "Acordo fechado quando a moeda chega.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "neutral"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 50
-      }
-    },
-    {
-      "id": "lead_548c11f27d",
-      "intent": "leader_deal",
-      "text": "Vou esquecer o caso. Por cem.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "distrusted"
-        ],
-        "personality": [
-          "temper"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 100
-      }
-    },
-    {
-      "id": "lead_757e1a97c0",
-      "intent": "leader_deal",
-      "text": "A paz tem preço. Você escolhe.",
-      "tags": {
-        "role": [
-          "leader"
-        ],
-        "rep": [
-          "hated"
-        ],
-        "personality": [
-          "sociability"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "player_money_min": 50
-      }
-    }
-  ]
+ "intent": "leader_deal",
+ "count": 12,
+ "entries": [
+  {
+   "id": "lead_3f5ff02083",
+   "intent": "leader_deal",
+   "text": "Proteção custa cem moedas.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 100
+   }
+  },
+  {
+   "id": "lead_4ab4597f0c",
+   "intent": "leader_deal",
+   "text": "Posso esquecer o crime por oitenta.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "distrusted"
+    ],
+    "jeito": [
+     "brincalhão"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 80
+   }
+  },
+  {
+   "id": "lead_aee88d7635",
+   "intent": "leader_deal",
+   "text": "Passagem segura custa cinquenta.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "neutral"
+    ],
+    "jeito": [
+     "falante"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 50
+   }
+  },
+  {
+   "id": "lead_891ebafcc2",
+   "intent": "leader_deal",
+   "text": "Comércio tranquilo pede uma taxa.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "liked"
+    ],
+    "jeito": [
+     "falante"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 50
+   }
+  },
+  {
+   "id": "lead_1efdaee705",
+   "intent": "leader_deal",
+   "text": "A vila protege quem paga.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "jeito": [
+     "bravo"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 100
+   }
+  },
+  {
+   "id": "lead_bd6af6b699",
+   "intent": "leader_deal",
+   "text": "O acordo é simples. Moeda por paz.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "distrusted"
+    ],
+    "jeito": [
+     "brincalhão"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 50
+   }
+  },
+  {
+   "id": "lead_f366831c4b",
+   "intent": "leader_deal",
+   "text": "Cem moedas deixam sua passagem clara.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "neutral"
+    ],
+    "jeito": [
+     "corajoso"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 100
+   }
+  },
+  {
+   "id": "lead_77d95aba93",
+   "intent": "leader_deal",
+   "text": "O preço de silêncio é oitenta.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 80
+   }
+  },
+  {
+   "id": "lead_d58114022f",
+   "intent": "leader_deal",
+   "text": "Proteja a vila e eu protejo você.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "liked"
+    ],
+    "jeito": [
+     "generoso"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 100
+   }
+  },
+  {
+   "id": "lead_cba330b252",
+   "intent": "leader_deal",
+   "text": "Acordo fechado quando a moeda chega.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 50
+   }
+  },
+  {
+   "id": "lead_548c11f27d",
+   "intent": "leader_deal",
+   "text": "Vou esquecer o caso. Por cem.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "distrusted"
+    ],
+    "jeito": [
+     "bravo"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 100
+   }
+  },
+  {
+   "id": "lead_757e1a97c0",
+   "intent": "leader_deal",
+   "text": "A paz tem preço. Você escolhe.",
+   "tags": {
+    "role": [
+     "leader"
+    ],
+    "rep": [
+     "hated"
+    ],
+    "jeito": [
+     "falante"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "player_money_min": 50
+   }
+  }
+ ]
 }

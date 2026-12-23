@@ -13,8 +13,7 @@ var qs: Node
 var qid := ""
 var spec: Dictionary = {}
 const NOTE_ICON := "papel"
-const LISTEN := 120.0   # quem se afasta mais que isso deixa de ouvir: a fala para
-var _bubble: SpeechBubble
+const LISTEN := 120.0   # quem se afasta mais que isso deixa de ouvir: a legenda para
 var _spr: Sprite2D
 var _body: StaticBody2D
 
@@ -80,7 +79,8 @@ func interact(player: Node2D) -> void:
 			return
 	player.perform(self, str(spec.get("anim", "idle")), float(spec.get("time", 0.8)))   # examinar: de pé; "plant"/"chop" só quando o JSON pede
 
-# Chamado pelo jogador ao fim da animação
+# Chamado pelo jogador ao fim da animação. "say": falas do próprio objeto (pedra
+# antiga, estátua...), na legenda, uma depois da outra ("voice": a cor da voz).
 func work_done(_player: Node2D) -> void:
 	spec["done"] = true
 	if bool(spec.get("consume", false)):
@@ -91,40 +91,24 @@ func work_done(_player: Node2D) -> void:
 	var lines: Array = spec.get("say", [])
 	PlayerLog.add("interact", {"id": str(spec.get("id", "")), "quest": qid, "label": interact_label(),
 		"text": " ".join([str(spec.get("think", ""))] + lines).strip_edges(), "tags": spec.get("tags", [])})
-	_speak(lines, _player)
+	Caption.hush(self)
+	for line in lines:
+		Caption.say(str(line), str(spec.get("voice", "objeto")), self, LISTEN)
 	if spec.has("toast"):
-		get_tree().call_group("hud", "show_toast", str(spec.toast))
+		Caption.say(str(spec.toast))
 	if spec.has("think") and _player.has_method("think"):
-		_player.think(str(spec.think))
+		Caption.after(_player.think.bind(str(spec.think)))
 	if qs and spec.has("effects"):
 		qs.apply(spec.effects, null, qid)
 
-# "say": falas do próprio objeto (pedra antiga, estátua...), uma depois da outra,
-# num balão acima dele ("head": altura do balão).
-func _speak(lines: Array, listener: Node2D) -> void:
-	if is_instance_valid(_bubble):
-		_bubble.queue_free()
-	var b := SpeechBubble.new()
-	_bubble = b
-	b.head = float(spec.get("head", 40))
-	add_child(b)
-	for line in lines:
-		var t := SpeechBubble.read_time(str(line))
-		b.say(str(line), t)
-		var left := t + 0.3
-		while left > 0.0:
-			await get_tree().create_timer(0.2).timeout
-			left -= 0.2
-			if not is_instance_valid(b) or _bubble != b:
-				return
-			if not is_instance_valid(listener) or listener.global_position.distance_to(global_position) > LISTEN:
-				b.queue_free()
-				return
-	b.queue_free()
-
-# Nota: abre o painel de leitura; a 1ª leitura grava, ensina e roda efeitos
+# Nota: papel ou caderno abre a folha; o que não é papel (risco na parede, inscrição)
+# sai na legenda. A 1ª leitura grava, ensina e roda efeitos
 func _read(player: Node2D) -> void:
-	NoteView.open(get_tree(), str(spec.get("title", "")), str(spec.get("text", "")))
+	var sheet := Folha.tipo_da_nota(str(spec.get("id", "")))
+	if sheet == "narracao":
+		Caption.say(str(spec.get("text", "")))
+	else:
+		NoteView.open(get_tree(), str(spec.get("title", "")), str(spec.get("text", "")), sheet == "caderno")
 	PlayerLog.add("read_note", {"ref": str(spec.get("id", "")), "quest": qid, "text": str(spec.get("text", "")),
 		"tags": spec.get("tags", [])})
 	if done():
@@ -133,6 +117,6 @@ func _read(player: Node2D) -> void:
 	if spec.has("fact") and qs and qs.npcs:
 		qs.npcs.learn(str(spec.fact))
 	if spec.has("think") and player.has_method("think"):
-		player.think(str(spec.think))
+		Caption.after(player.think.bind(str(spec.think)))
 	if qs and spec.has("effects"):
 		qs.apply(spec.effects, null, qid)

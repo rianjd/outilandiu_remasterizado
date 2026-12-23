@@ -1,0 +1,191 @@
+@1;Cindra;f;57;ignari;leader;guardiã da chama;kb;aviso
+>A chama está acesa. Pronto, é a pergunta que todos fazem. Agora podemos falar do telhado do mercado, que ninguém pergunta.
+1 O que tem o telhado? = Cinza. Meio palmo. Pesa como neve e não derrete. Preciso de vinte pessoas com pá e só aparecem poetas.
+2 E se a chama apagasse? = Já apagou. Eu tinha vinte anos, era o meu turno. Acendi de novo e fiquei neste cargo para vigiar quem vigia.
+!só o marido sabe que a chama já apagou uma vez
+@1;Flint;m;59;ignari;villager;fazedor de pavios;hg;piada
+>Trinta e oito anos fazendo pavio para uma chama que dizem que é eterna. Eu não corrijo. É emprego.
+1 Então ela não é eterna? = É eterna enquanto eu acordar cedo. Minha mulher também acorda. Dois velhos segurando a eternidade de pijama.
+2 De que é o pavio? = Linho e cabelo. Não pergunta de quem. Olha para a minha cabeça e tira a conclusão.
+!treina uma substituta porque anda esquecendo a hora
+@2;Ingo;m;36;ignari;blacksmith;ferreiro;kb;queixa
+>Encostaram na minha bigorna e saíram gritando. Está em brasa! É bigorna de basalto na boca do vulcão! O que esperavam, veludo?
+1 Você não se queima? = Fico vermelho e passo raiva. Nessa ordem ou na outra.
+2 Já quebrou alguma peça com raiva? = Todas as de terça. Terça é o dia em que o meu pai vem dar opinião.
+!as peças que ele quebra são as que o pai elogiou
+@2;Kala;f;34;ignari;villager;sopradora de vidro;hf;alegria
+>Olha! Um peixe de vidro! Era para ser uma garrafa. A garrafa quis ser peixe e eu não discuto com vidro quente.
+1 Vende mais que garrafa? = Vende para quem tem estante. Quem tem sede fica bravo.
+2 Seu marido ajuda? = Ele tem o fogo, eu tenho o sopro. E ele tem a gritaria, eu tenho o algodão no ouvido.
+!perdeu parte do fôlego por causa da cinza
+@3;Brasek;m;65;ignari;villager;ferreiro aposentado;bs;queixa
+>Meu filho bate o ferro às três da tarde. Três! No meu tempo se batia de madrugada, com respeito.
+1 Já disse isso a ele? = Toda terça. Ele quebra uma peça e a gente toma café. É o nosso jeito.
+2 Ele é bom ferreiro? = Melhor que eu. Se contar que eu disse, eu nego e digo que você sonhou.
+!vai às terças porque é o dia em que a esposa morreu
+@4;Pirrah;f;44;ignari;healer;curandeira;cg;conta
+>Pulmão de cinza a gente lava com vapor de folha. Senta, respira, conta até cem. Quem mente a conta tosse.
+1 Muita gente adoece disso? = Depois de cada nuvem. Os de fora primeiro. Os daqui escondem até não poder.
+2 E você? = Eu respiro o mesmo vapor, então estou sempre em tratamento.
+!tosse sangue às vezes
+@5;Fumaro;m;48;ignari;innkeeper;estalajadeiro;hf;piada
+>Cama quente, sopa quente, banho quente. Pedem algo frio e eu mostro a conta.
+1 Não tem nada frio? = Tem a minha sogra. Mora no andar de cima e desce para o jantar.
+2 Ela escuta daqui? = Escuta tudo. Já vai o chá, minha sogra! ...Daqui a pouco ela bate com a bengala. Pronto. Ela gosta.
+!foi a sogra quem pagou a estalagem e ele cuida dela como mãe
+@5;Faísca;f;45;ignari;villager;cozinheira;kb;queixa
+>Pedra quente, massa em cima, conta dez. Quem tira no nove come cru, quem tira no onze come telha.
+1 Cozinham na pedra? = A pedra já está quente mesmo. Desperdício é acender fogo em cima de um vulcão.
+2 Sua mãe ensinou? = Minha mãe mora lá em cima e ainda ensina. Todo dia. Pela escada.
+!quer abrir uma cozinha só dela em outra cidade
+@5;Dona Brasa;f;74;ignari;villager;sogra do estalajadeiro;bh;irritado
+>Bato no chão com a bengala e eles sobem. Dois toques é chá. Três toques é que eu ouvi o que disseram de mim.
+1 E o que disseram? = Que eu sou fria. Eu! Nasci numa erupção!
+2 Gosta do genro? = É um palhaço. Traz o meu chá sem derramar há vinte anos. Não diga a ele que eu contei os anos.
+!deixou a estalagem para o genro no testamento, não para a filha
+@6;Carvão;m;41;ferrugem;villager;limpador de cinza;ch;conta
+>Varro a rua. Cai de novo. Varro a rua. É como arrumar a cama, só que a cama é o céu.
+1 Não desanima? = Meu corpo é de ferro. Se eu paro, enferrujo. Então a cinza me faz bem, olhando direito.
+2 Para onde vai a cinza? = Para a roça. O tomate daqui não tem igual. Tem gosto de fim do mundo, mas doce.
+!acha objetos na cinza e devolve pela janela
+@7;Samira;f;33;cauri;merchant;mercadora;cs;conta
+>Pedra-pomes, enxofre, vidro negro. Tudo que a montanha joga fora eu recolho e ponho preço.
+1 Ela joga muito? = Quando quer. Eu fico de carroça pronta. Todos correm para um lado, eu corro para o outro com um cesto.
+2 Você não se queima com isso? = É. Por isso cobro. Carapaça aguenta calor. O que não aguenta é prateleira vazia.
+!junta dinheiro para trazer a irmã do deserto
+@8;Tição;m;29;ignari;guard;guarda;bk;irritado
+>Perguntaram se o vulcão é perigoso. É um vulcão! ...Desculpa. É a sétima pessoa hoje. Está escrito vulcão na placa.
+1 E é perigoso? = Oito. Você é a oitava.
+2 Você é sempre assim? = Minha irmã diz que eu nasci com a tampa solta. Eu gritei com ela por isso. Ela anotou.
+!respira fundo num saco de papel antes de cada turno
+@8;Calda;f;31;ignari;guard;guarda;hc;piada
+>Anoto cada vez que o meu irmão grita. Este mês são quarenta e dois. Se passar de cinquenta, ele paga o jantar.
+1 Ele sabe disso? = Sabe. Por isso grita sussurrando. É muito pior. Parece uma chaleira com segredo.
+2 E você nunca grita? = Gritei uma vez. Choveu pedra naquele dia. Foi coincidência, mas ele ainda me traz água.
+!pediu para trabalhar com o irmão para ele não ser dispensado
+@9;Rescaldo;m;53;ignari;villager;vigia da cratera;cg;conta
+>Encosto o ouvido na rocha. Hoje ela ronrona. Ronronar é bom. Quando ela se cala é que eu pego a mochila.
+1 Ela já se calou? = Duas vezes. Nas duas eu toquei o sino e me chamaram de velho nervoso. Nas duas, à tarde, me trouxeram pão.
+2 Mora lá em cima? = Durmo aqui, por causa da família. Mas durmo com a mochila.
+!a rocha tem se calado por minutos e ele ainda não contou
+@9;Aurora;f;50;aurino;villager;pintora de cinza;fg;alegria
+>Pinto só com cinza. Tem onze cores de cinza. O meu marido vê uma. Pobre homem, casou na escuridão.
+1 Onze? = Cinza de árvore, de osso, de papel, de carta... Carta dá um azul. Não pergunta como descobri.
+2 Que carta era? = Uma do tempo em que eu quase não vim para cá. Virou o céu daquele quadro. Ficou bem melhor lá.
+!recebeu outra carta da mesma pessoa
+@10;Rubro;m;38;ignari;villager;carregador de basalto;kf;queixa
+>Coluna de basalto. Seis lados. A natureza faz pronta e eu ainda tenho que carregar com cuidado, para não ofender o arquiteto.
+1 Quem é o arquiteto? = O vulcão. Não cobra, não responde e muda o projeto de noite.
+2 Já largou uma no pé? = Deste pé ninguém fala. Repara que eu piso de lado e muda de assunto.
+!mandou fazer um pé de basalto para o caso de precisar
+@11;Olegária;f;68;human;villager;fazedora de sabão;fh;piada
+>Sabão se faz com cinza e gordura. Aqui sobra cinza, e com esse apetite do povo, gordura não falta. Fiquei rica sem querer.
+1 Rica mesmo? = Rica daqui. Tenho duas janelas e uma delas abre.
+2 O que veio fazer nesta cidade? = Fugi de um casamento. O noivo era limpo demais. Olha a ironia, olha bem a ironia.
+!o noivo escreve todo ano e ela responde com um sabão
+@12;Escória;f;26;ignari;villager;aprendiz de pavio;fm;preocupacao
+>Hoje é a minha primeira noite cuidando da chama. Já fui lá olhar nove vezes e ainda nem é a minha hora.
+1 O que pode acontecer? = Vento. Chuva. Eu espirrar. Já pensei em tudo. Trouxe quatro pederneiras e um pão.
+2 E o pão? = O pão é para o medo. Ele mastiga e me deixa em paz.
+!o mestre já dormiu no turno e ela cobriu sem dizer nada
+@12;Tostão;m;28;ignari;villager;vendedor de castanha;fs;conta
+>Castanha assada! Assada na calçada mesmo. Não gasto nem lenha. Melhor ponto da rua: em cima da fenda.
+1 E se a rua abrir? = É quentinho. Se a castanha pular mais de um palmo, eu mudo de esquina. É o meu regulamento.
+2 A guarda deixa? = A guarda come. Quem mastiga não multa.
+!guarda as moedas dentro da parede da casa e a parede é quente demais
+@13;Obrun;m;55;dwarf;villager;cavador de fendas;ck;conta
+>Cavo canal para a lava. Se ela vier, vai por ali. Se não for por ali, eu já vou estar por lá.
+1 E ela obedece? = Lava é água com preguiça. Você mostra o caminho mais fácil e ela agradece.
+2 Por que não ficou com os anões? = Lá eu cavava para tirar. Aqui eu cavo para ninguém ter que sair. Durmo melhor.
+!um canal passa por baixo da casa da guardiã e está rachado
+@14;Labareda;f;40;ignari;guard;capitã da guarda;kf;aviso
+>Se o sino tocar três vezes, larga tudo e sobe para o leste. Larga a bolsa também. Já vi gente morrer de bolsa.
+1 Já aconteceu? = Há nove anos. Descemos com quatrocentas pessoas em uma hora. Voltei por um gato.
+2 E o gato? = Já tinha saído. Estava no leste, com cara de quem esperava. Mora comigo e me despreza.
+!voltou por uma pessoa e não achou, o gato era dela
+@15;Tufo;m;62;ignari;villager;construtor;hc;conta
+>Parede grossa, telhado inclinado, porta para o leste. Se alguém fizer porta para o oeste eu derrubo de graça.
+1 Por que o leste? = Porque é por lá que a gente corre. Uma casa tem que saber para que lado foge.
+2 Já construiu fora daqui? = Uma vez. Porta para o leste. O dono perguntou por quê. Achei uma pergunta tão feliz que não respondi.
+!refaz a mesma casa toda vez que o vulcão a leva
+@15;Tremília;f;58;ignari;villager;contadora de tremores;bf;queixa
+>Tremeu quatro vezes! Eu contei. Meu marido diz que três. A quarta era ele descendo a escada, e eu mantenho.
+1 Dá para sentir a diferença? = A terra treme para o lado. Marido treme para baixo.
+2 Tem medo de tremor? = Tenho medo é quando a xícara para. Olha a xícara sempre. Não olha para mim, olha a xícara.
+!as marcas do caderno dela mostram que os tremores estão mais juntos
+@16;Fuligem;m;33;ignari;villager;entregador;mg;confissao
+>Entrego carvão em casa. Na sua cara está escrito: por que carvão, num vulcão? Porque o vulcão não cabe no fogão.
+1 É um bom argumento. = Decorei. Antes eu ficava calado e as pessoas achavam que era golpe.
+2 Já teve medo de subir? = Toda entrega na rua alta. Vou assobiando. Se eu parar de assobiar, é porque estou correndo.
+!entrega de graça na casa dos velhos e diz que é amostra
+@16;Pavia;f;32;ignari;guard;guarda;kc;conta
+>Guardo a escada do leste. Ninguém mexe nela, ninguém senta nela. Parece bobagem até o dia em que não é.
+1 Você estava aqui na última vez? = Eu tinha vinte e três. Fiquei no degrau de baixo, empurrando gente para cima. Ainda sinto as costas deles nas mãos.
+2 Faltou alguém? = Conta comigo os degraus. São sessenta. Vamos falar dos degraus.
+!perdeu o pai naquele dia
+@F;Adubo;m;46;human;farmer;lavrador;hf;alegria
+>Tomate do tamanho da sua cabeça! Cinza é o melhor adubo que existe. Cinza e medo. A planta cresce depressa para ver o mundo.
+1 Dá colheita o ano todo? = Dá, menos quando o céu fecha. Aí eu cubro tudo com lençol. Vizinho já rezou para o meu tomateiro.
+2 Seu nome é esse mesmo? = Era Alberto. Aqui apelido pega antes de você descarregar a mala.
+!não consegue voltar à terra natal porque vendeu um terreno que não era dele
+@F;Nina;f;43;ignari;farmer;lavradora;bg;queixa
+>Meu marido fala com o tomate. Eu falo com ele. O tomate responde mais.
+1 E o que o tomate diz? = Que está na hora de colher. O marido diz que está na hora de almoçar.
+2 Vocês brigam muito? = Eu brigo. Ele planta. Funciona. Uma vez ele brigou de volta e eu chorei de susto. Ele fez geleia.
+!sabe do terreno e está juntando dinheiro para pagar o dono
+casal Cindra+Flint 34
+casal Ingo+Kala 10
+filho Brasek+Ingo
+casal Fumaro+Faísca 22
+filho Dona Brasa+Faísca
+irmao Tição+Calda
+casal Rescaldo+Aurora 24
+irmao Escória+Tostão
+casal Tufo+Tremília 36
+casal Fuligem+Pavia 8
+casal Adubo+Nina 17
+viuvo Brasek
+viuvo Dona Brasa
+viuvo Labareda
+amigo Flint+Escória 3
+amigo Brasek+Tufo 40
+amigo Carvão+Samira 9
+amigo Rubro+Obrun 11
+amigo Olegária+Dona Brasa 28
+amigo Labareda+Pavia 9
+amigo Pirrah+Aurora 13
+amigo Rescaldo+Obrun 15
+rival Fumaro+Samira 5
+%leste;Porta para o leste;estrada fogo;aviso
+f Na Cidade das Cinzas toda casa tem a porta para o leste, que é para onde se corre quando o vulcão acorda.
+>Já reparou que toda porta olha para o mesmo lado? Então já sabe o mais importante daqui.
+1 Para onde elas olham? = Para o leste. É por lá que se sai. Aqui criança aprende o leste antes do não.
+2 Alguma vez precisaram correr? = Há nove anos. Uma hora de aviso. Foi pouco e foi bastante.
+? Como é viver esperando o vulcão?
+guard: Eu durmo de bota. Minha mãe também dormia. Ninguém aqui acha estranho.
+innkeeper: Hóspede pede quarto com vista para ele. Eu dou. No meio da noite pedem para trocar. Não cobro a troca.
+leader: Não esperamos. Varremos, casamos, cozinhamos. Quem só espera, vai embora cedo ou enlouquece tarde.
+*: A gente não junta muita coisa. Repara nas casas. O que importa fica perto da porta.
++ E o que está perto da sua? = Uma bota, um retrato e a panela boa. Já fiz o teste: dá para levar os três correndo.
+%tomate;Tomate de cinza;comida roca;alegria
+f A cinza do vulcão deixa a terra da Cidade das Cinzas tão boa que o tomate cresce do tamanho de uma cabeça.
+>Prova o tomate daqui antes de ir embora. Tem gente que veio fugida e ficou por causa dele.
+1 É tão bom assim? = Doce, com um fundo de fumaça. Você vai achar os outros aguados pelo resto da vida. Desculpa.
+2 Por que cresce tanto? = Cinza. A montanha destrói tudo e depois pede desculpa em legume.
+? O que mais dá bem na cinza?
+farmer: Uva, pimenta, flor que não tem nome. O que sobrevive ao primeiro mês vira gigante. O que não sobrevive, vira cinza também.
+merchant: Vendo a cinza em saco, para fora. Pagam. Mando varrer a minha calçada e ainda recebo por ela.
+healer: Uma folha azul que abre o peito. Só nasce depois de nuvem grande. Eu nunca sei se torço por ela ou não.
+*: Gente teimosa. Dá todo ano, sem adubo.
++ E as geleias? = Cada casa tem a sua e todas são a melhor. Não escolhe em voz alta.
+%chama;A vez da chama;fogo noite;conta
+f A chama da praça da Cidade das Cinzas é vigiada toda noite, e cada morador tem a sua vez.
+>Tem alguém ali perto da chama a noite inteira, sempre. Se passar tarde, leva um pão. É o costume.
+1 Vocês se revezam? = Uma noite por ano, cada um. Rico, pobre, criança com a mãe. Ninguém compra a vez de ninguém.
+2 Por que tanto cuidado? = Tudo aqui o fogo já levou. Este é o único que a gente escolheu.
+? O que se faz a noite inteira ao lado da chama?
+guard: Eu achava que ia ficar com sono. Passei a noite falando com gente que já morreu. Não vi, só falei. Fez bem.
+blacksmith: Se aquece a mão e se pensa bobagem. Na minha vez resolvi casar. De manhã ainda parecia boa ideia.
+leader: Alimenta-se o fogo e não se dorme. O resto é da pessoa. Eu nunca perguntei a ninguém, e já me contaram tudo.
+*: No começo nada. Depois da meia-noite começa a aparecer gente com pão, e ninguém vai embora.
++ Alguém de fora pode ter uma vez? = Quem passa um ano aqui recebe a sua. É assim que a gente diz que você é daqui.

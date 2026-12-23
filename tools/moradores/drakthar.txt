@@ -1,0 +1,175 @@
+@1;Vulka;f;210;dragon;leader;matriarca;kc;conta
+>Dois clãs, um poço, duzentos anos de mágoa. Marquei a reunião ao lado do poço. Com sede se escuta melhor.
+1 E chegaram a um acordo? = Beberam. É um começo. O acordo vem quando esquecerem que fui eu que pedi.
+2 A senhora é de qual clã? = Dos dois. Minha mãe nunca perdoou meu pai por isso, e eu nunca disse de que lado sento melhor.
+!sabe que os dois clãs descendem do mesmo ovo
+@1;Kaarno;m;232;dragon;villager;cronista;fb;queixa
+>Escrevo a história do nosso povo. Estou no segundo século. Já fui ameaçado por seis famílias e elogiado por nenhuma.
+1 Por que ameaçado? = Porque lembro. Um draco perdoa uma ferida. Uma data certa, não.
+2 O que você deixou de fora? = Uma página. Está dobrada dentro da minha mesa. Minha mulher leu e devolveu sem dizer nada.
+!a página conta uma covardia do avô da matriarca
+@2;Ashra;f;95;dragon;guard;capitã da escama;kb;aviso
+>Aviso uma vez. É mais do que meu pai fazia. Não toque nos estandartes.
+1 O que são? = Quem caiu e onde. Pano velho pesa mais do que parece, quando se sabe ler.
+2 Seu pai está em algum? = No terceiro. Não precisa olhar para lá agora. Agradeço por não olhar.
+!culpa a matriarca pela morte do pai e continua servindo
+@2;Ember;m;102;dragon;guard;guarda;hf;piada
+>Minha mulher avisa uma vez. Eu aviso três, com piada no meio. Ela diz que eu estrago a fama do povo.
+1 Tem piada de draco? = Tem uma. Demora um dia para contar e ninguém ri, só acena. É considerada excelente.
+2 Você já cuspiu fogo? = Já acendi lareira espirrando. Mais que isso eu não conto, que tem criança e cortina envolvidas.
+!perdeu o sopro faz anos e esconde uma pederneira na luva
+@3;Basalto;m;180;dragon;blacksmith;ferreiro;cb;conta
+>Não uso fole. Uso o peito. Por isso cobro caro: cada peça leva um pouco do meu inverno.
+1 Isso cansa? = Cansa bonito. Afasta. ...Pronto. Já pode chegar.
+2 Quantas peças ainda faz? = Contei até mil e parei de contar. Draco que conta o fôlego já começou a acabar.
+!o fôlego está falhando e ele começou a comprar carvão em segredo
+@4;Nyrassa;f;88;dragon;healer;curandeira de escamas;gc;conta
+>Escama solta não se arranca. Se espera. O corpo sabe se despedir melhor que nós.
+1 Vocês trocam de escama? = Aos poucos. Quem está triste troca mais. Pela sala de espera eu sei como foi o ano.
+2 E você, tem trocado? = Muito. Varro antes de abrir. Você chegou cedo, só isso.
+!perdeu um ovo na primavera
+@4;Pyros;m;91;dragon;villager;guardião das urnas;ch;conta
+>Cada urna guarda a primeira escama de alguém. Quando a pessoa parte, devolvemos ao fogo. Tem dia em que eu só tiro o pó.
+1 E a sua, está aí? = Prateleira de baixo, atrás da do meu primo. A dele é maior. Ele vem conferir.
+2 Tem alguma vazia? = Uma. Pequena. Deixo aberta para o ar entrar.
+!a urna vazia é a do filho que não nasceu
+@5;Sarith;m;130;dragon;innkeeper;estalajadeiro;fs;queixa
+>Hóspede humano pede cobertor. Hóspede draco pede que tirem a parede. Prefiro o humano, a parede é minha.
+1 E tirou alguma parede? = Duas. Chamei de terraço. Subi o preço.
+2 Os dois clãs comem aqui? = Em horas diferentes. Digo a cada um que o outro reclamou da comida. Nunca comeram tanto.
+!foi expulso de um clã e aceito por outro, e serve os dois
+@5;Tiama;f;118;dragon;villager;cozinheira;kh;piada
+>Aqui a carne vem crua e o freguês assa. Economizo lenha e ninguém reclama do ponto.
+1 E para quem não cospe fogo? = Tem um banco perto do ferreiro. É pequeno e muito disputado.
+2 Qual prato é da sua família? = Um com cinza de verdade. Minha mãe dizia que era tempero. Eu descobri que era falta de sal, e continuei.
+!escreve receitas numa língua que só ela ainda lê
+@6;Rustor;m;64;ferrugem;merchant;mercador;eh;conta
+>Compro escama caída, com papel assinado. Sem papel, chamo a guarda. Já chamei três vezes e apanhei uma.
+1 Quem compra escama? = Quem quer sorte. Quem quer remédio. Quem tem telhado ruim. O telhado é o uso honesto.
+2 E se vier sem papel e barato? = Eu digo que não vi. E conto para quem deve saber. Tenho um corpo de ferro e um pescoço só.
+!informa a capitã sobre caçadores de escamas
+@7;Gema;f;150;pedrino;villager;restauradora;cg;conta
+>O dragão da praça está partido há trezentos anos. Me chamaram para consertar. Eu disse que ele está pronto.
+1 Partido e pronto? = Quem o fez quebrou por querer. Vê a borda. Pedra que quebra só não faz borda assim.
+2 E contou isso aos dracos? = Contei. Me pagaram para continuar procurando outra resposta. Continuo. Pagam bem.
+!acha que a estátua é um pedido de desculpas
+@8;Kalith;f;62;dragon;guard;guarda;kc;queixa
+>Treze horas olhando para uma estrada. Passou uma cabra. Anotei a cabra.
+1 Queria mais movimento? = Queria. Depois lembro o que é movimento, e agradeço à cabra.
+2 Você já lutou? = Uma vez, contra gente. Ganhei. Fui levar água a ele depois e já era tarde. Eu ando com água desde então.
+!escreve para a família do homem que matou
+@8;Dravo;m;70;dragon;villager;professor de sopro;fg;alegria
+>A menorzinha soltou a primeira faísca! Queimou o meu bigode. Eu não tinha bigode, era desenho dela. Também queimou.
+1 Ensinam a cuspir fogo? = Ensinamos a não cuspir. Fogo sai. Engolir é que é aula.
+2 Já teve acidente? = Uma sala. Vazia. Vazia porque eu mandei todos para fora três segundos antes. Conto os segundos até hoje.
+!nunca mais dorme sem contar as crianças de cabeça
+@9;Ignácio;m;47;ignari;villager;carvoeiro;fb;queixa
+>Trabalho com fogo no meio de gente que respira fogo. Sabe o que é ser o sujeito mais frio da rua?
+1 Isso incomoda? = Incomoda no verão. Eles saem para refrescar. No inverno eu sento entre dois e sou o homem mais feliz da serra.
+2 Alguém compra carvão aqui? = Um só. De noite. Paga à vista e pede segredo. Pedi segredo, eu disse? Esquece.
+!sabe do fôlego do ferreiro
+@10;Coralina;f;35;salino;villager;vendedora de peixe;fk;piada
+>Subo da costa com peixe fresco. Quando chego já está assado. Economia de tempo.
+1 Não tem medo deles? = Tive uma semana. Aí um deles me pediu para ensinar a nadar. Medrosíssimo. Do meu tamanho vezes quatro.
+2 Aprendeu a nadar? = Aprendeu a boiar. Não digo quem é. Boiando ele parece uma ilha muito preocupada.
+!é o marido da capitã
+@11;Vorun;m;300;dragon;villager;ancião;c;conta
+>Fala mais alto. Ou mais baixo. Escolhe um e fica nele.
+1 Quantos anos o senhor tem? = Trezentos. Os últimos cem foram repetidos.
+2 O que mudou nesse tempo? = O tamanho dos outros. Antes todos cabiam na minha sombra. Agora eu procuro sombra.
+!esquece o nome da esposa morta e repete baixinho para não perder
+@11;Embera;f;55;dragon;villager;cuidadora;gb;queixa
+>Meu avô saiu para passear e sentou no meio da estrada. Fecharam a estrada. Ninguém teve coragem de pedir licença.
+1 E como tirou ele de lá? = Levei sopa e andei para trás. Ele vem atrás da sopa. Sempre veio.
+2 Você cuida dele sem ajuda? = Tenho dois irmãos. Eles mandam conselho. Já tenho uma urna cheia.
+!recebeu convite para viajar e recusou sem contar ao avô
+@12;Syra;f;78;dragon;villager;tecelã de estandartes;cg;conta
+>Este fio é cinza de osso. Este é lã. De longe parecem iguais, e é assim que deve ser.
+1 De quem é este? = De um rapaz do outro clã. A mãe dele não quis pedir. Eu ouvi que ela não quis pedir.
+2 Seu clã aprova? = Meu clã não entende de costura. Ainda bem.
+!faz os estandartes dos dois clãs com o mesmo fio
+@13;Drakar;m;74;dragon;villager;pedreiro;kb;queixa
+>Me mandaram erguer um muro entre as duas metades da rua. Ergui com um portão. Reclamaram os dois lados. Bom sinal.
+1 O portão fica aberto? = Tranquei. Perdi a chave. Que cabeça a minha.
+2 Perdeu mesmo? = Está no meu bolso. Se perguntarem eu perdi com o casaco e tudo.
+!namora uma mulher do outro lado do muro
+@14;Obrana;f;69;dragon;guard;guarda;kc;conta
+>Faço ronda pelos telhados. É mais curto. As telhas é que não acham.
+1 Você voa? = Caio devagar. É uma arte. Minha avó voava. A família fala disso como quem fala de dinheiro perdido.
+2 Já tentou de verdade? = Uma noite, da torre. Três batidas de asa. Eu contei. Três. Não falei a ninguém porque iam pedir a quarta.
+!treina toda noite sem lua
+@14;Fagul;m;29;dragon;villager;aprendiz de cronista;fm;confissao
+>O mestre me mandou copiar os nomes das batalhas. São duzentas. E eu desmaio com a palavra sangue. Viu? Tive que sentar.
+1 Por que esse ofício, então? = Perdi no sorteio. O outro era carregar as urnas, e eu tenho mão de manteiga.
+2 Achou algo interessante? = Uma receita de bolo no meio de um cerco. Alguém no meio daquilo tudo quis bolo. Não paro de pensar nele.
+!mudou o final de uma batalha para que um menino sobrevivesse
+@15;Olho-Turvo;m;160;dragon;villager;vigia aposentado;ch;piada
+>Vigiei o desfiladeiro noventa anos. Aposentei. Venho aqui olhar a rua. Corre mais risco.
+1 Que risco? = As crianças têm uma carroça sem freio. Já sei a hora. Encolho a cauda e aplaudo.
+2 Viu muita coisa lá? = Neve, cabra, neve. Um exército, uma vez. Era neblina ou medo deles, porque deram meia volta quando eu bocejei.
+!tinha dormido e só acordou com o exército já indo embora
+@16;Nadir;f;33;human;villager;tradutora;fk;conta
+>Draco usa a mesma palavra para agradecer e para dizer eu lembro. Leva um tempo até você não sentir ameaça.
+1 E como se diz desculpa? = Não tem. Eles fazem um presente e deixam na porta. Já tropecei em seis.
+2 Você se acostumou aqui? = Já ameaço bem. Digo, já agradeço bem.
+!veio como espiã de um rei e parou de mandar relatórios
+@F;Terracor;m;83;dragon;farmer;lavrador;cb;conta
+>Riram quando eu disse que ia plantar. Draco não planta, disseram. Hoje fazem fila com cesto.
+1 O que dá nesta pedra? = Cacto, abóbora de rocha, pimenta. Eu esquento o chão com a barriga em noite de geada.
+2 Seu clã aceitou? = Meu clã come. É o mais perto de aceitar que ele chega.
+!foi o maior guerreiro da geração dele e não fala nisso
+@F;Lavínia;f;79;dragon;farmer;lavradora;hg;piada
+>Meu marido deita na horta para esquentar as mudas. Na semana passada nasceu uma abóbora nas costas dele. Estamos esperando amadurecer.
+1 Ele não se mexe? = Dorme de lado. Nunca esteve tão manso. Vou plantar outra.
+2 Você gosta desta vida? = Eu casei com um guerreiro que acordava gritando. Hoje ele acorda com terra na cara e rindo. Faz as contas.
+!quer um filho e está juntando coragem para falar
+casal Vulka+Kaarno 110
+casal Ashra+Ember 40
+casal Nyrassa+Pyros 30
+casal Sarith+Tiama 52
+casal Kalith+Dravo 20
+casal Terracor+Lavínia 35
+viuvo Vorun
+amigo Vulka+Olho-Turvo 90
+amigo Basalto+Ignácio 15
+amigo Rustor+Coralina 8
+amigo Gema+Kaarno 60
+amigo Embera+Nadir 5
+amigo Syra+Obrana 30
+amigo Ember+Coralina 6
+amigo Fagul+Embera 9
+amigo Drakar+Syra 25
+rival Sarith+Rustor 12
+%partido;O dragão partido;ruina passado;conta
+f No meio de Drakthar há um dragão de pedra partido, e nenhum clã aceita que seja consertado do jeito do outro.
+>Pergunta a dois dracos quem quebrou o dragão da praça e senta. Tem assunto até o jantar.
+1 Quem quebrou? = O outro clã. É a resposta certa em qualquer rua desta cidade.
+2 E ninguém remenda? = Falta combinar para que lado ele olhava. Só isso, há trezentos anos.
+? O que o dragão partido significa para vocês?
+leader: Que já fomos orgulhosos a ponto de quebrar o que era nosso. Deixo ali para eu ver da janela.
+guard: Marca o meio. De dia é estátua. Em noite de briga é a linha que ninguém atravessa.
+blacksmith: Trabalho sem capricho. Me dá coceira nas mãos toda manhã.
+*: As crianças dizem que ele está dormindo de um jeito estranho. É a explicação que menos deu briga até hoje.
++ E se consertassem? = Teríamos que arranjar outro assunto. Acho que é disso que todos têm medo.
+%presente;Presente na porta;vizinhanca;alegria
+f Em Drakthar não se pede desculpa com palavras. Deixa-se um presente na porta.
+>Se achar um peixe na sua porta, não é ameaça. Alguém está pedindo desculpa e não sabe o seu gosto.
+1 Um peixe? = Ou um machado, ou um bode. Quanto maior o presente, maior a besteira. Cuidado com bode.
+2 E eu devo fazer o quê? = Leva para dentro. Se deixar do lado de fora até a noite, a briga continua.
+? Já deixaram algum presente grande?
+innkeeper: Uma parede. Um hóspede tinha quebrado a minha. Voltou com outra nas costas.
+healer: Deixaram silêncio. Uma família inteira parou de tocar tambor por um mês porque eu precisava dormir. Guardei esse.
+merchant: Vendo muito embrulho. É o único lugar em que eu fico rico quando todo mundo briga.
+*: Um clã deixou uma ponte. O outro atravessou só dez anos depois, mas atravessou.
++ E dizem alguma coisa junto? = Nada. Quem fala estraga. Bate, larga e corre. É muito digno, visto de longe.
+%frio_draco;Dracos com frio;tempo;piada
+f Os dracos de Drakthar detestam o frio e se amontoam perto da forja quando venta.
+>Está ventando, então não procura ninguém na praça. Vai na forja. Estão todos lá, fingindo que precisam de prego.
+1 Dracos sentem frio? = Muito. Mas não conta que eu disse. A versão oficial é que gostam da conversa do ferreiro.
+2 O ferreiro conversa? = Não. Por isso todos sabem.
+? Quem cospe fogo não se esquenta sozinho?
+healer: Fogo sai, não fica. É como perguntar por que quem chora tem sede.
+guard: Dentro da armadura, não. Já dormi abraçada num escudo quente. Isso não vai para o relatório.
+farmer: Eu esquento a terra e a terra me esquenta. Quem ri disso está tremendo.
+*: Dá para esquentar um cômodo. Aí se paga com dor de garganta, e a curandeira manda ficar mudo três dias. É pior que o frio.
++ E no inverno de verdade? = Todos dormem no salão, um clã de cada lado. De manhã está tudo misturado, e ninguém comenta.

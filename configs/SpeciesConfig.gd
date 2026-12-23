@@ -13,18 +13,27 @@ const FOOTPRINT := {
 	"dragon": Vector2(17, 8),
 }
 
-const PLAYABLE: Array[String] = ["dude", "anao", "mage", "fairy", "dragon"]
+# (quem é jogável em cada modo: data/world/nascimentos.json, VillageConfig.especies)
 
-# equip:  usa equipamento (armas, armadura, capacete, escudo)
+# (equipamento, cabelo, roupa e traços do indivíduo: data/world/especies.json, Aparencia.gd)
 # magic:  "learn" aprende magias · "element" só a do seu elemento · "" nenhuma
 # stages: estágios de evolução (1 = não evolui)
 # body_by_element: o corpo muda de cor com o elemento (seres místicos)
 const RULES := {
-	"dude":   {"equip": true,  "magic": "learn",   "stages": 1, "body_by_element": false},
-	"anao":   {"equip": true,  "magic": "",        "stages": 1, "body_by_element": false},
-	"mage":   {"equip": true,  "magic": "learn",   "stages": 3, "body_by_element": false},
-	"fairy":  {"equip": false, "magic": "element", "stages": 3, "body_by_element": true},
-	"dragon": {"equip": false, "magic": "element", "stages": 3, "body_by_element": true},
+	"dude":   {"magic": "learn",   "stages": 1, "body_by_element": false},
+	"anao":   {"magic": "",        "stages": 1, "body_by_element": false},
+	"mage":   {"magic": "learn",   "stages": 3, "body_by_element": false},
+	"ribeirino": {"magic": "learn", "stages": 1, "body_by_element": false},
+	"salino": {"magic": "learn", "stages": 1, "body_by_element": false},
+	"cauri": {"magic": "learn", "stages": 1, "body_by_element": false},
+	"verdanos": {"magic": "learn", "stages": 1, "body_by_element": false},
+	"ambaro": {"magic": "learn", "stages": 1, "body_by_element": false},
+	"cinzento": {"magic": "learn", "stages": 1, "body_by_element": false},
+	"glaciani": {"magic": "learn", "stages": 1, "body_by_element": false},
+	"ferano": {"magic": "", "stages": 1, "body_by_element": false},
+	"lunari": {"magic": "learn", "stages": 1, "body_by_element": false},
+	"fairy":  {"magic": "element", "stages": 3, "body_by_element": true},
+	"dragon": {"magic": "element", "stages": 3, "body_by_element": true},
 }
 
 const STAGE_NAMES := {
@@ -52,6 +61,51 @@ const INFO: Dictionary = {
 		"description": "Frágil, mas aprende magias, usa equipamento e evolui até arquimago.",
 		"stats": {"max_health": 80.0, "attack": 7.0, "defense": 3.0, "power": 12.0, "speed": 95.0},
 	},
+	"ribeirino": {
+		"name": "Ribeirino",
+		"description": "Povo dos rios e do mangue. Ágil, aprende magias e nada como ninguém; dispensa elmo e ferro.",
+		"stats": {"max_health": 95.0, "attack": 9.0, "defense": 4.0, "power": 7.0, "speed": 110.0},
+	},
+	"salino": {
+		"name": "Salino",
+		"description": "Povo da maré. Bom de lâmina e de magia; não usa elmo, machado nem ferro.",
+		"stats": {"max_health": 100.0, "attack": 11.0, "defense": 5.0, "power": 6.0, "speed": 100.0},
+	},
+	"cauri": {
+		"name": "Cauri",
+		"description": "Carapaça do deserto. A própria casca é a armadura: aguenta muito e anda devagar.",
+		"stats": {"max_health": 130.0, "attack": 11.0, "defense": 9.0, "power": 2.0, "speed": 85.0},
+	},
+	"verdanos": {
+		"name": "Verdanos",
+		"description": "Povo da galhada. Ligado à floresta, forte em magia; não usa elmo, ferro nem machado.",
+		"stats": {"max_health": 90.0, "attack": 8.0, "defense": 4.0, "power": 9.0, "speed": 105.0},
+	},
+	"ambaro": {
+		"name": "Âmbaro",
+		"description": "Filho da seiva. A resina fecha feridas: muita vida e boa magia, mas nada se veste por cima dela.",
+		"stats": {"max_health": 120.0, "attack": 8.0, "defense": 6.0, "power": 8.0, "speed": 90.0},
+	},
+	"cinzento": {
+		"name": "Cinzento",
+		"description": "Povo da penumbra. Rápido e silencioso, de lâmina ou arco; frágil, sem escudo nem elmo.",
+		"stats": {"max_health": 80.0, "attack": 11.0, "defense": 3.0, "power": 6.0, "speed": 120.0},
+	},
+	"glaciani": {
+		"name": "Glaciani",
+		"description": "Povo do gelo. Firme e resistente, usa armadura pesada; a crista não cabe em elmo.",
+		"stats": {"max_health": 115.0, "attack": 10.0, "defense": 7.0, "power": 6.0, "speed": 90.0},
+	},
+	"ferano": {
+		"name": "Ferano",
+		"description": "Povo fera. Luta com garras e dentes, sem armas; veloz e forte, não aprende magia.",
+		"stats": {"max_health": 110.0, "attack": 13.0, "defense": 5.0, "power": 0.0, "speed": 115.0},
+	},
+	"lunari": {
+		"name": "Lunari",
+		"description": "Povo da lua. Corpo leve e muita magia; usa adaga, arco ou cajado.",
+		"stats": {"max_health": 75.0, "attack": 7.0, "defense": 3.0, "power": 12.0, "speed": 105.0},
+	},
 	"fairy": {
 		"name": "Fada",
 		"description": "Veloz. Não usa equipamento: só a magia do seu elemento; a evolução é de poder e muda o visual.",
@@ -75,8 +129,12 @@ static func footprint(species: String) -> Vector2:
 static func rules(species: String) -> Dictionary:
 	return RULES.get(species, RULES["dude"])
 
+# Todas as espécies com regra e atributos
+static func todas() -> Array:
+	return INFO.keys()
+
 static func can_equip(species: String) -> bool:
-	return rules(species).equip
+	return not Aparencia.regras(species).usa.is_empty()
 
 static func magic(species: String) -> String:
 	return rules(species).magic
@@ -110,61 +168,43 @@ static func stage_for_level(species: String, level: int) -> int:
 
 # ─── Camadas do sprite ────────────────────────────────────────────────────────
 
-# Roupas opcionais (folhas do corpo com sufixo; ver docs/ROUPAS_PASSOS.md).
-# "" = roupa padrão. "gorro" cobre a cabeça: sem cabelo e sem capacete.
-const OUTFITS := {
-	"dude": ["", "tunica"],
-	"mage": ["", "capuz", "gorro"],
-}
-
-static func outfits(species: String) -> Array:
-	return OUTFITS.get(species, [""])
-
-# Mulheres: roupas próprias (o humano tem corpo feminino: dude_f, dude_f_vestido...)
-const FEMALE_OUTFITS := {
-	"dude": ["", "tunica", "vestido", "saia"],
-	"mage": ["", "capuz", "gorro"],
-}
-const HAIR_STYLES := {
-	"m": ["curto", "raspado", "careca", "moicano", "cacheado", "espetado", "longo_m", "rabo", "coque"],
-	"f": ["curto", "longo", "chanel", "rabo", "coque", "trancas"],
-}
-
-static func outfits_for(species: String, sex: String) -> Array:
-	if sex == "f" and FEMALE_OUTFITS.has(species):
-		return FEMALE_OUTFITS[species]
-	return outfits(species)
+# Roupas opcionais: folhas do corpo com sufixo (ver docs/ROUPAS_PASSOS.md). "" = roupa
+# padrão. "gorro" cobre a cabeça: sem cabelo e sem capacete.
+static func outfits(species: String, sexo := "m") -> Array:
+	return Aparencia.roupas(species, sexo)
 
 # Roupa escolhida -> sufixo da folha do corpo: humano mulher + "vestido" -> "f_vestido"
 static func outfit_key(species: String, sex: String, outfit: String) -> String:
-	if sex == "f" and species == "dude":
+	if sex == "f" and Aparencia.regras(species).get("corpo_f", false):
 		return "f" if outfit == "" else "f_" + outfit
 	return outfit
 
-# Aparência de um NPC: usa o que o json pede (look.outfit, look.hair_style) se
-# for válido; senão sorteia fixo pela semente. Devolve {"outfit": chave, "hair_style": estilo}.
-static func npc_appearance(species: String, sex: String, look: Dictionary, seed_text: String) -> Dictionary:
-	var opts := outfits_for(species, sex)
-	var want := str(look.get("outfit", ""))
-	var of: String = want if look.has("outfit") and want in opts else str(opts[absi(hash(seed_text)) % opts.size()])
-	var styles: Array = HAIR_STYLES.get(sex, HAIR_STYLES["m"])
-	var hs := str(look.get("hair_style", ""))
-	if not (hs in styles):
-		hs = str(styles[absi(hash(seed_text + "#cabelo")) % styles.size()])
-	return {"outfit": outfit_key(species, sex, of), "hair_style": hs}
+# Aparência de um NPC: usa o que o json pede (look.outfit, look.hair_style, look.pele...)
+# se for válido; senão sorteia fixo pela semente. Quem mora junto (familia) puxa o tom
+# da mesma pele. Devolve {"outfit": chave da folha, "look": ver Aparencia}.
+static func npc_appearance(species: String, sex: String, look: Dictionary, seed_text: String, familia := "") -> Dictionary:
+	var of := Aparencia._escolhe(outfits(species, sex), look.get("outfit"), seed_text)
+	var pedido := look.duplicate()
+	pedido.merge({"sexo": sex, "estilo": look.get("hair_style"), "rgb": look.get("hair")}, true)
+	if not pedido.has("pele"):
+		pedido["pele"] = Aparencia.completa(species, {}, familia if familia != "" else seed_text).get("pele")
+	return {"outfit": outfit_key(species, sex, of), "look": Aparencia.completa(species, pedido, seed_text)}
 
-# Sorteia uma roupa da espécie (renascer, NPCs)
-static func random_outfit(species: String, rng: RandomNumberGenerator) -> String:
-	var all := outfits(species)
-	return str(all[rng.randi() % all.size()])
+# Pose de quem segura o que está equipado (ItemConfig.hold_pose); "" = braços soltos
+static func hold_pose(equip: Dictionary) -> String:
+	for slot in ItemConfig.SLOTS:
+		var pose := ItemConfig.hold_pose(int(equip.get(slot, 0)))
+		if pose != "":
+			return pose
+	return ""
 
-# Roupa fixa a partir de uma semente (NPC sempre igual)
-static func outfit_for_seed(species: String, seed_text: String) -> String:
-	var all := outfits(species)
-	return str(all[absi(hash(seed_text)) % all.size()])
+# A folha (corpo ou peça) na pose do que está nas mãos; se não foi feita, a comum
+static func posed(sheet: String, equip: Dictionary) -> String:
+	var held := sheet + "_" + hold_pose(equip)
+	return held if SpriteLibrary.exists(held) else sheet
 
-# Id da folha do corpo: dude, mage_2, dragon_1_fogo, mage_1_capuz...
-static func body_id(species: String, stage: int, element: String, outfit: String = "") -> String:
+# Id da folha do corpo: dude, mage_2, dragon_1_fogo, mage_1_capuz, dude_cajado...
+static func body_id(species: String, stage: int, element: String, outfit: String = "", equip: Dictionary = {}) -> String:
 	var id := species
 	if max_stage(species) > 1:
 		id += "_%d" % clampi(stage, 1, max_stage(species))
@@ -172,51 +212,52 @@ static func body_id(species: String, stage: int, element: String, outfit: String
 		id += "_" + ElementConfig.valid(element)
 	if outfit != "" and SpriteLibrary.exists(id + "_" + outfit):
 		id += "_" + outfit
-	return id
+	return posed(id, equip)
 
-# Folhas que vão por cima do corpo, de trás para a frente:
-# cabelo, armadura, capacete, escudo, arma e o brilho da magia.
+# Folhas que vão por cima do corpo, de trás para a frente: cabelo, armadura,
+# capacete, escudo, arma, o brilho da magia e o que vai preso à mão (tocha), com
+# a mão fechada por cima do cabo. Só entra o que tem folha: seres místicos, sem
+# peças desenhadas para eles, ficam só com o que vai preso à mão.
 static func layer_ids(species: String, stage: int, element: String, equip: Dictionary, outfit: String = "",
-		hair_style: String = "", sex: String = "") -> Array[String]:
-	var out: Array[String] = []
-	if not can_equip(species):
-		return out
+		look: Dictionary = {}) -> Array[String]:
+	var want: Array[String] = []
+	var hair_style := str(look.get("estilo", ""))
+	want.append_array(Aparencia.pecas(species, body_id(species, stage, element, outfit, equip), look))
 	var helmet := int(equip.get("helmet", 0))
 	var hair := "equip/hair_" + body_id(species, stage, element, outfit)
 	if hair_style != "":      # estilo escolhido: hair_<corpo>_<estilo> (rabo/coque de mulher: _f)
-		for cand in ([hair + "_" + hair_style + "_f"] if sex == "f" else []) + [hair + "_" + hair_style]:
+		for cand in ([hair + "_" + hair_style + "_f"] if look.get("sexo") == "f" else []) + [hair + "_" + hair_style]:
 			if SpriteLibrary.exists(cand):
 				hair = cand
 				break
-	if hair_style != "careca" and (helmet == 0 or not ItemConfig.hides_hair(helmet)) and SpriteLibrary.exists(hair):
-		out.append(hair)
+	if hair_style != "careca" and (helmet == 0 or not ItemConfig.hides_hair(helmet)):
+		want.append(hair)
 	for slot in ["armor", "helmet", "shield", "weapon"]:
 		if slot == "helmet" and outfit == "gorro":
 			continue          # o gorro já cobre a cabeça
-		var id := int(equip.get(slot, 0))
-		if id != 0:
-			var sheet := "equip/%s_%s" % [ItemConfig.art(id), species]
-			if SpriteLibrary.exists(sheet):
-				out.append(sheet)
+		want.append(posed("equip/%s_%s" % [ItemConfig.art(int(equip.get(slot, 0))), species], equip))
 	# ferramenta de trabalho: só aparece na animação de cortar
-	var tool := "equip/machado_lenhador_" + species
-	if SpriteLibrary.exists(tool):
-		out.append(tool)
-	if magic(species) != "":
-		out.append("fx/cast_%s_%s" % [ElementConfig.valid(element), species])
+	want.append("equip/machado_lenhador_" + species)
+	want.append(posed("fx/cast_%s_%s" % [ElementConfig.valid(element), species], equip))
+	for slot in ItemConfig.SLOTS:
+		var id := int(equip.get(slot, 0))
+		if ItemConfig.is_held(id):
+			want.append(ItemConfig.held_sheet(id))
+			want.append(body_id(species, stage, element, outfit, equip) + "_mao")
+	var out: Array[String] = []
+	for sheet in want:
+		if SpriteLibrary.exists(sheet):
+			out.append(sheet)
 	return out
 
 # Retrato da UI: corpo + peças, parado de frente
-static func portrait(species: String, stage: int, element: String, equip = null, outfit: String = "") -> Texture2D:
+static func portrait(species: String, stage: int, element: String, equip = null, outfit: String = "", look: Dictionary = {}) -> Texture2D:
 	if not equip is Dictionary:
 		equip = starter_equip(species)
-	return SpriteLibrary.portrait(body_id(species, stage, element, outfit), layer_ids(species, stage, element, equip, outfit))
+	return SpriteLibrary.portrait(body_id(species, stage, element, outfit, equip), layer_ids(species, stage, element, equip, outfit, look),
+		Aparencia.tabela(species, look))
 
-# Quem equipa nasce com uma arma simples (o mago, com cajado e chapéu);
-# seres místicos não equipam nada
-static func starter_equip(species: String) -> Dictionary:
-	match species:
-		"dude": return {"weapon": ItemConfig.ID.IRON_SWORD}
-		"anao": return {"weapon": ItemConfig.ID.AXE}
-		"mage": return {"weapon": ItemConfig.ID.OAK_STAFF, "helmet": ItemConfig.ID.WIZARD_HAT}
+# Ninguém nasce equipado: o jogador começa sem arma, sem armadura e sem roupa
+# especial; tudo vem do mundo (achar, comprar, ganhar)
+static func starter_equip(_species: String) -> Dictionary:
 	return {}

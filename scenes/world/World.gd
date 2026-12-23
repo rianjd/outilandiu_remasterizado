@@ -19,6 +19,7 @@ var tile_set: TileSet             # TileSet único de todos os chunks
 var work_spots: Node2D
 var _spot_nodes := {}             # chunk -> [ChoppableTree/FarmPlot]
 var _spot_state := {}             # posição -> msec da derrubada / grow do canteiro
+var _open_air: Node2D
 var _loading_complete := false
 
 signal loading_complete
@@ -27,7 +28,9 @@ func _ready() -> void:
 	add_to_group("world")
 	y_sort_enabled = true          # jogador, inimigos e objetos do mapa por profundidade
 	_setup_tilemap()
-	AmbientFx.add_leaves(player)  # folhas soltas ao vento
+	_open_air = Node2D.new()      # folhas soltas ao vento: seguem o jogador, só ao ar livre
+	player.add_child(_open_air)
+	AmbientFx.add_leaves(_open_air)
 	if GameData.is_loaded:
 		_setup()
 	else:
@@ -53,11 +56,20 @@ func _setup() -> void:
 		mine.name = "MineSite"
 		add_child(mine)
 		move_child(mine, work_spots.get_index())       # chão da mina abaixo de quem anda
-		mine.setup(work_spots, streamer.ground_material, quests)
+		mine.setup(work_spots, streamer.ground_material, quests, day_night.lights)
 		var door := mine.make_door(self)
 		if door:
 			extra_buildings[door.building_id] = {"id": door.building_id, "door": door.position, "use": "mine"}
 			add_child(door)
+	var hints := PointHints.new()
+	hints.name = "PointHints"
+	hud.add_child(hints)
+	hud.move_child(hints, 0)       # atrás das barras e dos botões
+	hints.setup(self, player)
+	var caption := Caption.new()
+	caption.name = "Caption"
+	hud.add_child(caption)
+	caption.setup(player)
 	var journal := QuestJournal.new()
 	add_child(journal)
 	journal.setup(quests)
@@ -136,6 +148,7 @@ func _make_doors() -> void:
 		var d := BuildingDoor.new()
 		d.building_id = b.id
 		d.use = str(b.get("use", "house"))
+		d.shop = str(b.get("shop", ""))
 		d.world = self
 		d.position = b.door
 		d.name = "Door_" + str(b.id)
@@ -159,7 +172,7 @@ func open_door(bid: String, seconds := 1.0) -> void:
 
 func house_node(base: Vector2) -> PackSprite:
 	for c in work_spots.get_children():
-		if c is PackSprite and c.sheet_id == "houses" and c.position.distance_to(base) < 2.0:
+		if c is PackSprite and c.has_door() and c.position.distance_to(base) < 2.0:
 			return c
 	return null
 
@@ -171,7 +184,8 @@ func outside_position() -> Vector2:
 # Regra única (menu F1, cela, cama no futuro): não dorme com inimigo por perto;
 # escurece, pula até a hora de acordar, recupera a vida e registra no PlayerLog
 # ("sleep" com lugar e tag "dormiu"): o que aconteceu no mundo enquanto ele
-# dormia continua valendo pelo dia (WorldMemory.knows conta dias).
+# dormia continua valendo pelo dia (WorldMemory.knows conta dias). `at`: onde
+# acorda (INF = onde estava).
 const SLEEP_WAKE_HOUR := 6.0
 const SLEEP_ENEMY_RANGE := 420.0
 var _sleeping := false
@@ -184,7 +198,7 @@ func can_sleep() -> String:
 			return "Não dá pra dormir com inimigos por perto."
 	return ""
 
-func sleep(wake := SLEEP_WAKE_HOUR, msg := "Você dormiu até o amanhecer.", why := "rest") -> bool:
+func sleep(wake := SLEEP_WAKE_HOUR, msg := "Você dormiu até o amanhecer.", why := "rest", at := Vector2.INF) -> bool:
 	var no := can_sleep()
 	if no != "":
 		get_tree().call_group("hud", "show_toast", no)
@@ -194,6 +208,8 @@ func sleep(wake := SLEEP_WAKE_HOUR, msg := "Você dormiu até o amanhecer.", why
 	var from_hour: float = day_night.hour
 	await Transition.fade_out()
 	day_night.advance_to_hour(wake)
+	if at != Vector2.INF:
+		player.global_position = at
 	player.set("health", player.get("max_health"))
 	PlayerLog.add("sleep", {"why": why, "from_day": from_day, "from_hour": from_hour,
 		"hours": float(day_night.day_number() - from_day) * 24.0 + day_night.hour - from_hour,
@@ -221,15 +237,14 @@ func enter_building(bid: String) -> void:
 	interior = MineInterior.new(b, npc_manager) if str(b.get("use", "")) == "mine" else Interior.new(b, npc_manager)
 	add_child(interior)
 	day_night.ambient_override = interior.ambient
+	day_night.indoor_night = interior.night
 	_set_world_active(false)
 	var cam := player.get_node_or_null("Camera2D") as Camera2D
 	if cam:
 		_cam_limits = [cam.limit_left, cam.limit_top, cam.limit_right, cam.limit_bottom]
-		cam.limit_left = -10000000
-		cam.limit_top = -10000000
-		cam.limit_right = 10000000
-		cam.limit_bottom = 10000000
 	player.global_position = interior.entry + Vector2(0, 12)
+	_frame_room()
+	interior.comodo_changed.connect(_frame_room)
 	if cam:
 		cam.reset_smoothing()
 	interior.exit_requested.connect(exit_building, CONNECT_ONE_SHOT)
@@ -237,6 +252,19 @@ func enter_building(bid: String) -> void:
 	await _player_door_anim(Vector2(0, -12), true)
 	interior.arm()
 	_entering = false
+
+# A câmera fica no cômodo do jogador: o que cabe na tela aparece inteiro e centralizado
+func _frame_room() -> void:
+	var cam := player.get_node_or_null("Camera2D") as Camera2D
+	if cam == null:
+		return
+	var room := interior.rect()
+	var spare := ((cam.get_viewport_rect().size / cam.zoom - room.size) / 2.0).max(Vector2.ZERO)
+	room = room.grow_individual(spare.x, spare.y, spare.x, spare.y)
+	cam.limit_left = floori(room.position.x)
+	cam.limit_top = floori(room.position.y)
+	cam.limit_right = ceili(room.end.x)
+	cam.limit_bottom = ceili(room.end.y)
 
 func exit_building() -> void:
 	if interior == null or _entering:
@@ -248,6 +276,7 @@ func exit_building() -> void:
 	interior.queue_free()
 	interior = null
 	day_night.ambient_override = Color(0, 0, 0, 0)
+	day_night.indoor_night = Color(0, 0, 0, 0)
 	_set_world_active(true)
 	var cam := player.get_node_or_null("Camera2D") as Camera2D
 	if cam and _cam_limits.size() == 4:
@@ -285,7 +314,7 @@ func _player_door_anim(move: Vector2, appear: bool) -> void:
 # Esconde e pausa o mundo lá fora (mapa, objetos, NPCs, inimigos, spawner)
 func _set_world_active(on: bool) -> void:
 	if not on:
-		_paused_nodes = [streamer, work_spots, npc_manager, enemy_spawner]
+		_paused_nodes = [streamer, work_spots, npc_manager, enemy_spawner, _open_air]
 		var root = npc_manager.get("_npc_root")
 		if root:
 			_paused_nodes.append(root)
@@ -348,6 +377,7 @@ func _setup_tilemap() -> void:
 	if not streamer.setup(_world_dir(), player):
 		return
 	tile_set = streamer.tile_set
+	player.position = streamer.open_spot(player.position)      # o mapa pode ter mudado desde o save
 	nav.setup(streamer, player)
 	# câmera presa ao tamanho do mundo (que agora pode ter dezenas de milhares de tiles)
 	var cam := player.get_node_or_null("Camera2D") as Camera2D
@@ -373,8 +403,9 @@ func _on_chunk_loaded(coord: Vector2i, layers: Dictionary) -> void:
 			nodes.append(tree)
 		elif o.kind == "house" or o.kind == "prop":
 			var house := PackSprite.new()
-			house.sheet_id = "houses" if o.kind == "house" else str(o.get("s", "props"))
+			house.sheet_id = str(o.get("s", "houses" if o.kind == "house" else "props"))
 			house.variant = str(o.get("v", ""))
+			house.up = float(o.get("up", 0))
 			house.position = o.position
 			work_spots.add_child(house)
 			if day_night.lights and not house.lights().is_empty():

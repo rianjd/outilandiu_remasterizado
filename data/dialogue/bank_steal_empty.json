@@ -1,86 +1,86 @@
 {
-  "intent": "steal_empty",
-  "count": 8,
-  "entries": [
-    {
-      "id": "empty_01",
-      "intent": "steal_empty",
-      "text": "Já levaram tudo de mim hoje.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "empty_02",
-      "intent": "steal_empty",
-      "text": "Minha bolsa está vazia, ladrão.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "empty_03",
-      "intent": "steal_empty",
-      "text": "Não tem mais nada pra roubar.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "empty_04",
-      "intent": "steal_empty",
-      "text": "Você chegou tarde demais.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "empty_05",
-      "intent": "steal_empty",
-      "text": "Já me roubaram uma vez hoje.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "empty_06",
-      "intent": "steal_empty",
-      "text": "Não sobrou nem uma moeda.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "empty_07",
-      "intent": "steal_empty",
-      "text": "Tente outra vez amanhã.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "empty_08",
-      "intent": "steal_empty",
-      "text": "Hoje já pagaram pelo meu descuido.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    }
-  ]
+ "intent": "steal_empty",
+ "count": 8,
+ "entries": [
+  {
+   "id": "empty_01",
+   "intent": "steal_empty",
+   "text": "Já levaram tudo de mim hoje.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "empty_02",
+   "intent": "steal_empty",
+   "text": "Minha bolsa está vazia, ladrão.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "empty_03",
+   "intent": "steal_empty",
+   "text": "Não tem mais nada pra roubar.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "empty_04",
+   "intent": "steal_empty",
+   "text": "Você chegou tarde demais.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "empty_05",
+   "intent": "steal_empty",
+   "text": "Já me roubaram uma vez hoje.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "empty_06",
+   "intent": "steal_empty",
+   "text": "Não sobrou nem uma moeda.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "empty_07",
+   "intent": "steal_empty",
+   "text": "Tente outra vez amanhã.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "empty_08",
+   "intent": "steal_empty",
+   "text": "Hoje já pagaram pelo meu descuido.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  }
+ ]
 }

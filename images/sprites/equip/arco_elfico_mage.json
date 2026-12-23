@@ -2,11 +2,11 @@
  "id": "arco_elfico_mage",
  "cell": [
   80,
-  79
+  78
  ],
  "anchor": [
   40,
-  62
+  61
  ],
  "anims": {
   "idle_down": {
@@ -107,50 +107,50 @@
   },
   "run_down": {
    "row": 16,
-   "frames": 6,
-   "fps": 12,
+   "frames": 8,
+   "fps": 16,
    "loop": true
   },
   "run_down_left": {
    "row": 17,
-   "frames": 6,
-   "fps": 12,
+   "frames": 8,
+   "fps": 16,
    "loop": true
   },
   "run_left": {
    "row": 18,
-   "frames": 6,
-   "fps": 12,
+   "frames": 8,
+   "fps": 16,
    "loop": true
   },
   "run_up_left": {
    "row": 19,
-   "frames": 6,
-   "fps": 12,
+   "frames": 8,
+   "fps": 16,
    "loop": true
   },
   "run_up": {
    "row": 20,
-   "frames": 6,
-   "fps": 12,
+   "frames": 8,
+   "fps": 16,
    "loop": true
   },
   "run_up_right": {
    "row": 21,
-   "frames": 6,
-   "fps": 12,
+   "frames": 8,
+   "fps": 16,
    "loop": true
   },
   "run_right": {
    "row": 22,
-   "frames": 6,
-   "fps": 12,
+   "frames": 8,
+   "fps": 16,
    "loop": true
   },
   "run_down_right": {
    "row": 23,
-   "frames": 6,
-   "fps": 12,
+   "frames": 8,
+   "fps": 16,
    "loop": true
   },
   "dash_down": {

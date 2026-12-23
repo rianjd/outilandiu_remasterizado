@@ -54,10 +54,33 @@ static func from_dict(d: Dictionary) -> NpcState:
 	s.last_seen_playtime = float(d.get("last_seen_playtime", 0.0))
 	return s
 
+# O que este NPC viveu com o jogador: {"type", "day", "x": vezes, "said": dia em
+# que retomou o assunto, ...}. Repetiu no mesmo dia: soma. Lista cheia: sai a
+# lembrança mais leve e mais velha (peso em data/world/boatos.json).
 func remember(event: Dictionary, max_items: int = 20) -> void:
+	for m in memory:
+		if m.get("type") == event.get("type") and int(m.get("day", -1)) == int(event.get("day", -2)):
+			m.merge(event, true)
+			m["x"] = int(m.get("x", 1)) + 1
+			return
 	memory.append(event)
 	if memory.size() > max_items:
-		memory = memory.slice(memory.size() - max_items, memory.size())
+		var out := 0
+		for i in memory.size():
+			if mem_weight(memory[i]) < mem_weight(memory[out]):
+				out = i
+		memory.remove_at(out)
+
+static func mem_weight(m: Dictionary) -> float:
+	return float(WorldMemory.rule({"type": m.get("type", ""), "data": m}).peso)
+
+# A lembrança que pesa mais entre as que ainda não retomou (de outro dia)
+func unspoken(today: int) -> Dictionary:
+	var best := {}
+	for m in memory:
+		if not m.has("said") and m.has("day") and int(m.day) < today and (best.is_empty() or mem_weight(m) >= mem_weight(best)):
+			best = m
+	return best
 
 func relation_label() -> String:
 	if relation_to_player >= 30:

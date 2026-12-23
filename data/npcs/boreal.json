@@ -1,0 +1,1256 @@
+{
+ "version": 1,
+ "village_id": "boreal",
+ "element": "ar",
+ "npcs": [
+  {
+   "id": "boreal_lider",
+   "display_name": "Aeria",
+   "role": "leader",
+   "role_label": "guardiã dos ventos",
+   "species": "vultari",
+   "sex": "f",
+   "age": 58,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.48,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.45,
+    "generosity": 0.54
+   },
+   "values": [
+    "cidade",
+    "palavra",
+    "paz"
+   ],
+   "knowledge": [
+    "village_affairs",
+    "vizinhos",
+    "rotas"
+   ],
+   "limits": [
+    "não abandona a cidade"
+   ],
+   "seed_phrases": [
+    "O vento virou duas vezes antes do almoço. Mandei recolher as flâmulas e as crianças. Nesta ordem estava errado, já corrigi."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "boreal",
+   "_secret": "não consegue mais planar desde uma queda e ninguém foi avisado",
+   "casa": "boreal_b06"
+  },
+  {
+   "id": "boreal_villager_02_branoc",
+   "display_name": "Branoc",
+   "role": "villager",
+   "role_label": "fazedor de flâmulas",
+   "species": "vultari",
+   "sex": "m",
+   "age": 61,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.54,
+    "sociability": 0.82,
+    "honesty": 0.45,
+    "temper": 0.46,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Azul, neve. Vermelha, fique em casa. Amarela, tem visita. Hoje você é amarela, muito prazer."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "boreal",
+   "_secret": "a flâmula preta é para quando for preciso abandonar a cidade",
+   "casa": "boreal_b06"
+  },
+  {
+   "id": "boreal_guard_03_talon",
+   "display_name": "Talon",
+   "role": "guard",
+   "role_label": "mestre dos batedores",
+   "species": "vultari",
+   "sex": "m",
+   "age": 45,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.43,
+    "sociability": 0.51,
+    "honesty": 0.46,
+    "temper": 0.75,
+    "generosity": 0.57
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Pegada fresca na crista norte. Alce. Não é nada. Eu disse que não é nada três vezes, então agora acham que é alguma coisa."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "boreal",
+   "_secret": "errou um relatório por orgulho e um batedor perdeu os dedos",
+   "casa": "boreal_b08"
+  },
+  {
+   "id": "boreal_villager_04_nessa",
+   "display_name": "Nessa",
+   "role": "villager",
+   "role_label": "escrivã dos ventos",
+   "species": "vultari",
+   "sex": "f",
+   "age": 42,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.53,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Escrevo o vento de cada dia. Hoje: forte, com má vontade. Ontem: o mesmo, só que cedo."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": "saia"
+   },
+   "village": "boreal",
+   "_secret": "inventa os dias em que ficou na cama",
+   "casa": "boreal_b08"
+  },
+  {
+   "id": "boreal_villager_05_skir",
+   "display_name": "Skir",
+   "role": "villager",
+   "role_label": "mensageiro",
+   "species": "vultari",
+   "sex": "m",
+   "age": 26,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.51,
+    "sociability": 0.82,
+    "honesty": 0.55,
+    "temper": 0.55,
+    "generosity": 0.57
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fui e voltei antes da sopa esfriar! Duas mensagens, um pacote e um não. O não era para mim. Tudo bem."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "moicano",
+    "outfit": "tunica"
+   },
+   "village": "boreal",
+   "_secret": "guarda os quatro bilhetes",
+   "casa": "boreal_b09"
+  },
+  {
+   "id": "boreal_guard_06_zeph",
+   "display_name": "Zeph",
+   "role": "guard",
+   "role_label": "batedor",
+   "species": "vultari",
+   "sex": "m",
+   "age": 24,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.49,
+    "generosity": 0.51
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Meu irmão entrega mensagem, eu entrego susto. Desço da torre sem fazer barulho. Hoje foram três e um cachorro."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "boreal",
+   "_secret": "não dorme direito desde a queda da corda",
+   "casa": "boreal_b09"
+  },
+  {
+   "id": "boreal_villager_07_irik",
+   "display_name": "Irik",
+   "role": "villager",
+   "role_label": "cortador de gelo",
+   "species": "vultari",
+   "sex": "m",
+   "age": 65,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.44,
+    "sociability": 0.27,
+    "honesty": 0.57,
+    "temper": 0.49,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Gelo azul é antigo. Gelo branco é apressado. Corto o azul. Dura até o verão, para quem tem verão."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "boreal",
+   "_secret": "marca no gelo o nome da esposa, e todo ano ele derrete",
+   "casa": "boreal_b10"
+  },
+  {
+   "id": "boreal_innkeeper_08_wynna",
+   "display_name": "Wynna",
+   "role": "innkeeper",
+   "role_label": "estalajadeira",
+   "species": "vultari",
+   "sex": "f",
+   "age": 50,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.55,
+    "sociability": 0.82,
+    "honesty": 0.44,
+    "temper": 0.75,
+    "generosity": 0.52
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Fecha a porta! Fecha! ...Desculpa. É reflexo. Falo isso até dormindo, até na casa dos outros."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.35,
+     0.5,
+     0.35
+    ]
+   },
+   "village": "boreal",
+   "_secret": "foi abandonada na porta daquela mesma estalagem quando criança",
+   "casa": "boreal_b11",
+   "trabalho": "boreal_b02"
+  },
+  {
+   "id": "boreal_villager_09_kaer",
+   "display_name": "Kaer",
+   "role": "villager",
+   "role_label": "caçador",
+   "species": "vultari",
+   "sex": "m",
+   "age": 53,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.46,
+    "sociability": 0.27,
+    "honesty": 0.57,
+    "temper": 0.48,
+    "generosity": 0.24
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Dois coelhos. Hoje jantamos coelho. Amanhã, conversa sobre coelho."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "boreal",
+   "_secret": "tem dividido a caça com uma família da rua de baixo e diz que errou o tiro",
+   "casa": "boreal_b11"
+  },
+  {
+   "id": "boreal_healer_10_lumi",
+   "display_name": "Lumi",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "vultari",
+   "sex": "f",
+   "age": 44,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.46,
+    "sociability": 0.27,
+    "honesty": 0.45,
+    "temper": 0.51,
+    "generosity": 0.84
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Dedo roxo se esquenta devagar. Perto do fogo, cai. Todo ano eu aviso, todo ano guardo um dedo num pote."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "chanel",
+    "outfit": "tunica"
+   },
+   "village": "boreal",
+   "_secret": "a própria mão dela às vezes esfria demais os doentes, e ela usa luvas por isso",
+   "casa": "boreal_b12",
+   "trabalho": "boreal_b04"
+  },
+  {
+   "id": "boreal_blacksmith_11_rook",
+   "display_name": "Rook",
+   "role": "blacksmith",
+   "role_label": "ferreiro",
+   "species": "vultari",
+   "sex": "m",
+   "age": 39,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.48,
+    "sociability": 0.46,
+    "honesty": 0.46,
+    "temper": 0.75,
+    "generosity": 0.48
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Ferro frio racha se bater depressa. Tenho que cantar para acertar o tempo. Se alguém rir da música eu fecho."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "raspado",
+    "outfit": "tunica"
+   },
+   "village": "boreal",
+   "_secret": "quer adotar uma criança e tem medo de que digam não",
+   "casa": "boreal_b13",
+   "trabalho": "boreal_b05"
+  },
+  {
+   "id": "boreal_merchant_12_suri",
+   "display_name": "Suri",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "vultari",
+   "sex": "f",
+   "age": 36,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.82,
+    "sociability": 0.51,
+    "honesty": 0.3,
+    "temper": 0.53,
+    "generosity": 0.48
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Vendo casaco. Vendo também a frase: vai esfriar. Uma vende a outra."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "rabo",
+    "outfit": ""
+   },
+   "village": "boreal",
+   "_secret": "é ótima em números",
+   "casa": "boreal_b14",
+   "trabalho": "boreal_b01"
+  },
+  {
+   "id": "boreal_villager_13_aren",
+   "display_name": "Aren",
+   "role": "villager",
+   "role_label": "criador de falcões",
+   "species": "vultari",
+   "sex": "m",
+   "age": 38,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.56,
+    "sociability": 0.27,
+    "honesty": 0.57,
+    "temper": 0.5,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fica parado. Ela está decidindo se gosta de você. Pronto. Não gosta. Mas respeita."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "boreal",
+   "_secret": "solta uma por ano e a mulher faz de conta que são fugas",
+   "casa": "boreal_b14"
+  },
+  {
+   "id": "boreal_villager_14_pluma",
+   "display_name": "Pluma",
+   "role": "villager",
+   "role_label": "contadora de penas",
+   "species": "vultari",
+   "sex": "f",
+   "age": 73,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.48,
+    "sociability": 0.82,
+    "honesty": 0.53,
+    "temper": 0.51,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Uma pena por ano de vida. Caem sozinhas. Guardo no cesto. Esta aqui é do ano em que eu fui terrível."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.35,
+     0.5,
+     0.35
+    ]
+   },
+   "village": "boreal",
+   "_secret": "sabe que lhe restam poucas penas e já deu nome de dona a cada uma",
+   "casa": "boreal_b15"
+  },
+  {
+   "id": "boreal_villager_15_frost",
+   "display_name": "Frost",
+   "role": "villager",
+   "role_label": "escultor de neve",
+   "species": "vultari",
+   "sex": "m",
+   "age": 30,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.48,
+    "temper": 0.49,
+    "generosity": 0.54
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fiz a estátua da líder em neve. Ficou igual. Ela passou, olhou e mandou eu tirar o queixo."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "boreal",
+   "_secret": "a pessoa é a escrivã casada e ele tem vergonha disso",
+   "casa": "boreal_b16"
+  },
+  {
+   "id": "boreal_guard_16_neva",
+   "display_name": "Neva",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "vultari",
+   "sex": "f",
+   "age": 28,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.53,
+    "honesty": 0.49,
+    "temper": 0.54,
+    "generosity": 0.43
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Cumprimento a estátua do meu irmão, por engano, desde o inverno passado. Ela responde mais que ele."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.75,
+     0.85,
+     0.95
+    ]
+   },
+   "village": "boreal",
+   "_secret": "nunca viu o mar e tem medo de derreter, embora saiba que é bobagem",
+   "casa": "boreal_b16"
+  },
+  {
+   "id": "boreal_villager_17_yrla",
+   "display_name": "Yrla",
+   "role": "villager",
+   "role_label": "peleteira",
+   "species": "vultari",
+   "sex": "f",
+   "age": 47,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.52,
+    "sociability": 0.47,
+    "honesty": 0.48,
+    "temper": 0.75,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pele de raposa boa e me perguntam se é parente. Vinte anos! Vinte anos a mesma piada!"
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "chanel",
+    "outfit": ""
+   },
+   "village": "boreal",
+   "_secret": "manda dinheiro ao clã e nunca recebeu resposta",
+   "casa": "boreal_b17"
+  },
+  {
+   "id": "boreal_villager_18_edvin",
+   "display_name": "Edvin",
+   "role": "villager",
+   "role_label": "relojoeiro da roda",
+   "species": "vultari",
+   "sex": "m",
+   "age": 56,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.56,
+    "sociability": 0.82,
+    "honesty": 0.5,
+    "temper": 0.55,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Ouviu? A roda de vento fez trac. Ela sempre faz tric. Trac é novo. Não durmo com trac."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair_style": "cacheado",
+    "outfit": "tunica",
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "boreal",
+   "_secret": "já trocou a peça principal por uma de madeira e reza",
+   "casa": "boreal_b18"
+  },
+  {
+   "id": "boreal_villager_19_sólia",
+   "display_name": "Sólia",
+   "role": "villager",
+   "role_label": "padeira",
+   "species": "vultari",
+   "sex": "f",
+   "age": 54,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.46,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.56,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "O pão cresceu! Nesta altura ele cresce um dia sim, seis dias talvez. Hoje é o dia sim, leva um."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.12,
+     0.08
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "boreal",
+   "_secret": "come só as bolachas queimadas para sobrar pão aos outros",
+   "casa": "boreal_b18"
+  },
+  {
+   "id": "boreal_guard_20_kira",
+   "display_name": "Kira",
+   "role": "guard",
+   "role_label": "guarda da torre leste",
+   "species": "vultari",
+   "sex": "f",
+   "age": 31,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.55,
+    "sociability": 0.27,
+    "honesty": 0.57,
+    "temper": 0.53,
+    "generosity": 0.57
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Quatro bilhetes do mesmo mensageiro. Corrigi a ortografia e devolvi os quatro."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "boreal",
+   "_secret": "já ri sozinha quando vê a flâmula do correio",
+   "casa": "boreal_b19"
+  },
+  {
+   "id": "boreal_villager_21_orvar",
+   "display_name": "Orvar",
+   "role": "villager",
+   "role_label": "construtor de ninhos",
+   "species": "vultari",
+   "sex": "m",
+   "age": 68,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.44,
+    "temper": 0.56,
+    "generosity": 0.56
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Casa boa é ninho. Redonda, sem quina. O frio procura quina para morar."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "moicano",
+    "outfit": "tunica"
+   },
+   "village": "boreal",
+   "_secret": "uma das casas dele caiu com neve e ele refez de noite, sem contar aos donos por quê",
+   "casa": "boreal_b20"
+  },
+  {
+   "id": "boreal_villager_22_sigrun",
+   "display_name": "Sigrun",
+   "role": "villager",
+   "role_label": "professora de queda",
+   "species": "vultari",
+   "sex": "f",
+   "age": 63,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.47,
+    "sociability": 0.47,
+    "honesty": 0.44,
+    "temper": 0.75,
+    "generosity": 0.56
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Eu ensino as crianças a cair. Voar é com elas. Joelho dobrado, asa fechada, boca fechada também."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "chanel",
+    "outfit": "tunica"
+   },
+   "village": "boreal",
+   "_secret": "ainda sonha com o irmão no ar",
+   "casa": "boreal_b20"
+  },
+  {
+   "id": "boreal_villager_23_halvar",
+   "display_name": "Halvar",
+   "role": "villager",
+   "role_label": "carregador de lenha",
+   "species": "vultari",
+   "sex": "m",
+   "age": 41,
+   "personality": {
+    "courage": 0.49,
+    "humor": 0.46,
+    "sociability": 0.27,
+    "honesty": 0.51,
+    "temper": 0.47,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "A floresta fica a meio dia. Meio dia para ir, meio dia para voltar, e a lenha dura meio dia."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair_style": "coque",
+    "outfit": "tunica",
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ]
+   },
+   "village": "boreal",
+   "_secret": "tem três crianças que ficaram com a avó no sul e as visita na primavera",
+   "casa": "boreal_b21"
+  },
+  {
+   "id": "boreal_guard_24_asta",
+   "display_name": "Asta",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "vultari",
+   "sex": "f",
+   "age": 35,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.48,
+    "generosity": 0.56
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Bati o recorde! Desci da torre pela corda em sete segundos! A luva pegou fogo. Ainda conta."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "chanel",
+    "outfit": "vestido"
+   },
+   "village": "boreal",
+   "_secret": "a mãe é a professora de queda, e a guarda sabe que ela já não devia subir",
+   "casa": "boreal_b22"
+  },
+  {
+   "id": "boreal_farmer_25_tundra",
+   "display_name": "Tundra",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "vultari",
+   "sex": "f",
+   "age": 48,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.47,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.47,
+    "generosity": 0.84
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Cevada de inverno. Semeia, cobre, reza, esquece. Quando lembra, ela nasceu."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "boreal",
+   "_secret": "guarda sementes para dois anos em um buraco que nem o marido conhece",
+   "casa": "boreal_b07"
+  },
+  {
+   "id": "boreal_farmer_26_egil",
+   "display_name": "Egil",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "vultari",
+   "sex": "m",
+   "age": 51,
+   "personality": {
+    "courage": 0.57,
+    "humor": 0.82,
+    "sociability": 0.54,
+    "honesty": 0.57,
+    "temper": 0.44,
+    "generosity": 0.24
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Minhas cabras têm mais lã que a mercadora. Já fizeram proposta. Para as cabras, não para mim."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "espetado",
+    "outfit": "tunica"
+   },
+   "village": "boreal",
+   "_secret": "dorme no curral nas noites piores, com as cabras em cima",
+   "casa": "boreal_b07"
+  }
+ ]
+}

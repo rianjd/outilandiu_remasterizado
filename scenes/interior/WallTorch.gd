@@ -15,15 +15,7 @@ func _ready() -> void:
 		return
 	add_to_group("interactables")
 	_sprite = AnimatedSprite2D.new()
-	var sf := SpriteFrames.new()
-	sf.set_animation_speed("default", 6.0)
-	var tex: Texture2D = load(Player.TORCH_TILE)
-	for i in 6:
-		var at := AtlasTexture.new()
-		at.atlas = tex
-		at.region = Rect2(i * 16, 0, 16, 24)
-		sf.add_frame("default", at)
-	_sprite.sprite_frames = sf
+	_sprite.sprite_frames = SpriteLibrary.load_character(ItemConfig.held_sheet(ItemConfig.ID.TORCH)).frames
 	_sprite.position = Vector2(0, -8)
 	add_child(_sprite)
 	_sprite.play("default")

@@ -2,20 +2,20 @@ extends Node2D
 class_name VillagerNpc
 # NPC único da vila (sistema vivo, piloto): corpo do SpriteLibrary (mesmas
 # folhas do jogador), rotina por hora (NpcRoutine + places do NpcDef), anda
-# por caminho (NpcNav) e conversa (DialogueBox, via NpcManager).
+# por caminho (NavService) e conversa (DialogueBox, via NpcManager).
 #
 # Sem física: anda pelo caminho do A* (que já desvia de casas e água) e não
 # empurra ninguém. Para quando o jogador chega perto e olha para ele.
 
 const SPEED := 34.0 * MoveConfig.SCALE
 const TALK_RANGE := 30.0          # interação (tecla de interagir)
+const ATTEND_RANGE := 72.0        # idem, com quem está atendendo: o balcão fica no meio
 const NAME_RANGE := 80.0          # mostra o nome
 const BARK_RANGE := 60.0          # fala solta ao passar
 const BARK_COOLDOWN := 75.0
 const STOP_RANGE := 26.0          # jogador colado: para e olha
 const AVOID_HOME_RANGE := 560.0   # tela lotada: até esta distância de casa, volta
 const AVOID_FLEE_STEP := 160.0    # tela lotada: passo para longe da tela
-const STUCK_TIME := 1.0           # parado no caminho por este tempo: contorna
 # combate
 const MAX_HP := 30.0
 const GUARD_HP := 70.0
@@ -31,12 +31,18 @@ const FLEE_SPEED := 64.0 * MoveConfig.SCALE
 var def: NpcDef
 var state: NpcState
 var manager: NpcManager
-var nav: NpcNav                   # grade de caminhos da vila do NPC
+var nav: NavService:              # grade global de caminhos (a mesma dos inimigos)
+	set(v):
+		nav = v
+		if v:
+			v.register(mover)            # entra na multidão junto com a grade
 var element := "fogo"             # elemento da vila (corpo de dragão/fada/mago)
 var body_id := ""                 # folha do corpo resolvida (dude, anao, mage_1, dragon_1_fogo...)
 var outfit := ""                  # roupa opcional (sorteada pelo id do NPC)
 
 var sprite: AnimatedSprite2D
+var work_prop: NpcWorkProp      # vara, feixe, peixe na mão (trabalho da rotina)
+var _work_plot: FarmPlot        # canteiro que muda quando a animação de trabalho acabar
 var _name_label: Label
 var bubble: SpeechBubble
 var _bark_left := 0.0
@@ -45,12 +51,26 @@ var direction := "down"
 var facing_h := "right"
 var block: Dictionary = {}
 var _block_id := ""
-var _path := PackedVector2Array()
-var _goal := Vector2.ZERO
+# Como anda: o NavAgent (mesma regra de todos os corpos: caminho pela grade
+# global, trechos que não se cruzam, passo que não entra em ninguém)
+var mover := NavAgent.new()
+var _path: PackedVector2Array:
+	get: return mover.path
+	set(v): mover.path = v
+var _goal: Vector2:
+	get: return mover.goal
+	set(v): mover.goal = v
+var _stepping_aside: bool:
+	get: return mover.stepping_aside
+	set(v): mover.stepping_aside = v
+var _wait_left: float:
+	get: return mover.wait_left
+	set(v): mover.wait_left = v
 var _act_left := 0.0              # segundos fazendo a ação no lugar
 var _action := ""
 var _point_i := 0
 var inside := false               # em casa (dormindo): some do mapa
+var last_line := ""             # última fala dele na conversa (DialogueBox)
 var talking := false
 var avoid_screen := false         # tela no teto: não entra, recua ou volta para casa
 var _avoid_home := false
@@ -64,8 +84,6 @@ var _hit_cd := 0.0
 var _scan_left := 0.0
 var _flee_left := 0.0
 var _hurt_left := 0.0
-var _stuck_t := 0.0
-var _last_pos := Vector2.ZERO
 var hurtbox: Area2D
 var notice := 0.0                 # desconfiado: tempo vendo o jogador (NpcManager._update_wary)
 var _blink_left := 0.0            # "onde está?": nome pisca
@@ -73,13 +91,20 @@ var _blink_left := 0.0            # "onde está?": nome pisca
 # saiu da cena (morreu, entrou em casa, longe): sai da lista do gerente na hora,
 # para ninguém ler um NPC já liberado
 func _exit_tree() -> void:
+	if mover.nav:
+		mover.nav.unregister(mover)
 	if manager and is_instance_valid(manager):
 		if manager.npcs.get(def.id) == self:
 			manager.npcs.erase(def.id)
 		if manager.focus == self:
 			manager.focus = null
 
+func _init() -> void:
+	mover.goal = Vector2.ZERO
+	mover.body = self
+
 func _ready() -> void:
+	mover.radius = NpcManager.NPC_RADIUS
 	_make_hurtbox()
 	_make_feet()
 	add_to_group("interactables")
@@ -96,40 +121,57 @@ func _ready() -> void:
 func _body_height() -> float:
 	return 30.0
 
+# Folhas que desenham o NPC: {body, body_id, outfit, layers, look}. "body" do json é a
+# espécie do SpriteLibrary (dude, anao, mage, fairy, dragon); quem tem estágio ou
+# elemento usa a folha do 1º estágio no elemento da vila.
+static func look_of(d: NpcDef, elem: String) -> Dictionary:
+	var body := str(d.look.get("body", "dude"))
+	var app := SpeciesConfig.npc_appearance(body, d.sex, d.look, d.id, d.mora_com)   # fixo por NPC
+	var equip := ItemConfig.cabe(d.look.get("equip", {}), body)
+	var bid := SpeciesConfig.body_id(body, 1, elem, app.outfit, equip)
+	if not SpriteLibrary.exists(bid):
+		bid = body
+	if not SpriteLibrary.exists(bid):
+		bid = SpriteLibrary.FALLBACK_ID
+		body = SpriteLibrary.FALLBACK_ID
+	# NPC não conjura nem corta árvore: sem brilho de magia nem machado de lenhador
+	var layers := SpeciesConfig.layer_ids(body, 1, elem, equip, app.outfit, app.look).filter(
+		func(l): return not str(l).begins_with("fx/") and not str(l).begins_with("equip/machado_lenhador"))
+	return {"body": body, "body_id": bid, "outfit": app.outfit, "layers": layers, "look": app.look}
+
 func _build_body() -> void:
 	sprite = AnimatedSprite2D.new()
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(sprite)
-	# "body" do json é a espécie do SpriteLibrary (dude, anao, mage, fairy, dragon);
-	# quem tem estágio/elemento usa a folha do 1º estágio no elemento da vila
-	var body := str(def.look.get("body", "dude"))
-	var app := SpeciesConfig.npc_appearance(body, def.sex, def.look, def.id)   # roupa e cabelo fixos por NPC
-	outfit = app.outfit
-	body_id = SpeciesConfig.body_id(body, 1, element, outfit)
-	if not SpriteLibrary.exists(body_id):
-		body_id = body
-	if not SpriteLibrary.exists(body_id):
-		body_id = "dude"
-		body = "dude"
+	var look := look_of(def, element)
+	var body: String = look.body
+	outfit = look.outfit
+	body_id = look.body_id
 	var chr := SpriteLibrary.load_character(body_id)
 	sprite.sprite_frames = chr.frames
 	sprite.offset = chr.offset
 	sprite.scale = chr.scale
 	if body != "fairy":       # a fada já traz a sombra desenhada
 		GroundShadow.attach(self, sprite, SpeciesConfig.footprint(body).x)
-	var equip := {}
-	var eq: Dictionary = def.look.get("equip", {})
-	for slot in eq:
-		equip[str(slot)] = int(eq[slot])
-	var layers := SpeciesConfig.layer_ids(body, 1, element, equip, outfit, app.hair_style, def.sex)
-	# NPC não conjura nem corta árvore: sem brilho de magia nem machado de lenhador
-	layers = layers.filter(func(l): return not str(l).begins_with("fx/") and not str(l).begins_with("equip/machado_lenhador"))
-	SpriteLibrary.set_layers(sprite, layers)
-	var hair = def.look.get("hair")
-	if hair is Array and hair.size() >= 3:
-		for c in sprite.get_children():
-			if str(c.get_meta(SpriteLibrary.LAYER_META, "")).begins_with("equip/hair_"):
-				c.modulate = Color(float(hair[0]), float(hair[1]), float(hair[2])) * 1.6
+	SpriteLibrary.set_layers(sprite, look.layers)
+	Aparencia.pinta(sprite, body, look.look)
+	var cores := Aparencia.tabela(body, look.look)
+	# olho fechado de quem dorme, por cima do corpo e por baixo do cabelo
+	_lids = Node2D.new()
+	_lids.visible = false
+	_lids.draw.connect(func():
+		for p in chr.lids:
+			_lids.draw_rect(Rect2(p[0], p[1], 1, 1), Aparencia.troca(Color(p[2]), cores)))
+	sprite.add_child(_lids)
+	sprite.move_child(_lids, 0)
+	work_prop = NpcWorkProp.new()
+	work_prop.name = "WorkProp"
+	work_prop.body = sprite
+	work_prop.hands = chr.hands
+	work_prop.res = chr.res
+	work_prop.play = _play
+	add_child(work_prop)
+	sprite.animation_finished.connect(_on_work_anim_done)
 	_play("idle")
 
 func _make_label(text: String, color: Color, size: int) -> Label:
@@ -149,13 +191,14 @@ func _make_label(text: String, color: Color, size: int) -> Label:
 
 # Põe o NPC direto onde ele estaria agora (ao entrar na área, depois de carregar)
 func place_for_hour(hour: float) -> void:
+	mover.stop()                     # larga a viagem de antes: ela saía daqui andando pelo caminho velho
 	block = manager.block_for(def, hour)
 	_block_id = _block_key(block)
 	inside = NpcRoutine.inside_for(def, block)
 	var pts := _points(block)
-	_point_i = absi(hash(def.id)) % pts.size() if pts.size() > 0 else 0   # = NpcManager.virtual_pos
+	_point_i = def.ponto(pts.size()) if pts.size() > 0 else 0   # = NpcManager.virtual_pos
 	if pts.size() > 0:
-		position = nav.nearest_free(pts[_point_i]) if nav else pts[_point_i]
+		position = nav.landing(pts[_point_i], mover) if nav and not _no_balcao() else pts[_point_i]
 	_arrive()
 	_apply_inside()
 
@@ -185,11 +228,17 @@ func _points(b: Dictionary) -> Array:
 	var pts: Array = def.places.get(loc, [])
 	if pts.is_empty():
 		pts = def.places.get("village", def.places.get("home", []))
-	if loc == "home" or loc == "farm" or loc == def.work_loc:
+	if exact_place(def, loc):
 		return pts
 	# cada NPC fica num canto próprio em volta do ponto (vários dividem a praça)
 	var j := _jitter()
 	return pts.map(func(p): return p + j)
+
+# lugares com pontos calculados (porta de casa, canteiro, beira d'água): sem desvio
+const EXACT_LOCS := ["home", "farm", "river"]
+
+static func exact_place(d: NpcDef, loc: String) -> bool:
+	return loc in EXACT_LOCS or loc == d.work_loc
 
 func _jitter() -> Vector2:
 	return jitter_of(def.id)
@@ -198,8 +247,10 @@ static func jitter_of(id: String) -> Vector2:
 	var h := absi(hash(id))
 	return Vector2(float(h % 129) - 64.0, float((h / 129) % 81) - 40.0)
 
-# lavrador no canteiro: planta na terra arada, colhe o trigo maduro
+# lavrador no canteiro: planta na terra arada, colhe o trigo maduro. O canteiro
+# muda no FIM da animação (_on_work_anim_done), como o do jogador.
 func _tend_plot() -> void:
+	_work_plot = null
 	var best: Node2D = null
 	var bd := 24.0
 	for p in get_tree().get_nodes_in_group("farm_tiles"):
@@ -211,10 +262,32 @@ func _tend_plot() -> void:
 		return
 	if best.grow == 0 and _action != "farm_harvest":
 		_action = "farm_plant"
-		best.grow = 1
+		_work_plot = best
 	elif best.grow == 2:
 		_action = "farm_harvest"
-		best.grow = 0
+		_work_plot = best
+
+func _on_work_anim_done() -> void:
+	if _work_plot == null or not is_instance_valid(_work_plot):
+		return
+	var plot: FarmPlot = _work_plot
+	_work_plot = null
+	if plot.npc_work(self, _action):
+		work_prop.carry(NpcWorkProp.carry_texture(CARRY_OF.get(_action, "")))
+
+# o que o NPC leva na mão depois do trabalho (até mudar de bloco da rotina)
+const CARRY_OF := {"farm_harvest": "feixe_trigo"}
+
+# Água mais perto em volta (pescador no rio): 8 direções, do perto para o longe;
+# devolve o ponto da boia (global) ou INF se não há água ao alcance
+const FISH_REACH := [12.0, 20.0, 28.0, 36.0, 44.0]
+func _water_near() -> Vector2:
+	for r: float in FISH_REACH:
+		for i in 8:
+			var p: Vector2 = global_position + Vector2.RIGHT.rotated(i * PI / 4.0) * r
+			if Water.depth_at(self, p) < 0.0:
+				return p + Vector2.RIGHT.rotated(i * PI / 4.0) * 4.0
+	return Vector2.INF
 
 var _in_building := ""   # construção onde entrou (sai pela porta dela)
 
@@ -231,6 +304,10 @@ func _apply_inside() -> void:
 func _process(delta: float) -> void:
 	if def == null or manager == null or _door_busy:
 		return
+	mover.id = def.id
+	mover.solid = not inside
+	mover.yields = not talking and fight_target == null and not _no_balcao()
+	mover.ignore = fight_target if is_instance_valid(fight_target) else null
 	if room:
 		_room_process(delta)
 		return
@@ -246,7 +323,6 @@ func _process(delta: float) -> void:
 		return
 	_unstack(delta)
 	_hit_cd -= delta
-	_make_way_cd -= delta
 	_hurt_left -= delta
 	if _hurt_left > 0.0:
 		return
@@ -274,6 +350,8 @@ func _process(delta: float) -> void:
 
 func _change_block(b: Dictionary) -> void:
 	var was_inside := inside
+	if work_prop:
+		work_prop.carry(null)    # entregou o que carregava (feixe, peixe)
 	block = b
 	_block_id = _block_key(b)
 	var goes_inside := NpcRoutine.inside_for(def, b)
@@ -301,7 +379,7 @@ func _next_point() -> void:
 	if pts.size() > 1:
 		_point_i = (_point_i + 1) % pts.size()
 	var target: Vector2 = pts[_point_i] if pts.size() > 0 else position
-	if pts.size() <= 1:
+	if pts.size() <= 1 and not def.stall:      # na barraca, fica atrás do balcão
 		# um ponto só: dá uma volta curta em volta dele
 		target += Vector2(randf_range(-20, 20), randf_range(-12, 12))
 	_go_to(target)
@@ -314,223 +392,51 @@ func _go_to(target: Vector2) -> void:
 	_stall = 0.0
 	_goal = target
 	_path = nav.path(position, target) if nav else PackedVector2Array([target])
-	if _path.is_empty() and block.has("quest"):
-		_path = PackedVector2Array([target])   # agenda fora da grade da vila: vai reto
 	if _path.is_empty():
-		# sem caminho (área ainda carregando): fica onde está fazendo a ação
+		# sem caminho (a grade ainda montando): fica onde está fazendo a ação
 		_goal = position
 		_arrive()
 
 func _walk(delta: float) -> void:
-	if not _stepping_aside and _yield_scan(delta):
-		return   # esperando o outro passar
-	var next := _path[0]
-	var v := next - position
-	var step := SPEED * delta
-	var r: float = NpcManager.NPC_RADIUS
-	# o destino final já tem alguém parado e estou perto: chegou (ao lado)
-	if _path.size() == 1 and position.distance_to(next) < r * 2.5:
-		var o = manager.npc_at(self, next, r)
-		if o and o._path.is_empty():
-			_path = PackedVector2Array()
-			_arrive()
-			return
-	if v.length() <= step:
-		position = next if _stepping_aside else manager.free_step(self, next, v.length())
-		if position.distance_to(next) < 0.5:
-			_path.remove_at(0)
-			_reset_progress()
-			if _path.is_empty():
-				_arrive()
-		return
+	var st := _walk_status(delta, SPEED, "walk")
+	if st == NavAgent.ARRIVED or st == NavAgent.GAVE_UP:
+		_arrive()
+
+# Um quadro pelo caminho (rotina, escolta, fuga, perseguição: o mesmo passo)
+func _walk_status(delta: float, speed: float, anim: String) -> int:
+	if _path.is_empty():
+		return NavAgent.ARRIVED
 	var before := position
-	# desgrudando: o ponto já é livre e ele ainda está colado no outro: vai reto
-	position = position.move_toward(next, step) if _stepping_aside else manager.free_step(self, next, step)
-	_face_motion(position - before, v, delta)
-	if position.distance_to(before) >= step * 0.3:
+	var v := _path[0] - position
+	var st := mover.follow(delta, speed)
+	if st == NavAgent.WAITING:
+		_play("idle")
+		return st
+	if st == NavAgent.MOVED or st == NavAgent.BLOCKED:
+		_face_motion(position - before, v, delta)
+	if st == NavAgent.MOVED:
 		_stall = 0.0
-		_play("walk")
-	else:
+		_play(anim)
+	elif st == NavAgent.BLOCKED:
 		_stall += delta
 		if _stall >= STALL_IDLE:
 			_play("idle")
-		# quem está parado no meu caminho abre passagem
-		var o = manager.npc_at(self, position + v.normalized() * r, r)
-		if o and o._path.is_empty() and not o.talking and o.fight_target == null:
-			o.make_way(v.normalized())
-	_check_progress(delta, next)
+	return st
 
-# ─── Caminhos que não se cruzam ──────────────────────────────────────────────
-# Cada NPC andando conhece o trecho à frente dos outros (ahead_points). A cada
-# YIELD_SCAN s: se o meu trecho e o de alguém perto se encostam no MESMO
-# instante (os dois andam na mesma velocidade, então ponto i contra ponto i±2;
-# quem vai atrás de outro na mesma direção não conta), o de id menor refaz o
-# caminho UMA vez em volta do trecho do outro (NpcNav.path_avoiding) e segue
-# reto por ele; o outro não muda nada. Sem volta livre: espera parado até o
-# outro passar. NPC parado no meu caminho: desvio dele, qualquer id.
-const PLAN_AHEAD := 64.0      # px do trecho comparado (≈ 2 s andando)
-const PLAN_SAMPLE := 8.0      # px entre pontos do trecho
-const YIELD_SCAN := 0.2
-const YIELD_WAIT := 1.5       # espera no máximo isto (depois o _check_progress contorna)
-const AVOID_CELL := 40.0      # custo da célula do trecho do outro
-const AVOID_SIDE := 8.0       # custo das vizinhas (raio do NPC > meio tile)
-var _scan_t := 0.0
-var _wait_left := 0.0
+# ─── Andar em grupo: NavAgent (regra única de todos os corpos) ────────────────
 
 func is_standing() -> bool:
-	return _path.is_empty() or _wait_left > 0.0
+	return mover.standing()
 
-# Pontos a cada PLAN_SAMPLE px pelo caminho (o 1º é onde está); parado: só ele
-func ahead_points(dist := PLAN_AHEAD) -> PackedVector2Array:
-	var out := PackedVector2Array([position])
-	if is_standing():
-		return out   # parado: ocupa só o lugar dele
-	var prev := position
-	var walked := 0.0
-	var next_at := PLAN_SAMPLE
-	for p in _path:
-		var seg := prev.distance_to(p)
-		while next_at <= walked + seg and next_at <= dist:
-			out.append(prev.move_toward(p, next_at - walked))
-			next_at += PLAN_SAMPLE
-		walked += seg
-		if next_at > dist:
-			break
-		prev = p
-	return out
+func ahead_points(dist := NavAgent.PLAN_AHEAD) -> PackedVector2Array:
+	return mover.ahead_points(dist)
 
-func _collides(mine: PackedVector2Array, theirs: PackedVector2Array) -> bool:
-	var r: float = NpcManager.NPC_RADIUS
-	var still := theirs.size() == 1   # parado: o lugar dele vale para sempre
-	for i in mine.size():
-		if still:
-			if mine[i].distance_to(theirs[0]) < r:
-				return true
-			continue
-		for j in range(maxi(0, i - 2), mini(theirs.size(), i + 3)):
-			if mine[i].distance_to(theirs[j]) < r:
-				return true
-	return false
-
-func _conflict() -> VillagerNpc:
-	var mine := ahead_points()
-	var r: float = NpcManager.NPC_RADIUS
-	for id in manager.npcs:
-		var o = manager.npcs[id]
-		if o == self or not is_instance_valid(o) or not o.visible or o.inside:
-			continue
-		if o.position.distance_to(position) > PLAN_AHEAD * 2.0 + r:
-			continue
-		var standing: bool = o.is_standing()
-		# parado no meu destino: a chegada já trata (para ao lado)
-		if standing and o.position.distance_to(_goal) < r * 2.5:
-			continue
-		# parado e já colado em mim: o _unstack separa
-		if standing and o.position.distance_to(position) < r:
-			continue
-		if _collides(mine, o.ahead_points()):
-			return o
-	return null
-
-# true = esperando (não anda neste quadro)
-func _yield_scan(delta: float) -> bool:
-	if _wait_left > 0.0:
-		_wait_left -= delta
-	_scan_t -= delta
-	if _scan_t > 0.0:
-		return _wait_left > 0.0
-	_scan_t = YIELD_SCAN
-	var o := _conflict()
-	if o == null:
-		if _wait_left > 0.0:
-			_wait_left = 0.0
-			_reset_progress()
-		return false
-	var standing: bool = o.is_standing()
-	if not standing and def.id > o.def.id:
-		return _wait_left > 0.0   # o outro cede
-	if _wait_left > 0.0:
-		return true               # já esperando: continua até o outro passar
-	if nav and _replan_around(o):
-		return false
-	if standing:
-		return false              # sem volta: chega perto e ele abre passagem (make_way)
-	_wait_left = YIELD_WAIT
-	_play("idle")
-	return true
-
-func _replan_around(o: VillagerNpc) -> bool:
-	var costs := {}
-	for p in o.ahead_points(PLAN_AHEAD * 1.5):
-		var c := nav.cell_of(p)
-		for dy in range(-1, 2):
-			for dx in range(-1, 2):
-				var q := c + Vector2i(dx, dy)
-				costs[q] = maxf(float(costs.get(q, 0.0)), AVOID_CELL if q == c else AVOID_SIDE)
-	costs.erase(nav.cell_of(position))   # de onde saio não pesa
-	var np := nav.path_avoiding(position, _goal, costs)
-	if np.is_empty():
-		return false
-	var old := _path
-	_path = np
-	if _collides(ahead_points(), o.ahead_points()):
-		_path = old
-		return false
-	_reset_progress()
-	return true
-
-# Progresso real até o próximo ponto (não só "se mexeu": andar em volta de
-# outro NPC se mexe e não chega). Sem chegar 4 px mais perto em 1 s: contorna
-# por um lado; depois de 3 contornos, desiste e faz a ação onde está.
-var _detours := 0
-var _prog_d := INF
-var _prog_t := 0.0
-func _reset_progress() -> void:
-	_prog_d = INF
-	_prog_t = 0.0
-
-func _check_progress(delta: float, next: Vector2) -> void:
-	var d := position.distance_to(next)
-	if d < _prog_d - 4.0:
-		_prog_d = d
-		_prog_t = 0.0
-		return
-	_prog_t += delta
-	if _prog_t < 1.0:
-		return
-	_reset_progress()
-	_detours += 1
-	if _detours > 3:
-		_detours = 0
-		_path = PackedVector2Array()
-		_goal = position
-		_arrive()
-		return
-	var dir := (next - position).normalized()
-	var r: float = NpcManager.NPC_RADIUS
-	# lado fixo por NPC (os dois de um encontro de frente vão para lados opostos)
-	var first := PI * 0.5 if absi(hash(def.id)) % 2 == 0 else -PI * 0.5
-	for side in [first, -first]:
-		var detour: Vector2 = position + dir.rotated(side) * r * 1.6 + dir * r
-		if (nav == null or nav.walkable(detour)) and not manager._blocked_by_npc(self, detour):
-			_path.insert(0, detour)
-			return
-
-# Parado no caminho de alguém: dá um passo para o lado (perpendicular a quem
-# vem), sem largar a ação.
-var _make_way_cd := 0.0
 func make_way(from_dir: Vector2) -> void:
-	if _make_way_cd > 0.0:
-		return
-	_make_way_cd = 1.5
-	var r: float = NpcManager.NPC_RADIUS
-	var first := PI * 0.5 if absi(hash(def.id)) % 2 == 0 else -PI * 0.5
-	for side in [first, -first]:
-		var t: Vector2 = position + from_dir.rotated(side) * r * 1.4
-		if (nav == null or nav.walkable(t)) and not manager._blocked_by_npc(self, t):
-			_path = PackedVector2Array([t])
-			_goal = t
-			return
+	mover.make_way(from_dir)
+
+# Atendendo na barraca: quem passa é que desvia, ele não larga o balcão
+func _no_balcao() -> bool:
+	return def.stall and str(block.get("location", "")) == def.work_loc
 
 var _crowd_tries := 0
 
@@ -540,6 +446,9 @@ func _arrive() -> void:
 		_goal = position
 		_play("idle")
 		return
+	if room:
+		_room_arrive()
+		return
 	if avoid_screen:
 		if _avoid_home:
 			_enter_home()
@@ -548,14 +457,14 @@ func _arrive() -> void:
 			_avoid_chosen = false
 		return
 	# alguém já está parado aqui: procura um lugar livre ao lado
-	if _crowd_tries < 4 and manager and manager.crowded(self) and not NpcRoutine.inside_for(def, block):
+	if _crowd_tries < 4 and not _no_balcao() and manager and mover.nav and not mover.nav.near(position, 0.0, mover).is_empty() and not NpcRoutine.inside_for(def, block):
 		_crowd_tries += 1
 		var t := position + Vector2(randf_range(-28, 28), randf_range(-18, 18))
 		_go_to(nav.nearest_free(t) if nav else t)
 		if not _path.is_empty():
 			return
 	_crowd_tries = 0
-	_detours = 0
+	mover._detours = 0
 	_goal = position
 	var acts: Array = block.get("actions", [])
 	_action = str(acts[randi() % acts.size()]) if acts.size() > 0 else ""
@@ -567,7 +476,18 @@ func _arrive() -> void:
 		direction = "up"
 	if str(block.get("location", "")) == "farm":
 		_tend_plot()
-	_play(NpcRoutine.anim_for(_action))
+	var anim := NpcRoutine.anim_for(_action)
+	if anim == "fish":
+		var w := _water_near()
+		if w != Vector2.INF:
+			_face(w)
+			work_prop.start_fishing(w - global_position)
+			_act_left = randf_range(FISH_TIME.x, FISH_TIME.y)
+			return
+		anim = "idle"      # sem água ao alcance: fica olhando
+	_play(anim)
+
+const FISH_TIME := Vector2(40.0, 90.0)   # pescar fica mais tempo no mesmo lugar
 
 
 # ─── Tela lotada: não andar para a tela (recua ou volta para casa) ───────────
@@ -622,8 +542,6 @@ func _home_point() -> Vector2:
 func _set_avoid_path(target: Vector2) -> void:
 	_goal = target
 	_path = nav.path(position, target) if nav else PackedVector2Array([target])
-	if _path.is_empty() and block.has("quest"):
-		_path = PackedVector2Array([target])   # agenda fora da grade da vila: vai reto
 	if _path.is_empty():
 		if target == position or target == _home_point():
 			_goal = position
@@ -832,8 +750,15 @@ func current_action() -> String:
 func interact_label() -> String:
 	return "Falar com " + (def.display_name if bool(state.flags.get("introduced", false)) else def.role_label.to_lower())
 
+# No posto de trabalho (barraca na rua, balcão ou bancada da sala) ele atende de longe
+func attending() -> bool:
+	return _no_balcao() or (room != null and def.work_building == str(room.building.get("id", "")))
+
+func talk_range() -> float:
+	return ATTEND_RANGE if attending() else TALK_RANGE
+
 func can_interact(player: Node2D) -> bool:
-	return visible and not inside and not talking and global_position.distance_to(player.global_position) < TALK_RANGE
+	return visible and not inside and not talking and global_position.distance_to(player.global_position) < talk_range()
 
 func interact(player: Node2D) -> void:
 	_face(player.global_position)
@@ -859,39 +784,9 @@ func _make_feet() -> void:
 # animação de andar e virado para onde vai), nunca empurrado parado.
 func _unstack(_delta: float) -> void:
 	if not _path.is_empty() or fight_target != null or _flee_left > 0.0:
-		return   # andando: quem desvia é o caminho (_yield_scan)
-	var push := Vector2.ZERO
-	var r: float = NpcManager.NPC_RADIUS - 3.0   # folga: não briga com o desvio
-	for id in manager.npcs:
-		var o = manager.npcs[id]
-		if o == self or not is_instance_valid(o) or not o.visible or o.inside:
-			continue
-		var v: Vector2 = position - o.position
-		var d := v.length()
-		if d < r:
-			push += (v / d if d > 0.01 else Vector2.from_angle(float(absi(hash(def.id)) % 360) * PI / 180.0)) * (r - d)
-	var p = manager.player
-	if p and is_instance_valid(p):
-		var v: Vector2 = global_position - p.global_position
-		var d := v.length()
-		if d < r and fight_target != p:
-			push += (v / d if d > 0.01 else Vector2.DOWN) * (r - d)
-	if push == Vector2.ZERO:
-		return
-	if push.length() < 1.0:
-		return
-	var away := push.normalized()
-	for ang in [0.0, 0.6, -0.6, 1.2, -1.2]:
-		var t: Vector2 = position + away.rotated(ang) * NpcManager.NPC_RADIUS
-		if (nav == null or nav.walkable(t)) and not manager._blocked_by_npc(self, t):
-			_path = PackedVector2Array([t])
-			_goal = t   # o lugar novo vira o lugar dele (não volta para o antigo)
-			_stepping_aside = true
-			return
-
-# Passo para o lado (desgrudar): ao chegar só para, sem a lógica de chegada
-# (lotação, ação nova), senão o passo vira um vai-e-volta
-var _stepping_aside := false
+		return   # andando: quem desvia é o caminho (NavAgent.yield_scan)
+	if not _no_balcao():
+		mover.unstack()
 
 # ─── Combate: vida, guardas, fuga ──────────────────────────────────────────
 
@@ -979,41 +874,29 @@ func _fall(by_player: bool) -> void:
 # Anda até o líder; espera se o jogador fica para trás e manda ele andar.
 const ESCORT_WAIT_DIST := 180.0
 const ESCORT_REPATH_TIME := 0.5
-const ESCORT_STUCK_TIME := 0.7
 var _escort_repath_left := 0.0
-var _escort_stuck_left := 0.0
 
 var escort_slot := 0   # 0 = guarda da frente; 1 = o de trás (cede passagem)
 
 # Travado: passo para o lado num ponto livre (nunca atravessa outro NPC).
-func _escort_sidestep(dir: Vector2) -> void:
-	var r: float = NpcManager.NPC_RADIUS
-	var first := PI * 0.5 if escort_slot == 0 else -PI * 0.5
-	for k in [1.0, 1.6]:
-		for side in [first, -first, first * 0.5, -first * 0.5]:
-			var t: Vector2 = position + dir.rotated(side) * r * k
-			if (nav == null or nav.walkable(t)) and not manager._blocked_by_npc(self, t):
-				_path.insert(0, t)
-				return
-
 func start_escort(target: Vector2, slot: int = 0) -> void:
 	escort_slot = slot
+	mover.priority = 3 - slot        # escolta passa; o 1º guarda antes do 2º
 	fight_target = null
 	_flee_left = 0.0
 	_escort_wait = 0.0
 	_escort_repath_left = 0.0
-	_escort_stuck_left = 0.0
 	escort_to = target
 	_goal = target
 	_path = nav.path(position, nav.nearest_free(target)) if nav else PackedVector2Array([target])
 
 func stop_escort() -> void:
 	escort_to = Vector2.INF
+	mover.priority = 0
 	_path = PackedVector2Array()
 	_goal = Vector2.ZERO
 	_escort_wait = 0.0
 	_escort_repath_left = 0.0
-	_escort_stuck_left = 0.0
 	_block_id = ""        # volta para a rotina no próximo quadro
 
 func escort_arrived() -> bool:
@@ -1030,61 +913,20 @@ func _escort_step(delta: float) -> void:
 			say(manager._line_or(self, "guard_escort_wait", ["Anda! Por aqui.", "Não fique para trás.", "Siga-me. Sem gracinha."]), 2.0)
 		return
 	_escort_wait = 0.0
-	if escort_arrived() or _path.is_empty():
-		if escort_arrived():
-			_face(pp)
-			_play("idle")
-			return
-		# A rota pode desaparecer quando o chunk/nav é reconstruído ou quando
-		# os dois guardas se bloqueiam. Recalcula periodicamente e usa um avanço
-		# curto como último recurso para não deixar a escolta congelada.
-		_escort_repath_left -= delta
-		if _escort_repath_left <= 0.0:
-			_escort_repath_left = ESCORT_REPATH_TIME
-			var target := nav.nearest_free(escort_to) if nav else escort_to
-			_path = nav.path(position, target) if nav else PackedVector2Array([target])
-		if _path.is_empty():
-			var fallback := escort_to - position
-			if fallback.length() > 1.0:
-				var step := SPEED * 1.2 * delta
-				position = position.move_toward(escort_to, step)
-				_set_dir(fallback)
-				_play("walk")
-			else:
-				_play("idle")
-			return
+	if escort_arrived():
 		_face(pp)
 		_play("idle")
 		return
-	var next := _path[0]
-	var v := next - position
-	var step := SPEED * 1.2 * delta
-	if v.length() <= step:
-		position = next
-		_path.remove_at(0)
-	else:
-		var before := position
-		position = manager.separated_step(self, next, step)
-		if position.distance_to(before) < 0.1:
-			# quem está no caminho abre passagem (a escolta tem prioridade);
-			# o 2º guarda espera o 1º passar em vez de empurrar
-			var r: float = NpcManager.NPC_RADIUS
-			var o = manager.npc_at(self, position + v.normalized() * r, r)
-			if o and o.escort_to != Vector2.INF:
-				if escort_slot < o.escort_slot:
-					o._make_way_cd = 0.0
-					o.make_way(v.normalized())
-			elif o and not o.talking:
-				o._make_way_cd = 0.0
-				o.make_way(v.normalized())
-			_escort_stuck_left += delta
-			if _escort_stuck_left >= ESCORT_STUCK_TIME:
-				_escort_stuck_left = 0.0
-				_escort_sidestep(v.normalized())
-		else:
-			_escort_stuck_left = 0.0
-		_face_motion(position - before, v, delta)
-	_play("walk")
+	if _path.is_empty():
+		# rota sumiu (grade trocou, desistiu de um contorno): refaz de tempos em tempos
+		_escort_repath_left -= delta
+		if _escort_repath_left <= 0.0:
+			_escort_repath_left = ESCORT_REPATH_TIME
+			_path = nav.path(position, nav.nearest_free(escort_to)) if nav else PackedVector2Array([escort_to])
+		_face(pp)
+		_play("idle")
+		return
+	_walk_status(delta, SPEED * 1.2, "walk")
 
 func _engage(t: Node2D) -> void:
 	if fight_target == null:
@@ -1094,6 +936,7 @@ func _engage(t: Node2D) -> void:
 
 func _flee_from(from: Vector2) -> void:
 	_flee_left = 2.5
+	mover.priority = 1
 	var away := (position - from).normalized()
 	if away == Vector2.ZERO:
 		away = Vector2.from_angle(randf() * TAU)
@@ -1104,6 +947,7 @@ func _flee_from(from: Vector2) -> void:
 # testemunha corre até o guarda para denunciar
 func run_to(target: Vector2) -> void:
 	_flee_left = 6.0
+	mover.priority = 1
 	_goal = target
 	_path = nav.path(position, nav.nearest_free(target)) if nav else PackedVector2Array([target])
 
@@ -1117,20 +961,10 @@ func _combat_step(delta: float) -> bool:
 		return _guard_step(delta)
 	if _flee_left > 0.0:
 		_flee_left -= delta
-		if not _path.is_empty():
-			var next := _path[0]
-			var v := next - position
-			if v.length() <= FLEE_SPEED * delta:
-				position = next
-				_path.remove_at(0)
-			else:
-				var before := position
-				position = manager.separated_step(self, next, FLEE_SPEED * delta)
-				_face_motion(position - before, v, delta)
-			_play("walk")
-		else:
+		if _walk_status(delta, FLEE_SPEED, "walk") == NavAgent.ARRIVED:
 			_flee_left = 0.0
 		if _flee_left <= 0.0:
+			mover.priority = 0
 			_go_to(_goal if _goal != Vector2.ZERO else position)
 		return true
 	return false
@@ -1178,18 +1012,23 @@ func _guard_step(delta: float) -> bool:
 	var t = fight_target
 	if not _target_alive(t) or position.distance_to(_fight_home) > GUARD_LEASH:
 		fight_target = null
+		mover.priority = 0
 		_go_to(_fight_home)
 		return false
 	var tp: Vector2 = t.global_position
 	var d := position.distance_to(tp)
 	_face(tp)
 	if d > GUARD_REACH:
-		position = manager.separated_step(self, tp, GUARD_SPEED * delta)
-		_play("run")   # perseguindo: corre (sem folha de correr, anda)
+		# perseguindo: o mesmo passo de todos; refaz o caminho quando o alvo anda
+		if _path.is_empty() or _goal.distance_to(tp) > NavAgent.GOAL_MOVED:
+			mover.go(tp)
+		mover.priority = 1
+		_walk_status(delta, GUARD_SPEED, "run")   # corre (sem folha de correr, anda)
+		_face(tp)
 		return true
 	if _hit_cd <= 0.0:
 		_hit_cd = GUARD_COOLDOWN
-		_play("attack")
+		_play(ItemConfig.attack_anim(int(def.look.get("equip", {}).get("weapon", 0))))
 		t.call("take_damage", GUARD_DAMAGE, self)   # Player e Enemy: (dano, quem)
 	elif _hit_cd < GUARD_COOLDOWN - 0.45:
 		_play("idle")
@@ -1198,75 +1037,121 @@ func _guard_step(delta: float) -> bool:
 
 # ─── Dentro de um interior (Interior.gd) ─────────────────────────────────────
 # Cópia do NPC que aparece na sala enquanto a rotina diz que ele está nesta
-# construção: fica parado ou dá uns passos, conversa normalmente e, quando a
+# construção. Cada ação do bloco tem um ponto na sala (NpcRoutine.spots_for →
+# Interior.claim: balcão, bigorna, cama...): ele anda até lá pela grade da sala,
+# faz a ação virado para onde o ponto manda e só sai quando a ação seguinte pede
+# outro ponto (deitado: quando o bloco acaba). Conversa normalmente. Quando a
 # rotina manda sair, vai até o tapete e some pela porta.
+const ROOM_ACT_TIME := Vector2(8.0, 20.0)
 var room = null                     # Interior
-var _room_goal := Vector2.INF
-var _room_wait := 0.0
+var _room_spot := {}                # ponto dele (Interior.claim)
 var _room_check := 1.0
 var _room_leaving := false
+var _lying := false
+var _lids: Node2D
 
 func enter_room(r, from_door: bool) -> void:
 	room = r
+	nav = r.nav
 	inside = false
 	visible = true
-	_path = PackedVector2Array()
-	if from_door:
-		# acabou de entrar: aparece na soleira subindo
-		global_position = r.door_point()
-		_door_busy = true
-		modulate.a = 0.0
-		direction = "up"
-		_play("walk")
-		var tw := create_tween().set_parallel(true)
-		tw.tween_property(self, "position", r.door_point() - Vector2(0, 26), DOOR_TIME * 2.0)
-		tw.tween_property(self, "modulate:a", 1.0, DOOR_TIME)
-		await tw.finished
-		_door_busy = false
-		_room_wait = randf_range(0.5, 2.0)
-	else:
-		global_position = r.free_spot(self)
-		direction = ["down", "left", "right"][randi() % 3]
-		_play("idle")
-		_room_wait = randf_range(1.0, 6.0)
+	_act_left = 0.0
+	if not from_door:
+		_choose_room_spot()         # já estava lá
+		position = _room_spot.pos
+		_room_arrive()
+		return
+	# acabou de entrar: aparece na soleira subindo
+	position = r.door_point()
+	_door_busy = true
+	modulate.a = 0.0
+	direction = "up"
+	_play("walk")
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(self, "position", r.door_point() - Vector2(0, 26), DOOR_TIME * 2.0)
+	tw.tween_property(self, "modulate:a", 1.0, DOOR_TIME)
+	await tw.finished
+	_door_busy = false
+
+func _choose_room_spot() -> void:
+	block = manager.block_for(def, manager.hour())
+	_block_id = _block_key(block)
+	var acts: Array = block.get("actions", [])
+	_action = str(acts.pick_random()) if not acts.is_empty() else ""
+	var bid := str(room.building.get("id", ""))
+	var guest := manager.is_room_guest(def.id, bid)
+	talking = talking or guest      # convidado espera parado quem vem falar com ele
+	_room_spot = room.claim(self, NpcRoutine.spots_for(_action, def.work_building == bid, guest))
 
 func _room_process(delta: float) -> void:
 	_update_player_proximity(delta)
 	_hit_cd -= delta
 	_hurt_left -= delta
+	_lids.visible = _lying and not talking
 	if talking or _hurt_left > 0.0 or not state.alive:
 		return
 	_room_check -= delta
-	if _room_check <= 0.0 and not _room_leaving and not manager.is_room_guest(def.id, str(room.building.get("id", ""))):
+	if _room_check <= 0.0 and not _room_leaving:
 		_room_check = 1.0
 		var b: Dictionary = manager.block_for(def, manager.hour())
 		if not NpcRoutine.inside_for(def, b) or NpcRoutine.building_for(def, b) != room.building.get("id", ""):
 			_room_leaving = true
-			_room_goal = room.door_point() - Vector2(0, 14)
-	if _room_goal == Vector2.INF:
-		_room_wait -= delta
-		if _room_wait <= 0.0:
-			_room_goal = room.free_spot(self)
+			room.release(self)
+			_room_go(room.door_point() - Vector2(0, 14))
+		elif _block_key(b) != _block_id:
+			_act_left = 0.0
+	if not _path.is_empty():
+		_walk(delta)
 		return
-	var v := _room_goal - global_position
-	var step := SPEED * delta
-	if v.length() <= step:
-		global_position = _room_goal
-		_room_goal = Vector2.INF
+	_act_left -= delta
+	if _act_left <= 0.0:
+		_choose_room_spot()
+		if position.is_equal_approx(_pillow() if _lying else _room_spot.pos):
+			_room_arrive()          # mesmo posto: continua nele
+		else:
+			_room_go(_room_spot.pos)
+	elif _player_close() and not _lying:
+		_face(manager.player.global_position)
 		_play("idle")
-		_room_wait = randf_range(3.0, 9.0)
-		if _room_leaving:
-			_leave_room()
+	else:
+		_room_pose()
+
+# Pela grade da sala até o ponto exato (o último trecho sai do centro do tile)
+func _room_go(target: Vector2) -> void:
+	if _lying:
+		_lying = false
+		_lids.visible = false
+		position = nav.nearest_free(position)     # levanta ao lado da cama
+	mover.go(target)
+	if mover.path.is_empty() or mover.path[-1] != target:
+		mover.path.append(target)
+
+func _room_arrive() -> void:
+	if _room_leaving:
+		_leave_room()
 		return
-	var nxt := global_position + v.normalized() * step
-	if room.blocked(self, nxt) and not _room_leaving:
-		_room_goal = Vector2.INF   # alguém no caminho: fica e tenta outro lugar depois
-		_play("idle")
-		_room_wait = randf_range(1.0, 3.0)
-		return
-	global_position = nxt
-	_set_dir(v)
-	_play("walk")
+	# cedeu passagem ou desistiu no caminho: tenta de novo daqui a pouco
+	_act_left = 1.0
+	if _lying or position.distance_to(_room_spot.pos) < 8.0:
+		_act_left = randf_range(ROOM_ACT_TIME.x, ROOM_ACT_TIME.y)
+		if _room_spot.lie != Vector2.INF:
+			_lying = true                         # a coberta é desenhada por cima
+			position = _pillow()
+			_act_left = INF
+	_room_pose()
+
+# Virado como o ponto manda; quem dorme fica parado no 1º quadro, de olho fechado
+func _room_pose() -> void:
+	direction = _room_spot.dir
+	_play(NpcRoutine.anim_for(_action))
+	_lids.visible = _lying
+	if _lying:
+		sprite.pause()
+		sprite.frame = 0
+
+# Pés de quem deita: quem é baixo sobe na cama, para o rosto ficar no travesseiro
+func _pillow() -> Vector2:
+	return _room_spot.lie + Vector2(0, minf(0.0, SpriteLibrary.load_character(body_id).body_height - _body_height()))
 
 func _leave_room() -> void:
 	_door_busy = true

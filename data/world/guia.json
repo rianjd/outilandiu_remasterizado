@@ -1,0 +1,18 @@
+{
+  "_doc": "ativos: tipos ligados agora (por enquanto só a mina por dentro; para valer no mundo, pôr os outros tipos aqui). Mancha discreta na borda da tela, na direção de um ponto de interesse (scenes/ui/PointHints.gd). tipos: cor da mancha e alcance em px (-1 = no lugar inteiro, desde a entrada). dentro: pontos de um interior, pelo nome do spot. Os pontos soltos do mundo vêm de world.json (\"points\": id, kind, x, y).",
+  "ativos": ["monolito"],
+  "max": 3,
+  "achou": 72,
+  "forca": 0.5,
+  "tipos": {
+    "mina": {"cor": "7d8fd0", "alcance": 900},
+    "monolito": {"cor": "4da6ff", "alcance": -1},
+    "ruina": {"cor": "d8c79a", "alcance": 800},
+    "pedreira": {"cor": "c9c2b4", "alcance": 800},
+    "acampamento": {"cor": "f0913e", "alcance": 800},
+    "fazenda": {"cor": "d9b84a", "alcance": 800},
+    "mirante": {"cor": "5fc0d9", "alcance": 800},
+    "santuario": {"cor": "7fe0a8", "alcance": 900}
+  },
+  "dentro": {"mina_velha": [{"id": "monolito_mina", "kind": "monolito", "spot": "fundo"}]}
+}

@@ -156,7 +156,7 @@ func _apply(vid: String, ev: Dictionary, day: int, rng: RandomNumberGenerator, c
 	var roles: Array = ev.get("roles", [])
 	var cands: Array = []
 	for d in v.get("npcs", []):
-		if d.role in roles and not _dead(d.id) and not GameData.world_actors.has(d.id):
+		if d.role in roles and npcs.is_alive(d.id) and not GameData.world_actors.has(d.id):
 			cands.append(d)
 	var id := str(ev.id)
 	var fx: Dictionary = ev.get("effects", {})
@@ -183,6 +183,7 @@ func _apply(vid: String, ev: Dictionary, day: int, rng: RandomNumberGenerator, c
 				return {}
 			injure = true          # sem causa ou protegido: só ferimento grave
 			data["severe"] = true
+			data["tag"] = "monster_attack"   # ninguém morreu: a vila não fala em morte
 		else:
 			npcs.kill_by_world(actor.id, cause)
 			data["dead"] = true
@@ -202,7 +203,7 @@ func _apply(vid: String, ev: Dictionary, day: int, rng: RandomNumberGenerator, c
 		if actor.role == "merchant":
 			GameData.village_sim[vid]["no_stock_until"] = day + 2
 	var hour := rng.randf_range(6.0, 21.0)
-	return WorldMemory.record("world_event", data, center, day, hour, [], "")
+	return WorldMemory.record("world_event", data, center, day, hour)
 
 func _injured_recently(id: String, day: int) -> bool:
 	var s = GameData.npc_states.get(id)
@@ -259,10 +260,6 @@ static func food_state(vid: String) -> String:
 static func no_stock(vid: String, today: int) -> bool:
 	return int(GameData.village_sim.get(vid, {}).get("no_stock_until", -1)) >= today
 
-func _dead(id: String) -> bool:
-	var s = GameData.npc_states.get(id)
-	return s is Dictionary and bool(s.get("flags", {}).get("dead", false))
-
 const EVENT_PT := {
 	"harvest_good": "a colheita foi boa", "harvest_bad": "a colheita foi ruim",
 	"animal_killed": "um animal da roça foi morto", "monster_attack": "um monstro atacou a vila",
@@ -272,7 +269,7 @@ const EVENT_PT := {
 	"storm_damage": "uma tempestade causou estragos", "lost_child": "uma criança se perdeu",
 	"merchant_deal": "um mercador fez um bom negócio", "rumor_spread": "um boato correu a vila",
 	"beast_seen": "viram uma fera por perto", "well_poisoned": "o poço foi envenenado",
-	"fire": "houve um incêndio", "hero_helped": "um herói ajudou a vila",
+	"fire": "houve um incêndio", "hero_helped": "um herói ajudou a vila", "new_leader": "a vila tem novo líder",
 }
 
 static func event_text(rec: Dictionary) -> String:
@@ -287,7 +284,7 @@ static func event_text(rec: Dictionary) -> String:
 		t = "nasceu %s, filho de %s" % [str(d.baby_name), str(d.get("actor_name", ""))]
 		return t
 	var who := str(d.get("actor_name", ""))
-	if who != "" and (bool(d.get("injured", false)) or bool(d.get("dead", false)) or str(d.get("event", "")) in ["harvest_good", "harvest_bad", "merchant_deal", "theft"]):
+	if who != "" and (bool(d.get("injured", false)) or bool(d.get("dead", false)) or str(d.get("event", "")) in ["harvest_good", "harvest_bad", "merchant_deal", "theft", "new_leader"]):
 		t += " (%s)" % who
 	return t
 

@@ -6,7 +6,8 @@ Escreve:
                             (normais + versões com neve), 32 px por tile
   images/pack/trees.json  — por variante: região na folha, base do tronco
                             (origem do nó no jogo), linha da copa (vento),
-                            toco correspondente e se é de neve
+                            toco correspondente, se é de neve e a cor das
+                            folhas que caem no corte ("" = árvore seca)
 
 Plants.png: 5 linhas de cor (verde, amarelo, verde-escuro, outono, oliva), cada
 uma com 6 árvores grandes, tocos, arbustos e 2 pinheirinhos. ChoppableTree lê
@@ -15,7 +16,10 @@ o json; build_world.py sorteia as variantes ao plantar a floresta.
 import json
 import os
 
+import numpy as np
 from PIL import Image
+
+import flora
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC = os.path.join(ROOT, "images", "pack", "Plants.png")
@@ -60,11 +64,11 @@ def components(im):
 
 
 def base_of(crop):
-    """Pé do tronco: centro dos pixels opacos nas últimas linhas, 2 px acima do fim."""
+    """Pé do tronco: centro dos pixels cheios (sombra não conta) nas últimas linhas, 2 px acima do fim."""
     w, h = crop.size
     a = crop.getchannel("A").load()
-    bottom = max(y for y in range(h) for x in range(w) if a[x, y])
-    xs = [x for y in range(max(0, bottom - 5), bottom + 1) for x in range(w) if a[x, y]]
+    bottom = max(y for y in range(h) for x in range(w) if a[x, y] >= 200)
+    xs = [x for y in range(max(0, bottom - 5), bottom + 1) for x in range(w) if a[x, y] >= 200]
     return round(sum(xs) / len(xs)), bottom - 2
 
 
@@ -136,6 +140,22 @@ def fm_cells():
     return out
 
 
+EPIC_SRC = os.path.join(ROOT, "assets_src", "epic_rpg", "Props", "Atlas-Props.png")
+# árvores grandes do EPIC RPG (Atlas-Props.png): cor nova; o Epic não tem toco,
+# usa o da árvore parecida (rust, Forgotten Memories: tronco marrom, corte claro)
+EPIC_TREES = [("gold", (9, 1, 112, 185)), ("sage", (137, 1, 240, 185))]
+EPIC_STUMP_OF = "rust_tree0"
+
+
+def epic_cells(cells):
+    if not os.path.exists(EPIC_SRC):
+        return []
+    im = Image.open(EPIC_SRC).convert("RGBA")
+    stump = next((st for m, _, st in cells if m["id"] == EPIC_STUMP_OF), None)
+    return [({"id": f"{col}_tree0", "color": col, "kind": "tree", "size": (r[2] - r[0]) * (r[3] - r[1]),
+              "snow": False}, im.crop(r), stump) for col, r in EPIC_TREES]
+
+
 def main():
     im = Image.open(SRC).convert("RGBA")
     comps = [c for c in components(im) if c[4] > 30]
@@ -157,13 +177,20 @@ def main():
                     cells.append(({"id": f"snow_{kind}{si}", "color": "snow", "kind": kind,
                                    "size": c[4], "snow": True}, snowy(im.crop(c[:4])), stump))
     cells += fm_cells()
+    cells += epic_cells(cells)
+    # flora de cada bioma (tools/world/flora.json): parte das árvores acima
+    fontes = {m["id"]: (np.array(c), base_of(c)) for m, c, _ in cells}
+    toco = np.array(im.crop(next(st for m, _, st in cells if m["id"] == "green_tree0")[:4]))
+    cells += flora.arvores(fontes, toco)
     # folha: uma linha por variante + o toco ao lado (empacotamento simples em prateleiras)
     pad = 2
     sheet_w = 1024
     x = y = shelf = 0
     placed = []
     for meta, crop, stump in cells:
-        if isinstance(stump, tuple) and len(stump) == 2:
+        if isinstance(stump, Image.Image):
+            sc = stump
+        elif isinstance(stump, tuple) and len(stump) == 2:
             sc = stump[0].crop(stump[1][:4])
         else:
             sc = im.crop(stump[:4]) if stump else None
@@ -179,8 +206,10 @@ def main():
     variants = []
     for meta, crop, (cx, cy), sc, (sx, sy) in placed:
         sheet.alpha_composite(crop, (cx, cy))
-        bx, by = base_of(crop)
         v = dict(meta)
+        bx, by = v.pop("base", None) or base_of(crop)
+        a = np.array(crop)
+        v.setdefault("leaf", flora.cor_da_folha(a, flora.e_folha(a)))
         v.update({"rect": [cx, cy, crop.width, crop.height], "base": [bx, by],
                   "canopy_y": canopy_line(crop)})
         if sc:

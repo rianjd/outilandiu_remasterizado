@@ -1,0 +1,3979 @@
+{
+	"_nota": [
+		"O tema do Fluxo nas conversas (scripts/npc/DialogueFlux.gd). Formato em docs/systems/NPC_DIALOGUE_SYSTEM.md.",
+		"visoes: de onde cada NPC olha para isso. Vale a primeira que servir; `parte` = quantos, entre os que servem, têm essa visão.",
+		"povos: como a cultura dele conta a Ruptura. Quem não está aqui não tem versão.",
+		"assuntos: o que o jogador puxa. A pergunta nasce do que ele descobriu; a resposta, de quem ouve. O de cima vem primeiro.",
+		"lendas: o que o NPC solta por conta própria, uma a cada `intervalo` dias (antes e depois da descoberta).",
+		"As respostas que falam do Fluxo só existem depois dela (`requer`). `vale_por`: conta como aquela pergunta já feita a ele.",
+		"estranha: o jogador lembra de outra vida, o NPC não; ele estranha a pergunta sobre a vila dele."
+	],
+	"visoes": [
+		{
+			"id": "magia",
+			"quem": [
+				{
+					"species": [
+						"mage"
+					]
+				},
+				{
+					"role": [
+						"seer"
+					]
+				}
+			]
+		},
+		{
+			"id": "sente",
+			"quem": [
+				{
+					"species": [
+						"umbrali",
+						"aurino",
+						"fairy"
+					]
+				}
+			],
+			"parte": 0.6
+		},
+		{
+			"id": "cura",
+			"quem": [
+				{
+					"role": [
+						"healer"
+					]
+				}
+			],
+			"parte": 0.8
+		},
+		{
+			"id": "pedra",
+			"quem": [
+				{
+					"role": [
+						"blacksmith"
+					]
+				},
+				{
+					"species": [
+						"dwarf",
+						"pedrino"
+					]
+				},
+				{
+					"knowledge": [
+						"minerais",
+						"mineração",
+						"túneis",
+						"pedras"
+					]
+				}
+			],
+			"parte": 0.7
+		},
+		{
+			"id": "mata",
+			"quem": [
+				{
+					"species": [
+						"verdanos",
+						"musgari"
+					]
+				}
+			],
+			"parte": 0.6
+		},
+		{
+			"id": "antigos",
+			"quem": [
+				{
+					"age_group": [
+						"old"
+					]
+				},
+				{
+					"knowledge": [
+						"histórias antigas",
+						"passado"
+					]
+				}
+			],
+			"parte": 0.6
+		},
+		{
+			"id": "agua",
+			"quem": [
+				{
+					"role": [
+						"fisher"
+					]
+				},
+				{
+					"species": [
+						"ribeirino",
+						"salino"
+					]
+				}
+			],
+			"parte": 0.5
+		},
+		{
+			"id": "estrada",
+			"quem": [
+				{
+					"role": [
+						"merchant",
+						"innkeeper"
+					]
+				},
+				{
+					"species": [
+						"vultari"
+					]
+				}
+			],
+			"parte": 0.5
+		},
+		{
+			"id": "ronda",
+			"quem": [
+				{
+					"role": [
+						"guard"
+					]
+				}
+			],
+			"parte": 0.4
+		},
+		{
+			"id": "desvia",
+			"quem": [
+				{
+					"jeito": [
+						"medroso",
+						"bravo",
+						"esperto"
+					]
+				}
+			],
+			"parte": 0.5
+		},
+		{
+			"id": "nada",
+			"quem": [
+				{}
+			]
+		}
+	],
+	"povos": {
+		"experimento": [
+			"mage",
+			"umbrali",
+			"dragon",
+			"cinzento",
+			"aurino"
+		],
+		"deuses": [
+			"human",
+			"brennan",
+			"marechal",
+			"ferano",
+			"salino"
+		],
+		"antes": [
+			"verdanos",
+			"musgari",
+			"fairy",
+			"pedrino",
+			"glaciani",
+			"lunari"
+		],
+		"cavaram": [
+			"dwarf",
+			"ferrugem",
+			"ignari",
+			"ambaro",
+			"cauri"
+		]
+	},
+	"assuntos": [
+		{
+			"id": "liga_mina_canto",
+			"base": {
+				"descobriu": [
+					"pedra_mina",
+					"pedra_canta"
+				]
+			},
+			"requer": {
+				"not_ligou": [
+					"mina_canto"
+				]
+			},
+			"sobre": [
+				"pedra",
+				"musica",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"camadas": [
+				{
+					"pergunta": [
+						"Uma pedra em Brasa fala, a de Pedrafria canta. Não é a mesma coisa?",
+						{
+							"when": {
+								"village": [
+									"brasa"
+								]
+							},
+							"text": "A pedra da mina fala, e em Pedrafria tem uma que canta. Não é a mesma coisa?"
+						},
+						{
+							"when": {
+								"village": [
+									"pedrafria"
+								]
+							},
+							"text": "A pedra de vocês canta. Em Brasa achei uma que fala. Não é a mesma coisa?"
+						}
+					],
+					"r": [
+						{
+							"when": {
+								"village": [
+									"pedrafria"
+								]
+							},
+							"text": "A daqui só canta. Mas as crianças encostam o ouvido e dizem que tem gente falando lá dentro. Agora fiquei com frio.",
+							"tipo": "confissao",
+							"fx": {
+								"liga": "mina_canto"
+							},
+							"next": [
+								{
+									"fala": "O que as crianças ouviram?",
+									"r": [
+										{
+											"text": "Que alguém pedia para fechar alguma coisa. Eu achei que era brincadeira.",
+											"tipo": "preocupacao"
+										}
+									]
+								},
+								{
+									"fala": "Ela sempre esteve ali?",
+									"r": [
+										{
+											"text": "Antes da primeira casa. Fizeram a vila em volta, e ninguém achou estranho uma pedra em pé sozinha.",
+											"tipo": "misterio",
+											"fx": {
+												"entende": "pedra_posta"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"magia"
+								]
+							},
+							"text": "As duas respondem quando alguém encosta. É a mesma voz, com outra garganta.",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "mina_canto"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"sente"
+								]
+							},
+							"text": "Se eu fechasse os olhos, não saberia dizer qual é qual. É o mesmo zumbido.",
+							"tipo": "confissao",
+							"fx": {
+								"liga": "mina_canto"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"pedra"
+								]
+							},
+							"text": "Me diz do corte. Limpo, sem marca de malho? Nas duas? Então foi a mesma mão, ou a mesma escola.",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "mina_canto"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"antigos"
+								]
+							},
+							"text": "Minha avó dizia que as pedras conversam entre elas. Eu ria. Agora estou somando.",
+							"tipo": "confissao",
+							"fx": {
+								"liga": "mina_canto"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"estrada",
+									"ronda",
+									"agua",
+									"mata",
+									"cura"
+								]
+							},
+							"text": "Pode ser. Eu só vi uma ponta disso, e você já viu duas. Pergunta a quem entende de pedra.",
+							"tipo": "indicacao"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada",
+									"desvia"
+								],
+								"jeito": [
+									"calado"
+								]
+							},
+							"text": "Não sei. Eu só conheço esta vila aqui.",
+							"tipo": "fecha"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada",
+									"desvia"
+								]
+							},
+							"text": [
+								"Uma fala, a outra canta. Para mim já são duas coisas diferentes.",
+								"Aí você já está vendo coisa. Pedra tem em todo lugar."
+							],
+							"tipo": "fecha"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "liga_canto_costao",
+			"base": {
+				"descobriu": [
+					"pedra_canta",
+					"ruina_costa"
+				]
+			},
+			"requer": {
+				"not_ligou": [
+					"canto_costao"
+				]
+			},
+			"sobre": [
+				"ruina",
+				"pedra",
+				"musica",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"camadas": [
+				{
+					"pergunta": [
+						"As ruínas de Maré e a pedra que canta, em Pedrafria. Será a mesma coisa?",
+						{
+							"when": {
+								"village": [
+									"mare"
+								]
+							},
+							"text": "As ruínas daqui zumbem, e em Pedrafria tem uma pedra que canta. É a mesma coisa?"
+						},
+						{
+							"when": {
+								"village": [
+									"pedrafria"
+								]
+							},
+							"text": "A pedra de vocês canta. Em Maré, umas ruínas zumbem. É a mesma coisa?"
+						}
+					],
+					"r": [
+						{
+							"when": {
+								"village": [
+									"mare"
+								]
+							},
+							"text": "As daqui zumbem quando a maré sobe. É uma nota só, comprida. Se lá é igual, então não é o mar que faz.",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "canto_costao"
+							}
+						},
+						{
+							"when": {
+								"village": [
+									"pedrafria"
+								]
+							},
+							"text": "A nossa é uma nota só. Eu pensava que era o vento. No costão o vento é outro, não é?",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "canto_costao"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"magia"
+								]
+							},
+							"text": "Uma no gelo, outra no mar, e a mesma nota. O que canta não é a pedra. É o que passa por baixo.",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "canto_costao"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"sente"
+								]
+							},
+							"text": "É a mesma. Eu não preciso ir lá para saber, e queria não saber.",
+							"tipo": "confissao",
+							"fx": {
+								"liga": "canto_costao"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"agua"
+								]
+							},
+							"text": "Costão zumbindo eu já ouvi. Som de corda esticada. Se a outra é assim, tem uma corda bem comprida nisso.",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "canto_costao"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"pedra"
+								]
+							},
+							"text": "Pedra oca canta. Mas duas, tão longe, na mesma nota? Alguém afinou.",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "canto_costao"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"estrada",
+									"ronda",
+									"antigos",
+									"mata",
+									"cura"
+								]
+							},
+							"text": "Já ouvi história de cada uma. Nunca pus as duas na mesma mesa. Você pôs.",
+							"tipo": "conta"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada",
+									"desvia"
+								],
+								"jeito": [
+									"calado"
+								]
+							},
+							"text": "Nunca fui a nenhum dos dois lugares.",
+							"tipo": "fecha"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada",
+									"desvia"
+								]
+							},
+							"text": [
+								"Ruína é ruína, pedra é pedra. Eu não misturo.",
+								"Uma no mar, outra no gelo? Você anda demais para o meu gosto."
+							],
+							"tipo": "fecha"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "liga_mina_fogueira",
+			"base": {
+				"descobriu": [
+					"pedra_mina",
+					"fogueira_lua"
+				]
+			},
+			"requer": {
+				"not_ligou": [
+					"mina_fogueira"
+				]
+			},
+			"sobre": [
+				"fogo",
+				"noite",
+				"pedra",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"camadas": [
+				{
+					"pergunta": [
+						"Em Brasa a pedra acende sozinha. No Vale da Lua, a fogueira. Será a mesma luz?",
+						{
+							"when": {
+								"village": [
+									"brasa"
+								]
+							},
+							"text": "A pedra da mina acende sozinha. No Vale da Lua, uma fogueira também. É a mesma luz?"
+						},
+						{
+							"when": {
+								"village": [
+									"vale_lua"
+								]
+							},
+							"text": "A fogueira de vocês acende sozinha. Em Brasa, uma pedra também. É a mesma luz?"
+						}
+					],
+					"r": [
+						{
+							"when": {
+								"village": [
+									"vale_lua"
+								]
+							},
+							"text": "A nossa não queima a mão. A sua queimou? Então pode ser irmã.",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "mina_fogueira"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"magia"
+								]
+							},
+							"text": "Luz sem lenha é ele subindo. Num lugar acharam pedra, no outro fizeram fogueira por cima. Mas é ele.",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "mina_fogueira"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"sente"
+								]
+							},
+							"text": "Acende e não esquenta? Então é. Fogo de verdade não me dá arrepio.",
+							"tipo": "confissao",
+							"fx": {
+								"liga": "mina_fogueira"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"ronda"
+								]
+							},
+							"text": "A que eu vi no chão também não tinha fumaça. Três luzes, então. Não gostei dessa conta.",
+							"tipo": "preocupacao",
+							"fx": {
+								"liga": "mina_fogueira"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"estrada",
+									"antigos",
+									"mata",
+									"cura",
+									"agua",
+									"pedra"
+								]
+							},
+							"text": "Luz é luz. Mas sem ninguém para acender, eu também ficaria pensando.",
+							"tipo": "conta"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada",
+									"desvia"
+								],
+								"jeito": [
+									"calado"
+								]
+							},
+							"text": "Pode ser. Luz é luz.",
+							"tipo": "fecha"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada",
+									"desvia"
+								]
+							},
+							"text": [
+								"Luz a gente apaga e vai dormir. Eu não fico comparando.",
+								"Você está juntando demais. Eu separo, para dormir melhor."
+							],
+							"tipo": "fecha"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "liga_mina_cisterna",
+			"base": {
+				"descobriu": [
+					"pedra_mina",
+					"cisterna_areal"
+				]
+			},
+			"requer": {
+				"not_ligou": [
+					"mina_cisterna"
+				]
+			},
+			"sobre": [
+				"agua",
+				"pedra",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"camadas": [
+				{
+					"pergunta": [
+						"Em Brasa a água escureceu perto da pedra. No Areal a cisterna secou. Tem ligação?",
+						{
+							"when": {
+								"village": [
+									"brasa"
+								]
+							},
+							"text": "O rio escureceu perto da pedra, e no Areal uma cisterna secou. Tem ligação?"
+						},
+						{
+							"when": {
+								"village": [
+									"areal"
+								]
+							},
+							"text": "A cisterna daqui secou. Em Brasa a água escureceu perto de uma pedra. Tem ligação?"
+						}
+					],
+					"r": [
+						{
+							"when": {
+								"village": [
+									"areal"
+								]
+							},
+							"text": "Secou numa noite, sem rachadura. Se lá a água mudou por causa de uma pedra, alguém tem que cavar aqui embaixo.",
+							"tipo": "preocupacao",
+							"fx": {
+								"liga": "mina_cisterna"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"cura"
+								]
+							},
+							"text": "A água adoece primeiro, a gente depois. Se mudou em dois lugares, quero saber do terceiro antes da febre.",
+							"tipo": "preocupacao",
+							"fx": {
+								"liga": "mina_cisterna"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"agua"
+								]
+							},
+							"text": "Água não some, muda de caminho. Alguma coisa abriu caminho para ela, nos dois lugares.",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "mina_cisterna"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"magia"
+								]
+							},
+							"text": "Onde ele se mexe, a água sente antes da gente. Tem ligação, sim.",
+							"tipo": "misterio",
+							"fx": {
+								"liga": "mina_cisterna"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"estrada",
+									"antigos",
+									"mata",
+									"ronda",
+									"pedra",
+									"sente"
+								]
+							},
+							"text": "Seca é seca, água suja é água suja. Mas as duas de uma vez, eu não apostava contra você.",
+							"tipo": "conta"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada",
+									"desvia"
+								],
+								"jeito": [
+									"calado"
+								]
+							},
+							"text": "Água vai e vem. Eu não pergunto.",
+							"tipo": "fecha"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada",
+									"desvia"
+								]
+							},
+							"text": [
+								"Poço seca. Rio suja. Desde sempre. Não precisa de pedra para isso.",
+								"Não sei. Se a água daqui mudar, aí você me pergunta de novo."
+							],
+							"tipo": "fecha"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "rede",
+			"base": {
+				"fluxo": [
+					"rede_fluxo_descoberta"
+				]
+			},
+			"sobre": [
+				"fluxo",
+				"pedra"
+			],
+			"tipo": "misterio",
+			"camadas": [
+				{
+					"pergunta": "Tem pedra dessas em lugar demais. Acho que uma liga na outra.",
+					"r": [
+						{
+							"when": {
+								"visao": [
+									"magia"
+								]
+							},
+							"text": "Se for verdade, não são pedras. São pregos. E eu não sei o que elas estão segurando.",
+							"tipo": "preocupacao"
+						},
+						{
+							"when": {
+								"visao": [
+									"sente"
+								]
+							},
+							"text": "Quando uma muda de nota, eu sinto as outras. Não contei isso a ninguém.",
+							"tipo": "confissao"
+						},
+						{
+							"when": {
+								"visao": [
+									"pedra"
+								]
+							},
+							"text": "Então alguém fez um serviço do tamanho do mundo e não deixou recado. Isso me tira o sono.",
+							"tipo": "misterio"
+						},
+						{
+							"when": {
+								"visao": [
+									"antigos"
+								]
+							},
+							"text": "Eu já vivi bastante e nunca ouvi isso em voz alta. Cuidado com quem escuta.",
+							"tipo": "aviso"
+						},
+						{
+							"when": {
+								"visao": [
+									"estrada"
+								]
+							},
+							"text": "Se você marcar num mapa, me mostra. Eu quero saber por cima do que eu ando passando.",
+							"tipo": "conta"
+						}
+					],
+					"next": [
+						{
+							"fala": "Quem mais sabe disso?",
+							"r": [
+								"Que eu saiba, você. E agora eu."
+							]
+						},
+						{
+							"fala": "O que você faria no meu lugar?",
+							"r": [
+								{
+									"when": {
+										"jeito": [
+											"medroso"
+										]
+									},
+									"text": "Eu fechava o caderno. Mas eu não sou você.",
+									"tipo": "aviso"
+								},
+								"Procurava a próxima. Quem achou três acha quatro."
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "mais_pedras",
+			"base": {
+				"fluxo": [
+					"estruturas_conectadas"
+				]
+			},
+			"requer": {
+				"visao": [
+					"estrada",
+					"antigos",
+					"ronda"
+				]
+			},
+			"sobre": [
+				"fluxo",
+				"pedra",
+				"estrada"
+			],
+			"tipo": "misterio",
+			"camadas": [
+				{
+					"pergunta": "Achei dois lugares com a mesma coisa. Você sabe de mais algum?",
+					"r": [
+						{
+							"when": {
+								"not_descobriu": [
+									"fogueira_lua"
+								],
+								"not_village": [
+									"vale_lua"
+								]
+							},
+							"text": "No Vale da Lua tem uma fogueira velha que acende sem lenha, na lua cheia. Não é pedra, mas é do mesmo tipo de esquisito.",
+							"tipo": "indicacao",
+							"fx": {
+								"learn": "vale_lua_fogueira_antiga"
+							}
+						},
+						{
+							"when": {
+								"not_descobriu": [
+									"ruina_costa"
+								],
+								"not_village": [
+									"mare"
+								]
+							},
+							"text": "Tem umas ruínas no costão de Maré. A pedra é toda riscada, curva dentro de curva.",
+							"tipo": "indicacao",
+							"fx": {
+								"learn": "mare_ruina_costa"
+							}
+						},
+						{
+							"when": {
+								"not_descobriu": [
+									"cisterna_areal"
+								],
+								"not_village": [
+									"areal"
+								]
+							},
+							"text": "No Areal uma cisterna cheia amanheceu seca, sem uma rachadura. Pode não ser nada. Pode ser.",
+							"tipo": "indicacao",
+							"fx": {
+								"learn": "areal_cisterna_seca"
+							}
+						},
+						{
+							"when": {
+								"not_descobriu": [
+									"pedra_canta"
+								],
+								"not_village": [
+									"pedrafria"
+								]
+							},
+							"text": "Em Pedrafria tem uma pedra que canta com o vento. Uma nota só.",
+							"tipo": "indicacao",
+							"fx": {
+								"learn": "pedrafria_pedra_que_canta"
+							}
+						},
+						"Mais do que você já achou? Não. Agora sou eu que vou perguntar para os outros."
+					]
+				}
+			]
+		},
+		{
+			"id": "agua_fluxo",
+			"base": {
+				"entende": [
+					"fluxo_corpo"
+				]
+			},
+			"sobre": [
+				"agua",
+				"doenca",
+				"fluxo"
+			],
+			"tipo": "preocupacao",
+			"camadas": [
+				{
+					"pergunta": "Dá para saber se uma água tem Fluxo?",
+					"r": [
+						{
+							"when": {
+								"visao": [
+									"cura"
+								]
+							},
+							"text": "Deixa num prato branco, no escuro. Se clarear, não bebe. Foi assim que me ensinaram.",
+							"tipo": "conta"
+						},
+						{
+							"when": {
+								"visao": [
+									"agua"
+								]
+							},
+							"text": "Olha o peixe. Peixe não discute, vai embora.",
+							"tipo": "conta"
+						},
+						{
+							"when": {
+								"visao": [
+									"magia"
+								]
+							},
+							"text": "Eu ponho a mão e sei. Para você serve o gosto. Se lembrar moeda, cospe.",
+							"tipo": "conta"
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "ruptura",
+			"base": {
+				"entende": [
+					"ruptura"
+				]
+			},
+			"requer": {
+				"visao": [
+					"magia",
+					"antigos",
+					"pedra",
+					"mata",
+					"sente",
+					"estrada"
+				]
+			},
+			"sobre": [
+				"fluxo",
+				"passado"
+			],
+			"tipo": "conta",
+			"camadas": [
+				{
+					"pergunta": "No seu povo, o que contam da Ruptura?",
+					"r": [
+						{
+							"when": {
+								"povo": [
+									"experimento"
+								]
+							},
+							"text": "Dizem que gente de estudo quis mais magia do que cabia no mundo. O mundo rasgou onde era mais fino.",
+							"tipo": "conta",
+							"fx": {
+								"vale_por": "f:ruptura:0",
+								"versao": [
+									"ruptura",
+									"experimento"
+								]
+							}
+						},
+						{
+							"when": {
+								"povo": [
+									"deuses"
+								]
+							},
+							"text": "Os deuses se cansaram da gente e viraram a cara. Foi assim que me ensinaram.",
+							"tipo": "conta",
+							"fx": {
+								"vale_por": "f:ruptura:0",
+								"versao": [
+									"ruptura",
+									"deuses"
+								]
+							}
+						},
+						{
+							"when": {
+								"povo": [
+									"antes"
+								]
+							},
+							"text": "Para o meu povo, já vinha vindo antes de existir gente. A terra se virou, e a gente estava em cima.",
+							"tipo": "conta",
+							"fx": {
+								"vale_por": "f:ruptura:0",
+								"versao": [
+									"ruptura",
+									"antes"
+								]
+							}
+						},
+						{
+							"when": {
+								"povo": [
+									"cavaram"
+								]
+							},
+							"text": "Cavaram onde não era para cavar. No meu povo ninguém discute isso.",
+							"tipo": "conta",
+							"fx": {
+								"vale_por": "f:ruptura:0",
+								"versao": [
+									"ruptura",
+									"cavaram"
+								]
+							}
+						}
+					],
+					"next": [
+						{
+							"fala": "Me contaram que foi castigo dos deuses.",
+							"r": [
+								{
+									"when": {
+										"jeito": [
+											"bravo"
+										]
+									},
+									"text": "Quem põe deus no meio está cansado de procurar. Eu fico com a minha versão.",
+									"tipo": "conta"
+								},
+								"Pode ser. Cada povo chora o mesmo tombo com um nome diferente."
+							],
+							"requer": {
+								"versoes": [
+									"deuses"
+								],
+								"povo": [
+									"experimento",
+									"antes",
+									"cavaram"
+								]
+							}
+						},
+						{
+							"fala": "Me contaram que foi gente mexendo com magia.",
+							"r": [
+								{
+									"when": {
+										"jeito": [
+											"brincalhão"
+										]
+									},
+									"text": "E quem te contou estava lá? Pois é. Nem eu.",
+									"tipo": "piada"
+								},
+								"Tem quem jure. Eu cresci ouvindo outra coisa, e os velhos nunca mudaram de ideia."
+							],
+							"requer": {
+								"versoes": [
+									"experimento"
+								],
+								"povo": [
+									"deuses",
+									"antes",
+									"cavaram"
+								]
+							}
+						},
+						{
+							"fala": "Me contaram que cavaram fundo demais.",
+							"r": [
+								"Isso é coisa de quem tem medo de buraco. Mas eu também não provo a minha."
+							],
+							"requer": {
+								"versoes": [
+									"cavaram"
+								],
+								"povo": [
+									"experimento",
+									"deuses",
+									"antes"
+								]
+							}
+						},
+						{
+							"fala": "Me contaram que já vinha de antes de existir gente.",
+							"r": [
+								"Se já vinha de antes, quem viu para contar? Eu fico com o que me ensinaram."
+							],
+							"requer": {
+								"versoes": [
+									"antes"
+								],
+								"povo": [
+									"experimento",
+									"deuses",
+									"cavaram"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "fluxo",
+			"fx": {
+				"evento": "asked_flux"
+			},
+			"base": {
+				"fluxo": [
+					"fluxo_descoberto"
+				]
+			},
+			"sobre": [
+				"fluxo",
+				"pedra"
+			],
+			"tipo": "misterio",
+			"camadas": [
+				{
+					"pergunta": [
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								]
+							},
+							"text": "Encostei numa pedra que acendeu azul e falou em Fluxo. Sabe o que é?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								]
+							},
+							"text": "Se eu contar que uma pedra falou comigo, você me escuta?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								]
+							},
+							"text": "O nome Fluxo te diz alguma coisa?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								]
+							},
+							"text": "Já viu uma pedra acender sozinha? Azul?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								]
+							},
+							"text": "Uma pedra me disse que guarda uma veia do Fluxo. Entende disso?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								]
+							},
+							"text": "Vi uma luz azul que não era fogo. Vinha de uma pedra. Já viu igual?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"role": [
+									"healer"
+								]
+							},
+							"text": "Encostei numa pedra que acendeu e falou em Fluxo. Isso faz mal a alguém?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"role": [
+									"guard"
+								]
+							},
+							"text": "Na ronda da noite, você já viu uma luz azul saindo do chão?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"role": [
+									"fisher"
+								]
+							},
+							"text": "Achei uma luz azul debaixo da terra. Já viu alguma debaixo da água?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"role": [
+									"innkeeper"
+								]
+							},
+							"text": "Algum hóspede já falou de pedra que acende? Ou de Fluxo?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"role": [
+									"merchant"
+								]
+							},
+							"text": "Nas suas viagens, já ouviu falar de Fluxo?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"role": [
+									"farmer"
+								]
+							},
+							"text": "Já achou, cavando, uma pedra que acende azul?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"age_group": [
+									"old"
+								]
+							},
+							"text": "Você viveu mais do que eu. Já ouviu falar de Fluxo?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"village": [
+									"brasa"
+								]
+							},
+							"text": "Tem uma pedra no fundo da mina que acende azul e fala em Fluxo. Sabia?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"role": [
+									"blacksmith"
+								]
+							},
+							"text": "Você conhece minério. Já viu pedra que acende azul quando a gente encosta?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"species": [
+									"mage"
+								]
+							},
+							"text": "Uma pedra me falou de Fluxo. Você, que mexe com magia, sabe o que é?"
+						},
+						{
+							"when": {
+								"descobriu": [
+									"pedra_mina"
+								],
+								"species": [
+									"dwarf"
+								]
+							},
+							"text": "Seu povo entende de pedra. Já ouviu falar de uma que acende e fala?"
+						}
+					],
+					"r": [
+						{
+							"when": {
+								"visao": [
+									"magia"
+								]
+							},
+							"text": "Sei, e não sei. O Fluxo corre por baixo de tudo. O que eu faço com a mão é só mexer num pouquinho dele.",
+							"tipo": "confissao",
+							"fx": {
+								"entende": "fluxo_corre"
+							},
+							"next": [
+								{
+									"fala": "Então magia é isso?",
+									"r": [
+										{
+											"text": "É. Não se tira nada do nada. Quem nasce com ele no corpo pede, e às vezes ele atende.",
+											"tipo": "conta",
+											"fx": {
+												"entende": "fluxo_magia"
+											}
+										}
+									]
+								},
+								{
+									"fala": "E por que uma pedra falaria?",
+									"r": [
+										{
+											"text": "Pedra não fala. Alguma coisa fala por ela. Eu pensaria duas vezes antes de encostar de novo.",
+											"tipo": "aviso"
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"sente"
+								],
+								"jeito": [
+									"medroso"
+								]
+							},
+							"text": "Então não sou só eu. Tem dia que zumbe tudo, e eu tampo o ouvido e não adianta.",
+							"tipo": "confissao",
+							"fx": {
+								"entende": "fluxo_corre"
+							},
+							"next": [
+								{
+									"fala": "O que é que zumbe?",
+									"r": [
+										{
+											"text": "Ele. Por baixo do chão, como água em cano. Perto de umas pedras fica alto demais.",
+											"tipo": "confissao"
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"sente"
+								]
+							},
+							"text": [
+								"Eu sinto, mas não sei explicar. É um zumbido por baixo do chão. Tem lugar em que ele sobe.",
+								"Fluxo é o nome que dão. Para mim é um arrepio que vem do pé, em certos lugares."
+							],
+							"tipo": "confissao",
+							"fx": {
+								"entende": "fluxo_corre"
+							},
+							"next": [
+								{
+									"fala": "Que lugares?",
+									"r": [
+										{
+											"text": "Onde tem pedra em pé, quase sempre. Não me peça para ir junto.",
+											"tipo": "aviso"
+										}
+									]
+								},
+								{
+									"fala": "Isso faz mal?",
+									"r": [
+										{
+											"text": "A mim, cansa. Já vi gente ficar com febre.",
+											"tipo": "aviso"
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"pedra"
+								]
+							},
+							"text": [
+								"De Fluxo eu não sei falar. De pedra, sim. Ela estava em pé? Então alguém pôs.",
+								"Fluxo é conversa de mago. Agora, pedra em pé com corte limpo não nasce assim."
+							],
+							"tipo": "conta",
+							"fx": {
+								"entende": "pedra_posta"
+							},
+							"next": [
+								{
+									"fala": "Quem ergueria uma pedra daquelas?",
+									"r": [
+										{
+											"text": "Alguém que não assinou o serviço. E olha que era serviço para se orgulhar.",
+											"tipo": "misterio"
+										}
+									]
+								},
+								{
+									"fala": "Dá para saber a idade dela?",
+									"r": [
+										{
+											"text": "Pelo corte, é mais velha do que qualquer ferramenta que eu já segurei.",
+											"tipo": "misterio"
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"cura"
+								]
+							},
+							"text": "O nome eu ouvi de quem me ensinou. Fluxo demais no corpo dá uma febre que treme e não passa para ninguém da casa.",
+							"tipo": "preocupacao",
+							"fx": {
+								"entende": "fluxo_corpo"
+							},
+							"next": [
+								{
+									"fala": "E como ele entra no corpo?",
+									"r": [
+										{
+											"text": "Pela água, eu acho. Quem adoece assim sempre bebeu de nascente, nunca de poço novo.",
+											"tipo": "conta"
+										}
+									]
+								},
+								{
+									"fala": "Eu encostei na pedra. Corro perigo?",
+									"r": [
+										{
+											"text": "Me mostra a mão. Está quente, mas é mão de gente viva. Se tremer de noite, volta aqui.",
+											"tipo": "aviso"
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"agua"
+								]
+							},
+							"text": "Fluxo, não conheço. Mas água que clareia por baixo, sem lua, eu já vi. Azul também.",
+							"tipo": "confissao",
+							"next": [
+								{
+									"fala": "Onde foi isso?",
+									"r": [
+										{
+											"text": "Longe da margem, no fundo. Peixe some na hora. Eu também sumi.",
+											"tipo": "misterio"
+										}
+									]
+								},
+								{
+									"fala": "A água ficou diferente depois?",
+									"r": [
+										{
+											"text": "Ficou com gosto de moeda. Joguei fora o que tinha no balde.",
+											"tipo": "misterio"
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"mata"
+								]
+							},
+							"text": "A mata tem uns pontos em que as raízes passam em volta, com respeito. Deve ser isso aí.",
+							"tipo": "conta",
+							"next": [
+								{
+									"fala": "Tem pedra nesses pontos?",
+									"r": [
+										{
+											"text": "Em um deles tinha. Coberta de musgo até a metade. O resto o musgo não quis.",
+											"tipo": "misterio"
+										}
+									]
+								},
+								{
+									"fala": "Seu povo dá um nome a isso?",
+									"r": [
+										{
+											"text": "A gente não dá nome. Dá a volta.",
+											"tipo": "aviso"
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"estrada"
+								],
+								"village": [
+									"pedrafria"
+								]
+							},
+							"text": "Que acende, não. Que canta, tem uma aqui mesmo. A gente se acostumou, mas você devia ouvir.",
+							"tipo": "indicacao",
+							"fx": {
+								"learn": "pedrafria_pedra_que_canta"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"estrada"
+								],
+								"village": [
+									"mare"
+								]
+							},
+							"text": "De Fluxo não sei. Mas pedra esquisita tem lá no costão, umas ruínas que nem o mar derruba.",
+							"tipo": "indicacao",
+							"fx": {
+								"learn": "mare_ruina_costa"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"estrada"
+								],
+								"not_descobriu": [
+									"pedra_canta"
+								]
+							},
+							"text": "Que acende, não. Que canta, sim. Em Pedrafria. Quem passou por lá diz que se sente no dente.",
+							"tipo": "indicacao",
+							"fx": {
+								"learn": "pedrafria_pedra_que_canta"
+							},
+							"next": [
+								{
+									"fala": "Canta como?",
+									"r": [
+										{
+											"text": "Uma nota só. Taparam o buraco do vento e ela mudou de nota. Foi o que me contaram.",
+											"tipo": "misterio"
+										}
+									]
+								},
+								{
+									"fala": "E Fluxo, já ouviu o nome?",
+									"r": [
+										{
+											"text": "Na boca de um mago, depois do terceiro copo. Não guardei o resto.",
+											"tipo": "piada"
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"estrada"
+								],
+								"not_descobriu": [
+									"ruina_costa"
+								]
+							},
+							"text": "Outra? Já me falaram de umas ruínas no costão de Maré. A pedra tem risco, curva dentro de curva.",
+							"tipo": "indicacao",
+							"fx": {
+								"learn": "mare_ruina_costa"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"estrada"
+								]
+							},
+							"text": "Já ouvi o nome em mais de uma estrada. Sempre baixinho, e sempre de quem ia embora cedo.",
+							"tipo": "conta"
+						},
+						{
+							"when": {
+								"visao": [
+									"ronda"
+								]
+							},
+							"text": "Azul, você disse? Eu já vi o chão clarear assim, de ronda. Não escrevi no livro. Ninguém ia acreditar.",
+							"tipo": "confissao",
+							"next": [
+								{
+									"fala": "Onde você viu?",
+									"r": [
+										{
+											"text": "No mato, longe da estrada. Durou menos que um bocejo. Voltei lá de dia e era só chão.",
+											"tipo": "misterio"
+										}
+									]
+								},
+								{
+									"fala": "Por que não contou a ninguém?",
+									"r": [
+										{
+											"when": {
+												"jeito": [
+													"brincalhão"
+												]
+											},
+											"text": "Contei agora. E já me arrependi.",
+											"tipo": "piada"
+										},
+										{
+											"text": "Guarda que vê luz no chão perde a ronda da noite. Eu preciso da ronda da noite.",
+											"tipo": "confissao"
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"antigos"
+								]
+							},
+							"text": [
+								"Esse nome a minha avó não deixava dizer dentro de casa. Era coisa de antes da Ruptura, e ponto final.",
+								"Fluxo... Faz tempo que ninguém diz isso na minha frente. Os velhos falavam junto com a Ruptura, sempre baixo.",
+								"Meu avô fazia um sinal com a mão quando ouvia esse nome. Dizia que vinha de antes da Ruptura."
+							],
+							"tipo": "aviso",
+							"next": [
+								{
+									"fala": "O que foi a Ruptura?",
+									"r": [
+										{
+											"when": {
+												"povo": [
+													"experimento"
+												]
+											},
+											"text": "Dizem que gente de estudo quis mais magia do que cabia no mundo. O mundo rasgou onde era mais fino.",
+											"tipo": "conta",
+											"fx": {
+												"vale_por": "f:ruptura:0",
+												"versao": [
+													"ruptura",
+													"experimento"
+												]
+											}
+										},
+										{
+											"when": {
+												"povo": [
+													"deuses"
+												]
+											},
+											"text": "Os deuses se cansaram da gente e viraram a cara. Foi assim que me ensinaram.",
+											"tipo": "conta",
+											"fx": {
+												"vale_por": "f:ruptura:0",
+												"versao": [
+													"ruptura",
+													"deuses"
+												]
+											}
+										},
+										{
+											"when": {
+												"povo": [
+													"antes"
+												]
+											},
+											"text": "Para o meu povo, já vinha vindo antes de existir gente. A terra se virou, e a gente estava em cima.",
+											"tipo": "conta",
+											"fx": {
+												"vale_por": "f:ruptura:0",
+												"versao": [
+													"ruptura",
+													"antes"
+												]
+											}
+										},
+										{
+											"when": {
+												"povo": [
+													"cavaram"
+												]
+											},
+											"text": "Cavaram onde não era para cavar. No meu povo ninguém discute isso.",
+											"tipo": "conta",
+											"fx": {
+												"vale_por": "f:ruptura:0",
+												"versao": [
+													"ruptura",
+													"cavaram"
+												]
+											}
+										},
+										{
+											"text": "O nome eu sei. O que foi, cada um conta de um jeito, e eu não estava lá.",
+											"tipo": "fecha",
+											"fx": {
+												"entende": "ruptura"
+											}
+										}
+									],
+									"next": [
+										{
+											"fala": "Me contaram que foi castigo dos deuses.",
+											"r": [
+												{
+													"when": {
+														"jeito": [
+															"bravo"
+														]
+													},
+													"text": "Quem põe deus no meio está cansado de procurar. Eu fico com a minha versão.",
+													"tipo": "conta"
+												},
+												"Pode ser. Cada povo chora o mesmo tombo com um nome diferente."
+											],
+											"requer": {
+												"versoes": [
+													"deuses"
+												],
+												"povo": [
+													"experimento",
+													"antes",
+													"cavaram"
+												]
+											}
+										},
+										{
+											"fala": "Me contaram que foi gente mexendo com magia.",
+											"r": [
+												{
+													"when": {
+														"jeito": [
+															"brincalhão"
+														]
+													},
+													"text": "E quem te contou estava lá? Pois é. Nem eu.",
+													"tipo": "piada"
+												},
+												"Tem quem jure. Eu cresci ouvindo outra coisa, e os velhos nunca mudaram de ideia."
+											],
+											"requer": {
+												"versoes": [
+													"experimento"
+												],
+												"povo": [
+													"deuses",
+													"antes",
+													"cavaram"
+												]
+											}
+										},
+										{
+											"fala": "Me contaram que cavaram fundo demais.",
+											"r": [
+												"Isso é coisa de quem tem medo de buraco. Mas eu também não provo a minha."
+											],
+											"requer": {
+												"versoes": [
+													"cavaram"
+												],
+												"povo": [
+													"experimento",
+													"deuses",
+													"antes"
+												]
+											}
+										},
+										{
+											"fala": "Me contaram que já vinha de antes de existir gente.",
+											"r": [
+												"Se já vinha de antes, quem viu para contar? Eu fico com o que me ensinaram."
+											],
+											"requer": {
+												"versoes": [
+													"antes"
+												],
+												"povo": [
+													"experimento",
+													"deuses",
+													"cavaram"
+												]
+											}
+										}
+									]
+								},
+								{
+									"fala": "E você nunca perguntou por quê?",
+									"r": [
+										{
+											"text": "Uma vez. Ganhei o quintal inteiro para lavar. Não perguntei a segunda.",
+											"tipo": "piada"
+										}
+									]
+								}
+							]
+						},
+						{
+							"when": {
+								"visao": [
+									"desvia"
+								],
+								"jeito": [
+									"medroso"
+								]
+							},
+							"text": "Não. E não quero saber. Fala de outra coisa, por favor.",
+							"tipo": "fecha"
+						},
+						{
+							"when": {
+								"visao": [
+									"desvia"
+								],
+								"jeito": [
+									"bravo"
+								]
+							},
+							"text": "Eu ouvi você. Agora faz o favor de não repetir isso perto da minha porta.",
+							"tipo": "aviso"
+						},
+						{
+							"when": {
+								"visao": [
+									"desvia"
+								]
+							},
+							"text": "Pedra que fala. Sei. E esse tempo, hein? Vai virar.",
+							"tipo": "fecha"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada"
+								],
+								"jeito": [
+									"brincalhão"
+								]
+							},
+							"text": "Pedra que fala? Eu já fico contente quando gente responde.",
+							"tipo": "piada"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada"
+								],
+								"jeito": [
+									"calado"
+								]
+							},
+							"text": "Fluxo? Não.",
+							"tipo": "fecha"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada"
+								],
+								"jeito": [
+									"falante"
+								]
+							},
+							"text": "Fluxo? Nunca ouvi. E olha que eu ouço tudo nesta vila.",
+							"tipo": "fecha"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada"
+								],
+								"jeito": [
+									"bravo"
+								]
+							},
+							"text": "Não sei do que você está falando. E não me olha assim, que não sei mesmo.",
+							"tipo": "fecha"
+						},
+						{
+							"when": {
+								"visao": [
+									"nada"
+								]
+							},
+							"text": [
+								"Fluxo... não me diz nada. Eu sei da minha vida, e já é bastante.",
+								"Nunca ouvi esse nome. Quem sabe alguém mais velho, ou gente de estudo.",
+								"Não faço ideia. Aqui a gente trabalha em cima da terra, não embaixo."
+							],
+							"tipo": "fecha"
+						}
+					]
+				}
+			]
+		}
+	],
+	"intervalo": {
+		"antes": 4,
+		"depois": 1
+	},
+	"lendas": [
+		{
+			"id": "perguntou",
+			"quem": {
+				"knows_event_min": {
+					"asked_flux": 1
+				},
+				"not_asked": [
+					"f:fluxo:0"
+				]
+			},
+			"sobre": [
+				"pedra",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Me disseram que você anda perguntando de pedra que fala.",
+				"Você é quem anda perguntando de Fluxo por aí, não é? Já chegou até mim."
+			],
+			"reage": [
+				{
+					"fala": "Sou eu. Você sabe de alguma coisa?",
+					"r": [
+						{
+							"when": {
+								"visao": [
+									"magia"
+								]
+							},
+							"text": "Sei que nem todo mundo gosta de ouvir. Por baixo de tudo corre alguma coisa, e quem mexe nela é gente como eu.",
+							"tipo": "confissao",
+							"fx": {
+								"entende": "fluxo_magia"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"pedra"
+								]
+							},
+							"text": "Sei que pedra em pé foi posta. Se quiser achar quem fala, procura quem pôs.",
+							"tipo": "conta",
+							"fx": {
+								"entende": "pedra_posta"
+							}
+						},
+						{
+							"when": {
+								"visao": [
+									"antigos"
+								]
+							},
+							"text": "Sei que se falava disso baixo, no tempo da minha avó. E que depois pararam de falar.",
+							"tipo": "conta"
+						},
+						{
+							"when": {
+								"jeito": [
+									"brincalhão"
+								]
+							},
+							"text": "Eu? Nada. Vim ver com que cara se pergunta uma coisa dessas.",
+							"tipo": "piada"
+						},
+						"Nada. Mas se você descobrir, me conta antes de contar para a vila."
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"fala": "Quem te contou?",
+					"r": [
+						{
+							"when": {
+								"jeito": [
+									"falante"
+								]
+							},
+							"text": "Isso eu não digo. Se eu disser, ninguém me conta mais nada.",
+							"tipo": "fecha"
+						},
+						"Vila pequena. Pergunta que sai por uma porta entra por outra."
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				}
+			],
+			"primeiro": true
+		},
+		{
+			"id": "estranho",
+			"quem": {
+				"knows_event_min": {
+					"estranhou": 1
+				}
+			},
+			"sobre": [
+				"pedra",
+				"fluxo"
+			],
+			"tipo": "aviso",
+			"puxa": [
+				"Andam dizendo que você sabe de coisa daqui que ninguém te contou."
+			],
+			"reage": [
+				{
+					"fala": "É que eu lembro. Não sei explicar.",
+					"r": [
+						{
+							"when": {
+								"visao": [
+									"magia"
+								]
+							},
+							"text": "Lembrar do que não se viveu tem nome, e o nome é o mesmo da pedra. Não conta isso a qualquer um.",
+							"tipo": "misterio"
+						},
+						{
+							"when": {
+								"visao": [
+									"antigos"
+								]
+							},
+							"text": "Já ouvi falar de gente assim. Diziam que o Fluxo não esquece. Pensei que era história de dormir.",
+							"tipo": "misterio"
+						},
+						"Então lembra mais baixo. O povo se assusta fácil."
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				}
+			],
+			"primeiro": true
+		},
+		{
+			"id": "agua_clara",
+			"quem": {
+				"visao": [
+					"agua"
+				]
+			},
+			"sobre": [
+				"agua",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Outro dia a água clareou por baixo. Azul, sem lua nenhuma. Recolhi tudo e vim embora."
+			],
+			"reage": [
+				{
+					"fala": "Azul assim eu já vi. Numa pedra, debaixo da terra.",
+					"r": [
+						{
+							"text": "Debaixo da terra? Então não era peixe. Eu preferia que fosse peixe.",
+							"tipo": "preocupacao"
+						}
+					],
+					"next": [
+						{
+							"fala": "A pedra chamou isso de Fluxo.",
+							"r": [
+								{
+									"text": "Ter nome não me acalma. Mas agora eu sei o que não pescar.",
+									"tipo": "piada"
+								}
+							]
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "medo",
+					"fala": "E você voltou lá depois?",
+					"r": [
+						{
+							"text": "Voltei, de dia. Água comum, peixe comum. Só eu é que não estava comum.",
+							"tipo": "confissao"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "outros",
+					"fala": "Mais alguém viu?",
+					"r": [
+						{
+							"text": "Meu vizinho de barco. Combinamos que era a lua. Não tinha lua.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "minerio",
+			"quem": {
+				"visao": [
+					"pedra"
+				]
+			},
+			"sobre": [
+				"pedra",
+				"forja",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"De vez em quando aparece uma pedra que canta na batida. Uma nota comprida. Essa eu devolvo para a terra."
+			],
+			"reage": [
+				{
+					"fala": "Eu achei uma que fala. Estava em pé, no fundo de uma mina.",
+					"r": [
+						{
+							"text": "Em pé? Pedra não fica em pé sozinha. Alguém pôs essa aí, e pôs por algum motivo.",
+							"tipo": "misterio",
+							"fx": {
+								"entende": "pedra_posta"
+							}
+						}
+					],
+					"next": [
+						{
+							"fala": "Que motivo?",
+							"r": [
+								{
+									"text": "Pedra pesada se põe em cima do que não pode sair. É para isso que eu usaria.",
+									"tipo": "aviso"
+								}
+							]
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "porque",
+					"fala": "E por que devolver?",
+					"r": [
+						{
+							"text": "Porque bati uma dessas uma vez, e o martelo ficou frio. Martelo nunca fica frio.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "ouvir",
+					"fala": "Queria ouvir essa nota.",
+					"r": [
+						{
+							"text": "Queria nada. Ela fica no dente por três dias.",
+							"tipo": "aviso"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "febre",
+			"quem": {
+				"visao": [
+					"cura"
+				]
+			},
+			"sobre": [
+				"doenca",
+				"agua",
+				"fluxo"
+			],
+			"tipo": "preocupacao",
+			"puxa": [
+				"Tem uma febre que treme e não passa para ninguém da casa. Já vi três vezes. Era sempre gente que bebia de nascente."
+			],
+			"reage": [
+				{
+					"fala": "Pode ser o Fluxo na água?",
+					"r": [
+						{
+							"text": "Quem me ensinou dizia isso, e eu achava que era exagero. Você é a segunda pessoa que me diz.",
+							"tipo": "preocupacao",
+							"fx": {
+								"entende": "fluxo_corpo"
+							}
+						}
+					],
+					"next": [
+						{
+							"fala": "O que cura essa febre?",
+							"r": [
+								{
+									"text": "Água limpa, tempo e sorte. As duas primeiras eu tenho.",
+									"tipo": "conta"
+								}
+							]
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "nascente",
+					"fala": "Que nascente é essa?",
+					"r": [
+						{
+							"text": "Uma que fica fora do caminho, com água clara demais. Eu já mandei tapar duas vezes, e destaparam.",
+							"tipo": "aviso"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "cura",
+					"fala": "E essa gente melhorou?",
+					"r": [
+						{
+							"text": "Duas pessoas, sim. Da terceira eu ainda lembro o nome.",
+							"tipo": "saudade"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "beber",
+					"fala": "Então não bebo de nascente.",
+					"r": [
+						{
+							"text": "Bebe da fonte da vila. Tem gosto de balde, mas ninguém tremeu por causa dela.",
+							"tipo": "fecha"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "ronda_luz",
+			"quem": {
+				"visao": [
+					"ronda"
+				]
+			},
+			"sobre": [
+				"noite",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Na ronda, outro dia, o chão clareou no meio do mato. Contei até dez e fui para o outro lado."
+			],
+			"reage": [
+				{
+					"fala": "Clareou azul?",
+					"r": [
+						{
+							"text": "Azul. E eu não tinha dito a cor. Onde você viu isso?",
+							"tipo": "misterio"
+						}
+					],
+					"next": [
+						{
+							"fala": "Numa mina. Vinha de uma pedra em pé.",
+							"r": [
+								{
+									"text": "Então tem mais de uma. Vou mudar o caminho da ronda, e desta vez por ordem minha.",
+									"tipo": "aviso"
+								}
+							]
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "contou",
+					"fala": "Você contou a alguém?",
+					"r": [
+						{
+							"text": "Contei ao meu chefe. Ele perguntou quanto eu tinha bebido. Agora eu conto até dez e fico quiet{o}.",
+							"tipo": "queixa"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "onde",
+					"fala": "Era fogo de alguém?",
+					"r": [
+						{
+							"text": "Fogo treme. Aquilo não tremia. E não fazia sombra.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "pedra_em_pe",
+			"quem": {
+				"visao": [
+					"antigos"
+				]
+			},
+			"sobre": [
+				"passado",
+				"pedra",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Quando eu era criança, ninguém podia encostar em pedra em pé. Ninguém dizia por quê."
+			],
+			"reage": [
+				{
+					"fala": "Eu encostei em uma. Ela falou.",
+					"r": [
+						{
+							"text": "E você está aqui, de pé, me contando. Então a minha avó só sabia metade da história.",
+							"tipo": "misterio"
+						}
+					],
+					"next": [
+						{
+							"fala": "O que mais ela dizia?",
+							"r": [
+								{
+									"text": "Que era coisa de antes da Ruptura, e que o que é de antes não se mexe.",
+									"tipo": "aviso"
+								}
+							],
+							"next": [
+								{
+									"fala": "O que foi a Ruptura?",
+									"r": [
+										{
+											"when": {
+												"povo": [
+													"experimento"
+												]
+											},
+											"text": "Dizem que gente de estudo quis mais magia do que cabia no mundo. O mundo rasgou onde era mais fino.",
+											"tipo": "conta",
+											"fx": {
+												"vale_por": "f:ruptura:0",
+												"versao": [
+													"ruptura",
+													"experimento"
+												]
+											}
+										},
+										{
+											"when": {
+												"povo": [
+													"deuses"
+												]
+											},
+											"text": "Os deuses se cansaram da gente e viraram a cara. Foi assim que me ensinaram.",
+											"tipo": "conta",
+											"fx": {
+												"vale_por": "f:ruptura:0",
+												"versao": [
+													"ruptura",
+													"deuses"
+												]
+											}
+										},
+										{
+											"when": {
+												"povo": [
+													"antes"
+												]
+											},
+											"text": "Para o meu povo, já vinha vindo antes de existir gente. A terra se virou, e a gente estava em cima.",
+											"tipo": "conta",
+											"fx": {
+												"vale_por": "f:ruptura:0",
+												"versao": [
+													"ruptura",
+													"antes"
+												]
+											}
+										},
+										{
+											"when": {
+												"povo": [
+													"cavaram"
+												]
+											},
+											"text": "Cavaram onde não era para cavar. No meu povo ninguém discute isso.",
+											"tipo": "conta",
+											"fx": {
+												"vale_por": "f:ruptura:0",
+												"versao": [
+													"ruptura",
+													"cavaram"
+												]
+											}
+										},
+										{
+											"text": "O nome eu sei. O que foi, cada um conta de um jeito, e eu não estava lá.",
+											"tipo": "fecha",
+											"fx": {
+												"entende": "ruptura"
+											}
+										}
+									],
+									"next": [
+										{
+											"fala": "Me contaram que foi castigo dos deuses.",
+											"r": [
+												{
+													"when": {
+														"jeito": [
+															"bravo"
+														]
+													},
+													"text": "Quem põe deus no meio está cansado de procurar. Eu fico com a minha versão.",
+													"tipo": "conta"
+												},
+												"Pode ser. Cada povo chora o mesmo tombo com um nome diferente."
+											],
+											"requer": {
+												"versoes": [
+													"deuses"
+												],
+												"povo": [
+													"experimento",
+													"antes",
+													"cavaram"
+												]
+											}
+										},
+										{
+											"fala": "Me contaram que foi gente mexendo com magia.",
+											"r": [
+												{
+													"when": {
+														"jeito": [
+															"brincalhão"
+														]
+													},
+													"text": "E quem te contou estava lá? Pois é. Nem eu.",
+													"tipo": "piada"
+												},
+												"Tem quem jure. Eu cresci ouvindo outra coisa, e os velhos nunca mudaram de ideia."
+											],
+											"requer": {
+												"versoes": [
+													"experimento"
+												],
+												"povo": [
+													"deuses",
+													"antes",
+													"cavaram"
+												]
+											}
+										},
+										{
+											"fala": "Me contaram que cavaram fundo demais.",
+											"r": [
+												"Isso é coisa de quem tem medo de buraco. Mas eu também não provo a minha."
+											],
+											"requer": {
+												"versoes": [
+													"cavaram"
+												],
+												"povo": [
+													"experimento",
+													"deuses",
+													"antes"
+												]
+											}
+										},
+										{
+											"fala": "Me contaram que já vinha de antes de existir gente.",
+											"r": [
+												"Se já vinha de antes, quem viu para contar? Eu fico com o que me ensinaram."
+											],
+											"requer": {
+												"versoes": [
+													"antes"
+												],
+												"povo": [
+													"experimento",
+													"deuses",
+													"cavaram"
+												]
+											}
+										}
+									]
+								}
+							]
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "encostou",
+					"fala": "E você nunca encostou?",
+					"r": [
+						{
+							"text": "Uma vez, por aposta. Era quente como pão. Nunca contei em casa.",
+							"tipo": "confissao"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "onde",
+					"fala": "Onde tem pedra assim?",
+					"r": [
+						{
+							"text": "Tinha uma perto de onde eu brincava. O mato cobriu, ou alguém cobriu.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "viajante",
+			"quem": {
+				"visao": [
+					"estrada"
+				],
+				"not_village": [
+					"pedrafria"
+				]
+			},
+			"sobre": [
+				"estrada",
+				"pedra",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Passou um viajante que só perguntava de pedra antiga. Pagou adiantado e saiu antes do sol."
+			],
+			"reage": [
+				{
+					"fala": "Que pedra ele procurava?",
+					"r": [
+						{
+							"text": "Uma que canta, em Pedrafria. Disse que era a segunda da lista. Eu não perguntei da primeira.",
+							"tipo": "indicacao",
+							"fx": {
+								"learn": "pedrafria_pedra_que_canta"
+							}
+						}
+					],
+					"next": [
+						{
+							"fala": "Acho que eu conheço a primeira.",
+							"r": [
+								{
+									"text": "Então você e ele deviam conversar. Ou não. Ele tinha pressa demais.",
+									"tipo": "aviso"
+								}
+							]
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "como",
+					"fala": "Como era esse viajante?",
+					"r": [
+						{
+							"text": "Bota boa, mão limpa e cara de quem não dorme. Pagou por uma cama e não desmanchou o lençol.",
+							"tipo": "conta"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "achou",
+					"fala": "E ele achou o que procurava?",
+					"r": [
+						{
+							"text": "Saiu sorrindo. Não sei se isso responde.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "mao_formiga",
+			"quem": {
+				"visao": [
+					"magia"
+				]
+			},
+			"sobre": [
+				"passado",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Minha mão está formigando desde cedo. Quando é assim, tem coisa se mexendo lá embaixo."
+			],
+			"reage": [
+				{
+					"fala": "É o Fluxo?",
+					"r": [
+						{
+							"text": "Quem te ensinou esse nome? É. Ele corre por baixo, e hoje corre com pressa.",
+							"tipo": "misterio",
+							"fx": {
+								"entende": "fluxo_corre"
+							}
+						}
+					],
+					"next": [
+						{
+							"fala": "Uma pedra me disse.",
+							"r": [
+								{
+									"text": "Então ela gostou de você. Não sei se isso é bom.",
+									"tipo": "aviso"
+								}
+							]
+						},
+						{
+							"fala": "E a sua mão, o que tem com ele?",
+							"r": [
+								{
+									"text": "Eu nasci com um pouco dele no corpo. Toda magia é isso, mexer nele. Ele mexe de volta.",
+									"tipo": "conta",
+									"fx": {
+										"entende": "fluxo_magia"
+									}
+								}
+							]
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "doi",
+					"fala": "Isso dói?",
+					"r": [
+						{
+							"text": "Não. É como quando alguém vai dizer o seu nome e desiste.",
+							"tipo": "confissao"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "embaixo",
+					"fala": "Que coisa lá embaixo?",
+					"r": [
+						{
+							"text": "Se eu soubesse, a mão parava. Só sei que passa, e que hoje está passando.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "zumbido",
+			"quem": {
+				"visao": [
+					"sente"
+				]
+			},
+			"sobre": [
+				"sonho",
+				"fluxo"
+			],
+			"tipo": "confissao",
+			"puxa": [
+				"Hoje tem um zumbido no ar. Só eu ouço, pelo jeito.",
+				"Dormi mal. Tem noite que o chão não cala."
+			],
+			"reage": [
+				{
+					"fala": "Eu ouvi uma pedra falar. Era baixo assim.",
+					"r": [
+						{
+							"text": "Então você entende. Vem de baixo, sempre vem de baixo.",
+							"tipo": "confissao",
+							"fx": {
+								"entende": "fluxo_corre"
+							}
+						}
+					],
+					"next": [
+						{
+							"fala": "E o que ele diz?",
+							"r": [
+								{
+									"text": "Palavra, nenhuma. É mais um aperto. Como quando alguém fecha uma porta com força, longe.",
+									"tipo": "misterio"
+								}
+							]
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "agora",
+					"fala": "Está ouvindo agora?",
+					"r": [
+						{
+							"text": "Agora parou. Ele para quando eu conto a alguém. Deve ser tímido.",
+							"tipo": "confissao"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "desde",
+					"fala": "Faz tempo que você ouve?",
+					"r": [
+						{
+							"text": "Desde criança. Eu achava que todo mundo ouvia, até o dia em que perguntei.",
+							"tipo": "confissao"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "raiz_torta",
+			"quem": {
+				"visao": [
+					"mata"
+				]
+			},
+			"sobre": [
+				"roca",
+				"pedra",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Tem um ponto da mata em que as raízes dão a volta. Nenhuma passa por cima. Eu também não."
+			],
+			"reage": [
+				{
+					"fala": "Tem uma pedra em pé nesse ponto?",
+					"r": [
+						{
+							"text": "Tem. E eu nunca contei isso a ninguém de fora.",
+							"tipo": "misterio"
+						}
+					],
+					"next": [
+						{
+							"fala": "Encostei em uma parecida.",
+							"r": [
+								{
+									"text": "Então lava a mão em água corrente e agradece por ela ter deixado.",
+									"tipo": "aviso"
+								}
+							]
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "vai",
+					"fala": "E o que tem no meio?",
+					"r": [
+						{
+							"text": "Nada. Mato seco, e nenhum bicho em cima dele.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "onde",
+					"fala": "Você me mostraria?",
+					"r": [
+						{
+							"text": "Não. E, se você achar por conta própria, faz como a raiz.",
+							"tipo": "aviso"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "canto_roca",
+			"quem": {
+				"visao": [
+					"nada",
+					"desvia"
+				],
+				"role": [
+					"farmer"
+				]
+			},
+			"sobre": [
+				"roca",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Tem um canto da roça em que nada nasce, e a geada também não pega. Meu pai passava o arado em volta."
+			],
+			"reage": [
+				{
+					"fala": "Pode ter uma pedra acesa embaixo. Eu já vi uma.",
+					"r": [
+						{
+							"text": "Pode. E vai continuar embaixo. Eu planto no resto.",
+							"tipo": "aviso"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "cavou",
+					"fala": "Nunca cavaram ali?",
+					"r": [
+						{
+							"text": "Meu avô cavou um palmo, parou e foi almoçar. Nunca mais falou disso.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "azar",
+					"fala": "Vai ver é só terra ruim.",
+					"r": [
+						{
+							"text": "Terra ruim dá mato. Ali não dá nem mato.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "sonho_porta",
+			"quem": {
+				"visao": [
+					"nada",
+					"desvia"
+				],
+				"role": [
+					"villager"
+				]
+			},
+			"sobre": [
+				"sonho",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Sonhei três noites com uma porta de pedra no meio do mato. Não tinha parede, só a porta."
+			],
+			"reage": [
+				{
+					"fala": "Eu já vi uma pedra assim, em pé. Era azul por dentro.",
+					"r": [
+						{
+							"text": "Azul, sim. No sonho também era. Não me conta mais nada, que hoje eu quero dormir.",
+							"tipo": "fecha"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "abriu",
+					"fala": "E você abriu a porta?",
+					"r": [
+						{
+							"text": "Na terceira noite eu pus a mão. Acordei com a mão gelada.",
+							"tipo": "confissao"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "onde",
+					"fala": "Conhece esse lugar?",
+					"r": [
+						{
+							"text": "Não. Mas no sonho eu sabia o caminho de volta, e isso é que me incomoda.",
+							"tipo": "confissao"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "mao_quente",
+			"quem": {
+				"visao": [
+					"cura"
+				]
+			},
+			"sobre": [
+				"doenca",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Atendi um homem com a palma da mão quente e o resto do corpo frio. Disse que só tinha se apoiado numa pedra."
+			],
+			"reage": [
+				{
+					"fala": "Era uma pedra em pé, com luz por dentro?",
+					"r": [
+						{
+							"text": "Luz ele não me contou. Mas ficou olhando para a mão como quem esconde. Então foi isso.",
+							"tipo": "confissao"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "ficou",
+					"fala": "E ele ficou bom?",
+					"r": [
+						{
+							"text": "Ficou. Só que agora ele escreve com a outra mão, e não me disse por quê.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "onde",
+					"fala": "Que pedra era essa?",
+					"r": [
+						{
+							"text": "Perguntei. Ele mudou de assunto pior do que uma criança.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "lampiao",
+			"quem": {
+				"visao": [
+					"ronda"
+				]
+			},
+			"sobre": [
+				"guarda",
+				"noite",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Meu lampião apagou três vezes no mesmo ponto da ronda. Não ventava. Dois passos adiante, ele acendia de novo."
+			],
+			"reage": [
+				{
+					"fala": "Pode ter uma pedra do Fluxo enterrada ali.",
+					"r": [
+						{
+							"text": "Enterrada? Então eu piso nela toda noite. Obrigad{o}, agora vou pisar mais leve.",
+							"tipo": "aviso"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "ponto",
+					"fala": "Em que ponto?",
+					"r": [
+						{
+							"text": "Não vou dizer, que você vai lá. Eu conheço essa cara.",
+							"tipo": "aviso"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "troca",
+					"fala": "Não era o lampião?",
+					"r": [
+						{
+							"text": "Troquei com um colega. O dele apagou também. Agora nós dois damos a volta.",
+							"tipo": "conta"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "hospede_mapa",
+			"quem": {
+				"visao": [
+					"estrada"
+				]
+			},
+			"sobre": [
+				"estrada",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Me quiseram vender um mapa sem estrada nenhuma. Só pontos, e uma linha ligando um no outro."
+			],
+			"reage": [
+				{
+					"fala": "Os pontos podem ser as pedras.",
+					"r": [
+						{
+							"text": "Pedras... Eram muitos pontos. E a linha passava bem por baixo daqui.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "comprou",
+					"fala": "E você comprou?",
+					"r": [
+						{
+							"text": "Não. Mapa sem estrada é para quem não quer ser seguido. Eu só quero chegar.",
+							"tipo": "conta"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "quantos",
+					"fala": "Quantos pontos eram?",
+					"r": [
+						{
+							"text": "Contei nove antes de ele dobrar o papel. Ele dobrou depressa.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "marca_muro",
+			"quem": {
+				"visao": [
+					"antigos"
+				]
+			},
+			"sobre": [
+				"passado",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Meu avô fazia um risco no muro cada vez que o chão tremia. Parou no trinta e um. O chão, não."
+			],
+			"reage": [
+				{
+					"fala": "O que treme pode ser o Fluxo.",
+					"r": [
+						{
+							"text": "Ele tinha outro nome para isso. Dizia: estão virando na cama. Eu era criança, e ria.",
+							"tipo": "saudade"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "porque",
+					"fala": "Por que ele parou?",
+					"r": [
+						{
+							"text": "Porque os riscos começaram a aparecer sem ele. Foi o que ele disse, pelo menos.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "treme",
+					"fala": "E ainda treme?",
+					"r": [
+						{
+							"text": "De vez em quando. O copo é que me avisa.",
+							"tipo": "aviso"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "martelo_frio",
+			"quem": {
+				"visao": [
+					"pedra"
+				]
+			},
+			"sobre": [
+				"pedra",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Achei um veio que brilhava por conta própria. Cobri de novo com a mesma terra, e pus uma pedra feia por cima."
+			],
+			"reage": [
+				{
+					"fala": "Azul? Eu vi uma pedra inteira assim.",
+					"r": [
+						{
+							"text": "Inteira? Então o que eu achei era só o rabo. Não quero ver a cabeça.",
+							"tipo": "aviso"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "vale",
+					"fala": "Isso devia valer muito.",
+					"r": [
+						{
+							"text": "Por isso mesmo. O que vale muito traz gente que vale pouco.",
+							"tipo": "conta"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "onde",
+					"fala": "Faz tempo?",
+					"r": [
+						{
+							"text": "Dois invernos. Ainda passo longe. A pedra feia continua lá, que eu olhei.",
+							"tipo": "confissao"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "rede_leve",
+			"quem": {
+				"visao": [
+					"agua"
+				]
+			},
+			"sobre": [
+				"agua",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Tem um ponto em que nada boia. Nem folha. Desce devagar, como se alguém puxasse pela mão."
+			],
+			"reage": [
+				{
+					"fala": "Deve ter uma pedra no fundo.",
+					"r": [
+						{
+							"text": "Se tem, está com fome. Já me levou uma boia e um chapéu.",
+							"tipo": "piada"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "fundo",
+					"fala": "É fundo ali?",
+					"r": [
+						{
+							"text": "Pus toda a corda que eu tinha e mais a do vizinho. Não encostou.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "peixe",
+					"fala": "E os peixes?",
+					"r": [
+						{
+							"text": "Dão a volta. Peixe é bicho sério.",
+							"tipo": "conta"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "galo",
+			"quem": {
+				"visao": [
+					"nada",
+					"desvia"
+				],
+				"role": [
+					"villager"
+				]
+			},
+			"sobre": [
+				"bicho",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Os galos cantaram todos juntos no meio da madrugada, e depois nenhum cantou de manhã."
+			],
+			"reage": [
+				{
+					"fala": "Bicho sente o Fluxo antes da gente.",
+					"r": [
+						{
+							"text": "Então avisa os galos que eu também quero dormir.",
+							"tipo": "piada"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "viu",
+					"fala": "Você foi olhar?",
+					"r": [
+						{
+							"text": "Olhei pela fresta. Estavam virados para o mesmo lado, todos. Fechei a fresta.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "raposa",
+					"fala": "Era raposa.",
+					"r": [
+						{
+							"text": "Com raposa eles correm. Desta vez ficaram parados.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "sombra",
+			"quem": {
+				"visao": [
+					"nada",
+					"desvia"
+				],
+				"role": [
+					"villager"
+				]
+			},
+			"sobre": [
+				"noite",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Uma criança daqui desenhou um homem de pedra, com risco azul no peito. Ninguém contou essa história a ela."
+			],
+			"reage": [
+				{
+					"fala": "Eu vi uma pedra com risco azul.",
+					"r": [
+						{
+							"text": "Então não mostra a ela. Já não quer mais desenhar outra coisa.",
+							"tipo": "aviso"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "onde",
+					"fala": "Onde ela viu isso?",
+					"r": [
+						{
+							"text": "Disse que foi atrás da casa, de olho fechado. Criança diz cada coisa.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "ver",
+					"fala": "E o desenho?",
+					"r": [
+						{
+							"text": "A mãe queimou. A menina fez outro. Igual, sem tirar nem pôr.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "balde",
+			"quem": {
+				"visao": [
+					"nada",
+					"desvia"
+				],
+				"role": [
+					"villager"
+				]
+			},
+			"sobre": [
+				"agua",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Deixei um balde cheio no quintal, e de manhã a água estava fazendo roda sozinha. Joguei fora. Joguei o balde também."
+			],
+			"reage": [
+				{
+					"fala": "O Fluxo passa por baixo da terra.",
+					"r": [
+						{
+							"text": "Por baixo do meu quintal? E ninguém me pede licença?",
+							"tipo": "piada"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "vento",
+					"fala": "Não foi o vento?",
+					"r": [
+						{
+							"text": "Eu queria que fosse. O pano do varal estava parado.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "balde",
+					"fala": "Coitado do balde.",
+					"r": [
+						{
+							"text": "Era bom, o balde. Mas eu não ia beber de coisa que se mexe.",
+							"tipo": "conta"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "semente_vira",
+			"quem": {
+				"visao": [
+					"nada",
+					"desvia"
+				],
+				"role": [
+					"farmer"
+				]
+			},
+			"sobre": [
+				"roca",
+				"fluxo"
+			],
+			"tipo": "misterio",
+			"puxa": [
+				"Este ano uma fileira inteira nasceu virada para o norte. O sol não fica no norte."
+			],
+			"reage": [
+				{
+					"fala": "Ela pode ter virado para o Fluxo.",
+					"r": [
+						{
+							"text": "Desde que não vire erva ruim, pode olhar para onde quiser.",
+							"tipo": "piada"
+						}
+					],
+					"requer": {
+						"fluxo": [
+							"fluxo_descoberto"
+						]
+					},
+					"fx": {
+						"vale_por": "f:fluxo:0"
+					}
+				},
+				{
+					"id": "arrancou",
+					"fala": "Você arrancou?",
+					"r": [
+						{
+							"text": "Não tive coragem. Mas também não vou comer.",
+							"tipo": "confissao"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				},
+				{
+					"id": "norte",
+					"fala": "O que tem no norte?",
+					"r": [
+						{
+							"text": "Mato, pedra e o que a gente não conta para criança.",
+							"tipo": "misterio"
+						}
+					],
+					"requer": {
+						"not_fluxo": [
+							"fluxo_descoberto"
+						]
+					}
+				}
+			]
+		}
+	],
+	"estranha": {
+		"tipo": "pergunta_estranha",
+		"text": [
+			"Como você sabe disso? Eu nunca te vi por aqui.",
+			"Espera. Quem te contou isso? Isso é coisa daqui.",
+			{
+				"when": {
+					"player_is_local": true
+				},
+				"text": "Você é daqui, e que eu saiba nunca chegou perto disso. Quem te contou?"
+			},
+			{
+				"when": {
+					"jeito": [
+						"medroso"
+					]
+				},
+				"text": "Ninguém de fora sabe disso. Quem é você?"
+			},
+			{
+				"when": {
+					"jeito": [
+						"bravo"
+					]
+				},
+				"text": "Quem andou falando? Isso não é assunto para quem acabou de chegar."
+			},
+			{
+				"when": {
+					"jeito": [
+						"calado"
+					]
+				},
+				"text": "Quem te contou?"
+			}
+		],
+		"next": [
+			{
+				"fala": "Ouvi na estrada.",
+				"r": [
+					{
+						"when": {
+							"jeito": [
+								"esperto"
+							]
+						},
+						"text": "Na estrada. Sei. Estrada fala muito, mas não costuma falar disso.",
+						"tipo": "fecha"
+					},
+					"Então a nossa história anda mais do que eu. Está bem. Outro dia a gente fala disso."
+				]
+			},
+			{
+				"fala": "Eu lembro. É como se eu já tivesse estado aqui.",
+				"r": [
+					{
+						"when": {
+							"visao": [
+								"magia"
+							]
+						},
+						"text": "Não ri quem já viu o que eu vi. Volta outro dia, com calma. Quero ouvir isso direito.",
+						"tipo": "misterio"
+					},
+					{
+						"when": {
+							"visao": [
+								"antigos"
+							]
+						},
+						"text": "Tem história velha sobre gente que volta. Eu achava bonita, até agora.",
+						"tipo": "misterio"
+					},
+					{
+						"when": {
+							"jeito": [
+								"medroso"
+							]
+						},
+						"text": "Para com isso. Assim eu não durmo.",
+						"tipo": "fecha"
+					},
+					{
+						"when": {
+							"jeito": [
+								"brincalhão"
+							]
+						},
+						"text": "E eu lembro de ter sido rei. Cada um com a sua.",
+						"tipo": "piada"
+					},
+					"Eu lembro de todo mundo que passa por aqui. De você, não."
+				]
+			},
+			{
+				"fala": "Deixa para lá.",
+				"r": [
+					"Deixo. Mas vou lembrar que você perguntou."
+				]
+			}
+		]
+	}
+}

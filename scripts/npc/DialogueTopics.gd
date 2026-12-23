@@ -1,14 +1,10 @@
 extends RefCounted
 class_name DialogueTopics
 # O que o jogador pode dizer a um NPC (topics.json) e o que dá pra descobrir
-# (facts.json). Os dados são da IA de falas (data/dialogue/); enquanto ela não
-# escreve topics.json, vale o conjunto mínimo de configs/dialogue_topics_default.json.
-# Formato: docs/prompts/ia_falas_conversas.md
+# (facts.json). Formato: docs/systems/NPC_DIALOGUE_SYSTEM.md
 
 const TOPICS_FILE := "res://data/dialogue/topics.json"
-const DEFAULT_TOPICS := "res://configs/dialogue_topics_default.json"
 const FACTS_FILE := "res://data/dialogue/facts.json"
-const MAX_OPTIONS := 5             # sem contar o "Tchau"
 
 var topics: Dictionary = {}        # id -> tópico
 var facts: Dictionary = {}         # id -> fato
@@ -16,8 +12,6 @@ var _order: Array = []             # ids na ordem do arquivo
 
 func _init() -> void:
 	var data = _read(TOPICS_FILE)
-	if not data is Dictionary or not data.has("topics"):
-		data = _read(DEFAULT_TOPICS)
 	if data is Dictionary:
 		for t in data.get("topics", []):
 			if t is Dictionary and t.has("id"):
@@ -49,50 +43,40 @@ static func _read(path: String):
 	return JSON.parse_string(f.get_as_text()) if f else null
 
 func get_topic(id: String) -> Dictionary:
-	return topics.get(id, _inline.get(id, {}))
+	return topics.get(id, {})
 
-# Continuação escrita dentro da própria fala/resposta ({"label", "replies"...}
-# no lugar de um id): ganha um id de sessão
-var _inline := {}
-
-func register_inline(t: Dictionary) -> String:
-	var id := str(t.get("id", ""))
-	if id == "":
-		id = "~" + str(hash(JSON.stringify(t)))
-	if not topics.has(id):
-		var c := t.duplicate()
-		c["id"] = id
-		c["follow_only"] = true
-		_inline[id] = c
-	return id
+# Tópico que só aparece quando alguém o oferece (resposta, camada de assunto,
+# "Sabe onde está X?"). Sem id, ganha um pelo conteúdo.
+func add(t: Dictionary) -> Dictionary:
+	if not t.has("id"):
+		t["id"] = "~" + str(hash(JSON.stringify(t)))
+	t["follow_only"] = true
+	topics[str(t.id)] = t
+	return t
 
 func fact_title(id: String) -> String:
 	var f: Dictionary = facts.get(id, {})
 	return str(f.get("title", f.get("text", id)))
 
-# Opções para mostrar: continuações (next) primeiro, depois as da raiz que
-# passam nos requires, por prioridade. keep_menu=false com next = só as continuações.
-func options(env: Dictionary, follow: Array, keep_menu: bool, exclude := {}, root := true) -> Array:
+# Respostas que o jogador pode dar ao que acabou de ouvir (ids ou tópicos escritos ali mesmo)
+func follow(env: Dictionary, next: Array) -> Array:
 	var out: Array = []
-	for item in follow:
-		var id: String = register_inline(item) if item is Dictionary else str(item)
-		var t := get_topic(id)
+	for item in next:
+		var t := add(item) if item is Dictionary else get_topic(str(item))
 		if not t.is_empty() and DialogueRules.check(t.get("requires", {}), env):
 			out.append(t)
-	# keep_menu não mistura mais o menu inteiro com as continuações: a conversa
-	# só oferece respostas imediatas; a raiz só entra se não houver continuação
-	if root and out.is_empty():
-		var roots: Array = []
-		for id in _order:
-			var t: Dictionary = topics[id]
-			if str(id).begins_with("_") or bool(t.get("follow_only", false)) or bool(t.get("opens", false)) \
-					or t in out or exclude.has(id):
-				continue
-			if DialogueRules.check(t.get("requires", {}), env):
-				roots.append(t)
-		roots.sort_custom(func(a, b): return int(a.get("priority", 0)) > int(b.get("priority", 0)))
-		out.append_array(roots)
-	return out.slice(0, MAX_OPTIONS)
+	return out
+
+# Assuntos que o jogador pode puxar do nada, por prioridade
+func roots(env: Dictionary) -> Array:
+	var out: Array = []
+	for id in _order:
+		var t: Dictionary = topics[id]
+		if not (str(id).begins_with("_") or bool(t.get("follow_only", false)) or bool(t.get("opens", false))) \
+				and DialogueRules.check(t.get("requires", {}), env):
+			out.append(t)
+	out.sort_custom(func(a, b): return int(a.get("priority", 0)) > int(b.get("priority", 0)))
+	return out
 
 # Tópicos "opens": quem fala é o NPC, ao abrir a conversa ("say" = fala dele,
 # "next" = respostas do jogador). Nunca entram no menu do jogador.

@@ -1,0 +1,268 @@
+{
+ "res": 1,
+ "sheet": "rua_ravendell.png",
+ "night": "rua_ravendell_night.png",
+ "variants": [
+  {
+   "id": "luz_ferro_torto",
+   "width": 25,
+   "rect": [
+    0,
+    0,
+    25,
+    72
+   ],
+   "base": [
+    6,
+    68
+   ],
+   "foot": [
+    14,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      14,
+      -50
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "arvore_corvos",
+   "width": 101,
+   "rect": [
+    27,
+    0,
+    101,
+    151
+   ],
+   "base": [
+    53,
+    126
+   ],
+   "foot": [
+    76,
+    34
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "poste_corvo",
+   "width": 19,
+   "rect": [
+    130,
+    0,
+    19,
+    55
+   ],
+   "base": [
+    8,
+    50
+   ],
+   "foot": [
+    14,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cruz",
+   "width": 33,
+   "rect": [
+    151,
+    0,
+    33,
+    49
+   ],
+   "base": [
+    16,
+    45
+   ],
+   "foot": [
+    24,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "lapide",
+   "width": 39,
+   "rect": [
+    186,
+    0,
+    39,
+    38
+   ],
+   "base": [
+    22,
+    30
+   ],
+   "foot": [
+    24,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_ferro",
+   "width": 52,
+   "rect": [
+    227,
+    0,
+    52,
+    33
+   ],
+   "base": [
+    23,
+    28
+   ],
+   "foot": [
+    48,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "vaso_morto",
+   "width": 32,
+   "rect": [
+    281,
+    0,
+    32,
+    60
+   ],
+   "base": [
+    15,
+    52
+   ],
+   "foot": [
+    22,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "folhas_secas",
+   "width": 48,
+   "rect": [
+    315,
+    0,
+    48,
+    37
+   ],
+   "base": [
+    21,
+    28
+   ],
+   "foot": [
+    36,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "caixa_corvo",
+   "width": 49,
+   "rect": [
+    365,
+    0,
+    49,
+    39
+   ],
+   "base": [
+    20,
+    35
+   ],
+   "foot": [
+    42,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "poco_seco",
+   "width": 46,
+   "rect": [
+    416,
+    0,
+    46,
+    57
+   ],
+   "base": [
+    20,
+    44
+   ],
+   "foot": [
+    42,
+    20
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "grade_ferro",
+   "width": 70,
+   "rect": [
+    0,
+    153,
+    70,
+    40
+   ],
+   "base": [
+    32,
+    36
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

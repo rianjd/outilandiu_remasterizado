@@ -1,0 +1,9 @@
+{
+ "id": "tocha",
+ "cell": [16, 24],
+ "anchor": [7, 16],
+ "hand": "off",
+ "anims": {
+  "default": {"row": 0, "frames": 6, "fps": 6, "loop": true}
+ }
+}

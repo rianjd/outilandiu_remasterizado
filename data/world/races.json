@@ -5,8 +5,8 @@
       "id": "human",
       "name": "Humano",
       "rarity": "common",
-      "flux_affinity": "none",
-      "traits": [
+      "_flux_affinity": "none",
+      "_traits": [
         "adaptavel",
         "diverso"
       ],
@@ -18,15 +18,15 @@
         "city"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Grande diversidade cultural e social."
+      "_lifespan": "normal",
+      "_notes": "Grande diversidade cultural e social."
     },
     {
       "id": "dwarf",
       "name": "Anão",
       "rarity": "common",
-      "flux_affinity": "low",
-      "traits": [
+      "_flux_affinity": "low",
+      "_traits": [
         "resistente",
         "forja",
         "mineracao"
@@ -37,15 +37,15 @@
         "grass"
       ],
       "size": "small",
-      "lifespan": "long",
-      "notes": "Tradições ligadas a montanha, pedra e metal."
+      "_lifespan": "long",
+      "_notes": "Tradições ligadas a montanha, pedra e metal."
     },
     {
       "id": "mage",
       "name": "Mago (linhagem)",
       "rarity": "uncommon",
-      "flux_affinity": "high",
-      "traits": [
+      "_flux_affinity": "high",
+      "_traits": [
         "fluxo_inato",
         "estudo_magico"
       ],
@@ -55,15 +55,15 @@
         "ruins"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Linhagem humana ancestral com Fluxo incorporado."
+      "_lifespan": "normal",
+      "_notes": "Linhagem humana ancestral com Fluxo incorporado."
     },
     {
       "id": "fairy",
       "name": "Fada",
       "rarity": "uncommon",
-      "flux_affinity": "high",
-      "traits": [
+      "_flux_affinity": "high",
+      "_traits": [
         "natureza",
         "leve",
         "magia_sutil"
@@ -74,15 +74,15 @@
         "swamp"
       ],
       "size": "tiny",
-      "lifespan": "long",
-      "notes": "Relação forte com natureza e Fluxo."
+      "_lifespan": "long",
+      "_notes": "Relação forte com natureza e Fluxo."
     },
     {
       "id": "dragon",
       "name": "Draco",
       "rarity": "rare",
-      "flux_affinity": "high",
-      "traits": [
+      "_flux_affinity": "high",
+      "_traits": [
         "heranca_elfica",
         "poder_draconico",
         "territorial",
@@ -95,15 +95,16 @@
         "volcanic"
       ],
       "size": "large",
-      "lifespan": "very_long",
-      "notes": "Descendentes mutados de elfos escuros que tentaram concentrar o poder dos dragões; herdam a inteligência élfica, são territoriais e quase imbatíveis em confronto direto."
+      "_lifespan": "very_long",
+      "_notes": "Descendentes mutados de elfos escuros que tentaram concentrar o poder dos dragões; herdam a inteligência élfica, são territoriais e quase imbatíveis em confronto direto."
     },
     {
       "id": "umbrali",
       "name": "Umbrali",
+      "body": "umbrali",
       "rarity": "rare",
-      "flux_affinity": "distorted",
-      "traits": [
+      "_flux_affinity": "distorted",
+      "_traits": [
         "marca_ruptura",
         "sente_distorcao",
         "cicatriz_fluxo"
@@ -115,15 +116,16 @@
         "city"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Marcados por zonas de Ruptura; percebem lugares 'errados'."
+      "_lifespan": "normal",
+      "_notes": "Marcados por zonas de Ruptura; percebem lugares 'errados'."
     },
     {
       "id": "ribeirino",
       "name": "Ribeirino",
+      "body": "ribeirino",
       "rarity": "uncommon",
-      "flux_affinity": "low",
-      "traits": [
+      "_flux_affinity": "low",
+      "_traits": [
         "anfibio_leve",
         "nadador",
         "le_correnteza"
@@ -135,15 +137,16 @@
         "grass"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Povo de água doce, palafitas, comércio fluvial."
+      "_lifespan": "normal",
+      "_notes": "Povo de água doce, palafitas, comércio fluvial."
     },
     {
       "id": "vultari",
       "name": "Vultari",
+      "body": "vultari",
       "rarity": "uncommon",
-      "flux_affinity": "low",
-      "traits": [
+      "_flux_affinity": "low",
+      "_traits": [
         "penas",
         "visao_longe",
         "planador",
@@ -155,15 +158,16 @@
         "grass"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Povo das alturas; batedores e mensageiros."
+      "_lifespan": "normal",
+      "_notes": "Povo das alturas; batedores e mensageiros."
     },
     {
       "id": "musgari",
       "name": "Musgari",
+      "body": "musgari",
       "rarity": "rare",
-      "flux_affinity": "nature",
-      "traits": [
+      "_flux_affinity": "nature",
+      "_traits": [
         "corpo_musgo",
         "regenera_lento",
         "sente_floresta"
@@ -173,15 +177,16 @@
         "swamp"
       ],
       "size": "medium",
-      "lifespan": "long",
-      "notes": "Povo-musgo de florestas antigas; sensível a fogo e podridão."
+      "_lifespan": "long",
+      "_notes": "Povo-musgo de florestas antigas; sensível a fogo e podridão."
     },
     {
       "id": "cauri",
       "name": "Cauri",
+      "body": "cauri",
       "rarity": "uncommon",
-      "flux_affinity": "low",
-      "traits": [
+      "_flux_affinity": "low",
+      "_traits": [
         "carapaca",
         "resiste_calor",
         "guia_deserto"
@@ -191,15 +196,16 @@
         "badlands"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Carapaça natural; caravanas e leis de hospitalidade."
+      "_lifespan": "normal",
+      "_notes": "Carapaça natural; caravanas e leis de hospitalidade."
     },
     {
       "id": "ferano",
       "name": "Ferano",
+      "body": "ferano",
       "rarity": "common",
-      "flux_affinity": "low",
-      "traits": [
+      "_flux_affinity": "low",
+      "_traits": [
         "sentidos_agucados",
         "tracos_animais",
         "cla"
@@ -211,15 +217,16 @@
         "mountain"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Povos com traços animais variados; não são monstros."
+      "_lifespan": "normal",
+      "_notes": "Povos com traços animais variados; não são monstros."
     },
     {
       "id": "pedrino",
       "name": "Pedrino",
+      "body": "pedrino",
       "rarity": "rare",
-      "flux_affinity": "earth",
-      "traits": [
+      "_flux_affinity": "earth",
+      "_traits": [
         "pele_pedra",
         "forte",
         "lento"
@@ -229,15 +236,16 @@
         "mountain"
       ],
       "size": "large",
-      "lifespan": "very_long",
-      "notes": "Sangue de pedra; distintos dos anões, mais minerais que culturais."
+      "_lifespan": "very_long",
+      "_notes": "Sangue de pedra; distintos dos anões, mais minerais que culturais."
     },
     {
       "id": "ambaro",
       "name": "Âmbaro",
+      "body": "ambaro",
       "rarity": "rare",
-      "flux_affinity": "nature",
-      "traits": [
+      "_flux_affinity": "nature",
+      "_traits": [
         "resina",
         "boticario",
         "cheiro_ervas"
@@ -248,15 +256,16 @@
         "grass"
       ],
       "size": "medium",
-      "lifespan": "long",
-      "notes": "Parentes distantes dos Musgari; boticários e tintureiros."
+      "_lifespan": "long",
+      "_notes": "Parentes distantes dos Musgari; boticários e tintureiros."
     },
     {
       "id": "salino",
       "name": "Salino",
+      "body": "salino",
       "rarity": "uncommon",
-      "flux_affinity": "water",
-      "traits": [
+      "_flux_affinity": "water",
+      "_traits": [
         "maritimo",
         "mergulhador",
         "le_mare"
@@ -266,15 +275,16 @@
         "island"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Povo da maré e recife; navegação e comércio costeiro."
+      "_lifespan": "normal",
+      "_notes": "Povo da maré e recife; navegação e comércio costeiro."
     },
     {
       "id": "aurino",
       "name": "Aurino",
+      "body": "aurino",
       "rarity": "very_rare",
-      "flux_affinity": "luminous",
-      "traits": [
+      "_flux_affinity": "luminous",
+      "_traits": [
         "brilho_fluxo",
         "sente_magia",
         "sensivel"
@@ -283,15 +293,16 @@
         "any"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Tocados pelo Fluxo luminoso; nascem raramente em qualquer lugar."
+      "_lifespan": "normal",
+      "_notes": "Tocados pelo Fluxo luminoso; nascem raramente em qualquer lugar."
     },
     {
       "id": "cinzento",
       "name": "Cinzento",
+      "body": "cinzento",
       "rarity": "uncommon",
-      "flux_affinity": "shadow",
-      "traits": [
+      "_flux_affinity": "shadow",
+      "_traits": [
         "camuflagem",
         "furtivo",
         "noturno"
@@ -303,15 +314,16 @@
         "cave"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Povo de pele acinzentada, vive bem em penumbra; muitos viram batedores ou ladrões, mas também monges e vigias."
+      "_lifespan": "normal",
+      "_notes": "Povo de pele acinzentada, vive bem em penumbra; muitos viram batedores ou ladrões, mas também monges e vigias."
     },
     {
       "id": "ignari",
       "name": "Ignari",
+      "body": "ignari",
       "rarity": "rare",
-      "flux_affinity": "fire",
-      "traits": [
+      "_flux_affinity": "fire",
+      "_traits": [
         "sangue_quente",
         "resiste_calor",
         "tempestivo"
@@ -322,15 +334,16 @@
         "mountain"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Linhas tocadas por Fluxo de fogo; calor corporal alto, temperamento rápido."
+      "_lifespan": "normal",
+      "_notes": "Linhas tocadas por Fluxo de fogo; calor corporal alto, temperamento rápido."
     },
     {
       "id": "glaciani",
       "name": "Glaciani",
+      "body": "glaciani",
       "rarity": "rare",
-      "flux_affinity": "ice",
-      "traits": [
+      "_flux_affinity": "ice",
+      "_traits": [
         "pele_fria",
         "resiste_frio",
         "calmo"
@@ -340,15 +353,16 @@
         "mountain"
       ],
       "size": "medium",
-      "lifespan": "long",
-      "notes": "Povo de terras frias; metabolismo lento, paciência longa."
+      "_lifespan": "long",
+      "_notes": "Povo de terras frias; metabolismo lento, paciência longa."
     },
     {
       "id": "lunari",
       "name": "Lunari",
+      "body": "lunari",
       "rarity": "very_rare",
-      "flux_affinity": "lunar",
-      "traits": [
+      "_flux_affinity": "lunar",
+      "_traits": [
         "noturno",
         "visao_no_escuro",
         "ritualista"
@@ -359,15 +373,16 @@
         "grass"
       ],
       "size": "medium",
-      "lifespan": "long",
-      "notes": "Ligados a ciclos lunares e memórias antigas; aparecem em lendas e em vilas isoladas."
+      "_lifespan": "long",
+      "_notes": "Ligados a ciclos lunares e memórias antigas; aparecem em lendas e em vilas isoladas."
     },
     {
       "id": "brennan",
       "name": "Brennan (povo-couro)",
+      "body": "brennan",
       "rarity": "common",
-      "flux_affinity": "none",
-      "traits": [
+      "_flux_affinity": "none",
+      "_traits": [
         "artesao",
         "nômade",
         "comerciante"
@@ -378,15 +393,16 @@
         "city"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Clãs viajantes conhecidos por couro, tendas e rotas comerciais; cultura, não biologia separada — mas tratados como povo próprio."
+      "_lifespan": "normal",
+      "_notes": "Clãs viajantes conhecidos por couro, tendas e rotas comerciais; cultura, não biologia separada — mas tratados como povo próprio."
     },
     {
       "id": "verdanos",
       "name": "Verdanos",
+      "body": "verdanos",
       "rarity": "uncommon",
-      "flux_affinity": "nature",
-      "traits": [
+      "_flux_affinity": "nature",
+      "_traits": [
         "chifres",
         "pele_vegetal",
         "guardiao_bosque"
@@ -396,15 +412,16 @@
         "grass"
       ],
       "size": "medium",
-      "lifespan": "long",
-      "notes": "Povo de fronteira da floresta; chifres e marcas de folha na pele."
+      "_lifespan": "long",
+      "_notes": "Povo de fronteira da floresta; chifres e marcas de folha na pele."
     },
     {
       "id": "ferrugem",
       "name": "Ferrugem",
+      "body": "ferrugem",
       "rarity": "rare",
-      "flux_affinity": "metal",
-      "traits": [
+      "_flux_affinity": "metal",
+      "_traits": [
         "corpo_metalico",
         "oxida",
         "resistente"
@@ -415,15 +432,16 @@
         "mountain"
       ],
       "size": "medium",
-      "lifespan": "long",
-      "notes": "Pessoas com pele marcada por metal vivo; dizem que nasceram perto de forjas antigas da Ruptura."
+      "_lifespan": "long",
+      "_notes": "Pessoas com pele marcada por metal vivo; dizem que nasceram perto de forjas antigas da Ruptura."
     },
     {
       "id": "velados",
       "name": "Velados",
+      "body": "velados",
       "rarity": "very_rare",
-      "flux_affinity": "void",
-      "traits": [
+      "_flux_affinity": "void",
+      "_traits": [
         "silencioso",
         "some_na_multidao",
         "memoria_fraca"
@@ -434,15 +452,16 @@
         "swamp"
       ],
       "size": "medium",
-      "lifespan": "unknown",
-      "notes": "Povo de presença apagada; rostos difíceis de lembrar. Ninguém concorda de onde vêm."
+      "_lifespan": "unknown",
+      "_notes": "Povo de presença apagada; rostos difíceis de lembrar. Ninguém concorda de onde vêm."
     },
     {
       "id": "marechal",
       "name": "Marechal (sangue de gigante)",
+      "body": "marechal",
       "rarity": "rare",
-      "flux_affinity": "none",
-      "traits": [
+      "_flux_affinity": "none",
+      "_traits": [
         "muito_alto",
         "forte",
         "grande_apetite"
@@ -453,15 +472,16 @@
         "snow"
       ],
       "size": "large",
-      "lifespan": "normal",
-      "notes": "Descendentes de linhagens gigantes; raros, muitas vezes protetores ou trabalhadores pesados."
+      "_lifespan": "normal",
+      "_notes": "Descendentes de linhagens gigantes; raros, muitas vezes protetores ou trabalhadores pesados."
     },
     {
       "id": "sibilantes",
       "name": "Sibilantes",
+      "body": "sibilantes",
       "rarity": "uncommon",
-      "flux_affinity": "poison",
-      "traits": [
+      "_flux_affinity": "poison",
+      "_traits": [
         "sangue_toxico",
         "lingua_bifida",
         "imune_veneno"
@@ -472,8 +492,8 @@
         "ruins"
       ],
       "size": "medium",
-      "lifespan": "normal",
-      "notes": "Povo serpentino; sofrem preconceito, mas são ótimos herbalistas e caçadores de praga."
+      "_lifespan": "normal",
+      "_notes": "Povo serpentino; sofrem preconceito, mas são ótimos herbalistas e caçadores de praga."
     }
   ],
   "count": 25

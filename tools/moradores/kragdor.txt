@@ -1,0 +1,183 @@
+@1;Gora;f;54;marechal;leader;rainha de Kragdor;kh;piada
+>Sentei no trono e ele rangeu. Ou eu mando trocar o trono, ou paro de almoçar. Já pedi o orçamento do trono.
+1 É mesmo rainha? = Levantei a pedra que ninguém levantou. Era a prova. Ninguém explicou que depois vinha a papelada.
+2 Quanto tempo se fica no trono? = Até alguém levantar a pedra de novo. Todo ano eu mando por mais uma pedrinha em cima. Isso fica entre nós.
+!já não consegue levantar a pedra
+@1;Hul;m;57;marechal;villager;consorte e jardineiro;cg;conta
+>Plantei violeta. É pequena. Preciso de óculos e de não respirar em cima.
+1 Violeta, num lugar destes? = Por isso mesmo. Tudo aqui é enorme. Alguém tem que cuidar do que cabe num dedo.
+2 E o povo comenta? = Comentava. Aí minha mulher perguntou em voz alta quem estava comentando.
+!cada violeta é para um filho de outra pessoa que morreu no último inverno
+@2;Brumae;f;47;marechal;blacksmith;ferreira;kb;queixa
+>Quebraram outro martelo meu! Não é o martelo que é fraco. É que o Mast espirra enquanto bate.
+1 Que tamanho tem um martelo seu? = O seu tamanho. Este aqui é o de detalhe.
+2 Já fez alguma coisa pequena? = Uma agulha. Levei um mês. Perdi em um minuto. Chorei uma semana.
+!sonha em fazer joias
+@2;Mast;m;49;marechal;villager;pedreiro;hm;piada
+>Se eu espirrar, sai de baixo. Falo sério. A última casa era para ter dois andares.
+1 E tem quantos? = Tem um, e uma varanda grande. A dona gostou mais. Eu espirro com talento.
+2 Tem medo de derrubar mais? = Tenho medo de altura. Imagina, com a minha altura. Não olho para os pés desde menino.
+!tem medo de machucar a esposa quando dorme
+@3;Torga;f;42;marechal;innkeeper;estalajadeira;fg;conta
+>Porção pequena é um balde. Não faz essa cara. Trago uma colher de gente e você vai no seu ritmo.
+1 Alguém de fora já terminou? = Um. Dormiu dois dias. Pusemos o nome dele no balde.
+2 Quanto come um de vocês? = Num dia triste, um carneiro. Num dia feliz também, mas a gente canta entre uma perna e outra.
+!a despensa está pela metade e ela serve o próprio jantar aos hóspedes
+@3;Goran;m;44;marechal;villager;cervejeiro;hf;alegria
+>Cerveja nova! Experimenta. Não, essa é a tampa. Mas a tampa já dá para você.
+1 É forte? = É educada. Primeiro pergunta se você quer sentar. Depois senta você.
+2 O que leva essa cerveja? = Cevada, água da pedra e uma coisa que caiu dentro no ano passado e melhorou tudo. Nunca achei o que era.
+!era a bota dele
+@4;Pip Trovão;m;26;marechal;guard;guarda;fk;confissao
+>Sou o menor da guarda. Olha para cima quando ri, por favor, que eu já ouvi todas.
+1 Você tem dois metros! = Pois é. Meu apelido em casa é Migalha. Entrei para a guarda para ganhar capacete alto.
+2 Já provou o seu valor? = Entrei no buraco onde ninguém cabia e tirei uma criança de lá. Aí pararam de rir. Por uma semana.
+!põe palha na bota para parecer mais alto
+@4;Hilda;f;51;marechal;villager;costureira de velas;bg;queixa
+>Fiz uma camisa com pano de barraca. Cabe quatro da sua gente. O meu filho disse que aperta no braço.
+1 Onde compra tanto pano? = De navio velho. Metade do povo veste vela. Se bater vento de verdade, a gente anda sem querer.
+2 Você fez a roupa da rainha? = Fiz. E alarguei. Eu disse que o pano encolheu, e ela disse que sabia. Gosto dela.
+!guarda as roupinhas do filho, que já eram enormes
+@5;Dvalin;m;60;dwarf;merchant;mercador;eh;piada
+>Moro com gigantes há trinta anos. Compro no chão, vendo no chão. Nunca ninguém se abaixou para conferir a balança.
+1 Isso é uma confissão? = É uma observação de paisagem. A balança está certa. A placa que diz o peso é que está meio baixa para eles.
+2 Não tem medo de pisarem em você? = Uso um chapéu com sino. A cidade inteira sabe onde eu estou. Nem para dormir eu engano mais ninguém.
+!já emprestou metade da fortuna à cidade sem recibo
+@6;Edda;f;45;human;healer;curandeira;kf;queixa
+>Subi numa escada para olhar uma garganta. O paciente tossiu. Voltei para casa pela janela.
+1 Você se machucou? = Caí em cima de outro paciente. Aproveitei e atendi.
+2 Como dá remédio a gigante? = Em balde, e com história. Se eu não conto uma história eles não abrem a boca. Homens de três metros.
+!tem usado remédio de cavalo porque não há outro suficiente
+@7;Kolga;f;38;marechal;guard;guarda;cb;aviso
+>Regra: não encosta na pedra da praça. Quem encosta tem que tentar. Quem tenta tem que ir à curandeira.
+1 E se eu levantar? = Aí eu me ajoelho e te chamo de rei. Vai em frente. Eu trouxe banco.
+2 Você já tentou? = Já. Mexeu. Um dedo. Ninguém viu e eu não contei, porque não queria o resto do pacote.
+!conseguiria levantar a pedra e não quer ser rainha
+@7;Orm;m;36;marechal;guard;guarda;hg;piada
+>Me puseram na vigia da noite. Disseram para ser discreto. Bati a cabeça no sino. Duas vezes. Acharam que eram duas horas.
+1 E eram? = Eram quatro. A cidade levantou, tomou café e voltou para a cama. Ninguém ficou bravo, tinha café.
+2 Sua mulher também é guarda? = É. Ela me multou pelo sino.
+!pagou a multa com flores e ela aceitou, contra o regulamento
+@8;Berta;f;70;marechal;villager;avó da rua;fb;irritado
+>Come! Está um palito. Todo mundo que passa por esta cidade é palito. Ninguém cozinha no resto do mundo?
+1 Eu já comi. = Comeu o quê, ar? Senta. Eu não perguntei se comeu, eu disse come.
+2 A senhora criou muitos? = Dezesseis. Dois eram meus. Os outros apareceram com fome e eu não sei contar quando a panela está no fogo.
+!não tem mais notícia de nenhum dos dois filhos
+@9;Grit;m;34;pedrino;villager;cortador de menir;c;conta
+>Menir se põe de pé uma vez. Depois ele se vira.
+1 Para que servem? = Marcam. Cada um é um acordo. Enquanto está de pé, vale.
+2 Já derrubaram algum? = Um. Chamaram de vento. O vento tinha botas.
+!sabe quem derrubou e foi alguém da família dele
+@9;Lasca;f;32;pedrino;villager;gravadora;hc;piada
+>Gravo nomes em pedra. Escreveram Torgo e eu gravei Torta. O homem gostou. Agora é Torta.
+1 Não dá para corrigir? = Dá para virar a pedra. Embaixo de metade dos menires tem uma palavra errada. É a parte mais divertida da cidade.
+2 Gravou alguma para você? = Uma. Está no fundo do rio. Era uma promessa, e quem prometeu era eu.
+!prometeu nunca mais jogar dados e jogou ontem
+@10;Tharg;m;63;marechal;villager;tocador de tambor;cg;saudade
+>O tambor de guerra virou o tambor do almoço. Melhor uso. Bate igual e ninguém morre.
+1 Você foi à guerra? = Fui à última. Eu batia o passo. Quando paravam de bater do outro lado, eu parava também. Me castigaram por isso.
+2 Ainda sonha com ela? = Bato na mesa dormindo. O gato já não dorme comigo.
+!guarda cartas de um tamboreiro do lado inimigo, seu amigo até hoje
+@11;Ysolt;f;29;human;villager;domadora de bois;kh;alegria
+>Este boi pesa mais que a minha casa e tem medo de borboleta. Hoje passou uma. Refiz a cerca inteira.
+1 Como se doma um bicho assim? = Cantando baixo e nunca puxando. Ele não sabe que é mais forte. Não conta para ele.
+2 E os gigantes, dá para domar? = Casei com um. Mesmo método.
+!está grávida e com medo do tamanho da criança
+@11;Rolf;m;31;marechal;villager;carregador;mg;preocupacao
+>Minha mulher é deste tamanhinho. Eu ando pela casa de lado, de meia, segurando a respiração. Faz quatro anos.
+1 Ela reclama? = Ela ri. Diz que eu sou o único homem que faz barulho tentando não fazer.
+2 Quebrou muita coisa? = Uma cadeira por mês. Ela pendurou os pedaços na parede. Diz que é o nosso calendário.
+!aprendeu a costurar botões para mostrar que consegue ser delicado
+@12;Magna;f;58;marechal;villager;juíza de queda;kc;conta
+>Queda de braço, luta, cabo de guerra. Eu digo quem ganhou. Depois separo quem não concordou.
+1 Vocês decidem tudo na força? = Força é rápida e todo mundo vê. Já tentamos no argumento. Durou um inverno e ninguém comeu quente.
+2 Já julgou errado? = Uma vez, a favor de um filho meu. Ele sabe. Nunca mais me olhou direito quando ganha.
+!deixou de lutar porque quebrou o braço de uma amiga
+@13;Kasim;m;43;cauri;villager;vidreiro;cs;queixa
+>Faço copo. Eles apertam. Faço outro. É um bom negócio e uma vida triste.
+1 Já pensou em copo de pedra? = Aí compram um só. Vidro, compram toda semana. Eu sou triste, não sou bobo.
+2 Qual foi o melhor que fez? = Um que uma criança daqui segurou a tarde toda sem quebrar. Dei para ela. Não conta que eu dei.
+!mora ali para fugir de uma dívida de honra no deserto
+@14;Sten;m;24;marechal;villager;poeta;fm;confissao
+>Escrevi um poema sobre uma formiga. Pisei na formiga sem querer, enquanto escrevia. Virou elegia.
+1 Posso ouvir? = Ó pequena... não, ainda dói. Volta outro dia. Traz lenço.
+2 Seu povo gosta de poesia? = Gostam se for alto. Eu leio baixo. Três pessoas vêm me ouvir e uma delas é minha tia.
+!a tia chora de verdade
+@14;Vigga;f;46;marechal;guard;capitã;kf;conta
+>Muralha? Para quê? Põe três dos meus sentados na estrada. Até hoje ninguém pediu licença.
+1 Ninguém nunca atacou? = Um exército veio. Oferecemos almoço. Eles viram a panela, fizeram a conta e sentaram.
+2 E se um dia não quiserem almoço? = Então eu levanto. Não gosto de levantar. Avisa a quem encontrar.
+!cuida do sobrinho poeta desde que a irmã morreu na estrada
+@15;Barro;m;39;marechal;villager;oleiro;hs;queixa
+>Pediram caneca pequena. Fiz do tamanho de um barril. Pequena, disseram. Este povo não sabe o que quer.
+1 Quantas faz por dia? = Duas e meia. A meia eu vendo como tigela.
+2 Tem alguma que não vende? = Uma com dois lados de beber. Fiz para um casal que brigou. Está esperando os dois.
+!o casal era ele e a antiga noiva
+@16;Anker;m;66;marechal;villager;contador de feitos;fe;conta
+>Conto quem levantou o quê. Rolo de cem anos. Está aqui: meu avô levantou um moinho. Com o moleiro dentro.
+1 Isso é verdade? = Está escrito. Fui eu que escrevi, mas está escrito.
+2 E o seu feito, qual é? = Levanto a voz. Ainda não puseram no rolo. Estou esperando alguém sugerir.
+!inventou metade dos feitos do rolo
+@F;Ruda;f;50;marechal;farmer;lavradora;bg;queixa
+>Eu mesma puxo o arado. Boi cansa. Boi reclama. Boi olha para mim e senta.
+1 E o que você planta? = Aveia e nabo. Muito. Se eu colho pouco a cidade toma café me olhando.
+2 Não quer ajuda? = Já quiseram me ajudar. Pisaram em tudo. Ajuda daqui precisa de pé pequeno.
+!paga em segredo um vizinho anão para fazer a semeadura fina
+@F;Bjor;m;52;marechal;farmer;lavrador;ch;piada
+>Espantalho aqui não funciona. Os corvos sentam em mim.
+1 E você deixa? = Um deles já trouxe a família. A minha mulher diz que eu estou servindo para alguma coisa.
+2 Em que mais você serve? = Sombra. No verão as galinhas me seguem.
+!conversa com os corvos sobre a filha que se casou longe
+casal Gora+Hul 28
+casal Brumae+Mast 21
+casal Torga+Goran 17
+filho Hilda+Pip Trovão
+casal Kolga+Orm 8
+irmao Grit+Lasca
+casal Ysolt+Rolf 4
+casal Ruda+Bjor 27
+viuvo Tharg
+viuvo Berta
+amigo Dvalin+Goran 25
+amigo Edda+Ysolt 6
+amigo Gora+Magna 30
+amigo Sten+Hul 5
+amigo Tharg+Anker 33
+amigo Kasim+Dvalin 9
+amigo Berta+Hilda 20
+amigo Barro+Mast 12
+amigo Vigga+Kolga 13
+rival Barro+Kasim 7
+%pedra_rei;A pedra do trono;passado;conta
+f Em Kragdor governa quem levantar a pedra da praça, e qualquer um pode tentar uma vez na vida.
+>A pedra da praça é livre. Qualquer um tenta, uma vez na vida. Pensa bem no dia.
+1 Até gente de fora? = Até você. Não ria, já houve um padeiro que quase. Quase é muito bem falado aqui.
+2 E quem levanta? = Vira rei e recebe três baús de papel para ler. Ultimamente a fila anda curta.
+? O que acontece com quem tenta e não consegue?
+leader: Janta comigo. Tentar já é mais do que a maioria fez. E eu descubro quem anda treinando.
+healer: Vem para cá, deitado, pela porta de lado. Tenho uma cama com o nome da pedra.
+guard: Ganha um risco na parede da praça. Tem gente que vem de longe só para ver o risco do avô.
+*: Nada. A pedra continua lá, e a pessoa conta a história pelo resto da vida, cada vez mais perto.
++ Quando foi a última vez que levantaram? = Faz onze anos. Choveu, tremeu, aplaudiram. A rainha pediu um chá.
+%pequenos;Vida de gente pequena;passado;piada
+f Em Kragdor há degraus, portas e canecas em dois tamanhos, para gigantes e para o resto.
+>Usa a porta de baixo. É, a portinha. A maçaneta da outra fica acima da sua cabeça e da minha paciência.
+1 Fizeram porta para os menores? = Toda casa tem. Começou para os gatos. Aí veio gente e coube.
+2 Já pisaram em alguém? = Num chapéu. O dono tinha saído dele na mesma hora. Desde então usam sino.
+? É difícil viver entre gigantes?
+merchant: Aprende-se a gritar e a andar pela beira. Em troca, ninguém nunca me empurrou. Eles têm medo de encostar.
+healer: Difícil é a cadeira. Subo nela como quem escala. Depois que subi, só desço na hora de ir embora.
+farmer: Eu ando olhando para o chão. Gente pequena fala baixo e planta bem. Seria uma pena.
+*: Difícil para quem? Eles é que andam na ponta dos pés dentro da própria cidade.
++ E as canecas? = Pede a pequena. Se vier um barril, pede a menor que a pequena.
+%fome;Apetite de gigante;comida roca;preocupacao
+f Kragdor come mais do que planta, e troca trabalho de força por comida com as terras vizinhas.
+>Repara nas carroças. Entram cheias, saem vazias. Esta cidade come o que três regiões plantam.
+1 E pagam com o quê? = Com as costas. Alguém precisa de ponte, muro, moinho? Vão dez dos nossos. Voltam com queijo.
+2 E num ano ruim? = Num ano ruim se canta mais cedo e se deita mais cedo. Barriga dormindo não reclama.
+? A comida dá para todos?
+farmer: Planto tudo que posso puxar. Falta chão. O que é plano aqui já tem alguém sentado em cima.
+innkeeper: Dá, se ninguém me perguntar como. Hoje tem. Pergunta de novo amanhã e eu respondo de novo.
+leader: Dá porque ninguém come escondido. No dia em que alguém comer escondido, começa a faltar.
+*: Dá. Um pouco antes da colheita a gente fica com cara de poeta.
++ Alguém já foi embora por fome? = Uns foram e mandam sacos de farinha. Gigante longe de casa escreve pouco e manda muito.

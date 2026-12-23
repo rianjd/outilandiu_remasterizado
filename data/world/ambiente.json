@@ -1,0 +1,128 @@
+{
+ "_doc": "Tabela única do ambiente de cada bioma. divisa = quanto o chão se espalha no vizinho (0 = nada). borda = forma com que ele avança: mancha lisa [tamanho, alongada em x, força], bloco [largura, altura, força, quanto entorta], grao [tamanho, força], fiapo de capim (px). caminho: tons (escuro, médio, claro) + marcas de tools/tiles/path_textures.py, mescla = quanto a beira se mistura ao chão (0 a 1). agua: raso, fundo, mar, brilho, espuma. margem: areia (clara, média, escura, molhada), barranco (médio, escuro). boia: o que flutua na beira, cor em RRGGBBAA (AA = quanto cobre). pedra: tons do escuro ao claro + passos de tools/world/flora.py. flora e pedra.ids: nomes que o gerador sorteia. Lidos por scenes/world/BiomeAmbience.gd (shader do chão), path_textures.py e flora.py. O chão é images/TilesetGrass/biomes_world.png.",
+ "biomas": {
+ "grass": {
+  "divisa": 1.0,
+  "borda": {"mancha": [17, 1, 0], "bloco": [19, 13, 80, 1], "grao": [8, 80], "fiapo": 5},
+  "caminho": {"tons": ["755f43", "806949", "88704e"], "mescla": 0.0, "marcas": [["pedrinhas", 1400, "9c8059", "5c4b34"]]},
+  "agua": {"raso": "6ea399", "fundo": "4a7878", "mar": "2e5769", "brilho": "9ed6cc", "espuma": "e6f7f2"},
+  "margem": {"areia": ["ede0b3", "dbc994", "c2ad7a", "a89973"], "barranco": ["80664d", "574740"], "boia": "6ea39900"},
+  "flora": {"arvores": "green", "arbustos": "bush_green"}
+ },
+ "forest": {
+  "divisa": 1.0,
+  "borda": {"mancha": [17, 1, 0], "bloco": [19, 13, 80, 1], "grao": [8, 80], "fiapo": 5},
+  "caminho": {"tons": ["5e4a38", "6b5540", "77604a"], "mescla": 0.8, "marcas": [["pocas", 9, "4c4238", "5b5348"], ["folhas", 170, ["6e4a30", "8c5c34", "a87440"]], ["pedrinhas", 120, "8c7a62", "463829"]]},
+  "agua": {"raso": "5c8c72", "fundo": "33635a", "mar": "1f4a4c", "brilho": "86b494", "espuma": "cfe4cc"},
+  "margem": {"areia": ["8d7a58", "7b6a4c", "685840", "544a38"], "barranco": ["5c4a38", "3e332c"], "boia": "6f994a5a"},
+  "pedra": {"tons": ["384442", "4e5a52", "677063", "808877", "989d8a"], "passos": [{"op": "capa", "cor": "musgo_v", "alto": 9, "falha": 0.25}]},
+  "flora": {"arvores": "forest", "arbustos": "bush_forest"}
+ },
+ "meadow": {
+  "divisa": 1.0,
+  "borda": {"mancha": [17, 1, 0], "bloco": [19, 13, 80, 1], "grao": [8, 80], "fiapo": 5},
+  "caminho": {"tons": ["93774e", "a08357", "ad9063"], "mescla": 0.9, "marcas": [["pedrinhas", 260, "c4aa7c", "74603f"], ["tufos", 14, ["6e8c4a", "84a254", "98b460"]]]},
+  "agua": {"raso": "84c0b4", "fundo": "569298", "mar": "376f80", "brilho": "bce6da", "espuma": "f2fbf4"},
+  "margem": {"areia": ["f1e4ba", "e2d09c", "cbb682", "b0a07a"], "barranco": ["8c7050", "5f4d40"], "boia": "e8a8b426"},
+  "pedra": {"tons": ["5f5d50", "797564", "938e77", "aaa48b", "beb7a0"], "passos": [{"op": "capa", "cor": "f_clara", "alto": 5, "falha": 0.5}]},
+  "flora": {"arvores": "meadow", "arbustos": "bush_meadow"}
+ },
+ "darkwood": {
+  "divisa": 1.0,
+  "borda": {"mancha": [17, 1, 0], "bloco": [19, 13, 80, 1], "grao": [8, 80], "fiapo": 5},
+  "caminho": {"tons": ["554c4a", "625754", "6f6360"], "mescla": 0.8, "marcas": [["folhas", 90, ["3a3f42", "46484a", "7a6a5a"]], ["pedrinhas", 160, "84786f", "3a3435"]]},
+  "agua": {"raso": "46666a", "fundo": "263f4a", "mar": "182b38", "brilho": "6c9090", "espuma": "a8c0bc"},
+  "margem": {"areia": ["6a6664", "595654", "494848", "3b3d40"], "barranco": ["4a4345", "2e2c32"], "boia": "3d5a4c60"},
+  "pedra": {"tons": ["242830", "323940", "434c50", "576163", "6e7674"], "passos": [{"op": "capa", "cor": "liquen", "alto": 4, "falha": 0.62}]},
+  "flora": {"arvores": "darkwood", "arbustos": "bush_darkwood"}
+ },
+ "cursed": {
+  "divisa": 1.0,
+  "borda": {"mancha": [24, 1.2, 90], "bloco": [9, 7, 50, 0.6], "grao": [2, 50], "fiapo": 0},
+  "caminho": {"tons": ["746876", "817482", "8f818d"], "mescla": 0.7, "marcas": [["pedrinhas", 200, "aa9ca4", "50465a"], ["ossos", 9, "c9bdb4", "6a5c6c"]]},
+  "agua": {"raso": "665c86", "fundo": "3e385c", "mar": "262036", "brilho": "8c78a4", "espuma": "bcaecb"},
+  "margem": {"areia": ["8c7e8a", "7b6d7b", "685b6a", "534860"], "barranco": ["4a3d54", "2e2638"], "boia": "7a9a6440"},
+  "pedra": {"tons": ["504859", "6f6576", "8e8490", "a89fa5", "bdb5b6"], "passos": [{"op": "rachar", "n": 2, "cor": "3e3450"}]},
+  "flora": {"arvores": "cursed", "arbustos": "bush_cursed"}
+ },
+ "hills": {
+  "divisa": 1.0,
+  "borda": {"mancha": [17, 1, 0], "bloco": [19, 13, 80, 1], "grao": [8, 80], "fiapo": 5},
+  "caminho": {"tons": ["8a6a46", "987650", "a6835b"], "mescla": 0.9, "marcas": [["folhas", 60, ["8c5c34", "b07a3c", "c6963e"]], ["pedrinhas", 260, "bea078", "684e36"]]},
+  "agua": {"raso": "7ea088", "fundo": "547a70", "mar": "36585e", "brilho": "aecbaa", "espuma": "e6eed8"},
+  "margem": {"areia": ["d8c490", "c4ac76", "ab9362", "8f7e5a"], "barranco": ["846444", "574334"], "boia": "c6963e2c"},
+  "pedra": {"tons": ["5d4f41", "796752", "938067", "aa987c", "beae93"], "passos": [{"op": "capa", "cor": "f_brejo", "alto": 5, "falha": 0.5}]},
+  "flora": {"arvores": "hills", "arbustos": "bush_hills"}
+ },
+ "redland": {
+  "divisa": 1.0,
+  "borda": {"mancha": [40, 1.2, 40], "bloco": [15, 11, 80, 0.85], "grao": [3, 50], "fiapo": 0},
+  "caminho": {"tons": ["bc8060", "c88c6a", "d49a76"], "mescla": 0.6, "marcas": [["pedrinhas", 260, "e2b08e", "8a5440"], ["pegadas", 12, "a86e50", "dca684"]]},
+  "agua": {"raso": "b8966e", "fundo": "92745a", "mar": "64504a", "brilho": "dcc09a", "espuma": "eed8be"},
+  "margem": {"areia": ["d89c74", "c68862", "ae7252", "7c4a3a"], "barranco": ["7c4232", "522c28"], "boia": "a8846800"},
+  "pedra": {"tons": ["6a3630", "904c3c", "b2664c", "cc8462", "e0a480"], "passos": [{"op": "camadas", "passo": 6, "cor": "7c4032"}]},
+  "flora": {"arvores": "redland", "arbustos": "bush_redland"}
+ },
+ "desert": {
+  "divisa": 1.0,
+  "borda": {"mancha": [30, 2.8, 120], "bloco": [16, 12, 0, 0], "grao": [2, 24], "fiapo": 0},
+  "caminho": {"tons": ["bd8d5a", "c99864", "d4a470"], "mescla": 0.6, "marcas": [["pedrinhas", 200, "e6c08a", "96683e"], ["pegadas", 16, "ac7c4c", "dcb07c"]]},
+  "agua": {"raso": "84c4b4", "fundo": "4a9e9c", "mar": "227082", "brilho": "c0f0e0", "espuma": "f6fdf2"},
+  "margem": {"areia": ["fdeec2", "f6e0ae", "e6c890", "c49a66"], "barranco": ["b48450", "845c3c"], "boia": "78ccbe00"},
+  "pedra": {"tons": ["94643e", "b8844e", "d2a066", "e6bc82", "f4d6a2"], "passos": [{"op": "camadas", "passo": 5, "cor": "b07c4a"}, {"op": "capa", "cor": "areia_c", "alto": 4, "falha": 0.45}]},
+  "flora": {"arvores": "desert", "arbustos": "bush_desert"}
+ },
+ "ash": {
+  "divisa": 1.0,
+  "borda": {"mancha": [30, 1.8, 110], "bloco": [16, 12, 0, 0], "grao": [2, 40], "fiapo": 0},
+  "caminho": {"tons": ["6a6260", "766d6a", "827976"], "mescla": 0.8, "marcas": [["pedrinhas", 260, "9c928c", "3e383a"], ["pegadas", 16, "544d4d", "908682"]]},
+  "agua": {"raso": "5a5e66", "fundo": "393c46", "mar": "24262e", "brilho": "82868c", "espuma": "b4b2b0"},
+  "margem": {"areia": ["6e6664", "5e5757", "4e494a", "3e3b3e"], "barranco": ["443e40", "292528"], "boia": "948a846c"},
+  "pedra": {"tons": ["201d22", "302c31", "444045", "5c575a", "787270"], "passos": [{"op": "capa", "cor": "cinza_c", "alto": 6, "falha": 0.3}, {"op": "fendas", "n": 2}]},
+  "flora": {"arvores": "ash", "arbustos": "bush_ash"}
+ },
+ "lava": {
+  "divisa": 0.0,
+  "borda": {"mancha": [16, 1, 0], "bloco": [16, 12, 0, 0], "grao": [1, 0], "fiapo": 0},
+  "caminho": {"tons": ["6a6260", "766d6a", "827976"], "mescla": 0.8, "marcas": [["pedrinhas", 260, "9c928c", "3e383a"]]},
+  "agua": {"raso": "5a5e66", "fundo": "393c46", "mar": "24262e", "brilho": "82868c", "espuma": "b4b2b0"},
+  "margem": {"areia": ["6e6664", "5e5757", "4e494a", "3e3b3e"], "barranco": ["443e40", "292528"], "boia": "948a846c"},
+  "flora": {}
+ },
+ "rock": {
+  "divisa": 1.0,
+  "borda": {"mancha": [22, 1.3, 50], "bloco": [7, 5, 60, 0.5], "grao": [3, 56], "fiapo": 0},
+  "caminho": {"tons": ["94866e", "a19279", "ae9f86"], "mescla": 0.9, "marcas": [["pedrinhas", 520, "c8bba2", "6c6254"]]},
+  "agua": {"raso": "7898a4", "fundo": "48687c", "mar": "2c485e", "brilho": "aecad0", "espuma": "e8f2f2"},
+  "margem": {"areia": ["b4b0aa", "a09c98", "8a8686", "6e6c70"], "barranco": ["66626a", "46434c"], "boia": "7898a400"},
+  "pedra": {"tons": ["413d46", "5b575e", "767376", "908d8d", "a8a5a1"], "passos": [{"op": "capa", "cor": "f_rocha", "alto": 3, "falha": 0.7}]},
+  "flora": {"arvores": "rock", "arbustos": "bush_rock"}
+ },
+ "snow": {
+  "divisa": 1.0,
+  "borda": {"mancha": [24, 1.3, 130], "bloco": [16, 12, 0, 0], "grao": [3, 20], "fiapo": 0},
+  "caminho": {"tons": ["9aabc0", "a7b7cb", "b4c3d5"], "mescla": 0.7, "marcas": [["pegadas", 34, "8496ae", "ccd8e4"]]},
+  "agua": {"raso": "a4ccdc", "fundo": "6c9eb8", "mar": "447090", "brilho": "daf0f6", "espuma": "fbfefe"},
+  "margem": {"areia": ["e8eef4", "d6dfe9", "c2cedc", "a2b4c8"], "barranco": ["94a0b4", "667288"], "boia": "eaf4f8b0"},
+  "pedra": {"tons": ["3b414d", "525a65", "6c747e", "868e96", "9da4aa"], "passos": [{"op": "capa", "cor": "neve_c", "alto": 19, "falha": -0.2}]},
+  "flora": {"arvores": "snow", "arbustos": "bush_snow"}
+ },
+ "swamp": {
+  "divisa": 1.0,
+  "borda": {"mancha": [17, 1, 0], "bloco": [19, 13, 80, 1], "grao": [8, 80], "fiapo": 5},
+  "caminho": {"tons": ["6e5a40", "7b664a", "887254"], "mescla": 0.9, "marcas": [["pocas", 10, "4e4c3a", "5e5a44"], ["tabuas", 34, ["54423a", "7a6250", "98806a"]], ["tufos", 14, ["4c5c34", "62743e", "788a4a"]]]},
+  "agua": {"raso": "5c6a42", "fundo": "384a34", "mar": "24342c", "brilho": "86945c", "espuma": "b2ba8c"},
+  "margem": {"areia": ["7a6a4c", "695b42", "584c38", "443e30"], "barranco": ["4c4030", "302a24"], "boia": "6f8a46a0"},
+  "pedra": {"tons": ["333a34", "474e42", "5e6452", "787c64", "92947a"], "passos": [{"op": "capa", "cor": "musgo_v", "alto": 12, "falha": 0.15}]},
+  "flora": {"arvores": "swamp", "arbustos": "bush_swamp"}
+ },
+ "peak": {
+  "divisa": 0.4,
+  "borda": {"mancha": [22, 1.3, 50], "bloco": [7, 5, 60, 0.5], "grao": [3, 56], "fiapo": 0},
+  "caminho": {"tons": ["8a8688", "969294", "a4a0a0"], "mescla": 0.8, "marcas": [["pedrinhas", 480, "bcb8b6", "5e5a62"]]},
+  "agua": {"raso": "98bccc", "fundo": "6088a0", "mar": "3c607c", "brilho": "cce4ec", "espuma": "f6fafa"},
+  "margem": {"areia": ["c4c6cc", "b0b2ba", "989aa4", "7c8090"], "barranco": ["6c6c78", "484854"], "boia": "eaf4f840"},
+  "flora": {}
+ }
+}
+}

@@ -1,0 +1,195 @@
+@1;Velia;f;59;cinzento;leader;senhora da mata;ck;conta
+>Os corvos voltaram para a árvore. Todos. Eu conto antes de tomar qualquer decisão.
+1 E se faltar um? = Espero. Gente apressada enterra gente viva. Já aconteceu com ideias também.
+2 Em quem você confia aqui? = Em quem me contradiz. São dois. Não digo o nome, senão vira cargo.
+!ficou no lugar da irmã, que ainda manda cartas pedindo a cadeira de volta
+@1;Noct;m;62;cinzento;villager;marceneiro de caixões;hg;piada
+>Meus fregueses nunca reclamam. A família, às vezes, acha o caixão estreito. Eu digo que ele vai emagrecer.
+1 É um ofício triste? = Triste é cadeira. Cadeira range, quebra, volta. Caixão é trabalho que dá certo.
+2 Já fez o seu? = Fiz. Guardo batata nele. Minha mulher não acha graça e pega batata assim mesmo.
+!fez também o da esposa e escondeu atrás da lenha
+@2;Gris;m;54;cinzento;villager;coveiro;cg;conta
+>Chão mole hoje. Cava bem. Amanhã gela e a pá volta.
+1 Tem muito serviço? = O bastante. Ninguém corre para cá, mas todo mundo chega.
+2 Conversa com eles? = Conto as novidades. Preço do pão, quem casou. É feio receber alguém e ficar mudo.
+!planta flor nas covas que ninguém visita e deixa que pensem que são os parentes
+@2;Bruma;f;49;cinzento;villager;carpideira;fh;piada
+>Hoje chorei em dois enterros. Num deles me emocionei de verdade e nem cobrei a mais.
+1 Pagam para você chorar? = Pagam para alguém começar. Depois que uma chora, o resto pode. É um serviço de porta.
+2 E quando é alguém seu? = Aí não sai nada. Fico seca feito graveto. Meu marido segura a pá e a minha mão, e a gente fica lá.
+!não chorou no enterro da mãe e a cidade ainda comenta
+@3;Murk;m;46;cinzento;innkeeper;estalajadeiro;cs;aviso
+>Quarto tem. Vela é à parte. Espelho está coberto e fica coberto.
+1 Por que coberto? = Costume da casa. Quem descobre, dorme mal e põe a culpa no colchão.
+2 E o que se vê nele? = Eu vejo um homem que devia ter ampliado a cozinha. Você eu não sei.
+!foi ladrão em outra cidade e reconhece hóspede que está fugindo
+@3;Lumira;f;39;lunari;villager;cozinheira;fg;alegria
+>Fiz caldo preto. É só feijão e tinta de cogumelo, mas o pessoal de fora come com um medo tão bonito!
+1 Tem gosto de quê? = De casa, se você for daqui. De aposta perdida, se não for.
+2 Você dorme quando? = Quando o sol sobe. Meu marido deita, eu levanto. A gente se encontra na escada e diz tudo ali.
+!sente falta do povo dela e canta baixo quando acha que a cozinha está vazia
+@4;Ashel;f;34;cinzento;healer;curandeira;bg;irritado
+>Me chamam quando já está frio e perguntam se tem jeito. Me chamem quente! É tão difícil?
+1 Por que demoram tanto? = Orgulho. Acham que morrer é da família e que doente é vergonha. Eu bato na porta sem ser chamada.
+2 E quando não dá mais tempo? = Aí eu fico até o fim e digo que não doeu. Nem sempre é verdade. Guarda isso para você.
+!tem medo de sangue e nunca contou a ninguém
+@5;Varn;m;41;cinzento;blacksmith;ferreiro;cb;conta
+>Grade, trinco, dobradiça. Aqui ninguém compra espada. Compram porta.
+1 Porta contra o quê? = Contra o vento, dizem. Vento não paga tranca dupla.
+2 Você tem tranca dupla? = Tenho tripla. A terceira não tranca nada. É para eu dormir.
+!fez cópia da chave de quase todas as casas e nunca usou
+@6;Sable;m;50;umbrali;merchant;mercador;eh;conta
+>Compro coisa de quem partiu. Relógio, casaco, dentadura. A dentadura é a que mais demora a sair.
+1 Não dá azar? = Azar é pagar preço de novo. Um casaco que já foi amado esquenta melhor.
+2 E se a família quiser de volta? = Vendo pelo mesmo preço. Vá lá, com um lucrinho. Saudade também tem custo de prateleira.
+!devolve de graça quando é criança que pede
+@7;Morna;f;28;umbrali;guard;guarda;kc;aviso
+>Portão fecha com o sino. Depois do sino, ele não abre. Nem para mim.
+1 Já ficou do lado de fora? = Uma noite. Sentei encostada na madeira e contei até amanhecer. Cheguei a nove mil.
+2 O que você ouviu lá fora? = Folha. Digo folha para todo mundo, e todo mundo agradece.
+!ouve melhor que os outros por causa das marcas e isso não a deixa dormir
+@7;Riven;m;30;umbrali;guard;guarda;hf;piada
+>Minha irmã leva o portão a sério. Eu levo o almoço dela. Cada um defende a cidade como pode.
+1 Você também faz ronda? = Faço. Assobio, para os bichos saberem que é gente. Dizem que é desafinado o bastante para funcionar.
+2 As marcas na pele doem? = Coçam quando muda o tempo. Eu digo que são mapa de tesouro. Já me ofereceram dinheiro para copiar.
+!vendeu uma cópia do mapa falso e o comprador nunca mais voltou
+@8;Nula;f;60;velados;villager;guardiã de retratos;cg;conta
+>Pinto quem ainda está aqui. Depois é tarde, cada um lembra de um nariz.
+1 Pinta todo mundo? = Quem para quieto. Você, se quiser. Só que eu esqueço rostos, então pinto rápido.
+2 Tem um retrato seu? = Tem uma moldura. Já pus três rostos nela. Nenhum reclamou.
+!pinta o marido de memória, e cada retrato sai com um homem diferente
+@9;Soot;m;37;cinzento;villager;limpador de chaminés;fm;queixa
+>Tem ninho de corvo na chaminé da curandeira. Não posso tirar, é proibido. Não posso acender, é cruel. Então limpo em volta e peço licença.
+1 Eles atacam? = Eles reparam. É pior. Tem um que me segue desde a primavera e me traz botão.
+2 O que faz com os botões? = Costuro. Este casaco começou sem nenhum. Já nem sei quem está vestindo quem.
+!tem pavor de altura
+@9;Cinzia;f;35;cinzento;villager;costureira de mortalhas;hc;conta
+>Mortalha não tem bolso. Todo mundo pede, eu explico: não tem nada para guardar lá. E todo mundo pede.
+1 Já fez alguma com bolso? = Uma. Para um avarento. Pus um furo no fundo, por educação.
+2 Costura roupa de festa também? = Costuro, de porta fechada. Se souberem que eu faço vermelho bem, perco a freguesia séria.
+!está costurando em segredo um vestido vermelho para si mesma
+@10;Eron;m;68;lunari;villager;contador de histórias;fg;saudade
+>Contei hoje a história do homem que pediu sombra emprestada. Ninguém tossiu. É o maior aplauso daqui.
+1 E ele devolveu a sombra? = Devolveu maior. O dono nunca mais coube em casa. As crianças ficam olhando para os pés até hoje.
+2 Alguma é verdade? = Todas, até alguém perguntar.
+!está esquecendo o fim das histórias e inventa na hora
+@11;Vesna;f;27;cinzento;villager;criadora de corvos;kh;alegria
+>O pequeno aprendeu a dizer o meu nome! E o preço do pão. Diz os dois juntos, então agora eu custo dois cobres.
+1 Corvo fala mesmo? = Fala, guarda rancor e reconhece bota. Você já está na lista dele, pode ter certeza.
+2 Para que você os cria? = Levam recado, acham coisa perdida. E eu não gosto de casa em que ninguém responde.
+!ensinou um deles a imitar a voz do irmão que foi embora
+@12;Dusko;m;44;cinzento;villager;lenhador;cb;queixa
+>Só corto as caídas. Árvore em pé aqui tem nome, e eu não quero discutir com a senhora da mata.
+1 Sobra lenha? = Sobra vento. Ele derruba o que quer, eu carrego o que ele deixa. Sociedade antiga.
+2 Já cortou uma em pé? = Uma. Chovia, a criança tinha frio. Paguei a multa e pagaria outra vez.
+!a multa ainda não foi paga e a senhora da mata finge que esqueceu
+@12;Morena;f;42;human;villager;lavadeira;fb;queixa
+>Lavo preto o dia inteiro. Preto! Sabe o que é provar para alguém que preto está limpo?
+1 E como prova? = Cheiro. Mando cheirar. Se espirrar foi o sabão, se chorar foi a saudade, e aí eu não cobro.
+2 Você não é daqui, é? = Vim enterrar um tio e fiquei pelo lenhador. O tio ia rir muito.
+!nunca disse à família que casou com um cinzento
+@12;Kerrin;f;18;cinzento;villager;aprendiz de costura;mc;confissao
+>Eu costuro mortalha com a vizinha. Sonho com os números depois. Altura, largura. Gente vira número.
+1 Por que não larga isso? = Porque ela ri enquanto costura. Eu ainda não aprendi essa parte, e acho que é a parte importante.
+2 O que queria fazer? = Chapéu. Chapéu é para quem vai a algum lugar. Não fala para o meu pai, ele ia querer o primeiro.
+!já fez três chapéus e escondeu no poço seco
+@13;Hollis;m;33;human;guard;guarda;fk;conta
+>Vim passar uma semana. Faz oito anos. Esta cidade não prende ninguém, só não lembra a gente de sair.
+1 Não acha escuro demais? = No começo. Depois você volta para um lugar de sol e acha falta de modos.
+2 Alguém espera você? = Esperava. Oito anos é bastante. Mandei uma carta, voltou aberta.
+!foi noivo de alguém em Brasa
+@14;Umbra;f;71;cinzento;villager;leiteira;hb;queixa
+>Leite preto não existe, já expliquei. É a jarra que é preta! Todo visitante, a mesma cara.
+1 E por que a jarra é preta? = Porque a branca suja. Quarenta anos de leite e ainda me perguntam isso.
+2 As vacas gostam daqui? = Vaca gosta de capim. O resto da cidade é que precisa de clima.
+!põe mel no leite das crianças do lenhador e cobra dos pais como leite comum
+@15;Moren;m;52;lunari;guard;guarda da noite;cg;conta
+>Durmo quando os outros acordam. Não faço cara feia, é a minha cara de dia.
+1 O que se vê de noite? = Quem precisa de alguém. Gente boa sai pouco de noite. Quando sai, é porque está mal, e aí eu acompanho.
+2 Já prendeu alguém? = Um menino com um pão. Prendi até ele acabar de comer.
+!o menino hoje come na casa dele uma vez por semana
+@15;Selena;f;48;lunari;villager;fazedora de velas;fg;alegria
+>Fiz uma vela que dura três noites! Ninguém quer. Dizem que três noites é promessa demais.
+1 Qual é a receita? = Cera, casca de bétula e paciência. A paciência é a que falta no mercado.
+2 Você e seu marido só se veem no escuro? = E é quando ele é mais bonito. Eu apago a vela para economizar. Digo que é para economizar.
+!tem uma tosse que não melhora e ainda não falou em casa
+@16;Gloomis;m;29;cinzento;guard;guarda;mh;confissao
+>Entrei na guarda porque fecham o portão com a guarda do lado de dentro. Achei uma ótima ideia.
+1 E deu certo? = Metade do serviço é do lado de fora. Isso ninguém me disse na entrevista.
+2 Qual é o pior bicho? = Coruja. Pode rir. Ela gira a cabeça inteira. Nada devia ter tanto pescoço.
+!é ele quem deixa comida para a coruja, para ela gostar dele
+@16;Nevoa;f;26;cinzento;villager;vendedora de flores secas;fh;piada
+>Flor seca não morre. Já morreu. É a única flor com garantia que você vai achar.
+1 Vende bem? = Vendo para enterro, para namoro e para briga. O buquê é o mesmo, muda a cara de quem leva.
+2 Qual você daria a alguém? = Cardo. Fura, mas dura. Dei um ao meu marido e ele guardou dentro da bota sem querer. Foi assim que eu soube.
+!quer sair da cidade e ainda não achou jeito de dizer ao marido, que tem medo de tudo
+@F;Torvin;m;51;human;farmer;lavrador;cs;conta
+>Beterraba. É o que dá na sombra. Beterraba e silêncio.
+1 Dá para viver disso? = Dá. A cidade come beterraba e finge que é vinho. Eu finjo que é barato.
+2 Nunca tentou outra coisa? = Girassol. Passaram o verão procurando. Arranquei por pena.
+!guardou uma semente de girassol e planta uma por ano, escondida atrás do celeiro
+@F;Ilda;f;47;human;farmer;lavradora;fg;alegria
+>Nasceu um bezerro branco! Branquinho! Aqui, já pensou? A rua inteira veio ver e ninguém quis chegar perto.
+1 Por que não? = Acham que é visita. Eu acho que é bezerro. Mas deixei um pouco de leite na porta, vai que.
+2 Já deram nome? = Domingo. Meu marido queria Terça, para não chamar atenção.
+!está ensinando o bezerro a dormir dentro de casa
+@F;Aldo;m;23;human;farmer;lavrador;kf;queixa
+>Entrego beterraba, volto roxo. Sou o único da cidade que parece ter cometido alguma coisa.
+1 Já desconfiaram de você? = A curandeira me deitou à força uma vez. Só me soltou quando provou.
+2 Gosta de morar aqui? = Gosto da moça dos corvos. Da cidade eu gosto porque ela fica dentro.
+!deixa beterraba boa na porta da criadora de corvos e diz que é sobra
+casal Velia+Noct 30
+casal Gris+Bruma 24
+casal Murk+Lumira 11
+irmao Morna+Riven
+irmao Soot+Cinzia
+casal Dusko+Morena 21
+filho Dusko+Kerrin
+casal Moren+Selena 23
+casal Gloomis+Nevoa 5
+casal Torvin+Ilda 25
+filho Torvin+Aldo
+filho Ilda+Aldo
+viuvo Nula
+viuvo Umbra
+amigo Gris+Noct 28
+amigo Cinzia+Bruma 9
+amigo Eron+Nula 26
+amigo Vesna+Kerrin 3
+amigo Hollis+Riven 7
+amigo Moren+Eron 20
+amigo Umbra+Velia 35
+amigo Ashel+Selena 8
+amigo Varn+Soot 12
+rival Sable+Varn 5
+%corvos;A contagem dos corvos;bicho passado;conta
+f Em Ravendell contam os corvos da árvore da praça antes de qualquer decisão importante.
+>Não corre perto da árvore da praça. Se os corvos voarem antes da contagem, a cidade perde a manhã.
+1 Vocês contam corvo? = Todo dia. Casamento, venda de casa, viagem. Primeiro os corvos, depois a conversa.
+2 E se a conta der errado? = Adia. Metade das más ideias da cidade morreu esperando corvo.
+? De onde veio esse costume?
+leader: De uma briga antiga. Dois lados, ninguém cedia. Alguém disse: decide quando os corvos pousarem. Demoraram três dias. Já ninguém lembrava do motivo.
+innkeeper: De gente sem pressa. Hóspede não entende. Eu cobro a noite a mais e agradeço aos corvos.
+guard: Dizem muita coisa. Eu só sei que eles veem quem chega antes de mim, e isso me ajuda.
+*: Minha avó já contava. A avó dela também. Eles são os únicos que podem saber, e só falam do preço do pão.
++ Alguém já mentiu na contagem? = Uma vez, para casar logo. Casou. Os corvos fizeram ninho na chaminé deles e não saíram mais.
+%visita;O chá dos ausentes;familia;saudade
+f Uma vez por mês, em Ravendell, se põe uma xícara a mais na mesa para quem já morreu.
+>Se alguém servir chá para uma cadeira vazia, não senta nela. É só isso que a gente pede.
+1 Para quem é a cadeira? = Para quem fez falta naquele mês. Muda. Às vezes é uma pessoa, às vezes é um cachorro.
+2 Isso não é triste? = É uma tarde boa. Triste é fingir que a cadeira sempre foi vazia.
+? O que se diz a quem não está?
+healer: Eu peço desculpa a uns. Conto a outros que a filha sarou. É o único dia em que eu descanso.
+merchant: Conto quanto vendi o casaco. Se a pessoa era das boas, ela ri. Era o que ela faria.
+*: O que aconteceu no mês. Sem enfeite. Morto percebe enfeite de longe.
++ E o chá, quem toma depois? = As plantas. Repara: são as mais bonitas da cidade. Têm muita conversa.
+%sombra;Pouco sol;tempo roca;piada
+f O sol só alcança a praça de Ravendell por uma hora, e a cidade toda aparece nessa hora.
+>Quando o sol bater na praça, sai da frente. É uma hora por dia e tem velho que marca lugar.
+1 Só uma hora? = Uma hora bem usada. Tem cidade com o dia inteiro que nem olha para cima.
+2 E no resto do dia? = No resto a gente gosta de sombra. Mas roupa molhada não quer saber de gosto.
+? O que as pessoas fazem nessa hora?
+farmer: Eu levo as mudas em carrinho. Passeio com alface no colo, feito criança. Ninguém ri, todo mundo traz as suas.
+guard: Ninguém rouba, ninguém briga. Se eu quisesse assaltar esta cidade seria a pior hora, está todo mundo na rua.
+*: Nada. Senta, fecha o olho, fica quieto. É o mais perto de festa que você vai ver aqui.
++ Não sentem falta de mais sol? = Quem sente vai embora. Quem volta, volta com chapéu, reclamando da claridade.

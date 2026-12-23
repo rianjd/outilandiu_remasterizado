@@ -1,0 +1,23 @@
+{
+ "_doc": "Ruínas de tools/world/ruinas.py. cor: rampa da pedra (6 tons, escuro -> claro), uma por ruína. planta: prédios que existiram naquele bioma (quem viveu ali). capa: o que tomou a ruína (neve, areia, musgo, raiz) e quanto (0..1). sobra: quanto do prédio ainda está em pé. mato: rampa do capim da base e das frestas. arvore: chance de nascer uma dentro.",
+ "biomas": {
+  "grass":    {"cor": ["6a4240", "85655a", "9d8770", "b49f7d", "bdb18a", "cec29c"], "planta": ["casa", "posto", "capela", "muralha"], "capa": {"musgo": 0.35}, "mato": ["4a6b46", "5a7b50", "768f5d", "96a068"], "arvore": 0.4},
+  "forest":   {"cor": ["2e3638", "3f4c49", "56635a", "707b6b", "8a9280", "a5a892"], "planta": ["capela", "templo", "torre"], "capa": {"musgo": 0.75, "raiz": 0.5}, "mato": ["2f4a38", "3e6044", "54744a", "6c8450"], "arvore": 0.7},
+  "meadow":   {"cor": ["6c5f62", "8b7f78", "a89c8a", "c2b79c", "d2c9ac", "e2dcc0"], "planta": ["templo", "casa", "capela"], "capa": {"musgo": 0.45}, "mato": ["5c7e48", "74964e", "8fae58", "aac060"], "arvore": 0.5},
+  "darkwood": {"cor": ["20222c", "30333e", "444852", "5b5f66", "747779", "8d8e8c"], "planta": ["torre", "capela", "posto"], "capa": {"raiz": 0.9, "musgo": 0.3}, "mato": ["26343a", "32443f", "435448", "586652"], "arvore": 0.6},
+  "cursed":   {"cor": ["3e3450", "584e66", "766b7e", "948995", "ada3aa", "c4bcbc"], "planta": ["capela", "templo", "torre"], "capa": {"raiz": 0.7}, "mato": ["3a3148", "4c4258", "62576a", "7c7180"], "arvore": 0.5},
+  "hills":    {"cor": ["54443c", "6e5b4a", "8a745a", "a68e6e", "bca587", "cfbd9e"], "planta": ["posto", "muralha", "casa", "torre"], "capa": {"musgo": 0.4}, "mato": ["6a6a38", "828042", "9c964e", "b4a85e"], "arvore": 0.4},
+  "redland":  {"cor": ["54302e", "75443a", "96604a", "b47d5e", "cb9a76", "deb692"], "planta": ["muralha", "posto", "aqueduto"], "capa": {"areia": 0.5}, "mato": ["6e4030", "8a5438", "a86c44", "c48854"], "arvore": 0.2},
+  "desert":   {"cor": ["7a5242", "9c7154", "bd9269", "d7b184", "e8caa0", "f5dfbb"], "planta": ["templo", "aqueduto", "templo", "casa"], "capa": {"areia": 0.9}, "mato": ["8a7440", "a48a4c", "bea25c", "d0b870"], "arvore": 0.15},
+  "ash":      {"cor": ["1c1a20", "2c292f", "413d42", "595457", "736d6c", "8c8682"], "planta": ["posto", "torre", "muralha"], "capa": {"areia": 0.5}, "mato": ["2e2a2c", "3c3638", "504846", "6a5c54"], "arvore": 0.2},
+  "rock":     {"cor": ["443c42", "5e565a", "7c7472", "9a928a", "b0a99c", "c6c0b0"], "planta": ["posto", "aqueduto", "muralha", "torre"], "capa": {"musgo": 0.25}, "mato": ["4e5a42", "62704c", "7a8658", "929a68"], "arvore": 0.3},
+  "snow":     {"cor": ["424a5c", "5c6678", "788496", "929eae", "acb8c4", "c6d0d6"], "planta": ["torre", "capela", "posto", "casa"], "capa": {"neve": 0.9}, "mato": ["6a6450", "847c60", "9c9474", "b4ac8c"], "arvore": 0.3},
+  "swamp":    {"cor": ["2e322e", "41463c", "585d4a", "73765c", "8d8e70", "a5a488"], "planta": ["templo", "casa", "capela"], "capa": {"musgo": 0.65, "raiz": 0.4}, "mato": ["34442e", "465a36", "5e7040", "78864c"], "arvore": 0.6}
+ },
+ "capas": {
+  "musgo": {"tons": {}},
+  "neve":  {"tons": {"padrao": ["8a96a8", "bac4d2", "d6dee6", "eef2f6"]}},
+  "areia": {"tons": {"desert": ["c48c56", "d6a466", "e4ba7a", "f0d096"], "redland": ["76442f", "94543c", "ae6e48", "c68c62"], "ash": ["322c2e", "443a38", "5a4c46", "726258"]}},
+  "raiz":  {"tons": {"padrao": ["2a2428", "3e3432", "55483f", "6e5f50"]}}
+ }
+}

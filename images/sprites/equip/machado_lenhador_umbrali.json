@@ -1,0 +1,140 @@
+{
+ "id": "machado_lenhador_umbrali",
+ "cell": [
+  68,
+  79
+ ],
+ "anchor": [
+  34,
+  64
+ ],
+ "anims": {
+  "chop_down": {
+   "row": 0,
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "times": [
+    0.75,
+    0.85,
+    0.4,
+    0.9,
+    0.5,
+    0.6
+   ],
+   "hit": 3
+  },
+  "chop_down_left": {
+   "row": 1,
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "times": [
+    0.75,
+    0.85,
+    0.4,
+    0.9,
+    0.5,
+    0.6
+   ],
+   "hit": 3
+  },
+  "chop_left": {
+   "row": 2,
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "times": [
+    0.75,
+    0.85,
+    0.4,
+    0.9,
+    0.5,
+    0.6
+   ],
+   "hit": 3
+  },
+  "chop_up_left": {
+   "row": 3,
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "times": [
+    0.75,
+    0.85,
+    0.4,
+    0.9,
+    0.5,
+    0.6
+   ],
+   "hit": 3
+  },
+  "chop_up": {
+   "row": 4,
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "times": [
+    0.75,
+    0.85,
+    0.4,
+    0.9,
+    0.5,
+    0.6
+   ],
+   "hit": 3
+  },
+  "chop_up_right": {
+   "row": 5,
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "times": [
+    0.75,
+    0.85,
+    0.4,
+    0.9,
+    0.5,
+    0.6
+   ],
+   "hit": 3
+  },
+  "chop_right": {
+   "row": 6,
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "times": [
+    0.75,
+    0.85,
+    0.4,
+    0.9,
+    0.5,
+    0.6
+   ],
+   "hit": 3
+  },
+  "chop_down_right": {
+   "row": 7,
+   "frames": 6,
+   "fps": 10,
+   "loop": false,
+   "times": [
+    0.75,
+    0.85,
+    0.4,
+    0.9,
+    0.5,
+    0.6
+   ],
+   "hit": 3
+  }
+ },
+ "generated_by": "tools/sprites/chibi.py",
+ "species": "umbrali",
+ "item": "machado_lenhador",
+ "slot": "tool",
+ "kind": "item",
+ "weapon_kind": "tool",
+ "hides_hair": false
+}

@@ -7,15 +7,18 @@ Tudo sai de peças que já existem no pack (regra: nada desenhado do zero):
   - entulho, pedras soltas, lajes da trilha: images/pack/Props.png
   - sombrinha elíptica: mesma receita de ChoppableTree._shadow_texture()
 
-Saídas:
+Saídas da arte (main):
   images/world/mina/mina_aberta.png   monte (camadas de trás + frente + pedras em volta)
   images/world/mina/mina_selada.png   igual, com o buraco tapado de entulho
   images/world/mina/mina_chao.png     trilha antiga, pedras longe, sombra grande (abaixo de tudo)
+Saídas do lugar (place, chamada por gen_continent.py com a água já gravada):
   images/world/mina/mina_mancha.png   filete escuro da mina até o rio (some com a mancha)
   images/world/mina/mancha_rio.png    máscara (L8) da mancha no rio até Brasa, 4 px por texel
-  images/world/mina/mina.json         posições em coordenadas do mundo
+  images/world/mina/mina.json         origem, boca, área limpa e retângulo da mancha (px do mundo);
+                                      colisão relativa à origem
 
-Uso: python3 tools/world/mina_site.py
+O canto do recorte no mundo é o "mine" de tools/world/continent.json.
+Mudou a arte: python3 tools/world/mina_site.py e depois gen_continent.py.
 """
 import colorsys
 import json
@@ -25,14 +28,15 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 
+import grids
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "images", "world", "mina")
 WORLD = os.path.join(ROOT, "world_data", "continent")
 
-# Canto superior esquerdo do recorte usado na prévia aprovada, em coordenadas do mundo.
-ORIGIN = (16326, 8308)
 CANVAS = (600, 462)
 EX, EY = 300, 40            # canto da peça da entrada dentro do recorte
+HOLE = (EX + 130, EY + 236)  # a boca, a partir do canto do recorte
 TOWN = "brasa"
 STAIN_RES = 4               # px do mundo por texel da máscara
 
@@ -192,8 +196,7 @@ def tree_shadow(w):
 def load_water():
     w = json.load(open(os.path.join(WORLD, "world.json")))
     wm = w["water"]
-    a = np.fromfile(os.path.join(WORLD, wm["file"]), np.uint8).reshape(wm["height"], wm["width"])
-    return w, wm["min"] + a * (wm["max"] - wm["min"]) / 255.0
+    return w, wm["min"] + grids.load(WORLD, "water", w) * (wm["max"] - wm["min"]) / 255.0
 
 
 def depth_px(depth, ts, x0, y0, w, h, step=1):
@@ -209,19 +212,10 @@ def depth_px(depth, ts, x0, y0, w, h, step=1):
     return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
 
 
-def build_site(world, depth):
-    ts = world["tile_size"]
-    rng = np.random.default_rng(11)
+def trickle(world, depth, origin):
+    """(filete da boca até a água mais próxima, ponto onde ele entra na água)"""
     cw, ch = CANVAS
-    dpt = depth_px(depth, ts, ORIGIN[0], ORIGIN[1], cw, ch)
-    flat = [f for f in comps((0, 250, 330, 400)) + comps((320, 380, 512, 512)) if f.width < 40 and f.height < 30]
-    small = comps((0, 446, 226, 512), 20)
-    ground = Image.new("RGBA", CANVAS)
-    mount = Image.new("RGBA", CANVAS)
-    trick = Image.new("RGBA", CANVAS)
-    ent_open, ent_sealed = entrance(False), entrance(True)
-
-    # filete escuro: da base esquerda da boca até a água mais próxima
+    dpt = depth_px(depth, world["tile_size"], *origin, cw, ch)
     wat = dpt < 0.0
     yy, xx = np.mgrid[0:ch, 0:cw]
     src = (EX + 96, EY + 250)
@@ -238,12 +232,23 @@ def build_site(world, depth):
     f[wat] = 0          # na água quem desenha é o shader do chão
     f = nd.gaussian_filter(f, 1.0)
     B = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16.0
-    gx, gyy = xx + ORIGIN[0], yy + ORIGIN[1]
+    gx, gyy = xx + origin[0], yy + origin[1]
     lv = np.floor(f * 3 + B[gyy % 4, gx % 4] * 0.9 - 0.25).clip(0, 3)
     tr = np.zeros((ch, cw, 4), np.uint8)
     tr[..., 0], tr[..., 1], tr[..., 2] = 18, 22, 34
     tr[..., 3] = (lv * 0.13 * 255).astype(np.uint8)
-    trick = Image.fromarray(tr)
+    return Image.fromarray(tr), entry
+
+
+def build_site(world, depth, origin):
+    rng = np.random.default_rng(11)
+    cw, ch = CANVAS
+    dpt = depth_px(depth, world["tile_size"], *origin, cw, ch)
+    flat = [f for f in comps((0, 250, 330, 400)) + comps((320, 380, 512, 512)) if f.width < 40 and f.height < 30]
+    small = comps((0, 446, 226, 512), 20)
+    ground = Image.new("RGBA", CANVAS)
+    mount = Image.new("RGBA", CANVAS)
+    ent_open, ent_sealed = entrance(False), entrance(True)
 
     # trilha antiga: lajes do Props apagadas na grama, com falhas
     pts = [(560, 470), (540, 440), (505, 410), (480, 385), (460, 360), (445, 335), (432, 305)]
@@ -370,8 +375,7 @@ def build_site(world, depth):
 
     return {
         "aberta": mountain(ent_open), "selada": mountain(ent_sealed),
-        "chao": ground, "mancha": trick, "entry": entry,
-        "base_y": base_y,
+        "chao": ground, "base_y": base_y,
     }
 
 
@@ -386,12 +390,14 @@ def build_stain(world, depth, entry_world):
     w, h = (x1 - x0) // STAIN_RES, (y1 - y0) // STAIN_RES
     dp = depth_px(depth, ts, x0, y0, w * STAIN_RES, h * STAIN_RES, STAIN_RES)
     wat = dp < 0.0
-    lab, _ = nd.label(wat)
+    # estrada que cruza o rio vira vau de terra: para seguir a corrente, o vau conta como rio
+    lab, _ = nd.label(nd.binary_closing(np.pad(wat, 16), iterations=14)[16:-16, 16:-16] | wat)
     ex, ey = (entry_world[0] - x0) // STAIN_RES, (entry_world[1] - y0) // STAIN_RES
     wy, wx = np.nonzero(wat)
     k = np.argmin((wy - ey) ** 2 + (wx - ex) ** 2)
     start = (wy[k], wx[k])
     river = lab == lab[start]
+    shown = wat & river
     ry_, rx_ = np.nonzero(river)
     tx, ty = (cx - x0) / STAIN_RES, (cy - y0) / STAIN_RES
     k = np.argmin((ry_ - ty) ** 2 + (rx_ - tx) ** 2)
@@ -423,7 +429,7 @@ def build_stain(world, depth, entry_world):
     t_in = t[on & in_town].min() if (on & in_town).any() else 0.85
     amp = np.where(t < t_in, 0.85 - 0.25 * t, (0.85 - 0.25 * t_in) * np.clip((1 - t) / max(1e-3, 1 - t_in), 0, 1))
     # fina: só uma faixa de sujeira colada na margem do lado da mina (leste), com falhas
-    dl, (iy, ix) = nd.distance_transform_edt(river, return_indices=True)
+    dl, (iy, ix) = nd.distance_transform_edt(shown, return_indices=True)
     east = ix > gx
     band = (dl >= 0.8) & (dl <= 2.2) & east
     rng = np.random.default_rng(4)
@@ -431,9 +437,9 @@ def build_stain(world, depth, entry_world):
     patchy = np.clip((patchy - patchy.mean()) / (patchy.std() + 1e-6) * 0.35 + 0.75, 0.2, 1.0)
     f = np.where(on & band, amp * 0.62 * patchy, 0.0)
     # redemoinho curto rio acima da entrada
-    up = river & (de < 25 / STAIN_RES * 4) & ~on
+    up = shown & (de < 25 / STAIN_RES * 4) & ~on
     f = np.maximum(f, np.where(up & band, 0.3 * (1 - de / (25 / STAIN_RES * 4)), 0))
-    f = nd.gaussian_filter(f, 0.6) * river
+    f = nd.gaussian_filter(f, 0.6) * shown
     img = Image.fromarray((np.clip(f, 0, 1) * 255).astype(np.uint8))
     return img, [x0, y0, w * STAIN_RES, h * STAIN_RES]
 
@@ -496,26 +502,30 @@ def collision_rects(sol):
             prev = y
     return rects
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
-    world, depth = load_water()
-    s = build_site(world, depth)
-    for k in ("aberta", "selada", "chao", "mancha"):
-        s[k].save(os.path.join(OUT, f"mina_{k}.png"))
-    entry_world = (ORIGIN[0] + s["entry"][0], ORIGIN[1] + s["entry"][1])
-    mask, rect = build_stain(world, depth, entry_world)
+def place(world, depth, origin):
+    """o que depende do lugar: filete, mancha no rio até a vila e posições de mina.json"""
+    trick, entry = trickle(world, depth, origin)
+    trick.save(os.path.join(OUT, "mina_mancha.png"))
+    mask, rect = build_stain(world, depth, (origin[0] + entry[0], origin[1] + entry[1]))
     mask.save(os.path.join(OUT, "mancha_rio.png"))
+    path = os.path.join(OUT, "mina.json")
+    meta = json.load(open(path))
+    meta.update(origin=list(origin), hole=[origin[0] + HOLE[0], origin[1] + HOLE[1]],
+                clear=[origin[0] + 180, origin[1], CANVAS[0] - 180, CANVAS[1]], stain_rect=rect, town=TOWN)
+    json.dump(meta, open(path, "w"), indent=1)
+
+
+def main():
+    origin = json.load(open(os.path.join(ROOT, "tools", "world", "continent.json")))["mine"]["origin"]
+    world, depth = load_water()
+    s = build_site(world, depth, origin)
+    for k in ("aberta", "selada", "chao"):
+        s[k].save(os.path.join(OUT, f"mina_{k}.png"))
     mound, rock_mask, feet = split_collision(s["aberta"])
-    rects = collision_rects(mound)
-    rocks = collision_rects(rock_mask)
-    meta = {
-        "origin": list(ORIGIN), "size": list(CANVAS), "base_y": s["base_y"],
-        "hole": [ORIGIN[0] + EX + 130, ORIGIN[1] + EY + 236],
-        "clear": [ORIGIN[0] + 180, ORIGIN[1], CANVAS[0] - 180, CANVAS[1]],
-        "solid": rects, "rocks": rocks, "rock_feet": feet, "stain_rect": rect, "town": TOWN,
-    }
+    meta = {"size": list(CANVAS), "base_y": s["base_y"], "solid": collision_rects(mound), "rocks": collision_rects(rock_mask), "rock_feet": feet}
     json.dump(meta, open(os.path.join(OUT, "mina.json"), "w"), indent=1)
-    print("ok", rect, len(rects), "retângulos do monte,", len(feet), "pedras soltas")
+    place(world, depth, origin)
+    print("ok", len(meta["solid"]), "retângulos do monte,", len(feet), "pedras soltas")
 
 
 if __name__ == "__main__":

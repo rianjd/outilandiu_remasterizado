@@ -1,0 +1,19 @@
+{
+  "_doc": "Símbolos do mapa por bioma: sorteio entre os tipos de images/ui/mapa_simbolos.json (repetir = mais comum); densidade 0..1 = quantas células da grade ganham símbolo; aguada = cor fraca por cima do papel.",
+  "biomas": {
+    "grass":    {"densidade": 0.42, "aguada": "#8f9a5a", "simbolos": ["arvore", "tufo", "tufo"]},
+    "forest":   {"densidade": 0.95, "aguada": "#6f8248", "simbolos": ["arvore", "arvore", "pinheiro"]},
+    "meadow":   {"densidade": 0.5,  "aguada": "#a9a052", "simbolos": ["tufo", "tufo", "tufo", "arvore"]},
+    "darkwood": {"densidade": 0.9,  "aguada": "#5c6a4c", "simbolos": ["pinheiro", "pinheiro", "morta"]},
+    "cursed":   {"densidade": 0.55, "aguada": "#746280", "simbolos": ["morta", "morta", "pedra"]},
+    "hills":    {"densidade": 0.5,  "aguada": "#9a8a52", "simbolos": ["morro", "morro", "arvore", "tufo"]},
+    "redland":  {"densidade": 0.4,  "aguada": "#b0633c", "simbolos": ["morro", "pedra", "tufo", "morta"]},
+    "desert":   {"densidade": 0.42, "aguada": "#cf9f56", "simbolos": ["duna", "duna", "duna", "cacto"]},
+    "ash":      {"densidade": 0.5,  "aguada": "#6d625c", "simbolos": ["morro", "morta", "pedra"]},
+    "lava":     {"densidade": 0.5,  "aguada": "#a04a2c", "simbolos": ["montanha", "pedra"]},
+    "rock":     {"densidade": 0.75, "aguada": "#8b7d6a", "simbolos": ["montanha", "montanha", "morro"]},
+    "peak":     {"densidade": 0.95, "aguada": "#8b7d6a", "simbolos": ["montanha"]},
+    "snow":     {"densidade": 0.4,  "aguada": "#c9d0cc", "simbolos": ["pinheiro", "pinheiro", "morro"]},
+    "swamp":    {"densidade": 0.7,  "aguada": "#6b7a4c", "simbolos": ["brejo", "brejo", "salgueiro"]}
+  }
+}

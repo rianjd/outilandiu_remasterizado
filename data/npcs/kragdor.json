@@ -1,0 +1,1253 @@
+{
+ "version": 1,
+ "village_id": "kragdor",
+ "element": "terra",
+ "npcs": [
+  {
+   "id": "kragdor_lider",
+   "display_name": "Gora",
+   "role": "leader",
+   "role_label": "rainha de Kragdor",
+   "species": "marechal",
+   "sex": "f",
+   "age": 54,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.47,
+    "honesty": 0.47,
+    "temper": 0.44,
+    "generosity": 0.54
+   },
+   "values": [
+    "cidade",
+    "palavra",
+    "paz"
+   ],
+   "knowledge": [
+    "village_affairs",
+    "vizinhos",
+    "rotas"
+   ],
+   "limits": [
+    "não abandona a cidade"
+   ],
+   "seed_phrases": [
+    "Sentei no trono e ele rangeu. Ou eu mando trocar o trono, ou paro de almoçar. Já pedi o orçamento do trono."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "já não consegue levantar a pedra",
+   "casa": "kragdor_b03"
+  },
+  {
+   "id": "kragdor_villager_02_hul",
+   "display_name": "Hul",
+   "role": "villager",
+   "role_label": "consorte e jardineiro",
+   "species": "marechal",
+   "sex": "m",
+   "age": 57,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.45,
+    "sociability": 0.27,
+    "honesty": 0.51,
+    "temper": 0.56,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Plantei violeta. É pequena. Preciso de óculos e de não respirar em cima."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "cada violeta é para um filho de outra pessoa que morreu no último inverno",
+   "casa": "kragdor_b03"
+  },
+  {
+   "id": "kragdor_blacksmith_03_brumae",
+   "display_name": "Brumae",
+   "role": "blacksmith",
+   "role_label": "ferreira",
+   "species": "marechal",
+   "sex": "f",
+   "age": 47,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.48,
+    "sociability": 0.56,
+    "honesty": 0.56,
+    "temper": 0.75,
+    "generosity": 0.47
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Quebraram outro martelo meu! Não é o martelo que é fraco. É que o Mast espirra enquanto bate."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "sonha em fazer joias",
+   "casa": "kragdor_b04",
+   "trabalho": "kragdor_b01"
+  },
+  {
+   "id": "kragdor_villager_04_mast",
+   "display_name": "Mast",
+   "role": "villager",
+   "role_label": "pedreiro",
+   "species": "marechal",
+   "sex": "m",
+   "age": 49,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.82,
+    "sociability": 0.46,
+    "honesty": 0.53,
+    "temper": 0.56,
+    "generosity": 0.54
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Se eu espirrar, sai de baixo. Falo sério. A última casa era para ter dois andares."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "raspado",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "tem medo de machucar a esposa quando dorme",
+   "casa": "kragdor_b04"
+  },
+  {
+   "id": "kragdor_innkeeper_05_torga",
+   "display_name": "Torga",
+   "role": "innkeeper",
+   "role_label": "estalajadeira",
+   "species": "marechal",
+   "sex": "f",
+   "age": 42,
+   "personality": {
+    "courage": 0.53,
+    "humor": 0.49,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.52,
+    "generosity": 0.84
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Porção pequena é um balde. Não faz essa cara. Trago uma colher de gente e você vai no seu ritmo."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "a despensa está pela metade e ela serve o próprio jantar aos hóspedes",
+   "casa": "kragdor_b05",
+   "trabalho": "kragdor_b07"
+  },
+  {
+   "id": "kragdor_villager_06_goran",
+   "display_name": "Goran",
+   "role": "villager",
+   "role_label": "cervejeiro",
+   "species": "marechal",
+   "sex": "m",
+   "age": 44,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.53,
+    "temper": 0.43,
+    "generosity": 0.56
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Cerveja nova! Experimenta. Não, essa é a tampa. Mas a tampa já dá para você."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "kragdor",
+   "_secret": "era a bota dele",
+   "casa": "kragdor_b05"
+  },
+  {
+   "id": "kragdor_guard_07_pip_trovão",
+   "display_name": "Pip Trovão",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "marechal",
+   "sex": "m",
+   "age": 26,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.56,
+    "sociability": 0.82,
+    "honesty": 0.55,
+    "temper": 0.51,
+    "generosity": 0.56
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Sou o menor da guarda. Olha para cima quando ri, por favor, que eu já ouvi todas."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "põe palha na bota para parecer mais alto",
+   "casa": "kragdor_b06"
+  },
+  {
+   "id": "kragdor_villager_08_hilda",
+   "display_name": "Hilda",
+   "role": "villager",
+   "role_label": "costureira de velas",
+   "species": "marechal",
+   "sex": "f",
+   "age": 51,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.5,
+    "sociability": 0.53,
+    "honesty": 0.45,
+    "temper": 0.75,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fiz uma camisa com pano de barraca. Cabe quatro da sua gente. O meu filho disse que aperta no braço."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "guarda as roupinhas do filho, que já eram enormes",
+   "casa": "kragdor_b06"
+  },
+  {
+   "id": "kragdor_merchant_09_dvalin",
+   "display_name": "Dvalin",
+   "role": "merchant",
+   "role_label": "mercador",
+   "species": "marechal",
+   "sex": "m",
+   "age": 60,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.82,
+    "sociability": 0.55,
+    "honesty": 0.3,
+    "temper": 0.45,
+    "generosity": 0.5
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Moro com gigantes há trinta anos. Compro no chão, vendo no chão. Nunca ninguém se abaixou para conferir a balança."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ]
+   },
+   "village": "kragdor",
+   "_secret": "já emprestou metade da fortuna à cidade sem recibo",
+   "casa": "kragdor_b10",
+   "trabalho": "kragdor_b08"
+  },
+  {
+   "id": "kragdor_healer_10_edda",
+   "display_name": "Edda",
+   "role": "healer",
+   "role_label": "curandeira",
+   "species": "marechal",
+   "sex": "f",
+   "age": 45,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.55,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.5,
+    "generosity": 0.54
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Subi numa escada para olhar uma garganta. O paciente tossiu. Voltei para casa pela janela."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ],
+    "hair_style": "coque",
+    "outfit": "tunica"
+   },
+   "village": "kragdor",
+   "_secret": "tem usado remédio de cavalo porque não há outro suficiente",
+   "casa": "kragdor_b11",
+   "trabalho": "kragdor_b09"
+  },
+  {
+   "id": "kragdor_guard_11_kolga",
+   "display_name": "Kolga",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "marechal",
+   "sex": "f",
+   "age": 38,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.55,
+    "sociability": 0.27,
+    "honesty": 0.47,
+    "temper": 0.75,
+    "generosity": 0.44
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Regra: não encosta na pedra da praça. Quem encosta tem que tentar. Quem tenta tem que ir à curandeira."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "conseguiria levantar a pedra e não quer ser rainha",
+   "casa": "kragdor_b12"
+  },
+  {
+   "id": "kragdor_guard_12_orm",
+   "display_name": "Orm",
+   "role": "guard",
+   "role_label": "guarda",
+   "species": "marechal",
+   "sex": "m",
+   "age": 36,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.82,
+    "sociability": 0.5,
+    "honesty": 0.57,
+    "temper": 0.46,
+    "generosity": 0.84
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Me puseram na vigia da noite. Disseram para ser discreto. Bati a cabeça no sino. Duas vezes. Acharam que eram duas horas."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "pagou a multa com flores e ela aceitou, contra o regulamento",
+   "casa": "kragdor_b12"
+  },
+  {
+   "id": "kragdor_villager_13_berta",
+   "display_name": "Berta",
+   "role": "villager",
+   "role_label": "avó da rua",
+   "species": "marechal",
+   "sex": "f",
+   "age": 70,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.44,
+    "sociability": 0.82,
+    "honesty": 0.45,
+    "temper": 0.75,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Come! Está um palito. Todo mundo que passa por esta cidade é palito. Ninguém cozinha no resto do mundo?"
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "não tem mais notícia de nenhum dos dois filhos",
+   "casa": "kragdor_b13"
+  },
+  {
+   "id": "kragdor_villager_14_grit",
+   "display_name": "Grit",
+   "role": "villager",
+   "role_label": "cortador de menir",
+   "species": "marechal",
+   "sex": "m",
+   "age": 34,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.52,
+    "sociability": 0.27,
+    "honesty": 0.53,
+    "temper": 0.46,
+    "generosity": 0.52
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Menir se põe de pé uma vez. Depois ele se vira."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "sabe quem derrubou e foi alguém da família dele",
+   "casa": "kragdor_b14"
+  },
+  {
+   "id": "kragdor_villager_15_lasca",
+   "display_name": "Lasca",
+   "role": "villager",
+   "role_label": "gravadora",
+   "species": "marechal",
+   "sex": "f",
+   "age": 32,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.49,
+    "temper": 0.5,
+    "generosity": 0.45
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Gravo nomes em pedra. Escreveram Torgo e eu gravei Torta. O homem gostou. Agora é Torta."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.2,
+     0.2,
+     0.28
+    ]
+   },
+   "village": "kragdor",
+   "_secret": "prometeu nunca mais jogar dados e jogou ontem",
+   "casa": "kragdor_b14"
+  },
+  {
+   "id": "kragdor_villager_16_tharg",
+   "display_name": "Tharg",
+   "role": "villager",
+   "role_label": "tocador de tambor",
+   "species": "marechal",
+   "sex": "m",
+   "age": 63,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.47,
+    "sociability": 0.27,
+    "honesty": 0.47,
+    "temper": 0.54,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "O tambor de guerra virou o tambor do almoço. Melhor uso. Bate igual e ninguém morre."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ]
+   },
+   "village": "kragdor",
+   "_secret": "guarda cartas de um tamboreiro do lado inimigo, seu amigo até hoje",
+   "casa": "kragdor_b15"
+  },
+  {
+   "id": "kragdor_villager_17_ysolt",
+   "display_name": "Ysolt",
+   "role": "villager",
+   "role_label": "domadora de bois",
+   "species": "marechal",
+   "sex": "f",
+   "age": 29,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.82,
+    "sociability": 0.51,
+    "honesty": 0.56,
+    "temper": 0.47,
+    "generosity": 0.56
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Este boi pesa mais que a minha casa e tem medo de borboleta. Hoje passou uma. Refiz a cerca inteira."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.45,
+     0.38,
+     0.22
+    ],
+    "hair_style": "rabo",
+    "outfit": "tunica"
+   },
+   "village": "kragdor",
+   "_secret": "está grávida e com medo do tamanho da criança",
+   "casa": "kragdor_b16"
+  },
+  {
+   "id": "kragdor_villager_18_rolf",
+   "display_name": "Rolf",
+   "role": "villager",
+   "role_label": "carregador",
+   "species": "marechal",
+   "sex": "m",
+   "age": 31,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.52,
+    "sociability": 0.45,
+    "honesty": 0.46,
+    "temper": 0.46,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Minha mulher é deste tamanhinho. Eu ando pela casa de lado, de meia, segurando a respiração. Faz quatro anos."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "aprendeu a costurar botões para mostrar que consegue ser delicado",
+   "casa": "kragdor_b16"
+  },
+  {
+   "id": "kragdor_villager_19_magna",
+   "display_name": "Magna",
+   "role": "villager",
+   "role_label": "juíza de queda",
+   "species": "marechal",
+   "sex": "f",
+   "age": 58,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.45,
+    "sociability": 0.27,
+    "honesty": 0.5,
+    "temper": 0.51,
+    "generosity": 0.46
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Queda de braço, luta, cabo de guerra. Eu digo quem ganhou. Depois separo quem não concordou."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "deixou de lutar porque quebrou o braço de uma amiga",
+   "casa": "kragdor_b18"
+  },
+  {
+   "id": "kragdor_villager_20_kasim",
+   "display_name": "Kasim",
+   "role": "villager",
+   "role_label": "vidreiro",
+   "species": "marechal",
+   "sex": "m",
+   "age": 43,
+   "personality": {
+    "courage": 0.57,
+    "humor": 0.57,
+    "sociability": 0.27,
+    "honesty": 0.5,
+    "temper": 0.52,
+    "generosity": 0.24
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Faço copo. Eles apertam. Faço outro. É um bom negócio e uma vida triste."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.55,
+     0.3,
+     0.18
+    ]
+   },
+   "village": "kragdor",
+   "_secret": "mora ali para fugir de uma dívida de honra no deserto",
+   "casa": "kragdor_b19"
+  },
+  {
+   "id": "kragdor_villager_21_sten",
+   "display_name": "Sten",
+   "role": "villager",
+   "role_label": "poeta",
+   "species": "marechal",
+   "sex": "m",
+   "age": 24,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.56,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.43,
+    "generosity": 0.47
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Escrevi um poema sobre uma formiga. Pisei na formiga sem querer, enquanto escrevia. Virou elegia."
+   ],
+   "look": {
+    "body": "dude",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "kragdor",
+   "_secret": "a tia chora de verdade",
+   "casa": "kragdor_b20"
+  },
+  {
+   "id": "kragdor_guard_22_vigga",
+   "display_name": "Vigga",
+   "role": "guard",
+   "role_label": "capitã",
+   "species": "marechal",
+   "sex": "f",
+   "age": 46,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.56,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.53,
+    "generosity": 0.43
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Muralha? Para quê? Põe três dos meus sentados na estrada. Até hoje ninguém pediu licença."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "cuida do sobrinho poeta desde que a irmã morreu na estrada",
+   "casa": "kragdor_b20"
+  },
+  {
+   "id": "kragdor_villager_23_barro",
+   "display_name": "Barro",
+   "role": "villager",
+   "role_label": "oleiro",
+   "species": "marechal",
+   "sex": "m",
+   "age": 39,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.82,
+    "sociability": 0.53,
+    "honesty": 0.47,
+    "temper": 0.51,
+    "generosity": 0.24
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pediram caneca pequena. Fiz do tamanho de um barril. Pequena, disseram. Este povo não sabe o que quer."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "o casal era ele e a antiga noiva",
+   "casa": "kragdor_b21"
+  },
+  {
+   "id": "kragdor_villager_24_anker",
+   "display_name": "Anker",
+   "role": "villager",
+   "role_label": "contador de feitos",
+   "species": "marechal",
+   "sex": "m",
+   "age": 66,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.45,
+    "sociability": 0.82,
+    "honesty": 0.3,
+    "temper": 0.48,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Conto quem levantou o quê. Rolo de cem anos. Está aqui: meu avô levantou um moinho. Com o moleiro dentro."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.82,
+     0.82,
+     0.84
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "inventou metade dos feitos do rolo",
+   "casa": "kragdor_b22"
+  },
+  {
+   "id": "kragdor_farmer_25_ruda",
+   "display_name": "Ruda",
+   "role": "farmer",
+   "role_label": "lavradora",
+   "species": "marechal",
+   "sex": "f",
+   "age": 50,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.54,
+    "sociability": 0.49,
+    "honesty": 0.49,
+    "temper": 0.75,
+    "generosity": 0.84
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Eu mesma puxo o arado. Boi cansa. Boi reclama. Boi olha para mim e senta."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "curto",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "paga em segredo um vizinho anão para fazer a semeadura fina",
+   "casa": "kragdor_b17"
+  },
+  {
+   "id": "kragdor_farmer_26_bjor",
+   "display_name": "Bjor",
+   "role": "farmer",
+   "role_label": "lavrador",
+   "species": "marechal",
+   "sex": "m",
+   "age": 52,
+   "personality": {
+    "courage": 0.46,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.44,
+    "temper": 0.53,
+    "generosity": 0.52
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Espantalho aqui não funciona. Os corvos sentam em mim."
+   ],
+   "look": {
+    "body": "anao",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ],
+    "hair_style": "coque",
+    "outfit": ""
+   },
+   "village": "kragdor",
+   "_secret": "conversa com os corvos sobre a filha que se casou longe",
+   "casa": "kragdor_b17"
+  }
+ ]
+}

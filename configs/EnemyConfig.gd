@@ -8,6 +8,10 @@ const SCENES := {
 	"goblin_chief": "res://scenes/enemies/GoblinChief.tscn",
 }
 
+# "sprites" = visuais sorteados ao nascer (sem ele: o próprio tipo). Só entra aqui arte
+# oficial, no estilo do jogo. Goblins e esqueletos dos packs são modelos ainda não
+# adequados ("model_sprites"): até lá não nascem no mundo (EnemySpawner.ENEMY_SCENES)
+# e, nas missões, usam o visual de um inimigo oficial.
 const ENEMIES: Dictionary = {
 	"ogre": {
 		"max_health":     25.0,
@@ -35,9 +39,10 @@ const ENEMIES: Dictionary = {
 		"roar_sound":     "res://audio/enemies/wolf_roar.wav",
 		"spawn_biome":    "snow",
 	},
-	# Skeletons Pack #1 (assets_src/skeletons): 4 visuais sorteados ao nascer
+	# Skeletons Pack #1 (assets_src/skeletons): 4 modelos
 	"skeleton": {
-		"sprites":        ["skeleton_1", "skeleton_2", "skeleton_3", "skeleton_4"],
+		"sprites":        ["wolf"],
+		"model_sprites":  ["skeleton_1", "skeleton_2", "skeleton_3", "skeleton_4"],
 		"max_health":     22.0,
 		"attack_damage":  9.0,
 		"move_speed":     22.0,
@@ -51,7 +56,8 @@ const ENEMIES: Dictionary = {
 	},
 	# Goblin Pack #1 (assets_src/goblin): bando comum e chefes (bárbaro/rei)
 	"goblin": {
-		"sprites":        ["goblin_warrior", "goblin_hunter", "goblin_rogue", "goblin_poison"],
+		"sprites":        ["ogre"],
+		"model_sprites":  ["goblin_warrior", "goblin_hunter", "goblin_rogue", "goblin_poison"],
 		"max_health":     16.0,
 		"attack_damage":  7.0,
 		"move_speed":     28.0,
@@ -64,7 +70,8 @@ const ENEMIES: Dictionary = {
 		"spawn_biome":    "forest",
 	},
 	"goblin_chief": {
-		"sprites":        ["goblin_barbarian", "goblin_king"],
+		"sprites":        ["ogre"],
+		"model_sprites":  ["goblin_barbarian", "goblin_king"],
 		"max_health":     45.0,
 		"attack_damage":  14.0,
 		"move_speed":     20.0,

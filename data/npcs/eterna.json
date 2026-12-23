@@ -1,0 +1,1258 @@
+{
+ "version": 1,
+ "village_id": "eterna",
+ "element": "terra",
+ "npcs": [
+  {
+   "id": "eterna_lider",
+   "display_name": "Tilaluz",
+   "role": "leader",
+   "role_label": "zeladora das lanternas",
+   "species": "fairy",
+   "sex": "f",
+   "age": 160,
+   "personality": {
+    "courage": 0.55,
+    "humor": 0.54,
+    "sociability": 0.82,
+    "honesty": 0.51,
+    "temper": 0.46,
+    "generosity": 0.84
+   },
+   "values": [
+    "cidade",
+    "palavra",
+    "paz"
+   ],
+   "knowledge": [
+    "village_affairs",
+    "vizinhos",
+    "rotas"
+   ],
+   "limits": [
+    "não abandona a cidade"
+   ],
+   "seed_phrases": [
+    "Acendemos quarenta lanternas novas! Trinta e nove. Uma saiu voando. Era um vagalume muito calmo."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "eterna",
+   "_secret": "não sabe mais qual lanterna é a da própria mãe",
+   "casa": "eterna_b05"
+  },
+  {
+   "id": "eterna_villager_02_fenno",
+   "display_name": "Fenno",
+   "role": "villager",
+   "role_label": "fazedor de lanternas",
+   "species": "fairy",
+   "sex": "m",
+   "age": 155,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.82,
+    "sociability": 0.27,
+    "honesty": 0.51,
+    "temper": 0.52,
+    "generosity": 0.55
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Faço lanterna de casca de noz. Fico com as nozes. É um ofício que engorda."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "eterna",
+   "_secret": "sabe por que a lanterna pisca e acha bonito",
+   "casa": "eterna_b05"
+  },
+  {
+   "id": "eterna_villager_03_pip",
+   "display_name": "Pip",
+   "role": "villager",
+   "role_label": "correio de bolota",
+   "species": "fairy",
+   "sex": "m",
+   "age": 90,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.46,
+    "sociability": 0.82,
+    "honesty": 0.51,
+    "temper": 0.46,
+    "generosity": 0.45
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Correio! Bolota para a rua de cima, bolota para a rua de baixo, e uma que eu comi sem querer. Era conta. Não faz falta."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "eterna",
+   "_secret": "nunca contou ao rapaz que esperava a resposta",
+   "casa": "eterna_b06"
+  },
+  {
+   "id": "eterna_villager_04_zizi",
+   "display_name": "Zizi",
+   "role": "villager",
+   "role_label": "afinadora de sinos",
+   "species": "fairy",
+   "sex": "f",
+   "age": 86,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.82,
+    "sociability": 0.49,
+    "honesty": 0.44,
+    "temper": 0.75,
+    "generosity": 0.53
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Quem pendurou este sino? Está em fá! A rua inteira está em sol! As abelhas ficaram tontas!"
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "eterna",
+   "_secret": "está perdendo a audição de um lado",
+   "casa": "eterna_b06"
+  },
+  {
+   "id": "eterna_healer_05_musgo",
+   "display_name": "Musgo",
+   "role": "healer",
+   "role_label": "curandeiro",
+   "species": "fairy",
+   "sex": "m",
+   "age": 210,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.45,
+    "sociability": 0.27,
+    "honesty": 0.43,
+    "temper": 0.45,
+    "generosity": 0.84
+   },
+   "values": [
+    "vida",
+    "compaixão",
+    "conhecimento"
+   ],
+   "knowledge": [
+    "ervas",
+    "ferimentos",
+    "doenças"
+   ],
+   "limits": [
+    "não nega socorro"
+   ],
+   "seed_phrases": [
+    "Põe o pé na terra. Os dois. Espera. Pronto, já melhorou, só que você ainda não sabe."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {
+     "armor": 115,
+     "weapon": 103
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ]
+   },
+   "village": "eterna",
+   "_secret": "está secando por dentro e só a árvore sabe",
+   "casa": "eterna_b09",
+   "trabalho": "eterna_b02"
+  },
+  {
+   "id": "eterna_innkeeper_06_lirial",
+   "display_name": "Lirial",
+   "role": "innkeeper",
+   "role_label": "estalajadeira",
+   "species": "fairy",
+   "sex": "f",
+   "age": 120,
+   "personality": {
+    "courage": 0.5,
+    "humor": 0.82,
+    "sociability": 0.82,
+    "honesty": 0.57,
+    "temper": 0.46,
+    "generosity": 0.56
+   },
+   "values": [
+    "hospitalidade",
+    "paz",
+    "moeda"
+   ],
+   "knowledge": [
+    "rumores",
+    "viajantes",
+    "comida"
+   ],
+   "limits": [
+    "não tolera briga dentro da estalagem"
+   ],
+   "seed_phrases": [
+    "Regra da casa: não aceite o segundo gole antes de terminar a primeira história. Foi assim que um hóspede ficou até o outono."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "eterna",
+   "_secret": "tem medo de que um dia ele acorde e vá embora",
+   "casa": "eterna_b10",
+   "trabalho": "eterna_b01"
+  },
+  {
+   "id": "eterna_villager_07_benício",
+   "display_name": "Benício",
+   "role": "villager",
+   "role_label": "cozinheiro",
+   "species": "fairy",
+   "sex": "m",
+   "age": 41,
+   "personality": {
+    "courage": 0.48,
+    "humor": 0.82,
+    "sociability": 0.46,
+    "honesty": 0.45,
+    "temper": 0.5,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Vim por uma noite. A história dela era comprida. Faz doze anos e ainda não cheguei ao final."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "eterna",
+   "_secret": "envelhece e a companheira não, e os dois evitam o espelho",
+   "casa": "eterna_b10"
+  },
+  {
+   "id": "eterna_blacksmith_08_cedro",
+   "display_name": "Cedro",
+   "role": "blacksmith",
+   "role_label": "ferreiro de cobre",
+   "species": "fairy",
+   "sex": "m",
+   "age": 130,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.54,
+    "sociability": 0.27,
+    "honesty": 0.49,
+    "temper": 0.75,
+    "generosity": 0.48
+   },
+   "values": [
+    "ofício",
+    "qualidade",
+    "força"
+   ],
+   "knowledge": [
+    "metais",
+    "armas",
+    "ferramentas"
+   ],
+   "limits": [
+    "não entrega arma ruim"
+   ],
+   "seed_phrases": [
+    "Ferro não entra na mata. Ferro fere a seiva. Então faço tudo em cobre, e ouço que cobre é mole. Mole é quem reclama."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {
+     "armor": 115,
+     "weapon": 102
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "eterna",
+   "_secret": "fez as correntes de um mercador de escravos e fugiu com os escravos",
+   "casa": "eterna_b11",
+   "trabalho": "eterna_b08"
+  },
+  {
+   "id": "eterna_guard_09_ivana",
+   "display_name": "Ivana",
+   "role": "guard",
+   "role_label": "guardiã do bosque",
+   "species": "fairy",
+   "sex": "f",
+   "age": 115,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.51,
+    "sociability": 0.27,
+    "honesty": 0.55,
+    "temper": 0.51,
+    "generosity": 0.53
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Trilha para lá, trilha para cá. No meio não é trilha. No meio é casa de alguém."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ]
+   },
+   "village": "eterna",
+   "_secret": "já deixou um caçador perdido na mata por três noites, de propósito",
+   "casa": "eterna_b11"
+  },
+  {
+   "id": "eterna_merchant_10_flora",
+   "display_name": "Flora",
+   "role": "merchant",
+   "role_label": "mercadora",
+   "species": "fairy",
+   "sex": "f",
+   "age": 75,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.82,
+    "sociability": 0.47,
+    "honesty": 0.3,
+    "temper": 0.48,
+    "generosity": 0.51
+   },
+   "values": [
+    "lucro",
+    "liberdade",
+    "contatos"
+   ],
+   "knowledge": [
+    "preços",
+    "rumores",
+    "rotas"
+   ],
+   "limits": [
+    "não vende fiado para estranho"
+   ],
+   "seed_phrases": [
+    "Troco, não vendo. Me dá um botão, eu te dou um guarda-chuva. Me dá um segredo, eu te dou dois botões."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {
+     "armor": 115
+    },
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "eterna",
+   "_secret": "sabe o final da história da estalajadeira",
+   "casa": "eterna_b12",
+   "trabalho": "eterna_b07"
+  },
+  {
+   "id": "eterna_villager_11_sininha",
+   "display_name": "Sininha",
+   "role": "villager",
+   "role_label": "professora das pequenas",
+   "species": "fairy",
+   "sex": "f",
+   "age": 64,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.48,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.48,
+    "generosity": 0.44
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Tinha onze crianças na aula. Contei doze. Estou tentando descobrir qual delas é um cogumelo de chapéu."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "eterna",
+   "_secret": "nunca aprendeu a voar direito e ensina no chão",
+   "casa": "eterna_b13"
+  },
+  {
+   "id": "eterna_villager_12_nimo",
+   "display_name": "Nimo",
+   "role": "villager",
+   "role_label": "pastor de vaga-lumes",
+   "species": "fairy",
+   "sex": "m",
+   "age": 68,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.53,
+    "sociability": 0.27,
+    "honesty": 0.54,
+    "temper": 0.5,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Quinhentos e seis. Quinhentos e sete. Aquele era uma estrela. Quinhentos e seis."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "eterna",
+   "_secret": "ele foi uma criança perdida e ninguém deu falta por dois dias",
+   "casa": "eterna_b13"
+  },
+  {
+   "id": "eterna_guard_13_avelã",
+   "display_name": "Avelã",
+   "role": "guard",
+   "role_label": "batedora",
+   "species": "fairy",
+   "sex": "f",
+   "age": 34,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.46,
+    "sociability": 0.82,
+    "honesty": 0.45,
+    "temper": 0.54,
+    "generosity": 0.49
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Segui uma pegada a manhã inteira. Era minha. Mas eu estava muito bem escondida."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.25,
+     0.18,
+     0.14
+    ]
+   },
+   "village": "eterna",
+   "_secret": "queria sair e conhecer uma cidade de pedra",
+   "casa": "eterna_b14"
+  },
+  {
+   "id": "eterna_villager_14_folhinha",
+   "display_name": "Folhinha",
+   "role": "villager",
+   "role_label": "memória da mata",
+   "species": "fairy",
+   "sex": "f",
+   "age": 280,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.46,
+    "sociability": 0.27,
+    "honesty": 0.53,
+    "temper": 0.52,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Esta clareira era um lago. Antes era outra clareira. Eu sentei para descansar e perdi o lago inteiro."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.4,
+     0.42
+    ]
+   },
+   "village": "eterna",
+   "_secret": "não se lembra mais do nome da amiga",
+   "casa": "eterna_b15"
+  },
+  {
+   "id": "eterna_villager_15_orvalho",
+   "display_name": "Orvalho",
+   "role": "villager",
+   "role_label": "colhedor de orvalho",
+   "species": "fairy",
+   "sex": "m",
+   "age": 58,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.82,
+    "sociability": 0.49,
+    "honesty": 0.47,
+    "temper": 0.47,
+    "generosity": 0.46
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Orvalho se colhe antes do sol. Isso quer dizer acordar. Eu escolhi este ofício dormindo, só pode."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "eterna",
+   "_secret": "completa o jarro com água do riacho",
+   "casa": "eterna_b16"
+  },
+  {
+   "id": "eterna_villager_16_vivi",
+   "display_name": "Vivi",
+   "role": "villager",
+   "role_label": "pintora de asas",
+   "species": "fairy",
+   "sex": "f",
+   "age": 61,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.46,
+    "sociability": 0.82,
+    "honesty": 0.46,
+    "temper": 0.49,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pinto asa para festa. Hoje saiu uma com girassol. A dona atraiu quarenta abelhas e está felicíssima, gritando."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "eterna",
+   "_secret": "foi ela quem pediu o ovo frito em segredo, para ele não ter vergonha",
+   "casa": "eterna_b16"
+  },
+  {
+   "id": "eterna_villager_17_galhardo",
+   "display_name": "Galhardo",
+   "role": "villager",
+   "role_label": "enxertador",
+   "species": "fairy",
+   "sex": "m",
+   "age": 95,
+   "personality": {
+    "courage": 0.45,
+    "humor": 0.48,
+    "sociability": 0.27,
+    "honesty": 0.45,
+    "temper": 0.75,
+    "generosity": 0.47
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Pus um galho de pera numa macieira. A macieira está ofendida. Já faz um mês. Não solta uma flor."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ]
+   },
+   "village": "eterna",
+   "_secret": "tem um filho de outra terra que ainda não apresentou à cidade",
+   "casa": "eterna_b17"
+  },
+  {
+   "id": "eterna_villager_18_ambarina",
+   "display_name": "Ambarina",
+   "role": "villager",
+   "role_label": "coletora de resina",
+   "species": "fairy",
+   "sex": "f",
+   "age": 66,
+   "personality": {
+    "courage": 0.56,
+    "humor": 0.56,
+    "sociability": 0.44,
+    "honesty": 0.3,
+    "temper": 0.43,
+    "generosity": 0.24
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Peço licença, faço um corte pequeno, espero a gota. Se a árvore disser não, eu volto com fala mais mansa."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ]
+   },
+   "village": "eterna",
+   "_secret": "tem comprador insistindo em quantidade e está com medo de dizer não",
+   "casa": "eterna_b18"
+  },
+  {
+   "id": "eterna_villager_19_oren",
+   "display_name": "Oren",
+   "role": "villager",
+   "role_label": "construtor de casinhas",
+   "species": "fairy",
+   "sex": "m",
+   "age": 70,
+   "personality": {
+    "courage": 0.51,
+    "humor": 0.5,
+    "sociability": 0.27,
+    "honesty": 0.47,
+    "temper": 0.51,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Casa de cogumelo não se constrói. Se convence. Ponho uma porta e espero ele entender."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ]
+   },
+   "village": "eterna",
+   "_secret": "uma das casas começou a crescer com a família dentro e ele acha graça",
+   "casa": "eterna_b18"
+  },
+  {
+   "id": "eterna_villager_20_lumena",
+   "display_name": "Lumena",
+   "role": "villager",
+   "role_label": "leitora de vagalumes",
+   "species": "fairy",
+   "sex": "f",
+   "age": 28,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.46,
+    "sociability": 0.82,
+    "honesty": 0.52,
+    "temper": 0.43,
+    "generosity": 0.48
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Todos me perguntam o que os vagalumes dizem. Eu digo coisas bonitas. Eles só dizem: aqui, aqui, aqui."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.12,
+     0.11,
+     0.12
+    ]
+   },
+   "village": "eterna",
+   "_secret": "vê coisas de verdade às vezes e não conta para não assustar",
+   "casa": "eterna_b19"
+  },
+  {
+   "id": "eterna_guard_21_trevo",
+   "display_name": "Trevo",
+   "role": "guard",
+   "role_label": "guarda da ponte",
+   "species": "fairy",
+   "sex": "m",
+   "age": 44,
+   "personality": {
+    "courage": 0.47,
+    "humor": 0.82,
+    "sociability": 0.5,
+    "honesty": 0.54,
+    "temper": 0.53,
+    "generosity": 0.24
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Para atravessar a ponte tem que responder uma charada. Não é regra. É que eu fico muito tempo sem companhia."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.75,
+     0.55,
+     0.25
+    ]
+   },
+   "village": "eterna",
+   "_secret": "a resposta é a sombra, e ele sabe, mas gosta de ouvir os palpites",
+   "casa": "eterna_b20"
+  },
+  {
+   "id": "eterna_villager_22_dalva",
+   "display_name": "Dalva",
+   "role": "villager",
+   "role_label": "tecelã de teias",
+   "species": "fairy",
+   "sex": "f",
+   "age": 52,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.47,
+    "sociability": 0.82,
+    "honesty": 0.48,
+    "temper": 0.54,
+    "generosity": 0.51
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Fio de aranha, com autorização da aranha. Ela tece de noite, eu desfaço de dia. As duas acham que estão ganhando."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.4,
+     0.22,
+     0.12
+    ]
+   },
+   "village": "eterna",
+   "_secret": "o noivo morreu antes do casamento",
+   "casa": "eterna_b21"
+  },
+  {
+   "id": "eterna_guard_23_tojo",
+   "display_name": "Tojo",
+   "role": "guard",
+   "role_label": "chefe dos guardiões",
+   "species": "fairy",
+   "sex": "m",
+   "age": 60,
+   "personality": {
+    "courage": 0.84,
+    "humor": 0.45,
+    "sociability": 0.57,
+    "honesty": 0.57,
+    "temper": 0.75,
+    "generosity": 0.52
+   },
+   "values": [
+    "dever",
+    "ordem",
+    "coragem"
+   ],
+   "knowledge": [
+    "monstros",
+    "rotas",
+    "armas"
+   ],
+   "limits": [
+    "não abandona o posto em ataque"
+   ],
+   "seed_phrases": [
+    "Fogo só dentro de casa e com balde do lado. Se eu vir faísca na mata, eu chego antes da fumaça."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {
+     "armor": 110,
+     "helmet": 111,
+     "weapon": 101,
+     "shield": 112
+    },
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ]
+   },
+   "village": "eterna",
+   "_secret": "o menino era ele",
+   "casa": "eterna_b22"
+  },
+  {
+   "id": "eterna_villager_24_salva",
+   "display_name": "Salva",
+   "role": "villager",
+   "role_label": "parteira de árvores",
+   "species": "fairy",
+   "sex": "f",
+   "age": 57,
+   "personality": {
+    "courage": 0.44,
+    "humor": 0.5,
+    "sociability": 0.27,
+    "honesty": 0.55,
+    "temper": 0.49,
+    "generosity": 0.84
+   },
+   "values": [
+    "família",
+    "vizinhança",
+    "paz"
+   ],
+   "knowledge": [
+    "vizinhos",
+    "rotina",
+    "boatos"
+   ],
+   "limits": [
+    "evita confusão"
+   ],
+   "seed_phrases": [
+    "Nasceu uma faia. Segurei a casca da semente a noite toda, ela é medrosa. Agora está com duas folhas e já quer opinar."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.42,
+     0.2,
+     0.12
+    ]
+   },
+   "village": "eterna",
+   "_secret": "cuida para que o marido não durma perto de lareira",
+   "casa": "eterna_b22"
+  },
+  {
+   "id": "eterna_farmer_25_pétala",
+   "display_name": "Pétala",
+   "role": "farmer",
+   "role_label": "hortelã",
+   "species": "fairy",
+   "sex": "f",
+   "age": 47,
+   "personality": {
+    "courage": 0.52,
+    "humor": 0.48,
+    "sociability": 0.82,
+    "honesty": 0.47,
+    "temper": 0.75,
+    "generosity": 0.46
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "As abóboras querem ir para a esquerda. Eu quero para a direita. Estamos em negociação. Elas têm mais tempo que eu."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "eterna",
+   "_secret": "usa magia escondida nas cenouras",
+   "casa": "eterna_b04"
+  },
+  {
+   "id": "eterna_farmer_26_broto",
+   "display_name": "Broto",
+   "role": "farmer",
+   "role_label": "hortelão",
+   "species": "fairy",
+   "sex": "m",
+   "age": 50,
+   "personality": {
+    "courage": 0.54,
+    "humor": 0.82,
+    "sociability": 0.53,
+    "honesty": 0.47,
+    "temper": 0.49,
+    "generosity": 0.84
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Hoje conversei com uma cenoura por uma hora. Descobri que era um rabanete. Muito boa pessoa."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.9,
+     0.85,
+     0.7
+    ]
+   },
+   "village": "eterna",
+   "_secret": "não gosta de nenhum legume",
+   "casa": "eterna_b04"
+  },
+  {
+   "id": "eterna_farmer_27_relva",
+   "display_name": "Relva",
+   "role": "farmer",
+   "role_label": "ajudante da horta",
+   "species": "fairy",
+   "sex": "f",
+   "age": 18,
+   "personality": {
+    "courage": 0.24,
+    "humor": 0.52,
+    "sociability": 0.5,
+    "honesty": 0.5,
+    "temper": 0.56,
+    "generosity": 0.44
+   },
+   "values": [
+    "terra",
+    "família",
+    "trabalho"
+   ],
+   "knowledge": [
+    "clima",
+    "colheita",
+    "pragas"
+   ],
+   "limits": [
+    "não abandona a plantação"
+   ],
+   "seed_phrases": [
+    "Meus pais falam com os legumes. Eu falo com você, se não se importa. Faz falta alguém que faça pergunta."
+   ],
+   "look": {
+    "body": "fairy",
+    "equip": {},
+    "hair": [
+     0.62,
+     0.62,
+     0.66
+    ]
+   },
+   "village": "eterna",
+   "_secret": "já foi até a beira da mata e voltou correndo",
+   "casa": "eterna_b04"
+  }
+ ]
+}

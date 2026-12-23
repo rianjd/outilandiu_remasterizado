@@ -8,7 +8,7 @@
       "display_name": "Caio",
       "role": "guard",
       "role_label": "guarda",
-      "species": "human",
+      "species": "lunari",
       "sex": "m",
       "age": 52,
       "personality": {
@@ -24,7 +24,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -53,54 +52,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5405,
-            6309
-          ]
-        ],
-        "gate": [
-          [
-            5602,
-            6587
-          ],
-          [
-            5139,
-            6162
-          ],
-          [
-            5993,
-            6114
-          ],
-          [
-            5626,
-            6252
-          ]
-        ],
-        "village": [
-          [
-            5475,
-            6255
-          ],
-          [
-            5614,
-            6229
-          ],
-          [
-            5549,
-            6125
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b15"
     },
     {
       "id": "porto_sal_human_guard_00003_rui",
       "display_name": "Elio da Pedra",
       "role": "guard",
       "role_label": "guarda",
-      "species": "human",
+      "species": "salino",
       "sex": "m",
       "age": 29,
       "personality": {
@@ -116,7 +76,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -145,47 +104,8 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8302,
-            6493
-          ]
-        ],
-        "gate": [
-          [
-            8169,
-            6740
-          ],
-          [
-            7760,
-            6367
-          ],
-          [
-            8604,
-            6341
-          ],
-          [
-            8206,
-            6478
-          ]
-        ],
-        "village": [
-          [
-            8084,
-            6391
-          ],
-          [
-            8223,
-            6442
-          ],
-          [
-            8183,
-            6381
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b03"
     }
   ]
 }

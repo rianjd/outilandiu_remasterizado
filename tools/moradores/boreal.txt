@@ -1,0 +1,185 @@
+@1;Aeria;f;58;vultari;leader;guardiã dos ventos;kc;aviso
+>O vento virou duas vezes antes do almoço. Mandei recolher as flâmulas e as crianças. Nesta ordem estava errado, já corrigi.
+1 Tudo depende do vento? = O fogo, a caça, o humor. Eu não mando nesta cidade. Eu traduzo.
+2 E quando ele se cala? = Aí eu também fico calada. Ninguém dormiu na última vez, e eu não expliquei por quê.
+!não consegue mais planar desde uma queda e ninguém foi avisado
+@1;Branoc;m;61;vultari;villager;fazedor de flâmulas;fg;conta
+>Azul, neve. Vermelha, fique em casa. Amarela, tem visita. Hoje você é amarela, muito prazer.
+1 E se for tudo junto? = Já hasteei as três. Era o casamento da minha filha, no meio de uma nevasca.
+2 Tem alguma que nunca usou? = Uma preta. Está dobrada no fundo da caixa. Minha mulher sabe onde, e a gente não abre a caixa.
+!a flâmula preta é para quando for preciso abandonar a cidade
+@2;Talon;m;45;vultari;guard;mestre dos batedores;kb;aviso
+>Pegada fresca na crista norte. Alce. Não é nada. Eu disse que não é nada três vezes, então agora acham que é alguma coisa.
+1 Vocês enxergam bem de longe? = Conto os botões do seu casaco da torre. Falta um, por sinal.
+2 E de perto? = De perto eu preciso de lente. Não faz essa cara. É o preço, e eu prefiro cobrar baixinho.
+!errou um relatório por orgulho e um batedor perdeu os dedos
+@2;Nessa;f;42;vultari;villager;escrivã dos ventos;hc;conta
+>Escrevo o vento de cada dia. Hoje: forte, com má vontade. Ontem: o mesmo, só que cedo.
+1 Para que serve anotar? = Para dizer a quem reclama que no ano passado foi pior. Sempre foi pior. Tenho as provas.
+2 Já anotou alguma coisa que não era vento? = Uma vez meu marido cantou. Pus na coluna de fenômenos raros.
+!inventa os dias em que ficou na cama
+@3;Skir;m;26;vultari;villager;mensageiro;fk;alegria
+>Fui e voltei antes da sopa esfriar! Duas mensagens, um pacote e um não. O não era para mim. Tudo bem.
+1 Um não de quem? = De uma moça da torre leste. Quarta vez. Mas desta vez ela escreveu à mão.
+2 Já leu recado dos outros? = Mensageiro que lê perde as penas. É jeito de falar. Acho. Nunca quis testar.
+!guarda os quatro bilhetes
+@3;Zeph;m;24;vultari;guard;batedor;hf;piada
+>Meu irmão entrega mensagem, eu entrego susto. Desço da torre sem fazer barulho. Hoje foram três e um cachorro.
+1 Isso é trabalho? = Treino de surpresa. O regulamento não proíbe. Eu li procurando.
+2 Já levou um susto também? = Uma vez a corda não estava lá. Era para eu contar rindo, mas ainda não achei a graça.
+!não dorme direito desde a queda da corda
+@4;Irik;m;65;glaciani;villager;cortador de gelo;cg;conta
+>Gelo azul é antigo. Gelo branco é apressado. Corto o azul. Dura até o verão, para quem tem verão.
+1 E quem compra gelo aqui? = Gente do sul. Põem na bebida. Eu acho engraçado. Eles também devem achar, de nós.
+2 Já achou algo dentro? = Uma flor. Inteira. Pus de volta na água e deixei gelar de novo.
+!marca no gelo o nome da esposa, e todo ano ele derrete
+@5;Wynna;f;50;vultari;innkeeper;estalajadeira;fb;queixa
+>Fecha a porta! Fecha! ...Desculpa. É reflexo. Falo isso até dormindo, até na casa dos outros.
+1 Entra muito frio? = Entra frio, entra neve, uma vez entrou uma cabra e ficou até março.
+2 O que serve para esquentar? = Caldo de osso com pimenta. Quem chora diz que é a pimenta. Eu não corrijo.
+!foi abandonada na porta daquela mesma estalagem quando criança
+@5;Kaer;m;53;vultari;villager;caçador;cs;conta
+>Dois coelhos. Hoje jantamos coelho. Amanhã, conversa sobre coelho.
+1 A caça anda pouca? = Anda longe. Bicho esperto desce antes da gente. Eu fico. Acho que sei o que isso diz de mim.
+2 Já quis descer também? = Minha mulher mora aqui. A porta dela mora aqui. Então pronto.
+!tem dividido a caça com uma família da rua de baixo e diz que errou o tiro
+@6;Lumi;f;44;glaciani;healer;curandeira;cg;conta
+>Dedo roxo se esquenta devagar. Perto do fogo, cai. Todo ano eu aviso, todo ano guardo um dedo num pote.
+1 Num pote?! = Para mostrar aos novos. É mais rápido que explicar.
+2 E você não sente frio? = Pouco. Sinto calor de gente. Quando alguém está com febre eu sei da porta.
+!a própria mão dela às vezes esfria demais os doentes, e ela usa luvas por isso
+@7;Rook;m;39;vultari;blacksmith;ferreiro;bk;queixa
+>Ferro frio racha se bater depressa. Tenho que cantar para acertar o tempo. Se alguém rir da música eu fecho.
+1 Que música é? = Uma de ninar. É a única que tem a velocidade certa. Ri, vai. Vai comprar machado onde?
+2 Quem cantava para você? = Ninguém. Aprendi de ouvir na janela do vizinho.
+!quer adotar uma criança e tem medo de que digam não
+@8;Suri;f;36;vultari;merchant;mercadora;he;piada
+>Vendo casaco. Vendo também a frase: vai esfriar. Uma vende a outra.
+1 E esfria sempre? = Nunca me deixou mal. É o melhor sócio que eu já tive e não come nada.
+2 Quanto custa um bom casaco? = Depende de há quanto tempo a pessoa está tremendo. Mas para velho e criança eu erro a conta, sou péssima em número.
+!é ótima em números
+@8;Aren;m;38;vultari;villager;criador de falcões;cg;conta
+>Fica parado. Ela está decidindo se gosta de você. Pronto. Não gosta. Mas respeita.
+1 É uma falcoa? = É a dona da casa. Eu e minha mulher pagamos aluguel em ratos.
+2 Já perdeu alguma? = Uma foi embora na primavera. Soltei o nó antes. Digo que fugiu, fica mais bonito para ela.
+!solta uma por ano e a mulher faz de conta que são fugas
+@9;Pluma;f;73;vultari;villager;contadora de penas;fg;saudade
+>Uma pena por ano de vida. Caem sozinhas. Guardo no cesto. Esta aqui é do ano em que eu fui terrível.
+1 Terrível como? = Vinte e dois anos e um par de botas novas. Ninguém me segurava. Ainda tenho as botas.
+2 E esta branca? = Esta não é minha. É do meu marido. É a última. Fica por cima, para ventilar.
+!sabe que lhe restam poucas penas e já deu nome de dona a cada uma
+@10;Frost;m;30;glaciani;villager;escultor de neve;hc;piada
+>Fiz a estátua da líder em neve. Ficou igual. Ela passou, olhou e mandou eu tirar o queixo.
+1 E derrete? = Aqui não. Por isso eu tenho que ter cuidado com quem eu faço. Vira opinião permanente.
+2 Já fez alguém de quem gosta? = Fiz. Pus um chapéu para ninguém reconhecer. Agora todo mundo pergunta do chapéu.
+!a pessoa é a escrivã casada e ele tem vergonha disso
+@10;Neva;f;28;glaciani;guard;guarda;kh;piada
+>Cumprimento a estátua do meu irmão, por engano, desde o inverno passado. Ela responde mais que ele.
+1 É um posto frio? = Não para mim. Os outros trocam de turno a cada hora. Eu levo um livro.
+2 Qual livro? = Um de praia. Areia quente, gente sem sapato. Leio como quem lê história de terror.
+!nunca viu o mar e tem medo de derreter, embora saiba que é bobagem
+@11;Yrla;f;47;ferano;villager;peleteira;bg;queixa
+>Pele de raposa boa e me perguntam se é parente. Vinte anos! Vinte anos a mesma piada!
+1 E é? = Você também? Sai daqui. ...Volta. Leva esta gola, está com o pescoço de fora.
+2 Como veio parar no norte? = Atrás de um bicho. Perdi o bicho, achei silêncio. No clã eu dormia com nove na mesma esteira.
+!manda dinheiro ao clã e nunca recebeu resposta
+@12;Edvin;m;56;human;villager;relojoeiro da roda;fm;preocupacao
+>Ouviu? A roda de vento fez trac. Ela sempre faz tric. Trac é novo. Não durmo com trac.
+1 Para que serve a roda? = Puxa água, mói grão e me tira o sono. Faz os três bem.
+2 E se ela parar? = A gente fica sem água em dois dias. Por isso eu digo que está ótima e subo lá toda noite.
+!já trocou a peça principal por uma de madeira e reza
+@12;Sólia;f;54;human;villager;padeira;fg;alegria
+>O pão cresceu! Nesta altura ele cresce um dia sim, seis dias talvez. Hoje é o dia sim, leva um.
+1 Por que é tão difícil? = O ar é fino e o fermento é preguiçoso. Ponho ele na cama comigo. Meu marido dorme com a roda, eu durmo com a massa.
+2 E nos dias talvez? = Vendo como bolacha. Ninguém nunca me chamou de mentirosa com a boca cheia.
+!come só as bolachas queimadas para sobrar pão aos outros
+@13;Kira;f;31;vultari;guard;guarda da torre leste;kc;conta
+>Quatro bilhetes do mesmo mensageiro. Corrigi a ortografia e devolvi os quatro.
+1 Não gostou dele? = Ele escreveu pena com dois enes. Eu gosto de quem olha o que escreve.
+2 E se ele escrever certo? = Aí eu vou ter que pensar. Não apressa o rapaz. Está melhorando.
+!já ri sozinha quando vê a flâmula do correio
+@14;Orvar;m;68;vultari;villager;construtor de ninhos;ch;conta
+>Casa boa é ninho. Redonda, sem quina. O frio procura quina para morar.
+1 Construiu muitas daqui? = Todas de telhado torto. O torto é de propósito. Depois do terceiro ano passou a ser de propósito.
+2 Onde você aprendeu? = Vendo andorinha. Nunca me cobraram. Deixo o beiral largo para elas.
+!uma das casas dele caiu com neve e ele refez de noite, sem contar aos donos por quê
+@14;Sigrun;f;63;vultari;villager;professora de queda;kb;aviso
+>Eu ensino as crianças a cair. Voar é com elas. Joelho dobrado, asa fechada, boca fechada também.
+1 Boca fechada? = Para não morder a língua e para eu ter sossego. Já caiu hoje? Quer aprender?
+2 Nunca perdeu um aluno? = Nunca. Um professor antes de mim perdeu. Eu era a irmã. Dobra o joelho.
+!ainda sonha com o irmão no ar
+@15;Halvar;m;41;human;villager;carregador de lenha;cg;conta
+>A floresta fica a meio dia. Meio dia para ir, meio dia para voltar, e a lenha dura meio dia.
+1 Isso não fecha. = Não fecha. Por isso eu saio de novo.
+2 Ninguém ajuda você? = O caçador deixa um coelho na porta, de vez em quando, e jura que errou o tiro. Eu juro que acredito.
+!tem três crianças que ficaram com a avó no sul e as visita na primavera
+@16;Asta;f;35;vultari;guard;guarda;hf;alegria
+>Bati o recorde! Desci da torre pela corda em sete segundos! A luva pegou fogo. Ainda conta.
+1 A mão ficou bem? = Ficou quente, pela primeira vez este ano. Estou pensando em repetir.
+2 De quem era o recorde? = Da minha mãe. Ela disse parabéns de um jeito que eu já sei que ela vai treinar.
+!a mãe é a professora de queda, e a guarda sabe que ela já não devia subir
+@F;Tundra;f;48;vultari;farmer;lavradora;cg;conta
+>Cevada de inverno. Semeia, cobre, reza, esquece. Quando lembra, ela nasceu.
+1 Nasce embaixo da neve? = A neve é cobertor. Quem mata é o degelo com pressa. Como tudo.
+2 Quantas colheitas já perdeu? = Sete. Lembro das sete. Das boas eu lembro só do cheiro.
+!guarda sementes para dois anos em um buraco que nem o marido conhece
+@F;Egil;m;51;vultari;farmer;lavrador;hs;piada
+>Minhas cabras têm mais lã que a mercadora. Já fizeram proposta. Para as cabras, não para mim.
+1 E você vendeu? = A lã. As cabras souberam e ficaram dois dias sem falar comigo.
+2 Cabra fala? = Quando para de falar é que se percebe.
+!dorme no curral nas noites piores, com as cabras em cima
+casal Aeria+Branoc 35
+casal Talon+Nessa 16
+irmao Skir+Zeph
+casal Wynna+Kaer 24
+casal Suri+Aren 12
+irmao Frost+Neva
+casal Edvin+Sólia 29
+casal Orvar+Sigrun 38
+casal Tundra+Egil 25
+filho Sigrun+Asta
+filho Orvar+Asta
+viuvo Irik
+viuvo Pluma
+amigo Pluma+Orvar 45
+amigo Irik+Lumi 18
+amigo Yrla+Suri 10
+amigo Halvar+Kaer 8
+amigo Rook+Edvin 13
+amigo Kira+Asta 9
+amigo Zeph+Neva 4
+amigo Aeria+Sigrun 40
+rival Suri+Wynna 6
+%mastro;O mastro dos ventos;tempo passado;conta
+f Na Fortaleza Boreal o mastro da praça diz, com flâmulas, se é dia de sair ou de ficar em casa.
+>Antes de sair, olha o mastro. Se a flâmula apontar para a estalagem, vai para a estalagem.
+1 E se eu sair mesmo assim? = Aí amanhã a flâmula é por sua causa.
+2 Quem lê as flâmulas? = Todo mundo. Criança aqui aprende cor antes de nome.
+? Como sabem que o tempo vai virar?
+guard: Dói atrás do olho. Depois os pássaros descem. Se os pássaros não descem, eles já desceram, e você está atrasado.
+healer: A sala enche de gente com dor de joelho. Mando o recado para o mastro antes do vento chegar.
+farmer: As cabras deitam juntas. Se deitam em cima de mim, eu nem levanto.
+*: O vento muda de voz. Fica fino. Quem é daqui acorda com isso, de um pulo, e vai olhar as crianças.
++ E já errou? = Uma vez, para mais. Ficamos em casa num dia lindo. Nasceu muita gente nove meses depois.
+%corda;As cordas da rua;estrada vizinhanca;aviso
+f Na Fortaleza Boreal há cordas entre as casas, para ninguém se perder na nevasca a caminho da porta.
+>Está vendo a corda na beira da rua? Não é enfeite. Quando ficar tudo branco, segura e vai.
+1 Alguém se perde na própria rua? = A quatro passos de casa. Por isso tem a corda. Antes não tinha.
+2 E onde ela vai dar? = Num fogo. Qualquer uma, para qualquer lado. Foi a única regra na hora de amarrar.
+? Já precisaram mesmo das cordas?
+innkeeper: Todo inverno alguém entra aqui de olhos fechados, agarrado nela, e só solta quando sente o cheiro do caldo.
+guard: Eu dou a volta nelas todo dia, puxando. Corda puída eu troco na hora. Mais que espada, é isso que eu faço.
+leader: Quem não tem ninguém amarra a sua corda na do vizinho. Está na lei. É a lei de que eu mais gosto.
+*: Já. Quem segurou uma naquele branco não consegue mais passar por ela sem encostar a mão.
++ Os nós são todos diferentes. = São. Cada casa tem o seu. No escuro você sabe na porta de quem chegou.
+%cabra_neve;A cabra da estalagem;bicho;piada
+f Uma cabra entrou na estalagem da Fortaleza Boreal numa nevasca e só saiu em março.
+>Já te contaram da cabra? Não? Então senta. Aqui ninguém vai embora sem ouvir da cabra.
+1 Que cabra? = Entrou com a neve e ficou o inverno. Comeu dois cobertores, um chapéu e o livro de contas. Foi o melhor inverno da estalagem.
+2 Já ouvi. = De quem? Porque cada um conta de um jeito, e o seu está errado.
+? O que aconteceu com a cabra?
+innkeeper: Saiu em março, de cabeça erguida, sem pagar. Deixo a porta de baixo destrancada em novembro. Por causa do vento, claro.
+farmer: Era minha. Voltou gorda e com modos de hóspede. Não come mais no chão.
+merchant: O pelo dela virou o casaco mais caro que eu já vendi. Com história, custa o dobro.
+*: Está bem. Muito melhor que nós. Tem gente que jura que ela cumprimenta com a cabeça.
++ E o livro de contas? = Comido. Todas as dívidas daquele ano. Tem quem ainda leve cenoura para ela.

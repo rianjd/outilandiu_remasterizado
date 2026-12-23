@@ -24,12 +24,13 @@ import json
 import math
 import os
 import random
+import re
 import sys
 
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
-from build_sprites import OUT_DIR, opaque_bbox, _preview  # noqa: E402
+from build_sprites import OUT_DIR, ROOT, opaque_bbox, _preview  # noqa: E402
 
 OUTLINE = (12, 15, 42)       # o mesmo do ogro e do lobo
 SCALE = 1                    # a arte já sai na densidade final (ver RES)
@@ -187,6 +188,47 @@ class Poly(Shape):
         return out
 
 
+class Tube(Shape):
+    """Trecho k de um tubo de vários pontos (cauda, tronco de serpente, pena): cada
+    pixel é do trecho mais perto, então a sombra corre a linha inteira sem emenda e
+    cada trecho tem a sua profundidade. bands = [(período, largura, começo, cor, alto)]:
+    faixas ao longo do comprimento (alto = só a metade de cima)."""
+
+    def __init__(self, pts, radii, k, colors, depth, run, bands=(), **kw):
+        super().__init__(colors, depth, outline=False, **kw)
+        self.pts, self.radii, self.k, self.bands = pts, radii, k, bands
+        self.s = run                        # comprimento até cada ponto (no corpo: a faixa não escorrega)
+
+    def pixels(self):
+        k = self.k
+        segs = [j for j in (k, k - 1, k + 1) if 0 <= j < len(self.pts) - 1]
+        (ax, ay), (bx, by) = self.pts[k], self.pts[k + 1]
+        r = max(self.radii[k], self.radii[k + 1])
+        self.cmap = {}
+        for py in range(int(min(ay, by) - r) - 1, int(max(ay, by) + r) + 2):
+            for px in range(int(min(ax, bx) - r) - 1, int(max(ax, bx) + r) + 2):
+                best = None
+                for j in segs:
+                    (x0, y0), (x1, y1) = self.pts[j], self.pts[j + 1]
+                    dx, dy = x1 - x0, y1 - y0
+                    t = max(0.0, min(1.0, ((px + 0.5 - x0) * dx + (py + 0.5 - y0) * dy) / (dx * dx + dy * dy or 1e-9)))
+                    ex, ey = px + 0.5 - x0 - dx * t, py + 0.5 - y0 - dy * t
+                    rr = max(0.5, self.radii[j] + (self.radii[j + 1] - self.radii[j]) * t)
+                    d = math.hypot(ex, ey) / rr
+                    if best is None or d < best[0] - 1e-6:
+                        best = (d, j, t, (ex * 0.55 + ey * 0.85) / rr)
+                d, j, t, v = best
+                if j != k or d > 1.0:
+                    continue
+                c = self.colors[1] if v > 0.42 else self.colors[0]
+                at = self.s[j] + (self.s[j + 1] - self.s[j]) * t
+                for period, width, start, col, top in self.bands:
+                    if at >= start and (at - start) % period < width and (not top or v < 0.12):
+                        c = col[1] if v > 0.42 else col[0]
+                self.cmap[(px, py)] = c
+        return {p: 0.0 for p in self.cmap}
+
+
 class Pix(Shape):
     """Pixels já coloridos (rastros e efeitos desenhados direto na tela)."""
 
@@ -196,6 +238,11 @@ class Pix(Shape):
 
     def pixels(self):
         return {p: 0.0 for p in self.cmap}
+
+
+def _out_px(p):
+    """Pixel de saída em que cai um ponto solto (Dots)."""
+    return tuple(math.floor((v + 0.5) * RES - 0.5) for v in p)
 
 
 class Dots(Shape):
@@ -227,6 +274,8 @@ def _scaled(s, k):
         t.a, t.b, t.r = mul(s.a, k), mul(s.b, k), s.r * k
     elif isinstance(s, Poly):
         t.pts = [mul(p, k) for p in s.pts]
+    elif isinstance(s, Tube):
+        t.pts, t.radii = [mul(p, k) for p in s.pts], [r * k for r in s.radii]
     elif isinstance(s, Dots):
         t.pts = [((x + 0.5) * k - 0.5, (y + 0.5) * k - 0.5) for x, y in s.pts]
     elif isinstance(s, Pix):
@@ -333,6 +382,28 @@ def ramp(base, dark, light=None):
     return (base, dark, light) if light else (base, dark)
 
 
+def legs(rig, pose):
+    """Pernas e pés do humanoide (a parte de baixo padrão do Rig)."""
+    o, pal = rig.o, rig.o["pal"]
+    bob = pose.get("bob", 0.0)
+    for side in (-1, 1):
+        stride, lift = pose.get("leg_r" if side > 0 else "leg_l", (0.0, 0.0))
+        hip = (side * o["hip_x"], o["leg_top"] + bob * 0.5, 0.0)
+        foot = (side * o["hip_x"], 1.2 + lift, stride)
+        kb = pose.get("knee_r" if side > 0 else "knee_l", 0.0)
+        if kb:      # joelho levemente dobrado: empurrado para a frente
+            knee = (side * o["hip_x"], (hip[1] + foot[1]) / 2, (hip[2] + foot[2]) / 2 + kb)
+            rig.capsule(hip, knee, o["leg_r"], pal["pants"], group="legs")
+            rig.capsule(knee, foot, o["leg_r"], pal["pants"], group="legs")
+        else:
+            rig.capsule(hip, foot, o["leg_r"], pal["pants"], group="legs")
+        rig.ellipsoid((side * o["hip_x"], 0.9 + lift, stride + 0.6), (1.25, 0.85, 1.6),
+                      pal["boots"], bias=0.05)
+
+
+GRIP = 2.6                         # distância entre as duas mãos no cabo do machado de lenhador
+
+
 class Rig:
     """Humanoide chibi. Tudo em pixels nativos; pé em y=0, x = direita do
     personagem, z = frente do personagem."""
@@ -342,6 +413,7 @@ class Rig:
         shoulder=(3.0, 9.6), arm_len=4.2, arm_r=1.05, hip_x=1.5, leg_top=4.8, leg_r=1.25,
         hover=0.0, eye_h=-0.12, eye_sep=0.36, eye_px=2,
         hair_style="short", extras=(),
+        curva=0.0,                       # corcunda: o corpo sempre inclinado (graus)
     )
 
     def __init__(self, **kw):
@@ -364,7 +436,8 @@ class Rig:
         F = self.F
         rx = math.sqrt((ax * F.right[0]) ** 2 + (ay * F.up[0]) ** 2 + (az * F.fwd[0]) ** 2)
         ry = math.sqrt((ay * F.up[1] * KY) ** 2 + (az * F.fwd[1] * KY) ** 2
-                       + (az * F.fwd[2] * KZ) ** 2 + (ax * F.right[2] * KZ) ** 2)
+                       + (az * F.fwd[2] * KZ) ** 2 + (ax * F.right[2] * KZ) ** 2
+                       + (ax * F.right[1] * KY) ** 2)          # deitado (roll): a largura vira altura
         head_off = kw.pop("head_off", None)
         s = Ellipse(self.P(c), rx, ry, colors, self.depth(c) + bias, **kw)
         self.out.append(s)
@@ -390,6 +463,23 @@ class Rig:
         self.out.append(s)
         return self.on_head(s, c, head_off) if head_off is not None else s
 
+    def tube(self, pts, radii, colors, bias=0.0, **kw):
+        """Tubo contínuo pelos pontos locais, um trecho por par (ver Tube)."""
+        scr, run, first = [self.P(p) for p in pts], [0.0], len(self.out)
+        for a, b in zip(pts, pts[1:]):
+            run.append(run[-1] + math.dist(a, b))
+        for k in range(len(pts) - 1):
+            mid = _lerp(pts[k], pts[k + 1], 0.5)
+            b = bias(mid) if callable(bias) else bias
+            col = colors(mid) if callable(colors) else colors
+            self.out.append(Tube(scr, radii, k, col, self.depth(mid) + b, run, **kw))
+        return self.out[first:]
+
+    def ground(self, p):
+        """Ponto preso ao chão (não inclina com o corpo), em coordenadas locais."""
+        w = self.F0.world(p)
+        return tuple(sum(a * b for a, b in zip(w, ax)) for ax in (self.F.right, self.F.up, self.F.fwd))
+
     def on_head(self, shape, local_c, offset=0.1):
         """Peça presa na cabeça: profundidade relativa à cabeça (não ao próprio centro),
         para não 'atravessar' a cabeça quando o corpo inclina."""
@@ -404,27 +494,18 @@ class Rig:
     # ── montagem ──
     def build(self, facing, pose):
         o = self.o
-        self.F = Frame3D(facing, pose.get("lean", 0.0), pose.get("fall", 0.0), pose.get("roll", 0.0))
+        self.F = Frame3D(facing, pose.get("lean", 0.0) + o["curva"], pose.get("fall", 0.0), pose.get("roll", 0.0))
+        self.F0 = Frame3D(facing)              # sem inclinar: o que encosta no chão (ver ground)
+        if getattr(self, "mirror", False):     # esqueleto espelhado (vista da direita, ver right_pose)
+            self.F.right = mul(self.F.right, -1.0)
+            self.F0.right = mul(self.F0.right, -1.0)
         self.lift = o["hover"] + pose.get("hover_bob", 0.0)
         self.pose = pose
         self.out = []
         bob = pose.get("bob", 0.0)
         pal = o["pal"]
 
-        # pernas e pés
-        for side in (-1, 1):
-            stride, lift = pose.get("leg_r" if side > 0 else "leg_l", (0.0, 0.0))
-            hip = (side * o["hip_x"], o["leg_top"] + bob * 0.5, 0.0)
-            foot = (side * o["hip_x"], 1.2 + lift, stride)
-            kb = pose.get("knee_r" if side > 0 else "knee_l", 0.0)
-            if kb:      # joelho levemente dobrado: empurrado para a frente
-                knee = (side * o["hip_x"], (hip[1] + foot[1]) / 2, (hip[2] + foot[2]) / 2 + kb)
-                self.capsule(hip, knee, o["leg_r"], pal["pants"], group="legs")
-                self.capsule(knee, foot, o["leg_r"], pal["pants"], group="legs")
-            else:
-                self.capsule(hip, foot, o["leg_r"], pal["pants"], group="legs")
-            self.ellipsoid((side * o["hip_x"], 0.9 + lift, stride + 0.6), (1.25, 0.85, 1.6),
-                           pal["boots"], bias=0.05)
+        o.get("lower", legs)(self, pose)       # pernas e pés (ou cauda de serpente, pata...)
 
         # tronco
         ty = o["torso_y"] + bob
@@ -443,24 +524,30 @@ class Rig:
                          pal["belt"], bias=0.6, outline=False)
 
         # braços: (balanço para frente em graus, abertura lateral em graus)
-        hands = {}
+        hands, self.elbows = {}, {}
         for side in (-1, 1):
             a, b = pose.get("arm_r" if side > 0 else "arm_l", (0.0, 8.0))
             b += o.get("arm_open", 0.0)
             a += o.get("arm_fwd", 0.0)          # mãos para a frente (ex.: saindo da capa aberta)
-            sh = (side * o["shoulder"][0], o["shoulder"][1] + bob, 0.0)
+            sh = self.shoulder(pose, side)
             ar, br = math.radians(a), math.radians(b)
             d = (side * math.sin(br), -math.cos(ar) * math.cos(br), math.sin(ar) * math.cos(br))
             sleeve = pal["sleeve"] if "sleeve" in pal else pal["shirt"]
+            if "maos" in pose:      # duas mãos no cabo: o braço vai até onde a mão está nele
+                hand = self.hand_of(pose, side)
+                self.capsule(sh, hand, o["arm_r"], sleeve, group="arm%d" % side)
+                self.ellipsoid(hand, (1.05, 1.05, 1.05), pal["skin"], bias=o.get("hand_bias", 0.1), group="hand%d" % side)
+                hands[side], self.elbows[side] = hand, _lerp(sh, hand, 0.55)
+                continue
             eb = math.radians(pose.get("elbow_r" if side > 0 else "elbow_l", pose.get("elbow", 0.0)))
             if eb:      # cotovelo dobrado: o antebraço gira para a frente e para cima
                 elbow = add(sh, mul(d, o["arm_len"] * 0.55))
                 f = (d[0], d[1] * math.cos(eb) - d[2] * math.sin(eb), -d[1] * math.sin(eb) + d[2] * math.cos(eb))
-                hand = add(elbow, mul(f, o["arm_len"] * 0.5))
+                hand = self.out_of_head(add(elbow, mul(f, o["arm_len"] * 0.5)), bob)
                 self.capsule(sh, elbow, o["arm_r"], sleeve, group="arm%d" % side)
                 self.capsule(elbow, hand, o["arm_r"], sleeve, group="arm%d" % side)
             else:
-                hand = add(sh, mul(d, o["arm_len"]))
+                hand = self.out_of_head(add(sh, mul(d, o["arm_len"])), bob)
                 if o.get("arm_shadow"):     # sombra do braço no corpo: separa braço do tronco/saia
                     dk = o["arm_shadow"]
                     inw = (-side * 0.45, -0.2, 0.0)
@@ -470,6 +557,7 @@ class Rig:
                              bias=0.5 if o.get("arm_shadow") else 0.0)
             self.ellipsoid(hand, (1.05, 1.05, 1.05), pal["skin"], bias=o.get("hand_bias", 0.1), group="hand%d" % side)
             hands[side] = hand
+            self.elbows[side] = elbow if eb else _lerp(sh, hand, 0.55)
         self.hands = hands
 
         # cabeça
@@ -485,7 +573,7 @@ class Rig:
         self.head_depth = head.depth
         self.head_wz = self.F.world((0, hy + self.lift, 0))[2]
         self.head_shape = head
-        if not o.get("hair_layer"):       # quem usa capacete tem o cabelo numa camada à parte
+        if not o.get("hair_layer") and not o.get("hood_up"):   # capacete: cabelo em camada à parte; gorro: sem cabelo
             self._hair(r, hy, head)
         self._eyes(r, hy, head.depth)
 
@@ -502,15 +590,70 @@ class Rig:
         fn(self, self.pose)
         return self.out
 
+    def shoulder(self, pose, side):
+        """Ombro local; "twist" gira os ombros (graus): o da arma vai para a frente."""
+        x, y = self.o["shoulder"][:2]
+        t = math.radians(pose.get("twist", 0.0))
+        return (side * x * math.cos(t), y + pose.get("bob", 0.0), side * x * math.sin(t))
+
     def hand_of(self, pose, side=1):
         """Posição local da mão numa pose qualquer (mesma conta da montagem)."""
         o = self.o
+        if "maos" in pose:                    # a da frente onde a pose diz; a outra no mesmo cabo, GRIP para trás
+            front = self.front_hand(pose)
+            return front if side == pose.get("frente", 1) else add(front, mul(self.tool_dir(pose), -GRIP))
         a, b = pose.get("arm_r" if side > 0 else "arm_l", (0.0, 8.0))
         a += o.get("arm_fwd", 0.0)            # mesma conta da montagem
-        sh = (side * o["shoulder"][0], o["shoulder"][1] + pose.get("bob", 0.0), 0.0)
+        sh = self.shoulder(pose, side)
         ar, br = math.radians(a), math.radians(b)
         d = (side * math.sin(br), -math.cos(ar) * math.cos(br), math.sin(ar) * math.cos(br))
-        return add(sh, mul(d, o["arm_len"]))
+        return self.out_of_head(add(sh, mul(d, o["arm_len"])), pose.get("bob", 0.0))
+
+    def front_hand(self, pose):
+        """Mão mais perto da lâmina no cabo de duas mãos (x em ombros, y e z em braços)."""
+        o, (x, y, z) = self.o, pose["maos"]
+        return (x * o["shoulder"][0], o["shoulder"][1] + pose.get("bob", 0.0) + y * o["arm_len"], z * o["arm_len"])
+
+    def tool_dir(self, pose):
+        """Direção local do cabo de duas mãos: a da pose, girada na tela em volta da mão pelo
+        menor ângulo que tira cabo e lâmina de cima da cabeça. Corpo e item usam a mesma."""
+        P = lambda p: Rig.P(self, p)              # sem o giro de quem desenha o item
+        hand, d = self.front_hand(pose), _norm(pose["tool"])
+        (hx, hy), (x, y) = P(hand), P(add(hand, d))
+        vx, vy = x - hx, y - hy
+        cx, cy = P((0, self.o["head_y"] + pose.get("bob", 0.0), 0))
+        r, best = self.o["head_r"] * 1.1 + 0.9, None
+        for ang in [0] + [s * k for k in range(4, 141, 4) for s in (1, -1)]:
+            c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+            wx, wy = vx * c - vy * s_, vx * s_ + vy * c
+            n = math.hypot(wx, wy) or 1.0
+            pts = [(hx + wx * t, hy + wy * t) for t in (1.5, 3.0, 4.5, 6.0, 7.5)]
+            pts += [(pts[-2][0] + e * wy / n * 3.0, pts[-2][1] - e * wx / n * 3.0) for e in (1, -1)]
+            hit = sum(max(0.0, r - math.hypot(x - cx, y - cy)) for x, y in pts)
+            if d[2] > 0 and wx * self.F.fwd[0] < -1e-6 and abs(wx) > abs(wy):
+                hit += 99                         # golpe para a frente não deita para trás
+            hit += abs(ang) * 0.004
+            if best is None or hit < best[0] - 1e-9:
+                best = (hit, wx - vx, wy - vy)
+        w, F = (best[1], -best[2] / KY, 0.0), self.F
+        return add(d, (sum(a * b for a, b in zip(w, F.right)), sum(a * b for a, b in zip(w, F.up)), sum(a * b for a, b in zip(w, F.fwd))))
+
+    def out_of_head(self, hand, bob):
+        """Regra: na tela, nenhuma mão fica dentro da cabeça. Se cair dentro, vai
+        para a borda (raio + 1), na direção em que já estava."""
+        r = self.o["head_r"] + 1.0
+        hx, hy = self.P((0, self.o["head_y"] + bob, 0))
+        x, y = self.P(hand)
+        dx, dy = x - hx, y - hy
+        dist = math.hypot(dx, dy)
+        if dist >= self.o["head_r"]:
+            return hand
+        ux, uy = (dx / dist, dy / dist) if dist > 1e-6 else (0.0, -1.0)
+        sx, sy = ux * r - dx, uy * r - dy           # deslocamento na tela
+        w = (sx, -sy / KY, 0.0)                     # no mundo (x da tela, altura)
+        F = self.F
+        return add(hand, (sum(a * b for a, b in zip(w, F.right)), sum(a * b for a, b in zip(w, F.up)),
+                          sum(a * b for a, b in zip(w, F.fwd))))
 
     def screen_dir(self):
         """Para onde o personagem olha, na tela (o chão visto de cima, achatado)."""
@@ -614,6 +757,8 @@ class Rig:
         pts, shine = [], []
         glow = "eye" in o["pal"]
         flat = o.get("flat")
+        cv = math.radians(o["curva"])               # 1 px para baixo na tela, mesmo no corcunda
+        baixo = (0, -math.cos(cv) / RES, math.sin(cv) / RES)
         eye_col = o["pal"].get("eye", (34, 30, 44) if flat else OUTLINE)
         for side in (-1, 1):
             loc = (side * r * o["eye_sep"], hy + r * o["eye_h"], r * 0.92)
@@ -624,20 +769,25 @@ class Rig:
                 if flat and o["eye_px"] > 1:
                     # sem contorno: 2 px colados, o de cima mais claro (brilho)
                     shine.append(loc)
-                    pts.append((loc[0], loc[1] - 1.0 / RES, loc[2]))
+                    pts.append(add(loc, baixo))
                     if o.get("lashes"):     # cílio: 1 px no canto de fora, em cima
                         pts.append((loc[0] + side * 1.0 / RES, loc[1] + 1.0 / RES, loc[2]))
                 else:
                     pts.append(loc)
                     if o["eye_px"] > 1:
                         pts.append((loc[0], loc[1] - 1.0, loc[2]))
-        shine_col = tuple(min(255, c + (70 if glow else 80)) for c in eye_col)
+        shine_col = tuple(min(255, c + o.get("eye_shine", 70 if glow else 80)) for c in eye_col)
+        drawn = []
         for group, col in ((pts, eye_col), (shine, shine_col)):
             if group:
                 dots = self.dots(group, col)
                 dots.depth = d + 0.05
-                if getattr(self, "side_view", False):
-                    self._side_eyes(dots)
+                if getattr(self, "side_view", False) or (o.get("eye_inset") and 0.3 < self.facing_cam((0, 0, 1)) < 0.95):
+                    self._side_eyes(dots)           # no molde o olho de fora também sairia do rosto na diagonal
+                drawn.append(dots)
+        if len(drawn) == 2:     # com o tronco inclinado o brilho caía em cima da pupila
+            lit = {_out_px(p) for p in drawn[1].pts}
+            drawn[0].pts = [(x, y + 1.0 / RES) if _out_px((x, y)) in lit else (x, y) for x, y in drawn[0].pts]
 
     def _side_eyes(self, dots):
         """Vista lateral (feita da diagonal): os dois olhos na mesma altura e
@@ -717,6 +867,21 @@ def pose_run6(i, rig=None):
             "knee_l": 0.4 + 0.5 * max(fwd_l, max(0.0, c)), "knee_r": 0.4 + 0.5 * max(fwd_r, max(0.0, -c))}
 
 
+# Corrida em 8 quadros, por perna: (passo, altura, joelho). Pé no chão nos 2 primeiros: entre
+# um e outro ele recua o que o chão anda (não desliza; altura negativa = o tronco inclinado
+# ergue o pé de trás); nos outros 6 volta pelo ar.
+RUN_LEG = [(3.5, 0.0, 0.9), (-3.4, -0.8, 0.2), (-3.8, 0.6, 0.6), (-2.4, 1.9, 1.0),
+           (-0.3, 2.2, 1.1), (1.9, 1.8, 1.0), (3.4, 1.1, 0.8), (3.8, 0.4, 0.8)]
+
+
+def pose_run8(i, rig=None):
+    """Tronco e altura como na pose_run6: baixo quando o pé cai, alto no empurrão e no voo."""
+    (sl, ul, kl), (sr, ur, kr) = RUN_LEG[i % 8], RUN_LEG[(i + 4) % 8]
+    c = math.cos(2 * math.pi * i / 8)
+    return {"leg_l": (sl, ul), "leg_r": (sr, ur), "knee_l": kl, "knee_r": kr, "arm_l": (-55 * c, 22),
+            "arm_r": (55 * c, 22), "bob": 1.04 if i % 4 else 0.0, "lean": 12, "elbow": 50}
+
+
 DASH = [  # arrancada e esticado: tronco bem à frente, braços para trás
     {"leg_l": (2.6, 0.8), "leg_r": (-3.4, 0.6), "knee_l": 1.0, "knee_r": 0.3,
      "arm_l": (-55, 32), "arm_r": (-55, 32), "elbow": 15, "bob": 0.4, "lean": 24},
@@ -735,14 +900,57 @@ def pose_fly6(i, rig=None):
     s = math.sin(2 * math.pi * i / 6)
     return {"leg_l": (-1.4 + 0.15 * s, 0.6), "leg_r": (-1.6 - 0.15 * s, 0.7), "knee_l": 0.4, "knee_r": 0.3,
             "arm_l": (-40, 18), "arm_r": (-40, 18), "elbow": 20, "lean": 16,
-            "hover_bob": 0.6 + 0.5 * abs(s), "flap": [0, 24, 40, 30, 14, 4][i]}
+            "hover_bob": 0.6 + 0.5 * abs(s), "flap": [0, 24, 40, 30, 14, 4][i],
+            "flap_prev": [0, 24, 40, 30, 14, 4][i - 1]}
 
 
 def pose_flydash(i, rig=None):
     """Arrancada voando: bem esticada, pernas e braços para trás, asas abertas."""
     return {"leg_l": (-2.6, 1.0), "leg_r": (-3.0, 1.2), "knee_l": 0.3, "knee_r": 0.2,
             "arm_l": (-60, 30), "arm_r": (-60, 30), "elbow": 10, "lean": 26 + 4 * i,
-            "hover_bob": 0.4, "flap": 40 - 30 * i}
+            "hover_bob": 0.4, "flap": 40 - 30 * i, "flap_prev": 40 - 30 * (i - 1)}
+
+
+def pose_slither6(i, rig=None):
+    """Serpente andando: não pisa. O tronco balança de um lado para o outro e a
+    "perna" só marca o compasso da onda que desce pela cauda (snake_body)."""
+    t = 2 * math.pi * i / 6
+    c, s = math.cos(t), math.sin(t)
+    return {"leg_l": (2.2 * c, 0), "leg_r": (-2.2 * c, 0), "arm_l": (-12 * c, 14), "arm_r": (12 * c, 14),
+            "roll": 4.5 * s, "bob": 0.4 * abs(s)}
+
+
+def pose_slither_run6(i, rig=None):
+    """Serpente correndo: tronco à frente, braços soltos para trás, onda maior."""
+    t = 2 * math.pi * i / 6
+    c, s = math.cos(t), math.sin(t)
+    return {"leg_l": (2.8 * c, 0), "leg_r": (-2.8 * c, 0), "arm_l": (-34 - 8 * c, 20), "arm_r": (-34 + 8 * c, 20),
+            "roll": 5 * s, "bob": 0.5 * abs(s), "lean": 14, "elbow": 20}
+
+
+def pose_glide6(i, rig=None):
+    """Ave correndo: passada da corrida com as asas abertas para trás, batendo de leve."""
+    s = math.sin(2 * math.pi * i / 6)
+    p = pose_run6(i)
+    p.update(arm_l=(-30, 58 + 12 * s), arm_r=(-30, 58 + 12 * s), elbow=8, lean=15)
+    return p
+
+
+def pose_strike(i, rig):
+    """Bote da serpente (sem arma): recua abrindo o capuz e lança o tronco inteiro."""
+    return [{"arm_r": (-30, 26), "arm_l": (-30, 26), "lean": -15, "bob": -0.4},
+            {"arm_r": (-42, 30), "arm_l": (-42, 30), "lean": 24, "bob": 0.2},
+            {"arm_r": (-38, 30), "arm_l": (-38, 30), "lean": 28},
+            {"arm_r": (-10, 18), "arm_l": (-10, 18), "lean": 8}][i]
+
+
+def pose_talon(i, rig):
+    """Chute de garra (sem arma): abre as asas, ergue a perna e crava a pata à frente."""
+    return [{"arm_r": (-20, 50), "arm_l": (-20, 50), "lean": 4, "leg_l": (-0.6, 0), "leg_r": (0.4, 2.0), "knee_r": 1.4},
+            {"arm_r": (-30, 78), "arm_l": (-30, 78), "lean": -10, "leg_l": (-0.4, 0), "leg_r": (4.4, 3.4), "knee_r": 0.6},
+            {"arm_r": (-30, 70), "arm_l": (-30, 70), "lean": -9, "leg_l": (-0.4, 0), "leg_r": (5.0, 2.8), "knee_r": 0.3,
+             "fx": [talon_marks]},
+            {"arm_r": (-10, 30), "arm_l": (-10, 30), "lean": 2, "leg_l": (-0.6, 0), "leg_r": (1.6, 0.4), "knee_r": 0.6}][i]
 
 
 WALK = [  # (passo esq, passo dir, balanço do braço, bob)
@@ -928,16 +1136,46 @@ def impact_star(rig):
 # "blade" = direção local da lâmina; "staff" = direção do bastão;
 # "trail" = trecho do rastro neste quadro (quem desenha é a arma).
 
+# Golpe em 6 quadros: preparação, preparação funda, golpe, acerto, acompanhamento, volta.
+# As poses desenhadas são as 4 do meio; a primeira e a última saem delas (_between).
+ITEM_HOLD = {"blade": (0.1, -0.45, 0.9), "staff": (0.12, 1.0, 0.1), "tool": (0.1, -0.45, 0.9)}   # como se segura parado
+STAFF_LOW = (0.1, -0.5, 0.85)       # bastão com a ponta no chão ("staff_to")
+
+
+def _between(step, turn=0.5):
+    """Meio caminho entre parado e o golpe (`turn`: quanto o item já virou): tronco e pernas do parado, só braços e item
+    andam (assim o quadro serve também ao corpo ajustado à mão)."""
+    p = {k: tuple((a + b) / 2 for a, b in zip((4, 10), step[k])) for k in ("arm_l", "arm_r")}
+    step = dict(step, staff=STAFF_LOW) if "staff_to" in step else step
+    p.update({k: _norm(_lerp(hold, _norm(step[k]), turn)) for k, hold in ITEM_HOLD.items() if k in step})
+    return p
+
+
+def _strike(steps, i):
+    return _with_prev([_between(steps[0], 0.8), *steps, _between(steps[-1])], i)
+
+
+# Tempo de cada quadro, em quadros do fps da linha, e o quadro do acerto. A soma e o começo
+# do acerto são os de quando eram 4 quadros iguais: o ritmo do combate não muda.
+STRIKE = {"frames": 6, "times": [0.75, 0.85, 0.4, 0.9, 0.5, 0.6], "hit": 3}
+STAB = {"frames": 6, "times": [0.4, 0.6, 0.5, 1.1, 0.7, 0.7], "hit": 2}       # estocada: acerta ao esticar
+TIMING = {"attack": STRIKE, "attack_sword": STRIKE, "attack_staff": STRIKE, "chop": STRIKE, "attack_dagger": STAB}
+
+
+PUNCH_AHEAD = {"arm_r": (88, -45), "twist": 60}   # ombro gira e o braço cruza: o punho passa do corpo
+
+
 def pose_punch(i, rig):
     """Sem arma: soco direto, com estrela de impacto."""
     steps = [
         {"arm_r": (-35, 14), "arm_l": (45, 18), "lean": -4, "leg_l": (1.0, 0), "leg_r": (-0.8, 0)},
-        {"arm_r": (88, 4), "arm_l": (20, 18), "lean": 7, "leg_l": (1.8, 0), "leg_r": (-1.2, 0)},
+        {"arm_r": (88, 4), "arm_l": (20, 18), "lean": 7, "leg_l": (1.8, 0), "leg_r": (-1.2, 0),
+         "ahead": PUNCH_AHEAD},
         {"arm_r": (88, 4), "arm_l": (20, 18), "lean": 8, "leg_l": (1.8, 0), "leg_r": (-1.2, 0),
-         "fx": [impact_star]},
+         "fx": [impact_star], "ahead": PUNCH_AHEAD},
         {"arm_r": (35, 10), "arm_l": (25, 14), "lean": 2, "leg_l": (1.0, 0), "leg_r": (-0.6, 0)},
     ]
-    return steps[i]
+    return _strike(steps, i)
 
 
 SWORD_STEPS = [   # corte diagonal: de cima/direita para baixo/esquerda (lê bem em qualquer vista)
@@ -961,7 +1199,7 @@ def _with_prev(steps, i):
 
 def pose_sword(i, rig):
     """Espada (e machado)."""
-    return _with_prev(SWORD_STEPS, i)
+    return _strike(SWORD_STEPS, i)
 
 
 def pose_dagger(i, rig):
@@ -976,7 +1214,7 @@ def pose_dagger(i, rig):
         {"arm_r": (30, 12), "arm_l": (10, 14), "blade": (0.1, -0.4, 0.9), "lean": 2,
          "leg_l": (1.0, 0), "leg_r": (-0.6, 0)},
     ]
-    return steps[i]
+    return _strike(steps, i)
 
 
 def pose_bow(i, rig):
@@ -1009,22 +1247,26 @@ STAFF_STEPS = [
 
 def pose_staff(i, rig):
     """Bastão: pancada de cima para baixo com as duas mãos e onda no chão."""
-    return _with_prev(STAFF_STEPS, i)
+    return _strike(STAFF_STEPS, i)
 
 
 # ─── Trabalho (só humanoides) ────────────────────────────────────────────────
 # Cortar: machado de lenhador com as duas mãos, golpe de lado no tronco à frente.
 # Plantar: agacha, mexe na terra com as mãos e levanta.
 
+# "maos" = onde a mão principal está: x em ombros, y e z em braços a partir do ombro; a outra
+# mão fica no mesmo cabo (Rig.hand_of). O primeiro e o último quadro são o parado.
 CHOP_STEPS = [
-    {"arm_r": (120, 70), "arm_l": (105, 45), "tool": (0.7, 0.65, -0.3), "lean": -6,
+    {"maos": (0.85, -0.6, 0.8), "tool": (0.45, 0.45, 0.45), "twist": -20},
+    {"maos": (1.1, -0.3, 0.7), "tool": (0.55, 0.8, -0.35), "twist": -45, "lean": -6,
      "leg_l": (1.4, 0), "leg_r": (-1.0, 0)},
-    {"arm_r": (100, 35), "arm_l": (92, 15), "tool": (0.65, 0.35, 0.7), "lean": 2,
+    {"maos": (0.8, -0.3, 1.05), "tool": (0.45, 0.45, 0.7), "twist": -10, "lean": 2,
      "leg_l": (1.6, 0), "leg_r": (-1.0, 0), "smear": 1.0},
-    {"arm_r": (82, -5), "arm_l": (76, -25), "tool": (-0.25, -0.25, 0.95), "lean": 7, "bob": -0.6,
+    {"maos": (0.4, -0.65, 1.1), "tool": (0.2, -0.35, 0.92), "twist": 25, "lean": 7, "bob": -0.6,
      "leg_l": (1.8, 0), "leg_r": (-1.2, 0), "smear": 0.9, "chips": True},
-    {"arm_r": (80, 15), "arm_l": (72, -5), "tool": (0.5, 0.25, 0.8), "lean": 3,
+    {"maos": (0.7, -0.75, 0.95), "tool": (0.25, -0.4, 0.88), "twist": 15, "lean": 3,
      "leg_l": (1.6, 0), "leg_r": (-1.0, 0)},
+    {"arm_r": (4, 10), "arm_l": (4, 10), "tool": ITEM_HOLD["blade"]},
 ]
 
 
@@ -1130,6 +1372,22 @@ def pose_claw(i, rig):
     if trail:
         st["fx"] = [lambda rig: claw_sweep(rig, trail[0], trail[1], colors)]
     return st
+
+
+def six(pose):
+    """Golpe próprio de 4 poses na linha de 6 quadros (ver _strike)."""
+    return lambda i, rig: _strike([pose(k, rig) for k in range(4)], i)
+
+
+def talon_marks(rig):
+    """Três riscos curtos onde a pata acerta."""
+    sx, sy = rig.screen_dir()
+    x, y = rig.P((rig.o["hip_x"], 3.4, 5.6))
+    cmap = {}
+    for k in (-1, 0, 1):
+        _line(cmap, x - sy * k * 1.7 + sx * 1.2, y + sx * k * 1.7 * 0.8 + sy, sx, sy, 3.6 - abs(k), CLAW[1])
+        _line(cmap, x - sy * k * 1.7 + sx * 2.4, y + sx * k * 1.7 * 0.8 + sy * 2, sx, sy, 2.4 - abs(k), CLAW[2])
+    rig.out.append(Pix(cmap, rig.depth((0.0, 5.0, 4.0)) + (0.5 if sy > -0.5 else -6.0)))
 
 
 def pose_fairy_attack(i, rig):
@@ -1289,6 +1547,20 @@ def magic_orb(i, colors, at=(0.0, 9.5, 6.5), element=None, big=1.0, push=4.5):
     return fx
 
 
+def cast_glow(el):
+    """Peça do brilho da magia: nas mãos, ou acima da ponta do bastão ("staff_cast")."""
+    def fn(rig, pose):
+        if "cast" not in pose:
+            return
+        k = pose["cast"]
+        if pose.get("staff_cast"):
+            up = [0.0, 1.0, 1.8, 2.5, 3.0, 3.6][k] * 1.35 + 1.6 if k < 6 else 0.0
+            magic_orb(k, ELEMENTS[el], element=el, at=add(staff_tip(rig, pose), (0.0, up, 0.0)), big=1.35, push=3.0)(rig)
+        else:
+            magic_orb(k, ELEMENTS[el], element=el)(rig)
+    return fn
+
+
 def fairy_glow(i, colors):
     def fx(rig):
         at = (0.0, 7.5 + rig.o["hover"], 4.5)
@@ -1323,8 +1595,8 @@ def beard(color, long=1.0):
         if rig.facing_cam((0, 0, 1)) < -0.2:
             return
         jaw_y = hy - r * 0.72
-        for side in (-1, 1):      # costeleta descendo fina pela lateral até o queixo
-            if rig.facing_cam((side, 0, 0.4)) > -0.25:
+        for side in (-1, 1):      # costeleta descendo fina pela lateral até o queixo (fica sob o gorro)
+            if rig.facing_cam((side, 0, 0.4)) > -0.25 and not rig.o.get("hood_up"):
                 ear = (side * r * 0.96, hy - r * 0.05, r * 0.1)
                 cheek = (side * r * 0.82, jaw_y + r * 0.15, r * 0.45)
                 rig.capsule(ear, cheek, r * 0.09, color, head_off=0.29, group="beard")
@@ -1335,10 +1607,12 @@ def beard(color, long=1.0):
         chin = (0, jaw_y - r * 0.1, r * 0.72)
         mid = add((0, jaw_y - r * (0.22 + 0.12 * long), r * 0.7), mul(wd, 0.35))
         tip = add((0, jaw_y - r * (0.38 + 0.3 * long), r * 0.64), wd)
-        rig.capsule((-r * 0.25, jaw_y - r * 0.05, r * 0.74), (r * 0.25, jaw_y - r * 0.05, r * 0.74), r * 0.16, color,
-                    head_off=0.3, group="beard")
-        rig.capsule(chin, mid, r * 0.2, color, head_off=0.31, group="beard")
-        rig.capsule(mid, tip, r * 0.09, color, head_off=0.31, group="beard")
+        chin_parts = [rig.capsule((-r * 0.25, jaw_y - r * 0.05, r * 0.74), (r * 0.25, jaw_y - r * 0.05, r * 0.74),
+                                  r * 0.16, color, head_off=0.3, group="beard"),
+                      rig.capsule(chin, mid, r * 0.2, color, head_off=0.31, group="beard"),
+                      rig.capsule(mid, tip, r * 0.09, color, head_off=0.31, group="beard")]
+        for sh in chin_parts:     # a barba cai por cima da roupa do peito
+            sh.depth += 1.6
     return fn
 
 
@@ -1386,13 +1660,17 @@ GARMENTS = {
 # vestido = corpete justo (a própria camisa na cor do vestido) + esta saia longa da cintura
 GARMENTS["vestido"] = dict(arc=(0, 360), top="waist", hem=0.18, rt=0.78, rh=1.45, wind=0.55, folds=8, leg_push=1.0)
 GARMENTS["saia"] = dict(arc=(0, 360), top="waist", hem=0.3, rt=0.8, rh=1.35, wind=0.6, folds=6, leg_push=1.0)
-GARMENTS["capuz_gorro"] = dict(GARMENTS["capuz"], hood="up")   # mesmo capuz com o gorro na cabeça
-CLOTH_N = {"idle": 2, "walk": 6, "run": 6, "dash": 2, "attack": 4, "hurt": 2, "swim": 4, "chop": 4, "plant": 4}
+# saiote curto dos feranos: da cintura ao joelho, deixa a pata e a cauda à vista
+GARMENTS["saiote"] = dict(arc=(0, 360), top="waist", hem=0.5, rt=0.9, rh=1.12, wind=0.7, folds=5, leg_push=0.6)
+# gorro colocado = manto de ceifador: até o chão, abre embaixo, capuz unido aos ombros,
+# ponta caída para trás e o alto do rosto na sombra
+GARMENTS["capuz_gorro"] = dict(GARMENTS["capuz"], hood="up", hem=0.12, rh=1.4, folds=12, reaper=True)
+CLOTH_N = {"idle": 2, "walk": 6, "run": 8, "dash": 2, "attack": 6, "attack_bow": 4, "hurt": 2, "swim": 4, "chop": 6, "plant": 4}
 
 
 def cloth_motion(action, i, n=None):
     """(lift, sway, flap, fase) da barra em cada ação."""
-    n = n or CLOTH_N.get(action.split("_")[0], 4)
+    n = n or CLOTH_N.get(action, CLOTH_N.get(action.split("_")[0], 4))
     t = 2 * math.pi * i / max(n, 1)
     a = action.split("_")[0]
     if a == "idle":
@@ -1590,20 +1868,22 @@ def _cloth(rig, pose, g, group):
         if spec["hood"] != "up":
             rig.ellipsoid((0, top_y - 0.6, -tz * 1.15), (2.6, 1.6, 1.0), (cols[1], cols[1]), bias=4.55, group=group + "h", shade=False)
         else:
-            _hood_up(rig, cols, top_y, tz)
+            _hood_up(rig, cols, top_y, tz, spec.get("reaper", False), tx)
 
 
-def _hood_up(rig, cols, top_y=None, tz=None):
+def _hood_up(rig, cols, top_y=None, tz=None, reaper=False, tx=None):
     """Gorro colocado: cobre a cabeça e o cabelo; borda interna de sombra de 1 px,
     sombra projetada no alto do rosto e bordas que descem até o pescoço (decote em V)."""
     hy, r = rig.head_c[1], rig.o["head_r"]
     skin = rig.o["pal"]["skin"]
     px = 1.0 / RES                                        # 1 pixel em unidades do boneco
-    cast = rig.ellipsoid((0, hy + r * 0.12, -r * 0.1), (r * 1.1, r * 1.1, r * 1.1), (skin[1], skin[1]),
+    shade_c = _dark(cols[1], 0.2) if reaper else skin[1]
+    cast = rig.ellipsoid((0, hy + r * 0.12, -r * 0.1), (r * (0.98 if reaper else 1.1), r * 1.1, r * 1.1), (shade_c, shade_c),
                          head_off=0.09, group="hood", shade=False)
-    shadow = rig.ellipsoid((0, hy + r * 0.12, -r * 0.1), (r * 1.14, r * 1.12, r * 1.14), (cols[1], cols[1]),
+    shadow = rig.ellipsoid((0, hy + r * 0.12, -r * 0.1), (r * 1.14 * (0.93 if reaper else 1.0), r * 1.12, r * 1.14), (cols[1], cols[1]),
                            head_off=0.11, group="hood", shade=False)
-    outer = rig.ellipsoid((0, hy + r * 0.12, -r * 0.1), (r * 1.2, r * 1.16, r * 1.2), (cols[0], cols[0]),
+    k = 0.9 if reaper else 1.0            # ceifador: gorro mais estreito, menos redondo
+    outer = rig.ellipsoid((0, hy + r * 0.12, -r * 0.1), (r * 1.2 * k, r * 1.16, r * 1.2), (cols[0], cols[0]),
                           head_off=0.14, group="hood", shade=False)
     if rig._face_visible():
         fw = r * rig.o.get("face_w", 0.84)
@@ -1613,17 +1893,28 @@ def _hood_up(rig, cols, top_y=None, tz=None):
         # sombra: mesma abertura, 1 px menor dos lados e 1 px abaixo no alto (sem borda embaixo)
         shadow.minus = ((fc[0], fc[1] + px), rx - px, ry)
         # sombra projetada no rosto: mais 1 px abaixo
-        cast.minus = ((fc[0], fc[1] + 2 * px), rx - px, ry)
+        cast.minus = ((fc[0], fc[1] + (4 if reaper else 2) * px), rx - px, ry)
     else:
         cast.minus = None
     # ponta do gorro: sobe e afina para trás
     for k in range(8):                    # gota: esferas que afinam do meio do gorro até a ponta
         t = k / 7
-        c = (0, hy + r * (0.3 + 1.15 * t), -r * (0.25 + 0.5 * t))
-        rr = r * (0.95 - 0.8 * t)
+        if reaper:                        # ponta caída: sai do alto e desce pelas costas
+            c = (0, hy + r * (0.45 + 0.5 * t), -r * (0.3 + 0.9 * t))   # bico curto para trás e para cima
+        else:
+            c = (0, hy + r * (0.3 + 1.15 * t), -r * (0.25 + 0.5 * t))
+        rr = r * (0.95 - 0.8 * t) * (0.9 if reaper else 1.0)
         e = rig.ellipsoid(c, (rr, rr, rr), (cols[0], cols[0]), head_off=0.1, group="hood", shade=False)
         e.minus = getattr(outer, "minus", None)      # não cobre o rosto
-    if top_y is not None and rig.facing_cam((0, 0, 1)) > 0.2:
+    if reaper and rig._face_visible():    # aba do capuz: desce em bico sobre a testa, com sombra embaixo
+        for dy, col, off, wd in ((-1.2 * px, shade_c, 0.12, 0.78), (0.0, cols[0], 0.13, 0.9)):
+            rig.poly([(-r * wd, hy + r * 0.62 + dy, r * 0.75), (r * wd, hy + r * 0.62 + dy, r * 0.75),
+                      (r * 0.55, hy + r * 0.38 + dy, r * 0.88), (0, hy + r * 0.2 + dy, r * 0.95),
+                      (-r * 0.55, hy + r * 0.38 + dy, r * 0.88)], (col, col), head_off=off, group="hood", shade=False)
+    if reaper and top_y is not None:      # manto dos ombros: liga o capuz à roupa sem degrau
+        rig.ellipsoid((0, top_y + 0.4, -0.2), (tx * 1.05, 2.2, tz * 1.1), (cols[0], cols[1]), bias=-0.3,
+                      group="hood", shade=True)
+    if top_y is not None and rig.facing_cam((0, 0, 1)) > 0.2 and not reaper:
         # decote: as bordas do gorro descem do rosto até o pescoço em V
         y0, y1 = hy - r * 0.85, top_y - 1.4
         a, z0, z1 = r * 0.38, r * 0.55, tz * 0.95
@@ -1631,6 +1922,22 @@ def _hood_up(rig, cols, top_y=None, tz=None):
         for sx in (-1, 1):
             rig.capsule((sx * (a + px), y0, z0), (sx * px * 0.5, y1, z1), 0.5, (cols[1], cols[1]),
                         bias=1.05, group="hood", shade=False)
+
+
+def cheek_cloth(img, skin, cloth):
+    """Gorro: pixel vazio ao lado da pele, logo abaixo de pano, vira pano (a cor de cima)."""
+    src = img.copy().load()
+    px = img.load()
+    w, h = img.size
+    sk = {tuple(c[:3]) for c in skin}
+    cl = {tuple(c[:3]) for c in cloth}
+    for y in range(1, h):
+        for x in range(1, w - 1):
+            if src[x, y][3] or tuple(src[x, y - 1][:3]) not in cl or not src[x, y - 1][3]:
+                continue
+            if any(src[x + d, y][3] and tuple(src[x + d, y][:3]) in sk for d in (-1, 1)):
+                px[x, y] = src[x, y - 1]
+    return img
 
 
 def horn_shadow(img, horn, skin):
@@ -1744,14 +2051,18 @@ def fairy_wings(rig, pose):
     for s in (-1, 1):
         g = "wing%d" % s
         root = (s * 0.7, sh[1] + 0.6, -1.6)
-        sp = math.radians(10 + flap)
-        out = (s * math.cos(sp), 0.0, -math.sin(sp))
+        lag = pose.get("flap_prev", flap) - flap      # chicote: a ponta vem atrasada em relação à raiz
+
+        def at(u, v, L=8.0):
+            """Ponto da asa a u de distância para fora e v para cima; quanto mais longe, mais atrasado."""
+            a = math.radians(10 + flap + lag * 0.8 * min(1.0, u / L))
+            return add(root, mul((s * math.cos(a), 0.0, -math.sin(a)), u), (0, v, 0))
         if st < 3:
             k, pal = (1.15 if st == 1 else 1.45), FAIRY_WING[st]
-            up = [root, add(root, mul(out, 3.5 * k), (0, 5.5 * k, 0)), add(root, mul(out, 7.0 * k), (0, 7.0 * k, 0)),
-                  add(root, mul(out, 8.2 * k), (0, 5.0 * k, 0)), add(root, mul(out, 4.0 * k), (0, 1.2 * k, 0))]
-            lo = [add(root, (0, -0.6, 0)), add(root, mul(out, 5.4 * k), (0, -1.4 * k, 0)),
-                  add(root, mul(out, 5.6 * k), (0, -3.6 * k, 0)), add(root, mul(out, 2.4 * k), (0, -2.6 * k, 0))]
+            up = [root, at(3.5 * k, 5.5 * k, 8.2 * k), at(7.0 * k, 7.0 * k, 8.2 * k),
+                  at(8.2 * k, 5.0 * k, 8.2 * k), at(4.0 * k, 1.2 * k, 8.2 * k)]
+            lo = [add(root, (0, -0.6, 0)), at(5.4 * k, -1.4 * k, 8.2 * k),
+                  at(5.6 * k, -3.6 * k, 8.2 * k), at(2.4 * k, -2.6 * k, 8.2 * k)]
             xs = [rig.P(q)[0] for q in up]
             if max(xs) - min(xs) < 3.0:
                 continue
@@ -1760,13 +2071,16 @@ def fairy_wings(rig, pose):
             if st == 2:
                 rig.dots([up[2], up[3], lo[2]], (250, 222, 140), bias=-0.5 + wb)
         else:
-            mid = add(root, mul(out, 0.5), (0, 1.0, 0))
+            mid = at(0.5, 1.0, 11.5)
             for j in range(7):
                 a = math.radians(-30 + j * 12)
                 L = 11.5 - abs(j - 4) * 1.2
-                tip = add(root, mul(out, L * math.cos(a)), (0, L * math.sin(a) + 1.5, 0))
-                rig.capsule(mid, tip, 1.35 - 0.06 * j, FAIRY_FEATHER, bias=-0.6 - 0.005 * j + wb, outline=False, group=g)
-            rig.capsule(mid, add(root, mul(out, 5), (0, 6.5, 0)), 0.5, GOLD, bias=-0.55 + wb, outline=False, group=g)
+                # pena em 2 partes: a de fora atrasa mais (curva de chicote)
+                knee = at(L * 0.55 * math.cos(a), L * 0.55 * math.sin(a) + 1.5, 11.5)
+                tip = at(L * math.cos(a), L * math.sin(a) + 1.5, 11.5)
+                for p0, p1, rr in ((mid, knee, 1.35), (knee, tip, 1.25)):
+                    rig.capsule(p0, p1, rr - 0.06 * j, FAIRY_FEATHER, bias=-0.6 - 0.005 * j + wb, outline=False, group=g)
+            rig.capsule(mid, at(5.0, 6.5, 11.5), 0.5, GOLD, bias=-0.55 + wb, outline=False, group=g)
 
 
 def elf_ears(rig, pose):
@@ -1794,6 +2108,18 @@ def fairy_crown(rig, pose):
     for s in (-1, 0, 1):
         rig.capsule((s * r * 0.35, hy + r * 0.82, r * 0.4), (s * r * 0.38, hy + r * (1.08 if s == 0 else 0.98), r * 0.35),
                     0.25, GOLD, head_off=0.3, outline=False)
+
+
+def fairy_tiara(rig, pose):
+    """Tiara: aro de ouro rente à cabeça, só a parte da frente (a de trás fica atrás do cabelo)."""
+    r = rig.o["head_r"]
+    hy = rig.head_c[1]
+    n = 10
+    pts = [(math.sin(t) * r * 1.0, hy + r * 0.62, math.cos(t) * r * 1.0)
+           for t in [math.pi * (k / n - 0.5) for k in range(n + 1)]]
+    for a, b in zip(pts, pts[1:]):
+        rig.capsule(a, b, 0.3, GOLD, head_off=0.45, outline=False)
+    rig.capsule((0, hy + r * 0.62, r), (0, hy + r * 0.95, r * 0.95), 0.35, GOLD, head_off=0.46, outline=False)
 
 
 def halo(rig, pose):
@@ -1862,7 +2188,7 @@ def dragon_parts(rig, pose):
         p3 = add(root, mul(outv, 9.5 * wk), (0, -1.5 * wk, 0))
         p4 = add(root, mul(outv, 4.5 * wk), (0, 0.2 * wk, 0))
         p5 = add(root, mul(outv, 2.0 * wk), (0, -1.8 * wk, 0))
-        rig.poly([root, p1, p2, p3, p4, p5], pal["wing"], bias=-0.8, group="wing%d" % side)
+        rig.poly([root, p1, p2, p3, p4, p5], pal["wing"], bias=1.5, group="wing%d" % side)
         rig.capsule(root, p1, 0.6, pal["skin"], bias=-0.7, group="wing%d" % side)
         rig.capsule(p1, p2, 0.55, pal["skin"], bias=-0.7, group="wing%d" % side)
     # cauda
@@ -1886,11 +2212,26 @@ def _trail_colors(it):
     return it.get("trail", ((150, 190, 230), (245, 250, 255)))
 
 
+def axe_head(rig, hand, d, reach, colors, group):
+    """Lâmina do machado de lenhador, chapada para a câmera na ponta do cabo: o fio fica do
+    lado para onde o golpe vai (o cabo desce de cima para a frente: na tela, gira
+    para o lado em que o boneco olha; de frente e de costas, o da mão)."""
+    (hx, hy), (tx, ty) = rig.P(hand), rig.P(add(hand, mul(d, reach)))
+    n = math.hypot(tx - hx, ty - hy) or 1.0
+    ux, uy = (tx - hx) / n, (ty - hy) / n
+    turn = 1.0 if rig.F.fwd[0] * 4 + rig.F.right[0] > 0 else -1.0
+    ex, ey = -uy * turn, ux * turn
+    pts = [(tx + ux * a + ex * b, ty + uy * a + ey * b)
+           for a, b in ((0.8, 0.3), (1.8, 3.0), (-1.8, 3.1), (-1.0, 0.3))]
+    rig.out.append(Poly(pts, colors, rig.depth(add(hand, mul(d, reach))) + 0.3, group=group))
+
+
 def draw_blade(it):
     """Espada, machado e adaga."""
     def fn(rig, pose):
+        rig.aims = ("blade",)      # chaves da pose que dizem para onde o item aponta (same_hand.backward)
         hand = rig.hands[1]
-        d = _norm(pose.get("blade", (0.1, -0.45, 0.9)))
+        d = _norm(pose.get("blade", BLADE_HOLD))
         side = _perp(d)
         shape = it.get("shape", "sword")
         if shape == "axe":
@@ -1911,7 +2252,7 @@ def draw_blade(it):
                 sparks(add(hand, mul(d, L * 0.7)), 5, 1.5, it["glow"], 3, rig)
         if "smear" in pose and it["kind"] == "sword":
             def line_of(p):
-                dd = _norm(p.get("blade", (0.1, -0.45, 0.9)))
+                dd = _norm(p.get("blade", BLADE_HOLD))
                 if shape == "axe":
                     return rig.hand_of(p), dd, 3.0, 7.8
                 L = it.get("len", 7.5)
@@ -1972,27 +2313,63 @@ def draw_bow(it):
         if pose.get("trail") is not None:
             streaks(rig, g, 10.0, _trail_colors(it), n=1, skip=2.0)
             streaks(rig, add(g, (0, 0.8, 0)), 5.0, _trail_colors(it), n=2, spacing=2.6, skip=0.5)
+    fn.lado = lambda pose: 1 if pose.get("aim") else -1      # a mão que o segura (same_hand.lado)
     return fn
 
 
 STAFF_LEN = 15.0        # do pé ao topo
+STAFF_HOLD = ITEM_HOLD["staff"]   # bastão segurado (pose sem "staff")
+STAFF_HOLD_RIGHT = (-0.5, 1.0, 0.3)   # na vista da direita (esqueleto espelhado): topo para a frente
+BLADE_HOLD = ITEM_HOLD["blade"]  # lâmina segurada (pose sem "blade")
 STAFF_GRIP = 4.5        # a mão fica a esta distância do pé do bastão
 
 
 def _staff_line(rig, pose):
-    """(mão, direção, distância mão->topo) do bastão nesta pose."""
+    """(mão, direção, distância mão->topo) do bastão nesta pose. Segurado (fora
+    do golpe), a direção passa pela regra de não cruzar a cabeça (_clear_head)."""
     hand = rig.hand_of(pose)
     if "staff_to" in pose:
         to = pose["staff_to"]
         v = (to[0] - hand[0], to[1] - hand[1], to[2] - hand[2])
-        return hand, _norm(v), math.sqrt(sum(c * c for c in v))
-    d = _norm(pose["staff"]) if "staff" in pose else (0.12, 1.0, 0.1)
-    return hand, d, STAFF_LEN - STAFF_GRIP
+        d, reach = _norm(v), math.sqrt(sum(c * c for c in v))
+    else:
+        d = _norm(pose.get("staff", STAFF_HOLD))
+        reach = STAFF_LEN - STAFF_GRIP
+    return hand, d, reach
+
+
+def _clear_head(rig, hand, d, reach):
+    """Regra do bastão: na tela, nenhum ponto dele passa por cima da cabeça.
+    Procura a menor inclinação (anéis de 6° em volta da direção original) que
+    deixa o bastão inteiro fora do círculo da cabeça."""
+    hc = rig.P(rig.head_c)
+    r = rig.o["head_r"] + 0.8
+    ts = [t * 0.5 for t in range(int(-STAFF_GRIP * 2), int((reach + 2.6) * 2) + 1)]
+
+    def clear(dd):
+        return min(math.dist(rig.P(add(hand, mul(dd, t))), hc) for t in ts)
+    if clear(d) > r:
+        return d
+    a = _norm(_perp(d))
+    b = _norm((d[1] * a[2] - d[2] * a[1], d[2] * a[0] - d[0] * a[2], d[0] * a[1] - d[1] * a[0]))
+    best, best_c = d, clear(d)
+    for k in range(1, 16):
+        ang = math.radians(6 * k)
+        for j in range(12):
+            t = math.tau * j / 12
+            dd = _norm(add(mul(d, math.cos(ang)), mul(a, math.sin(ang) * math.cos(t)), mul(b, math.sin(ang) * math.sin(t))))
+            c = clear(dd)
+            if c > r:
+                return dd
+            if c > best_c:
+                best, best_c = dd, c
+    return best
 
 
 def draw_staff(it):
     def fn(rig, pose):
-        hand, d, reach = _staff_line(rig, pose)
+        rig.aims = ("staff_to", "staff")
+        _, d, reach = _staff_line(rig, pose)
         hand = rig.hands[1]
         top = add(hand, mul(d, reach - 1.2))
         rig.capsule(add(top, mul(d, -STAFF_LEN + 1.2)), top, 0.6, it["wood"], bias=0.2, group="weapon")
@@ -2108,29 +2485,48 @@ def draw_tool(it):
     def fn(rig, pose):
         if "tool" not in pose:
             return
-        hand = rig.hands[1]
+        duas = "maos" in pose                           # o giro que livra a cabeça já vem em tool_dir
+        hand, d = rig.hands[pose.get("frente", 1)], rig.tool_dir(pose) if duas else _norm(pose["tool"])
 
         def line_of(p):
-            return rig.hand_of(p), _norm(p["tool"]), 4.0, 7.6
-        d = _norm(pose["tool"])
-        side = _perp(d)
+            return rig.hand_of(p, p.get("frente", 1)), rig.tool_dir(p) if "maos" in p else _norm(p["tool"]), 4.0, 7.6
         top = add(hand, mul(d, 6.0))
-        rig.capsule(add(hand, mul(d, -1.6)), top, 0.6, it["grip"], bias=0.2, group="tool")
-        up = (0.0, 1.0, 0.0)
-        side = _norm(add(side, mul(up, 0.6)))      # lâmina inclinada: aparece também de frente
-        pts = [add(top, mul(d, 0.8), mul(side, 0.3)), add(top, mul(d, 1.8), mul(side, 3.0)),
-               add(top, mul(d, -1.8), mul(side, 3.1)), add(top, mul(d, -1.0), mul(side, 0.3))]
-        rig.poly(pts, it["blade"], bias=0.3, group="tool")
+        # o cabo some onde a mão fecha nele: os dedos do corpo aparecem
+        maos = [rig.P(h) for h in rig.hands.values()] if duas else [rig.P(hand)]
+        a, b = rig.P(add(hand, mul(d, -GRIP - 1.2 if duas else -1.6))), rig.P(top)
+        n = max(2, int(math.dist(a, b) * 6))
+        cabo = {}
+        for k in range(n + 1):
+            x, y = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
+            if min(math.dist((x, y), m) for m in maos) > 0.95:
+                cabo[(x, y)] = k
+        pts = list(cabo)
+        for p, q in zip(pts, pts[1:]):
+            if math.dist(p, q) < 0.5:
+                rig.out.append(Capsule(p, q, 0.6, it["grip"], rig.depth(add(hand, mul(d, 2.0))) + 0.2, group="tool"))
+        axe_head(rig, hand, d, 6.0, it["blade"], "tool")
         if "smear" in pose:
             smear(rig, pose, line_of, ((176, 184, 196), (240, 244, 248)), pose["smear"])
         if pose.get("chips"):          # lascas de madeira voando do tronco
-            at = add(top, mul(d, 1.0), mul(side, 2.0))
+            at = add(top, mul(d, 1.0), (0.0, -2.0, 0.0))
             sparks(at, 7, 2.4, (196, 150, 96), 31, rig)
             sparks(at, 4, 3.0, (120, 84, 56), 32, rig)
     return fn
 
 
 def draw_hair(rig, pose):
+    """Cabelo e franja. O penteado não troca de lado com o esqueleto espelhado
+    (right_pose): na tela, a franja cai sempre para o lado em que o rosto olha."""
+    right = rig.F.right
+    if getattr(rig, "mirror", False):
+        rig.F.right = mul(right, -1.0)
+    try:
+        _draw_hair(rig, pose)
+    finally:
+        rig.F.right = right
+
+
+def _draw_hair(rig, pose):
     rig._pose = pose
     rig._hair(rig.o["head_r"], rig.head_c[1], rig.head_shape)
     if rig.o.get("fringe"):
@@ -2307,11 +2703,13 @@ def fairy(stage=1, element="terra"):
         "skin": ramp((236, 200, 172), (206, 162, 140)), "hair": FAIRY_HAIR[element][stage == 3],
         "shirt": cl, "sleeve": cl if stage == 1 else ramp((236, 200, 172), (206, 162, 140)),
         "pants": ramp((96, 108, 100), (72, 82, 80)) if stage == 1 else ramp((120, 140, 140), (90, 108, 112)),
-        "boots": ramp((126, 88, 64), (96, 64, 50), (150, 110, 80)), "eye": (214, 150, 70),
+        "boots": ramp((126, 88, 64), (96, 64, 50), (150, 110, 80)),
         "belt": ramp((196, 168, 112), (160, 128, 84)) if stage == 1 else GOLD,
     }
+    if stage == 3:                  # olho dourado só no último estágio
+        pal["eye"] = (214, 150, 70)
     extras = [ground_shadow, fairy_wings, elf_ears, garments, fairy_pads]
-    extras += ([fairy_crown] if stage >= 2 else []) + ([halo] if stage == 3 else [])
+    extras += ([fairy_crown] if stage >= 2 else []) + ([fairy_tiara] if stage == 3 else [])
     return Rig(pal=pal, hair_style="long", extras=tuple(extras), elem=ELEMENTS[element], fstage=stage,
                garments=[{"kind": "tunica_corda", "colors": cl}], cloth_amp=1.4, fringe=True, lashes=True,
                hair_front=True, body_cast=fairy_glow, flat=True, side_diag=True, **FAIRY_STAGES[stage])
@@ -2393,8 +2791,98 @@ def draco_parts(rig, pose):
         rig.capsule(a, b, 1.3 + 1.0 / RES, (c[1], c[1]), bias=-0.25, group="tail", shade=False)
 
 
+DRACO_EVO = {   # o que cresce em cada estágio (base = estágio 1; ver assets_src/draco_ref/v_2, v_3)
+    2: dict(wing_k=0.75, horn_ext=1, glow=1, spikes=0, dark=0.0, hood=False, bulk=1.15, face_spikes=0),
+    3: dict(wing_k=1.05, horn_ext=2, glow=2, spikes=3, dark=0.35, hood=False, bulk=1.3, face_spikes=3),
+}
+
+
+def draco_evo_parts(rig, pose):
+    """Evolução do draco: asas de morcego, chifres mais longos, brasas na cor do
+    elemento e (adulto) espinhos nas costas e na cauda."""
+    o, pal = rig.o, rig.o["pal"]
+    ev = o["evo"]
+    r, hy = o["head_r"], rig.head_c[1]
+    skin = pal["skin"]
+    # mandíbula larga: deixa a cabeça mais quadrada embaixo
+    rig.ellipsoid((0, hy - r * 0.38, r * 0.18), (r * 1.0, r * 0.52, r * 0.78), skin, bias=-1.5, group="jaw")
+    for side in (-1, 1):
+        for k in range(ev["face_spikes"]):   # espinhos no rosto: bochecha e queixo, apontando para fora
+            b = (side * r * (0.9 - 0.12 * k), hy - r * (0.1 + 0.28 * k), r * (0.3 + 0.18 * k))
+            rig.poly([add(b, (0, 0.7, 0)), add(b, (0, -0.7, 0)), add(b, (side * 2.4, -0.4 * k, -0.4))],
+                     pal["horn"], bias=1.2, group="fspike%d" % side, shade=False)
+        if ev["face_spikes"]:       # e uma fileira curta na testa, acima da sobrancelha
+            for k in range(2):
+                b = (side * r * (0.3 + 0.25 * k), hy + r * (0.55 + 0.1 * k), r * 0.8)
+                rig.poly([add(b, (-0.5, 0, 0)), add(b, (0.5, 0, 0)), add(b, (side * 0.3, 1.4, 0.3))],
+                         pal["horn"], bias=2.0, group="fspike%d" % side, shade=False)
+    for side in (-1, 1):            # chifre continua da ponta do de base, curvando para trás
+        tip = (side * r * 0.6, hy + r * 1.62, -r * 0.2)
+        pts = [tip, (side * r * 0.48, hy + r * 1.9, -r * 0.45), (side * r * 0.3, hy + r * 2.1, -r * 0.8)]
+        for k in range(ev["horn_ext"]):
+            rig.capsule(pts[k], pts[k + 1], (0.45, 0.32)[k], pal["horn"], head_off=0.24 + k * 0.01, group="horn%d" % side)
+    flap = pose.get("flap", pose.get("bob", 0.0) * 9.0)    # asas batem de leve no ritmo do passo
+    wk, sh, tz = ev["wing_k"], o["shoulder"], o["torso"][2]
+    for side in (-1, 1):
+        root = (side * 1.4, sh[1] - 0.8 + pose.get("bob", 0.0), -tz * 1.6)    # sai das costas por fora da capa
+        spread = math.radians(30 + flap)
+        outv = (side * math.cos(spread), 0.0, -math.sin(spread))
+        W = lambda u, v: add(root, mul(outv, u * wk), (0, v * wk, 0))
+        # morcego pontudo: pulso no alto, 3 dedos terminando em ponta, membrana recortada entre eles
+        wrist, fingers = W(5.0, 4.6), [W(12.5, 6.2), W(11.5, -1.8), W(7.5, -4.6)]
+        # membrana em painéis entre os dedos, um tom por painel, com uma veia no meio de cada
+        scal = [W(8.6, 2.0), W(7.2, -0.8), W(4.0, -1.4)]
+        panels = [[wrist, W(5.6, 6.6), W(6.4, 5.0), fingers[0], scal[0], fingers[1]],
+                  [wrist, fingers[1], scal[1], fingers[2]],
+                  [wrist, fingers[2], scal[2], W(2.4, -3.8), W(1.4, -1.2), root]]
+        mem = pal["wing"]
+        for k, pts in enumerate(panels):
+            col = mem if k % 2 == 0 else (mem[1], _dark(mem[1], 0.25))
+            rig.poly(pts, col, bias=2.5, group="wing%d" % side)
+        for sc in scal:
+            rig.capsule(wrist, _lerp(wrist, sc, 0.8), 0.22, (_dark(mem[1], 0.3),) * 2, bias=2.55,
+                        group="wing%d" % side, shade=False)
+        rig.capsule(root, wrist, 0.55, pal["horn"], bias=2.6, group="wing%d" % side)
+        for f, rad in zip(fingers, (0.42, 0.36, 0.32)):
+            rig.capsule(wrist, f, rad, pal["horn"], bias=2.6, group="wing%d" % side)
+    for k in range(ev["spikes"]):   # espinhos nas costas
+        base = (0, sh[1] - 1.3 * k + pose.get("bob", 0.0), -tz * 0.95)
+        rig.poly([add(base, (-0.6, 0, 0)), add(base, (0.6, 0, 0)), add(base, (0, 0.9, -1.4))],
+                 pal["horn"], bias=-0.2, group="spike")
+    glow = o["elem"][1]             # brasas: peito, ombros e (adulto) joelhos
+    ty = o["torso_y"] + pose.get("bob", 0.0)
+    pts = [(-1.0, ty + 1.2, tz * 0.95), (1.2, ty + 0.4, tz * 0.95),
+           (-sh[0] - 0.3, sh[1] + pose.get("bob", 0.0), 0.6), (sh[0] + 0.3, sh[1] + pose.get("bob", 0.0), 0.6)]
+    if ev["glow"] > 1:
+        pts += [(0.2, ty - 1.4, tz * 0.95)]
+    rig.dots(pts, glow, bias=1.5)
+
+
+def _dark(c, k):
+    return tuple(int(v * (1 - k)) for v in c)
+
+
 def draco(stage=1, element="fogo"):
-    """Draco estágio 1: túnica com cinto e sainha + capa aberta, na cor do elemento."""
+    """Draco: estágio 1 = túnica com cinto e sainha + capa aberta, na cor do elemento.
+    Estágios 2 e 3 = o mesmo boneco com o que cresce (DRACO_EVO)."""
+    if stage > 1:
+        ev = DRACO_EVO[stage]
+        rig = draco(1, element)
+        o = rig.o
+        k = ev["dark"]
+        skin = ramp(*[_dark(c, k) for c in DRACO_SKIN])
+        horn = ramp(*[_dark(c, k * 0.6) for c in DRACO_HORN])
+        o["pal"].update(skin=skin, horn=horn, pants=skin[:2], wing=ramp(_dark(skin[0], 0.1), _dark(skin[1], 0.3)),
+                        boots=ramp(skin[1], _dark(skin[1], 0.25)))
+        o["garments"] = [g if g["kind"] != "capuz_aberto" else dict(g, kind="capa", rh=0.95, hem=0.65) for g in o["garments"]]
+        o["extras"] = (draco_evo_parts,) + tuple(o["extras"])
+        o["evo"] = ev
+        b = ev["bulk"]              # mais forte: tronco, ombros e membros mais grossos
+        o.update(shoulder=(o["shoulder"][0] * b, o["shoulder"][1]), arm_r=o["arm_r"] * b,
+                 head_ky=0.8, eye_shine=30)   # forte em cima (ombros e braços); a base fica a do estágio 1
+        cloth = DRACO_CLOTH[element]
+        o["post"] = (lambda im: horn_shadow(im, horn, skin), lambda im: neck_shadow(im, skin, cloth, chin=True))
+        return rig
     cloth = DRACO_CLOTH[element]
     belt = ((70, 44, 40), (70, 44, 40))
     pal = {"skin": DRACO_SKIN, "shirt": cloth, "sleeve": cloth, "pants": DRACO_SKIN[:2],
@@ -2407,6 +2895,1474 @@ def draco(stage=1, element="fogo"):
                elem=ELEMENTS[element], elem_name=element, body_cast=breath,
                garments=[{"kind": "tunica_corda", "colors": cloth, "rope": belt, "edge_shade": 1, "decote_sombra": True},
                          {"kind": "capuz_aberto", "colors": cloth, "bias_add": 0.8, "edge_shade": 1}])
+
+
+# ─── Partes soltas: cauda, penas, orelhas e capuz ───────────────────────────
+# Tudo que fica preso por uma ponta só repete o movimento do corpo ATRASADO. O
+# atraso é em segundos (não em quadros): vale igual no andar (8 fps), na corrida
+# (12 fps) e nos golpes, e nos ciclos dá a volta, então o laço fecha sozinho.
+# Usa quem tem o["sid"] (nome em SPECIES).
+
+def _mix_pose(a, b, u):
+    """Pose entre duas (só os números: braços, pernas, inclinação...)."""
+    out = {}
+    for k in set(a) | set(b):
+        va, vb = a.get(k), b.get(k)
+        ref = va if va is not None else vb
+        if isinstance(ref, bool) or not isinstance(ref, (int, float, tuple)):
+            continue
+        zero = tuple(0.0 for _ in ref) if isinstance(ref, tuple) else 0.0
+        va, vb = zero if va is None else va, zero if vb is None else vb
+        out[k] = _lerp(va, vb, u) if isinstance(ref, tuple) else va + (vb - va) * u
+    return out
+
+
+def late(rig, action, i):
+    """Devolve f(s): a pose do corpo s segundos antes do quadro i desta ação. Antes
+    do começo de uma ação sem ciclo, o corpo estava parado."""
+    acts = rig.o.setdefault("tracks", {})
+    if not acts:
+        for a, n, fps, loop, fn in species_actions(SPECIES[rig.o["sid"]]):
+            acts[a] = (fps, loop, [fn(j, rig) for j in range(n)])
+        acts["death"] = (8, False, [pose_death(j, rig) for j in range(3)])
+    fps, loop, poses = acts[action]
+    n = len(poses)
+
+    def at(j):
+        return poses[j % n] if loop else poses[min(j, n - 1)] if j >= 0 else pose_idle(0)
+
+    def fn(s):
+        t = i - s * fps
+        j = math.floor(t)
+        return _mix_pose(at(j), at(j + 1), t - j)
+    return fn
+
+
+def hip_sway(pose):
+    """Giro do quadril (-1 a 1, mais ou menos): passada das pernas e balanço dos braços."""
+    (sl, _), (sr, _) = pose.get("leg_l", (0, 0)), pose.get("leg_r", (0, 0))
+    (al, _), (ar, _) = pose.get("arm_l", (0, 0)), pose.get("arm_r", (0, 0))
+    return (sr - sl) / 5.0 + (al - ar) / 200.0
+
+
+# ─── Povos do continente ─────────────────────────────────────────────────────
+# Corpo no molde global (docs/PERSONAGENS_PASSOS.md, seção 9); cada povo troca as
+# partes que dão a silhueta. Cores: só tons que existem em images/pack.
+MOLDE = dict(flat=True, side_diag=True, head_ky=0.86, head_split=0.2, eye_sep=0.43, eye_l_dx=-1,
+             eye_inset=True, round_shoulder=True, hand_bias=2.0, hair_style=None)
+
+
+def vest(rig, pose):
+    """Colete sem manga: decote em V com o peito do povo aparecendo."""
+    o, pal = rig.o, rig.o["pal"]
+    _, tyr, tz = o["torso"]
+    ty = o["torso_y"] + pose.get("bob", 0.0)
+    c = pal["chest"]
+    rig.poly([(-1.35, ty + tyr * 0.95, tz * 0.7), (1.35, ty + tyr * 0.95, tz * 0.7), (0, ty - tyr * 0.1, tz * 1.05)],
+             (c[0], c[0]), bias=0.5, group="body", shade=False)
+
+
+# Sibilantes: do quadril para baixo é serpente, com capuz de naja atrás da cabeça.
+SNAKE_LEN = 17                     # trechos da cauda no chão
+COIL = {"walk": 0.0, "run": 0.0, "dash": 0.0, "swim": 0.0, "swim_idle": 0.0, "death": 0.0}   # resto: enrolada
+
+
+def snake_body(rig, pose):
+    """Tronco de serpente: desce do quadril ao chão e segue atrás. Parada, a cauda
+    passa pela frente, dá a volta e levanta a ponta de um lado; andando, cada trecho
+    repete o rumo do quadril com atraso (a onda corre para a ponta, como na cobra)."""
+    o, pal = rig.o, rig.o["pal"]
+    bob = pose.get("bob", 0.0)
+    then = pose.get("late", lambda s: pose)
+    up = math.cos(math.radians(pose.get("roll", 0.0)))         # 1 em pé, 0 caída
+    pts = [(0.0, o["torso_y"] - 1.6 + bob, 0.0), (0.0, 4.8 + bob * 0.5, 0.2), (0.0, 2.9, -0.2)]
+    rad = [2.7, 2.6, 2.35]
+    if pose.get("coil", 1.0):
+        wag = math.cos(pose.get("breath", 0.0))
+        path = [(-1.6, -1.6), (-3.6, -1.4), (-5.0, 0.0), (-4.7, 1.9), (-2.9, 3.2), (-0.5, 3.7), (2.0, 3.4), (4.2, 2.3),
+                (5.6, 0.7), (6.5, -0.9), (7.4, -1.8), (8.3, -2.2), (8.9 + 0.5 * wag, -2.3), (9.1 + 1.0 * wag, -2.3)]
+        for k, (x, z) in enumerate(path):
+            u = k / (len(path) - 1)
+            rise = [0.9, 0.4, 0.1, 0, 0, 0, 0, 0, 0, 0.15, 0.6, 1.5, 2.8, 4.1][k]
+            rad.append(2.2 - 0.6 * u - 1.0 * max(0.0, u - 0.6) / 0.4)
+            pts.append((x, rad[-1] + rise, z))
+    else:
+        x, z = 0.0, -0.8
+        for k in range(SNAKE_LEN):
+            u = k / (SNAKE_LEN - 1)
+            th = 0.95 * min(1.0, 0.3 + u * 2) * hip_sway(then(0.045 * k))
+            x, z = x + math.sin(th), z - math.cos(th)
+            rad.append(2.25 - 0.75 * u - 1.0 * max(0.0, u - 0.7) / 0.3)
+            pts.append((x, rad[-1], z))
+    n0 = 2                                                      # os primeiros pontos são do corpo; o resto, do chão
+    pts = [p if k < n0 else _lerp((p[2] * 0.25, 2.0 - 0.95 * (k - n0), p[0] * 0.8), rig.ground(p), up)
+           for k, p in enumerate(pts)]
+    skin = pal["skin"]
+    # o que passa por trás do corpo fica na sombra dele
+    rig.tube(pts, rad, lambda m: skin if rig.F.world(m)[2] > -1.0 or abs(m[0]) + abs(m[2]) > 4.6 else (skin[1], skin[1]),
+             bias=-0.2, group="snake", bands=[(5.6, 2.1, 7.2, pal["mark"], True)])
+    front = [add(p, (0, 0, r * 0.6)) for p, r in zip(pts[:3], rad)]
+    front.append(_lerp((0.0, -1.0, 1.2), rig.ground((0.0, 1.45, 0.9)), up))
+    rig.tube(front, [r * 0.66 for r in rad[:3]] + [1.45], pal["belly"], bias=0.5, group="snake",
+             bands=[(1.34, 0.67, 0.0, (pal["belly"][1], pal["belly"][1]), False)])
+
+
+# contorno do capuz: (meia largura, altura) em raios da cabeça; estreito em cima,
+# mais largo na altura do ombro e fechando no meio das costas
+HOOD = [(0.0, 0.5), (0.72, 0.42), (1.12, 0.0), (1.42, -0.5), (1.52, -0.95), (1.38, -1.45), (1.02, -1.95), (0.55, -2.4), (0.0, -2.65)]
+
+
+def cobra_hood(rig, pose):
+    """Capuz de naja atrás da cabeça: abre quando o corpo recua (susto, golpe) e
+    fecha com o vento da corrida."""
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    then = pose.get("late", lambda s: pose)
+    w = max(0.62, min(1.2, 1.0 - 0.018 * then(0.06).get("lean", 0.0))) * (0.5 + 0.5 * rig.o["peca"])
+
+    def flat(half, z):
+        return [(x * r * w, hy + y * r, z) for x, y in half] + [(-x * r * w, hy + y * r, z) for x, y in reversed(half[1:-1])]
+    rig.poly(flat(HOOD, -1.2), pal["skin"], group="hood")
+    inner = [(x - min(x, 0.24), y) for x, y in HOOD[:6]] + [(0.0, -1.7)]        # por dentro: cor da barriga
+    rig.poly(flat(inner, -0.95), (pal["belly"][0],) * 2, bias=0.05, group="hood", shade=False)
+    for y, hw in ((-0.42, 1.05), (-0.85, 1.2), (-1.28, 1.1)):    # costelas do capuz
+        rig.capsule((-hw * r * w, hy + y * r, -0.8), (hw * r * w, hy + y * r, -0.8), 0.34, (pal["belly"][1],) * 2,
+                    bias=0.06, group="hood", shade=False)
+    seen = rig.facing_cam((0, 0, -1)) > 0
+    for k in range(3 if seen else 0):                           # losangos descendo pelas costas
+        y, a = hy + r * (0.1 - 0.8 * k), 2.0 - 0.25 * k
+        rig.poly([(-a, y, -1.5), (0, y + 1.75, -1.5), (a, y, -1.5), (0, y - 1.75, -1.5)], (pal["mark"][0],) * 2,
+                 bias=0.75, group="hood", shade=False)
+
+
+def snake_face(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    rig.ellipsoid((0, hy - r * 0.5, r * 0.72), (r * 0.66, r * 0.3, r * 0.52), pal["skin"], head_off=0.03, group="snout")
+    if rig.facing_cam((0, 0, 1)) > -0.2:
+        rig.dots([(-r * 0.16, hy - r * 0.42, r * 1.2), (r * 0.16, hy - r * 0.42, r * 1.2)], pal["mark"][1], head_off=0.3)
+    for side in (-1, 1):                                        # pálpebra escura: olhar de cobra
+        if rig.facing_cam((side * 0.43, 0, 0.92)) > 0.05:
+            e = (side * r * 0.43, hy + r * 0.04, r * 0.92)
+            px = 1.0 / RES
+            rig.dots([add(e, (-side * px, px, 0)), add(e, (0, px, 0)), add(e, (side * px, px, 0))], pal["mark"][1], head_off=0.2)
+
+
+def bracelets(rig, pose):
+    o, col = rig.o, rig.o["pal"]["metal"]
+    for side, h in rig.hands.items():
+        e = rig.elbows[side]
+        rig.capsule(_lerp(h, e, 0.5), _lerp(h, e, 0.6), o["arm_r"] + 0.1, col, bias=0.3, group="arm%d" % side)
+
+
+SIBILANTES = {
+    "mangue": dict(skin=ramp((88, 125, 106), (61, 89, 87)), mark=ramp((49, 72, 71), (38, 51, 52)),
+                   belly=ramp((212, 197, 142), (167, 150, 90)), cloth=ramp((114, 60, 91), (82, 49, 89))),
+    "areia": dict(skin=ramp((187, 133, 91), (144, 102, 86)), mark=ramp((124, 64, 62), (97, 52, 49)),
+                  belly=ramp((228, 205, 136), (191, 173, 124)), cloth=ramp((61, 89, 87), (49, 72, 71))),
+    "coral": dict(skin=ramp((96, 71, 85), (70, 50, 62)), mark=ramp((198, 109, 82), (150, 84, 76)),
+                  belly=ramp((235, 218, 153), (195, 174, 104)), cloth=ramp((94, 113, 75), (70, 95, 62))),
+}
+
+
+def sibilante(stage=1, element=None, look="mangue"):
+    p = SIBILANTES[look]
+    pal = {"skin": p["skin"], "mark": p["mark"], "belly": p["belly"], "chest": p["belly"], "shirt": p["cloth"], "sleeve": p["skin"],
+           "pants": p["skin"], "boots": p["skin"], "belt": ramp((196, 164, 73), (145, 124, 68)),
+           "metal": ramp((196, 164, 73), (145, 124, 68)), "eye": (226, 195, 101)}
+    return Rig(pal=pal, sid="sibilantes", peca=1.0, lower=snake_body, extras=(cobra_hood, snake_face, vest, bracelets),
+               head_r=4.5, head_y=15.6, torso_y=8.6, shoulder=(3.0, 10.6), eye_h=0.04, eye_shine=20, **MOLDE)
+
+
+# Feranos: cabeça de bicho (focinho, orelha em pé), pata e cauda cheia.
+def hock_legs(rig, pose):
+    """Perna de bicho: joelho para a frente, jarrete para trás e pata comprida."""
+    o, pal = rig.o, rig.o["pal"]
+    bob = pose.get("bob", 0.0)
+    for side in (-1, 1):
+        stride, lift = pose.get("leg_r" if side > 0 else "leg_l", (0.0, 0.0))
+        kb = pose.get("knee_r" if side > 0 else "knee_l", 0.0)
+        x = side * o["hip_x"]
+        hip, foot = (x, o["leg_top"] + bob * 0.5, -0.2), (x, 0.8 + lift, stride + 0.3)
+        knee = (x, hip[1] * 0.62 + foot[1] * 0.38, hip[2] * 0.62 + foot[2] * 0.38 + 0.7 + kb)
+        hock = (x, hip[1] * 0.25 + foot[1] * 0.75 + 0.2, foot[2] - 1.0)
+        rig.capsule(hip, knee, o["leg_r"] * 1.12, pal["pants"], group="legs")
+        rig.capsule(knee, hock, o["leg_r"] * 0.85, pal["pants"], group="legs")
+        rig.capsule(hock, foot, o["leg_r"] * 0.7, pal["boots"], group="legs")
+        rig.ellipsoid((x, 0.75 + lift, stride + 1.0), (1.3, 0.75, 1.5), pal["boots"], bias=0.05)
+
+
+def beast_head(rig, pose):
+    o, pal = rig.o, rig.o["pal"]
+    r, hy = o["head_r"], rig.head_c[1]
+    then = pose.get("late", lambda s: pose)
+    back = 0.035 * max(-10.0, min(26.0, then(0.05).get("lean", 0.0)))       # orelha deita na corrida
+    for side in (-1, 1):
+        g = "ear%d" % side
+        if o["ear"] == "round":
+            c = (side * r * 0.72, hy + r * 0.72, -0.3 - back * 0.4)
+            rig.ellipsoid(c, (1.55, 1.55, 0.7), pal["skin"], head_off=0.2, group=g)
+            if rig.facing_cam((0, 0, 1)) > 0.05:
+                rig.ellipsoid(add(c, (0, -0.1, 0.5)), (0.75, 0.8, 0.3), pal["ear"], head_off=0.25, group=g, shade=False)
+            continue
+        base = (side * r * 0.58, hy + r * 0.5, -0.1)            # cone: tem a mesma largura de qualquer lado
+        tip = (side * r * (0.86 + 0.1 * back), hy + r * (1.6 - 0.25 * back), -0.4 - r * 0.42 * back)
+        for sh in rig.tube([base, _lerp(base, tip, 0.5), tip], [1.95, 1.35, 0.34], (pal["skin"][rig.facing_cam((0, 0, 1)) < 0],) * 2, group=g,
+                           bands=[(99, 99, math.dist(base, tip) * 0.74, pal["tip"], False)]):
+            rig.on_head(sh, base, 0.2)
+        if rig.facing_cam((0, 0, 1)) > 0.05:
+            rig.poly([_lerp(base, tip, 0.2) [:2] + (0.9,), add(_lerp(base, tip, 0.2), (side * 1.1, -0.1, 0.8)), add(_lerp(base, tip, 0.72), (0, 0, 0.6)),
+                      add(_lerp(base, tip, 0.2), (-side * 0.7, 0.2, 0.8))], pal["ear"], head_off=0.25, group=g, shade=False)
+    for side in (-1, 1):                                        # tufos da bochecha
+        rig.poly([(side * r * 0.9, hy - r * 0.02, 0.1), (side * r * 0.5, hy - r * 0.86, 0.6), (side * r * 1.2, hy - r * 0.72, -0.2)],
+                 pal["skin"], head_off=0.02, group="cheek%d" % side)
+    face_mask(rig, "cheek", -0.52, 0.32, 0.82)
+    rig.ellipsoid((0, hy - r * 0.5, r * 0.74), (r * 0.5, r * 0.34, r * 0.62), pal["muzzle"], head_off=0.1, group="muzzle")
+    if rig._face_visible():
+        rig.capsule((-0.4, hy - r * 0.3, r * 1.3), (0.4, hy - r * 0.3, r * 1.3), 0.5, pal["nose"], head_off=0.3, group="nose", shade=False)
+    for k in range(5):                                          # crina: do alto da cabeça à nuca
+        phi = math.radians(8 + 27 * k)
+        rig.ellipsoid((0, hy + r * 0.9 * math.cos(phi), -r * 0.98 * math.sin(phi)), (r * (0.2 + 0.03 * k), r * 0.26, r * 0.26),
+                      pal["tip"], head_off=0.05, group="mane")
+
+
+def chain(rig, pose, root, n, seg, yaw, pitch, lag=0.05, amp=26.0):
+    """Pontos de uma cauda presa em root: yaw = para que lado sai, pitch = quanto
+    sobe (graus) em cada trecho; cada elo repete o quadril e a inclinação com atraso."""
+    then = pose.get("late", lambda s: pose)
+    wind = pose.get("cloth", (0.05, 0, 0, 0))
+    pts = [root]
+    for k in range(n):
+        old = then(lag * (k + 1))
+        g = 0.4 + 0.6 * k / max(1, n - 1)
+        a = math.radians(yaw(k) + amp * g * hip_sway(old) + wind[1] * 6 * g)
+        b = math.radians(pitch(k) + 1.1 * old.get("lean", 0.0) + 30 * wind[0] - 5 * (old.get("bob", 0.0) - pose.get("bob", 0.0)))
+        d = (math.sin(a) * math.cos(b), math.sin(b), -math.cos(a) * math.cos(b))
+        pts.append(add(pts[-1], mul(d, seg)))
+    return pts
+
+
+def beast_tail(rig, pose):
+    o, pal = rig.o, rig.o["pal"]
+    tz, bob = o["torso"][2], pose.get("bob", 0.0)
+    root = (0, 5.0 + bob, -tz * 0.75)
+    if o["ear"] == "round":
+        rig.ellipsoid((0, 5.6 + bob, -tz * 1.05), (1.3, 1.2, 1.1), pal["skin"], group="tail")
+        return
+    wag = 9 * math.cos(pose.get("breath", 0.0))
+    pts = chain(rig, pose, root, 7, 1.25, lambda k: -28 - 9 * k + wag * k / 6, lambda k: -52 + 18 * k)
+    rad = [0.8, 1.25, 1.7, 1.95, 1.95, 1.65, 1.15, 0.5]
+    rig.tube(pts, rad, pal["skin"], bias=-0.3, group="tail", bands=[(99, 99, 6.6, pal["tip"], False)])
+
+
+CLAW = (None, (148, 156, 168), (238, 242, 246))      # risco da garra (borda, núcleo), na cor do aço do pack
+
+# Vultari: bico, crista, asa presa no braço, leque de cauda e perna fina de ave.
+def bird_legs(rig, pose):
+    o, pal = rig.o, rig.o["pal"]
+    bob = pose.get("bob", 0.0)
+    for side in (-1, 1):
+        stride, lift = pose.get("leg_r" if side > 0 else "leg_l", (0.0, 0.0))
+        kb = pose.get("knee_r" if side > 0 else "knee_l", 0.0)
+        x = side * o["hip_x"]
+        hip, foot = (x, o["leg_top"] + bob * 0.5, 0.0), (x, 0.5 + lift, stride + 0.2)
+        knee = (x, hip[1] * 0.6 + foot[1] * 0.4, hip[2] * 0.6 + foot[2] * 0.4 + 0.5 + kb)
+        hock = (x, hip[1] * 0.35 + foot[1] * 0.65, foot[2] - 0.7)
+        rig.capsule(hip, knee, o["leg_r"] * 1.1, pal["pants"], group="legs")
+        rig.capsule(knee, hock, 0.62, pal["leg"], group="legs", bias=-0.02)
+        rig.capsule(hock, foot, 0.55, pal["leg"], group="legs")
+        for dx in (-0.75, 0.0, 0.75):                           # três dedos para a frente
+            rig.capsule(foot, (x + dx, 0.4 + lift, stride + 1.7 - abs(dx) * 0.4), 0.42, pal["leg"], group="legs")
+
+
+def feather(rig, a, b, w, col, pal, bias, group, dark=0.68, bar=0.0):
+    """Pena chapada: haste na cor col, barra clara (bar do comprimento) e ponta escura."""
+    L = math.dist(a, b)
+    bands = [(99, 99, L * (dark - bar), pal["bar"], False)] if bar else []
+    rig.tube([a, _lerp(a, b, 0.6), b], [w * 0.8, w, w * 0.42], (col, col), bias=bias, group=group,
+             bands=bands + [(99, 99, L * dark, pal["tip"], False)])
+
+
+def wing_arms(rig, pose):
+    """Penas presas ao braço: pendem quando ele desce, abrem quando ele levanta. A
+    ponta de cada pena fica onde o braço estava um instante antes."""
+    o, pal = rig.o, rig.o["pal"]
+    then = pose.get("late", lambda s: pose)
+    lift = pose.get("cloth", (0.05, 0, 0, 0))[0]
+    w = pal["wing"]
+    for side in (-1, 1):
+        sh = (side * o["shoulder"][0], o["shoulder"][1] + pose.get("bob", 0.0), 0.0)
+        h = rig.hands[side]
+        arm = _norm(add(h, mul(sh, -1)))
+        out = abs(arm[0])                                       # braço aberto: as penas viram leque
+        for j in range(4):
+            u = j / 3
+            root = _lerp(sh, h, 0.12 + 0.8 * u)
+            old = rig.hand_of(then(0.03 + 0.05 * u), side)
+            d = _norm(add(mul(arm, 0.45 + 0.7 * out * u), (side * (0.05 + 0.3 * u), -1.0, -0.7 + 0.3 * u), (0, 0.5 * lift, -1.0 * lift)))
+            tip = add(root, mul(d, 4.0 + 2.2 * u), mul(add(old, mul(rig.hand_of(pose, side), -1)), 0.8 * (0.4 + 0.6 * u)))
+            feather(rig, root, tip, 1.3, w[j % 2], pal, -0.5 - 0.02 * j, "wing%d" % side, bar=0.16)
+
+
+def bird_tail(rig, pose):
+    o, pal = rig.o, rig.o["pal"]
+    root = (0, 5.6 + pose.get("bob", 0.0), -o["torso"][2] * 0.9)
+    w = pal["wing"]
+    for k in (-2, 2, -1, 1, 0):
+        pts = chain(rig, pose, root, 3, 2.0 - 0.12 * abs(k), lambda j: 21 * k, lambda j: -60 + 9 * j, amp=16)
+        rig.tube(pts, [0.7, 0.95, 1.05, 0.6], (w[k % 2],) * 2, bias=0.3 - 0.02 * abs(k), group="btail",
+                 bands=[(99, 99, 4.0, pal["tip"], False)])
+
+
+def scarf(rig, pose):
+    """Cachecol: rolo no pescoço e uma ponta solta nas costas, atrasada do corpo."""
+    o, col = rig.o, rig.o["pal"]["scarf"]
+    y, (tx, _, tz) = o["shoulder"][1] + 0.7 + pose.get("bob", 0.0), o["torso"]
+    for k in range(12):
+        th = math.tau * k / 12
+        sx, cz = math.sin(th), math.cos(th)
+        nw = rig.F.world((sx, 0.0, cz))
+        c = col[1] if nw[0] > 0.45 else col[0]
+        rig.ellipsoid((sx * tx * 0.66, y - 0.35 * cz, cz * tz * 0.8), (1.15, 0.85, 1.05), (c, c), bias=4.5 if (cz < -0.2 and nw[2] > 0) else 0.3,
+                      group="scarf", shade=False)
+    pts = chain(rig, pose, (1.3, y - 0.3, -tz * 1.05), 4, 1.15, lambda k: 14, lambda k: -72 + 6 * k, amp=20)
+    rig.tube(pts, [0.8, 0.85, 0.9, 0.95, 0.9], col, bias=4.4 if rig.facing_cam((0, 0, -1)) > 0 else -0.2, group="scarf")
+
+
+def bird_head(rig, pose):
+    o, pal = rig.o, rig.o["pal"]
+    r, hy = o["head_r"], rig.head_c[1]
+    if rig._face_visible():
+        f = rig.ellipsoid((0, hy - r * 0.3, r * 0.4), (r * 0.78, r * 0.5, r * 0.62), pal["face"], group="face")
+        f.depth = rig.head_depth + 0.03                         # entre a pele e o olho
+        f.ldir = (0.08, 0.55)
+    top, tip = (0, hy - r * 0.2, r * 0.84), (0, hy - r * 0.62, r * 1.38)
+    rig.capsule(top, _lerp(top, tip, 0.5), r * 0.2, pal["beak"], head_off=0.3, group="beak")
+    rig.capsule(_lerp(top, tip, 0.5), tip, r * 0.12, (pal["beak"][1],) * 2, head_off=0.31, group="beak")
+    for side in (-1, 1):                                        # risco escuro no olho, como no gavião
+        if rig.facing_cam((side * 0.43, 0, 0.92)) > 0.05:
+            e, px = (side * r * 0.43, hy - r * 0.02, r * 0.92), 1.0 / RES
+            rig.dots([add(e, (0, px, 0)), add(e, (side * px, px, 0)), add(e, (side * px, 0, 0)), add(e, (side * 2 * px, 0, 0))],
+                     pal["tip"][0], head_off=0.2)
+    then = pose.get("late", lambda s: pose)
+    back = 0.03 * then(0.06).get("lean", 0.0) + 0.5 * pose.get("cloth", (0.05, 0, 0, 0))[0]
+    for k, (dx, L) in enumerate(((-0.62, 3.8), (0.62, 3.8), (-0.3, 5.0), (0.3, 5.0), (0.0, 6.2))):      # crista: cinco penas em leque
+        a = (dx * r, hy + r * 0.6, -r * 0.2)
+        d = _norm((dx * 1.1, 1.0 - 0.8 * back, -0.62 - back))
+        feather(rig, a, add(a, mul(d, L * o["peca"])), 1.35, pal["wing"][k % 2], pal, 0.6 + 0.05 * k, "crest%d" % k, dark=0.7, bar=0.2)
+
+
+VULTARI = {
+    "gaviao": dict(bar=ramp((178, 157, 118), (178, 157, 118)), skin=ramp((131, 96, 66), (100, 78, 67)), wing=ramp((131, 96, 66), (100, 78, 67)), tip=ramp((71, 47, 40), (55, 37, 33)),
+                   face=ramp((228, 205, 136), (190, 176, 118)), beak=ramp((226, 145, 85), (166, 133, 68)), cloth=ramp((62, 82, 106), (50, 57, 74)), scarf=ramp((150, 84, 76), (124, 64, 62))),
+    "coruja": dict(bar=ramp((148, 156, 168), (148, 156, 168)), skin=ramp((214, 217, 221), (171, 177, 184)), wing=ramp((214, 217, 221), (171, 177, 184)), tip=ramp((110, 120, 134), (92, 98, 110)),
+                   face=ramp((253, 240, 220), (214, 217, 221)), beak=ramp((196, 164, 73), (145, 124, 68)), cloth=ramp((62, 82, 106), (50, 57, 74)), scarf=ramp((124, 64, 62), (97, 52, 49))),
+    "corvo": dict(bar=ramp((80, 142, 135), (80, 142, 135)), skin=ramp((68, 58, 81), (47, 44, 63)), wing=ramp((68, 58, 81), (47, 44, 63)), tip=ramp((61, 90, 82), (44, 69, 61)),
+                  face=ramp((120, 108, 118), (96, 86, 94)), beak=ramp((196, 164, 73), (145, 124, 68)), cloth=ramp((96, 71, 85), (70, 50, 62)), scarf=ramp((196, 164, 73), (145, 124, 68))),
+}
+
+
+def vultari(stage=1, element=None, look="gaviao"):
+    p = VULTARI[look]
+    pal = {"skin": p["skin"], "wing": p["wing"], "tip": p["tip"], "bar": p["bar"], "face": p["face"], "beak": p["beak"], "leg": p["beak"], "chest": p["face"], "scarf": p["scarf"],
+           "shirt": p["cloth"], "sleeve": p["skin"], "pants": p["skin"], "boots": p["beak"], "belt": ramp((110, 86, 52), (77, 52, 46)), "eye": (34, 30, 44)}
+    return Rig(pal=pal, sid="vultari", peca=1.0, lower=bird_legs, extras=(wing_arms, bird_tail, bird_head, scarf), head_r=4.5, eye_h=-0.02, **MOLDE)
+
+
+# ─── Espécies jogáveis dos pontos de nascimento ──────────────────────────────
+# Mesmo esqueleto do dude (cabeça, ombro, braço, quadril): o traço de cada povo é
+# só peça a mais em volta dele, e por isso cabelo, elmo, armadura e ferramenta do
+# dude servem. Cor em POVOS, uma linha por paleta; a primeira é a folha do povo.
+
+def swing(rig, pose, s=0.06, k=1.0):
+    """Desvio (local) da ponta de uma peça presa na cabeça: onde o corpo ia há s segundos."""
+    old = pose.get("late", lambda _: pose)(s)
+    lean = max(-10.0, min(26.0, old.get("lean", 0.0)))
+    return (k * 0.9 * hip_sway(old), -k * (0.03 * lean + 0.5 * (pose.get("bob", 0.0) - old.get("bob", 0.0))), -k * 0.07 * lean)
+
+
+def curve(rig, a, b, tip, radii, col, **kw):
+    """Peça curva presa na cabeça: raiz a, meio b, ponta tip; a profundidade segue a cabeça."""
+    pts = [_lerp(_lerp(a, b, t / 4), _lerp(b, tip, t / 4), t / 4) for t in range(5)]
+    rad = [radii[0] + (radii[1] - radii[0]) * t / 2 if t < 3 else radii[1] + (radii[2] - radii[1]) * (t - 2) / 2 for t in range(5)]
+    off = kw.pop("head_off", 0.2)
+    shapes = rig.tube(pts, rad, col, **kw)
+    for sh, p in zip(shapes, pts):
+        rig.on_head(sh, p, off)
+
+
+def hairline(rig, dome, y, rx, ry):
+    """Cabeleira logo por cima da pele, com o rosto recortado nela."""
+    r = rig.o["head_r"]
+    dome.depth = rig.head_depth + 0.02
+    if rig._face_visible():
+        dome.minus = (rig.P((0, rig.head_c[1] + r * y, r * 0.62)), r * rx, r * ry)
+
+
+def face_mask(rig, key, y=-0.56, ry=0.32, rx=0.8):
+    """Parte de baixo do rosto noutra cor (barriga clara, focinho)."""
+    if rig._face_visible():
+        r, c = rig.o["head_r"], rig.o["pal"][key]
+        m = rig.ellipsoid((0, rig.head_c[1] + r * y, r * 0.42), (r * rx, r * ry, r * 0.55), (c[0], c[0]), group="mask")
+        m.depth = rig.head_depth + 0.03                         # entre a pele e o olho
+
+
+def marks(where, key, size=0.62):
+    """Pintas chapadas na pele: where = (parte, x, y, z) em raios da cabeça ou do tronco."""
+    def fn(rig, pose):
+        o, col = rig.o, rig.o["pal"][key]
+        bob = pose.get("bob", 0.0)
+        for part, x, y, z in where:
+            if rig.facing_cam(_norm((x, y * 0.5, z))) < 0.35:
+                continue
+            if part == "head":
+                c = (x * o["head_r"], rig.head_c[1] + y * o["head_r"], z * o["head_r"])
+                rig.ellipsoid(c, (size,) * 3, (col[0], col[0]), head_off=0.15, group="mark", shade=False)
+            else:
+                t = o["torso"]
+                rig.ellipsoid((x * t[0], o["torso_y"] + bob + y * t[1], z * t[2]), (size,) * 3, (col[0], col[0]), bias=0.6, group="mark", shade=False)
+    return fn
+
+
+# Ribeirino: salamandra. Três brânquias em pluma de cada lado e cauda chata de nadar.
+def newt_gills(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    for side in (-1, 1):
+        for k, (y, ang, L) in enumerate(((0.42, 52, 4.0), (0.08, 16, 4.6), (-0.26, -20, 3.8))):
+            L *= rig.o["peca"]
+            a = (side * r * 0.84, hy + r * y, -r * 0.25)
+            t = math.radians(ang)
+            tip = add(a, (side * L * math.cos(t), L * math.sin(t), -1.3), swing(rig, pose, 0.05 + 0.02 * k, 1.2))
+            curve(rig, a, add(_lerp(a, tip, 0.55), (0, -0.7, 0)), tip, (0.7, 1.05, 0.45), pal["gill"], group="gill%d%d" % (side, k), head_off=-0.12)
+
+
+def newt_tail(rig, pose):
+    o, pal = rig.o, rig.o["pal"]
+    root = (0, 5.2 + pose.get("bob", 0.0), -o["torso"][2] * 0.7)
+    pts = chain(rig, pose, root, 7, 1.35, lambda k: -14 - 13 * k, lambda k: -44 + 12 * k)
+    tail = rig.tube(pts, [1.4, 1.45, 1.4, 1.25, 1.05, 0.8, 0.6, 0.35], pal["skin"], bias=-0.3, group="tail")
+    fin = rig.tube([add(p, (0, 1.0, 0)) for p in pts], [0.6, 1.3, 1.7, 1.8, 1.7, 1.4, 0.9, 0.4], (pal["gill"][1],) * 2, group="fin")
+    for sh in fin:                                              # a nadadeira inteira atrás da cauda inteira
+        sh.depth = min(t.depth for t in tail) - 0.01
+
+
+# Salino: gente de recife. Vela na cabeça, orelha de nadadeira e cauda de tubarão.
+def sail_fin(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    sw = swing(rig, pose, 0.05, 1.0)
+    rim = [(0, hy + r * 0.72, r * 0.62), (0, hy + r * 1.34, r * 0.12), (0, hy + r * 1.62, -r * 0.62), (0, hy + r * 1.08, -r * 0.92),
+           (0, hy + r * 0.92, -r * 1.42), (0, hy + r * 0.1, -r * 1.02), (0, hy, -r * 0.4)]
+    rim = [(p[0], hy + r * 0.7 + (p[1] - hy - r * 0.7) * (rig.o["peca"] if p[1] > hy + r * 0.7 else 1.0), p[2]) for p in rim]
+    rim = [add(p, mul(sw, max(0.0, (p[1] - hy) / r - 0.6))) for p in rim]
+    top = rim[2]
+    rig.poly([(-r * 0.34, hy + r * 0.8, 0), add(top, (-0.7, -1.0, 0)), top, add(top, (0.7, -1.0, 0)), (r * 0.34, hy + r * 0.8, 0)],
+             (pal["fin"][0],) * 2, head_off=0.11, group="sail", shade=False)       # base larga: a vela existe também de frente
+    rig.poly(rim, (pal["fin"][0],) * 2, head_off=0.12, group="sail", shade=False)
+    for a in (rim[1], top, rim[4]):                             # raios
+        rig.capsule((0, hy + r * 0.6, -r * 0.35), a, 0.36, (pal["fin"][1],) * 2, head_off=0.13, group="sail")
+
+
+def fin_ears(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    sw = swing(rig, pose, 0.06, 0.8)
+    for side in (-1, 1):
+        root = [(side * r * 0.86, hy + r * 0.3, 0), (side * r * 0.82, hy - r * 0.45, 0)]
+        tips = [add((side * r * x, hy + r * y, -r * z), sw) for x, y, z in ((1.62, 0.72, 0.35), (1.7, 0.08, 0.4), (1.42, -0.5, 0.35))]
+        dip = [add(_lerp(_lerp(p, q, 0.5), root[1], 0.22), (0, 0.2, 0)) for p, q in zip(tips, tips[1:])]
+        rig.poly([root[0], tips[0], dip[0], tips[1], dip[1], tips[2], root[1]], (pal["fin"][0],) * 2, head_off=-0.1, group="fin%d" % side, shade=False)
+        for t in tips:                                          # raios da nadadeira
+            rig.capsule(_lerp(root[0], root[1], 0.5), t, 0.34, (pal["fin"][1],) * 2, head_off=-0.05, group="fin%d" % side)
+
+
+def shark_tail(rig, pose):
+    o, pal = rig.o, rig.o["pal"]
+    root = (0, 5.4 + pose.get("bob", 0.0), -o["torso"][2] * 0.7)
+    pts = chain(rig, pose, root, 5, 1.35, lambda k: -16 - 12 * k, lambda k: -44 + 12 * k)
+    rig.tube(pts, [1.6, 1.45, 1.2, 0.95, 0.75, 0.6], pal["skin"], bias=-0.3, group="tail")
+    d = _norm(add(pts[-1], mul(pts[-2], -1)))
+    up = _norm(add((0, 1, 0), mul(d, 0.6)))
+    p = pts[-1]
+    rig.poly([add(p, mul(d, -1.4)), add(p, mul(up, 3.6), mul(d, 1.2)), add(p, mul(up, 1.4), mul(d, 1.5)), add(p, mul(d, 1.0)), add(p, (0, -1.8, 0), mul(d, 1.8)), add(p, (0, -0.6, 0), mul(d, -0.4))],
+             (pal["fin"][0],) * 2, bias=-0.25, group="tail", shade=False)
+
+
+# Cauri: besouro do deserto. Casco nas costas, placa no ombro, elmo natural com chifre.
+def beetle_shell(rig, pose):
+    o, pal = rig.o, rig.o["pal"]
+    y, tz = 7.6 + pose.get("bob", 0.0), o["torso"][2]
+    back = rig.facing_cam((0, 0, -1))
+    c, ax = (0, y, -tz * 1.05), (4.9, 5.2, 3.3)
+    shell = rig.ellipsoid(c, ax, pal["shell"], bias=4.4 if back > 0 else -1.2, group="shell")       # de costas cobre braço e quadril
+    rim = rig.ellipsoid(add(c, (0, -0.25, -0.1)), (ax[0] + 0.55, ax[1] + 0.45, ax[2] + 0.2), pal["rim"], group="shell")
+    rim.depth = shell.depth - 0.01                              # friso por baixo, em qualquer inclinação
+    if back > 0.05:
+        def on(u, v):                                           # ponto do casco: u = lado, v = altura
+            return (c[0] + ax[0] * u, c[1] + ax[1] * v, c[2] - ax[2] * math.sqrt(max(0.0, 1 - u * u - v * v)))
+        first = len(rig.out)
+        seam = [on(0, 0.95 - 0.27 * k) for k in range(8)]       # risca do meio: as duas asas do besouro
+        for p, q in zip(seam, seam[1:]):
+            rig.capsule(p, q, 0.42, (pal["shell"][1],) * 2, group="shell")
+        for u, v in ((0.42, 0.42), (-0.42, 0.42), (0.5, -0.12), (-0.5, -0.12)):
+            rig.ellipsoid(on(u, v), (0.85, 0.85, 0.6), (pal["rim"][0],) * 2, group="shell", shade=False)
+        for sh in rig.out[first:]:
+            sh.depth = shell.depth + 0.01
+
+
+def shell_plates(rig, pose):
+    """Ombreira e braçadeira da mesma carapaça."""
+    o, pal = rig.o, rig.o["pal"]
+    for side in (-1, 1):
+        s = add(rig.shoulder(pose, side), (side * 0.55, 0.1, 0))
+        rig.ellipsoid(add(s, (0, -0.55, 0)), (1.75, 1.35, 1.75), (pal["rim"][0],) * 2, bias=2.4, group="pauldron%d" % side, shade=False)
+        rig.ellipsoid(s, (1.75, 1.4, 1.75), pal["shell"], bias=2.5, group="pauldron%d" % side)
+        h, e = rig.hands[side], rig.elbows[side]
+        rig.capsule(_lerp(h, e, 0.45), _lerp(h, e, 0.85), o["arm_r"] + 0.15, pal["shell"], bias=0.9, group="arm%d" % side)
+
+
+def horned_dome(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    dome = rig.ellipsoid((0, hy + r * 0.24, -r * 0.14), (r * 1.08, r * 0.96, r * 1.06), pal["shell"], head_off=0.02, group="dome")
+    if rig._face_visible():
+        dome.minus = (rig.P((0, hy - r * 0.5, r * 0.62)), r * 0.86, r * 0.72)
+
+    def horn(a, b, tip, radii, group, off):
+        curve(rig, a, _lerp(a, b, k), _lerp(a, tip, k), radii, pal["horn"], group=group, head_off=off)
+    horn((0, hy + r * 0.66, r * 0.72), (0, hy + r * 1.35, r * 1.15), (0, hy + r * 1.95, r * 0.72), (1.25, 0.95, 0.4), "horn", 0.3)     # sobe da testa e curva para a frente
+    for side in (-1, 1):                                        # dois chifres menores na borda
+        horn((side * r * 0.78, hy + r * 0.6, 0), (side * r * 1.22, hy + r * 0.95, 0.2), (side * r * 1.12, hy + r * 1.35, 0.4), (0.8, 0.6, 0.32), "hornl%d" % side, 0.2)
+
+
+# Verdanos: gente do bosque. Galhada com folha, juba de folhas e manto de folhas.
+def leaf(rig, a, b, w, col, **kw):
+    """Folha chapada de a (cabo) até b (ponta), virada para a câmera."""
+    (ax, ay), (bx, by) = rig.P(a), rig.P(b)
+    n = math.hypot(bx - ax, by - ay) or 1.0
+    ux, uy = (bx - ax) / n, (by - ay) / n
+    first = rig.capsule(a, b, 0.4, col, **kw)                   # só dá a profundidade
+    rig.out.pop()
+    pts = [(ax, ay)] + [(ax + ux * n * t + s * -uy * w * k, ay + uy * n * t + s * ux * w * k)
+                        for s, seq in ((1, ((0.28, 0.85), (0.55, 1.0), (0.82, 0.55))), (0, ((1.0, 0),)), (-1, ((0.82, 0.55), (0.55, 1.0), (0.28, 0.85))))
+                        for t, k in seq]
+    rig.out.append(Poly(pts, (col[0], col[0]), first.depth, group=kw.get("group"), shade=False))
+
+
+def antlers(rig, pose):
+    r, hy, pal, size = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    for side in (-1, 1):
+        def at(x, y, z):                                        # ponto da galhada, medido da raiz dela
+            return (side * r * (0.42 + (x - 0.42) * size), hy + r * (0.8 + (y - 0.8) * size), z)
+        g = "antler%d" % side
+        curve(rig, at(0.42, 0.8, 0.2), at(1.05, 1.35, -0.4), at(0.98, 2.15, 0.2), (0.8, 0.72, 0.4), pal["horn"], group=g, head_off=0.25)
+        curve(rig, at(0.82, 1.38, -0.2), at(1.35, 1.4, -0.2), at(1.5, 1.8, 0.2), (0.62, 0.55, 0.36), pal["horn"], group=g, head_off=0.24)
+        curve(rig, at(0.7, 1.2, 0.0), at(0.5, 1.45, 0.6), at(0.45, 1.8, 0.9), (0.55, 0.5, 0.34), pal["horn"], group=g, head_off=0.26)
+        t = at(1.5, 1.75, 0.2)
+        leaf(rig, t, add(t, (side * 1.0, -3.6, 0), swing(rig, pose, 0.06, 0.7)), 1.0, pal["leaf"], group=g + "l", head_off=0.3)
+
+
+LEAF_MANE = [(az, -0.1) for az in (180, -138, 138, -96, 96)] + [(az, 0.38) for az in (-160, 160, -115, 115)] + [(-46, 0.92), (50, 0.86), (6, 0.98)]
+
+
+def leaf_mane(rig, pose):
+    """Cabelo de folhas: a camada de baixo cai na nuca e atrás da orelha, a de cima cobre o alto."""
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    cap = rig.ellipsoid((0, hy + r * 0.3, -r * 0.16), (r * 1.04, r * 0.88, r * 1.02), pal["leaf"], head_off=0.02, group="mane")
+    if rig._face_visible():
+        cap.minus = (rig.P((0, hy - r * 0.42, r * 0.62)), r * 0.86, r * 0.76)
+    for k, (az, y) in enumerate(LEAF_MANE):
+        t = math.radians(az)
+        d = (math.sin(t), 0.0, math.cos(t))
+        a = (d[0] * r * 0.85, hy + r * (y + 0.45), d[2] * r * 0.85)
+        long = 0.75 if y < 0.8 else 0.5                         # franja mais curta: acaba acima do olho
+        b = add((d[0] * r * 2 * long, hy + r * (y - long), d[2] * r * 1.8 * long), swing(rig, pose, 0.05, 0.8))
+        leaf(rig, a, b, 2.0 * long / 0.75, pal["leaf2" if y < 0 else "leaf"], group="mane%d" % k,
+             head_off=(0.06 if y < 0 else 0.1) if rig.facing_cam(d) > 0.05 else -0.5)
+    for side in (-1, 1):                                        # orelha: uma folha deitada
+        a = (side * r * 0.82, hy + r * 0.02, r * 0.1)
+        leaf(rig, a, add(a, (side * r * 0.95, -r * 0.32, 0), swing(rig, pose, 0.05, 0.8)), 1.3, pal["leaf2"], group="lear%d" % side, head_off=0.12)
+
+
+def leaf_mantle(rig, pose):
+    """Colar de folhas largas sobre o peito e os ombros."""
+    o, pal = rig.o, rig.o["pal"]
+    y, (tx, _, tz) = o["shoulder"][1] + 0.5 + pose.get("bob", 0.0), o["torso"]
+    lift = pose.get("cloth", (0.05, 0, 0, 0))[0]
+    for k in range(8):
+        t = math.tau * k / 8
+        s, c = math.sin(t), math.cos(t)
+        a = (s * tx * 0.55, y, c * tz * 0.6)
+        b = (s * tx * 1.32, y - 3.1 + 1.2 * lift * (1 - c) / 2, c * tz * 1.45 - lift * (1 - c))
+        seen = rig.facing_cam((s, 0, c))
+        leaf(rig, a, b, 2.0, pal["leaf2" if k % 2 else "mantle"], group="mantle%d" % k, bias=(2.6 if k % 2 else 2.7) if seen > 0 else -1.0)
+
+
+# Âmbaro: a seiva dele escorre e endurece. Cabeleira de resina, casca na pele e veio dourado.
+RESIN_DROPS = ((-28, 0.46), (-88, -0.95), (90, -0.4), (-128, -0.45), (126, -1.2), (-166, -1.35), (166, -0.6))
+RESIN_FRINGE = ((-0.66, 0.3), (-0.1, 0.42), (0.46, 0.26))      # mechas da testa: (lado, até onde descem)
+
+
+def resin_hair(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    res = pal["resin"]
+    dome = rig.ellipsoid((0, hy + r * 0.34, -r * 0.16), (r * 1.12, r * 1.02, r * 1.1), res, head_off=0.02, group="resin")
+    hairline(rig, dome, -0.62, 0.8, 0.84)
+    for az, y in RESIN_DROPS:                                   # gotas de comprimento diferente em volta da cabeça
+        t = math.radians(az)
+        d = (math.sin(t), 0.0, math.cos(t))
+        a, b = (d[0] * r * 0.95, hy + r * 0.7, d[2] * r * 0.95), (d[0] * r * 1.02, hy + r * y, d[2] * r * 1.02)
+        off = 0.08 if rig.facing_cam(d) > -0.05 else -0.45
+        rig.capsule(a, b, 0.75, (res[0], res[0]), head_off=off, group="resin")
+        rig.ellipsoid(b, (1.45, 1.6, 1.45), (res[0], res[1]), head_off=off + 0.01, group="resin")
+    for x, y, z, w in ((-0.55, 0.92, 0.4, 0.75), (-0.2, 1.14, 0.35, 0.55), (0.5, 0.7, -0.85, 0.75), (0.2, 0.98, -0.85, 0.55)):
+        if rig.facing_cam((0, 0, z)) > 0:                       # brilho: dentro da resina a luz passa
+            rig.ellipsoid((x * r, hy + y * r, z * r), (w, w, w), (pal["shine"][0],) * 2, head_off=0.3, group="resin", shade=False)
+    if rig.facing_cam((0, 0, -1)) > 0.05:                       # miolo claro com um inseto preso
+        rig.ellipsoid((0.3, hy + r * 0.12, -r), (r * 0.6, r * 0.5, 0.5), (pal["mark"][0],) * 2, head_off=0.25, group="resin", shade=False)
+        px = 1.0 / RES
+        rig.dots([(0.3 + x * px, hy + r * 0.12 + y * px, -r) for x, y in ((-1, -1), (0, -1), (0, 0), (1, 0), (1, 1))], pal["bark"][1], head_off=0.35)
+    if rig._face_visible():                                     # franja: a resina sai do topo e para em gota acima do olho
+        for x, y in RESIN_FRINGE:
+            a, b = (x * r * 0.5, hy + r * 1.02, r * 0.3), (x * r * 1.05, hy + r * y, r * 0.86)
+            curve(rig, a, add(_lerp(a, b, 0.5), (0, 0.5, 0.9)), b, (1.5, 1.25, 0.8), (res[0], res[0]), group="resin", head_off=0.2)
+            rig.ellipsoid(b, (1.15, 1.2, 1.0), res, head_off=0.22, group="resin")
+    rig.ellipsoid((0, hy + r * 1.12, -r * 0.1), (r * 0.62, r * 0.42, r * 0.6), res, head_off=0.14, group="resin")       # olho d'água da resina
+    top, sw = (0, hy + r * 1.38, -r * 0.1), swing(rig, pose, 0.07, 1.4)
+    tip = add(top, (0, 2.3 * rig.o["peca"], 0), mul(sw, 0.5))
+    rig.capsule(top, tip, 0.42, (pal["leaf"][1],) * 2, head_off=0.33, group="sprout")
+    for side, L in ((-1, 3.0), (1, 3.7)):                       # broto: talo e duas folhas
+        leaf(rig, tip, add(tip, (side * L * rig.o["peca"], 1.1, 0), sw), 1.25, pal["leaf" if side < 0 else "leaf2"], group="sprout%d" % side, head_off=0.36)
+
+
+def bark_shoulders(rig, pose):
+    """Nó de madeira no ombro, com uma gota de resina."""
+    pal = rig.o["pal"]
+    for side in (-1, 1):
+        c = add(rig.shoulder(pose, side), (side * 0.7, 0.1, 0))
+        rig.ellipsoid(c, (1.6, 1.4, 1.6), pal["bark"], bias=2.4, group="knot%d" % side)
+        rig.ellipsoid(add(c, (side * 0.4, -1.1, 0.4)), (0.85, 1.1, 0.85), pal["resin"], bias=2.6, group="knot%d" % side)
+
+
+def apron(rig, pose):
+    """Avental de boticário."""
+    o, pal = rig.o, rig.o["pal"]
+    ty, (tx, tyr, tz) = o["torso_y"] + pose.get("bob", 0.0), o["torso"]
+    if rig.facing_cam((0, 0, 1)) > 0:
+        c = pal["apron"]
+        rig.poly([(-tx * 0.5, ty + tyr * 0.55, tz * 0.9), (tx * 0.5, ty + tyr * 0.55, tz * 0.9), (tx * 0.62, ty - tyr * 0.5, tz * 1.1), (tx * 0.6, ty - tyr * 1.35, tz * 1.2),
+                  (-tx * 0.6, ty - tyr * 1.35, tz * 1.2), (-tx * 0.62, ty - tyr * 0.5, tz * 1.1)], (c[0], c[0]), bias=0.7, group="apron", shade=False)
+        rig.capsule((-tx * 0.6, ty - tyr * 0.55, tz * 1.15), (tx * 0.6, ty - tyr * 0.55, tz * 1.15), 0.42, (c[1], c[1]), bias=0.8, group="apron")
+
+
+# Cinzento: morcego. Orelha enorme aberta para o lado, olho pálido e capa em pontas.
+def bat_ears(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    sw = swing(rig, pose, 0.05, 0.9)
+    for side in (-1, 1):
+        def ear(k, z):
+            pts = ((0.42, 0.72), (0.72, 1.5), (1.62, 1.86), (1.5, 1.05), (1.18, 0.42), (0.92, -0.05))
+            m, k = (0.9, 0.62), k * rig.o["peca"]
+            return [add((side * r * (m[0] + (x - m[0]) * k), hy + r * (m[1] + (y - m[1]) * k), z), mul(sw, max(0.0, y - 0.6))) for x, y in pts]
+        front = rig.facing_cam((0, 0, 1)) > 0
+        rig.poly(ear(1.0, -0.4), pal["skin"] if front else (pal["skin"][1],) * 2, head_off=-0.1, group="bear%d" % side, shade=False)
+        if front:
+            rig.poly(ear(0.62, 0.1), (pal["ear"][0],) * 2, head_off=-0.05, group="bear%d" % side, shade=False)
+
+
+def night_mask(rig, pose):
+    """Mancha escura em volta dos olhos: neles a luz fica."""
+    face_mask(rig, "mask", -0.16, 0.24, 0.84)
+
+
+def torn_cape(rig, pose):
+    """Capa curta com a barra em pontas, como asa fechada."""
+    o, col = rig.o, rig.o["pal"]["cape"]
+    top = o["shoulder"][1] + 0.7 + pose.get("bob", 0.0)
+    tx, _, tz = o["torso"]
+    lift, sway, flap, ph = pose.get("cloth", (0.05, 0.0, 0.1, 0.0))
+    back = rig.facing_cam((0, 0, -1)) > 0
+    n = 12
+    def at(j, long):
+        u = j / n
+        t = math.radians(70 + 220 * u)
+        s, c = math.sin(t), math.cos(t)
+        k = (1 - c) / 2
+        y = 1.7 if long else 4.4
+        w = flap * math.sin(ph + 5 * u)
+        return ((s * tx * 0.85, top, c * tz * 0.95),
+                (s * tx * 1.75 + sway * 0.8 * k + 0.4 * w, y + 3.4 * lift * k, c * tz * 1.55 - 5.0 * lift * k - 0.9 + 0.4 * w))
+    for j in range(n):
+        (a, b), (c, d) = at(j, j % 2 == 0), at(j + 1, j % 2 == 1)
+        rig.poly([a, c, d, b], (col[j // 2 % 2],) * 2, bias=4.3 if back else -1.6, group="cape", shade=False)
+    for k in range(12):                                         # gola alta
+        t = math.tau * k / 12
+        s, c = math.sin(t), math.cos(t)
+        rig.ellipsoid((s * tx * 0.72, top + 0.1, c * tz * 0.85), (1.05, 0.9, 1.0), (col[1],) * 2, bias=4.5 if (c < -0.2 and rig.F.world((s, 0, c))[2] > 0) else 0.6, group="collar", shade=False)
+
+
+# Glaciani: gelo que cresce no corpo. Coroa de cristais, ombro de cristal e gola de pele.
+def shard(rig, a, b, w, pal, **kw):
+    """Cristal: losango comprido com a face esquerda clara e a direita na sombra."""
+    (ax, ay), (bx, by) = rig.P(a), rig.P(b)
+    ref = rig.capsule(a, b, 0.4, pal["ice"], **kw)
+    rig.out.pop()
+    n = math.hypot(bx - ax, by - ay) or 1.0
+    nx, ny = -(by - ay) / n, (bx - ax) / n
+    if nx > 0:
+        nx, ny = -nx, -ny
+    m = (ax + (bx - ax) * 0.62, ay + (by - ay) * 0.62)
+    for s, col in ((-1, pal["ice"][1]), (1, pal["ice"][0])):
+        rig.out.append(Poly([(ax, ay), (ax + s * nx * w * 0.7, ay + s * ny * w * 0.7), (m[0] + s * nx * w, m[1] + s * ny * w), (bx, by)], (col, col), ref.depth + 0.005 * s,
+                            group=kw.get("group"), shade=False))
+
+
+ICE_CROWN = ((0, 0.62, 0.1, 5.4, 1.35), (-26, 0.6, -0.1, 4.6, 1.25), (26, 0.6, -0.1, 4.6, 1.25), (-54, 0.58, -0.3, 3.8, 1.15), (54, 0.58, -0.3, 3.8, 1.15))
+
+
+def ice_crown(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    cap = rig.ellipsoid((0, hy + r * 0.34, -r * 0.18), (r * 1.05, r * 0.88, r * 1.04), (pal["ice"][1], pal["deep"][0]), head_off=0.02, group="icecap")
+    if rig._face_visible():
+        cap.minus = (rig.P((0, hy - r * 0.4, r * 0.62)), r * 0.86, r * 0.8)
+    for k, (ang, k0, z, L, w) in enumerate(ICE_CROWN):          # leque de pé, da testa às têmporas
+        L *= rig.o["peca"]
+        t = math.radians(ang)
+        a = (math.sin(t) * r * k0, hy + math.cos(t) * r * k0, z * r + 1.2)
+        shard(rig, a, add(a, (math.sin(t) * (L + 1.2), math.cos(t) * (L + 1.2), -0.9)), w, pal, head_off=0.24 - 0.02 * k, group="ice%d" % k)
+    for k, (x, y, L) in enumerate(((-0.45, 0.35, 4.2), (0.45, 0.35, 4.2), (0, 0.0, 4.6), (-0.7, -0.2, 3.4), (0.7, -0.2, 3.4))):    # atrás: pontas caindo na nuca
+        a = (x * r, hy + y * r, -r * 0.82)
+        shard(rig, a, add(a, (x * 1.6, -L * 0.75, -L * 0.45)), 1.25, pal, head_off=0.1 + 0.02 * k if rig.facing_cam((0, 0, -1)) > -0.2 else -0.4, group="iceb%d" % k)
+
+
+def ice_shoulders(rig, pose):
+    pal = rig.o["pal"]
+    for side in (-1, 1):
+        s = add(rig.shoulder(pose, side), (side * 0.6, 0.2, 0))
+        for k, (dx, dy) in enumerate(((2.9, 1.5), (1.5, 2.9))):
+            shard(rig, s, add(s, (side * dx, dy, -0.5)), 0.95, pal, bias=2.4 + 0.1 * k, group="ish%d%d" % (side, k))
+
+
+def fur_collar(rig, pose):
+    o, col = rig.o, rig.o["pal"]["fur"]
+    y, (tx, _, tz) = o["shoulder"][1] - 0.2 + pose.get("bob", 0.0), o["torso"]
+    for k in range(14):
+        t = math.tau * k / 14
+        s, c = math.sin(t), math.cos(t)
+        over = c < -0.2 and rig.F.world((s, 0, c))[2] > 0
+        rig.ellipsoid((s * tx * 0.98, y - 0.5 * c - 0.35 * (k % 2), c * tz * 1.12), (1.5, 1.25, 1.35), (col[k % 2],) * 2, bias=4.5 if over else 2.3, group="fur", shade=False)
+
+
+# Lunari: a lua acima da cabeça, cabelo comprido de prata e manto de estrelas.
+def moon_crest(rig, pose):
+    """Lua crescente que paira sobre a cabeça e se atrasa do corpo; fica de frente para a câmera."""
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    c = add((0, hy + r * (1.28 + 0.78 * rig.o["peca"]), 0), swing(rig, pose, 0.1, 1.6), (0, 0.35 * math.cos(pose.get("breath", 0.0)), 0))
+    R = r * 0.78 * rig.o["peca"]
+    moon = rig.ellipsoid(c, (R, R, R), (pal["moon"][0],) * 2, head_off=0.3, group="moon", shade=False)
+    moon.ry = moon.rx
+    moon.minus = (tuple(p + q for p, q in zip(moon.c, (R * 0.42, -R * 0.34))), R * 0.84, R * 0.84)      # a sombra que faz o crescente
+
+
+SILVER_LOCKS = ((-0.78, 1.35, 1.35), (0.76, 1.55, 1.35), (-0.34, 1.95, 1.5), (0.34, 1.75, 1.5), (0.0, 2.2, 1.4))      # (lado, comprimento, grossura)
+
+
+def silver_hair(rig, pose):
+    """Cabeleira de prata: cobre o topo, abre numa risca sobre a testa e cai em mechas até a cintura."""
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    col, wd = pal["mane"], hair_wind(pose)
+    cap = rig.ellipsoid((0, hy + r * 0.28, -r * 0.16), (r * 1.1, r * 1.0, r * 1.08), col, head_off=0.02, group="mane")
+    hairline(rig, cap, -0.62, 0.8, 0.84)
+    if rig._face_visible():
+        for x, y, w in ((-0.7, 0.0, 1.0), (-0.42, 0.2, 0.9), (0.72, -0.02, 1.0), (0.5, 0.16, 0.9), (0.08, 0.26, 0.8)):    # da risca às têmporas
+            curve(rig, (-r * 0.08, hy + r * 1.08, r * 0.2), (x * r * 0.6, hy + r * 0.86, r * 0.75), (x * r, hy + r * y, r * 0.8), (0.8, w, 0.4), (col[0], col[0]), group="mane", head_off=0.16)
+        rig.capsule((-r * 0.08, hy + r * 1.1, r * 0.2), (-r * 0.08, hy + r * 0.72, r * 0.72), 0.36, (col[1],) * 2, head_off=0.3, group="mane")       # a risca
+    for side in (-1, 1):                                        # cortina de cada lado do rosto
+        a, b = (side * r * 0.94, hy + r * 0.2, 0.1), add((side * r * 0.98, hy - r * 1.45, 0.3), mul(wd, 0.6))
+        curve(rig, a, _lerp(a, b, 0.5), b, (1.35, 1.25, 0.6), col, group="lock%d" % side, head_off=0.06)
+    back = rig.facing_cam((0, 0, -1)) > 0
+    off = 0.1 if back else -6.0                                 # de frente, sempre atrás do corpo inteiro
+    for k, (x, y, w) in enumerate(SILVER_LOCKS):                # mechas: pontas soltas de comprimento diferente
+        a = (x * r * 0.5, hy + r * 0.75, -r * 0.72)
+        b = add((x * r * 1.05, hy - r * y, -r * 0.78), mul(wd, 0.7 + 0.1 * k))
+        curve(rig, a, (x * r * 1.25, hy - r * 0.35, -r * 1.1), b, (w * 0.8, w, 0.45), (col[0], col[0]), group="mane", head_off=off)
+        if back and k != 1:                                     # sombra entre uma mecha e a outra: dá o volume
+            d = (w * 0.86, 0, 0)
+            curve(rig, add(_lerp(a, b, 0.12 + 0.16 * (k % 3)), d, (0, 0, -r * 0.25)), add((x * r * 1.25, hy - r * 0.35, -r * 1.1), d), add(b, (w * 0.3, 1.2, 0)), (0.3, 0.42, 0.3), (col[1], col[1]), group="mane", head_off=off + 0.12)
+
+
+# ─── Os outros povos: corpo próprio no lugar do humano ───────────────────────
+def placa(rig, c, pts, col, **kw):
+    """Peça chata virada para a câmera: pts = (x, y) na tela, medidos do ponto c."""
+    x, y = rig.P(c)
+    ref = rig.capsule(c, add(c, (0, 0.01, 0)), 0.4, col, **kw)       # só dá a profundidade
+    rig.out.pop()
+    sh = Poly([(x + p, y - q) for p, q in pts], (col[0], col[0]), ref.depth, group=kw.get("group"), shade=False)
+    rig.out.append(sh)
+    return sh
+
+
+def risco(rig, pts, col, r=0.34, **kw):
+    """Linha fina e chapada pelos pontos (rachadura, costura, pintura)."""
+    for p, q in zip(pts, pts[1:]):
+        rig.capsule(p, q, r, (col, col), shade=False, **kw)
+
+
+def rachaduras(key, linhas, corpo=(), r=0.34):
+    """Fendas: linhas na cabeça (em raios dela) e no tronco, só do lado que a câmera vê."""
+    def fn(rig, pose):
+        R, hy, col, (tx, ty, tz) = rig.o["head_r"], rig.head_c[1], rig.o["pal"][key][0], rig.o["torso"]
+        for pts in linhas:
+            if rig.facing_cam(_norm(pts[len(pts) // 2])) > 0.25:
+                risco(rig, [(x * R, hy + y * R, z * R) for x, y, z in pts], col, r, head_off=0.12, group="fenda")
+        y0 = rig.o["torso_y"] + pose.get("bob", 0.0)
+        for pts in corpo:
+            if rig.facing_cam(_norm(pts[len(pts) // 2])) > 0.25:
+                risco(rig, [(x * tx, y0 + y * ty, z * tz) for x, y, z in pts], col, r, bias=1.2, group="fenda")
+    return fn
+
+
+def faixa_braco(key, a=0.5, b=0.6, sobra=0.12):
+    """Anel no antebraço (pulseira, pintura, fenda de luz)."""
+    def fn(rig, pose):
+        col = rig.o["pal"][key]
+        for side, h in rig.hands.items():
+            e = rig.elbows[side]
+            rig.capsule(_lerp(h, e, a), _lerp(h, e, b), rig.o["arm_r"] + sobra, col, bias=0.9, group="arm%d" % side)
+    return fn
+
+
+def saiote(key, n=12, topo=1.35, barra=2.2, ponta=1.1, larg=1.18):
+    """Saia de tiras da cintura para baixo, com a barra em pontas."""
+    def fn(rig, pose):
+        o, col = rig.o, rig.o["pal"][key]
+        (tx, ty, tz), bob = o["torso"], pose.get("bob", 0.0)
+        lift, sway, flap, ph = pose.get("cloth", (0.05, 0.0, 0.1, 0.0))
+        y0 = o["torso_y"] - topo + bob
+
+        def at(j):
+            t = math.tau * j / n
+            s, c = math.sin(t), math.cos(t)
+            k = (1 - c) / 2
+            return (s * tx * 0.94, y0, c * tz * 0.94), (s * tx * larg + sway * 0.6 * k, barra + (ponta if j % 2 else 0.0) + 2.4 * lift * k, c * tz * larg * 1.1 - 3.0 * lift * k + 0.25 * flap * math.sin(ph + t))
+        for j in range(n):
+            (a, b), (c, d) = at(j), at(j + 1)
+            t = math.tau * (j + 0.5) / n
+            rig.poly([a, c, d, b], (col[j // 2 % 2],) * 2, bias=0.9 if rig.facing_cam((math.sin(t), 0, math.cos(t))) > 0 else -1.0, group="saiote", shade=False)
+    return fn
+
+
+# Musgari: monte de musgo que anda. Musgo cai da cabeça e dos ombros, cogumelos no alto, pé de raiz.
+MUSGO = [(az, L, w) for az, L, w in ((180, 2.0, 1.5), (-150, 1.75, 1.4), (150, 1.85, 1.4), (-118, 1.95, 1.5), (118, 1.7, 1.5), (-86, 1.55, 1.35), (86, 1.8, 1.35))]
+
+
+def musgo_cabeca(rig, pose):
+    r, hy, pal, sw = rig.o["head_r"], rig.head_c[1], rig.o["pal"], swing(rig, pose, 0.06, 1.0)
+    m, claro = pal["musgo"], pal["broto"]
+    dome = rig.ellipsoid((0, hy + r * 0.36, -r * 0.12), (r * 1.24, r * 0.98, r * 1.2), m, head_off=0.02, group="musgo")
+    hairline(rig, dome, -0.5, 0.74, 0.74)
+    for k, (az, L, w) in enumerate(MUSGO):                     # tufos compridos em volta
+        t = math.radians(az)
+        d = (math.sin(t), 0.0, math.cos(t))
+        a = (d[0] * r * 1.0, hy + r * 0.42, d[2] * r * 1.0)
+        b = add((d[0] * r * 1.18, hy + r * (0.42 - L), d[2] * r * 1.12), sw)
+        curve(rig, a, add(_lerp(a, b, 0.5), (d[0] * 0.7, 0, d[2] * 0.7)), b, (w, w * 1.05, 0.5), (m[k % 2],) * 2, group="musgo%d" % k, head_off=0.07 if rig.facing_cam(d) > -0.05 else -0.45)
+    if rig._face_visible():                                     # franja e barba de musgo: do rosto só sobra a fresta dos olhos
+        for x, y, w in ((-0.68, 0.34, 1.0), (-0.24, 0.46, 1.0), (0.22, 0.38, 1.0), (0.66, 0.4, 1.0)):
+            curve(rig, (x * r * 0.7, hy + r * 0.95, r * 0.4), (x * r, hy + r * 0.72, r * 0.86), (x * r, hy + r * y, r * 0.92), (1.2, w, 0.55), (m[0],) * 2, group="musgo", head_off=0.2)
+        for x, L in ((-0.5, 0.8), (0.5, 0.75), (-0.17, 1.12), (0.19, 0.98)):
+            a = (x * r, hy - r * 0.74, r * 0.72)
+            curve(rig, a, add(a, (0, -r * L * 0.5, 0.5)), add(a, (x * 0.3, -r * L, 0.2), mul(sw, 0.5)), (1.15, 0.95, 0.42), (m[0 if abs(x) < 0.3 else 1],) * 2, group="barba", head_off=0.22)
+    for x, y, z, w in ((-0.62, 0.86, 0.3, 1.25), (0.1, 1.16, 0.1, 1.0), (0.7, 0.6, -0.6, 1.3), (-0.3, 0.7, -0.9, 1.3), (0.3, 0.2, -1.05, 0.95)):
+        if rig.facing_cam((x * 0.4, 0.2, z)) > -0.05:            # musgo novo, mais claro
+            rig.ellipsoid((x * r, hy + y * r, z * r), (w, w * 0.72, w), (claro[0],) * 2, head_off=0.24, group="musgo", shade=False)
+
+
+def cogumelos(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    sw = swing(rig, pose, 0.07, 0.8)
+    for i, (x, z, h, w) in enumerate(((0.36, 0.0, 3.6, 2.5), (-0.34, -0.1, 2.0, 1.75), (0.95, -0.2, 1.3, 1.3))):
+        a = (x * r, hy + r * (1.18 - 0.42 * abs(x)), z * r)
+        t = add(a, (x * 0.8, h * k, 0), mul(sw, 0.6))
+        rig.capsule(a, t, 0.62 if i else 0.75, pal["talo"], head_off=0.28, group="cog%d" % i)
+        cap = rig.ellipsoid(t, (w * k, w * 0.8 * k, w * k), pal["chapeu"], head_off=0.3, group="cog%d" % i)
+        x0, y0 = rig.P(t)
+        cap.minus = ((x0, y0 + w * k * 0.98), w * k * 1.3, w * k * 0.72)       # a parte de baixo do chapéu é cortada
+        if w > 1.5:
+            rig.dots([add(t, (-w * 0.4, w * 0.35, 0)), add(t, (w * 0.35, w * 0.42, 0))], pal["talo"][0], head_off=0.32)
+
+
+def musgo_corpo(rig, pose):
+    """Manto de musgo: mechas de comprimento diferente dos ombros ao quadril."""
+    o, m = rig.o, rig.o["pal"]["musgo"]
+    y, (tx, _, tz) = o["shoulder"][1] + 0.2 + pose.get("bob", 0.0), o["torso"]
+    lift = pose.get("cloth", (0.05, 0, 0, 0))[0]
+    for k in range(12):
+        t = math.tau * k / 12
+        s, c = math.sin(t), math.cos(t)
+        L = (4.6, 3.2, 5.2, 3.8)[k % 4]
+        a, b = (s * tx * 0.8, y, c * tz * 0.8), (s * tx * 1.26, y - L + 2.0 * lift * (1 - c), c * tz * 1.42 - lift * (1 - c) * 1.5)
+        rig.tube([a, _lerp(a, b, 0.55), b], [1.1, 1.15, 0.45], (m[k % 2],) * 2, bias=(2.4 + 0.1 * (k % 2)) if rig.facing_cam((s, 0, c)) > 0 else -1.0, group="manto%d" % k)
+
+
+def pe_raiz(rig, pose):
+    legs(rig, pose)
+    o, col = rig.o, rig.o["pal"]["boots"]
+    for side in (-1, 1):
+        stride, lift = pose.get("leg_r" if side > 0 else "leg_l", (0.0, 0.0))
+        x = side * o["hip_x"]
+        for dx, dz in ((side * 1.5, 0.9), (side * 0.5, 2.1), (-side * 0.5, 1.9)):
+            rig.capsule((x, 0.9 + lift, stride + 0.4), (x + dx, 0.35 + lift, stride + dz), 0.45, col, group="legs")
+
+
+# Pedrino: bloco de granito que anda. Cabeça e ombro de rocha facetada e um veio de cristal que brota de um lado.
+ROCHA = ((-1.02, 0.62), (-0.66, 1.12), (0.1, 1.2), (0.78, 1.0), (1.1, 0.42), (1.14, -0.4), (0.78, -0.98), (-0.74, -0.98), (-1.14, -0.44), (-1.16, 0.2))
+
+
+def rocha_cabeca(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    c, p = (0, hy, 0), pal["rocha"]
+    S = lambda pts: [(x * r, y * r) for x, y in pts]
+    frente = rig._face_visible()
+    base = placa(rig, c, S(ROCHA), (p[0],), head_off=-0.05 if frente else 0.05, group="rocha")
+    lado = placa(rig, c, S(((0.78, 1.0), (1.1, 0.42), (1.14, -0.4), (0.78, -0.98), (0.5, -0.98), (0.72, -0.2), (0.5, 0.5))), (p[1],), head_off=0, group="rocha")
+    lado.depth = base.depth + 0.01                              # face da direita na sombra
+    if frente:                                                  # testa: laje saliente que faz a sombra do olhar
+        placa(rig, (0, hy, r * 0.8), S(((-1.0, 0.14), (-1.0, 0.62), (-0.64, 1.12), (0.1, 1.2), (0.78, 1.0), (1.06, 0.44), (1.0, 0.14), (0.4, 0.1), (0.06, 0.26), (-0.4, 0.1))), (p[0],), head_off=0.1, group="testa")
+        placa(rig, (0, hy, r * 0.8), S(((0.8, 0.18), (0.76, 0.6), (0.76, 0.98), (1.0, 0.44), (0.96, 0.2))), (p[1],), head_off=0.11, group="testa")
+        placa(rig, (0, hy, r * 0.8), S(((-0.82, -0.5), (-0.36, -0.42), (0.36, -0.42), (0.86, -0.5), (0.6, -0.98), (-0.6, -0.98))), (p[0],), head_off=0.1, group="queixo")      # queixo quadrado
+        risco(rig, [(-0.3 * r, hy - 0.62 * r, r), (0.34 * r, hy - 0.62 * r, r)], pal["veio"][0], head_off=0.3, group="queixo")
+    else:
+        for a in (((-0.6, 0.9), (-0.2, 0.35), (-0.5, -0.2)), ((-0.2, 0.35), (0.35, 0.1), (0.2, -0.6))):
+            x, y = rig.P(c)
+            for (px, py), (qx, qy) in zip(a, a[1:]):
+                rig.out.append(Capsule((x + px * r, y - py * r), (x + qx * r, y - qy * r), 0.34, (pal["veio"][0],) * 2, base.depth + 0.02, group="veio", shade=False))
+
+
+def cristais(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], {"ice": rig.o["pal"]["cristal"]}, rig.o["peca"]
+    for i, (x, dx, dy, w) in enumerate(((-0.4, -1.2, 4.6, 1.4), (-0.72, -3.0, 3.0, 1.2), (-0.05, 0.6, 3.0, 1.1))):       # brota do lado esquerdo do topo
+        a = (x * r, hy + r * (1.0 - 0.3 * abs(x)), -r * 0.1)
+        shard(rig, a, add(a, (dx * k, dy * k, -0.3)), w, pal, head_off=0.26 - 0.02 * i, group="cri%d" % i)
+    bob = pose.get("bob", 0.0)
+    for i, (x, y, dx, dy) in enumerate(((0.35, 10.2, 2.2, 3.4), (0.0, 9.2, 0.2, 3.2), (-0.45, 8.4, -2.4, 2.0))):          # e das costas
+        a = (x * 4, y + bob, -rig.o["torso"][2] * 0.9)
+        shard(rig, a, add(a, (dx * k, dy * k, -2.0)), 1.2, pal, bias=3.4 if rig.facing_cam((0, 0, -1)) > 0 else -1.5, group="crc%d" % i)
+
+
+def rocha_corpo(rig, pose):
+    """Ombros e punhos de pedra: grandes e desiguais."""
+    o, p = rig.o, rig.o["pal"]["rocha"]
+    for side in (-1, 1):
+        g = 1.12 if side > 0 else 0.95
+        s = add(rig.shoulder(pose, side), (side * 1.1, 0.5, 0))
+        placa(rig, s, [(x * g, y * g) for x, y in ((-2.3, -0.6), (-2.0, 1.2), (-0.5, 2.1), (1.3, 1.8), (2.3, 0.4), (2.0, -1.4), (0.2, -2.0), (-1.6, -1.7))], (p[0],), bias=2.4, group="omb%d" % side)
+        placa(rig, s, [(x * g, y * g) for x, y in ((1.3, 1.8), (2.3, 0.4), (2.0, -1.4), (0.2, -2.0), (0.9, -0.4))], (p[1],), bias=2.41, group="omb%d" % side)
+        h = rig.hands[side]
+        rig.capsule(_lerp(h, rig.elbows[side], 0.1), _lerp(h, rig.elbows[side], 0.7), o["arm_r"] + 0.45, p, bias=1.6, group="arm%d" % side)
+
+
+# Ignari: brasa por baixo da pele. O alto da cabeça é fogo e a pele racha em linha de lava.
+def chama(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    sw, fase = swing(rig, pose, 0.08, 1.6), math.cos(pose.get("breath", 0.0))
+    tras = not rig._face_visible()
+    base = rig.ellipsoid((0, hy + r * 0.36, -r * 0.14), (r * 1.08, r * 0.86, r * 1.06), (pal["fogo"][1],) * 2, head_off=0.02, group="chama")
+    hairline(rig, base, -0.52, 0.84, 0.8)
+    linguas = (((-1.05, 0.1), (-1.3, 0.75), (-1.02, 1.5), (-0.78, 0.95), (-0.5, 1.75), (-0.42, 2.25), (0.0, 1.7), (0.3, 2.75), (0.52, 1.75), (0.72, 1.3), (1.1, 1.75), (1.02, 1.1), (1.24, 0.6), (1.04, 0.1), (0.7, 0.42), (0.3, 0.56), (-0.1, 0.46), (-0.6, 0.5)),
+               ((-0.86, 0.5), (-0.92, 0.95), (-0.55, 0.95), (-0.36, 1.6), (-0.05, 1.15), (0.24, 2.0), (0.42, 1.2), (0.78, 1.2), (0.86, 0.55), (0.3, 0.72), (-0.2, 0.62)),
+               ((-0.52, 0.72), (-0.3, 1.18), (0.0, 0.86), (0.18, 1.4), (0.34, 0.95), (0.52, 0.76), (0.1, 0.84)))
+    for i, (pts, cor) in enumerate(zip(linguas, (pal["fogo"][1], pal["fogo"][0], pal["miolo"][0]))):
+        q = []
+        for j, (x, y) in enumerate(pts):                        # quanto mais alto, mais a ponta atrasa e treme
+            f = max(0.0, y - 0.7)
+            alt = 0.7 + (y - 0.7) * k if y > 0.7 else (y if not tras else y - 1.0 + 0.35 * i)
+            q.append((x * r + (sw[0] + 0.35 * fase * (-1) ** j) * f, alt * r + sw[1] * f))
+        placa(rig, (0, hy, 0), q, (cor,), head_off=0.2 + 0.02 * i, group="chama")
+
+
+# Ferrugem: metal vivo. Elmo que é a própria cabeça, engrenagem no lugar da orelha e um escape nas costas.
+def cabeca_metal(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    dome = rig.ellipsoid((0, hy + r * 0.22, -r * 0.1), (r * 1.1, r * 0.98, r * 1.06), pal["chapa"], head_off=0.02, group="elmo")
+    if rig._face_visible():
+        dome.minus = (rig.P((0, hy - r * 0.3, r * 0.62)), r * 0.82, r * 0.5)
+        rig.poly([(-r * 0.66, hy - r * 0.46, r * 0.8), (r * 0.66, hy - r * 0.46, r * 0.8), (r * 0.5, hy - r * 1.04, r * 0.76), (-r * 0.5, hy - r * 1.04, r * 0.76)],
+                 (pal["chapa"][0],) * 2, head_off=0.12, group="maxilar", shade=False)       # maxilar com três frestas
+        for x in (-0.3, 0.0, 0.3):
+            risco(rig, [(x * r, hy - r * 0.56, r * 0.9), (x * r, hy - r * 0.84, r * 0.9)], pal["cano"][1], 0.3, head_off=0.3, group="maxilar")
+    for x0, y0, z0, w in ((-0.5, 0.74, 0.5, 1.25), (0.5, 0.9, 0.3, 0.9), (-0.45, 0.5, -0.9, 1.5), (0.5, -0.1, -1.0, 1.25)):
+        if rig.facing_cam((x0 * 0.5, 0.2, z0)) > 0.0:            # ferrugem comendo a chapa
+            rig.ellipsoid((x0 * r, hy + y0 * r, z0 * r), (w, w * 0.8, w), (pal["oxido"][0],) * 2, head_off=0.22, group="elmo", shade=False)
+            rig.ellipsoid((x0 * r + 0.3, hy + y0 * r - 0.5, z0 * r), (w * 0.5, w * 0.4, w * 0.5), (pal["oxido"][1],) * 2, head_off=0.23, group="elmo", shade=False)
+    crista = [(0, hy + r * 1.08, r * 0.7), (0, hy + r * 1.34, 0), (0, hy + r * 1.02, -r * 0.8)]                   # costura rebitada do alto
+    rig.tube(crista, [0.7, 0.85, 0.7], pal["cano"], group="crista", bias=0.0)
+    for sh, p in zip(rig.out[-2:], crista):
+        rig.on_head(sh, p, 0.26)
+
+
+def engrenagens(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    for side in (-1, 1):
+        c = (side * r * 1.12, hy + r * 0.12, -r * 0.05)
+        off = 0.24 if rig.facing_cam((side, 0, 0.15)) > 0 else -0.3
+        for j in range(8):                                      # oito dentes
+            t = math.tau * j / 8 + 0.2
+            d = (0, math.sin(t), math.cos(t))
+            rig.capsule(add(c, mul(d, 1.5 * k)), add(c, mul(d, 2.75 * k)), 0.7, pal["latao"], head_off=off, group="eng%d" % side)
+        rig.ellipsoid(c, (1.15, 2.1 * k, 2.1 * k), pal["latao"], head_off=off + 0.01, group="eng%d" % side)
+        rig.ellipsoid(add(c, (side * 0.5, 0, 0)), (0.7, 0.95, 0.95), (pal["cano"][1],) * 2, head_off=off + 0.02, group="eng%d" % side, shade=False)
+
+
+def canos(rig, pose):
+    """Escape curvo saindo das costas por cima do ombro."""
+    o, pal = rig.o, rig.o["pal"]
+    y, tz = o["shoulder"][1] + pose.get("bob", 0.0), o["torso"][2]
+    b = 3.0 if rig.facing_cam((0, 0, -1)) > 0 else -1.4
+    for side, h in ((-1, 7.6),):
+        h *= rig.o["peca"]
+        pts = [(side * 1.4, y - 3.4, -tz * 1.1), (side * 4.2, y - 1.0, -tz * 1.7), (side * 6.2, y + h * 0.45, -tz * 1.4), (side * 6.4, y + h, -tz * 1.3)]
+        rig.tube(pts, [0.9, 1.0, 1.0, 1.0], pal["cano"], bias=b, group="cano%d" % side)
+        rig.capsule(add(pts[-1], (-0.35, 0, 0)), add(pts[-1], (0.35, 0, 0)), 1.2, pal["oxido"], bias=b + 0.1, group="boca%d" % side)
+
+
+def chapas(rig, pose):
+    o, pal = rig.o, rig.o["pal"]
+    for side in (-1, 1):
+        s = add(rig.shoulder(pose, side), (side * 0.6, 0.1, 0))
+        rig.ellipsoid(s, (1.85, 1.5, 1.85), pal["chapa"], bias=2.5, group="omb%d" % side)
+        rig.ellipsoid(add(s, (side * 0.7, 0.5, 0.6)), (0.62, 0.55, 0.62), (pal["oxido"][0],) * 2, bias=2.7, group="omb%d" % side, shade=False)
+        h, e = rig.hands[side], rig.elbows[side]
+        rig.capsule(_lerp(h, e, 0.35), _lerp(h, e, 0.85), o["arm_r"] + 0.3, pal["chapa"], bias=0.9, group="arm%d" % side)
+
+
+# Umbrali: marcado pela Ruptura. O alto da cabeça partiu e os cacos flutuam em volta da luz.
+CACOS = (((-1.0, 1.12), ((-1.5, -1.0), (-1.8, 0.9), (-0.3, 1.9), (1.0, 0.6), (0.7, -1.3))),
+         ((-0.1, 1.86), ((-1.7, -0.7), (-0.9, 1.4), (0.7, 2.2), (1.6, 0.3), (0.4, -1.3))),
+         ((0.96, 1.36), ((-1.0, -1.2), (-1.0, 1.1), (0.7, 1.8), (1.7, 0.0), (0.7, -1.3))),
+         ((1.36, 0.5), ((-0.6, -0.8), (-0.7, 0.8), (0.5, 1.0), (1.0, -0.2))))
+
+
+def cacos(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    casco, luz = pal["casco"], pal["luz"]
+    cap = rig.ellipsoid((0, hy + r * 0.24, -r * 0.14), (r * 1.08, r * 0.94, r * 1.06), casco, head_off=0.02, group="casco")
+    hairline(rig, cap, -0.52, 0.82, 0.76)
+    q = lambda pts: [(x * r, y * r) for x, y in pts]
+    placa(rig, (0, hy, 0), q(((-0.92, 0.62), (-0.7, 1.05), (-0.36, 1.0), (-0.1, 1.36), (0.2, 1.02), (0.5, 1.18), (0.66, 0.86), (0.98, 0.66), (0.5, 0.56), (0.1, 0.78), (-0.4, 0.5))), (luz[0],), head_off=0.2, group="luz")
+    placa(rig, (0, hy, 0), q(((-0.6, 0.74), (-0.34, 0.86), (-0.08, 1.1), (0.16, 0.9), (0.5, 0.92), (0.5, 0.72), (0.1, 0.86), (-0.36, 0.66))), (luz[1],), head_off=0.21, group="luz")
+    for i, ((x, y), pts) in enumerate(CACOS):                   # cada caco paira com o seu próprio atraso
+        sw = swing(rig, pose, 0.05 + 0.02 * i, 0.7 + 0.1 * i)
+        paira = 0.3 * math.cos(pose.get("breath", 0.0) + i)
+        c = (0, hy, 0)
+        p = [(x * r + u * k + sw[0], (0.8 + (y - 0.8) * k) * r + v * k + sw[1] + paira) for u, v in pts]
+        m = [_lerp(a + (0,), b + (0,), 0.5)[:2] for a, b in zip(p, p[1:])]
+        placa(rig, c, p, (casco[0],), head_off=0.3, group="caco%d" % i)
+        placa(rig, c, [p[-1], p[-2], m[-2], p[0]], (casco[1],), head_off=0.31, group="caco%d" % i)
+
+
+def farrapo(rig, pose):
+    """Pano de andarilho: volta no pescoço e duas tiras rasgadas, na frente e nas costas."""
+    scarf(rig, pose)
+    o, col = rig.o, rig.o["pal"]["pano"]
+    y, (tx, _, tz) = o["shoulder"][1] + pose.get("bob", 0.0), o["torso"]
+    lift = pose.get("cloth", (0.05, 0, 0, 0))[0]
+    for z in (1, -1):
+        if rig.facing_cam((0, 0, z)) > 0:
+            zz = z * tz * 1.12 - (2.0 * lift if z < 0 else 0)
+            rig.poly([(-2.2, y, z * tz * 0.9), (2.2, y, z * tz * 0.9), (2.5, 3.0, zz), (1.4, 1.7, zz), (0.5, 3.2, zz), (-0.6, 2.0, zz), (-1.5, 3.4, zz), (-2.5, 2.4, zz)], (col[0],) * 2, bias=0.75, group="pano", shade=False)
+            rig.poly([(1.0, y - 1.5, z * tz), (2.2, y, z * tz * 0.9), (2.5, 3.0, zz), (1.4, 1.7, zz)], (col[1],) * 2, bias=0.76, group="pano", shade=False)
+
+
+# Velado: ninguém viu o rosto. Chapéu de disco com o véu caindo em volta até o peito.
+def veu(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    v, hem, sw, wd = pal["veu"], pal["barra"], swing(rig, pose, 0.08, 1.2), hair_wind(pose)
+    R, top, low = r * 1.36, hy + r * 0.6, hy - r * 1.75
+    fundo = rig.capsule((0, top - R * 0.86, 0), (0, low + R * 0.8, 0), R * 0.84, (v[1],) * 2, group="veu", shade=False)     # nada aparece por entre as dobras
+    fundo.depth = rig.head_depth + 3.0
+    n = 16
+    for j in range(n):
+        def at(i, y, k):
+            t = math.tau * i / n
+            s, c = math.sin(t), math.cos(t)
+            g = 0.94 + (0.2 if i % 2 else 0.08) * k
+            return add((s * R * g, y, c * R * 0.92 * g), mul(add(sw, mul(wd, 0.5)), k))
+        t = math.tau * (j + 0.5) / n
+        see = rig.facing_cam((math.sin(t), 0, math.cos(t)))
+        if see < -0.15:
+            continue
+        w = rig.F.world((math.sin(t), 0, math.cos(t)))[0]
+        cor = v[1] if w > 0.7 or j % 3 == 2 else v[0]            # dobra a cada três panos, e o lado direito na sombra
+        a, b = at(j, top, 0.0), at(j + 1, top, 0.0)
+        y0 = low + 1.1 * math.sin(3 * t + 0.6)
+        c, d = at(j + 1, y0, 1.0), at(j, y0, 1.0)
+        rig.poly([a, b, c, d], (cor, cor), head_off=0.3, group="veu", shade=False).depth = rig.head_depth + 3.2 + 0.1 * see
+        rig.poly([_lerp(a, d, 0.88), _lerp(b, c, 0.88), c, d], (hem[1] if cor == v[1] else hem[0],) * 2, group="veu", shade=False).depth = rig.head_depth + 3.3 + 0.1 * see
+
+
+def disco(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    c = (0, hy + r * 0.72, 0)
+    aba = rig.ellipsoid(c, (r * 1.78 * k, r * 0.2, r * 1.6 * k), pal["disco"], group="disco")
+    aba.depth = rig.head_depth + 3.6
+    fio = rig.ellipsoid(add(c, (0, -0.55, 0)), (r * 1.78 * k, r * 0.2, r * 1.6 * k), (pal["barra"][1],) * 2, group="disco", shade=False)
+    fio.depth = aba.depth - 0.01
+    copa = rig.ellipsoid(add(c, (0, r * 0.26, 0)), (r * 0.62, r * 0.42, r * 0.62), pal["disco"], group="copa")
+    copa.depth = aba.depth + 0.01
+    no = rig.ellipsoid(add(c, (0, r * 0.74, 0)), (0.85, 0.85, 0.85), (pal["barra"][0],) * 2, group="copa", shade=False)
+    no.depth = aba.depth + 0.02
+    if rig._face_visible():                                     # olho fechado bordado no véu: o único sinal de rosto
+        m = pal["barra"][0]
+        px, e = 1.0 / RES, (0, hy - r * 0.4, r * 1.4)
+        rig.dots([add(e, (x * px, y * px, 0)) for x, y in ((-4, 1), (-3, 0), (-2, -1), (-1, -1), (0, -1), (1, -1), (2, -1), (3, 0), (4, 1), (-4, -1), (-2, -2), (-2, -3), (0, -2), (0, -3), (2, -2), (2, -3), (4, -1))], m)
+        rig.out[-1].group = "bordado"
+        for sh in rig.out:
+            if sh.group == "bordado":
+                sh.depth = rig.head_depth + 3.45
+
+
+# Brennan: clã do couro. Chapéu de aba, poncho de couro com franja e a tenda enrolada nas costas.
+def chapeu_couro(rig, pose):
+    r, hy, pal, sw = rig.o["head_r"], rig.head_c[1], rig.o["pal"], swing(rig, pose, 0.06, 1.0)
+    nuca = rig.ellipsoid((0, hy + r * 0.22, -r * 0.14), (r * 1.06, r * 0.94, r * 1.04), pal["lenco"], head_off=0.02, group="lenco")
+    hairline(rig, nuca, -0.45, 0.82, 0.76)
+    gola = rig.ellipsoid((0, hy - r * 0.98, r * 0.1), (r * 0.82, r * 0.3, r * 0.8), pal["lenco"], group="lenco")
+    gola.depth = rig.head_depth + 2.8                           # o lenço dá a volta no pescoço, por cima do poncho
+    for x, y, z in ((-0.95, 0.0, 0.2), (-0.98, -0.42, -0.1), (0.95, 0.0, 0.2), (0.98, -0.42, -0.1), (-0.86, 0.02, -0.5), (0.86, 0.02, -0.5), (-0.55, -0.35, -0.85), (0.0, -0.05, -1.0), (0.55, -0.35, -0.85), (0.0, -0.62, -0.9)):
+        if rig.facing_cam(_norm((x, 0, z))) > 0.2:               # bolinhas: é pano, não cabelo
+            rig.dots([(x * r, hy + y * r, z * r), (x * r + 1.0 / RES, hy + y * r, z * r)], pal["pena"][0], head_off=0.14)
+    for side in (-1, 1) if rig.facing_cam((0, 0, -1)) > 0 else ():       # pontas do nó, na nuca
+        a = (side * r * 0.5, hy - r * 0.4, -r * 0.9)
+        curve(rig, a, add(a, (side * 0.6, -1.6, -0.6)), add(a, (side * 1.1, -4.0, -0.6), mul(sw, 2.0)), (1.0, 1.1, 0.5), pal["lenco"], group="ponta%d" % side, head_off=0.12)
+    c = (0, hy + r * 0.56, 0)
+    aba = rig.ellipsoid(c, (r * 1.62, r * 0.24, r * 1.46), pal["couro"], group="chapeu")
+    aba.depth = rig.head_depth + 0.6
+    for q, ax, cor, d in ((0.4, (0.84, 0.56, 0.8), pal["couro"], 0.02), (0.2, (0.9, 0.24, 0.86), (pal["costura"][0],) * 2, 0.03), (0.52, (0.8, 0.5, 0.76), pal["couro"], 0.04)):       # copa, fita e copa
+        rig.ellipsoid(add(c, (0, r * q, 0)), tuple(v * r for v in ax), cor, group="copa").depth = aba.depth + d
+    a = (r * 0.8, hy + r * 0.8, 0)                              # pena presa na fita
+    for sh in rig.tube([a, add(a, (1.3, 2.4, -0.6)), add(a, (1.0, 5.0 * rig.o["peca"], -1.4), sw)], [0.6, 0.95, 0.35], pal["pena"], group="pena"):
+        sh.depth = aba.depth + 0.05
+
+
+def poncho(rig, pose):
+    o, pal = rig.o, rig.o["pal"]
+    y, (tx, _, tz) = o["shoulder"][1] + 0.9 + pose.get("bob", 0.0), o["torso"]
+    lift, sway, flap, ph = pose.get("cloth", (0.05, 0.0, 0.1, 0.0))
+    col, n = pal["poncho"], 16
+    for j in range(n):
+        def at(i, f):
+            t = math.tau * i / n
+            s, c = math.sin(t), math.cos(t)
+            k = (1 - c) / 2
+            barra = 5.0 - 1.5 * abs(c) ** 3                      # desce em bico na frente e atrás
+            return (s * tx * (0.55 + 0.95 * f), y + (barra - y) * f + 3.0 * lift * k * f, c * tz * (0.6 + 0.95 * f) - 3.0 * lift * k * f)
+        t = math.tau * (j + 0.5) / n
+        see = rig.facing_cam((math.sin(t), 0, math.cos(t)))
+        b = 2.6 if see > 0 else -1.0
+        w = rig.F.world((math.sin(t), 0, math.cos(t)))[0]
+        rig.poly([at(j, 0), at(j + 1, 0), at(j + 1, 1), at(j, 1)], (col[w > 0.5],) * 2, bias=b, group="poncho", shade=False)
+        rig.poly([at(j, 0.66), at(j + 1, 0.66), at(j + 1, 0.8), at(j, 0.8)], (pal["costura"][0],) * 2, bias=b + 0.1, group="poncho", shade=False)
+        p, q = at(j + 0.5, 1), at(j + 0.5, 1.0)
+        rig.capsule(p, add(q, (0, -1.2, 0)), 0.42, (col[1],) * 2, bias=b - 0.05, group="franja")
+
+
+def fardo(rig, pose):
+    """Tenda enrolada, atravessada nas costas do quadril ao alto do ombro."""
+    o, pal, k = rig.o, rig.o["pal"], rig.o["peca"]
+    y, z = o["shoulder"][1] - 0.4 + pose.get("bob", 0.0), -o["torso"][2] - 2.0
+    b = 3.2 if rig.facing_cam((0, 0, -1)) > 0 else -2.0
+    p, q = (-5.6 * k, y - 4.6 * k, z), (5.6 * k, y + 5.8 * k, z)
+    rig.capsule(p, q, 1.9, pal["lona"], bias=b, group="fardo")
+    for i, t in enumerate((0.06, 0.24, 0.76, 0.94)):            # listras do pano e as duas correias
+        rig.capsule(_lerp(p, q, t - 0.012), _lerp(p, q, t + 0.012), 1.95, (pal["listra" if i in (0, 3) else "couro"][1],) * 2, bias=b + 0.05, group="fardo%d" % i)
+        rig.capsule(_lerp(p, q, t + 0.09), _lerp(p, q, t + 0.095), 1.92, pal["lona"], bias=b + 0.06, group="fardo%d" % i)
+    for e, d in ((p, -1), (q, 1)):                              # a espiral do rolo
+        rig.ellipsoid(add(e, (d * 0.8, d * 0.8, 0)), (0.95, 1.1, 1.1), (pal["costura"][0],) * 2, bias=b + 0.1, group="fardo", shade=False)
+
+
+# Marechal: sangue de gigante. Uma cabeça mais alto, ombro de porta e pele de urso inteira por cima.
+def pele_urso(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    p = pal["pelo"]
+    dome = rig.ellipsoid((0, hy + r * 0.34, -r * 0.14), (r * 1.2, r * 1.04, r * 1.14), p, head_off=0.02, group="urso")
+    hairline(rig, dome, -0.5, 0.8, 0.84)
+    for side in (-1, 1):
+        c = add((side * r * 0.86 * k, hy + r * 1.12 * k, -0.2), swing(rig, pose, 0.05, 0.4))
+        rig.ellipsoid(c, (1.75, 1.75, 0.9), p, head_off=0.15, group="orelha%d" % side)
+        if rig._face_visible():
+            rig.ellipsoid(add(c, (0, -0.2, 0.6)), (0.85, 0.85, 0.4), (pal["focinho"][1],) * 2, head_off=0.17, group="orelha%d" % side, shade=False)
+        a = (side * r * 1.0, hy + r * 0.1, 0.1)                # a pele desce dos dois lados do rosto
+        curve(rig, a, add(a, (side * 0.4, -r * 0.6, 0)), add(a, (side * 0.1, -r * 1.25, 0.4)), (1.5, 1.7, 1.1), p, group="aba%d" % side, head_off=0.08)
+    if rig.facing_cam((0, 0, -1)) > 0:                          # nas costas a pele desce inteira, com o rabo de tufos
+        for x, L, w in ((-0.62, 2.2, 1.7), (0.62, 2.0, 1.7), (-0.24, 2.7, 1.8), (0.28, 2.55, 1.8)):
+            a = (x * r, hy + r * 0.1, -r * 0.9)
+            curve(rig, a, add(a, (0, -r * L * 0.5, -0.8)), add(a, (x, -r * L, 0), swing(rig, pose, 0.07, 1.0)), (w, w * 1.05, 0.7), (p[1 if x > 0.5 or x == -0.24 else 0],) * 2, group="urso", head_off=0.12)
+    if rig._face_visible():                                     # focinho do urso na testa, dentes à mostra
+        rig.ellipsoid((0, hy + r * 0.86, r * 0.86), (r * 0.5, r * 0.32, r * 0.5), (pal["focinho"][0],) * 2, head_off=0.24, group="focinho", shade=False)
+        rig.ellipsoid((0, hy + r * 1.02, r * 1.24), (1.0, 0.62, 0.6), (pal["nariz"][0],) * 2, head_off=0.28, group="focinho", shade=False)
+        for side in (-1, 1):
+            rig.dots([(side * r * 0.56, hy + r * 1.02, r * 0.74)], pal["nariz"][0], head_off=0.27)
+            a = (side * r * 0.36, hy + r * 0.64, r * 0.94)
+            rig.poly([add(a, (-0.6, 0.2, 0)), add(a, (0.6, 0.2, 0)), add(a, (0, -1.25, 0))], (pal["dente"][0],) * 2, head_off=0.26, group="dente%d" % side, shade=False)
+        risco(rig, [(-r * 0.66, hy - r * 0.62, r * 0.74), (r * 0.66, hy - r * 0.62, r * 0.74)], pal["tinta"][0], 0.42, head_off=0.12, group="tinta")      # faixa azul no rosto
+
+
+def manta_pelo(rig, pose):
+    o, col = rig.o, rig.o["pal"]["pelo"]
+    y, (tx, _, tz) = o["shoulder"][1] + 0.5 + pose.get("bob", 0.0), o["torso"]
+    for k in range(16):
+        t = math.tau * k / 16
+        s, c = math.sin(t), math.cos(t)
+        over = rig.facing_cam((s, 0, c)) > 0
+        rig.ellipsoid((s * tx * 1.12, y - 0.6 - 0.7 * (k % 2), c * tz * 1.1), (1.8, 1.55, 1.6), (col[k % 2],) * 2, bias=2.6 if over else -0.6, group="manta", shade=False)
+
+
+# Aurino: tocado pelo Fluxo de luz. Aro que paira atrás da cabeça, touca branca e marcas acesas.
+def aro(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    sw = swing(rig, pose, 0.09, 1.2)
+    c = add((0, hy + r * 0.34, 0), sw, (0, 0.3 * math.cos(pose.get("breath", 0.0)), 0))
+    x, y = rig.P(c)
+    tras = -4.0                                                 # sempre atrás da pessoa, de qualquer lado
+    for j in range(12):                                         # raios: um comprido, um curto
+        t = math.tau * j / 12
+        d, (a, b) = (math.sin(t), math.cos(t)), (1.6, 2.12 if j % 3 == 0 else 1.84)
+        if d[1] < -0.3:
+            continue
+        n = (d[1], -d[0])
+        pts = [(d[0] * r * a * k + n[0] * 0.75, d[1] * r * a * k + n[1] * 0.75), (d[0] * r * b * k, d[1] * r * b * k), (d[0] * r * a * k - n[0] * 0.75, d[1] * r * a * k - n[1] * 0.75)]
+        placa(rig, c, pts, (pal["aro"][1],), head_off=tras, group="aro")
+    R = r * 1.66 * k
+    ring = rig.ellipsoid(c, (R, R, R), (pal["aro"][0],) * 2, head_off=tras + 0.05, group="aro", shade=False)
+    ring.rx = ring.ry = R
+    ring.minus = ((x, y), R - 0.95, R - 0.95)
+
+
+def touca(rig, pose):
+    r, hy, pal, wd = rig.o["head_r"], rig.head_c[1], rig.o["pal"], hair_wind(pose)
+    col = pal["touca"]
+    cap = rig.ellipsoid((0, hy + r * 0.28, -r * 0.14), (r * 1.1, r * 0.98, r * 1.08), col, head_off=0.02, group="touca")
+    hairline(rig, cap, -0.6, 0.8, 0.84)
+    gola = rig.capsule((-r * 0.6, hy - r * 0.62, 0), (r * 0.6, hy - r * 0.62, 0), r * 0.42, (col[1],) * 2, group="gola")
+    gola.depth = rig.head_depth - 0.03                          # pano por baixo do queixo
+    for side in (-1, 1):                                        # panos retos que caem no ombro
+        a, b = (side * r * 0.98, hy + r * 0.2, 0), add((side * r * 1.16, hy - r * 1.3, 0.3), mul(wd, 0.5))
+        curve(rig, a, _lerp(a, b, 0.5), b, (1.2, 1.5, 1.45), col, group="pano%d" % side, head_off=0.08)
+        rig.ellipsoid(b, (1.5, 0.7, 1.5), (pal["ouro"][0],) * 2, head_off=0.09, group="pano%d" % side, shade=False)
+    if rig.facing_cam((0, 0, -1)) > 0:                          # atrás: um pano só, até o meio das costas
+        w = r * 0.86
+        pts = [(-w, hy + r * 0.2, -r), (w, hy + r * 0.2, -r), add((w * 1.1, hy - r * 1.7, -r), wd), add((-w * 1.1, hy - r * 1.7, -r), wd)]
+        rig.poly(pts, (col[0],) * 2, head_off=0.1, group="cauda", shade=False)
+        rig.poly([pts[3], pts[2], add(pts[2], (0, 1.1, 0)), add(pts[3], (0, 1.1, 0))], (pal["ouro"][0],) * 2, head_off=0.12, group="cauda", shade=False)
+        for x in (-0.3, 0.32):
+            risco(rig, [(x * w, hy - r * 0.2, -r), add((x * w * 1.2, hy - r * 1.35, -r), wd)], col[1], 0.36, head_off=0.13, group="cauda")
+    if rig._face_visible():                                     # diadema com a gota de luz
+        risco(rig, [(-r * 0.74, hy + r * 0.26, r * 0.7), (-r * 0.3, hy + r * 0.46, r * 0.9), (r * 0.3, hy + r * 0.46, r * 0.9), (r * 0.74, hy + r * 0.26, r * 0.7)], pal["ouro"][0], 0.42, head_off=0.2, group="diadema")
+        rig.ellipsoid((0, hy + r * 0.5, r * 0.95), (0.85, 1.1, 0.6), (pal["aro"][0],) * 2, head_off=0.25, group="diadema", shade=False)
+
+
+def tunica_ouro(rig, pose):
+    """Faixa dourada no meio da túnica comprida."""
+    pal, bob = rig.o["pal"], pose.get("bob", 0.0)
+    if rig.facing_cam((0, 0, 1)) > 0:
+        rig.poly([(-0.85, 7.0 + bob, 2.9), (0.85, 7.0 + bob, 2.9), (1.0, 0.9, 3.3), (-1.0, 0.9, 3.3)], (pal["ouro"][0],) * 2, bias=0.9, group="faixa", shade=False)
+
+
+# Goblin: baixo e corcunda, narigudo e orelhudo. Orelha e nariz são maiores que a cabeça.
+def orelhas_longas(rig, pose):
+    """Orelha comprida e pontuda, para o lado e para trás; a ponta atrasa e balança com a passada."""
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    sw, front = swing(rig, pose, 0.06, 1.1), rig.facing_cam((0, 0, 1)) > 0
+    skin = pal["skin"]
+    for side in (-1, 1):
+        perto = side * rig.facing_cam((1, 0, 0))                # a do lado de lá fica atrás da cabeça e não balança
+
+        def pt(x, y):                                           # x a partir do lado da cabeça, y do olho
+            return add((side * r * (0.8 + x * k), hy + r * y, -r * 0.95 * x * k), mul(sw, x * x * 0.8 * (perto > -0.3)))
+        parts = [([(-0.05, 0.4), (0.6, 0.42), (1.55, 0.42), (1.5, 0.22), (0.9, -0.12), (0.3, -0.36), (-0.05, -0.4)], skin[0 if front else 1]),
+                 ([(-0.05, 0.42), (0.6, 0.44), (1.55, 0.44), (0.7, 0.24), (-0.05, 0.2)], skin[2 if front else 0]),
+                 ([(0.12, 0.12), (0.6, 0.2), (1.1, 0.2), (0.7, 0.0), (0.2, -0.18)], pal["orelha"][0])][:3 if front else 2]
+        base = rig.head_depth + 0.1 * (1 if perto > 0.3 else -1)
+        for j, (pts, col) in enumerate(parts):
+            rig.poly([pt(x, y) for x, y in pts], (col, col), group="orelha%d" % side, shade=False).depth = base + j * 0.01
+
+
+def nariz_longo(rig, pose):
+    """Nariz comprido e grosso: sai do meio do rosto, passa dele e cai em gancho até a boca."""
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    if rig.facing_cam((0, 0, 1)) < -0.1:
+        return
+    a, b, c = (0, hy, r * 0.8), (0, hy + r * 0.1, r * (0.95 + 0.5 * k)), (0, hy - r * 0.05, r * (0.95 + 0.85 * k))
+    luz, sombra = pal["skin"][2], pal["skin"][1]
+    for d, w, col, off in ((0.4, 1.3, sombra, 0.3), (0.0, 0.85, pal["skin"][0], 0.32)):     # sombra só por baixo
+        for p, q in ((a, b), (b, c)):
+            rig.capsule(add(p, (0, -d, 0)), add(q, (0, -d, 0)), w, (col, col), head_off=off, group="nariz", shade=False)
+    risco(rig, [add(a, (0, 0.45, 0.2)), add(b, (0, 0.45, 0))], luz, 0.4, head_off=0.36, group="nariz")
+
+
+def boca_dente(rig, pose):
+    """Sobrancelha caída para o meio e boca larga embaixo do nariz, com um dente de fora."""
+    r, hy, pal, e = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["eye_h"]
+    if rig._face_visible():
+        for side in (-1, 1):
+            risco(rig, [(side * r * 0.66, hy + r * (e + 0.36), r * 0.76), (side * r * 0.26, hy + r * (e + 0.24), r * 0.94)], pal["skin"][1], 0.36, head_off=0.12, group="testa")
+        risco(rig, [(-r * 0.44, hy - r * 0.56, r * 0.76), (r * 0.44, hy - r * 0.56, r * 0.76)], pal["boca"][0], 0.36, head_off=0.15, group="boca")
+        rig.dots([(r * 0.4, hy - r * 0.44, r * 0.8)], pal["dente"][0], head_off=0.2)
+
+
+def corcova(rig, pose):
+    """Costas altas atrás do pescoço, com o colete por cima."""
+    o, y = rig.o, rig.o["torso_y"] + pose.get("bob", 0.0)
+    tx, ty, tz = o["torso"]
+    rig.ellipsoid((0, y + ty * 0.45, -tz * 0.55), (tx * 0.86, ty * 0.62, tz * 0.75), o["pal"]["shirt"], bias=0.1, group="body")
+
+
+POVOS = {
+    "goblin": {
+        "brejo": dict(skin=((142, 158, 74), (100, 120, 60), (178, 188, 98)), orelha=((176, 118, 88), (140, 90, 72)), 
+                      boca=((58, 48, 40), (58, 48, 40)), dente=((240, 232, 208), (240, 232, 208)), shirt=((112, 74, 58), (84, 54, 46)),
+                      saia=((158, 112, 72), (124, 86, 58)), pants=((142, 158, 74), (100, 120, 60)), boots=((108, 126, 62), (80, 98, 52)), belt=((124, 86, 58), (124, 86, 58)), eye=(236, 188, 44)),
+    },
+    "ribeirino": {
+        "brejo": dict(skin=((68, 101, 92), (48, 70, 69)), belly=((212, 197, 142), (178, 157, 118)), boots=((48, 70, 69), (44, 64, 63)), gill=((199, 85, 94), (147, 84, 86)), mark=((226, 195, 101), (196, 164, 73)),
+                      shirt=((187, 133, 91), (144, 102, 86)), pants=((106, 80, 68), (77, 52, 46)), eye=(55, 37, 33)),
+    },
+    "salino": {
+        "recife": dict(skin=((62, 158, 163), (56, 112, 128)), belly=((236, 242, 246), (186, 202, 212)), boots=((56, 112, 128), (50, 73, 77)), fin=((226, 145, 85), (168, 106, 75)),
+                       shirt=((62, 82, 106), (50, 57, 74)), pants=((219, 197, 135), (178, 157, 118)), eye=(35, 46, 48)),
+    },
+    "cauri": {
+        "ferrugem": dict(skin=((75, 50, 42), (55, 37, 33)), shell=((171, 81, 36), (122, 64, 62)), rim=((226, 195, 101), (175, 125, 66)), horn=((233, 211, 146), (191, 173, 124)),
+                         shirt=((219, 197, 135), (178, 157, 118)), pants=((167, 140, 97), (122, 105, 87)), eye=(251, 185, 84)),
+    },
+    "verdanos": {
+        "bosque": dict(skin=((204, 186, 140), (167, 150, 90)), leaf=((70, 95, 62), (52, 83, 39)), leaf2=((52, 83, 39), (58, 86, 68)), mantle=((94, 113, 75), (70, 95, 62)), horn=((131, 96, 66), (100, 78, 67)),
+                       shirt=((100, 78, 67), (71, 47, 40)), pants=((131, 96, 66), (100, 78, 67)), eye=(41, 36, 44)),
+    },
+    "ambaro": {
+        "mel": dict(skin=((106, 80, 68), (77, 52, 46)), bark=((131, 96, 66), (100, 78, 67)), resin=((226, 145, 85), (171, 81, 36)), shine=((254, 199, 146), (254, 199, 146)), mark=((247, 184, 123), (203, 134, 84)), leaf=((70, 95, 62), (52, 83, 39)), leaf2=((52, 83, 39), (58, 86, 68)),
+                    apron=((219, 197, 135), (191, 173, 124)), shirt=((61, 89, 87), (49, 72, 71)), pants=((75, 50, 42), (61, 41, 36)), boots=((71, 47, 40), (60, 42, 40)), eye=(251, 185, 84)),
+    },
+    "cinzento": {
+        "cinza": dict(skin=((148, 156, 168), (110, 120, 134)), ear=((87, 64, 79), (70, 50, 62)), mask=((66, 72, 84), (55, 62, 77)), cape=((62, 53, 70), (47, 44, 63)),
+                      shirt=((92, 98, 110), (66, 72, 84)), pants=((55, 62, 77), (40, 44, 58)), eye=(226, 195, 101)),
+    },
+    "glaciani": {
+        "geleira": dict(skin=((186, 202, 212), (138, 150, 168)), ice=((223, 252, 254), (98, 186, 186)), deep=((56, 112, 128), (50, 73, 77)), fur=((238, 242, 246), (192, 199, 207)),
+                        shirt=((62, 82, 106), (50, 57, 74)), pants=((66, 72, 84), (55, 62, 77)), eye=(38, 58, 69)),
+    },
+    "ferano": {
+        "lobo": dict(skin=((121, 132, 147), (92, 98, 110)), muzzle=((214, 217, 221), (171, 177, 184)), ear=((164, 106, 92), (125, 86, 91)), tip=((66, 72, 84), (55, 62, 77)), cheek=((138, 150, 168), (121, 132, 147)),
+                     nose=((55, 37, 33), (55, 37, 33)), chest=((214, 217, 221), (171, 177, 184)), shirt=((140, 51, 41), (97, 52, 49)), pants=((106, 80, 68), (77, 52, 46)), boots=((92, 98, 110), (66, 72, 84)), eye=(196, 164, 73)),
+    },
+    "lunari": {
+        "lua": dict(skin=((72, 76, 105), (65, 55, 79)), mane=((214, 222, 230), (163, 172, 184)), moon=((245, 220, 149), (226, 195, 101)), mark=((245, 220, 149), (245, 220, 149)),
+                    shirt=((82, 49, 89), (63, 45, 72)), pants=((63, 45, 72), (47, 44, 63)), eye=(100, 221, 227)),
+    },
+    "musgari": {
+        "velho": dict(skin=((106, 80, 68), (77, 52, 46)), musgo=((112, 128, 58), (80, 98, 48)), broto=((163, 170, 82), (134, 144, 66)), chapeu=((187, 84, 68), (140, 58, 54)), talo=((235, 218, 180), (201, 182, 146)),
+                      shirt=((88, 74, 56), (66, 54, 44)), pants=((92, 72, 60), (68, 50, 44)), boots=((80, 60, 52), (60, 44, 40)), eye=(251, 220, 120)),
+    },
+    "pedrino": {
+        "granito": dict(skin=((112, 112, 118), (82, 82, 92)), rocha=((150, 148, 146), (108, 106, 112)), veio=((74, 72, 84), (62, 60, 72)), cristal=((196, 148, 214), (120, 78, 158)),
+                        shirt=((126, 124, 128), (94, 92, 100)), saia=((122, 88, 62), (90, 64, 50)), pants=((84, 66, 56), (64, 48, 44)), boots=((134, 132, 134), (96, 94, 102)), eye=(222, 178, 240)),
+    },
+    "ignari": {
+        "brasa": dict(skin=((92, 56, 56), (64, 40, 46)), fogo=((240, 140, 52), (200, 76, 42)), miolo=((255, 220, 120), (255, 220, 120)), fenda=((255, 160, 70), (255, 160, 70)),
+                      shirt=((52, 48, 60), (40, 36, 48)), saia=((146, 110, 78), (112, 82, 64)), pants=((60, 54, 62), (46, 42, 52)), boots=((78, 62, 56), (58, 46, 44)), eye=(255, 206, 96)),
+    },
+    "ferrugem": {
+        "chapa": dict(skin=((62, 70, 80), (46, 52, 62)), chapa=((132, 146, 150), (92, 106, 114)), oxido=((190, 104, 56), (140, 72, 48)), cano=((96, 88, 88), (64, 60, 66)), latao=((216, 176, 92), (166, 124, 66)),
+                      shirt=((82, 66, 60), (62, 50, 50)), pants=((70, 60, 60), (52, 46, 50)), boots=((104, 116, 122), (74, 84, 92)), eye=(110, 226, 204), apron=((112, 78, 60), (84, 58, 50))),
+    },
+    "umbrali": {
+        "fenda": dict(skin=((148, 138, 152), (112, 102, 122)), casco=((84, 74, 98), (58, 50, 74)), luz=((206, 170, 255), (246, 234, 255)), fenda=((222, 196, 255), (222, 196, 255)),
+                      shirt=((70, 66, 72), (54, 50, 58)), scarf=((124, 98, 74), (94, 72, 60)), pano=((126, 100, 78), (96, 74, 62)), pants=((58, 54, 62), (44, 42, 50)), eye=(238, 226, 255)),
+    },
+    "velados": {
+        "cinza": dict(skin=((166, 158, 160), (130, 122, 130)), veu=((196, 192, 204), (156, 152, 170)), barra=((112, 58, 78), (82, 42, 62)), disco=((74, 70, 92), (54, 50, 70)),
+                      shirt=((92, 86, 104), (68, 62, 82)), pants=((60, 56, 72), (46, 42, 58)), belt=((114, 60, 80), (84, 44, 64)), eye=(196, 192, 204)),
+    },
+    "brennan": {
+        "curtume": dict(skin=((206, 152, 112), (168, 116, 90)), couro=((134, 84, 52), (98, 60, 42)), lenco=((122, 44, 46), (88, 32, 40)), pena=((238, 226, 200), (198, 182, 158)), poncho=((174, 108, 62), (136, 80, 50)), costura=((232, 200, 128), (200, 166, 100)),
+                        lona=((188, 172, 140), (150, 134, 110)), listra=((122, 70, 72), (122, 70, 72)), shirt=((84, 104, 104), (62, 80, 84)), pants=((96, 76, 62), (72, 56, 50)), boots=((82, 54, 42), (62, 42, 36)), eye=(52, 38, 40)),
+    },
+    "marechal": {
+        "montanha": dict(skin=((214, 170, 146), (176, 130, 116)), pelo=((106, 82, 72), (80, 60, 56)), focinho=((150, 122, 100), (122, 96, 82)), nariz=((44, 36, 42), (44, 36, 42)), dente=((244, 236, 214), (244, 236, 214)), tinta=((74, 118, 164), (56, 90, 130)),
+                         shirt=((122, 112, 98), (94, 84, 76)), saia=((130, 58, 52), (98, 44, 46)), pants=((74, 66, 66), (56, 50, 54)), boots=((90, 66, 56), (68, 50, 46)), eye=(54, 46, 58)),
+    },
+    "aurino": {
+        "sol": dict(skin=((168, 118, 92), (128, 86, 76)), touca=((240, 236, 222), (204, 198, 192)), ouro=((214, 166, 74), (166, 120, 58)), aro=((255, 232, 138), (240, 196, 92)), marca=((255, 240, 170), (255, 240, 170)),
+                    shirt=((228, 222, 208), (190, 184, 180)), pants=((186, 176, 164), (150, 140, 136)), belt=((216, 168, 76), (168, 122, 60)), boots=((142, 104, 72), (108, 78, 60)), eye=(255, 224, 130)),
+    },
+}
+# Medidas: "alto" sobe quadril, tronco, ombro e cabeça juntos (perna mais comprida);
+# "peca" = tamanho da crista, chifre, galhada, orelha, coroa ou lua.
+POVO_PARTS = {      # as peças de cada povo, e o que muda no Rig
+    "goblin": dict(head_r=4.2, head_y=11.5, torso_y=6.2, torso=(2.9, 2.4, 2.2), shoulder=(2.8, 7.6), leg_top=4.2, hip_x=1.45, leg_r=1.0, arm_r=1.0, arm_len=4.6, curva=10.0, eye_h=0.12,
+                   extras=(corcova, saiote("saia", 10, topo=0.9, barra=3.0, ponta=0.9), orelhas_longas, boca_dente, nariz_longo)),
+    "ribeirino": dict(head_r=4.5, arm_len=4.5, arm_r=1.15, leg_r=1.35, extras=(newt_tail, newt_gills, lambda rig, pose: face_mask(rig, "belly"), vest,
+                      marks([("head", -0.3, 0.8, 0.45), ("head", 0.42, 0.72, 0.3), ("head", 0.1, 0.55, -0.85), ("head", -0.5, 0.2, -0.85), ("head", 0.45, -0.1, -0.88)], "mark", 0.8))),
+    "salino": dict(head_r=4.5, arm_len=4.5, arm_r=1.15, leg_r=1.35, extras=(shark_tail, fin_ears, sail_fin, lambda rig, pose: face_mask(rig, "belly", -0.54, 0.34), vest)),
+    "cauri": dict(head_r=4.6, peca=0.86, torso=(3.8, 3.2, 2.6), shoulder=(3.35, 9.6), arm_r=1.3, arm_len=4.4, hip_x=1.7, leg_r=1.5, extras=(beetle_shell, shell_plates, horned_dome)),
+    "verdanos": dict(head_r=4.5, alto=0.7, peca=0.82, arm_len=4.7, extras=(leaf_mantle, leaf_mane, antlers)),
+    "ambaro": dict(head_r=4.6, arm_r=1.15, leg_r=1.35, extras=(apron, bark_shoulders, resin_hair)),
+    "cinzento": dict(head_r=4.5, peca=0.88, arm_len=4.6, extras=(torn_cape, bat_ears, night_mask)),
+    "glaciani": dict(head_r=4.6, alto=0.4, peca=0.85, torso=(3.7, 3.1, 2.5), shoulder=(3.2, 9.6), arm_r=1.2, arm_len=4.5, leg_r=1.4, hip_x=1.6, extras=(fur_collar, ice_shoulders, ice_crown)),
+    "ferano": dict(head_r=4.5, arm_r=1.2, arm_len=4.6, extras=(beast_tail, beast_head, vest), lower=hock_legs, ear="point", eye_h=0.08, elem=CLAW),
+    "lunari": dict(head_r=4.6, alto=0.4, peca=0.8, extras=(robe, silver_hair, moon_crest, marks([("body", -0.45, 0.25, 0.95), ("body", 0.45, -1.2, 1.1), ("body", -0.35, -1.7, 1.1)], "mark", 0.42))),
+    "musgari": dict(head_r=4.5, arm_r=1.15, leg_r=1.35, arm_len=4.5, lower=pe_raiz, eye_h=-0.2, extras=(musgo_corpo, musgo_cabeca, cogumelos)),
+    "pedrino": dict(head_r=4.5, alto=0.5, torso=(4.4, 3.5, 2.9), shoulder=(4.1, 9.8), arm_r=1.5, arm_len=4.9, leg_r=1.75, hip_x=1.9, extras=(saiote("saia", 10, barra=3.0), rocha_corpo, rocha_cabeca, cristais)),
+    "ignari": dict(head_r=4.5, arm_r=1.15, arm_len=4.5, leg_r=1.3, extras=(saiote("saia"), chama,
+                   rachaduras("fenda", (((-0.86, 0.06, 0.6), (-0.6, -0.14, 0.86), (-0.7, -0.5, 0.74)), ((0.3, -0.94, 0.7), (0.4, -0.62, 0.84), (0.72, -0.5, 0.7)), ((-0.98, 0.0, -0.2), (-0.8, -0.4, -0.4)), ((0.98, -0.1, 0.0), (0.86, -0.5, -0.3))),
+                              (((-0.5, 0.7, 0.8), (-0.1, 0.3, 1.02), (-0.3, -0.1, 1.0)), ((-0.1, 0.3, 1.02), (0.4, 0.2, 0.95)), ((0.4, 0.7, -0.8), (0.0, 0.3, -1.02), (0.3, -0.2, -0.98)))))),
+    "ferrugem": dict(head_r=4.5, torso=(3.7, 3.2, 2.5), shoulder=(3.3, 9.6), arm_r=1.2, arm_len=4.5, leg_r=1.45, hip_x=1.65, eye_h=-0.16, extras=(canos, apron, chapas, cabeca_metal, engrenagens)),
+    "umbrali": dict(head_r=4.5, arm_len=4.7, extras=(farrapo, cacos,
+                    rachaduras("fenda", (((0.16, 0.42, 0.9), (0.02, 0.1, 0.98), (0.2, -0.12, 0.98), (0.0, -0.4, 0.95)), ((0.0, -0.4, 0.95), (-0.36, -0.6, 0.85)),                                          ((-0.5, 0.5, -0.9), (-0.1, 0.1, -1.1), (-0.3, -0.4, -0.95)), ((-0.1, 0.1, -1.1), (0.45, -0.1, -0.95)))))),
+    "velados": dict(head_r=4.5, arm_len=4.6, extras=(robe, veu, disco)),
+    "brennan": dict(head_r=4.6, arm_r=1.15, leg_r=1.35, extras=(fardo, poncho, chapeu_couro)),
+    "marechal": dict(head_r=4.8, alto=2.4, torso=(4.9, 3.9, 3.0), shoulder=(4.7, 9.9), arm_r=1.65, arm_len=5.4, leg_r=1.9, hip_x=2.1, extras=(saiote("saia", 12, barra=3.4), manta_pelo, pele_urso, faixa_braco("tinta", 0.62, 0.68, 0.08))),
+    "aurino": dict(head_r=4.5, alto=0.3, arm_len=4.6, extras=(aro, robe, tunica_ouro, touca, faixa_braco("marca", 0.45, 0.52, 0.06),
+                   rachaduras("marca", (((0.0, -0.5, 0.95), (0.0, -0.74, 0.85)),)))),
+}
+# Cores de cada traço que varia no indivíduo (a 1ª é a principal). Nenhuma delas pode
+# aparecer em outro material da folha: é por elas que o jogo troca o tom.
+TRACOS = {
+    "ribeirino": {"pele": ("skin", "boots"), "cor_branquias": ("gill",), "olhos": ("eye",)},
+    "salino": {"pele": ("skin", "boots"), "cor_crista": ("fin",), "olhos": ("eye",)},
+    "cauri": {"pele": ("shell",), "olhos": ("eye",)},
+    "verdanos": {"pele": ("skin",), "cor_folhas": ("leaf", "leaf2", "mantle"), "olhos": ("eye",)},
+    "ambaro": {"pele": ("skin", "bark"), "cor_resina": ("resin", "shine", "mark"), "olhos": ("eye",)},
+    "cinzento": {"pele": ("skin",), "olhos": ("eye",)},
+    "glaciani": {"pele": ("skin",), "cor_crista": ("ice", "deep"), "olhos": ("eye",)},
+    "ferano": {"pele": ("skin", "tip", "cheek", "boots"), "olhos": ("eye",)},
+    "lunari": {"pele": ("skin",), "cor_cabelo": ("mane",), "olhos": ("eye",)},
+    "vultari": {"pele": ("skin", "wing", "pants", "sleeve", "tip", "bar"), "cor_bico": ("beak", "leg", "boots"), "olhos": ("eye",)},
+    "sibilantes": {"pele": ("skin", "mark"), "olhos": ("eye",)},
+    "musgari": {"pele": ("skin", "boots"), "cor_musgo": ("musgo", "broto"), "cor_chapeu": ("chapeu",), "olhos": ("eye",)},
+    "pedrino": {"pele": ("rocha", "skin", "shirt", "boots", "veio"), "cor_cristal": ("cristal",), "olhos": ("eye",)},
+    "ignari": {"pele": ("skin",), "cor_fogo": ("fogo", "miolo", "fenda"), "olhos": ("eye",)},
+    "ferrugem": {"pele": ("chapa", "skin", "boots"), "cor_oxido": ("oxido",), "olhos": ("eye",)},
+    "umbrali": {"pele": ("skin", "casco"), "cor_luz": ("luz", "fenda"), "olhos": ("eye",)},
+    "velados": {"pele": ("skin",), "cor_veu": ("veu",), "cor_barra": ("barra",)},
+    "brennan": {"pele": ("skin",), "cor_couro": ("couro", "poncho"), "olhos": ("eye",)},
+    "marechal": {"pele": ("skin",), "cor_pelo": ("pelo", "focinho"), "olhos": ("eye",)},
+    "aurino": {"pele": ("skin",), "cor_luz": ("aro", "marca"), "olhos": ("eye",)},
+}
+BARE_ARMS = ("goblin", "ribeirino", "salino", "cauri", "ferano", "musgari", "pedrino", "ignari", "ferrugem", "marechal")         # colete: o braço mostra a pele
+
+
+def povo(sid, look=None):
+    def make(stage=1, element=None):
+        looks = POVOS[sid]
+        p = looks[look or next(iter(looks))]
+        pal = dict({"boots": ramp((77, 52, 46), (60, 42, 40)), "belt": ramp((145, 124, 68), (110, 86, 52))}, **p)
+        if sid in BARE_ARMS:
+            pal["sleeve"] = pal["skin"]
+        if "belly" in pal:
+            pal["chest"] = pal["belly"]
+        o = dict(Rig.DEFAULTS, peca=1.0, **MOLDE)
+        o.update(POVO_PARTS[sid])
+        up = o.pop("alto", 0.0)
+        o.update(leg_top=o["leg_top"] + up, torso_y=o["torso_y"] + up, head_y=o["head_y"] + up, shoulder=(o["shoulder"][0], o["shoulder"][1] + up))
+        return Rig(pal=pal, sid=sid, **o)
+    return make
 
 
 # Roupas opcionais por espécie: cada uma muda o boneco e vira outra folha do corpo
@@ -2426,6 +4382,8 @@ def _outfit(kind, cloth=None, hide_hair=False, **extra):
         o["extras"] = tuple(o["extras"]) + (garments,)
         o["cloth_amp"] = 1.8
         o.update(extra)
+        if extra.get("hood_up"):  # bochecha nunca encosta no fundo: 1 px de pano ao lado
+            o["post"] = tuple(o.get("post") or ()) + (lambda im: cheek_cloth(im, pal["skin"], c),)
         if hide_hair:
             o["hair_layer"] = False
     return fn
@@ -2445,6 +4403,14 @@ FEM_CLOTH = {"vestido": ramp((150, 84, 84), (112, 60, 66), (178, 112, 104)),
 
 def _female(rig):
     rig.o.update(shoulder=(2.7, 9.5), torso=(3.15, 3.0, 2.2), arm_r=0.95, hip_x=1.35, lashes=True, female=True)
+
+
+def _povo_f(rig):
+    """Corpo feminino dos povos: mais estreito, e a peça da espécie maior."""
+    o = rig.o
+    slim = lambda v: (v[0] * 0.9,) + tuple(v[1:])
+    o.update(shoulder=slim(o["shoulder"]), torso=(o["torso"][0] * 0.9, o["torso"][1], o["torso"][2] * 0.92), arm_r=o["arm_r"] * 0.9,
+             hip_x=o["hip_x"] * 0.9, leg_r=o["leg_r"] * 0.94, peca=o["peca"] * 1.2)
 
 
 def _fem_outfit(kind=None):
@@ -2505,7 +4471,8 @@ OUTFITS = {
     "dude": {"tunica": _outfit("tunica_corda"), "f": _fem_outfit(), "f_tunica": _fem_outfit("tunica"),
              "f_vestido": _fem_outfit("vestido"), "f_saia": _fem_outfit("saia")},
     "mage": {"capuz": _outfit("capuz", hand_bias=2.0),
-             "gorro": _outfit("capuz_gorro", hand_bias=2.0, hide_hair=True)},
+             "gorro": _outfit("capuz_gorro", hand_bias=2.0, hide_hair=True, hood_up=True)},
+    **{sid: {"f": _povo_f} for sid in ("sibilantes", "vultari", *POVOS)},
 }
 
 
@@ -2515,13 +4482,29 @@ OUTFITS = {
 #   stages  — estágios de evolução; elements — a folha do corpo muda com o elemento
 SPECIES = {
     "dude":   dict(make=human, equip=True, magic="learn", stages=1, elements=False, run=True),
-    "anao":   dict(make=dwarf, equip=True, magic=None, stages=1, elements=False, run=True),
+    # keep_body: corpo ajustado à mão, nenhuma ferramenta regrava as folhas dele
+    "anao":   dict(make=dwarf, equip=True, magic=None, stages=1, elements=False, run=True, keep_body=True),
     "mage":   dict(make=mage, equip=True, magic="learn", stages=3, elements=False, run=True),
     "fairy":  dict(make=fairy, equip=False, magic="element", stages=3, elements=True, attack=pose_fairy_attack,
                    run="fly"),
     "dragon": dict(make=draco, equip=False, magic="element", stages=3, elements=True, attack=pose_claw,
-                   run=True, built_stages=(1,)),   # 2 e 3: tools/sprites/draco_ref.py
+                   run=True, ),
+    "sibilantes": dict(make=sibilante, equip=True, magic="learn", stages=1, elements=False, run=True,
+                       poses={"walk": pose_slither6, "run": lambda i, rig: pose_slither_run6(i * 0.75), "attack": six(pose_strike)}),
+    "vultari":    dict(make=vultari, equip=True, magic="learn", stages=1, elements=False, run=True,
+                       poses={"run": lambda i, rig: pose_glide6(i * 0.75), "attack": six(pose_talon)}),
+    **{sid: dict(make=povo(sid), equip=True, magic="learn", stages=1, elements=False, run=True) for sid in POVOS},
 }
+# Peças de cada povo: só o que ele usa (data/world/especies.json e "peso" do ItemConfig), mais a ferramenta
+with open(os.path.join(ROOT, "data/world/especies.json"), encoding="utf-8") as _f:
+    _usa = {k: v["usa"] for k, v in json.load(_f)["especies"].items()}
+with open(os.path.join(ROOT, "configs/ItemConfig.gd"), encoding="utf-8") as _f:
+    _txt = _f.read()
+_cabe = {art: v for v, art in re.findall(r'"kind": "(\w+)", "art": "(\w+)"', _txt)}       # arma: o tipo
+_cabe.update(re.findall(r'"art": "(\w+)", "peso": "(\w+)"', _txt))                          # o resto: o peso
+for _k, _it in ITEMS.items():
+    _it["species"] += tuple(sid for sid in ("vultari", "sibilantes", *POVOS) if _it["slot"] == "tool" or _cabe[_k] in _usa.get(sid, {}).get(_it["slot"], ()))
+SPECIES["ferano"]["poses"] = {"attack": six(pose_claw)}
 
 
 def body_id(species, stage, element):
@@ -2544,11 +4527,12 @@ def species_actions(spec):
         acts[1] = ("walk", 6, 8, True, pose_walk6)
         acts += [("run", 6, 12, True, pose_run6), ("dash", 2, 12, False, pose_dash)]
     if spec["equip"]:
-        acts += [("attack", 4, 12, False, pose_punch),
-                 ("attack_sword", 4, 12, False, pose_sword),
-                 ("attack_dagger", 4, 16, False, pose_dagger),
+        acts[2] = ("run", 8, 16, True, pose_run8)
+        acts += [("attack", 6, 12, False, pose_punch),
+                 ("attack_sword", 6, 12, False, pose_sword),
+                 ("attack_dagger", 6, 16, False, pose_dagger),
                  ("attack_bow", 4, 10, False, pose_bow),
-                 ("attack_staff", 4, 10, False, pose_staff)]
+                 ("attack_staff", 6, 10, False, pose_staff)]
     else:
         acts.append(("attack", 4, 12, False, spec["attack"]))
     if spec["magic"]:
@@ -2556,29 +4540,249 @@ def species_actions(spec):
         if spec["equip"]:             # conjurar pelo cajado: feitiço um nível acima
             acts.append(("cast_staff", CAST_FRAMES, 12, False, pose_cast_staff))
     if spec["equip"]:                 # trabalho e nado: só humanoides
-        acts += [("chop", 4, 10, False, pose_chop), ("plant", 4, 7, False, pose_plant)]
+        acts += [("chop", 6, 10, False, pose_chop), ("plant", 4, 7, False, pose_plant)]
         acts += [("swim", 4, 6, True, pose_swim), ("swim_idle", 2, 3, True, pose_swim_idle)]
     acts.append(("hurt", 2, 10, False, pose_hurt))
-    return acts
+    own = spec.get("poses", {})       # jeito próprio do povo: mesma linha, mesmos quadros, outra pose
+    return [(a, n, fps, loop, own.get(a, fn)) for a, n, fps, loop, fn in acts]
+
+
+# ─── Goblins ─────────────────────────────────────────────────────────────────
+# Um corpo só (povo "goblin"); cada tipo é tamanho + roupa por cima + arma na mão.
+def capa_cabeca(key, y=0.3, alto=0.78, corte=(-0.46, 0.95, 0.86)):
+    """Capacete, capuz ou gorro: casca na cabeça com o rosto recortado; a orelha passa pelo lado."""
+    def fn(rig, pose):
+        r, hy = rig.o["head_r"], rig.head_c[1]
+        cap = rig.ellipsoid((0, hy + r * y, -r * 0.1), (r * 1.06, r * alto, r * 1.06), rig.o["pal"][key], head_off=0.02, group="casca")
+        hairline(rig, cap, *corte)
+    return fn
+
+
+def crista_ferro(rig, pose):
+    """Nervura no meio do capacete e um amassado enferrujado."""
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    risco(rig, [(0, hy + r * 0.62, r * 0.86), (0, hy + r * 1.02, r * 0.3), (0, hy + r * 1.04, -r * 0.4), (0, hy + r * 0.6, -r * 1.02)], pal["rebite"][0], 0.45, head_off=0.12, group="crista")
+    rig.dots([(r * 0.56, hy + r * 0.72, r * 0.6), (r * 0.7, hy + r * 0.72, r * 0.6), (-r * 0.4, hy + r * 0.8, -r * 0.8), (-r * 0.55, hy + r * 0.8, -r * 0.8)], pal["oxido"][0], head_off=0.14)
+
+
+def ombreira(rig, pose):
+    o, y = rig.o, pose.get("bob", 0.0)
+    x = o["shoulder"][0]
+    rig.ellipsoid((-x * 1.05, o["shoulder"][1] - 0.2 + y, 0), (x * 0.5, x * 0.42, x * 0.56), o["pal"]["ferro"], bias=2.4, group="ombreira")
+
+
+def escudo(it):
+    """Escudo na outra mão, por cima dela quando a face está virada para a câmera."""
+    base = draw_shield(it)
+
+    def fn(rig, pose):
+        n = len(rig.out)
+        base(rig, pose)
+        for sh in rig.out[n:]:
+            sh.depth += 2.4 * (rig.facing_cam((-0.55, 0.0, 0.85)) > 0)
+    return fn
+
+
+def aljava(rig, pose):
+    """Aljava nas costas com penas de flecha, e a tira no peito."""
+    o, pal, bob = rig.o, rig.o["pal"], pose.get("bob", 0.0)
+    (tx, ty, tz), y = o["torso"], o["torso_y"] + bob
+    a, b = (tx * 0.5, y - ty * 0.6, -tz * 1.25), (-tx * 0.75, y + ty * 1.05, -tz * 1.3)
+    atras = 4.0 if rig.facing_cam((0, 0, -1)) > 0 else -0.4
+    rig.capsule(a, b, 1.15, pal["aljava"], bias=atras, group="aljava")
+    for k in (-0.6, 0.1, 0.8):
+        p = add(b, (k * 0.9, 0.9, 0))
+        rig.capsule(p, add(p, (-0.5, 1.1, 0)), 0.45, (pal["pena"][k > 0],) * 2, bias=atras - 0.1, group="pena", shade=False)
+    rig.capsule((-tx * 0.8, y + ty * 0.75, tz * 0.4), (tx * 0.8, y - ty * 0.5, tz * 0.8), 0.55, (pal["aljava"][1],) * 2, bias=0.7, group="tira", shade=False)
+
+
+def pena_gorro(rig, pose):
+    r, hy, pal, sw = rig.o["head_r"], rig.head_c[1], rig.o["pal"], swing(rig, pose, 0.08, 1.4)
+    a = (-r * 0.62, hy + r * 0.62, r * 0.1)
+    curve(rig, a, add(a, (-0.5, r * 0.55, -r * 0.3)), add(a, (-0.6, r * 0.85, -r * 1.0), mul(sw, 1.6)), (0.6, 0.8, 0.4), pal["pena"], group="penac", head_off=0.2)
+
+
+def venda(rig, pose):
+    """Faixa escura na altura dos olhos."""
+    face_mask(rig, "venda", 0.1, 0.27, 0.92)
+
+
+def chapeu_torto(rig, pose):
+    """Chapéu mole e pontudo de curandeiro ruim: aba e ponta que cai para trás."""
+    r, hy, pal, sw = rig.o["head_r"], rig.head_c[1], rig.o["pal"], swing(rig, pose, 0.08, 1.2)
+    col = pal["chapeu"]
+    rig.ellipsoid((0, hy + r * 0.62, -r * 0.05), (r * 1.3, r * 0.26, r * 1.2), (col[1], col[1]), head_off=0.15, group="aba", shade=False)
+    rig.ellipsoid((0, hy + r * 0.9, -r * 0.08), (r * 0.82, r * 0.5, r * 0.82), col, head_off=0.17, group="copa")
+    a = (0, hy + r * 1.1, -r * 0.1)
+    curve(rig, a, add(a, (r * 0.1, r * 0.75, -r * 0.2)), add(a, (r * 0.35, r * 0.62, -r * 1.1), mul(sw, 2.0)), (r * 0.6, r * 0.36, 0.45), col, group="copa", head_off=0.18)
+    for x in (-0.55, 0.0, 0.55):
+        rig.dots([(r * x, hy + r * 0.7, r * 0.9), (r * x + 0.6, hy + r * 0.7, r * 0.9)], pal["veneno"][0], head_off=0.3)
+
+
+def frascos(rig, pose):
+    """Frascos de veneno pendurados na cintura."""
+    o, pal = rig.o, rig.o["pal"]
+    (tx, ty, tz), y = o["torso"], o["torso_y"] - 1.5 + pose.get("bob", 0.0)
+    for x, z in ((-0.62, 0.95), (0.1, 1.2), (0.75, 0.8), (-0.5, -1.1), (0.45, -1.1)):
+        rig.ellipsoid((tx * x, y - 0.5, tz * z), (0.8, 0.9, 0.7), (pal["veneno"][0], pal["veneno"][1]), bias=1.6, group="frasco")
+        rig.dots([(tx * x, y + 0.75, tz * z)], pal["rolha"][0], bias=1.7)
+
+
+def chifres_osso(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+    for side in (-1, 1):
+        a = (side * r * 0.62, hy + r * 0.78, 0)
+        curve(rig, a, add(a, (side * r * 0.42 * k, r * 0.3, 0)), add(a, (side * r * 0.35 * k, r * 0.95, 0.4)), (1.1, 0.95, 0.45), pal["osso"], group="chifre%d" % side, head_off=0.1)
+
+
+def pintura(rig, pose):
+    """Risca de guerra: uma faixa de cada lado do rosto."""
+    r, hy, col = rig.o["head_r"], rig.head_c[1], rig.o["pal"]["pintura"][0]
+    if rig._face_visible():
+        for side in (-1, 1):
+            risco(rig, [(side * r * 0.62, hy - r * 0.12, r * 0.8), (side * r * 0.56, hy - r * 0.42, r * 0.82)], col, 0.42, head_off=0.14, group="pintura")
+
+
+def coroa(rig, pose):
+    """Coroa de ouro um pouco torta, com pontas e pedra na frente."""
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    y0, R, n = hy + r * 0.66, r * 0.8, 10
+    at = lambda j, h: (math.sin(math.tau * j / n) * R, y0 + h + 0.3 * math.sin(math.tau * j / n), math.cos(math.tau * j / n) * R)
+    rig.ellipsoid((0, y0 + r * 0.02, 0), (R * 0.9, r * 0.2, R * 0.9), (pal["ouro"][1],) * 2, head_off=0.12, group="forro", shade=False)
+    for j in range(n):
+        c = _lerp(at(j, 0), at(j + 1, 0), 0.5)
+        frente = rig.facing_cam((c[0], 0, c[2])) > 0
+        col = pal["ouro"][0 if frente else 1]
+        rig.poly([at(j, 0), at(j + 1, 0), at(j + 1, r * 0.3), at(j + 0.5, r * 0.72), at(j, r * 0.3)], (col, col), head_off=0.2 if frente else 0.05, group="coroa", shade=False)
+    rig.dots([(0, y0 + r * 0.2, R), (0, y0 + r * 0.2 + 0.7, R)], pal["pedra"][0], head_off=0.4)
+
+
+def lanca(it):
+    """Lança curta de ponta envenenada; a gota escorre dela."""
+    def fn(rig, pose):
+        rig.aims = ("blade",)
+        hand, d = rig.hands[1], _norm(pose["blade"])
+        rig.capsule(add(hand, mul(d, -3.2)), add(hand, mul(d, 5.4)), 0.5, it["grip"], bias=0.2, group="weapon")
+        a, b = add(hand, mul(d, 5.2)), add(hand, mul(d, 8.2))
+        rig.capsule(a, _lerp(a, b, 0.45), 0.85, it["blade"], bias=0.3, group="weapon")
+        rig.capsule(_lerp(a, b, 0.45), b, 0.45, it["blade"], bias=0.3, group="weapon")
+        rig.dots([add(_lerp(a, b, 0.2), (0, -1.2, 0))], it["blade"][0], bias=0.4)
+        if pose.get("nuvem") is not None:                       # nuvem de veneno onde a ponta entra
+            sparks(add(b, (0, 0, 0.6)), 7, 1.6 + 1.4 * pose["nuvem"], it["blade"][0], 11, rig)
+            sparks(add(b, (0, 0, 0.6)), 4, 1.0 + 1.2 * pose["nuvem"], it["trail"][1], 12, rig)
+    return fn
+
+
+def machado_duplo(it):
+    """Machado de duas lâminas, nas duas mãos (golpe do machado de lenhador)."""
+    base = draw_tool(it)
+
+    def fn(rig, pose):
+        base(rig, dict(pose, chips=False))
+        rig.aims = () if "maos" in pose else ("tool",)
+        hand, d = rig.hands[pose.get("frente", 1)], rig.tool_dir(pose) if "maos" in pose else _norm(pose["tool"])
+        (hx, hy), (tx, ty) = rig.P(hand), rig.P(add(hand, mul(d, 6.0)))
+        n = math.hypot(tx - hx, ty - hy) or 1.0
+        ux, uy = (tx - hx) / n, (ty - hy) / n
+        for s in (1, -1):
+            pts = [(tx + ux * a - uy * b * s, ty + uy * a + ux * b * s) for a, b in ((0.9, 0.2), (2.3, 3.4), (-2.3, 3.4), (-1.2, 0.2))]
+            rig.out.append(Poly(pts, it["blade"], rig.depth(add(hand, mul(d, 6.0))) + 0.32, group="tool"))
+    return fn
+
+
+DE_PE = {"arm_r": (30, 35), "elbow_r": 35}                      # arma comprida em pé, longe do corpo (como o cajado)
+LANCA_HOLD = (0.5, 1.0, 0.3)
+LANCA_STEPS = [
+    {"arm_r": (-10, 22), "arm_l": (20, 18), "blade": (0.25, 0.55, 0.8), "lean": -2, "leg_l": (0.5, 0), "leg_r": (-0.4, 0)},
+    {"arm_r": (-32, 24), "arm_l": (35, 20), "blade": (0.1, 0.15, 1.0), "lean": -5, "leg_l": (0.8, 0), "leg_r": (-0.8, 0)},
+    {"arm_r": (60, 6), "arm_l": (-10, 18), "blade": (0.02, 0.0, 1.0), "lean": 5, "leg_l": (1.8, 0), "leg_r": (-1.2, 0)},
+    {"arm_r": (88, 2), "arm_l": (-25, 18), "blade": (0.0, -0.06, 1.0), "lean": 9, "leg_l": (2.2, 0), "leg_r": (-1.4, 0), "nuvem": 0},
+    {"arm_r": (60, 6), "arm_l": (-10, 16), "blade": (0.05, 0.1, 1.0), "lean": 5, "leg_l": (1.6, 0), "leg_r": (-1.0, 0), "nuvem": 1},
+]
+MACHADO_HOLD = {"maos": (0.85, -0.6, 0.8), "tool": (0.45, 0.45, 0.45)}   # machado grande: sempre nas duas mãos
+MACHADAO = [{k: v for k, v in s.items() if k != "chips"} for s in CHOP_STEPS[:-1]]
+FERRO_VELHO = ramp((150, 146, 142), (108, 104, 108), (196, 194, 188))
+_couro = lambda a, b: dict(shirt=ramp(a, tuple(c * 3 // 4 for c in a)), saia=ramp(b, tuple(c * 3 // 4 for c in b)), belt=ramp(tuple(c * 3 // 5 for c in b), tuple(c * 3 // 5 for c in b)))
+# tipo: escala do corpo, golpe (linha da folha), o que segura fora do golpe, arma, peças e cores
+GOBLINS = {
+    "goblin_warrior": dict(escala=1.05, golpe="attack_sword", arma=draw_blade(dict(kind="sword", blade=FERRO_VELHO, guard=ramp((122, 84, 60), (92, 62, 48)), grip=DARK_WOOD, len=5.0, guard_w=1.1, trail=((168, 166, 160), (232, 230, 222)))),
+                           extras=(capa_cabeca("ferro"), crista_ferro, ombreira, escudo(dict(style="round", size=0.85, rim=ramp((84, 60, 50), (62, 44, 40)), face=ramp((166, 116, 76), (126, 86, 60)), boss=FERRO_VELHO))),
+                           pal=dict(_couro((96, 70, 62), (138, 92, 64)), ferro=FERRO_VELHO, rebite=ramp((176, 172, 164), (130, 126, 124)), oxido=ramp((176, 98, 58), (132, 74, 50)))),
+    "goblin_hunter": dict(escala=1.0, golpe="attack_bow", arma=draw_bow(dict(kind="bow", wood=ramp((122, 80, 54), (90, 58, 44)), trail=((200, 190, 160), (255, 250, 230)))),
+                          extras=(aljava, capa_cabeca("gorro", 0.42, 0.72, (-0.3, 0.98, 0.86)), pena_gorro),
+                          pal=dict(_couro((92, 76, 60), (150, 116, 78)), gorro=ramp((132, 84, 56), (98, 62, 46)), aljava=ramp((108, 66, 48), (80, 48, 40)), pena=ramp((206, 84, 62), (238, 222, 190)))),
+    "goblin_rogue": dict(escala=0.95, golpe="attack_dagger", arma=draw_blade(dict(kind="dagger", blade=STEEL, guard=ramp((70, 62, 78), (52, 46, 60)), grip=DARK_WOOD, len=4.4, width=0.5, guard_w=0.9, trail=((160, 196, 230), (245, 250, 255)))),
+                         extras=(capa_cabeca("capuz", 0.24, 0.9, (-0.5, 0.86, 0.9)), venda, scarf),
+                         pal=dict(_couro((66, 58, 74), (92, 78, 98)), capuz=ramp((78, 68, 90), (58, 50, 70)), venda=ramp((50, 44, 58), (50, 44, 58)), scarf=ramp((140, 58, 66), (104, 44, 54)))),
+    "goblin_poison": dict(escala=1.0, golpe="attack", segura=dict(DE_PE, blade=LANCA_HOLD), passos=LANCA_STEPS, arma=lanca(dict(grip=ramp((132, 98, 70), (98, 72, 54)), blade=ramp((190, 104, 206), (132, 66, 158), (232, 170, 240)), trail=((190, 104, 206), (240, 200, 246)))),
+                          extras=(frascos, chapeu_torto),
+                          pal=dict(_couro((90, 74, 88), (116, 90, 102)), chapeu=ramp((104, 72, 108), (76, 52, 82)), veneno=ramp((190, 104, 206), (132, 66, 158)), rolha=ramp((206, 176, 130), (206, 176, 130)))),
+    "goblin_barbarian": dict(escala=1.25, golpe="attack", segura=MACHADO_HOLD, passos=MACHADAO, arma=machado_duplo(dict(grip=ramp((124, 82, 58), (92, 60, 46)), blade=FERRO_VELHO)),
+                             extras=(manta_pelo, chifres_osso, pintura),
+                             pal=dict(_couro((100, 66, 54), (128, 70, 56)), pelo=ramp((122, 104, 92), (92, 76, 70)), osso=ramp((232, 220, 192), (188, 172, 146)), pintura=ramp((184, 62, 54), (184, 62, 54)))),
+    "goblin_king": dict(escala=1.38, golpe="attack_staff", segura=DE_PE, passos=[pose_staff(i, None) for i in range(5)], arma=draw_staff(dict(kind="staff", wood=GOLD, orb=ramp((214, 64, 68), (150, 40, 54), (250, 160, 150)), trail=((220, 150, 60), (255, 236, 170)))),
+                        extras=(torn_cape, fur_collar, coroa),
+                        pal=dict(_couro((112, 54, 62), (170, 128, 70)), cape=ramp((150, 48, 56), (110, 36, 48)), fur=ramp((234, 226, 212), (196, 184, 172)), ouro=ramp((238, 196, 84), (190, 142, 60)), pedra=ramp((214, 64, 68), (150, 40, 54)))),
+}
+GOBLIN_TAM = ("head_r", "head_y", "torso", "torso_y", "shoulder", "leg_top", "hip_x", "leg_r", "arm_r", "arm_len")
+
+
+def goblin(tipo):
+    g = GOBLINS[tipo]
+
+    def make(stage=1, element=None):
+        rig, k = povo("goblin")(), g["escala"]
+        o = rig.o
+        o.update({m: tuple(v * k for v in o[m]) if isinstance(o[m], tuple) else o[m] * k for m in GOBLIN_TAM})
+        o.update(sid=tipo, pal=dict(o["pal"], **g["pal"]), extras=tuple(o["extras"]) + g["extras"], shield_r=3.0 * k)
+        return rig
+    return make
+
+
+def _goblin_poses(tipo):
+    """Fora do golpe vale o andar do humano, com a arma como o goblin segura; "passos" são os
+    cinco primeiros quadros do golpe próprio e o sexto é o parado."""
+    g, spec = GOBLINS[tipo], dict(equip=True, magic=None, run=True)
+    seg, passos = g.get("segura", {}), g.get("passos")
+    out = {a: (lambda i, rig, fn=fn: {**fn(i, rig), **seg}) for a, _, _, _, fn in species_actions(spec)}
+    if passos:
+        out[g["golpe"]] = lambda i, rig: _with_prev([*passos, {**pose_idle(0), **seg}], i)
+    return out
+
+
+for _t in GOBLINS:
+    SPECIES[_t] = dict(make=goblin(_t), equip=True, magic=None, stages=1, elements=False, run=True, poses=_goblin_poses(_t))
 
 
 def decorate(pose, rig, action, i):
     """Detalhes por personagem: asas batendo, flutuar, cauda balançando, roupa solta."""
     o = rig.o
+    if o.get("sid"):                 # povo com parte solta: cauda, penas, orelha, capuz
+        pose.setdefault("late", late(rig, action, i))
+        pose.setdefault("coil", COIL.get(action, 1.0))
+        pose.setdefault("breath", math.pi * i if action.endswith("idle") else 0.0)
+        pose.setdefault("cloth", cloth_motion(action, i))
     if o.get("garments"):
         lift, sway, flap, ph = cloth_motion(action, i)
         k = o.get("cloth_amp", 1.0)                 # força do movimento do tecido
         pose.setdefault("cloth", (lift * k, sway * k, flap * k, ph))
     if o["hover"]:
         pose.setdefault("hover_bob", [0.0, 0.8, 1.2, 0.6][i % 4] if action in ("idle", "walk") else 0.6)
-        pose.setdefault("flap", [0, 28, 40, 18][i % 4])
-        if action == "walk":          # voando: pernas quase paradas, só balançam
-            for k in ("leg_l", "leg_r"):
-                dx, dy = pose.get(k, (0.0, 0.0))
-                pose[k] = (dx * 0.2, dy * 0.2)
-            pose["knee_l"] = pose["knee_r"] = 0.3
+        seq = [0, 28, 40, 18]
+        pose.setdefault("flap", seq[i % 4])
+        pose.setdefault("flap_prev", seq[(i - 1) % 4] if pose["flap"] == seq[i % 4] else pose["flap"])
+        if action.startswith(GAIT):   # voando: pernas soltas, só balançam de leve (pêndulo)
+            n = {"run": 6, "dash": 2, "idle": 2}.get(action, 4)
+            sw = 0.3 * math.sin(2 * math.pi * i / n)
+            back = 0.8 if action in ("run", "dash") else 0.2      # rápido: pernas ficam para trás
+            pose["leg_l"] = (-back + sw, 0.3)
+            pose["leg_r"] = (-back - 0.2 - sw, 0.4)
+            pose["knee_l"], pose["knee_r"] = 0.45 + 0.1 * sw, 0.35 - 0.1 * sw
+            for k in ("arm_l", "arm_r"):  # braços quase parados: só um balanço curto
+                if k in pose:
+                    pose[k] = (pose[k][0] * 0.2, pose[k][1])
     if draco_parts in o["extras"]:   # chicote: um ciclo inteiro em cada animação
-        n = CLOTH_N.get(action.split("_")[0], 4)
+        n = CLOTH_N.get(action, CLOTH_N.get(action.split("_")[0], 4))
         pose.setdefault("tail_t", 2 * math.pi * i / n)
         pose.setdefault("tail_amp", 1.6 if action in ("walk", "run", "dash", "attack") else 0.8)
     if dragon_parts in o["extras"]:
@@ -2602,6 +4806,57 @@ def _diff(base, comp):
     return out
 
 
+GAIT = ("walk", "run", "dash", "swim", "idle")
+
+
+HAND_BEHIND = ("right", "down_right", "up_left")   # vistas em que a mão da arma fica do lado de trás
+
+
+def item_ahead(pose, trail=False):
+    """Nas vistas HAND_BEHIND, o item que aponta para a frente fecha para dentro:
+    abrindo para o lado da mão, na tela ele iria para trás. O recuo do golpe
+    (item apontando para trás) fica como está; só o rastro que sai dele (trail)
+    nasce em cima e à frente, senão atravessaria a cabeça. "ahead" = o que a
+    própria pose troca nessas vistas (o soco)."""
+    p = dict(pose)
+    if "frente" in p:                   # já espelhado
+        return p
+    if "maos" in p:                     # cabo de duas mãos: a outra mão vai na frente, tudo espelhado
+        (x, y, z), (a, b, c) = p["maos"], p["tool"]
+        p.update(maos=(-x, y, z), tool=(-a, b, c), twist=-p.get("twist", 0), frente=-1,
+                 prev=item_ahead(p.get("prev") or {}))
+        return p
+    p.update(p.pop("ahead", {}))
+    for k in ("staff", "staff_to", "blade", "tool"):
+        if k in p and (trail or p[k][2] > 0):
+            p[k] = (-abs(p[k][0]), p[k][1], abs(p[k][2]))
+    if p.get("prev"):
+        p["prev"] = item_ahead(p["prev"], True)
+    return p
+
+
+def right_pose(pose, action):
+    """Pose para desenhar a vista da DIREITA: renderiza a esquerda com o esqueleto
+    espelhado (rig.mirror) e vira a imagem. Assim cada item fica sempre na mesma
+    mão de verdade. As pernas trocam de lado; na marcha os braços também."""
+    p = item_ahead(pose)
+    keys = [("leg_l", "leg_r"), ("knee_l", "knee_r")]
+    if action.startswith(GAIT):         # marcha: os braços balançam com as pernas
+        keys += [("arm_l", "arm_r"), ("elbow_l", "elbow_r")]
+    p.setdefault("staff", STAFF_HOLD_RIGHT)
+    if "late" in p:                     # o corpo de um instante atrás também é espelhado
+        p["late"] = lambda s, f=p["late"]: right_pose(f(s), action)
+    if p.get("prev"):                   # o rastro (smear) parte do quadro anterior, também espelhado
+        p["prev"] = right_pose(p["prev"], action)
+    for a, b in keys:
+        va, vb = p.pop(a, None), p.pop(b, None)
+        if vb is not None:
+            p[a] = vb
+        if va is not None:
+            p[b] = va
+    return p
+
+
 def row_action(row):
     """'attack_sword_down_left' -> 'attack_sword'."""
     for d in sorted(DIRS, key=len, reverse=True):
@@ -2611,6 +4866,12 @@ def row_action(row):
 
 
 DEATH_STEPS = ((0.3, 1), (0.6, 3), (0.9, 6))
+
+
+def death_row(caidos, shirt):
+    """A queda e, a partir do último quadro dela, o corpo se desfazendo na cor da roupa."""
+    tint = tuple(min(255, c + 60) for c in (shirt[2] if len(shirt) > 2 else shirt[0]))
+    return caidos + [dissolve(caidos[-1], f, rise, 5 + k, tint) for k, (f, rise) in enumerate(DEATH_STEPS)]
 
 
 def _frames_for(rig, spec, layers, needs=None):
@@ -2624,8 +4885,9 @@ def _frames_for(rig, spec, layers, needs=None):
     flat = rig.o.get("flat")
     side = rig.o.get("side_diag")
 
-    def one(action, ang, pose, side_view=False):
+    def one(action, ang, pose, side_view=False, mirror=False):
         rig.side_view = side_view
+        rig.mirror = mirror
         body_shapes = rig.build(ang, pose)
         if flat:
             for sh in body_shapes:
@@ -2668,9 +4930,19 @@ def _frames_for(rig, spec, layers, needs=None):
                                  for i in range(n)]
             elif side and dname == "right":
                 frames = [{k: (im.transpose(Image.FLIP_LEFT_RIGHT) if im is not None else None)
-                           for k, im in f.items()} for f in left]
+                           for k, im in one(action, DIRS["down_left"], right_pose(decorate(fn(i, rig), rig, action, i),
+                                                                                   action), True, True).items()}
+                          for i in range(n)]
+                rig.mirror = False
             else:
-                frames = [one(action, ang, decorate(fn(i, rig), rig, action, i)) for i in range(n)]
+                turn = item_ahead if dname in HAND_BEHIND else dict
+                frames = [one(action, ang, turn(decorate(fn(i, rig), rig, action, i))) for i in range(n)]
+            hair = [k for k in layers if k.startswith("hair")]
+            if dname == "down_right" and hair:      # franja para o lado do rosto (ver draw_hair)
+                for i, f in enumerate(frames):
+                    turned = one(action, DIRS["down_left"], right_pose(decorate(fn(i, rig), rig, action, i), action), False, True)
+                    f.update({k: turned[k] and turned[k].transpose(Image.FLIP_LEFT_RIGHT) for k in hair})
+                rig.mirror = False
             for name in layers:
                 if name in needs and action not in needs[name]:
                     continue
@@ -2679,11 +4951,8 @@ def _frames_for(rig, spec, layers, needs=None):
                     out[name][row] = ([im or Image.new("RGBA", (CANVAS_PX, CANVAS_PX)) for im in imgs], fps, loop)
     # morte: cai de lado e se desfaz em partículas (como o ogro)
     frames = [one("death", DIRS["down"], decorate(pose_death(i, rig), rig, "death", i)) for i in range(3)]
-    shirt = rig.o["pal"]["shirt"]
-    tint = tuple(min(255, c + 60) for c in (shirt[2] if len(shirt) > 2 else shirt[0]))
     for name in layers:
-        base = [f[name] or Image.new("RGBA", (CANVAS_PX, CANVAS_PX)) for f in frames]
-        base += [dissolve(base[2], f, rise, 5 + k, tint) for k, (f, rise) in enumerate(DEATH_STEPS)]
+        base = death_row([f[name] or Image.new("RGBA", (CANVAS_PX, CANVAS_PX)) for f in frames], rig.o["pal"]["shirt"])
         if any(im.getbbox() for im in base):
             out[name]["death"] = (base, 8, False)
     return out
@@ -2701,7 +4970,13 @@ def _bbox(sheets):
     return box
 
 
-def _write(out_id, folder, rows, box, meta, preview=False):
+def timing(row, frames):
+    """O que a linha tem além de quadros e fps: tempo de cada quadro e quadro do acerto (TIMING)."""
+    t = TIMING.get(row_action(row), {})
+    return {"times": list(t["times"]), "hit": t["hit"]} if t and t["frames"] == frames else {}
+
+
+def _write(out_id, folder, rows, box, meta, preview=False, ritmos={}):
     x0, y0, x1, y1 = box
     cw, ch = (x1 - x0) * SCALE, (y1 - y0) * SCALE
     anchor = ((FOOT_PX[0] - x0) * SCALE, (FOOT_PX[1] - y0) * SCALE)
@@ -2714,7 +4989,7 @@ def _write(out_id, folder, rows, box, meta, preview=False):
         for c, im in enumerate(imgs):
             cell = im.crop((x0, y0, x1, y1)).resize((cw, ch), Image.Resampling.NEAREST)
             sheet.alpha_composite(cell, (c * cw, r * ch))
-        anims[name] = {"row": r, "frames": len(imgs), "fps": fps, "loop": loop}
+        anims[name] = {"row": r, "frames": len(imgs), "fps": fps, "loop": loop, **(ritmos.get(name) or timing(name, len(imgs)))}
     d = os.path.join(OUT_DIR, folder) if folder else OUT_DIR
     os.makedirs(d, exist_ok=True)
     sheet.save(os.path.join(d, f"{out_id}.png"), optimize=True)
@@ -2758,11 +5033,8 @@ def build_species(sid):
             if sid in it["species"]:
                 layers["item:" + key] = it["draw"]
     if spec["magic"] and spec["equip"]:
-        for el, cols in ELEMENTS.items():
-            layers["fx:" + el] = (lambda el, cols: lambda rig, pose: (
-                magic_orb(pose["cast"], cols, element=el, at=add(staff_tip(rig, pose), (0.0, ([0.0, 1.0, 1.8, 2.5, 3.0, 3.6][pose["cast"]] * 1.35 + 1.6) if pose["cast"] < 6 else 0.0, 0.0)), big=1.35, push=3.0)(rig)
-                if pose.get("staff_cast") else magic_orb(pose["cast"], cols, element=el)(rig))
-                if "cast" in pose else None)(el, cols)
+        for el in ELEMENTS:
+            layers["fx:" + el] = cast_glow(el)
     all_acts = [a for a, *_ in species_actions(spec)]
     needs = {n: set(item_actions(ITEMS[n[5:]], all_acts)) for n in layers if n.startswith("item:")}
     needs.update({n: {"cast", "cast_staff"} for n in layers if n.startswith("fx:")})

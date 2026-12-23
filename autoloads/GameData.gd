@@ -29,13 +29,19 @@ static func world_manifest() -> Dictionary:
 		_manifest_cache[dir] = m if m is Dictionary else {}
 	return _manifest_cache[dir]
 
-static func start_position() -> Vector2:
+# Na frente da sede do lugar onde nasceu; sem lugar, o ponto inicial do mapa
+static func start_position(village := "") -> Vector2:
+	var sede := WorldPlaces.pontos(village + ".hall") if village != "" else []
+	if not sede.is_empty():
+		return sede[0]
 	var s = world_manifest().get("spawn")
 	return Vector2(float(s[0]), float(s[1])) if s is Array and s.size() == 2 else START_POSITION
 
+var game_mode: String = VillageConfig.MODO_PADRAO      # "misterio" (???) ou "arcade"
 var player_name: String = "Aventureiro"
 var player_species: String = "dude"
-var player_outfit: String = ""       # roupa opcional da espécie (SpeciesConfig.OUTFITS)
+var player_outfit: String = ""       # roupa opcional da espécie (SpeciesConfig.outfits)
+var player_look: Dictionary = {}      # sexo, cabelo, pele, olhos... (Aparencia)
 var player_x: float = start_position().x
 var player_y: float = start_position().y
 var player_max_health: float = 100.0
@@ -60,25 +66,30 @@ var player_grimoire: int = 0                 # grimório equipado (id de item; 0
 var playtime: float = 0.0          # segundos
 var clock_offset: float = 0.0      # horas puladas (dormir, cela, debug) sobre o relógio do playtime
 var npc_states: Dictionary = {}    # id do NPC -> NpcState.to_dict() (relação, humor, memória...)
-var knows: Dictionary = {}         # fatos descobertos conversando (id -> dia)
+var knows: Dictionary = {}         # fatos descobertos conversando (id -> {day, from, vida})
+var discoveries: Dictionary = Discovery.VAZIO.duplicate(true)   # o que juntou sobre o Fluxo (Discovery)
+var life := 1                      # em que vida o jogador está (Rebirth)
 var known_people: Dictionary = {}  # pessoas mencionadas em fofoca (id -> {day, from})
 var world_flags: Dictionary = {}   # marcadores globais definidos por falas
 var world_log: Array = []          # a "matriz": tudo que aconteceu (WorldMemory)
 var world_log_seq: int = 0
-var world_tally: Dictionary = {}   # índice da matriz: lugar -> tipo -> {n, first, last, w, days} (nunca truncado)
 var player_log: Array = []         # registro completo do que o jogador fez (PlayerLog)
 var player_counts: Dictionary = {} # totais por tipo de ação ("kill:ogre" -> 12)
 var player_tags: Dictionary = {}   # tag -> {n, first, last, place} (PlayerLog.tag_info; nunca truncado)
-var player_fame: Dictionary = {}   # índice leve: vila -> {"good", "bad", tipo: n} (PlayerLog.renown)
 var world_actors: Dictionary = {}  # id -> {kind: visitor|baby, village, day, until, def} (WorldDirector)
 var village_sim: Dictionary = {}   # vila -> {last_day, last_playtime, food} (WorldDirector)
 var last_sim_playtime: float = 0.0 # playtime da última simulação do mundo
 var village_rep: Dictionary = {}   # vila -> reputação do jogador (-100..100)
+var village_grave: Dictionary = {} # vila -> quanto da má reputação veio de assassinato (passa devagar)
+var rep_day: int = -1              # último dia em que a má reputação diminuiu (-1 = começa hoje)
 var quests: Dictionary = {}        # id da missão -> estado (QuestSystem: nó, vars, atores...)
 var quest_tracked: String = ""
 var seed_choice: String = ""      # semente escolhida para plantar (FarmPlot, tecla T)
 var farm_plots: Dictionary = {}    # "x,y" do canteiro -> hora de jogo do plantio (FarmPlot)
 var quest_hints: Dictionary = {}   # missão -> pista mostrada no diário (antes ou durante a missão)     # missão mostrada na HUD
+var map_marks: Array = []          # marcas do jogador no mapa ([x, y] em pixels do mundo; WorldMap)
+var map_dest: Array = []           # destino marcado no mapa ([] ou [x, y]; WorldMap)
+var map_seen: String = ""         # regiões vistas (WorldMap: grade comprimida em base64)
 
 signal stats_loaded
 
@@ -86,14 +97,17 @@ func _process(delta: float) -> void:
 	if in_game:
 		playtime += delta
 
-func new_game(slot: int, hero_name: String, species: String, village: String = "brasa", outfit: String = "") -> void:
+func new_game(slot: int, hero_name: String, species: String, village: String = "brasa", outfit: String = "",
+		look: Dictionary = {}, modo := VillageConfig.MODO_PADRAO) -> void:
+	game_mode         = modo
 	var stats := SpeciesConfig.stats_for(species)
 	current_slot      = slot
 	player_name       = hero_name
 	player_species    = species
-	player_outfit     = outfit if outfit in SpeciesConfig.outfits(species) else ""
-	player_x          = start_position().x
-	player_y          = start_position().y
+	player_look       = Aparencia.completa(species, look, "%s %d" % [hero_name, randi()])
+	player_outfit     = outfit if outfit in SpeciesConfig.outfits(species, player_look.sexo) else ""
+	player_x          = start_position(village).x
+	player_y          = start_position(village).y
 	player_max_health = stats.max_health
 	player_health     = stats.max_health
 	player_hunger     = 100.0
@@ -118,25 +132,40 @@ func new_game(slot: int, hero_name: String, species: String, village: String = "
 	playtime          = 0.0
 	npc_states        = {}
 	knows             = {}
+	discoveries       = Discovery.VAZIO.duplicate(true)
+	life              = 1
 	known_people      = {}
 	world_flags       = {}
 	world_log         = []
 	world_log_seq     = 0
-	world_tally       = {}
+	WorldMemory.reset()
 	player_log        = []
 	player_counts     = {}
 	player_tags       = {}
 	clock_offset      = 0.0
-	player_fame       = {}
 	village_sim       = {}
 	world_actors      = {}
 	last_sim_playtime = 0.0
 	village_rep       = {}
+	village_grave     = {}
+	rep_day           = -1
 	quests            = {}
 	quest_tracked     = ""
 	quest_hints       = {}
 	farm_plots        = {}
 	seed_choice       = ""
+	map_marks         = []
+	map_dest          = []
+	map_seen          = ""
+
+# Folha do corpo do jogador: a roupa no corpo do sexo dele
+func player_folha() -> String:
+	return SpeciesConfig.outfit_key(player_species, player_look.get("sexo", "m"), player_outfit)
+
+# Aparência de um save (o antigo não tem: fica como a folha foi desenhada)
+static func look_de(d: Dictionary) -> Dictionary:
+	var sp := str(d.get("species", "dude"))
+	return Aparencia.completa(sp, d.look, "") if d.get("look") is Dictionary else Aparencia.natural(sp)
 
 # Lê o estado atual do player vivo no mundo
 func capture_from(player: Node) -> void:
@@ -159,8 +188,10 @@ func to_dict() -> Dictionary:
 		"name": player_name,
 		"species": player_species,
 		"outfit": player_outfit,
+		"look": player_look,
 		"position": {"x": player_x, "y": player_y},
 		"world": WORLD_ID,
+		"map_version": WorldMove.version(),
 		"stats": {
 			"max_health": player_max_health,
 			"health": player_health,
@@ -176,6 +207,7 @@ func to_dict() -> Dictionary:
 		"xp": player_xp,
 		"inventory": player_inventory,
 		"equip": player_equip,
+		"mode": game_mode,
 		"village": player_village,
 		"element": player_element,
 		"spells": player_spells,
@@ -185,41 +217,49 @@ func to_dict() -> Dictionary:
 		"playtime": playtime,
 		"npcs": npc_states,
 		"knows": knows,
+		"discoveries": discoveries,
+		"life": life,
 		"known_people": known_people,
 		"world_flags": world_flags,
 		"world_log": world_log,
 		"world_log_seq": world_log_seq,
-		"world_tally": world_tally,
 		"player_log": player_log,
 		"player_counts": player_counts,
 		"player_tags": player_tags,
 		"clock_offset": clock_offset,
-		"player_fame": player_fame,
 		"village_sim": village_sim,
 		"world_actors": world_actors,
 		"last_sim_playtime": last_sim_playtime,
 		"village_rep": village_rep,
+		"village_grave": village_grave,
+		"rep_day": rep_day,
 		"quests": quests,
 		"quest_tracked": quest_tracked,
 		"quest_hints": quest_hints,
 		"farm_plots": farm_plots,
 		"seed_choice": seed_choice,
+		"map_marks": map_marks,
+		"map_dest": map_dest,
+		"map_seen": map_seen,
 	}
 
 func apply_dict(d: Dictionary) -> void:
+	d = WorldMove.save(d)      # save de um tamanho antigo do mapa: posições convertidas
 	var pos: Dictionary = d.get("position", {})
 	var st: Dictionary = d.get("stats", {})
 	player_name       = d.get("name", "Aventureiro")
 	player_species    = d.get("species", "dude")
 	player_outfit     = str(d.get("outfit", ""))
-	if not player_outfit in SpeciesConfig.outfits(player_species):
+	player_look       = look_de(d)
+	if not player_outfit in SpeciesConfig.outfits(player_species, player_look.sexo):
 		player_outfit = ""
 	player_x          = pos.get("x", start_position().x)
 	player_y          = pos.get("y", start_position().y)
 	if str(d.get("world", "")) != WORLD_ID:
 		# save de um mapa antigo: a posição não vale mais, volta para a vila inicial
-		player_x = start_position().x
-		player_y = start_position().y
+		var inicio := start_position(str(d.get("village", "")))
+		player_x = inicio.x
+		player_y = inicio.y
 	player_max_health = st.get("max_health", 100.0)
 	player_health     = st.get("health", player_max_health)
 	player_hunger     = st.get("hunger", 100.0)
@@ -234,6 +274,7 @@ func apply_dict(d: Dictionary) -> void:
 	player_inventory  = d.get("inventory", {})
 	player_equip      = read_equip(d.get("equip"), player_species)
 	player_village    = str(d.get("village", "brasa"))
+	game_mode         = str(d.get("mode", VillageConfig.MODO_PADRAO))
 	player_element    = ElementConfig.valid(str(d.get("element", VillageConfig.element_of(player_village))))
 	var spells = d.get("spells")
 	if spells is Array:
@@ -257,6 +298,8 @@ func apply_dict(d: Dictionary) -> void:
 	npc_states        = npcs.duplicate(true) if npcs is Dictionary else {}
 	var kn = d.get("knows", {})
 	knows             = kn.duplicate(true) if kn is Dictionary else {}
+	life              = int(d.get("life", 1))
+	discoveries       = Discovery.VAZIO.merged(d.get("discoveries", {}), true).duplicate(true)
 	var kp = d.get("known_people", {})
 	known_people      = kp.duplicate(true) if kp is Dictionary else {}
 	var wf = d.get("world_flags", {})
@@ -264,11 +307,7 @@ func apply_dict(d: Dictionary) -> void:
 	var wl = d.get("world_log", [])
 	world_log         = wl.duplicate(true) if wl is Array else []
 	world_log_seq     = int(d.get("world_log_seq", world_log.size()))
-	var wt = d.get("world_tally", {})
-	world_tally       = wt.duplicate(true) if wt is Dictionary else {}
-	if world_tally.is_empty():
-		for ev in world_log:     # saves antigos: monta o índice a partir do log
-			WorldMemory.tally_add(ev)
+	WorldMemory.reset()
 	var pl = d.get("player_log", [])
 	player_log        = pl.duplicate(true) if pl is Array else []
 	var pc = d.get("player_counts", {})
@@ -276,8 +315,6 @@ func apply_dict(d: Dictionary) -> void:
 	var ptg = d.get("player_tags", {})
 	player_tags       = ptg.duplicate(true) if ptg is Dictionary else {}
 	clock_offset      = float(d.get("clock_offset", 0.0))
-	var pf = d.get("player_fame", {})
-	player_fame       = pf.duplicate(true) if pf is Dictionary else {}
 	var vs = d.get("village_sim", {})
 	village_sim       = vs.duplicate(true) if vs is Dictionary else {}
 	var wa = d.get("world_actors", {})
@@ -285,6 +322,9 @@ func apply_dict(d: Dictionary) -> void:
 	last_sim_playtime = float(d.get("last_sim_playtime", playtime))
 	var vr = d.get("village_rep", {})
 	village_rep       = vr.duplicate(true) if vr is Dictionary else {}
+	var vg = d.get("village_grave", {})
+	village_grave     = vg.duplicate(true) if vg is Dictionary else {}
+	rep_day           = int(d.get("rep_day", -1))
 	var qs = d.get("quests", {})
 	quests            = qs.duplicate(true) if qs is Dictionary else {}
 	quest_tracked     = str(d.get("quest_tracked", ""))
@@ -293,6 +333,11 @@ func apply_dict(d: Dictionary) -> void:
 	var fp = d.get("farm_plots", {})
 	farm_plots        = fp.duplicate(true) if fp is Dictionary else {}
 	seed_choice       = str(d.get("seed_choice", ""))
+	var mm = d.get("map_marks", [])
+	map_marks         = mm.duplicate(true) if mm is Array else []
+	var md = d.get("map_dest", [])
+	map_dest          = md.duplicate() if md is Array and md.size() == 2 else []
+	map_seen          = str(d.get("map_seen", ""))
 	# saves antigos não tinham a arma no inventário
 	for slot in player_equip:
 		var id := int(player_equip[slot])

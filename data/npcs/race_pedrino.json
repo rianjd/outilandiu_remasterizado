@@ -8,7 +8,7 @@
       "display_name": "Gabbro",
       "role": "guard",
       "role_label": "guarda",
-      "species": "pedrino",
+      "species": "human",
       "sex": "m",
       "age": 173,
       "personality": {
@@ -24,7 +24,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {},
       "knowledge": [
         "monstros",
         "rotas",
@@ -38,7 +37,7 @@
         "Melhor prevenir."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 110,
           "helmet": 111,
@@ -53,54 +52,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4289,
-            3920
-          ]
-        ],
-        "gate": [
-          [
-            4279,
-            4431
-          ],
-          [
-            3874,
-            4001
-          ],
-          [
-            4679,
-            3953
-          ],
-          [
-            4289,
-            4080
-          ]
-        ],
-        "village": [
-          [
-            4196,
-            4083
-          ],
-          [
-            4287,
-            4107
-          ],
-          [
-            4309,
-            4015
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b16"
     },
     {
       "id": "mare_pedrino_innkeeper_00001_basal",
       "display_name": "Granit da Sombra",
       "role": "innkeeper",
       "role_label": "estalajadeiro",
-      "species": "pedrino",
+      "species": "ribeirino",
       "sex": "m",
       "age": 47,
       "personality": {
@@ -116,7 +76,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -130,7 +89,7 @@
         "Come e descansa."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115
         },
@@ -142,46 +101,16 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1071,
-            5271
-          ]
-        ],
-        "inn": [
-          [
-            1072,
-            5044
-          ],
-          [
-            1108,
-            5093
-          ]
-        ],
-        "village": [
-          [
-            1106,
-            5246
-          ],
-          [
-            1277,
-            5227
-          ],
-          [
-            1225,
-            5146
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b09",
+      "trabalho": "mare_b02"
     },
     {
       "id": "raiz_pedrino_innkeeper_00002_petra",
       "display_name": "Agata da Serra",
       "role": "innkeeper",
-      "role_label": "estalajadeiro",
-      "species": "pedrino",
+      "role_label": "estalajadeira",
+      "species": "musgari",
       "sex": "f",
       "age": 42,
       "personality": {
@@ -197,7 +126,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -211,7 +139,7 @@
         "Come e descansa."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115
         },
@@ -223,46 +151,16 @@
         "hair_style": "chanel",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5773,
-            1441
-          ]
-        ],
-        "inn": [
-          [
-            6112,
-            1507
-          ],
-          [
-            6079,
-            1504
-          ]
-        ],
-        "village": [
-          [
-            6089,
-            1624
-          ],
-          [
-            6256,
-            1618
-          ],
-          [
-            6205,
-            1532
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b10",
+      "trabalho": "raiz_b02"
     },
     {
       "id": "brisa_pedrino_merchant_00002_onyx",
       "display_name": "Granit",
       "role": "merchant",
       "role_label": "mercador",
-      "species": "pedrino",
+      "species": "verdanos",
       "sex": "m",
       "age": 214,
       "personality": {
@@ -278,7 +176,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -292,7 +189,7 @@
         "Notícia boa vende."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115
         },
@@ -304,46 +201,16 @@
         "hair_style": "careca",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7189,
-            4888
-          ]
-        ],
-        "market": [
-          [
-            6999,
-            5189
-          ],
-          [
-            6999,
-            5170
-          ]
-        ],
-        "village": [
-          [
-            6874,
-            5288
-          ],
-          [
-            7093,
-            5274
-          ],
-          [
-            6987,
-            5145
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b17",
+      "trabalho": "brisa_b01"
     },
     {
       "id": "areal_pedrino_villager_00016_agata",
       "display_name": "Agata",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "pedrino",
+      "role_label": "aldeã",
+      "species": "cauri",
       "sex": "f",
       "age": 85,
       "personality": {
@@ -359,7 +226,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -373,7 +239,7 @@
         "Vida simples."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.45,
@@ -383,46 +249,15 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7382,
-            2049
-          ]
-        ],
-        "village": [
-          [
-            7481,
-            1889
-          ],
-          [
-            7678,
-            1858
-          ],
-          [
-            7554,
-            1680
-          ]
-        ],
-        "market": [
-          [
-            7604,
-            1765
-          ],
-          [
-            7616,
-            1756
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b05"
     },
     {
       "id": "limoeiro_pedrino_innkeeper_00007_granit",
       "display_name": "Rok",
       "role": "innkeeper",
       "role_label": "estalajadeiro",
-      "species": "pedrino",
+      "species": "ambaro",
       "sex": "m",
       "age": 41,
       "personality": {
@@ -438,7 +273,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -452,7 +286,7 @@
         "Come e descansa."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115
         },
@@ -464,46 +298,16 @@
         "hair_style": "espetado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1689,
-            1756
-          ]
-        ],
-        "inn": [
-          [
-            1660,
-            1487
-          ],
-          [
-            1691,
-            1488
-          ]
-        ],
-        "village": [
-          [
-            1713,
-            1668
-          ],
-          [
-            1826,
-            1669
-          ],
-          [
-            1811,
-            1502
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b11",
+      "trabalho": "limoeiro_b05"
     },
     {
       "id": "vale_lua_pedrino_innkeeper_00015_silex",
       "display_name": "Jadea",
       "role": "innkeeper",
-      "role_label": "estalajadeiro",
-      "species": "pedrino",
+      "role_label": "estalajadeira",
+      "species": "lunari",
       "sex": "f",
       "age": 108,
       "personality": {
@@ -519,7 +323,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -533,7 +336,7 @@
         "Come e descansa."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115
         },
@@ -545,46 +348,16 @@
         "hair_style": "longo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5471,
-            6061
-          ]
-        ],
-        "inn": [
-          [
-            5514,
-            6073
-          ],
-          [
-            5525,
-            6116
-          ]
-        ],
-        "village": [
-          [
-            5512,
-            6289
-          ],
-          [
-            5696,
-            6299
-          ],
-          [
-            5567,
-            6094
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b15",
+      "trabalho": "vale_lua_b02"
     },
     {
       "id": "porto_sal_pedrino_innkeeper_00015_gabbro",
       "display_name": "Feld",
       "role": "innkeeper",
       "role_label": "estalajadeiro",
-      "species": "pedrino",
+      "species": "salino",
       "sex": "m",
       "age": 61,
       "personality": {
@@ -600,7 +373,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -614,7 +386,7 @@
         "Come e descansa."
       ],
       "look": {
-        "body": "anao",
+        "body": "dude",
         "equip": {
           "armor": 115
         },
@@ -626,39 +398,9 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8323,
-            6668
-          ]
-        ],
-        "inn": [
-          [
-            8080,
-            6284
-          ],
-          [
-            8093,
-            6280
-          ]
-        ],
-        "village": [
-          [
-            8133,
-            6500
-          ],
-          [
-            8290,
-            6447
-          ],
-          [
-            8201,
-            6331
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b16",
+      "trabalho": "porto_sal_b02"
     }
   ]
 }

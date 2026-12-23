@@ -4,17 +4,13 @@
   "village_name": "Vila Maré",
   "biome": "grass",
   "element": "agua",
-  "village_center": [
-    1200,
-    5200
-  ],
   "npcs": [
     {
       "id": "mare_villager_0001_miri",
-      "display_name": "Dunaorbren",
+      "display_name": "Miri",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "ribeirino",
       "sex": "f",
       "age": 70,
       "personality": {
@@ -30,9 +26,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {
-        "mare_guard_0002_vanda": "confia"
-      },
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -56,48 +49,17 @@
         "hair_style": "longo",
         "outfit": "saia"
       },
-      "places": {
-        "home": [
-          [
-            797,
-            5569
-          ]
-        ],
-        "village": [
-          [
-            1113,
-            5262
-          ],
-          [
-            1204,
-            5255
-          ],
-          [
-            1174,
-            5129
-          ]
-        ],
-        "market": [
-          [
-            1132,
-            5152
-          ],
-          [
-            1237,
-            5143
-          ]
-        ]
-      },
       "village": "mare",
-      "story": "Dunaorbren conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "A vila muda quando ninguém olha."
+      "_story": "Dunaorbren conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "A vila muda quando ninguém olha.",
+      "casa": "mare_b04"
     },
     {
       "id": "mare_guard_0002_vanda",
-      "display_name": "Eldaorbren",
+      "display_name": "Vanda",
       "role": "guard",
       "role_label": "guarda",
-      "species": "brennan",
+      "species": "ribeirino",
       "sex": "f",
       "age": 62,
       "personality": {
@@ -113,9 +75,6 @@
         "ordem",
         "coragem"
       ],
-      "bonds": {
-        "mare_villager_0003_orien": "confia"
-      },
       "knowledge": [
         "monstros",
         "rotas",
@@ -144,56 +103,17 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1523,
-            4971
-          ]
-        ],
-        "gate": [
-          [
-            1164,
-            5603
-          ],
-          [
-            737,
-            5152
-          ],
-          [
-            1615,
-            5176
-          ],
-          [
-            1217,
-            5227
-          ]
-        ],
-        "village": [
-          [
-            1112,
-            5264
-          ],
-          [
-            1284,
-            5200
-          ],
-          [
-            1255,
-            5195
-          ]
-        ]
-      },
       "village": "mare",
-      "story": "Eldaorbren conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "O posto vê mais do que a praça."
+      "_story": "Eldaorbren conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "O posto vê mais do que a praça.",
+      "casa": "mare_b04"
     },
     {
       "id": "mare_villager_0003_orien",
-      "display_name": "Doraaauri",
+      "display_name": "Orien",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "aurino",
+      "species": "ribeirino",
       "sex": "m",
       "age": 62,
       "personality": {
@@ -209,9 +129,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {
-        "mare_healer_0004_aura": "confia"
-      },
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -237,48 +154,17 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            965,
-            5010
-          ]
-        ],
-        "village": [
-          [
-            1077,
-            5205
-          ],
-          [
-            1246,
-            5282
-          ],
-          [
-            1189,
-            5096
-          ]
-        ],
-        "market": [
-          [
-            1114,
-            5241
-          ],
-          [
-            1213,
-            5193
-          ]
-        ]
-      },
       "village": "mare",
-      "story": "Doraaauri conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "A vila muda quando ninguém olha."
+      "_story": "Doraaauri conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "A vila muda quando ninguém olha.",
+      "casa": "mare_b12"
     },
     {
       "id": "mare_healer_0004_aura",
-      "display_name": "Eliaauri",
+      "display_name": "Aura",
       "role": "healer",
-      "role_label": "curandeiro",
-      "species": "aurino",
+      "role_label": "curandeira",
+      "species": "ribeirino",
       "sex": "f",
       "age": 69,
       "personality": {
@@ -294,9 +180,6 @@
         "compaixão",
         "conhecimento"
       ],
-      "bonds": {
-        "mare_farmer_0005_nala": "confia"
-      },
       "knowledge": [
         "ervas",
         "ferimentos",
@@ -322,44 +205,18 @@
         "hair_style": "longo",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            1384,
-            5086
-          ]
-        ],
-        "clinic": [
-          [
-            1342,
-            5092
-          ]
-        ],
-        "village": [
-          [
-            1111,
-            5269
-          ],
-          [
-            1285,
-            5281
-          ],
-          [
-            1236,
-            5142
-          ]
-        ]
-      },
       "village": "mare",
-      "story": "Eliaauri conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "A doença chega antes da notícia."
+      "_story": "Eliaauri conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "A doença chega antes da notícia.",
+      "casa": "mare_b04",
+      "trabalho": "mare_b05"
     },
     {
       "id": "mare_farmer_0005_nala",
-      "display_name": "Jolainfera",
+      "display_name": "Nala",
       "role": "farmer",
-      "role_label": "lavrador",
-      "species": "ferano",
+      "role_label": "lavradora",
+      "species": "ribeirino",
       "sex": "f",
       "age": 22,
       "personality": {
@@ -375,7 +232,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -399,59 +255,16 @@
         "hair_style": "trancas",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            851,
-            5074
-          ]
-        ],
-        "farm": [
-          [
-            1496,
-            5180
-          ],
-          [
-            1528,
-            5187
-          ],
-          [
-            1544,
-            5185
-          ],
-          [
-            1501,
-            5201
-          ],
-          [
-            1477,
-            5206
-          ]
-        ],
-        "village": [
-          [
-            1111,
-            5211
-          ],
-          [
-            1218,
-            5280
-          ],
-          [
-            1216,
-            5163
-          ]
-        ]
-      },
       "village": "mare",
-      "story": "Jolainfera conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
-      "secret": "A terra guarda o que ninguém conta."
+      "_story": "Jolainfera conhece Vila Maré desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
+      "_secret": "A terra guarda o que ninguém conta.",
+      "casa": "mare_b11"
     },
     {
       "id": "mare_merchant_0017_lina",
       "display_name": "Sela",
       "role": "merchant",
-      "role_label": "mercador",
+      "role_label": "mercadora",
       "species": "ribeirino",
       "sex": "f",
       "age": 18,
@@ -468,7 +281,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -494,46 +306,16 @@
         "hair_style": "longo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1027,
-            5047
-          ]
-        ],
-        "market": [
-          [
-            1171,
-            5223
-          ],
-          [
-            1226,
-            5166
-          ]
-        ],
-        "village": [
-          [
-            1146,
-            5219
-          ],
-          [
-            1277,
-            5215
-          ],
-          [
-            1238,
-            5193
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b08",
+      "trabalho": "mare_b01"
     },
     {
       "id": "mare_innkeeper_0056_ondina",
       "display_name": "Sal",
       "role": "innkeeper",
-      "role_label": "estalajadeiro",
-      "species": "salino",
+      "role_label": "estalajadeira",
+      "species": "ribeirino",
       "sex": "f",
       "age": 56,
       "personality": {
@@ -549,7 +331,6 @@
         "paz",
         "moeda"
       ],
-      "bonds": {},
       "knowledge": [
         "rumores",
         "viajantes",
@@ -575,46 +356,16 @@
         "hair_style": "rabo",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            1006,
-            4861
-          ]
-        ],
-        "inn": [
-          [
-            1103,
-            5102
-          ],
-          [
-            1087,
-            5088
-          ]
-        ],
-        "village": [
-          [
-            1058,
-            5229
-          ],
-          [
-            1277,
-            5198
-          ],
-          [
-            1188,
-            5119
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b08",
+      "trabalho": "mare_b02"
     },
     {
       "id": "mare_fisher_0074_darian",
       "display_name": "Elio",
       "role": "fisher",
       "role_label": "pescador",
-      "species": "human",
+      "species": "ribeirino",
       "sex": "m",
       "age": 63,
       "personality": {
@@ -630,7 +381,6 @@
         "paciência",
         "família"
       ],
-      "bonds": {},
       "knowledge": [
         "rio",
         "peixes",
@@ -654,56 +404,15 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            879,
-            5184
-          ]
-        ],
-        "river": [
-          [
-            739,
-            5557
-          ],
-          [
-            827,
-            5529
-          ]
-        ],
-        "market": [
-          [
-            1123,
-            5164
-          ],
-          [
-            1166,
-            5221
-          ]
-        ],
-        "village": [
-          [
-            1105,
-            5260
-          ],
-          [
-            1198,
-            5300
-          ],
-          [
-            1190,
-            5107
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b04"
     },
     {
       "id": "mare_villager_0109_wyn",
       "display_name": "Kira do Sal",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "vultari",
+      "role_label": "aldeã",
+      "species": "ribeirino",
       "sex": "f",
       "age": 36,
       "personality": {
@@ -719,7 +428,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -743,46 +451,15 @@
         "hair_style": "trancas",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1297,
-            5361
-          ]
-        ],
-        "village": [
-          [
-            1057,
-            5261
-          ],
-          [
-            1235,
-            5280
-          ],
-          [
-            1218,
-            5177
-          ]
-        ],
-        "market": [
-          [
-            1180,
-            5240
-          ],
-          [
-            1149,
-            5208
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b09"
     },
     {
       "id": "mare_merchant_0214_sable",
       "display_name": "Noira do Rio",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "umbrali",
+      "role_label": "mercadora",
+      "species": "ribeirino",
       "sex": "f",
       "age": 67,
       "personality": {
@@ -798,7 +475,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -824,46 +500,16 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            904,
-            4912
-          ]
-        ],
-        "market": [
-          [
-            1188,
-            5163
-          ],
-          [
-            1223,
-            5194
-          ]
-        ],
-        "village": [
-          [
-            1118,
-            5202
-          ],
-          [
-            1291,
-            5181
-          ],
-          [
-            1179,
-            5163
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b12",
+      "trabalho": "mare_b01"
     },
     {
       "id": "mare_seer_orla",
       "display_name": "Orla",
       "role": "seer",
       "role_label": "vidente",
-      "species": "mage",
+      "species": "ribeirino",
       "sex": "f",
       "age": 61,
       "personality": {
@@ -879,7 +525,6 @@
         "verdade",
         "paciência"
       ],
-      "bonds": {},
       "knowledge": [
         "all_seeing",
         "marés",
@@ -892,10 +537,8 @@
         "A maré também leva notícias.",
         "Nenhum passo fica sem rastro."
       ],
-      "story": "Orla vive perto da costa e lê sinais na espuma. Quem perde algo costuma procurar sua casa.",
-      "secret": "Ela viu o barco sumido cruzar a névoa antes de desaparecer.",
       "look": {
-        "body": "mage",
+        "body": "dude",
         "equip": {},
         "hair": [
           0.4,
@@ -905,38 +548,17 @@
         "hair_style": "coque",
         "outfit": "gorro"
       },
-      "places": {
-        "home": [
-          [
-            1200,
-            5120
-          ]
-        ],
-        "village": [
-          [
-            1160,
-            5200
-          ],
-          [
-            1240,
-            5200
-          ]
-        ],
-        "market": [
-          [
-            1180,
-            5160
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "_story": "Orla vive perto da costa e lê sinais na espuma. Quem perde algo costuma procurar sua casa.",
+      "_secret": "Ela viu o barco sumido cruzar a névoa antes de desaparecer.",
+      "casa": "mare_b12"
     },
     {
       "id": "mare_lider",
       "display_name": "Lauro",
       "role": "leader",
       "role_label": "Chefe da aldeia",
-      "species": "human",
+      "species": "ribeirino",
       "sex": "m",
       "age": 45,
       "personality": {
@@ -952,10 +574,6 @@
         "comércio",
         "contatos"
       ],
-      "bonds": {
-        "mare_guard_0002_vanda": "confia",
-        "mare_villager_0001_miri": "consulta"
-      },
       "knowledge": [
         "village_affairs",
         "preços",
@@ -968,8 +586,6 @@
         "Negócio é conversa com prazo.",
         "A vila vive do que chega."
       ],
-      "story": "Lauro sabe o nome de todo barco que chega a Maré. Sua mesa vira tribunal e mercado.",
-      "secret": "Ele mantém um mapa antigo escondido atrás do mercado.",
       "rumor_lines": [
         "Toda chegada traz notícia.",
         "O porto gosta de quem paga em tempo."
@@ -987,31 +603,10 @@
           0.14
         ]
       },
-      "places": {
-        "hall": [
-          [
-            1200,
-            5200
-          ]
-        ],
-        "village": [
-          [
-            1120,
-            5200
-          ],
-          [
-            1280,
-            5200
-          ]
-        ],
-        "home": [
-          [
-            1320,
-            5280
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "_story": "Lauro sabe o nome de todo barco que chega a Maré. Sua mesa vira tribunal e mercado.",
+      "_secret": "Ele mantém um mapa antigo escondido atrás do mercado.",
+      "casa": "mare_b07"
     }
   ]
 }

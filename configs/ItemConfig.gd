@@ -21,6 +21,15 @@ enum ID {
 	SEED_MANDRA = 54,
 	NABO        = 60,
 	MANDRAGORA  = 61,
+	# Pesca (pescadores no rio)
+	PEIXE        = 62,
+	PEIXE_ASSADO = 63,
+	# Grimórios: um por elemento de magia (SpellConfig), equipado em GameData.player_grimoire
+	GRIMORIO_FOGO   = 130,
+	GRIMORIO_AGUA   = 131,
+	GRIMORIO_TERRA  = 132,
+	GRIMORIO_AR     = 133,
+	GRIMORIO_SOMBRA = 134,
 	# Equipamento: arte em images/sprites/equip/<art>_<espécie> (tools/sprites/chibi.py)
 	IRON_SWORD   = 101,
 	AXE          = 102,
@@ -48,14 +57,15 @@ const SLOTS := ["weapon", "armor", "helmet", "shield"]
 const SLOT_NAMES := {"weapon": "Arma", "armor": "Armadura", "helmet": "Capacete", "shield": "Escudo"}
 # Ícones de itens comuns: images/items/icons/ (tools/ui/pack_icons.py) — 84 prontos para usar
 const EQUIP_ICONS := "res://images/items/equip/"
-const EQUIPPERS := ["dude", "anao", "mage"]
 
-# Tipos de arma: cada um tem a sua animação de ataque no corpo
+# Tipos de arma: cada um tem a sua animação de ataque no corpo e, se o braço muda
+# para segurar, a sua pose ("hold", ver hold_pose)
 const WEAPON_KINDS := {
 	"sword":  {"name": "Espada", "anim": "attack_sword"},
+	"axe":    {"name": "Machado", "anim": "attack_sword"},
 	"dagger": {"name": "Adaga",  "anim": "attack_dagger"},
 	"bow":    {"name": "Arco",   "anim": "attack_bow"},
-	"staff":  {"name": "Bastão", "anim": "attack_staff"},
+	"staff":  {"name": "Bastão", "anim": "attack_staff", "hold": "cajado"},
 }
 
 const ITEMS: Dictionary = {
@@ -76,13 +86,22 @@ const ITEMS: Dictionary = {
 	ID.MANDRAGORA: {"name": "Mandrágora", "type": "Ingrediente", "icon": "res://images/items/icons/mandragora.png"},
 	ID.MAPA: {"name": "Mapa", "type": "Ferramenta", "icon": "res://images/items/icons/mapa.png"},
 	ID.FLOR_BRASA: {"name": "Flor-de-brasa", "type": "Ingrediente", "icon": "res://images/items/quest/flor_brasa.png"},
+	ID.PEIXE: {"name": "Peixe", "type": "Comida", "icon": "res://images/items/icons/peixe.png"},
+	ID.PEIXE_ASSADO: {"name": "Peixe assado", "type": "Comida", "icon": "res://images/items/icons/peixe_assado.png"},
+	# grimório: "element" = elemento de magia; arte do mundo (no chão/pedestal, limpo ou com vinhas)
+	# em images/world/grimorios/<elemento>[_vinhas].png
+	ID.GRIMORIO_FOGO:   {"name": "Grimório do fogo",   "type": "Grimório", "element": "fogo",   "icon": "res://images/items/icons/grimorio_fogo.png"},
+	ID.GRIMORIO_AGUA:   {"name": "Grimório da água",   "type": "Grimório", "element": "agua",   "icon": "res://images/items/icons/grimorio_agua.png"},
+	ID.GRIMORIO_TERRA:  {"name": "Grimório da terra",  "type": "Grimório", "element": "terra",  "icon": "res://images/items/icons/grimorio_terra.png"},
+	ID.GRIMORIO_AR:     {"name": "Grimório do ar",     "type": "Grimório", "element": "ar",     "icon": "res://images/items/icons/grimorio_ar.png"},
+	ID.GRIMORIO_SOMBRA: {"name": "Grimório da sombra", "type": "Grimório", "element": "sombra", "icon": "res://images/items/icons/grimorio_sombra.png"},
 
 	# armas
 	ID.IRON_SWORD:    {"name": "Espada de ferro", "slot": "weapon", "kind": "sword", "art": "espada_ferro",
 		"bonus": {"attack": 6.0}},
 	ID.EMBER_SWORD:   {"name": "Espada de brasa", "slot": "weapon", "kind": "sword", "art": "espada_brasa",
 		"bonus": {"attack": 8.0, "power": 2.0}},
-	ID.AXE:           {"name": "Machado", "slot": "weapon", "kind": "sword", "art": "machado",
+	ID.AXE:           {"name": "Machado", "slot": "weapon", "kind": "axe", "art": "machado",
 		"bonus": {"attack": 7.0}},
 	ID.IRON_DAGGER:   {"name": "Adaga de ferro", "slot": "weapon", "kind": "dagger", "art": "adaga_ferro",
 		"bonus": {"attack": 4.0}},
@@ -97,27 +116,27 @@ const ITEMS: Dictionary = {
 	ID.CRYSTAL_STAFF: {"name": "Cajado de cristal", "slot": "weapon", "kind": "staff", "art": "cajado_cristal",
 		"bonus": {"attack": 4.0, "power": 7.0}},
 	# armaduras
-	ID.IRON_ARMOR:    {"name": "Armadura de ferro", "slot": "armor", "art": "armadura_ferro",
+	ID.IRON_ARMOR:    {"name": "Armadura de ferro", "slot": "armor", "art": "armadura_ferro", "peso": "pesada",
 		"bonus": {"defense": 6.0}},
-	ID.LEATHER_VEST:  {"name": "Gibão de couro", "slot": "armor", "art": "gibao_couro",
+	ID.LEATHER_VEST:  {"name": "Gibão de couro", "slot": "armor", "art": "gibao_couro", "peso": "leve",
 		"bonus": {"defense": 3.0}},
 	# capacetes
-	ID.IRON_HELMET:   {"name": "Elmo de ferro", "slot": "helmet", "art": "elmo_ferro",
+	ID.IRON_HELMET:   {"name": "Elmo de ferro", "slot": "helmet", "art": "elmo_ferro", "peso": "pesada",
 		"bonus": {"defense": 3.0}},
-	ID.HORNED_HELMET: {"name": "Elmo de chifres", "slot": "helmet", "art": "elmo_chifres",
+	ID.HORNED_HELMET: {"name": "Elmo de chifres", "slot": "helmet", "art": "elmo_chifres", "peso": "pesada",
 		"bonus": {"defense": 3.0, "attack": 1.0}},
-	ID.KNIGHT_HELMET: {"name": "Elmo de cavaleiro", "slot": "helmet", "art": "elmo_cavaleiro",
+	ID.KNIGHT_HELMET: {"name": "Elmo de cavaleiro", "slot": "helmet", "art": "elmo_cavaleiro", "peso": "pesada",
 		"bonus": {"defense": 4.0}},
-	ID.WIZARD_HAT:    {"name": "Chapéu de mago", "slot": "helmet", "art": "chapeu_mago", "keeps_hair": true,
-		"species": ["dude", "mage"], "bonus": {"power": 3.0}},
+	ID.WIZARD_HAT:    {"name": "Chapéu de mago", "slot": "helmet", "art": "chapeu_mago", "peso": "leve", "keeps_hair": true,
+		"bonus": {"power": 3.0}},
 	# escudos
-	ID.WOOD_SHIELD:   {"name": "Escudo de madeira", "slot": "shield", "art": "escudo_madeira",
+	ID.WOOD_SHIELD:   {"name": "Escudo de madeira", "slot": "shield", "art": "escudo_madeira", "peso": "leve",
 		"bonus": {"defense": 3.0}},
-	ID.IRON_SHIELD:   {"name": "Escudo de ferro", "slot": "shield", "art": "escudo_ferro",
+	ID.IRON_SHIELD:   {"name": "Escudo de ferro", "slot": "shield", "art": "escudo_ferro", "peso": "pesada",
 		"bonus": {"defense": 5.0}},
-	# na mão: sem folha no corpo, o Player desenha a tocha animada do dungeontileset
+	# presa à mão: folha própria e animada (images/sprites/held/<held>), não uma por espécie
 	ID.TORCH:         {"name": "Tocha", "slot": "shield", "icon": "res://images/items/icons/tocha.png",
-		"light": true, "held": true},
+		"light": true, "held": "tocha", "hold": "tocha"},
 }
 
 # Equipamento que pode cair de inimigos
@@ -129,11 +148,28 @@ const FIST_ICON := EQUIP_ICONS + "punho.png"
 static func item_name(id: int) -> String:
 	return ITEMS.get(id, {}).get("name", "Desconhecido")
 
+# Item cuja arte ainda não entrou no jogo usa a trouxa genérica (nunca quebra o load)
+const MISSING_ICON := "res://images/items/icons/trouxa.png"
+
 static func get_icon(id: int) -> String:
 	var it: Dictionary = ITEMS.get(id, {})
 	if it.has("art"):
 		return EQUIP_ICONS + it.art + ".png"
-	return it.get("icon", "")
+	var path := str(it.get("icon", ""))
+	return path if path == "" or ResourceLoader.exists(path) else MISSING_ICON
+
+static func is_grimoire(id: int) -> bool:
+	return ITEMS.get(id, {}).has("element") and str(ITEMS.get(id, {}).get("type", "")) == "Grimório"
+
+static func grimoire_element(id: int) -> String:
+	return str(ITEMS.get(id, {}).get("element", "")) if is_grimoire(id) else ""
+
+# Grimório de um elemento de magia (0 = nenhum)
+static func grimoire_of(element: String) -> int:
+	for id in ITEMS:
+		if grimoire_element(id) == element:
+			return id
+	return 0
 
 static func slot_of(id: int) -> String:
 	return ITEMS.get(id, {}).get("slot", "")
@@ -148,6 +184,10 @@ static func art(id: int) -> String:
 static func weapon_kind(id: int) -> String:
 	return ITEMS.get(id, {}).get("kind", "")
 
+# Animação do golpe com esta arma (sem arma: o soco)
+static func attack_anim(id: int) -> String:
+	return WEAPON_KINDS.get(weapon_kind(id), {}).get("anim", "attack")
+
 static func hides_hair(id: int) -> bool:
 	return slot_of(id) == "helmet" and not ITEMS.get(id, {}).get("keeps_hair", false)
 
@@ -158,17 +198,37 @@ static func gives_light(id: int) -> bool:
 static func bonus(id: int) -> Dictionary:
 	return ITEMS.get(id, {}).get("bonus", {})
 
-# Carregado na mão (tocha): qualquer espécie usa, sem arte de corpo
+# Preso à mão (tocha): a folha é do item, então qualquer espécie usa
 static func is_held(id: int) -> bool:
-	return bool(ITEMS.get(id, {}).get("held", false))
+	return ITEMS.get(id, {}).has("held")
+
+static func held_sheet(id: int) -> String:
+	return "held/%s" % ITEMS[id].held
+
+# Como é segurado: a pose do braço de quem o leva (HOLDS de tools/sprites/hold_arm.py),
+# que é o sufixo das folhas do corpo e da peça. O tipo da arma dá a sua e o item
+# pode dizer outra; "" = braço solto, folha comum.
+static func hold_pose(id: int) -> String:
+	return str(ITEMS.get(id, {}).get("hold", WEAPON_KINDS.get(weapon_kind(id), {}).get("hold", "")))
 
 static func can_equip(id: int, species: String) -> bool:
 	var it: Dictionary = ITEMS.get(id, {})
 	if is_held(id):
 		return true
-	if not it.has("slot") or not SpeciesConfig.can_equip(species):
-		return false
-	return species in it.get("species", EQUIPPERS)
+	var tipo := weapon_kind(id) if slot_of(id) == "weapon" else str(it.get("peso", ""))
+	return it.has("slot") and tipo in Aparencia.usa(species, slot_of(id))
+
+# O equipamento pedido, trocado pelo que a espécie pode usar na mesma vaga (o guarda
+# mago veste couro no lugar do ferro); sem nada que caiba, a vaga fica vazia
+static func cabe(equip: Dictionary, species: String) -> Dictionary:
+	var out := {}
+	for slot in equip:
+		var opcoes := [int(equip[slot])] + ITEMS.keys().filter(func(i): return slot_of(i) == slot and not is_held(i))
+		for id in opcoes:
+			if can_equip(id, species):
+				out[slot] = id
+				break
+	return out
 
 # Mãos: cada item ocupa mãos ("main" = a da arma, "off" = a outra). O espaço
 # dá o padrão, arma de duas mãos ocupa as duas, e o item pode dizer as suas

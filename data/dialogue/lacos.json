@@ -1,0 +1,1289 @@
+{
+ "_nota": "Laços entre NPCs: como um fala do outro. Quem é ligado a quem está em data/world/lacos.json. Em 'lembrancas', a e b contam a mesma coisa cada um do seu jeito (em 'filho', a é quem criou). segredo = um não sabe que o outro conta. Marcas: {outro}/{Outro} minha mulher ou a Lia, {do_outro} {ao_outro}, {ele} {dele} {x}, {teu} sua mulher.",
+ "tipos": {
+  "casal": {
+   "volta": "casal",
+   "chama": [
+    "meu marido",
+    "minha mulher"
+   ],
+   "tempo": {
+    "fala": "Faz tempo que vocês estão juntos?",
+    "r": [
+     "{anos} anos. Parece mais quando chove e menos quando eu paro para pensar.",
+     "{anos} anos. A gente parou de contar os dias bons, que é para não gastar.",
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "{anos} anos! E eu conto cada um, com detalhe, se você tiver a tarde livre.",
+      "anos_min": 4
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "{anos} anos."
+     },
+     {
+      "when": {
+       "jeito": [
+        "brincalhão"
+       ]
+      },
+      "text": "{anos} anos. {Ele} diz que bons, bons mesmo, foram dois.",
+      "anos_min": 5
+     },
+     {
+      "when": {
+       "jeito": [
+        "sovina"
+       ]
+      },
+      "text": "{anos} anos. Sai mais barato que separar. Não repete isso."
+     }
+    ]
+   },
+   "como": {
+    "fala": "E como é viver com {ele}?",
+    "r": [
+     "Bom. Barulhento, mas bom.",
+     "É dividir tudo, menos o cobertor.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "A gente briga cedo, para ter o resto do dia livre."
+     },
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "Eu durmo melhor. Se alguém bater na porta, quem levanta é {ele}."
+     },
+     {
+      "when": {
+       "jeito": [
+        "generoso"
+       ]
+      },
+      "text": "{Ele} me aguenta. Isso já é muito."
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Bom."
+     },
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Eu falo, {ele} ouve. Ou finge. Eu aceito os dois!"
+     }
+    ]
+   }
+  },
+  "irmão": {
+   "volta": "irmão",
+   "chama": [
+    "meu irmão",
+    "minha irmã"
+   ],
+   "tempo": {
+    "fala": "Quem é mais velho, você ou {ele}?",
+    "r": [
+     {
+      "text": "Eu. Por isso eu tenho razão. Em geral.",
+      "velho": "eu"
+     },
+     {
+      "text": "Eu. Mas {ele} é que dá conselho.",
+      "velho": "eu"
+     },
+     {
+      "text": "{Ele}. E não me deixa esquecer.",
+      "velho": "outro"
+     },
+     {
+      "text": "{Ele}. Eu fiquei com as roupas usadas e a culpa.",
+      "velho": "outro"
+     },
+     {
+      "when": {
+       "jeito": [
+        "brincalhão"
+       ]
+      },
+      "text": "Eu na idade, {ele} no juízo.",
+      "velho": "eu"
+     },
+     {
+      "when": {
+       "jeito": [
+        "brincalhão"
+       ]
+      },
+      "text": "{Ele} na idade, eu no juízo. Não conta que eu disse.",
+      "velho": "outro"
+     }
+    ]
+   },
+   "como": {
+    "fala": "Vocês se parecem?",
+    "r": [
+     "No nariz e na teimosia.",
+     "Quando a gente era criança, sim. Depois cada um entortou para um lado.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Nem um pouco. E não repete essa pergunta."
+     },
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Todo mundo diz que sim! Eu acho que {ele} é que se parece comigo."
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Dizem."
+     }
+    ]
+   }
+  },
+  "filho": {
+   "volta": "pai",
+   "chama": [
+    "meu filho",
+    "minha filha"
+   ],
+   "tempo": {
+    "fala": "Deu muito trabalho criar {ele}?",
+    "r": [
+     "Deu. E faria tudo outra vez, um pouco mais descansad{o}.",
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Você tem o dia livre? Não? Então deu."
+     },
+     "O trabalho foi pouco. O susto é que foi muito."
+    ]
+   },
+   "como": {
+    "fala": "E hoje, vocês se dão bem?",
+    "r": [
+     "A gente se dá. {Ele} cresceu, e eu tento não reparar.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Quando {ele} me escuta. Ou seja, no inverno."
+     },
+     {
+      "when": {
+       "jeito": [
+        "generoso"
+       ]
+      },
+      "text": "{Ele} é a melhor coisa que eu fiz. E eu faço bem o meu trabalho."
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Sim."
+     }
+    ]
+   }
+  },
+  "pai": {
+   "volta": "filho",
+   "chama": [
+    "meu pai",
+    "minha mãe"
+   ],
+   "tempo": {
+    "fala": "{Ele} era rígid{x} com você?",
+    "r": [
+     "Só quando olhava. O resto do tempo eu aprendi sozinh{o}.",
+     "Era. Hoje eu digo as mesmas frases, e me assusto.",
+     {
+      "when": {
+       "jeito": [
+        "brincalhão"
+       ]
+      },
+      "text": "Era. Mas corria pouco, então dava empate."
+     }
+    ]
+   },
+   "como": {
+    "fala": "E hoje, vocês se dão bem?",
+    "r": [
+     "Melhor do que antes. Agora um dos dois já sabe pedir desculpa.",
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Sim."
+     },
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "Demais! {Ele} me dá conselho até do jeito de respirar."
+     },
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Se não falar do meu trabalho, sim."
+     }
+    ]
+   }
+  },
+  "amigo": {
+   "volta": "amigo",
+   "chama": [
+    "um amigo meu",
+    "uma amiga minha"
+   ],
+   "chama_teu": [
+    "seu amigo",
+    "sua amiga"
+   ],
+   "tempo": {
+    "fala": "Faz tempo que vocês se conhecem?",
+    "r": [
+     "Uns {anos} anos. Já brigamos por tudo que dava para brigar.",
+     "{anos} anos. Se fosse animal, já tinha morrido de velho.",
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Faz."
+     },
+     {
+      "when": {
+       "jeito": [
+        "falante"
+       ]
+      },
+      "text": "{anos} anos, e ainda não acabou o assunto!"
+     },
+     {
+      "when": {
+       "jeito": [
+        "sovina"
+       ]
+      },
+      "text": "{anos} anos, e {ele} ainda me deve um jantar."
+     }
+    ]
+   },
+   "como": {
+    "fala": "E {ele} é de confiança?",
+    "r": [
+     "É. Reclama antes, mas aparece.",
+     {
+      "when": {
+       "jeito": [
+        "medroso"
+       ]
+      },
+      "text": "É. Eu não digo isso de muita gente."
+     },
+     {
+      "when": {
+       "jeito": [
+        "brincalhão"
+       ]
+      },
+      "text": "Para guardar segredo, sim. Para guardar comida, não."
+     },
+     {
+      "when": {
+       "jeito": [
+        "esperto"
+       ]
+      },
+      "text": "Mais do que eu, e isso eu não devia dizer."
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "É."
+     }
+    ]
+   }
+  },
+  "ex": {
+   "volta": "ex",
+   "chama": [
+    "meu ex-marido",
+    "minha ex-mulher"
+   ],
+   "tempo": {
+    "fala": "Faz tempo que acabou?",
+    "r": [
+     "{anos} anos. Já dá para rir de metade.",
+     "{anos} anos. Eu parei de pôr o prato {dele} na mesa no segundo.",
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Faz."
+     }
+    ]
+   },
+   "como": {
+    "fala": "E vocês ainda se falam?",
+    "r": [
+     "O necessário. Às vezes um pouco mais.",
+     "Falamos. É mais fácil agora que ninguém precisa ter razão.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Quando não tem outro jeito."
+     }
+    ]
+   }
+  },
+  "rival": {
+   "volta": "rival",
+   "chama": [
+    "meu concorrente",
+    "minha concorrente"
+   ],
+   "tempo": {
+    "fala": "E como foi que isso começou?",
+    "r": [
+     "Com um preço. Essas coisas sempre começam com um preço.",
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Começou com {ele} nascendo."
+     },
+     "Ninguém lembra. Mas agora já dá vergonha parar."
+    ]
+   },
+   "como": {
+    "fala": "Vocês já tentaram fazer as pazes?",
+    "r": [
+     "Uma vez. Durou até a hora de pagar a conta.",
+     {
+      "when": {
+       "jeito": [
+        "generoso"
+       ]
+      },
+      "text": "Eu tentei. {Ele} achou que era truque."
+     },
+     {
+      "when": {
+       "jeito": [
+        "bravo"
+       ]
+      },
+      "text": "Por quê? Eu durmo muito bem assim."
+     }
+    ]
+   }
+  },
+  "sócio": {
+   "volta": "sócio",
+   "chama": [
+    "meu sócio",
+    "minha sócia"
+   ],
+   "tempo": {
+    "fala": "Faz tempo que vocês trabalham juntos?",
+    "r": [
+     "{anos} anos. Mais que muito casamento.",
+     {
+      "when": {
+       "jeito": [
+        "sovina"
+       ]
+      },
+      "text": "{anos} anos, e eu tenho tudo anotado."
+     }
+    ]
+   },
+   "como": {
+    "fala": "E nunca brigaram por dinheiro?",
+    "r": [
+     "Toda semana. Por dinheiro é a única briga que tem fim: a gente conta.",
+     {
+      "when": {
+       "jeito": [
+        "esperto"
+       ]
+      },
+      "text": "Só quando o dinheiro aparece."
+     },
+     {
+      "when": {
+       "jeito": [
+        "calado"
+       ]
+      },
+      "text": "Já."
+     }
+    ]
+   }
+  },
+  "amigo de infância": {
+   "chama": [
+    "meu amigo de infância",
+    "minha amiga de infância"
+   ]
+  },
+  "amiga de infância": {
+   "chama": [
+    "meu amigo de infância",
+    "minha amiga de infância"
+   ]
+  },
+  "mestra": {
+   "chama": [
+    "meu mestre",
+    "minha mestra"
+   ]
+  },
+  "aprendiz": {
+   "chama": [
+    "meu aprendiz",
+    "minha aprendiz"
+   ]
+  }
+ },
+ "lembrancas": {
+  "casal": [
+   {
+    "id": "feira",
+    "nome": "da feira",
+    "tipo": "piada",
+    "a": "Conheci {outro} numa feira. {Ele} pisou no meu pé e ainda reclamou do meu pé.",
+    "b": "Conheci {outro} numa feira. {Ele} pôs o pé debaixo do meu. De propósito, eu digo até hoje."
+   },
+   {
+    "id": "chuva",
+    "nome": "da chuva no casamento",
+    "tipo": "alegria",
+    "a": "No dia em que a gente casou choveu tanto que a comida boiou. {Outro} riu o dia inteiro.",
+    "b": "A gente casou debaixo de chuva. Todo mundo acha que {outro} riu. Riu nada. Só que choro na chuva não aparece."
+   },
+   {
+    "id": "sopa",
+    "nome": "da sopa queimada",
+    "tipo": "piada",
+    "a": "A primeira sopa que {outro} fez para mim queimou. Comi tudo. Foi a mentira mais bonita que eu já contei.",
+    "b": "Eu acho que {outro} gosta de sopa queimada. Comeu tudo, na primeira vez. Aí eu continuei queimando."
+   },
+   {
+    "id": "ronco",
+    "nome": "do ronco",
+    "tipo": "piada",
+    "a": "{Outro} ronca. Eu contei para uma pessoa só, e agora a vila inteira sabe.",
+    "b": "Quem ronca lá em casa não sou eu. {Outro} conta o contrário, e ainda imita."
+   },
+   {
+    "id": "febre",
+    "nome": "daquela noite de febre",
+    "tipo": "confissao",
+    "a": "Numa noite de febre, {outro} ficou do meu lado até clarear. Não falou nada. Só ficou.",
+    "b": "Eu tomei conta {do_outro} numa noite de febre. Falei até ficar rouc{o}, para não deixar dormir. {Ele} jura que eu não disse nada."
+   },
+   {
+    "id": "cadeira",
+    "nome": "da cadeira",
+    "tipo": "piada",
+    "a": "Tem uma cadeira lá em casa que manca desde que {outro} resolveu consertar.",
+    "b": "Consertei uma cadeira para {outro}. Ficou ótima. O chão é que é torto."
+   },
+   {
+    "id": "janela",
+    "nome": "da briga da janela",
+    "tipo": "confissao",
+    "a": "Já fiquei três dias sem falar com {outro}. No quarto dia, ninguém lembrava por quê.",
+    "b": "A briga mais comprida que eu tive com {outro} foi por causa de uma janela aberta. {Ele} diz que esqueceu. Eu lembro."
+   },
+   {
+    "id": "cobertor",
+    "nome": "do cobertor",
+    "tipo": "saudade",
+    "a": "Quando a gente veio morar junto, tinha uma panela e um cobertor. {Outro} diz que era uma panela e meia.",
+    "b": "No começo era um cobertor só para dois. Eu e {outro} brigamos por ele até o verão. Sinto falta daquele cobertor."
+   },
+   {
+    "id": "pedido",
+    "nome": "do pedido de casamento",
+    "tipo": "alegria",
+    "a": "Fui eu que pedi. {Outro} respondeu \"está bem\" e continuou varrendo.",
+    "b": "{Outro} pediu para casar comigo no meio da faxina. Eu disse que sim e terminei a sala, ué."
+   },
+   {
+    "id": "lenco",
+    "nome": "do lenço",
+    "tipo": "confissao",
+    "a": "Dei um lenço para {outro} e {ele} nunca usou. Outro dia achei, guardado, com uma flor dentro.",
+    "b": "Guardo um lenço que {outro} me deu. Nunca usei. Tenho medo de gastar."
+   },
+   {
+    "id": "danca",
+    "nome": "da dança na cozinha",
+    "tipo": "alegria",
+    "a": "{Outro} dança mal. Eu danço pior. Por isso a gente só dança em casa.",
+    "b": "Um dia {outro} me tirou para dançar no meio da cozinha, sem música nenhuma. Queimei o jantar e não liguei."
+   },
+   {
+    "id": "lanterna",
+    "nome": "da noite da lanterna",
+    "tipo": "confissao",
+    "a": "Uma vez {outro} não voltou do mato, e eu fiquei na porta com a lanterna até clarear.",
+    "b": "Dizem que eu me perdi no mato, uma vez. Eu sabia o caminho. O caminho é que não sabia de mim. Mas vi a lanterna {do_outro} de longe."
+   },
+   {
+    "id": "telhado",
+    "nome": "do telhado na mesa",
+    "tipo": "piada",
+    "a": "No nosso primeiro ano, o telhado caiu em cima da mesa. Jantamos olhando as estrelas.",
+    "b": "{Outro} conta do telhado que caiu como se fosse bonito. Eu tirei telha de dentro da sopa."
+   },
+   {
+    "id": "bota",
+    "nome": "da bota velha",
+    "tipo": "confissao",
+    "a": "Eu escondo umas moedas numa bota velha, para fazer uma viagem. {Outro} não sabe.",
+    "b": "{Outro} guarda moeda numa bota velha e acha que eu não sei. De vez em quando eu ponho uma lá.",
+    "segredo": true
+   },
+   {
+    "id": "apelido",
+    "nome": "do apelido",
+    "tipo": "piada",
+    "a": "{Outro} tem um apelido que só eu uso. Não, não vou dizer qual.",
+    "b": "{Outro} me chama de um nome que, se você ouvisse, eu teria que me mudar."
+   },
+   {
+    "id": "silencio",
+    "nome": "das noites caladas",
+    "tipo": "alegria",
+    "a": "Tem noite que {outro} e eu não dizemos uma palavra. É a melhor parte do dia.",
+    "b": "Quando {outro} não abre a boca de noite, eu finjo que não percebo. Aí {ele} fica feliz."
+   }
+  ],
+  "irmão": [
+   {
+    "id": "arvore",
+    "nome": "da árvore",
+    "tipo": "piada",
+    "a": "Caí de uma árvore quando era criança, e {outro} disse em casa que foi o vento. O vento tinha duas mãos.",
+    "b": "Dizem que eu empurrei {outro} de uma árvore. Eu só incentivei."
+   },
+   {
+    "id": "cama",
+    "nome": "da cama dividida",
+    "tipo": "piada",
+    "a": "Dividi a cama com {outro} até crescer. Por isso eu durmo num canto até hoje.",
+    "b": "{Outro} chutava dormindo. E diz que ficava no canto. Que canto? A cama era toda {dele}."
+   },
+   {
+    "id": "pao",
+    "nome": "do pão dividido",
+    "tipo": "confissao",
+    "a": "Quando faltava comida, {outro} me dava metade do pão e dizia que já tinha comido. Eu só entendi depois.",
+    "b": "Teve um inverno em que eu dividia o meu pão com {outro}. {Ele} achava que eu estava sem fome. Deixei achar."
+   },
+   {
+    "id": "faca",
+    "nome": "da faca da nossa mãe",
+    "tipo": "queixa",
+    "a": "Nossa mãe deixou uma faca só, e quem ficou com ela foi {outro}. Eu não reclamo. Muito.",
+    "b": "A faca da nossa mãe ficou comigo. {Outro} nunca pediu. É assim que eu sei que {ele} queria."
+   },
+   {
+    "id": "fuga",
+    "nome": "da nossa fuga",
+    "tipo": "piada",
+    "a": "Eu fugi de casa com {outro} quando a gente era criança. Voltamos antes do jantar.",
+    "b": "Eu e {outro} fugimos de casa uma vez. Dizem que a fome trouxe a gente de volta. Foi o escuro."
+   },
+   {
+    "id": "cabra",
+    "nome": "da cabra",
+    "tipo": "saudade",
+    "a": "A gente teve uma cabra. {Outro} chorou mais por ela do que por muita gente.",
+    "b": "{Outro} diz que eu chorei pela cabra. Chorei mesmo. Era uma boa cabra."
+   },
+   {
+    "id": "cantiga",
+    "nome": "da cantiga da nossa mãe",
+    "tipo": "saudade",
+    "a": "Tem uma cantiga que a nossa mãe cantava. Eu sei a primeira parte, {outro} sabe a segunda.",
+    "b": "Eu só sei o fim da cantiga da nossa mãe. O começo está com {outro}. A gente nunca se lembrou de juntar."
+   },
+   {
+    "id": "oficio",
+    "nome": "da manhã em que tentamos trabalhar juntos",
+    "tipo": "piada",
+    "a": "Tentei ensinar o meu trabalho para {outro}. Durou uma manhã.",
+    "b": "{Outro} quis me ensinar o trabalho {dele}. Quem sofreu foi o trabalho."
+   },
+   {
+    "id": "aposta",
+    "nome": "da aposta",
+    "tipo": "piada",
+    "a": "Perdi uma aposta para {outro} há anos. Até hoje, quando {ele} vem comer, quem lava a louça sou eu.",
+    "b": "{Outro} me deve louça lavada pelo resto da vida. Foi aposta honesta. Quase."
+   },
+   {
+    "id": "rio",
+    "nome": "do dia do rio",
+    "tipo": "confissao",
+    "a": "{Outro} me puxou do rio quando a gente era criança. Eu estava indo embora de verdade.",
+    "b": "Tirei {outro} do rio, uma vez. Conto rindo, que a água batia na cintura. Batia nada."
+   }
+  ],
+  "filho": [
+   {
+    "id": "andar",
+    "nome": "dos primeiros passos",
+    "tipo": "piada",
+    "a": "{Outro} andou tarde e nunca mais parou. Vai ver estava juntando coragem.",
+    "b": "{Outro} conta para todo mundo que eu demorei para andar. Eu estava pensando."
+   },
+   {
+    "id": "chamine",
+    "nome": "da chaminé",
+    "tipo": "piada",
+    "a": "Eu disse para {outro} não subir no telhado. Obedeceu: subiu na chaminé.",
+    "b": "Subi na chaminé uma vez. {Outro} gritou tanto que eu fiquei lá em cima, com medo de descer."
+   },
+   {
+    "id": "meias",
+    "nome": "das meias",
+    "tipo": "alegria",
+    "a": "Com o primeiro dinheiro que ganhou, {outro} me comprou um par de meias. Só uso em dia especial.",
+    "b": "Comprei umas meias para {outro}, uma vez. {Ele} nunca usa. Deve ter odiado."
+   },
+   {
+    "id": "trabalho",
+    "nome": "do trabalho",
+    "tipo": "confissao",
+    "a": "Eu queria que {outro} seguisse o meu trabalho. Não seguiu. E faz melhor o {dele}. Não conta para {ele}.",
+    "b": "{Outro} queria que eu fizesse o mesmo trabalho que {ele}. Eu não quis. Nunca perguntei se doeu.",
+    "segredo": true
+   },
+   {
+    "id": "historia",
+    "nome": "da história do jantar",
+    "tipo": "saudade",
+    "a": "{Outro} só comia se eu contasse uma história. Eu contava sempre a mesma e trocava o bicho.",
+    "b": "{Outro} me contava história na hora de comer. Era sempre a mesma, com outro bicho. Eu nunca falei nada."
+   },
+   {
+    "id": "trovao",
+    "nome": "da noite de trovão",
+    "tipo": "piada",
+    "a": "Quando trovejava, {outro} vinha dormir perto de mim. Dizia que era para me proteger.",
+    "b": "Em noite de trovão eu ia dormir perto {do_outro}, porque {ele} tinha medo. Vão te dizer que era eu."
+   },
+   {
+    "id": "ferramenta",
+    "nome": "das ferramentas",
+    "tipo": "queixa",
+    "a": "Dei um conselho só para {outro}: ferramenta não se empresta. Emprestou todas.",
+    "b": "{Outro} me ensinou que ferramenta não se empresta. Aprendi na terceira vez."
+   },
+   {
+    "id": "capa",
+    "nome": "da capa",
+    "tipo": "alegria",
+    "a": "Costurei uma capa para {outro}, bem grande, para durar. Durou. Quem não cresceu tanto foi {ele}.",
+    "b": "Tenho uma capa que {outro} fez para mim. É grande demais. Uso mesmo assim."
+   },
+   {
+    "id": "risada",
+    "nome": "da risada",
+    "tipo": "alegria",
+    "a": "Dizem que {outro} tem a minha risada. Tomara que tenha mais motivo para usar.",
+    "b": "Quando eu rio, tem gente que vira achando que é {outro}."
+   }
+  ],
+  "amigo": [
+   {
+    "id": "moedas",
+    "nome": "das três moedas",
+    "tipo": "piada",
+    "a": "Eu devo três moedas {ao_outro} há anos. Se eu pagar, a gente perde o assunto.",
+    "b": "{Outro} me deve três moedas. Toda semana eu cobro, toda semana {ele} esquece. É o nosso jeito de dizer oi."
+   },
+   {
+    "id": "pescaria",
+    "nome": "da pescaria",
+    "tipo": "piada",
+    "a": "Fui pescar com {outro} e a gente voltou com uma bota.",
+    "b": "Pescar com {outro} rendeu duas botas. {Ele} conta que foi uma. Eram duas, e do mesmo pé."
+   },
+   {
+    "id": "taverna",
+    "nome": "da confusão na taverna",
+    "tipo": "alegria",
+    "a": "Numa confusão na taverna, {outro} ficou do meu lado. Apanhamos juntos.",
+    "b": "Já apanhei por causa {do_outro}. {Ele} diz que foi uma briga. Foi um empurrão e um banco."
+   },
+   {
+    "id": "aperto",
+    "nome": "do aperto que passamos",
+    "tipo": "confissao",
+    "a": "Quando eu precisei, {outro} apareceu sem eu chamar. Até hoje não sei quem contou.",
+    "b": "Ajudei {outro} num aperto. {Ele} sempre quer saber quem me contou. Ninguém. Foi a cara {dele}."
+   },
+   {
+    "id": "cantoria",
+    "nome": "da cantoria",
+    "tipo": "piada",
+    "a": "Eu canto com {outro} nas festas. O povo bate palma quando acaba.",
+    "b": "{Outro} desafina e diz que sou eu. Perguntamos ao povo. O povo mudou de assunto."
+   },
+   {
+    "id": "dados",
+    "nome": "dos dados",
+    "tipo": "piada",
+    "a": "Jogo dados com {outro} quando anoitece. {Ele} rouba. Eu também. Fica justo.",
+    "b": "Eu nunca ganhei {do_outro} nos dados sem roubar. Acho que {ele} sabe."
+   },
+   {
+    "id": "segredo",
+    "nome": "do segredo",
+    "tipo": "confissao",
+    "a": "Contei um segredo para {outro}, faz anos, e a vila ainda não sabe. Isso é amizade.",
+    "b": "{Outro} me contou uma coisa que eu não repito. Nem para você. Boa tentativa."
+   },
+   {
+    "id": "dia_ruim",
+    "nome": "daquele dia ruim",
+    "tipo": "confissao",
+    "a": "No pior dia da minha vida, {outro} sentou do meu lado e falou do tempo. Era o que eu precisava.",
+    "b": "Uma vez {outro} estava muito mal, e eu só soube falar do tempo. Tenho vergonha até hoje."
+   },
+   {
+    "id": "cogumelo",
+    "nome": "do cogumelo",
+    "tipo": "piada",
+    "a": "Comi um cogumelo que {outro} jurou que era bom. Vi três luas.",
+    "b": "Eu disse para {outro} que talvez o cogumelo fosse bom. Talvez! {Ele} só ouve metade."
+   },
+   {
+    "id": "corrida",
+    "nome": "da corrida",
+    "tipo": "piada",
+    "a": "Apostei corrida com {outro} até o portão. Ganhei.",
+    "b": "{Outro} conta que ganhou a corrida. Ganhou. Eu tinha parado para ajudar uma senhora."
+   },
+   {
+    "id": "mula",
+    "nome": "da mula",
+    "tipo": "queixa",
+    "a": "{Outro} me disse para não comprar aquela mula. Comprei. A mula morde.",
+    "b": "Avisei {outro} sobre a mula. Agora, quando eu visito, levo pão no bolso. Para a mula."
+   },
+   {
+    "id": "estrada",
+    "nome": "da estrada errada",
+    "tipo": "piada",
+    "a": "Já fui a pé até outra vila com {outro}. Brigamos na ida e voltamos rindo.",
+    "b": "Andei dois dias com {outro} por uma estrada errada. Adivinha quem segurava o mapa. Não era eu."
+   },
+   {
+    "id": "ponte",
+    "nome": "da ponte",
+    "tipo": "confissao",
+    "a": "Eu tinha medo de atravessar ponte. {Outro} foi na frente, andando de costas, conversando comigo.",
+    "b": "Atravessei uma ponte de costas por causa {do_outro}. Ninguém precisa saber quem estava com mais medo."
+   },
+   {
+    "id": "sopa",
+    "nome": "da sopa que sobra",
+    "tipo": "alegria",
+    "a": "Toda semana {outro} me traz sopa e diz que sobrou. Nunca vi sobrar tanta sopa.",
+    "b": "Eu levo sopa para {outro} e digo que sobrou. Se eu disser que fiz para {ele}, {ele} não aceita.",
+    "segredo": true
+   }
+  ],
+  "ex": [
+   {
+    "id": "janela",
+    "nome": "da separação",
+    "tipo": "confissao",
+    "a": "Já fui casad{o} com {outro}. Acabou por causa de uma janela. Bom, a janela foi a última coisa.",
+    "b": "{Outro} e eu já fomos casados. Contam que acabou por causa de uma janela. Foi por causa do silêncio com ela fechada."
+   },
+   {
+    "id": "panela",
+    "nome": "da panela",
+    "tipo": "piada",
+    "a": "Quando {outro} foi embora, levou a panela boa. Eu fiquei com a tampa.",
+    "b": "Tenho uma panela sem tampa. A tampa está com {outro}. Ninguém dá o braço a torcer."
+   },
+   {
+    "id": "rua",
+    "nome": "de quando vocês se cruzam",
+    "tipo": "saudade",
+    "a": "Eu cruzo com {outro} na rua e a gente se cumprimenta. Foi o que sobrou, e não é pouco.",
+    "b": "Eu ainda sei o que {outro} vai pedir na taverna antes de {ele} pedir. É uma coisa inútil de saber."
+   }
+  ],
+  "rival": [
+   {
+    "id": "copia",
+    "nome": "da cópia",
+    "tipo": "queixa",
+    "a": "{Outro} copia tudo o que eu faço. Só que pior e mais barato.",
+    "b": "Dizem que eu copio {outro}. Eu melhoro."
+   },
+   {
+    "id": "fregues",
+    "nome": "do freguês",
+    "tipo": "queixa",
+    "a": "Perdi um freguês bom para {outro} por causa de um sorriso. O {dele}, não o meu.",
+    "b": "Roubei um freguês {do_outro}, é verdade. Foi só sorrir. Devia experimentar."
+   },
+   {
+    "id": "festa",
+    "nome": "daquele jantar",
+    "tipo": "piada",
+    "a": "Numa festa, me puseram para comer do lado {do_outro}. Jantamos em silêncio, um contando o prato do outro.",
+    "b": "Já jantei do lado {do_outro}. {Ele} mastiga como quem conta dinheiro."
+   },
+   {
+    "id": "respeito",
+    "nome": "do trabalho",
+    "tipo": "confissao",
+    "a": "Eu não gosto {do_outro}. Mas trabalho mal feito, ali, eu nunca vi.",
+    "b": "{Outro} é impossível. E é a única pessoa que entende o que eu faço.",
+    "segredo": true
+   }
+  ],
+  "sócio": [
+   {
+    "id": "comeco",
+    "nome": "do começo do negócio",
+    "tipo": "piada",
+    "a": "Eu e {outro} começamos com duas moedas cada. {Ele} diz que pôs três.",
+    "b": "Entrei no negócio com três moedas. {Outro} conta duas. Por isso quem faz a conta sou eu."
+   },
+   {
+    "id": "chapeus",
+    "nome": "dos chapéus",
+    "tipo": "queixa",
+    "a": "Eu e {outro} compramos uma carga inteira de chapéus. Ninguém aqui usa chapéu.",
+    "b": "A ideia dos chapéus foi {do_outro}. Eu só assinei."
+   },
+   {
+    "id": "conta",
+    "nome": "da troca de lugar",
+    "tipo": "piada",
+    "a": "Eu falo, {outro} faz a conta. Quando a gente troca, dá prejuízo.",
+    "b": "{Outro} fala com o povo e eu conto as moedas. Trocamos uma vez, e tem freguês sem troco até hoje."
+   }
+  ]
+ },
+ "geral": {
+  "quem": {
+   "fala": "Quem é {teu}?",
+   "aqui": [
+    "{nome}, {oficio}. Se passar por lá, diz que eu mandei um oi.",
+    "{nome}, {oficio}. Você já deve ter cruzado com {ele}.",
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "{nome}, {oficio}."
+    },
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "{nome}, {oficio}! Vai lá, conversa com {ele}. Só não acredita em tudo."
+    }
+   ],
+   "fora": [
+    "{nome}, {oficio}. Mora em {lugar} agora.",
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "{nome}, {oficio}. Está em {lugar}."
+    },
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "{nome}, {oficio}! Foi para {lugar} e escreve pouco. Se passar por lá, dá uma bronca por mim."
+    }
+   ]
+  },
+  "onde": {
+   "fala": "Onde {ele} está agora?"
+  },
+  "saudade": {
+   "fala": "Faz tempo que vocês não se veem?",
+   "r": [
+    {
+     "text": "Desde a última festa. A estrada é comprida, e o trabalho não espera.",
+     "tipo": "saudade"
+    },
+    {
+     "text": "Faz. A gente manda recado por quem passa. Metade chega.",
+     "tipo": "saudade"
+    },
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "Faz.",
+     "tipo": "saudade"
+    },
+    {
+     "when": {
+      "jeito": [
+       "bravo"
+      ]
+     },
+     "text": "Faz. As pernas {dele} funcionam tão bem quanto as minhas.",
+     "tipo": "queixa"
+    }
+   ]
+  },
+  "vai": {
+   "fala": "E {teu}, como vai?",
+   "aqui": [
+    "Vai bem, dentro do que dá.",
+    "Anda bem. Reclama, então anda bem.",
+    "Trabalhando. É assim que eu sei que está bem.",
+    "Bem. Hoje acordou antes de mim, e isso é raro.",
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "Vai bem! Ontem mesmo falou de você. Coisa boa. Quase toda."
+    },
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "Bem, bem! Só está sem paciência para mim, mas isso é todo dia."
+    },
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "Bem."
+    },
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "Indo."
+    }
+   ],
+   "fora": [
+    "O último recado dizia que ia bem. O recado é que era velho.",
+    "Bem, pelo que contam. Quem passa por lá sempre traz notícia, e a notícia sempre muda.",
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "Não mandou notícia. Então está bem."
+    }
+   ]
+  },
+  "contou": {
+   "fala": "{Teu} me contou {assunto}.",
+   "r": [
+    "Contou, é? Então ouve agora do jeito certo.",
+    "E contou direito? Duvido.",
+    {
+     "when": {
+      "jeito": [
+       "falante"
+      ]
+     },
+     "text": "Ah, não! Deixa eu contar, que {ele} pula a melhor parte."
+    },
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "Hm. Não foi bem assim."
+    },
+    {
+     "when": {
+      "jeito": [
+       "bravo"
+      ]
+     },
+     "text": "{Ele} fala demais. Já que começou, ouve o resto."
+    }
+   ]
+  },
+  "teima": {
+   "fala": "{Teu} conta {assunto} de outro jeito.",
+   "r": [
+    {
+     "text": "Claro que conta. {Ele} estava olhando para o outro lado na hora.",
+     "tipo": "piada"
+    },
+    {
+     "text": "Então ficam as duas. A verdade deve estar sentada no meio, rindo.",
+     "tipo": "piada"
+    },
+    {
+     "when": {
+      "jeito": [
+       "bravo"
+      ]
+     },
+     "text": "E você veio aqui me dizer que eu minto?",
+     "tipo": "irritado"
+    },
+    {
+     "when": {
+      "jeito": [
+       "calado"
+      ]
+     },
+     "text": "Cada um lembra do que pode."
+    },
+    {
+     "when": {
+      "jeito": [
+       "brincalhão"
+      ]
+     },
+     "text": "Eu conto melhor. {Ele} conta certo. Não diz que eu disse isso.",
+     "tipo": "piada"
+    }
+   ]
+  },
+  "falta": [
+   {
+    "text": "Já faz um tempo que {outro} se foi. Eu ainda guardo coisa para contar e lembro no meio do caminho.",
+    "tipo": "saudade"
+   },
+   {
+    "text": "Outro dia eu ri de uma coisa e virei para contar {ao_outro}. Demora para o corpo aprender.",
+    "tipo": "saudade"
+   }
+  ],
+  "viuvo": [
+   {
+    "text": "Eu já fui casad{o}. Faz anos que a casa ficou grande demais.",
+    "tipo": "saudade"
+   },
+   {
+    "text": "Quem gostava de conversa lá em casa não era eu. Depois que fiquei só, tive que aprender.",
+    "tipo": "saudade"
+   },
+   {
+    "text": "Tem uma cadeira na minha mesa em que ninguém senta. Não é promessa. É costume.",
+    "tipo": "saudade"
+   }
+  ]
+ },
+ "feitos": {
+  "aconteceu": {
+   "helped": [
+    [
+     "{Outro} me contou que você ajudou. Lá em casa isso não se esquece.",
+     "Você deu uma força {ao_outro}. Então deu para mim também."
+    ],
+    "agradece"
+   ],
+   "saved_npc": [
+    [
+     "Você salvou {outro}. Eu não sei agradecer uma coisa desse tamanho.",
+     "Se não fosse você, eu estava enterrando {outro}. Obrigad{o}."
+    ],
+    "agradece"
+   ],
+   "quest_done": [
+    [
+     "Você resolveu o problema {do_outro}. Fazia tempo que eu não via {ele} dormir direito."
+    ],
+    "agradece"
+   ],
+   "deal": [
+    [
+     "Soube do seu acordo com {outro}. Vê se cumpre, que quem ouve a reclamação depois sou eu."
+    ],
+    "aviso"
+   ],
+   "theft": [
+    [
+     "Você roubou {outro}. Não vem com conversa para cima de mim.",
+     "A bolsa que você abriu era {do_outro}. Aqui todo mundo é de alguém."
+    ],
+    "acusacao"
+   ],
+   "promise_broken": [
+    [
+     "Você prometeu uma coisa {ao_outro} e sumiu. Adivinha quem ouviu a noite inteira."
+    ],
+    "cobranca"
+   ],
+   "npc_dead": [
+    [
+     "Você matou {outro}. Não sei como você tem coragem de parar na minha frente.",
+     "{Outro} saiu de casa e não voltou por sua causa. Eu não tenho mais nada para te dizer."
+    ],
+    "acusacao"
+   ],
+   "crime_unseen:kill_npc": [
+    [
+     "Acharam {outro} sem vida, e você andava por perto. Olha para mim e diz que não foi você."
+    ],
+    "acusacao"
+   ]
+  },
+  "contou": {
+   "kill": [
+    [
+     "{Outro} viu você derrubar um {mem_enemy}. Contou com os braços, quase quebrou um prato.",
+     "{Outro} me contou do {mem_enemy}. Disse que você nem piscou."
+    ],
+    "parabens"
+   ],
+   "boss_kill": [
+    [
+     "{Outro} estava lá quando você derrubou aquela fera. Ainda não parou de falar nisso."
+    ],
+    "parabens"
+   ],
+   "saved_npc": [
+    [
+     "{Outro} viu você se meter no perigo por causa de {mem_name}. Pouca gente faz isso."
+    ],
+    "parabens"
+   ],
+   "player_down": [
+    [
+     "{Outro} viu você cair e chegou aqui sem cor. Está melhor?"
+    ],
+    "preocupacao"
+   ],
+   "theft": [
+    [
+     "{Outro} viu a sua mão onde não devia. E eu acredito nos olhos {dele}."
+    ],
+    "acusacao"
+   ],
+   "npc_dead": [
+    [
+     "{Outro} viu o que você fez com {mem_name}. Não dorme desde então."
+    ],
+    "acusacao"
+   ]
+  }
+ },
+ "perdas": {
+  "casal": [
+   "Eu ainda ponho dois pratos na mesa. {Outro} ia rir disso.",
+   "A casa está quieta. Eu reclamava do barulho {do_outro}. Que besteira."
+  ],
+  "irmão": [
+   "Eu nunca fui uma pessoa só. Era eu e {outro}. Agora eu não sei bem a conta."
+  ],
+  "filho": [
+   "Eu ensinei {outro} a andar. A ordem estava errada, era para ser eu."
+  ],
+  "pai": [
+   "Eu ia passar para ver {outro} amanhã. Fazia dias que eu ia passar amanhã."
+  ],
+  "amigo": [
+   "Perdi {outro}. A gente ainda tinha uma dívida boba para discutir."
+  ],
+  "ex": [
+   "Disseram que {outro} morreu. Eu achava que não ia doer. Achava."
+  ],
+  "rival": [
+   "Briguei com {outro} a vida toda. E agora, com quem?"
+  ],
+  "sócio": [
+   "Fiz as contas {do_outro} hoje, por costume. Deram certo, e não tinha para quem mostrar."
+  ]
+ }
+}

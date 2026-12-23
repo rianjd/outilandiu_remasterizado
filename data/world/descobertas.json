@@ -1,0 +1,83 @@
+{
+	"_nota": [
+		"Descoberta progressiva do Fluxo (scripts/world/Discovery.gd). Três registros: descoberta, conhecimento, conexao.",
+		"descoberta: `vem` = de onde ela nasce: tag do PlayerLog (o que o jogador fez) e/ou fato aprendido (`knows`). `primeira` abre a trilha;",
+		"as outras só contam depois dela. `lugar` = vila ou região onde fica. `texto` é o que ele escreve no diário; `aviso`, o que aparece na hora.",
+		"conhecimento: só nasce de conversa (efeito `entende` ou `versao` em data/dialogue/fluxo.json).",
+		"conexao: `de` = as descobertas que ela junta; só nasce quando o jogador diz isso a alguém que reconhece (efeito `liga`).",
+		"progresso: contas sobre os registros. Nenhuma missão liga um marco à mão."
+	],
+	"descoberta": {
+		"pedra_mina": {
+			"nome": "A pedra da mina", "lugar": "brasa", "primeira": true, "vem": {"tag": ["interact:monolito_fluxo"]},
+			"aviso": "Você não vai esquecer essa pedra.",
+			"texto": "No fundo da mina velha, em Brasa, tem uma pedra em pé que acende azul. Encostei a mão e ela falou. Disse que guarda uma veia do Fluxo."
+		},
+		"pedra_canta": {
+			"nome": "A pedra que canta", "lugar": "pedrafria", "vem": {"knows": ["pedrafria_pedra_que_canta"]},
+			"aviso": "Isso lembra a outra pedra.",
+			"texto": "Em Pedrafria tem uma pedra que dá uma nota só, grave. Taparam o buraco do vento e ela mudou de nota."
+		},
+		"ruina_costa": {
+			"nome": "As ruínas do costão", "lugar": "mare", "vem": {"knows": ["mare_ruina_costa"]},
+			"aviso": "Mais pedra antiga, e longe da outra.",
+			"texto": "No costão de Maré tem umas ruínas que nem o mar derruba. A pedra tem riscos, curva dentro de curva, e peixe não chega perto."
+		},
+		"fogueira_lua": {
+			"nome": "A fogueira antiga", "lugar": "vale_lua", "vem": {"knows": ["vale_lua_fogueira_antiga"]},
+			"aviso": "Outra luz sem ninguém por perto.",
+			"texto": "No Vale da Lua tem uma fogueira antiga que acende sozinha na lua cheia, sem lenha."
+		},
+		"cisterna_areal": {
+			"nome": "A cisterna do Areal", "lugar": "areal", "vem": {"knows": ["areal_cisterna_seca"]},
+			"aviso": "A água sumiu para baixo. Isso não é seca.",
+			"texto": "A cisterna velha do Areal amanheceu seca, sem uma rachadura. A água foi para algum lugar."
+		}
+	},
+	"conhecimento": {
+		"fluxo_corre": {
+			"nome": "O Fluxo corre por baixo", "aviso": "Você entendeu melhor o que a pedra disse.",
+			"texto": "O Fluxo está em tudo e corre por baixo da terra. Quase sempre fundo. Em alguns lugares sobe e a gente percebe."
+		},
+		"fluxo_magia": {
+			"nome": "Magia é mexer no Fluxo", "aviso": "Então a magia vem daí.",
+			"texto": "Quem faz magia não tira nada do nada: mexe no Fluxo. Mago já nasce com ele no corpo."
+		},
+		"fluxo_corpo": {
+			"nome": "O Fluxo no corpo", "aviso": "Isso explica a água.",
+			"texto": "Fluxo demais no corpo dá febre e tremor. Pode entrar pela água, onde ele sobe."
+		},
+		"pedra_posta": {
+			"nome": "A pedra foi posta ali", "aviso": "Alguém pôs aquela pedra ali.",
+			"texto": "Pedra em pé com corte limpo não nasce assim. Alguém escolheu o lugar, cortou e ergueu."
+		},
+		"ruptura": {
+			"nome": "A Ruptura", "aviso": "Cada um conta a Ruptura de um jeito.",
+			"texto": "Faz muito tempo, alguma coisa se rompeu e mudou o mundo. Chamam de Ruptura. Cada povo conta de um jeito."
+		}
+	},
+	"conexao": {
+		"mina_canto": {
+			"nome": "A da mina e a que canta", "de": ["pedra_mina", "pedra_canta"], "aviso": "As duas respondem a quem encosta.",
+			"texto": "A pedra da mina fala, a de Pedrafria canta. As duas respondem quando alguém encosta. São do mesmo tipo."
+		},
+		"canto_costao": {
+			"nome": "O canto e o costão", "de": ["pedra_canta", "ruina_costa"], "aviso": "Uma canta no frio, a outra zumbe no mar.",
+			"texto": "As ruínas de Maré zumbem quando a maré sobe. Em Pedrafria é a mesma coisa, com outro nome."
+		},
+		"mina_fogueira": {
+			"nome": "Duas luzes sem fogo", "de": ["pedra_mina", "fogueira_lua"], "aviso": "A mesma luz, em dois lugares.",
+			"texto": "A luz da mina e a da fogueira do Vale da Lua acendem sem ninguém. Pode ser a mesma coisa subindo em dois lugares."
+		},
+		"mina_cisterna": {
+			"nome": "A água que muda", "de": ["pedra_mina", "cisterna_areal"], "aviso": "Onde ele sobe, a água muda.",
+			"texto": "Em Brasa a água escureceu perto da pedra. No Areal, a cisterna secou de um dia para o outro. Onde o Fluxo se mexe, a água sente primeiro."
+		}
+	},
+	"progresso": [
+		{"id": "fluxo_descoberto", "descobertas": 1},
+		{"id": "fluxo_investigacao", "descobertas": 1, "conhecimentos": 2},
+		{"id": "estruturas_conectadas", "conexoes": 1, "lugares": 2},
+		{"id": "rede_fluxo_descoberta", "conexoes": 2, "lugares": 3, "entende": ["fluxo_corre", "pedra_posta"]}
+	]
+}

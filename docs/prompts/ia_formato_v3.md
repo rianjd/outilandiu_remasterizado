@@ -75,7 +75,7 @@ Vale o **primeiro** item que casar. Os NPCs perguntados com "onde está fulano?"
 ]
 ```
 
-- Quando o jogador chega a menos de `radius` do lugar, aparece um balão de pensamento sobre ele. Isso acontece uma vez só.
+- Quando o jogador chega a menos de `radius` do lugar, aparece um balão de pensamento sobre ele. Isso acontece uma vez só. Já o que um objeto diz (`say`) e a narração (`toast`) saem como legenda no rodapé da tela. O `text` do nó e as pistas ficam só no diário.
 - Depois:
   - aprende o `fact`, se houver;
   - recebe os `effects`, se houver;
@@ -94,7 +94,7 @@ Vale o **primeiro** item que casar. Os NPCs perguntados com "onde está fulano?"
 ]}
 ```
 
-- A nota abre um painel de leitura. Use `\n\n` para separar parágrafos.
+- A nota abre como bilhete, como caderno ou, se não for papel (risco na parede, inscrição), como legenda. O tipo de cada `id` fica em `data/ui/folhas.json`; sem linha lá, é bilhete. Use `\n\n` para separar parágrafos.
 - Ao ler:
   - aprende o `fact`;
   - roda os `effects`;

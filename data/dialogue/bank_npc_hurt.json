@@ -1,281 +1,281 @@
 {
-  "intent": "npc_hurt",
-  "count": 25,
-  "entries": [
-    {
-      "id": "hurt_01",
-      "intent": "npc_hurt",
-      "text": "Você me atacou! Por quê?",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_02",
-      "intent": "npc_hurt",
-      "text": "Ai! O que você tá fazendo?",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_03",
-      "intent": "npc_hurt",
-      "text": "Para! Você enlouqueceu de vez?",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_04",
-      "intent": "npc_hurt",
-      "text": "Você me machucou de verdade!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_05",
-      "intent": "npc_hurt",
-      "text": "Por que fez isso comigo?",
-      "tags": {
-        "relation": [
-          "friend",
-          "close"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_06",
-      "intent": "npc_hurt",
-      "text": "Socorro! Ele está me atacando!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_07",
-      "intent": "npc_hurt",
-      "text": "Nunca mais confio em você.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_08",
-      "intent": "npc_hurt",
-      "text": "Some daqui, seu bruto!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_09",
-      "intent": "npc_hurt",
-      "text": "Isso vai ter consequência!",
-      "tags": {
-        "role": "guard"
-      },
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_10",
-      "intent": "npc_hurt",
-      "text": "Você vai pagar por isso!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_11",
-      "intent": "npc_hurt",
-      "text": "Que dor! Você é um monstro!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_12",
-      "intent": "npc_hurt",
-      "text": "Não chegue perto de mim!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_13",
-      "intent": "npc_hurt",
-      "text": "Guardas! Preciso de ajuda!",
-      "tags": {
-        "role": "merchant"
-      },
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_14",
-      "intent": "npc_hurt",
-      "text": "Você quebrou minha confiança.",
-      "tags": {
-        "relation": [
-          "friend",
-          "close"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_15",
-      "intent": "npc_hurt",
-      "text": "Fique longe, seu agressor!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_16",
-      "intent": "npc_hurt",
-      "text": "Por que tanta violência assim?",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_17",
-      "intent": "npc_hurt",
-      "text": "Eu não te fiz nada!",
-      "tags": {
-        "role": "healer"
-      },
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_18",
-      "intent": "npc_hurt",
-      "text": "Você é perigoso demais.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_19",
-      "intent": "npc_hurt",
-      "text": "Me deixe em paz, agora!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_20",
-      "intent": "npc_hurt",
-      "text": "Isso não ficará assim!",
-      "tags": {
-        "role": "guard"
-      },
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_21",
-      "intent": "npc_hurt",
-      "text": "Você me pegou de surpresa.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_22",
-      "intent": "npc_hurt",
-      "text": "Que agressão gratuita foi essa?",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_23",
-      "intent": "npc_hurt",
-      "text": "Nunca esperei isso de você.",
-      "tags": {
-        "relation": [
-          "friend",
-          "close"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_24",
-      "intent": "npc_hurt",
-      "text": "Vou denunciar você, sim!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "hurt_25",
-      "intent": "npc_hurt",
-      "text": "Sua covardia não passa impune.",
-      "tags": {
-        "role": "farmer"
-      },
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    }
-  ]
+ "intent": "npc_hurt",
+ "count": 25,
+ "entries": [
+  {
+   "id": "hurt_01",
+   "intent": "npc_hurt",
+   "text": "Você me atacou! Por quê?",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_02",
+   "intent": "npc_hurt",
+   "text": "Ai! O que você tá fazendo?",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_03",
+   "intent": "npc_hurt",
+   "text": "Para! Você enlouqueceu de vez?",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_04",
+   "intent": "npc_hurt",
+   "text": "Você me machucou de verdade!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_05",
+   "intent": "npc_hurt",
+   "text": "Por que fez isso comigo?",
+   "tags": {
+    "relation": [
+     "friend",
+     "close"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_06",
+   "intent": "npc_hurt",
+   "text": "Socorro! Ele está me atacando!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_07",
+   "intent": "npc_hurt",
+   "text": "Nunca mais confio em você.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_08",
+   "intent": "npc_hurt",
+   "text": "Some daqui, seu bruto!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_09",
+   "intent": "npc_hurt",
+   "text": "Isso vai ter consequência!",
+   "tags": {
+    "role": "guard"
+   },
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_10",
+   "intent": "npc_hurt",
+   "text": "Você vai pagar por isso!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_11",
+   "intent": "npc_hurt",
+   "text": "Que dor! Você é um monstro!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_12",
+   "intent": "npc_hurt",
+   "text": "Não chegue perto de mim!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_13",
+   "intent": "npc_hurt",
+   "text": "Guardas! Preciso de ajuda!",
+   "tags": {
+    "role": "merchant"
+   },
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_14",
+   "intent": "npc_hurt",
+   "text": "Você quebrou minha confiança.",
+   "tags": {
+    "relation": [
+     "friend",
+     "close"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_15",
+   "intent": "npc_hurt",
+   "text": "Fique longe, seu agressor!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_16",
+   "intent": "npc_hurt",
+   "text": "Por que tanta violência assim?",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_17",
+   "intent": "npc_hurt",
+   "text": "Eu não te fiz nada!",
+   "tags": {
+    "role": "healer"
+   },
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_18",
+   "intent": "npc_hurt",
+   "text": "Você é perigoso demais.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_19",
+   "intent": "npc_hurt",
+   "text": "Me deixe em paz, agora!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_20",
+   "intent": "npc_hurt",
+   "text": "Isso não ficará assim!",
+   "tags": {
+    "role": "guard"
+   },
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_21",
+   "intent": "npc_hurt",
+   "text": "Você me pegou de surpresa.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_22",
+   "intent": "npc_hurt",
+   "text": "Que agressão gratuita foi essa?",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_23",
+   "intent": "npc_hurt",
+   "text": "Nunca esperei isso de você.",
+   "tags": {
+    "relation": [
+     "friend",
+     "close"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_24",
+   "intent": "npc_hurt",
+   "text": "Vou denunciar você, sim!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "hurt_25",
+   "intent": "npc_hurt",
+   "text": "Sua covardia não passa impune.",
+   "tags": {
+    "role": "farmer"
+   },
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  }
+ ]
 }

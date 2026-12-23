@@ -1,6 +1,7 @@
 class_name MineSite
 extends Node2D
-# Mina velha da missão sombras_mina (arte e máscara: tools/world/mina_site.py).
+# Mina velha da missão sombras_mina (arte e colisão: tools/world/mina_fora.py;
+# lugar, filete e mancha do rio: tools/world/mina_site.py).
 #
 #   chão      trilha antiga, pedras longe e sombra grande, abaixo de quem anda
 #   filete    mancha escura da boca até o rio (some junto com a do rio)
@@ -12,7 +13,7 @@ extends Node2D
 #
 # Colisão e área sem árvores NÃO são daqui: tools/world/gen_continent.py lê
 # mina.json e grava o monte como tiles sólidos nos chunks (e não põe árvore em
-# cima). Mudou a arte: rodar mina_site.py e depois gen_continent.py.
+# cima). Mudou a arte: rodar mina_fora.py e depois gen_continent.py.
 
 const DIR := "res://images/world/mina/"
 const SEALED_FLAG := "mina_velha_selada"
@@ -21,12 +22,13 @@ const FADE_TIME := 8.0
 
 static var _meta: Dictionary
 
-var _pieces: Node2D          # pedaços da montanha (tools/world/mina_pecas.py), cada um pela própria base
+var _pieces: Node2D          # pedaços da montanha (tools/world/mina_fora.py), cada um pela própria base
 var _origin := Vector2.ZERO
 var _state := ""
 var _trickle: Sprite2D
 var _ground_mat: ShaderMaterial
 var _quests: QuestSystem
+var _lights: NightLights
 var _amount := 1.0
 
 static func meta() -> Dictionary:
@@ -39,7 +41,7 @@ static func meta() -> Dictionary:
 static func is_sealed() -> bool:
 	return bool(GameData.world_flags.get(SEALED_FLAG, false))
 
-func setup(work_spots: Node2D, ground_mat: ShaderMaterial, quests: QuestSystem) -> void:
+func setup(work_spots: Node2D, ground_mat: ShaderMaterial, quests: QuestSystem, lights: NightLights = null) -> void:
 	var m := meta()
 	if m.is_empty():
 		return
@@ -57,6 +59,7 @@ func setup(work_spots: Node2D, ground_mat: ShaderMaterial, quests: QuestSystem) 
 	_trickle.position = origin
 	add_child(_trickle)
 
+	_lights = lights
 	_origin = origin
 	_pieces = Node2D.new()
 	_pieces.y_sort_enabled = true
@@ -102,6 +105,8 @@ func _build_pieces(state: String) -> void:
 		s.position = _origin + Vector2(float(p.x), float(p.base))
 		s.offset = Vector2(0, float(p.y) - float(p.base))
 		_pieces.add_child(s)
+		if _lights:                    # candeeiro: só as peças da mina aberta trazem luz
+			_lights.register_node(s, p.lights.map(func(l): return [l[0], Vector2(l[1] - p.x, l[2] - p.base)]))
 
 # Porta da boca (entra no MineInterior): só abre depois de forçada na missão
 # e enquanto não for fechada.

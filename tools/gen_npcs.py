@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Gera NPCs únicos (data/npcs/*.json) para todas as espécies/raças do jogo.
-# Determinístico. Mantém brasa.json como base manual (não sobrescreve).
+# Determinístico. Não sobrescreve arquivo que já existe.
 import json, os, hashlib, random, math
 
 random.seed(20261215)
@@ -145,17 +145,17 @@ SEEDS_BY_ROLE = {
 }
 
 VILLAGES = [
-    # id, label, center, biome, dominant species bias, element
-    {"id":"brasa","name":"Vila Brasa","center":[4264,4024],"biome":"grass","bias":["human","dwarf","ferano","mage","brennan"],"element":"fogo"},
-    {"id":"mare","name":"Vila Maré","center":[1200,5200],"biome":"grass","bias":["ribeirino","salino","human","fisher","aurino"],"element":"agua"},
-    {"id":"raiz","name":"Vila Raiz","center":[6200,1600],"biome":"grass","bias":["musgari","verdanos","ambaro","human","fairy"],"element":"terra"},
-    {"id":"brisa","name":"Vila Brisa","center":[7000,5200],"biome":"grass","bias":["vultari","human","ferano","fairy","brennan"],"element":"ar"},
-    {"id":"pedrafria","name":"Aldeia Pedrafria","center":[900,1200],"biome":"snow","bias":["dwarf","glaciani","human","pedrino","ferano"],"element":"agua"},
-    {"id":"areal","name":"Posto Areal","center":[7600,1800],"biome":"desert","bias":["cauri","human","ignari","sibilantes","brennan"],"element":"fogo"},
-    {"id":"limoeiro","name":"Vila Limoeiro","center":[1800,1600],"biome":"swamp","bias":["ribeirino","musgari","ambaro","sibilantes","umbrali"],"element":"terra"},
-    {"id":"vale_lua","name":"Vale da Lua","center":[5600,6200],"biome":"grass","bias":["lunari","aurino","umbrali","velados","human"],"element":"ar"},
-    {"id":"forjapreta","name":"Forja Preta","center":[3200,1000],"biome":"grass","bias":["dwarf","ferrugem","human","pedrino","ignari"],"element":"fogo"},
-    {"id":"porto_sal","name":"Porto Sal","center":[8200,6400],"biome":"grass","bias":["salino","human","brennan","ribeirino","cinzento"],"element":"agua"},
+    # id, label, biome, dominant species bias, element (people = quantos, 30)
+    {"id":"brasa","name":"Vila Brasa","biome":"grass","bias":["human","dwarf","ferano","mage","brennan"],"element":"fogo"},
+    {"id":"mare","name":"Vila Maré","biome":"grass","bias":["ribeirino","salino","human","fisher","aurino"],"element":"agua"},
+    {"id":"raiz","name":"Vila Raiz","biome":"grass","bias":["musgari","verdanos","ambaro","human","fairy"],"element":"terra"},
+    {"id":"brisa","name":"Vila Brisa","biome":"grass","bias":["vultari","human","ferano","fairy","brennan"],"element":"ar"},
+    {"id":"pedrafria","name":"Aldeia Pedrafria","biome":"snow","bias":["dwarf","glaciani","human","pedrino","ferano"],"element":"agua"},
+    {"id":"areal","name":"Posto Areal","biome":"desert","bias":["cauri","human","ignari","sibilantes","brennan"],"element":"fogo"},
+    {"id":"limoeiro","name":"Vila Limoeiro","biome":"swamp","bias":["ribeirino","musgari","ambaro","sibilantes","umbrali"],"element":"terra"},
+    {"id":"vale_lua","name":"Vale da Lua","biome":"grass","bias":["lunari","aurino","umbrali","velados","human"],"element":"ar"},
+    {"id":"forjapreta","name":"Forja Preta","biome":"grass","bias":["dwarf","ferrugem","human","pedrino","ignari"],"element":"fogo"},
+    {"id":"porto_sal","name":"Porto Sal","biome":"grass","bias":["salino","human","brennan","ribeirino","cinzento"],"element":"agua"},
 ]
 
 # map some biases that are not species to actual species
@@ -227,37 +227,6 @@ def choose_role(species, rng):
         if x<=acc: return r
     return "villager"
 
-def places_for(role, center, rng, idx):
-    cx,cy = center
-    # spread around center in a believable cluster
-    def pt(dx,dy,spread=40):
-        return [int(cx+dx+rng.randint(-spread,spread)), int(cy+dy+rng.randint(-spread,spread))]
-    home = pt(rng.randint(-420,420), rng.randint(-320,320), 60)
-    market = [pt(-40,0,50), pt(-10,-10,50)]
-    village = [pt(-100,40,60), pt(40,40,60), pt(0,-60,60)]
-    farm = [pt(280, -20,30), pt(300,-20,30), pt(320,-20,30), pt(280,0,30), pt(300,0,30)]
-    river = [pt(-450, 300,60), pt(-430,320,60)]
-    gate = [pt(0,380,40), pt(-430,-60,40), pt(430,-60,40), pt(0,40,40)]
-    inn = [pt(-120,-120,40), pt(-100,-110,30)]
-    clinic = [pt(120,-140,40)]
-    forge = [pt(200,-180,40)]
-    base = {
-        "home":[home], "village":village, "market":market, "farm":farm, "river":river,
-        "gate":gate, "inn":inn, "clinic":clinic, "forge":forge,
-    }
-    # ensure role locations exist
-    need = {
-        "farmer":["home","farm","village"],
-        "fisher":["home","river","market","village"],
-        "guard":["home","gate","village"],
-        "merchant":["home","market","village"],
-        "innkeeper":["home","inn","village"],
-        "villager":["home","village","market"],
-        "blacksmith":["home","forge","village"],
-        "healer":["home","clinic","village"],
-    }[role]
-    return {k:base[k] for k in need}
-
 def make_npc(village, idx, rng):
     species = choose_species(village, rng)
     sex = rng.choice(["m","f"])
@@ -311,8 +280,6 @@ def make_npc(village, idx, rng):
         "cinzento":"Sombra é casa."
     }
     if species in extra: seeds.append(extra[species])
-    # bonds placeholder (filled later? keep simple)
-    bonds = {}
     return {
         "id": pid,
         "display_name": display,
@@ -323,58 +290,24 @@ def make_npc(village, idx, rng):
         "age": age,
         "personality": person,
         "values": values,
-        "bonds": bonds,
         "knowledge": knowledge,
         "limits": limits,
         "seed_phrases": seeds[:2],
         "look": look,
-        "places": places_for(role, village["center"], rng, idx),
+        "village": village["id"],
     }
 
 def main():
-    total = 0
-    manifest = {"version":1, "villages":[], "total_npcs":0, "by_species":{}, "by_village":{}}
+    """Gente para as cidades da lista que ainda não têm arquivo; o que já está escrito fica.
+    Casa e trabalho o jogo escolhe pela vaga (NpcManager) até alguém escrever "casa"/"trabalho"."""
     for v in VILLAGES:
-        rng = random.Random(f"npc-{v['id']}-v1")
-        count = 220 if v["id"] != "brasa" else 0  # brasa kept manual (already exists)
-        npcs = []
-        for i in range(count):
-            npcs.append(make_npc(v, i+1, rng))
-        if v["id"] == "brasa":
-            # don't overwrite manual brasa.json
-            # count existing
-            try:
-                existing = json.load(open(os.path.join(OUT,"brasa.json"),encoding='utf-8'))
-                n = len(existing.get('npcs',[]))
-                manifest['villages'].append(v['id']); manifest['by_village'][v['id']]=n; total+=n
-                for npc in existing.get('npcs',[]):
-                    sp=npc.get('species','human'); manifest['by_species'][sp]=manifest['by_species'].get(sp,0)+1
-            except Exception:
-                pass
-            continue
-        out = {
-            "version": 1,
-            "village_id": v["id"],
-            "village_name": v["name"],
-            "biome": v["biome"],
-            "element": v["element"],
-            "village_center": v["center"],
-            "npcs": npcs,
-        }
         path = os.path.join(OUT, f"{v['id']}.json")
+        if os.path.exists(path):
+            continue
+        npcs = [make_npc(v, i + 1, random.Random(f"npc-{v['id']}-v2-{i}")) for i in range(v.get("people", 30))]
         with open(path, "w", encoding="utf-8") as f:
-            json.dump(out, f, ensure_ascii=False, indent=2)
-        manifest['villages'].append(v['id'])
-        manifest['by_village'][v['id']]=len(npcs)
-        total += len(npcs)
-        for npc in npcs:
-            sp=npc['species']; manifest['by_species'][sp]=manifest['by_species'].get(sp,0)+1
-        print(v['id'], len(npcs))
-    manifest['total_npcs']=total
-    with open(os.path.join(OUT, "index.json"), "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
-    print('TOTAL', total)
-    print('SPECIES', len(manifest['by_species']))
+            json.dump({"version": 1, "village_id": v["id"], "element": v["element"], "npcs": npcs}, f, ensure_ascii=False, indent=2)
+        print(v["id"], len(npcs))
 
 if __name__ == '__main__':
     main()

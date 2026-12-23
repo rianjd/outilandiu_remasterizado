@@ -1,0 +1,190 @@
+@1;Lamia;f;63;sibilantes;leader;sacerdotisa maior;ck;conta
+>A água do templo subiu um dedo. Marquei na pedra. A marca da minha mãe está dois palmos abaixo.
+1 A cidade vai afundar? = A cidade vai molhar os pés. Já mudamos de andar três vezes. Embaixo de nós tem outra Azhara, com peixe na sala.
+2 Isso não assusta o povo? = Assusta quando eu paro de marcar. Então eu marco sorrindo.
+!o degrau de baixo cedeu e só ela e o construtor sabem
+@1;Sethis;m;66;sibilantes;villager;oleiro do templo;hg;piada
+>Fiz sete jarros iguais. O oitavo saiu com orelha. Pus no altar assim mesmo, já veio gente agradecer.
+1 Orelha? = Uma dobra no barro. Mas de longe escuta muito bem. Está com fila.
+2 Sua esposa sabe? = Ela é a sacerdotisa. Passou, parou, rezou para o jarro e me deu um beliscão.
+!faz os jarros ocos com um bilhete dentro para o futuro
+@2;Vesha;f;45;sibilantes;healer;curandeira;ke;conta
+>Veneno é remédio com pressa. Pinga três gotas, a dor vai. Pinga seis, vai todo o resto.
+1 E você conta as gotas? = Eu conto. O ajudante conta de novo. O doente conta também, repara só como ele conta alto.
+2 Já errou de propósito? = Já me pediram. Ofereci chá e três dias para pensar. Todos voltaram para agradecer o chá.
+!usa o próprio sangue no antídoto e está fraca
+@2;Nago;m;43;sibilantes;villager;ordenhador de serpentes;hc;piada
+>Fui mordido hoje. Duas vezes. A segunda foi por ciúme.
+1 Não faz mal a você? = Nasci com isso no sangue. Dá sono. Minha mulher já sabe: se eu cochilar na sopa, foi a cobra verde.
+2 Qual a mais perigosa? = A pequena parda. Não gosta de conversa. Eu gosto muito dela, a gente se entende calado.
+!a cobra parda mordeu um colega que não era sibilante
+@3;Siss;m;39;sibilantes;merchant;mercador;eh;conta
+>Muita gente guarda distância. Ótimo. Eu deixo os preços em letra bem pequena, para chegarem perto.
+1 Por que guardam distância? = Língua bifurcada. Acham que mente em dobro. Eu minto o normal, para um mercador.
+2 Já perdeu venda por isso? = Perco toda semana. Marco num caderno. Depois vendo mais caro ao primo deles, e risco.
+!ajuda sibilantes expulsos de outras cidades a recomeçar
+@4;Najae;f;52;sibilantes;innkeeper;estalajadeira;fg;aviso
+>Olha dentro da bota antes de calçar. Sempre. Não é superstição, é educação com quem dormiu lá.
+1 Tem cobra no quarto? = Tem quarto na casa das cobras. Elas chegaram antes. Pagam com rato, eu acho justo.
+2 Já perdeu hóspede? = De susto, um. Pulou a janela. Era térreo e era lagoa. Voltou limpo.
+!tem uma dívida com um contrabandista de ervas
+@4;Koral;m;50;ribeirino;villager;barqueiro;cg;conta
+>O canal da esquerda está raso. O da direita está mal-humorado. Vamos pela direita.
+1 O rio tem humor? = Tem. E a água daqui é velha. Água velha não gosta de pressa nem de remo novo.
+2 Você nunca voltou para o seu povo? = Meu povo desce o rio. Minha mulher tem casa fixa. Eu amarrei o barco e fiz um nó que não sei desfazer.
+!aprendeu o nó só para dizer isso
+@5;Kobra;m;34;sibilantes;blacksmith;ferreiro;bk;queixa
+>Ferrugem! Tudo aqui enferruja! Faço um prego de manhã e à tarde ele já está velho.
+1 E como resolve? = Bronze. Custa o triplo e fica verde. O povo acha bonito. Eu acho uma derrota com cor.
+2 Por que não foi para o deserto? = Fui. Lá a areia come o fio. Voltei. Pelo menos aqui a derrota é fresca.
+!fez uma lâmina que não enferruja e perdeu a receita
+@5;Sira;f;32;sibilantes;villager;dançarina do templo;fk;alegria
+>Dancei com nove cobras! Uma dormiu no meu braço no meio da dança. É o maior elogio que elas fazem.
+1 E as outras oito? = Críticas. Cobra é público difícil. Não aplaude, não vaia, só vai embora.
+2 Seu marido não fica nervoso? = Fica. Forja um prego atrás do outro nos dias de festa. A cidade tem prego para trinta anos.
+!torceu o tornozelo e dança com dor
+@6;Ovídia;f;70;sibilantes;villager;guardiã dos ovos;cb;aviso
+>Fala baixo. Estão quase. Este aqui mexeu ontem, quando eu contei uma piada.
+1 São ovos de quê? = Das serpentes do templo. Já me perguntaram se eram nossos. Joguei um chinelo.
+2 Todos nascem? = Um ou outro não. Fico com ele mais um dia, para o caso de ser preguiça.
+!pôs ovos de pato no meio por engano e já não sabe quais são
+@6;Tiquinho;m;17;sibilantes;villager;ajudante do ninho;fm;preocupacao
+>Minha avó saiu e me deixou com os ovos. Setenta e dois. Eu espirrei. Agora são setenta e dois e eu não sei se estão bravos.
+1 Ovo não fica bravo. = É o que todo mundo diz antes de nascer uma jiboia.
+2 Você tem medo de cobra? = Nesta cidade? Nesta família? Claro que não. Está no meu ombro? Tira. Tira!
+!quer ser barqueiro
+@7;Mossu;m;88;musgari;villager;cuidador de nenúfares;cg;conta
+>Pisa na folha grande. Pode. Ela aguenta uma criança, um cachorro ou uma pessoa que não duvide.
+1 E se eu duvidar? = A água está morna. Quase todo mundo duvida na primeira vez.
+2 Há quanto tempo cuida delas? = Desde que esta era uma muda. Eu também era. Uma das duas ficou mais bonita.
+!está criando raiz no pé e acha que falta pouco
+@8;Viperina;f;37;sibilantes;guard;guarda do templo;kc;aviso
+>Lava as mãos antes de entrar. Lava os pés. O que você fez ontem não precisa lavar, isso é lá dentro.
+1 E o que tem lá dentro? = Sombra, água e gente quieta. Para muitos já é milagre.
+2 Já barrou alguém? = Um homem com uma faca e um pai chorando. Era a mesma pessoa. Fiquei com a faca e ele entrou.
+!o homem hoje é o esposo dela
+@8;Tamar;m;41;ribeirino;villager;pescador de enguia;cg;conta
+>Enguia se pega com a mão aberta. Fecha a mão, ela foge. Levei anos para aprender isso com gente também.
+1 Quem ensinou? = Uma pessoa que ficou com uma coisa minha e nunca me perguntou por quê.
+2 Que coisa? = Uma faca. Está em casa. Corta pão.
+!veio ao templo para se vingar do antigo sacerdote
+@9;Umbrício;m;48;umbrali;villager;guia do brejo;c;aviso
+>Pisa onde eu piso. Se eu parar, para. Se eu correr, já devia ter corrido.
+1 O brejo é perigoso? = O brejo é honesto. Tudo que afunda, afunda devagar e avisando. As pessoas é que não olham.
+2 Já perdeu alguém lá? = Uma pessoa. Ela não quis pisar onde eu pisava. Passo lá todo mês e digo que horas são.
+!vende o passeio aos curiosos e devolve o dinheiro a quem tem cara de querer sumir
+@10;Resina;f;55;ambaro;villager;perfumista;fe;conta
+>Cheira. Isto é lótus. Isto é lama com nome bonito. A lama vende mais.
+1 E alguém nota? = Nota que ficou caro. Perfume entra pelo ouvido, primeiro. O nariz concorda depois.
+2 Tem um que você não vende? = Um. Cheira à chuva do dia em que casei. Abri duas vezes. Cada vez some um pouco.
+!perdeu o marido no brejo e contrata o guia para passar pelo mesmo lugar
+@11;Kamal;m;60;human;villager;copista de paredes;fg;alegria
+>Achei uma parede inteira escrita atrás do musgo! Copiei três linhas. Duas são uma receita e a outra é uma ofensa.
+1 Contra quem? = Contra o cozinheiro da receita. Mil anos depois eu ainda queria provar.
+2 Você lê tudo isso? = Leio metade e adivinho outra metade. Não digo qual é qual. A sacerdotisa desconfia e me traz fruta.
+!inventou uma tradução inteira que hoje se canta no templo
+@12;Zahra;f;29;sibilantes;guard;guarda;hf;piada
+>Me puseram para vigiar o lago. Contei onze jacarés. Depois contei dez. Depois resolvi vigiar de um lugar mais alto.
+1 Achou o décimo primeiro? = Ele me achou. Somos conhecidos agora. Ele sabe a hora do meu lanche.
+2 E o que faz com ele? = Dou o pão do capitão. Ninguém perguntou, e se perguntar foi o jacaré.
+!deu nome ao jacaré, e é o nome do antigo noivo
+@12;Ssura;f;58;sibilantes;villager;lavadeira;bg;queixa
+>Lavo na água parada, seca com cheiro de sapo. Lavo na corrente, vai embora. Escolho o sapo.
+1 Já perdeu roupa? = Um lençol de casal. Apareceu na vila de baixo como vela de barco. Combinou.
+2 Sua filha ajuda? = Minha filha traz farda com mordida de jacaré e diz que foi prego. Eu costuro e finjo que é prego.
+!sabe do jacaré e também leva comida para ele
+@13;Ezran;m;36;sibilantes;villager;entalhador de colunas;cm;confissao
+>Entalho cobra em coluna. Cento e quarenta até agora. Sonho que elas descem.
+1 E o que fazem quando descem? = Me corrigem. Uma disse que o olho estava torto. Acordei e estava.
+2 Por que continua? = Porque quando estou entalhando eu não gaguejo por dentro. Isso não faz sentido dito em voz alta, desculpa.
+!põe em cada coluna um defeito escondido, assinatura dele
+@14;Rasha;f;40;sibilantes;villager;caçadora de pragas;kb;queixa
+>Me chamam para tirar rato. Tiro. Depois reclamam que as cobras foram embora. Mas é claro, comiam o quê?
+1 E aí? = Aí me pagam para trazer rato. Escolhi bem a profissão.
+2 É verdade que nada envenena você? = Quase nada. Morango. Pode rir, eu já inchei feito um sapo no casamento da minha irmã.
+!viaja às cidades que expulsam sibilantes e livra as plantações deles assim mesmo
+@14;Ofir;m;42;sibilantes;guard;guarda;cg;conta
+>De dia eu guardo a ponte. De noite a ponte me guarda, eu durmo embaixo quando minha mulher está de viagem.
+1 Por que embaixo? = A casa fica grande. A ponte tem rã. Rã não deixa a gente pensar.
+2 Ela viaja muito? = Sai duas vezes por estação. Volta com histórias e metade do dinheiro. A outra metade eu nunca perguntei.
+!tem medo de que um dia não a deixem voltar
+@15;Dona Lótus;f;78;sibilantes;villager;contadora do tempo;fg;saudade
+>Conto o tempo pela flor. Abre, é manhã. Fecha, é hora de falar mal dos vizinhos. Já está quase fechando.
+1 E quando chove? = Quando chove não há tempo nenhum. Ninguém envelhece. Olha para mim, eu nasci num mês de muita chuva.
+2 A senhora mora com quem? = Com um retrato e um sapo. O sapo responde mais. O retrato era mais bonito.
+!troca as flores de lugar quando quer que o dia dure mais
+@16;Nilus;m;46;sibilantes;guard;capitão;kb;queixa
+>Somem os pães do quartel. Faz um mês. Tenho nove guardas e nenhum ladrão. Estranho, não acha?
+1 Tem alguma pista? = Migalha perto do lago. E um jacaré gordo. Ainda estou juntando as duas coisas.
+2 O que vai fazer quando descobrir? = Já descobri. Estou esperando que ela me conte. Ponho dois pães agora.
+!foi ele quem criou o jacaré quando era filhote
+@F;Verdiana;f;42;sibilantes;farmer;lavradora;kh;piada
+>Arroz se planta com água no joelho e sapo na opinião. Hoje tinha um em cada fileira, comentando.
+1 E o que eles dizem? = Que eu planto torto. Olha lá. ...Está torto mesmo.
+2 Dá boa colheita? = Dá, se a água não subir. Se subir, a gente colhe peixe. Prato cheio, cara feia.
+!vendeu a aliança para comprar sementes e disse que perdeu na lama
+@F;Baruk;m;47;sibilantes;farmer;lavrador;cg;conta
+>Estou procurando a aliança da minha mulher. Na lama. Faz três semanas. Vou achar.
+1 Isso pode levar anos. = Pode. Enquanto eu procuro, ela traz almoço e senta comigo na beira. Não estou com pressa.
+2 E se não achar? = Já sei que não está aqui. Eu vi na loja. Mas ela traz almoço.
+!está juntando moeda para comprar a aliança de volta
+@F;Pipa;f;20;sibilantes;farmer;lavradora;fk;alegria
+>Fiz um barco com folha de nenúfar! Navegou! Um pouco. Bastante para eu saber que dá.
+1 Afundou? = Mudou de altura. Meu pai disse que navio também muda.
+2 Para onde quer ir? = Rio abaixo. Dizem que tem um lugar em que a água é salgada. Quem salga aquilo tudo?
+!já combinou com o barqueiro uma viagem até a foz
+casal Lamia+Sethis 38
+casal Vesha+Nago 20
+casal Najae+Koral 22
+casal Kobra+Sira 9
+casal Viperina+Tamar 11
+filho Ssura+Zahra
+casal Rasha+Ofir 14
+casal Verdiana+Baruk 23
+filho Verdiana+Pipa
+filho Baruk+Pipa
+viuvo Resina
+viuvo Dona Lótus
+viuvo Ovídia
+amigo Ovídia+Dona Lótus 50
+amigo Mossu+Ezran 12
+amigo Umbrício+Koral 16
+amigo Siss+Rasha 15
+amigo Kamal+Lamia 21
+amigo Tiquinho+Pipa 8
+amigo Nilus+Ofir 19
+amigo Resina+Ssura 24
+rival Siss+Vesha 6
+%agua_sobe;A cidade de baixo;agua ruina;conta
+f Azhara já subiu de andar três vezes por causa da água, e as casas antigas estão debaixo da lagoa.
+>Quando a água está limpa dá para ver o telhado da minha bisavó. Ela dizia que era arejado.
+1 Tem uma cidade lá embaixo? = A nossa. A gente mora em cima dela. Subimos um andar cada vez que o pé molha.
+2 Não pensam em ir embora? = Para onde? Aqui a gente já sabe para que lado subir.
+? Por que a água sobe?
+leader: O brejo respira. Um século para encher, um para esvaziar. Nós só nascemos na parte de encher.
+farmer: Pergunta ao arroz. Ele nunca reclamou. Só nós achamos que chão tem que ser seco.
+guard: Não sei. Mas a escada do quartel tinha doze degraus quando eu entrei. Hoje subo nove.
+*: Minha avó dizia que a terra é que desce, de tanto a gente falar. Desde então a família é quieta.
++ Alguém mergulha até lá? = Os meninos. Trazem prato, colher. A gente lava e usa. Alguns têm o nome da casa.
+%lingua;Fama ruim dos sibilantes;estrada;queixa
+f Os sibilantes de Azhara são barrados em muitas cidades por fama de mentir e envenenar.
+>Você entrou sem cobrir a bolsa. Reparei. Obrigad{o}. Não é todo mundo.
+1 As pessoas têm medo de vocês? = Têm. Trocam de calçada e depois mandam comprar o nosso remédio pelo criado.
+2 Eu não vi motivo. = Então senta. Já é mais que meia visita.
+? Como é viajar sendo daqui?
+merchant: Luva, capuz e preço baixo. Na segunda visita tiro a luva. Na terceira me chamam pelo nome. Não teve quarta em muitos lugares.
+healer: Me chamam quando é veneno. Curo e me pedem para sair pelos fundos. Eu cobro mais pelos fundos.
+guard: Eu não viajo. Aqui eu guardo a porta. Lá eu sou a razão de fecharem.
+*: Tem gente boa em todo canto. O difícil é bater em tantas portas até achar.
++ E o que se faz com isso? = Põe mais um prato na mesa. Quem foi barrado lá fora janta bem aqui.
+%nenufar;Andar no nenúfar;agua festa;alegria
+f Em Azhara as crianças aprendem a atravessar a lagoa pisando nas folhas grandes de nenúfar.
+>Se vir uma criança andando em cima da água, não grita. Ela se assusta e afunda. É folha, está tudo certo.
+1 Aguenta o peso? = Aguenta quem não hesita. Metade é folha, metade é cara de pau.
+2 Posso tentar? = Pode. Tira a bota e deixa a bolsa. A bolsa é que não sabe nadar.
+? Todo mundo aqui consegue atravessar?
+healer: Todo mundo aqui já engoliu lagoa. Tenho um chá para isso. Tem gosto de lagoa.
+innkeeper: Os hóspedes tentam depois do jantar. Deixo toalha na varanda e a janela aberta, que é bom de ver.
+guard: De armadura, não. Já apostei. Demoraram uma tarde para me puxar.
+*: Consegue até fazer trinta. Depois a gente começa a pensar, e a folha percebe.
++ Quem é o melhor? = Dizem que já houve quem atravessasse dormindo. No meio acordou, pensou, e pronto. Molhou.

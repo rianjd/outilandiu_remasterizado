@@ -1,156 +1,156 @@
 {
-  "intent": "steal_caught",
-  "count": 15,
-  "entries": [
-    {
-      "id": "caught_01",
-      "intent": "steal_caught",
-      "text": "Ladrão! Tira a mão daí!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_02",
-      "intent": "steal_caught",
-      "text": "Você estava roubando minha bolsa!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_03",
-      "intent": "steal_caught",
-      "text": "Devolve o que pegou, agora!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_04",
-      "intent": "steal_caught",
-      "text": "Peguei você em flagrante!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_05",
-      "intent": "steal_caught",
-      "text": "Suas mãos fora dos meus pertences!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_06",
-      "intent": "steal_caught",
-      "text": "Você tentou me roubar!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_07",
-      "intent": "steal_caught",
-      "text": "Isso é roubo, seu gatuno!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_08",
-      "intent": "steal_caught",
-      "text": "Devolve cada moeda que pegou!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_09",
-      "intent": "steal_caught",
-      "text": "Não pense que não vi!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_10",
-      "intent": "steal_caught",
-      "text": "Você é um ladrão descarado!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_11",
-      "intent": "steal_caught",
-      "text": "Guardas! Peguei um ladrão!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_12",
-      "intent": "steal_caught",
-      "text": "Como se atreve a mexer aqui?",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_13",
-      "intent": "steal_caught",
-      "text": "Tira a mão do meu bolso!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_14",
-      "intent": "steal_caught",
-      "text": "Devolve meu dinheiro agora mesmo!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "caught_15",
-      "intent": "steal_caught",
-      "text": "Você não vai sair impune!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    }
-  ]
+ "intent": "steal_caught",
+ "count": 15,
+ "entries": [
+  {
+   "id": "caught_01",
+   "intent": "steal_caught",
+   "text": "Ladrão! Tira a mão daí!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_02",
+   "intent": "steal_caught",
+   "text": "Você estava roubando minha bolsa!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_03",
+   "intent": "steal_caught",
+   "text": "Devolve o que pegou, agora!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_04",
+   "intent": "steal_caught",
+   "text": "Peguei você em flagrante!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_05",
+   "intent": "steal_caught",
+   "text": "Suas mãos fora dos meus pertences!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_06",
+   "intent": "steal_caught",
+   "text": "Você tentou me roubar!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_07",
+   "intent": "steal_caught",
+   "text": "Isso é roubo, seu gatuno!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_08",
+   "intent": "steal_caught",
+   "text": "Devolve cada moeda que pegou!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_09",
+   "intent": "steal_caught",
+   "text": "Não pense que não vi!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_10",
+   "intent": "steal_caught",
+   "text": "Você é um ladrão descarado!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_11",
+   "intent": "steal_caught",
+   "text": "Guardas! Peguei um ladrão!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_12",
+   "intent": "steal_caught",
+   "text": "Como se atreve a mexer aqui?",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_13",
+   "intent": "steal_caught",
+   "text": "Tira a mão do meu bolso!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_14",
+   "intent": "steal_caught",
+   "text": "Devolve meu dinheiro agora mesmo!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "caught_15",
+   "intent": "steal_caught",
+   "text": "Você não vai sair impune!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  }
+ ]
 }

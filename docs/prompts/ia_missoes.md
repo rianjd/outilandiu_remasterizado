@@ -54,7 +54,7 @@ Os atores são os papéis da história.
 - Um nó sem `next` só muda por conversa, com o efeito `"goto"`.
 - **Nó final:** tem `"end": "success"` ou `"end": "fail"`, mais `title`, `text` e `rewards`. Uma missão pode ter **vários finais**; o diário mostra o final alcançado.
 - `places`:
-  - `{"x":..,"y":..}` (px do mundo);
+  - `{"at": "brasa.market"}`: um lugar do mapa pelo nome (lista em `data/README.md`), com `"off": [dx, dy]` em px se for ali perto. Nunca escreva coordenada do mundo;
   - ou `{"type":"trees","from":"player","min":..,"max":..}`: um ponto com várias árvores perto, sorteado ao entrar no nó.
   - O lugar é guardado no save. `{dir:mata}` vira, por exemplo, "a nordeste, a uma caminhada".
 
@@ -62,7 +62,7 @@ Os atores são os papéis da história.
 Uma missão não precisa nascer só de conversa. `triggers` na raiz dispara quando o jogador chega a um lugar e/ou quando condições valem:
 ```json
 "triggers": [
-  {"reach": {"x": 16476, "y": 8364, "radius": 170}, "when": {...}, "node": "mina_encontrada", "unknown": true}
+  {"reach": {"at": "mina_velha", "off": [0, 48], "radius": 170}, "when": {...}, "node": "mina_encontrada", "unknown": true}
 ]
 ```
 - `reach` é opcional: sem ele o gatilho dispara assim que `when` passar.
@@ -143,7 +143,7 @@ Usam o mesmo formato de `topics.json` (ver `ia_falas_conversas.md`). Diferenças
   - `watch` reagindo a `world_flag`s de missões secundárias (o que o jogador fez antes muda o caminho);
   - `can_abandon: false`.
 - Falas curtas (até ~90 caracteres) e no tom de cada personalidade. Use variantes com `when`, como em topics.json.
-- **Fatos** (`facts`) continuam sendo o conhecimento do jogador. Pode incluir `"map": {"x":..,"y":..}` num fato que aponta um lugar: no futuro, o minimapa vai mostrar um "?" ali.
+- **Fatos** (`facts`) continuam sendo o conhecimento do jogador. Pode incluir `"map": {"at": "mina_velha"}` num fato que aponta um lugar: no futuro, o minimapa vai mostrar um "?" ali.
 
 ## 6. Conferência
 O smoke test valida todas as missões: nó inexistente, item desconhecido, tipo de objetivo errado, ator desconhecido. Rode-o (ou me peça para rodar) depois de escrever.

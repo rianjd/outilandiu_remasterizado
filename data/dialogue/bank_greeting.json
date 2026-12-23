@@ -1,3562 +1,1709 @@
 {
-  "intent": "greeting",
-  "count": 107,
-  "entries": [
-    {
-      "id": "greet_094f874674",
-      "intent": "greeting",
-      "text": "E aí.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": [
-          "dawn",
-          "day",
-          "dusk"
-        ],
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "look_around",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_465ac51a11",
-      "intent": "greeting",
-      "text": "Bom dia.",
-      "tags": {
-        "species": "human",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "phase": "dawn",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "look_around",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_a64245a328",
-      "intent": "greeting",
-      "text": "Tá cedo, hein.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "look_around",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_66b2a53346",
-      "intent": "greeting",
-      "text": "Opa. Madrugou.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "look_around",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_36671104b7",
-      "intent": "greeting",
-      "text": "E aí, beleza?",
-      "tags": {
-        "species": "human",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "phase": [
-          "dawn",
-          "day"
-        ],
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_d128ccf29b",
-      "intent": "greeting",
-      "text": "Bom dia. Tudo certo?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_a90b202e9c",
-      "intent": "greeting",
-      "text": "Opa, cedo hoje.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_72bf871ae2",
-      "intent": "greeting",
-      "text": "E aí! Dormiu bem?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_0edb352286",
-      "intent": "greeting",
-      "text": "Fala! Tudo certo?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_1a8aa5a2fd",
-      "intent": "greeting",
-      "text": "Bom dia! Achei que nem ia te ver.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_533958d9c7",
-      "intent": "greeting",
-      "text": "E aí, cara! Sumiu, hein.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_0f05b72e53",
-      "intent": "greeting",
-      "text": "Bom dia! Já tava sentindo falta.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_9e804d64b0",
-      "intent": "greeting",
-      "text": "Fala! Tudo em paz?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_3dc9c2bdd2",
-      "intent": "greeting",
-      "text": "...Bom dia.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "backoff",
-        "cross_arms",
-        "none"
-      ]
-    },
-    {
-      "id": "greet_3614e06fe8",
-      "intent": "greeting",
-      "text": "Hm. É você.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "backoff",
-        "cross_arms",
-        "none"
-      ]
-    },
-    {
-      "id": "greet_32174356fe",
-      "intent": "greeting",
-      "text": "Tá cedo pra te ver.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dawn",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "backoff",
-        "cross_arms",
-        "none"
-      ]
-    },
-    {
-      "id": "greet_17ce302f3a",
-      "intent": "greeting",
-      "text": "Oi. Bom dia.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dawn",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "nod",
-        "look_around"
-      ]
-    },
-    {
-      "id": "greet_e3eace656a",
-      "intent": "greeting",
-      "text": "Oi... tá cedo, né?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dawn",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "nod",
-        "look_around"
-      ]
-    },
-    {
-      "id": "greet_ac9af58d00",
-      "intent": "greeting",
-      "text": "Oi! Tudo bem?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": [
-          "dawn",
-          "day"
-        ],
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_4d3d5d3a8e",
-      "intent": "greeting",
-      "text": "Bom dia! Tudo certo por aí?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dawn",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_0753114442",
-      "intent": "greeting",
-      "text": "Oi, cedo hoje!",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dawn",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_008e0db7ed",
-      "intent": "greeting",
-      "text": "E aí! Tudo bem?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": [
-          "dawn",
-          "night"
-        ],
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_f7bf516c3e",
-      "intent": "greeting",
-      "text": "Oi! Que bom te ver.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": [
-          "dawn",
-          "day"
-        ],
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_4ece499bc9",
-      "intent": "greeting",
-      "text": "Bom dia! Dormiu bem?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dawn",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_b5258781e5",
-      "intent": "greeting",
-      "text": "Oii! Finalmente apareceu.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dawn",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_202592c8a1",
-      "intent": "greeting",
-      "text": "E aí! Tava com saudade.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dawn",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_e5e8646c84",
-      "intent": "greeting",
-      "text": "Bom dia! Vem cá, tudo bem?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dawn",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_abef3b0418",
-      "intent": "greeting",
-      "text": "Oi.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": [
-          "dawn",
-          "day",
-          "dusk",
-          "night"
-        ],
-        "relation": [
-          "rival",
-          "stranger"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "cross_arms",
-        "backoff",
-        "nod",
-        "look_around"
-      ]
-    },
-    {
-      "id": "greet_cbd0f24865",
-      "intent": "greeting",
-      "text": "Ah. Você.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dawn",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "cross_arms",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_e020bf24b8",
-      "intent": "greeting",
-      "text": "Bom dia... eu acho.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dawn",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "cross_arms",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_dw_dc5a643d04",
-      "intent": "greeting",
-      "text": "E aí. Firme?",
-      "tags": {
-        "species": "dwarf",
-        "sex": "m",
-        "phase": [
-          "dawn",
-          "day",
-          "dusk",
-          "night"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close",
-          "rival"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "none",
-        "wave",
-        "step_closer",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_dw_2f42fbf0b9",
-      "intent": "greeting",
-      "text": "Oi. Tudo firme?",
-      "tags": {
-        "species": "dwarf",
-        "sex": "f",
-        "phase": [
-          "dawn",
-          "day",
-          "dusk",
-          "night"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close",
-          "rival"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "none",
-        "wave",
-        "step_closer",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_mg_1219a9faf1",
-      "intent": "greeting",
-      "text": "Oi. Sentiu isso também?",
-      "tags": {
-        "species": "mage",
-        "sex": "m",
-        "phase": [
-          "dawn",
-          "day",
-          "dusk",
-          "night"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close",
-          "rival"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "nod",
-        "none",
-        "look_around",
-        "wave",
-        "step_closer",
-        "cross_arms"
-      ]
-    },
-    {
-      "id": "greet_mg_913e0a4cca",
-      "intent": "greeting",
-      "text": "Oi. O Fluxo tá estranho hoje.",
-      "tags": {
-        "species": "mage",
-        "sex": "f",
-        "phase": [
-          "dawn",
-          "day",
-          "dusk",
-          "night"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close",
-          "rival"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "nod",
-        "none",
-        "look_around",
-        "wave",
-        "step_closer",
-        "cross_arms"
-      ]
-    },
-    {
-      "id": "greet_fa_c453eb9f7c",
-      "intent": "greeting",
-      "text": "Oi oi!",
-      "tags": {
-        "species": "fairy",
-        "phase": [
-          "dawn",
-          "day",
-          "dusk",
-          "night"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close",
-          "rival"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "laugh"
-      ]
-    },
-    {
-      "id": "greet_dr_3eb91e9aa3",
-      "intent": "greeting",
-      "text": "Hm. Você.",
-      "tags": {
-        "species": "dragon",
-        "phase": [
-          "dawn",
-          "day",
-          "dusk",
-          "night"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close",
-          "rival"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "nod",
-        "look_around"
-      ]
-    },
-    {
-      "id": "greet_a5fa635421",
-      "intent": "greeting",
-      "text": "Opa.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": [
-          "day",
-          "dusk"
-        ],
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "none",
-        "look_around"
-      ]
-    },
-    {
-      "id": "greet_2fe9cf03f1",
-      "intent": "greeting",
-      "text": "Fala.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": [
-          "stranger",
-          "rival"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "none",
-        "look_around",
-        "backoff",
-        "cross_arms"
-      ]
-    },
-    {
-      "id": "greet_240355f42b",
-      "intent": "greeting",
-      "text": "E aí, tudo certo?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_f121dcc74d",
-      "intent": "greeting",
-      "text": "Opa. Beleza?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_dd9604c90c",
-      "intent": "greeting",
-      "text": "Fala, tranquilo?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_364b859c39",
-      "intent": "greeting",
-      "text": "E aí! Suave?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_a5519f5e0d",
-      "intent": "greeting",
-      "text": "Fala! Como é que tá?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_1a1046eac0",
-      "intent": "greeting",
-      "text": "Opa! Tudo certo?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": [
-          "day",
-          "dusk"
-        ],
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_a744e4b96c",
-      "intent": "greeting",
-      "text": "E aí, irmão! Tranquilo?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_d9ae032b8c",
-      "intent": "greeting",
-      "text": "Fala! Por onde você andava?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_567863393f",
-      "intent": "greeting",
-      "text": "Opa! Bom te ver.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_bdd5453578",
-      "intent": "greeting",
-      "text": "Hmph.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "backoff",
-        "none",
-        "cross_arms"
-      ]
-    },
-    {
-      "id": "greet_17b2125ddd",
-      "intent": "greeting",
-      "text": "O que foi?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "day",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "backoff",
-        "none",
-        "cross_arms"
-      ]
-    },
-    {
-      "id": "greet_7f2af949c7",
-      "intent": "greeting",
-      "text": "Olá.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "day",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "none",
-        "look_around"
-      ]
-    },
-    {
-      "id": "greet_92ff9d1e78",
-      "intent": "greeting",
-      "text": "Oi, tudo bem?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "day",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "none",
-        "look_around"
-      ]
-    },
-    {
-      "id": "greet_74abc1932c",
-      "intent": "greeting",
-      "text": "Oi! Como vai?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "day",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_486c802120",
-      "intent": "greeting",
-      "text": "E aí! Tudo certo?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "day",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_2c5d6c43ab",
-      "intent": "greeting",
-      "text": "Oi! Saudade.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "day",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_c4bf9e882d",
-      "intent": "greeting",
-      "text": "Ei! Vem aqui!",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "day",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_8c82b8de09",
-      "intent": "greeting",
-      "text": "Oi! Tava pensando em você.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "day",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_2ac2a658ee",
-      "intent": "greeting",
-      "text": "E aí! Tudo bem mesmo?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "day",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_2b2357b406",
-      "intent": "greeting",
-      "text": "Sei.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "day",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "backoff",
-        "cross_arms",
-        "none"
-      ]
-    },
-    {
-      "id": "greet_c15bffeb95",
-      "intent": "greeting",
-      "text": "Oi...",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "day",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "backoff",
-        "cross_arms",
-        "none"
-      ]
-    },
-    {
-      "id": "greet_af0119b667",
-      "intent": "greeting",
-      "text": "Boa tarde.",
-      "tags": {
-        "species": "human",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "phase": "dusk",
-        "relation": [
-          "stranger",
-          "rival"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "look_around",
-        "none",
-        "nod",
-        "cross_arms",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_a370a672a6",
-      "intent": "greeting",
-      "text": "E aí, boa tarde.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_5436b0e069",
-      "intent": "greeting",
-      "text": "Opa. Tudo certo?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_2b8183d5ef",
-      "intent": "greeting",
-      "text": "Boa tarde. Cansado?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_a8454098a4",
-      "intent": "greeting",
-      "text": "E aí! Sobreviveu ao dia?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_1f864a42b7",
-      "intent": "greeting",
-      "text": "Fala! Dia longo, né?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_f84ccaa438",
-      "intent": "greeting",
-      "text": "E aí! Pensei que não vinha mais.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_a0dca02fb7",
-      "intent": "greeting",
-      "text": "Fala, irmão. Dia puxado?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_e45128c54f",
-      "intent": "greeting",
-      "text": "Opa! Senta aí.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_b2859686eb",
-      "intent": "greeting",
-      "text": "Tarde.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "cross_arms",
-        "none",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_1e4235860e",
-      "intent": "greeting",
-      "text": "Hm.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "cross_arms",
-        "none",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_4494281a10",
-      "intent": "greeting",
-      "text": "Ainda por aqui?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "dusk",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "cross_arms",
-        "none",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_466590ea0c",
-      "intent": "greeting",
-      "text": "Oi... boa tarde.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "look_around",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_67281c0483",
-      "intent": "greeting",
-      "text": "Oi! Boa tarde.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_1752b7665f",
-      "intent": "greeting",
-      "text": "E aí, tudo bem?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_5b194dab46",
-      "intent": "greeting",
-      "text": "Boa tarde! Dia cheio?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_7e57e88c45",
-      "intent": "greeting",
-      "text": "Oi! Como foi o dia?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_67b76d3052",
-      "intent": "greeting",
-      "text": "E aí! Ufa, fim de dia.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_ffdb38e718",
-      "intent": "greeting",
-      "text": "Oi! Tudo certo?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_68d835aedd",
-      "intent": "greeting",
-      "text": "Ei! Chegou bem.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_db04f421de",
-      "intent": "greeting",
-      "text": "Oi! Senta um pouco, vai.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_70cf27bc74",
-      "intent": "greeting",
-      "text": "E aí! Tava te esperando.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "step_closer"
-      ]
-    },
-    {
-      "id": "greet_a36c003f3a",
-      "intent": "greeting",
-      "text": "Ah. É você.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "dusk",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "cross_arms",
-        "none",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_1d5c2617a9",
-      "intent": "greeting",
-      "text": "Boa noite.",
-      "tags": {
-        "species": "human",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "phase": "night",
-        "relation": [
-          "stranger",
-          "rival"
-        ],
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "look_around",
-        "nod",
-        "cross_arms",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_b895fe0268",
-      "intent": "greeting",
-      "text": "E aí. Ainda acordado?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "look_around",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_09c363dbe3",
-      "intent": "greeting",
-      "text": "Opa. Tarde, hein.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "none",
-        "look_around",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_b7d4b9448c",
-      "intent": "greeting",
-      "text": "E aí. Tudo certo?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_4db4dc50a5",
-      "intent": "greeting",
-      "text": "Boa noite. Não dormiu?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_3966d24580",
-      "intent": "greeting",
-      "text": "Opa. Tudo tranquilo?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "nod",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_7c7a89ba0a",
-      "intent": "greeting",
-      "text": "E aí! Ainda de pé?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_8f0f274f00",
-      "intent": "greeting",
-      "text": "Fala! Noite longa, né?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_b69e157063",
-      "intent": "greeting",
-      "text": "Opa! Tudo bem?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_3b6cd85e92",
-      "intent": "greeting",
-      "text": "E aí! Não consegue dormir também?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_6ee4cf0702",
-      "intent": "greeting",
-      "text": "Fala, irmão. Tudo certo?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_200959017a",
-      "intent": "greeting",
-      "text": "Opa. Bom te ver, mesmo tarde.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_be977a059d",
-      "intent": "greeting",
-      "text": "Hm. Some não?",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "cross_arms",
-        "none",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_ee7e3db76a",
-      "intent": "greeting",
-      "text": "Tarde pra conversa.",
-      "tags": {
-        "species": "human",
-        "sex": "m",
-        "phase": "night",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "cross_arms",
-        "none",
-        "backoff"
-      ]
-    },
-    {
-      "id": "greet_23f3a0c25d",
-      "intent": "greeting",
-      "text": "Oi... tá tarde.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "look_around",
-        "nod",
-        "none"
-      ]
-    },
-    {
-      "id": "greet_4c97013c4f",
-      "intent": "greeting",
-      "text": "Boa noite. Tudo bem?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "stranger",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "look_around",
-        "nod",
-        "none"
-      ]
-    },
-    {
-      "id": "greet_5a175f79bb",
-      "intent": "greeting",
-      "text": "Oi. Tudo certo?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_218b59b43d",
-      "intent": "greeting",
-      "text": "Boa noite! Ainda acordada.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_d681a3c877",
-      "intent": "greeting",
-      "text": "Oi. Noite estranha, né?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "acquaintance",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_3005d084bd",
-      "intent": "greeting",
-      "text": "Oi! Não dormiu?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_d958b0d8df",
-      "intent": "greeting",
-      "text": "Boa noite! Que bom te ver.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "friend",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave",
-        "nod"
-      ]
-    },
-    {
-      "id": "greet_9e16fb415b",
-      "intent": "greeting",
-      "text": "Ei... não dorme tarde, tá?",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_095294e9b1",
-      "intent": "greeting",
-      "text": "Oi! Vem cá, fica aqui um pouco.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_4829d85df6",
-      "intent": "greeting",
-      "text": "E aí! Ainda bem que você apareceu.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "close",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "step_closer",
-        "wave"
-      ]
-    },
-    {
-      "id": "greet_a148e750dd",
-      "intent": "greeting",
-      "text": "...Oi.",
-      "tags": {
-        "species": "human",
-        "sex": "f",
-        "phase": "night",
-        "relation": "rival",
-        "role": [
-          "farmer",
-          "fisher",
-          "guard",
-          "merchant",
-          "innkeeper",
-          "villager",
-          "blacksmith",
-          "healer"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 2,
-      "actions": [
-        "backoff",
-        "none",
-        "cross_arms"
-      ]
-    }
-  ]
+ "intent": "greeting",
+ "count": 107,
+ "entries": [
+  {
+   "id": "greet_094f874674",
+   "intent": "greeting",
+   "text": "E aí.",
+   "tags": {
+    "sex": "m",
+    "phase": [
+     "dawn",
+     "day",
+     "dusk"
+    ],
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "look_around",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_465ac51a11",
+   "intent": "greeting",
+   "text": "Bom dia.",
+   "tags": {
+    "phase": "dawn",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "look_around",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_a64245a328",
+   "intent": "greeting",
+   "text": "Tá cedo, hein.",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "look_around",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_66b2a53346",
+   "intent": "greeting",
+   "text": "Opa. Madrugou.",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "look_around",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_36671104b7",
+   "intent": "greeting",
+   "text": "E aí, beleza?",
+   "tags": {
+    "phase": [
+     "dawn",
+     "day"
+    ],
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_d128ccf29b",
+   "intent": "greeting",
+   "text": "Bom dia. Tudo certo?",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_a90b202e9c",
+   "intent": "greeting",
+   "text": "Opa, cedo hoje.",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_72bf871ae2",
+   "intent": "greeting",
+   "text": "E aí! Dormiu bem?",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_0edb352286",
+   "intent": "greeting",
+   "text": "Fala! Tudo certo?",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_1a8aa5a2fd",
+   "intent": "greeting",
+   "text": "Bom dia! Achei que nem ia te ver.",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_533958d9c7",
+   "intent": "greeting",
+   "text": "E aí, cara! Sumiu, hein.",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_0f05b72e53",
+   "intent": "greeting",
+   "text": "Bom dia! Já tava sentindo falta.",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_9e804d64b0",
+   "intent": "greeting",
+   "text": "Fala! Tudo em paz?",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_3dc9c2bdd2",
+   "intent": "greeting",
+   "text": "...Bom dia.",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "backoff",
+    "cross_arms",
+    "none"
+   ]
+  },
+  {
+   "id": "greet_3614e06fe8",
+   "intent": "greeting",
+   "text": "Hm. É você.",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "backoff",
+    "cross_arms",
+    "none"
+   ]
+  },
+  {
+   "id": "greet_32174356fe",
+   "intent": "greeting",
+   "text": "Tá cedo pra te ver.",
+   "tags": {
+    "sex": "m",
+    "phase": "dawn",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "backoff",
+    "cross_arms",
+    "none"
+   ]
+  },
+  {
+   "id": "greet_17ce302f3a",
+   "intent": "greeting",
+   "text": "Oi. Bom dia.",
+   "tags": {
+    "sex": "f",
+    "phase": "dawn",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "nod",
+    "look_around"
+   ]
+  },
+  {
+   "id": "greet_e3eace656a",
+   "intent": "greeting",
+   "text": "Oi... tá cedo, né?",
+   "tags": {
+    "sex": "f",
+    "phase": "dawn",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "nod",
+    "look_around"
+   ]
+  },
+  {
+   "id": "greet_ac9af58d00",
+   "intent": "greeting",
+   "text": "Oi! Tudo bem?",
+   "tags": {
+    "sex": "f",
+    "phase": [
+     "dawn",
+     "day"
+    ],
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_4d3d5d3a8e",
+   "intent": "greeting",
+   "text": "Bom dia! Tudo certo por aí?",
+   "tags": {
+    "sex": "f",
+    "phase": "dawn",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_0753114442",
+   "intent": "greeting",
+   "text": "Oi, cedo hoje!",
+   "tags": {
+    "sex": "f",
+    "phase": "dawn",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_008e0db7ed",
+   "intent": "greeting",
+   "text": "E aí! Tudo bem?",
+   "tags": {
+    "sex": "f",
+    "phase": [
+     "dawn",
+     "night"
+    ],
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_f7bf516c3e",
+   "intent": "greeting",
+   "text": "Oi! Que bom te ver.",
+   "tags": {
+    "sex": "f",
+    "phase": [
+     "dawn",
+     "day"
+    ],
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_4ece499bc9",
+   "intent": "greeting",
+   "text": "Bom dia! Dormiu bem?",
+   "tags": {
+    "sex": "f",
+    "phase": "dawn",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_b5258781e5",
+   "intent": "greeting",
+   "text": "Oii! Finalmente apareceu.",
+   "tags": {
+    "sex": "f",
+    "phase": "dawn",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_202592c8a1",
+   "intent": "greeting",
+   "text": "E aí! Tava com saudade.",
+   "tags": {
+    "sex": "f",
+    "phase": "dawn",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_e5e8646c84",
+   "intent": "greeting",
+   "text": "Bom dia! Vem cá, tudo bem?",
+   "tags": {
+    "sex": "f",
+    "phase": "dawn",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_abef3b0418",
+   "intent": "greeting",
+   "text": "Oi.",
+   "tags": {
+    "sex": "f",
+    "relation": [
+     "rival",
+     "stranger"
+    ]
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "cross_arms",
+    "backoff",
+    "nod",
+    "look_around"
+   ]
+  },
+  {
+   "id": "greet_cbd0f24865",
+   "intent": "greeting",
+   "text": "Ah. Você.",
+   "tags": {
+    "sex": "f",
+    "phase": "dawn",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "cross_arms",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_e020bf24b8",
+   "intent": "greeting",
+   "text": "Bom dia... eu acho.",
+   "tags": {
+    "sex": "f",
+    "phase": "dawn",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "cross_arms",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_dw_dc5a643d04",
+   "intent": "greeting",
+   "text": "E aí. Firme?",
+   "tags": {
+    "species": "dwarf",
+    "sex": "m"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "none",
+    "wave",
+    "step_closer",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_dw_2f42fbf0b9",
+   "intent": "greeting",
+   "text": "Oi. Tudo firme?",
+   "tags": {
+    "species": "dwarf",
+    "sex": "f"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "none",
+    "wave",
+    "step_closer",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_mg_1219a9faf1",
+   "intent": "greeting",
+   "text": "Oi. Sentiu isso também?",
+   "tags": {
+    "species": "mage",
+    "sex": "m"
+   },
+   "weight": 1,
+   "actions": [
+    "nod",
+    "none",
+    "look_around",
+    "wave",
+    "step_closer",
+    "cross_arms"
+   ]
+  },
+  {
+   "id": "greet_mg_913e0a4cca",
+   "intent": "greeting",
+   "text": "Oi. O Fluxo tá estranho hoje.",
+   "tags": {
+    "species": "mage",
+    "sex": "f"
+   },
+   "weight": 1,
+   "actions": [
+    "nod",
+    "none",
+    "look_around",
+    "wave",
+    "step_closer",
+    "cross_arms"
+   ]
+  },
+  {
+   "id": "greet_fa_c453eb9f7c",
+   "intent": "greeting",
+   "text": "Oi oi!",
+   "tags": {
+    "species": "fairy"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "laugh"
+   ]
+  },
+  {
+   "id": "greet_dr_3eb91e9aa3",
+   "intent": "greeting",
+   "text": "Hm. Você.",
+   "tags": {
+    "species": "dragon"
+   },
+   "weight": 1,
+   "actions": [
+    "nod",
+    "look_around"
+   ]
+  },
+  {
+   "id": "greet_a5fa635421",
+   "intent": "greeting",
+   "text": "Opa.",
+   "tags": {
+    "sex": "m",
+    "phase": [
+     "day",
+     "dusk"
+    ],
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "none",
+    "look_around"
+   ]
+  },
+  {
+   "id": "greet_2fe9cf03f1",
+   "intent": "greeting",
+   "text": "Fala.",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": [
+     "stranger",
+     "rival"
+    ]
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "none",
+    "look_around",
+    "backoff",
+    "cross_arms"
+   ]
+  },
+  {
+   "id": "greet_240355f42b",
+   "intent": "greeting",
+   "text": "E aí, tudo certo?",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_f121dcc74d",
+   "intent": "greeting",
+   "text": "Opa. Beleza?",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_dd9604c90c",
+   "intent": "greeting",
+   "text": "Fala, tranquilo?",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_364b859c39",
+   "intent": "greeting",
+   "text": "E aí! Suave?",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_a5519f5e0d",
+   "intent": "greeting",
+   "text": "Fala! Como é que tá?",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_1a1046eac0",
+   "intent": "greeting",
+   "text": "Opa! Tudo certo?",
+   "tags": {
+    "sex": "m",
+    "phase": [
+     "day",
+     "dusk"
+    ],
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_a744e4b96c",
+   "intent": "greeting",
+   "text": "E aí, irmão! Tranquilo?",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_d9ae032b8c",
+   "intent": "greeting",
+   "text": "Fala! Por onde você andava?",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_567863393f",
+   "intent": "greeting",
+   "text": "Opa! Bom te ver.",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_bdd5453578",
+   "intent": "greeting",
+   "text": "Hmph.",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "backoff",
+    "none",
+    "cross_arms"
+   ]
+  },
+  {
+   "id": "greet_17b2125ddd",
+   "intent": "greeting",
+   "text": "O que foi?",
+   "tags": {
+    "sex": "m",
+    "phase": "day",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "backoff",
+    "none",
+    "cross_arms"
+   ]
+  },
+  {
+   "id": "greet_7f2af949c7",
+   "intent": "greeting",
+   "text": "Olá.",
+   "tags": {
+    "sex": "f",
+    "phase": "day",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "none",
+    "look_around"
+   ]
+  },
+  {
+   "id": "greet_92ff9d1e78",
+   "intent": "greeting",
+   "text": "Oi, tudo bem?",
+   "tags": {
+    "sex": "f",
+    "phase": "day",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "none",
+    "look_around"
+   ]
+  },
+  {
+   "id": "greet_74abc1932c",
+   "intent": "greeting",
+   "text": "Oi! Como vai?",
+   "tags": {
+    "sex": "f",
+    "phase": "day",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_486c802120",
+   "intent": "greeting",
+   "text": "E aí! Tudo certo?",
+   "tags": {
+    "sex": "f",
+    "phase": "day",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_2c5d6c43ab",
+   "intent": "greeting",
+   "text": "Oi! Saudade.",
+   "tags": {
+    "sex": "f",
+    "phase": "day",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_c4bf9e882d",
+   "intent": "greeting",
+   "text": "Ei! Vem aqui!",
+   "tags": {
+    "sex": "f",
+    "phase": "day",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_8c82b8de09",
+   "intent": "greeting",
+   "text": "Oi! Tava pensando em você.",
+   "tags": {
+    "sex": "f",
+    "phase": "day",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_2ac2a658ee",
+   "intent": "greeting",
+   "text": "E aí! Tudo bem mesmo?",
+   "tags": {
+    "sex": "f",
+    "phase": "day",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_2b2357b406",
+   "intent": "greeting",
+   "text": "Sei.",
+   "tags": {
+    "sex": "f",
+    "phase": "day",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "backoff",
+    "cross_arms",
+    "none"
+   ]
+  },
+  {
+   "id": "greet_c15bffeb95",
+   "intent": "greeting",
+   "text": "Oi...",
+   "tags": {
+    "sex": "f",
+    "phase": "day",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "backoff",
+    "cross_arms",
+    "none"
+   ]
+  },
+  {
+   "id": "greet_af0119b667",
+   "intent": "greeting",
+   "text": "Boa tarde.",
+   "tags": {
+    "phase": "dusk",
+    "relation": [
+     "stranger",
+     "rival"
+    ]
+   },
+   "weight": 2,
+   "actions": [
+    "look_around",
+    "none",
+    "nod",
+    "cross_arms",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_a370a672a6",
+   "intent": "greeting",
+   "text": "E aí, boa tarde.",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_5436b0e069",
+   "intent": "greeting",
+   "text": "Opa. Tudo certo?",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_2b8183d5ef",
+   "intent": "greeting",
+   "text": "Boa tarde. Cansado?",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_a8454098a4",
+   "intent": "greeting",
+   "text": "E aí! Sobreviveu ao dia?",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_1f864a42b7",
+   "intent": "greeting",
+   "text": "Fala! Dia longo, né?",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_f84ccaa438",
+   "intent": "greeting",
+   "text": "E aí! Pensei que não vinha mais.",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_a0dca02fb7",
+   "intent": "greeting",
+   "text": "Fala, irmão. Dia puxado?",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_e45128c54f",
+   "intent": "greeting",
+   "text": "Opa! Senta aí.",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_b2859686eb",
+   "intent": "greeting",
+   "text": "Tarde.",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "cross_arms",
+    "none",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_1e4235860e",
+   "intent": "greeting",
+   "text": "Hm.",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "cross_arms",
+    "none",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_4494281a10",
+   "intent": "greeting",
+   "text": "Ainda por aqui?",
+   "tags": {
+    "sex": "m",
+    "phase": "dusk",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "cross_arms",
+    "none",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_466590ea0c",
+   "intent": "greeting",
+   "text": "Oi... boa tarde.",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "look_around",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_67281c0483",
+   "intent": "greeting",
+   "text": "Oi! Boa tarde.",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_1752b7665f",
+   "intent": "greeting",
+   "text": "E aí, tudo bem?",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_5b194dab46",
+   "intent": "greeting",
+   "text": "Boa tarde! Dia cheio?",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_7e57e88c45",
+   "intent": "greeting",
+   "text": "Oi! Como foi o dia?",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_67b76d3052",
+   "intent": "greeting",
+   "text": "E aí! Ufa, fim de dia.",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_ffdb38e718",
+   "intent": "greeting",
+   "text": "Oi! Tudo certo?",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_68d835aedd",
+   "intent": "greeting",
+   "text": "Ei! Chegou bem.",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_db04f421de",
+   "intent": "greeting",
+   "text": "Oi! Senta um pouco, vai.",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_70cf27bc74",
+   "intent": "greeting",
+   "text": "E aí! Tava te esperando.",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "step_closer"
+   ]
+  },
+  {
+   "id": "greet_a36c003f3a",
+   "intent": "greeting",
+   "text": "Ah. É você.",
+   "tags": {
+    "sex": "f",
+    "phase": "dusk",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "cross_arms",
+    "none",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_1d5c2617a9",
+   "intent": "greeting",
+   "text": "Boa noite.",
+   "tags": {
+    "phase": "night",
+    "relation": [
+     "stranger",
+     "rival"
+    ]
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "look_around",
+    "nod",
+    "cross_arms",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_b895fe0268",
+   "intent": "greeting",
+   "text": "E aí. Ainda de pé?",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "look_around",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_09c363dbe3",
+   "intent": "greeting",
+   "text": "Opa. Tarde, hein.",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "none",
+    "look_around",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_b7d4b9448c",
+   "intent": "greeting",
+   "text": "E aí. Tudo certo?",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_4db4dc50a5",
+   "intent": "greeting",
+   "text": "Boa noite. Não dormiu?",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_3966d24580",
+   "intent": "greeting",
+   "text": "Opa. Tudo tranquilo?",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "nod",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_7c7a89ba0a",
+   "intent": "greeting",
+   "text": "E aí! Ainda de pé?",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_8f0f274f00",
+   "intent": "greeting",
+   "text": "Fala! Noite longa, né?",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_b69e157063",
+   "intent": "greeting",
+   "text": "Opa! Tudo bem?",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_3b6cd85e92",
+   "intent": "greeting",
+   "text": "E aí! Não consegue dormir também?",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_6ee4cf0702",
+   "intent": "greeting",
+   "text": "Fala, irmão. Tudo certo?",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_200959017a",
+   "intent": "greeting",
+   "text": "Opa. Bom te ver, mesmo tarde.",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_be977a059d",
+   "intent": "greeting",
+   "text": "Hm. Some não?",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "cross_arms",
+    "none",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_ee7e3db76a",
+   "intent": "greeting",
+   "text": "Tarde pra conversa.",
+   "tags": {
+    "sex": "m",
+    "phase": "night",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "cross_arms",
+    "none",
+    "backoff"
+   ]
+  },
+  {
+   "id": "greet_23f3a0c25d",
+   "intent": "greeting",
+   "text": "Oi... tá tarde.",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "look_around",
+    "nod",
+    "none"
+   ]
+  },
+  {
+   "id": "greet_4c97013c4f",
+   "intent": "greeting",
+   "text": "Boa noite. Tudo bem?",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "stranger"
+   },
+   "weight": 2,
+   "actions": [
+    "look_around",
+    "nod",
+    "none"
+   ]
+  },
+  {
+   "id": "greet_5a175f79bb",
+   "intent": "greeting",
+   "text": "Oi. Tudo certo?",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_218b59b43d",
+   "intent": "greeting",
+   "text": "Boa noite! Ainda acordada.",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_d681a3c877",
+   "intent": "greeting",
+   "text": "Oi. Noite estranha, né?",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "acquaintance"
+   },
+   "weight": 2,
+   "actions": [
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_3005d084bd",
+   "intent": "greeting",
+   "text": "Oi! Não dormiu?",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_d958b0d8df",
+   "intent": "greeting",
+   "text": "Boa noite! Que bom te ver.",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "friend"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave",
+    "nod"
+   ]
+  },
+  {
+   "id": "greet_9e16fb415b",
+   "intent": "greeting",
+   "text": "Ei... não dorme tarde, tá?",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_095294e9b1",
+   "intent": "greeting",
+   "text": "Oi! Vem cá, fica aqui um pouco.",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_4829d85df6",
+   "intent": "greeting",
+   "text": "E aí! Ainda bem que você apareceu.",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "close"
+   },
+   "weight": 2,
+   "actions": [
+    "step_closer",
+    "wave"
+   ]
+  },
+  {
+   "id": "greet_a148e750dd",
+   "intent": "greeting",
+   "text": "...Oi.",
+   "tags": {
+    "sex": "f",
+    "phase": "night",
+    "relation": "rival"
+   },
+   "weight": 2,
+   "actions": [
+    "backoff",
+    "none",
+    "cross_arms"
+   ]
+  }
+ ]
 }

@@ -3,26 +3,50 @@ class_name Interior
 # Interior de uma construção. Fica dentro do próprio World, num canto fora do
 # mapa (ORIGIN): o World esconde e pausa o mundo enquanto o jogador está aqui,
 # então o Player continua o mesmo nó (vida, inventário, equipamento).
-# Por enquanto toda construção abre a mesma sala comum vazia
-# (images/interior/room_common.png, tools/world/pack_interior.py).
-# O estado da construção (quem está dentro, NpcManager.building_inside) vai
-# povoar a sala depois.
+#
+# A sala sai do DADO da construção (world.json: "use" e "kind"), a mais
+# específica que existir: room_<use>_<kind> → room_<use> → room_common.
+# images/interior/room_*.json (tools/world/pack_interior.py), em px da sala:
+#   size, side, wall, bottom, door [x, largura]
+#   pieces [[peça, x, y], ...]        móveis fixos, pela base
+#   vagas  {"cama" | "banco" | "oficio": [[x, y, final do nome?], ...]}  lugar dos
+#          móveis que dependem de quem mora aqui (_moveis_dos_moradores), na ordem
+#          ("_n" / "_s": o banco de cada lado da mesa)
+#   spots  {nome: [[x, y, lado, x e y deitado?], ...]}  pontos no chão livre:
+#          counter, work, anvil, fire, patient, desk, seat, bed, leader, cell...
+#          (quem usa qual: NpcRoutine.spots_for); "" é o ponto padrão das missões
+#   muros  [[x, y, w, h, face], ...]  divisória com vão: a face de frente tem `face` px
+#   comodos [[x, y, w, h], ...]       cada cômodo; só se vê aquele em que o jogador está
+#   casca  paredes e chão de images/interior/cascas.json; sem ela, os da vila
+# O móvel (images/pack/furniture.json) traz a própria colisão ("solid") e os
+# próprios pontos ("spots"), medidos a partir da base dele.
 
 signal exit_requested
+signal comodo_changed           # o jogador passou para outro cômodo (a câmera acompanha)
 
 const ORIGIN := Vector2(-40000, -40000)
-const ROOM := "common"
+const ROOM := "res://images/interior/room_%s"
+const SHELLS := "res://images/interior/cascas"
+const FURNITURE := "furniture"      # folha em images/pack/ (PackSprite)
+const SHADE := Color(0.24, 0.16, 0.17, 0.35)
+const NIGHT := Color(0.46, 0.38, 0.40)   # à noite, longe das chamas
 
 var building: Dictionary = {}       # NpcManager.buildings[id]
 var size := Vector2.ZERO
 var entry := Vector2.ZERO           # onde o jogador aparece (dentro, na frente da porta)
 var _armed := false                 # só sai depois de se afastar do tapete
 var manager: NpcManager
+var nav: NavService                 # grade da sala: os NPCs andam nela como na rua
 var _floor := Rect2()               # piso andável (coordenadas do mundo)
 var _door := Vector2.ZERO           # meio da soleira (mundo)
 var _people := {}                   # id -> VillagerNpc da sala
+var _people_root: Node2D
+var _ground: Node2D                 # casca: fora do y-sort, na ordem em que é montada
+var _body: StaticBody2D
+var _solids: Array[Rect2] = []      # móveis (coordenadas do mundo), para a grade
 var _check := 0.0
 var ambient := Color(0, 0, 0, 0)    # alpha > 0: luz ambiente própria (o mundo aplica)
+var night := NIGHT                  # cor da sala à noite; as chamas dela acendem junto
 
 func _init(b: Dictionary = {}, m: NpcManager = null) -> void:
 	building = b
@@ -30,8 +54,17 @@ func _init(b: Dictionary = {}, m: NpcManager = null) -> void:
 	name = "Interior"
 	position = ORIGIN
 
+# Sala desta construção: a mais específica que existir
+static func room_of(b: Dictionary) -> String:
+	var use := str(b.get("use", ""))
+	for id in ["%s_%s" % [use, b.get("kind", "")], use]:
+		if ResourceLoader.exists(ROOM % id + ".json"):
+			return id
+	return "common"
+
 func _ready() -> void:
-	var meta: Dictionary = (load("res://images/interior/room_%s.json" % ROOM) as JSON).data
+	var path := ROOM % room_of(building)
+	var meta: Dictionary = (load(path + ".json") as JSON).data
 	size = Vector2(float(meta.size[0]), float(meta.size[1]))
 	var side := float(meta.side)
 	var wall := float(meta.wall)
@@ -46,21 +79,28 @@ func _ready() -> void:
 	bg.z_index = -3
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
-	var room := Sprite2D.new()
-	room.texture = load("res://images/interior/room_%s.png" % ROOM)
-	room.centered = false
-	room.z_index = -2
-	add_child(room)
+	_ground = Node2D.new()
+	_ground.z_index = -2
+	add_child(_ground)
+	if ResourceLoader.exists(path + ".png"):
+		_tile(path + ".png", Rect2(Vector2.ZERO, size), Rect2(Vector2.ZERO, size))      # sala desenhada inteira
+	else:
+		_shell(str(meta.get("casca", building.get("village", ""))), side, wall, bottom, door_x, door_w, meta.get("muros", []))
+	y_sort_enabled = true
+	_comodos(meta.get("comodos", []))
 	# paredes: fundo (o pé chega perto do rodapé), laterais, frente com a porta
 	var body := StaticBody2D.new()
 	body.collision_layer = 1
 	add_child(body)
+	_body = body
 	_box(body, Rect2(0, 0, size.x, wall - 4))
 	_box(body, Rect2(0, 0, side, size.y + 40))
 	_box(body, Rect2(size.x - side, 0, side, size.y + 40))
 	_box(body, Rect2(0, size.y - bottom, door_x, bottom + 40))
 	_box(body, Rect2(door_x + door_w, size.y - bottom, size.x - door_x - door_w, bottom + 40))
 	_box(body, Rect2(door_x, size.y + 24, door_w, 16))      # não passa da soleira
+	for m in meta.get("muros", []):
+		_solid(Rect2(m[0], m[1], m[2], m[3]))
 	# saída: pisar na soleira
 	var exit := Area2D.new()
 	exit.collision_layer = 0
@@ -75,13 +115,140 @@ func _ready() -> void:
 	exit.body_entered.connect(_on_exit_body)
 	entry = position + Vector2(door_x + door_w / 2.0, size.y - bottom - 22)
 	_door = position + Vector2(door_x + door_w / 2.0, size.y - bottom + 4)
-	_floor = Rect2(position + Vector2(side + 10, wall + 6), Vector2(size.x - side * 2 - 20, size.y - wall - bottom - 26))
-	spots[""] = Vector2(_floor.get_center().x, _floor.position.y + 10) - position   # parede do fundo
-	y_sort_enabled = true
+	_floor = Rect2(position + Vector2(side, wall), Vector2(size.x - side * 2, size.y - wall - bottom))
+	for id in meta.spots:
+		for s in meta.spots[id]:
+			add_spot(id, Vector2(s[0], s[1]), str(s[2]), Vector2(s[3], s[4]) if s.size() > 4 else Vector2.INF)
+	for p in meta.get("pieces", []):
+		_add_piece(str(p[0]), Vector2(p[1], p[2]))
+	var deles := _moveis_dos_moradores()
+	for vaga in meta.get("vagas", {}):
+		var lugares: Array = meta.vagas[vaga]
+		for i in mini(lugares.size(), deles[vaga].size()):
+			_add_piece(deles[vaga][i][0] + "".join(lugares[i].slice(2)), Vector2(lugares[i][0], lugares[i][1]), deles[vaga][i][1])
+	nav = NavService.new()
+	nav.name = "RoomNav"
+	add_child(nav)
+	nav.setup_room(_floor, _solids)
+	_people_root = Node2D.new()
+	_people_root.name = "People"
+	_people_root.position = -position     # position dos NPCs = mundo, como lá fora
+	_people_root.y_sort_enabled = true
+	add_child(_people_root)
 	if manager:
+		nav.register(manager.player.nav_body)
 		for id in manager.building_inside(str(building.get("id", ""))):
 			_spawn(id, false)
 		_add_quest_interacts()
+
+# Repete o recorte `cut` da folha até encher r (coordenadas da sala), embaixo de tudo
+func _tile(sheet: String, cut: Rect2, r: Rect2) -> void:
+	for y in range(0, int(r.size.y), int(cut.size.y)):
+		for x in range(0, int(r.size.x), int(cut.size.x)):
+			var part := cut.size.min(r.size - Vector2(x, y))
+			var s := Sprite2D.new()
+			s.texture = SheetCut.of(sheet, [cut.position.x, cut.position.y, part.x, part.y])
+			s.centered = false
+			s.position = r.position + Vector2(x, y)
+			_ground.add_child(s)
+
+# Casca composta na hora com os materiais da vila: a mesma sala serve a todas
+# (images/interior/cascas.json: vila → recorte de cada parte em cascas.png)
+func _shell(style: String, side: float, wall: float, bottom: float, door_x: float, door_w: float, muros: Array) -> void:
+	var table: Dictionary = (load(SHELLS + ".json") as JSON).data
+	var mats: Dictionary = table.get(style, table[""])
+	var y := size.y - bottom
+	for m in [["chao", Rect2(side, wall, size.x - side * 2, y - wall)], ["parede", Rect2(side, 0, size.x - side * 2, wall)],
+			["lado_e", Rect2(0, 0, side, size.y)], ["lado_d", Rect2(size.x - side, 0, side, size.y)],
+			["frente", Rect2(side, y, door_x - side, bottom)], ["frente", Rect2(door_x + door_w, y, size.x - side - door_x - door_w, bottom)],
+			["soleira", Rect2(door_x, y, door_w, bottom)]]:
+		_tile(SHELLS + ".png", _cut(mats[m[0]]), m[1])
+	for r in [Rect2(side, wall, size.x - side * 2, 5), Rect2(side, wall + 5, 5, y - wall - 5)]:   # sombra das paredes no chão
+		var shade := ColorRect.new()
+		shade.color = SHADE
+		shade.position = r.position
+		shade.size = r.size
+		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ground.add_child(shade)
+
+	for w in muros:
+		var m := Rect2(w[0], w[1], w[2], float(w[3]) - float(w[4]))
+		_tile(SHELLS + ".png", _cut(mats.lado_e), m)
+		if w[4] > 0:                          # o fim do muro visto de frente, até o rodapé
+			var c := _cut(mats.parede)
+			_tile(SHELLS + ".png", Rect2(c.position.x, c.end.y - w[4], c.size.x, w[4]), Rect2(m.position.x, m.end.y, m.size.x, w[4]))
+
+func _cut(c: Array) -> Rect2:
+	return Rect2(c[0], c[1], c[2], c[3])
+
+# Cômodo sem o jogador fica no escuro; do vão se veem os dois
+var _view := Rect2()    # último rect() anunciado
+var _covers := []       # [[Rect2 (mundo), ColorRect], ...]
+
+func _comodos(rects: Array) -> void:
+	for c in rects:
+		var r := _cut(c)
+		var cover := ColorRect.new()
+		cover.color = Color("0b090e")
+		cover.position = r.position
+		cover.size = r.size
+		cover.z_index = 50
+		cover.light_mask = 0          # a vela do outro cômodo não vaza
+		cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(cover)
+		_covers.append([Rect2(position + r.position, r.size), cover])
+
+func _show_comodo(delta: float) -> void:
+	var at := manager.player.global_position
+	var no_vao := not _covers.any(func(c): return c[0].has_point(at))
+	for c in _covers:
+		var goal := 0.0 if no_vao or c[0].has_point(at) else 1.0
+		c[1].modulate.a = move_toward(c[1].modulate.a, goal, delta * 4.0)
+	var now := rect()
+	if now != _view:
+		_view = now
+		comodo_changed.emit()
+
+# Móveis de quem mora aqui: vaga → [[peça, donos], ...]. Uma cama por morador (o
+# casal divide a grande), um lugar à mesa para cada um e o canto de cada ofício.
+func _moveis_dos_moradores() -> Dictionary:
+	var out := {"cama": [], "banco": [], "oficio": []}
+	var deitados := {}
+	for id in building.get("residents", []) if manager else []:
+		out.banco.append(["banco", []])
+		var d := manager.def_of(id)
+		var canto := ["oficio_" + d.role, []]
+		if not canto in out.oficio and PackSprite.has_piece(FURNITURE, canto[0]):
+			out.oficio.append(canto)
+		if deitados.has(id):
+			continue
+		var par: Array = building.residents.filter(func(o): return d.bonds.get(o, {}).get("kind", "") == "casal")
+		out.cama.append(["cama_casal", [id, par[0]]] if par else ["cama", [id]])
+		for o in out.cama[-1][1]:
+			deitados[o] = true
+	return out
+
+func _add_piece(id: String, at: Vector2, donos := []) -> void:
+	var info := PackSprite.piece(FURNITURE, id)
+	for r in info.get("solid", []):
+		_solid(Rect2(at + Vector2(r[0], r[1]), Vector2(r[2], r[3])))
+	for spot in info.get("spots", {}):
+		for i in info.spots[spot].size():
+			var s: Array = info.spots[spot][i]
+			add_spot(spot, at + Vector2(s[0], s[1]), str(s[2]), at + Vector2(s[3], s[4]) if s.size() > 4 else Vector2.INF,
+				donos[i] if i < donos.size() else "")
+	var p := PackSprite.new()
+	p.sheet_id = FURNITURE
+	p.variant = id
+	p.position = at
+	add_child(p)
+	if manager and not p.lights().is_empty():
+		manager.world.day_night.lights.register_node(p, p.lights())   # velas e fogo
+
+# o corpo do jogador volta para a multidão lá de fora
+func _exit_tree() -> void:
+	if nav and manager and is_instance_valid(manager.player):
+		manager.world.nav.register(manager.player.nav_body)
 
 # Objetos de missão desta construção: cada um no seu "spot" (sem spot, o
 # ponto padrão ""); vários no mesmo ponto ficam lado a lado. Roda ao entrar e
@@ -113,6 +280,7 @@ func _add_quest_interacts() -> void:
 func _process(delta: float) -> void:
 	if manager == null:
 		return
+	_show_comodo(delta)
 	# quem a rotina põe aqui enquanto o jogador está dentro entra pela porta
 	_check -= delta
 	if _check <= 0.0:
@@ -142,15 +310,9 @@ func _spawn(id: String, from_door: bool) -> void:
 	n.manager = manager
 	n.element = manager.village_element(d.village)
 	n.name = "Room_" + id
-	add_child(n)
+	_people_root.add_child(n)
 	_people[id] = n
 	n.enter_room(self, from_door)
-	# convidado (líder esperando o jogador rendido): no fundo da sala, de frente para a porta
-	if manager.is_room_guest(id, str(building.get("id", ""))):
-		n.global_position = spot_pos("") + Vector2(0, 18)
-		n.direction = "down"
-		n.talking = true
-		n._play("idle")
 
 func people() -> Array:
 	return _people.values().filter(func(n): return is_instance_valid(n))
@@ -158,22 +320,55 @@ func people() -> Array:
 func door_point() -> Vector2:
 	return _door
 
+# ─── Pontos nomeados ─────────────────────────────────────────────────────────
+# Usados pelos NPCs (claim) e por tudo que a missão põe dentro de uma
+# construção ("building" + "spot").
+var spots := {}     # nome -> [{pos, dir, lie, dono, by}] (mundo); o 1º de "" é o padrão
+
+func add_spot(id: String, at: Vector2, dir := "down", lie := Vector2.INF, dono := "") -> void:
+	if not spots.has(id):
+		spots[id] = []
+	spots[id].append({"pos": position + at, "dir": dir, "lie": position + lie, "dono": dono, "by": null})
+
+func spot_pos(id: String) -> Vector2:
+	return spots.get(id, spots[""])[0].pos
+
+# Lugar de `who` para o que ele vai fazer: o primeiro nome da lista que tenha
+# ponto dele ou livre. Um corpo por ponto: ninguém se amontoa; o que tem dono
+# (a cama de cada morador) é só do dono. Sala sem o ponto (ou todos ocupados): em pé num lugar livre do piso.
+func claim(who: Node2D, names: Array) -> Dictionary:
+	for id in names:
+		var free := {}
+		for s in spots.get(id, []):
+			if is_same(s.by, who):
+				return s
+			if free.is_empty() and not is_instance_valid(s.by) and s.dono in ["", who.def.id]:
+				free = s
+		if not free.is_empty():
+			release(who)
+			free.by = who
+			return free
+	release(who)
+	return {"pos": free_spot(who), "dir": "down", "lie": Vector2.INF}
+
+func release(who: Node2D) -> void:
+	for id in spots:
+		for s in spots[id]:
+			if is_same(s.by, who):
+				s.by = null
+
 # ponto livre no piso (longe dos outros e da porta)
 func free_spot(who: Node2D) -> Vector2:
 	for i in 30:
-		var p := Vector2(randf_range(_floor.position.x, _floor.end.x), randf_range(_floor.position.y, _floor.end.y))
-		if p.distance_to(_door) > 40.0 and not blocked(who, p):
+		var p := nav.nearest_free(Vector2(randf_range(_floor.position.x, _floor.end.x), randf_range(_floor.position.y, _floor.end.y)))
+		if p.distance_to(_door) > 40.0 and nav.body_at(p, NpcManager.NPC_RADIUS * 1.5, who.mover) == null:
 			return p
-	return _floor.get_center()
+	return nav.nearest_free(_floor.get_center())
 
-# outro morador (ou o jogador) ocupa este ponto?
-func blocked(who: Node2D, p: Vector2) -> bool:
-	if not _floor.grow(12).has_point(p):
-		return true
-	for n in people():
-		if n != who and n.global_position.distance_to(p) < NpcManager.NPC_RADIUS:
-			return true
-	return manager != null and manager.player.global_position.distance_to(p) < NpcManager.NPC_RADIUS
+# Móvel ou divisória: barra o jogador e a grade dos NPCs
+func _solid(r: Rect2) -> void:
+	_box(_body, r)
+	_solids.append(Rect2(position + r.position, r.size))
 
 func _box(body: StaticBody2D, r: Rect2) -> void:
 	var cs := CollisionShape2D.new()
@@ -192,16 +387,13 @@ func _on_exit_body(b: Node) -> void:
 		_armed = false
 		exit_requested.emit()
 
-# canto de cima/esquerda e tamanho, em coordenadas do mundo (câmera)
-# Pontos nomeados e piso andável (MineInterior troca pelos do mapa dela).
-# Usados por tudo que a missão põe dentro de uma construção ("building" + "spot").
-var spots := {}     # nome -> posição relativa ao interior; "" é o padrão
-
-func spot_pos(id: String) -> Vector2:
-	return position + spots.get(id, spots.get("", entry - position))
-
 func is_walkable(world_pos: Vector2) -> bool:
-	return _floor.has_point(world_pos)
+	return nav.walkable(world_pos)
 
+# O que a câmera enquadra (mundo): o cômodo do jogador com as paredes dele (no
+# vão, o último); sala de um cômodo só, ela toda
 func rect() -> Rect2:
-	return Rect2(position, size)
+	for c in _covers:
+		if manager and c[0].has_point(manager.player.global_position):
+			return c[0].grow_individual(16, 0, 16, 0).intersection(Rect2(position, size))
+	return _view if _view.has_area() else Rect2(position, size)

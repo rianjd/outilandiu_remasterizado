@@ -1,206 +1,206 @@
 {
-  "intent": "saved_thanks",
-  "count": 20,
-  "entries": [
-    {
-      "id": "thanks_01",
-      "intent": "saved_thanks",
-      "text": "Você me salvou! Muito obrigado!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_02",
-      "intent": "saved_thanks",
-      "text": "Devo minha vida a você.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_03",
-      "intent": "saved_thanks",
-      "text": "Ufa! Pensei que fosse o fim.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_04",
-      "intent": "saved_thanks",
-      "text": "Você chegou na hora exata!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_05",
-      "intent": "saved_thanks",
-      "text": "Nunca vou esquecer essa ajuda.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_06",
-      "intent": "saved_thanks",
-      "text": "Obrigado por enfrentar aquele monstro.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_07",
-      "intent": "saved_thanks",
-      "text": "Eu estava perdido sem você.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_08",
-      "intent": "saved_thanks",
-      "text": "Sua coragem salvou minha pele.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_09",
-      "intent": "saved_thanks",
-      "text": "Que alívio! Obrigado, amigo!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_10",
-      "intent": "saved_thanks",
-      "text": "A vila deve gratidão a você.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_11",
-      "intent": "saved_thanks",
-      "text": "Você é meu herói hoje.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_12",
-      "intent": "saved_thanks",
-      "text": "Aquele monstro quase acabou comigo.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_13",
-      "intent": "saved_thanks",
-      "text": "Obrigado por não ter fugido.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_14",
-      "intent": "saved_thanks",
-      "text": "Devo um favor enorme a você.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_15",
-      "intent": "saved_thanks",
-      "text": "Você foi corajoso demais!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_16",
-      "intent": "saved_thanks",
-      "text": "Jamais esquecerei o que fez.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_17",
-      "intent": "saved_thanks",
-      "text": "Ainda estou tremendo, mas obrigado!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_18",
-      "intent": "saved_thanks",
-      "text": "Você me tirou da boca do monstro.",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_19",
-      "intent": "saved_thanks",
-      "text": "Gratidão eterna, de verdade!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    },
-    {
-      "id": "thanks_20",
-      "intent": "saved_thanks",
-      "text": "Que bom ter você por perto!",
-      "tags": {},
-      "weight": 1,
-      "actions": [],
-      "conditions": {},
-      "effects": {}
-    }
-  ]
+ "intent": "saved_thanks",
+ "count": 20,
+ "entries": [
+  {
+   "id": "thanks_01",
+   "intent": "saved_thanks",
+   "text": "Você me salvou! Muito obrigad{o}!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_02",
+   "intent": "saved_thanks",
+   "text": "Devo minha vida a você.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_03",
+   "intent": "saved_thanks",
+   "text": "Ufa! Pensei que fosse o fim.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_04",
+   "intent": "saved_thanks",
+   "text": "Você chegou na hora exata!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_05",
+   "intent": "saved_thanks",
+   "text": "Nunca vou esquecer essa ajuda.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_06",
+   "intent": "saved_thanks",
+   "text": "Obrigad{o} por enfrentar aquele monstro.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_07",
+   "intent": "saved_thanks",
+   "text": "Eu estava perdido sem você.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_08",
+   "intent": "saved_thanks",
+   "text": "Sua coragem salvou minha pele.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_09",
+   "intent": "saved_thanks",
+   "text": "Que alívio! Obrigad{o}, amigo!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_10",
+   "intent": "saved_thanks",
+   "text": "A vila deve gratidão a você.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_11",
+   "intent": "saved_thanks",
+   "text": "Você é meu herói hoje.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_12",
+   "intent": "saved_thanks",
+   "text": "Aquele monstro quase acabou comigo.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_13",
+   "intent": "saved_thanks",
+   "text": "Obrigad{o} por não ter fugido.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_14",
+   "intent": "saved_thanks",
+   "text": "Devo um favor enorme a você.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_15",
+   "intent": "saved_thanks",
+   "text": "Você foi corajoso demais!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_16",
+   "intent": "saved_thanks",
+   "text": "Jamais esquecerei o que fez.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_17",
+   "intent": "saved_thanks",
+   "text": "Ainda estou tremendo, mas obrigad{o}!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_18",
+   "intent": "saved_thanks",
+   "text": "Você me tirou da boca do monstro.",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_19",
+   "intent": "saved_thanks",
+   "text": "Gratidão eterna, de verdade!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  },
+  {
+   "id": "thanks_20",
+   "intent": "saved_thanks",
+   "text": "Que bom ter você por perto!",
+   "tags": {},
+   "weight": 1,
+   "actions": [],
+   "conditions": {},
+   "effects": {}
+  }
+ ]
 }

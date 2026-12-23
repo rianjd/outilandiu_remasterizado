@@ -1,1138 +1,807 @@
 {
-  "intent": "suspicious_sound",
-  "count": 40,
-  "entries": [
-    {
-      "id": "spot_30ec568082",
-      "intent": "suspicious_sound",
-      "text": "Tem alguém aí...",
-      "tags": {
-        "species": "human",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "guard",
-          "villager",
-          "farmer",
-          "fisher",
-          "merchant",
-          "innkeeper",
-          "healer",
-          "blacksmith"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "spot_97fab4020a",
-      "intent": "suspicious_sound",
-      "text": "Ouviu isso?",
-      "tags": {
-        "species": "human",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "guard",
-          "villager",
-          "farmer",
-          "fisher",
-          "merchant",
-          "innkeeper",
-          "healer",
-          "blacksmith"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "spot_790f684d2a",
-      "intent": "suspicious_sound",
-      "text": "O que foi isso?",
-      "tags": {
-        "species": "human",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "guard",
-          "villager",
-          "farmer",
-          "fisher",
-          "merchant",
-          "innkeeper",
-          "healer",
-          "blacksmith"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "spot_38d573c331",
-      "intent": "suspicious_sound",
-      "text": "Shh. Escuta.",
-      "tags": {
-        "species": "human",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "role": [
-          "guard",
-          "villager",
-          "farmer",
-          "fisher",
-          "merchant",
-          "innkeeper",
-          "healer",
-          "blacksmith"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "whisper"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "act_8b9d04fecd",
-      "intent": "suspicious_sound",
-      "text": "Fica quieto. Ouviu?",
-      "tags": {
-        "role": "guard",
-        "species": "human",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "phase": [
-          "dawn",
-          "day",
-          "dusk",
-          "night"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "listen",
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "act_2acc07ffcf",
-      "intent": "suspicious_sound",
-      "text": "*fareja*",
-      "tags": {
-        "species": "ferano",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "phase": [
-          "dawn",
-          "day",
-          "dusk",
-          "night"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "sniff_air",
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "act_39b24be085",
-      "intent": "suspicious_sound",
-      "text": "Tem magia aqui.",
-      "tags": {
-        "species": "aurino",
-        "sex": [
-          "m",
-          "f"
-        ],
-        "phase": [
-          "dawn",
-          "day",
-          "dusk",
-          "night"
-        ],
-        "relation": [
-          "stranger",
-          "acquaintance",
-          "friend",
-          "close"
-        ],
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "sense_flux",
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_94b9f0935f",
-      "intent": "suspicious_sound",
-      "text": "Isso veio do telhado.",
-      "tags": {
-        "role": [
-          "villager"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_716e39522c",
-      "intent": "suspicious_sound",
-      "text": "Tem passo atrás da casa.",
-      "tags": {
-        "role": [
-          "farmer"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_a33ee59e7f",
-      "intent": "suspicious_sound",
-      "text": "Não era vento.",
-      "tags": {
-        "role": [
-          "fisher"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_04cf86f808",
-      "intent": "suspicious_sound",
-      "text": "A porta rangiu.",
-      "tags": {
-        "role": [
-          "merchant"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_e78cecebac",
-      "intent": "suspicious_sound",
-      "text": "Escuta de novo.",
-      "tags": {
-        "role": [
-          "innkeeper"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_3b96758c8f",
-      "intent": "suspicious_sound",
-      "text": "Algo arrastou metal.",
-      "tags": {
-        "role": [
-          "healer"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_e858d268b4",
-      "intent": "suspicious_sound",
-      "text": "Alguém mexeu na caixa.",
-      "tags": {
-        "role": [
-          "blacksmith"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_f937d89743",
-      "intent": "suspicious_sound",
-      "text": "Tô ouvindo duas pessoas.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_7af6ca8cb1",
-      "intent": "suspicious_sound",
-      "text": "Tem bicho na parede.",
-      "tags": {
-        "role": [
-          "villager"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_b071546ce5",
-      "intent": "suspicious_sound",
-      "text": "A água fez barulho.",
-      "tags": {
-        "role": [
-          "farmer"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_53535a76ca",
-      "intent": "suspicious_sound",
-      "text": "Ouvi uma risada.",
-      "tags": {
-        "role": [
-          "fisher"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_3b8fc38f35",
-      "intent": "suspicious_sound",
-      "text": "Aquele som veio do poço.",
-      "tags": {
-        "role": [
-          "merchant"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_e9aa8bc3f5",
-      "intent": "suspicious_sound",
-      "text": "Agradeça se for só rato.",
-      "tags": {
-        "role": [
-          "innkeeper"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_043b8f6124",
-      "intent": "suspicious_sound",
-      "text": "O chão respondeu.",
-      "tags": {
-        "role": [
-          "healer"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_168c7fea17",
-      "intent": "suspicious_sound",
-      "text": "Fica parado.",
-      "tags": {
-        "role": [
-          "blacksmith"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_1d54a2c8d1",
-      "intent": "suspicious_sound",
-      "text": "Não acende luz.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_06842632fc",
-      "intent": "suspicious_sound",
-      "text": "A cerca bateu.",
-      "tags": {
-        "role": [
-          "villager"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_ae52d08b8e",
-      "intent": "suspicious_sound",
-      "text": "Tem coisa no celeiro.",
-      "tags": {
-        "role": [
-          "farmer"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_1746625b23",
-      "intent": "suspicious_sound",
-      "text": "Ouvi folha quebrando.",
-      "tags": {
-        "role": [
-          "fisher"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_c65ebb63a4",
-      "intent": "suspicious_sound",
-      "text": "Nada passa sem fazer barulho.",
-      "tags": {
-        "role": [
-          "merchant"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_decc41416f",
-      "intent": "suspicious_sound",
-      "text": "A noite não tá vazia.",
-      "tags": {
-        "role": [
-          "innkeeper"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_4b34ff83b9",
-      "intent": "suspicious_sound",
-      "text": "Aquele grito foi longe.",
-      "tags": {
-        "role": [
-          "healer"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_b794e5e3c4",
-      "intent": "suspicious_sound",
-      "text": "Pareceu uma voz.",
-      "tags": {
-        "role": [
-          "blacksmith"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_b6fdced75e",
-      "intent": "suspicious_sound",
-      "text": "Não era animal.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_1f38218038",
-      "intent": "suspicious_sound",
-      "text": "O som mudou de lugar.",
-      "tags": {
-        "role": [
-          "villager"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_333b9ac0ab",
-      "intent": "suspicious_sound",
-      "text": "Tem alguém escondido.",
-      "tags": {
-        "role": [
-          "farmer"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_1f8876b552",
-      "intent": "suspicious_sound",
-      "text": "O portão abriu sozinho.",
-      "tags": {
-        "role": [
-          "fisher"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_d14c953fb6",
-      "intent": "suspicious_sound",
-      "text": "Eu conheço esse ruído.",
-      "tags": {
-        "role": [
-          "merchant"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_161e64858b",
-      "intent": "suspicious_sound",
-      "text": "Acho que chegou perto.",
-      "tags": {
-        "role": [
-          "innkeeper"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_bf9e711a98",
-      "intent": "suspicious_sound",
-      "text": "Não respira alto.",
-      "tags": {
-        "role": [
-          "healer"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_5bec657638",
-      "intent": "suspicious_sound",
-      "text": "Vem da mata.",
-      "tags": {
-        "role": [
-          "blacksmith"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_11a2c730bf",
-      "intent": "suspicious_sound",
-      "text": "Olha pra sombra.",
-      "tags": {
-        "role": [
-          "guard"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "neutral",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around"
-      ],
-      "effects": {}
-    },
-    {
-      "id": "susp_02f6f80a47",
-      "intent": "suspicious_sound",
-      "text": "Parece que chamou meu nome.",
-      "tags": {
-        "role": [
-          "villager"
-        ],
-        "phase": [
-          "dusk",
-          "night"
-        ],
-        "mood": "scared",
-        "biome": [
-          "grass",
-          "snow",
-          "desert",
-          "swamp"
-        ]
-      },
-      "weight": 1,
-      "actions": [
-        "look_around",
-        "scared_startle"
-      ],
-      "effects": {}
-    }
-  ]
+ "intent": "suspicious_sound",
+ "count": 40,
+ "entries": [
+  {
+   "id": "spot_30ec568082",
+   "intent": "suspicious_sound",
+   "text": "Tem alguém aí...",
+   "tags": {
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "spot_97fab4020a",
+   "intent": "suspicious_sound",
+   "text": "Ouviu isso?",
+   "tags": {
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "spot_790f684d2a",
+   "intent": "suspicious_sound",
+   "text": "O que foi isso?",
+   "tags": {
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "spot_38d573c331",
+   "intent": "suspicious_sound",
+   "text": "Shh. Escuta.",
+   "tags": {
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "whisper"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "act_8b9d04fecd",
+   "intent": "suspicious_sound",
+   "text": "Fica quieto. Ouviu?",
+   "tags": {
+    "role": "guard",
+    "relation": [
+     "stranger",
+     "acquaintance",
+     "friend",
+     "close"
+    ]
+   },
+   "weight": 1,
+   "actions": [
+    "listen",
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "act_2acc07ffcf",
+   "intent": "suspicious_sound",
+   "text": "*fareja*",
+   "tags": {
+    "species": "ferano",
+    "relation": [
+     "stranger",
+     "acquaintance",
+     "friend",
+     "close"
+    ]
+   },
+   "weight": 1,
+   "actions": [
+    "sniff_air",
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "act_39b24be085",
+   "intent": "suspicious_sound",
+   "text": "Tem magia aqui.",
+   "tags": {
+    "species": "aurino",
+    "relation": [
+     "stranger",
+     "acquaintance",
+     "friend",
+     "close"
+    ]
+   },
+   "weight": 1,
+   "actions": [
+    "sense_flux",
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_94b9f0935f",
+   "intent": "suspicious_sound",
+   "text": "Isso veio do telhado.",
+   "tags": {
+    "role": [
+     "villager"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_716e39522c",
+   "intent": "suspicious_sound",
+   "text": "Tem passo atrás da casa.",
+   "tags": {
+    "role": [
+     "farmer"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_a33ee59e7f",
+   "intent": "suspicious_sound",
+   "text": "Não era vento.",
+   "tags": {
+    "role": [
+     "fisher"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_04cf86f808",
+   "intent": "suspicious_sound",
+   "text": "A porta rangiu.",
+   "tags": {
+    "role": [
+     "merchant"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_e78cecebac",
+   "intent": "suspicious_sound",
+   "text": "Escuta de novo.",
+   "tags": {
+    "role": [
+     "innkeeper"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_3b96758c8f",
+   "intent": "suspicious_sound",
+   "text": "Algo arrastou metal.",
+   "tags": {
+    "role": [
+     "healer"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_e858d268b4",
+   "intent": "suspicious_sound",
+   "text": "Alguém mexeu na caixa.",
+   "tags": {
+    "role": [
+     "blacksmith"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_f937d89743",
+   "intent": "suspicious_sound",
+   "text": "Tô ouvindo duas pessoas.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_7af6ca8cb1",
+   "intent": "suspicious_sound",
+   "text": "Tem bicho na parede.",
+   "tags": {
+    "role": [
+     "villager"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_b071546ce5",
+   "intent": "suspicious_sound",
+   "text": "A água fez barulho.",
+   "tags": {
+    "role": [
+     "farmer"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_53535a76ca",
+   "intent": "suspicious_sound",
+   "text": "Ouvi uma risada.",
+   "tags": {
+    "role": [
+     "fisher"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_3b8fc38f35",
+   "intent": "suspicious_sound",
+   "text": "Aquele som veio do poço.",
+   "tags": {
+    "role": [
+     "merchant"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_e9aa8bc3f5",
+   "intent": "suspicious_sound",
+   "text": "Agradeça se for só rato.",
+   "tags": {
+    "role": [
+     "innkeeper"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_043b8f6124",
+   "intent": "suspicious_sound",
+   "text": "O chão respondeu.",
+   "tags": {
+    "role": [
+     "healer"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_168c7fea17",
+   "intent": "suspicious_sound",
+   "text": "Fica parado.",
+   "tags": {
+    "role": [
+     "blacksmith"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_1d54a2c8d1",
+   "intent": "suspicious_sound",
+   "text": "Não acende luz.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_06842632fc",
+   "intent": "suspicious_sound",
+   "text": "A cerca bateu.",
+   "tags": {
+    "role": [
+     "villager"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_ae52d08b8e",
+   "intent": "suspicious_sound",
+   "text": "Tem coisa no celeiro.",
+   "tags": {
+    "role": [
+     "farmer"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_1746625b23",
+   "intent": "suspicious_sound",
+   "text": "Ouvi folha quebrando.",
+   "tags": {
+    "role": [
+     "fisher"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_c65ebb63a4",
+   "intent": "suspicious_sound",
+   "text": "Nada passa sem fazer barulho.",
+   "tags": {
+    "role": [
+     "merchant"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_decc41416f",
+   "intent": "suspicious_sound",
+   "text": "A noite não tá vazia.",
+   "tags": {
+    "role": [
+     "innkeeper"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_4b34ff83b9",
+   "intent": "suspicious_sound",
+   "text": "Aquele grito foi longe.",
+   "tags": {
+    "role": [
+     "healer"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_b794e5e3c4",
+   "intent": "suspicious_sound",
+   "text": "Pareceu uma voz.",
+   "tags": {
+    "role": [
+     "blacksmith"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_b6fdced75e",
+   "intent": "suspicious_sound",
+   "text": "Não era animal.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_1f38218038",
+   "intent": "suspicious_sound",
+   "text": "O som mudou de lugar.",
+   "tags": {
+    "role": [
+     "villager"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_333b9ac0ab",
+   "intent": "suspicious_sound",
+   "text": "Tem alguém escondido.",
+   "tags": {
+    "role": [
+     "farmer"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_1f8876b552",
+   "intent": "suspicious_sound",
+   "text": "O portão abriu sem ninguém.",
+   "tags": {
+    "role": [
+     "fisher"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_d14c953fb6",
+   "intent": "suspicious_sound",
+   "text": "Eu conheço esse ruído.",
+   "tags": {
+    "role": [
+     "merchant"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_161e64858b",
+   "intent": "suspicious_sound",
+   "text": "Acho que chegou perto.",
+   "tags": {
+    "role": [
+     "innkeeper"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_bf9e711a98",
+   "intent": "suspicious_sound",
+   "text": "Não respira alto.",
+   "tags": {
+    "role": [
+     "healer"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_5bec657638",
+   "intent": "suspicious_sound",
+   "text": "Vem da mata.",
+   "tags": {
+    "role": [
+     "blacksmith"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_11a2c730bf",
+   "intent": "suspicious_sound",
+   "text": "Olha pra sombra.",
+   "tags": {
+    "role": [
+     "guard"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "neutral"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around"
+   ],
+   "effects": {}
+  },
+  {
+   "id": "susp_02f6f80a47",
+   "intent": "suspicious_sound",
+   "text": "Parece que chamou meu nome.",
+   "tags": {
+    "role": [
+     "villager"
+    ],
+    "phase": [
+     "dusk",
+     "night"
+    ],
+    "mood": "scared"
+   },
+   "weight": 1,
+   "actions": [
+    "look_around",
+    "scared_startle"
+   ],
+   "effects": {}
+  }
+ ]
 }

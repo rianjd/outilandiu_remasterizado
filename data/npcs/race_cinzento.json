@@ -8,7 +8,7 @@
       "display_name": "Murk",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "cinzento",
+      "species": "human",
       "sex": "m",
       "age": 78,
       "personality": {
@@ -24,7 +24,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -48,58 +47,15 @@
         "hair_style": "careca",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4354,
-            3958
-          ]
-        ],
-        "farm": [
-          [
-            4553,
-            3996
-          ],
-          [
-            4588,
-            4006
-          ],
-          [
-            4568,
-            3979
-          ],
-          [
-            4569,
-            4049
-          ],
-          [
-            4580,
-            4001
-          ]
-        ],
-        "village": [
-          [
-            4210,
-            4078
-          ],
-          [
-            4316,
-            4084
-          ],
-          [
-            4254,
-            3959
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b19"
     },
     {
       "id": "brasa_cinzento_merchant_00004_névoa",
       "display_name": "Cinza",
       "role": "merchant",
-      "role_label": "mercador",
-      "species": "cinzento",
+      "role_label": "mercadora",
+      "species": "human",
       "sex": "f",
       "age": 16,
       "personality": {
@@ -115,7 +71,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -141,46 +96,16 @@
         "hair_style": "rabo",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            4114,
-            4064
-          ]
-        ],
-        "market": [
-          [
-            4222,
-            4006
-          ],
-          [
-            4244,
-            4045
-          ]
-        ],
-        "village": [
-          [
-            4108,
-            4023
-          ],
-          [
-            4348,
-            4116
-          ],
-          [
-            4291,
-            4002
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b11",
+      "trabalho": "brasa_b01"
     },
     {
       "id": "brasa_cinzento_merchant_00005_soot",
       "display_name": "Murk da Lua",
       "role": "merchant",
       "role_label": "mercador",
-      "species": "cinzento",
+      "species": "human",
       "sex": "m",
       "age": 21,
       "personality": {
@@ -196,7 +121,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -222,46 +146,16 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4053,
-            3994
-          ]
-        ],
-        "market": [
-          [
-            4194,
-            4022
-          ],
-          [
-            4212,
-            4015
-          ]
-        ],
-        "village": [
-          [
-            4127,
-            4070
-          ],
-          [
-            4257,
-            4074
-          ],
-          [
-            4320,
-            4021
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b11",
+      "trabalho": "brasa_b01"
     },
     {
       "id": "brasa_cinzento_merchant_00006_murk",
       "display_name": "Soot",
       "role": "merchant",
       "role_label": "mercador",
-      "species": "cinzento",
+      "species": "human",
       "sex": "m",
       "age": 35,
       "personality": {
@@ -277,7 +171,6 @@
         "liberdade",
         "contatos"
       ],
-      "bonds": {},
       "knowledge": [
         "preços",
         "rumores",
@@ -303,46 +196,16 @@
         "hair_style": "curto",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            4238,
-            3772
-          ]
-        ],
-        "market": [
-          [
-            4202,
-            4041
-          ],
-          [
-            4284,
-            3986
-          ]
-        ],
-        "village": [
-          [
-            4151,
-            4033
-          ],
-          [
-            4301,
-            4069
-          ],
-          [
-            4305,
-            3968
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b07",
+      "trabalho": "brasa_b01"
     },
     {
       "id": "mare_cinzento_villager_00002_varn",
       "display_name": "Soot do Poço",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "cinzento",
+      "species": "ribeirino",
       "sex": "m",
       "age": 28,
       "personality": {
@@ -358,7 +221,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -382,46 +244,15 @@
         "hair_style": "moicano",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1267,
-            5479
-          ]
-        ],
-        "village": [
-          [
-            1103,
-            5213
-          ],
-          [
-            1217,
-            5225
-          ],
-          [
-            1234,
-            5113
-          ]
-        ],
-        "market": [
-          [
-            1186,
-            5230
-          ],
-          [
-            1188,
-            5234
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b06"
     },
     {
       "id": "mare_cinzento_farmer_00004_varn",
       "display_name": "Gloom",
       "role": "farmer",
-      "role_label": "lavrador",
-      "species": "cinzento",
+      "role_label": "lavradora",
+      "species": "ribeirino",
       "sex": "f",
       "age": 47,
       "personality": {
@@ -437,7 +268,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -461,58 +291,15 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            925,
-            5376
-          ]
-        ],
-        "farm": [
-          [
-            1478,
-            5175
-          ],
-          [
-            1471,
-            5198
-          ],
-          [
-            1546,
-            5164
-          ],
-          [
-            1477,
-            5183
-          ],
-          [
-            1503,
-            5183
-          ]
-        ],
-        "village": [
-          [
-            1067,
-            5201
-          ],
-          [
-            1298,
-            5186
-          ],
-          [
-            1183,
-            5192
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b06"
     },
     {
       "id": "mare_cinzento_villager_00008_cinza",
       "display_name": "Sombra",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "cinzento",
+      "role_label": "aldeã",
+      "species": "ribeirino",
       "sex": "f",
       "age": 45,
       "personality": {
@@ -528,7 +315,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -552,46 +338,15 @@
         "hair_style": "coque",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            1359,
-            4955
-          ]
-        ],
-        "village": [
-          [
-            1094,
-            5226
-          ],
-          [
-            1257,
-            5208
-          ],
-          [
-            1164,
-            5180
-          ]
-        ],
-        "market": [
-          [
-            1175,
-            5233
-          ],
-          [
-            1219,
-            5180
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b15"
     },
     {
       "id": "mare_cinzento_villager_00011_gris",
       "display_name": "Névoa",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "cinzento",
+      "role_label": "aldeã",
+      "species": "ribeirino",
       "sex": "f",
       "age": 47,
       "personality": {
@@ -607,7 +362,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -631,46 +385,15 @@
         "hair_style": "longo",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            1402,
-            5043
-          ]
-        ],
-        "village": [
-          [
-            1158,
-            5269
-          ],
-          [
-            1234,
-            5189
-          ],
-          [
-            1145,
-            5126
-          ]
-        ],
-        "market": [
-          [
-            1180,
-            5178
-          ],
-          [
-            1208,
-            5205
-          ]
-        ]
-      },
-      "village": "mare"
+      "village": "mare",
+      "casa": "mare_b15"
     },
     {
       "id": "pedrafria_cinzento_farmer_00001_bruma",
       "display_name": "Névoa do Rio",
       "role": "farmer",
-      "role_label": "lavrador",
-      "species": "cinzento",
+      "role_label": "lavradora",
+      "species": "glaciani",
       "sex": "f",
       "age": 68,
       "personality": {
@@ -686,7 +409,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -710,58 +432,15 @@
         "hair_style": "chanel",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            928,
-            1075
-          ]
-        ],
-        "farm": [
-          [
-            1202,
-            1204
-          ],
-          [
-            1193,
-            1176
-          ],
-          [
-            1206,
-            1194
-          ],
-          [
-            1154,
-            1180
-          ],
-          [
-            1180,
-            1177
-          ]
-        ],
-        "village": [
-          [
-            757,
-            1217
-          ],
-          [
-            951,
-            1230
-          ],
-          [
-            952,
-            1124
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b07"
     },
     {
       "id": "areal_cinzento_blacksmith_00001_gris",
       "display_name": "Noct",
       "role": "blacksmith",
       "role_label": "ferreiro",
-      "species": "cinzento",
+      "species": "cauri",
       "sex": "m",
       "age": 25,
       "personality": {
@@ -777,7 +456,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -804,42 +482,16 @@
         "hair_style": "careca",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            7460,
-            1693
-          ]
-        ],
-        "forge": [
-          [
-            7809,
-            1616
-          ]
-        ],
-        "village": [
-          [
-            7449,
-            1783
-          ],
-          [
-            7624,
-            1881
-          ],
-          [
-            7644,
-            1777
-          ]
-        ]
-      },
-      "village": "areal"
+      "village": "areal",
+      "casa": "areal_b07",
+      "trabalho": "areal_b03"
     },
     {
       "id": "limoeiro_cinzento_farmer_00002_ash",
       "display_name": "Ash",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "cinzento",
+      "species": "ambaro",
       "sex": "m",
       "age": 63,
       "personality": {
@@ -855,7 +507,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -879,58 +530,15 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            2086,
-            1487
-          ]
-        ],
-        "farm": [
-          [
-            2079,
-            1607
-          ],
-          [
-            2078,
-            1606
-          ],
-          [
-            2115,
-            1604
-          ],
-          [
-            2109,
-            1619
-          ],
-          [
-            2117,
-            1609
-          ]
-        ],
-        "village": [
-          [
-            1656,
-            1620
-          ],
-          [
-            1818,
-            1642
-          ],
-          [
-            1767,
-            1519
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b06"
     },
     {
       "id": "vale_lua_cinzento_farmer_00002_murk",
       "display_name": "Noct do Norte",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "cinzento",
+      "species": "lunari",
       "sex": "m",
       "age": 36,
       "personality": {
@@ -946,7 +554,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -970,58 +577,15 @@
         "hair_style": "moicano",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            5419,
-            5851
-          ]
-        ],
-        "farm": [
-          [
-            5851,
-            6186
-          ],
-          [
-            5895,
-            6203
-          ],
-          [
-            5938,
-            6153
-          ],
-          [
-            5867,
-            6186
-          ],
-          [
-            5900,
-            6197
-          ]
-        ],
-        "village": [
-          [
-            5455,
-            6292
-          ],
-          [
-            5669,
-            6220
-          ],
-          [
-            5598,
-            6144
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b05"
     },
     {
       "id": "forjapreta_cinzento_villager_00001_noct",
       "display_name": "Murk do Sal",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "cinzento",
+      "species": "ferrugem",
       "sex": "m",
       "age": 18,
       "personality": {
@@ -1037,7 +601,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1061,46 +624,15 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            2861,
-            694
-          ]
-        ],
-        "village": [
-          [
-            3154,
-            1033
-          ],
-          [
-            3203,
-            993
-          ],
-          [
-            3147,
-            999
-          ]
-        ],
-        "market": [
-          [
-            3143,
-            1040
-          ],
-          [
-            3205,
-            1014
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b07"
     },
     {
       "id": "porto_sal_cinzento_farmer_00018_ash",
       "display_name": "Murk do Vento",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "cinzento",
+      "species": "salino",
       "sex": "m",
       "age": 61,
       "personality": {
@@ -1116,7 +648,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -1140,51 +671,8 @@
         "hair_style": "raspado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            8097,
-            6248
-          ]
-        ],
-        "farm": [
-          [
-            8456,
-            6380
-          ],
-          [
-            8515,
-            6365
-          ],
-          [
-            8538,
-            6404
-          ],
-          [
-            8508,
-            6370
-          ],
-          [
-            8530,
-            6391
-          ]
-        ],
-        "village": [
-          [
-            8085,
-            6495
-          ],
-          [
-            8222,
-            6449
-          ],
-          [
-            8158,
-            6388
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b12"
     }
   ]
 }

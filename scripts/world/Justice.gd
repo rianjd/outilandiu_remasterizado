@@ -65,7 +65,7 @@ func hq_id() -> String:
 func leader_interaction_target() -> VillagerNpc:
 	if _court_open or _leader == null or not is_instance_valid(_leader):
 		return null
-	if player.global_position.distance_to(_leader.global_position) > VillagerNpc.TALK_RANGE:
+	if player.global_position.distance_to(_leader.global_position) > _leader.talk_range():
 		return null
 	return _leader
 
@@ -303,7 +303,7 @@ func _set_rep(v: int) -> void:
 
 func _record(outcome: String) -> void:
 	mgr.record_event("judged", {"village": _vid, "outcome": outcome, "fine": fine_amount() if outcome == "fine" else 0,
-		"leader": _leader.def.id if _leader else ""}, player.global_position, "",
+		"leader": _leader.def.id if _leader else ""}, player.global_position,
 		[_leader.def.id] if _leader else [])
 
 func _finish(outcome: String) -> void:
@@ -318,8 +318,11 @@ func _finish(outcome: String) -> void:
 		"refuse":
 			mgr.resume_hostility(vid, NpcManager.HOSTILE_KILL_MS)
 
+# Julgado dentro da sede: acorda na cela dela (ponto "cell" da sala)
 func _cell_night() -> void:
-	await world.sleep(CELL_WAKE_HOUR, "Você passou a noite na cela. Está livre.", "cell")
+	var it = world.get("interior")
+	var cell: Vector2 = it.spot_pos("cell") if it and it.spots.has("cell") else Vector2.INF
+	await world.sleep(CELL_WAKE_HOUR, "Você passou a noite na cela. Está livre.", "cell", cell)
 
 # ─── Tela do julgamento ──────────────────────────────────────────────────────
 

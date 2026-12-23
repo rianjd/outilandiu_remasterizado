@@ -18,10 +18,8 @@ const META := "res://images/pack/trees.json"
 const DEFAULT_VARIANT := "green_tree2"
 
 static var _variants := {}           # id -> dados do json
-static var _textures := {}           # "id" / "id:stump" -> ImageTexture recortada
 static var _res := 2.0
 static var _shadow_tex: Texture2D
-static var _leaf_colors := {}        # id -> cor média da copa
 
 var variant := DEFAULT_VARIANT       # definido pelo World antes de entrar na árvore
 var hits_left := HITS
@@ -31,7 +29,6 @@ var _stump: Sprite2D
 var _shadow: Sprite2D
 var _body: StaticBody2D
 var _tween: Tween
-var _leaf_color := Color("5f8a55")
 
 func _ready() -> void:
 	add_to_group("interactables")
@@ -53,53 +50,52 @@ func _ready() -> void:
 	_stump.centered = false
 	_stump.scale = Vector2.ONE * k
 	if v.has("stump"):
-		_stump.texture = _texture(variant + ":stump", v.stump.rect)
+		_stump.texture = SheetCut.of(SHEET, v.stump.rect)
 		_stump.offset = -Vector2(float(v.stump.base[0]), float(v.stump.base[1]))
 	_stump.visible = false
 	add_child(_stump)
 
 	sprite = Sprite2D.new()
 	sprite.centered = false
-	sprite.texture = _texture(variant, v.rect)
+	sprite.texture = SheetCut.of(SHEET, v.rect)
 	sprite.offset = -Vector2(float(v.base[0]), float(v.base[1]))
 	sprite.scale = Vector2.ONE * k
 	add_child(sprite)
-	_leaf_color = _canopy_color(v)
 	AmbientFx.apply_to_sprite(sprite, float(v.canopy_y))
 
-	# tronco sólido: só a base, para passar por trás da copa
+	# tronco sólido: só onde ele toca o chão, para passar por trás da copa
 	_body = StaticBody2D.new()
-	var shape := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = Vector2(12, 6)
-	shape.shape = rect
-	shape.position = Vector2(0, -3)
-	_body.add_child(shape)
+	for r in _pegada():
+		_body.shape_owner_add_shape(_body.create_shape_owner(_body), ChunkStreamer.rect_shape(r.size))
+		_body.shape_owner_set_transform(_body.get_shape_owners()[-1], Transform2D(0.0, r.get_center()))
 	add_child(_body)
 	_set_solid(true)
 
 # Tronco em pé bloqueia (física e caminhos do NavService); toco não
-var _nav_cell := Vector2i(1 << 30, 0)
+var _nav_cells := {}
 
 func _set_solid(on: bool) -> void:
 	_body.process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
+	_set_nav(on)
+
+func _set_nav(on: bool) -> void:
 	var nav := NavService.find(get_tree())
-	if nav == null:
+	if nav == null or on == not _nav_cells.is_empty():
 		return
-	var cell := nav.cell_of(global_position + Vector2(0, -3))
-	if on and _nav_cell != cell:
-		nav.set_obstacle(cell, true)
-		_nav_cell = cell
-	elif not on and _nav_cell.x != 1 << 30:
-		nav.set_obstacle(_nav_cell, false)
-		_nav_cell = Vector2i(1 << 30, 0)
+	if on:
+		for r in _pegada():
+			for c in nav.cells_of(Rect2(global_position + r.position, r.size)):
+				_nav_cells[c] = true
+	for c in _nav_cells:
+		nav.set_obstacle(c, on)
+	if not on:
+		_nav_cells.clear()
+
+func _pegada() -> Array:
+	return PackSprite.pegada("tree:" + variant).r.map(func(r): return Rect2(r[0], r[1], r[2], r[3]))
 
 func _exit_tree() -> void:
-	if _nav_cell.x != 1 << 30:
-		var nav := NavService.find(get_tree())
-		if nav:
-			nav.set_obstacle(_nav_cell, false)
-		_nav_cell = Vector2i(1 << 30, 0)
+	_set_nav(false)
 
 # ─── Arte ─────────────────────────────────────────────────────────────────────
 
@@ -115,18 +111,6 @@ static func variant_ids() -> Array:
 	_load_meta()
 	return _variants.keys()
 
-static func _texture(key: String, r: Array) -> Texture2D:
-	if _textures.has(key):
-		return _textures[key]
-	# textura própria por variante: o shader de vento mede em px da textura
-	var sheet: Image = (load(SHEET) as Texture2D).get_image()
-	if sheet.is_compressed():
-		sheet.decompress()
-	var img := sheet.get_region(Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3])))
-	var tex := ImageTexture.create_from_image(img)
-	_textures[key] = tex
-	return tex
-
 static func _shadow_texture() -> Texture2D:
 	if _shadow_tex:
 		return _shadow_tex
@@ -138,24 +122,6 @@ static func _shadow_texture() -> Texture2D:
 			img.set_pixel(x, y, Color(0.12, 0.2, 0.12, a))
 	_shadow_tex = ImageTexture.create_from_image(img)
 	return _shadow_tex
-
-# Cor média da copa (folhas que caem nas machadadas)
-func _canopy_color(v: Dictionary) -> Color:
-	if _leaf_colors.has(variant):
-		return _leaf_colors[variant]
-	var img := sprite.texture.get_image()
-	var sum := Color(0, 0, 0, 0)
-	var n := 0
-	var cy := int(v.canopy_y)
-	for y in range(0, cy, 4):
-		for x in range(0, img.get_width(), 4):
-			var c := img.get_pixel(x, y)
-			if c.a > 0.5:
-				sum += c
-				n += 1
-	var c := Color(sum.r / n, sum.g / n, sum.b / n) if n > 0 else _leaf_color
-	_leaf_colors[variant] = c
-	return c
 
 # ─── Estado ───────────────────────────────────────────────────────────────────
 
@@ -282,11 +248,11 @@ func _chips() -> void:
 	add_child(p)
 	get_tree().create_timer(0.6).timeout.connect(p.queue_free)
 
-# Folhas caindo da copa
+# Folhas caindo da copa, na cor do json ("leaf"); vazia = árvore seca, não solta folha
 func _leaves(amount: int) -> void:
-	if not is_inside_tree():
-		return
 	var v: Dictionary = _variants[variant]
+	if not is_inside_tree() or v.leaf.is_empty():
+		return
 	var p := CPUParticles2D.new()
 	p.one_shot = true
 	p.emitting = true
@@ -304,7 +270,7 @@ func _leaves(amount: int) -> void:
 	p.angular_velocity_max = 180.0
 	p.scale_amount_min = 1.0
 	p.scale_amount_max = 1.5
-	p.color = _leaf_color
+	p.color = Color(v.leaf)
 	p.position = Vector2(0, -(float(v.base[1]) - float(v.canopy_y) * 0.6) / _res)
 	p.z_index = 3
 	add_child(p)

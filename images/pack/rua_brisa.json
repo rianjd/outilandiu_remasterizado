@@ -1,0 +1,245 @@
+{
+ "res": 1,
+ "sheet": "rua_brisa.png",
+ "night": "rua_brisa_night.png",
+ "variants": [
+  {
+   "id": "luz_galho",
+   "width": 37,
+   "rect": [
+    0,
+    0,
+    37,
+    68
+   ],
+   "base": [
+    15,
+    62
+   ],
+   "foot": [
+    16,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      17,
+      -43
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "arvore_balanco",
+   "width": 134,
+   "rect": [
+    39,
+    0,
+    134,
+    165
+   ],
+   "base": [
+    69,
+    152
+   ],
+   "foot": [
+    84,
+    36
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "arco_trepadeira",
+   "width": 66,
+   "rect": [
+    175,
+    0,
+    66,
+    63
+   ],
+   "base": [
+    30,
+    58
+   ],
+   "foot": [
+    56,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "canteiro",
+   "width": 56,
+   "rect": [
+    243,
+    0,
+    56,
+    41
+   ],
+   "base": [
+    25,
+    31
+   ],
+   "foot": [
+    46,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_vivo",
+   "width": 63,
+   "rect": [
+    301,
+    0,
+    63,
+    43
+   ],
+   "base": [
+    30,
+    36
+   ],
+   "foot": [
+    52,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "bebe_passaro",
+   "width": 35,
+   "rect": [
+    366,
+    0,
+    35,
+    39
+   ],
+   "base": [
+    21,
+    32
+   ],
+   "foot": [
+    26,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "vaso_broto",
+   "width": 32,
+   "rect": [
+    403,
+    0,
+    32,
+    51
+   ],
+   "base": [
+    15,
+    42
+   ],
+   "foot": [
+    24,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cesta_frutas",
+   "width": 39,
+   "rect": [
+    437,
+    0,
+    39,
+    36
+   ],
+   "base": [
+    12,
+    27
+   ],
+   "foot": [
+    30,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "ninho_flor",
+   "width": 51,
+   "rect": [
+    0,
+    167,
+    51,
+    26
+   ],
+   "base": [
+    26,
+    21
+   ],
+   "foot": [
+    30,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cerca_viva",
+   "width": 87,
+   "rect": [
+    53,
+    167,
+    87,
+    34
+   ],
+   "base": [
+    39,
+    29
+   ],
+   "foot": [
+    64,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

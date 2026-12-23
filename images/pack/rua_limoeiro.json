@@ -1,0 +1,253 @@
+{
+ "res": 1,
+ "sheet": "rua_limoeiro.png",
+ "night": "rua_limoeiro_night.png",
+ "variants": [
+  {
+   "id": "luz_resina",
+   "width": 24,
+   "rect": [
+    0,
+    0,
+    24,
+    68
+   ],
+   "base": [
+    10,
+    64
+   ],
+   "foot": [
+    18,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      0,
+      -45
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "alambique",
+   "width": 92,
+   "rect": [
+    26,
+    0,
+    92,
+    95
+   ],
+   "base": [
+    43,
+    75
+   ],
+   "foot": [
+    84,
+    38
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      -8,
+      -6
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "secador_ervas",
+   "width": 64,
+   "rect": [
+    120,
+    0,
+    64,
+    47
+   ],
+   "base": [
+    32,
+    42
+   ],
+   "foot": [
+    52,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "colmeias",
+   "width": 51,
+   "rect": [
+    186,
+    0,
+    51,
+    43
+   ],
+   "base": [
+    21,
+    37
+   ],
+   "foot": [
+    44,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "vaso_limao",
+   "width": 47,
+   "rect": [
+    239,
+    0,
+    47,
+    67
+   ],
+   "base": [
+    22,
+    58
+   ],
+   "foot": [
+    26,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "prensa_mel",
+   "width": 47,
+   "rect": [
+    288,
+    0,
+    47,
+    61
+   ],
+   "base": [
+    23,
+    57
+   ],
+   "foot": [
+    34,
+    16
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_tijolo",
+   "width": 56,
+   "rect": [
+    337,
+    0,
+    56,
+    25
+   ],
+   "base": [
+    25,
+    21
+   ],
+   "foot": [
+    50,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "potes_resina",
+   "width": 37,
+   "rect": [
+    395,
+    0,
+    37,
+    34
+   ],
+   "base": [
+    16,
+    25
+   ],
+   "foot": [
+    34,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "pilao",
+   "width": 43,
+   "rect": [
+    434,
+    0,
+    43,
+    52
+   ],
+   "base": [
+    12,
+    43
+   ],
+   "foot": [
+    26,
+    14
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cerca_tijolo",
+   "width": 70,
+   "rect": [
+    0,
+    97,
+    70,
+    27
+   ],
+   "base": [
+    32,
+    23
+   ],
+   "foot": [
+    64,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

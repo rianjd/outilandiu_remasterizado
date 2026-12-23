@@ -1,0 +1,18 @@
+{
+ "merchant": "icons/bolsa",
+ "blacksmith": "icons/lingote_ferro",
+ "armas": "equip/espada_ferro",
+ "armaduras": "equip/elmo_cavaleiro",
+ "arcos": "equip/arco_curto",
+ "magia": "icons/grimorio_agua",
+ "roupas": "icons/tecido_vermelho",
+ "ferramentas": "equip/machado",
+ "healer": "icons/coracao",
+ "pocoes": "icons/pocao_azul",
+ "innkeeper": "icons/caneca_cerveja",
+ "peixaria": "icons/peixe",
+ "verduras": "icons/nabo",
+ "sementes": "icons/algibeira",
+ "ervas": "icons/erva",
+ "couros": "icons/couro"
+}

@@ -1,0 +1,18 @@
+{
+  "tinta": "#3b2618",
+  "fraca": "#7d6245",
+  "destaque": "#7a2f1c",
+  "papel": ["#ecdcb4", "#e2cd9f", "#d3b985", "#b8966a", "#8a6644"],
+  "couro": ["#7a4a2e", "#68402a", "#452a1e"],
+  "abas": ["#a34a32", "#6b7a55", "#4a6a8a"],
+  "padrao": "nota",
+  "notas": {
+    "agenda_osvaldo": "caderno",
+    "caderno_mineiro": "caderno",
+    "diario_mira": "caderno",
+    "livro_caixa": "narracao",
+    "giz_topo": "narracao",
+    "corredor": "narracao",
+    "placa_fenda": "narracao"
+  }
+}

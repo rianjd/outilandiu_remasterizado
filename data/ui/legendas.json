@@ -1,0 +1,8 @@
+{
+  "largura": 470,
+  "fonte": 18,
+  "vozes": {
+    "objeto":   {"cor": "#e9d9a8"},
+    "narracao": {"cor": "#f1ede2"}
+  }
+}

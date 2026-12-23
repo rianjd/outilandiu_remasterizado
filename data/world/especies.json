@@ -1,0 +1,367 @@
+{
+ "_doc": "Regras de aparência e de equipamento por espécie. usa: o que cabe em cada vaga (weapon: tipos de ItemConfig.WEAPON_KINDS; armor, helmet e shield: 'peso' do item); porque: o que o painel diz do que não cabe; golpe: o de quem não usa arma (Player.STRIKES; sem a chave: soco); cabelo: estilos por sexo (sem a chave: não tem cabelo para escolher); roupas: folhas de roupa por sexo; corpo_f: tem corpo feminino próprio. varia: cada traço que muda de um indivíduo para outro. 'de': cores das folhas que são desse traço, em rampas (uma por estágio, elemento ou peça que tem a sua); a 1ª de cada rampa é a principal: a opção dá a nova cor principal e as outras acompanham na mesma proporção (as rampas são partes da mesma folha: todas acompanham a 1ª cor da 1ª rampa, e a parte escura continua escura; com 'estagios': cada rampa é uma folha, e a opção vale para a 1ª cor de cada uma); sem 'de', 'folha' é a cor principal da folha de cabelo, que é tingida por inteiro; 'peca': a opção é uma folha própria (equip/<traço>_<corpo>_<opção>). A 1ª opção é a da folha. Lido por scripts/common/Aparencia.gd. criaturas: o mesmo varia, por folha de inimigo. tons: [id, nome, [saturação, brilho]], multiplicados sobre cada cor da própria folha; é o que vale para todo traço de cor sem 'opcoes' (a espécie muda de tom, nunca de cor). renascer: false = só morador tem; não aparece na tela de renascer.",
+ "nomes": {
+  "m": "Masculino",
+  "f": "Feminino",
+  "": "Natural",
+  "padrao": "Natural",
+  "curto": "Curto",
+  "raspado": "Raspado",
+  "careca": "Careca",
+  "moicano": "Moicano",
+  "cacheado": "Cacheado",
+  "espetado": "Espetado",
+  "longo_m": "Longo",
+  "longo": "Longo",
+  "rabo": "Rabo de cavalo",
+  "coque": "Coque",
+  "chanel": "Chanel",
+  "trancas": "Tranças"
+ },
+ "tons": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["acinzentado", "Tom cinza", [0.58, 1.0]], ["vivo", "Tom vivo", [1.28, 1.08]]],
+ "especies": {
+  "dude": {
+   "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": ["leve", "pesada"], "helmet": ["leve", "pesada"], "shield": ["leve", "pesada"]},
+   "porque": "",
+   "cabelo": {
+    "m": ["curto", "raspado", "careca", "moicano", "cacheado", "espetado", "longo_m", "rabo", "coque"],
+    "f": ["curto", "longo", "chanel", "rabo", "coque", "trancas"]
+   },
+   "roupas": {"m": ["", "tunica"], "f": ["", "tunica", "vestido", "saia"]},
+   "corpo_f": true,
+   "varia": {
+    "pele": {
+     "nome": "Pele",
+     "de": [["deb492", "b88870"]],
+     "opcoes": [["rosada", "Rosada", "deb492"], ["clara", "Clara", "f0cdae"], ["dourada", "Dourada", "d6a46c"], ["morena", "Morena", "bc8258"], ["parda", "Parda", "98623e"], ["escura", "Escura", "6e4430"], ["retinta", "Retinta", "50322a"]]
+    },
+    "olhos": {
+     "nome": "Olhos",
+     "de": [["221e2c"]],
+     "opcoes": [["preto", "Pretos", "221e2c"], ["castanho", "Castanhos", "6a3c22"], ["verde", "Verdes", "2e7a42"], ["azul", "Azuis", "2a62a4"], ["cinza", "Cinza", "66727e"], ["ambar", "Âmbar", "b87e22"]]
+    },
+    "cor_cabelo": {
+     "nome": "Cor do cabelo",
+     "de": [["634238", "4d3430", "856555"]],
+     "opcoes": [["natural", "Castanho-avermelhado", "634238"], ["preto", "Preto", "2c2628"], ["castanho", "Castanho", "5a3a2c"], ["ruivo", "Ruivo", "a8482c"], ["louro", "Louro", "b48c4c"], ["grisalho", "Grisalho", "8c847c"], ["branco", "Branco", "bcb2aa"]]
+    },
+    "cor_roupa": {
+     "nome": "Cor da roupa",
+     "de": [["44655c", "37504f", "587d6a", "3f5d57", "688a7d"]],
+     "opcoes": [["verde_agua", "Verde-água", "44655c"], ["vinho", "Vinho", "7a3a40"], ["azul", "Azul", "3e567c"], ["ocre", "Ocre", "96743c"], ["marrom", "Marrom", "6c4e3a"], ["cinza", "Cinza", "62646a"], ["oliva", "Oliva", "5e6a3c"], ["roxo", "Roxo", "5e4a70"], ["cru", "Cru", "a8977a"], ["ferrugem", "Ferrugem", "94522f"]]
+    },
+    "cor_saia": {
+     "nome": "Cor da saia",
+     "de": [["60547e", "483e62"]],
+     "opcoes": [["lilas", "Lilás", "60547e"], ["verde_agua", "Verde-água", "44655c"], ["vinho", "Vinho", "7a3a40"], ["azul", "Azul", "3e567c"], ["ocre", "Ocre", "96743c"], ["marrom", "Marrom", "6c4e3a"], ["cinza", "Cinza", "62646a"], ["oliva", "Oliva", "5e6a3c"], ["roxo", "Roxo", "5e4a70"], ["cru", "Cru", "a8977a"]],
+     "renascer": false
+    },
+    "cor_vestido": {
+     "nome": "Cor do vestido",
+     "de": [["965454", "703c42", "874a4d", "b27068"]],
+     "opcoes": [["rosado", "Rosado", "965454"], ["verde_agua", "Verde-água", "44655c"], ["vinho", "Vinho", "7a3a40"], ["azul", "Azul", "3e567c"], ["ocre", "Ocre", "96743c"], ["marrom", "Marrom", "6c4e3a"], ["cinza", "Cinza", "62646a"], ["oliva", "Oliva", "5e6a3c"], ["roxo", "Roxo", "5e4a70"], ["cru", "Cru", "a8977a"]],
+     "renascer": false
+    }
+   }
+  },
+  "anao": {
+   "usa": {"weapon": ["sword", "axe", "dagger"], "armor": ["leve", "pesada"], "helmet": ["pesada"], "shield": ["leve", "pesada"]},
+   "porque": "Braço curto: arco e cajado não servem a um anão.",
+   "cabelo": {"m": ["padrao", "careca"], "f": ["padrao"]},
+   "roupas": {"m": [""]},
+   "varia": {
+    "pele": {
+     "nome": "Pele",
+     "de": [["deb08c", "b8846a", "a46a5c"]],
+     "opcoes": [["rosada", "Rosada", "deb08c"], ["clara", "Clara", "eecaac"], ["bronze", "Bronze", "b87a52"], ["terra", "Terra", "8a5a40"]]
+    },
+    "olhos": {
+     "nome": "Olhos",
+     "de": [["221e2c"]],
+     "opcoes": [["preto", "Pretos", "221e2c"], ["castanho", "Castanhos", "6a3c22"], ["azul", "Azuis", "2a62a4"], ["cinza", "Cinza", "66727e"]]
+    },
+    "cor_cabelo": {
+     "nome": "Cabelo e barba",
+     "de": [["6c3a37", "8a504a", "4d2626"]],
+     "opcoes": [["natural", "Vermelho-escuro", "6c3a37"], ["preto", "Preto", "2c2628"], ["castanho", "Castanho", "5a3a2c"], ["ruivo", "Ruivo", "a8482c"], ["louro", "Louro", "b48c4c"], ["grisalho", "Grisalho", "8c847c"], ["branco", "Branco", "bcb2aa"]]
+    },
+    "cor_roupa": {
+     "nome": "Cor da roupa",
+     "de": [["856555", "634238"]],
+     "opcoes": [["couro", "Couro", "856555"], ["verde_agua", "Verde-água", "44655c"], ["vinho", "Vinho", "7a3a40"], ["azul", "Azul", "3e567c"], ["ocre", "Ocre", "96743c"], ["marrom", "Marrom", "6c4e3a"], ["cinza", "Cinza", "62646a"], ["oliva", "Oliva", "5e6a3c"], ["roxo", "Roxo", "5e4a70"], ["cru", "Cru", "a8977a"]]
+    }
+   }
+  },
+  "mage": {
+   "usa": {"weapon": ["staff", "dagger"], "armor": ["leve"], "helmet": ["leve"], "shield": []},
+   "porque": "Metal atrapalha o Fluxo: o mago usa cajado ou adaga e só veste o que é leve.",
+   "cabelo": {
+    "m": ["curto", "raspado", "careca", "moicano", "cacheado", "espetado", "longo_m", "rabo", "coque"],
+    "f": ["curto", "longo", "chanel", "rabo", "coque", "trancas"]
+   },
+   "roupas": {"m": ["", "capuz", "gorro"], "f": ["", "capuz", "gorro"]},
+   "varia": {
+    "pele": {
+     "nome": "Pele",
+     "de": [["deb492", "b88870"]],
+     "opcoes": [["rosada", "Rosada", "deb492"], ["clara", "Clara", "f0cdae"], ["dourada", "Dourada", "d6a46c"], ["morena", "Morena", "bc8258"], ["parda", "Parda", "98623e"], ["escura", "Escura", "6e4430"], ["retinta", "Retinta", "50322a"]]
+    },
+    "olhos": {
+     "nome": "Olhos",
+     "de": [["221e2c"]],
+     "opcoes": [["preto", "Pretos", "221e2c"], ["castanho", "Castanhos", "6a3c22"], ["verde", "Verdes", "2e7a42"], ["azul", "Azuis", "2a62a4"], ["cinza", "Cinza", "66727e"], ["ambar", "Âmbar", "b87e22"]]
+    },
+    "cor_cabelo": {
+     "nome": "Cor do cabelo",
+     "estagios": true, "de": [["856555", "634238"], ["beb076", "a7965a"], ["c8c6be", "a6a49e"]],
+     "opcoes": [["natural", "Castanho-claro", "856555"], ["preto", "Preto", "2c2628"], ["castanho", "Castanho", "5a3a2c"], ["ruivo", "Ruivo", "a8482c"], ["louro", "Louro", "c4a058"], ["grisalho", "Grisalho", "8e8c8a"], ["branco", "Branco", "d2d0ca"]]
+    },
+    "cor_roupa": {
+     "nome": "Cor do manto",
+     "estagios": true, "de": [["4a5c6e", "3a485a", "607482", "2e3948"], ["605076", "4a3c60", "7a688e", "3b304c", "86759b", "9382a8"], ["3a3c52", "2a2c3e", "50546c", "212331", "5e6178"]],
+     "opcoes": [["azul_cinza", "Azul-cinza", "4a5c6e"], ["verde_agua", "Verde-água", "44655c"], ["vinho", "Vinho", "7a3a40"], ["azul", "Azul", "3e567c"], ["ocre", "Ocre", "96743c"], ["marrom", "Marrom", "6c4e3a"], ["cinza", "Cinza", "62646a"], ["oliva", "Oliva", "5e6a3c"], ["roxo", "Roxo", "5e4a70"], ["cru", "Cru", "a8977a"]]
+    }
+   }
+  },
+  "fairy": {
+   "usa": {},
+   "golpe": "magic",
+   "porque": "Seres místicos não usam equipamento: a fada só tem a magia do seu elemento.",
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["ecc8ac", "cea28c"]]},
+    "olhos": {"nome": "Olhos", "de": [["221e2c"]], "opcoes": [["preto", "Pretos", "221e2c"], ["verde", "Verdes", "2e7a42"], ["ambar", "Âmbar", "b87e22"]]},
+    "cor_roupa": {"nome": "Cor da roupa", "de": [["689684", "4e766c", "84b098"], ["a8c8c4", "80a6aa", "587c78", "405e60"], ["dce2dc", "b0bec4", "788c8c", "5a6c70"]]}
+   }
+  },
+  "dragon": {
+   "usa": {},
+   "golpe": "claw",
+   "porque": "Garras e escamas não cabem em arma nem em armadura.",
+   "varia": {
+    "pele": {
+     "nome": "Escamas",
+     "de": [["5c465e", "423042", "3a2834", "322432", "6e566c", "503c48", "523f54", "2e212e", "312431", "3b2d3d", "2d1f29", "352836", "2a1f2a", "3f2f38", "473746", "281c26", "201720", "221822", "1f171f", "1f161e", "1d151d", "150f15", "140e14"]]
+    },
+    "olhos": {"nome": "Olhos", "de": [["641620"]], "opcoes": [["rubro", "Rubros", "641620"], ["ambar", "Âmbar", "c08a20"], ["verde", "Verdes", "3a8a3a"]]},
+    "cor_roupa": {
+     "nome": "Cor do manto",
+     "de": [["732a30", "541824", "8c3e3f", "82343e"], ["344e80", "243660", "486898", "5874a5"], ["96a4b0", "707c8c", "b4c0c8", "becbd3"], ["4a6838", "344c2a", "628046", "6f8d59"]]
+    }
+   }
+  },
+  "ribeirino": {
+   "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
+   "porque": "As brânquias não cabem em elmo, e ferro afunda quem vive na água.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["44655c", "304645"], ["2c403f"]]},
+    "cor_branquias": {"nome": "Cor das brânquias", "de": [["c7555e", "935456"]]},
+    "olhos": {"nome": "Olhos", "de": [["372521", "7d6b67"]], "opcoes": [["preto", "Pretos", "372521"], ["ambar", "Âmbar", "b87e22"], ["verde", "Verdes", "2e7a42"]]}
+   }
+  },
+  "salino": {
+   "usa": {"weapon": ["sword", "dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
+   "porque": "A crista não cabe em elmo, e o sal come armadura de ferro.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Escamas", "de": [["3e9ea3", "387080"], ["32494d"]]},
+    "cor_crista": {"nome": "Cor da crista", "de": [["e29155", "a86a4b"]]},
+    "olhos": {"nome": "Olhos", "de": [["232e30", "697476"]], "opcoes": [["preto", "Pretos", "232e30"], ["azul", "Azuis", "2a62a4"], ["ambar", "Âmbar", "b87e22"]]}
+   }
+  },
+  "cauri": {
+   "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": [], "helmet": [], "shield": ["leve", "pesada"]},
+   "porque": "A carapaça já é a armadura, e os chifres não deixam pôr elmo.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Carapaça", "de": [["ab5124", "7a403e"]]},
+    "olhos": {"nome": "Olhos", "de": [["fbb954", "ffff9a"]], "opcoes": [["amarelo", "Amarelos", "fbb954"], ["branco", "Brancos", "e8e4d8"], ["rubro", "Rubros", "c04030"]]}
+   }
+  },
+  "verdanos": {
+   "usa": {"weapon": ["sword", "dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
+   "porque": "A galhada não cabe em elmo, ferro queima a seiva, e verdano nenhum luta com machado.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Casca", "de": [["ccba8c", "a7965a"]]},
+    "cor_folhas": {"nome": "Folhagem", "de": [["465f3e", "345327"], ["5e714b"]]},
+    "olhos": {"nome": "Olhos", "de": [["29242c", "6f6a72"]], "opcoes": [["preto", "Pretos", "29242c"], ["verde", "Verdes", "2e7a42"], ["ambar", "Âmbar", "b87e22"]]}
+   }
+  },
+  "ambaro": {
+   "usa": {"weapon": ["sword", "axe", "dagger", "staff"], "armor": [], "helmet": [], "shield": ["leve"]},
+   "porque": "A resina gruda em tudo que se veste por cima, e corda de arco também.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Casca", "de": [["6a5044", "4d342e"], ["836042", "644e43"]]},
+    "cor_resina": {"nome": "Resina", "de": [["e29155", "ab5124"], ["fec792"], ["f7b87b"]]},
+    "olhos": {"nome": "Olhos", "de": [["fbb954", "ffff9a"]], "opcoes": [["amarelo", "Amarelos", "fbb954"], ["branco", "Brancos", "f0ece0"], ["verde", "Verdes", "78c060"]]}
+   }
+  },
+  "cinzento": {
+   "usa": {"weapon": ["sword", "dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
+   "porque": "As orelhas guiam no escuro e não cabem em elmo; ferro e escudo fazem barulho demais.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pelagem", "de": [["949ca8", "6e7886"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "6f8fc4"], ["amarronzado", "Tom amarronzado", "b08d72"]]},
+    "olhos": {"nome": "Olhos", "de": [["e2c365", "ffffab"]], "opcoes": [["amarelo", "Amarelos", "e2c365"], ["rubro", "Rubros", "c04038"], ["gelo", "Gelo", "8cc8dc"]]}
+   }
+  },
+  "glaciani": {
+   "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": ["leve", "pesada"], "helmet": [], "shield": ["leve", "pesada"]},
+   "porque": "A crista de gelo racha dentro de um elmo.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["bacad4", "8a96a8"]]},
+    "cor_crista": {"nome": "Cor do gelo", "de": [["62baba", "dffcfe"], ["387080"]]},
+    "olhos": {"nome": "Olhos", "de": [["263a45", "6c808b"]], "opcoes": [["preto", "Pretos", "263a45"], ["azul", "Azuis", "2a62a4"], ["cinza", "Cinza", "66727e"]]}
+   }
+  },
+  "ferano": {
+   "usa": {"weapon": [], "armor": ["leve"], "helmet": [], "shield": []},
+   "porque": "Ferano luta com garras e dentes: arma na mão só atrapalha, e elmo tapa o faro e as orelhas.",
+   "corpo_f": true,
+   "golpe": "claw",
+   "varia": {
+    "pele": {"nome": "Pelagem", "de": [["798493", "5c626e"], ["424854", "373e4d"], ["8a96a8"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "5c7fae"], ["amarronzado", "Tom amarronzado", "9c7a60"]]},
+    "olhos": {"nome": "Olhos", "de": [["c4a449", "ffea8f"]], "opcoes": [["amarelo", "Amarelos", "c4a449"], ["azul", "Azuis", "4a8ac8"], ["verde", "Verdes", "5a9a4a"]]}
+   }
+  },
+  "lunari": {
+   "usa": {"weapon": ["dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
+   "porque": "A lua que flutua sobre a cabeça não aceita elmo, e o corpo leve não carrega ferro.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["484c69", "41374f"]]},
+    "cor_cabelo": {"nome": "Cor do cabelo", "de": [["d6dee6", "a3acb8"]]},
+    "olhos": {"nome": "Olhos", "de": [["64dde3", "aaffff"]], "opcoes": [["ciano", "Ciano", "64dde3"], ["prata", "Prata", "e0e4ec"], ["ouro", "Ouro", "ecd470"]]}
+   }
+  },
+  "vultari": {
+   "usa": {"weapon": ["dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
+   "porque": "O braço é asa: ferro e escudo não deixam planar, e o penacho e o bico não cabem em elmo.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Plumagem", "de": [["836042", "644e43"], ["472f28", "372521"], ["b29d76"]]},
+    "cor_bico": {"nome": "Cor do bico", "de": [["e29155", "a68544"]]},
+    "olhos": {"nome": "Olhos", "de": [["221e2c", "686472"]], "opcoes": [["preto", "Pretos", "221e2c"], ["ambar", "Âmbar", "d09a3c"], ["azul", "Azuis", "4a7ab0"]]}
+   }
+  },
+  "sibilantes": {
+   "usa": {"weapon": ["dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
+   "porque": "O capuz de naja não cabe em elmo, e o corpo de serpente não arrasta ferro.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Escamas", "de": [["587d6a", "3d5957"], ["314847", "263334"]]},
+    "olhos": {"nome": "Olhos", "de": [["e2c365", "f6d779"]], "opcoes": [["natural", "Naturais", "e2c365"], ["ambar", "Âmbar", "e2a53c"], ["rubro", "Rubros", "c04038"]]}
+   }
+  },
+  "musgari": {
+   "usa": {"weapon": ["axe", "staff"], "armor": [], "helmet": [], "shield": ["leve"]},
+   "porque": "Musgo precisa de ar e chuva: armadura sufoca, e os cogumelos não cabem em elmo.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["6a5044", "4d342e"], ["503c34", "3c2c28"]]},
+    "cor_musgo": {"nome": "Cor do musgo", "de": [["70803a", "506230"], ["a3aa52"]]},
+    "cor_chapeu": {"nome": "Cor dos cogumelos", "de": [["bb5444", "8c3a36"]]},
+    "olhos": {"nome": "Olhos", "de": [["fbdc78", "ffffbe"]], "opcoes": [["claro", "Claros", "fbdc78"], ["verde", "Verdes", "9ad06a"], ["branco", "Brancos", "dce4e0"]]}
+   }
+  },
+  "pedrino": {
+   "usa": {"weapon": ["sword", "axe"], "armor": [], "helmet": [], "shield": ["pesada"]},
+   "porque": "A pele de pedra já é a armadura, e a mão grossa quebra adaga, arco e cajado.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Rocha", "de": [["969492", "6c6a70"], ["707076", "52525c"], ["7e7c80", "5e5c64"], ["868486", "605e66"], ["4a4854"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "708aaa"], ["amarronzado", "Tom amarronzado", "b09274"]]},
+    "cor_cristal": {"nome": "Cor do cristal", "de": [["c494d6", "784e9e"]]},
+    "olhos": {"nome": "Olhos", "de": [["deb2f0", "fff8ff"]], "opcoes": [["violeta", "Violeta", "deb2f0"], ["ciano", "Ciano", "9ae0e4"], ["ambar", "Âmbar", "f0c070"]]}
+   }
+  },
+  "ignari": {
+   "usa": {"weapon": ["sword", "axe", "dagger"], "armor": ["pesada"], "helmet": [], "shield": ["pesada"]},
+   "porque": "A chama da cabeça não aceita elmo, e o calor queima couro, madeira e corda de arco.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["5c3838", "40282e"]]},
+    "cor_fogo": {"nome": "Cor do fogo", "de": [["f08c34", "c84c2a"], ["ffdc78"], ["ffa046"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["brasa", "Brasa", "cc5c28"], ["dourado", "Dourado", "fcbe54"], ["rubro", "Rubro", "dc5848"], ["vivo", "Tom vivo", "fa741c"]]},
+    "olhos": {"nome": "Olhos", "de": [["ffce60", "ffffa6"]], "opcoes": [["fogo", "Fogo", "ffce60"], ["branco", "Brancos", "f4ead0"], ["rubro", "Rubros", "e05a40"]]}
+   }
+  },
+  "ferrugem": {
+   "usa": {"weapon": ["sword", "axe"], "armor": [], "helmet": [], "shield": ["pesada"]},
+   "porque": "O corpo de metal já é a armadura, e os canos da cabeça não deixam pôr elmo.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Metal", "de": [["849296", "5c6a72"], ["3e4650", "2e343e"], ["68747a", "4a545c"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "6890a8"], ["amarronzado", "Tom amarronzado", "a08a6c"]]},
+    "cor_oxido": {"nome": "Cor da ferrugem", "de": [["be6838", "8c4830"]]},
+    "olhos": {"nome": "Olhos", "de": [["6ee2cc", "b4ffff"]], "opcoes": [["luz", "Acesos", "6ee2cc"], ["ciano", "Ciano", "7adce0"], ["verde", "Verdes", "9ade7a"]]}
+   }
+  },
+  "umbrali": {
+   "usa": {"weapon": ["sword", "dagger", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
+   "porque": "Os cacos que flutuam em volta dele não aceitam elmo, escudo nem ferro pesado.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["948a98", "70667a"], ["544a62", "3a324a"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "828cb2"], ["amarronzado", "Tom amarronzado", "b08e80"]]},
+    "cor_luz": {"nome": "Cor da fenda", "de": [["ceaaff", "f6eaff"], ["dec4ff"]]},
+    "olhos": {"nome": "Olhos", "de": [["eee2ff", "ffffff"]], "opcoes": [["luz", "Violeta", "eee2ff"], ["ciano", "Ciano", "8ae4e8"], ["branco", "Brancos", "e8e4f0"]]}
+   }
+  },
+  "velados": {
+   "usa": {"weapon": ["dagger", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
+   "porque": "O véu cobre o rosto e não aceita elmo; ferro faz barulho, e velado não quer ser notado.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["a69ea0", "827a82"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "8c9eb8"], ["amarronzado", "Tom amarronzado", "b69684"]]},
+    "cor_veu": {"nome": "Cor do véu", "de": [["c4c0cc", "9c98aa"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "a6bcd4"], ["amarronzado", "Tom amarronzado", "d6bea4"]]},
+    "cor_barra": {"nome": "Cor da barra", "de": [["703a4e", "522a3e"]]}
+   }
+  },
+  "brennan": {
+   "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
+   "porque": "Brennan viaja a pé, com o fardo nas costas: nada de ferro, e o chapéu de couro não sai da cabeça.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["ce9870", "a8745a"]]},
+    "cor_couro": {"nome": "Cor do couro", "de": [["865434", "623c2a"], ["ae6c3e", "885032"]]},
+    "olhos": {"nome": "Olhos", "de": [["342628", "7a6c6e"]], "opcoes": [["escuro", "Escuros", "342628"], ["verde", "Verdes", "4a7a4c"], ["azul", "Azuis", "3c6a9c"]]}
+   }
+  },
+  "marechal": {
+   "usa": {"weapon": ["sword", "axe"], "armor": [], "helmet": [], "shield": ["pesada"]},
+   "porque": "Não há armadura nem elmo do tamanho dele, e adaga, arco e cajado somem na mão.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["d6aa92", "b08274"]]},
+    "cor_pelo": {"nome": "Cor da pele de urso", "de": [["6a5248", "503c38"], ["967a64", "7a6052"]]},
+    "olhos": {"nome": "Olhos", "de": [["362e3a", "7c7480"]], "opcoes": [["escuro", "Escuros", "362e3a"], ["azul", "Azuis", "3c6a9c"], ["verde", "Verdes", "4a7a4c"]]}
+   }
+  },
+  "aurino": {
+   "usa": {"weapon": ["sword", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
+   "porque": "O aro de luz não aceita elmo, e o ferro pesado apaga o Fluxo dele.",
+   "corpo_f": true,
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["a8765c", "80564c"]]},
+    "cor_luz": {"nome": "Cor da luz", "de": [["ffe88a", "f0c45c"], ["fff0aa"]]},
+    "olhos": {"nome": "Olhos", "de": [["ffe082", "ffffc8"]], "opcoes": [["ouro", "Ouro", "ffe082"], ["prata", "Prata", "dce4ec"], ["ciano", "Ciano", "84dce4"]]}
+   }
+  }
+ },
+ "criaturas": {
+  "ogre": {
+   "varia": {
+    "pele": {"nome": "Pele", "de": [["a6b04f", "819447", "44702d", "6a6542", "c3cd56", "9aad4e", "568533", "3b4a32", "5d5e40", "4c5a38", "57573e", "394531"]]},
+    "pano": {"nome": "Tanga", "de": [["b55945", "71393d"]]}
+   }
+  },
+  "wolf": {
+   "varia": {
+    "pele": {
+     "nome": "Pelagem",
+     "de": [["405273", "6c81a1", "373654", "303843", "8298ad", "4d4d6b", "2f293c", "51637c", "302b3e", "332946", "423a58", "3f3653", "3a2c49", "393958", "352b49", "515372", "494760"]]
+    }
+   }
+  }
+ }
+}

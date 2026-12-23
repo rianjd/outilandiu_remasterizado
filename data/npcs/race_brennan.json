@@ -8,7 +8,7 @@
       "display_name": "Jaro",
       "role": "blacksmith",
       "role_label": "ferreiro",
-      "species": "brennan",
+      "species": "human",
       "sex": "m",
       "age": 40,
       "personality": {
@@ -24,7 +24,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -51,42 +50,16 @@
         "hair_style": "rabo",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4605,
-            4225
-          ]
-        ],
-        "forge": [
-          [
-            4439,
-            3851
-          ]
-        ],
-        "village": [
-          [
-            4121,
-            4020
-          ],
-          [
-            4284,
-            4123
-          ],
-          [
-            4287,
-            3943
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b17",
+      "trabalho": "brasa_b04"
     },
     {
       "id": "brasa_brennan_villager_00009_miri",
       "display_name": "Tess",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "human",
       "sex": "f",
       "age": 29,
       "personality": {
@@ -102,7 +75,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -126,46 +98,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            4404,
-            3793
-          ]
-        ],
-        "village": [
-          [
-            4199,
-            4119
-          ],
-          [
-            4286,
-            4064
-          ],
-          [
-            4246,
-            3948
-          ]
-        ],
-        "market": [
-          [
-            4225,
-            4008
-          ],
-          [
-            4245,
-            4028
-          ]
-        ]
-      },
-      "village": "brasa"
+      "village": "brasa",
+      "casa": "brasa_b21"
     },
     {
       "id": "raiz_brennan_villager_00002_jaro",
       "display_name": "Bramo",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "brennan",
+      "species": "musgari",
       "sex": "m",
       "age": 33,
       "personality": {
@@ -181,7 +122,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -205,46 +145,15 @@
         "hair_style": "rabo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6643,
-            1729
-          ]
-        ],
-        "village": [
-          [
-            6127,
-            1689
-          ],
-          [
-            6283,
-            1615
-          ],
-          [
-            6193,
-            1596
-          ]
-        ],
-        "market": [
-          [
-            6126,
-            1615
-          ],
-          [
-            6212,
-            1586
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b03"
     },
     {
       "id": "raiz_brennan_villager_00003_bramo",
       "display_name": "Tenda da Ponte",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "brennan",
+      "species": "musgari",
       "sex": "m",
       "age": 68,
       "personality": {
@@ -260,7 +169,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -284,46 +192,15 @@
         "hair_style": "curto",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6449,
-            1463
-          ]
-        ],
-        "village": [
-          [
-            6150,
-            1582
-          ],
-          [
-            6261,
-            1664
-          ],
-          [
-            6242,
-            1521
-          ]
-        ],
-        "market": [
-          [
-            6131,
-            1551
-          ],
-          [
-            6178,
-            1635
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b03"
     },
     {
       "id": "raiz_brennan_villager_00006_bramo",
       "display_name": "Bramo do Rio",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "brennan",
+      "species": "musgari",
       "sex": "m",
       "age": 21,
       "personality": {
@@ -339,7 +216,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -363,46 +239,15 @@
         "hair_style": "curto",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6135,
-            1744
-          ]
-        ],
-        "village": [
-          [
-            6060,
-            1607
-          ],
-          [
-            6244,
-            1616
-          ],
-          [
-            6242,
-            1590
-          ]
-        ],
-        "market": [
-          [
-            6113,
-            1649
-          ],
-          [
-            6204,
-            1591
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b08"
     },
     {
       "id": "raiz_brennan_blacksmith_00020_vanda",
-      "display_name": "Miri 2",
+      "display_name": "Miri",
       "role": "blacksmith",
-      "role_label": "ferreiro",
-      "species": "brennan",
+      "role_label": "ferreira",
+      "species": "musgari",
       "sex": "f",
       "age": 45,
       "personality": {
@@ -418,7 +263,6 @@
         "qualidade",
         "força"
       ],
-      "bonds": {},
       "knowledge": [
         "metais",
         "armas",
@@ -445,42 +289,16 @@
         "hair_style": "rabo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            5810,
-            1783
-          ]
-        ],
-        "forge": [
-          [
-            6440,
-            1453
-          ]
-        ],
-        "village": [
-          [
-            6091,
-            1585
-          ],
-          [
-            6257,
-            1692
-          ],
-          [
-            6232,
-            1492
-          ]
-        ]
-      },
-      "village": "raiz"
+      "village": "raiz",
+      "casa": "raiz_b09",
+      "trabalho": "raiz_b04"
     },
     {
       "id": "brisa_brennan_villager_00001_lona",
       "display_name": "Carla",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "verdanos",
       "sex": "f",
       "age": 29,
       "personality": {
@@ -496,7 +314,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -520,46 +337,15 @@
         "hair_style": "coque",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            6611,
-            5183
-          ]
-        ],
-        "village": [
-          [
-            6886,
-            5193
-          ],
-          [
-            7072,
-            5208
-          ],
-          [
-            7042,
-            5126
-          ]
-        ],
-        "market": [
-          [
-            6927,
-            5160
-          ],
-          [
-            7018,
-            5168
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b18"
     },
     {
       "id": "brisa_brennan_villager_00007_miri",
       "display_name": "Miri",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "verdanos",
       "sex": "f",
       "age": 53,
       "personality": {
@@ -575,7 +361,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -599,46 +384,15 @@
         "hair_style": "rabo",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            6902,
-            5059
-          ]
-        ],
-        "village": [
-          [
-            6854,
-            5244
-          ],
-          [
-            7032,
-            5198
-          ],
-          [
-            7014,
-            5135
-          ]
-        ],
-        "market": [
-          [
-            6966,
-            5167
-          ],
-          [
-            7006,
-            5239
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b14"
     },
     {
       "id": "brisa_brennan_villager_00019_miri",
       "display_name": "Lona",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "verdanos",
       "sex": "f",
       "age": 41,
       "personality": {
@@ -654,7 +408,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -678,46 +431,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            6966,
-            5474
-          ]
-        ],
-        "village": [
-          [
-            6842,
-            5255
-          ],
-          [
-            6999,
-            5197
-          ],
-          [
-            7053,
-            5098
-          ]
-        ],
-        "market": [
-          [
-            6972,
-            5164
-          ],
-          [
-            7032,
-            5240
-          ]
-        ]
-      },
-      "village": "brisa"
+      "village": "brisa",
+      "casa": "brisa_b04"
     },
     {
       "id": "pedrafria_brennan_farmer_00002_vanda",
       "display_name": "Miri da Lua",
       "role": "farmer",
-      "role_label": "lavrador",
-      "species": "brennan",
+      "role_label": "lavradora",
+      "species": "glaciani",
       "sex": "f",
       "age": 59,
       "personality": {
@@ -733,7 +455,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -757,58 +478,15 @@
         "hair_style": "coque",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            880,
-            855
-          ]
-        ],
-        "farm": [
-          [
-            1160,
-            1190
-          ],
-          [
-            1198,
-            1164
-          ],
-          [
-            1221,
-            1195
-          ],
-          [
-            1196,
-            1195
-          ],
-          [
-            1230,
-            1218
-          ]
-        ],
-        "village": [
-          [
-            828,
-            1292
-          ],
-          [
-            897,
-            1251
-          ],
-          [
-            944,
-            1177
-          ]
-        ]
-      },
-      "village": "pedrafria"
+      "village": "pedrafria",
+      "casa": "pedrafria_b06"
     },
     {
       "id": "limoeiro_brennan_villager_00004_lona",
       "display_name": "Lona da Mata",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "ambaro",
       "sex": "f",
       "age": 59,
       "personality": {
@@ -824,7 +502,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -848,46 +525,15 @@
         "hair_style": "curto",
         "outfit": "vestido"
       },
-      "places": {
-        "home": [
-          [
-            2145,
-            1507
-          ]
-        ],
-        "village": [
-          [
-            1671,
-            1644
-          ],
-          [
-            1853,
-            1689
-          ],
-          [
-            1780,
-            1491
-          ]
-        ],
-        "market": [
-          [
-            1758,
-            1633
-          ],
-          [
-            1805,
-            1640
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b12"
     },
     {
       "id": "limoeiro_brennan_villager_00005_roda",
       "display_name": "Vanda",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "ambaro",
       "sex": "f",
       "age": 78,
       "personality": {
@@ -903,7 +549,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -927,46 +572,15 @@
         "hair_style": "curto",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1397,
-            1308
-          ]
-        ],
-        "village": [
-          [
-            1709,
-            1618
-          ],
-          [
-            1786,
-            1669
-          ],
-          [
-            1774,
-            1599
-          ]
-        ],
-        "market": [
-          [
-            1730,
-            1598
-          ],
-          [
-            1790,
-            1590
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b10"
     },
     {
       "id": "limoeiro_brennan_villager_00006_vanda",
       "display_name": "Lona da Lua",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "ambaro",
       "sex": "f",
       "age": 43,
       "personality": {
@@ -982,7 +596,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1006,46 +619,15 @@
         "hair_style": "curto",
         "outfit": "saia"
       },
-      "places": {
-        "home": [
-          [
-            1969,
-            1483
-          ]
-        ],
-        "village": [
-          [
-            1730,
-            1588
-          ],
-          [
-            1872,
-            1689
-          ],
-          [
-            1823,
-            1570
-          ]
-        ],
-        "market": [
-          [
-            1747,
-            1586
-          ],
-          [
-            1784,
-            1620
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b12"
     },
     {
       "id": "limoeiro_brennan_villager_00015_roda",
       "display_name": "Vanda do Vento",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "ambaro",
       "sex": "f",
       "age": 36,
       "personality": {
@@ -1061,7 +643,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1085,46 +666,15 @@
         "hair_style": "longo",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            1832,
-            1425
-          ]
-        ],
-        "village": [
-          [
-            1758,
-            1670
-          ],
-          [
-            1861,
-            1633
-          ],
-          [
-            1812,
-            1490
-          ]
-        ],
-        "market": [
-          [
-            1803,
-            1554
-          ],
-          [
-            1785,
-            1575
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b10"
     },
     {
       "id": "limoeiro_brennan_villager_00016_tenda",
       "display_name": "Jaro da Ferrugem",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "brennan",
+      "species": "ambaro",
       "sex": "m",
       "age": 65,
       "personality": {
@@ -1140,7 +690,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1164,46 +713,15 @@
         "hair_style": "careca",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            1464,
-            1474
-          ]
-        ],
-        "village": [
-          [
-            1657,
-            1681
-          ],
-          [
-            1821,
-            1658
-          ],
-          [
-            1847,
-            1510
-          ]
-        ],
-        "market": [
-          [
-            1763,
-            1637
-          ],
-          [
-            1799,
-            1562
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b12"
     },
     {
       "id": "limoeiro_brennan_villager_00019_carro",
       "display_name": "Tenda",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "brennan",
+      "species": "ambaro",
       "sex": "m",
       "age": 31,
       "personality": {
@@ -1219,7 +737,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1243,46 +760,15 @@
         "hair_style": "cacheado",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            1963,
-            1621
-          ]
-        ],
-        "village": [
-          [
-            1663,
-            1633
-          ],
-          [
-            1789,
-            1589
-          ],
-          [
-            1810,
-            1548
-          ]
-        ],
-        "market": [
-          [
-            1722,
-            1635
-          ],
-          [
-            1770,
-            1580
-          ]
-        ]
-      },
-      "village": "limoeiro"
+      "village": "limoeiro",
+      "casa": "limoeiro_b08"
     },
     {
       "id": "vale_lua_brennan_farmer_00002_carro",
       "display_name": "Bramo da Mata",
       "role": "farmer",
       "role_label": "lavrador",
-      "species": "brennan",
+      "species": "lunari",
       "sex": "m",
       "age": 74,
       "personality": {
@@ -1298,7 +784,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -1322,58 +807,15 @@
         "hair_style": "curto",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            5371,
-            5851
-          ]
-        ],
-        "farm": [
-          [
-            5852,
-            6182
-          ],
-          [
-            5924,
-            6152
-          ],
-          [
-            5923,
-            6206
-          ],
-          [
-            5902,
-            6189
-          ],
-          [
-            5922,
-            6220
-          ]
-        ],
-        "village": [
-          [
-            5548,
-            6259
-          ],
-          [
-            5646,
-            6218
-          ],
-          [
-            5594,
-            6098
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b11"
     },
     {
       "id": "vale_lua_brennan_villager_00004_vanda",
       "display_name": "Lona do Poço",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "lunari",
       "sex": "f",
       "age": 47,
       "personality": {
@@ -1389,7 +831,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1413,46 +854,15 @@
         "hair_style": "trancas",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            5757,
-            6481
-          ]
-        ],
-        "village": [
-          [
-            5442,
-            6183
-          ],
-          [
-            5691,
-            6255
-          ],
-          [
-            5603,
-            6184
-          ]
-        ],
-        "market": [
-          [
-            5531,
-            6249
-          ],
-          [
-            5608,
-            6150
-          ]
-        ]
-      },
-      "village": "vale"
+      "village": "vale_lua",
+      "casa": "vale_lua_b16"
     },
     {
       "id": "forjapreta_brennan_villager_00005_mest",
       "display_name": "Mest",
       "role": "villager",
       "role_label": "aldeão",
-      "species": "brennan",
+      "species": "ferrugem",
       "sex": "m",
       "age": 68,
       "personality": {
@@ -1468,7 +878,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1492,46 +901,15 @@
         "hair_style": "raspado",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            3099,
-            1155
-          ]
-        ],
-        "village": [
-          [
-            3101,
-            1024
-          ],
-          [
-            3264,
-            1024
-          ],
-          [
-            3154,
-            988
-          ]
-        ],
-        "market": [
-          [
-            3131,
-            1005
-          ],
-          [
-            3228,
-            1015
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b09"
     },
     {
       "id": "forjapreta_brennan_villager_00020_lona",
       "display_name": "Roda",
       "role": "villager",
-      "role_label": "aldeão",
-      "species": "brennan",
+      "role_label": "aldeã",
+      "species": "ferrugem",
       "sex": "f",
       "age": 26,
       "personality": {
@@ -1547,7 +925,6 @@
         "vizinhança",
         "paz"
       ],
-      "bonds": {},
       "knowledge": [
         "vizinhos",
         "rotina",
@@ -1571,46 +948,15 @@
         "hair_style": "trancas",
         "outfit": "tunica"
       },
-      "places": {
-        "home": [
-          [
-            3418,
-            1208
-          ]
-        ],
-        "village": [
-          [
-            3042,
-            1077
-          ],
-          [
-            3223,
-            1095
-          ],
-          [
-            3200,
-            926
-          ]
-        ],
-        "market": [
-          [
-            3177,
-            959
-          ],
-          [
-            3197,
-            1021
-          ]
-        ]
-      },
-      "village": "forjapreta"
+      "village": "forjapreta",
+      "casa": "forjapreta_b08"
     },
     {
       "id": "porto_sal_brennan_farmer_00015_miri",
       "display_name": "Miri do Vento",
       "role": "farmer",
-      "role_label": "lavrador",
-      "species": "brennan",
+      "role_label": "lavradora",
+      "species": "salino",
       "sex": "f",
       "age": 26,
       "personality": {
@@ -1626,7 +972,6 @@
         "família",
         "trabalho"
       ],
-      "bonds": {},
       "knowledge": [
         "clima",
         "colheita",
@@ -1650,51 +995,8 @@
         "hair_style": "trancas",
         "outfit": ""
       },
-      "places": {
-        "home": [
-          [
-            8251,
-            6159
-          ]
-        ],
-        "farm": [
-          [
-            8508,
-            6367
-          ],
-          [
-            8491,
-            6362
-          ],
-          [
-            8501,
-            6358
-          ],
-          [
-            8493,
-            6401
-          ],
-          [
-            8509,
-            6394
-          ]
-        ],
-        "village": [
-          [
-            8150,
-            6447
-          ],
-          [
-            8240,
-            6473
-          ],
-          [
-            8189,
-            6363
-          ]
-        ]
-      },
-      "village": "porto"
+      "village": "porto_sal",
+      "casa": "porto_sal_b22"
     }
   ]
 }

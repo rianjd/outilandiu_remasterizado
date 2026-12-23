@@ -118,17 +118,20 @@ func _process(_delta: float) -> void:
 # Luz ambiente de um interior (alpha > 0): substitui a cor do dia/noite e
 # desliga as luzes do mapa enquanto o jogador está lá dentro. O relógio segue.
 var ambient_override := Color(0, 0, 0, 0)
+# Sala com velas e lareira (alpha > 0): lá dentro não há cor de céu, vai do
+# claro do dia até esta cor à noite, com as luzes da sala acesas (NightLights).
+var indoor_night := Color(0, 0, 0, 0)
 
 func _update(initial: bool) -> void:
 	hour = freeze_hour if freeze_hour >= 0.0 else fposmod(_clock_hours() + GameData.clock_offset, 24.0)
-	var inside := ambient_override.a > 0.0
-	canvas_modulate.color = Color(ambient_override, 1.0) if inside else grade_at(hour)
-	lights.visible = not inside
-
 	if hour < 12.0:
 		light_factor = 1.0 - smoothstep(5.2, 7.2, hour)
 	else:
 		light_factor = smoothstep(17.6, 20.0, hour)
+	var inside := ambient_override.a > 0.0
+	var sky := grade_at(hour) if indoor_night.a == 0.0 else Color.WHITE.lerp(indoor_night, light_factor)
+	canvas_modulate.color = Color(ambient_override, 1.0) if inside else sky
+	lights.visible = not inside
 	lights.factor = light_factor
 	_vignette.visible = light_factor > 0.01 and not inside
 	_vignette.material.set_shader_parameter("intensity", light_factor * NIGHT_VIGNETTE)

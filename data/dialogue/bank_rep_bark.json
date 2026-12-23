@@ -1,345 +1,393 @@
 {
-  "intent": "rep_bark",
-  "count": 18,
-  "entries": [
-    {
-      "id": "rep__459a6c8531",
-      "intent": "rep_bark",
-      "text": "Você ainda deve muito à vila.",
-      "tags": {
-        "role": [
-          "villager",
-          "guard"
-        ],
-        "rep": [
-          "hated"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_max": -50
-      }
-    },
-    {
-      "id": "rep__6574709c16",
-      "intent": "rep_bark",
-      "text": "A gente não esquece o que você fez.",
-      "tags": {
-        "role": [
-          "villager",
-          "merchant"
-        ],
-        "rep": [
-          "distrusted"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_max": -15
-      }
-    },
-    {
-      "id": "rep__8651209cf6",
-      "intent": "rep_bark",
-      "text": "A vila está olhando você.",
-      "tags": {
-        "role": [
-          "guard",
-          "villager"
-        ],
-        "rep": [
-          "distrusted"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_max": -15
-      }
-    },
-    {
-      "id": "rep__de14771822",
-      "intent": "rep_bark",
-      "text": "Você mudou. Talvez a vila também.",
-      "tags": {
-        "role": [
-          "villager",
-          "healer"
-        ],
-        "rep": [
-          "neutral"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_min": -15
-      }
-    },
-    {
-      "id": "rep__22969ab53c",
-      "intent": "rep_bark",
-      "text": "Sua reputação melhora. Devagar.",
-      "tags": {
-        "role": [
-          "merchant",
-          "innkeeper"
-        ],
-        "rep": [
-          "liked"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_min": 15
-      }
-    },
-    {
-      "id": "rep__32f8646a93",
-      "intent": "rep_bark",
-      "text": "A vila fala bem de você.",
-      "tags": {
-        "role": [
-          "villager",
-          "farmer"
-        ],
-        "rep": [
-          "hero"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_min": 50
-      }
-    },
-    {
-      "id": "rep__4ded820ad0",
-      "intent": "rep_bark",
-      "text": "Você é conhecido aqui. Não sempre bem.",
-      "tags": {
-        "role": [
-          "merchant",
-          "guard"
-        ],
-        "rep": [
-          "distrusted"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_max": -15
-      }
-    },
-    {
-      "id": "rep__e36be9476a",
-      "intent": "rep_bark",
-      "text": "Pelo menos você não causou problema hoje.",
-      "tags": {
-        "role": [
-          "villager",
-          "farmer"
-        ],
-        "rep": [
-          "neutral"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_min": -15
-      }
-    },
-    {
-      "id": "rep__e8b69d975a",
-      "intent": "rep_bark",
-      "text": "A vila ainda não confia em você.",
-      "tags": {
-        "role": [
-          "guard",
-          "villager"
-        ],
-        "rep": [
-          "distrusted"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_max": -15
-      }
-    },
-    {
-      "id": "rep__93e5b1996b",
-      "intent": "rep_bark",
-      "text": "Você virou assunto da praça.",
-      "tags": {
-        "role": [
-          "merchant",
-          "innkeeper"
-        ],
-        "rep": [
-          "hated"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_max": -50
-      }
-    },
-    {
-      "id": "rep__fd47bea459",
-      "intent": "rep_bark",
-      "text": "A vila lhe deve uma. Talvez.",
-      "tags": {
-        "role": [
-          "villager",
-          "healer"
-        ],
-        "rep": [
-          "liked"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_min": 15
-      }
-    },
-    {
-      "id": "rep__dbf79f820f",
-      "intent": "rep_bark",
-      "text": "Hoje você parece alguém de confiança.",
-      "tags": {
-        "role": [
-          "guard",
-          "merchant"
-        ],
-        "rep": [
-          "hero"
-        ]
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "village_rep_min": 50
-      }
-    },
-    {
-      "id": "rep_judged_seen",
-      "intent": "rep_bark",
-      "text": "Vi os guardas levando você ao líder.",
-      "tags": {
-        "role": ["villager", "guard"],
-        "deed": ["judged"],
-        "deed_seen": true
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "remembers": ["judged"],
-        "saw": ["judged"]
-      }
-    },
-    {
-      "id": "rep_judged_heard",
-      "intent": "rep_bark",
-      "text": "Dizem que o líder resolveu seu caso.",
-      "tags": {
-        "role": ["villager", "merchant"],
-        "deed": ["judged"],
-        "deed_seen": false
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "remembers": ["judged"]
-      }
-    },
-    {
-      "id": "rep_surrender_seen",
-      "intent": "rep_bark",
-      "text": "Vi você levantar as mãos para os guardas.",
-      "tags": {
-        "role": ["villager", "guard"],
-        "deed": ["surrender"],
-        "deed_seen": true
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "remembers": ["surrender"],
-        "saw": ["surrender"]
-      }
-    },
-    {
-      "id": "rep_surrender_heard",
-      "intent": "rep_bark",
-      "text": "A vila ouviu que você se rendeu.",
-      "tags": {
-        "role": ["villager", "innkeeper"],
-        "deed": ["surrender"],
-        "deed_seen": false
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "remembers": ["surrender"]
-      }
-    },
-    {
-      "id": "rep_escort_fled_seen",
-      "intent": "rep_bark",
-      "text": "Vi você fugir da escolta.",
-      "tags": {
-        "role": ["villager", "guard"],
-        "deed": ["escort_fled"],
-        "deed_seen": true
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "remembers": ["escort_fled"],
-        "saw": ["escort_fled"]
-      }
-    },
-    {
-      "id": "rep_escort_fled_heard",
-      "intent": "rep_bark",
-      "text": "Dizem que fugiu da escolta. Corajoso ou tolo.",
-      "tags": {
-        "role": ["villager", "merchant"],
-        "deed": ["escort_fled"],
-        "deed_seen": false
-      },
-      "weight": 1,
-      "actions": [],
-      "effects": {},
-      "conditions": {
-        "remembers": ["escort_fled"]
-      }
-    }
-  ]
+ "intent": "rep_bark",
+ "count": 18,
+ "entries": [
+  {
+   "id": "rep__459a6c8531",
+   "intent": "rep_bark",
+   "text": "Você ainda deve muito à vila.",
+   "tags": {
+    "role": [
+     "villager",
+     "guard"
+    ],
+    "rep": [
+     "hated"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_max": -50
+   }
+  },
+  {
+   "id": "rep__6574709c16",
+   "intent": "rep_bark",
+   "text": "A gente não esquece o que você fez.",
+   "tags": {
+    "role": [
+     "villager",
+     "merchant"
+    ],
+    "rep": [
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_max": -15
+   }
+  },
+  {
+   "id": "rep__8651209cf6",
+   "intent": "rep_bark",
+   "text": "A vila está olhando você.",
+   "tags": {
+    "role": [
+     "guard",
+     "villager"
+    ],
+    "rep": [
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_max": -15
+   }
+  },
+  {
+   "id": "rep__de14771822",
+   "intent": "rep_bark",
+   "text": "Você mudou. Talvez a vila também.",
+   "tags": {
+    "role": [
+     "villager",
+     "healer"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_min": -15
+   }
+  },
+  {
+   "id": "rep__22969ab53c",
+   "intent": "rep_bark",
+   "text": "Sua reputação melhora. Devagar.",
+   "tags": {
+    "role": [
+     "merchant",
+     "innkeeper"
+    ],
+    "rep": [
+     "liked"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_min": 15
+   }
+  },
+  {
+   "id": "rep__32f8646a93",
+   "intent": "rep_bark",
+   "text": "A vila fala bem de você.",
+   "tags": {
+    "role": [
+     "villager",
+     "farmer"
+    ],
+    "rep": [
+     "hero"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_min": 50
+   }
+  },
+  {
+   "id": "rep__4ded820ad0",
+   "intent": "rep_bark",
+   "text": "Você é conhecido aqui. Não sempre bem.",
+   "tags": {
+    "role": [
+     "merchant",
+     "guard"
+    ],
+    "rep": [
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_max": -15
+   }
+  },
+  {
+   "id": "rep__e36be9476a",
+   "intent": "rep_bark",
+   "text": "Pelo menos você não causou problema hoje.",
+   "tags": {
+    "role": [
+     "villager",
+     "farmer"
+    ],
+    "rep": [
+     "neutral"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_min": -15
+   }
+  },
+  {
+   "id": "rep__e8b69d975a",
+   "intent": "rep_bark",
+   "text": "A vila ainda não confia em você.",
+   "tags": {
+    "role": [
+     "guard",
+     "villager"
+    ],
+    "rep": [
+     "distrusted"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_max": -15
+   }
+  },
+  {
+   "id": "rep__93e5b1996b",
+   "intent": "rep_bark",
+   "text": "Você virou assunto da praça.",
+   "tags": {
+    "role": [
+     "merchant",
+     "innkeeper"
+    ],
+    "rep": [
+     "hated"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_max": -50
+   }
+  },
+  {
+   "id": "rep__fd47bea459",
+   "intent": "rep_bark",
+   "text": "A vila lhe deve uma. Talvez.",
+   "tags": {
+    "role": [
+     "villager",
+     "healer"
+    ],
+    "rep": [
+     "liked"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_min": 15
+   }
+  },
+  {
+   "id": "rep__dbf79f820f",
+   "intent": "rep_bark",
+   "text": "Hoje você parece alguém de confiança.",
+   "tags": {
+    "role": [
+     "guard",
+     "merchant"
+    ],
+    "rep": [
+     "hero"
+    ]
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "village_rep_min": 50
+   }
+  },
+  {
+   "id": "rep_judged_seen",
+   "intent": "rep_bark",
+   "text": "Vi os guardas levando você ao líder.",
+   "tags": {
+    "role": [
+     "villager",
+     "guard"
+    ],
+    "deed": [
+     "judged"
+    ],
+    "deed_seen": true
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "remembers": [
+     "judged"
+    ],
+    "saw": [
+     "judged"
+    ]
+   }
+  },
+  {
+   "id": "rep_judged_heard",
+   "intent": "rep_bark",
+   "text": "Dizem que o líder resolveu seu caso.",
+   "tags": {
+    "role": [
+     "villager",
+     "merchant"
+    ],
+    "deed": [
+     "judged"
+    ],
+    "deed_seen": false
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "remembers": [
+     "judged"
+    ]
+   }
+  },
+  {
+   "id": "rep_surrender_seen",
+   "intent": "rep_bark",
+   "text": "Vi você levantar as mãos para os guardas.",
+   "tags": {
+    "role": [
+     "villager",
+     "guard"
+    ],
+    "deed": [
+     "surrender"
+    ],
+    "deed_seen": true
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "remembers": [
+     "surrender"
+    ],
+    "saw": [
+     "surrender"
+    ]
+   }
+  },
+  {
+   "id": "rep_surrender_heard",
+   "intent": "rep_bark",
+   "text": "A vila ouviu que você se rendeu.",
+   "tags": {
+    "role": [
+     "villager",
+     "innkeeper"
+    ],
+    "deed": [
+     "surrender"
+    ],
+    "deed_seen": false
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "remembers": [
+     "surrender"
+    ]
+   }
+  },
+  {
+   "id": "rep_escort_fled_seen",
+   "intent": "rep_bark",
+   "text": "Vi você fugir da escolta.",
+   "tags": {
+    "role": [
+     "villager",
+     "guard"
+    ],
+    "deed": [
+     "escort_fled"
+    ],
+    "deed_seen": true
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "remembers": [
+     "escort_fled"
+    ],
+    "saw": [
+     "escort_fled"
+    ]
+   }
+  },
+  {
+   "id": "rep_escort_fled_heard",
+   "intent": "rep_bark",
+   "text": "Dizem que fugiu da escolta. Corajoso ou tolo.",
+   "tags": {
+    "role": [
+     "villager",
+     "merchant"
+    ],
+    "deed": [
+     "escort_fled"
+    ],
+    "deed_seen": false
+   },
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "conditions": {
+    "remembers": [
+     "escort_fled"
+    ]
+   }
+  }
+ ]
 }

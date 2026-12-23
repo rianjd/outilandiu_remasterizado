@@ -58,6 +58,7 @@ func _ready() -> void:
 	sprite.sprite_frames = chr.frames
 	sprite.offset = chr.offset
 	sprite.scale = chr.scale
+	Aparencia.pinta(sprite, chr.id, Aparencia.completa(chr.id, {}, str(Vector2i(global_position))))   # cada um com as suas cores
 	sprite.play(_anim("idle"))
 
 	# Colisão na pegada (pés); barra de vida logo acima da cabeça
@@ -67,7 +68,9 @@ func _ready() -> void:
 	body_shape.position = Vector2(0, -rect.size.y / 2.0)
 	_foot_off = body_shape.position
 	nav_agent = NavAgent.new(rect.size.x > 16.0)
+	nav_agent.radius = maxf(rect.size.x, 12.0)   # distância mínima até outro corpo
 	add_to_group("nav_agents")
+	_nav_service.call_deferred()    # entra na multidão (NavService.register)
 	GroundShadow.attach(self, sprite, rect.size.x * 0.8)
 	_make_hurtbox(chr.body_height, rect.size)
 	var bar_w := health_bar.size.x
@@ -160,9 +163,19 @@ func _target_ok(t) -> bool:
 	return t.has_method("can_be_hit") and t.can_be_hit() \
 		and global_position.distance_to(t.global_position) < detection_range * 1.5
 
+func _exit_tree() -> void:
+	if is_instance_valid(_nav):
+		_nav.unregister(nav_agent)
+
 func _nav_service() -> NavService:
 	if not is_instance_valid(_nav):
 		_nav = NavService.find(get_tree())
+		if _nav:                      # corpo na multidão: NPCs desviam dele
+			nav_agent.body = self
+			nav_agent.foot = _foot_off
+			nav_agent.id = str(get_instance_id())
+			_nav.register(nav_agent)
+			global_position = _nav.landing(nav_agent.pos(), nav_agent) - _foot_off
 	return _nav
 
 func _chase(dist: float) -> void:
@@ -172,15 +185,20 @@ func _chase(dist: float) -> void:
 		_attack()
 		return
 	# desvia de casa, árvore, pedra e água pelo NavService (alvo à vista: vai reto)
-	var dir := nav_agent.steer(_nav_service(), global_position + _foot_off,
-		target.global_position + _foot_off, get_physics_process_delta_time())
-	if dir != Vector2.ZERO:
-		direction = dir
-	velocity = dir * chase_speed
+	# o mesmo andar de todos (NavAgent): caminho pela grade, cede/contorna o
+	# trecho dos outros, não entra em ninguém; o alvo pode ser alcançado
+	nav_agent.priority = 1
+	nav_agent.ignore = target
+	velocity = nav_agent.chase(_nav_service(), target.global_position + _foot_off,
+		get_physics_process_delta_time(), chase_speed)
+	if velocity != Vector2.ZERO:
+		direction = velocity.normalized()
 
 func _wander(delta: float) -> void:
 	if nav_agent.goal != Vector2.INF:
 		nav_agent.reset()             # perdeu o alvo: esquece o caminho
+		nav_agent.priority = 0
+		nav_agent.ignore = null
 	_wander_left -= delta
 	if _wander_left <= 0.0:
 		_wander_left = randf_range(1.5, 4.0)
@@ -215,20 +233,23 @@ func _play(anim: String, restart: bool = false) -> void:
 			sprite.frame = 0
 
 func _play_move_anim() -> void:
-	if is_attacking:
-		return
+	if is_attacking and sprite.is_playing():
+		return                        # golpe em curso; acabou o desenho, espera parado
 	# perseguindo: corre (folha sem "run" cai no "walk")
 	_play(_anim("idle" if velocity == Vector2.ZERO else ("run" if target else "walk")))
 
 # ─── Combate ──────────────────────────────────────────────────────────────────
+
+const ATTACK_TIME := 1.0          # de um golpe ao próximo
 
 func _attack() -> void:
 	is_attacking = true
 	if randf() < 0.2:
 		_bark("attack")
 	_play(_anim("attack"), true)
+	var hit := SpriteLibrary.hit_time(sprite.sprite_frames, sprite.animation)
 
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(hit).timeout
 	var t = target
 	if not is_dead and _target_ok(t) \
 			and global_position.distance_to(t.global_position) < attack_range * 1.2:
@@ -237,7 +258,7 @@ func _attack() -> void:
 		else:
 			t.call("take_hit", attack_damage, self)
 
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(ATTACK_TIME - hit).timeout
 	is_attacking = false
 
 func take_damage(damage: float, from: Node = null) -> void:

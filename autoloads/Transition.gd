@@ -43,6 +43,14 @@ func _ready() -> void:
 func set_loading_message(message: String) -> void:
 	_detail_label.text = message
 
+# Lê a cena em segundo plano (a tela de título chama antes de o jogador clicar)
+var _asked := {}
+
+func prepare(path: String) -> void:
+	if not _asked.has(path):
+		_asked[path] = true
+		ResourceLoader.load_threaded_request(path)
+
 func change_scene(path: String) -> void:
 	if _busy:
 		return
@@ -52,12 +60,16 @@ func change_scene(path: String) -> void:
 	await _fade(1.0)
 	_label.modulate.a = 1.0
 	_detail_label.modulate.a = 1.0
-	# Dois frames para o "Carregando..." aparecer antes do carregamento travar a tela
+	prepare(path)
+	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+	# Dois frames para o "Carregando..." aparecer antes de a cena ser montada
 	await get_tree().process_frame
 	await get_tree().process_frame
 
 	get_tree().paused = false
-	get_tree().change_scene_to_file(path)
+	_asked.erase(path)
+	get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(path))
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var scene := get_tree().current_scene

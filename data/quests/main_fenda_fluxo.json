@@ -41,8 +41,8 @@
   "triggers": [
     {
       "reach": {
-        "x": 16940,
-        "y": 9200,
+        "at": "brasa",
+        "off": [-236, -376],
         "radius": 170
       },
       "node": "descoberta_rio",
@@ -55,8 +55,8 @@
       "title": "Sinais no rio de Brasa",
       "text": "A água na curva do rio de Brasa está escura e morna; uma erva-luar cresce onde não deveria.",
       "map": {
-        "x": 16940,
-        "y": 9200
+        "at": "brasa",
+        "off": [-236, -376]
       }
     },
     {
@@ -64,8 +64,7 @@
       "title": "A amostra de Mira",
       "text": "Mira reconhece na água a assinatura mineral da mina velha e suspeita de uma fenda antiga.",
       "map": {
-        "x": 17176,
-        "y": 9576
+        "at": "brasa"
       }
     },
     {
@@ -73,8 +72,8 @@
       "title": "O mapa antigo",
       "text": "O mapa antigo de Osvaldo marca uma fenda subterrânea entre a mina velha e a nascente do rio.",
       "map": {
-        "x": 17464,
-        "y": 9753
+        "at": "brasa",
+        "off": [288, 177]
       }
     },
     {
@@ -82,8 +81,8 @@
       "title": "A Fenda do Fluxo",
       "text": "Sob a mina velha corre uma fenda que alimenta o rio de Brasa; contrabandistas usaram a passagem durante anos.",
       "map": {
-        "x": 16440,
-        "y": 8230
+        "at": "brasa",
+        "off": [-736, -1346]
       }
     },
     {
@@ -91,8 +90,8 @@
       "title": "O contrabando da fenda",
       "text": "Bruno viu Osvaldo e homens armados passando caixas sem registro pela fenda até o porto.",
       "map": {
-        "x": 16440,
-        "y": 8230
+        "at": "brasa",
+        "off": [-736, -1346]
       }
     },
     {
@@ -100,8 +99,8 @@
       "title": "A fenda selada",
       "text": "A Fenda do Fluxo foi fechada e o rio de Brasa voltou a correr claro.",
       "map": {
-        "x": 16440,
-        "y": 8230
+        "at": "brasa",
+        "off": [-736, -1346]
       }
     },
     {
@@ -109,8 +108,8 @@
       "title": "A fenda exposta",
       "text": "A verdade sobre a fenda e o contrabando foi levada ao povo de Brasa.",
       "map": {
-        "x": 16440,
-        "y": 8230
+        "at": "brasa",
+        "off": [-736, -1346]
       }
     },
     {
@@ -118,8 +117,8 @@
       "title": "A aliança da fenda",
       "text": "Brasa e os mineiros passaram a vigiar a fenda em comum acordo.",
       "map": {
-        "x": 16440,
-        "y": 8230
+        "at": "brasa",
+        "off": [-736, -1346]
       }
     }
   ],
@@ -130,8 +129,8 @@
       "text": "A água na curva do rio está escura e morna. Uma erva-luar cresce na margem como se algo no fundo a alimentasse.",
       "places": {
         "rio": {
-          "x": 16940,
-          "y": 9200
+          "at": "brasa",
+          "off": [-236, -376]
         }
       },
       "on_enter": {
@@ -222,8 +221,8 @@
       "text": "Mira precisa de flores-de-brasa para comparar com a amostra e de um mapa antigo para localizar a fenda.",
       "places": {
         "margem": {
-          "x": 16720,
-          "y": 9040
+          "at": "brasa",
+          "off": [-456, -536]
         }
       },
       "on_enter": {
@@ -295,8 +294,8 @@
       "text": "Goblins saem do capim e cercam a margem. Eles também querem o que brilha na água.",
       "places": {
         "margem": {
-          "x": 16720,
-          "y": 9040
+          "at": "brasa",
+          "off": [-456, -536]
         }
       },
       "on_enter": {
@@ -333,8 +332,8 @@
       "text": "No mercado de Brasa, Osvaldo ouve sobre a fenda e tenta diminuir o caso. Ele guarda um mapa antigo que mostra a passagem.",
       "places": {
         "mercado": {
-          "x": 17464,
-          "y": 9753
+          "at": "brasa",
+          "off": [288, 177]
         }
       },
       "on_enter": {
@@ -377,8 +376,7 @@
       "text": "Doran, prefeito de Brasa, quer saber se a fenda ameaça a vila. Ele oferece a guarda de Brida, mas quer decidir como agir.",
       "places": {
         "posto": {
-          "x": 17176,
-          "y": 9576
+          "at": "brasa"
         }
       },
       "on_enter": {
@@ -420,8 +418,8 @@
       "text": "A passagem desce pela rocha. Goblins e um chefe guardam a entrada; ossos antigos marcam o caminho.",
       "places": {
         "fenda": {
-          "x": 16440,
-          "y": 8230
+          "at": "brasa",
+          "off": [-736, -1346]
         }
       },
       "on_enter": {
@@ -515,8 +513,8 @@
       "text": "Bruno, minerador de Brasa, ficou preso na fenda quando a passagem desabou. Ele conhece o caminho e viu caixas demais passando por ali.",
       "places": {
         "fenda": {
-          "x": 16440,
-          "y": 8230
+          "at": "brasa",
+          "off": [-736, -1346]
         }
       },
       "on_enter": {
@@ -543,8 +541,8 @@
       "text": "A água escura corre por uma galeria de pedra. Ervas-luar crescem onde a luz da fenda não deveria chegar.",
       "places": {
         "galeria": {
-          "x": 16360,
-          "y": 8120
+          "at": "brasa",
+          "off": [-816, -1456]
         }
       },
       "on_enter": {
@@ -586,8 +584,8 @@
       "text": "Esqueletos guardam uma câmara cheia de ossos e caixas apodrecidas. O caminho para o fundo da fenda está logo além.",
       "places": {
         "camara": {
-          "x": 16280,
-          "y": 8040
+          "at": "brasa",
+          "off": [-896, -1536]
         }
       },
       "on_enter": {
@@ -683,8 +681,8 @@
       "text": "A passagem que Brida limpou na mina velha dá acesso direto ao fundo da fenda, sem acordar os esqueletos.",
       "places": {
         "atalho": {
-          "x": 16310,
-          "y": 8100
+          "at": "brasa",
+          "off": [-866, -1476]
         }
       },
       "on_enter": {
@@ -711,8 +709,8 @@
       "text": "Bruno conhece duas rotas: seguir o fluxo e expor o contrabando, ou selar a fenda antes que mais alguém a use.",
       "places": {
         "fenda": {
-          "x": 16440,
-          "y": 8230
+          "at": "brasa",
+          "off": [-736, -1346]
         }
       },
       "on_enter": {
@@ -754,8 +752,8 @@
       "text": "A fenda se abre numa ponte subterrânea. O fluxo escuro pulsa como se respirasse e ervas-luar brilham nas pedras.",
       "places": {
         "boca": {
-          "x": 16180,
-          "y": 7960
+          "at": "brasa",
+          "off": [-996, -1616]
         }
       },
       "on_enter": {
@@ -797,8 +795,8 @@
       "text": "Uma ponte de ossos cruza o fluxo. Esqueletos se erguem e um ogro toma a saída.",
       "places": {
         "ponte_fenda": {
-          "x": 16080,
-          "y": 7880
+          "at": "brasa",
+          "off": [-1096, -1696]
         }
       },
       "on_enter": {
@@ -869,8 +867,7 @@
       "text": "Doran quer saber o que você encontrou. A guarda de Brasa aguarda uma palavra sua para agir.",
       "places": {
         "posto": {
-          "x": 17176,
-          "y": 9576
+          "at": "brasa"
         }
       },
       "on_enter": {
@@ -905,8 +902,7 @@
       "text": "Sua fama em Brasa fechou as portas do posto. Brida leva você ao julgamento, e o que disser ali ainda pode abrir outro caminho.",
       "places": {
         "posto": {
-          "x": 17176,
-          "y": 9576
+          "at": "brasa"
         }
       },
       "on_enter": {
@@ -932,12 +928,11 @@
       "text": "Osvaldo guarda o registro das caixas. Dá para roubá-lo de vez ou pedir que Doran o confronte com o que já sabe.",
       "places": {
         "mercado": {
-          "x": 17464,
-          "y": 9753
+          "at": "brasa",
+          "off": [288, 177]
         },
         "posto": {
-          "x": 17176,
-          "y": 9576
+          "at": "brasa"
         }
       },
       "on_enter": {
@@ -973,8 +968,8 @@
       "text": "Mira espera no fundo da fenda. Selar, expor ou transformar a passagem em aliança: cada escolha mudará o que Brasa lembrará de você.",
       "places": {
         "fenda": {
-          "x": 16440,
-          "y": 8230
+          "at": "brasa",
+          "off": [-736, -1346]
         }
       },
       "on_enter": {
@@ -1137,7 +1132,6 @@
     {
       "id": "q_fenda_mira",
       "label": "Mira, examinei o rio.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1232,7 +1226,6 @@
     {
       "id": "q_fenda_mapa",
       "label": "Osvaldo, preciso do mapa antigo.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1326,7 +1319,6 @@
     {
       "id": "q_fenda_doran",
       "label": "Doran, a fenda é real.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1414,7 +1406,6 @@
     {
       "id": "q_fenda_aceitar_doran",
       "label": "Aceito a guarda de Brida.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1447,7 +1438,6 @@
     {
       "id": "q_fenda_recusar_doran",
       "label": "Prefiro agir sem a guarda.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1480,7 +1470,6 @@
     {
       "id": "q_fenda_bruno",
       "label": "Bruno, você está vivo!",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1572,7 +1561,6 @@
     {
       "id": "q_fenda_plano",
       "label": "Qual é o caminho pela fenda?",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1642,7 +1630,6 @@
     {
       "id": "q_fenda_rota_expor",
       "label": "Vamos expor o contrabando.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1675,7 +1662,6 @@
     {
       "id": "q_fenda_rota_selar",
       "label": "Vamos selar a fenda.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1708,7 +1694,6 @@
     {
       "id": "q_fenda_doran_final",
       "label": "Doran, chegamos à fenda.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1778,7 +1763,6 @@
     {
       "id": "q_fenda_registro_doran",
       "label": "Doran, prefiro justiça ao roubo.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1805,7 +1789,6 @@
     {
       "id": "q_fenda_registro_osvaldo",
       "label": "Osvaldo, o registro das caixas.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1832,7 +1815,6 @@
     {
       "id": "q_fenda_final_selar",
       "label": "Vamos selar a fenda para sempre.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1861,7 +1843,6 @@
     {
       "id": "q_fenda_final_expor",
       "label": "Vamos expor toda a verdade.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [
@@ -1890,7 +1871,6 @@
     {
       "id": "q_fenda_final_aliar",
       "label": "Vamos transformar a fenda em aliança.",
-      "important": true,
       "requires": {
         "quest_node": {
           "main_fenda_fluxo": [

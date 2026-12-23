@@ -1,0 +1,2872 @@
+{
+ "_nota": "Formato em docs/systems/NPC_DIALOGUE_SYSTEM.md. O assunto nasce do que o jogador sabe (facts.json) ou da condição 'base'.",
+ "assuntos": [
+  {
+   "id": "mina_achada",
+   "vila": "brasa",
+   "base": {
+    "quest_node": {
+     "sombras_mina": [
+      "mina_encontrada"
+     ]
+    }
+   },
+   "requer": {
+    "not_npc_id": [
+     "brasa_tome",
+     "brasa_brida",
+     "brasa_osvaldo"
+    ]
+   },
+   "puxa": [],
+   "camadas": [
+    {
+     "pergunta": "Achei uma mina velha no morro. O que é aquilo?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Mina velha, fechada desde antes do meu tempo de guarda. Quem cuida disso é a Brida, fala com ela.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "jeito": [
+         "medroso"
+        ]
+       },
+       "text": "Lugar onde eu não ponho o pé. Pergunta para a guarda, a Brida. Ela gosta de saber quem anda por lá.",
+       "tipo": "conta"
+      },
+      {
+       "text": "Aquilo está fechado faz anos. Se viu alguma coisa por lá, conta para a Brida. É ela quem anota tudo.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Fechada por quê?",
+       "r": [
+        {
+         "text": "Uma passagem lá embaixo começou a ceder. Morreu gente. Depois disso ninguém mais quis tirar pedra dali.",
+         "tipo": "misterio"
+        }
+       ]
+      },
+      {
+       "fala": "Alguém ainda vai lá?",
+       "r": [
+        {
+         "text": "Que eu saiba, não. Mas o que eu sei acaba na última casa da rua.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "mina",
+    "brasa_brida"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "luz_mina_velha",
+   "vila": "brasa",
+   "boato": {
+    "jeito": [
+     "falante"
+    ],
+    "quest": {
+     "sombras_mina": [
+      "none"
+     ]
+    }
+   },
+   "requer": {
+    "not_npc_id": [
+     "brasa_tome",
+     "brasa_brida",
+     "brasa_osvaldo"
+    ]
+   },
+   "puxa": [
+    "O povo anda dizendo que tem luz na mina velha, de noite. Uma luz azul."
+   ],
+   "reage": [
+    {
+     "fala": "Quem viu essa luz?",
+     "r": [
+      {
+       "text": "O Tomé. E olha que ele não é de inventar nada.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Deve ser alguém com lanterna.",
+     "r": [
+      {
+       "text": "Lanterna azul? Se você achar uma dessas para vender, me avisa.",
+       "tipo": "piada"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Ouvi falar de uma luz na mina velha. É verdade?",
+     "r": [
+      {
+       "when": {
+        "jeito": [
+         "medroso"
+        ]
+       },
+       "text": "Eu não durmo virad{o} para aquele lado do morro. Isso responde?",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Já me pediram para subir lá e olhar. Eu cumpro ordem, e essa ordem ninguém deu.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Se fosse coisa de vender, eu já sabia o preço. Como não é, deixo quieto.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "jeito": [
+         "falante"
+        ]
+       },
+       "text": "Eu vi um clarão, uma vez. Azul. Contei em casa e riram. Agora ninguém ri mais.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "De longe eu nunca vi. Mas quem mora do lado do morro anda fechando a janela mais cedo.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": [
+      {
+       "fala": "E ninguém subiu lá?",
+       "r": [
+        {
+         "text": "Para quê? A mina está fechada faz anos. Quem entra em lugar fechado está procurando problema.",
+         "tipo": "aviso"
+        }
+       ]
+      },
+      {
+       "fala": "O que você acha que é?",
+       "r": [
+        {
+         "when": {
+          "jeito": [
+           "corajoso"
+          ]
+         },
+         "text": "Gente. Assombração não precisa de luz.",
+         "tipo": "misterio"
+        },
+        {
+         "when": {
+          "age_group": [
+           "old"
+          ]
+         },
+         "text": "Os velhos dizem que pedra guarda coisa. Eu não quero saber o que essa guarda.",
+         "tipo": "misterio"
+        },
+        {
+         "text": "Eu acho que é melhor alguém descobrir antes que venha descobrir a gente.",
+         "tipo": "aviso"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "mina",
+    "noite",
+    "brasa_tome"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "cerca_arrombada",
+   "vila": "brasa",
+   "fonte": {
+    "npc_id": [
+     "brasa_tome"
+    ]
+   },
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "npc_id": [
+       "brasa_tome"
+      ]
+     },
+     "text": "Arrombaram a minha cerca esta noite. Cortada, não foi bicho."
+    },
+    "Arrombaram a cerca do Tomé de madrugada. Cortada com ferro."
+   ],
+   "reage": [
+    {
+     "fala": "Levaram alguma coisa?",
+     "r": [
+      {
+       "when": {
+        "npc_id": [
+         "brasa_tome"
+        ]
+       },
+       "text": "Nada. É isso que me tira o sono. Quem corta uma cerca e não leva nada estava só passando.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Diz ele que não levaram nada. Estranho, não é?",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": [
+      {
+       "when": {
+        "npc_id": [
+         "brasa_tome"
+        ]
+       },
+       "text": "Alguém tem raiva de você?"
+      },
+      {
+       "text": "Alguém tem raiva dele?"
+      }
+     ],
+     "r": [
+      {
+       "when": {
+        "npc_id": [
+         "brasa_tome"
+        ]
+       },
+       "text": "De mim? Eu vendo nabo. Ninguém odeia quem vende nabo.",
+       "tipo": "piada"
+      },
+      {
+       "text": "Do Tomé? Impossível. É mais fácil ter raiva de um banco.",
+       "tipo": "piada"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Soube da cerca que cortaram na roça?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Soube, vi e medi. Corte de alicate, e pegada indo para o norte. Está anotado.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Se cortaram a dele, cortam a minha. Dormi com a enxada do lado da cama.",
+       "tipo": "queixa"
+      },
+      {
+       "text": "Soube. E o que me assusta é que o cachorro não latiu. Cachorro não late para quem conhece.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Então foi alguém daqui?",
+       "r": [
+        {
+         "text": "Eu não disse isso. Você disse. Eu só falei do cachorro.",
+         "tipo": "irritado"
+        }
+       ]
+      },
+      {
+       "fala": "Vou ficar de olho.",
+       "r": [
+        {
+         "text": "Fica. Dois olhos a mais nunca são demais.",
+         "tipo": "aviso"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "roca",
+    "brasa_tome"
+   ],
+   "tipo": "queixa"
+  },
+  {
+   "id": "pegadas_porteira",
+   "vila": "brasa",
+   "fonte": {
+    "role": [
+     "guard"
+    ]
+   },
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "guard"
+      ]
+     },
+     "text": "Achei pegada funda perto da porteira hoje cedo. Funda demais para lobo."
+    },
+    "Os guardas acharam pegada grande na porteira. Não querem que se comente."
+   ],
+   "reage": [
+    {
+     "fala": "De que tamanho?",
+     "r": [
+      {
+       "text": "Cabe o meu pé inteiro dentro, e sobra.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Já sabem o que é?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Sei o que não é. Já é metade do trabalho.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Se sabem, não falam. E quando guarda não fala, eu tranco a porta.",
+       "tipo": "queixa"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "E aquelas pegadas perto da porteira?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Medi duas vezes. O passo é comprido e pesado de um lado só. Está machucado, ou está carregando alguma coisa.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Vi também, quando levava o trigo. Fingi que não vi.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "jeito": [
+         "medroso"
+        ]
+       },
+       "text": "Pegada é o de menos. Eu quero saber por que parou ali e não entrou.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Meu vizinho pisou em cima sem querer. Agora são meia pegada e um pedido de desculpa.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Elas vinham de onde?",
+       "r": [
+        {
+         "text": "Do lado do rio, e voltavam para lá. Como quem veio só olhar.",
+         "tipo": "misterio"
+        }
+       ]
+      },
+      {
+       "fala": "Você sai de noite mesmo assim?",
+       "r": [
+        {
+         "when": {
+          "role": [
+           "guard"
+          ]
+         },
+         "text": "Saio. Alguém tem que sair.",
+         "tipo": "aviso"
+        },
+        {
+         "text": "Nem por ouro. Bom, por ouro a gente conversa.",
+         "tipo": "piada"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "roca",
+    "bicho",
+    "noite"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "rio_brasa_estranho",
+   "vila": "brasa",
+   "fonte": {
+    "role": [
+     "fisher"
+    ]
+   },
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "fisher"
+      ]
+     },
+     "text": "A água do rio está escura há dias. Puxo a rede e vem lodo, não vem peixe."
+    },
+    "Reparou no rio? Está escuro. E com um cheiro de ferro."
+   ],
+   "reage": [
+    {
+     "fala": "Pode ser só chuva na nascente.",
+     "r": [
+      {
+       "text": "Chuva traz barro, e barro é marrom. Aquilo é quase preto.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Vocês ainda bebem dessa água?",
+     "r": [
+      {
+       "text": "A gente ferve e finge que resolve.",
+       "tipo": "queixa"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "O que aconteceu com o rio?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "fisher"
+        ]
+       },
+       "text": "Os peixes subiram a corrente todos de uma vez, como quem foge. Trinta anos de rede e nunca vi isso.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "healer"
+        ]
+       },
+       "text": "Desde que escureceu, já me chegaram quatro com dor de barriga. Eu mando ferver, mas ferver não tira tudo.",
+       "tipo": "noticia_ruim"
+      },
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Reguei uma fileira com aquela água. Amarelou. Agora eu busco no poço, que é o dobro da caminhada.",
+       "tipo": "queixa"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Rio sujo é problema de quem mora rio acima. E rio acima, daqui, só tem morro.",
+       "tipo": "queixa"
+      },
+      {
+       "text": "Escureceu aos poucos. Primeiro ninguém comentava. Agora ninguém fala de outra coisa.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": [
+      {
+       "fala": "De onde vem essa sujeira?",
+       "r": [
+        {
+         "when": {
+          "role": [
+           "fisher"
+          ]
+         },
+         "text": "De cima. Entra por um córrego que desce do lado do morro. Se eu tivesse perna, eu subia por ele.",
+         "tipo": "misterio"
+        },
+        {
+         "text": "Dizem que de um córrego que desce do morro. Quem diz é quem pesca, e eles sabem.",
+         "tipo": "misterio"
+        }
+       ]
+      },
+      {
+       "fala": "Alguém já foi reclamar?",
+       "r": [
+        {
+         "text": "Com quem? Com o rio?",
+         "tipo": "piada"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "pergunta": "E o rio, piorou ou melhorou?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "fisher"
+        ]
+       },
+       "text": "Voltou um lambari. Um. Quase soltei de emoção.",
+       "tipo": "alegria"
+      },
+      {
+       "text": "Continua com aquele cheiro. A gente se acostuma, e isso é que é triste.",
+       "tipo": "queixa"
+      }
+     ],
+     "next": [],
+     "requer": {
+      "trust_min": 12
+     }
+    }
+   ],
+   "sobre": [
+    "agua",
+    "pesca",
+    "mina"
+   ],
+   "tipo": "queixa"
+  },
+  {
+   "id": "osvaldo_molha_trigo",
+   "vila": "brasa",
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "requer": {
+    "trust_min": 5
+   },
+   "puxa": [
+    "Pesa você mesmo o trigo do Osvaldo depois de uma noite seca. Depois me conta."
+   ],
+   "reage": [
+    {
+     "fala": "Você está dizendo que ele molha o trigo?",
+     "r": [
+      {
+       "text": "Eu estou dizendo para pesar. O resto quem diz é a balança.",
+       "tipo": "aviso"
+      }
+     ]
+    },
+    {
+     "fala": "Isso é acusação séria.",
+     "r": [
+      {
+       "text": "Por isso que eu falei baixo.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Dizem que tem trigo molhado na balança por aqui.",
+     "r": [
+      {
+       "when": {
+        "npc_id": [
+         "brasa_osvaldo"
+        ]
+       },
+       "text": "Dizem! E dizem também que eu durmo sobre um colchão de moedas. Meu trigo é fresco, meu caro. Fresco é úmido.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Ouvi. Balança eu confiro, umidade é mais difícil. Traz um saco seco e um molhado, que eu escuto.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Meu trigo sai daqui seco como osso. O que acontece depois eu não planto.",
+       "tipo": "conta"
+      },
+      {
+       "text": "Todo mundo compra dele. Aí ninguém quer ser quem descobriu.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "E por que continuam comprando?",
+       "r": [
+        {
+         "text": "Porque ele vende fiado no inverno. Tenta reclamar de quem te salvou de janeiro.",
+         "tipo": "confissao"
+        }
+       ]
+      },
+      {
+       "fala": "Eu não compraria mais.",
+       "r": [
+        {
+         "text": "Você está de passagem. É fácil ter princípio de passagem.",
+         "tipo": "irritado"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "comercio",
+    "brasa_osvaldo"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "tome_amigo_osvaldo",
+   "vila": "brasa",
+   "boato": {
+    "knowledge": [
+     "vizinhos",
+     "boatos",
+     "rumores"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "npc_id": [
+       "brasa_osvaldo"
+      ]
+     },
+     "text": "O Tomé me vende fiado desde menino. É a única conta que eu pago antes de cobrarem."
+    },
+    "Olhando ninguém diz, mas o Tomé e o Osvaldo cresceram juntos."
+   ],
+   "reage": [
+    {
+     "fala": "Eles ainda se dão bem?",
+     "r": [
+      {
+       "text": "Se cumprimentam. Já foi mais que isso.",
+       "tipo": "conta"
+      }
+     ]
+    },
+    {
+     "fala": "Dois jeitos bem diferentes.",
+     "r": [
+      {
+       "text": "Um conta moeda, o outro conta semente. Quando meninos, os dois contavam sapo.",
+       "tipo": "saudade"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "É verdade que o Tomé e o Osvaldo são amigos de infância?",
+     "r": [
+      {
+       "when": {
+        "npc_id": [
+         "brasa_tome"
+        ]
+       },
+       "text": "A gente roubava fruta junto. Eu subia, ele vendia. Já estava tudo ali, se você pensar bem.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "npc_id": [
+         "brasa_osvaldo"
+        ]
+       },
+       "text": "O Tomé me tirou do rio quando eu tinha oito anos. Eu brinco com tudo, menos com isso.",
+       "tipo": "confissao"
+      },
+      {
+       "text": "São. E é por isso que o Tomé é o último a desconfiar dele de qualquer coisa.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "O que separou os dois?",
+       "r": [
+        {
+         "when": {
+          "npc_id": [
+           "brasa_tome",
+           "brasa_osvaldo"
+          ]
+         },
+         "text": "Nada separou. A vida foi pondo coisa no meio.",
+         "tipo": "conta"
+        },
+        {
+         "text": "Dinheiro, eu acho. Quase sempre é.",
+         "tipo": "conta"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "passado",
+    "brasa_tome",
+    "brasa_osvaldo"
+   ],
+   "tipo": "conta"
+  },
+  {
+   "id": "brida_desconfia_osvaldo",
+   "vila": "brasa",
+   "boato": {
+    "role": [
+     "guard",
+     "innkeeper"
+    ]
+   },
+   "requer": {
+    "trust_min": 5
+   },
+   "puxa": [
+    {
+     "when": {
+      "npc_id": [
+       "brasa_brida"
+      ]
+     },
+     "text": "As contas do Osvaldo não fecham. Eu não tenho prova, tenho um caderno cheio de horários."
+    },
+    "A Brida anda anotando a hora em que o Osvaldo fecha a loja. Ela não me disse, eu que vi o caderno."
+   ],
+   "reage": [
+    {
+     "fala": "E o que dizem os horários?",
+     "r": [
+      {
+       "text": "Que ele fecha cedo nas noites sem lua. Tira você a conclusão.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Talvez ela esteja exagerando.",
+     "r": [
+      {
+       "when": {
+        "npc_id": [
+         "brasa_brida"
+        ]
+       },
+       "text": "Talvez. Já exagerei antes. Duas vezes em doze anos.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Talvez. Mas ela raramente erra, e isso é o que me preocupa.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Por que a Brida desconfia do Osvaldo?",
+     "r": [
+      {
+       "when": {
+        "npc_id": [
+         "brasa_osvaldo"
+        ]
+       },
+       "text": "Porque é o trabalho dela desconfiar, e o meu é ser simpático. Nós dois trabalhamos muito.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "npc_id": [
+         "brasa_brida"
+        ]
+       },
+       "text": "Porque ele tem resposta pronta para pergunta que eu ainda não fiz.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "npc_id": [
+         "brasa_tome"
+        ]
+       },
+       "text": "Ela que se entenda com ele. O Osvaldo é meu amigo, e a Brida cuida da vila. Eu fico no meio, feito cerca.",
+       "tipo": "conta"
+      },
+      {
+       "text": "Porque ele ri antes da piada. Não sou eu que digo, é ela.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": [
+      {
+       "fala": "E você, em quem acredita?",
+       "r": [
+        {
+         "when": {
+          "role": [
+           "guard"
+          ]
+         },
+         "text": "Na Brida. Colega é colega, mas não é só por isso.",
+         "tipo": "confissao"
+        },
+        {
+         "text": "Em quem me deixa dormir. Essa semana, em nenhum dos dois.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "guarda",
+    "noite",
+    "brasa_brida",
+    "brasa_osvaldo"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "poço_velho_curativo",
+   "vila": "brasa",
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    "Minha avó lavava ferida com a água do poço velho. Dizia que fechava em um dia."
+   ],
+   "reage": [
+    {
+     "fala": "E fechava?",
+     "r": [
+      {
+       "text": "Nela, fechava. Ela também acreditava. Não sei qual dos dois curava.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Onde fica esse poço?",
+     "r": [
+      {
+       "text": "Já nem se usa. A boca está meio tapada de mato.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "A água do poço velho cura mesmo?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "healer"
+        ]
+       },
+       "text": "Limpa ferida como qualquer água limpa. Se faz mais que isso, eu nunca consegui provar. E tentei.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "jeito": [
+         "corajoso",
+         "brincalhão"
+        ]
+       },
+       "text": "Tomei uma vez, por aposta. Fiquei com a boca formigando até de noite.",
+       "tipo": "conta"
+      },
+      {
+       "text": "Quem é mais velho jura que sim. Quem é mais novo nem sabe onde é o poço.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "O que tem de diferente nela?",
+       "r": [
+        {
+         "when": {
+          "role": [
+           "healer"
+          ]
+         },
+         "text": "O fundo do poço nunca seca, nem no pior verão. É tudo o que eu sei de certo.",
+         "tipo": "misterio"
+        },
+        {
+         "text": "É gelada. Gelada até no calor. Só isso.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "agua",
+    "doenca"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "ponte_quebrada",
+   "vila": "raiz",
+   "fonte": {
+    "role": [
+     "guard",
+     "merchant"
+    ]
+   },
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    "A ponte de madeira partiu no meio. Faz dias que todo mundo dá a volta pelo morro."
+   ],
+   "reage": [
+    {
+     "fala": "Ninguém vai consertar?",
+     "r": [
+      {
+       "text": "Todo mundo vai. Amanhã. Desde que quebrou é amanhã.",
+       "tipo": "queixa"
+      }
+     ]
+    },
+    {
+     "fala": "Alguém se machucou?",
+     "r": [
+      {
+       "text": "Uma cabra. Ficou ofendida, mais que machucada.",
+       "tipo": "piada"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "E a ponte quebrada, em que pé está?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Perco meio dia dando a volta com a carga. Se eu soubesse martelar, já estava pronta.",
+       "tipo": "queixa"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Falta quem mande, não falta madeira. Eu guardo a ponta para ninguém cair de noite.",
+       "tipo": "queixa"
+      },
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Do outro lado ficou a minha melhor terra. Vejo o mato crescendo daqui.",
+       "tipo": "tristeza"
+      },
+      {
+       "text": "Cada um diz que é serviço do outro. A ponte ouve e continua caída.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Como foi que ela quebrou?",
+       "r": [
+        {
+         "text": "De velha, dizem. Mas as tábuas do meio estavam boas. As que cederam foram as das pontas.",
+         "tipo": "misterio"
+        }
+       ]
+      },
+      {
+       "fala": "Se faltar mão, eu ajudo.",
+       "r": [
+        {
+         "text": "Guarda essa frase. Quando começarem, eu te cobro.",
+         "tipo": "aviso"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "estrada"
+   ],
+   "tipo": "queixa"
+  },
+  {
+   "id": "raiz_semente_rara",
+   "vila": "raiz",
+   "boato": {
+    "role": [
+     "farmer",
+     "healer"
+    ],
+    "trust_min": 5
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "farmer"
+      ],
+      "age_group": [
+       "old",
+       "adult"
+      ]
+     },
+     "text": "Guardo uma semente que só nasce aqui. Já me ofereceram um cavalo por ela."
+    },
+    "Tem lavrador aqui que dorme com uma semente debaixo do travesseiro."
+   ],
+   "reage": [
+    {
+     "fala": "O que ela tem de especial?",
+     "r": [
+      {
+       "text": "Fora daqui ela não brota. Levaram três vezes, para três lugares. Nada.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Aceita uma troca?",
+     "r": [
+      {
+       "text": "Nem adianta. Quem tem, não vende. Quem vende, não tem.",
+       "tipo": "conta"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Que semente é essa que só nasce em Raiz?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Uma escura, com um risco claro. Minha mãe dizia que ela escolhe o chão, e não o contrário.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "role": [
+         "healer"
+        ]
+       },
+       "text": "Já moí uma casca dela. Acalma tosse. Não peça mais, que o dono me mata.",
+       "tipo": "conta"
+      },
+      {
+       "text": "Ninguém mostra. Quando pergunto, mudam de assunto e me oferecem abóbora.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Por que só aqui?",
+       "r": [
+        {
+         "text": "Dizem que é o chão. Que tem alguma coisa embaixo de Raiz que ela gosta.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "roca"
+   ],
+   "tipo": "conta"
+  },
+  {
+   "id": "raiz_fada_horta",
+   "vila": "raiz",
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    "Tem horta aqui que amanhece regada sem ninguém ter regado."
+   ],
+   "reage": [
+    {
+     "fala": "Orvalho, talvez.",
+     "r": [
+      {
+       "text": "Orvalho não amarra os tomates na estaca.",
+       "tipo": "piada"
+      }
+     ]
+    },
+    {
+     "fala": "Alguém já ficou acordado para ver?",
+     "r": [
+      {
+       "text": "Eu tentei. Dormi. Todo mundo que tenta dorme. Reparou nisso?",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Quem cuida da horta durante a noite?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Não reclamo de ajuda que não cobra. Deixo um pires de mel e não olho.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Já vi um brilhinho entre as folhas. Baixei a lança. Tem coisa que não é da guarda.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "jeito": [
+         "falante"
+        ]
+       },
+       "text": "Fada. Ri, pode rir. Depois põe a mão na terra dessa horta e me diz que é normal.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Eu não digo que é fada. Só digo que não é gente daqui, porque gente daqui conta vantagem.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": [
+      {
+       "fala": "E se ela for embora?",
+       "r": [
+        {
+         "text": "Aí a gente volta a acordar cedo. Já fomos felizes assim também.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "roca",
+    "noite"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "mare_barco_sumido",
+   "vila": "mare",
+   "fonte": {
+    "role": [
+     "fisher",
+     "guard"
+    ]
+   },
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "fisher",
+       "guard"
+      ]
+     },
+     "text": "Um barco nosso não voltou. Mar liso, vento bom, e não voltou."
+    },
+    "Tem uma família esperando na praia toda tarde. O barco deles não voltou."
+   ],
+   "reage": [
+    {
+     "fala": "Encontraram algum pedaço?",
+     "r": [
+      {
+       "text": "Nada. Nem remo, nem corda. O mar costuma devolver alguma coisa.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Podem ter parado em outro porto.",
+     "r": [
+      {
+       "text": "É o que a gente diz para eles. Cada dia com menos força.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Tem notícia do barco que sumiu?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "fisher"
+        ]
+       },
+       "text": "Saí três vezes atrás. Na terceira a bússola girou sozinha. Não saí a quarta.",
+       "tipo": "tristeza"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Está no livro como atraso. Quando eu mudar a palavra no livro, acabou. Por isso eu não mudo.",
+       "tipo": "tristeza"
+      },
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Me encomendaram sal para eles levarem. O saco ainda está ali no canto. Não consigo vender.",
+       "tipo": "tristeza"
+      },
+      {
+       "text": "Nenhuma. Acendem uma lanterna na ponta toda noite. Eu já fui segurar uma vez.",
+       "tipo": "tristeza"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Para que lado eles foram?",
+       "r": [
+        {
+         "text": "Para o costão, onde ficam as ruínas. O peixe andava gordo por lá.",
+         "tipo": "misterio"
+        }
+       ]
+      },
+      {
+       "fala": "Quantos estavam a bordo?",
+       "r": [
+        {
+         "text": "Três. O mais novo tinha feito a primeira rede na véspera.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "agua",
+    "pesca"
+   ],
+   "tipo": "tristeza"
+  },
+  {
+   "id": "mare_mapa_antigo",
+   "vila": "mare",
+   "fonte": {
+    "role": [
+     "merchant"
+    ]
+   },
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "merchant"
+      ]
+     },
+     "text": "Tenho um mapa velho que ninguém quer. Marca umas ruínas no costão. Trinta moedas, para quem gosta de andar."
+    },
+    "Um mercador daqui tem um mapa que marca umas ruínas no costão."
+   ],
+   "reage": [
+    {
+     "fala": "Que ruínas são essas?",
+     "r": [
+      {
+       "text": "Pedra em pé, virada para o mar. Mais velha que a vila, mais velha que o nome da vila.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "O mapa é verdadeiro?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "O papel é. O resto, só andando.",
+       "tipo": "conta"
+      },
+      {
+       "text": "Velho ele é. Verdadeiro, só quem for lá sabe.",
+       "tipo": "conta"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "O que você sabe do mapa das ruínas?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Troquei por um barril de peixe com um homem que não queria mais ficar com ele. Devia ter perguntado por quê.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "role": [
+         "fisher"
+        ]
+       },
+       "text": "O costão que ele marca existe. Eu passo por fora, bem por fora.",
+       "tipo": "conta"
+      },
+      {
+       "text": "Que já foi vendido duas vezes e devolvido duas vezes.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Devolvido por quê?",
+       "r": [
+        {
+         "text": "Um disse que estava errado. O outro disse que estava certo.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "ruina",
+    "comercio"
+   ],
+   "tipo": "conta"
+  },
+  {
+   "id": "mare_ruina_costa",
+   "vila": "mare",
+   "boato": {
+    "role": [
+     "fisher"
+    ],
+    "trust_min": 5
+   },
+   "puxa": [
+    "Aquelas ruínas do costão continuam de pé. Nem maré, nem vento. E a pedra tem uns riscos."
+   ],
+   "reage": [
+    {
+     "fala": "Que tipo de risco?",
+     "r": [
+      {
+       "text": "Curva dentro de curva, como água quando cai pedra. Fundo, bem feito.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Você chegou perto?",
+     "r": [
+      {
+       "text": "Perto o bastante para querer voltar.",
+       "tipo": "confissao"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "E as ruínas do costão, o que são?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "fisher"
+        ]
+       },
+       "text": "Quando a maré sobe, elas zumbem. Peixe não chega. Pescador que tem juízo também não.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Levaram um pedaço da pedra para vender. O homem trouxe de volta na mesma semana, de mão enfaixada.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Uns dizem que era um farol. Farol sem escada, sem porta e sem fogo.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "As marcas querem dizer alguma coisa?",
+       "r": [
+        {
+         "text": "Para alguém, quiseram. Ninguém faz um risco daqueles por passatempo.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "ruina"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "brisa_fogo_na_serra",
+   "vila": "brisa",
+   "fonte": {
+    "role": [
+     "guard",
+     "farmer"
+    ]
+   },
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "guard",
+       "farmer"
+      ]
+     },
+     "text": "Vi fogo na serra, na última noite sem lua. Um ponto só, parado. Fogueira pisca, aquilo não piscava."
+    },
+    "Viram fogo na serra em noite sem lua. E de manhã não tinha cinza."
+   ],
+   "reage": [
+    {
+     "fala": "Alguém subiu para olhar?",
+     "r": [
+      {
+       "text": "Dois subiram. Voltaram falando de outras coisas. É isso que me incomoda.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Caçador, provavelmente.",
+     "r": [
+      {
+       "text": "Caçador apaga o fogo e deixa osso. Lá não tinha nem osso.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "O que era o fogo na serra?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Tenho ordem de não subir. Perguntei de quem era a ordem, e ficaram me olhando.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "As ovelhas não pastam mais daquele lado. Bicho não discute, vai embora.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Cada um viu de uma cor. Eu vi branco. Minha vizinha jura que era azul.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Acontece sempre?",
+       "r": [
+        {
+         "text": "Só sem lua. Como se esperasse o escuro.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "noite",
+    "serra"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "brisa_erva_amarga",
+   "vila": "brisa",
+   "fonte": {
+    "role": [
+     "healer"
+    ]
+   },
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "healer"
+      ]
+     },
+     "text": "Se pegar febre, me procura. Tenho uma erva que amarga até o pensamento, mas funciona."
+    },
+    "Aqui febre se cura com uma erva tão amarga que a pessoa sara de medo da segunda dose."
+   ],
+   "reage": [
+    {
+     "fala": "Que erva é essa?",
+     "r": [
+      {
+       "text": "Folha miúda, prateada por baixo. Nasce no alto, onde o vento não deixa nascer mais nada.",
+       "tipo": "conta"
+      }
+     ]
+    },
+    {
+     "fala": "Prefiro a febre.",
+     "r": [
+      {
+       "text": "Todo mundo diz isso até a febre chegar.",
+       "tipo": "aviso"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Essa erva amarga serve para mais alguma coisa?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "healer"
+        ]
+       },
+       "text": "Para sono ruim. Quem sonha demais, dorme liso. Tenho usado muito, ultimamente.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Cabra que come dela não adoece. Fica com um humor dos diabos, mas não adoece.",
+       "tipo": "conta"
+      },
+      {
+       "text": "Para fazer criança se comportar. Basta mostrar a folha.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Gente sonhando demais?",
+       "r": [
+        {
+         "text": "Desde o outono. Sonham todos com o mesmo morro. Mas isso eu não te contei.",
+         "tipo": "misterio"
+        }
+       ],
+       "requer": {
+        "role": [
+         "healer"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "doenca",
+    "sonho",
+    "serra"
+   ],
+   "tipo": "aviso"
+  },
+  {
+   "id": "pedrafria_pedra_que_canta",
+   "vila": "pedrafria",
+   "boato": {},
+   "puxa": [
+    "Tem uma pedra aqui que canta quando o vento passa. Forasteiro acha que é brincadeira nossa."
+   ],
+   "reage": [
+    {
+     "fala": "Canta como?",
+     "r": [
+      {
+       "text": "Uma nota só, grave. A gente sente no dente antes de ouvir.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "É o vento num buraco, só isso.",
+     "r": [
+      {
+       "text": "Já taparam o buraco. Ela mudou de nota.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Fala mais da pedra que canta.",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "blacksmith"
+        ]
+       },
+       "text": "Bati nela com o martelo. Ela respondeu. Não o som da batida: outro. Guardei o martelo.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "De noite, na ronda, eu passo longe. Não é medo. É que dá vontade de ficar.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "age_group": [
+         "old"
+        ]
+       },
+       "text": "Meu avô marcava o inverno por ela. Quando ela calava, vinha neve grossa.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "As crianças encostam o ouvido e dizem que tem gente falando lá dentro. Criança diz cada coisa.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Ela canta sempre a mesma nota?",
+       "r": [
+        {
+         "text": "Cantava. Este ano está mais aguda. Ninguém gosta de comentar.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "pedra",
+    "musica"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "pedrafria_anão_ouro",
+   "vila": "pedrafria",
+   "fonte": {
+    "role": [
+     "blacksmith"
+    ]
+   },
+   "boato": {
+    "role": [
+     "guard"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "blacksmith"
+      ]
+     },
+     "text": "Um anão tirou ouro velho de dentro da minha forja. Da minha! E eu cozinhando ferro ali há anos."
+    },
+    "Acharam ouro dentro de uma forja daqui. Ouro velho, já trabalhado."
+   ],
+   "reage": [
+    {
+     "fala": "Trabalhado por quem?",
+     "r": [
+      {
+       "text": "Por ninguém que a gente conheça. Os desenhos não são de anão, nem de gente.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "E quem ficou com o ouro?",
+     "r": [
+      {
+       "text": "Aí começou a briga. E ainda não acabou.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "O que fizeram com o ouro da forja?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "blacksmith"
+        ]
+       },
+       "text": "Tentei derreter um pedacinho. O fogo ficou mais frio. Fogo não fica mais frio. Pus de volta onde estava.",
+       "tipo": "confissao"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Está guardado no quartel, numa caixa. E eu pedi para não ser {o} guarda da caixa.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Dividiram em três. Os três devolveram. Diziam que não dormiam.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": []
+    }
+   ],
+   "sobre": [
+    "forja",
+    "pedra"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "areal_cisterna_seca",
+   "vila": "areal",
+   "fonte": {
+    "role": [
+     "guard"
+    ]
+   },
+   "boato": {},
+   "puxa": [
+    "A cisterna velha secou. Cheia num dia, seca no outro, sem uma rachadura."
+   ],
+   "reage": [
+    {
+     "fala": "Para onde foi a água?",
+     "r": [
+      {
+       "text": "Se eu soubesse, eu estava lá com um balde.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Vocês têm outra?",
+     "r": [
+      {
+       "text": "Temos. E agora a gente mede essa toda manhã, com medo.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Descobriram por que a cisterna secou?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Desci com uma corda. O fundo está morno. E liso, como se tivessem polido.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Água vai por mais caro que vinho esta semana. Não me orgulho. Cobro, mas não me orgulho.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Metade da minha roça dependia dela. Escolhi quais pés iam morrer. Já escolheu quem morre? É só planta, eu sei.",
+       "tipo": "tristeza"
+      },
+      {
+       "text": "Não. Cada um tem uma história, e todas acabam com a gente carregando balde.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Morno, no fundo de um poço?",
+       "r": [
+        {
+         "text": "Foi o que disseram os que desceram. E ninguém quis descer de novo.",
+         "tipo": "misterio"
+        }
+       ]
+      },
+      {
+       "fala": "Já tinha acontecido antes?",
+       "r": [
+        {
+         "text": "No tempo dos avós, uma vez. Voltou depois de três luas. Ninguém explicou também.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "agua"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "areal_areia_move",
+   "vila": "areal",
+   "boato": {
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    "Depois da tempestade, não confie no caminho que você conhecia. A areia muda tudo de lugar."
+   ],
+   "reage": [
+    {
+     "fala": "Como vocês se acham, então?",
+     "r": [
+      {
+       "text": "Pelas estrelas, e pelos ossos das casas velhas.",
+       "tipo": "conta"
+      }
+     ]
+    },
+    {
+     "fala": "Já engoliu alguém?",
+     "r": [
+      {
+       "text": "Casa, já. Gente, ninguém volta para dizer.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "O que a areia escondeu, ela devolve?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Devolveu uma colher, outro dia. De prata, com uma letra que ninguém lê. Vendi, e me arrependi.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Uma vez apareceu a ponta de uma torre. Fui buscar gente para ver. Quando voltei, já não tinha torre.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Às vezes. Sempre outra coisa, nunca a que você perdeu.",
+       "tipo": "conta"
+      }
+     ],
+     "next": []
+    }
+   ],
+   "sobre": [
+    "estrada",
+    "ruina"
+   ],
+   "tipo": "aviso"
+  },
+  {
+   "id": "limoeiro_laranja_doce",
+   "vila": "limoeiro",
+   "boato": {},
+   "puxa": [
+    "Prova a laranja deste ano. Nunca foi tão doce. Doce de desconfiar."
+   ],
+   "reage": [
+    {
+     "fala": "Desconfiar de quê?",
+     "r": [
+      {
+       "text": "De laranja sem semente num pé que sempre deu semente.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Vou provar com prazer.",
+     "r": [
+      {
+       "text": "Uma só. Quem come três passa a noite em claro, rindo.",
+       "tipo": "conta"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "O que deixou a laranja daqui tão doce?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Foi aquela chuva. Caiu morna, uma tarde inteira. No dia seguinte o pomar parecia maior.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Vende que é uma beleza. Fregueses que nunca voltavam agora voltam. Eu fico content{o} e de olho aberto.",
+       "tipo": "alegria"
+      },
+      {
+       "when": {
+        "role": [
+         "healer"
+        ]
+       },
+       "text": "Estou guardando as cascas. Baixam febre em metade do tempo. Isso não é laranja, é outra coisa com cara de laranja.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Chuva, dizem. Mas choveu na horta também, e a cebola continua cebola.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Vocês não têm medo de comer?",
+       "r": [
+        {
+         "text": "Tínhamos. Aí provamos.",
+         "tipo": "piada"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "roca",
+    "comida"
+   ],
+   "tipo": "alegria"
+  },
+  {
+   "id": "limoeiro_cartas",
+   "vila": "limoeiro",
+   "fonte": {
+    "role": [
+     "innkeeper"
+    ]
+   },
+   "boato": {
+    "role": [
+     "villager"
+    ],
+    "jeito": [
+     "falante"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "innkeeper"
+      ]
+     },
+     "text": "Atrás do meu forno tem um maço de cartas. Achei limpando. Sem dono, amarradas com fita."
+    },
+    "Na estalagem acharam umas cartas velhas atrás do forno. Todo mundo finge que não quer saber."
+   ],
+   "reage": [
+    {
+     "fala": "Você leu?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "innkeeper"
+        ]
+       },
+       "text": "A primeira. Depois fechei, com vergonha. São de amor, e não eram para mim.",
+       "tipo": "confissao"
+      },
+      {
+       "text": "Eu não. Mas me contaram a primeira inteira.",
+       "tipo": "piada"
+      }
+     ]
+    },
+    {
+     "fala": "Deviam procurar de quem são.",
+     "r": [
+      {
+       "text": "De quem eram. A tinta tem mais idade que a estalagem.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "As cartas atrás do forno, de quem eram?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "innkeeper"
+        ],
+        "trust_min": 10
+       },
+       "text": "Assinadas só com uma letra. E a última tem a data de um dia que ainda não chegou. Eu conferi três vezes.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "innkeeper"
+        ]
+       },
+       "text": "De dois que não podiam se ver. Um deles pescava, porque a carta cheira a peixe até hoje.",
+       "tipo": "conta"
+      },
+      {
+       "text": "Já ouvi quatro versões. Em todas, alguém não apareceu no encontro.",
+       "tipo": "conta"
+      }
+     ],
+     "next": []
+    }
+   ],
+   "sobre": [
+    "estalagem",
+    "passado"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "vale_lua_uivo",
+   "vila": "vale_lua",
+   "boato": {},
+   "puxa": [
+    "Se ouvir um uivo de noite, não procure o lobo. Não tem lobo."
+   ],
+   "reage": [
+    {
+     "fala": "Então o que uiva?",
+     "r": [
+      {
+       "text": "O vale. Os velhos dizem que ele chama desde antes da Ruptura.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Já ouvi coisa pior.",
+     "r": [
+      {
+       "text": "Então você ainda não ouviu de perto.",
+       "tipo": "aviso"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "De onde vem o uivo do vale?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Segui uma noite. Quanto mais eu andava, mais ele ficava atrás de mim.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "age_group": [
+         "old"
+        ]
+       },
+       "text": "Quando eu era criança, era um só. Agora são dois, e o segundo responde.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "As vacas dão leite a menos no dia seguinte. É tudo que eu preciso saber.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Do fundo, onde a lua não entra. Mais que isso, só indo. E ninguém vai.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": [
+      {
+       "fala": "E o que ele chama?",
+       "r": [
+        {
+         "text": "Ninguém atendeu para saber. Quer dizer, uma vez, alguém atendeu. Não se fala disso.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "noite",
+    "bicho"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "vale_lua_fogueira_antiga",
+   "vila": "vale_lua",
+   "boato": {
+    "jeito": [
+     "falante"
+    ],
+    "trust_min": 4
+   },
+   "puxa": [
+    "Na lua cheia, a fogueira antiga acende sem ninguém pôr lenha."
+   ],
+   "reage": [
+    {
+     "fala": "Você já viu acender?",
+     "r": [
+      {
+       "text": "Vi. Sem estalo, sem fumaça. A chama sobe e fica quieta, como quem escuta.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Alguém acende escondido.",
+     "r": [
+      {
+       "text": "Também pensei. Fiquei a noite toda sentado no lugar da lenha.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "O que acontece quando a fogueira antiga acende?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "healer"
+        ]
+       },
+       "text": "As feridas dos meus doentes doem menos. Só naquela noite. Eu marco consulta pela lua.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Monto guarda de costas para ela. É ordem antiga: não se olha muito tempo.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "A gente sai de casa e fica em volta, sem combinar. Ninguém fala. No outro dia, ninguém comenta.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": []
+    }
+   ],
+   "sobre": [
+    "noite",
+    "fogo"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "forjapreta_fogo_verde",
+   "vila": "forjapreta",
+   "fonte": {
+    "role": [
+     "blacksmith"
+    ]
+   },
+   "boato": {
+    "role": [
+     "guard"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "blacksmith"
+      ]
+     },
+     "text": "O meu fogo ficou verde. Um instante só. Contei os carvões depois, faltava um."
+    },
+    "O fogo da forja ficou verde outro dia. Bem na hora em que o chão tremeu um pouquinho."
+   ],
+   "reage": [
+    {
+     "fala": "Pode ser cobre no carvão.",
+     "r": [
+      {
+       "text": "Cobre pinta a ponta da chama. Aquela ficou verde por dentro.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "E o que estava na forja?",
+     "r": [
+      {
+       "text": "Uma lâmina. Ela ficou. A que quebrou depois era essa.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "O fogo verde voltou a aparecer?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "blacksmith"
+        ]
+       },
+       "text": "Não. E eu acendo a forja toda manhã querendo e não querendo.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Dobraram a guarda na forja. Para vigiar um fogo. Eu, de lança, vigiando fogo.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Não que me digam. Mas o ferreiro agora trabalha de porta aberta. Antes era fechada.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": []
+    }
+   ],
+   "sobre": [
+    "forja",
+    "fogo"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "forjapreta_lamina_quebrada",
+   "vila": "forjapreta",
+   "fonte": {
+    "role": [
+     "blacksmith"
+    ]
+   },
+   "boato": {
+    "role": [
+     "merchant"
+    ]
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "blacksmith"
+      ]
+     },
+     "text": "Uma lâmina minha quebrou parada em cima da mesa. Eu ouvi. Estalou como gelo."
+    },
+    "Quebrou uma lâmina daqui sem encostar em nada. Isso é péssimo para o nome da vila."
+   ],
+   "reage": [
+    {
+     "fala": "Defeito de fundição?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "blacksmith"
+        ]
+       },
+       "text": "Eu queria que fosse. Defeito eu conserto.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Os ferreiros juram que não. Ofendidos, inclusive.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "O que fizeram com os pedaços?",
+     "r": [
+      {
+       "text": "Enterraram. Ferreiro também tem superstição, só não conta.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Entenderam por que aquela lâmina quebrou?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "blacksmith"
+        ]
+       },
+       "text": "O corte está liso por dentro, sem grão. Metal nenhum faz isso. Aquilo não quebrou, aquilo se soltou.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Parei de vender espada daqui por um tempo. Só até alguém me dar uma boa desculpa.",
+       "tipo": "confissao"
+      },
+      {
+       "text": "Dizem que foi a têmpera. Quem diz não olha no olho.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": []
+    }
+   ],
+   "sobre": [
+    "forja"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "porto_sal_contrabando",
+   "vila": "porto_sal",
+   "boato": {
+    "role": [
+     "guard",
+     "merchant",
+     "villager"
+    ]
+   },
+   "requer": {
+    "trust_min": 5
+   },
+   "puxa": [
+    "De noite entra caixa no porto que de dia ninguém carregou. Eu não vi nada, claro."
+   ],
+   "reage": [
+    {
+     "fala": "E a guarda, não vê?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "A guarda vê o que mandam ver. Não me faz repetir isso.",
+       "tipo": "aviso"
+      },
+      {
+       "text": "A guarda também não viu nada. Somos uma vila de vista fraca.",
+       "tipo": "piada"
+      }
+     ]
+    },
+    {
+     "fala": "O que vem nas caixas?",
+     "r": [
+      {
+       "text": "Pesado, para o tamanho. E ninguém deixa cair, nem os desastrados.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "Que caixas são essas que chegam de noite?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Sem nota, sem marca. Pedi para abrir uma, e no dia seguinte me trocaram de turno.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Não passam por mim. E olha que tudo neste porto passa por mim.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "fisher"
+        ]
+       },
+       "text": "Baixam do lado das pedras, onde não tem luz. Quem pesca cedo aprende a chegar mais tarde.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "Se eu soubesse, eu não dizia. Como não sei, também não digo.",
+       "tipo": "conta"
+      }
+     ],
+     "next": [
+      {
+       "fala": "Quem manda nisso?",
+       "r": [
+        {
+         "text": "Alguém que paga bem e não aparece. São os piores.",
+         "tipo": "misterio"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sobre": [
+    "agua",
+    "noite",
+    "comercio"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "porto_sal_marinheiro_sumido",
+   "vila": "porto_sal",
+   "fonte": {
+    "role": [
+     "innkeeper"
+    ]
+   },
+   "boato": {
+    "role": [
+     "fisher"
+    ]
+   },
+   "puxa": [
+    "Um marinheiro ajudou a descarregar um navio e ninguém mais viu. A cama dele ainda está feita."
+   ],
+   "reage": [
+    {
+     "fala": "Pode ter embarcado.",
+     "r": [
+      {
+       "text": "Sem as botas? As botas ficaram.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Alguém procurou?",
+     "r": [
+      {
+       "text": "Uma irmã, de outra vila. Fez perguntas uma semana. Depois parou de perguntar.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "O marinheiro que sumiu, você conhecia?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "innkeeper"
+        ]
+       },
+       "text": "Dormia aqui. Pagava adiantado. Na última noite pagou o mês inteiro, e eu não entendi.",
+       "tipo": "confissao"
+      },
+      {
+       "when": {
+        "role": [
+         "fisher"
+        ]
+       },
+       "text": "Remava bem e falava pouco. Na véspera me disse que as caixas estavam quentes. Eu ri.",
+       "tipo": "misterio"
+      },
+      {
+       "text": "De vista. Cumprimentava todo mundo. Agora parece que ninguém nunca viu o homem.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": []
+    }
+   ],
+   "sobre": [
+    "agua",
+    "estalagem"
+   ],
+   "tipo": "misterio"
+  },
+  {
+   "id": "porto_sal_navio_escuro",
+   "vila": "porto_sal",
+   "fonte": {
+    "role": [
+     "fisher",
+     "guard"
+    ]
+   },
+   "boato": {
+    "jeito": [
+     "falante"
+    ],
+    "trust_min": 4
+   },
+   "puxa": [
+    {
+     "when": {
+      "role": [
+       "fisher",
+       "guard"
+      ]
+     },
+     "text": "Atracou um navio de madrugada. Sem bandeira, sem lanterna. De manhã só tinha a água mexida."
+    },
+    "Um navio sem bandeira parou aqui de madrugada. Quem viu diz que não fazia barulho."
+   ],
+   "reage": [
+    {
+     "fala": "Navio sem barulho?",
+     "r": [
+      {
+       "text": "Nem vela, nem corda, nem voz. Eu ouvia a minha própria barriga.",
+       "tipo": "misterio"
+      }
+     ]
+    },
+    {
+     "fala": "Está registrado em algum lugar?",
+     "r": [
+      {
+       "text": "No livro do porto falta uma página. Arrancada com cuidado.",
+       "tipo": "misterio"
+      }
+     ]
+    }
+   ],
+   "camadas": [
+    {
+     "pergunta": "O que você viu do navio sem bandeira?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "fisher"
+        ]
+       },
+       "text": "O casco não tinha craca. Navio que anda tem craca. Aquele, ou é novo, ou não encosta na água.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Fui até a prancha e me mandaram voltar. Não vi o rosto de quem mandou. E mesmo assim voltei.",
+       "tipo": "confissao"
+      },
+      {
+       "text": "Só ouvi contar. E quem me contou se mudou no mês seguinte.",
+       "tipo": "misterio"
+      }
+     ],
+     "next": []
+    }
+   ],
+   "sobre": [
+    "agua",
+    "noite"
+   ],
+   "tipo": "misterio"
+  },
+  {"id": "nerath_farinha", "vila": "nerath", "boato": {}, "puxa": ["Repara no tamanho do pão. Era do tamanho de uma bota. Agora é do tamanho de um sapato de criança."], "reage": [{"fala": "O pão encolheu?", "r": [{"text": "O pão, não. A farinha é que ficou mais longe.", "tipo": "conta"}]}, {"fala": "Por que não plantam aqui?", "r": [{"text": "Onde? Tudo que é plano nesta cidade é telhado.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Por que a farinha ficou tão cara?", "r": [{"when": {"role": ["merchant"]}, "text": "São cinco dias de subida, e a mula come no caminho. Quando ela chega, você está pagando o pão e o almoço da mula.", "tipo": "conta"}, {"when": {"role": ["farmer"]}, "text": "Porque ninguém respeita nabo. Nabo cresce aqui, não paga pedágio, e olham para ele como se fosse castigo.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "O passo fecha com neve e só abre quando quer. Carroça parada é farinha que sobe de preço parada.", "tipo": "conta"}, {"text": "Porque sabem que a gente compra. Pedra não se come, já tentaram.", "tipo": "conta"}], "next": [{"fala": "E se o passo fechar de vez?", "r": [{"text": "Aí a gente descobre quantas receitas existem com nabo. Minha avó sabia quarenta. Nenhuma boa.", "tipo": "fecha"}]}]}], "sobre": ["comida", "estrada"], "tipo": "queixa"},
+  {"id": "nerath_po", "vila": "nerath", "boato": {}, "puxa": ["Não limpa a mesa com pano seco. Aqui é pano molhado, sempre. O pó só obedece água."], "reage": [{"fala": "Vem da pedreira?", "r": [{"text": "Vem. Desce no fim da tarde, dourado, bonito de ver. Prende o ar quando achar bonito.", "tipo": "conta"}]}, {"fala": "Dá para viver assim?", "r": [{"text": "Dá. A gente vive bastante. Só não vive calado, que a tosse não deixa.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O pó faz mal a muita gente?", "r": [{"when": {"role": ["healer"]}, "text": "A quem corta sem pano na boca. Eu dou o pano. Eles usam para limpar o suor e voltam aqui tossindo.", "tipo": "conta"}, {"when": {"role": ["blacksmith"]}, "text": "O pior não é o pó da pedra. É o orgulho. Ninguém quer ser o primeiro a amarrar pano na cara.", "tipo": "conta"}, {"when": {"role": ["innkeeper"]}, "text": "Lavo lençol duas vezes e ele sai cinza. Já pensei em comprar tudo cinza e chamar de luxo.", "tipo": "conta"}, {"text": "Conheço quem parou cedo e conheço quem não parou. A diferença se ouve de longe, à noite.", "tipo": "conta"}], "next": [{"fala": "Não dá para molhar a pedra?", "r": [{"text": "Dá, e agora estão fazendo isso no corte grande. Melhorou. Quem reclama agora é quem escorrega.", "tipo": "fecha"}]}]}], "sobre": ["pedra", "doenca"], "tipo": "preocupacao"},
+  {"id": "nerath_bigorna", "vila": "nerath", "boato": {}, "puxa": ["Se ouvir uma batida na praça e todo mundo calar a boca, não se assusta. Foi alguém que virou gente grande."], "reage": [{"fala": "Como assim?", "r": [{"text": "No dia em que a pessoa faz dezoito, bate uma vez na bigorna. Uma só. A cidade inteira para e escuta.", "tipo": "conta"}]}, {"fala": "E quem não é daqui?", "r": [{"text": "Já deixaram bater. Mas tem que avisar antes, que os velhos gostam de estar sentados.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que a batida diz sobre a pessoa?", "r": [{"when": {"role": ["blacksmith"]}, "text": "Diz se a pessoa sabe segurar um martelo. O resto é conversa de avó. Mas eu escuto também.", "tipo": "conta"}, {"when": {"role": ["leader"]}, "text": "A minha saiu torta. Riram um ano. Hoje quem marca o dia da batida sou eu.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Batida forte, dizem que a pessoa é teimosa. Batida fraca, dizem que ela é esperta. Ninguém sai perdendo.", "tipo": "conta"}, {"text": "Nada. Mas ninguém esquece a sua. Pergunta a qualquer um, a qualquer idade, e a pessoa faz o som com a boca.", "tipo": "conta"}], "next": [{"fala": "Pode bater mais de uma vez?", "r": [{"text": "Só quem volta depois de muito tempo longe. Aí bate de novo, para a cidade saber que continua contando com ela.", "tipo": "fecha"}]}]}], "sobre": ["forja", "familia"], "tipo": "alegria"},
+  {"id": "velmora_telhado", "vila": "velmora", "boato": {}, "puxa": ["Se vir uma escada encostada na parede, não tira do lugar. Alguém lá em cima está contando com ela."], "reage": [{"fala": "Alguém no telhado?", "r": [{"text": "Aluno. Subir eles aprendem no primeiro ano. Descer é matéria do segundo.", "tipo": "conta"}]}, {"fala": "Caem muito?", "r": [{"text": "Caem baixo. Os telhados daqui são inclinados para o lado da palha. Alguém pensou nisso.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Ninguém proíbe levitar na rua?", "r": [{"when": {"role": ["guard"]}, "text": "É proibido. Tem placa. A placa também já apareceu no telhado.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Se proibissem de verdade, eu almoçava sentada pela primeira vez em anos.", "tipo": "conta"}, {"when": {"role": ["innkeeper"]}, "text": "Já me entrou um pela chaminé. Cobrei a noite. Ele achou justo.", "tipo": "conta"}, {"text": "Proíbem toda primavera. Dura até o primeiro dia de sol.", "tipo": "conta"}], "next": [{"fala": "E quem conserta as telhas?", "r": [{"text": "Quem quebrou. Você nunca vai ver tanto mago com martelo na mão. É a melhor vista da cidade.", "tipo": "fecha"}]}]}], "sobre": ["vila"], "tipo": "piada"},
+  {"id": "velmora_relogio", "vila": "velmora", "boato": {}, "puxa": ["Você vai achar que chegou cedo. É o relógio da praça. Ele atrasa, e nós também."], "reage": [{"fala": "Relógio de sol atrasa?", "r": [{"text": "Se puserem torto, atrasa. Puseram na festa de fundação, depois do vinho.", "tipo": "conta"}]}, {"fala": "Por que não consertam?", "r": [{"text": "Porque aí todo mundo teria chegado tarde a vida inteira.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Quem colocou o relógio torto?", "r": [{"when": {"role": ["leader"]}, "text": "Três fundadores e uma discussão. Cada um puxou para um lado. O que está aí é a média.", "tipo": "conta"}, {"when": {"role": ["blacksmith"]}, "text": "Eu conserto em uma tarde. Todo ano ofereço. Todo ano me servem um café e mudam de assunto.", "tipo": "conta"}, {"text": "Ninguém assume. Mas tem um banco virado para ele, e na sombra desse banco a hora está certa. Alguém sabia.", "tipo": "conta"}], "next": [{"fala": "E as aulas começam em que hora?", "r": [{"text": "Na hora do relógio. Se o sol discordar, o sol que estude.", "tipo": "fecha"}]}]}], "sobre": ["tempo"], "tipo": "conta"},
+  {"id": "velmora_livros", "vila": "velmora", "boato": {}, "puxa": ["Pega um livro da estante da rua, se quiser. A regra é deixar outro no lugar. Vale até caderno de receita."], "reage": [{"fala": "E ninguém rouba?", "r": [{"text": "Livro roubado por quem lê volta. Por quem não lê, volta também, só que para a loja.", "tipo": "conta"}]}, {"fala": "Não tenho livro nenhum.", "r": [{"text": "Escreve uma folha. Já vi gente levar um romance e deixar o jeito certo de dobrar lençol. Foi o mais disputado do mês.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Qual foi o melhor livro que saiu dali?", "r": [{"when": {"role": ["merchant"]}, "text": "O que eu pus de manhã e já não estava à tarde. Não vendo tão depressa nem com desconto. Isso me ofende.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Um de lendas do mar. Eu devolvi. Peguei de novo. Devolvi. Já sei de cor, mas gosto de segurar.", "tipo": "conta"}, {"text": "Um sem capa e sem fim. Cada pessoa que lê escreve uma página a mais. Está enorme e não faz sentido nenhum. Todo mundo ama.", "tipo": "conta"}], "next": [{"fala": "E quem cuida da estante?", "r": [{"text": "Ela está sempre limpa e em ordem, e ninguém sabe dizer quem arruma. A gente agradece em voz alta, para garantir.", "tipo": "fecha"}]}]}], "sobre": ["vizinhanca"], "tipo": "alegria"},
+  {"id": "ravendell_corvos", "vila": "ravendell", "boato": {}, "puxa": ["Não corre perto da árvore da praça. Se os corvos voarem antes da contagem, a cidade perde a manhã."], "reage": [{"fala": "Vocês contam corvo?", "r": [{"text": "Todo dia. Casamento, venda de casa, viagem. Primeiro os corvos, depois a conversa.", "tipo": "conta"}]}, {"fala": "E se a conta der errado?", "r": [{"text": "Adia. Metade das más ideias da cidade morreu esperando corvo.", "tipo": "conta"}]}], "camadas": [{"pergunta": "De onde veio esse costume?", "r": [{"when": {"role": ["leader"]}, "text": "De uma briga antiga. Dois lados, ninguém cedia. Alguém disse: decide quando os corvos pousarem. Demoraram três dias. Já ninguém lembrava do motivo.", "tipo": "conta"}, {"when": {"role": ["innkeeper"]}, "text": "De gente sem pressa. Hóspede não entende. Eu cobro a noite a mais e agradeço aos corvos.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Dizem muita coisa. Eu só sei que eles veem quem chega antes de mim, e isso me ajuda.", "tipo": "conta"}, {"text": "Minha avó já contava. A avó dela também. Eles são os únicos que podem saber, e só falam do preço do pão.", "tipo": "conta"}], "next": [{"fala": "Alguém já mentiu na contagem?", "r": [{"text": "Uma vez, para casar logo. Casou. Os corvos fizeram ninho na chaminé deles e não saíram mais.", "tipo": "fecha"}]}]}], "sobre": ["bicho", "passado"], "tipo": "conta"},
+  {"id": "ravendell_visita", "vila": "ravendell", "boato": {}, "puxa": ["Se alguém servir chá para uma cadeira vazia, não senta nela. É só isso que a gente pede."], "reage": [{"fala": "Para quem é a cadeira?", "r": [{"text": "Para quem fez falta naquele mês. Muda. Às vezes é uma pessoa, às vezes é um cachorro.", "tipo": "conta"}]}, {"fala": "Isso não é triste?", "r": [{"text": "É uma tarde boa. Triste é fingir que a cadeira sempre foi vazia.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que se diz a quem não está?", "r": [{"when": {"role": ["healer"]}, "text": "Eu peço desculpa a uns. Conto a outros que a filha sarou. É o único dia em que eu descanso.", "tipo": "conta"}, {"when": {"role": ["merchant"]}, "text": "Conto quanto vendi o casaco. Se a pessoa era das boas, ela ri. Era o que ela faria.", "tipo": "conta"}, {"text": "O que aconteceu no mês. Sem enfeite. Morto percebe enfeite de longe.", "tipo": "conta"}], "next": [{"fala": "E o chá, quem toma depois?", "r": [{"text": "As plantas. Repara: são as mais bonitas da cidade. Têm muita conversa.", "tipo": "fecha"}]}]}], "sobre": ["familia"], "tipo": "saudade"},
+  {"id": "ravendell_sombra", "vila": "ravendell", "boato": {}, "puxa": ["Quando o sol bater na praça, sai da frente. É uma hora por dia e tem velho que marca lugar."], "reage": [{"fala": "Só uma hora?", "r": [{"text": "Uma hora bem usada. Tem cidade com o dia inteiro que nem olha para cima.", "tipo": "conta"}]}, {"fala": "E no resto do dia?", "r": [{"text": "No resto a gente gosta de sombra. Mas roupa molhada não quer saber de gosto.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que as pessoas fazem nessa hora?", "r": [{"when": {"role": ["farmer"]}, "text": "Eu levo as mudas em carrinho. Passeio com alface no colo, feito criança. Ninguém ri, todo mundo traz as suas.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Ninguém rouba, ninguém briga. Se eu quisesse assaltar esta cidade seria a pior hora, está todo mundo na rua.", "tipo": "conta"}, {"text": "Nada. Senta, fecha o olho, fica quieto. É o mais perto de festa que você vai ver aqui.", "tipo": "conta"}], "next": [{"fala": "Não sentem falta de mais sol?", "r": [{"text": "Quem sente vai embora. Quem volta, volta com chapéu, reclamando da claridade.", "tipo": "fecha"}]}]}], "sobre": ["tempo", "roca"], "tipo": "piada"},
+  {"id": "sangue_roda", "vila": "sangue", "boato": {}, "puxa": ["Se te chamarem para a roda da panela, vai. Visita come primeiro. Recusar é dizer que a comida cheira mal, e aqui isso é grave."], "reage": [{"fala": "Por que a visita primeiro?", "r": [{"text": "Para ela saber que não tem veneno. E para nós sabermos se ela tem modos.", "tipo": "conta"}]}, {"fala": "E se eu não tiver fome?", "r": [{"text": "Põe a mão na panela e tira vazia. Todo mundo entende. O que não pode é ficar de pé.", "tipo": "conta"}]}], "camadas": [{"pergunta": "De onde vem o costume da roda?", "r": [{"when": {"role": ["leader"]}, "text": "De um inverno em que dois clãs só tinham uma panela. Comeram juntos de raiva. Na primavera era um clã só.", "tipo": "conta"}, {"when": {"role": ["innkeeper"]}, "text": "Da falta de prato. O resto inventaram depois, porque ficou bonito.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Quem come de costas para a porta confia em quem está de frente. Eu sento de frente. Alguém tem que sentar.", "tipo": "conta"}, {"text": "Ninguém briga com a boca cheia, e todos ouvem o que os outros mastigam. É difícil guardar segredo assim.", "tipo": "conta"}], "next": [{"fala": "Já brigaram na roda?", "r": [{"text": "Já. Quem começa lava a panela sem ajuda. É uma panela muito grande.", "tipo": "fecha"}]}]}], "sobre": ["comida", "passado"], "tipo": "alegria"},
+  {"id": "sangue_poeira", "vila": "sangue", "boato": {}, "puxa": ["Você veio de roupa clara? Olha bem para ela. Despede."], "reage": [{"fala": "Não sai mais?", "r": [{"text": "Sai para rosa. Tem quem goste. Aqui não se comenta.", "tipo": "conta"}]}, {"fala": "Sempre venta assim?", "r": [{"text": "Quando não venta a gente estranha e fica em casa.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que a terra vermelha tem de especial?", "r": [{"when": {"role": ["farmer"]}, "text": "Segura água embaixo e mente em cima. Parece morta. Cava um braço e está fresca. É boa terra, só é tímida.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Entra em tudo que é corte. Passo o dia lavando joelho. A cor assusta, a infecção assusta mais.", "tipo": "conta"}, {"when": {"role": ["blacksmith"]}, "text": "Tem ferro nela. Pouco. Já tentei tirar. Gastei mais carvão que o ferro valia, mas a teima estava paga.", "tipo": "conta"}, {"text": "Dizem que é de batalha antiga. Minha avó dizia que é só terra, e que gente gosta de pôr sangue em tudo.", "tipo": "conta"}], "next": [{"fala": "E como vocês lavam roupa?", "r": [{"text": "Com terra seca, esfregando e sacudindo. Funciona. Não me pergunta por quê.", "tipo": "fecha"}]}]}], "sobre": ["estrada", "roca"], "tipo": "queixa"},
+  {"id": "sangue_corrida", "vila": "sangue", "boato": {}, "puxa": ["Escuta passo correndo atrás de você? Encosta na parede e deixa passar. É treino, não é ataque."], "reage": [{"fala": "Treino para quê?", "r": [{"text": "Para a corrida do clã. Uma volta por fora das casas. Vale empurrão, não vale mordida.", "tipo": "conta"}]}, {"fala": "Mordida já valeu?", "r": [{"text": "Já. Por isso agora não vale.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Quem costuma ganhar a corrida?", "r": [{"when": {"role": ["guard"]}, "text": "Quem está de folga e dormiu. Eu nunca estou de folga e nunca dormi. Acho muito injusto.", "tipo": "conta"}, {"when": {"role": ["leader"]}, "text": "Ganhei quatro vezes. Contam que me deixaram ganhar. Lavei as tigelas quatro vezes, então alguém riu por último.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Ninguém. Todos aparecem aqui no dia seguinte. A corrida, quem ganha sou eu, em visita.", "tipo": "conta"}, {"text": "Este ano foi por um focinho. Mediram com barbante e discutiram o barbante.", "tipo": "conta"}], "next": [{"fala": "Por que o prêmio é lavar tigela?", "r": [{"text": "Porque ganhar sobe à cabeça, e água fria desce.", "tipo": "fecha"}]}]}], "sobre": ["musica"], "tipo": "alegria"},
+  {"id": "kragdor_pedra_rei", "vila": "kragdor", "boato": {}, "puxa": ["A pedra da praça é livre. Qualquer um tenta, uma vez na vida. Pensa bem no dia."], "reage": [{"fala": "Até gente de fora?", "r": [{"text": "Até você. Não ria, já houve um padeiro que quase. Quase é muito bem falado aqui.", "tipo": "conta"}]}, {"fala": "E quem levanta?", "r": [{"text": "Vira rei e recebe três baús de papel para ler. Ultimamente a fila anda curta.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que acontece com quem tenta e não consegue?", "r": [{"when": {"role": ["leader"]}, "text": "Janta comigo. Tentar já é mais do que a maioria fez. E eu descubro quem anda treinando.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Vem para cá, deitado, pela porta de lado. Tenho uma cama com o nome da pedra.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Ganha um risco na parede da praça. Tem gente que vem de longe só para ver o risco do avô.", "tipo": "conta"}, {"text": "Nada. A pedra continua lá, e a pessoa conta a história pelo resto da vida, cada vez mais perto.", "tipo": "conta"}], "next": [{"fala": "Quando foi a última vez que levantaram?", "r": [{"text": "Faz onze anos. Choveu, tremeu, aplaudiram. A rainha pediu um chá.", "tipo": "fecha"}]}]}], "sobre": ["passado"], "tipo": "conta"},
+  {"id": "kragdor_pequenos", "vila": "kragdor", "boato": {}, "puxa": ["Usa a porta de baixo. É, a portinha. A maçaneta da outra fica acima da sua cabeça e da minha paciência."], "reage": [{"fala": "Fizeram porta para os menores?", "r": [{"text": "Toda casa tem. Começou para os gatos. Aí veio gente e coube.", "tipo": "conta"}]}, {"fala": "Já pisaram em alguém?", "r": [{"text": "Num chapéu. O dono tinha saído dele na mesma hora. Desde então usam sino.", "tipo": "conta"}]}], "camadas": [{"pergunta": "É difícil viver entre gigantes?", "r": [{"when": {"role": ["merchant"]}, "text": "Aprende-se a gritar e a andar pela beira. Em troca, ninguém nunca me empurrou. Eles têm medo de encostar.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Difícil é a cadeira. Subo nela como quem escala. Depois que subi, só desço na hora de ir embora.", "tipo": "conta"}, {"when": {"role": ["farmer"]}, "text": "Eu ando olhando para o chão. Gente pequena fala baixo e planta bem. Seria uma pena.", "tipo": "conta"}, {"text": "Difícil para quem? Eles é que andam na ponta dos pés dentro da própria cidade.", "tipo": "conta"}], "next": [{"fala": "E as canecas?", "r": [{"text": "Pede a pequena. Se vier um barril, pede a menor que a pequena.", "tipo": "fecha"}]}]}], "sobre": ["passado"], "tipo": "piada"},
+  {"id": "kragdor_fome", "vila": "kragdor", "boato": {}, "puxa": ["Repara nas carroças. Entram cheias, saem vazias. Esta cidade come o que três regiões plantam."], "reage": [{"fala": "E pagam com o quê?", "r": [{"text": "Com as costas. Alguém precisa de ponte, muro, moinho? Vão dez dos nossos. Voltam com queijo.", "tipo": "conta"}]}, {"fala": "E num ano ruim?", "r": [{"text": "Num ano ruim se canta mais cedo e se deita mais cedo. Barriga dormindo não reclama.", "tipo": "conta"}]}], "camadas": [{"pergunta": "A comida dá para todos?", "r": [{"when": {"role": ["farmer"]}, "text": "Planto tudo que posso puxar. Falta chão. O que é plano aqui já tem alguém sentado em cima.", "tipo": "conta"}, {"when": {"role": ["innkeeper"]}, "text": "Dá, se ninguém me perguntar como. Hoje tem. Pergunta de novo amanhã e eu respondo de novo.", "tipo": "conta"}, {"when": {"role": ["leader"]}, "text": "Dá porque ninguém come escondido. No dia em que alguém comer escondido, começa a faltar.", "tipo": "conta"}, {"text": "Dá. Um pouco antes da colheita a gente fica com cara de poeta.", "tipo": "conta"}], "next": [{"fala": "Alguém já foi embora por fome?", "r": [{"text": "Uns foram e mandam sacos de farinha. Gigante longe de casa escreve pouco e manda muito.", "tipo": "fecha"}]}]}], "sobre": ["comida", "roca"], "tipo": "preocupacao"},
+  {"id": "boreal_mastro", "vila": "boreal", "boato": {}, "puxa": ["Antes de sair, olha o mastro. Se a flâmula apontar para a estalagem, vai para a estalagem."], "reage": [{"fala": "E se eu sair mesmo assim?", "r": [{"text": "Aí amanhã a flâmula é por sua causa.", "tipo": "conta"}]}, {"fala": "Quem lê as flâmulas?", "r": [{"text": "Todo mundo. Criança aqui aprende cor antes de nome.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Como sabem que o tempo vai virar?", "r": [{"when": {"role": ["guard"]}, "text": "Dói atrás do olho. Depois os pássaros descem. Se os pássaros não descem, eles já desceram, e você está atrasado.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "A sala enche de gente com dor de joelho. Mando o recado para o mastro antes do vento chegar.", "tipo": "conta"}, {"when": {"role": ["farmer"]}, "text": "As cabras deitam juntas. Se deitam em cima de mim, eu nem levanto.", "tipo": "conta"}, {"text": "O vento muda de voz. Fica fino. Quem é daqui acorda com isso, de um pulo, e vai olhar as crianças.", "tipo": "conta"}], "next": [{"fala": "E já errou?", "r": [{"text": "Uma vez, para mais. Ficamos em casa num dia lindo. Nasceu muita gente nove meses depois.", "tipo": "fecha"}]}]}], "sobre": ["tempo", "passado"], "tipo": "conta"},
+  {"id": "boreal_corda", "vila": "boreal", "boato": {}, "puxa": ["Está vendo a corda na beira da rua? Não é enfeite. Quando ficar tudo branco, segura e vai."], "reage": [{"fala": "Alguém se perde na própria rua?", "r": [{"text": "A quatro passos de casa. Por isso tem a corda. Antes não tinha.", "tipo": "conta"}]}, {"fala": "E onde ela vai dar?", "r": [{"text": "Num fogo. Qualquer uma, para qualquer lado. Foi a única regra na hora de amarrar.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Já precisaram mesmo das cordas?", "r": [{"when": {"role": ["innkeeper"]}, "text": "Todo inverno alguém entra aqui de olhos fechados, agarrado nela, e só solta quando sente o cheiro do caldo.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Eu dou a volta nelas todo dia, puxando. Corda puída eu troco na hora. Mais que espada, é isso que eu faço.", "tipo": "conta"}, {"when": {"role": ["leader"]}, "text": "Quem não tem ninguém amarra a sua corda na do vizinho. Está na lei. É a lei de que eu mais gosto.", "tipo": "conta"}, {"text": "Já. Quem segurou uma naquele branco não consegue mais passar por ela sem encostar a mão.", "tipo": "conta"}], "next": [{"fala": "Os nós são todos diferentes.", "r": [{"text": "São. Cada casa tem o seu. No escuro você sabe na porta de quem chegou.", "tipo": "fecha"}]}]}], "sobre": ["estrada", "vizinhanca"], "tipo": "aviso"},
+  {"id": "boreal_cabra_neve", "vila": "boreal", "boato": {}, "puxa": ["Já te contaram da cabra? Não? Então senta. Aqui ninguém vai embora sem ouvir da cabra."], "reage": [{"fala": "Que cabra?", "r": [{"text": "Entrou com a neve e ficou o inverno. Comeu dois cobertores, um chapéu e o livro de contas. Foi o melhor inverno da estalagem.", "tipo": "conta"}]}, {"fala": "Já ouvi.", "r": [{"text": "De quem? Porque cada um conta de um jeito, e o seu está errado.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que aconteceu com a cabra?", "r": [{"when": {"role": ["innkeeper"]}, "text": "Saiu em março, de cabeça erguida, sem pagar. Deixo a porta de baixo destrancada em novembro. Por causa do vento, claro.", "tipo": "conta"}, {"when": {"role": ["farmer"]}, "text": "Era minha. Voltou gorda e com modos de hóspede. Não come mais no chão.", "tipo": "conta"}, {"when": {"role": ["merchant"]}, "text": "O pelo dela virou o casaco mais caro que eu já vendi. Com história, custa o dobro.", "tipo": "conta"}, {"text": "Está bem. Muito melhor que nós. Tem gente que jura que ela cumprimenta com a cabeça.", "tipo": "conta"}], "next": [{"fala": "E o livro de contas?", "r": [{"text": "Comido. Todas as dívidas daquele ano. Tem quem ainda leve cenoura para ela.", "tipo": "fecha"}]}]}], "sobre": ["bicho"], "tipo": "piada"},
+  {"id": "drakthar_partido", "vila": "drakthar", "boato": {}, "puxa": ["Pergunta a dois dracos quem quebrou o dragão da praça e senta. Tem assunto até o jantar."], "reage": [{"fala": "Quem quebrou?", "r": [{"text": "O outro clã. É a resposta certa em qualquer rua desta cidade.", "tipo": "conta"}]}, {"fala": "E ninguém remenda?", "r": [{"text": "Falta combinar para que lado ele olhava. Só isso, há trezentos anos.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que o dragão partido significa para vocês?", "r": [{"when": {"role": ["leader"]}, "text": "Que já fomos orgulhosos a ponto de quebrar o que era nosso. Deixo ali para eu ver da janela.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Marca o meio. De dia é estátua. Em noite de briga é a linha que ninguém atravessa.", "tipo": "conta"}, {"when": {"role": ["blacksmith"]}, "text": "Trabalho sem capricho. Me dá coceira nas mãos toda manhã.", "tipo": "conta"}, {"text": "As crianças dizem que ele está dormindo de um jeito estranho. É a explicação que menos deu briga até hoje.", "tipo": "conta"}], "next": [{"fala": "E se consertassem?", "r": [{"text": "Teríamos que arranjar outro assunto. Acho que é disso que todos têm medo.", "tipo": "fecha"}]}]}], "sobre": ["ruina", "passado"], "tipo": "conta"},
+  {"id": "drakthar_presente", "vila": "drakthar", "boato": {}, "puxa": ["Se achar um peixe na sua porta, não é ameaça. Alguém está pedindo desculpa e não sabe o seu gosto."], "reage": [{"fala": "Um peixe?", "r": [{"text": "Ou um machado, ou um bode. Quanto maior o presente, maior a besteira. Cuidado com bode.", "tipo": "conta"}]}, {"fala": "E eu devo fazer o quê?", "r": [{"text": "Leva para dentro. Se deixar do lado de fora até a noite, a briga continua.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Já deixaram algum presente grande?", "r": [{"when": {"role": ["innkeeper"]}, "text": "Uma parede. Um hóspede tinha quebrado a minha. Voltou com outra nas costas.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Deixaram silêncio. Uma família inteira parou de tocar tambor por um mês porque eu precisava dormir. Guardei esse.", "tipo": "conta"}, {"when": {"role": ["merchant"]}, "text": "Vendo muito embrulho. É o único lugar em que eu fico rico quando todo mundo briga.", "tipo": "conta"}, {"text": "Um clã deixou uma ponte. O outro atravessou só dez anos depois, mas atravessou.", "tipo": "conta"}], "next": [{"fala": "E dizem alguma coisa junto?", "r": [{"text": "Nada. Quem fala estraga. Bate, larga e corre. É muito digno, visto de longe.", "tipo": "fecha"}]}]}], "sobre": ["vizinhanca"], "tipo": "alegria"},
+  {"id": "drakthar_frio_draco", "vila": "drakthar", "boato": {}, "puxa": ["Está ventando, então não procura ninguém na praça. Vai na forja. Estão todos lá, fingindo que precisam de prego."], "reage": [{"fala": "Dracos sentem frio?", "r": [{"text": "Muito. Mas não conta que eu disse. A versão oficial é que gostam da conversa do ferreiro.", "tipo": "conta"}]}, {"fala": "O ferreiro conversa?", "r": [{"text": "Não. Por isso todos sabem.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Quem cospe fogo não se esquenta sozinho?", "r": [{"when": {"role": ["healer"]}, "text": "Fogo sai, não fica. É como perguntar por que quem chora tem sede.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Dentro da armadura, não. Já dormi abraçada num escudo quente. Isso não vai para o relatório.", "tipo": "conta"}, {"when": {"role": ["farmer"]}, "text": "Eu esquento a terra e a terra me esquenta. Quem ri disso está tremendo.", "tipo": "conta"}, {"text": "Dá para esquentar um cômodo. Aí se paga com dor de garganta, e a curandeira manda ficar mudo três dias. É pior que o frio.", "tipo": "conta"}], "next": [{"fala": "E no inverno de verdade?", "r": [{"text": "Todos dormem no salão, um clã de cada lado. De manhã está tudo misturado, e ninguém comenta.", "tipo": "fecha"}]}]}], "sobre": ["tempo"], "tipo": "piada"},
+  {"id": "azhara_agua_sobe", "vila": "azhara", "boato": {}, "puxa": ["Quando a água está limpa dá para ver o telhado da minha bisavó. Ela dizia que era arejado."], "reage": [{"fala": "Tem uma cidade lá embaixo?", "r": [{"text": "A nossa. A gente mora em cima dela. Subimos um andar cada vez que o pé molha.", "tipo": "conta"}]}, {"fala": "Não pensam em ir embora?", "r": [{"text": "Para onde? Aqui a gente já sabe para que lado subir.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Por que a água sobe?", "r": [{"when": {"role": ["leader"]}, "text": "O brejo respira. Um século para encher, um para esvaziar. Nós só nascemos na parte de encher.", "tipo": "conta"}, {"when": {"role": ["farmer"]}, "text": "Pergunta ao arroz. Ele nunca reclamou. Só nós achamos que chão tem que ser seco.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Não sei. Mas a escada do quartel tinha doze degraus quando eu entrei. Hoje subo nove.", "tipo": "conta"}, {"text": "Minha avó dizia que a terra é que desce, de tanto a gente falar. Desde então a família é quieta.", "tipo": "conta"}], "next": [{"fala": "Alguém mergulha até lá?", "r": [{"text": "Os meninos. Trazem prato, colher. A gente lava e usa. Alguns têm o nome da casa.", "tipo": "fecha"}]}]}], "sobre": ["agua", "ruina"], "tipo": "conta"},
+  {"id": "azhara_lingua", "vila": "azhara", "boato": {}, "puxa": ["Você entrou sem cobrir a bolsa. Reparei. Obrigad{o}. Não é todo mundo."], "reage": [{"fala": "As pessoas têm medo de vocês?", "r": [{"text": "Têm. Trocam de calçada e depois mandam comprar o nosso remédio pelo criado.", "tipo": "conta"}]}, {"fala": "Eu não vi motivo.", "r": [{"text": "Então senta. Já é mais que meia visita.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Como é viajar sendo daqui?", "r": [{"when": {"role": ["merchant"]}, "text": "Luva, capuz e preço baixo. Na segunda visita tiro a luva. Na terceira me chamam pelo nome. Não teve quarta em muitos lugares.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Me chamam quando é veneno. Curo e me pedem para sair pelos fundos. Eu cobro mais pelos fundos.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Eu não viajo. Aqui eu guardo a porta. Lá eu sou a razão de fecharem.", "tipo": "conta"}, {"text": "Tem gente boa em todo canto. O difícil é bater em tantas portas até achar.", "tipo": "conta"}], "next": [{"fala": "E o que se faz com isso?", "r": [{"text": "Põe mais um prato na mesa. Quem foi barrado lá fora janta bem aqui.", "tipo": "fecha"}]}]}], "sobre": ["estrada"], "tipo": "queixa"},
+  {"id": "azhara_nenufar", "vila": "azhara", "boato": {}, "puxa": ["Se vir uma criança andando em cima da água, não grita. Ela se assusta e afunda. É folha, está tudo certo."], "reage": [{"fala": "Aguenta o peso?", "r": [{"text": "Aguenta quem não hesita. Metade é folha, metade é cara de pau.", "tipo": "conta"}]}, {"fala": "Posso tentar?", "r": [{"text": "Pode. Tira a bota e deixa a bolsa. A bolsa é que não sabe nadar.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Todo mundo aqui consegue atravessar?", "r": [{"when": {"role": ["healer"]}, "text": "Todo mundo aqui já engoliu lagoa. Tenho um chá para isso. Tem gosto de lagoa.", "tipo": "conta"}, {"when": {"role": ["innkeeper"]}, "text": "Os hóspedes tentam depois do jantar. Deixo toalha na varanda e a janela aberta, que é bom de ver.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "De armadura, não. Já apostei. Demoraram uma tarde para me puxar.", "tipo": "conta"}, {"text": "Consegue até fazer trinta. Depois a gente começa a pensar, e a folha percebe.", "tipo": "conta"}], "next": [{"fala": "Quem é o melhor?", "r": [{"text": "Dizem que já houve quem atravessasse dormindo. No meio acordou, pensou, e pronto. Molhou.", "tipo": "fecha"}]}]}], "sobre": ["agua", "festa"], "tipo": "alegria"},
+  {"id": "cinzas_leste", "vila": "cinzas", "boato": {}, "puxa": ["Já reparou que toda porta olha para o mesmo lado? Então já sabe o mais importante daqui."], "reage": [{"fala": "Para onde elas olham?", "r": [{"text": "Para o leste. É por lá que se sai. Aqui criança aprende o leste antes do não.", "tipo": "conta"}]}, {"fala": "Alguma vez precisaram correr?", "r": [{"text": "Há nove anos. Uma hora de aviso. Foi pouco e foi bastante.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Como é viver esperando o vulcão?", "r": [{"when": {"role": ["guard"]}, "text": "Eu durmo de bota. Minha mãe também dormia. Ninguém aqui acha estranho.", "tipo": "conta"}, {"when": {"role": ["innkeeper"]}, "text": "Hóspede pede quarto com vista para ele. Eu dou. No meio da noite pedem para trocar. Não cobro a troca.", "tipo": "conta"}, {"when": {"role": ["leader"]}, "text": "Não esperamos. Varremos, casamos, cozinhamos. Quem só espera, vai embora cedo ou enlouquece tarde.", "tipo": "conta"}, {"text": "A gente não junta muita coisa. Repara nas casas. O que importa fica perto da porta.", "tipo": "conta"}], "next": [{"fala": "E o que está perto da sua?", "r": [{"text": "Uma bota, um retrato e a panela boa. Já fiz o teste: dá para levar os três correndo.", "tipo": "fecha"}]}]}], "sobre": ["estrada", "fogo"], "tipo": "aviso"},
+  {"id": "cinzas_tomate", "vila": "cinzas", "boato": {}, "puxa": ["Prova o tomate daqui antes de ir embora. Tem gente que veio fugida e ficou por causa dele."], "reage": [{"fala": "É tão bom assim?", "r": [{"text": "Doce, com um fundo de fumaça. Você vai achar os outros aguados pelo resto da vida. Desculpa.", "tipo": "conta"}]}, {"fala": "Por que cresce tanto?", "r": [{"text": "Cinza. A montanha destrói tudo e depois pede desculpa em legume.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que mais dá bem na cinza?", "r": [{"when": {"role": ["farmer"]}, "text": "Uva, pimenta, flor que não tem nome. O que sobrevive ao primeiro mês vira gigante. O que não sobrevive, vira cinza também.", "tipo": "conta"}, {"when": {"role": ["merchant"]}, "text": "Vendo a cinza em saco, para fora. Pagam. Mando varrer a minha calçada e ainda recebo por ela.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Uma folha azul que abre o peito. Só nasce depois de nuvem grande. Eu nunca sei se torço por ela ou não.", "tipo": "conta"}, {"text": "Gente teimosa. Dá todo ano, sem adubo.", "tipo": "conta"}], "next": [{"fala": "E as geleias?", "r": [{"text": "Cada casa tem a sua e todas são a melhor. Não escolhe em voz alta.", "tipo": "fecha"}]}]}], "sobre": ["comida", "roca"], "tipo": "alegria"},
+  {"id": "cinzas_chama", "vila": "cinzas", "boato": {}, "puxa": ["Tem alguém ali perto da chama a noite inteira, sempre. Se passar tarde, leva um pão. É o costume."], "reage": [{"fala": "Vocês se revezam?", "r": [{"text": "Uma noite por ano, cada um. Rico, pobre, criança com a mãe. Ninguém compra a vez de ninguém.", "tipo": "conta"}]}, {"fala": "Por que tanto cuidado?", "r": [{"text": "Tudo aqui o fogo já levou. Este é o único que a gente escolheu.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que se faz a noite inteira ao lado da chama?", "r": [{"when": {"role": ["guard"]}, "text": "Eu achava que ia ficar com sono. Passei a noite falando com gente que já morreu. Não vi, só falei. Fez bem.", "tipo": "conta"}, {"when": {"role": ["blacksmith"]}, "text": "Se aquece a mão e se pensa bobagem. Na minha vez resolvi casar. De manhã ainda parecia boa ideia.", "tipo": "conta"}, {"when": {"role": ["leader"]}, "text": "Alimenta-se o fogo e não se dorme. O resto é da pessoa. Eu nunca perguntei a ninguém, e já me contaram tudo.", "tipo": "conta"}, {"text": "No começo nada. Depois da meia-noite começa a aparecer gente com pão, e ninguém vai embora.", "tipo": "conta"}], "next": [{"fala": "Alguém de fora pode ter uma vez?", "r": [{"text": "Quem passa um ano aqui recebe a sua. É assim que a gente diz que você é daqui.", "tipo": "fecha"}]}]}], "sobre": ["fogo", "noite"], "tipo": "conta"},
+  {"id": "eterna_lanternas", "vila": "eterna", "boato": {}, "puxa": ["Não assopra as lanternas da árvore. Ninguém morre, mas a pessoa espirra e fica sem jeito."], "reage": [{"fala": "Cada uma é de alguém?", "r": [{"text": "Cada uma. Tem velha, tem nova, tem uma que pisca e a gente faz de conta que não vê.", "tipo": "conta"}]}, {"fala": "E quem não nasceu aqui?", "r": [{"text": "Se ficar um ano, acorda um dia e tem uma lanterna a mais. Ninguém admite quem pôs.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que acontece com a lanterna de quem se foi?", "r": [{"when": {"role": ["leader"]}, "text": "Fica. A gente deixa apagar sozinha. Algumas levam anos. Uma está acesa há mais tempo do que a pessoa viveu.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Olho para elas antes de visitar alguém. Luz baixa eu visito primeiro.", "tipo": "conta"}, {"when": {"role": ["innkeeper"]}, "text": "Os hóspedes contam e nunca dá o mesmo número. Eu digo que é o vinho. Não é o vinho.", "tipo": "conta"}, {"text": "Dá sombra diferente. Quem é da família sabe qual é, mesmo de longe, mesmo de olho fechado.", "tipo": "conta"}], "next": [{"fala": "Alguém já tirou a sua?", "r": [{"text": "Um rapaz, para levar na viagem. Voltou por causa dela. Dizia que puxava para cá.", "tipo": "fecha"}]}]}], "sobre": ["familia"], "tipo": "alegria"},
+  {"id": "eterna_bolota", "vila": "eterna", "boato": {}, "puxa": ["Se te derem uma bolota, sacode antes de jogar fora. Pode ser o seu aluguel."], "reage": [{"fala": "Carta em bolota?", "r": [{"text": "Bem enrolada. Ensina a escrever pouco. Amor cabe em três palavras, dívida em duas.", "tipo": "conta"}]}, {"fala": "E os esquilos?", "r": [{"text": "Metade ajuda. A outra metade está rica e não sabe ler.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Muita carta se perde?", "r": [{"when": {"role": ["merchant"]}, "text": "Eu compro as perdidas. Um botão cada. Leio e devolvo, com a letra corrigida. Quase ninguém reclama.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Achei um buraco com sessenta. Entreguei todas. Duas brigas acabaram e uma começou, de trinta anos atrás.", "tipo": "conta"}, {"when": {"role": ["farmer"]}, "text": "Uma nasceu no meio do meu canteiro. Uma convocação para reunião. Está com dois metros e ninguém compareceu.", "tipo": "conta"}, {"text": "Algumas brotam. A gente rega. Vai que era importante.", "tipo": "conta"}], "next": [{"fala": "Como sabem de quem é?", "r": [{"text": "Pela tampinha. Cada família risca a sua. Quem risca parecido casa ou briga.", "tipo": "fecha"}]}]}], "sobre": ["estrada", "bicho"], "tipo": "piada"},
+  {"id": "eterna_pequeno", "vila": "eterna", "boato": {}, "puxa": ["Bate de leve nas portinhas da praça. Com um dedo. Com dois você muda a casa de lugar."], "reage": [{"fala": "Mora gente ali dentro?", "r": [{"text": "Mora. Paga menos vento e tem jardim em volta e em cima.", "tipo": "conta"}]}, {"fala": "Eu caibo?", "r": [{"text": "Cabe um braço. Já fizeram festa em que o convidado era só um braço. Foi muito elogiado.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Nunca cortam uma árvore?", "r": [{"when": {"role": ["guard"]}, "text": "Em pé, não. Quem corta planta dez e conta história a elas até a noite cair. Já vi lenhador grande chorar na sétima.", "tipo": "conta"}, {"when": {"role": ["blacksmith"]}, "text": "Cobre no lugar de ferro, casca no lugar de tábua. Dá o dobro do trabalho. Dormir com a mata quieta paga.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Quando uma cai, eu vou antes de todo mundo. Fico com ela até esfriar. Depois pode vir o carpinteiro.", "tipo": "conta"}, {"text": "Ela cai quando está pronta. Tem tronco com fila de espera há vinte anos, e ninguém olha feio para a árvore.", "tipo": "conta"}], "next": [{"fala": "E no inverno, o fogo?", "r": [{"text": "Galho seco, pinha, balde do lado. E todo mundo na mesma sala, que sai mais barato.", "tipo": "fecha"}]}]}], "sobre": ["casa"], "tipo": "alegria"}
+ ]
+}

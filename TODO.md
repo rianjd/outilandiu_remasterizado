@@ -1,5 +1,27 @@
 # TODO
 
+## >>> PAROU AQUI (23/12/2026, fim do expediente)
+**No jogo e testado (640 OK, save antigo abre):** 25 espécies com corpo próprio, uma espécie por cidade (só a capital mistura), machado novo, desenho novo dos goblins, queda da morte corrigida, conversa de longe com quem atende em balcão, bancada ou barraca.
+
+**Pronto pela metade, só nas cópias da máquina do trabalho (`~/.cache/outilandiu-agentes`, não vão para o GitHub):**
+- `criaturas` (branch criaturas, 02a70d9): ogro, minotauro, morte dos esqueletos e goblins ligados na mina, dano no quadro do acerto. Falta UM teste: "golpe de ogre tira vida no quadro do acerto" (o ogro fica parado a 39 px e não alcança o jogador).
+- `relacoes` (branch relacoes, 9033501): lore e tabela dos 25 povos (parte 1). Mostrar a grade ao usuário antes de seguir; faltam parte 2 (no jogo) e parte 3 (falas por espécie).
+
+**Fila, nesta ordem (até 2 agentes por vez, sempre com prévia antes de arte):**
+1. Arco: refazer o tiro (em pé, corda sempre visível, um braço firme e o outro puxando); a corrida está aprovada.
+2. Estilos dos 25 povos (chifres, barbatanas, cascos, penteados).
+3. Armas, armaduras e especiais por povo (X magia, C cura, E especial).
+4. Interiores por tipo de casa e povo.
+5. Roupas: 3 exclusivas por povo.
+6. Retoques no mapa (postos de guarda, barracas).
+7. Missões iniciais dos 11 nascimentos que faltam e lua cheia a cada 8 dias.
+8. Teaser.
+9. Entrar no escuro (portões, mina, grutas).
+10. Revisão das animações de ataque com armas.
+
+Fora da fila: propor as consequências de cada reencarnação; ligar `Rebirth.renasce` à morte no modo ???.
+
+
 Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_SISTEMA.md`; foi juntado aqui.)
 
 ## NPCs no jogo
@@ -40,7 +62,12 @@ Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_S
   - Falta depois: `NavAgent.steer` ganhar parâmetro `key` (instance_id do alvo) e usar `flow_waypoint` a cada ~0,15 s quando não há linha livre; se der INF ou empacar, cai no A* atual. `Enemy._chase` passa `target.get_instance_id()`. Testes no `smoke.gd` (`_check_nav`): agente pelo mapa chega, não entra em tile bloqueado, montagem < X ms, vários monstros = 1 mapa. Depois (c) e (d).
   - Base do smoke antes de mexer: 423 OK, 1 FAIL já existente ("npcs: ao se cruzarem não tremem", 3 trocas/s; olhar depois).
   - Rodar: `G=/c/Users/rianj/Godot/Godot_v4.6.3-stable_win64_console.exe; $G --headless --path . res://tests/Smoke.tscn -- --saves-dir=<pasta temporária>`
-- [ ] **(c) NPCs da vila no NavService** (trocar `NpcNav` por vila e os desvios manuais do `VillagerNpc` por desvio local/separação).
+- [~] **(c) NPCs da vila no NavService** (2026-12-20, Linux):
+  - [x] Grade única: `NpcNav` apagado; `NpcManager._nav_for` devolve `world.nav` e o `VillagerNpc.nav` é o `NavService`. Sem grades por vila nem reconstrução por chunk. `NavService.find_path` ganhou `avoid` ({tile: custo}, pesos voltam depois; o atalho suavizado não corta esses tiles) e a API dos NPCs: `path()` (fora da grade vai reto até o destino), `path_avoiding()`. Smoke: "npcs: caminham na grade global", "npcs: desvio do trecho de outro NPC" (427 OK).
+  - [x] Bolsão (regra única da grade): `NavService.Grid` rotula as áreas conectadas aos poucos (~28 ms no total, dentro do orçamento; refaz quando um tile muda) e `free_near`/`nearest_free` só devolvem tile da área principal (a maior). Vale para todos.
+  - [x] Multidão num lugar só (`NavAgent`, seção "Multidão"; lista em `NavService.register/near/body_at`): trecho à frente, quem cede (prioridade: escolta 3-slot > fuga/perseguição 1 > rotina 0; empate: id), contorno em volta do trecho do outro (custo na grade), espera, passo que não entra em ninguém (`step_toward`), contorno ao empacar, `make_way`, `unstack`. Rotina, escolta, fuga e perseguição do guarda usam o MESMO passo (`VillagerNpc._walk_status` → `NavAgent.follow`). Apagados do `NpcManager`: `free_step`, `separated_step`, `_steer`, `npc_at`, `_blocked_by_npc`, `crowded`; do `VillagerNpc`: `_escort_sidestep`, conflito/progresso/make_way próprios e o "vai reto se for missão". Jogador e inimigos entram na lista como corpos (NPCs desviam deles).
+  - [x] Inimigos na mesma regra (`NavAgent.chase`: caminho/linha de visão do `steer` + `yield_scan` + `step_toward` + `make_way`, devolve a velocidade para a física; perseguindo = prioridade 1, o alvo pode ser alcançado). Indo reto ao alvo, o trecho à frente é a reta até ele. Smoke: "nav: perseguidores de frente passam sem se atravessar".
+  - Instável (já era): "npcs: ao se cruzarem não tremem" falha ~1 em 3 rodadas (3 trocas/s).
 - [ ] **(d) HPA\*** (portais entre chunks) para viagens longas fora da janela.
 - [x] Árvores nos caminhos (2026-12-19): tronco em pé bloqueia o tile (`ChoppableTree._set_solid` → `NavService.set_obstacle`); cortada libera, rebrotou bloqueia.
 - [x] Mina no gerador (2026-12-19): `gen_continent.py` lê `images/world/mina/mina.json`, grava o monte como tiles sólidos (cobertura ≥ 50%) e não põe árvore/objeto em cima (sorteio igual: só 3 chunks mudam). Apagados os remendos: corpo próprio da `MineSite`, `MineSite.blocks_tree` no `World` e `NavService.set_blocker`. Colisão por pedra (2026-12-19): o monte (maior pedaço) bloqueia a silhueta; pedra solta ou grupo: a silhueta inteira também (mesma regra de 50%), e o tile do centro de cada pedra sempre (pedra pequena não fica sem colisão); todas as pedras em pé vão para a camada ordenada pela base (antes as de baixo iam para o chão e o jogador ficava por cima). Arte mudou: `mina_site.py`, `mina_pecas.py` e depois `gen_continent.py`.
@@ -79,6 +106,8 @@ Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_S
 - [ ] `world_data/map1` e `build_world.py` estão obsoletos (`stream_bench` ainda usa `map1.tmj`).
 
 ## Magias
+- [ ] **Novos golpes e magias para as evoluções (2026-12-21).** Cada estágio de
+      evolução (mago, fada, draco) ganha golpes e magias próprios, não só o visual.
 - [ ] **Evolução de todos os feitiços.** Cada feitiço (fogo, água, terra, ar e os
       que vierem) terá níveis próprios: arte maior e mais elaborada, mais dano e
       mais velocidade a cada nível.
@@ -136,6 +165,12 @@ Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_S
   - NPC e inimigo já se enxergam (guarda luta, monstro ataca NPC); falta a FSM do inimigo.
 
 ## Pendências menores
+- **Próximo da fila, muito importante (usuário 23/12): relações entre as espécies.** Temperamento de cada povo com forasteiros (hostil, preconceituoso, amigável, rústico que não fala, elemental que ignora mortais...), opinião de cada povo sobre os outros com razão na lore (ex.: humano despreza vultari), quase tudo pode melhorar, poucos pares têm teto; e falas por espécie, não só por profissão.
+- [ ] Arco: refazer a pose de tiro (arco em pé, corda sempre visível, um braço firme no arco e o outro puxando); a corrida com arco está aprovada. Prévia antes.
+- **Roupas das 25 espécies: agente próprio, logo depois do de armas e armaduras.** 3 exclusivas por espécie, do bioma dela, respeitando cauda, chifre, asa etc., combinando com as armaduras; prévia antes.
+- [ ] Agente dos interiores (meio da fila, usuário 23/12): interior próprio por tipo de casa e povo (floresta, gelo, areia, lava, mar...), reaproveitando salas e móveis; hoje todas são iguais às da vila humana. Prévia antes.
+- **Penúltimo da fila: entrar no escuro.** Em todo buraco sem porta (portões da muralha, boca da mina, grutas, escadas) a pessoa vai escurecendo e apagando pela distância que andou para dentro, e volta aos poucos ao sair. A peça nunca fica transparente (versão reprovada em 2026-12-23). Regra única por dado, para jogador, NPC e criatura; prévia antes de entrar no jogo.
+- **Último da fila: revisão das animações de ataque com armas** (todas as espécies e criaturas, todas as armas, 8 direções): mão no cabo, direção do acerto, quadro do dano, roupa e cabelo acompanhando. Prévia antes.
 - [ ] Trocar a missão acompanhada sem abrir o diário (tecla).
 - [ ] Achados da auditoria de falas para a IA escritora:
   - cumprimento de estranho sem variedade;
@@ -167,7 +202,7 @@ Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_S
 - [x] Draco meio-dragão meio-elfo sinistro; fada misteriosa
 - [ ] Dragão de verdade como ser lendário (futuro; o Draco jogável é o meio-elfo)
 - [ ] Usar os outros 78 ícones (lingotes, gemas, comida…) quando houver itens
-- [x] Tocha (assets_src/misc/torch) como item "light" (na mão: corpo _tocha de tools/sprites/torch_arm.py)
+- [x] Tocha (assets_src/misc/torch) como item "light" (na mão: pose "tocha" de tools/sprites/hold_arm.py)
 - [ ] Goblins/esqueletos só têm vista de lado/diagonal: ataque à distância do caçador
 - [ ] Tileset do Forgotten Memories (penhascos, ponte, cercas) ainda não usado
 - [ ] Animais (assets_src/misc) só referência: estilo com contorno grosso
@@ -194,3 +229,173 @@ Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_S
 - [x] Mancha fina no rio (shader do chão: stain_mask/stain_amount) até Brasa; some só com mina_selada; com Osvaldo fica. ctx `river_stained` p/ falas.
 - [ ] Dados da missão (outra IA): docs/prompts/ia_mina_velha.md — mover place para a boca (16756, 8584), ação "fechar", falas river_stained, trama 15 min.
 - [ ] Interior da caverna com salas (prévia da arte antes).
+
+## Modos de jogo (usuário, 2026-12-22)
+Tela inicial: "OUTLANDIU: Escolha como viver neste mundo".
+
+**??? (Experiência original): "Uma vida. Muitas existências."** O nome fica "???" por enquanto: desperta curiosidade.
+- [ ] Espécie, nascimento, família e vila aleatórios (tabela em "Nascimento" abaixo).
+- [ ] Uma vida por encarnação; ao morrer, reencarna.
+- [ ] As memórias permanecem por influência do Fluxo.
+- [ ] Relações, reputação e reconhecimento precisam ser reconstruídos.
+- [ ] O mundo continua existindo independentemente do jogador.
+
+**Arcade: "Viva Outlandiu do seu jeito."**
+- [ ] Escolhe a espécie e onde começar; sem reencarnação; mais livre, sem a pressão de perder uma vida.
+
+**Regras fixas**
+1. Memória não é reconhecimento: você lembra das pessoas, elas não necessariamente lembram de você.
+2. O mundo não reinicia: cidades, personagens, acontecimentos e consequências continuam depois da sua morte.
+3. Reencarnação não é imortalidade conveniente. [ ] Definir como funciona, os limites e se há consequência além de perder relações e reconhecimento.
+4. Não reencarna necessariamente na mesma espécie ou região.
+
+**O que isso deve render no jogo:** depois de 80 horas com uma comunidade, você morre e renasce longe, talvez de outra espécie.
+O antigo amigo não reconhece seu rosto, o comerciante não confia em você, a família que você ajudou segue a história dela sem
+você, e talvez alguém encontre registros da sua encarnação anterior. [ ] Registros da vida anterior no mundo (túmulo, carta, diário, boato).
+
+## Nascimento no modo ??? (usuário, 2026-12-22; soma 100%)
+| Cidade | Espécie | Chance |
+|---|---|---|
+| Brasa | Humanos | 20% |
+| Nerath | Anões | 12% |
+| Velmora | Magos | 12% |
+| Maré | Ribeirinos | 9% |
+| Porto do Sal | Salinos | 8% |
+| Areal | Cauris | 7% |
+| Brisa | Verdanos | 7% |
+| Limoeiro | Âmbaros | 6% |
+| Ravendell | Cinzentos | 5% |
+| Pedrafria | Glacianis | 5% |
+| Forte Rubro | Feranos | 5% |
+| Vale da Lua | Lunari | 4% |
+- [ ] Trocar o sorteio de VillageConfig.reincarnate() por esta tabela (dados, não código).
+- [ ] Falta corpo jogável de 9 destas espécies (só há humano, anão, mago, fada e draco): depende do trabalho de "povos".
+- [ ] Fadas e dracos só no Arcade (decidido 2026-12-23).
+- [ ] Uma missão inicial em cada um dos 12 pontos de nascimento. A de Brasa é a Mina.
+
+## Armas, armaduras e ataque especial por espécie (usuário, 2026-12-23)
+- [ ] Só começa depois de corpo, cores e estilos das 25 raças prontos.
+Pedido: armadura condizente com espécie e bioma (cauri nem precisa); armas preferidas por espécie (salino: lâminas e tridentes); especial próprio com um melhorante.
+Teclas: X continua magia (um feitiço só, escolhido no Equipamento) · C vira cura · E sai da cura e vira o especial. Clique/Z/Q = golpe comum.
+| Espécie | Especial (E) | Melhorante | Armas preferidas (+15%) | Armadura |
+|---|---|---|---|---|
+| Humano* | soco forte | atordoa 0,6 s | espada, qualquer | gibão ou ferro |
+| Anão* | cabeçada | derruba 1 s, alcance bem curto | machado, martelo (novo) | placas de Nerath |
+| Mago* | soco com Fluxo | empurra longe; próximo feitiço custa metade | cajado, adaga | manto de Fluxo |
+| Ribeirino | jato d'água com a palma | leque, empurra, lento 2 s | lança de pesca (novo), arco | couro de peixe |
+| Salino* | giro de cauda | em volta, sangra 3 s | tridente (novo), lâmina de coral | couraça de conchas |
+| Cauri* | cabeçada com o chifre | provoca 0,8 s e recebe metade do dano nesse tempo | cimitarra | nenhuma |
+| Verdanos | galhada no chão | raízes prendem 1,2 s | arco, adaga de espinho | casca trançada |
+| Âmbaro | cuspe de resina | metade da velocidade 2,5 s | foice de ervas, cajado | nenhuma |
+| Cinzento | salto da sombra | surge atrás; alvo perde de vista 1 s | adagas, arco | couro negro |
+| Glaciani | sopro de gelo | congela 1 s | lança de gelo, machado | placas de gelo e pele |
+| Ferano | bote | salta até o alvo, sangra 3 s | garras de osso (novo tipo) | colete de caça |
+| Lunari | feixe da lua | cura parte do dano, mais forte à noite | cajado lunar, adaga crescente | manto estrelado |
+| Fada | pó de encanto | adormece em volta 1,2 s | - | - |
+| Draco | sopro do elemento | queima 3 s | - | - |
+(* definido pelo usuário; o resto proposto por mim, ele pediu "você cria o resto de maneira condizente".) As outras 11 raças: mesma análise, com o corpo delas na mão, antes de codificar.
+Código: tudo em dado (data/world/especies.json: `especial`, `prefere`), efeitos genéricos no Enemy/NPC (atordoa, provoca, lento, prende, sangra, dorme), sem if por espécie. Antes: definir o que grava em PlayerLog/WorldMemory (ex.: usar especial na vila) e como NPC reage. NPCs usam o especial e a arma preferida da raça; lojas vendem o do bioma.
+
+## Descoberta progressiva do Fluxo (usuário, 2026-12-22)
+Liga as missões locais à grande trama sem campanha linear: primeiro o jogador vive no mundo; depois, se tiver curiosidade, descobre o que há por trás.
+- [ ] Começo: ele não sabe dos totens. As vilas têm missões e conflitos próprios; o Fluxo pode ser citado, sem motivo para investigar.
+- [ ] Primeiro contato (`fluxo_descoberto`): documento, comentário de NPC, inscrição, pesquisador, manifestação. Libera perguntar sobre o Fluxo.
+      **O primeiro exemplo é a missão da Mina, quando ele toca na pedra.**
+- [ ] `fluxo_investigacao`: NPCs, documentos e missões dão informações diferentes.
+- [ ] `estruturas_conectadas`: percebe semelhanças entre regiões distintas.
+- [ ] `rede_fluxo_descoberta`: os totens são parte de uma estrutura muito maior. Depois, a trama se divide em arcos por região.
+- [ ] Três registros separados, nunca uma flag só: **Descoberta** (achou uma referência), **Conhecimento** (entendeu um fato), **Conexão**
+      (relacionou duas ou mais descobertas). Achar um totem não é saber para que serve; ver que dois se parecem não é saber da rede.
+- [ ] Cada nascimento chega à trama por um caminho: Nerath numa escavação, Velmora em registros de pesquisa, Coração da Floresta em histórias da natureza, Brasa na mina.
+- [ ] Referência não libera a mesma conversa em todos: depende de personalidade, profissão, cultura e experiência. O ferreiro sabe de minerais
+      estranhos, o pesquisador sabe de teorias, ninguém sabe tudo. A flag autoriza o jogador a investigar, não faz o mundo todo saber.
+
+## Conversas (usuário, 2026-12-22)
+- [ ] Corrigir diálogos tortos, sem nexo e nomes que o jogador nunca viu.
+- [ ] O que dá para perguntar vem direto do que o jogador sabe ou descobriu.
+- [ ] Assunto de missão tem prioridade com o NPC, sem precisar ficar puxando conversa.
+
+## Mina (usuário, 2026-12-22)
+- [ ] Reconstruir a mina da missão (única ativa), por fora e por dentro, no novo estilo de construções do mapa. Prévia antes.
+
+## Guia por mancha na borda da tela (usuário, 2026-12-22)
+- [x] Mecânica global pronta (scenes/ui/PointHints.gd, dados em data/world/guia.json). Ligada só na mina por dentro, a pedido dele.
+- [ ] Ligar no mundo quando ele quiser: pôr os tipos em "ativos" no guia.json. Para os pontos soltos, o gerador grava "points" (id, kind, x, y) no world.json.
+
+## Legenda no rodapé (2026-12-22)
+- Objeto que fala e narração saem em legenda (`scenes/ui/Caption.gd`, cores em `data/ui/legendas.json`). Balão continua para NPC, criatura e o jogador (fala e pensamento).
+- Nos JSON de missão: `say` do objeto (`voice` escolhe a cor), e `toast` (algo que acontece no mundo) vão para a legenda. Texto do nó e pistas são do diário: nunca na legenda. Avisos do sistema ("Nova missão", "+moedas") continuam no aviso pequeno.
+- Folhas (aprovadas e no jogo): `scripts/ui/Folha.gd` + `ui/shaders/folha.gdshader`. Bilhete solto, caderno (vira página) e diário (J) usam a mesma folha. O tipo de cada nota fica em `data/ui/folhas.json` (`nota`, `caderno` ou `narracao`, que sai na legenda); nota nova sem linha lá vira bilhete.
+- `{dir:lugar}` nos textos de missão agora funciona também para lugares do nível da missão; o registro mostra o título da missão.
+
+## Área de busca das missões no mapa (2026-12-22)
+- Mapa (M): cada missão ativa mostra manchas vermelhas onde procurar (`scripts/quest/SearchArea.gd`, `QuestSystem.search_areas`). Em vila a mancha junta o alvo e as casas mais perto (3 ao todo); fora de vila é um círculo deslocado do ponto. Clique diz o que é ("casa de Osvaldo", "trabalho de Osvaldo"), Enter marca destino.
+- Sai dos dados do objetivo (`actor`, `place`, `target`/`ref`, `tag`, itens a pegar). Pessoa já citada no texto da missão também ganha mancha. Quem sabe só "descobrir" (sem alvo nos dados) fica sem mancha.
+- De perto o mapa desenha as casas das vilas vistas e as de dentro das manchas; o zoom máximo vale para qualquer tamanho de mundo.
+- Mapa refeito a bico de pena sobre papel velho (`WorldMap.gd`, `map_folha`, `map_paper`, `map_ink`, `map_fog`). O usuário não quer cara de colagem: só tinta, hachura e aguada fraca; nada de cor chapada, peça com fundo ou arte exata do jogo. O não explorado é papel em branco, sem nome, vila, estrada nem relevo (as manchas de missão aparecem mesmo assim). Estradas, ruas, rios e costa saem das grades do mundo. Símbolos e aguada por bioma em `data/ui/mapa.json`; ícones em `images/ui/mapa_simbolos.*` (`tools/ui/mapa_simbolos.py`).
+
+## Casais, famílias e amigos (usuário, 2026-12-22)
+- [ ] Casais que moram juntos, têm lembranças em comum e falam dos outros NPCs; amigos com relacionamento.
+- [ ] NPCs extras nas vilas, morando nas casas que já existem (424 das 470 casas ocupadas têm 1 morador). Não criar casa nem mexer no mapa.
+- [ ] Os outros NPCs ganham relações entre si, inclusive família em outras vilas.
+
+## Mundo novo no jogo (2026-12-22)
+- [x] Mapa 5120x4000, 21 cidades com estilo, ruas e enfeites próprios, capital murada, mina nova por dentro e por fora, pontos de interesse irregulares, mapa a pena lendo as ruas novas. Testes: 461 OK, missão da mina 12/12, capital 60 OK.
+- [x] Vila Brasa menor: 24 casas (`homes` em `tools/world/continent.json`; antes 52).
+- [x] Save do mapa antigo é convertido ao abrir (`WorldMove.gd`).
+- [x] Mina: monolito numa sala afastada, no fim de um corredor próprio com o papel; o gerador recusa layout em que a pedra apareça de outra parte da mina.
+- [ ] Teste "ao se cruzarem não tremem" falha de vez em quando (1 em 4 rodadas): achar a causa.
+- [ ] 10 cidades ainda sem moradores escritos.
+- [x] Colisão e ordem de desenho medidas do desenho em todas as peças (2026-12-23, `tools/world/pegada.py`, docs/REVISAO_COLISOES.md). Restam 27 ruínas com falhas de poucos pixels; em `ruina_33`, `ruina_83` e `ruina_98` o NPC não chega ao meio.
+
+## Memória dos NPCs, parte 2 (2026-12-22)
+- [x] Itens 1 a 6 de `docs/MEMORIA_ANALISE.md`: fato certo na boca certa, boato a partir de quem viu (`data/world/boatos.json`), lembrança pessoal (`bank_lembranca.json`), promessa com prazo, esquecer por peso, uma só marca de morte.
+- [ ] Item 7 (vidas/reencarnação): junto com os modos de jogo. Item 8 (mundo entre pessoas, vilas longe vivendo os dias): depois dos casais. Item 9 (save mais leve).
+- [ ] A reputação oficial ainda muda para a vila toda na hora da denúncia; vidente sabe tudo.
+- [ ] Teste "conversar não repete a mesma fala" falhou 1 vez: causa não investigada.
+
+## Conversas, parte 1 (2026-12-22)
+- [x] Resposta nasce da última fala (`data/dialogue/respostas.json`), NPC pergunta de volta, ponte entre assuntos, histórias em capítulos (`historias.json`), pergunta só do que se sabe, nome só depois de ouvido, missão no topo. Verificador: `tools/check_dialogos.py`.
+- [x] Parte 1B: 117 casais, famílias e amigos (`data/world/lacos.json`, `tools/gen_familias.py`), 69 NPCs novos, cada família na mesma casa, capital com gente na rua.
+- [x] Parte 2 (descoberta do Fluxo): três registros e quatro marcas calculadas, aba "Achados" no diário, conversas sobre o assunto só depois da descoberta (`data/world/descobertas.json`, `data/dialogue/fluxo.json`). Passou nos testes; falta ver na tela.
+- [ ] `Rebirth.renasce` pronto, mas nada chama ainda (vem com os modos de jogo). Primeira descoberta própria para Nerath, Velmora e os outros nascimentos: uma linha cada em `descobertas.json`.
+- [ ] A pergunta "anda por essas estradas sem medo?" repete demais entre NPCs (3 de 5 na amostra).
+
+## Formato novo dos dados (2026-12-23)
+- [x] NPC diz `casa` e `trabalho` por id; coordenada só no mapa (`world.json`, por `tools/world/lugares.py`), traduzida por `WorldPlaces.gd`. Laços só em `data/world/lacos.json`. Guia: `data/README.md`. Verificador: `tools/check_dados.py` (o smoke chama; sem Python, avisa e segue).
+- [x] Portão do rei e barraca do comerciante em Tharion: 1 e 0 falhas em 22 rodadas (antes perto de metade).
+- [x] Portão sudeste: o NPC que encontra o jogador de frente contorna ou recua (Capital 6 de 6).
+
+## Moradores das 10 cidades (2026-12-23)
+- [x] 271 pessoas em Nerath, Velmora, Ravendell, Forte Rubro (`sangue`), Kragdor, Boreal, Drakthar, Azhara, Cinzas e Coração da Floresta (`eterna`). Textos em `tools/moradores/<cidade>.txt`; depois de mudar, `tools/gen_moradores.py --refaz`.
+- [x] Líderes aprovados pelo usuário (id `<cidade>_lider`).
+- [ ] Essas plantas não têm posto de portão nem barraca. Cada pessoa tem 1 capítulo próprio só.
+- [x] Banco geral de falas limpo (resposta ligada ao assunto, sem boato repetido) e nome contido em outro nome corrigido ("Sal" em "Brak do Sal").
+
+## Animações (2026-12-23)
+- [x] Parte 1: ogro e lobo atacam de frente, dano no quadro do golpe, jogador vira para o alvo, colheita com o gesto certo.
+- [~] Parte 2 (machado, espada, cajado, soco, tocha, olho, franja): APROVADA em 2026-12-23. Falta corrigir o pulo do cajado (magia para cima e à esquerda) e levar ao jogo. O usuário liberou mexer no braço do anão SÓ nos 6 quadros do soco.
+
+## Decisões do usuário (2026-12-23)
+- [x] Interiores: 15 tipos de sala para as 468 construções, quarto do rei e do casarão separados, quem dorme de frente e de olho fechado.
+- [ ] Interiores, acabamento: quarto do casarão vazio à direita com pouca gente; lugar vago na cama de casal quando o par está fora.
+- [x] NPCs almoçam e jantam em casa: rua mais vazia das 12h às 14h e das 18h às 22h.
+- [ ] Nove espécies aprovadas; refazer o Âmbaro e o Lunari de costas. **Versão feminina já agora.**
+- [ ] Goblins, esqueletos e minotauro: animações completas, em todas as direções. Ogro MAIOR e com movimento pesado; minotauro também.
+- [ ] Missões iniciais: a primeira opção (a recomendada) dos 11 nascimentos, em IDEIAS_MISSOES_INICIAIS.
+- [~] Quadros das animações: golpes com 6 quadros e corrida com 8 APROVADOS para humano, anão e mago. **Machado reprovado** (levanta a outra mão; no fim o cabo sai da mão): corrigir. Ogro e minotauro 8 a 10. Espécies e criaturas nascem nesse padrão.
+- [~] Muralha e portões refeitos: versão 2 APROVADA (clarear a diagonal direita); falta levar ao gerador e ao jogo (agente de colisões).
+- **O Fluxo nunca foi compreendido: ninguém esconde as pedras de propósito.** A pedra raspada de Velmora vira briga de copistas; o homem da carta do Limoeiro enterrou por medo, não por ordem de quem sabia.
+- Outras pessoas lembram de outras vidas, mas são raras.
+- A trilha do Fluxo pode começar em qualquer nascimento.
+- Ao reencarnar, as missões em andamento somem do diário e o mundo guarda o que foi feito.
+- [ ] Reencarnar não tem limite, mas **as consequências ficam mais duras a cada vez** (propor quais ao usuário).
+- [ ] Lua cheia a cada 8 dias de jogo.
+- [ ] Pôr no mapa, perto de cada vila: ruínas do costão de Maré, cisterna do Areal, fogueira do Vale da Lua.
+- [ ] **Criaturas (prévia criaturas_2 julgada):** esqueletos APROVADOS, trocar a morte por eles desmontando. Ogro: tamanho e peso ok, falta polir (borrado) e ligar a poeira ao pé. Minotauro REPROVADO: refazer o corpo por direção, membros ligados ao tronco. Goblins REPROVADOS: recriar a espécie do zero, nariguda e orelhuda, no molde dos humanoides.
+- [x] Animações novas (golpes 6, corrida 8) no jogo, menos o machado (segue o antigo até corrigir).
+- [~] Aparência: toda espécie, jogável ou não, varia pele, olhos, cabelo e roupa; regras de arma e armadura por espécie (`data/world/especies.json`).
+- [ ] **Espécies, uma por vez (pedido 2026-12-23):** corpo próprio no nível do draco, roupas exclusivas, "penteados" da espécie (chifres, barbatanas, cascos, brânquias), golpes próprios (só animação), 5 tons da própria cor. Nunca humano pintado nem cabelo humano. Começa por Âmbaro (saiu calvo), depois Lunari.
+
+## Teaser (usuário, 2026-12-22): por último, quando o resto estiver pronto
+- [ ] 30 a 40 s de jogo de verdade. Abertura: jogador centralizado andando enquanto lugar, espécie e arma trocam a cada batida; depois clipes com zoom, câmera em movimento e textos curtos. Script começado em `tests/teaser.gd` (cópia do agente, fora do jogo).
