@@ -13,6 +13,8 @@
   4. Ferrugem (Forjapreta) atende por gesto até a primeira troca, menos o líder. Pode?
   5. O desprezo aos vultari vem de uma represa que a coroa antiga de Tharion fez e rompeu. Combina com a origem da capital?
 
+Tudo sobre os agentes (regras, tarefas, estado): `docs/agentes/PASSAGEM.md`.
+
 **Fila, nesta ordem (até 2 agentes por vez, sempre com prévia antes de arte):**
 1. Arco: refazer o tiro (em pé, corda sempre visível, um braço firme e o outro puxando); a corrida está aprovada.
 2. Estilos dos 25 povos (chifres, barbatanas, cascos, penteados).

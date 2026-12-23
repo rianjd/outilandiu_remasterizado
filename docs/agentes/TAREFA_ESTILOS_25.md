@@ -1,0 +1,4 @@
+# PERSONAGENS, depois das nove no jogo: corpo, cores e estilos das 25 raças
+1. Corpo próprio das 8 que ainda usam o humano: vultari, musgari, sibilantes, pedrino, ignari, ferrugem, umbrali, velados; e marca própria de brennan, marechal, aurino (seção B de TAREFA_POVOS_2). Nível das nove aprovadas (povos_1.png). PRÉVIA e PARE para aprovação.
+2. Estilos (3 a 4 da peça que define a espécie, folha separada) para as 25 (as ROUPAS saíram daqui: agente próprio, TAREFA_ROUPAS.md, depois das armaduras), conforme a tabela de TAREFA_ESPECIES_depois.md (o usuário aprovou a tabela das nove: "gostei"); proponha a linha das outras. Humano, anão e mago mantêm os cabelos atuais. Fada e draco: estilos de asa/chifre. PRÉVIA numa folha só e PARE.
+3. 5 tons por raça via `tons`. Golpes especiais NÃO entram aqui (TAREFA_GOLPES, depois).

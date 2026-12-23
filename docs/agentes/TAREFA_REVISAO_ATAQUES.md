@@ -1,0 +1,5 @@
+# REVISÃO DE ANIMAÇÕES: ATAQUE COM ARMAS (usuário, 23/12: "depois vamos rodar por último um agente de revisão de animações: ataque com armas") - ÚLTIMO DA FILA
+Skill codixel: sim (personagem/animação). Só começa quando todas as espécies, estilos, armas, armaduras, golpes e roupas estiverem no jogo.
+1. Matriz: 25 espécies (m/f) + goblins, esqueletos, ogro, minotauro x arma que cada um usa (`usa` em especies.json) x 8 direções. Meça por script, quadro a quadro: mão no cabo (<= 1 px), sobra de cabo dos dois lados, arma fora do rosto/cabeça, mesma mão do começo ao fim, mão livre abaixo do ombro, direção do acerto (na frente do corpo, na direção em que olha), quadro do acerto = quadro do dano, último quadro igual ao parado, rastro no arco da arma, roupa/cabelo/armadura acompanhando, nenhum quadro achatado.
+2. Entregue primeiro a lista dos defeitos em números (espécie, arma, direção, quadro), sem mexer; depois conserte pela âncora main/off, nunca à mão folha por folha. Anão: só braço e arma.
+3. Prancha antes|depois só do que mudou + GIF por arma; PARE para aprovação antes de gravar.
