@@ -26,6 +26,8 @@ var size := 1.0              # tamanho da arte (carga do feitiço)
 var end_speed := 1.0         # fração da velocidade ao chegar em max_dist (flecha: 0.3, sai rápido e freia)
 var _decel := 0.0
 var arc_k := 0.14            # parábola: altura extra no meio = arc_k * alcance; cai no chão no fim (flecha: 0)
+var exit_from := Vector2.ZERO   # de onde a arte sai, em relação ao ponto de tiro (a flecha: da madeira do arco)
+const EXIT_TIME := 0.08         # em quanto tempo ela entra na linha do tiro (a colisão já nasce nela)
 var _shadow: Polygon2D
 var _dir := Vector2.RIGHT
 var _traveled := 0.0
@@ -102,6 +104,9 @@ func _ready() -> void:
 		return
 	_sprite.visible = true
 	_sprite.play("fly")
+	if exit_from != Vector2.ZERO:
+		_sprite.position += exit_from
+		create_tween().tween_property(_sprite, "position", Vector2(0, -height), EXIT_TIME)
 	if art != "flecha":
 		_embers()
 	if art != "flecha":

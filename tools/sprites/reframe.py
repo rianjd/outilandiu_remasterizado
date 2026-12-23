@@ -22,7 +22,8 @@ from PIL import Image, ImageChops  # noqa: E402
 
 STRIKE = [("idle", 0), (None, 0), (None, 1), (None, 2), (None, 3), ("idle", 0)]       # None = a própria linha
 MORTE = (6, 8)        # quadros e fps da morte: 3 da queda e 3 se desfazendo
-FROM = dict({a: STRIKE for a in C.TIMING}, run=[(None, k) for k in (0, 1, 1, 2, 3, 4, 4, 5)],
+SO_BRACO = ("attack_bow",)      # tiro com arco: o corpo é o parado, só os braços mudam (_braco)
+FROM = dict({a: STRIKE for a in C.TIMING}, attack_bow=[("idle", 0)] * 6, run=[(None, k) for k in (0, 1, 1, 2, 3, 4, 4, 5)],
             death=[(None, k) for k in range(MORTE[0])])
 SEMPRE = ("death",)   # mesma quantidade de quadros: só leva o que o rig mudou
 
@@ -86,6 +87,31 @@ def _patch(cell, src, new, off):
     return out
 
 
+def _braco(rig, fn, row, i, cell, src, new, off):
+    """cell com os braços novos, sem tocar no resto do corpo ajustado à mão. Vale `new` (o rig) onde
+    há braço novo, onde a folha ainda é a do gerador (src) e onde sobrou braço antigo: manga ou pele
+    solta, fora da cabeça."""
+    action, d = same_hand._dir_of(row)
+    _, shapes, corpo, _ = same_hand._montado(rig, action, d, C.decorate(fn(i, rig), rig, action, i))
+    braco = C._diff(C.render([s for s in shapes if str(s.group)[:3] not in ("arm", "han")]), corpo)
+    hx, hy = (v * C.RES for v in rig.P(rig.head_c))
+    if d == "right" and rig.side_view:
+        braco, hx = braco.transpose(same_hand.FLIP), braco.width - hx
+    rig.mirror = False
+    pal, r = rig.o["pal"], rig.o["head_r"] * C.RES + 0.5
+    roupa = {tuple(c) for k in pal if k not in ("skin", "sleeve") and isinstance(pal[k][0], tuple) for c in pal[k]}
+    solta = {tuple(c) for k in ("skin", "sleeve") if k in pal for c in pal[k]} - roupa
+    na_celula = lambda im: (lambda t: (t.paste(im, off), t)[1])(Image.new("RGBA", cell.size, (0, 0, 0, 0)))
+    out = cell.copy()
+    o, a, b, m = (im.load() for im in (out, na_celula(src), na_celula(new), na_celula(braco)))
+    for y in range(cell.height):
+        for x in range(cell.width):
+            fora = (x - off[0] + 0.5 - hx) ** 2 + (y - off[1] + 0.5 - hy) ** 2 > r * r
+            if m[x, y][3] or o[x, y] == a[x, y] or (o[x, y][3] and o[x, y][:3] in solta and fora):
+                o[x, y] = b[x, y]
+    return out
+
+
 def _na_mao(sid):
     """(item, folha) do que a espécie segura"""
     return [(k, f"equip/{k}_{sid}") for k, it in C.ITEMS.items() if it["kind"] in same_hand.HAND_KINDS
@@ -93,19 +119,26 @@ def _na_mao(sid):
 
 
 def _worn(old, sid):
-    """Corpo, cabelo, roupa e itens: a folha nova sai da folha do jogo + a diferença do rig."""
+    """Corpo, cabelo, roupa e itens: a folha nova sai da folha do jogo + a diferença do rig.
+    Devolve as linhas que mudaram."""
+    mudou = set()
     spec = dict(C.SPECIES[sid], keep_body=False)      # aqui o corpo feito à mão também ganha quadros
     for st, of, sheets in repaint.sheets_of(sid, spec):
         sheets = {**sheets, **({} if of or st > 1 else {n: ("item", k) for k, n in _na_mao(sid)})}
         linhas = {r for n in sheets for t in [_todo(_sheet(n)[0], spec)] for r, v in t.items() for r in (r, *[s for s, _ in v[2]])}
         acts = {C.row_action(r) for r in linhas}
         a, b = (repaint.draw(M, sid, st, of, sheets, acts) for M in (old, C))
+        corpos = {n for n, (tipo, _) in sheets.items() if tipo == "body"}
+        boneco, fns = spec["make"](st), {x: f for x, _, _, _, f in C.species_actions(spec)}
+        if of:
+            C.OUTFITS[sid][of](boneco)
         for key in b:
             name = key.removeprefix("hair:")
             m0, s0 = _sheet(name)
             todo = _todo(m0, spec)
             if not todo:
                 continue
+            mudou |= set(todo)
             m, s = _widen(m0, s0, todo)
             off = (m["anchor"][0] - C.FOOT_PX[0], m["anchor"][1] - C.FOOT_PX[1])
             blank = Image.new("RGBA", (C.CANVAS_PX, C.CANVAS_PX), (0, 0, 0, 0))
@@ -113,7 +146,9 @@ def _worn(old, sid):
             for row, (n, _, src) in todo.items():
                 for i, (r0, k) in enumerate(src):
                     base = _cell(m0, s0, r0, k) if r0 in m0["anims"] else Image.new("RGBA", tuple(m["cell"]))
-                    s.paste(_patch(base, rig(a, r0, k), rig(b, row, i), off),
+                    antes, depois = rig(a, r0, k), rig(b, row, i)
+                    so_braco = name in corpos and C.row_action(row) in SO_BRACO
+                    s.paste(_braco(boneco, fns[C.row_action(row)], row, i, base, antes, depois, off) if so_braco else _patch(base, antes, depois, off),
                             (i * m["cell"][0], m["anims"][row]["row"] * m["cell"][1]))
             if "death" in todo:
                 _desfaz(m, s, C.SPECIES[sid]["make"](st).o["pal"]["shirt"])
@@ -121,6 +156,7 @@ def _worn(old, sid):
                 _hands(sid, st, of, m, s, todo)
             _save(name, m, s)
             print(name, len(todo), "linhas", flush=True)
+    return mudou
 
 
 def _desfaz(m, sheet, shirt):
@@ -168,8 +204,8 @@ def _keep(sid):
 def main(ref, ids):
     old = repaint.old_chibi(ref)
     for sid in ids:
-        _worn(old, sid)
-        same_hand.items(sid, C.SPECIES[sid])      # na mão, o item é inteiro do gerador (menos na morte)
+        linhas = _worn(old, sid)
+        same_hand.items(sid, C.SPECIES[sid], linhas)      # na mão, o item destas linhas é inteiro do gerador (menos na morte)
         if C.SPECIES[sid].get("keep_body"):
             _keep(sid)
         else:
