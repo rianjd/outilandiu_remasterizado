@@ -35,7 +35,7 @@ Rode na raiz do projeto. Os tempos são os medidos num notebook com RTX 3070 Ti.
 
 1. **Gravar** abre 3 Godot ao mesmo tempo (`--processos 1` numa máquina fraca), em janelas fora da tela que não roubam o foco. No fim lista as tomadas e o quadro de cada golpe, e avisa `FORA DA BATIDA` ou `FALHOU`.
 2. **Montar** diz qual encoder usou. A escolha é automática: placa NVIDIA (`h264_nvenc`), depois `libx264`, depois o do Windows (`h264_mf`). Para forçar um: `--encoder libx264`.
-3. **Conferir** mede duração, atraso do som e em que quadro cada corte caiu. O segundo vídeo é opcional: compara os dois e dá uma nota de diferença por tomada (`<<<` = olhe essa; é o esperado na que você mudou). Gera duas folhas ao lado do vídeo, que têm de ser **olhadas**:
+3. **Conferir** mede duração, atraso do som e em que quadro cada corte caiu. O segundo vídeo é opcional: compara os dois e dá uma nota de diferença por tomada (`<<<` = olhe essa; é o esperado na que você mudou). Sem mudar nada, `conversa` e `fim` já dão 5 e 7: o balão fica uns px mais alto e o arco da lua atrás do título sai mais apagado. Gera duas folhas ao lado do vídeo, que têm de ser **olhadas**:
    - `teste_quadros.jpg`: um quadro a cada 0,5 s;
    - `teste_cortes.jpg`: os quadros vizinhos de cada corte da abertura (o jogador não pode pular).
 
