@@ -66,6 +66,38 @@ Onde está guardado no save: `npc_states[].flags` (`reacoes`, `presente_dia`, `p
 com o que é memória (sinais, lados ouvidos). O olhar muda sozinho, porque a conta lê a espécie de agora. Nada corre com o jogo
 fechado: aviso e escolta contam segundos de jogo, e dia é dia de jogo.
 
+## As oito mecânicas
+
+São do mundo, por dado: valem com qualquer povo, item ou lugar que o dado aponte. O povo do ponto só reage mais forte, por
+uma linha em `reacoes`. Nenhuma vira missão nem entra na lista do diário: ficam no registro do que o jogador fez.
+
+| Mecânica | Dados | PlayerLog | WorldMemory (testemunhas; alcance; dias) | Onde fica no save | Quem sabe e como reage |
+|---|---|---|---|---|---|
+| Pechinchar (19) | `relacoes.json` `pechincha` e o número `pechincha` de cada temperamento | `pechinchou` {npc, item, como, village} | nada: é entre os dois | `flags.pechincha` {dia, itens} | só quem vende. Aceita, faz contraproposta, recusa ou se ofende (preço sobe até amanhã, relação -1; o anão -3). A resposta diz o que pesou |
+| Recado (38, 95) | `data/dialogue/lacos.json` `recados` | `recado_pego`, `recado` {npc, de, como} | `recado_torto` {npc, de, como} (os dois da conversa; perto; 20), só quando descobrem | `world_flags.recados` {quem mandou: {para, id, dia, como}} | quem recebe reage na hora; quem mandou agradece no outro dia. Escondeu, mudou ou não entregou: os dois descobrem quando se falam, a confiança cai, e a casa e o trabalho ficam sabendo |
+| Água na estrada (44) | `data/world/estrada.json` | `encheu`, `agua` {npc, village}, `passou` {npc} | `agua` (quem bebeu, e só ao chegar em casa; vila; 20); `passou` (quem bebeu; perto; 8), só se ele viu o jogador com água | `world_flags.estrada` {id, x, y, dia, como, chega} | o povo do viajante comenta; o cauri mais |
+| Calendário (99) | `data/world/calendario.json` | `data` {id}, `numero` {id, povo} | nada: todo mundo sabe que dia é | `world_flags.calendario` {inicio} | na véspera e no dia, a gente comenta; cada povo diz a sua conta; as luzes da praça se apagam |
+| Túmulo (61) | lote 2 | `tumulo` {id, como} | `tumulo` (quem viu; vila; 20) | `world_flags.tumulos` | quem viu; o cinzento muito mais |
+| Bater no metal (80) | lote 2 | `batida` {npc, certo} | nada | `flags.reacoes` | só quem bateu |
+| Carregar junto (86) | lote 2 | `carregou` {npc, como} | `agradou`, se o povo escuta | relação | quem carregou; largar de propósito é notado por ele |
+| O nome no frasco (98) | lote 2 | `nome_certo` | `nome_certo` (todos; mundo; sempre) | `world_flags` | sibilante passa a cumprimentar, até o teto; parte dos âmbaros não gosta |
+
+**Pechinchar.** Uma tentativa por item por dia. A conta não tem sorteio: afeição + `pechincha` do temperamento + freguês
+(por dia de compra) + ofício (mestre que vende o que fez). O número cai numa linha de `respostas`. O que mais puxou para baixo
+(`motivo`: ofício, pouca intimidade, jeito dele) escolhe a fala, e a fala é a pista: quem ouve "volta mais vezes" sabe o que
+fazer. O desconto vale para aquele item, com aquela pessoa, até o fim do dia.
+
+**Recado.** Só entre gente com laço escrito, que não mora na mesma casa. Um por vez por pessoa, dois ao todo. Quem não quer
+levar diz que não, sem custo. Na entrega o jogador escolhe: tudo, só a parte boa, outra coisa, ou guarda para si. Passado o
+prazo, conta como não entregue. Os dois se falam depois de alguns dias (`descobre`; de vila para vila, mais), e aí aparece.
+
+**Água na estrada.** O viajante é um morador de verdade, fora de casa por algumas horas: tem nome, laços e memória, e o
+desvio usa a mesma agenda das missões (`_agenda`). Um por vez, no traçado de uma rua entre vilas, longe das duas, fora da
+câmera. Quem é de missão ou porta-voz não viaja. Quem conversou e disse que não tem água não ofende.
+
+**Calendário.** `Calendario.dia()` conta desde `inicio` (o primeiro dia do jogo; num save antigo, o dia em que ele foi aberto).
+`Calendario.fase()` dá a lua (cheia a cada 8 dias) e está no contexto das falas como `lua`, sem efeito nenhum ainda.
+
 ## Guarda
 
 `temperamentos.guarda`: `olha` vira o rosto; `segue` anda atrás de longe (um por vez); `barra` avisa `avisos` vezes, com
