@@ -44,6 +44,7 @@ func _ready() -> void:
 	add_child(body)
 	for r in _meta.solid:
 		_box(body, Rect2(r[0], r[1], r[2], r[3]))
+		_solids.append(Rect2(position + Vector2(r[0], r[1]), Vector2(r[2], r[3])))
 	# boca: pisar na última linha de baixo sai
 	var mx := float(_meta.mouth[0]) * cell
 	var mw := cell * 3.0                      # boca: 3 células de largura
@@ -67,6 +68,7 @@ func _ready() -> void:
 	torch.position = Vector2(mx + 10, size.y - 110)
 	add_child(torch)
 	_floor = Rect2(position, size)
+	_build_nav()
 	for id in _meta.spots:
 		var c: Array = _meta.spots[id]
 		add_spot(id, Vector2((float(c[0]) + 1.0) * cell, (float(c[1]) + 1.0) * cell))
@@ -146,15 +148,9 @@ func _wake(amount: float) -> void:
 	_stone.texture_scale = lerpf(STONE.radius.x, STONE.radius.y, amount) / 32.0
 
 func _exit_tree() -> void:
+	super()
 	if _lamp and is_instance_valid(_lamp):
 		_lamp.queue_free()
-
-func is_walkable(world_pos: Vector2) -> bool:
-	var g := (world_pos - position) / float(_meta.cell)
-	var grid: Array = _meta.grid
-	if g.y < 0 or g.x < 0 or int(g.y) >= grid.size() or int(g.x) >= str(grid[0]).length():
-		return false
-	return str(grid[int(g.y)])[int(g.x)] == "1"
 
 var _t := 0.0
 

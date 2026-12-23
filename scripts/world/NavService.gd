@@ -61,6 +61,13 @@ var stat_queries := 0
 static func find(tree: SceneTree) -> NavService:
 	return tree.get_first_node_in_group(GROUP) as NavService if tree else null
 
+# O serviço de quem está em p: o da sala (interior aberto) ou o do mundo
+static func em(tree: SceneTree, p: Vector2) -> NavService:
+	for n: NavService in tree.get_nodes_in_group(GROUP_ROOM):
+		if n.covers(p):
+			return n
+	return find(tree)
+
 func _enter_tree() -> void:
 	add_to_group(GROUP)       # já achável antes do setup (árvores dos 1ºs chunks)
 
@@ -75,20 +82,28 @@ func setup(s: ChunkStreamer, follow: Node2D) -> void:
 
 # Sala de um interior (Interior.gd): tile livre = o corpo cabe no centro dele sem
 # encostar em móvel. `room` e `solids` em px do mundo. find() continua no do mundo.
-const ROOM_CHUNK := 32            # 3x3 "chunks": sala de até 64 tiles de lado
+const ROOM_CHUNK := 32            # 3x3 "chunks" deste lado no mínimo; sala grande (mina): metade dela
+const GROUP_ROOM := "nav_rooms"
 
 func setup_room(room: Rect2, solids: Array[Rect2]) -> void:
 	remove_from_group(GROUP)
+	add_to_group(GROUP_ROOM)
 	var tiles := Rect2i(cell_of(room.position), Vector2i.ZERO).expand(cell_of(room.end - Vector2.ONE) + Vector2i.ONE)
-	_grid = Grid.new(Vector2i((Vector2(tiles.position) / ROOM_CHUNK).floor()) + Vector2i.ONE, ROOM_CHUNK, 1)
-	for y in range(tiles.position.y, tiles.end.y):
-		for x in range(tiles.position.x, tiles.end.x):
-			var c := center_of(Vector2i(x, y))
-			if solids.all(func(r: Rect2): return not r.grow(RADIUS_SMALL).has_point(c)):
-				_grid.solid[(y - _grid.region.position.y) * _grid.w + x - _grid.region.position.x] = 0
+	var lado := maxi(ROOM_CHUNK, ceili(maxi(tiles.size.x, tiles.size.y) / 2.0))
+	_grid = Grid.new(Vector2i((Vector2(tiles.position) / lado).floor()) + Vector2i.ONE, lado, 1)
+	_mark_room(tiles, 0)
+	for r in solids:
+		var g := r.grow(RADIUS_SMALL)       # tiles com o centro dentro dele
+		var de := Vector2i((g.position / T - Vector2(0.5, 0.5)).ceil())
+		_mark_room(Rect2i(de, Vector2i((g.end / T - Vector2(0.5, 0.5)).ceil()) - de).intersection(tiles), 1)
 	_apply_rect(_grid, tiles)
 	_grid.label_step(1 << 62)
 	generation += 1
+
+func _mark_room(tiles: Rect2i, v: int) -> void:
+	for y in range(tiles.position.y, tiles.end.y):
+		for x in range(tiles.position.x, tiles.end.x):
+			_grid.solid[(y - _grid.region.position.y) * _grid.w + x - _grid.region.position.x] = v
 
 # ─── Grade ────────────────────────────────────────────────────────────────────
 
@@ -458,7 +473,7 @@ func landing(p: Vector2, who: NavAgent) -> Vector2:
 	for ring in range(0, 5):
 		for k in maxi(1, ring * 8):
 			var q := at + Vector2.from_angle(k * TAU / maxf(1.0, ring * 8.0)) * who.radius * ring
-			if walkable(q) and body_at(q, who.radius, who) == null:
+			if walkable(q, who.large) and body_at(q, who.radius, who) == null:
 				return q
 	return at
 
@@ -495,12 +510,31 @@ func nearest_free(p: Vector2, large := false) -> Vector2:
 	var c := _grid.free_near(cell_of(p), large)
 	return p if c == NONE else center_of(c)
 
+# Meia largura do corpo atravessada ao rumo a→b. `meio` = metade da pegada (NavAgent.meio);
+# ZERO = a da classe (pequeno ou grande)
+static func _raio(a: Vector2, b: Vector2, big: bool, meio: Vector2) -> float:
+	if meio == Vector2.ZERO:
+		return RADIUS_LARGE if big else RADIUS_SMALL
+	var n := (b - a).orthogonal().normalized().abs()
+	return maxf(n.dot(meio) - 0.5, 0.0)
+
+# Ponto do tile por onde passa o meio do corpo: o centro, afastado da parede do lado o que
+# a pegada passa do tile. Num vão de 2 tiles, um corpo de 32 px vai pelo meio do vão.
+func _ponto(g: Grid, c: Vector2i, meio: Vector2) -> Vector2:
+	var sobra := (meio - Vector2(T, T) * 0.5).max(Vector2.ZERO)
+	var p := center_of(c)
+	if sobra.x > 0.0:
+		p.x += sobra.x * (int(g.blocked(c.x - 1, c.y, false)) - int(g.blocked(c.x + 1, c.y, false)))
+	if sobra.y > 0.0:
+		p.y += sobra.y * (int(g.blocked(c.x, c.y - 1, false)) - int(g.blocked(c.x, c.y + 1, false)))
+	return p
+
 # Dá para ir reto de a até b com a largura do corpo
-func clear_line(a: Vector2, b: Vector2, large := false) -> bool:
+func clear_line(a: Vector2, b: Vector2, large := false, meio := Vector2.ZERO) -> bool:
 	if _grid == null:
 		return false
 	var t0 := Time.get_ticks_usec()
-	var ok := _grid.line_free(a, b, large, RADIUS_LARGE if large else RADIUS_SMALL)
+	var ok := _grid.line_free(a, b, large, _raio(a, b, large, meio))
 	_spent_usec += Time.get_ticks_usec() - t0
 	return ok
 
@@ -512,7 +546,7 @@ func budget_left() -> bool:
 # [] = sem grade, ou partida/destino fora dela.
 #  avoid: {tile: custo} (o trecho à frente de outro NPC): custo, não bloqueio;
 #  sem outra saída ainda passa por eles. Os pesos voltam logo depois.
-func find_path(from: Vector2, to: Vector2, large := false, avoid := {}) -> PackedVector2Array:
+func find_path(from: Vector2, to: Vector2, large := false, avoid := {}, meio := Vector2.ZERO) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	var g := _grid
 	if g == null:
@@ -523,22 +557,22 @@ func find_path(from: Vector2, to: Vector2, large := false, avoid := {}) -> Packe
 			old[c] = [g.small.get_point_weight_scale(c), g.large.get_point_weight_scale(c)]
 			g.small.set_point_weight_scale(c, old[c][0] * float(avoid[c]))
 			g.large.set_point_weight_scale(c, old[c][1] * float(avoid[c]))
-	out = _find(g, from, to, large, avoid)
+	out = _find(g, from, to, large, avoid, meio)
 	for c: Vector2i in old:
 		g.small.set_point_weight_scale(c, old[c][0])
 		g.large.set_point_weight_scale(c, old[c][1])
 	return out
 
 # Quem anda pela vila (NPC): mesma grade; fora dela vai reto até o destino
-func path(from: Vector2, to: Vector2, avoid := {}) -> PackedVector2Array:
+func path(from: Vector2, to: Vector2, avoid := {}, large := false, meio := Vector2.ZERO) -> PackedVector2Array:
 	if not covers(from) or not covers(to):
 		return PackedVector2Array([to])
-	return find_path(from, to, false, avoid)
+	return find_path(from, to, large, avoid, meio)
 
-func path_avoiding(from: Vector2, to: Vector2, costs: Dictionary) -> PackedVector2Array:
-	return path(from, to, costs)
+func path_avoiding(from: Vector2, to: Vector2, costs: Dictionary, large := false, meio := Vector2.ZERO) -> PackedVector2Array:
+	return path(from, to, costs, large, meio)
 
-func _find(g: Grid, from: Vector2, to: Vector2, large: bool, avoid: Dictionary) -> PackedVector2Array:
+func _find(g: Grid, from: Vector2, to: Vector2, large: bool, avoid: Dictionary, meio: Vector2) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	var t0 := Time.get_ticks_usec()
 	stat_queries += 1
@@ -564,7 +598,7 @@ func _find(g: Grid, from: Vector2, to: Vector2, large: bool, avoid: Dictionary) 
 			big = false
 	if not ids.is_empty():
 		var reached := ids[ids.size() - 1] == b
-		out = _smooth(g, from, ids, big, avoid)
+		out = _smooth(g, from, ids, big, avoid, meio)
 		if reached and not out.is_empty() and g.line_free(out[out.size() - 1], to, big, 0.0) \
 				and walkable(to, big):
 			out[out.size() - 1] = to
@@ -582,21 +616,20 @@ func _crosses(a: Vector2, b: Vector2, avoid: Dictionary) -> bool:
 	return false
 
 # Linha de visão gulosa: de cada ponto, pula até o tile mais longe que se vê
-func _smooth(g: Grid, from: Vector2, ids: Array[Vector2i], big: bool, avoid := {}) -> PackedVector2Array:
+func _smooth(g: Grid, from: Vector2, ids: Array[Vector2i], big: bool, avoid := {}, meio := Vector2.ZERO) -> PackedVector2Array:
 	var pts := PackedVector2Array()
 	var n := ids.size()
 	if n <= 1:
-		if n == 1 and from.distance_to(center_of(ids[0])) > T * 0.5:
-			pts.append(center_of(ids[0]))
+		if n == 1 and from.distance_to(_ponto(g, ids[0], meio)) > T * 0.5:
+			pts.append(_ponto(g, ids[0], meio))
 		return pts
-	var radius := RADIUS_LARGE if big else RADIUS_SMALL
 	var anchor := from
 	var anchor_i := 0
 	var last_ok := 0
 	var k := 1
 	while k < n:
-		var p := center_of(ids[k])
-		if k - anchor_i <= MAX_SKIP and g.line_free(anchor, p, big, radius) and not _crosses(anchor, p, avoid):
+		var p := _ponto(g, ids[k], meio)
+		if k - anchor_i <= MAX_SKIP and g.line_free(anchor, p, big, _raio(anchor, p, big, meio)) and not _crosses(anchor, p, avoid):
 			last_ok = k
 			k += 1
 			continue
@@ -608,11 +641,11 @@ func _smooth(g: Grid, from: Vector2, ids: Array[Vector2i], big: bool, avoid := {
 			last_ok = k
 			k += 1
 			continue
-		var q := center_of(ids[last_ok])
+		var q := _ponto(g, ids[last_ok], meio)
 		pts.append(q)
 		anchor = q
 		anchor_i = last_ok
-	var end := center_of(ids[n - 1])
+	var end := _ponto(g, ids[n - 1], meio)
 	if pts.is_empty() or pts[pts.size() - 1] != end:
 		pts.append(end)
 	return pts

@@ -126,17 +126,13 @@ func _ready() -> void:
 		var lugares: Array = meta.vagas[vaga]
 		for i in mini(lugares.size(), deles[vaga].size()):
 			_add_piece(deles[vaga][i][0] + "".join(lugares[i].slice(2)), Vector2(lugares[i][0], lugares[i][1]), deles[vaga][i][1])
-	nav = NavService.new()
-	nav.name = "RoomNav"
-	add_child(nav)
-	nav.setup_room(_floor, _solids)
+	_build_nav()
 	_people_root = Node2D.new()
 	_people_root.name = "People"
 	_people_root.position = -position     # position dos NPCs = mundo, como lá fora
 	_people_root.y_sort_enabled = true
 	add_child(_people_root)
 	if manager:
-		nav.register(manager.player.nav_body)
 		for id in manager.building_inside(str(building.get("id", ""))):
 			_spawn(id, false)
 		_add_quest_interacts()
@@ -244,6 +240,15 @@ func _add_piece(id: String, at: Vector2, donos := []) -> void:
 	add_child(p)
 	if manager and not p.lights().is_empty():
 		manager.world.day_night.lights.register_node(p, p.lights())   # velas e fogo
+
+# Grade da sala; o corpo do jogador entra nela
+func _build_nav() -> void:
+	nav = NavService.new()
+	nav.name = "RoomNav"
+	add_child(nav)
+	nav.setup_room(_floor, _solids)
+	if manager:
+		nav.register(manager.player.nav_body)
 
 # o corpo do jogador volta para a multidão lá de fora
 func _exit_tree() -> void:

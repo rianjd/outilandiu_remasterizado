@@ -16,6 +16,7 @@ const STUCK_TIME := 0.8
 const STUCK_DIST := 3.0
 
 var large := false
+var meio := Vector2.ZERO        # metade da pegada (corpo maior que um tile); ZERO = a da classe
 var path := PackedVector2Array()
 var goal := Vector2.INF
 var direct := false
@@ -27,6 +28,14 @@ var _stuck_from := Vector2.INF
 
 func _init(is_large := false) -> void:
 	large = is_large
+
+# Corpo com esta pegada: mais largo que um tile não entra em vão de 1 tile e passa pelo meio do de 2
+static func com_pegada(size: Vector2) -> NavAgent:
+	var a := NavAgent.new(size.x > NavService.T)
+	if a.large:
+		a.meio = size / 2.0
+	a.radius = maxf(size.x, 12.0)   # distância mínima até outro corpo
+	return a
 
 func reset() -> void:
 	path = PackedVector2Array()
@@ -50,7 +59,7 @@ func steer(nav: NavService, pos: Vector2, target: Vector2, delta: float) -> Vect
 	var stuck := _check_stuck(pos, delta)
 	if _los_left <= 0.0 or stuck:
 		_los_left = LOS_EVERY
-		direct = not stuck and nav.budget_left() and nav.clear_line(pos, target, large)
+		direct = not stuck and nav.budget_left() and nav.clear_line(pos, target, large, meio)
 		if direct:
 			path = PackedVector2Array()
 			goal = target
@@ -61,7 +70,7 @@ func steer(nav: NavService, pos: Vector2, target: Vector2, delta: float) -> Vect
 	if path.is_empty() or stuck or (moved and _repath_left <= 0.0) \
 			or (_repath_left <= 0.0 and goal.distance_to(target) > 2.0):
 		if nav.budget_left():
-			path = nav.find_path(pos, target, large)
+			path = nav.find_path(pos, target, large, {}, meio)
 			goal = target
 			_repath_left = REPATH + randf() * 0.2   # espalha os pedidos pelos quadros
 			if stuck and path.size() > 1 and pos.distance_to(path[0]) < REACH * 3.0:
@@ -331,7 +340,7 @@ func _replan_around(o: NavAgent) -> bool:
 					custo = AVOID_CELL if d < ENCOSTO else 2.0 if d < ENCOSTO * sqrt(2.0) else 0.0
 				costs[k] = maxf(float(costs.get(k, 0.0)), custo)
 	costs.erase(nav.cell_of(pos()))   # de onde saio não pesa
-	var np := nav.path_avoiding(pos(), goal, costs)
+	var np := nav.path_avoiding(pos(), goal, costs, large, meio)
 	if np.is_empty():
 		return false
 	var old := path

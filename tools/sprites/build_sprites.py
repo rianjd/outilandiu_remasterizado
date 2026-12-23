@@ -172,50 +172,15 @@ SPECS = {
             "death": {"derive": "death", "args": {"src": "idle_down", "back": 1, "seed": 11, "tint": (255, 150, 50)}, "fps": 8, "loop": False},
         },
     },
+    # Ogro, minotauro e esqueletos: tools/sprites/criaturas.py
     # Inimigos: arte bem pequena (~20 px); escala inteira 2x para não deformar
-    "ogre": {
-        "scale": 1.5,
-        "sources": {"sheet": ("images/enemies/ogre.png", (48, 48), 0)},
-        "anims": "creature_48",
-        "deoutline": True,
-    },
     "wolf": {
         "scale": 1.5,
         "sources": {"sheet": ("images/enemies/wolf.png", (48, 48), 0)},
         "anims": "creature_48",
         "deoutline": True,
     },
-    # Esqueletos (Skeletons Pack #1, assets_src/skeletons): 32 px, sem contorno; 1.5x = altura de humano
-    **{f"skeleton_{n}": {
-        "scale": 1.5,
-        "sources": {"sheet": (f"assets_src/skeletons/Skeletons/Skeleton_{n}-NoOutline.png", (32, 32), 24)},
-        "anims": "skeleton_32",
-    } for n in range(1, 5)},
 }
-
-
-def skeleton_32(sheet="sheet"):
-    """Folha 6x8: por direção uma linha parada (4 quadros) e uma andando (6).
-    Linhas: 0-1 costas/dir., 2-3 costas/esq., 4-5 frente, 6-7 frente/esq.
-    Sem ataque/dano/morte no pacote: derivados (investida, recuo, desfaz em pó)."""
-    r = lambda row, n: list(range(row * 6, row * 6 + n))
-    return {
-        "idle_down": {"src": sheet, "frames": r(4, 4), "fps": 5, "loop": True},
-        "idle_left": {"src": sheet, "frames": r(6, 4), "fps": 5, "loop": True},
-        "idle_right": {"mirror": "idle_left"},
-        "idle_up": {"src": sheet, "frames": r(2, 4), "fps": 5, "loop": True},
-        "walk_down": {"src": sheet, "frames": r(5, 6), "fps": 9, "loop": True},
-        "walk_left": {"src": sheet, "frames": r(7, 6), "fps": 9, "loop": True},
-        "walk_right": {"mirror": "walk_left"},
-        "walk_up": {"src": sheet, "frames": r(3, 6), "fps": 9, "loop": True},
-        "attack_down": {"derive": "lunge", "args": {"src": "idle_down", "dx": 0, "dy": 1}, "fps": 12, "loop": False},
-        "attack_left": {"derive": "lunge", "args": {"src": "idle_left", "dx": -1, "dy": 0}, "fps": 12, "loop": False},
-        "attack_right": {"mirror": "attack_left"},
-        "attack_up": {"derive": "lunge", "args": {"src": "idle_up", "dx": 0, "dy": -1}, "fps": 12, "loop": False},
-        "hurt_left": {"derive": "hurt", "args": {"src": "idle_left", "back": 1}, "fps": 12, "loop": False},
-        "hurt_right": {"mirror": "hurt_left"},
-        "death": {"derive": "death", "args": {"src": "idle_down", "seed": 5, "tint": (220, 214, 200)}, "fps": 8, "loop": False},
-    }
 
 
 def creature_48(sheet="sheet"):
@@ -241,7 +206,7 @@ def creature_48(sheet="sheet"):
     }
 
 
-ANIM_PRESETS = {"creature_48": creature_48, "skeleton_32": skeleton_32}
+ANIM_PRESETS = {"creature_48": creature_48}
 
 
 # ─── Processamento de imagem ─────────────────────────────────────────────────

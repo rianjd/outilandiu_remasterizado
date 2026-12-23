@@ -50,6 +50,98 @@ func _check_sprites() -> void:
 					missing.append("%s_%s" % [action, dir])
 		_check("  animações resolvem (%s)" % id, missing.is_empty(), missing)
 
+# Folha de inimigo com linha "right" própria (arma na mão certa) não é a esquerda
+# espelhada; quem só tem a esquerda, é. Origem: assets_src/criaturas/<id>.json; os
+# goblins (tools/sprites/goblins.py) têm sempre a sua
+func _check_lados() -> void:
+	for t in EnemyConfig.ENEMIES:
+		for id in EnemyConfig.ENEMIES[t].get("sprites", [t]):
+			var origem := "res://assets_src/criaturas/%s.json" % id
+			var goblin := str(id).begins_with("goblin_")
+			if not goblin and not FileAccess.file_exists(origem):
+				continue
+			var proprio: bool = goblin or (JSON.parse_string(FileAccess.get_file_as_string(origem)).rows as Array).any(func(r): return r[0] == "attack_right")
+			var chr := SpriteLibrary.load_character(id)
+			var fotos := ["attack_left", "attack_right"].map(func(a): return (chr.frames.get_frame_texture(a, 0) as AtlasTexture).get_image())
+			fotos[0].flip_x()
+			var espelho := true
+			for y in fotos[0].get_height():
+				for x in fotos[0].get_width():        # a cor de ponto transparente não conta (a importação mexe nela)
+					var c: Color = fotos[0].get_pixel(x, y)
+					espelho = espelho and (c == fotos[1].get_pixel(x, y) or c.a + fotos[1].get_pixel(x, y).a == 0.0)
+			_check("golpe para a direita (%s): %s" % [id, "linha própria" if proprio else "espelho da esquerda"], espelho != proprio)
+
+# Todo inimigo: o golpe dura o que a animação dura, o dano sai no quadro do acerto, e o
+# corpo fica até a morte acabar
+func _test_golpes(player: Player, spawner: Node) -> void:
+	_check_lados()
+	for t in EnemyConfig.ENEMIES:
+		player.health = player.max_health
+		player.is_noc = false
+		await get_tree().process_frame       # fora da física: ele se ajeita no chão livre antes de atacar
+		var e: Enemy = spawner.spawn_at(t, player.global_position + Vector2(14, 0), {"tag": "teste_golpe"})
+		e.attack_damage = 5.0 + player.stat_total("defense")
+		e.cfg = e.cfg.merged({"attack_rest": 1.0}, true)      # um golpe só, para medir
+		for i in 120:
+			if e.is_attacking:
+				break
+			await get_tree().process_frame
+		var fr := e.sprite.sprite_frames
+		var anim := String(e.sprite.animation)
+		var dura := SpriteLibrary.duration(fr, anim)
+		var acerto := SpriteLibrary.hit_time(fr, anim)
+		var t0 := Time.get_ticks_msec()
+		var hp := player.health
+		var visto := -1.0
+		var quem := ""
+		var de := [e.global_position, player.global_position]
+		while e.is_attacking and Time.get_ticks_msec() - t0 < 4000:
+			await get_tree().process_frame
+			if quem == "" and Time.get_ticks_msec() - t0 >= acerto * 1000.0:
+				quem = "a %.0f px (%.0f no começo; ele andou %.0f, eu %.0f)" % [e.global_position.distance_to(player.global_position), de[0].distance_to(de[1]), e.global_position.distance_to(de[0]), player.global_position.distance_to(de[1])]
+			if visto < 0.0 and player.health < hp:
+				visto = (Time.get_ticks_msec() - t0) / 1000.0
+		var real := (Time.get_ticks_msec() - t0) / 1000.0
+		_check("golpe de %s dura o que a animação dura" % t, anim.begins_with("attack") and absf(real - dura) < 0.12, "%s: %.2f s de %.2f s" % [anim, real, dura])
+		_check("golpe de %s tira vida no quadro do acerto" % t, absf(visto - acerto) < 0.12, "%.2f s de %.2f s, %s" % [visto, acerto, quem])
+		_check("golpe de %s sem virar a folha" % t, not e.sprite.flip_h)
+		e.set_physics_process(false)
+		e.take_damage(99999.0)
+		var morte := SpriteLibrary.duration(fr, "death")
+		await get_tree().create_timer(morte - 0.15).timeout
+		_check("morte de %s: o corpo fica até a animação acabar" % t, is_instance_valid(e) and e.modulate.a == 1.0 and e.sprite.animation == "death", "%.2f s" % morte)
+		if is_instance_valid(e):
+			e.queue_free()
+	player.health = player.max_health
+	player.is_noc = false
+
+# Corpo mais largo que um tile (ogro, minotauro): a pegada inteira cabe no caminho
+func _check_pegadas(nav: NavService, base: Vector2, rng: RandomNumberGenerator) -> void:
+	for t in EnemyConfig.ENEMIES:
+		var ag := NavAgent.com_pegada(EnemyConfig.ENEMIES[t].footprint)
+		if not ag.large:
+			continue
+		var rotas := 0
+		var pontos := 0
+		var raspa := 0
+		for i in 400:
+			if rotas >= 12:
+				break
+			var a := base + Vector2(rng.randf_range(-500, 500), rng.randf_range(-500, 500))
+			var b := base + Vector2(rng.randf_range(-500, 500), rng.randf_range(-500, 500))
+			if not nav.walkable(a, true) or not nav.walkable(b, true):
+				continue
+			nav._spent_usec = 0
+			var pts := nav.find_path(a, b, true, {}, ag.meio)
+			if pts.size() < 3 or not range(1, pts.size()).all(func(k): return nav._grid.ray_free(pts[k - 1], pts[k], true)):
+				continue              # sem passagem larga: vai pela estreita, raspando
+			rotas += 1
+			for k in range(1, pts.size() - 1):      # o 1º e o último ponto são os sorteados, colados onde for
+				for q in [Vector2(-1, 0), Vector2(1, 0)]:
+					pontos += 1
+					raspa += int(not nav.walkable(pts[k - 1] + q * (ag.meio.x - 1.0))) if k > 1 else 0
+		_check("caminho cabe a pegada: " + t, rotas > 0 and raspa <= pontos * 0.05, "%d rotas, %d de %d pontos raspam" % [rotas, raspa, pontos])
+
 # Modos de jogo e tabela de nascimento (data/world/nascimentos.json)
 func _check_nascimentos() -> void:
 	var tabela: Array = VillageConfig.modo("misterio").nascimentos
@@ -214,9 +306,9 @@ func _check_actions(player: Player) -> void:
 	_check("colher: gesto de colher", player.sprite.animation == &"harvest_right", player.sprite.animation)
 	player.is_attacking = false
 	plot.free()
-	for id in ["wolf", "ogre"]:
-		var fr := SpriteLibrary.load_character(id).frames
-		_check("golpe acerta no quadro da folha: " + id, is_equal_approx(SpriteLibrary.hit_time(fr, "attack_down"), 0.4), SpriteLibrary.hit_time(fr, "attack_down"))
+	for par in [["wolf", 0.4], ["ogre", 0.72], ["minotaur", 0.84]]:
+		var quando := SpriteLibrary.hit_time(SpriteLibrary.load_character(par[0]).frames, "attack_down")
+		_check("golpe acerta no quadro da folha: " + par[0], absf(quando - par[1]) < 0.01, quando)
 	_check_strike_times()
 
 # O dano do jogador cai no quadro do acerto, tenha a linha quantos quadros tiver
@@ -334,6 +426,7 @@ func _check_nav(world: Node, player: Player) -> void:
 			big_strict += 1
 	_check("caminho de corpo grande válido", big_n > 0 and big_bad == 0 and big_strict > 0,
 		"%d rotas (%d só por passagem larga), %d trechos ruins" % [big_n, big_strict, big_bad])
+	_check_pegadas(nav, base, rng)
 	# árvore em pé bloqueia o tile do tronco nos caminhos; cortada, libera
 	var tree: ChoppableTree = null
 	for t in get_tree().get_nodes_in_group("trees"):
@@ -499,6 +592,7 @@ func _run() -> void:
 			await get_tree().physics_frame
 		_check("bola de fogo causa dano ou mata", not is_instance_valid(e) or e.is_dead or e.health < hp2, "morto" if not is_instance_valid(e) else e.health)
 
+		await _test_golpes(player, spawner)
 		# Cajado: feitiço nível 2 saindo da ponta
 		player.collect_item(ItemConfig.ID.OAK_STAFF)
 		player.equip_item(ItemConfig.ID.OAK_STAFF)
