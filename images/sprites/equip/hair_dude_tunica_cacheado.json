@@ -563,51 +563,123 @@
   },
   "attack_bow_down": {
    "row": 56,
-   "frames": 4,
+   "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "times": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "hit": 4
   },
   "attack_bow_down_left": {
    "row": 57,
-   "frames": 4,
+   "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "times": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "hit": 4
   },
   "attack_bow_left": {
    "row": 58,
-   "frames": 4,
+   "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "times": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "hit": 4
   },
   "attack_bow_up_left": {
    "row": 59,
-   "frames": 4,
+   "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "times": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "hit": 4
   },
   "attack_bow_up": {
    "row": 60,
-   "frames": 4,
+   "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "times": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "hit": 4
   },
   "attack_bow_up_right": {
    "row": 61,
-   "frames": 4,
+   "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "times": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "hit": 4
   },
   "attack_bow_right": {
    "row": 62,
-   "frames": 4,
+   "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "times": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "hit": 4
   },
   "attack_bow_down_right": {
    "row": 63,
-   "frames": 4,
+   "frames": 6,
    "fps": 10,
-   "loop": false
+   "loop": false,
+   "times": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    1.0,
+    1.0
+   ],
+   "hit": 4
   },
   "attack_staff_down": {
    "row": 64,
