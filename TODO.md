@@ -6,6 +6,12 @@
 **Pronto pela metade, só nas cópias da máquina do trabalho (`~/.cache/outilandiu-agentes`, não vão para o GitHub):**
 - `criaturas` (branch criaturas, 02a70d9): ogro, minotauro, morte dos esqueletos e goblins ligados na mina, dano no quadro do acerto. Falta UM teste: "golpe de ogre tira vida no quadro do acerto" (o ogro fica parado a 39 px e não alcança o jogador).
 - `relacoes` (branch relacoes, 9033501): lore e tabela dos 25 povos (parte 1). Mostrar a grade ao usuário antes de seguir; faltam parte 2 (no jogo) e parte 3 (falas por espécie).
+  Grade: `~/.cache/outilandiu-backup/previas_23/relacoes.png`. Perguntas ao usuário (vale a primeira opção até ele responder):
+  1. Humano começa em -40 com vultari e pode virar amigo, ou nunca vira?
+  2. Só o draco é hostil. Quer um segundo povo hostil (sairia da capital)?
+  3. Fada e musgari não falam com mortais até um presente ou cuidado com a mata. Pode?
+  4. Ferrugem (Forjapreta) atende por gesto até a primeira troca, menos o líder. Pode?
+  5. O desprezo aos vultari vem de uma represa que a coroa antiga de Tharion fez e rompeu. Combina com a origem da capital?
 
 **Fila, nesta ordem (até 2 agentes por vez, sempre com prévia antes de arte):**
 1. Arco: refazer o tiro (em pé, corda sempre visível, um braço firme e o outro puxando); a corrida está aprovada.
