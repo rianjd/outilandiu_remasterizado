@@ -240,6 +240,17 @@ class Pix(Shape):
         return {p: 0.0 for p in self.cmap}
 
 
+class Tela(Shape):
+    """Pixels de saída exatos ((x, y) -> cor), sem passar pela escala: linha de 1 px (arco, corda, flecha)."""
+
+    def __init__(self, cmap, depth):
+        super().__init__(((0, 0, 0), (0, 0, 0)), depth, outline=False, shade=False)
+        self.cmap = cmap
+
+    def pixels(self):
+        return {p: 0.0 for p in self.cmap}
+
+
 def _out_px(p):
     """Pixel de saída em que cai um ponto solto (Dots)."""
     return tuple(math.floor((v + 0.5) * RES - 0.5) for v in p)
@@ -401,6 +412,12 @@ def legs(rig, pose):
                       pal["boots"], bias=0.05)
 
 
+# Tiro com arco (Rig.mira e draw_bow), em pixels de saída menos onde diz fração
+MIRA_ABRE = 30 / 90.0              # de frente a flecha sai a 30 graus da horizontal: na tela ela abre para o lado
+MIRA_DESCE = 1.0                   # quanto dessa subida ou descida aparece na tela
+MIRA_PUXA = 1.24                   # braço do arco esticado, em comprimentos de braço, do queixo à madeira
+MIRA_FLECHA = 2                    # a flecha passa logo acima da mão que segura a madeira
+ARCO_CURVA = 3                     # distância entre a madeira e a corda parada
 GRIP = 2.6                         # distância entre as duas mãos no cabo do machado de lenhador
 
 
@@ -533,6 +550,16 @@ class Rig:
             ar, br = math.radians(a), math.radians(b)
             d = (side * math.sin(br), -math.cos(ar) * math.cos(br), math.sin(ar) * math.cos(br))
             sleeve = pal["sleeve"] if "sleeve" in pal else pal["shirt"]
+            if "mira" in pose:      # arco: ombro, cotovelo e mão nos pontos da mira
+                m = self.mira(pose)
+                sh, elbow, hand = m[side]
+                self.capsule(sh, elbow, o["arm_r"], sleeve, group="arm%d" % side)
+                self.capsule(elbow, hand, o["arm_r"], sleeve, group="arm%d" % side)
+                hands[side], self.elbows[side] = hand, elbow
+                punho = self.ellipsoid(hand, (1.05, 1.05, 1.05), pal["skin"], bias=m["mao"][side], group="hand%d" % side)
+                if side > 0 and "solta" not in pose["mira"]:
+                    punho.ldir = (0.0, -0.95)     # sob o queixo: a sombra do rosto separa a mão dele
+                continue
             if "maos" in pose:      # duas mãos no cabo: o braço vai até onde a mão está nele
                 hand = self.hand_of(pose, side)
                 self.capsule(sh, hand, o["arm_r"], sleeve, group="arm%d" % side)
@@ -599,6 +626,8 @@ class Rig:
     def hand_of(self, pose, side=1):
         """Posição local da mão numa pose qualquer (mesma conta da montagem)."""
         o = self.o
+        if "mira" in pose:
+            return self.mira(pose)[side][2]
         if "maos" in pose:                    # a da frente onde a pose diz; a outra no mesmo cabo, GRIP para trás
             front = self.front_hand(pose)
             return front if side == pose.get("frente", 1) else add(front, mul(self.tool_dir(pose), -GRIP))
@@ -613,6 +642,46 @@ class Rig:
         """Mão mais perto da lâmina no cabo de duas mãos (x em ombros, y e z em braços)."""
         o, (x, y, z) = self.o, pose["maos"]
         return (x * o["shoulder"][0], o["shoulder"][1] + pose.get("bob", 0.0) + y * o["arm_len"], z * o["arm_len"])
+
+    def mira(self, pose):
+        """Tiro com arco, igual para toda espécie e direção: pontos locais do ombro, cotovelo e mão de
+        cada lado (-1 = mão do arco, 1 = mão da corda) e, na tela, madeira, corda e flecha.
+        De frente e de costas a flecha abre para o lado da mão do arco (MIRA_ABRE), e a corda parada
+        passa por fora da cabeça: assim tudo aparece. Os pontos não inclinam com o corpo: o arco
+        fica parado na tela enquanto a outra mão puxa e solta."""
+        o, m, F = self.o, pose["mira"], self.F0
+        fx, fz = (F.fwd[0], 0.0) if getattr(self, "side_view", False) else (F.fwd[0], F.fwd[2])
+        lado = 1.0 if (fx if abs(fx) > 0.1 else -F.right[0]) > 0 else -1.0
+        e = math.atan2(fz, abs(fx)) * MIRA_ABRE
+        zf, zl = math.sin(e), -F.right[2]                       # para a câmera: a frente e o lado da mão do arco
+        (ox, oy), r = o["shoulder"], o["head_r"]
+        centro = lambda v, k: (math.floor((v + k) * RES) + 0.5) / RES - k      # centro do pixel
+        tela = lambda x, y: (centro(x, FOOT[0]), -centro(-y, FOOT[1]))
+
+        def ponto(x, y, z):           # tela (x para a direita, y para cima, a partir do pé) -> local
+            w = (x, y + KZ * z, z)
+            return tuple(sum(a * b for a, b in zip(w, ax)) for ax in (self.F.right, self.F.up, self.F.fwd))
+        braco = ox * 0.5 + o["arm_len"] * MIRA_PUXA
+        queixo = (lado * math.cos(e) * ox * 0.5, min(oy, o["head_y"] - r * 0.95 + 0.6 - o["arm_r"]))      # o braço que puxa passa por baixo do rosto
+        y = queixo[1] - MIRA_DESCE * zf * braco
+        alto = max(0.0, o["head_y"] - y - (ARCO_BRACO - 1) / RES)      # do meio da cabeça à ponta de cima do arco
+        fora = math.sqrt(max(0.0, r * r - alto * alto)) + (ARCO_CURVA + (1 if zf > -0.1 else 3)) / RES
+        baixo, oy = m.get("baixo", 0.0) * oy, min(oy, queixo[1] + 0.3)
+        flecha = tela(lado * max(math.cos(e) * braco, fora), y - baixo)      # onde ela cruza a madeira
+        puxada = math.dist(flecha, (queixo[0], queixo[1] - baixo))
+        s = ((flecha[0] - queixo[0]) / puxada, (flecha[1] - queixo[1] + baixo) / puxada)
+        corda = ARCO_CURVA / RES
+        d = corda + (puxada - corda) * m.get("puxa", 0.0)        # quanto a corda está atrás da madeira
+        nock = tela(flecha[0] - s[0] * d, flecha[1] - s[1] * d)
+        solta = m.get("solta")
+        mao = nock if solta is None else tela(-lado * (ox + 1.2), queixo[1] - solta)      # aberta: atrás do ombro
+        zg = zf * o["arm_len"] * MIRA_PUXA + zl * 1.5
+        zc = -zl * 2.0 - zf * 1.5 if solta is not None else 3.0 if zf > -0.1 else zf * 3.0     # no queixo ela aparece; solta, volta ao seu lado
+        g, c = ponto(flecha[0], flecha[1] - MIRA_FLECHA / RES, zg), ponto(*mao, zc)
+        a, b = (ponto(-k * lado * ox * math.cos(e) * 0.55, oy + pose.get("bob", 0.0), -k * zl * ox * 0.6) for k in (-1, 1))
+        cotovelo = ponto(-lado * (ox + 1.2 + 0.8 * m.get("puxa", 0.0)), oy + 0.2 - (solta or 0.0) * 0.6, -zl * ox * 0.6 - 0.5 * zf)
+        return {-1: (a, _lerp(a, g, 0.5), g), 1: (b, cotovelo, c), "mao": {-1: 0.6 + abs(zg), 1: 1.4 if solta is not None else 0.6 if zf < -0.1 else 3.0}, "z": (zg, zc),
+                "lado": int(lado), "s": (s[0], -s[1]), "flecha": flecha, "nock": nock, "puxada": puxada}
 
     def tool_dir(self, pose):
         """Direção local do cabo de duas mãos: a da pose, girada na tela em volta da mão pelo
@@ -1159,7 +1228,8 @@ def _strike(steps, i):
 # do acerto são os de quando eram 4 quadros iguais: o ritmo do combate não muda.
 STRIKE = {"frames": 6, "times": [0.75, 0.85, 0.4, 0.9, 0.5, 0.6], "hit": 3}
 STAB = {"frames": 6, "times": [0.4, 0.6, 0.5, 1.1, 0.7, 0.7], "hit": 2}       # estocada: acerta ao esticar
-TIMING = {"attack": STRIKE, "attack_sword": STRIKE, "attack_staff": STRIKE, "chop": STRIKE, "attack_dagger": STAB}
+BOW = {"frames": 6, "times": [0.5, 0.5, 0.5, 0.5, 1.0, 1.0], "hit": 4}     # os 4 de antes tinham 1 cada e a flecha saía no 3º: aos mesmos 0,2 s
+TIMING = {"attack_bow": BOW, "attack": STRIKE, "attack_sword": STRIKE, "attack_staff": STRIKE, "chop": STRIKE, "attack_dagger": STAB}
 
 
 PUNCH_AHEAD = {"arm_r": (88, -45), "twist": 60}   # ombro gira e o braço cruza: o punho passa do corpo
@@ -1217,17 +1287,22 @@ def pose_dagger(i, rig):
     return _strike(steps, i)
 
 
+# Arco: ergue, encaixa a flecha, puxa, segura, solta, recolhe. "mira" (Rig.mira): "baixo" = quanto o
+# arco ainda está abaixo da linha do tiro, em alturas do ombro; "puxa" = corda, de parada (0) ao queixo (1); "solta" = a mão
+# aberta atrás do ombro, e quanto já desceu. Só os braços andam: tronco,
+# cabeça e pernas são os do parado, e o quadro serve também ao corpo ajustado à mão (reframe.SO_BRACO).
+BOW_STEPS = [
+    {"mira": {"baixo": 0.25, "puxa": 0.0}},
+    {"mira": {"puxa": 0.0, "flecha": True}},
+    {"mira": {"puxa": 0.5, "flecha": True}},
+    {"mira": {"puxa": 1.0, "flecha": True}},
+    {"mira": {"solta": 0.0}},
+    {"mira": {"baixo": 0.25, "solta": 3.0}},
+]
+
+
 def pose_bow(i, rig):
-    """Arco: ergue, puxa a corda, solta a flecha."""
-    steps = [
-        {"arm_r": (85, -5), "arm_l": (45, -45), "lean": -2, "aim": True, "leg_l": (1.0, 0), "leg_r": (-0.8, 0)},
-        {"arm_r": (90, -5), "arm_l": (40, -55), "lean": -3, "draw": True, "arrow": True, "aim": True,
-         "leg_l": (1.2, 0), "leg_r": (-1.0, 0)},
-        {"arm_r": (90, -5), "arm_l": (25, -10), "lean": 1, "trail": 0, "aim": True,
-         "leg_l": (1.2, 0), "leg_r": (-1.0, 0)},
-        {"arm_r": (50, 10), "arm_l": (20, 12), "lean": 0, "leg_l": (0.8, 0), "leg_r": (-0.6, 0)},
-    ]
-    return steps[i]
+    return dict(BOW_STEPS[i])
 
 
 # Bastão: as duas mãos erguem e descem; no impacto a ponta bate no chão à
@@ -1665,7 +1740,7 @@ GARMENTS["saiote"] = dict(arc=(0, 360), top="waist", hem=0.5, rt=0.9, rh=1.12, w
 # gorro colocado = manto de ceifador: até o chão, abre embaixo, capuz unido aos ombros,
 # ponta caída para trás e o alto do rosto na sombra
 GARMENTS["capuz_gorro"] = dict(GARMENTS["capuz"], hood="up", hem=0.12, rh=1.4, folds=12, reaper=True)
-CLOTH_N = {"idle": 2, "walk": 6, "run": 8, "dash": 2, "attack": 6, "attack_bow": 4, "hurt": 2, "swim": 4, "chop": 6, "plant": 4}
+CLOTH_N = {"idle": 2, "walk": 6, "run": 8, "dash": 2, "attack": 6, "hurt": 2, "swim": 4, "chop": 6, "plant": 4}
 
 
 def cloth_motion(action, i, n=None):
@@ -2269,51 +2344,68 @@ def draw_blade(it):
 
 
 
+def _risca(cmap, a, b, cor):
+    """Reta de 1 px entre dois pixels, de canto a canto."""
+    n = max(abs(b[0] - a[0]), abs(b[1] - a[1])) or 1
+    for k in range(n + 1):
+        cmap[(math.floor(a[0] + (b[0] - a[0]) * k / n + 0.5), math.floor(a[1] + (b[1] - a[1]) * k / n + 0.5))] = cor
+
+
+ARCO_BRACO = 7                     # linhas da madeira acima e abaixo da flecha
+
+
+def arco_mirando(rig, pose, it):
+    """O arco em pé no pixel: madeira na mão do arco, corda (reta, ou em V até a mão que puxa) e flecha."""
+    m, mira, wood = rig.mira(pose), pose["mira"], it["wood"]
+    tela = lambda p: (math.floor((FOOT[0] + p[0]) * RES), math.floor((FOOT[1] - p[1]) * RES))
+    (x, y), nock, lado, (zg, zc) = tela(m["flecha"]), tela(m["nock"]), m["lado"], m["z"]
+    madeira, corda = {}, {}
+    for t in range(-ARCO_BRACO, ARCO_BRACO + 1):
+        c = x - lado * round(ARCO_CURVA * (t / ARCO_BRACO) ** 2)
+        if abs(t) < ARCO_BRACO - 1:
+            madeira[(c + lado, y + t)] = wood[1]
+        madeira[(c, y + t)] = it["tips"] if "tips" in it and abs(t) == ARCO_BRACO else wood[0]
+    parada = x - lado * ARCO_CURVA
+    for k in (-1, 1):
+        _risca(corda, (parada, y + k * (ARCO_BRACO - 1)), nock if mira.get("puxa") else (parada, y), it.get("string", (232, 224, 204)))
+    rig.out += [Tela(madeira, zg + 0.3), Tela(corda, (zg if "solta" in mira else max(zg, zc) if zc > 0 else (zg + zc) / 2) + 0.2)]
+    if mira.get("flecha"):
+        n, flecha = round(m["puxada"] * RES) + 3, {}
+        _risca(flecha, nock, (nock[0] + round(m["s"][0] * n), nock[1] + round(m["s"][1] * n)), it.get("shaft", WOOD)[0])
+        pts = list(flecha)
+        flecha.update(dict.fromkeys(pts[1:3], (236, 236, 236)))     # penas
+        flecha.update(dict.fromkeys(pts[-2:], STEEL[2]))
+        rig.out.append(Tela(flecha, zg + 1.4))
+
+
 def draw_bow(it):
     def fn(rig, pose):
-        aim = pose.get("aim")
-        # atirando: arco na mão direita (a esquerda puxa a corda);
-        # parado/andando/correndo: SEMPRE na mão esquerda, baixo, apontado pro chão
-        bow_side = 1 if aim else -1
-        g = rig.hands[bow_side]
+        if "mira" in pose:
+            arco_mirando(rig, pose, it)
+            return
+        # parado/andando/correndo: baixo, apontado pro chão, inclina junto com o balanço do braço
+        g = rig.hands[-1]
         wood, string = it["wood"], it.get("string", (232, 224, 204))
-        if not aim:      # segue a mão; inclina junto com o balanço do braço
-            rest = rig.hand_of({}, bow_side)
-            sw = g[2] - rest[2]
-            g = add(g, (0.0, 0.0, 0.4))
-            u = _norm((0.0, -0.3 + 0.07 * sw, 1.0))
-            w = _norm((0.0, 1.0, 0.3 - 0.07 * sw))
-            if "elbow" in pose and pose.get("lean", 0) >= 10:   # correndo: balança muito, mesma altura
-                k = math.sin(math.radians(pose.get("arm_l", (0, 0))[0]))
-                g = (g[0], rest[1] + 1.2, rest[2] + 0.6 + 3.2 * k)
-                u = _norm((0.0, -0.3 + 0.35 * k, 1.0))
-                w = _norm((0.0, 1.0, 0.3 - 0.35 * k))
-        if pose.get("aim"):      # atirando: arco de pé, de frente para o alvo, curva e corda para o arqueiro
-            u = _norm((-0.12, 1.0, 0.0))
-            w = (0.0, 0.0, -1.0)
-        bend = 0.45 if aim else 1.0           # atirando: curva rasa, a madeira fica na mão e não atrás dela
-        tips = [add(g, mul(u, 4.6 * s), mul(w, 2.4 * bend)) for s in (1, -1)]
-        mids = [add(g, mul(u, 2.6 * s), mul(w, 0.8 * bend)) for s in (1, -1)]
-        gap = 1.15 if pose.get("aim") else 0.0     # a mão (do corpo) aparece segurando no meio
+        rest = rig.hand_of({}, -1)
+        sw = g[2] - rest[2]
+        g = add(g, (0.0, 0.0, 0.4))
+        u = _norm((0.0, -0.3 + 0.07 * sw, 1.0))
+        w = _norm((0.0, 1.0, 0.3 - 0.07 * sw))
+        if "elbow" in pose and pose.get("lean", 0) >= 10:   # correndo: balança muito, mesma altura
+            k = math.sin(math.radians(pose.get("arm_l", (0, 0))[0]))
+            g = (g[0], rest[1] + 1.2, rest[2] + 0.6 + 3.2 * k)
+            u = _norm((0.0, -0.3 + 0.35 * k, 1.0))
+            w = _norm((0.0, 1.0, 0.3 - 0.35 * k))
+        tips = [add(g, mul(u, 4.6 * s), mul(w, 2.4)) for s in (1, -1)]
+        mids = [add(g, mul(u, 2.6 * s), mul(w, 0.8)) for s in (1, -1)]
         for s in (0, 1):
-            rig.capsule(add(g, mul(u, gap * (1 if s == 0 else -1))), mids[s], 0.75, wood, bias=0.25, group="bow")
+            rig.capsule(g, mids[s], 0.75, wood, bias=0.25, group="bow")
             rig.capsule(mids[s], tips[s], 0.65, wood, bias=0.25, group="bow")
         if it.get("tips"):
             rig.dots(tips, it["tips"], bias=0.3)
-        nock = rig.hands[-bow_side] if pose.get("draw") else add(g, mul(w, 2.4 * bend))
-        pts = []
-        for a, b in ((tips[0], nock), (nock, tips[1])):
-            for k in range(9):
-                pts.append(_lerp(a, b, k / 8))
-        rig.dots(pts, string, bias=0.24)
-        if pose.get("arrow"):
-            head = add(g, (0, 0, 2.2))
-            rig.capsule(nock, head, 0.35, it.get("shaft", WOOD), bias=0.27, outline=False)
-            rig.dots([head, add(head, (0, 0.6, -0.4)), add(head, (0, -0.6, -0.4))], STEEL[2], bias=0.28)
-        if pose.get("trail") is not None:
-            streaks(rig, g, 10.0, _trail_colors(it), n=1, skip=2.0)
-            streaks(rig, add(g, (0, 0.8, 0)), 5.0, _trail_colors(it), n=2, spacing=2.6, skip=0.5)
-    fn.lado = lambda pose: 1 if pose.get("aim") else -1      # a mão que o segura (same_hand.lado)
+        nock = add(g, mul(w, 2.4))
+        rig.dots([_lerp(a, b, k / 8) for a, b in ((tips[0], nock), (nock, tips[1])) for k in range(9)], string, bias=0.24)
+    fn.lado = lambda pose: -1      # sempre na mesma mão: a do escudo (same_hand.lado)
     return fn
 
 
@@ -4531,7 +4623,7 @@ def species_actions(spec):
         acts += [("attack", 6, 12, False, pose_punch),
                  ("attack_sword", 6, 12, False, pose_sword),
                  ("attack_dagger", 6, 16, False, pose_dagger),
-                 ("attack_bow", 4, 10, False, pose_bow),
+                 ("attack_bow", 6, 10, False, pose_bow),
                  ("attack_staff", 6, 10, False, pose_staff)]
     else:
         acts.append(("attack", 4, 12, False, spec["attack"]))

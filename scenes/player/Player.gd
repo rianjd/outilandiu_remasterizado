@@ -35,8 +35,8 @@ const ARROW_RANGE := Vector2(110.0, 320.0)
 const ARROW_POWER := Vector2(0.7, 1.6)
 const ARROW_SIZE := 0.6                       # arte menor que a de antes
 const BOW_CHARGE_TIME := 0.9
-const BOW_HOLD_FRAME := 1                     # corda puxada
-const BOW_RELEASE_FRAME := 2
+const BOW_RELEASE_FRAME := 2                  # a flecha sai; a folha pode dizer outro ("hit")
+const BOW_ARROW_LINE := 2.0                   # a flecha passa isto acima da mão que segura a madeira
 
 @onready var sprite: AnimatedSprite2D     = $AnimatedSprite2D
 @onready var hunger_timer: Timer          = $HungerTimer
@@ -756,7 +756,7 @@ func _update_charge(delta: float) -> void:
 		sprite.play(name)
 		sprite.frame = f
 	_place_charge_glow()
-	var hold := BOW_HOLD_FRAME if _bow_charge else CHARGE_HOLD_FRAME
+	var hold := _bow_release_frame() - 1 if _bow_charge else CHARGE_HOLD_FRAME
 	if sprite.frame >= hold:                  # segura a energia na mão / a corda puxada
 		sprite.pause()
 		sprite.frame = hold
@@ -809,6 +809,10 @@ func _release_arrow(dir: Vector2, k: float) -> void:
 		_aim.visible = false
 	_shoot_arrow(dir, k)
 
+# Quadro em que a flecha sai (o anterior é a corda puxada)
+func _bow_release_frame() -> int:
+	return int(sprite.sprite_frames.get_meta(SpriteLibrary.HITS_META, {}).get(str(sprite.animation), BOW_RELEASE_FRAME))
+
 # Atira a flecha já (sem puxar: k baixo); usado ao soltar o clique e pelos testes
 func _shoot_arrow(dir: Vector2 = Vector2.ZERO, k: float = 0.3) -> void:
 	is_attacking = true
@@ -816,7 +820,7 @@ func _shoot_arrow(dir: Vector2 = Vector2.ZERO, k: float = 0.3) -> void:
 	dir = (dir if dir != Vector2.ZERO else _dir_vector()).normalized()
 	_face_now(dir)
 	_play_anim(_anim(ItemConfig.WEAPON_KINDS["bow"].anim), true)
-	sprite.frame = BOW_RELEASE_FRAME
+	sprite.frame = _bow_release_frame()
 	var arrow := Fireball.new()
 	arrow.art = "flecha"
 	arrow.direction = SpriteLibrary.dir_name(dir)
@@ -831,6 +835,9 @@ func _shoot_arrow(dir: Vector2 = Vector2.ZERO, k: float = 0.3) -> void:
 	arrow.caster = self
 	arrow.position = position + dir * 10.0
 	arrow.height = body_height * 0.55
+	var hand := SpriteLibrary.hand_at(sprite.sprite_frames, "off", str(sprite.animation), sprite.frame)
+	if not hand.is_empty():               # a arte sai da madeira do arco e entra na linha do tiro
+		arrow.exit_from = Vector2(hand[0], hand[1] - BOW_ARROW_LINE) - dir * 10.0 + Vector2(0, arrow.height)
 	get_parent().add_child(arrow)
 	$SwordSound.pitch_scale = 2.0
 	$SwordSound.play()

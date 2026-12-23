@@ -46,10 +46,10 @@ def _montado(rig, action, d, pose):
     return pose, shapes, C.render(shapes), 2 if d in C.HAND_BEHIND and pose.get("prev") else 0
 
 
-def _render(rig, action, d, pose, item_fn=None, angs=None):
-    """(corpo, item) na direção d; angs = giros que o item pode ter (sem eles, todos)."""
+def _render(rig, action, d, pose, item_fn=None):
+    """(corpo, item) na direção d."""
     pose, shapes, body, sobra = _montado(rig, action, d, pose)
-    item = item_fn and _item(rig, item_fn, pose, shapes, body, rig.o.get("flat"), sobra, angs or ANGLES)
+    item = item_fn and _item(rig, item_fn, pose, shapes, body, rig.o.get("flat"), sobra)
     rig.mirror = False
     if d == "right" and rig.side_view:
         body = body.transpose(FLIP)
@@ -57,23 +57,9 @@ def _render(rig, action, d, pose, item_fn=None, angs=None):
     return body, item
 
 
-def giro_da_mira(rig, action, d, poses, item_fn):
-    """O giro único dos quadros em que o arco mira: escolhido quadro a quadro, ele virava na mão."""
-    soma = dict.fromkeys(ANGLES, 0.0)
-    for p in poses:
-        q, _, body, sobra = _montado(rig, action, d, p)
-        head = _head_mask(rig, body)
-        for ang in ANGLES:
-            soma[ang] += _custo(rig, item_fn, q, body, head, ang, rig.o.get("flat"), sobra)[0]
-    rig.mirror = False
-    return min(ANGLES, key=soma.get)
-
-
 def linha(rig, action, d, poses, item_fn):
-    """[(corpo, item), ...] da linha: quem mira gira junto; os outros quadros, cada um por si."""
-    mira = [p for p in poses if p.get("aim")]
-    giro = mira and [giro_da_mira(rig, action, d, mira, item_fn)]
-    return [_render(rig, action, d, p, item_fn, giro if p.get("aim") else None) for p in poses]
+    """[(corpo, item), ...] da linha."""
+    return [_render(rig, action, d, p, item_fn) for p in poses]
 
 
 ANGLES = [0] + [s * k for k in range(6, 181, 6) for s in (1, -1)]
@@ -101,14 +87,18 @@ def _custo(rig, item_fn, pose, body, head, ang, flat, upright):
     return hit and hit + abs(ang) * rig.turn_cost, ex
 
 
-def _item(rig, item_fn, pose, shapes, body, flat, upright=0, angs=ANGLES):
+def _item(rig, item_fn, pose, shapes, body, flat, upright=0):
     """Regra global dos itens de mão (arma e efeito):
     - na frente do corpo quando a mão está na frente do tronco (senão o corpo o cobre);
     - nunca por cima da cabeça/cabelo: gira o item em volta da mão, na tela, pelo
       menor ângulo que o tira dela, sem deitar o golpe para trás (backward)."""
+    if "mira" in pose:      # arco mirando: em pé e na mão por construção. Só cabeça, tronco e braços o cobrem:
+        ex = turned(rig, item_fn, pose, 0, flat)      # asa, capa e cabeleira ficam atrás, senão somem madeira e corda
+        firme = [s for s in shapes if str(s.group).rstrip("-1") in ("head", "body", "arm", "hand")]
+        return C._diff(C.render(firme), C.render(firme + ex))
     head = _head_mask(rig, body)
     best = None
-    for ang in angs:
+    for ang in ANGLES:
         hit, ex = _custo(rig, item_fn, pose, body, head, ang, flat, upright)
         if not ex:
             return Image.new("RGBA", body.size, (0, 0, 0, 0))
@@ -163,7 +153,8 @@ def layered(rig, ex, shapes, body, side=1):
     return C.render(ex) if front else C._diff(body, C.render(shapes + ex))
 
 
-def items(sid, spec):
+def items(sid, spec, linhas=None):
+    """Refaz as camadas do que vai na mão; linhas = só estas (sem elas, todas)."""
     rig = spec["make"](1)
     fns = {a: f for a, n, fps, loop, f in C.species_actions(spec)}
     for key, it in C.ITEMS.items():
@@ -178,7 +169,7 @@ def items(sid, spec):
         off = (m["anchor"][0] - C.FOOT_PX[0], m["anchor"][1] - C.FOOT_PX[1])
         draw = C.DRAWERS[it["kind"]](it)
         for row, a in m["anims"].items():
-            if row == "death":
+            if row == "death" or linhas is not None and row not in linhas:
                 continue
             action, d = _dir_of(row)
             if action not in fns:
