@@ -1,10 +1,8 @@
 extends Node
-# Tomadas do teaser, gravadas do jogo de verdade. Cada linha de TOMADAS é uma tomada; refazer
-# uma é mudar a linha dela e gravar só ela:
-#   QUAIS=abre_01,ogro godot --path . --fixed-fps 60 \
-#     --write-movie saida.avi res://tests/Teaser.tscn -- --saves-dir=<pasta>
-# O filme sai do tamanho do projeto: grave com um override.cfg temporário na raiz (não vai para
-# o commit) com display/window/size/viewport_width=2560 e viewport_height=1440.
+# Tomadas do teaser, gravadas do jogo de verdade. Cada linha de ABRE e TOMADAS é uma tomada;
+# refazer uma é mudar a linha dela e gravar só ela. Passo a passo em docs/TEASER_PASSOS.md:
+#   python tests/teaser.py grava <pasta> abre_01,ogro
+# (tests/teaser.py abre o Godot com --write-movie e o override.cfg temporário do tamanho certo.)
 # Entre uma tomada e outra a tela fica MARCA (carregando); tests/teaser.py corta por essa cor,
 # monta na batida da música e põe os textos.
 # Duração em BATIDAS da música (75 bpm: 0,8 s, 48 quadros). Golpe, explosão e tombo caem nos
@@ -95,6 +93,10 @@ func _run() -> void:
 	cam = Camera2D.new()
 	world.add_child(cam)
 	cam.make_current()
+	if OS.get_environment("LUGARES") != "":
+		await _lugares()
+		get_tree().quit()
+		return
 	var todas := ABRE.keys() + TOMADAS.keys()
 	var quais := OS.get_environment("QUAIS").split(",", false)
 	for nome in (quais if not quais.is_empty() else todas):
@@ -110,6 +112,11 @@ func _grava(nome: String) -> void:
 	world.day_night.set_hour(t.get("hora", 11.0))
 	_calados = true
 	_treme = 0.0
+	# nada da tomada anterior passa para esta: cada uma sai igual em qualquer ordem
+	seed(7)
+	player.visible = true
+	player.run_toggled = false
+	player._run_blend = 0.0
 	player.set_physics_process(false)
 	player.is_attacking = false
 	player.take_damage_filter = func(_d): return false
@@ -125,6 +132,7 @@ func _grava(nome: String) -> void:
 	else:
 		await call("_arma_" + nome)
 	quadro.call(0)
+	player._update_water()               # quem nadou na anterior já está em terra
 	for i in 4: await get_tree().process_frame
 	print("TOMADA ", nome, " ", n)
 	for i in n:
@@ -209,6 +217,10 @@ func _bicho(tipo: String, p: Vector2, arte := "", vida := 1.0) -> Enemy:
 # Em que quadro o golpe acertou (a vida somada dos inimigos caiu)
 var _vidas := -1.0
 func _anota(nome: String, i: int) -> void:
+	if ABRE.has(nome) and not ABRE[nome].has("sobe"):      # prova de que o jogador não sai do lugar
+		var p: Vector2 = get_viewport().get_canvas_transform() * player.global_position
+		var s := player.sprite
+		print("PASSO %s %d %s %.3f %.2f %.2f" % [nome, i, s.animation, s.frame + s.frame_progress, p.x, p.y])
 	var v := 0.0
 	for b in _bichos:
 		if is_instance_valid(b):
@@ -465,9 +477,6 @@ func _noite(i: int) -> void:
 	var k := i / 96.0
 	_olha(VELMORA + Vector2(lerpf(-270, 210, k), lerpf(-96, -128, k)), _zoom(2.0, 2.5, k))
 
-func _solta_noite() -> void:
-	player.visible = true
-
 # ─── Conversa ────────────────────────────────────────────────────────────────
 
 const FALA_EM := Vector2(9195, 8846)      # a fada dos cogumelos
@@ -509,11 +518,15 @@ func _conversa(i: int) -> void:
 	_quem.face_at(player.global_position)
 	_quem._play("idle")
 	world.npc_manager.dialogue._side = 2   # respostas embaixo, sem tapar ninguém
+	for n in world.npc_manager.npcs.values():      # ninguém passa por trás do balão
+		n.modulate.a = 1.0 if n == _quem else 0.0
 	var k := _suave(i, 96)
 	_olha(FALA_EM + Vector2(lerpf(-26, 14, k), -26), _zoom(3.3, 4.8, k))
 
 func _solta_conversa() -> void:
 	world.npc_manager.dialogue.close()
+	for n in world.npc_manager.npcs.values():
+		n.modulate.a = 1.0
 	get_tree().root.content_scale_size = Vector2i(TELA)
 
 # ─── Mapa a pena ─────────────────────────────────────────────────────────────
@@ -582,3 +595,69 @@ func _arma_fim() -> void:
 func _fim(i: int) -> void:
 	var k := i / 144.0
 	_olha(LUA + Vector2(0, lerpf(20, -60, k)), _zoom(1.9, 1.3, k))
+
+# ─── Procurar lugar para a abertura ──────────────────────────────────────────
+# LUGARES="mata,6424,12648;praia,32664,26280,m": em volta de cada ponto acha até 2 faixas onde
+# dá para correr 130 px sem bater nem passar atrás de árvore ("m" = com água perto) e
+# fotografa cada uma de dia (11h) e de noite (19h30, com tocha) em FOTOS/<nome>_<n>_<hora>.jpg.
+# A linha "LUGAR" traz o centro, que é o campo "em" de ABRE.
+const FAIXA := 130.0
+
+func _lugares() -> void:
+	player.set_physics_process(false)
+	_capa.visible = false
+	for item in OS.get_environment("LUGARES").split(";", false):
+		var p: PackedStringArray = item.split(",")
+		world.day_night.freeze_hour = 11.0
+		world.day_night.set_hour(11.0)
+		await _vai(Vector2(float(p[1]), float(p[2])))
+		for i in 4: await get_tree().physics_frame
+		var bons := _faixas(player.global_position, p.size() > 3)
+		for n in bons.size():
+			print("LUGAR ", p[0], "_", n, " Vector2(", bons[n].x, ", ", bons[n].y, ")")
+			for h in [11.0, 19.5]:
+				world.day_night.freeze_hour = h
+				world.day_night.set_hour(h)
+				await _vai(bons[n])
+				_veste("dude", [101] if h < 12.0 else [101, 120])
+				_abre(12, {"em_t": 6.0, "dura": 0.5, "em": bons[n]})
+				_cala()
+				for k in 6: await get_tree().process_frame
+				await RenderingServer.frame_post_draw
+				get_viewport().get_texture().get_image().save_jpg("%s/%s_%d_%d.jpg" % [OS.get_environment("FOTOS"), p[0], n, int(h)])
+
+func _faixas(c: Vector2, agua: bool) -> Array:
+	var espaco: PhysicsDirectSpaceState2D = world.get_world_2d().direct_space_state
+	var pecas: Array = world.work_spots.get_children().filter(func(n): return n is Node2D)
+	var achados := []
+	for gy in range(-420, 420, 8):
+		for gx in range(-460, 400, 20):
+			var a := c + Vector2(gx, gy)
+			var meio := a + Vector2(FAIXA / 2, 0)
+			var livre := true
+			for k in 7:                      # water_depth: > 0 é terra, < 0 é água, em tiles
+				var w: float = world.streamer.water_depth(a + Vector2(FAIXA * k / 6.0, 0))
+				if w < 0.6 or (agua and w > 3.2): livre = false
+			if not livre or (agua and world.streamer.water_depth(meio + Vector2(0, 75)) > -1.5 \
+					and world.streamer.water_depth(meio - Vector2(0, 90)) > -1.5):
+				continue
+			var q := PhysicsShapeQueryParameters2D.new()
+			q.shape = ChunkStreamer.rect_shape(Vector2(FAIXA, 12))
+			q.transform = Transform2D(0, meio - Vector2(0, 3))
+			q.collision_mask = 1
+			q.exclude = [player.get_rid()]
+			if not espaco.intersect_shape(q, 1).is_empty(): continue
+			var nota := 0.0                  # coisa bonita atrás soma; coisa na frente tapa o jogador
+			for n in pecas:
+				var d: Vector2 = n.position - meio
+				if absf(d.x) > 190 or absf(d.y) > 210: continue
+				var arv: bool = n is ChoppableTree
+				if d.y < -4 and d.y > -110: nota += 2.0 if arv else 1.2
+				elif d.y >= 0 and absf(d.x) < 105 and d.y < (125 if arv else 45): nota -= 5.0
+				elif d.y >= 0 and d.y < 170: nota += 1.0
+			if nota > 0: achados.append([minf(nota, 14.0) + randf(), meio])
+	achados.sort_custom(func(x, y): return x[0] > y[0])
+	var bons := []
+	for s in achados:
+		if bons.size() < 2 and bons.all(func(b): return b.distance_to(s[1]) > 200): bons.append(s[1])
+	return bons
