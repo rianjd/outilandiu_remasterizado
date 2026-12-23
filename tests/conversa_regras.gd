@@ -76,6 +76,7 @@ func perguntas() -> void:
 		for d in mgr.living(str(a.get("vila", "brasa"))):
 			var n := npc_de(d.id)
 			n.state.trust = 20
+			n.state.relation_to_player = 40      # do que é da terra só se fala com quem é aceito (Relacoes)
 			GameData.knows.clear()
 			if id in ids(fl._perguntas(n, mgr.context(n))):
 				soltas.append([a.id, d.id])

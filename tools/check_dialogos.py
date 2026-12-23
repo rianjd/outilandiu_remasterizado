@@ -25,7 +25,9 @@ for _n in GENTE.values():
 VARS = {"{o}", "{player}", "{name}", "{role_label}", "{item}", "{qty}", "{village}", "{pedido}", "{healer_name}", "{bond_name}", "{bond_kind}",
         "{about_name}", "{about_role}", "{mem_enemy}", "{mem_place}", "{mem_when}", "{mem_name}", "{mem_said}", "{mem_item}", "{other}", "{me}",
         # laços: data/dialogue/lacos.json
-        "{outro}", "{Outro}", "{do_outro}", "{ao_outro}", "{teu}", "{Teu}", "{ele}", "{Ele}", "{dele}", "{x}", "{anos}", "{nome}", "{oficio}", "{lugar}", "{assunto}"}
+        "{outro}", "{Outro}", "{do_outro}", "{ao_outro}", "{teu}", "{Teu}", "{ele}", "{Ele}", "{dele}", "{x}", "{anos}", "{nome}", "{oficio}", "{lugar}", "{assunto}",
+        # povos: conversa.json
+        "{muitos}"}
 HORA = {r"\bbom dia\b(?!\?| é| a )": {"dawn", "day"}, r"\bboa noite\b": {"night"}, r"\bboa tarde\b": {"dusk", "day"}}
 # palavra que muda com o sexo de quem fala
 # adjetivo de quem fala; depois destas palavras é de outra pessoa, e com "?" é do jogador

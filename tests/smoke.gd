@@ -718,6 +718,7 @@ func _run() -> void:
 	preload("res://tests/conversa_regras.gd").new(_check, world.npc_manager).roda()
 	preload("res://tests/fluxo_regras.gd").new(_check, world.npc_manager).roda()
 	preload("res://tests/lacos_regras.gd").new(_check, world.npc_manager).roda()
+	preload("res://tests/povos_regras.gd").new(_check, world.npc_manager).roda()
 	await _check_hold(world, player)
 
 	# Streaming: vai para o outro lado do mapa e volta; a árvore derrubada continua toco
@@ -1939,10 +1940,16 @@ func _check_npcs(world: Node, player: Player) -> void:
 		var pl = mgr.player
 		var g: VillagerNpc = mgr.force_spawn(gdef, pl.global_position + Vector2(30, 0))
 		g.fight_target = pl
+		# outros guardas podem já estar atrás dele, e mais perto: escoltam os 2 mais próximos
+		var atras: Array = jus._chasers()
+		atras.sort_custom(func(a, b): return a.global_position.distance_to(pl.global_position) < b.global_position.distance_to(pl.global_position))
+		var vez := atras.find(g)
 		var ok_s: bool = jus.surrender()
 		_check("rendição: aceita, guarda escolta e ninguém ataca",
-			ok_s and jus.escorting() and g.escort_to != Vector2.INF and g.fight_target == null
-			and not mgr.player_hostile_to(g))
+			ok_s and jus.escorting() and vez >= 0 and atras.slice(0, 2).all(func(x): return x.escort_to != Vector2.INF)
+			and atras.slice(2).all(func(x): return x.escort_to == Vector2.INF)
+			and atras.all(func(x): return x.fight_target == null and not mgr.player_hostile_to(x)), [vez, atras.size()])
+		g = atras[0]
 		var hq: String = mgr.hq_of(npc.def.village)
 		if hq != "":
 			var hq_door: Vector2 = mgr.door_of(hq)
@@ -2049,7 +2056,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 	npc.def.role = "merchant"
 	player.money = 20
 	var pots0: int = player.item_count(ItemConfig.ID.HEALTH_POTION)
-	var pot_price := ShopConfig.buy_price(ItemConfig.ID.HEALTH_POTION, npc.def.village)
+	var pot_price := Relacoes.preco(mgr, npc.def, ItemConfig.ID.HEALTH_POTION, true)
 	var stock0 := int(mgr.shop_stock(npc).get(ItemConfig.ID.HEALTH_POTION, 0))
 	_check("comércio: comprar poção", mgr.shop_buy(npc, ItemConfig.ID.HEALTH_POTION) and player.money == 20 - pot_price
 		and player.item_count(ItemConfig.ID.HEALTH_POTION) == pots0 + 1

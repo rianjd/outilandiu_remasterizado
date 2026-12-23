@@ -205,14 +205,9 @@ func _room_leader() -> VillagerNpc:
 	return null
 
 func _fled() -> void:
-	var vid := _vid
-	for g in _escorts:
-		g.say(mgr._line_or(g, "guard_escort_fled", ["Fugiu! Peguem!", "Volte aqui!"]), 2.5)
-	mgr.record_event("escort_fled", {"village": vid}, player.global_position)
-	mgr.add_rep(vid, "fled_escort")
+	var guardas := _escorts.duplicate()
 	_end_escort()
-	mgr.resume_hostility(vid, NpcManager.HOSTILE_KILL_MS)
-	get_tree().call_group("hud", "show_message", "Você fugiu da escolta! Os guardas estão atrás de você.", 3.0)
+	mgr.escort_fled(_vid, guardas)
 
 func _end_escort() -> void:
 	for g in _escorts:

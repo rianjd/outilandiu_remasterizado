@@ -78,7 +78,7 @@ func open(who: VillagerNpc) -> void:
 	manager.on_talked(npc)
 	PlayerLog.add("talk", {"npc": npc.def.id})
 	_conversa.fala = r
-	_npc_says(r.text)
+	_responde(r)
 	await _wait(_reply_gap(r.text))
 	if seq == _seq and _alive():
 		_show_options(r.next)
@@ -111,7 +111,7 @@ func choose(i: int) -> void:
 		return
 	var r := manager.run_topic(npc, str(t.id))
 	manager.flow.segue(npc, _conversa, r)
-	_npc_says(r.text)
+	_responde(r)
 	if r.end:
 		close()
 		return
@@ -148,6 +148,13 @@ func _spoken(text: String) -> float:
 
 func _reply_gap(text: String) -> float:
 	return clampf(0.5 + text.length() / 40.0, 0.7, 2.2)
+
+# Fala, ou o gesto de quem não fala: vai na legenda, que só aparece sem balão em foco
+func _responde(r: Dictionary) -> void:
+	_npc_says(r.text)
+	if str(r.get("gesto", "")) != "":
+		SpeechBubble.focus = []
+		Caption.say(r.gesto)
 
 func _npc_says(text: String) -> void:
 	_last_npc_text = text
@@ -268,6 +275,7 @@ func _process(delta: float) -> void:
 		_place_box()
 		_idle += delta
 		if _idle > IDLE_TIMEOUT:
+			manager.flow.largou(npc, _no_meio, "calou")
 			close()
 
 func _input(event: InputEvent) -> void:

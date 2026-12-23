@@ -120,6 +120,11 @@ static func _one(key: String, want, env: Dictionary) -> bool:
 	# not_<condição>: o contrário dela
 	if key.begins_with("not_"):
 		return not _one(key.trim_prefix("not_"), want, env)
+	# <valor>_min e <valor>_max: qualquer número do contexto
+	for lim in ["_min", "_max"]:
+		if key.ends_with(lim) and env.has(key.trim_suffix(lim)):
+			var v := float(env[key.trim_suffix(lim)])
+			return v >= float(want) if lim == "_min" else v <= float(want)
 	# genérico: valor do contexto igual (ou dentro da lista)
 	if not env.has(key):
 		return false

@@ -31,6 +31,8 @@ var assuntos: Array = []          # na ordem do arquivo
 var respostas: DialogueReplies
 var fluxo: DialogueFlux            # o Fluxo: o que se descobre e se pergunta
 var lacos: DialogueBonds           # a gente dele (casal, família, amigos)
+var povos: DialoguePovos           # a relação entre os povos (presente, verdade, sinais...)
+var de_missao := {}                # fatos de que alguma missão precisa: nunca bloqueados
 
 func _init(manager: NpcManager, topicos: DialogueTopics) -> void:
 	mgr = manager
@@ -44,6 +46,20 @@ func _init(manager: NpcManager, topicos: DialogueTopics) -> void:
 	respostas = DialogueReplies.new(self, topicos)
 	lacos = DialogueBonds.new(self)
 	fluxo = DialogueFlux.new(self, topicos)
+	povos = DialoguePovos.new(self)
+	_fatos_de(QuestDB.all().values())
+
+# Junta os fatos citados em condições e efeitos das missões
+func _fatos_de(o) -> void:
+	if o is Array:
+		for x in o:
+			_fatos_de(x)
+	elif o is Dictionary:
+		for k in o:
+			if k in ["knows", "not_knows", "fact"]:
+				for f in (o[k] if o[k] is Array else [o[k]]):
+					de_missao[str(f)] = true
+			_fatos_de(o[k])
 
 # ─── Carga: o formato curto dos dados vira tópicos comuns ────────────────────
 
@@ -193,6 +209,9 @@ func abre(npc: VillagerNpc) -> Dictionary:
 	var ctx := mgr.context(npc)
 	var m := _materia(npc, ctx)
 	# com assunto, só um cumprimento: pergunta dele não pode ficar no ar
+	var mudo := povos.gesto(npc, ctx, "oi") if m.text == "" else ""
+	if mudo != "":              # não fala com quem é de fora: um gesto, na legenda
+		return m.merged({"gesto": mudo})
 	var oi := escolhe(textos.cumprimentos.filter(func(v): return m.text == "" or v.tipo == "cumprimento"), ctx, npc)
 	if m.text == "":
 		m = {"text": "", "next": m.next, "tipo": oi.v.tipo, "sobre": oi.v.get("sobre", [])}
@@ -207,8 +226,9 @@ func _materia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	var m := _m_missao(npc, ctx)
 	if not m.is_empty() or str(ctx.relation) == "rival":
 		return NADA if m.is_empty() else m
-	for f in [_m_ferido, _m_promessa, _m_largou, _m_feito, _m_testemunho, _m_vila, fluxo.lenda, lacos.materia, _m_historia, _m_boato, _m_depois]:
-		m = f.call(npc, ctx)
+	for f in [["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", _m_feito], ["missao", _m_testemunho], ["aviso", _m_vila],
+			["lugar", fluxo.lenda], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]:
+		m = f[1].call(npc, ctx) if Relacoes.pode(ctx, f[0]) else {}
 		if str(m.get("text", "")) != "":
 			return m
 	return NADA
@@ -316,12 +336,16 @@ func _conta(npc: VillagerNpc, ctx: Dictionary, papel: String) -> Dictionary:
 # O que o jogador ainda não sabe e este NPC contaria: por ter visto ("fonte") ou
 # por gostar de comentar ("boato")
 func _novos(npc: VillagerNpc, ctx: Dictionary, papeis: Array) -> Array:
-	return assuntos.filter(func(a): return _cabe(a, npc, ctx) and not a.puxa.is_empty() \
+	return assuntos.filter(func(a): return _cabe(a, npc, ctx) and not a.puxa.is_empty() and _conta_isso(a, ctx) \
 		and (not DialogueRules.check(a.base, ctx) or Discovery.de_outra_vida(str(a.id))) \
 		and papeis.any(func(p): return a.has(p) and DialogueRules.check(a[p], ctx)))
 
 static func _cabe(a: Dictionary, npc: VillagerNpc, ctx: Dictionary) -> bool:
 	return str(a.get("vila", npc.def.village)) == npc.def.village and DialogueRules.check(a.get("requer", {}), ctx)
+
+# Do que é da terra só se fala com quem é aceito; fato de que uma missão precisa, com qualquer um
+func _conta_isso(a: Dictionary, ctx: Dictionary) -> bool:
+	return Relacoes.pode(ctx, "lugar") or de_missao.has(str(a.id))
 
 func _conta_fato(npc: VillagerNpc, ctx: Dictionary, a: Dictionary) -> Dictionary:
 	var texto := _texto(a.puxa, ctx, npc)
@@ -350,7 +374,7 @@ func capitulo(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 		return {}
 	for h in historias_de(npc):
 		var n := int(onde.get(h.id, {}).get("cap", 0))
-		if n < h.capitulos.size():
+		if n < h.capitulos.size() and Relacoes.pode(ctx, "oficio" if str(h.grupo) == "oficio" else "vida"):
 			var c: Dictionary = h.capitulos[n]
 			return {"h": h, "n": n, "c": c} if DialogueRules.check(c.requer, ctx) else {}
 	return {}
@@ -422,7 +446,7 @@ func segue(npc: VillagerNpc, conversa: Dictionary, r: Dictionary) -> void:
 		r.sobre = conversa.get("fala", NADA).sobre
 	if r.next.is_empty() and not bool(r.get("end", false)) and not conversa.has("devolveu"):
 		var ctx := mgr.context(npc)
-		var d := respostas.devolve(r, npc, ctx) if str(ctx.relation) != "rival" else {}
+		var d := respostas.devolve(r, npc, ctx) if str(ctx.relation) != "rival" and not ctx.fechado else {}
 		if not d.is_empty():
 			conversa["devolveu"] = true
 			r.text = (str(r.text) + " " + mgr.fala(npc, d.text)).strip_edges()
@@ -456,20 +480,27 @@ func menu(npc: VillagerNpc, conversa := {}) -> Array:
 	var out := missoes(npc, ctx)
 	if bool(ctx.request_ready):
 		out.append(mgr.topics().get_topic("entregar"))
-	if n < paciencia(npc) and str(ctx.relation) != "rival":
-		out.append_array(lacos.menu(npc, ctx))
+	var aguenta := paciencia(npc) - int(ctx.fala_curta)
+	if n < aguenta and str(ctx.relation) != "rival":
+		out.append_array(povos.menu(npc, ctx))
+		if Relacoes.pode(ctx, "vida"):
+			out.append_array(lacos.menu(npc, ctx))
 		out.append_array(_convite(npc, ctx))
-		out.append_array(fluxo.pergunta(npc, ctx))
+		if not ctx.fechado:
+			out.append_array(fluxo.pergunta(npc, ctx))
 		out.append_array(_perguntas(npc, ctx))
-		out.append_array(mgr.person_ask_options(npc))
-		if n > 0 and not (bool(ctx.player_name_known) and bool(ctx.introduced)):
+		if not ctx.fechado:
+			out.append_array(mgr.person_ask_options(npc))
+		if n > 0 and not ctx.fechado and not (bool(ctx.player_name_known) and bool(ctx.introduced)):
 			out.append(mgr.topics().get_topic("my_name"))
 	out.append_array(raiz.filter(func(t): return not bool(t.get("service", false)) \
 		and npc.state.asked_today_n(str(t.id), int(ctx.today)) == 0 and (bool(t.get("por_dia", false)) or not npc.state.asked.has(str(t.id)))))
 	out = out.filter(func(t): return not usados.has(str(t.id)))
 	# sem nada melhor para perguntar, puxa conversa sobre a vila (se ele tiver o que contar)
-	if out.is_empty() and not usados.has("novidade") and n < paciencia(npc) and str(ctx.relation) != "rival" and not _novos(npc, ctx, ["fonte", "boato"]).is_empty():
+	if out.is_empty() and not usados.has("novidade") and n < aguenta and str(ctx.relation) != "rival" and not _novos(npc, ctx, ["fonte", "boato"]).is_empty():
 		out = [mgr.topics().get_topic("novidade")]
+	elif out.is_empty() and n < aguenta and str(ctx.relation) != "rival":
+		out = povos.lado(npc, ctx)
 	return out.slice(0, MENU_MAX) \
 		+ raiz.filter(func(t): return bool(t.get("service", false)))
 
@@ -499,7 +530,7 @@ func _perguntas(npc: VillagerNpc, ctx: Dictionary) -> Array:
 	var sabe: Array = GameData.knows.keys()
 	var out: Array = []
 	for a in assuntos:
-		if _cabe(a, npc, ctx) and DialogueRules.check(a.base, ctx):
+		if _cabe(a, npc, ctx) and _conta_isso(a, ctx) and DialogueRules.check(a.base, ctx):
 			var t := _camada(npc, ctx, a)
 			if not t.is_empty():
 				out.append([sabe.find(a.id), t])
@@ -523,6 +554,8 @@ func _camada(npc: VillagerNpc, ctx: Dictionary, a: Dictionary) -> Dictionary:
 func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 	if fio.begins_with("laco:"):
 		return lacos.responde(npc, ctx, fio)
+	if fio.begins_with("povo:"):
+		return povos.responde(npc, ctx, fio)
 	match fio:
 		"capitulo": return _conta_capitulo(npc, ctx, capitulo(npc, ctx))
 		"novidade": return _conta_fato(npc, ctx, _novos(npc, ctx, ["fonte", "boato"])[0])
@@ -546,10 +579,14 @@ func saida(npc: VillagerNpc) -> String:
 	return mgr.dita(npc, str(fixo(textos.saidas, mgr.context(npc), npc).get("text", "")))
 
 func despedida(npc: VillagerNpc) -> String:
-	return mgr.fala(npc, _texto(textos.despedidas, mgr.context(npc), npc))
+	var ctx := mgr.context(npc)
+	return "" if ctx.fechado else mgr.fala(npc, _texto(textos.despedidas, ctx, npc))
 
-# O jogador saiu andando; no meio de uma resposta, ele se lembra disso depois
-func largou(npc: VillagerNpc, no_meio: bool) -> String:
+# O jogador saiu andando ("andou") ou ficou calado ("calou"); no meio de uma resposta, ele se
+# lembra disso depois
+func largou(npc: VillagerNpc, no_meio: bool, como := "andou") -> String:
 	if no_meio:
 		npc.state.flags["largou"] = true
-	return mgr.fala(npc, _texto(textos.largou, mgr.context(npc), npc))
+	var ctx := mgr.context(npc)
+	PlayerLog.add("largou", {"npc": npc.def.id, "como": como, "no_meio": no_meio})
+	return "" if ctx.fechado or como == "calou" else mgr.fala(npc, _texto(textos.largou, ctx, npc))
