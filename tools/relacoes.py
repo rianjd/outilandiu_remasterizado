@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Relações entre povos (data/world/relacoes.json; história em docs/lore/RELACOES_ENTRE_POVOS.md).
+  .venv/bin/python tools/relacoes.py              confere a tabela e diz os totais
+  .venv/bin/python tools/relacoes.py grade.png    desenha a grade: linha fala, coluna é de quem se fala
+O check_dados.py chama confere()."""
+import collections
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARQ = os.path.join(ROOT, "data", "world", "relacoes.json")
+FALAS = ("livre", "curta", "gesto", "silencio")
+GUARDAS = ("nada", "olha", "segue", "barra")
+VALE = ("pessoa", "povo")
+
+
+def le():
+    return json.load(open(ARQ, encoding="utf-8"))
+
+
+def valor(d, de, para):
+    """a mesma conta do jogo: mesma espécie, senão o par escrito, senão o temperamento de quem fala"""
+    if de == para:
+        return d["regras"]["mesma_especie"]
+    par = next((p for p in d["pares"] if (p["de"], p["para"]) == (de, para)), None)
+    return par["valor"] if par else d["temperamentos"][d["povos"][de]["temperamento"]]["valor"]
+
+
+def confere(d, racas, cidades, oficios, itens):
+    """lista de (tipo, onde, texto). cidades: vila -> espécie única que mora nela"""
+    out = []
+
+    def um_de(v, validos, tipo, onde):
+        out.extend((tipo, onde, x) for x in (v if isinstance(v, list) else [v]) if x not in validos)
+
+    regras, temps, povos, tons, eventos = d["regras"], d["temperamentos"], d["povos"], d["tons"], d["acontecimentos"]
+    cabe = range(regras["minimo"], regras["maximo"] + 1)
+    for falta in racas ^ set(povos):
+        out.append(("povo sem relação ou que não existe", falta, ""))
+    um_de(list(regras["aliases"].values()), racas, "espécie que não existe", "aliases")
+    de = [f["de"] for f in d["faixas"]]
+    if de != sorted(set(de)) or de[0] > regras["minimo"] or not all(f["cumprimento"] and f["assuntos"] and f["preco"] > 0 and "serve" in f for f in d["faixas"]):
+        out.append(("faixas fora de ordem ou incompletas", "faixas", de))
+    if regras["aviso_espera"] <= 0:
+        out.append(("aviso sem tempo de sair", "regras", regras["aviso_espera"]))
+    for k, c in d["chaves"].items():
+        um_de(c["vale"], VALE, "alcance que não existe", k)
+    for k, t in temps.items():
+        um_de(t["tom"], tons, "tom que não existe", k)
+        um_de(t["fala"], FALAS, "jeito de falar que não existe", k)
+        um_de(t["guarda"], GUARDAS, "guarda que não existe", k)
+        um_de(t["valor"], cabe, "valor fora da régua", k)
+        um_de(t["destrava"], d["chaves"], "chave que não existe", k)
+        um_de(t["porta_voz"], oficios, "papel que não existe", k)
+        if t["percebe"] <= 0 or t["ganho"] <= 0 or t["perda"] <= 0 or not t["jeito"]:
+            out.append(("temperamento incompleto", k, ""))
+        # quem expulsa ou não fala sempre tem com quem falar e um jeito de abrir a porta
+        if (t["avisos"] > 1 or t["fala_min"] > regras["minimo"]) and not (t["porta_voz"] and t["destrava"] and "porta_voz" in regras["sempre"]):
+            out.append(("povo fechado sem saída", k, ""))
+    for k, p in povos.items():
+        um_de(p["temperamento"], temps, "temperamento que não existe", k)
+        um_de(p.get("interpretes", []), povos, "espécie que não existe", k)
+        um_de(p.get("presente", []), itens, "item que não existe", k)
+        if not (p["nome"] and p["muitos"]):
+            out.append(("povo sem nome", k, ""))
+        if p["cidade"] and cidades.get(p["cidade"]) != k:
+            out.append(("cidade de outro povo", k, p["cidade"]))
+        t = temps[p["temperamento"]]
+        if (t["avisos"] > 1 or t["fala_min"] > regras["minimo"]) and not (p.get("acesso") and p.get("interpretes") and p.get("presente")):
+            out.append(("povo fechado sem saída", k, "falta acesso, interpretes ou presente"))
+    vistos = collections.Counter((p["de"], p["para"]) for p in d["pares"])
+    for p in d["pares"]:
+        onde = "%s -> %s" % (p["de"], p["para"])
+        um_de([p["de"], p["para"]], povos, "espécie que não existe", onde)
+        um_de(p["tom"], tons, "tom que não existe", onde)
+        um_de(p["evento"], set(eventos) | {""}, "acontecimento que não existe", onde)
+        um_de(p["valor"], cabe, "valor fora da régua", onde)
+        if p["de"] == p["para"] or vistos[p["de"], p["para"]] > 1:
+            out.append(("par repetido ou consigo mesmo", onde, ""))
+        if not 0 < len(p["porque"]) <= 120:
+            out.append(("par sem razão, ou razão comprida", onde, p["porque"]))
+        if p.get("teto", regras["maximo"]) < p["valor"]:
+            out.append(("teto abaixo do valor", onde, p["teto"]))
+    for k, e in eventos.items():
+        um_de(list(e["lados"]), povos, "espécie que não existe", k)
+        if not (e["fato"] and e["era"]):
+            out.append(("acontecimento incompleto", k, ""))
+        for p in d["pares"]:      # quem lembra do acontecimento tem o seu lado contado, ou o outro tem
+            if p["evento"] == k and p["de"] not in e["lados"] and p["para"] not in e["lados"]:
+                out.append(("acontecimento que nenhum dos dois conta", k, "%s -> %s" % (p["de"], p["para"])))
+    for p in d["provas"]:
+        um_de(p["evento"], eventos, "acontecimento que não existe", p["id"])
+        um_de([p["melhora"]] + p["aos_olhos_de"] + p["quem_sabe"], povos, "espécie que não existe", p["id"])
+        if set(p["aos_olhos_de"]) & set(p["quem_sabe"]) or not p["titulo"]:
+            out.append(("prova que o próprio ouvinte já sabe", p["id"], ""))
+    return out
+
+
+# ─── Grade ───────────────────────────────────────────────────────────────────
+
+# vermelho <-> azul com cinza no meio: lê igual para quem não separa vermelho de verde
+PASSOS = [(-99, "#a51d24", "Não suporta"), (-34, "#e0565a", "Malvisto"), (-19, "#f3b3b1", "Pé atrás"), (-5, "#e6e6e6", "Tanto faz"),
+          (6, "#b3cff2", "Simpatia"), (20, "#5b93dc", "Quer bem"), (35, "#1f56a8", "Irmãos")]
+TINTA, TINTA2, FUNDO = "#191919", "#595959", "#ffffff"
+CEL, ESQ, TOPO, MARGEM = 45, 312, 385, 36
+SEM_VOZ = {"gesto": ": por gesto", "silencio": ": não responde"}
+
+
+def grade(d, saida):
+    from PIL import Image, ImageDraw, ImageFont
+
+    def fonte(tam, forte=False):
+        return ImageFont.truetype("DejaVuSans%s.ttf" % ("-Bold" if forte else ""), tam)
+
+    def cor(v):
+        return [c for de, c, _ in PASSOS if v >= de][-1]
+
+    temps, povos = d["temperamentos"], d["povos"]
+    ordem = sorted(povos, key=lambda k: (temps[povos[k]["temperamento"]]["valor"], povos[k]["temperamento"], k))
+    nome = {k: povos[k]["nome"].capitalize() for k in povos}
+    teto = {(p["de"], p["para"]) for p in d["pares"] if "teto" in p}
+    n, lado = len(ordem), CEL * len(ordem)
+    larg, fim = ESQ + lado + MARGEM, TOPO + lado
+    metade = (n + 1) // 2
+    im = Image.new("RGB", (larg, fim + 340 + metade * 46 + 20), FUNDO)
+    dr = ImageDraw.Draw(im)
+    dr.text((MARGEM, 28), "Como cada povo trata os outros", TINTA, fonte(52, True))
+    dr.text((MARGEM, 100), "Leia pela linha: o povo da esquerda sobre o povo de cima.", TINTA2, fonte(32))
+    for i, k in enumerate(ordem):
+        y = TOPO + i * CEL
+        dr.text((ESQ - 14, y + CEL // 2), nome[k], TINTA, fonte(35), anchor="rm")
+        w = Image.new("L", (240, CEL), 0)
+        ImageDraw.Draw(w).text((4, CEL // 2), nome[k], 255, fonte(35), anchor="lm")
+        im.paste(TINTA, (ESQ + i * CEL, TOPO - 246), w.rotate(90, expand=True))
+        for j, o in enumerate(ordem):
+            x = ESQ + j * CEL
+            if k == o:
+                dr.line((x + 12, y + CEL - 13, x + CEL - 13, y + 12), "#b0b0b0", 3)
+                continue
+            dr.rounded_rectangle((x + 1, y + 1, x + CEL - 2, y + CEL - 2), 4, cor(valor(d, k, o)))
+            if (k, o) in teto:
+                dr.ellipse((x + 14, y + 14, x + CEL - 15, y + CEL - 15), FUNDO, TINTA, 3)
+    y = fim + 40
+    passo = (larg - 2 * MARGEM) // len(PASSOS)
+    for i, (_, c, t) in enumerate(PASSOS):
+        x = MARGEM + i * passo
+        dr.rounded_rectangle((x, y, x + passo - 6, y + 52), 6, c)
+        dr.text((x + passo // 2 - 3, y + 78), t, TINTA, fonte(27), anchor="mm")
+    y += 128
+    dr.ellipse((MARGEM + 4, y + 4, MARGEM + 32, y + 32), FUNDO, TINTA, 4)
+    dr.text((MARGEM + 52, y + 18), "Não se batem: melhora só até certo ponto, nunca amizade.", TINTA, fonte(32), anchor="lm")
+    y += 88
+    dr.text((MARGEM, y), "Com qualquer forasteiro", TINTA, fonte(40, True))
+    y += 68
+    for i, k in enumerate(ordem):
+        x, yy = MARGEM + (i // metade) * (larg // 2), y + (i % metade) * 46
+        dr.text((x, yy), nome[k], TINTA, fonte(32, True))
+        t = temps[povos[k]["temperamento"]]
+        dr.text((x + 232, yy), t["nome"] + SEM_VOZ.get(t["fala"], ""), TINTA2, fonte(32))
+    im.save(saida)
+    print(saida, im.size)
+
+
+if __name__ == "__main__":
+    dados = le()
+    print("%d povos, %d temperamentos, %d pares escritos (%d com teto), %d acontecimentos, %d provas" % (
+        len(dados["povos"]), len(dados["temperamentos"]), len(dados["pares"]), sum("teto" in p for p in dados["pares"]),
+        len(dados["acontecimentos"]), len(dados["provas"])))
+    if len(sys.argv) > 1:
+        grade(dados, sys.argv[1])

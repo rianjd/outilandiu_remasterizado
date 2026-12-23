@@ -2,6 +2,8 @@
 
 Extensão da Bíblia do Mundo (Volume I). Este arquivo registra espécies/povos conhecidos e rumores persistentes. Nem toda raça existe em todo lugar; nem todo povo aceita ser estudado.
 
+Como cada povo trata os outros, e por quê: `RELACOES_ENTRE_POVOS.md`.
+
 ## Princípios
 - Espécie != cultura. Dois assentamentos da mesma espécie podem ser inimigos.
 - Nenhuma raça é “boa” ou “má” por padrão.

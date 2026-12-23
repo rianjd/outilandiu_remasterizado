@@ -99,7 +99,8 @@ MAPAS = {"nodes", "actors", "vars", "places", "convos", "quest", "quest_node", "
          "match", "player_has", "knows_event_min", "knows_event_max", "var_min", "var_max", "add_var", "set_var", "set", "add",
          "fatos", "volta", "rede", "lacos", "routines", "biomas", "tipos", "dentro", "simples", "lembrancas", "geral", "notas", "pontes", "convites", "padrao", "pedido", "equip",
          "descoberta", "conhecimento", "conexao",
-         "especies", "nomes", "varia"}
+         "especies", "nomes", "varia",
+         "chaves", "temperamentos", "povos", "tons", "acontecimentos", "lados", "aliases"}
 TIPOS = {  # nome do campo -> tipos aceitos, em qualquer arquivo
     "id": (str,), "x": (int, float), "y": (int, float), "radius": (int, float), "qty": (int,), "text": (str, list), "label": (str, list), "title": (str,),
     "place": (str,), "from": (int, float, str), "to": (int, float, str), "weight": (int, float), "kind": (str,), "desde": (int,), "mem": (list, str), "mora": (bool,),
@@ -395,6 +396,14 @@ def mundo():
     um_de(list(ARQ["data/world/guia.json"]["dentro"]), PONTOS | set(CASAS), "lugar que não existe", "guia")
 
 
+def povos():
+    """quem trata quem de que jeito: tools/relacoes.py"""
+    import relacoes
+    cidades = {v: l.get("especie") for v, l in ARQ["data/world/nascimentos.json"]["lugares"].items()}
+    for x in relacoes.confere(ARQ["data/world/relacoes.json"], RACAS, cidades, OFICIOS, NUM_ITENS):
+        acha(*x)
+
+
 def falas():
     import check_dialogos          # referência, variável, hora, gênero, laços (idade, família, lembrança)
     check_dialogos.dados()
@@ -441,7 +450,7 @@ def mapa():
 
 
 def main():
-    for parte in (ids, campos, gente, casas, condicoes, missoes, mundo, cores, falas, mapa):
+    for parte in (ids, campos, gente, casas, condicoes, missoes, mundo, povos, cores, falas, mapa):
         try:
             parte()
         except (KeyError, TypeError, ValueError, AttributeError) as e:      # o dado está tão errado que a conferência não anda

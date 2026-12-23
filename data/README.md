@@ -6,6 +6,7 @@ Depois de mexer em qualquer coisa: `python3 tools/check_dados.py` (tem que dar 0
 |---|---|
 | `npcs/<cidade>.json`, `npcs/race_*.json`, `npcs/familias.json` | a gente. O arquivo é só organização: vale o `village` de cada um |
 | `world/lacos.json` | quem é ligado a quem |
+| `world/relacoes.json` | como cada povo trata os outros (`docs/lore/RELACOES_ENTRE_POVOS.md`; `tools/relacoes.py` confere e desenha a grade) |
 | `world/routines.json` | o que cada ofício faz a cada hora, e em que lugar |
 | `world/boatos.json`, `events.json`, `guia.json`, `races.json`, `ambiente.json`, `ruas.json` | regras do mundo |
 | `quests/` | missões (`docs/prompts/ia_missoes.md`); `_ativas.json` diz quais estão ligadas |
