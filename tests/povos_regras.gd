@@ -5,7 +5,7 @@ extends "res://tests/memoria_regras.gd"
 const POCAO := ItemConfig.ID.HEALTH_POTION
 
 func regras() -> Array:
-	return [valores, melhora, faixas, fechada, reacoes, noticia, barra, escolta, passe, missao, outra_vida, encontros]
+	return [valores, melhora, faixas, fechada, reacoes, noticia, barra, escolta, passe, missao, verdades, outra_vida, encontros]
 
 func roda() -> void:
 	var era := [GameData.player_species, GameData.player_village]
@@ -115,15 +115,22 @@ func fechada() -> void:
 	var ab: Dictionary = mgr.flow.abre(f)
 	ck.call("povos: fada não responde a forasteiro, só um gesto", mgr.context(f).fechado and ab.text == "" and ab.gesto != "", ab)
 	ck.call("povos: e não solta fala na rua", mgr.bark_line(f) == "")
+	mgr.dialogue.open(f)
+	var leg: Caption = mgr.get_tree().get_first_node_in_group(Caption.GROUP)
+	var na_legenda: Array = (leg._queue + [leg._now]).map(func(e): return str(e.get("text", "")))
+	ck.call("povos: o gesto sai na legenda, sem balão", SpeechBubble.focus.is_empty() and not f.bubble.showing()
+		and na_legenda.any(func(t): return t != "" and mgr.flow.textos.povos.gestos.silencio.oi.any(func(g): return g.begins_with(t))), na_legenda)
+	mgr.dialogue.close()
 	var lider := mgr.force_spawn(mgr.leader_of("eterna"), centro("eterna") + Vector2(60, 0))
 	ck.call("povos: o porta-voz fala com qualquer um", not mgr.context(lider).fechado and mgr.flow.abre(lider).text != "")
 	mgr.player.collect_item(ItemConfig.ID.ERVA_LUAR, 1)
 	var ops: Array = mgr.options_for(f, [], {})
 	ck.call("povos: dá para oferecer o presente que ela aceita", ops.any(func(t): return t.id == "povo:presente"), ops.map(func(t): return t.id))
 	var tinha: int = mgr.player.item_count(ItemConfig.ID.ERVA_LUAR)
+	var era: int = f.state.relation_to_player
 	var r := mgr.run_topic(f, "povo:presente")
 	ck.call("povos: o presente sai da bolsa e abre a conversa naquele dia", mgr.player.item_count(ItemConfig.ID.ERVA_LUAR) == tinha - 1
-		and r.gesto != "" and f.state.relation_to_player == 8 and not mgr.context(f).fechado, [r, f.state.relation_to_player])
+		and r.gesto != "" and f.state.relation_to_player == era + 8 and not mgr.context(f).fechado, [r, f.state.relation_to_player])
 	mgr.player.collect_item(ItemConfig.ID.ERVA_LUAR, 1)
 	ck.call("povos: um presente por dia por pessoa", mgr.flow.povos.menu(f, mgr.context(f)).is_empty())
 	var fe := um("forjapreta")
@@ -168,7 +175,6 @@ func reacoes() -> void:
 		for k in r.quando:
 			data[str(k).trim_suffix("_min").trim_suffix("_max")] = r.quando[k][0] if r.quando[k] is Array else r.quando[k]
 		var antes := n.state.relation_to_player
-		var so_ele := {"destrava": 0}
 		mgr.on_act(r.gatilho, data)
 		var chaves := 0
 		for c in Relacoes.reacoes(r.gatilho):
@@ -253,7 +259,11 @@ func barra() -> void:
 	mgr.player.global_position = centro("brisa")
 	guardas("brisa")
 	passa(120.0)
+	var vigia := mgr.rua.seguindo()
 	ck.call("povos: verdano segue, e nunca expulsa", mgr.rua.modo == "segue" and mgr.rua.escolta.is_empty() and GameData.world_log.all(func(e): return e.type != "expulso"), mgr.rua.modo)
+	mgr.run_topic(vigia, mgr.flow.povos.menu(vigia, mgr.context(vigia))[0].id)
+	passa(2.0)
+	ck.call("povos: abrir a bolsa antes que peçam: ele deixa de andar atrás", mgr.rua.modo == "" and vigia.state.relation_to_player == 3, [mgr.rua.modo, vigia.state.relation_to_player])
 	mgr.player.global_position = centro("tharion")
 	guardas("tharion")
 	passa(60.0)
@@ -319,27 +329,33 @@ func passe() -> void:
 	for l in lugares:
 		l.free()
 
+func _gente_de_missao() -> Array:
+	var out := {}
+	for q in QuestDB.all().values():
+		for a in q.get("actors", {}).values():
+			var d := mgr.def_of(str(a.get("npc", "")))
+			if d and mgr.is_alive(d.id):
+				out[d.id] = true
+	return out.keys()
+
 # 10. nenhuma relação bloqueia missão, julgamento, socorro
 func missao() -> void:
 	sou("dude", "brasa")
+	# o que um conterrâneo pode perguntar das missões, o forasteiro malquisto também pode
 	var falta := []
-	for q in QuestDB.all():
-		if mgr.quests.status(q) != "none":
-			continue
-		for t in QuestDB.topics().filter(func(x): return str(x.get("quest_id", "")) == q and x.get("requires", {}).has("npc_id")):
-			var ids_npc = t.requires.npc_id
-			var d := mgr.def_of(str(ids_npc[0] if ids_npc is Array else ids_npc))
-			if d == null or not Relacoes.forasteiro(d):
-				continue
-			var n := mgr.force_spawn(d, centro(d.village))
-			var antes := mgr.flow.missoes(n, mgr.context(n)).map(func(x): return x.id)
-			var menu_antes: Array = mgr.flow.menu(n).map(func(x): return x.id)
-			n.state.relation_to_player = 0
-			n.state.flags["presente_dia"] = -1
-			for id in antes:
-				if not id in menu_antes.slice(0, 3) and antes.find(id) < 3:
-					falta.append([q, d.id, id])
-	ck.call("povos: missão aparece no menu de qualquer povo", falta.is_empty(), falta.slice(0, 4))
+	var vistos := 0
+	for id in _gente_de_missao():
+		var d := mgr.def_of(id)
+		var n := mgr.force_spawn(d, centro(d.village))
+		sou(Relacoes.canon(d.species), d.village)
+		var quer: Array = mgr.flow.missoes(n, mgr.context(n)).map(func(x): return x.id)
+		sou("vultari" if d.species == "human" or d.species == "dude" else "dude")
+		n.state.relation_to_player = -9
+		var tem: Array = mgr.flow.menu(n).map(func(x): return x.id)
+		vistos += quer.size()
+		falta += quer.slice(0, 3).filter(func(x): return not x in tem).map(func(x): return [id, x])
+	sou("dude", "brasa")
+	ck.call("povos: missão aparece no menu de quem é de qualquer povo", falta.is_empty() and vistos > 10, [vistos, falta.slice(0, 4)])
 	var rz: NpcDef = mgr.leader_of("raiz")
 	var lider := mgr.force_spawn(rz, centro("raiz"))
 	var ctx := mgr.context(lider)
@@ -363,6 +379,49 @@ func missao() -> void:
 	GameData.quests[qid] = {"status": "active", "node": "", "actors": {"x": gs[0].def.id}}
 	passa(100.0)
 	ck.call("povos: com missão na cidade não há barreira nem escolta", mgr.quest_in("drakthar") and mgr.rua.modo == "" and mgr.rua.escolta.is_empty())
+
+# o lado de cada povo, a verdade que quase ninguém conta e o que ela muda em quem a ouve
+func verdades() -> void:
+	sou("vultari", "boreal")
+	var rib := um("mare")
+	rib.state.relation_to_player = 25
+	var ouvidos := []
+	for i in 8:
+		var l: Array = mgr.flow.povos.lado(rib, mgr.context(rib))
+		if l.is_empty():
+			break
+		var r := mgr.run_topic(rib, l[0].id)
+		ouvidos.append(r.text)
+		for id in r.next:
+			mgr.run_topic(rib, id)
+	ck.call("povos: quem gosta do jogador conta cada história do povo dele, uma vez", ouvidos.size() == Relacoes.dados().acontecimentos.values().filter(func(e): return e.lados.has("ribeirino")).size()
+		and not "" in ouvidos, ouvidos.size())
+	ck.call("povos: e a verdade que quase ninguém conta", Relacoes.tem_prova("bandeira_vermelha"))
+	var h := um("brasa")
+	var t: Array = mgr.flow.povos.menu(h, mgr.context(h))
+	ck.call("povos: a verdade pode ser levada a quem só conhece um lado", not t.is_empty() and t[0].id == "povo:verdade:bandeira_vermelha", t)
+	var antes := af(h)
+	mgr.run_topic(h, "povo:verdade:bandeira_vermelha")
+	ck.call("povos: quem não deve nada ao jogador não ouve", perto_de(af(h), antes) and h.state.flags.get("provas", []).is_empty())
+	h.state.relation_to_player = 5
+	antes = af(h)
+	mgr.run_topic(h, "povo:verdade:bandeira_vermelha")
+	ck.call("povos: depois de ajudado, ouve, e muda de opinião", perto_de(af(h), antes + 20.0), [antes, af(h)])
+	var an := um("nerath")
+	an.state.relation_to_player = 40
+	var l2: Array = mgr.flow.povos.lado(an, mgr.context(an))
+	while not l2.is_empty():
+		mgr.run_topic(an, l2[0].id)
+		l2 = mgr.flow.povos.lado(an, mgr.context(an))
+	ck.call("povos: dois lados da mesma história vão para o diário", Relacoes.lados_ouvidos().get("noite_agua", []).size() >= 2, Relacoes.lados_ouvidos())
+	var br: NpcDef = mgr.living("tharion").filter(func(d): return d.species == "brennan")[0]
+	var viaja := mgr.force_spawn(br, centro("tharion"))
+	WorldMemory.record("helped", {"npc": h.def.id}, centro("brasa"), mgr.day_number(), 9.0, [h.def.id])
+	var n: Array = mgr.flow.povos.menu(viaja, mgr.context(viaja))
+	ck.call("povos: brennan quer notícia de outra cidade", not n.is_empty() and n[0].id == "povo:noticia:brasa", n)
+	antes = af(viaja)
+	mgr.run_topic(viaja, "povo:noticia:brasa")
+	ck.call("povos: e gosta de quem traz", af(viaja) > antes)
 
 # 11. renascer troca o olhar; save sem nada disso abre com a relação certa
 func outra_vida() -> void:

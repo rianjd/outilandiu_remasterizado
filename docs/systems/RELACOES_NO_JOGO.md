@@ -43,8 +43,8 @@ forasteiro: ninguém barra, segue nem escolta.
 
 | Mecânica | PlayerLog | WorldMemory (testemunhas; alcance; dias) | No NPC | Como os outros sabem e reagem |
 |---|---|---|---|---|
-| Ofensa ou conquista | já era o gatilho | `ofendeu` / `agradou` {povo, valor, ponto} só se `vale: povo` (quem viu; vila; 15 / 20) | relação de quem viu, uma vez por dia (`flags.reacoes`) | pela rede de sempre (casa, laços, praça); quem é do povo, ou irmão dele, muda de afeição |
-| Presente | `presente` {npc ou lugar, item, povo} | `presente` (quem viu e quem ganhou; vila; 20) | relação do dono, `flags.presente_dia` | comentam; deixado no lugar, vale salvo-conduto naquele dia |
+| Ofensa ou conquista | já era o gatilho | `ofendeu` / `agradou` {povo, valor, marca, village} só se `vale: povo` (quem viu; vila; 15 / 20) | relação de quem viu, uma vez por dia (`flags.reacoes`) | pela rede de sempre (casa, laços, praça); quem é do povo, ou irmão dele, muda de afeição |
+| Presente | `presente` {npc ou lugar, item, povo, village} | `presente` (quem viu e quem ganhou; vila; 20) | relação do dono, `flags.presente_dia` | comentam; passe livre na vila naquele dia; deixado no lugar, a praça toda fica sabendo |
 | Troca | `buy`, `sell` (já existiam) | nada: é rotina | relação, `flags.fregues` {dias, dia, hoje} | só o vendedor |
 | Cuidado | `plant` (já existia) | `agradou` (quem viu; vila; 20) | relação de quem viu | povos que têm a chave `cuidado` |
 | Árvore no chão | `arvore` {place} | `ofendeu` (quem ouviu, 420 px; vila; 15) | relação de quem ouviu | param e se viram para o som |
@@ -58,11 +58,11 @@ forasteiro: ninguém barra, segue nem escolta.
 | Ficar depois da escolta | `escort_fled` (já existia) | `escort_fled` (já existia) | nada | reputação cai e os guardas caçam; render-se continua valendo |
 | Largar a conversa | `largou` {npc, como, no_meio} | nada | `flags.largou` (já existia) | só a pessoa |
 | Notícia de fora | `noticia` {npc, de} | nada | relação | só a pessoa |
-| Mostrar a bolsa | `mostrou` {npc} | nada | `flags.mostrou_dia` | aquele guarda não segue mais no dia |
+| Mostrar a bolsa | `mostrou` {npc} | nada | relação | passe livre na vila naquele dia |
 | Encontro de dois NPCs | nada | nada: é o costume dos dois | nada | quem gosta mais fala primeiro; quem não gosta se afasta |
 
-Onde está guardado no save: `npc_states[].flags`, `world_flags.avisos` {vila: {dia, n, fora}}, `world_flags.salvo` {vila: dia},
-`world_flags.oferendas` {vila: {dia, item}} e `player_tags`. Renascer apaga o que era da pessoa (relação, provas, avisos) e fica
+Onde está guardado no save: `npc_states[].flags` (`reacoes`, `presente_dia`, `provas`, `fregues`), `world_flags.avisos`
+{vila: {dia, n, fora, passe}} e `player_tags`. Renascer apaga o que era da pessoa (relação, provas, avisos) e fica
 com o que é memória (sinais, lados ouvidos). O olhar muda sozinho, porque a conta lê a espécie de agora. Nada corre com o jogo
 fechado: aviso e escolta contam segundos de jogo, e dia é dia de jogo.
 
@@ -71,7 +71,7 @@ fechado: aviso e escolta contam segundos de jogo, e dia é dia de jogo.
 `temperamentos.guarda`: `olha` vira o rosto; `segue` anda atrás de longe (um por vez); `barra` avisa `avisos` vezes, com
 `aviso_espera` segundos entre um e outro (conversar para o relógio), e então dois guardas levam até o portão. Quem anda junto sai
 em paz. Quem foge deles ou não sai do lugar é caçado, e só então. Cada jeito vale até a afeição dita em `guardas`: um draco que
-chega a "neutro" passa a só seguir. Presente no portão, missão na cidade ou ter nascido ali: passe livre.
+chega a "neutro" passa a só seguir, e a "benquisto" deixa em paz. Presente no portão, missão na cidade ou ter nascido ali: passe livre.
 
 ## Os cem pontos
 

@@ -197,6 +197,8 @@ func _ruas() -> void:
 		for i in 30:
 			mgr.refresh_now()
 			await get_tree().process_frame
+		for g in get_tree().get_nodes_in_group("interactables").filter(func(x): return x is GiftSpot and x.vila == vid and nav.covers(x.position)):
+			_check("lugar de presente de %s: dá para chegar" % vid, nav.nearest_free(g.position).distance_to(g.position) < GiftSpot.ALCANCE - 4.0, [g.nome, nav.nearest_free(g.position) - g.position])
 		var was := {}
 		for id in mgr.npcs:
 			was[id] = mgr.npcs[id].global_position

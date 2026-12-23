@@ -125,4 +125,6 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 		_:
 			out.text = _fala(npc, textos[p[1]].r).format({"lugar": WorldMemory.place_name(id)})
 			PlayerLog.add(p[1], {"npc": npc.def.id, "de": id})
+			if p[1] == "mostrou":
+				mgr.rua.passe(npc.def.village)
 	return out

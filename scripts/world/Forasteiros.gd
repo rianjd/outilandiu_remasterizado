@@ -20,6 +20,7 @@ var mgr: NpcManager
 var vila := ""
 var guarda: VillagerNpc            # quem repara no jogador agora
 var modo := ""                     # "", olha, segue, barra
+var avisou := ""                   # id de quem deu o último aviso
 var escolta: Array = []
 var _portao := Vector2.INF
 var _espera := 0.0                 # s até o próximo aviso
@@ -166,6 +167,7 @@ func avisa() -> void:
 		_escolta()
 		return
 	_diz(guarda, "avisos", int(r.n))
+	avisou = guarda.def.id
 	r.n = int(r.n) + 1
 	_espera = float(Relacoes.dados().regras.aviso_espera)
 	mgr.record_event("avisado", {"village": vila, "n": r.n}, mgr.player.global_position, [guarda.def.id])
@@ -192,7 +194,7 @@ func _escolta() -> void:
 	mgr.get_tree().call_group("hud", "show_message", "Acompanhe os guardas até o portão.", 3.0)
 
 func _leva(dt: float) -> void:
-	escolta = escolta.filter(func(n): return is_instance_valid(n) and mgr.is_awake(n))
+	_de_pe()
 	var p := mgr.player.global_position
 	if escolta.is_empty() or not _incomoda():      # conseguiu passe, missão ou caiu no caminho
 		_fim()
@@ -210,11 +212,16 @@ func _leva(dt: float) -> void:
 		_fim()
 		mgr.escort_fled(vila, quem)
 
+func _de_pe() -> void:
+	escolta = escolta.filter(func(n): return is_instance_valid(n) and mgr.is_awake(n))
+
 func _expulso() -> void:
+	_de_pe()
 	var r := registro(vila)
 	r.fora = true
-	r.n = int(Relacoes.temperamento(escolta[0].def.species).avisos) - 1      # voltou hoje: um aviso só
-	_diz(escolta[0], "fora")
+	r.n = int(r.n) - 1      # voltou hoje: um aviso só
+	if not escolta.is_empty():
+		_diz(escolta[0], "fora")
 	mgr.record_event("expulso", {"village": vila}, mgr.player.global_position, escolta.map(func(n): return n.def.id))
 	_espera = float(Relacoes.dados().regras.aviso_espera)
 	_fim()
@@ -231,7 +238,7 @@ func _saiu() -> void:
 	if not escolta.is_empty():
 		_expulso()
 	elif modo == "barra" and int(registro(vila).n) > 0 and not registro(vila).fora:
-		PlayerLog.add("recuou", {"village": vila, "avisos": int(registro(vila).n), "npc": guarda.def.id})
+		PlayerLog.add("recuou", {"village": vila, "avisos": int(registro(vila).n), "npc": avisou})
 	_larga()
 	_espera = 0.0
 
@@ -269,10 +276,10 @@ func encontra(a: VillagerNpc, b: VillagerNpc) -> void:
 		a = b
 		b = x
 	for par in [[a, b], [b, a]]:
+		if not par.all(func(x): return is_instance_valid(x)) or par[0].talking:      # foi embora no meio
+			return
 		var n: VillagerNpc = par[0]
 		var outro: VillagerNpc = par[1]
-		if not is_instance_valid(n) or not is_instance_valid(outro) or n.talking:
-			return
 		var falas: Array = Relacoes.faixa(Relacoes.entre(mgr, n.def, outro.def)).encontro
 		if falas.is_empty():
 			n.afasta(outro.global_position)
