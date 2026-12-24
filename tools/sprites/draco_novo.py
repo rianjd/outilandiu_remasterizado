@@ -10,17 +10,17 @@ import chibi as C  # noqa: E402
 import estilos as E  # noqa: E402
 from chibi import add, mul, ramp, _lerp  # noqa: E402
 
-ESCAMA = dict(skin=((114, 96, 126), (83, 67, 97)), dorso=((72, 58, 84), (55, 44, 67)), placa=((196, 176, 178), (152, 128, 144)),
-              horn=((92, 72, 78), (66, 50, 60)), ponta=((222, 200, 164), (176, 148, 122)), pants=((66, 56, 72), (50, 42, 58)), boots=((83, 67, 97), (62, 49, 74)),
+ESCAMA = dict(skin=((96, 84, 112), (70, 60, 86)), dorso=((56, 47, 70), (43, 36, 56)), placa=((158, 142, 156), (118, 102, 124)),
+              horn=((66, 54, 66), (45, 37, 49)), ponta=((122, 104, 110), (90, 76, 86)), pants=((66, 56, 72), (50, 42, 58)), boots=((83, 67, 97), (62, 49, 74)),
               belt=((196, 150, 74), (146, 104, 54)), boca=((56, 42, 62), (56, 42, 62)))
 ELEMENTO = {        # pano, membrana da asa, veia, olho
-    "fogo": dict(eye=(236, 96, 44), shirt=((160, 54, 48), (112, 38, 46)), wing=((126, 78, 98), (92, 58, 80)), veia=((255, 150, 66), (232, 96, 48))),
+    "fogo": dict(eye=(222, 120, 62), shirt=((122, 44, 50), (86, 32, 44)), wing=((98, 62, 84), (70, 46, 68)), veia=((240, 166, 92), (206, 98, 56))),
 }
 
 
-def olho_fenda(rig, pose):
-    """Pupila vertical: íris clara dos dois lados de um risco escuro, sob a pálpebra."""
-    luz, iris = rig.o["pal"]["veia"][0], rig.o["pal"]["eye"]
+def olho_brasa(rig, pose):
+    """Olho calmo: duas brasas pequenas sob a pálpebra pesada, que cai para fora."""
+    pal = rig.o["pal"]
     olhos = [s for s in rig.out if type(s) is C.Dots and abs(s.depth - rig.head_shape.depth - 0.05) < 0.01]
     px = sorted({C._out_px(p) for s in olhos for p in s.pts})
     if not px:
@@ -28,35 +28,31 @@ def olho_fenda(rig, pose):
     prof = max(s.depth for s in olhos)
     for s in olhos:
         rig.out.remove(s)
-    cx, cy = C._out_px(rig.P(rig.head_c))
+    cx = C._out_px(rig.P(rig.head_c))[0]
     cmap = {}
     for x in sorted({p[0] for p in px}):
         ys = [y for a, y in px if a == x]
+        fora = 1 if x >= cx else -1
         for y in ys:
-            for dx in (-1, 0, 1):
-                if abs(x + dx - cx) <= rig.o["head_r"] * C.RES - 1:
-                    cmap[(x + dx, y)] = rig.o["pal"]["boca"][0] if dx == 0 else (luz if y == min(ys) else iris)
+            cmap[(x, y)] = pal["veia"][0] if y == min(ys) else pal["eye"]
+        cmap[(x, min(ys) - 1)] = cmap[(x - fora, min(ys) - 1)] = cmap[(x + fora, min(ys))] = pal["dorso"][1]
     rig.out.append(C.Tela(cmap, prof + 3))
 
 
-def rosto(rig, pose):
-    """Focinho curto em cunha, mandíbula de placas claras, sobrancelha de osso e presas."""
+def focinho(rig, pose, larg=0.4, alto=0.26, longe=0.4, narina=False):
+    """Focinho baixo e liso, da cor da pele, que nasce da testa: sem presa e sem sobrancelha."""
     pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
-    rig.ellipsoid((0, hy - r * 0.3, r * 0.66), (r * 0.46, r * 0.3, r * 0.62), pal["skin"], head_off=0.1, group="muzzle")
-    if rig._face_visible():
-        z = r * 1.22
-        rig.dots([(s * r * 0.32, hy - r * 0.52, r * 1.0) for s in (-1, 1) if rig.facing_cam((s * 0.6, 0, 0.8)) > 0.3], pal["ponta"][0], head_off=0.33)      # presas
-        rig.dots([(-r * 0.17, hy - r * 0.26, z), (r * 0.17, hy - r * 0.26, z)], pal["boca"][0], head_off=0.32)
-    for s in [s for s in (-1, 1) if rig.facing_cam((s * 0.5, 0, 0.85)) > 0.1]:       # crista da sobrancelha: desce para o meio, olhar fechado
-        E.chapa(rig, [(s * 0.1, 0.12, 0.98), (s * 0.12, 0.34, 0.94), (s * 0.78, 0.56, 0.66), (s * 0.86, 0.36, 0.6)], pal["dorso"][0], "testa", off=0.16)
+    rig.ellipsoid((0, hy - r * 0.38, r * 0.66), (r * larg, r * alto, r * longe), pal["skin"], head_off=0.1, group="muzzle")
+    if narina and rig._face_visible():
+        rig.dots([(s * r * 0.15, hy - r * 0.34, r * (0.68 + longe)) for s in (-1, 1)], pal["dorso"][0], head_off=0.32)
 
 
 def dorso(rig, pose):
     """Placas escuras da testa à nuca."""
     pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
-    for k in range(5):
-        phi = math.radians(-22 + 30 * k)
-        rig.ellipsoid((0, hy + r * 0.88 * math.cos(phi), -r * 0.96 * math.sin(phi)), (r * (0.2 + 0.04 * k), r * 0.24, r * 0.22), pal["dorso"], head_off=0.05, group="mane")
+    for k in range(4):
+        phi = math.radians(12 + 30 * k)
+        rig.ellipsoid((0, hy + r * 0.88 * math.cos(phi), -r * 0.96 * math.sin(phi)), (r * (0.16 + 0.04 * k), r * 0.22, r * 0.22), pal["dorso"], head_off=0.05, group="mane")
 
 
 def orelhas(rig, pose):
@@ -67,12 +63,20 @@ def orelhas(rig, pose):
         C.curve(rig, a, b, c, (1.35, 1.0, 0.4), pal["skin"], head_off=0.04, group="ear%d" % s)
 
 
-def chifres(rig, pose, pts=((0.44, 0.7, 0.0), (0.86, 1.12, -0.2), (0.92, 1.62, -0.4), (0.62, 2.0, -0.5))):
-    """Curvo: osso escuro com a ponta clara."""
-    pal = rig.o["pal"]
+CHIFRE = {      # pontos em raios de cabeça (lado, altura, frente) e grossura
+    "varrido": (((0.5, 0.66, 0.1), (0.86, 1.0, -0.3), (1.02, 1.42, -0.85), (0.88, 1.8, -1.45)), (1.5, 1.35, 0.6)),
+    "carneiro": (((0.5, 0.7, 0.0), (1.1, 0.95, -0.3), (1.48, 0.42, -0.36), (1.3, -0.12, 0.1)), (1.6, 1.45, 0.7)),
+    "lira": (((0.46, 0.7, 0.0), (0.9, 1.16, -0.2), (0.84, 1.66, -0.5), (1.02, 2.1, -0.9)), (1.45, 1.25, 0.55)),
+}
+
+
+def chifres(rig, pose, jeito="varrido"):
+    """Osso escuro liso; só a ponta clareia um pouco."""
+    pal, (pts, gr) = rig.o["pal"], CHIFRE[jeito]
+    fim = sum(math.dist(a, b) for a, b in zip(pts, pts[1:])) * rig.o["head_r"] * 0.84
     for s in (-1, 1):
-        E.tubo(rig, pose, [(s * x, y, z) for x, y, z in pts], (1.45, 1.1, 0.5), pal["horn"], "horn%d" % s, off=0.22,
-               bands=[(99, 99, rig.o["head_r"] * 0.95, pal["ponta"], False)])
+        E.tubo(rig, pose, [(s * x, y, z) for x, y, z in pts], gr, pal["horn"], "horn%d" % s, off=0.22,
+               bands=[(99, 99, fim, pal["ponta"], False)])
 
 
 def cauda(rig, pose):
@@ -158,13 +162,14 @@ def garras(rig, pose):
         rig.dots([add(h, (-0.6, -0.9, 0.5)), add(h, (0.6, -0.9, 0.5))], pal["ponta"][0], bias=2.4)
 
 
-def draco(elemento="fogo"):
+def draco(elemento="fogo", chifre="varrido", nariz={}):
     pal = dict(ESCAMA, **ELEMENTO[elemento])
     pal.update(sleeve=pal["skin"], chest=pal["placa"])
     o = dict(C.Rig.DEFAULTS, peca=1.0, **C.MOLDE)
     o.update(head_r=4.6, torso=(3.7, 3.2, 2.5), shoulder=(3.3, 9.6), arm_r=1.2, arm_len=4.7, leg_r=1.35, hip_x=1.6, eye_sep=0.46, eye_h=0.06, eye_l_dx=0,
              lower=C.hock_legs, elem=C.ELEMENTS[elemento], elem_name=elemento, body_cast=C.breath,
-             extras=(cauda, asas, peito, pano, ombreiras, garras, orelhas, dorso, rosto, chifres, olho_fenda))
+             extras=(cauda, asas, peito, pano, ombreiras, garras, orelhas, dorso,
+                     lambda r, p: focinho(r, p, **nariz), lambda r, p: chifres(r, p, chifre), olho_brasa))
     return C.Rig(pal=pal, **o)
 
 
@@ -173,11 +178,19 @@ def pose(rig, d, acao="idle", i=0):
     return E.quadro(rig, C.SPECIES["dragon"], acao, d, i, lambda a, b: None)[0]
 
 
+VARIANTES = {"A": dict(chifre="varrido"), "B": dict(chifre="carneiro", nariz=dict(narina=True, longe=0.5)), "C": dict(chifre="lira", nariz=dict(larg=0.3, alto=0.2, longe=0.3))}
+
+
 if __name__ == "__main__":
-    from PIL import Image
-    r, z, vs = draco(), 8, ("down", "down_left", "left", "up_left", "up")
-    im = Image.new("RGBA", (52 * len(vs), 56), (112, 142, 88, 255))
-    for i, v in enumerate(vs):
-        fx, fy = C.FOOT_PX
-        im.alpha_composite(pose(r, v).crop((fx - 26, fy - 50, fx + 26, fy + 6)), (52 * i, 0))
-    im.resize((im.width * z, im.height * z), 0).save(sys.argv[1])
+    from PIL import Image, ImageDraw, ImageFont
+    z, vs, (fx, fy) = 6, ("down", "left", "up"), C.FOOT_PX
+    f = ImageFont.truetype("arialbd.ttf", 34)
+    im = Image.new("RGBA", (52 * z * 3, 54 * z * 3 + 70), (112, 142, 88, 255))
+    t = ImageDraw.Draw(im)
+    for j, (n, v) in enumerate(VARIANTES.items()):
+        t.text((52 * z * j + 52 * z // 2, 36), n, (255, 255, 255), f, anchor="mm")
+        for i, d in enumerate(vs):
+            q = pose(draco(**v), d).crop((fx - 26, fy - 48, fx + 26, fy + 6))
+            im.alpha_composite(q.resize((52 * z, 54 * z), 0), (52 * z * j, 70 + 54 * z * i))
+            im.alpha_composite(q, (52 * z * j + 4, 74 + 54 * z * i))
+    im.save(sys.argv[1])
