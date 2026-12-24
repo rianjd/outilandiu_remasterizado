@@ -1406,14 +1406,14 @@ def claw_sweep(rig, head, tail, colors):
     head/tail = trecho do arco (0..1) visível neste quadro."""
     edge, core = colors
     sx, sy = rig.screen_dir()
-    cx, cy = rig.P((0.0, 10.0, 0.0))
+    cx, cy = rig.P((0.0, 10.0 + 6.0 * (rig.o.get("garra", 1.0) - 1.0), 0.0))
     cx, cy = cx + sx * 1.0, cy - 1.0 + (4.0 if sy < -0.5 else 0.0)   # de costas: na altura dos ombros
     phi = math.atan2(sy, sx)
     sgn = 1.0 if sx >= -0.1 else -1.0
     a0, a1 = phi - sgn * math.radians(80), phi + sgn * math.radians(55)
     cmap = {}
     for k in range(3):
-        R = 7.0 + 2.6 * k
+        R = (7.0 + 2.6 * k) * rig.o.get("garra", 1.0)      # corpo maior, arco maior
         n = int(abs(a1 - a0) * R * 3) + 2
         for j in range(n + 1):
             u = j / n
@@ -4876,7 +4876,8 @@ def species_actions(spec):
         acts += [("swim", 4, 6, True, pose_swim), ("swim_idle", 2, 3, True, pose_swim_idle)]
     acts.append(("hurt", 2, 10, False, pose_hurt))
     own = spec.get("poses", {})       # jeito próprio do povo: mesma linha, mesmos quadros, outra pose
-    return [(a, n, fps, loop, own.get(a, fn)) for a, n, fps, loop, fn in acts]
+    tempo = spec.get("linhas", {})     # quadros e fps próprios da linha: {ação: (quadros, fps)}
+    return [(a, *tempo.get(a, (n, fps)), loop, own.get(a, fn)) for a, n, fps, loop, fn in acts]
 
 
 # ─── Goblins ─────────────────────────────────────────────────────────────────
