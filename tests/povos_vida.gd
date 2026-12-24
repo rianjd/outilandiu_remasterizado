@@ -422,7 +422,10 @@ func tumulo() -> void:
 			n.state.flags.erase("reacoes")
 		GameData.world_log.clear()
 	var it: int = Tumulo.dados().ofertas[0]
-	pl.remove_item(it, pl.item_count(it))
+	var bolsa := {}
+	for k in Tumulo.dados().ofertas:
+		bolsa[k] = pl.item_count(k)
+		pl.remove_item(k, pl.item_count(k))
 	t._muda(0)
 	zera.call()
 	ck.call("túmulo: primeiro se lê", t.can_interact(pl) and t.interact_label() == "Ler o nome")
@@ -463,7 +466,10 @@ func tumulo() -> void:
 	ck.call("túmulo: sem ninguém olhando, só o jogador sabe", so == "" and fato("tumulo_pegou").is_empty() and PlayerLog.count("tumulo_pegou") == 2.0, [so, PlayerLog.count("tumulo_pegou")])
 	for n in mgr.npcs.values():
 		n.visible = true
-	pl.remove_item(it, pl.item_count(it))
+	for k in bolsa:
+		pl.remove_item(k, pl.item_count(k))
+		if bolsa[k] > 0:
+			pl.collect_item(k, bolsa[k])
 
 # 80. ele bate um ritmo no metal, o jogador responde igual
 func batida() -> void:
