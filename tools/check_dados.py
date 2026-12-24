@@ -225,7 +225,8 @@ _regras = fonte("scenes/world/NpcManager.gd", "scenes/world/QuestSystem.gd", "sc
 COND = set(re.findall(r'"(\w+)":|\bctx\["(\w+)"\] =|\b(?:ctx|env)\.(\w+) =', _regras))
 COND = {k for tres in COND for k in tres if k} | {k for l in re.findall(r'^\t+((?:"\w+",? ?)+):', _regras, re.M) for k in re.findall(r"\w+", l)}
 FLUXO = ARQ["data/world/descobertas.json"]
-VALE = {"role": (OFICIOS, "papel"), "species": (RACAS, "espécie"), "village": (VILAS, "vila"), "npc_id": (set(GENTE) | LIDERES, "NPC"),
+POVOS = set(ARQ["data/world/relacoes.json"]["povos"])
+VALE = {"do_povo": (POVOS, "povo"), "ouve": (POVOS, "povo"), "role": (OFICIOS, "papel"), "species": (RACAS, "espécie"), "village": (VILAS, "vila"), "npc_id": (set(GENTE) | LIDERES, "NPC"),
         "knows": (FATOS, "fato"), "location": (LUGARES | {"quest", "away"}, "lugar"),
         "descobriu": (FLUXO["descoberta"], "descoberta"), "entende": (FLUXO["conhecimento"], "conhecimento"), "ligou": (FLUXO["conexao"], "conexão")}
 SO_MISSAO = {"quest", "quest_node", "quest_not_node", "quest_ending", "quest_visited", "quest_not_visited", "quest_obj", "quest_not_obj", "quest_actor", "quest_node_hours_min", "quest_node_hours_max"}
@@ -403,6 +404,8 @@ def povos():
     for x in relacoes.confere(ARQ["data/world/relacoes.json"], RACAS, cidades, OFICIOS, NUM_ITENS):
         acha(*x)
     for x in relacoes.confere_reacoes(ARQ["data/world/relacoes.json"], NO_CODIGO, NUM_ITENS):
+        acha(*x)
+    for x in relacoes.confere_falas(ARQ["data/world/relacoes.json"], ARQ["data/dialogue/especies.json"], VILAS):
         acha(*x)
 
 

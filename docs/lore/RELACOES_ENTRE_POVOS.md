@@ -155,9 +155,43 @@ Intérprete é alguém de um povo próximo, que se acha na capital: âmbaro ou v
 para a fada; anão para o pedrino e o ferrugem; ignari ou umbrali para o draco. Quem aprende os sinais não esquece.
 Quem renasce entre eles é da casa, e entende tudo.
 
+## A voz de cada povo
+
+Como fala, o que preza, do que tem medo e como xinga. As falas estão em `data/dialogue/especies.json`, junto com o que cada povo
+não conta a qualquer um. É tendência do povo: o ofício, o jeito e a vida da pessoa continuam valendo por cima.
+
+| Povo | Voz |
+|---|---|
+| Humano | Fala de vizinho: pergunta de onde veio, quanto custou e quem indicou. Preza a casa e a feira. Tem medo do que chega sem avisar. Xinga de cabeça de represa. |
+| Anão | Frase curta, com número dentro. Tudo é medida, prazo ou dívida. Preza o trabalho bem feito. Tem medo de obra com pressa. Xinga de parede torta. |
+| Mago | Corrige a própria frase no meio. Cita livro que ninguém leu. Preza a pergunta boa. Tem medo de página faltando. Xinga de resumo malfeito. |
+| Fada | Fala como quem brinca de esconder: deixa a frase pela metade e ri do resto. Preza a mata e o nome das coisas. Tem medo de ferro e de vidro fechado. |
+| Draco | Fala pouco e devagar, em ordem ou em aviso. Não pede desculpa com palavras. Preza o ninho e a palavra dada. Tem medo de contar até doze. Xinga de ovo frio. |
+| Umbrali | Fala baixo e termina antes. Escuta o lugar antes da pessoa. Preza quem fica sem perguntar. Tem medo de ser culpado do que só avisou. Xinga de chão falso. |
+| Ribeirino | Fala em voltas, feito rio, e chega onde queria. Preza a água limpa e a rede dividida. Tem medo de parede. Xinga de lama de represa. |
+| Vultari | Educado, exato, de cima. Diz o que viu, nunca o que acha. Preza a palavra entregue inteira. Tem medo de avisar e não ser ouvido. Xinga de olho no chão. |
+| Musgari | Fala devagar, com o tempo das árvores: ontem pode ser cem anos. Preza a raiz e o nome. Tem medo de fumaça. Xinga de toco seco. |
+| Cauri | Economiza palavra como água. Oferece antes de perguntar. Preza a sombra dividida. Tem medo de poço seco. Xinga de cantil furado. |
+| Ferano | Fala alto, cheira antes de responder, chama todo mundo para comer. Preza o bando e a panela. Tem medo de fogueira apagada. Xinga de barriga vazia. |
+| Pedrino | Três palavras por vez. Diz só o que é. Preza o que não se mexe. Tem medo de silêncio no chão. Não xinga: vira as costas. |
+| Âmbaro | Doce e calculado: elogia, depois diz o preço. Preza freguês que volta. Tem medo de gaveta aberta. Xinga de frasco rachado. |
+| Salino | Tudo é sinal: gaivota, nó, pé esquerdo. Bate na madeira no meio da frase. Preza o barco que volta. Tem medo do lugar vago. Xinga de nó cego. |
+| Aurino | Fala macio e se interrompe para sentir o outro. Cuida antes de ser pedido, e some depois. Preza quem pergunta de volta. Tem medo de corda e de caderno. |
+| Cinzento | Calmo, seco, com uma graça que demora a chegar. Chama os mortos pelo nome. Preza a conta certa. Tem medo de cova sem nome. Xinga de pedra em branco. |
+| Ignari | Fala gritando, interrompe, ri no meio da briga. Não guarda nada para amanhã. Preza quem responde de frente. Tem medo de folha seca. Xinga de brasa molhada. |
+| Glaciani | Pausado, sem adjetivo. O silêncio também é resposta. Preza quem fecha a porta ao entrar. Tem medo de portão trancado. Xinga de gelo fino. |
+| Lunari | Fala em voz de quarto à noite. Pergunta quem é antes de tudo. Preza a noite clara e o passo leve. Tem medo de batida na porta. Xinga de vela no vento. |
+| Brennan | Conta caso no meio do caso. Mede distância em histórias. Preza a estrada e a notícia fresca. Tem medo de pergunta com casa dentro. Xinga de roda quadrada. |
+| Verdano | Fala anotando: hora, quantidade, rumo. Educado de lápis na mão. Preza a muda que pega. Tem medo de machado novo. Xinga de galho roubado. |
+| Ferrugem | Fala como martelo: uma batida, uma palavra. Pula o que não precisa. Preza troca na mesa. Tem medo de lenha. Não xinga: para de bater. |
+| Velado | Responde com outra pergunta e troca de assunto sem barulho. Lembra de todos e finge que não. Preza o segredo guardado. Tem medo de ser reconhecido pela pessoa errada. |
+| Marechal | Voz de tambor, tapa nas costas, história de guerra que acaba em comida. Preza promessa cumprida por inteiro. Tem medo de panela vazia. Xinga de meia ração. |
+| Sibilante | Fala macio, com pausa, e observa o copo do outro. Diz a verdade pela metade e espera a outra. Preza a confiança sem pergunta. Tem medo de rótulo. Xinga de dose errada. |
+
 ## Ao escrever
 
 - O preconceito é da personagem e tem uma história de fantasia por trás. O apelido nasce da pena, da casca ou da escama, nunca
   de algo que lembre um povo do mundo real.
 - Todo povo malvisto tem quem o defenda, e um motivo. Não escreva um sem lembrar do outro.
+- Pedrino, ferrugem, fada e musgari, enquanto não falam com quem é de fora, só têm gesto e som, na legenda do rodapé.
 - Ninguém conta um acontecimento inteiro. Conta o seu pedaço, como se fosse tudo.

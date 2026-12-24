@@ -27,11 +27,11 @@ VARS = {"{o}", "{player}", "{name}", "{role_label}", "{item}", "{qty}", "{villag
         # laços: data/dialogue/lacos.json
         "{outro}", "{Outro}", "{do_outro}", "{ao_outro}", "{teu}", "{Teu}", "{ele}", "{Ele}", "{dele}", "{x}", "{anos}", "{nome}", "{oficio}", "{lugar}", "{assunto}",
         # povos: conversa.json
-        "{povo}", "{preco}"}
+        "{povo}", "{preco}", "{Os_povos}", "{os_povos}", "{dos_povos}"}
 HORA = {r"\bbom dia\b(?!\?| é| a )": {"dawn", "day"}, r"\bboa noite\b": {"night"}, r"\bboa tarde\b": {"dusk", "day"}}
 # palavra que muda com o sexo de quem fala
 # adjetivo de quem fala; depois destas palavras é de outra pessoa, e com "?" é do jogador
-LIVRES = ["cumprimento", "pergunta_quer"]     # depois destas o jogador puxa o que quiser
+LIVRES = ["cumprimento", "tempo", "lugar", "pergunta_quer"]     # depois destas o jogador puxa o que quiser
 MASC = r"(?<!um )(?<!tivesse )(?<!portão )(?<!anda )(?<!está )(?<!ficou )(?<!estar )(?<!não andava )\b(obrigado|cansado|preocupado|acordado|sozinho|satisfeito|curioso|acabado|machucado|congelado)\b(?!\?)"
 LARGOU = {t for v in le(DLG + "/conversa.json")["largou"] for t in v["text"]}
 achados = collections.defaultdict(list)

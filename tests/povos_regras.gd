@@ -119,7 +119,7 @@ func fechada() -> void:
 	var leg: Caption = mgr.get_tree().get_first_node_in_group(Caption.GROUP)
 	var na_legenda: Array = (leg._queue + [leg._now]).map(func(e): return str(e.get("text", "")))
 	ck.call("povos: o gesto sai na legenda, sem balão", SpeechBubble.focus.is_empty() and not f.bubble.showing()
-		and na_legenda.any(func(t): return t != "" and mgr.flow.textos.povos.gestos.silencio.oi.any(func(g): return g.begins_with(t))), na_legenda)
+		and na_legenda.any(func(t): return t != "" and DialogueFlow._variantes(mgr.flow.textos.povos.gestos.silencio.oi).any(func(g): return g.text.begins_with(t))), na_legenda)
 	mgr.dialogue.close()
 	var lider := mgr.force_spawn(mgr.leader_of("eterna"), centro("eterna") + Vector2(60, 0))
 	ck.call("povos: o porta-voz fala com qualquer um", not mgr.context(lider).fechado and mgr.flow.abre(lider).text != "")
