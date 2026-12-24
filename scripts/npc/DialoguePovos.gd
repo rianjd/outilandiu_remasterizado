@@ -46,7 +46,7 @@ func _topico(id: String, fala: String, mais := {}) -> Dictionary:
 
 # Um de cada vez, o mais útil primeiro
 func menu(npc: VillagerNpc, ctx: Dictionary) -> Array:
-	for f in [_agua, _presente, _bolsa, _verdade, _sinais, _noticia]:
+	for f in [_agua, _numero, _presente, _bolsa, _verdade, _sinais, _noticia]:
 		var t: Dictionary = f.call(npc, ctx)
 		if not t.is_empty() and npc.state.asked_today_n(str(t.id), int(ctx.today)) == 0:
 			return [t]
@@ -64,6 +64,23 @@ func _agua(npc: VillagerNpc, _ctx: Dictionary) -> Dictionary:
 		return {}
 	return _topico("agua:da" if mgr.player.item_count(ItemConfig.ID.CANECA_AGUA) > 0 else "agua:nao",
 		textos.sede["da" if mgr.player.item_count(ItemConfig.ID.CANECA_AGUA) > 0 else "nao"].fala)
+
+# Uma data do calendário: metade das pessoas comenta na véspera, a outra metade no dia
+func data(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	var hoje := Calendario.data(int(ctx.today))
+	var amanha := Calendario.data(int(ctx.today) + 1)
+	var x := amanha if hoje.is_empty() else hoje
+	var quando := "vespera" if hoje.is_empty() else "hoje"
+	var marca := "%s:%s:%d" % [x.get("id", ""), quando, int(ctx.today)]
+	if not Calendario.guarda(x, npc.def) or bool(ctx.talked_today) or npc.state.flags.get("data_dita", "") == marca \
+			or int(absi(hash(npc.def.id)) % 2 == 0) != int(hoje.is_empty()):
+		return {}
+	npc.state.flags["data_dita"] = marca
+	return {"text": _fala(npc, x[quando]), "next": [] if hoje.is_empty() else [_numero(npc, ctx).id], "tipo": "luto", "sobre": [x.acontecimento]}
+
+func _numero(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	var x := Calendario.data(int(ctx.today))
+	return _topico("numero:" + x.id, x.pergunta) if Calendario.guarda(x, npc.def) and not ctx.fechado else {}
 
 # Uma vez por dia por pessoa, só o que o povo dela gosta
 func _presente(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
@@ -137,6 +154,10 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 			out.text = _fala(npc, textos.sede[id].r)
 			mgr.estrada.conversou(npc, id == "da")
 			out.tipo = "agradece" if id == "da" else "fecha"
+		"numero":
+			out.text = Calendario.numero(Calendario.data(int(ctx.today)), npc.def)
+			out.tipo = "luto"
+			PlayerLog.add("numero", {"id": "%s.%s" % [id, ctx.do_povo], "npc": npc.def.id, "data": id})
 		"verdade":
 			# quem odeia não ouve: antes, é preciso ter feito algo por ela
 			if npc.state.relation_to_player < int(Relacoes.dados().regras.prova_min):

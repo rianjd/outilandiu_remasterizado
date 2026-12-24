@@ -4,7 +4,7 @@ extends "res://tests/povos_regras.gd"
 #   SO=pechinchar godot ... res://tests/Regras.tscn -- --saves-dir=<pasta>
 
 func regras() -> Array:
-	return [pechinchar, recado, agua].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
+	return [pechinchar, recado, agua, calendario].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
 
 # O que foi para o save volta igual (o JSON troca chave e número por texto e vírgula)
 func recarrega() -> void:
@@ -288,3 +288,78 @@ func agua() -> void:
 	ck.call("água: o cauri guarda mais (ponto 44)", cn.state.relation_to_player == 9, cn.state.relation_to_player)
 	for it in [ItemConfig.ID.CANECA, ItemConfig.ID.CANECA_AGUA]:
 		pl.remove_item(it, pl.item_count(it))
+
+# 99. o dia, a lua, a véspera e a noite em que Tharion fica no escuro
+func calendario() -> void:
+	sou("dude", "brasa")
+	var luzes = mgr.world.day_night.lights
+	# save antigo: o relógio já andou, e o calendário começa no dia 1 quando ele abre
+	dia(37)
+	Calendario.abre(mgr.day_number())
+	ck.call("calendário: save antigo começa no dia 1", Calendario.dia(mgr.day_number()) == 1 and Calendario.nome(36) == "Antes", Calendario.nome(37))
+	dia(40)
+	recarrega()
+	Calendario.abre(mgr.day_number())
+	ck.call("calendário: o dia continua depois de carregar", Calendario.dia(mgr.day_number()) == 4, Calendario.nome(40))
+	GameData.world_flags["calendario"] = {"inicio": 0}
+	var cheias := range(0, 40).filter(func(d): return Calendario.lua_cheia(d)).map(func(d): return Calendario.dia(d))
+	ck.call("calendário: lua cheia a cada 8 dias", cheias == [8, 16, 24, 32, 40], cheias)
+	var x: Dictionary = Calendario.dados().datas[0]
+	var ruins := []
+	for q in Calendario.dados().datas:
+		if not (int(q.dia) in range(1, int(Calendario.dados().ano) + 1) and mgr.villages.has(q.vila) and Relacoes.dados().acontecimentos.has(q.acontecimento) and q.mortos.has(q.certo)
+				and q.mortos.keys().all(func(p): return Relacoes.dados().povos.has(p))):
+			ruins.append(q.id)
+	ck.call("calendário: datas citam vila, povo e acontecimento que existem", ruins.is_empty() and Calendario.dados().lua.fases.size() == int(Calendario.dados().lua.ciclo), ruins)
+	# véspera: avisam, e a praça ainda está acesa
+	var hoje := int(x.dia) - 1        # dia do relógio da data
+	dia(hoje - 1, 20.0)
+	var gente: Array = mgr.living("tharion").filter(func(d): return d.role == "villager" and d.age >= 18).slice(0, 12).map(func(d): return mgr.force_spawn(d, centro("tharion")))
+	var na := func(q: String) -> Array:
+		var out := []
+		for n in gente:
+			n.state.flags.erase("data_dita")
+			var m: Dictionary = mgr.flow.povos.data(n, mgr.context(n))
+			if not m.is_empty():
+				out.append(m.text)
+		return out
+	mgr.player.global_position = centro("tharion")
+	Calendario.tick(mgr)
+	var antes: Array = na.call("vespera")
+	ck.call("calendário: na véspera a gente de Tharion avisa", antes.size() in range(1, gente.size()) and luzes.apagadas.is_empty(), antes.slice(0, 2))
+	var longe: Array = mgr.living("areal").filter(func(d): return Relacoes.canon(d.species) == "cauri").slice(0, 6).map(func(d): return mgr.force_spawn(d, centro("areal")))
+	ck.call("calendário: quem não tem parte nisso não comenta", longe.all(func(n): return mgr.flow.povos.data(n, mgr.context(n)).is_empty()))
+	# a noite
+	dia(hoje, 10.0)
+	Calendario.tick(mgr)
+	ck.call("calendário: de manhã a praça ainda não apagou", luzes.apagadas.is_empty() and mgr.context(gente[0]).data == x.id)
+	dia(hoje, 21.0)
+	Calendario.tick(mgr)
+	ck.call("calendário: à noite as luzes da praça se apagam, e só as dela", luzes._acesa(centro("tharion")) == 0.0 and luzes._acesa(centro("tharion") + Vector2(1500, 0)) == 1.0
+		and luzes._acesa(centro("brasa")) == 1.0, luzes.apagadas)
+	Calendario.tick(mgr)
+	ck.call("calendário: quem esteve na praça fica com a anotação, uma vez", PlayerLog.count("data") == 1.0, PlayerLog.describe(PlayerLog.recent(1, "data")[0]))
+	var contas := {}
+	for p in x.mortos:
+		var d: Array = mgr.living("tharion").filter(func(q): return Relacoes.canon(q.species) == p and q.age >= 18)
+		if d.is_empty():
+			continue
+		var n := mgr.force_spawn(d[0], centro("tharion"))
+		PlayerLog.add("sinais", {"id": p})
+		ck.call("calendário: dá para perguntar a conta a %s" % p, mgr.flow.povos.menu(n, mgr.context(n)).any(func(t): return t.id == "povo:numero:noite_agua"))
+		contas[mgr.run_topic(n, "povo:numero:noite_agua").text] = n
+	ck.call("calendário: cada povo diz um número", contas.size() >= 5 and PlayerLog.count("numero") == contas.size(), contas.keys())
+	var cinza: Array = mgr.living("tharion").filter(func(q): return Relacoes.canon(q.species) == "cinzento")
+	var humano: Array = mgr.living("tharion").filter(func(q): return Relacoes.canon(q.species) == "human")
+	var papo := Calendario.conversa(x, cinza[0], humano[0])
+	ck.call("calendário: com o cinzento ninguém discute", papo.size() == 3 and papo[-1].text in x.cala and papo[1].text == x.mortos.cinzento, papo)
+	dia(hoje + 1, 3.0)
+	Calendario.tick(mgr)
+	var madruga: bool = not luzes.apagadas.is_empty()
+	dia(hoje + 1, 20.0)
+	Calendario.tick(mgr)
+	ck.call("calendário: escuro até a manhã, e na outra noite acende", madruga and luzes.apagadas.is_empty())
+	GameData.life = 2
+	var inicio: int = GameData.world_flags.calendario.inicio
+	Rebirth.renasce(mgr)
+	ck.call("calendário: renascer não volta o tempo", GameData.world_flags.calendario.inicio == inicio)

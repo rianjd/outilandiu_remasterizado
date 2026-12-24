@@ -71,6 +71,7 @@ const KINDS := {
 const PLAYER_LIGHT := {"color": Color(1.0, 0.78, 0.50), "radius": 104.0, "energy": 0.6}
 
 var factor := 0.0          # 0 = dia (luzes apagadas), 1 = noite plena
+var apagadas: Array = []   # [[centro, raio]]: aqui ninguém acende hoje (Calendario)
 
 var _buckets := {}         # Vector2i -> Array[Dictionary]
 var _layers := {}          # instance_id da camada -> {layer, sources, glow, erased}
@@ -384,6 +385,12 @@ func _layers_above(layer: TileMapLayer) -> Array:
 					out.append(n)
 	return out
 
+func _acesa(pos: Vector2) -> float:
+	for a in apagadas:
+		if pos.distance_to(a[0]) < a[1]:
+			return 0.0
+	return 1.0
+
 func _process(delta: float) -> void:
 	_time += delta
 	_refresh_left -= delta
@@ -393,15 +400,16 @@ func _process(delta: float) -> void:
 
 	var on := factor > 0.01
 	for id in _layers:
+		var forca := factor * _acesa(_layers[id].sources[0].pos)
 		var g = _layers[id].glow
 		if g and is_instance_valid(g):
-			g.visible = on
-			g.modulate.a = factor
+			g.visible = on and forca > 0.0
+			g.modulate.a = forca
 		var nn = _layers[id].get("night_node")
 		if nn:
 			var n = nn.get_ref()
 			if n:
-				n.set_night(factor)
+				n.set_night(forca)
 
 	for a in _active:
 		var src: Dictionary = a.src
@@ -409,7 +417,7 @@ func _process(delta: float) -> void:
 		var t: float = _time * k.speed + src.phase
 		var n := sin(t) * 0.5 + sin(t * 2.31 + 1.3) * 0.3 + sin(t * 5.17 + 0.4) * 0.2
 		var f: float = 1.0 + n * k.flicker
-		_set_light(a.node, k.color, k.radius * (1.0 + n * k.flicker * 0.25), k.energy * factor * f)
+		_set_light(a.node, k.color, k.radius * (1.0 + n * k.flicker * 0.25), k.energy * factor * _acesa(src.pos) * f)
 
 	if _player == null or not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group("player") as Node2D

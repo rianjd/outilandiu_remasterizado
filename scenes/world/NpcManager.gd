@@ -874,6 +874,7 @@ func _tick() -> void:
 		_day = day_number()
 		new_day(_day)
 	_update_wary()
+	Calendario.tick(self)
 	rua.tick(TICK)
 	estrada.tick(TICK)
 	_update_ambient_chat()
@@ -1283,6 +1284,7 @@ func context(npc: VillagerNpc) -> Dictionary:
 	ctx["talk_days"] = s.talk_days
 	ctx["asked"] = s.asked
 	ctx["today"] = today
+	Calendario.contexto(ctx)
 	ctx["flags"] = s.flags
 	ctx["introduced"] = bool(s.flags.get("introduced", false))
 	ctx["knows"] = GameData.knows
@@ -1720,6 +1722,9 @@ func _chat_pair(a: VillagerNpc, b: VillagerNpc) -> void:
 # Troca entre dois NPCs: banco "npc_chat" (contexto de A; "with" filtra B).
 # Sem entrada que sirva: uma fala solta de cada um (small_talk).
 func chat_lines(a: VillagerNpc, b: VillagerNpc) -> Array:
+	var contas := Calendario.conversa(Calendario.noite(day_number(), hour()), a.def, b.def)
+	if not contas.is_empty():
+		return contas
 	var ctx := context(a)
 	var bctx := context(b)
 	var fits_b := func(e: Dictionary) -> bool:

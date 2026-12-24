@@ -126,6 +126,9 @@ static func _quest(d: Dictionary) -> String:
 static func _prova(id: String) -> String:
 	return "".join(Relacoes.dados().provas.filter(func(p): return p.id == id).map(func(p): return p.titulo))
 
+static func _data(id: String) -> String:
+	return "".join(Calendario.dados().datas.filter(func(x): return x.id == id).map(func(x): return x.nome))
+
 static func describe(e: Dictionary) -> String:
 	var d: Dictionary = e.get("d", {})
 	var q := float(e.get("q", 1.0))
@@ -206,12 +209,14 @@ static func describe(e: Dictionary) -> String:
 		"deu_agua": s = "Deu água a %s na estrada" % _npc(d.get("npc", ""))
 		"agua": s = "%s chegou a %s e contou da água" % [_npc(d.get("npc", "")), WorldMemory.place_name(str(d.get("village", "")))]
 		"passou": s = "%s contou em casa que você passou direto" % _npc(d.get("npc", ""))
+		"data": s = "Passou a %s na praça" % _data(str(d.data))
+		"numero": s = "Ouviu de %s a conta dos mortos da %s" % [_npc(d.get("npc", "")), _data(str(d.data))]
 		"mostrou": s = "Abriu a bolsa para %s" % _npc(d.get("npc", ""))
 		"avisado": s = "Ouviu um aviso para sair de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"recuou": s = "Ouviu o aviso e saiu de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"expulso": s = "Foi levado até o portão de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"agradou", "ofendeu": s = "%s o povo %s" % ["Agradou" if str(e.t) == "agradou" else "Ofendeu", str(Relacoes.povo(str(d.get("povo", ""))).get("nome", ""))]
-		"new_day": s = "Começou o dia %d" % int(d.get("day", 0))
+		"new_day": s = "Começou: %s" % Calendario.nome(int(d.get("day", 0)))
 		"saved": s = "Salvou o jogo"
 		_: s = "%s %s" % [str(e.get("t", "")), JSON.stringify(d)]
 	if x > 1 and not str(e.get("t", "")) in ["hurt", "healed", "money", "travel", "got_item", "lost_item", "rep"]:

@@ -211,7 +211,7 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 96 | jogo | teto do par + encontros | |
 | 97 | fala | | |
 | 98 | falta | o teto vale; pôr o nome certo no frasco não existe | |
-| 99 | falta | o jogo não tem calendário com aniversário | |
+| 99 | jogo | calendário: noite da data, praça sem luz, a conta de cada povo | |
 | 100 | jogo | lados no diário; a prova só vale na vida em que foi ouvida | |
 
-Funcionam 47, esperam a fala 48, não cabem ainda 5.
+Funcionam 48, esperam a fala 48, não cabem ainda 4.
