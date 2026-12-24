@@ -110,11 +110,12 @@ func _ready() -> void:
 	add_to_group("interactables")
 	add_to_group("npcs")
 	_build_body()
+	var altura := maxf(_body_height(), SpriteLibrary.load_character(body_id).body_height)   # nome e balão acima do chifre
 	_name_label = _make_label(def.display_name, Color(1.0, 0.93, 0.72), 9)
-	_name_label.position = Vector2(-60, -_body_height() - 14)
+	_name_label.position = Vector2(-60, -altura - 14)
 	_name_label.visible = false
 	bubble = SpeechBubble.new()
-	bubble.head = _body_height()
+	bubble.head = altura
 	add_child(bubble)
 	_bark_left = randf_range(5.0, 20.0)
 

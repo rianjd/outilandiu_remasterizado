@@ -206,6 +206,7 @@ func _check_gear(player: Player) -> void:
 	_check("espécie: guarda mago troca ferro por couro", ItemConfig.cabe({"armor": ItemConfig.ID.IRON_ARMOR, "shield": ItemConfig.ID.IRON_SHIELD}, "mage")
 		== {"armor": ItemConfig.ID.LEATHER_VEST}, ItemConfig.cabe({"armor": ItemConfig.ID.IRON_ARMOR}, "mage"))
 	_test_aparencia()
+	_test_draco()
 	_check("anão não usa magia", SpeciesConfig.magic("anao") == "")
 	_check("draco evolui em 3 estágios", SpeciesConfig.stage_for_level("dragon", 1) == 1
 		and SpeciesConfig.stage_for_level("dragon", 5) == 2 and SpeciesConfig.stage_for_level("dragon", 12) == 3)
@@ -325,6 +326,28 @@ func _test_aparencia() -> void:
 	_check("aparência: save antigo fica como era", GameData.look_de({"species": "dude"}) == Aparencia.natural("dude"))
 	var velho := GameData.look_de({"species": "pedrino", "look": {"sexo": "m", "estilo": "", "pele": "azulado"}})
 	_check("aparência: tom que saiu vira o que entrou no lugar, e traço novo fica natural", velho == Aparencia.natural("pedrino").merged({"pele": "vivo"}, true), velho)
+
+# Draco: chifre é traço, o save de antes dele abre com o Curvo, e a magia sai da boca
+func _test_draco() -> void:
+	var velho := GameData.look_de({"species": "dragon", "look": {"sexo": "m", "estilo": "", "pele": "escuro", "olhos": "ambar", "cor_roupa": "vivo"}})
+	_check("draco: save antigo abre com o chifre Curvo e as cores que tinha",
+		velho.chifres == "curvo" and velho.pele == "escuro" and velho.olhos == "ambar" and velho.cor_roupa == "vivo", velho)
+	_check("draco: dá para escolher entre os quatro chifres", Aparencia.escolhas("dragon", velho).any(func(e): return e.chave == "chifres" and e.opcoes.size() == 4))
+	var bocas := []
+	var quadros := []
+	for st in [1, 2, 3]:
+		for el in ["fogo", "agua", "terra", "ar"]:
+			var chr := SpriteLibrary.load_character(SpeciesConfig.body_id("dragon", st, el))
+			bocas.append(chr.cast_height)
+			if chr.frames.get_frame_count("run_down") != 8 or chr.frames.get_frame_count("attack_down") != 6 or chr.lids.is_empty():
+				quadros.append(chr.id)
+	_check("draco: a magia sai da boca, mais alta a cada estágio", bocas == [12.0, 12.0, 12.0, 12.0, 15.0, 15.0, 15.0, 15.0, 17.0, 17.0, 17.0, 17.0], bocas)
+	_check("draco: corrida de 8 quadros, golpe de 6 e olho que fecha em todo elemento", quadros.is_empty(), quadros)
+	var dude := SpriteLibrary.load_character("dude")
+	_check("sem altura própria, a magia sai do meio do corpo", dude.cast_height == dude.body_height * 0.5, dude.cast_height)
+	var d := NpcDef.from_dict({"id": "drakthar_guard_03_ashra", "species": "dragon", "sex": "f", "look": {"body": "dragon"}})
+	var visto := VillagerNpc.look_of(d, "fogo")
+	_check("draco: morador tem chifre, e sempre o mesmo", visto.layers.size() == 1 and visto == VillagerNpc.look_of(d, "fogo"), visto)
 
 func _check_actions(player: Player) -> void:
 	var tree := Node2D.new()

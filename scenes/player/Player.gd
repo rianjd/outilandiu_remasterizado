@@ -797,7 +797,7 @@ func _place_charge_glow() -> void:
 		return
 	var staff := strike_kind() == "staff"
 	_charge_fx.position = _mouse_vec().normalized() * (13.0 if staff else 7.0)
-	_charge_fx.height = body_height * (0.8 if staff else 0.5)
+	_charge_fx.height = body_height * 0.8 if staff else _chr.cast_height
 	_charge_fx.strength = charge
 
 func _release_spell(dir: Vector2, k: float) -> void:
@@ -881,7 +881,7 @@ func _cast_fireball(dir: Vector2 = Vector2.ZERO, k: float = 0.35, pay: bool = tr
 		fx.damage = dmg
 		fx.push = float(info.get("push", 0.0))
 		fx.position = position + dir * (15.0 if staff else 8.0)
-		fx.height = body_height * (0.8 if staff else 0.5)
+		fx.height = body_height * 0.8 if staff else _chr.cast_height
 		get_parent().add_child(fx)
 		await get_tree().create_timer((8 - CAST_RELEASE_FRAME) / CAST_FPS + 0.05).timeout
 		is_attacking = false
@@ -902,7 +902,7 @@ func _cast_fireball(dir: Vector2 = Vector2.ZERO, k: float = 0.35, pay: bool = tr
 		fb.height = body_height * 0.8
 	else:
 		fb.position = position + dir * 10.0
-		fb.height = body_height / 2.0
+		fb.height = _chr.cast_height
 	get_parent().add_child(fb)
 
 	# termina os quadros da conjuração (empurrar e voltar)
