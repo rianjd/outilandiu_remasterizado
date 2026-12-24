@@ -860,11 +860,11 @@ PECAS = {
 
 # ─── Corpo sem a peça e a camada dela ───
 
-def boneco(sid, sexo="m", estagio=None):
-    """(rig do corpo sem a peça, rig com a peça vazia no lugar) da espécie."""
+def boneco(sid, sexo="m", estagio=None, elemento=None):
+    """Rig do corpo da espécie sem a peça."""
     p, spec = PECAS[sid], C.SPECIES[sid]
     st = estagio or p.get("estagio", 1)
-    rig = spec["make"](st, p["elemento"]) if spec["elements"] else spec["make"](st)
+    rig = spec["make"](st, elemento or p["elemento"]) if spec["elements"] else spec["make"](st)
     if sexo == "f" and "f" in C.OUTFITS.get(sid, {}):
         C.OUTFITS[sid]["f"](rig)
     rig.o["extras"] = tuple(f for f in rig.o["extras"] if f.__name__ not in p["sai"])
@@ -872,34 +872,47 @@ def boneco(sid, sexo="m", estagio=None):
 
 
 def _pronto(rig, formas):
+    """O desenho com os acertos de pixel do corpo, na ordem de chibi._frames_for."""
     for s in formas:
         s.outline = s.outline and not rig.o.get("flat")
     im = C.render(formas)
     if rig.o.get("hair_front"):
         im = C.hair_front(formas, im, rig)
+    if rig.o.get("round_shoulder"):
+        im = C.round_shoulders(im.copy(), rig.o["pal"])
     for fx in rig.o.get("post") or ():
         im = fx(im.copy())
     return im
 
 
-def quadro(rig, spec, acao, d, i, fn):
-    """(corpo sem a peça, camada da peça) de um quadro, nas mesmas vistas de chibi._frames_for."""
+def cena(rig, spec, acao, d, i):
+    """(ângulo, pose, de lado, espelhado) de um quadro, nas mesmas vistas de chibi._frames_for."""
     n, pose_de = {a: (n, f) for a, n, _, _, f in C.species_actions(spec)}[acao]
     i %= n
     pose = C.decorate(pose_de(i, rig), rig, acao, i)
-    lado = rig.o.get("side_diag") and d in ("left", "right")
+    lado = bool(rig.o.get("side_diag") and d in ("left", "right"))
     if lado and d == "right":
         pose = C.right_pose(pose, acao)
     elif not lado and d in C.HAND_BEHIND:
         pose = C.item_ahead(pose)
-    rig.side_view, rig.mirror = bool(lado), bool(lado and d == "right")
-    corpo = rig.build(C.DIRS["down_left"] if lado else C.DIRS[d], pose)
-    peca = rig.draw(fn, pose)
-    a, b = _pronto(rig, corpo), _pronto(rig, corpo + peca)
-    if rig.mirror:
-        a, b = (im.transpose(Image.FLIP_LEFT_RIGHT) for im in (a, b))
-        rig.mirror = False
-    return a, C._diff(a, b)
+    return C.DIRS["down_left"] if lado else C.DIRS[d], pose, lado, lado and d == "right"
+
+
+def desenha(rig, ang, pose, lado, espelho, fns):
+    """[corpo sem a peça, camada de cada peça de fns] de um quadro."""
+    rig.side_view, rig.mirror = lado, espelho
+    corpo = rig.build(ang, pose)
+    base = _pronto(rig, corpo)
+    ims = [base] + [C._diff(base, _pronto(rig, corpo + rig.draw(fn, pose))) for fn in fns]
+    rig.mirror = False
+    if pose.get("flash"):
+        ims = [C.white_flash(im) for im in ims]
+    return [im.transpose(Image.FLIP_LEFT_RIGHT) for im in ims] if espelho else ims
+
+
+def quadro(rig, spec, acao, d, i, fn):
+    """(corpo sem a peça, camada da peça) de um quadro."""
+    return desenha(rig, *cena(rig, spec, acao, d, i), (fn,))
 
 
 # ─── Prévia e medidas ───

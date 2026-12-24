@@ -19,6 +19,7 @@ class_name NpcDef
 @export var values: Array[String] = []
 var bonds: Dictionary = {}          # outro id -> laço (NpcBonds, data/world/lacos.json)
 var mora_com := ""                 # divide a casa com este (NpcBonds)
+var parentes: Array = []           # ele e os parentes de sangue, em ordem (NpcBonds)
 var viuvo := false
 var anda_com := ""                 # passeia com este: mesmos pontos, na mesma ordem (NpcBonds)
 @export var knowledge: Array[String] = []

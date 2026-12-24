@@ -66,6 +66,20 @@ static func completa(species: String, pedido: Dictionary, semente: String) -> Di
 		out["rgb"] = pedido.rgb
 	return out
 
+# Os tipos de laço que são parentesco de sangue
+static func sangue() -> Array:
+	_le("especies")
+	return _dados.sangue
+
+# Traço que corre na família: o de quem o texto diz qual é ("pessoas"); senão, o sorteio do 1º
+static func de_familia(species: String, parentes: Array) -> Dictionary:
+	var out := {}
+	for t in tracos(species).keys().filter(func(k): return tracos(species)[k].get("familia", false)):
+		var ditos: Dictionary = tracos(species)[t].get("pessoas", {})
+		var dito := parentes.filter(func(p): return ditos.has(p))
+		out[t] = ditos[dito[0]] if not dito.is_empty() else completa(species, {}, str(parentes[0]))[t]
+	return out
+
 # O look como a folha foi desenhada
 static func natural(species: String, sexo := "m") -> Dictionary:
 	var out := {"sexo": sexo, "estilo": ""}
@@ -93,10 +107,17 @@ static func _escolhe(opcoes: Array, pedido, semente: String) -> String:
 
 # ─── Folhas e cores ──────────────────────────────────────────────────────────
 
-# Peças do próprio corpo que mudam de tamanho (orelhas, chifres, crista...)
+# Peças que definem a espécie (orelhas, chifres, crista...): o corpo é desenhado sem elas,
+# e quem não diz qual tem fica com a 1ª
 static func pecas(species: String, body: String, look: Dictionary) -> Array:
-	return tracos(species).keys().filter(func(t): return tracos(species)[t].has("peca") and look.has(t)) \
-		.map(func(t): return "equip/%s_%s_%s" % [t, body, look[t]])
+	return tracos(species).keys().filter(func(t): return tracos(species)[t].has("peca")) \
+		.map(func(t): return "equip/%s_%s_%s" % [t, body, look.get(t, tracos(species)[t].opcoes[0][0])])
+
+# Traço que troca o corpo inteiro ("corpo": o animal de quem é meio bicho): o sufixo da
+# folha de cada um; a 1ª opção é a folha comum, sem sufixo
+static func corpos(species: String, look: Dictionary) -> Array:
+	return tracos(species).keys().filter(func(t): return tracos(species)[t].has("corpo") \
+		and look.get(t, tracos(species)[t].opcoes[0][0]) != tracos(species)[t].opcoes[0][0]).map(func(t): return str(look[t]))
 
 static func _vezes(a: Color, f: Color) -> Color:
 	return Color(minf(a.r * f.r, 1.0), minf(a.g * f.g, 1.0), minf(a.b * f.b, 1.0), a.a)

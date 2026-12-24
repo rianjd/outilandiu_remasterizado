@@ -118,6 +118,15 @@ static func load_character(id: String) -> CharacterData:
 	_guarda(id, data)
 	return data
 
+# Onde está o quadro i: na linha da animação ou, na folha de células sem repetição
+# ("cells", peças da espécie), na célula que a lista diz
+static func _celula(manifest: Dictionary, a: Dictionary, i: int) -> Rect2i:
+	var cell := Vector2i(int(manifest.cell[0]), int(manifest.cell[1]))
+	var c := Vector2i(i, int(a.get("row", 0)))
+	if a.has("cells"):
+		c = Vector2i(int(a.cells[i]) % int(manifest.cols), int(a.cells[i]) / int(manifest.cols))
+	return Rect2i(c * cell, cell)
+
 # Uma animação por linha do manifesto, recortada da folha (mesma grade para camadas)
 static func _frames(id: String, manifest: Dictionary, texture: Texture2D) -> SpriteFrames:
 	var cw: int = manifest.cell[0]
@@ -134,7 +143,7 @@ static func _frames(id: String, manifest: Dictionary, texture: Texture2D) -> Spr
 		for i in int(a.frames):
 			var atlas := AtlasTexture.new()
 			atlas.atlas = texture
-			atlas.region = Rect2(i * cw, int(a.row) * ch, cw, ch)
+			atlas.region = _celula(manifest, a, i)
 			frames.add_frame(anim_name, atlas, float(times[i]) if i < times.size() else 1.0)
 		if a.has("hit"):
 			hits[anim_name] = int(a.hit)
@@ -191,8 +200,8 @@ static func breath_images(manifest: Dictionary, texture: Texture2D) -> Dictionar
 			img = texture.get_image()
 			if img.is_compressed():
 				img.decompress()
-		var a := img.get_region(Rect2i(Vector2i(0, int(anim.row) * cell.y), cell))
-		var b := img.get_region(Rect2i(Vector2i(cell.x, int(anim.row) * cell.y), cell))
+		var a := img.get_region(_celula(manifest, anim, 0))
+		var b := img.get_region(_celula(manifest, anim, 1))
 		var low := _moved_bottom(a, b)
 		if low <= 0:
 			continue
@@ -380,7 +389,7 @@ static func hit_time(frames: SpriteFrames, anim: String) -> float:
 
 # ─── Camadas (peças de lego) ─────────────────────────────────────────────────
 # Personagens jogáveis: corpo + folhas por cima (cabelo, itens, brilho da magia),
-# todas com a mesma célula e os mesmos nomes de animação. As camadas são filhas
+# todas com os mesmos nomes de animação e o pé no mesmo lugar (a célula pode ser menor). As camadas são filhas
 # do sprite do corpo e só copiam a animação e o quadro dele (herdam posição,
 # escala e cor — o piscar de dano vale para tudo). A folha presa à mão (tocha) é
 # a exceção de grade: anima sozinha (a chama) e segue a mão do quadro do corpo.
@@ -484,9 +493,11 @@ static func portrait(id: String, layers: Array = [], cores: Array = []) -> Textu
 			var at := data.anchor + Vector2i(Vector2(h[0], h[1]).round()) - l.anchor - Vector2i(local.position)
 			img.blend_rect(part, Rect2i(Vector2i.ZERO, l.cell), at)
 		elif l.frames.has_animation(anim):
-			var part := _frame_image(l, anim, local)
+			var desvio := l.anchor - data.anchor                 # a peça tem célula própria: vale o pé
+			var visto := Rect2i(Vector2i(local.position) + desvio, Vector2i(local.size)).intersection(Rect2i(Vector2i.ZERO, l.cell))
+			var part := _frame_image(l, anim, visto)
 			Aparencia.pinta_imagem(part, cores)
-			img.blend_rect(part, Rect2i(Vector2i.ZERO, part.get_size()), Vector2i.ZERO)
+			img.blend_rect(part, Rect2i(Vector2i.ZERO, part.get_size()), visto.position - desvio - Vector2i(local.position))
 	var tex := ImageTexture.create_from_image(img)
 	_portraits[key] = tex
 	return tex

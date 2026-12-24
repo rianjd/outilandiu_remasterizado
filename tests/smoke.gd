@@ -262,7 +262,7 @@ func _test_aparencia() -> void:
 		for sexo in ["m", "f"]:
 			var d := NpcDef.from_dict({"id": "x", "species": r.id, "sex": sexo, "look": {"body": "dude", "hair_style": "coque", "equip": {"helmet": ItemConfig.ID.IRON_HELMET}}})
 			var visto := VillagerNpc.look_of(d, "fogo")
-			if visto.body_id != r.body + ("_f" if sexo == "f" else "") or visto.layers.any(func(l): return "hair" in l or "elmo" in l):
+			if visto.body_id != "_".join([r.body] + (["f"] if sexo == "f" else []) + Aparencia.corpos(r.body, visto.look)) or visto.layers.any(func(l): return "hair" in l or "elmo" in l):
 				errados.append([r.id, sexo, visto.body_id, visto.layers])
 	_check("aparência: morador usa o corpo da raça dele", corpos.size() >= 9 and errados.is_empty(), errados)
 	_check("aparência: folha sem regras fica como é", Aparencia.tabela("skeleton_1", Aparencia.completa("skeleton_1", {}, "x")).is_empty())
@@ -286,6 +286,35 @@ func _test_aparencia() -> void:
 			varios[Aparencia.completa(quem, {}, "semente%d" % i)] = true
 		_check("aparência: a mesma semente dá o mesmo indivíduo, outra dá outro: " + quem,
 			a == Aparencia.completa(quem, {}, "semente") and a == Aparencia.completa(quem, a, "outra") and varios.size() > 4, varios.size())
+
+	var semfolha := []                     # peça da espécie: toda opção tem folha em todo corpo, e sem look vale a 1ª
+	for quem in SpeciesConfig.todas():
+		for t in Aparencia.tracos(quem).keys().filter(func(k): return Aparencia.tracos(quem)[k].has("peca")):
+			for sexo in Aparencia.sexos(quem) if not Aparencia.sexos(quem).is_empty() else ["m"]:
+				for st in range(1, SpeciesConfig.max_stage(quem) + 1):
+					var folha := SpeciesConfig.outfit_key(quem, sexo, "")
+					var corpo := SpeciesConfig.body_id(quem, st, "terra", folha)
+					var todas := []
+					for o in Aparencia.tracos(quem)[t].opcoes:
+						todas.append("equip/%s_%s_%s" % [t, corpo, o[0]])
+						if not todas[-1] in SpeciesConfig.layer_ids(quem, st, "terra", {}, folha, {t: o[0]}):
+							semfolha.append(todas[-1])
+					if not todas[0] in SpeciesConfig.layer_ids(quem, st, "terra", {}, folha):
+						semfolha.append("%s sem look" % corpo)
+	_check("aparência: todo estilo de peça tem folha, e quem não escolhe tem a 1ª", semfolha.is_empty(), semfolha)
+	semfolha.clear()                       # corpo por opção (animal do ferano): folha própria, também com tocha
+	for quem in SpeciesConfig.todas():
+		for t in Aparencia.tracos(quem).keys().filter(func(k): return Aparencia.tracos(quem)[k].has("corpo")):
+			for sexo in ["m", "f"]:
+				var comum := SpeciesConfig.body_id(quem, 1, "terra", SpeciesConfig.outfit_key(quem, sexo, ""))
+				for o in Aparencia.tracos(quem)[t].opcoes:
+					var quer: String = comum + ("" if o == Aparencia.tracos(quem)[t].opcoes[0] else "_" + str(o[0]))
+					for eq in [{}, {"shield": ItemConfig.ID.TORCH}]:
+						var tem := SpeciesConfig.body_id(quem, 1, "terra", SpeciesConfig.outfit_key(quem, sexo, "", {t: o[0]}), eq)
+						if tem != quer + ("" if eq.is_empty() else "_tocha"):
+							semfolha.append([quer, tem])
+	_check("aparência: todo animal do ferano tem corpo próprio, com e sem tocha", semfolha.is_empty(), semfolha)
+	_check("aparência: ferano salvo antes dos animais continua lobo", GameData.look_de({"species": "ferano", "look": {"sexo": "f", "pele": "escuro"}}).animal == "lobo")
 
 	var salvo := Aparencia.completa("dude", {"sexo": "f"}, "salvo")
 	_check("aparência: o save guarda o look", GameData.look_de(JSON.parse_string(JSON.stringify({"species": "dude", "look": salvo}))) == salvo)
@@ -2377,6 +2406,20 @@ func _check_map(world: Node, player: Player) -> void:
 	wmap.zoom_at(Vector2.ZERO, 4.0)
 	wmap.center_on(vw)
 	var npcs: NpcManager = world.npc_manager
+	var animal := {}                       # ferano: o mesmo do parente de sangue, e o que o nome ou a fala diz
+	var ferano: Dictionary = Aparencia.tracos("ferano").animal
+	for vid in npcs.villages:
+		for d in npcs.villages[vid].npcs:
+			if str(d.look.get("body")) == "ferano":
+				animal[d.id] = VillagerNpc.look_of(d, "terra").look.animal
+	var trocados := animal.keys().filter(func(id):
+		var laco: Dictionary = npcs.def_of(id).bonds
+		return ferano.pessoas.get(id, animal[id]) != animal[id] or laco.keys().any(func(o): return laco[o].kind in Aparencia.sangue() and animal.get(o, animal[id]) != animal[id]))
+	var bichos := {}
+	for id in animal:
+		bichos[animal[id]] = bichos.get(animal[id], 0) + 1
+	_check("aparência: feranos de todo animal, igual entre parentes de sangue", trocados.is_empty() and bichos.size() == ferano.opcoes.size(), [trocados, bichos])
+	print("feranos: ", bichos)
 	var doors: Array = npcs.buildings.values().map(func(b): return b.door)
 	var counts := doors.map(func(d):
 		var a := SearchArea.around(d, doors)

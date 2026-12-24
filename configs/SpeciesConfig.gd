@@ -173,22 +173,26 @@ static func stage_for_level(species: String, level: int) -> int:
 static func outfits(species: String, sexo := "m") -> Array:
 	return Aparencia.roupas(species, sexo)
 
-# Roupa escolhida -> sufixo da folha do corpo: humano mulher + "vestido" -> "f_vestido"
-static func outfit_key(species: String, sex: String, outfit: String) -> String:
-	if sex == "f" and Aparencia.regras(species).get("corpo_f", false):
-		return "f" if outfit == "" else "f_" + outfit
-	return outfit
+# Sexo, traço de corpo inteiro e roupa -> sufixo da folha do corpo: humano mulher +
+# "vestido" -> "f_vestido"
+static func outfit_key(species: String, sex: String, outfit: String, look: Dictionary = {}) -> String:
+	var partes := ["f"] if sex == "f" and Aparencia.regras(species).get("corpo_f", false) else []
+	partes.append_array(Aparencia.corpos(species, look))
+	partes.append(outfit)
+	return "_".join(partes.filter(func(p): return p != ""))
 
 # Aparência de um NPC: usa o que o json pede (look.outfit, look.hair_style, look.pele...)
 # se for válido; senão sorteia fixo pela semente. Quem mora junto (familia) puxa o tom
-# da mesma pele. Devolve {"outfit": chave da folha, "look": ver Aparencia}.
-static func npc_appearance(species: String, sex: String, look: Dictionary, seed_text: String, familia := "") -> Dictionary:
+# da mesma pele; parentes = ele e os de sangue (NpcDef.parentes). Devolve {"outfit": chave da folha, "look": ver Aparencia}.
+static func npc_appearance(species: String, sex: String, look: Dictionary, seed_text: String, familia := "", parentes := []) -> Dictionary:
 	var of := Aparencia._escolhe(outfits(species, sex), look.get("outfit"), seed_text)
 	var pedido := look.duplicate()
 	pedido.merge({"sexo": sex, "estilo": look.get("hair_style"), "rgb": look.get("hair")}, true)
 	if not pedido.has("pele"):
 		pedido["pele"] = Aparencia.completa(species, {}, familia if familia != "" else seed_text).get("pele")
-	return {"outfit": outfit_key(species, sex, of), "look": Aparencia.completa(species, pedido, seed_text)}
+	pedido.merge(Aparencia.de_familia(species, parentes if not parentes.is_empty() else [seed_text]))
+	var visto := Aparencia.completa(species, pedido, seed_text)
+	return {"outfit": outfit_key(species, sex, of, visto), "look": visto}
 
 # Pose de quem segura o que está equipado (ItemConfig.hold_pose); "" = braços soltos
 static func hold_pose(equip: Dictionary) -> String:
@@ -214,7 +218,7 @@ static func body_id(species: String, stage: int, element: String, outfit: String
 		id += "_" + outfit
 	return posed(id, equip)
 
-# Folhas que vão por cima do corpo, de trás para a frente: cabelo, armadura,
+# Folhas que vão por cima do corpo, de trás para a frente: peça da espécie, cabelo, armadura,
 # capacete, escudo, arma, o brilho da magia e o que vai preso à mão (tocha), com
 # a mão fechada por cima do cabo. Só entra o que tem folha: seres místicos, sem
 # peças desenhadas para eles, ficam só com o que vai preso à mão.
@@ -222,7 +226,7 @@ static func layer_ids(species: String, stage: int, element: String, equip: Dicti
 		look: Dictionary = {}) -> Array[String]:
 	var want: Array[String] = []
 	var hair_style := str(look.get("estilo", ""))
-	want.append_array(Aparencia.pecas(species, body_id(species, stage, element, outfit, equip), look))
+	want.append_array(Aparencia.pecas(species, body_id(species, stage, element, outfit), look).map(func(p): return posed(p, equip)))
 	var helmet := int(equip.get("helmet", 0))
 	var hair := "equip/hair_" + body_id(species, stage, element, outfit)
 	if hair_style != "":      # estilo escolhido: hair_<corpo>_<estilo> (rabo/coque de mulher: _f)
