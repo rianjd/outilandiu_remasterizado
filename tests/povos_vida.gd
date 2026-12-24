@@ -746,6 +746,9 @@ func opinioes() -> void:
 	PlayerLog.add("ouviu_lado", {"id": "noite_agua.dwarf", "npc": n.def.id})
 	ck.call("opinião: quem ouviu a história já pode perguntar do povo dela", P._acha(n, mgr.context(n)).get("id", "") == "povo:acha:vultari", P.conhecidos())
 	GameData.player_tags.erase("ouviu_lado:noite_agua.dwarf")
+	GameData.known_people = {mgr.living("boreal").filter(func(x): return x.species == "vultari")[0].id: {"met": true}}
+	ck.call("opinião: save antigo, sem a marca de ter visto: vale quem ele já conheceu", "vultari" in P.conhecidos(), P.conhecidos())
+	GameData.known_people = {}
 	PlayerLog.add("povo_visto", {"id": "vultari"})
 	ck.call("opinião: quem viu também pode, e o convite entra no menu", mgr.flow.menu(n).any(func(t): return t.id == "povo:acha:vultari"), mgr.flow.menu(n).map(func(t): return t.id))
 	var r := mgr.run_topic(n, "povo:acha:vultari")

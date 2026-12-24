@@ -221,7 +221,7 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 			npc.state.flags["opinou"] = npc.state.flags.get("opinou", {}).merged({id: o.estado}, true)
 			PlayerLog.add("opiniao", {"id": "%s.%s" % [ctx.do_povo, id], "npc": npc.def.id})
 			if o.estado == "povo" and not o.par.is_empty():
-				out.next = [_topico("porque:" + id, _um(npc, especies.opiniao.porque)).id] + _defende(npc, id, o.mal)
+				out.next = [_topico("porque:" + id, _um(npc, especies.opiniao.porque if o.par.evento != "" else especies.opiniao.porque.slice(0, 1))).id] + _defende(npc, id, o.mal)
 		"porque":
 			var par := Relacoes.par(npc.def.species, id)
 			out.text = par.porque
@@ -338,14 +338,14 @@ func conhecidos() -> Array:
 	return out.keys()
 
 # Um povo de cada vez: o de que o jogador menos ouviu este povo falar, e o que mais mexe com ele.
-# Já respondido só volta se a opinião mudou.
+# Já respondido só volta se a opinião mudou. Do povo do próprio jogador, só com quem já o conhece.
 func _acha(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	if not Relacoes.pode(ctx, "opiniao_povo"):
 		return {}
 	var melhor := ""
 	var nota := [INF, 0.0]
 	for k in conhecidos():
-		if k == ctx.do_povo or npc.state.flags.get("opinou", {}).get(k, "") == opiniao(npc, ctx, k, false).estado \
+		if k == ctx.do_povo or k == ctx.ouve and ctx.talk_days < 2 or npc.state.flags.get("opinou", {}).get(k, "") == opiniao(npc, ctx, k, false).estado \
 				or npc.state.asked_today_n("povo:acha:" + k, int(ctx.today)) > 0:
 			continue
 		var n := [float(PlayerLog.tag_info("opiniao:%s.%s" % [ctx.do_povo, k]).get("n", 0)), -absf(Relacoes.inicial(npc.def.species, k))]
@@ -380,12 +380,10 @@ func opiniao(npc: VillagerNpc, ctx: Dictionary, k: String, diz := true) -> Dicti
 	elif discorda(d, k):
 		estado = "discorda"
 		falas = [especies.povos[k]["defende" if mal else "critica"]]
-	elif k == ctx.ouve and not par.is_empty():
-		falas = op.na_cara
 	elif par.is_empty():
 		falas = especies.povos[ctx.do_povo].geral
 	else:
-		falas = especies.tons[par.tom].duplicate()
+		falas = especies.tons[par.tom] + (op.na_cara if mal and k == ctx.ouve else [])
 		for a in especies.apelidos:
 			if a.de == ctx.do_povo and a.para == k:
 				falas.append_array(a.fala)

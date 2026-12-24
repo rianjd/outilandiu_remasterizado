@@ -12,7 +12,7 @@
 ],
 "opiniao": {
  "pergunta": ["O que você acha {dos_povos}?", "E {os_povos}, o que você me diz?"],
- "pergunta_meu": ["E do meu povo, o que você acha?"],
+ "pergunta_meu": ["E do meu povo, o que você acha?", "O que falam da minha gente por aqui?", "E {os_povos}, como eu? O que você acha?"],
  "porque": ["Por quê?", "O que houve?"],
  "origem": ["E essa história, como foi?"],
  "defende": ["Não é bem assim.", "Eu não diria isso."],
@@ -21,9 +21,7 @@
   {"when": {"mal": true}, "text": ["O povo é uma coisa. {nome} é outra. Por {nome} eu ponho a mão no fogo.", "Eu falava mal, até conhecer {nome}. Hoje eu penso duas vezes.", "Não vou mentir, eu tinha medo. Aí veio {nome}, e ficou."]},
   {"when": {"mal": false}, "text": ["{nome} é de lá, e senta à minha mesa. Já diz tudo.", "Conheço bem. {nome} me ensinou metade do que eu sei."]}],
  "voce": ["Olhando para você, eu já não digo o que dizia antes.", "Se forem todos como você, fui eu que ouvi errado.", "Eu tinha uma opinião pronta. Você estragou."],
- "na_cara": [
-  {"when": {"mal": true}, "text": ["Quer mesmo ouvir, logo você? Está bem.", "Pergunta isso com a cara mais limpa. Coragem você tem."]},
-  {"when": {"mal": false}, "text": ["Do seu povo? Só coisa boa. Pode espalhar.", "Você quer elogio, e eu dou. Gosto da sua gente."]}],
+ "na_cara": ["Quer mesmo ouvir, logo você? Está bem.", "Pergunta isso com a cara mais limpa. Coragem você tem.", "Da sua gente? Senta, então. De pé dói mais.", "Eu ia falar mal pelas costas. Você estragou a graça."],
  "provado": {
   "bandeira_vermelha": ["Eu ria dos vultaris. Três bandeiras no alto, e a gente rindo.", "Avisaram. Três dias antes. Agora eu olho para cima e fico sem graça."],
   "nome_no_frasco": ["Onze sibilantes morreram por nós, e eu lavava duas vezes o copo deles.", "O veneno deles curou. O erro foi de quem encheu. Demorei a engolir."],

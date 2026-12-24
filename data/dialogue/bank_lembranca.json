@@ -980,17 +980,6 @@
    "tipo": "agradece"
   },
   {
-   "id": "lemb_defendeu_04",
-   "intent": "lembranca",
-   "text": "Ouvi que você anda defendendo quem não é da sua terra. Hm.",
-   "tags": {
-    "mem": "other",
-    "deed": "defendeu"
-   },
-   "weight": 1,
-   "tipo": "noticia"
-  },
-  {
    "id": "lemb_povo_04",
    "intent": "lembranca",
    "text": "Falaram bem de você. Por uma coisa pequena, mas falaram.",
