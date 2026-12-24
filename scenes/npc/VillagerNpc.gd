@@ -880,8 +880,12 @@ var _escort_repath_left := 0.0
 var escort_slot := 0   # 0 = guarda da frente; 1 = o de trás (cede passagem)
 
 # Travado: passo para o lado num ponto livre (nunca atravessa outro NPC).
-func start_escort(target: Vector2, slot: int = 0) -> void:
+# jeito: {longe: px em que para e espera, vel: vezes o passo dele, chama: o que diz esperando}
+const ESCOLTA := {"longe": ESCORT_WAIT_DIST, "vel": 1.2, "chama": ["Anda! Por aqui.", "Não fique para trás.", "Siga-me. Sem gracinha."]}
+var escort_jeito := ESCOLTA
+func start_escort(target: Vector2, slot: int = 0, jeito := {}) -> void:
 	escort_slot = slot
+	escort_jeito = ESCOLTA.merged(jeito, true)
 	mover.priority = 3 - slot        # escolta passa; o 1º guarda antes do 2º
 	fight_target = null
 	_flee_left = 0.0
@@ -905,13 +909,13 @@ func escort_arrived() -> bool:
 
 func _escort_step(delta: float) -> void:
 	var pp: Vector2 = manager.player.global_position
-	if position.distance_to(pp) > ESCORT_WAIT_DIST:
+	if position.distance_to(pp) > float(escort_jeito.longe):
 		_face(pp)
 		_play("idle")
 		_escort_wait -= delta
 		if _escort_wait <= 0.0:
 			_escort_wait = 4.0
-			say(manager._line_or(self, "guard_escort_wait", ["Anda! Por aqui.", "Não fique para trás.", "Siga-me. Sem gracinha."]), 2.0)
+			say(manager._line_or(self, "guard_escort_wait", ESCOLTA.chama) if escort_jeito.chama == ESCOLTA.chama else manager.fala(self, escort_jeito.chama.pick_random()), 2.0)
 		return
 	_escort_wait = 0.0
 	if escort_arrived():
@@ -927,7 +931,7 @@ func _escort_step(delta: float) -> void:
 		_face(pp)
 		_play("idle")
 		return
-	_walk_status(delta, SPEED * 1.2, "walk")
+	_walk_status(delta, SPEED * float(escort_jeito.vel), "walk")
 
 func _engage(t: Node2D) -> void:
 	if fight_target == null:

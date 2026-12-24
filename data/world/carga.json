@@ -1,0 +1,31 @@
+{
+	"_nota": [
+		"Carregar junto (scenes/world/Carga.gd; docs/systems/RELACOES_NO_JOGO.md). Um morador para ao lado de uma carga pesada; o jogador pega do outro lado e anda junto.",
+		"pecas: o que se carrega, da folha da cidade (images/pack/rua_<vila>.json); a primeira que a cidade tiver. Senão, `padrao`.",
+		"media_s: segundos na cidade, em média, até aparecer uma. px: distância do jogador em que ela aparece; caminho: tamanho do trajeto. longe: o outro lado para e espera; solta: caiu da mão."
+	],
+	"oficios": ["farmer", "merchant", "fisher", "villager", "blacksmith", "innkeeper"],
+	"idade": [16, 65],
+	"horas": [7, 18],
+	"media_s": 75,
+	"px": [70, 260],
+	"caminho": [170, 560],
+	"espera_s": 45,
+	"alcance": 34,
+	"longe": 46,
+	"solta": 120,
+	"passo": 0.75,
+	"pecas": ["barris_ferro", "barril_macas", "tambor_oleo", "barris_sal", "caixa_peixe", "cesto_peixe", "cesta_frutas", "potes_resina", "jarros", "feixe_trigo", "cesto_ossos", "cesto_penas", "carvao", "pilha_livros"],
+	"padrao": ["rua_brasa", "barril_macas"],
+	"valor": {"chegou": {"relation": 4, "trust": 3}, "largou": {"relation": 0, "trust": 0}, "abandonou": {"relation": -2, "trust": -3}},
+	"falas": {
+		"pede": ["Ei! Pega do outro lado?", "Sozinho isto não anda. Dá uma mão?", "Me ajuda com isto? É aqui perto."],
+		"vamos": ["Isso. No três. Já foi o três.", "Devagar, que o chão é torto."],
+		"chama": ["Calma, eu não corro com isto.", "Espera, estou sem apoio aqui."],
+		"papo": ["Todo dia eu digo que vou comprar uma carroça.", "Meu avô fazia isto com um braço só. Ele mentia muito.", "Se cair, a gente diz que já estava quebrado.", "Você tem jeito. Ou então tem pressa.", "Quem inventou a subida nunca carregou nada."],
+		"chegou": ["Pronto. Minhas costas agradecem, e eu também.", "É aqui. Sem você eu ia fazer isto em três viagens.", "Chegou inteiro. Eu não esperava."],
+		"largou": ["Tudo bem. Daqui eu me viro.", "Já ajudou. Pode ir."],
+		"abandonou": ["Ei! E eu fico segurando sozinho?", "Muito bonito. Obrigado pela metade."],
+		"desiste": ["Deixa. Eu chamo outro."]
+	}
+}

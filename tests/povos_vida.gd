@@ -4,7 +4,7 @@ extends "res://tests/povos_regras.gd"
 #   SO=pechinchar godot ... res://tests/Regras.tscn -- --saves-dir=<pasta>
 
 func regras() -> Array:
-	return [pechinchar, recado, agua, calendario, tumulo].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
+	return [pechinchar, recado, agua, calendario, tumulo, batida, carga].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
 
 # O que foi para o save volta igual (o JSON troca chave e número por texto e vírgula)
 func recarrega() -> void:
@@ -464,3 +464,133 @@ func tumulo() -> void:
 	for n in mgr.npcs.values():
 		n.visible = true
 	pl.remove_item(it, pl.item_count(it))
+
+# 80. ele bate um ritmo no metal, o jogador responde igual
+func batida() -> void:
+	sou("dude", "brasa")
+	dia(10)
+	var pl = mgr.player
+	var b: Batida = mgr.batida
+	b.set_process(false)
+	pl.global_position = centro("forjapreta")
+	mgr.world.streamer.update_now()
+	var metais: Array = mgr.get_tree().get_nodes_in_group(Batida.GRUPO)
+	ck.call("batida: há metal em Forjapreta", metais.size() >= 8, metais.size())
+	var m: Node2D = metais[0]
+	pl.global_position = m.global_position + Vector2(0, 20)
+	var ferr: NpcDef = mgr.living("forjapreta").filter(func(d): return Relacoes.canon(d.species) == "ferrugem" and d.role == "farmer")[0]
+	var n := mgr.force_spawn(ferr, pl.global_position + Vector2(40, 0))
+	ck.call("batida: o povo do ferro puxa conversa assim", b._acha() and b._alguem() == n, b._alguem())
+	var toca := func(r: Array) -> void:     # toque curto = fraco; segurar = forte
+		for f in r:
+			b.interact(pl)
+			b.passa(0.1, true)
+			b.passa(0.3 if f else 0.01, bool(f))
+		b.passa(2.0, false)
+	var ouve := func() -> void:
+		for i in 200:
+			if b._toca >= b.ritmo.size():
+				return
+			b.passa(0.1, false)
+	b.comeca(n, [1, 0, 1])
+	ck.call("batida: enquanto ele bate, o jogador espera", not b.can_interact(pl))
+	ouve.call()
+	ck.call("batida: depois é a vez do jogador, no metal mais perto", b.can_interact(pl) and b.interact_label() == "Responder no metal", b.interact_label())
+	toca.call([1, 0, 1])
+	ck.call("batida: igual, cumprimenta, e o ferrugem guarda (ponto 80)", b.quem == null and n.state.relation_to_player == 6 and ultimo("batida").certo and n.bubble.showing(), n.state.relation_to_player)
+	ck.call("batida: uma vez por dia por pessoa", b._alguem() != n)
+	dia(11)
+	n.state.relation_to_player = 0
+	b.comeca(n, [1, 0])
+	ouve.call()
+	toca.call([0, 0])
+	ck.call("batida: errou, ele ri e bate de novo", b.quem == n and b._toca == 0 and n.state.relation_to_player == 0)
+	ouve.call()
+	toca.call([0, 1])
+	ck.call("batida: errar nunca custa nada", b.quem == null and n.state.relation_to_player == 0 and not ultimo("batida").certo)
+	dia(12)
+	b.comeca(n, [1, 0])
+	ouve.call()
+	b.passa(20.0, false)
+	ck.call("batida: sem resposta, ele volta ao que fazia, sem registro", b.quem == null and PlayerLog.count("batida") == 2.0, PlayerLog.count("batida"))
+	recarrega()
+	ck.call("batida: o dia fica no save", int(n.state.flags.get("batida_dia", -1)) == 12)
+	var fr := mgr.force_spawn(mgr.living("brasa").filter(func(d): return d.role == "blacksmith")[0], pl.global_position + Vector2(-40, 0))
+	fr.state.relation_to_player = 0
+	b.comeca(fr, [0, 1])
+	ouve.call()
+	toca.call([0, 1])
+	ck.call("batida: ferreiro de outro povo também responde, com menos peso", fr.state.relation_to_player == 1, fr.state.relation_to_player)
+	b.set_process(true)
+
+# 86. a carga pesada entre dois lugares do trabalho de alguém
+func carga() -> void:
+	sou("dude", "brasa")
+	dia(10)
+	var pl = mgr.player
+	var g: Carga = mgr.carga
+	g.set_process(false)
+	pl.global_position = centro("kragdor")
+	mgr.world.streamer.update_now()
+	var ds: Array = mgr.living("kragdor").filter(func(d): return Relacoes.canon(d.species) == "marechal" and d.role in Carga.dados().oficios and d.age >= 16 and d.age <= 65)
+	var gente := ds.slice(0, 8).map(func(d): return mgr.force_spawn(d, centro("kragdor") + Vector2(120, 0)))
+	var ok := false
+	for i in 20:
+		ok = ok or g.aparece()
+	ck.call("carga: aparece alguém com algo pesado, perto do trabalho dele", ok and g.fase == "espera" and g.quem.bubble.showing(), [g.fase, gente.size()])
+	if not ok:
+		return
+	var n: VillagerNpc = g.quem
+	ck.call("carga: a peça é da cidade ou do pack", g._peca != null and g._peca.variant in Carga.dados().pecas, [g._peca.sheet_id, g._peca.variant])
+	ck.call("carga: de longe não dá para pegar", not g.can_interact(pl))
+	var leva := func(segue: bool) -> float:       # anda até acabar; devolve o maior passo de uma vez
+		var salto := 0.0
+		for i in 3000:
+			if g.fase != "leva":
+				break
+			var de: Vector2 = n.position
+			n._process(0.05)
+			salto = maxf(salto, n.position.distance_to(de))
+			if segue:
+				pl.global_position = n.global_position + (pl.global_position - n.global_position).limit_length(24.0)
+			g.passa(0.05)
+		return salto
+	pl.global_position = g.global_position + Vector2(8, 4)
+	ck.call("carga: do lado dela, dá", g.can_interact(pl) and g.interact_label() == "Pegar do outro lado")
+	var destino := g.destino
+	g.interact(pl)
+	ck.call("carga: o jogador anda mais devagar com ela", pl.passo_carga < 1.0 and g.levando())
+	pl.global_position = n.global_position + Vector2(60, 0)
+	var parado: Vector2 = n.position
+	for i in 20:
+		n._process(0.05)
+	ck.call("carga: o outro espera quem ficou para trás", n.position.distance_to(parado) < 1.0 and g.fase == "leva", n.position.distance_to(parado))
+	pl.global_position = n.global_position + Vector2(20, 0)
+	var salto: float = leva.call(true)
+	ck.call("carga: chegam juntos, sem atravessar nada", g.fase == "fim" and n.global_position.distance_to(destino) < 40.0 and salto < 6.0 and ultimo("carregou").como == "chegou",
+		[g.fase, n.global_position.distance_to(destino), salto])
+	ck.call("carga: ele agradece, e o marechal mais (ponto 86)", n.state.relation_to_player == 8 and pl.passo_carga == 1.0 and n.escort_to == Vector2.INF, n.state.relation_to_player)
+	g._some()
+	# largar no meio pode; ir embora com ele segurando é notado
+	for como in ["largou", "abandonou"]:
+		dia(mgr.day_number() + 1)
+		n.state.relation_to_player = 0
+		n.state.flags.erase("reacoes")
+		pl.global_position = n.global_position + Vector2(20, 0)
+		g.poe(n, n.global_position + Vector2(200, 0))
+		g.interact(pl)
+		if como == "largou":
+			g.interact(pl)
+		else:
+			pl.global_position = n.global_position + Vector2(300, 0)
+			g.passa(0.1)
+		ck.call("carga: %s" % como, g.fase == "fim" and ultimo("carregou").como == como and n.state.relation_to_player == (4 if como == "largou" else -2), n.state.relation_to_player)
+		g._some()
+	dia(mgr.day_number() + 1)
+	pl.global_position = n.global_position + Vector2(20, 0)
+	g.poe(n, n.global_position + Vector2(200, 0))
+	g.passa(100.0)
+	ck.call("carga: quem não ajuda não ofende", g.fase == "fim" and n.state.relation_to_player == -2 and n.escort_to == Vector2.INF)
+	ck.call("carga: nada disso fica pela metade no save", not GameData.world_flags.has("carga") and int(n.state.flags.carga_dia) == mgr.day_number())
+	g._some()
+	g.set_process(true)

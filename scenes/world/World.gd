@@ -410,6 +410,8 @@ func _on_chunk_loaded(coord: Vector2i, layers: Dictionary) -> void:
 			work_spots.add_child(house)
 			if house.variant in Estrada.dados().fontes:
 				house.add_to_group(WaterSpot.GRUPO)
+			if house.variant in Batida.dados().pecas:
+				house.add_to_group(Batida.GRUPO)
 			if Tumulo.e_tumulo(house.variant):
 				var t := Tumulo.new()
 				t.mgr = npc_manager

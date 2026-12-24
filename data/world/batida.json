@@ -1,0 +1,25 @@
+{
+	"_nota": [
+		"Bater no metal (scenes/world/Batida.gd; docs/systems/RELACOES_NO_JOGO.md). Alguém bate um ritmo curto; o jogador responde igual no metal mais perto.",
+		"pecas: peças do mundo que são de metal. quem: povos e ofícios que batem. media_s: segundos perto de um metal, em média, até alguém bater.",
+		"padroes: 1 = forte, 0 = fraco. forte_s: segurar a tecla por mais que isto é bater forte. espera_s: silêncio que encerra a resposta. vez_s: quanto ele espera a resposta.",
+		"tentativas: quantas vezes ele bate de novo quando a resposta sai diferente. Errar nunca custa nada."
+	],
+	"pecas": ["bigorna", "bigorna_basalto", "caldeira_praca", "caldeirao", "luz_cano", "luz_ferro_torto", "grade_cano", "grade_ferro", "tambor_oleo", "valvula", "engrenagens", "sucata", "barris_ferro", "vagonete", "sino_fada", "gongo_lua", "martelo_rei", "lamp_post"],
+	"quem": {"povos": ["ferrugem"], "oficios": ["blacksmith"]},
+	"alcance": 46,
+	"ouve": 150,
+	"media_s": 14,
+	"padroes": [[1, 0], [0, 1], [1, 0, 0], [0, 0, 1], [1, 0, 1], [0, 1, 0], [1, 1, 0], [1, 0, 0, 1], [0, 0, 1, 0]],
+	"passo_s": 0.5,
+	"forte_s": 0.28,
+	"espera_s": 1.8,
+	"vez_s": 14,
+	"tentativas": 2,
+	"valor": 1,
+	"legenda": "{nome} bate no metal: {ritmo}.",
+	"ensina": "{nome} bate no metal: {ritmo}. E olha para você. (Toque: fraco. Segurar: forte.)",
+	"certo": ["Isso. Bom dia para você também.", "Ouviu direito. Chega mais.", "Olha só, respondeu certo."],
+	"errado": ["Ha! Isso aí quer dizer 'meu pato fugiu'. De novo.", "Quase. Você acabou de xingar uma chaleira. Escuta."],
+	"fim": ["Deixa. O metal também não entende todo mundo.", "Ha! Amanhã a gente tenta de novo."]
+}

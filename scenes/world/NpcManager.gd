@@ -45,6 +45,8 @@ var npcs := {}                    # id -> VillagerNpc (nós ativos)
 var bank: DialogueBank
 var dialogue: DialogueBox
 var quests: QuestSystem            # posto pelo World depois do setup
+var batida := Batida.new()         # o ritmo no metal
+var carga := Carga.new()           # carregar junto
 var estrada := Estrada.new(self)    # o viajante com sede entre duas vilas
 var rua := Forasteiros.new(self)   # guarda e forasteiro, o que se vê na rua, encontros
 var total_defs := 0
@@ -78,6 +80,10 @@ func setup(p: CharacterBody2D) -> void:
 	var agua := WaterSpot.new()
 	agua.mgr = self
 	world.add_child.call_deferred(agua)
+	batida.mgr = self
+	world.add_child.call_deferred(batida)
+	carga.mgr = self
+	world.add_child.call_deferred(carga)
 	# ler ~7 mil identidades leva meio segundo: vai numa thread e os NPCs aparecem
 	# quando terminar (sem travar a entrada no mundo)
 	if OS.has_feature("threads"):

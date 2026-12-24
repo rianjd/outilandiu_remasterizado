@@ -128,7 +128,9 @@
 		{"ponto": 76, "povo": "verdanos", "tipo": "ofende", "gatilho": "visto", "quando": {"madeira_min": 1, "em_vila": true}, "valor": -1, "vale": "pessoa", "cada": "dia", "gesto": "olha", "diz": "Olham para a madeira que você carrega, e depois para a mata."},
 		{"ponto": 77, "povo": "verdanos", "tipo": "conquista", "gatilho": "mostrou", "quando": {}, "valor": 3, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 79, "povo": "ferrugem", "tipo": "ofende", "gatilho": "theft", "quando": {}, "valor": -5, "vale": "povo", "cada": "dia", "gesto": "para", "diz": "As batidas param, uma oficina depois da outra."},
-		{"ponto": 85, "povo": "marechal", "tipo": "ofende", "gatilho": "promise_broken", "quando": {}, "valor": -4, "vale": "pessoa", "cada": "dia"}
+		{"ponto": 80, "povo": "ferrugem", "tipo": "conquista", "gatilho": "batida", "quando": {"certo": true}, "valor": 5, "vale": "pessoa", "cada": "dia"},
+		{"ponto": 85, "povo": "marechal", "tipo": "ofende", "gatilho": "promise_broken", "quando": {}, "valor": -4, "vale": "pessoa", "cada": "dia"},
+		{"ponto": 86, "povo": "marechal", "tipo": "conquista", "gatilho": "carregou", "quando": {"como": ["chegou", "largou"]}, "valor": 4, "vale": "pessoa", "cada": "dia"}
 	],
 	"tons": {
 		"desprezo": {"nome": "Desprezo", "como": "Fala por cima, com apelido e risada curta. Não acha que deve explicação."},
