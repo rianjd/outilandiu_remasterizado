@@ -424,8 +424,14 @@ func _setup_water() -> void:
 	move_child(_ripple_front, sprite.get_index() + 1)
 
 func _update_water() -> void:
+	var antes := water_depth
+	var nadava := swimming
 	water_depth = Water.depth_at(self, global_position)
 	swimming = water_depth < Water.DEEP and can_swim() and not flies()
+	if swimming and not nadava:
+		Efeitos.toca(self, "mergulha")
+	elif water_depth <= 0.0 and antes > 0.0 and not flies():
+		Efeitos.toca(self, "cai_agua")
 	var line: float = 0.0 if flies() else Water.water_line(water_depth, body_height, swimming)
 	_water_mat.set_shader_parameter("water_line", line * (_chr.res if _chr else 1.0))   # px da textura
 	_water_mat.set_shader_parameter("under_alpha", 0.12 if swimming else 0.22)
@@ -490,25 +496,20 @@ func _leave_footprints(delta: float) -> void:
 	p.position = (global_position + Vector2(-fwd.y, fwd.x) * 2.0 * _step_side + Vector2(0, -1)).round()
 	get_parent().add_child(p)
 	if running:
-		_dust(p.position, -fwd, 3)
+		Efeitos.toca(self, "corre", {"em": p.position, "dir": fwd})
 
-# Poeira ao longo do caminho do dash (sai do pé enquanto ele desliza)
+# Rastro do dash: poeira, riscos e silhueta (Efeitos escolhe pelo chão)
 var _trail_t := 0.0
+var _trail_n := 0
 func _dash_trail(delta: float) -> void:
-	if swimming or water_depth <= 0.0 or flies():
-		return
 	_trail_t -= delta
 	if _trail_t > 0.0:
 		return
-	_trail_t = 0.03
-	_dust(global_position + Vector2(randf_range(-2, 2), -1), -dash_dir * 0.4, 2)
-
-func _dust(at: Vector2, back: Vector2, n: int) -> void:
-	var d := DustPuff.new()
-	d.position = at
-	d.back = back
-	d.count = n
-	get_parent().add_child(d)
+	_trail_t = 0.022
+	_trail_n += 1
+	Efeitos.toca(self, "dash_trilha", {"dir": dash_dir, "no_ar": flies()})
+	if _trail_n % 2:                      # vultos mais espaçados que a poeira, para se ver cada um
+		Efeitos.toca(self, "dash_vulto")
 
 # Vira o sprite uma direção por vez (quadros de transição entre as 8 direções)
 func _step_turn(delta: float) -> void:
@@ -547,7 +548,11 @@ func take_damage(damage: float, from_enemy: Node) -> void:
 	health = maxf(0.0, health)
 	health_changed.emit(health, max_health)
 	$HitSound.play()
+	var golpe := {"alt": body_height * 0.55, "forca": Efeitos.peso(from_enemy)}
+	if from_enemy is Node2D:
+		golpe.dir = (from_enemy as Node2D).global_position.direction_to(global_position)
 
+	Efeitos.toca(self, "morre" if health <= 0.0 else ("dano" if golpe.has("dir") else "dano_leve"), golpe)
 	if health <= 0.0:
 		die()
 		return
@@ -614,12 +619,14 @@ func _dodge(dir: Vector2) -> void:
 	can_dodge = false
 	is_dodging = true
 	dash_dir = dir.normalized()
-	if not swimming and water_depth > 0.0 and not flies():
-		_dust(global_position + Vector2(0, -1), -dash_dir, 8)
+	_trail_t = 0.0
+	_trail_n = 0
+	Efeitos.toca(self, "dash_sai", {"dir": dash_dir, "no_ar": flies()})
 
 	action_used.emit("dash")
 	await get_tree().create_timer(DASH_TIME).timeout
 	is_dodging = false
+	Efeitos.toca(self, "dash_para", {"dir": dash_dir, "no_ar": flies()})
 	dash_cooldown_left = DASH_COOLDOWN
 
 	await get_tree().create_timer(DASH_COOLDOWN).timeout
@@ -846,6 +853,7 @@ func _shoot_arrow(dir: Vector2 = Vector2.ZERO, k: float = 0.3) -> void:
 	get_parent().add_child(arrow)
 	$SwordSound.pitch_scale = 2.0
 	$SwordSound.play()
+	Efeitos.toca(self, "atira_flecha", {"dir": dir, "alt": arrow.height})
 	await get_tree().create_timer(0.25).timeout
 	$SwordSound.pitch_scale = 1.0
 	is_attacking = false
@@ -871,6 +879,8 @@ func _cast_fireball(dir: Vector2 = Vector2.ZERO, k: float = 0.35, pay: bool = tr
 	var info: Dictionary = SpellConfig.info(spell)
 	var dmg: float = (stat_total("attack") + stat_total("power")) * float(info.damage) * SPELL_TIER_DAMAGE[tier] \
 		* lerpf(SPELL_POWER.x, SPELL_POWER.y, k)
+	Efeitos.toca(self, "lanca_magia", {"em": global_position + dir * (15.0 if staff else 8.0), "dir": dir, "cor": info.color,
+		"alt": body_height * (0.8 if staff else 0.5), "forca": lerpf(0.8, 1.5, k)})
 	if info.kind != "projectile":         # sopro, descarga, feixe: efeito desenhado em código
 		var fx := SpellFx.new()
 		fx.kind = info.kind
@@ -1028,7 +1038,6 @@ func chop(tree: Node2D) -> void:
 	await get_tree().create_timer(CHOP_IMPACT).timeout
 	if is_instance_valid(tree):
 		tree.chop_hit(self)
-	_play_sfx("chop", "res://audio/world/chop_hit.wav", randf_range(0.9, 1.1))
 	await get_tree().create_timer(CHOP_TIME - CHOP_IMPACT).timeout
 	is_attacking = false
 
@@ -1042,6 +1051,7 @@ func plant(plot: Node2D) -> void:
 	await get_tree().create_timer(PLANT_TIME).timeout
 	if is_instance_valid(plot):
 		plot.work_done(self)
+		Efeitos.toca(plot, "colhe" if harvesting else "planta")
 		if harvesting:
 			_play_sfx("collect", "res://audio/world/collectable_item.wav")
 	is_attacking = false
@@ -1101,6 +1111,7 @@ func gain_xp(amount: int) -> void:
 		health = max_health
 		health_changed.emit(health, max_health)
 		get_tree().call_group("hud", "show_toast", "Nível %d!" % level)
+		Efeitos.toca(self, "sobe_nivel")
 	GameData.player_level = level
 	GameData.player_xp = xp
 	xp_changed.emit(xp, xp_needed(), level)

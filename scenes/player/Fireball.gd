@@ -122,11 +122,15 @@ func _ready() -> void:
 	if not _exploded:
 		_explode()
 
+func _cor() -> Color:
+	var el := art.get_slice("_", 0)
+	return ElementConfig.color(el) if el in ElementConfig.INFO else Color.WHITE
+
 # Faíscas soltando da bola durante o voo (ficam para trás no mundo)
 var _trail: CPUParticles2D
 func _embers() -> void:
 	var el := art.get_slice("_", 0)
-	var col := ElementConfig.color(el) if el in ElementConfig.INFO else Color.WHITE
+	var col := _cor()
 	_trail = CPUParticles2D.new()
 	_trail.amount = 22
 	_trail.lifetime = 0.45
@@ -163,8 +167,7 @@ func _muzzle_flash() -> void:
 	p.gravity = Vector2.ZERO
 	p.scale_amount_min = 1.0
 	p.scale_amount_max = 2.0
-	var el := art.get_slice("_", 0)
-	p.color = ElementConfig.color(el) if el in ElementConfig.INFO else Color.WHITE
+	p.color = _cor()
 	p.position = Vector2(0, -height)
 	add_child(p)
 	p.emitting = true
@@ -222,6 +225,7 @@ func _update_arc() -> void:
 func _explode() -> void:
 	_exploded = true
 	_velocity = Vector2.ZERO
+	Efeitos.toca(self, Efeitos.dados().explode.get(art, "explosao"), {"dir": _dir, "alt": -_sprite.position.y, "forca": size, "cor": _cor()})
 	set_deferred("monitoring", false)
 	if blast > 0.0:                 # explosão em área (feitiço carregado)
 		for n in get_tree().get_nodes_in_group("enemies"):

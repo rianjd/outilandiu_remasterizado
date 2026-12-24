@@ -138,7 +138,7 @@ func _update_vignette(delta: float) -> void:
 		if ratio < 0.3 and not player.is_dead:
 			# pulsa mais forte quanto menos vida
 			low = (0.3 - ratio) / 0.3 * 0.35 + 0.35 + sin(_time * 5.0) * 0.1
-	vignette.material.set_shader_parameter("intensity", clampf(maxf(low, _hurt), 0.0, 1.0))
+	vignette.material.set_shader_parameter("intensity", clampf(maxf(low, smoothstep(0.0, 1.0, _hurt) * Settings.claroes), 0.0, 1.0))
 
 # ─── Chamados pelo jogo (grupo "hud") ────────────────────────────────────────
 

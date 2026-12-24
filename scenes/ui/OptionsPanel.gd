@@ -1,5 +1,5 @@
 extends PanelContainer
-# Painel de opções (volumes e tela cheia). Usado na tela inicial e na pausa.
+# Painel de opções (volumes, tela cheia, tremida e clarões). Usado na tela inicial e na pausa.
 
 signal closed
 
@@ -14,6 +14,9 @@ func _ready() -> void:
 	_bind(music_slider, "music", %MusicValue)
 	_bind(sfx_slider, "sfx", %SfxValue)
 
+	_liga(%TremidaSlider, %TremidaValue, Settings.tremida, func(v: float): Settings.tremida = v)
+	_liga(%ClaroesSlider, %ClaroesValue, Settings.claroes, func(v: float): Settings.claroes = v)
+
 	fullscreen_check.button_pressed = Settings.fullscreen
 	fullscreen_check.toggled.connect(Settings.set_fullscreen)
 	%AmbientCheck.button_pressed = Settings.ambient_fx
@@ -22,10 +25,13 @@ func _ready() -> void:
 	visibility_changed.connect(func(): if visible: master_slider.grab_focus.call_deferred())
 
 func _bind(slider: HSlider, key: String, value_label: Label) -> void:
-	slider.value = Settings.volumes[key]
+	_liga(slider, value_label, Settings.volumes[key], func(v: float): Settings.set_volume(key, v))
+
+func _liga(slider: HSlider, value_label: Label, valor: float, muda: Callable) -> void:
+	slider.value = valor
 	value_label.text = "%d%%" % roundi(slider.value * 100)
 	slider.value_changed.connect(func(v: float):
-		Settings.set_volume(key, v)
+		muda.call(v)
 		value_label.text = "%d%%" % roundi(v * 100))
 
 func close() -> void:

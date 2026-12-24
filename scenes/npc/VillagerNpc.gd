@@ -832,6 +832,7 @@ func take_hit(damage: float, from: Node) -> void:
 	else:
 		state.health = maxf(0.0, state.health - damage / _max_hp())
 	_hurt_left = 0.35
+	Efeitos.acerto(self, from, damage / maxf(_max_hp(), 1.0), state.health <= 0.0)
 	_path = PackedVector2Array()
 	if talking:
 		manager.end_talk_if(self)

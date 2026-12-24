@@ -22,5 +22,6 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player and not body.is_dead:
 		body.collect_item(item_id, 1)
+		Efeitos.toca(self, "pega_item", {"alvo": body, "alt": 4.0})
 		set_deferred("monitoring", false)
 		queue_free()

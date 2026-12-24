@@ -79,6 +79,7 @@ func _ready() -> void:
 	health_bar.max_value = max_health
 	health_bar.value     = health
 	health_bar.visible   = false
+	Efeitos.passos(self, sprite)
 
 # Hurtbox: o corpo inteiro (do pé à cabeça) pode ser atingido por golpes e
 # projéteis; a colisão física continua só na pegada (pés).
@@ -253,6 +254,8 @@ func _attack() -> void:
 	var total := SpriteLibrary.duration(sprite.sprite_frames, sprite.animation)
 
 	await get_tree().create_timer(hit).timeout
+	if not is_dead:
+		Efeitos.pancada(self, direction, attack_range * 0.7)
 	var t = target
 	if not is_dead and _target_ok(t) \
 			and global_position.distance_to(t.global_position) < attack_range * 1.2:
@@ -276,6 +279,8 @@ func take_damage(damage: float, from: Node = null) -> void:
 	health -= damage
 	health_bar.value = health
 	health_bar.visible = true
+	var src: Node2D = from if from is Node2D and is_instance_valid(from) else player
+	var pausa := Efeitos.acerto(self, src, damage / max_health, health <= 0.0)
 
 	if health <= 0.0:
 		_die()
@@ -295,9 +300,9 @@ func take_damage(damage: float, from: Node = null) -> void:
 
 	is_noc = true
 	# Empurrãozinho para trás, como o knockback do original
-	var src: Node2D = from if from is Node2D and is_instance_valid(from) else player
 	if is_instance_valid(src):
-		var tw := create_tween()
+		var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(pausa)      # parado no impacto; depois é jogado para trás
 		tw.tween_property(self, "global_position",
 			global_position + src.global_position.direction_to(global_position) * 10.0, 0.15)
 	_play(_anim("hurt"), true)
