@@ -5,7 +5,7 @@ extends Node
 
 const CLAREIRA := Vector2(48690, 17422)
 const TOMADAS := {"dash": 150, "corre": 170, "vazio": 80, "acerta": 150, "morte": 120, "magia": 150, "dano": 130,
-	"arvore": 190, "ogro": 190, "agua": 130}
+	"arvore": 190, "ogro": 190, "agua": 170, "nivel": 90}
 
 var world: Node2D
 var player: Player
@@ -162,7 +162,7 @@ func _morte(i: int) -> void:
 
 func _arma_magia() -> void:
 	_veste("mage", [114], 5)
-	_bicho("ogre", Vector2(95, 0), 6.0)
+	_bicho("ogre", Vector2(72, 0), 6.0)
 
 func _magia(i: int) -> void:
 	if i in [15, 80]:
@@ -181,10 +181,13 @@ func _dano(i: int) -> void:
 		e._attack()
 
 func _arma_arvore() -> void:
+	await _vai(Vector2(27630, 26367))
 	_veste("dude", [102])
 	var t: ChoppableTree = null
-	for x in get_tree().get_nodes_in_group("trees"):
-		if x.is_standing() and (t == null or x.position.distance_to(CLAREIRA) < t.position.distance_to(CLAREIRA)):
+	var todas := get_tree().get_nodes_in_group("trees")
+	for x in todas:
+		var so: bool = todas.all(func(o): return o == x or Rect2(-70, -80, 200, 130).has_point(o.position - x.position) == false)
+		if so and x.is_standing() and (t == null or x.position.distance_to(_onde) < t.position.distance_to(_onde)):
 			t = x
 	player.global_position = t.global_position + Vector2(-16, 3)
 	player.interact_target = t
@@ -200,8 +203,28 @@ func _arma_ogro() -> void:
 func _ogro(_i: int) -> void:
 	player.health = player.max_health
 
+func _arma_agua() -> void:           # da margem mais perto do lago, andando para dentro
+	await _vai(Vector2(40925, 26176))
+	var d := Vector2.ZERO
+	for r in range(1, 60):
+		for v in [Vector2.LEFT, Vector2.RIGHT]:
+			if d == Vector2.ZERO and Water.depth_at(player, _onde + v * r * 16.0) > 0.6:
+				d = v * r * 16.0
+	set_meta("mar", "move_right" if d.x < 0 else "move_left")
+	await _vai(_onde + d)
+	player.stamina_percentage = 100.0
+
 func _agua(i: int) -> void:
-	pass
+	match i:
+		10: _anda(get_meta("mar"))
+		40, 110:
+			player.can_dodge = true
+			player._dodge(Vector2.RIGHT if get_meta("mar") == "move_right" else Vector2.LEFT)
+		140: _anda("")
+
+func _nivel(i: int) -> void:
+	if i == 10:
+		player.gain_xp(player.xp_needed())
 
 # ─── Tempo de quadro ─────────────────────────────────────────────────────────
 
@@ -216,7 +239,6 @@ func _mede() -> void:
 		e.attack_damage = 0.2
 	for i in 60: await get_tree().process_frame
 	var q: PackedFloat64Array = []
-	var cpu := 0.0
 	var ini := Time.get_ticks_usec()
 	var ult := ini
 	var prox := 0.0
@@ -226,7 +248,6 @@ func _mede() -> void:
 		var agora := Time.get_ticks_usec()
 		q.append((agora - ult) / 1000.0)
 		ult = agora
-		cpu += Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
 		player.health = player.max_health
 		player.stamina_percentage = 100.0
 		if agora / 1e6 > prox and not player.is_attacking and not player.is_noc:
@@ -242,5 +263,8 @@ func _mede() -> void:
 	q.sort()
 	var soma := 0.0
 	for x in q: soma += x
-	print("MEDE quadros %d media %.3f ms p95 %.3f p99 %.3f pior %.2f | process %.3f ms | nós %d" % [q.size(), soma / q.size(),
-		q[int(q.size() * 0.95)], q[int(q.size() * 0.99)], q[-1], cpu / q.size(), Performance.get_monitor(Performance.OBJECT_NODE_COUNT)])
+	var trancos := Array(q).filter(func(x): return x > 30.0)
+	print("MEDE quadros %d mediana %.2f ms p95 %.2f p99 %.2f | sem trancos: media %.2f | trancos>30ms %d (%.0f ms) | nós %d" % [q.size(),
+		q[q.size() / 2], q[int(q.size() * 0.95)], q[int(q.size() * 0.99)],
+		(soma - trancos.reduce(func(a, b): return a + b, 0.0)) / (q.size() - trancos.size()), trancos.size(),
+		trancos.reduce(func(a, b): return a + b, 0.0), Performance.get_monitor(Performance.OBJECT_NODE_COUNT)])

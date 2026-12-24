@@ -163,7 +163,8 @@ func _toca(nome: String, de: Node, o: Dictionary) -> float:
 	var d := dados()
 	var no := de as Node2D
 	var onde: Vector2 = o.get("em", no.global_position if no else Vector2.ZERO)
-	var molhado := Water.depth_at(self, onde) <= 0.0
+	var fundo := Water.depth_at(self, onde)
+	var molhado: bool = fundo <= 0.0 and not o.get("no_ar", false)
 	var e: Dictionary = d.efeitos.get(nome, {})
 	if molhado and e.has("na_agua"):
 		e = d.efeitos[e.na_agua]
@@ -176,7 +177,8 @@ func _toca(nome: String, de: Node, o: Dictionary) -> float:
 	if perto <= 0.0:
 		return 0.0                    # fora da tela: nem partícula, nem som
 	if e.has("particulas"):
-		_solta(e.particulas, onde, float(o.get("alt", 0.0)), dir, forca, o, molhado)
+		var linha := Water.water_line(fundo, altura(no), fundo < Water.DEEP) if molhado and no else 0.0      # na água, sai da superfície
+		_solta(e.particulas, onde, maxf(linha, float(o.get("alt", 0.0))), dir, forca, o, molhado)
 	if e.has("treme"):
 		_tremer(float(e.treme.px) * forca * perto, float(e.treme.s), dir, float(e.treme.get("hz", 14.0)))
 	if e.has("coice"):
