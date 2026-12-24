@@ -2448,7 +2448,7 @@ func run_topic(npc: VillagerNpc, topic_id: String, apply := true) -> Dictionary:
 		return out
 	out.sobre = flow.sobre_de(t)
 	if apply and bool(t.get("service", false)) and not ctx.serve:      # não atende gente assim
-		out.text = fala(npc, fresh_text(npc, flow.textos.povos.recusa))
+		out.merge(flow.povos.recusa(npc, ctx), true)
 		return out
 	var estranha: Dictionary = flow.fluxo.estranha(npc, ctx, t) if apply else {}
 	if not estranha.is_empty():      # a pergunta continua por responder
@@ -2581,6 +2581,8 @@ func apply_effects(npc: VillagerNpc, fx: Dictionary, entry: Dictionary = {}) -> 
 		record_event(str(fx.evento), {"npc": npc.def.id}, npc.global_position, [npc.def.id])
 	if fx.has("gatilho"):       # uma fala que ofende ou conquista (reacoes em relacoes.json)
 		PlayerLog.add(str(fx.gatilho), {"npc": npc.def.id})
+	if fx.has("falou"):         # o que o jogador disse numa cena do povo (especies.json)
+		PlayerLog.add("falou", {"npc": npc.def.id, "id": str(fx.falou)})
 	if fx.has("versao"):
 		Discovery.ouviu_versao(str(fx.versao[0]), str(fx.versao[1]), npc.def.id)
 	# promessa de levar o que ele pediu numa história ({"promete": id da história})
@@ -2983,6 +2985,7 @@ func _deed_text(npc: VillagerNpc, ctx: Dictionary, ev: Dictionary) -> String:
 	var saw: bool = npc.def.id in ev.get("w", []) and not ev.data.has("suspect")
 	ctx["deed"] = t
 	ctx["deed_seen"] = saw
+	ctx["deed_meu_povo"] = str(ev.data.get("povo", "")) == ctx.do_povo
 	ctx["mem"] = "other"
 	var reps := _mem_reps(npc, ev)
 	var whole := func(x: Dictionary) -> bool:      # nada de fala com buraco no lugar do nome

@@ -8,6 +8,7 @@ código: povo novo, ofensa nova ou presente novo é linha no JSON. Confere: `too
 |---|---|
 | `scripts/npc/Relacoes.gd` | a conta: valor do par, afeição de agora, faixa, preço, assuntos, conversa fechada |
 | `scripts/npc/DialoguePovos.gd` | o que se diz por causa disso: presente, sinais, verdade, o lado de cada povo, notícia, bolsa |
+| `data/dialogue/especies.json` | a voz de cada povo: cumprimentos, despedidas, opinião, cenas, segredos, encontros |
 | `scripts/world/Forasteiros.gd` | o que acontece na rua: guarda que olha, segue ou barra; escolta; o que se vê; encontros |
 | `scenes/world/GiftSpot.gd` | o lugar onde se deixa um presente |
 
@@ -111,6 +112,32 @@ e na legenda. O jogador responde no metal mais perto: toque é fraco, segurar é
 **Calendário.** `Calendario.dia()` conta desde `inicio` (o primeiro dia do jogo; num save antigo, o dia em que ele foi aberto).
 `Calendario.fase()` dá a lua (cheia a cada 8 dias) e está no contexto das falas como `lua`, sem efeito nenhum ainda.
 
+## As falas por espécie
+
+Tudo em `data/dialogue/especies.json`; `DialoguePovos._junta` põe as falas nas listas comuns com `do_povo` na condição, e dali em
+diante elas são como as de profissão: vale a mais específica. Condições novas, em qualquer banco: `ouve` (espécie do jogador),
+`mesmo_povo`, `deed_meu_povo` (o feito foi com o povo de quem fala). `casos` diz quando cabe cada tipo de fala e quanto pesa.
+
+| Mecânica | PlayerLog | WorldMemory (testemunhas; alcance; dias) | Onde fica no save | Quem sabe e como reage |
+|---|---|---|---|---|
+| Ver um povo | `povo_visto` {id}, uma vez | nada | `player_tags`: memória, passa de vida | só abre a pergunta. Quem tem save antigo conta também com as pessoas que já conheceu (`known_people`) e as histórias que ouviu (`cita`) |
+| Opinião | `opiniao` {id: "de.para", npc} | nada | `flags.opinou` {povo: estado} | só volta a ser perguntada se o estado mudou |
+| Defender (10) | `defendeu` {npc, povo} | `defendeu` {npc, povo, valor, village} (quem ouviu; mundo; 30) | relação -1, `flags.defendeu` | quem falou mal se irrita; o povo defendido gosta mais, dias depois, e comenta |
+| Segredo | `segredo` {id, npc}, e `prova` quando ele é uma | nada | `player_tags` | contado uma vez nesta vida, ninguém mais precisa contar |
+| Cena | `falou` {npc, id} | nada: vale para a pessoa | `flags.cenas`, `world_flags.cenas` {id: dia}, relação | a reação do ponto, em `reacoes` (gatilho `falou`) |
+| Assunto calado (16) | `falou` {npc, id do acontecimento} | nada | relação | com alguém a menos de 110 px, a conversa acaba; a sós, ele conta. No dia da data, todos falam |
+| Roda (92) | `roda` {id: "roda.lado", npc} | nada | `player_tags` | alguém perto, do outro lado, responde no balão dele |
+| Encontro escrito (93, 97) | nada | nada: é o costume dos dois | nada | uma conversa por dia para cada dupla de povos |
+
+**Opinião.** `opiniao()` escolhe um estado, do mais pessoal para o mais geral: `amigo` (tem laço com alguém de lá), `provado` (ouviu a
+verdade), `voce` (o jogador é daquele povo e já é benquisto), `discorda` (o morador que pensa diferente: um por cidade e por povo,
+sempre o mesmo) e `povo` (o tom do par, com o porquê logo depois). Povo sem par escrito usa a fala `geral` de quem responde.
+
+**Segredo.** A pergunta aparece a partir do segundo dia de conversa. Conta quem tem afeição e confiança de `regras.segredo`; o vultari conta a
+quem perguntar, e o cinzento só a quem já perdeu alguém. Quem negou só volta a ser perguntado quando já contaria.
+
+**Cena.** Uma por pessoa, e cada uma só uma vez por dia no mundo. Só com quem é de fora, e nunca antes de missão, pedido ou promessa.
+
 ## Guarda
 
 `temperamentos.guarda`: `olha` vira o rosto; `segue` anda atrás de longe (um por vez); `barra` avisa `avisos` vezes, com
@@ -120,9 +147,8 @@ chega a "neutro" passa a só seguir, e a "benquisto" deixa em paz. Presente no p
 
 ## Os cem pontos
 
-`jogo` = funciona agora. `fala` = espera a parte 3, porque o ponto é uma fala (o efeito `gatilho` de uma resposta já dispara a
-regra: na parte 3 é só dado). `falta` = depende de algo que o jogo não tem. `tools/relacoes.py` confere: ponto que ofende ou
-conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
+`jogo` = funciona agora. `fala` = espera uma fala. `falta` = depende de algo que o jogo não tem. `tools/relacoes.py` confere: ponto que ofende ou
+conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo, e ponto de segredo, se o segredo estiver escrito.
 
 | Ponto | Estado | Mecânica | O que fica de fora |
 |---|---|---|---|
@@ -130,101 +156,101 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 2 | jogo | guarda `barra`, avisos, escolta | |
 | 3 | jogo | conversa fechada (`fala_min`) | |
 | 4 | jogo | conversa fechada + troca + porta-voz | |
-| 5 | fala | par humano -> vultari já vale; a origem é contada | |
+| 5 | jogo | o "por quê" da opinião, e a pergunta sobre a noite da feira | |
 | 6 | jogo | pesos pessoa e cidade | |
 | 7 | jogo | parcela "amigo" | ele falar bem em voz alta |
 | 8 | jogo | notícia pela rede de WorldMemory | |
 | 9 | jogo | notícia pesada pelo par (`irmao`) | |
-| 10 | fala | precisa do assunto "o que acha dos..." | |
+| 10 | jogo | defender no meio da conversa (`defendeu`) | |
 | 11 | jogo | verdade só entra com `prova_min` | |
 | 12 | jogo | lado de cada povo, no diário | |
 | 13 | jogo | a conta lê a espécie de agora; a matriz guarda a de antes | |
-| 14 | fala | apelidos | |
-| 15 | fala | o morador que discorda | |
-| 16 | fala | | |
+| 14 | jogo | apelidos no cumprimento e na opinião, pela espécie de agora | |
+| 15 | jogo | o morador que discorda (`discorda`) | |
+| 16 | jogo | `cala`: acontecimento perguntado com gente por perto | |
 | 17 | jogo | reação a `talk` | |
-| 18 | fala | | |
+| 18 | jogo | segredo do povo | |
 | 19 | jogo | pechinchar + reação a `pechinchou` | |
 | 20 | jogo | reação a `helped` sem cobrança | o livro de dívidas |
-| 21 | fala | | |
+| 21 | jogo | segredo do povo | |
 | 22 | jogo | reação a `action` | |
 | 23 | jogo | reação a `asked_flux` | |
-| 24 | fala | | |
+| 24 | jogo | segredo do povo | |
 | 25 | jogo | reação a `visto` (arma na mão) | as luzes: afastam-se as fadas, e a legenda conta |
 | 26 | jogo | presente no lugar | |
-| 27 | fala | | |
+| 27 | jogo | segredo do povo | |
 | 28 | jogo | reação a `visto` (correndo), gasta um aviso | |
 | 29 | jogo | reação a `recuou` + presente no portão | |
-| 30 | fala | | |
+| 30 | jogo | segredo do povo | |
 | 31 | jogo | reação a `largou` na primeira conversa | não há gesto de olhar e recuar sem falar |
 | 32 | jogo | reação a `visto` (parado perto) | ele puxar conversa no outro dia |
-| 33 | fala | | |
-| 34 | fala | | |
+| 33 | jogo | segredo do povo | |
+| 34 | jogo | cena `remo` | |
 | 35 | jogo | presente (peixe) | o jogador ainda não pesca |
-| 36 | fala | | |
-| 37 | fala | | |
+| 36 | jogo | segredo do povo | |
+| 37 | jogo | cena `casa_alta` | o aviso que ele deixa de dar é o do tempo |
 | 38 | jogo | recado + reação a `recado` | |
-| 39 | fala | | |
+| 39 | jogo | segredo do povo | |
 | 40 | jogo | reação a `arvore` | |
 | 41 | jogo | reação a `plant` | plantar no toco e regar não existem |
-| 42 | fala | | |
-| 43 | fala | | |
+| 42 | jogo | segredo do povo | |
+| 43 | jogo | cena `agua_da_chegada` | |
 | 44 | jogo | viajante com sede + reação a `deu_agua` | |
-| 45 | fala | | |
-| 46 | fala | | |
+| 45 | jogo | segredo do povo | |
+| 46 | jogo | cena `fama` | |
 | 47 | jogo | reação a `buy` (comida duas vezes na estalagem) | o prato oferecido de graça |
-| 48 | fala | | |
+| 48 | jogo | segredo do povo | |
 | 49 | jogo | reação a `largou` | refazer os gestos do começo |
 | 50 | jogo | sinais | |
-| 51 | fala | | |
-| 52 | fala | | |
+| 51 | jogo | segredo do povo | |
+| 52 | jogo | cena `frasco_da_febre` | |
 | 53 | jogo | reação a `buy` (freguês de três dias) | o conselho antes do preço |
-| 54 | fala | | |
-| 55 | fala | | |
+| 54 | jogo | segredo do povo | |
+| 55 | jogo | cena `barco_de_saida` | o barco é dito, não sai do cais |
 | 56 | jogo | presente no lugar (o mar) | |
-| 57 | fala | | |
-| 58 | fala | | |
-| 59 | fala | | |
-| 60 | fala | | |
+| 57 | jogo | segredo do povo | |
+| 58 | jogo | cena `cura` | |
+| 59 | jogo | cena `cura` | |
+| 60 | jogo | segredo do povo | |
 | 61 | jogo | túmulo: pegar a oferta, correr ou lutar ali perto | |
 | 62 | jogo | reação a `ask` sobre um morto | |
-| 63 | fala | | |
+| 63 | jogo | segredo do povo | a lista é falada, não é um objeto |
 | 64 | jogo | reação a `largou` calado | |
-| 65 | fala | | |
-| 66 | fala | | |
-| 67 | fala | | |
+| 65 | jogo | cena `discussao` | |
+| 66 | jogo | segredo do povo | |
+| 67 | jogo | cena `vento_da_noite` | |
 | 68 | jogo | reação a `visto` (horas na cidade, de madrugada) | |
-| 69 | fala | | |
+| 69 | jogo | segredo do povo | |
 | 70 | jogo | reação a `visto` (luz, de noite) | janela não fecha: só a legenda conta |
 | 71 | jogo | reação a `visto` (sem luz, de noite) | |
-| 72 | fala | | |
-| 73 | fala | | |
+| 72 | jogo | segredo do povo | |
+| 73 | jogo | cena `roda_boa` | |
 | 74 | jogo | notícia de fora | a notícia que ele dá em troca |
-| 75 | fala | | |
+| 75 | jogo | segredo do povo | |
 | 76 | jogo | reação a `visto` (madeira na bolsa) | |
 | 77 | jogo | mostrar a bolsa | |
-| 78 | fala | | |
+| 78 | jogo | segredo do povo | |
 | 79 | jogo | reação a `theft` | |
 | 80 | jogo | bater no metal + reação a `batida` | |
-| 81 | fala | | |
-| 82 | fala | | |
-| 83 | fala | | |
-| 84 | fala | | |
+| 81 | jogo | segredo do povo | |
+| 82 | jogo | cena `segunda_vez` | |
+| 83 | jogo | cena `segunda_vez` | |
+| 84 | jogo | segredo do povo | |
 | 85 | jogo | reação a `promise_broken` | pagar pela metade não existe: vale a promessa quebrada |
 | 86 | jogo | carregar junto + reação a `carregou` | |
-| 87 | fala | | |
-| 88 | fala | | |
-| 89 | fala | | |
-| 90 | fala | | |
+| 87 | jogo | segredo do povo | |
+| 88 | jogo | cena `copo` | |
+| 89 | jogo | cena `copo` | |
+| 90 | jogo | segredo do povo | |
 | 91 | jogo | encontros | |
-| 92 | fala | | |
-| 93 | fala | a verdade contada já muda o encontro dos dois | |
+| 92 | jogo | roda `cadeira_vazia` | |
+| 93 | jogo | encontro escrito, com e sem a verdade contada | |
 | 94 | jogo | teto do par | |
 | 95 | jogo | recado do anão e do ribeirino | a moeda não vai junto, só o recado |
 | 96 | jogo | teto do par + encontros | |
-| 97 | fala | | |
+| 97 | jogo | encontro escrito, com e sem vultari por perto | |
 | 98 | jogo | `mudancas.nome_certo` | |
 | 99 | jogo | calendário: noite da data, praça sem luz, a conta de cada povo | |
 | 100 | jogo | lados no diário; a prova só vale na vida em que foi ouvida | |
 
-Funcionam 52, esperam a fala 48, não cabem ainda 0.
+Funcionam 100, esperam a fala 0, não cabem ainda 0.

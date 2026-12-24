@@ -142,15 +142,10 @@
    "golpe": "claw",
    "porque": "Garras e escamas não cabem em arma nem em armadura.",
    "varia": {
-    "pele": {
-     "nome": "Escamas",
-     "de": [["5c465e", "423042", "3a2834", "322432", "6e566c", "503c48", "523f54", "2e212e", "312431", "3b2d3d", "2d1f29", "352836", "2a1f2a", "3f2f38", "473746", "281c26", "201720", "221822", "1f171f", "1f161e", "1d151d", "150f15", "140e14"]]
-    },
-    "olhos": {"nome": "Olhos", "de": [["641620"]], "opcoes": [["rubro", "Rubros", "641620"], ["ambar", "Âmbar", "c08a20"], ["verde", "Verdes", "3a8a3a"]]},
-    "cor_roupa": {
-     "nome": "Cor do manto",
-     "de": [["732a30", "541824", "8c3e3f", "82343e"], ["344e80", "243660", "486898", "5874a5"], ["96a4b0", "707c8c", "b4c0c8", "becbd3"], ["4a6838", "344c2a", "628046", "6f8d59"]]
-    }
+    "pele": {"nome": "Escamas", "de": [["605470", "463c56", "382f46", "2b2438", "534361", "3e314a", "423848", "322a3a", "9e8e9c", "76667c"]]},
+    "olhos": {"nome": "Olhos", "de": [["de783e", "f0a65e"], ["5ca8c0", "98d6de"], ["a69e4c", "d4c474"], ["a6c4ce", "deecee"]], "estagios": true, "opcoes": [["rubro", "Do elemento", "de783e"], ["ambar", "Âmbar", "c08a20"], ["verde", "Verdes", "3a8a3a"]]},
+    "cor_roupa": {"nome": "Cor do manto", "de": [["7a2c32", "56202c"], ["30486c", "243252"], ["505636", "3a3e2c"], ["7a808e", "5a5e70"]]},
+    "chifres": {"nome": "Chifres", "peca": true, "de": [], "opcoes": [["curvo", "Curvo"], ["carneiro", "Carneiro"], ["lanca", "Lança"], ["coroa", "Coroa"]]}
    }
   },
   "ribeirino": {

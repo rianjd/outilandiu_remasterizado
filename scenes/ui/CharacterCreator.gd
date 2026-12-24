@@ -206,7 +206,7 @@ func _show(species: String, element: String, final: bool) -> void:
 	Aparencia.pinta(_sprite, species, _look)
 	_attack_anim = ItemConfig.attack_anim(int(starter.get("weapon", 0)))
 	# o maior inteiro que cabe no painel
-	_scale = clampi(int(150.0 / (chr.body_height * chr.res)), 1, PREVIEW_MAX_SCALE)
+	_scale = clampi(int(152.0 / (chr.body_height * chr.res)), 1, PREVIEW_MAX_SCALE)
 	_sprite.scale = Vector2.ONE * _scale
 	_step = -1
 	_anim_time = 0.0

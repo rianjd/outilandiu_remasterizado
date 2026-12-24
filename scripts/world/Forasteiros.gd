@@ -244,6 +244,11 @@ func _olha_jogador(dt: float) -> void:
 	var andando: bool = _onde.distance_to(p.global_position) > 4.0
 	_quieto = 0.0 if andando else _quieto + dt
 	_onde = p.global_position
+	for n in mgr.npcs.values():      # povo que o jogador já viu: é memória, passa de uma vida a outra
+		if is_instance_valid(n) and n.visible and mgr.is_on_screen(n.global_position):
+			var k := Relacoes.canon(n.def.species)
+			if not PlayerLog.has_tag("povo_visto:" + k):
+				PlayerLog.add("povo_visto", {"id": k})
 	mgr.on_act("visto", {"arma": p.has_weapon(), "luz": p.has_light(), "correndo": andando and p.run_toggled,
 		"parado": _quieto, "madeira": p.item_count(ItemConfig.ID.WOOD), "horas_aqui": mgr.abs_hour() - _chegou if vila != "" else 0.0})
 
@@ -270,6 +275,10 @@ func encontra(a: VillagerNpc, b: VillagerNpc) -> void:
 		var x := a
 		a = b
 		b = x
+	var escrita := mgr.flow.povos.encontro(a, b)
+	if not escrita.is_empty():
+		await _conversa(escrita)
+		return
 	for par in [[a, b], [b, a]]:
 		if not par.all(func(x): return is_instance_valid(x)) or par[0].talking:      # foi embora no meio
 			return
@@ -285,6 +294,19 @@ func encontra(a: VillagerNpc, b: VillagerNpc) -> void:
 		var t := mgr.fala(n, mgr.fresh_text(n, falas))
 		n.say(t, SpeechBubble.read_time(t))
 		await mgr.get_tree().create_timer(SpeechBubble.read_time(t) * DialogueBox.pace + 0.05).timeout
+
+# Conversa escrita para os dois povos (especies.json "encontros"), e no fim a legenda
+func _conversa(x: Dictionary) -> void:
+	for f in x.falas:
+		if not x.gente.values().all(func(n): return is_instance_valid(n) and not n.talking):
+			return
+		var n: VillagerNpc = x.gente[f[0]]
+		for outro in x.gente.values():
+			if outro != n:
+				n.face_at(outro.global_position)
+		n.say(f[1], SpeechBubble.read_time(f[1]))
+		await mgr.get_tree().create_timer(SpeechBubble.read_time(f[1]) * DialogueBox.pace + 0.05).timeout
+	Caption.say(x.legenda)
 
 # ─── Lugar de deixar presente ────────────────────────────────────────────────
 

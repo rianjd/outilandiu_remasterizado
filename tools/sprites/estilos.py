@@ -15,48 +15,13 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chibi as C  # noqa: E402
+from chibi import cab, pt, suave, tubo  # noqa: E402
 from chibi import _lerp, _norm, add, feather, leaf, mul, placa, shard, swing  # noqa: E402
 
 LARGO = 1.5      # as peças chapadas passam disto da medida em raios: são vistas de frente, sem perspectiva
 
 
 # ─── Ferramentas: pontos em raios da cabeça (x para o lado, y para cima, z para a frente) ───
-
-def cab(rig):
-    return rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o.get("peca", 1.0)
-
-
-def pt(rig, p, raiz=None):
-    """Ponto da cabeça; com raiz, a distância até ela cresce com o tamanho da peça."""
-    r, hy, _, k = cab(rig)
-    if raiz:
-        p = tuple(a + (b - a) * k for a, b in zip(raiz, p))
-    return (p[0] * r, hy + p[1] * r, p[2] * r)
-
-
-def suave(pts, n=3):
-    """Curva que passa pelos pontos (Catmull-Rom)."""
-    q = [pts[0], *pts, pts[-1]]
-    out = []
-    for a, b, c, d in zip(q, q[1:], q[2:], q[3:]):
-        for i in range(n):
-            t = i / n
-            out.append(tuple(0.5 * (2 * v1 + (v2 - v0) * t + (2 * v0 - 5 * v1 + 4 * v2 - v3) * t * t + (3 * v1 - v0 - 3 * v2 + v3) * t ** 3)
-                             for v0, v1, v2, v3 in zip(a, b, c, d)))
-    return out + [pts[-1]]
-
-
-def tubo(rig, pose, pts, raios, cor, grupo, off=0.22, solto=0.0, **kw):
-    """Tubo curvo preso na cabeça pelo 1º ponto; solto = quanto a ponta se atrasa do corpo."""
-    n = len(pts)
-    curva = suave([pt(rig, p, pts[0]) for p in pts])
-    rad = [raios[0] + (raios[1] - raios[0]) * 2 * t if t < 0.5 else raios[1] + (raios[2] - raios[1]) * (2 * t - 1) for t in (i / (len(curva) - 1) for i in range(len(curva)))]
-    if solto:
-        sw = swing(rig, pose, 0.06, solto)
-        curva = [add(p, mul(sw, i / (3 * n - 3))) for i, p in enumerate(curva)]
-    for sh, a, b in zip(rig.tube(curva, rad, cor, group=grupo, **kw), curva, curva[1:]):
-        rig.on_head(sh, _lerp(a, b, 0.5), off)
-
 
 def par(rig, pose, pts, raios, cor, grupo, **kw):
     for s in (-1, 1):
@@ -130,39 +95,28 @@ folha_asa = asas_fada(FOLHAS, lambda p: (C.FAIRY_CLOTH[1][0], C.FAIRY_CLOTH[1][2
                       lambda p: (("veio", (1.2, 1.6), (7.4, 7.8), C.FAIRY_CLOTH[1][1]), ("veio", (1.4, -0.6), (7.4, -2.8), C.FAIRY_CLOTH[1][1])))
 
 
-# ─── Draco: chifre em todo estágio e, do 2º em diante, a asa ───
-
-def draco_estilo(chifre, corte):
-    def fn(rig, pose):
-        chifre(rig, pose)
-        if "evo" in rig.o:
-            C.draco_asas(rig, pose, corte)
-    return fn
-
-
-def _cresce(rig):
-    return (1.0, 1.25, 1.5)[rig.o.get("evo", {}).get("horn_ext", 0)]
-
-
-def carneiro(rig, pose):
-    k, cor = 0.85 + 0.15 * _cresce(rig), rig.o["pal"]["horn"]
-    par(rig, pose, [(0.4, 0.78, 0.0), (0.85, 1.2 * k, -0.25), (1.35 * k, 0.95, -0.3), (1.5 * k, 0.3, 0.0), (1.2 * k, -0.12, 0.3), (0.98 * k, 0.22, 0.4)], (1.3, 1.15, 0.55), cor, "horn", off=0.24)
-
-
-def lanca(rig, pose):
-    k, cor = _cresce(rig), rig.o["pal"]["horn"]
-    par(rig, pose, [(0.36, 0.78, 0.1), (0.5, 0.8 + 0.75 * k, -0.35), (0.72, 0.8 + 1.4 * k, -0.95)], (1.05, 0.8, 0.4), cor, "horn", off=0.22)
-
-
-def coroa_espinhos(rig, pose):
-    k, cor = 0.75 + 0.25 * _cresce(rig), rig.o["pal"]["horn"]
-    for i, (g, L) in enumerate(((0, 0.78), (-32, 0.66), (32, 0.66), (-64, 0.6), (64, 0.6))):
-        tubo(rig, pose, [polar(g, 0.86, -0.05), polar(g, 0.86 + 0.5 * L * k, -0.12), polar(g, 0.86 + L * k, -0.3)], (1.15, 0.85, 0.35), cor, "horn%d" % i, off=0.22)
-
+# ─── Draco: os outros chifres; do 2º estágio em diante a asa também muda ───
 
 ASA_LARGA = ((4.4, 5.4), ((10.6, 8.6), (13.4, 1.6), (9.4, -5.4)), ((11.0, 4.4), (10.2, -1.9), (5.2, -4.0)))
 ASA_LAMINA = ((5.6, 5.8), ((15.5, 10.0), (10.0, 1.6), (5.6, -2.2)), ((9.4, 4.8), (6.4, 1.0), (3.0, -0.6)))
 ASA_RASGADA = ((5.0, 3.6), ((11.5, 7.8), (13.0, -0.6), (9.0, -6.6)), ((6.8, 2.2), (6.6, -1.0), (3.4, -1.2)))
+
+
+def _na_medida(corte, cheio=0.0, ponta=1.0, veia=(0.3, 0.72)):
+    """cheio: quanto o recorte recua para o meio dos dois dedos (dedo mais grosso); ponta: comprimento do 1º dedo;
+    veia: o trecho aceso."""
+    pulso, dedos, vaos = [[(x * 0.68, y * 0.62) for x, y in p] for p in ((corte[0],), *corte[1:])]
+    dedos[0] = _lerp((*pulso[0], 0), (*dedos[0], 0), ponta)[:2]
+    pares = list(zip(dedos, dedos[1:])) + [(dedos[2], (1.0, -2.4))]
+    vaos = [_lerp((*v, 0), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0), cheio)[:2] for v, (a, b) in zip(vaos, pares)]
+    return pulso[0], dedos, vaos, veia
+
+
+draco_carneiro = C.draco_estilo(C.draco_chifres((((0.5, 0.7, 0.0), (1.1, 0.95, -0.3), (1.48, 0.42, -0.36), (1.3, -0.12, 0.1)), (1.6, 1.45, 0.7)), ponta="ponta_asa"),
+                                _na_medida(ASA_LARGA, veia=(0.55, 0.9)))       # a veia começa longe da ponta do chifre
+draco_lanca = C.draco_estilo(C.draco_chifres((((0.46, 0.7, 0.0), (0.9, 1.16, -0.2), (0.84, 1.66, -0.5), (1.02, 2.1, -0.9)), (1.45, 1.25, 0.55))), _na_medida(ASA_LAMINA, 0.35, 0.74))
+draco_coroa = C.draco_estilo(C.draco_chifres((((0.36, 0.78, 0.3), (0.54, 1.22, 0.16), (0.5, 1.78, -0.2)), (1.25, 1.1, 0.55)),
+                                             (((0.78, 0.46, -0.25), (1.3, 0.7, -0.5), (1.38, 1.3, -0.9)), (1.35, 1.15, 0.55))), _na_medida(ASA_RASGADA, 0.4))
 
 
 # ─── Ribeirino: brânquias ───
@@ -813,9 +767,8 @@ def luz_estrela(rig, pose):
 PECAS = {
     "fairy": dict(traco="asas", nome="Asas", sai=("fairy_wings",), estagio=2, elemento="terra",
                   opcoes=(("libelula", "Libélula", C.fairy_wings), ("borboleta", "Borboleta", borboleta), ("mariposa", "Mariposa", mariposa), ("folha", "Folha", folha_asa))),
-    "dragon": dict(traco="chifres", nome="Chifres e asas", sai=("draco_chifres", "draco_chifre_longo", "draco_asas"), estagio=3, elemento="fogo",
-                   opcoes=(("curvo", "Curvo", draco_estilo(lambda rig, pose: (C.draco_chifres(rig, pose), "evo" in rig.o and C.draco_chifre_longo(rig, pose)), C.ASA_MORCEGO)),
-                           ("carneiro", "Carneiro", draco_estilo(carneiro, ASA_LARGA)), ("lanca", "Lança", draco_estilo(lanca, ASA_LAMINA)), ("coroa", "Coroa", draco_estilo(coroa_espinhos, ASA_RASGADA)))),
+    "dragon": dict(traco="chifres", nome="Chifres e asas", sai=("draco_curvo",), estagio=3, elemento="fogo",
+                   opcoes=(("curvo", "Curvo", C.draco_curvo), ("carneiro", "Carneiro", draco_carneiro), ("lanca", "Lança", draco_lanca), ("coroa", "Coroa", draco_coroa))),
     "ribeirino": dict(traco="branquias", nome="Brânquias", sai=("newt_gills",),
                       opcoes=(("pluma", "Pluma", C.newt_gills), ("leque", "Leque", branquia_leque), ("pendente", "Pendente", branquia_pendente), ("coroa", "Coroa", branquia_coroa))),
     "salino": dict(traco="barbatana", nome="Barbatana", sai=("fin_ears", "sail_fin"),

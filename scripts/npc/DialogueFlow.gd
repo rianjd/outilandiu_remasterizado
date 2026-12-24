@@ -47,7 +47,7 @@ func _init(manager: NpcManager, topicos: DialogueTopics) -> void:
 	respostas = DialogueReplies.new(self, topicos)
 	lacos = DialogueBonds.new(self)
 	fluxo = DialogueFlux.new(self, topicos)
-	povos = DialoguePovos.new(self)
+	povos = DialoguePovos.new(self, topicos)
 	recados = DialogueRecados.new(self)
 	_fatos_de(QuestDB.all().values())
 
@@ -228,7 +228,7 @@ func _materia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	var m := _m_missao(npc, ctx)
 	if not m.is_empty() or str(ctx.relation) == "rival":
 		return NADA if m.is_empty() else m
-	for f in [["socorro", povos.sede], ["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["aviso", _m_vila], ["aviso", povos.data],
+	for f in [["socorro", povos.sede], ["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["aviso", _m_vila], ["aviso", povos.data], ["aviso", povos.cena],
 			["oficio", recados.pede], ["lugar", fluxo.lenda], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]:
 		m = f[1].call(npc, ctx) if Relacoes.pode(ctx, f[0]) else {}
 		if str(m.get("text", "")) != "":
@@ -504,6 +504,9 @@ func menu(npc: VillagerNpc, conversa := {}) -> Array:
 		out = [mgr.topics().get_topic("novidade")]
 	elif out.is_empty() and n < aguenta and str(ctx.relation) != "rival":
 		out = povos.lado(npc, ctx)
+	# sobrou lugar: o que ele acha dos outros povos, e o que o dele não conta
+	if out.size() < MENU_MAX and n < aguenta and str(ctx.relation) != "rival":
+		out.append_array(povos.opina(npc, ctx).filter(func(t): return not usados.has(str(t.id))))
 	return out.slice(0, MENU_MAX) \
 		+ raiz.filter(func(t): return bool(t.get("service", false)))
 
@@ -585,7 +588,10 @@ func saida(npc: VillagerNpc) -> String:
 
 func despedida(npc: VillagerNpc) -> String:
 	var ctx := mgr.context(npc)
-	return "" if ctx.fechado else mgr.fala(npc, _texto(textos.despedidas, ctx, npc))
+	if ctx.fechado:             # quem não fala se despede com um gesto, na legenda
+		Caption.say(povos.gesto(npc, ctx, "tchau"))
+		return ""
+	return mgr.fala(npc, _texto(textos.despedidas, ctx, npc))
 
 # O jogador saiu andando ("andou") ou ficou calado ("calou"); no meio de uma resposta, ele se
 # lembra disso depois

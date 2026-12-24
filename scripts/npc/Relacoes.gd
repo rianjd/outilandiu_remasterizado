@@ -176,6 +176,8 @@ static func contexto(mgr: NpcManager, npc: VillagerNpc, ctx: Dictionary) -> void
 	ctx["faixa"] = f.id
 	ctx["cumprimento"] = f.cumprimento
 	ctx["do_povo"] = canon(d.species)
+	ctx["ouve"] = jogador()
+	ctx["mesmo_povo"] = ctx.do_povo == ctx.ouve
 	ctx["contra"] = contra(d) < 0.0
 	ctx["forasteiro"] = forasteiro(d)
 	ctx["fala_curta"] = t.fala == "curta" and v < r.guardas.olha.ate
