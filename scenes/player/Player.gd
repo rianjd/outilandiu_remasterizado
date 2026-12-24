@@ -984,7 +984,9 @@ func _update_interact_target() -> void:
 		if leader:
 			best = leader
 			best_d = position.distance_squared_to(leader.position)
-	for n in get_tree().get_nodes_in_group("interactables"):
+	# conversando, nada mais está ao alcance
+	var conversa := get_tree().get_nodes_in_group("dialogue_box").any(func(d): return d.is_open())
+	for n in [] if conversa else get_tree().get_nodes_in_group("interactables"):
 		var node := n as Node2D
 		if node == null or not node.can_interact(self):
 			continue

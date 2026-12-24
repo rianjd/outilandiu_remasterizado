@@ -1,4 +1,4 @@
-{"_nota": "Formato em docs/systems/NPC_DIALOGUE_SYSTEM.md. Vale o texto com mais condições atendidas; 'peso' desempata a favor.",
+{"_nota": "Formato em docs/systems/NPC_DIALOGUE_SYSTEM.md. Vale o texto com mais condições atendidas; 'peso' desempata a favor. Fala de luz acesa leva escuro: false (com peso -1): não sai no dia em que o calendário apaga as luzes.",
 "cumprimentos": [
  {"when": {"cumprimento": ["hostil"]}, "peso": 4, "text": ["Fala dali mesmo. Não chega mais perto.", "Diz o que veio dizer e vai."], "tipo": "pergunta_quer"},
  {"when": {"cumprimento": ["hostil"]}, "peso": 4, "text": ["Você. Aqui.", "Eu não te chamei."], "tipo": "cumprimento"},
@@ -18,7 +18,8 @@
  {"when": {"talk_days_max": 0}, "text": ["Olá.", "Olá. Rosto novo.", "Oi. Não te conheço, conheço?"], "tipo": "cumprimento"},
  {"when": {"talk_days_max": 0}, "text": ["Oi. Está de passagem?", "Olá. Veio a passeio?"], "tipo": "pergunta_vem"},
  {"when": {"talk_days_max": 0, "phase": ["dawn"]}, "text": ["Bom dia. Cedo, hein.", "Bom dia.", "Bom dia. O sol nem se decidiu ainda.", "Bom dia. Madrugou, é?"], "tipo": "cumprimento"},
- {"when": {"talk_days_max": 0, "phase": ["dusk"]}, "text": ["Boa tarde.", "Boa tarde. O dia já está acabando.", "Boa tarde. Chegou na melhor hora da luz."], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0, "phase": ["dusk"]}, "text": ["Boa tarde.", "Boa tarde. O dia já está acabando."], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0, "phase": ["dusk"], "escuro": false}, "peso": -1, "text": ["Boa tarde. Chegou na melhor hora da luz."], "tipo": "cumprimento"},
  {"when": {"talk_days_max": 0, "phase": ["dusk"]}, "text": ["Boa tarde. Chegando agora?", "Boa tarde. Veio pela estrada?"], "tipo": "pergunta_vem"},
  {"when": {"talk_days_max": 0, "phase": ["night"]}, "text": ["Boa noite. Quem vem aí?", "Boa noite. Está chegando ou indo embora?", "Boa noite. Veio de longe, a esta hora?"], "tipo": "pergunta_vem"},
  {"when": {"talk_days_max": 0, "phase": ["night"]}, "text": ["Boa noite. Tarde para andar na rua.", "Boa noite. Pouca gente sai a esta hora.", "Boa noite. Achei que era o vento.", "Boa noite. Olha onde pisa.", "Boa noite. Já ia trancar a porta."], "tipo": "cumprimento"},

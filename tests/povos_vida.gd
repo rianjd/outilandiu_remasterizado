@@ -333,6 +333,13 @@ func calendario() -> void:
 	dia(hoje, 10.0)
 	Calendario.tick(mgr)
 	ck.call("calendário: de manhã a praça ainda não apagou", luzes.apagadas.is_empty() and mgr.context(gente[0]).data == x.id)
+	# saudação que fala de luz acesa tem a marca no dado, e hoje se cala
+	var ola: Array = mgr.flow.textos.cumprimentos.filter(func(v): return "luz" in v.text)
+	var serve := func(d: int) -> int:
+		dia(d, 18.0)
+		return ola.filter(func(v): return DialogueRules.check(v.when, mgr.context(gente[0]).merged({"talk_days": 0, "phase": "dusk"}, true))).size()
+	ck.call("calendário: no escuro ninguém cumprimenta falando de luz", serve.call(hoje) == 0 and serve.call(hoje + 1) == ola.size() and not ola.is_empty(), ola.size())
+	dia(hoje, 10.0)
 	dia(hoje, 21.0)
 	Calendario.tick(mgr)
 	ck.call("calendário: à noite as luzes da praça se apagam, e só as dela", luzes._acesa(centro("tharion")) == 0.0 and luzes._acesa(centro("tharion") + Vector2(1500, 0)) == 1.0

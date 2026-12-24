@@ -145,13 +145,15 @@ func _update_vignette(delta: float) -> void:
 func show_damage_flash() -> void:
 	_hurt = 0.75
 
-func show_interact_hint(on: bool) -> void:
-	interact_hint.visible = on
-
 # "[Espaço] Cortar" perto de árvore; canteiro mostra plantar/colher
 func _on_interact_target(label: String) -> void:
 	interact_hint.text = "[Espaço]  %s" % label if label != "" else ""
 	interact_hint.visible = label != ""
+
+# Todo painel pausa o jogo: enquanto um estiver aberto, a dica não aparece por trás dele
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_PAUSED, NOTIFICATION_UNPAUSED] and interact_hint:
+		interact_hint.visible = what == NOTIFICATION_UNPAUSED and interact_hint.text != ""
 
 func show_message(text: String, duration: float = 2.0) -> void:
 	var lbl := Label.new()

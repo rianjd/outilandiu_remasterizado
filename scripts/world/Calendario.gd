@@ -54,6 +54,7 @@ static func contexto(ctx: Dictionary) -> void:
 	ctx["lua"] = fase(hoje)
 	ctx["data"] = str(data(hoje).get("id", ""))
 	ctx["vespera"] = str(data(hoje + 1).get("id", ""))
+	ctx["escuro"] = data(hoje).has("apaga")          # hoje as luzes se apagam: quem fala de luz acesa se cala
 
 # Quem guarda esta data: a vila dela, e em qualquer lugar os povos que contam o que houve
 static func guarda(x: Dictionary, d: NpcDef) -> bool:
