@@ -6,6 +6,7 @@ O check_dados.py chama confere()."""
 import collections
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +14,13 @@ ARQ = os.path.join(ROOT, "data", "world", "relacoes.json")
 FALAS = ("livre", "curta", "gesto", "silencio")
 GUARDAS = ("nada", "olha", "segue", "barra")
 VALE = ("pessoa", "povo")
+PONTOS = os.path.join(ROOT, "docs", "lore", "CEM_PONTOS_DOS_POVOS.md")
+NO_JOGO = os.path.join(ROOT, "docs", "systems", "RELACOES_NO_JOGO.md")
+ESTADOS = ("jogo", "fala", "falta")
+REACAO = {"ponto", "povo", "tipo", "gatilho", "quando", "valor", "vale", "cada", "gesto", "diz", "ouve", "aviso"}
+# o que uma reação pode olhar: NpcManager._ato e o que vem em cada gatilho (_min e _max valem para número)
+OLHA = {"talk_days", "role", "phase", "threat_nearby", "em_vila", "perto", "comida", "fregues", "compras_hoje", "item", "lugar", "action", "cobrou",
+        "avisos", "no_meio", "como", "id", "morto", "arma", "luz", "correndo", "parado", "madeira", "horas_aqui"}
 
 
 def le():
@@ -25,6 +33,38 @@ def valor(d, de, para):
         return d["regras"]["mesma_especie"]
     par = next((p for p in d["pares"] if (p["de"], p["para"]) == (de, para)), None)
     return par["valor"] if par else d["temperamentos"][d["povos"][de]["temperamento"]]["valor"]
+
+
+def pontos():
+    """os cem pontos: {número: "ofende", "conquista" ou ""} e {número: estado no jogo}"""
+    lore, tab = open(PONTOS, encoding="utf-8").read(), open(NO_JOGO, encoding="utf-8").read()
+    tipo = {int(n): (t or "").lower() for n, t in re.findall(r"^(\d+)\. (?:\*\*(Ofende|Conquista):)?", lore, re.M)}
+    return tipo, [(int(n), e) for n, e in re.findall(r"^\| (\d+) \| (\w+) \|", tab, re.M)], tab
+
+
+def confere_reacoes(d, codigo, itens):
+    """toda ofensa e conquista: povo, gatilho que o jogo emite, condição que o código sabe, e a tabela dos cem pontos"""
+    out = []
+    tipo, linhas, texto = pontos()
+    estado = dict(linhas)
+    if [n for n, _ in linhas] != list(range(1, 101)) or sorted(tipo) != list(range(1, 101)) or set(estado.values()) - set(ESTADOS):
+        out.append(("tabela dos cem pontos incompleta", "RELACOES_NO_JOGO.md", len(linhas)))
+    conta = collections.Counter(estado.values())
+    if "Funcionam %d, esperam a fala %d, não cabem ainda %d." % tuple(conta[e] for e in ESTADOS) not in texto:
+        out.append(("total errado na tabela dos cem pontos", "RELACOES_NO_JOGO.md", dict(conta)))
+    for r in d["reacoes"]:
+        onde = "ponto %s" % r["ponto"]
+        if set(r) - REACAO or not {"ponto", "povo", "tipo", "gatilho", "quando", "valor", "vale", "cada"} <= set(r):
+            out.append(("reação com campo errado", onde, sorted(r)))
+        olha = {re.sub("_(min|max)$", "", k) if re.sub("_(min|max)$", "", k) in OLHA else k for k in r["quando"]}
+        ruins = [x for x, ok in [("povo", r["povo"] in d["povos"]), ("gatilho", r["gatilho"] in codigo), ("quando", olha <= OLHA), ("vale", r["vale"] in VALE),
+                                 ("cada", r["cada"] in ("dia", "vida")), ("gesto", r.get("gesto", "olha") in ("olha", "para", "afasta")),
+                                 ("item", r["quando"].get("item", min(itens)) in itens), ("tipo", tipo.get(r["ponto"]) == {"ofende": "ofende", "conquista": "conquista"}.get(r["tipo"])),
+                                 ("valor", r["valor"] != 0 and (r["valor"] > 0) == (r["tipo"] == "conquista")), ("tabela", estado.get(r["ponto"]) == "jogo")] if not ok]
+        out.extend(("reação que não funciona", onde, x) for x in ruins)
+    tem = {r["ponto"] for r in d["reacoes"]}
+    out.extend(("ponto dito pronto sem reação", str(n), tipo[n]) for n, e in linhas if e == "jogo" and tipo.get(n) and n not in tem)
+    return out
 
 
 def confere(d, racas, cidades, oficios, itens):
@@ -40,7 +80,7 @@ def confere(d, racas, cidades, oficios, itens):
         out.append(("povo sem relação ou que não existe", falta, ""))
     um_de(list(regras["aliases"].values()), racas, "espécie que não existe", "aliases")
     de = [f["de"] for f in d["faixas"]]
-    if de != sorted(set(de)) or de[0] > regras["minimo"] or not all(f["cumprimento"] and f["assuntos"] and f["preco"] > 0 and "serve" in f for f in d["faixas"]):
+    if de != sorted(set(de)) or de[0] > regras["minimo"] or not all(f["cumprimento"] and f["assuntos"] and f["preco"] > 0 and "serve" in f and "encontro" in f for f in d["faixas"]):
         out.append(("faixas fora de ordem ou incompletas", "faixas", de))
     if regras["aviso_espera"] <= 0:
         out.append(("aviso sem tempo de sair", "regras", regras["aviso_espera"]))
@@ -53,6 +93,8 @@ def confere(d, racas, cidades, oficios, itens):
         um_de(t["valor"], cabe, "valor fora da régua", k)
         um_de(t["destrava"], d["chaves"], "chave que não existe", k)
         um_de(t["porta_voz"], oficios, "papel que não existe", k)
+        if t["guarda"] != "nada" and t["guarda"] not in regras["guardas"]:
+            out.append(("guarda sem limite", k, t["guarda"]))
         if t["percebe"] <= 0 or t["ganho"] <= 0 or t["perda"] <= 0 or not t["jeito"]:
             out.append(("temperamento incompleto", k, ""))
         # quem expulsa ou não fala sempre tem com quem falar e um jeito de abrir a porta
@@ -62,7 +104,10 @@ def confere(d, racas, cidades, oficios, itens):
         um_de(p["temperamento"], temps, "temperamento que não existe", k)
         um_de(p.get("interpretes", []), povos, "espécie que não existe", k)
         um_de(p.get("presente", []), itens, "item que não existe", k)
-        if not (p["nome"] and p["muitos"]):
+        # presente: quem destrava com ele tem de gostar de alguma coisa, e quem tem lugar para deixar também
+        if ("presente" in temps[p["temperamento"]]["destrava"] or "deixa" in p) and not p.get("presente"):
+            out.append(("povo sem presente", k, ""))
+        if not p["nome"]:
             out.append(("povo sem nome", k, ""))
         if p["cidade"] and cidades.get(p["cidade"]) != k:
             out.append(("cidade de outro povo", k, p["cidade"]))
@@ -164,6 +209,8 @@ def grade(d, saida):
 
 if __name__ == "__main__":
     dados = le()
+    est = collections.Counter(e for _, e in pontos()[1])
+    print("cem pontos: %s; %d reações" % (", ".join("%s %d" % (e, est[e]) for e in ESTADOS), len(dados["reacoes"])))
     print("%d povos, %d temperamentos, %d pares escritos (%d com teto), %d acontecimentos, %d provas" % (
         len(dados["povos"]), len(dados["temperamentos"]), len(dados["pares"]), sum("teto" in p for p in dados["pares"]),
         len(dados["acontecimentos"]), len(dados["provas"])))

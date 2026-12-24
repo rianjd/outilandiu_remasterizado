@@ -90,7 +90,7 @@ func _shops() -> void:
 		var id: int = mgr.shop_stock(n).keys()[0]
 		player.money = 1000
 		var had: int = player.item_count(id)
-		var price := ShopConfig.buy_price(id, V)
+		var price := Relacoes.preco(mgr, n.def, id, true)
 		mgr.run_topic(n, "trade")
 		await get_tree().process_frame
 		var opened: bool = mgr.shop != null and mgr.shop.is_open()

@@ -313,10 +313,11 @@ func _process(delta: float) -> void:
 		return
 	var hour: float = manager.hour()
 	var b: Dictionary = manager.block_for(def, hour)
-	if _block_key(b) != _block_id:
+	var escoltando := escort_to != Vector2.INF and not inside and state.alive
+	if _block_key(b) != _block_id and not escoltando:      # a rotina espera: trocaria o caminho da escolta
 		_change_block(b)
 	_update_player_proximity(delta)
-	if escort_to != Vector2.INF and not inside and state.alive:
+	if escoltando:
 		_escort_step(delta)
 		return
 	if inside or not state.alive:
@@ -758,7 +759,7 @@ func talk_range() -> float:
 	return ATTEND_RANGE if attending() else TALK_RANGE
 
 func can_interact(player: Node2D) -> bool:
-	return visible and not inside and not talking and global_position.distance_to(player.global_position) < talk_range()
+	return visible and not inside and not talking and not manager.dialogue.is_open() and global_position.distance_to(player.global_position) < talk_range()
 
 func interact(player: Node2D) -> void:
 	_face(player.global_position)
@@ -943,6 +944,23 @@ func _flee_from(from: Vector2) -> void:
 	var t := position + away * 90.0
 	_goal = t
 	_path = nav.path(position, nav.nearest_free(t)) if nav else PackedVector2Array([t])
+
+# Dá uns passos para longe, sem correr (quem não quer aquela companhia)
+func afasta(de: Vector2) -> void:
+	_go_to(nav.nearest_free(position + (position - de).normalized() * 60.0) if nav else position)
+
+# Gesto de quem viu o jogador fazer alguma coisa (relacoes.json: reacoes.gesto)
+func reage(gesto: String, onde: Vector2) -> void:
+	if gesto == "" or talking or inside or fight_target != null or escort_to != Vector2.INF:
+		return
+	if gesto == "afasta":
+		afasta(onde)
+		return
+	if gesto == "para":
+		_path = PackedVector2Array()
+		_goal = Vector2.ZERO
+		_act_left = 4.0
+	face_at(onde)
 
 # testemunha corre até o guarda para denunciar
 func run_to(target: Vector2) -> void:

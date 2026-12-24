@@ -92,10 +92,9 @@ func refresh() -> void:
 func _fill(list: VBoxContainer, items: Dictionary, buying: bool) -> void:
 	for c in list.get_children():
 		c.queue_free()
-	var vid: String = npc.def.village
 	for id in items:
 		var n := int(items[id])
-		var price := ShopConfig.buy_price(id, vid) if buying else ShopConfig.sell_price(id, vid)
+		var price := Relacoes.preco(mgr, npc.def, id, buying)
 		var b := Button.new()
 		b.flat = true
 		b.focus_mode = Control.FOCUS_NONE
