@@ -100,6 +100,7 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 			out.text = _fala(npc, d, _texto(p[2]).diz, false) + " " + _fala(npc, d, textos.levo.r)
 			GameData.known_people[d.id] = {"day": int(ctx.today), "from": npc.def.id}.merged(GameData.known_people.get(d.id, {})).merged({"name": true}, true)
 			GameData.known_people[npc.def.id] = {"day": int(ctx.today), "from": "met"}.merged(GameData.known_people.get(npc.def.id, {})).merged({"name": true}, true)
+			out.tipo = "combinado"
 			PlayerLog.add("recado_pego", {"npc": npc.def.id, "other": d.id})
 		"trago":
 			var t := _texto(abertos()[d.id].id)
@@ -113,6 +114,7 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 			r.como = p[1]
 			r.dia = int(ctx.today)
 			out.text = _fala(npc, d, _texto(r.id)["r_" + p[1]])
+			out.tipo = "agradece"
 			_da(npc, regras()[p[1]])
 			PlayerLog.add("recado", {"npc": npc.def.id, "de": d.id, "como": p[1]})
 	return out

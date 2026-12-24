@@ -11,6 +11,7 @@
 		{"id": "noite_agua", "nome": "Noite da Água", "dia": 12, "vila": "tharion", "acontecimento": "noite_agua", "apaga": {"raio": 900},
 			"legenda": "As luzes da praça estão apagadas. Ninguém fala alto.",
 			"pergunta": "Quantos morreram naquela noite?",
+			"depois": "E o que o seu povo conta dessa noite?",
 			"vespera": [
 				{"when": {"village": "tharion"}, "text": ["Amanhã as luzes da praça não acendem. É a Noite da Água.", "Compra vela hoje. Amanhã, na Noite da Água, a praça fica no escuro."]},
 				"Amanhã é a Noite da Água. Em Tharion eles apagam a praça inteira.",

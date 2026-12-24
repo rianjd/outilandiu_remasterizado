@@ -155,8 +155,11 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 			mgr.estrada.conversou(npc, id == "da")
 			out.tipo = "agradece" if id == "da" else "fecha"
 		"numero":
-			out.text = Calendario.numero(Calendario.data(int(ctx.today)), npc.def)
+			var x := Calendario.data(int(ctx.today))
+			out.text = Calendario.numero(x, npc.def)
 			out.tipo = "luto"
+			if Relacoes.dados().acontecimentos[x.acontecimento].lados.has(ctx.do_povo) and not PlayerLog.has_tag("ouviu_lado:%s.%s" % [x.acontecimento, ctx.do_povo]):
+				out.next = [_topico("lado:" + x.acontecimento, x.depois).id]
 			PlayerLog.add("numero", {"id": "%s.%s" % [id, ctx.do_povo], "npc": npc.def.id, "data": id})
 		"verdade":
 			# quem odeia não ouve: antes, é preciso ter feito algo por ela

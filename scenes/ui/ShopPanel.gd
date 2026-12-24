@@ -134,6 +134,7 @@ func _desconto(id: int) -> Button:
 	b.focus_mode = Control.FOCUS_NONE
 	b.disabled = como != ""
 	b.add_theme_font_size_override("font_size", 10)
+	b.add_theme_color_override("font_disabled_color", Color(0.95, 0.55, 0.45) if como == "ofende" else Color(0.8, 0.85, 0.65))
 	b.text = "desconto?" if como == "" else {"aceita": "baixou", "contra": "baixou um pouco", "recusa": "não baixa", "ofende": "subiu"}[como]
 	b.pressed.connect(func():
 		_fala(mgr.flow.povos.pechincha(npc, id))

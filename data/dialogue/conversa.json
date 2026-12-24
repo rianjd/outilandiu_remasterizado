@@ -21,7 +21,7 @@
  {"when": {"talk_days_max": 0, "phase": ["dusk"]}, "text": ["Boa tarde.", "Boa tarde. O dia já está acabando.", "Boa tarde. Chegou na melhor hora da luz."], "tipo": "cumprimento"},
  {"when": {"talk_days_max": 0, "phase": ["dusk"]}, "text": ["Boa tarde. Chegando agora?", "Boa tarde. Veio pela estrada?"], "tipo": "pergunta_vem"},
  {"when": {"talk_days_max": 0, "phase": ["night"]}, "text": ["Boa noite. Quem vem aí?", "Boa noite. Está chegando ou indo embora?", "Boa noite. Veio de longe, a esta hora?"], "tipo": "pergunta_vem"},
- {"when": {"talk_days_max": 0, "phase": ["night"]}, "text": ["Boa noite. Tarde para andar na rua.", "Boa noite. Pouca gente sai a esta hora.", "Boa noite. Achei que era o vento.", "Boa noite. Anda perto da luz.", "Boa noite. Já ia trancar a porta."], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0, "phase": ["night"]}, "text": ["Boa noite. Tarde para andar na rua.", "Boa noite. Pouca gente sai a esta hora.", "Boa noite. Achei que era o vento.", "Boa noite. Olha onde pisa.", "Boa noite. Já ia trancar a porta."], "tipo": "cumprimento"},
  {"when": {"talk_days_max": 0, "jeito": ["bravo"], "phase": ["day"]}, "text": ["Pois não?", "Precisa de alguma coisa?"], "tipo": "pergunta_quer"},
  {"when": {"talk_days_max": 0, "jeito": ["falante"], "phase": ["day"]}, "text": ["Oi! Cara nova por aqui.", "Olá! Chega mais."], "tipo": "cumprimento"},
  {"when": {"talk_days_max": 0, "jeito": ["calado"], "phase": ["day"]}, "text": ["Oi.", "Hm. Olá."], "tipo": "cumprimento"},

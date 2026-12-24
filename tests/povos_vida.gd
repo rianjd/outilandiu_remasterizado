@@ -34,7 +34,7 @@ func pechinchar() -> void:
 	var fala: String = mgr.flow.povos.pechincha(anao, espada)
 	var caro := Relacoes.preco(mgr, anao.def, espada, true)
 	ck.call("pechincha: mestre anão se ofende, o preço sobe e ele conta as moedas", ultimo("pechinchou").como == "ofende" and caro > cheio
-		and fala.contains("%d moedas" % caro) and anao.state.relation_to_player == -3, [cheio, caro, fala, anao.state.relation_to_player])
+		and fala.contains("%d moedas" % caro) and anao.state.relation_to_player == -2, [cheio, caro, fala, anao.state.relation_to_player])
 	mgr.player.money = 1000
 	mgr.shop_buy(anao, espada)
 	ck.call("pechincha: a banca cobra o preço combinado", mgr.player.money == 1000 - caro, mgr.player.money)
@@ -349,6 +349,9 @@ func calendario() -> void:
 		ck.call("calendário: dá para perguntar a conta a %s" % p, mgr.flow.povos.menu(n, mgr.context(n)).any(func(t): return t.id == "povo:numero:noite_agua"))
 		contas[mgr.run_topic(n, "povo:numero:noite_agua").text] = n
 	ck.call("calendário: cada povo diz um número", contas.size() >= 5 and PlayerLog.count("numero") == contas.size(), contas.keys())
+	var humana: VillagerNpc = contas[x.mortos.human]
+	ck.call("calendário: e daí se puxa o lado de quem respondeu", mgr.run_topic(humana, "povo:numero:noite_agua").next == ["povo:lado:noite_agua"]
+		and mgr.run_topic(humana, "povo:lado:noite_agua").text != "")
 	var cinza: Array = mgr.living("tharion").filter(func(q): return Relacoes.canon(q.species) == "cinzento")
 	var humano: Array = mgr.living("tharion").filter(func(q): return Relacoes.canon(q.species) == "human")
 	var papo := Calendario.conversa(x, cinza[0], humano[0])

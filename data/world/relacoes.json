@@ -95,7 +95,7 @@
 	},
 	"reacoes": [
 		{"ponto": 17, "povo": "human", "tipo": "conquista", "gatilho": "talk", "quando": {"talk_days_min": 3}, "valor": 4, "vale": "pessoa", "cada": "vida"},
-		{"ponto": 19, "povo": "dwarf", "tipo": "ofende", "gatilho": "pechinchou", "quando": {"como": "ofende", "mestre": true}, "valor": -2, "vale": "pessoa", "cada": "dia"},
+		{"ponto": 19, "povo": "dwarf", "tipo": "ofende", "gatilho": "pechinchou", "quando": {"como": "ofende", "mestre": true}, "valor": -1, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 20, "povo": "dwarf", "tipo": "conquista", "gatilho": "helped", "quando": {"cobrou": false}, "valor": 4, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 22, "povo": "mage", "tipo": "ofende", "gatilho": "action", "quando": {"action": ["fireball", "spell_2"], "em_vila": true, "threat_nearby": false}, "valor": -2, "vale": "povo", "cada": "dia", "gesto": "olha", "diz": "Na rua, os magos param e olham para a sua mão."},
 		{"ponto": 23, "povo": "mage", "tipo": "conquista", "gatilho": "asked_flux", "quando": {}, "valor": 3, "vale": "pessoa", "cada": "dia"},
