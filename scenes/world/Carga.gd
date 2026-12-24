@@ -44,7 +44,7 @@ func passa(delta: float) -> void:
 					aparece()
 		"espera":
 			_t -= delta
-			if not _firme():
+			if not _firme() or quem.global_position.distance_to(mgr.player.global_position) > float(dados().esquece):
 				_acaba("")
 			elif _t <= 0.0 and not quem.talking:
 				_acaba("desiste")

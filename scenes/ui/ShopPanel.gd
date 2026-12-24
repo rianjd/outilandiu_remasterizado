@@ -113,6 +113,8 @@ func _fill(list: VBoxContainer, items: Dictionary, buying: bool) -> void:
 		b.expand_icon = false
 		b.add_theme_constant_override("icon_max_width", 16)
 		b.text = "%s ×%d   %d$" % [ItemConfig.item_name(id), n, price]
+		if Relacoes.rotulo(id) != "":        # o que está escrito no frasco
+			b.text += "\n" + Relacoes.rotulo(id)
 		b.disabled = buying and mgr.player.money < price
 		b.pressed.connect(_trade.bind(id, buying))
 		if not buying:

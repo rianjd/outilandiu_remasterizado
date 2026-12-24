@@ -1129,6 +1129,78 @@
    },
    "weight": 1,
    "tipo": "agradece"
+  },
+  {
+   "id": "lemb_nome_certo_01",
+   "intent": "lembranca",
+   "text": "O nosso nome está no frasco. Li três vezes para ter certeza.",
+   "tags": {
+    "mem": "other",
+    "deed": "nome_certo",
+    "do_povo": "sibilantes"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_nome_certo_02",
+   "intent": "lembranca",
+   "text": "Onze pessoas esperaram muito por esse rótulo. Eu queria que elas lessem.",
+   "tags": {
+    "mem": "other",
+    "deed": "nome_certo",
+    "do_povo": "sibilantes"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_nome_certo_03",
+   "intent": "lembranca",
+   "text": "Foi você que mexeu no rótulo. Aquilo estava quieto numa gaveta.",
+   "tags": {
+    "mem": "other",
+    "deed": "nome_certo",
+    "do_povo": "ambaro",
+    "contra": true
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_nome_certo_04",
+   "intent": "lembranca",
+   "text": "Agora o frasco diz a verdade. Vende igual, e eu durmo melhor.",
+   "tags": {
+    "mem": "other",
+    "deed": "nome_certo",
+    "do_povo": "ambaro",
+    "contra": false
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_nome_certo_05",
+   "intent": "lembranca",
+   "text": "Você viu? O frasco da poção tem dois nomes agora.",
+   "tags": {
+    "mem": "other",
+    "deed": "nome_certo"
+   },
+   "weight": 1,
+   "tipo": "noticia"
+  },
+  {
+   "id": "lemb_nome_certo_06",
+   "intent": "lembranca",
+   "text": "Eu escrevi o nome com a minha mão. Ainda bem que você pediu.",
+   "tags": {
+    "mem": "self",
+    "deed": "nome_certo"
+   },
+   "weight": 1,
+   "tipo": "agradece"
   }
  ]
 }

@@ -46,7 +46,7 @@ func _topico(id: String, fala: String, mais := {}) -> Dictionary:
 
 # Um de cada vez, o mais útil primeiro
 func menu(npc: VillagerNpc, ctx: Dictionary) -> Array:
-	for f in [_agua, _numero, _presente, _bolsa, _verdade, _sinais, _noticia]:
+	for f in [_agua, _numero, _presente, _bolsa, _muda, _verdade, _sinais, _noticia]:
 		var t: Dictionary = f.call(npc, ctx)
 		if not t.is_empty() and npc.state.asked_today_n(str(t.id), int(ctx.today)) == 0:
 			return [t]
@@ -104,6 +104,19 @@ func _verdade(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 		if ctx.do_povo in p.aos_olhos_de and Relacoes.tem_prova(p.id) and not p.id in npc.state.flags.get("provas", []) and not ctx.fechado:
 			return _topico("verdade:" + p.id, textos.verdade.fala.format({"povo": Relacoes.povo(p.melhora).nome}), {"say": p.texto})
 	return {}
+
+# Pedir a quem pode que a verdade entre no mundo (relacoes.json "mudancas")
+func _muda(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	for m in Relacoes.dados().mudancas:
+		if ctx.do_povo == m.povo and npc.def.village == m.vila and npc.def.role in m.oficios and not ctx.fechado and Relacoes.tem_prova(m.prova) and not Relacoes.mudou(m.id):
+			return _topico("muda:" + m.id, textos.muda[m.id].fala)
+	return {}
+
+# O que falta para a pessoa aceitar: "confirma", "confianca" ou "" (aceita)
+func falta_para(npc: VillagerNpc, m: Dictionary) -> String:
+	var p: Dictionary = Relacoes.dados().provas.filter(func(x): return x.id == m.prova)[0]
+	var vozes: int = p.quem_sabe.filter(func(k): return k != m.povo and PlayerLog.has_tag("ouviu_lado:%s.%s" % [m.evento, k])).size()
+	return "confirma" if vozes < int(m.confirma) else ("confianca" if npc.state.trust < int(m.confianca) else "")
 
 # Ensina os sinais de um povo que fala por gestos
 func _sinais(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
@@ -169,6 +182,15 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 			out.text = _fala(npc, textos.verdade.r)
 			npc.state.flags["provas"] = npc.state.flags.get("provas", []) + [id]
 			mgr.record_event("verdade", {"npc": npc.def.id, "prova": id}, npc.global_position, [npc.def.id])
+		"muda":
+			var m := Relacoes.mudanca(id)
+			var falta := falta_para(npc, m)
+			out.text = _fala(npc, textos.muda[id][falta if falta != "" else "sim"])
+			if falta == "":
+				out.tipo = "agradece"
+				GameData.world_flags["mudancas"] = GameData.world_flags.get("mudancas", {}).merged({id: {"dia": int(ctx.today), "npc": npc.def.id, "vida": GameData.life}})
+				Caption.say(m.legenda)
+				mgr.record_event(id, {"npc": npc.def.id, "village": npc.def.village, "povo": m.agrada.povo, "valor": int(m.agrada.valor)}, npc.global_position, [npc.def.id])
 		"prova":
 			out.text = Relacoes.dados().provas.filter(func(x): return x.id == id)[0].texto
 			PlayerLog.add("prova", {"id": id, "npc": npc.def.id})

@@ -213,6 +213,7 @@ static func describe(e: Dictionary) -> String:
 		"numero": s = "Ouviu de %s a conta dos mortos da %s" % [_npc(d.get("npc", "")), _data(str(d.data))]
 		"batida": s = "%s no metal a batida de %s" % ["Respondeu" if d.get("certo", false) else "Errou", _npc(d.get("npc", ""))]
 		"carregou": s = {"chegou": "Carregou junto com %s até o fim", "largou": "Ajudou %s em parte do caminho", "abandonou": "Deixou %s com a carga na mão"}[str(d.como)] % _npc(d.get("npc", ""))
+		"nome_certo": s = "O nome dos sibilantes entrou no frasco"
 		"tumulo_leu": s = "Leu o nome num túmulo"
 		"tumulo_deixou": s = "Deixou algo num túmulo"
 		"tumulo_pegou": s = "Pegou o que estava num túmulo"

@@ -78,9 +78,9 @@ uma linha em `reacoes`. Nenhuma vira missão nem entra na lista do diário: fica
 | Água na estrada (44) | `data/world/estrada.json` | `encheu`, `deu_agua` {npc, village} | `agua` (quem bebeu, e só ao chegar em casa; vila; 20); `passou` (quem bebeu; perto; 8), só se ele viu o jogador com água | `world_flags.estrada` {id, x, y, dia, como, chega} | o povo do viajante comenta; o cauri mais |
 | Calendário (99) | `data/world/calendario.json` | `data` {id}, `numero` {id, povo} | nada: todo mundo sabe que dia é | `world_flags.calendario` {inicio} | na véspera e no dia, a gente comenta; cada povo diz a sua conta; as luzes da praça se apagam |
 | Túmulo (61) | `data/world/tumulos.json` | `tumulo_leu`, `tumulo_deixou`, `tumulo_pegou`, `tumulo_desrespeito` {id, village} | `tumulo_deixou`, `tumulo_pegou` (quem viu; vila; 20) | `world_flags.tumulos` {"x,y": {m, o, dia}}, `world_flags.respeito` | quem viu; o cinzento muito mais (pontos 61 e 62). Barulho: a primeira vez no dia é um olhar, insistir ofende |
-| Bater no metal (80) | lote 2 | `batida` {npc, certo} | nada | `flags.reacoes` | só quem bateu |
-| Carregar junto (86) | lote 2 | `carregou` {npc, como} | `agradou`, se o povo escuta | relação | quem carregou; largar de propósito é notado por ele |
-| O nome no frasco (98) | lote 2 | `nome_certo` | `nome_certo` (todos; mundo; sempre) | `world_flags` | sibilante passa a cumprimentar, até o teto; parte dos âmbaros não gosta |
+| Bater no metal (80) | `data/world/batida.json` | `batida` {npc, certo} | nada: é entre os dois | `flags.batida_dia` | só quem bateu: +1, o ferrugem +5. Errar não custa nada |
+| Carregar junto (86) | `data/world/carga.json` | `carregou` {npc, como: chegou, largou, abandonou} | nada | `flags.carga_dia` | quem carregou; o marechal gosta mesmo de ajuda pela metade; ir embora com ele segurando é notado |
+| O nome no frasco (98) | `relacoes.json` `mudancas` | `nome_certo` {npc} | `nome_certo` (todos; mundo; sempre) | `world_flags.mudancas` {id: {dia, npc, vida}} | sibilante passa a cumprimentar o âmbaro, até o teto, e gosta de quem fez; 35% dos âmbaros não gosta |
 
 **Pechinchar.** Uma tentativa por item por dia. A conta não tem sorteio: afeição + `pechincha` do temperamento + freguês
 (por dia de compra) + ofício (mestre que vende o que fez). O número cai numa linha de `respostas`. O que mais puxou para baixo
@@ -98,6 +98,15 @@ câmera. Quem é de missão ou porta-voz não viaja. Quem conversou e disse que 
 **Túmulo.** São as lápides e cruzes que já estão no mapa (Ravendell). Interagir lê o nome; depois de ler, dá para deixar flor, erva,
 trigo ou cogumelo. Levar o que está em cima é com a tecla de roubo (R), a mesma de sempre. Pedra tem morto da história; cruz é de
 quem morreu no jogo: a vida passada do jogador ou gente do mundo. O que foi levado, alguém repõe em 5 dias.
+
+**Bater no metal.** Perto de um metal (`pecas`), quem é do povo ou do ofício (`quem`) bate de 2 a 4 toques. O ritmo aparece no balão
+e na legenda. O jogador responde no metal mais perto: toque é fraco, segurar é forte. O que ele já bateu aparece na dica. São duas chances.
+
+**Carregar junto.** De dia, na vila, alguém para ao lado de uma carga da cidade. O jogador pega do outro lado e os dois andam juntos
+(o mesmo andar da escolta, `VillagerNpc.start_escort`). Quem fica para trás faz o outro esperar. Largar é na mesma tecla.
+
+**O nome no frasco.** O assunto só aparece com quem faz os rótulos (mercador âmbaro de Limoeiro ou a chefia), para quem ouviu a verdade
+(`provas`). Pede a voz de outro povo que conte igual e confiança 25. O rótulo aparece na loja. Vale para as vidas seguintes.
 
 **Calendário.** `Calendario.dia()` conta desde `inicio` (o primeiro dia do jogo; num save antigo, o dia em que ele foi aberto).
 `Calendario.fase()` dá a lua (cheia a cada 8 dias) e está no contexto das falas como `lua`, sem efeito nenhum ainda.
@@ -196,13 +205,13 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 77 | jogo | mostrar a bolsa | |
 | 78 | fala | | |
 | 79 | jogo | reação a `theft` | |
-| 80 | falta | o jogador não tem como bater no metal | |
+| 80 | jogo | bater no metal + reação a `batida` | |
 | 81 | fala | | |
 | 82 | fala | | |
 | 83 | fala | | |
 | 84 | fala | | |
 | 85 | jogo | reação a `promise_broken` | pagar pela metade não existe: vale a promessa quebrada |
-| 86 | falta | não há carga para levar junto | |
+| 86 | jogo | carregar junto + reação a `carregou` | |
 | 87 | fala | | |
 | 88 | fala | | |
 | 89 | fala | | |
@@ -214,8 +223,8 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 95 | jogo | recado do anão e do ribeirino | a moeda não vai junto, só o recado |
 | 96 | jogo | teto do par + encontros | |
 | 97 | fala | | |
-| 98 | falta | o teto vale; pôr o nome certo no frasco não existe | |
+| 98 | jogo | `mudancas.nome_certo` | |
 | 99 | jogo | calendário: noite da data, praça sem luz, a conta de cada povo | |
 | 100 | jogo | lados no diário; a prova só vale na vida em que foi ouvida | |
 
-Funcionam 48, esperam a fala 48, não cabem ainda 4.
+Funcionam 52, esperam a fala 48, não cabem ainda 0.

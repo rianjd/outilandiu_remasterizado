@@ -4,7 +4,7 @@ extends "res://tests/povos_regras.gd"
 #   SO=pechinchar godot ... res://tests/Regras.tscn -- --saves-dir=<pasta>
 
 func regras() -> Array:
-	return [pechinchar, recado, agua, calendario, tumulo, batida, carga].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
+	return [pechinchar, recado, agua, calendario, tumulo, batida, carga, frasco].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
 
 # O que foi para o save volta igual (o JSON troca chave e número por texto e vírgula)
 func recarrega() -> void:
@@ -479,8 +479,12 @@ func batida() -> void:
 	var m: Node2D = metais[0]
 	pl.global_position = m.global_position + Vector2(0, 20)
 	var ferr: NpcDef = mgr.living("forjapreta").filter(func(d): return Relacoes.canon(d.species) == "ferrugem" and d.role == "farmer")[0]
-	var n := mgr.force_spawn(ferr, pl.global_position + Vector2(40, 0))
+	var n := mgr.force_spawn(ferr, pl.global_position + Vector2(200, 0))
+	n.global_position = m.global_position + Vector2(130, 60)
+	var longe := b._metal_de(n)
+	n.global_position = m.global_position + Vector2(24, 24)
 	ck.call("batida: o povo do ferro puxa conversa assim", b._acha() and b._alguem() == n, b._alguem())
+	ck.call("batida: só quem está com a mão no metal", longe == null or longe != m, longe)
 	var toca := func(r: Array) -> void:     # toque curto = fraco; segurar = forte
 		for f in r:
 			b.interact(pl)
@@ -495,9 +499,10 @@ func batida() -> void:
 	b.comeca(n, [1, 0, 1])
 	ck.call("batida: enquanto ele bate, o jogador espera", not b.can_interact(pl))
 	ouve.call()
+	ck.call("batida: ele fica ali até acabar", n.escort_to != Vector2.INF)
 	ck.call("batida: depois é a vez do jogador, no metal mais perto", b.can_interact(pl) and b.interact_label() == "Responder no metal", b.interact_label())
 	toca.call([1, 0, 1])
-	ck.call("batida: igual, cumprimenta, e o ferrugem guarda (ponto 80)", b.quem == null and n.state.relation_to_player == 6 and ultimo("batida").certo and n.bubble.showing(), n.state.relation_to_player)
+	ck.call("batida: igual, cumprimenta, e o ferrugem guarda (ponto 80)", b.quem == null and n.escort_to == Vector2.INF and n.state.relation_to_player == 6 and ultimo("batida").certo and n.bubble.showing(), n.state.relation_to_player)
 	ck.call("batida: uma vez por dia por pessoa", b._alguem() != n)
 	dia(11)
 	n.state.relation_to_player = 0
@@ -591,6 +596,62 @@ func carga() -> void:
 	g.poe(n, n.global_position + Vector2(200, 0))
 	g.passa(100.0)
 	ck.call("carga: quem não ajuda não ofende", g.fase == "fim" and n.state.relation_to_player == -2 and n.escort_to == Vector2.INF)
+	g._some()
+	g.poe(n, n.global_position + Vector2(200, 0))
+	pl.global_position = n.global_position + Vector2(900, 0)
+	g.passa(0.1)
+	ck.call("carga: o jogador foi embora, o morador volta à rotina", g.fase == "fim" and n.escort_to == Vector2.INF)
 	ck.call("carga: nada disso fica pela metade no save", not GameData.world_flags.has("carga") and int(n.state.flags.carga_dia) == mgr.day_number())
 	g._some()
 	g.set_process(true)
+
+# 98. pôr o nome certo no frasco: quem confirma, confiança, e o que muda no mundo
+func frasco() -> void:
+	sou("dude", "brasa")
+	dia(10)
+	var m := Relacoes.mudanca("nome_certo")
+	var n := um("limoeiro", "merchant")
+	var pocao: int = ItemConfig.ID[m.item]
+	var tem := func() -> bool: return not mgr.flow.povos._muda(n, mgr.context(n)).is_empty()
+	ck.call("frasco: quem não sabe a verdade não tem o que pedir", not tem.call() and Relacoes.rotulo(pocao) == m.rotulo[0])
+	PlayerLog.add("prova", {"id": m.prova})
+	n.state.trust = 100
+	ck.call("frasco: sabendo, dá para pedir a quem faz os rótulos, e só a ele", tem.call() and mgr.flow.povos._muda(um("brasa", "merchant"), mgr.context(um("brasa", "merchant"))).is_empty())
+	n = um("limoeiro", "merchant")
+	n.state.trust = 100
+	tem.call()
+	var r := mgr.run_topic(n, "povo:muda:nome_certo")
+	ck.call("frasco: uma voz só não muda rótulo", r.text in m_textos("confirma") and not Relacoes.mudou(m.id), r.text)
+	PlayerLog.add("ouviu_lado", {"id": "%s.%s" % [m.evento, m.povo]})
+	ck.call("frasco: a voz do próprio âmbaro não confirma", mgr.flow.povos.falta_para(n, m) == "confirma")
+	PlayerLog.add("ouviu_lado", {"id": m.evento + ".cinzento"})
+	n.state.trust = 0
+	r = mgr.run_topic(n, "povo:muda:nome_certo")
+	ck.call("frasco: e a pessoa tem de confiar", r.text in m_textos("confianca") and not Relacoes.mudou(m.id), r.text)
+	n.state.trust = int(m.confianca)
+	var sib: NpcDef = mgr.living("azhara").filter(func(d): return Relacoes.canon(d.species) == "sibilantes" and d.role == "farmer")[0]
+	var ambs: Array = mgr.living("limoeiro").filter(func(d): return Relacoes.canon(d.species) == "ambaro" and d.id != n.def.id)
+	var era := {}
+	for d in ambs + [sib]:
+		era[d.id] = Relacoes.afeicao(mgr, d)
+	var antes := Relacoes.inicial("sibilantes", "ambaro")
+	r = mgr.run_topic(n, "povo:muda:nome_certo")
+	ck.call("frasco: confirmado e com confiança, os dois nomes entram", r.text in m_textos("sim") and Relacoes.mudou(m.id) and Relacoes.rotulo(pocao) == m.rotulo[1], r.text)
+	ck.call("frasco: não é missão, é acontecimento", mgr.quests.active_ids().is_empty() and PlayerLog.count("nome_certo") == 1.0 and not tem.call())
+	ck.call("frasco: o sibilante calado passa a cumprimentar o âmbaro, até o teto", Relacoes.faixa(antes).id == "malvisto" and Relacoes.faixa(Relacoes.inicial("sibilantes", "ambaro")).id == "neutro"
+		and Relacoes.inicial("sibilantes", "ambaro") <= Relacoes.teto("sibilantes", "ambaro"), [antes, Relacoes.inicial("sibilantes", "ambaro")])
+	ck.call("frasco: o âmbaro continua achando o que achava", Relacoes.inicial("ambaro", "sibilantes") == -10.0)
+	var bravos := ambs.filter(func(d): return Relacoes.contra(d) < 0.0)
+	ck.call("frasco: uma parte dos âmbaros não gosta", bravos.size() > ambs.size() * 0.15 and bravos.size() < ambs.size() * 0.6 and Relacoes.afeicao(mgr, bravos[0]) < era[bravos[0].id], [bravos.size(), ambs.size()])
+	dia(24)
+	var ev := fato("nome_certo")
+	ck.call("frasco: a notícia corre o mundo, e o sibilante gosta de quem fez", sabem(ev, 24.0 * 14, "azhara") > 0.5 and Relacoes.noticia(mgr, sib) > 0.0, [sabem(ev, 24.0 * 14, "azhara"), Relacoes.noticia(mgr, sib)])
+	recarrega()
+	ck.call("frasco: fica no save", Relacoes.mudou(m.id) and Relacoes.rotulo(pocao) == m.rotulo[1])
+	GameData.life = 2
+	Rebirth.renasce(mgr)
+	GameData.life = 2
+	ck.call("frasco: em outra vida o frasco continua certo, e ninguém culpa quem não era", Relacoes.mudou(m.id) and Relacoes.contra(bravos[0]) == 0.0, GameData.world_flags.mudancas)
+
+func m_textos(q: String) -> Array:
+	return mgr.flow.textos.povos.muda.nome_certo[q].map(func(t): return mgr.fala(um("limoeiro", "merchant"), t))

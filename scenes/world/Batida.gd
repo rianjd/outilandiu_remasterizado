@@ -68,8 +68,15 @@ func _alguem() -> VillagerNpc:
 	var q: Dictionary = dados().quem
 	var l := mgr.npcs.values().filter(func(n): return is_instance_valid(n) and n.visible and not n.inside and mgr.is_awake(n) and not n.talking \
 		and n.escort_to == Vector2.INF and n.fight_target == null and (Relacoes.canon(n.def.species) in q.povos or n.def.role in q.oficios) \
-		and int(n.state.flags.get("batida_dia", -1)) != mgr.day_number() and n.global_position.distance_to(mgr.player.global_position) <= float(dados().ouve))
+		and _metal_de(n) != null and int(n.state.flags.get("batida_dia", -1)) != mgr.day_number() and n.global_position.distance_to(mgr.player.global_position) <= float(dados().ouve))
 	return null if l.is_empty() else l.pick_random()
+
+# A peça de metal ao alcance da mão dele
+func _metal_de(n: VillagerNpc) -> Node2D:
+	for m in get_tree().get_nodes_in_group(GRUPO):
+		if m.global_position.distance_to(n.global_position) <= float(dados().alcance):
+			return m
+	return null
 
 func comeca(n: VillagerNpc, qual: Array = []) -> void:
 	if n == null:
@@ -79,8 +86,13 @@ func comeca(n: VillagerNpc, qual: Array = []) -> void:
 	_faltam = int(dados().tentativas)
 	n.state.flags["batida_dia"] = mgr.day_number()
 	mgr.commit(n.state)
-	n.face_at(mgr.player.global_position)
+	n.start_escort(n.global_position, 0, {"longe": INF})      # fica ali até a conversa acabar
 	_bate()
+
+func _solta() -> void:
+	if is_instance_valid(quem):
+		quem.stop_escort()
+	quem = null
 
 func _nome(n: VillagerNpc) -> String:
 	var s := mgr.name_of(n.def.id)
@@ -94,8 +106,8 @@ func _bate() -> void:
 
 # Um pedaço do tempo: primeiro ele bate; depois é a vez do jogador
 func passa(delta: float, apertada: bool) -> void:
-	if not is_instance_valid(quem) or not mgr.is_awake(quem) or quem.talking or quem.global_position.distance_to(mgr.player.global_position) > float(dados().ouve) * 1.5:
-		quem = null
+	if not is_instance_valid(quem) or not mgr.is_awake(quem) or quem.talking or quem.fight_target != null or quem.global_position.distance_to(mgr.player.global_position) > float(dados().ouve) * 1.5:
+		_solta()
 		return
 	_t -= delta
 	if _toca < ritmo.size():
@@ -137,10 +149,10 @@ func _responde(forte: bool) -> void:
 func _confere() -> void:
 	var n := quem
 	if resposta.is_empty():            # ninguém respondeu: ele volta ao que fazia
-		quem = null
+		_solta()
 		return
 	if resposta == ritmo:
-		quem = null
+		_solta()
 		n.state.relation_to_player += int(dados().valor)
 		mgr.commit(n.state)
 		n.reage("olha", mgr.player.global_position)
@@ -153,6 +165,6 @@ func _confere() -> void:
 		_bate()
 		_t = 3.2                         # dá tempo de rir antes de bater de novo
 		return
-	quem = null
+	_solta()
 	n.say(mgr.fala(n, dados().fim.pick_random()), 3.0)
 	PlayerLog.add("batida", {"npc": n.def.id, "village": n.def.village, "ref": "torta", "certo": false})

@@ -29,6 +29,7 @@
 		"avisado": {"peso": 1, "dias": 5, "alcance": "perto"},
 		"expulso": {"peso": 3, "dias": 20, "alcance": "ligadas"},
 		"agua": {"peso": 3, "dias": 20, "fama": 2},
+		"nome_certo": {"peso": 5, "dias": 0, "alcance": "mundo", "publico": true},
 		"tumulo_pegou": {"peso": 4, "dias": 20, "fama": -3},
 		"tumulo_deixou": {"peso": 1, "dias": 20, "fama": 1},
 		"passou": {"peso": 1, "dias": 8, "alcance": "perto"},

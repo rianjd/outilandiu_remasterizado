@@ -1466,9 +1466,11 @@ func _unhandled_input(ev: InputEvent) -> void:
 		elif best:
 			try_steal(best)
 
-# Quem vê este ponto agora: acordado, na rua, com visão livre
+# Quem vê este ponto agora, do mais perto ao mais longe: acordado, na rua, com visão livre
 func viram(pos: Vector2) -> Array:
-	return npcs.values().filter(func(n): return is_instance_valid(n) and n.visible and not n.inside and is_awake(n) and sees(n, pos, WorldMemory.WITNESS_RANGE))
+	var l := npcs.values().filter(func(n): return is_instance_valid(n) and n.visible and not n.inside and is_awake(n) and sees(n, pos, WorldMemory.WITNESS_RANGE))
+	l.sort_custom(func(a, b): return a.global_position.distance_squared_to(pos) < b.global_position.distance_squared_to(pos))
+	return l
 
 # Chance maior pelas costas e à noite; guarda percebe mais. Um roubo por NPC por dia.
 # Devolve "ok", "caught" ou "" (nada a roubar).

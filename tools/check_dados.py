@@ -221,7 +221,7 @@ def casas():
 
 # ─── Condições e efeitos (falas e missões) ───────────────────────────────────
 
-_regras = fonte("scenes/world/NpcManager.gd", "scenes/world/QuestSystem.gd", "scripts/npc/Dialogue*.gd", "scripts/npc/Relacoes.gd", "scripts/quest/QuestRules.gd")
+_regras = fonte("scenes/world/NpcManager.gd", "scenes/world/QuestSystem.gd", "scripts/npc/Dialogue*.gd", "scripts/npc/Relacoes.gd", "scripts/world/Calendario.gd", "scripts/quest/QuestRules.gd")
 COND = set(re.findall(r'"(\w+)":|\bctx\["(\w+)"\] =|\b(?:ctx|env)\.(\w+) =', _regras))
 COND = {k for tres in COND for k in tres if k} | {k for l in re.findall(r'^\t+((?:"\w+",? ?)+):', _regras, re.M) for k in re.findall(r"\w+", l)}
 FLUXO = ARQ["data/world/descobertas.json"]

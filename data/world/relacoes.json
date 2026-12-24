@@ -468,5 +468,14 @@
 		{"de": "sibilantes", "para": "umbrali", "valor": 20, "tom": "irmandade", "evento": "febre_parda", "porque": "Dividimos o degrau de uma porta fechada. Isso é quase parente."},
 		{"de": "sibilantes", "para": "cinzento", "valor": 25, "tom": "gratidao", "evento": "febre_parda", "porque": "Puseram na pedra o nome dos onze. Foi o único lugar."},
 		{"de": "sibilantes", "para": "ferano", "valor": 35, "tom": "gratidao", "evento": "febre_parda", "porque": "Seguraram os doentes a noite toda. Nenhum perguntou de quem era a cura."}
+	],
+	"_mudancas": "Verdade que o jogador consegue pôr no mundo (DialoguePovos._muda, Relacoes.mudou). prova: o que ele precisa saber; onde e quem pode fazer; confianca dessa pessoa; confirma: quantos outros povos de quem_sabe já contaram o acontecimento ao jogador. pares: soma no valor, sem passar do teto. contra: parte (0 a 1) do povo que não gosta, e quanto. rotulo: o que se lê no item antes e depois.",
+	"mudancas": [
+		{"id": "nome_certo", "prova": "nome_no_frasco", "evento": "febre_parda", "vila": "limoeiro", "povo": "ambaro", "oficios": ["merchant", "leader"], "confianca": 25, "confirma": 1,
+			"pares": [{"de": "sibilantes", "para": "ambaro", "valor": 49}],
+			"contra": {"povo": "ambaro", "parte": 0.35, "valor": -8},
+			"agrada": {"povo": "sibilantes", "valor": 12},
+			"item": "HEALTH_POTION", "rotulo": ["No frasco: resina dos âmbaros.", "No frasco: veneno dos sibilantes, resina dos âmbaros."],
+			"legenda": "A pena molha na tinta, e o rótulo ganha mais um nome."}
 	]
 }

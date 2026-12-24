@@ -20,7 +20,7 @@ ESTADOS = ("jogo", "fala", "falta")
 REACAO = {"ponto", "povo", "tipo", "gatilho", "quando", "valor", "vale", "cada", "gesto", "diz", "ouve", "aviso"}
 # o que uma reação pode olhar: NpcManager._ato e o que vem em cada gatilho (_min e _max valem para número)
 OLHA = {"talk_days", "role", "phase", "threat_nearby", "em_vila", "perto", "comida", "fregues", "compras_hoje", "item", "lugar", "action", "cobrou",
-        "avisos", "no_meio", "como", "id", "morto", "arma", "luz", "correndo", "parado", "madeira", "horas_aqui", "mestre"}
+        "avisos", "no_meio", "como", "id", "morto", "arma", "luz", "correndo", "parado", "madeira", "horas_aqui", "mestre", "certo"}
 
 
 def le():

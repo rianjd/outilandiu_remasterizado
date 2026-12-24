@@ -65,7 +65,35 @@ static func inicial(de: String, para: String, provas := []) -> float:
 	for p in _d.provas:
 		if p.id in provas and p.melhora == canon(para):
 			v += float(p.valor)
+	for m in _d.mudancas:
+		if mudou(m.id):
+			for x in m.pares:
+				if x.de == canon(de) and x.para == canon(para):
+					v += float(x.valor)
 	return minf(v, teto(de, para))
+
+# Uma verdade que o jogador pôs no mundo: world_flags.mudancas {id: {dia, npc, vida}}
+static func mudou(id: String) -> bool:
+	return GameData.world_flags.get("mudancas", {}).has(id)
+
+static func mudanca(id: String) -> Dictionary:
+	return dados().mudancas.filter(func(m): return m.id == id)[0]
+
+# Quem não gostou da mudança: sempre as mesmas pessoas; só pesa contra quem a fez
+static func contra(d: NpcDef) -> float:
+	var v := 0.0
+	for m in dados().mudancas:
+		if mudou(m.id) and int(GameData.world_flags.mudancas[m.id].vida) == GameData.life and canon(d.species) == m.contra.povo \
+				and absi(hash(d.id + m.id)) % 100 < float(m.contra.parte) * 100.0:
+			v += float(m.contra.valor)
+	return v
+
+# O que está escrito no item hoje ("" = nada)
+static func rotulo(item: int) -> String:
+	for m in dados().mudancas:
+		if ItemConfig.ID[m.item] == item:
+			return m.rotulo[int(mudou(m.id))]
+	return ""
 
 static func teto(de: String, para: String) -> float:
 	return float(par(de, para).get("teto", dados().regras.maximo))
@@ -81,7 +109,7 @@ static func afeicao(mgr: NpcManager, d: NpcDef) -> float:
 	var p: Dictionary = r.pesos
 	var s := _estado(mgr, d.id)
 	var t := temperamento(d.species)
-	var mudou: float = s.relacao * p.pessoa + NpcManager.rep_of(d.village) * p.cidade + noticia(mgr, d) \
+	var mudou: float = s.relacao * p.pessoa + NpcManager.rep_of(d.village) * p.cidade + noticia(mgr, d) + contra(d) \
 		+ (p.amigo if _apresentado(mgr, d) else 0.0) + (p.sinais if PlayerLog.has_tag("sinais:" + canon(d.species)) else 0.0)
 	if canon(d.species) != jogador():
 		mudou *= float(t.ganho if mudou > 0.0 else t.perda)
@@ -148,6 +176,7 @@ static func contexto(mgr: NpcManager, npc: VillagerNpc, ctx: Dictionary) -> void
 	ctx["faixa"] = f.id
 	ctx["cumprimento"] = f.cumprimento
 	ctx["do_povo"] = canon(d.species)
+	ctx["contra"] = contra(d) < 0.0
 	ctx["forasteiro"] = forasteiro(d)
 	ctx["fala_curta"] = t.fala == "curta" and v < r.guardas.olha.ate
 	ctx["serve"] = f.serve or voz or d.role in r.socorro_oficios

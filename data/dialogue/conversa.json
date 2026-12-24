@@ -48,6 +48,11 @@
  "verdade": {"fala": "Me contaram uma coisa sobre o povo {povo}.", "r": ["Isso não foi o que me ensinaram. Repete, por favor. Devagar.", "Então a gente ficou com raiva de quem não devia, esse tempo todo.", "Eu não queria acreditar. Mas encaixa. Encaixa tudo."], "recusa": ["Não quero ouvir isso. Muito menos de você.", "Eu mal te conheço, e você vem falar disso?"]},
  "lado": {"fala": "O que o seu povo conta dos tempos antigos?", "outro": "E tem mais alguma história dessas?"},
  "prova": {"fala": "E o que quase ninguém conta disso?"},
+ "muda": {"nome_certo": {
+   "fala": "Falta um nome no frasco. O dos sibilantes.",
+   "confirma": ["Isso é você quem diz. Traz alguém de outro povo que conte igual, e a gente conversa.", "Um rótulo não muda por uma voz só. Quem mais viu isso?"],
+   "confianca": ["Pode ser verdade. Mas eu ainda não sei o que você quer com isso.", "Você sabe demais para quem comprou tão pouco aqui. Volta outro dia."],
+   "sim": ["A gaveta tem chave. Hoje eu esqueci de trancar. Dois nomes, então.", "Minha avó encheu aqueles frascos. Escreve você a primeira letra, que a minha mão treme."]}},
  "noticia": {"fala": "Trago notícia de {lugar}.", "r": ["Senta e conta desde o começo. Notícia de {lugar} vale o meu tempo.", "De {lugar}? Isso ninguém tinha me dito ainda. Bom saber."]},
  "mostrou": {"fala": "Pode olhar a minha bolsa.", "r": ["Está certo. Fecha isso e anda em paz. Hoje eu não vou atrás.", "Você abriu antes de eu pedir. Quase ninguém faz isso."]},
  "pechincha": {

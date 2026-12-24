@@ -2,7 +2,7 @@
 	"_nota": [
 		"Carregar junto (scenes/world/Carga.gd; docs/systems/RELACOES_NO_JOGO.md). Um morador para ao lado de uma carga pesada; o jogador pega do outro lado e anda junto.",
 		"pecas: o que se carrega, da folha da cidade (images/pack/rua_<vila>.json); a primeira que a cidade tiver. Senão, `padrao`.",
-		"media_s: segundos na cidade, em média, até aparecer uma. px: distância do jogador em que ela aparece; caminho: tamanho do trajeto. longe: o outro lado para e espera; solta: caiu da mão."
+		"media_s: segundos na cidade, em média, até aparecer uma. px: distância do jogador em que ela aparece; caminho: tamanho do trajeto. longe: o outro lado para e espera; solta: caiu da mão; esquece: foi embora sem pegar, e o pedido acaba."
 	],
 	"oficios": ["farmer", "merchant", "fisher", "villager", "blacksmith", "innkeeper"],
 	"idade": [16, 65],
@@ -14,6 +14,7 @@
 	"alcance": 34,
 	"longe": 46,
 	"solta": 120,
+	"esquece": 420,
 	"passo": 0.75,
 	"pecas": ["barris_ferro", "barril_macas", "tambor_oleo", "barris_sal", "caixa_peixe", "cesto_peixe", "cesta_frutas", "potes_resina", "jarros", "feixe_trigo", "cesto_ossos", "cesto_penas", "carvao", "pilha_livros"],
 	"padrao": ["rua_brasa", "barril_macas"],
