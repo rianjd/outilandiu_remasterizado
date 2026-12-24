@@ -16,7 +16,11 @@ GUARDAS = ("nada", "olha", "segue", "barra")
 VALE = ("pessoa", "povo")
 PONTOS = os.path.join(ROOT, "docs", "lore", "CEM_PONTOS_DOS_POVOS.md")
 NO_JOGO = os.path.join(ROOT, "docs", "systems", "RELACOES_NO_JOGO.md")
+ESPECIES = os.path.join(ROOT, "data", "dialogue", "especies.json")
 ESTADOS = ("jogo", "fala", "falta")
+LIMITE = 90                     # letras por fala
+LUGAR = {"{Os_povos}": "Os sibilantes", "{os_povos}": "os sibilantes", "{dos_povos}": "dos sibilantes", "{nome}": "Fulano", "{player}": "Viajante", "{o}": "o"}
+DE_QUEM_FALA = r"(?<!do )\b(obrigado|cansado|preocupado|sozinho|satisfeito|curioso|agradecido|grato)\b"
 REACAO = {"ponto", "povo", "tipo", "gatilho", "quando", "valor", "vale", "cada", "gesto", "diz", "ouve", "aviso"}
 # o que uma reação pode olhar: NpcManager._ato e o que vem em cada gatilho (_min e _max valem para número)
 OLHA = {"talk_days", "role", "phase", "threat_nearby", "em_vila", "perto", "comida", "fregues", "compras_hoje", "item", "lugar", "action", "cobrou",
@@ -64,6 +68,94 @@ def confere_reacoes(d, codigo, itens):
         out.extend(("reação que não funciona", onde, x) for x in ruins)
     tem = {r["ponto"] for r in d["reacoes"]}
     out.extend(("ponto dito pronto sem reação", str(n), tipo[n]) for n, e in linhas if e == "jogo" and tipo.get(n) and n not in tem)
+    return out
+
+
+def falas_de(o, onde=""):
+    """toda fala de especies.json, com o caminho até ela (condição, id e nota não são fala)"""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k not in ("_nota", "casos", "when", "quando", "id", "fx", "ponto", "prova", "evento", "de", "para", "vila", "povo", "povos", "facil", "peso") or onde == "" and k == "povos":
+                yield from falas_de(v, "%s.%s" % (onde, k))
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            if not (".falas." in onde + "." and i == 0 and isinstance(v, str)):       # encontros: [quem, o que diz]
+                yield from falas_de(v, "%s.%d" % (onde, i))
+    elif isinstance(o, str):
+        yield onde, o
+
+
+def cenas_de(lista):
+    """todas as opções de uma cena, também as de dentro das respostas"""
+    for o in lista:
+        yield o
+        yield from cenas_de(o.get("next", []))
+
+
+def confere_falas(d, e, vilas):
+    """todo povo tem voz e fala para cada caso, todo par abre a boca no seu tom, todo ponto que é fala existe, e nada disso tranca missão"""
+    out = []
+    povos, estado = d["povos"], dict(pontos()[1])
+    out.extend(("povo sem voz ou que não existe", k, "") for k in set(povos) ^ set(e["povos"]))
+    out.extend(("tom sem fala", k, "") for k in set(d["tons"]) ^ set(e["tons"]))
+    for k, p in e["povos"].items():
+        tem = {"voz": 40, "tchau": 2, "recusa": 1, "lugar": 2, "geral": 2, "defende": 20, "critica": 20}
+        out.extend(("povo sem fala", k, c) for c, n in tem.items() if len(p.get(c, "")) < n)
+        out.extend(("povo sem fala", k, c) for c in ("estranho", "conhecido", "igual", "malquisto") if len(p["oi"].get(c, [])) < 2)
+        out.extend(("povo sem fala", k, c) for c in ("dia", "noite") if not p["tempo"].get(c))
+        if not povos[k].get("plural"):
+            out.append(("povo sem plural", k, ""))
+        if (d["temperamentos"][povos[k]["temperamento"]]["fala"] in ("gesto", "silencio")) != ("gestos" in p):
+            out.append(("gesto só para quem não fala, e para todos eles", k, ""))
+        s = p["segredo"]
+        if not (s["pergunta"] and s["nega"] and s["conta"]) or estado.get(s["ponto"]) != "jogo":
+            out.append(("segredo incompleto ou fora da tabela", k, s["ponto"]))
+        if "prova" in s and not any(x["id"] == s["prova"] and k in x["quem_sabe"] for x in d["provas"]):
+            out.append(("segredo com verdade que o povo não sabe", k, s["prova"]))
+    if len({p["segredo"]["ponto"] for p in e["povos"].values()}) != len(povos):
+        out.append(("dois segredos no mesmo ponto", "especies.json", ""))
+    # o que se diz numa cena é o que uma reação do mesmo povo escuta, e o contrário
+    dito = {(k, o["fx"]["falou"]) for k, p in e["povos"].items() for c in p.get("cenas", []) for o in cenas_de(c["next"]) if "falou" in o.get("fx", {})}
+    dito |= {(k, p["cala"]["evento"]) for k, p in e["povos"].items() if "cala" in p}
+    ouvido = {(r["povo"], i) for r in d["reacoes"] if r["gatilho"] == "falou" for i in (r["quando"]["id"] if isinstance(r["quando"]["id"], list) else [r["quando"]["id"]])}
+    out.extend(("fala que ninguém escuta, ou reação sem fala", *x) for x in dito ^ ouvido)
+    pares = {(p["de"], p["para"]): p for p in d["pares"]}
+    for a in e["apelidos"]:
+        if pares.get((a["de"], a["para"]), {}).get("valor", 0) >= 0:
+            out.append(("apelido entre quem se dá bem", a["de"], a["para"]))
+    for x in d["provas"]:
+        if not e["opiniao"]["provado"].get(x["id"]):
+            out.append(("verdade que não muda a fala", x["id"], ""))
+    for x in e["encontros"]:
+        if set(x["povos"]) - set(povos) or {f[0] for f in x["falas"]} - set(x["povos"]) or set(x["quando"]) - {"perto", "not_perto", "provou"} or not x["legenda"]:
+            out.append(("encontro errado", str(x["ponto"]), x["povos"]))
+    for x in e["rodas"]:
+        lados = {v.get("valor", 0) < 0 for (_, para), v in pares.items() if para == x["povo"]}
+        if x["vila"] not in vilas or x["povo"] not in povos or len(x["lados"]) != 2 or lados != {True, False}:
+            out.append(("roda que não se divide", x["id"], ""))
+    for k, x in d["acontecimentos"].items():
+        if not x.get("cita") or set(x["cita"]) - set(povos):
+            out.append(("acontecimento que não cita povo", k, ""))
+    # nenhuma missão trancada: o que é dela passa em toda faixa e com quem não fala
+    for onde, l in [("sempre", d["regras"]["sempre"]), ("fechado", d["regras"]["fechado"])] + [(f["id"], f["assuntos"]) for f in d["faixas"]]:
+        if not {"missao", "tudo"} & set(l):
+            out.append(("missão trancada pela relação", onde, ""))
+    vistas = {}
+    for onde, t in list(falas_de(e)) + [("%s>%s" % k, p["porque"]) for k, p in pares.items()]:
+        cheia = t
+        for v, x in LUGAR.items():
+            cheia = cheia.replace(v, x)
+        if len(cheia) > LIMITE and not onde.endswith(".voz") and ".legenda" not in onde:
+            out.append(("fala comprida (%d)" % len(cheia), onde, t))
+        if re.search(r"[{}]", cheia):
+            out.append(("variável desconhecida", onde, t))
+        if "\u2014" in t or "\u2013" in t:
+            out.append(("travessão", onde, t))
+        if re.search(DE_QUEM_FALA, t, re.I) and ".segredo" not in onde:
+            out.append(("gênero fixo de quem fala", onde, t))
+        if t in vistas and not onde.endswith((".pergunta", ".fala")):
+            out.append(("fala repetida", onde, "%s (também em %s)" % (t, vistas[t])))
+        vistas[t] = onde
     return out
 
 
@@ -218,5 +310,10 @@ if __name__ == "__main__":
     print("%d povos, %d temperamentos, %d pares escritos (%d com teto), %d acontecimentos, %d provas" % (
         len(dados["povos"]), len(dados["temperamentos"]), len(dados["pares"]), sum("teto" in p for p in dados["pares"]),
         len(dados["acontecimentos"]), len(dados["provas"])))
+    e = json.load(open(ESPECIES, encoding="utf-8"))
+    print("%d povos com voz, %d falas, %d cenas, %d apelidos, %d encontros escritos" % (len(e["povos"]), sum(1 for _ in falas_de(e)),
+          sum(len(p.get("cenas", [])) for p in e["povos"].values()), len(e["apelidos"]), len(e["encontros"])))
+    for x in confere_falas(dados, e, ["tharion"]):
+        print(*x)
     if len(sys.argv) > 1:
         grade(dados, sys.argv[1])

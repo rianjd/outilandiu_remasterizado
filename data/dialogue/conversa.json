@@ -82,9 +82,9 @@
  "fora": ["Daqui para lá, o mundo é seu. Para cá, hoje não.", "Pronto. Não volta hoje."],
  "gestos": {
   "gesto": {"oi": ["Duas batidas no peito, e uma espera. É assim que se cumprimenta aqui.", "Nenhuma palavra. Só a mão aberta, esperando a sua."], "pechincha": [{"when": {"como": ["aceita", "contra"]}, "text": "Os dedos mostram outro número: {preco}. E uma batida, sim."}, {"when": {"como": "recusa"}, "text": "O dedo volta ao mesmo preço, e fica ali, sem pressa."}, {"when": {"como": "ofende"}, "text": "O número sobe nos dedos: {preco}. E a peça muda de lado."}],
-   "servico": ["Um dedo aponta a mercadoria. Outro mostra o preço."], "presente": ["As duas mãos recebem com cuidado. Depois, uma batida: sim."], "nada": ["A cabeça balança devagar. Isso não se diz com gestos."]},
+   "servico": ["Um dedo aponta a mercadoria. Outro mostra o preço."], "presente": ["As duas mãos recebem com cuidado. Depois, uma batida: sim."], "nada": ["A cabeça balança devagar. Isso não se diz com gestos."], "recusa": ["Uma batida só: não."], "tchau": ["A mão aberta desce devagar. Está dito."]},
   "silencio": {"oi": ["Ninguém responde. Só o vento nas folhas.", "Os olhos passam por você como passam por uma árvore."], "pechincha": [{"when": {"como": ["aceita", "contra"]}, "text": "Uma parte das moedas volta para a sua mão. Fica {preco}."}, {"when": {"como": "recusa"}, "text": "Nada muda. Nem o preço, nem o vento."}, {"when": {"como": "ofende"}, "text": "As folhas se fecham um pouco. Agora são {preco}."}],
-   "servico": ["Nada é dito. Mas o que você procura está ao alcance da mão."], "presente": ["O vento para um instante. Alguém olha para você, enfim."], "nada": ["Só o vento, outra vez."]}
+   "servico": ["Nada é dito. Mas o que você procura está ao alcance da mão."], "presente": ["O vento para um instante. Alguém olha para você, enfim."], "nada": ["Só o vento, outra vez."], "recusa": ["O caminho até a banca se fecha, folha por folha."], "tchau": ["As folhas se mexem depois que você passa."]}
  }
 },
 "cobra_de_novo": ["Não quero ser chat{o}, mas ainda estou esperando {pedido}.", "Eu ainda conto com {pedido}, viu?", {"when": {"jeito": ["bravo"]}, "text": "E {pedido}? Quantas vezes eu vou ter que lembrar?"}, {"when": {"jeito": ["calado"]}, "text": "E {pedido}?"}, {"when": {"jeito": ["falante"]}, "text": "Olha, eu não ia falar, mas vou falar: {pedido}!"}],

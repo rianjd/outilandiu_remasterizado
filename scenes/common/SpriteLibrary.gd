@@ -54,7 +54,8 @@ const OCIOSAS := 12
 static var _cache := {}               # id -> CharacterData, da usada há mais tempo para a mais nova
 
 static func _guarda(id: String, data: CharacterData) -> void:
-	for k in ociosas().slice(0, -OCIOSAS):
+	var livres := ociosas()
+	for k in livres.slice(0, maxi(0, livres.size() - OCIOSAS)):
 		_cache.erase(k)
 	_cache[id] = data
 

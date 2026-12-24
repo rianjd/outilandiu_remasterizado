@@ -89,9 +89,9 @@ Variáveis: `{player}`, `{village}`, `{o}` (o/a de quem fala), `{pedido}`, `{abo
 
 A relação entre as espécies (`docs/systems/RELACOES_NO_JOGO.md`) dá às condições: `afeicao_min`/`afeicao_max` (número),
 `faixa` (odiado, malvisto, neutro, benquisto, de_casa), `cumprimento` (hostil, frio, comum, bom, de_casa), `do_povo` (povo de
-quem fala), `forasteiro`, `fechado` (só gestos). Qualquer número do contexto aceita `_min` e `_max`. O efeito
+quem fala), `ouve` (povo do jogador), `mesmo_povo`, `forasteiro`, `fechado` (só gestos). Qualquer número do contexto aceita `_min` e `_max`. O efeito
 `{"gatilho": "nome"}` numa resposta dispara a ofensa ou conquista escrita em `reacoes` (`data/world/relacoes.json`).
-As falas de presente, sinais, verdade, avisos e os gestos ficam em `conversa.json`, `povos`.
+As falas de presente, sinais, verdade, avisos e os gestos ficam em `conversa.json`, `povos`. O jeito de cada povo falar fica em `especies.json`.
 
 ## O Fluxo (descoberta progressiva)
 

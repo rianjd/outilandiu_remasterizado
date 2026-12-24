@@ -1,10 +1,10 @@
 extends "res://tests/povos_regras.gd"
-# As oito mecânicas dos povos (docs/systems/RELACOES_NO_JOGO.md): caminho bom, caminho ruim, o que
+# As oito mecânicas dos povos e as falas por espécie (docs/systems/RELACOES_NO_JOGO.md): caminho bom, caminho ruim, o que
 # ficou gravado, quem reagiu, e o mesmo depois de salvar e carregar. Chamado pelo smoke; sozinho:
 #   SO=pechinchar godot ... res://tests/Regras.tscn -- --saves-dir=<pasta>
 
 func regras() -> Array:
-	return [pechinchar, recado, agua, calendario, tumulo, batida, carga, frasco].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
+	return [pechinchar, recado, agua, calendario, tumulo, batida, carga, frasco, vozes, opinioes, cenas, segredos, rodas].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
 
 # O que foi para o save volta igual (o JSON troca chave e número por texto e vírgula)
 func recarrega() -> void:
@@ -661,3 +661,307 @@ func frasco() -> void:
 
 func m_textos(q: String) -> Array:
 	return mgr.flow.textos.povos.muda.nome_certo[q].map(func(t): return mgr.fala(um("limoeiro", "merchant"), t))
+
+# ─── As falas por espécie (especies.json) ────────────────────────────────────
+
+func povo_em(vid: String, especie: String, i := 0) -> VillagerNpc:
+	var l: Array = mgr.living(vid).filter(func(d): return Relacoes.canon(d.species) == especie and d.age >= 18 and d.role != "leader")
+	mgr.player.global_position = centro(vid) + Vector2(30, 0)
+	return mgr.force_spawn(l[i], centro(vid) + Vector2(i * 24, 0))
+
+func limpa(vid: String) -> void:
+	for n in mgr.npcs.values():
+		if is_instance_valid(n) and n.def.village == vid:
+			n.visible = false
+
+# Cumprimento, despedida e recusa por povo de quem fala e de quem ouve; quem não fala, gesto
+func vozes() -> void:
+	var esp: Dictionary = mgr.flow.povos.especies.povos
+	sou("dude", "ilha_que_nao_existe")
+	dia(10)
+	var falta := []
+	for k in esp:
+		var cidade := str(Relacoes.povo(k).cidade)
+		var n := povo_em(cidade if cidade != "" else "tharion", k)
+		n.state.flags["presente_dia"] = 10       # quem não fala, hoje fala
+		var base := mgr.context(n).merged({"forasteiro": true, "mesmo_povo": false, "talked_today": false, "jeito": [], "phase": "day", "relation": "stranger", "talk_days": 0, "player_name_known": false}, true)
+		var diz := func(mais: Dictionary, lista: Array, tipo: String) -> bool:
+			var ouviu := {}
+			GameData.world_flags.erase("ouvidas")
+			for i in 12:
+				ouviu[str(mgr.flow.escolhe(lista, base.merged(mais, true), n).get("text", ""))] = true
+			return ouviu.keys().any(func(t): return t in esp[k].oi.get(tipo, esp[k].get(tipo, [])))
+		var c: Array = mgr.flow.textos.cumprimentos
+		for x in [["estranho", {"cumprimento": "comum"}], ["conhecido", {"cumprimento": "comum", "talk_days": 1}], ["conhecido", {"cumprimento": "bom", "talk_days": 3, "relation": "friend"}],
+				["igual", {"cumprimento": "bom", "mesmo_povo": true, "forasteiro": false, "player_is_local": false, "talk_days": 1}], ["malquisto", {"cumprimento": "frio"}], ["malquisto", {"cumprimento": "hostil"}]]:
+			if not diz.call(x[1], c, x[0]):
+				falta.append([k, x])
+		if not diz.call({"cumprimento": "comum"}, mgr.flow.textos.despedidas, "tchau"):
+			falta.append([k, "tchau"])
+		if not mgr.flow.povos._fala(n, mgr.flow.povos.textos.recusa) in esp[k].recusa:
+			falta.append([k, "recusa"])
+		if not diz.call({"cumprimento": "comum", "talk_days": 1, "forasteiro": true}, c.filter(func(v): return v.tipo == "lugar"), "lugar"):
+			falta.append([k, "lugar"])
+	ck.call("vozes: os 25 povos falam do seu jeito em cada caso", esp.size() == 25 and falta.is_empty(), falta.slice(0, 6))
+	# quem ouve também conta: o apelido é da espécie de agora (ponto 14)
+	var h := um("brasa")
+	var apelido: Array = mgr.flow.povos.especies.apelidos.filter(func(a): return a.de == "human" and a.para == "vultari")[0].oi
+	var ouve := func() -> bool:
+		var ctx := mgr.context(h)
+		return range(12).any(func(_i): return mgr.flow.escolhe(mgr.flow.textos.cumprimentos, ctx, h).text in apelido)
+	sou("cauri", "areal")
+	var cauri: bool = ouve.call()
+	sou("vultari", "boreal")
+	ck.call("vozes: renascer vultari é ouvir o apelido que o humano dá a eles (ponto 14)", ouve.call() and not cauri)
+	# gesto na legenda, nunca balão
+	sou("dude", "brasa")
+	var mudos := []
+	for par in [["eterna", "fairy"], ["raiz", "musgari"], ["forjapreta", "ferrugem"], ["tharion", "pedrino"]]:
+		var n := povo_em(par[0], par[1])
+		n.state.flags.clear()
+		var ctx := mgr.context(n)
+		if not ctx.fechado:
+			mudos.append([par[1], "abre"])
+		for g in ["oi", "nada", "recusa", "tchau"]:
+			if not mgr.flow.povos.gesto(n, ctx, g) in esp[par[1]].gestos[g]:
+				mudos.append([par[1], g])
+		if mgr.flow.despedida(n) != "" or str(mgr.flow.abre(n).get("text", "")) != "":
+			mudos.append([par[1], "falou"])
+	ck.call("vozes: quem não fala tem gesto do seu povo, na legenda", mudos.is_empty(), mudos)
+
+# "O que você acha dos <povo>?": 5, 10, 12 e 15
+func opinioes() -> void:
+	sou("dude", "brasa")
+	dia(10)
+	var P: DialoguePovos = mgr.flow.povos
+	GameData.known_people = {}
+	for t in GameData.player_tags.keys():
+		if str(t).begins_with("povo_visto") or str(t).begins_with("ouviu_lado"):
+			GameData.player_tags.erase(t)
+	var lista: Array = mgr.living("brasa").filter(func(d): return d.age >= 18 and d.role != "leader" and Relacoes.canon(d.species) == "human")
+	var comum: Array = lista.filter(func(d): return not P.discorda(d, "vultari") and not d.bonds.keys().any(func(id): return mgr.def_of(id) and mgr.def_of(id).species != "human"))
+	mgr.player.global_position = centro("brasa") + Vector2(30, 0)
+	var n: VillagerNpc = mgr.force_spawn(comum[0], centro("brasa"))
+	ck.call("opinião: de povo que nunca viu nem ouviu falar, não se pergunta", P._acha(n, mgr.context(n)).is_empty(), P.conhecidos())
+	PlayerLog.add("ouviu_lado", {"id": "noite_agua.dwarf", "npc": n.def.id})
+	ck.call("opinião: quem ouviu a história já pode perguntar do povo dela", P._acha(n, mgr.context(n)).get("id", "") == "povo:acha:vultari", P.conhecidos())
+	GameData.player_tags.erase("ouviu_lado:noite_agua.dwarf")
+	GameData.known_people = {mgr.living("boreal").filter(func(x): return x.species == "vultari")[0].id: {"met": true}}
+	ck.call("opinião: save antigo, sem a marca de ter visto: vale quem ele já conheceu", "vultari" in P.conhecidos(), P.conhecidos())
+	GameData.known_people = {}
+	PlayerLog.add("povo_visto", {"id": "vultari"})
+	ck.call("opinião: quem viu também pode, e o convite entra no menu", mgr.flow.menu(n).any(func(t): return t.id == "povo:acha:vultari"), mgr.flow.menu(n).map(func(t): return t.id))
+	var r := mgr.run_topic(n, "povo:acha:vultari")
+	var tons: Array = P.especies.tons.desprezo.map(func(t): return DialoguePovos._nomes(t, "vultari")) + P.especies.apelidos[0].fala
+	ck.call("opinião: humano fala de vultari com desprezo (ponto 5)", r.text in tons and r.next.size() == 2, r)
+	r = mgr.run_topic(n, "povo:porque:vultari")
+	ck.call("opinião: o porquê é o do par, e dali se chega à noite da feira", r.text == Relacoes.par("human", "vultari").porque and "povo:lado:noite_agua" in r.next, r)
+	var antes: int = n.state.relation_to_player
+	r = mgr.run_topic(n, "povo:defende:vultari")
+	var ev := fato("defendeu")
+	ck.call("opinião: defender irrita quem falou mal (ponto 10)", r.text != "" and n.state.relation_to_player == antes - 1 and not ev.is_empty())
+	var v: NpcDef = mgr.living("boreal").filter(func(d): return d.role == "farmer" or d.role == "villager" or d.role == "guard")[0]
+	var era := Relacoes.noticia(mgr, v)
+	dia(18)
+	ck.call("opinião: e chega a quem foi defendido, dias depois", era == 0.0 and WorldMemory.knows(v, ev, mgr.abs_hour()) and Relacoes.noticia(mgr, v) > 0.0, [era, Relacoes.noticia(mgr, v)])
+	var vn := mgr.force_spawn(v, centro("boreal"))
+	ck.call("opinião: o vultari comenta que soube", mgr._deed_text(vn, mgr.context(vn), ev) != "", mgr._deed_text(vn, mgr.context(vn), ev))
+	ck.call("opinião: respondida, não volta igual", P._acha(n, mgr.context(n)).get("id", "") != "povo:acha:vultari")
+	n.state.flags["provas"] = ["bandeira_vermelha"]
+	ck.call("opinião: a verdade contada muda o que ele diz, e ele pode ser perguntado de novo", P._acha(n, mgr.context(n)).get("id", "") == "povo:acha:vultari"
+		and P.opiniao(n, mgr.context(n), "vultari").text in P.especies.opiniao.provado.bandeira_vermelha)
+	# o morador que discorda (ponto 15), em cada cidade, de cada opinião
+	var sem := []
+	for k in Relacoes.dados().povos:
+		var cidade := str(Relacoes.povo(k).cidade)
+		if cidade == "":
+			continue
+		var gente: Array = mgr.living(cidade)
+		for p in Relacoes.dados().pares.filter(func(x): return x.de == k):
+			var c := gente.filter(func(d): return P.discorda(d, p.para)).size()
+			if c != 1:
+				sem.append([k, p.para, c])
+	ck.call("opinião: em cada cidade, um morador discorda de cada opinião (ponto 15)", sem.is_empty(), sem.slice(0, 5))
+	var d: NpcDef = lista.filter(func(x): return P.discorda(x, "vultari"))[0]
+	var dn := mgr.force_spawn(d, centro("brasa") + Vector2(40, 0))
+	ck.call("opinião: e diz por quê", P.opiniao(dn, mgr.context(dn), "vultari").text == P.especies.povos.vultari.defende or P.opiniao(dn, mgr.context(dn), "vultari").estado == "amigo")
+	# amigo daquele povo: Vera, humana, amiga da Ala, vultari
+	var com := _com_amigo()
+	ck.call("opinião: quem tem um amigo de lá fala dele pelo nome", com.size() == 2 and com[1].contains(com[0]), com)
+	# toda dupla tem resposta, com nome e sem buraco
+	var ruins := []
+	for k in Relacoes.dados().povos:
+		var cidade := str(Relacoes.povo(k).cidade)
+		var q := povo_em(cidade if cidade != "" else "tharion", k)
+		for para in Relacoes.dados().povos:
+			if para != k:
+				var t := DialoguePovos._nomes(P.opiniao(q, mgr.context(q), para).text, para)
+				if t == "" or t.contains("{") or t.length() > 90:
+					ruins.append([k, para, t])
+	ck.call("opinião: os 600 pares têm o que dizer", ruins.is_empty(), ruins.slice(0, 5))
+
+func _com_amigo() -> Array:
+	for d in mgr.living("tharion"):
+		for id in d.bonds:
+			var o := mgr.def_of(id)
+			if o and o.species != d.species and d.bonds[id].kind == "amigo" and mgr.is_alive(id):
+				var n := mgr.force_spawn(d, centro("tharion"))
+				var x := mgr.flow.povos.opiniao(n, mgr.context(n), Relacoes.canon(o.species))
+				return [mgr.def_of(id).display_name, x.text] if x.text.contains(o.display_name) else [o.display_name, x.text]
+	return []
+
+# As cenas: cada opção que ofende ou conquista chega à reação do seu ponto, uma vez por dia
+func cenas() -> void:
+	sou("dude", "brasa")
+	dia(10)
+	var P: DialoguePovos = mgr.flow.povos
+	var erros := []
+	var vistos := {}
+	for k in P.especies.povos:
+		for x in P.especies.povos[k].get("cenas", []):
+			var cidade := str(Relacoes.povo(k).cidade)
+			var n := povo_em(cidade if cidade != "" else "tharion", k)
+			var abre := func() -> Dictionary:
+				n.state.flags.erase("cenas")
+				n.state.flags.erase("talked_day")
+				n.state.flags.erase("reacoes")
+				n.state.asked.clear()
+				n.state.talk_days = 1
+				n.state.relation_to_player = 0
+				GameData.world_flags.erase("cenas")
+				return P.cena(n, mgr.context(n))
+			var c: Dictionary = abre.call()
+			if c.is_empty() or not c.text in x.abre or mgr.flow.opcoes(n, c.next, {"fala": c}).size() < 2:
+				erros.append([k, x.id, "não abre"])
+				continue
+			if not P.cena(n, mgr.context(n)).is_empty():
+				erros.append([k, x.id, "repete"])
+			var fila: Array = x.next.duplicate()
+			while not fila.is_empty():
+				var id: String = fila.pop_front()
+				abre.call()
+				var r := mgr.run_topic(n, id)
+				fila.append_array(r.next)
+				var disse: String = mgr.topics().get_topic(id).replies[0].effects.get("falou", "")
+				var quer: Array = Relacoes.reacoes("falou").filter(func(y): return y.povo == k and disse in (y.quando.id if y.quando.id is Array else [y.quando.id]))
+				if r.text == "" or r.text.contains("{") or disse != "" and (quer.size() != 1 or n.state.relation_to_player != int(quer[0].valor)) or disse == "" and n.state.relation_to_player != 0:
+					erros.append([k, id, n.state.relation_to_player])
+				elif disse != "":
+					vistos[int(quer[0].ponto)] = true
+	ck.call("cenas: abrem uma vez, e cada resposta pesa o que o ponto diz", erros.is_empty(), erros.slice(0, 6))
+	ck.call("cenas: os 15 pontos de conversa funcionam", vistos.size() == 15, vistos.keys())
+	# depois do "poleiro", o vultari não avisa mais do tempo (ponto 37)
+	var v := povo_em("boreal", "vultari")
+	var tempo: Array = mgr.flow.textos.cumprimentos.filter(func(y): return y.when.get("do_povo", []) == ["vultari"] and y.when.has("phase") and y.when.phase.size() == 3)
+	var avisa := func() -> Array: return tempo.filter(func(y): return DialogueRules.check({"flag": y.when.get("flag", {}), "not_flag": y.when.get("not_flag", {})}, mgr.context(v)))
+	v.state.flags.erase("poleiro")
+	var limpo: int = avisa.call().size()
+	v.state.flags["poleiro"] = true
+	ck.call("cenas: chamou de poleiro, ele para de avisar do tempo", limpo == 2 and avisa.call().size() == 1 and avisa.call()[0].text.contains("Olhe você"), [limpo, avisa.call()])
+	# a Noite da Água na frente dos outros (ponto 16)
+	limpa("brasa")
+	var h := um("brasa")
+	h.visible = true
+	var so := P.responde(h, mgr.context(h), "povo:lado:noite_agua")
+	ck.call("cenas: a sós, o humano conta o lado dele", so.text == Relacoes.dados().acontecimentos.noite_agua.lados.human, so)
+	sou("cauri", "areal")
+	var perto := um("brasa", "farmer", 1)
+	perto.visible = true
+	h.state.relation_to_player = 0
+	h.state.flags.erase("reacoes")
+	var r := mgr.run_topic(h, P._lado(mgr.context(h), "noite_agua", "").id)
+	ck.call("cenas: com gente ouvindo, a conversa morre ali (ponto 16)", bool(r.end) and r.text in P.especies.povos.human.cala.fala and h.state.relation_to_player == -3, [r, h.state.relation_to_player])
+	recarrega()
+	ck.call("cenas: depois de carregar, a mesma pessoa não repete a cena", mgr.state(v.def.id).flags.get("poleiro", false) == true and mgr.state(h.def.id).flags.has("reacoes"))
+
+# O que cada povo não conta: nega a quem mal conhece, conta a quem é de casa
+func segredos() -> void:
+	sou("dude", "ilha_que_nao_existe")
+	dia(10)
+	GameData.life = 2                    # o jogador já perdeu uma vida (ponto 63)
+	var P: DialoguePovos = mgr.flow.povos
+	var ruins := []
+	for k in P.especies.povos:
+		sou("cauri" if k == "human" else "dude", "ilha_que_nao_existe")
+		var s: Dictionary = P.especies.povos[k].segredo
+		var cidade := str(Relacoes.povo(k).cidade)
+		var n := povo_em(cidade if cidade != "" else "tharion", k)
+		n.state.talk_days = 2
+		n.state.trust = 0
+		n.state.flags["presente_dia"] = 10
+		var id: String = "povo:segredo:" + k
+		if P._segredo(n, mgr.context(n)).get("id", "") != id:
+			ruins.append([k, "não pergunta"])
+			continue
+		if not s.get("facil", false):
+			var r := mgr.run_topic(n, id)
+			if not r.text in s.nega or PlayerLog.has_tag("segredo:" + k) or not P._segredo(n, mgr.context(n)).is_empty():
+				ruins.append([k, "devia negar", r.text])
+		n.state.asked.clear()
+		n.state.trust = 40
+		n.state.relation_to_player = 60
+		if not P._segredo(n, mgr.context(n)).get("id", "") == id:
+			ruins.append([k, "não volta", af(n)])
+			continue
+		var c := mgr.run_topic(n, id)
+		if c.text != mgr.fala(n, s.conta) or not PlayerLog.has_tag("segredo:" + k) or s.has("prova") and not Relacoes.tem_prova(s.prova) or not P._segredo(n, mgr.context(n)).is_empty():
+			ruins.append([k, "devia contar", c.text])
+	ck.call("segredos: os 25 povos negam a um estranho e contam a quem é de casa", ruins.is_empty(), ruins.slice(0, 6))
+	GameData.life = 1
+	GameData.known_people = {}
+	var cz := povo_em("ravendell", "cinzento")
+	cz.state.trust = 40
+	cz.state.relation_to_player = 60
+	ck.call("segredos: a lista dos mortos é só para quem perdeu alguém (ponto 63)", not P.conta_segredo(cz, mgr.context(cz)))
+	GameData.life = 3
+	for t in GameData.player_tags.keys():
+		if str(t).begins_with("segredo:"):
+			GameData.player_tags[t].vida = 2
+	cz.state.asked.clear()
+	cz.state.talk_days = 2
+	ck.call("segredos: noutra vida, é preciso ouvir de novo", not P._segredo(cz, mgr.context(cz)).is_empty())
+	GameData.life = 1
+
+# 92, 93 e 97: quando eles se encontram
+func rodas() -> void:
+	sou("dude", "brasa")
+	dia(10)
+	var P: DialoguePovos = mgr.flow.povos
+	limpa("tharion")
+	var h := povo_em("tharion", "human")
+	h.visible = true
+	PlayerLog.add("povo_visto", {"id": "dragon"})
+	GameData.player_tags.erase("roda:cadeira_vazia.perigo")
+	GameData.player_tags.erase("roda:cadeira_vazia.vergonha")
+	ck.call("roda: na capital se pergunta da cadeira vazia (ponto 92)", P._roda(h, mgr.context(h)).get("id", "") == "povo:roda:cadeira_vazia")
+	var r := mgr.run_topic(h, "povo:roda:cadeira_vazia")
+	ck.call("roda: o humano acha perigo", r.text in P.especies.rodas[0].lados.perigo.r and PlayerLog.has_tag("roda:cadeira_vazia.perigo"), r.text)
+	var lados := {}
+	for d in mgr.living("tharion"):
+		lados[P._de_que_lado(d, P.especies.rodas[0])] = true
+	ck.call("roda: na capital há gente dos dois lados", lados.size() == 2, lados)
+	var v := povo_em("tharion", "vultari")
+	v.visible = true
+	h.global_position = v.global_position + Vector2(20, 0)
+	P._hoje.clear()
+	h.state.flags.erase("provas")
+	var x := P.encontro(h, v)
+	ck.call("encontro: humano fala do vento, vultari olha a janela (ponto 93)", x.get("ponto", 0) == 93 and not x.quando.provou, x.get("legenda", ""))
+	ck.call("encontro: a conversa escrita é uma por dia", P.encontro(h, v).is_empty())
+	h.state.flags["provas"] = ["bandeira_vermelha"]
+	P._hoje.clear()
+	x = P.encontro(v, h)
+	ck.call("encontro: contada a verdade, o humano puxa a cadeira", x.quando.provou and x.legenda.contains("cadeira"), x.legenda)
+	v.visible = false
+	h.visible = false
+	var f := povo_em("tharion", "ferano")
+	var m := povo_em("tharion", "marechal")
+	for n in [f, m]:
+		n.visible = true
+	x = P.encontro(f, m)
+	ck.call("encontro: ferano e marechal contam a guerra rindo (ponto 97)", x.get("ponto", 0) == 97 and x.quando.has("not_perto"), x.get("legenda", ""))
+	v.visible = true
+	v.global_position = f.global_position + Vector2(30, 0)
+	P._hoje.clear()
+	x = P.encontro(f, m)
+	ck.call("encontro: entrou um vultari, os dois ficam sérios", x.quando.has("perto"), x.legenda)

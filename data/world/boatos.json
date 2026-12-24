@@ -24,6 +24,7 @@
 		"estranhou": {"peso": 2, "dias": 15, "alcance": "perto"},
 		"agradou": {"peso": 2, "dias": 20},
 		"ofendeu": {"peso": 2, "dias": 15},
+		"defendeu": {"peso": 2, "dias": 30, "alcance": "mundo"},
 		"presente": {"peso": 1, "dias": 20},
 		"presente:lugar": {"peso": 2, "dias": 20, "publico": true},
 		"avisado": {"peso": 1, "dias": 5, "alcance": "perto"},

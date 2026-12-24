@@ -198,6 +198,12 @@ static func describe(e: Dictionary) -> String:
 		"sinais": s = "Aprendeu os sinais do povo %s" % str(Relacoes.povo(str(d.get("id", ""))).get("nome", ""))
 		"ouviu_lado": s = "Ouviu de %s: %s" % [_npc(d.get("npc", "")), Relacoes.dados().acontecimentos[str(d.id).get_slice(".", 0)].nome]
 		"prova", "verdade": s = "%s uma verdade: %s" % ["Ouviu" if str(e.t) == "prova" else "Contou", _prova(str(d.get("prova", d.get("id", ""))))]
+		"povo_visto": s = "Viu pela primeira vez alguém do povo %s" % str(Relacoes.povo(str(d.id)).nome)
+		"opiniao": s = "Perguntou a %s sobre o povo %s" % [_npc(d.get("npc", "")), str(Relacoes.povo(str(d.id).get_slice(".", 1)).nome)]
+		"defendeu": s = "Defendeu o povo %s na frente de %s" % [str(Relacoes.povo(str(d.povo)).nome), _npc(d.get("npc", ""))]
+		"segredo": s = "Ouviu de %s o que o povo %s não conta" % [_npc(d.get("npc", "")), str(Relacoes.povo(str(d.id)).nome)]
+		"falou": s = "Disse a %s uma coisa que não se esquece" % _npc(d.get("npc", ""))
+		"roda": s = "Dividiu uma roda com uma pergunta"
 		"noticia": s = "Levou notícia a %s" % _npc(d.get("npc", ""))
 		"pechinchou": s = "Pediu desconto a %s em %s: %s" % [_npc(d.get("npc", "")), item, {"aceita": "conseguiu", "contra": "conseguiu um pouco",
 			"recusa": "não conseguiu", "ofende": "ofendeu, e o preço subiu"}[str(d.como)]]

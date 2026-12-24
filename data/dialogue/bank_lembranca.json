@@ -944,6 +944,42 @@
    "tipo": "noticia"
   },
   {
+   "id": "lemb_defendeu_01",
+   "intent": "lembranca",
+   "text": "Contaram que você falou por nós numa mesa onde ninguém fala.",
+   "tags": {
+    "mem": "other",
+    "deed": "defendeu",
+    "deed_meu_povo": true
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_defendeu_02",
+   "intent": "lembranca",
+   "text": "Alguém defendeu o meu povo em {mem_place}. Disseram que tinha a sua cara.",
+   "tags": {
+    "mem": "other",
+    "deed": "defendeu",
+    "deed_meu_povo": true
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_defendeu_03",
+   "intent": "lembranca",
+   "text": "Você comprou briga por gente que nem estava lá. A minha gente soube.",
+   "tags": {
+    "mem": "other",
+    "deed": "defendeu",
+    "deed_meu_povo": true
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
    "id": "lemb_povo_04",
    "intent": "lembranca",
    "text": "Falaram bem de você. Por uma coisa pequena, mas falaram.",
