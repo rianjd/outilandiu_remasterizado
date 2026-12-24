@@ -211,6 +211,10 @@ static func describe(e: Dictionary) -> String:
 		"passou": s = "%s contou em casa que você passou direto" % _npc(d.get("npc", ""))
 		"data": s = "Passou a %s na praça" % _data(str(d.data))
 		"numero": s = "Ouviu de %s a conta dos mortos da %s" % [_npc(d.get("npc", "")), _data(str(d.data))]
+		"tumulo_leu": s = "Leu o nome num túmulo"
+		"tumulo_deixou": s = "Deixou algo num túmulo"
+		"tumulo_pegou": s = "Pegou o que estava num túmulo"
+		"tumulo_desrespeito": s = "Fez barulho junto de um túmulo"
 		"mostrou": s = "Abriu a bolsa para %s" % _npc(d.get("npc", ""))
 		"avisado": s = "Ouviu um aviso para sair de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"recuou": s = "Ouviu o aviso e saiu de %s" % WorldMemory.place_name(str(d.get("village", "")))

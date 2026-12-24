@@ -4,7 +4,7 @@ extends "res://tests/povos_regras.gd"
 #   SO=pechinchar godot ... res://tests/Regras.tscn -- --saves-dir=<pasta>
 
 func regras() -> Array:
-	return [pechinchar, recado, agua, calendario].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
+	return [pechinchar, recado, agua, calendario, tumulo].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
 
 # O que foi para o save volta igual (o JSON troca chave e número por texto e vírgula)
 func recarrega() -> void:
@@ -373,3 +373,94 @@ func calendario() -> void:
 	var inicio: int = GameData.world_flags.calendario.inicio
 	Rebirth.renasce(mgr)
 	ck.call("calendário: renascer não volta o tempo", GameData.world_flags.calendario.inicio == inicio)
+
+# 61 e 62. ler o nome, deixar algo, levar o que era do morto, fazer barulho ali
+func tumulo() -> void:
+	sou("dude", "brasa")
+	dia(10)
+	var pl = mgr.player
+	var c := centro("ravendell")
+	pl.global_position = c
+	mgr.world.streamer.update_now()
+	var todos: Array = mgr.get_tree().get_nodes_in_group(Tumulo.GRUPO)
+	var pedras: Array = todos.filter(func(t): return not t.cruz)
+	var cruzes: Array = todos.filter(func(t): return t.cruz)
+	ck.call("túmulo: as lápides e cruzes do mapa são túmulos", pedras.size() >= 5 and cruzes.size() >= 5, [pedras.size(), cruzes.size()])
+	if pedras.is_empty() or cruzes.is_empty():
+		return
+	GameData.world_flags.erase("tumulos")
+	var nomes := {}
+	for t in pedras:
+		nomes[t.inscricao()] = true
+	ck.call("túmulo: cada pedra tem o seu morto", nomes.size() == mini(pedras.size(), Tumulo.dados().mortos.size()), nomes.keys().slice(0, 2))
+	ck.call("túmulo: há ofertas em algumas, não em todas", pedras.any(func(t): return t.oferta() != 0) and pedras.any(func(t): return t.oferta() == 0))
+	var x: Tumulo = cruzes[0]
+	ck.call("túmulo: cruz sem morto não tem nome", x.inscricao() == Tumulo.dados().textos.sem_nome)
+	GameData.world_flags["vidas"] = [{"vida": 1, "nome": "Tobias", "especie": "dude", "look": {}}]
+	ck.call("túmulo: a vida passada do jogador ganha uma cruz, e uma só", x.inscricao().contains("Tobias") and cruzes[1].inscricao() == Tumulo.dados().textos.sem_nome, x.inscricao())
+	var morto: NpcDef = mgr.living("brasa").filter(func(d): return d.role == "farmer")[0]
+	mgr.state(morto.id).alive = false
+	mgr.commit(mgr.state(morto.id))
+	ck.call("túmulo: quem morreu no mundo também", cruzes[1].inscricao().contains(morto.display_name), cruzes[1].inscricao())
+	recarrega()
+	ck.call("túmulo: depois de carregar são os mesmos", x.inscricao().contains("Tobias") and pedras.all(func(t): return nomes.has(t.inscricao())))
+	# duas pessoas olhando: uma do povo que guarda os mortos, outra não
+	var livre := func(q: Tumulo) -> bool:      # chão aberto na frente
+		return range(-32, 33, 8).all(func(dx): return mgr.world.is_walkable(q.global_position + Vector2(dx, 18)))
+	var t: Tumulo = (pedras.filter(livre) + pedras)[0]
+	pl.global_position = t.global_position + Vector2(0, 18)
+	var viu := func(povo: bool) -> VillagerNpc:
+		var d: NpcDef = mgr.living("ravendell" if povo else "brasa").filter(func(q): return (Relacoes.canon(q.species) == "cinzento") == povo and q.role == "farmer" and q.id != morto.id)[0]
+		var n := mgr.force_spawn(d, t.global_position)
+		n.global_position = pl.global_position + Vector2(24 if povo else -24, 4)
+		return n
+	var cinza: VillagerNpc = viu.call(true)
+	var outro: VillagerNpc = viu.call(false)
+	var zera := func() -> void:
+		for n in [cinza, outro]:
+			n.state.relation_to_player = 0
+			n.state.flags.erase("reacoes")
+		GameData.world_log.clear()
+	var it: int = Tumulo.dados().ofertas[0]
+	pl.remove_item(it, pl.item_count(it))
+	t._muda(0)
+	zera.call()
+	ck.call("túmulo: primeiro se lê", t.can_interact(pl) and t.interact_label() == "Ler o nome")
+	t.work_done(pl)
+	ck.call("túmulo: ler agrada quem viu, e o cinzento mais", outro.state.relation_to_player == 1 and cinza.state.relation_to_player == 4 and fato("tumulo_leu").is_empty() and PlayerLog.count("tumulo_leu") == 1.0,
+		[outro.state.relation_to_player, cinza.state.relation_to_player])
+	ck.call("túmulo: de mãos vazias não há mais o que fazer", not t.can_interact(pl))
+	pl.collect_item(it, 1)
+	zera.call()
+	ck.call("túmulo: lido, dá para deixar algo", t.can_interact(pl) and t.interact_label().begins_with("Deixar"), t.interact_label())
+	t.work_done(pl)
+	var ev := fato("tumulo_deixou")
+	ck.call("túmulo: o que foi deixado fica ali, e a vila sabe", t.oferta() == it and pl.item_count(it) == 0 and cinza.state.relation_to_player == 6 and not ev.is_empty()
+		and sabem(ev, 24.0 * 6, "ravendell") > 0.3, [cinza.state.relation_to_player, sabem(ev, 24.0 * 6, "ravendell") if ev else -1])
+	recarrega()
+	ck.call("túmulo: a oferta fica no save", t.oferta() == it)
+	zera.call()
+	t.pega(pl)
+	ck.call("túmulo: levar pesa com quem viu, e muito com o cinzento (ponto 61)", pl.item_count(it) == 1 and t.oferta() == 0 and outro.state.relation_to_player == -5 and cinza.state.relation_to_player == -17
+		and not fato("ofendeu").is_empty(), [outro.state.relation_to_player, cinza.state.relation_to_player])
+	var lembra := mgr.pick_line("lembranca", mgr.context(cinza).merged({"mem": "self", "deed": "tumulo_pegou"}, true), ["!mem", "!deed"], cinza)
+	ck.call("túmulo: e quem viu fala disso depois", "morto" in str(lembra.get("text", "")), lembra.get("text", ""))
+	dia(10 + int(Tumulo.dados().repoe))
+	ck.call("túmulo: dias depois alguém repõe", t.oferta() != 0)
+	# barulho: a primeira vez é um olhar; insistir ofende; sem ninguém olhando, nada
+	zera.call()
+	pl.global_position = t.global_position + Vector2(0, 18)
+	var a := Tumulo.barulho(mgr)
+	var b := Tumulo.barulho(mgr)
+	GameData.world_flags.respeito.ate = 0.0
+	ck.call("túmulo: correr ali ganha um aviso, e só depois ofende", a == "olhar" and b == "" and Tumulo.barulho(mgr) == "desrespeito" and Tumulo.barulho(mgr) == ""
+		and outro.state.relation_to_player == -2 and cinza.state.relation_to_player == -6, [a, b, outro.state.relation_to_player, cinza.state.relation_to_player])
+	dia(20)
+	for n in mgr.npcs.values():
+		n.visible = false
+	var so := Tumulo.barulho(mgr)
+	t.pega(pl)
+	ck.call("túmulo: sem ninguém olhando, só o jogador sabe", so == "" and fato("tumulo_pegou").is_empty() and PlayerLog.count("tumulo_pegou") == 2.0, [so, PlayerLog.count("tumulo_pegou")])
+	for n in mgr.npcs.values():
+		n.visible = true
+	pl.remove_item(it, pl.item_count(it))

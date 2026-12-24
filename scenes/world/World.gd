@@ -410,6 +410,11 @@ func _on_chunk_loaded(coord: Vector2i, layers: Dictionary) -> void:
 			work_spots.add_child(house)
 			if house.variant in Estrada.dados().fontes:
 				house.add_to_group(WaterSpot.GRUPO)
+			if Tumulo.e_tumulo(house.variant):
+				var t := Tumulo.new()
+				t.mgr = npc_manager
+				t.cruz = house.variant in Tumulo.dados().cruzes
+				house.add_child(t)
 			if day_night.lights and not house.lights().is_empty():
 				day_night.lights.register_node(house, house.lights())   # janelas e postes à noite
 			nodes.append(house)

@@ -1085,6 +1085,50 @@
    },
    "weight": 1,
    "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_tumulo_01",
+   "intent": "lembranca",
+   "text": "Eu vi você levar o que era de um morto.",
+   "tags": {
+    "mem": "self",
+    "deed": "tumulo_pegou"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_tumulo_02",
+   "intent": "lembranca",
+   "text": "Contaram que você tira coisa de cima de túmulo. Aqui não.",
+   "tags": {
+    "mem": "other",
+    "deed": "tumulo_pegou"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_tumulo_03",
+   "intent": "lembranca",
+   "text": "Vi você deixar algo naquela pedra. Pouca gente de fora para ali.",
+   "tags": {
+    "mem": "self",
+    "deed": "tumulo_deixou"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_tumulo_04",
+   "intent": "lembranca",
+   "text": "Soube que você deixou algo num túmulo {mem_when}. Fez bem.",
+   "tags": {
+    "mem": "other",
+    "deed": "tumulo_deixou"
+   },
+   "weight": 1,
+   "tipo": "agradece"
   }
  ]
 }

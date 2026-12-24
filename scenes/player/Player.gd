@@ -309,6 +309,9 @@ func _physics_process(delta: float) -> void:
 	_update_interact_target()
 	_handle_actions(input_dir)
 
+func correndo() -> bool:
+	return is_moving and _run_blend >= 0.5
+
 func _handle_actions(input_dir: Vector2) -> void:
 	if swimming:                 # nadando: só poção e interação
 		if Input.is_action_just_pressed("use_potion"):

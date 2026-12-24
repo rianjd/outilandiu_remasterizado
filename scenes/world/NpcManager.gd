@@ -72,6 +72,9 @@ func setup(p: CharacterBody2D) -> void:
 	_npc_root.name = "Npcs"
 	_npc_root.y_sort_enabled = true
 	world.add_child(_npc_root)
+	p.action_used.connect(func(a: String):
+		if a in Tumulo.dados().respeito.acoes:
+			Tumulo.barulho(self))
 	var agua := WaterSpot.new()
 	agua.mgr = self
 	world.add_child.call_deferred(agua)
@@ -877,6 +880,8 @@ func _tick() -> void:
 	Calendario.tick(self)
 	rua.tick(TICK)
 	estrada.tick(TICK)
+	if player.correndo():
+		Tumulo.barulho(self)
 	_update_ambient_chat()
 	_track_place(p)
 	# remove: longe, ou entrou em casa
@@ -1449,8 +1454,15 @@ func _unhandled_input(ev: InputEvent) -> void:
 				if d < bd:
 					bd = d
 					best = n
-		if best:
+		var tumulos := get_tree().get_nodes_in_group(Tumulo.GRUPO).filter(func(t): return t.oferta() != 0 and t.global_position.distance_to(player.global_position) < bd)
+		if not tumulos.is_empty():
+			tumulos[0].pega(player)
+		elif best:
 			try_steal(best)
+
+# Quem vê este ponto agora: acordado, na rua, com visão livre
+func viram(pos: Vector2) -> Array:
+	return npcs.values().filter(func(n): return is_instance_valid(n) and n.visible and not n.inside and is_awake(n) and sees(n, pos, WorldMemory.WITNESS_RANGE))
 
 # Chance maior pelas costas e à noite; guarda percebe mais. Um roubo por NPC por dia.
 # Devolve "ok", "caught" ou "" (nada a roubar).
@@ -1578,6 +1590,7 @@ func witnesses_of(pos: Vector2, victim: VillagerNpc = null, r := -1.0) -> Array:
 			out.append(n)
 	return out
 
+const PES := Vector2(0, 2)
 const EYE := Vector2(0, -14)       # altura dos olhos / do que é visto
 
 func sees(n: VillagerNpc, pos: Vector2, r: float) -> bool:
@@ -1588,7 +1601,8 @@ func sees(n: VillagerNpc, pos: Vector2, r: float) -> bool:
 	var facing := SpriteLibrary.dir_vector(n.direction).normalized()
 	if d > r * 0.5 and facing != Vector2.ZERO and facing.dot((pos - from).normalized()) < -0.2:
 		return false   # de costas: só percebe de perto
-	return line_clear(from + EYE, pos + EYE)
+	# peça baixa (túmulo, barril) não esconde ninguém: basta ver a cabeça ou os pés
+	return line_clear(from + EYE, pos + EYE) or line_clear(from + PES, pos + PES)
 
 # Raio do mundo (camada 1) ignorando corpos de gente: NPC, jogador, monstro
 func line_clear(a: Vector2, b: Vector2) -> bool:

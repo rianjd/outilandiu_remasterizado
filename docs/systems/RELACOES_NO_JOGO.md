@@ -77,7 +77,7 @@ uma linha em `reacoes`. Nenhuma vira missão nem entra na lista do diário: fica
 | Recado (38, 95) | `data/dialogue/lacos.json` `recados` | `recado_pego`, `recado` {npc, de, como} | `recado_torto` {npc, de, como} (os dois da conversa; perto; 20), só quando descobrem | `world_flags.recados` {quem mandou: {para, id, dia, como}} | quem recebe reage na hora; quem mandou agradece no outro dia. Escondeu, mudou ou não entregou: os dois descobrem quando se falam, a confiança cai, e a casa e o trabalho ficam sabendo |
 | Água na estrada (44) | `data/world/estrada.json` | `encheu`, `deu_agua` {npc, village} | `agua` (quem bebeu, e só ao chegar em casa; vila; 20); `passou` (quem bebeu; perto; 8), só se ele viu o jogador com água | `world_flags.estrada` {id, x, y, dia, como, chega} | o povo do viajante comenta; o cauri mais |
 | Calendário (99) | `data/world/calendario.json` | `data` {id}, `numero` {id, povo} | nada: todo mundo sabe que dia é | `world_flags.calendario` {inicio} | na véspera e no dia, a gente comenta; cada povo diz a sua conta; as luzes da praça se apagam |
-| Túmulo (61) | lote 2 | `tumulo` {id, como} | `tumulo` (quem viu; vila; 20) | `world_flags.tumulos` | quem viu; o cinzento muito mais |
+| Túmulo (61) | `data/world/tumulos.json` | `tumulo_leu`, `tumulo_deixou`, `tumulo_pegou`, `tumulo_desrespeito` {id, village} | `tumulo_deixou`, `tumulo_pegou` (quem viu; vila; 20) | `world_flags.tumulos` {"x,y": {m, o, dia}}, `world_flags.respeito` | quem viu; o cinzento muito mais (pontos 61 e 62). Barulho: a primeira vez no dia é um olhar, insistir ofende |
 | Bater no metal (80) | lote 2 | `batida` {npc, certo} | nada | `flags.reacoes` | só quem bateu |
 | Carregar junto (86) | lote 2 | `carregou` {npc, como} | `agradou`, se o povo escuta | relação | quem carregou; largar de propósito é notado por ele |
 | O nome no frasco (98) | lote 2 | `nome_certo` | `nome_certo` (todos; mundo; sempre) | `world_flags` | sibilante passa a cumprimentar, até o teto; parte dos âmbaros não gosta |
@@ -94,6 +94,10 @@ prazo, conta como não entregue. Os dois se falam depois de alguns dias (`descob
 **Água na estrada.** O viajante é um morador de verdade, fora de casa por algumas horas: tem nome, laços e memória, e o
 desvio usa a mesma agenda das missões (`_agenda`). Um por vez, no traçado de uma rua entre vilas, longe das duas, fora da
 câmera. Quem é de missão ou porta-voz não viaja. Quem conversou e disse que não tem água não ofende.
+
+**Túmulo.** São as lápides e cruzes que já estão no mapa (Ravendell). Interagir lê o nome; depois de ler, dá para deixar flor, erva,
+trigo ou cogumelo. Levar o que está em cima é com a tecla de roubo (R), a mesma de sempre. Pedra tem morto da história; cruz é de
+quem morreu no jogo: a vida passada do jogador ou gente do mundo. O que foi levado, alguém repõe em 5 dias.
 
 **Calendário.** `Calendario.dia()` conta desde `inicio` (o primeiro dia do jogo; num save antigo, o dia em que ele foi aberto).
 `Calendario.fase()` dá a lua (cheia a cada 8 dias) e está no contexto das falas como `lua`, sem efeito nenhum ainda.
@@ -173,7 +177,7 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 58 | fala | | |
 | 59 | fala | | |
 | 60 | fala | | |
-| 61 | falta | não há túmulo com oferenda, nem rir | |
+| 61 | jogo | túmulo: pegar a oferta, correr ou lutar ali perto | |
 | 62 | jogo | reação a `ask` sobre um morto | |
 | 63 | fala | | |
 | 64 | jogo | reação a `largou` calado | |
