@@ -28,9 +28,23 @@ static func aplica(defs: Dictionary) -> void:
 			junto[a.id] = true
 			junto[b.id] = true
 			b.anda_com = a.id
+	for id in defs:
+		if defs[id].parentes.is_empty():
+			_parentes(defs, id)
 	for id in d.viuvos:
 		if defs.has(id):
 			defs[id].viuvo = true
+
+# Pais, filhos e irmãos, e os deles: todos do grupo recebem a mesma lista
+static func _parentes(defs: Dictionary, id: String) -> void:
+	var grupo := [id]
+	for quem in grupo:                 # cresce enquanto anda
+		for outro in defs[quem].bonds:
+			if defs[quem].bonds[outro].kind in Aparencia.sangue() and defs.has(outro) and not outro in grupo:
+				grupo.append(outro)
+	grupo.sort()
+	for quem in grupo:
+		defs[quem].parentes = grupo
 
 static func _liga(de: NpcDef, com: NpcDef, kind: String, l: Dictionary, lado: String) -> void:
 	if kind != "":

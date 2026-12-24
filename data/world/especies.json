@@ -1,5 +1,5 @@
 {
- "_doc": "Regras de aparência e de equipamento por espécie. usa: o que cabe em cada vaga (weapon: tipos de ItemConfig.WEAPON_KINDS; armor, helmet e shield: 'peso' do item); porque: o que o painel diz do que não cabe; golpe: o de quem não usa arma (Player.STRIKES; sem a chave: soco); cabelo: estilos por sexo (sem a chave: não tem cabelo para escolher); roupas: folhas de roupa por sexo; corpo_f: tem corpo feminino próprio. varia: cada traço que muda de um indivíduo para outro. 'de': cores das folhas que são desse traço, em rampas (uma por estágio, elemento ou peça que tem a sua); a 1ª de cada rampa é a principal: a opção dá a nova cor principal e as outras acompanham na mesma proporção (as rampas são partes da mesma folha: todas acompanham a 1ª cor da 1ª rampa, e a parte escura continua escura; com 'estagios': cada rampa é uma folha, e a opção vale para a 1ª cor de cada uma); sem 'de', 'folha' é a cor principal da folha de cabelo, que é tingida por inteiro; 'peca': a opção é uma folha própria (equip/<traço>_<corpo>_<opção>). A 1ª opção é a da folha. Lido por scripts/common/Aparencia.gd. criaturas: o mesmo varia, por folha de inimigo. tons: [id, nome, [saturação, brilho]], multiplicados sobre cada cor da própria folha; é o que vale para todo traço de cor sem 'opcoes' (a espécie muda de tom, nunca de cor). renascer: false = só morador tem; não aparece na tela de renascer.",
+ "_doc": "Regras de aparência e de equipamento por espécie. usa: o que cabe em cada vaga (weapon: tipos de ItemConfig.WEAPON_KINDS; armor, helmet e shield: 'peso' do item); porque: o que o painel diz do que não cabe; golpe: o de quem não usa arma (Player.STRIKES; sem a chave: soco); cabelo: estilos por sexo (sem a chave: não tem cabelo para escolher); roupas: folhas de roupa por sexo; corpo_f: tem corpo feminino próprio. varia: cada traço que muda de um indivíduo para outro. 'de': cores das folhas que são desse traço, em rampas (uma por estágio, elemento ou peça que tem a sua); a 1ª de cada rampa é a principal: a opção dá a nova cor principal e as outras acompanham na mesma proporção (as rampas são partes da mesma folha: todas acompanham a 1ª cor da 1ª rampa, e a parte escura continua escura; com 'estagios': cada rampa é uma folha, e a opção vale para a 1ª cor de cada uma); sem 'de', 'folha' é a cor principal da folha de cabelo, que é tingida por inteiro; 'peca': a opção é uma folha própria (equip/<traço>_<corpo>_<opção>); 'corpo': a opção é o corpo inteiro (<corpo>_<opção>; a 1ª não tem sufixo). 'familia': parente de sangue (sangue: tipos de laço de data/world/lacos.json) tem a mesma opção; 'pessoas': morador que o nome ou a fala diz qual é. A 1ª opção é a da folha (tools/sprites/estilos_grava.py faz as camadas). Lido por scripts/common/Aparencia.gd. criaturas: o mesmo varia, por folha de inimigo. tons: [id, nome, [saturação, brilho]], multiplicados sobre cada cor da própria folha; é o que vale para todo traço de cor sem 'opcoes' (a espécie muda de tom, nunca de cor). tons_cinza: os mesmos tons para material quase sem cor (traço com quase_cinza), onde os comuns ficariam iguais. trocados: opção que saiu -> a que um save antigo passa a mostrar. renascer: false = só morador tem; não aparece na tela de renascer.",
  "nomes": {
   "m": "Masculino",
   "f": "Feminino",
@@ -19,6 +19,9 @@
   "trancas": "Tranças"
  },
  "tons": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["acinzentado", "Tom cinza", [0.58, 1.0]], ["vivo", "Tom vivo", [1.28, 1.08]]],
+ "tons_cinza": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["acinzentado", "Tom cinza", [0.25, 0.85]], ["vivo", "Tom vivo", [1.45, 1.13]]],
+ "sangue": ["filho", "pai", "irmão"],
+ "trocados": {"azulado": "vivo", "amarronzado": "acinzentado"},
  "especies": {
   "dude": {
    "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": ["leve", "pesada"], "helmet": ["leve", "pesada"], "shield": ["leve", "pesada"]},
@@ -73,7 +76,7 @@
     "pele": {
      "nome": "Pele",
      "de": [["deb08c", "b8846a", "a46a5c"]],
-     "opcoes": [["rosada", "Rosada", "deb08c"], ["clara", "Clara", "eecaac"], ["bronze", "Bronze", "b87a52"], ["terra", "Terra", "8a5a40"]]
+     "opcoes": [["rosada", "Rosada", "deb08c"], ["clara", "Clara", "eecaac"], ["bronze", "Bronze", "b87a52"], ["terra", "Terra", "8a5a40"], ["escura", "Escura", "6e4632"]]
     },
     "olhos": {
      "nome": "Olhos",
@@ -130,7 +133,8 @@
    "varia": {
     "pele": {"nome": "Pele", "de": [["ecc8ac", "cea28c"]]},
     "olhos": {"nome": "Olhos", "de": [["221e2c"]], "opcoes": [["preto", "Pretos", "221e2c"], ["verde", "Verdes", "2e7a42"], ["ambar", "Âmbar", "b87e22"]]},
-    "cor_roupa": {"nome": "Cor da roupa", "de": [["689684", "4e766c", "84b098"], ["a8c8c4", "80a6aa", "587c78", "405e60"], ["dce2dc", "b0bec4", "788c8c", "5a6c70"]]}
+    "cor_roupa": {"nome": "Cor da roupa", "de": [["689684", "4e766c", "84b098"], ["a8c8c4", "80a6aa", "587c78", "405e60"], ["dce2dc", "b0bec4", "788c8c", "5a6c70"]]},
+    "asas": {"nome": "Asas", "peca": true, "de": [], "opcoes": [["libelula", "Libélula"], ["borboleta", "Borboleta"], ["mariposa", "Mariposa"], ["folha", "Folha"]]}
    }
   },
   "dragon": {
@@ -156,7 +160,8 @@
    "varia": {
     "pele": {"nome": "Pele", "de": [["44655c", "304645"], ["2c403f"]]},
     "cor_branquias": {"nome": "Cor das brânquias", "de": [["c7555e", "935456"]]},
-    "olhos": {"nome": "Olhos", "de": [["372521", "7d6b67"]], "opcoes": [["preto", "Pretos", "372521"], ["ambar", "Âmbar", "b87e22"], ["verde", "Verdes", "2e7a42"]]}
+    "olhos": {"nome": "Olhos", "de": [["372521", "7d6b67"]], "opcoes": [["preto", "Pretos", "372521"], ["ambar", "Âmbar", "b87e22"], ["verde", "Verdes", "2e7a42"]]},
+    "branquias": {"nome": "Brânquias", "peca": true, "de": [], "opcoes": [["pluma", "Pluma"], ["leque", "Leque"], ["pendente", "Pendente"], ["coroa", "Coroa"]]}
    }
   },
   "salino": {
@@ -166,7 +171,8 @@
    "varia": {
     "pele": {"nome": "Escamas", "de": [["3e9ea3", "387080"], ["32494d"]]},
     "cor_crista": {"nome": "Cor da crista", "de": [["e29155", "a86a4b"]]},
-    "olhos": {"nome": "Olhos", "de": [["232e30", "697476"]], "opcoes": [["preto", "Pretos", "232e30"], ["azul", "Azuis", "2a62a4"], ["ambar", "Âmbar", "b87e22"]]}
+    "olhos": {"nome": "Olhos", "de": [["232e30", "697476"]], "opcoes": [["preto", "Pretos", "232e30"], ["azul", "Azuis", "2a62a4"], ["ambar", "Âmbar", "b87e22"]]},
+    "barbatana": {"nome": "Barbatana", "peca": true, "de": [], "opcoes": [["vela", "Vela"], ["leao", "Peixe-leão"], ["martelo", "Martelo"], ["veu", "Véu"]]}
    }
   },
   "cauri": {
@@ -175,7 +181,8 @@
    "corpo_f": true,
    "varia": {
     "pele": {"nome": "Carapaça", "de": [["ab5124", "7a403e"]]},
-    "olhos": {"nome": "Olhos", "de": [["fbb954", "ffff9a"]], "opcoes": [["amarelo", "Amarelos", "fbb954"], ["branco", "Brancos", "e8e4d8"], ["rubro", "Rubros", "c04030"]]}
+    "olhos": {"nome": "Olhos", "de": [["fbb954", "ffff9a"]], "opcoes": [["amarelo", "Amarelos", "fbb954"], ["branco", "Brancos", "e8e4d8"], ["rubro", "Rubros", "c04030"]]},
+    "chifres": {"nome": "Chifres", "peca": true, "de": [], "opcoes": [["tres", "Três pontas"], ["pinca", "Pinça"], ["hercules", "Hércules"], ["touro", "Touro"]]}
    }
   },
   "verdanos": {
@@ -185,7 +192,8 @@
    "varia": {
     "pele": {"nome": "Casca", "de": [["ccba8c", "a7965a"]]},
     "cor_folhas": {"nome": "Folhagem", "de": [["465f3e", "345327"], ["5e714b"]]},
-    "olhos": {"nome": "Olhos", "de": [["29242c", "6f6a72"]], "opcoes": [["preto", "Pretos", "29242c"], ["verde", "Verdes", "2e7a42"], ["ambar", "Âmbar", "b87e22"]]}
+    "olhos": {"nome": "Olhos", "de": [["29242c", "6f6a72"]], "opcoes": [["preto", "Pretos", "29242c"], ["verde", "Verdes", "2e7a42"], ["ambar", "Âmbar", "b87e22"]]},
+    "galhada": {"nome": "Galhada", "peca": true, "de": [], "opcoes": [["galhada", "Galhada"], ["ramo", "Ramo reto"], ["raiz", "Raiz enrolada"], ["copa", "Copa"]]}
    }
   },
   "ambaro": {
@@ -195,7 +203,8 @@
    "varia": {
     "pele": {"nome": "Casca", "de": [["6a5044", "4d342e"], ["836042", "644e43"]]},
     "cor_resina": {"nome": "Resina", "de": [["e29155", "ab5124"], ["fec792"], ["f7b87b"]]},
-    "olhos": {"nome": "Olhos", "de": [["fbb954", "ffff9a"]], "opcoes": [["amarelo", "Amarelos", "fbb954"], ["branco", "Brancos", "f0ece0"], ["verde", "Verdes", "78c060"]]}
+    "olhos": {"nome": "Olhos", "de": [["fbb954", "ffff9a"]], "opcoes": [["amarelo", "Amarelos", "fbb954"], ["branco", "Brancos", "f0ece0"], ["verde", "Verdes", "78c060"]]},
+    "resina": {"nome": "Resina", "peca": true, "de": [], "opcoes": [["gotas", "Gotas e broto"], ["bolha", "Bolha"], ["chifres", "Chifres"], ["respingo", "Respingo"]]}
    }
   },
   "cinzento": {
@@ -203,8 +212,9 @@
    "porque": "As orelhas guiam no escuro e não cabem em elmo; ferro e escudo fazem barulho demais.",
    "corpo_f": true,
    "varia": {
-    "pele": {"nome": "Pelagem", "de": [["949ca8", "6e7886"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "6f8fc4"], ["amarronzado", "Tom amarronzado", "b08d72"]]},
-    "olhos": {"nome": "Olhos", "de": [["e2c365", "ffffab"]], "opcoes": [["amarelo", "Amarelos", "e2c365"], ["rubro", "Rubros", "c04038"], ["gelo", "Gelo", "8cc8dc"]]}
+    "pele": {"nome": "Pelagem", "de": [["949ca8", "6e7886"]], "quase_cinza": true},
+    "olhos": {"nome": "Olhos", "de": [["e2c365", "ffffab"]], "opcoes": [["amarelo", "Amarelos", "e2c365"], ["rubro", "Rubros", "c04038"], ["gelo", "Gelo", "8cc8dc"]]},
+    "orelhas": {"nome": "Orelhas", "peca": true, "de": [], "opcoes": [["abertas", "Abertas"], ["compridas", "Compridas"], ["caidas", "Caídas"], ["redondas", "Redondas"]]}
    }
   },
   "glaciani": {
@@ -214,7 +224,8 @@
    "varia": {
     "pele": {"nome": "Pele", "de": [["bacad4", "8a96a8"]]},
     "cor_crista": {"nome": "Cor do gelo", "de": [["62baba", "dffcfe"], ["387080"]]},
-    "olhos": {"nome": "Olhos", "de": [["263a45", "6c808b"]], "opcoes": [["preto", "Pretos", "263a45"], ["azul", "Azuis", "2a62a4"], ["cinza", "Cinza", "66727e"]]}
+    "olhos": {"nome": "Olhos", "de": [["263a45", "6c808b"]], "opcoes": [["preto", "Pretos", "263a45"], ["azul", "Azuis", "2a62a4"], ["cinza", "Cinza", "66727e"]]},
+    "gelo": {"nome": "Gelo", "peca": true, "de": [], "opcoes": [["leque", "Leque"], ["lanca", "Lança"], ["chifres", "Chifres"], ["ourico", "Ouriço"]]}
    }
   },
   "ferano": {
@@ -223,8 +234,10 @@
    "corpo_f": true,
    "golpe": "claw",
    "varia": {
-    "pele": {"nome": "Pelagem", "de": [["798493", "5c626e"], ["424854", "373e4d"], ["8a96a8"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "5c7fae"], ["amarronzado", "Tom amarronzado", "9c7a60"]]},
-    "olhos": {"nome": "Olhos", "de": [["c4a449", "ffea8f"]], "opcoes": [["amarelo", "Amarelos", "c4a449"], ["azul", "Azuis", "4a8ac8"], ["verde", "Verdes", "5a9a4a"]]}
+    "pele": {"nome": "Pelagem", "de": [["798493", "5c626e"], ["424854", "373e4d"], ["8a96a8"], ["ce9854", "a67042"], ["603e34", "4c302e"], ["e0b474"], ["ba844a", "92623c"], ["ac704e", "865240"], ["c08862"], ["423232", "32262a"], ["7c6864", "5e4c4e"], ["3e3034", "30262c"], ["8e7870"], ["3a2e32", "2c242a"], ["56423e", "403032"], ["685048"], ["423434", "34292d"], ["d4743e", "aa5036"], ["4a3034", "3a282e"], ["f8ecda", "d6c2b2"], ["4e3436", "3c2a30"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["acinzentado", "Tom cinza", [0.45, 0.88]], ["vivo", "Tom vivo", [1.2, 1.12]]]},
+    "olhos": {"nome": "Olhos", "de": [["c4a449", "ffea8f"], ["467048", "8cb68e"], ["302226", "76686c"], ["38262c", "7e6c72"]], "estagios": true, "opcoes": [["amarelo", "Naturais", "c4a449"], ["azul", "Azuis", "4a8ac8"], ["verde", "Verdes", "5a9a4a"]]},
+    "animal": {"nome": "Animal", "corpo": true, "familia": true, "de": [], "opcoes": [["lobo", "Lobo"], ["felino", "Felino"], ["cervo", "Cervo"], ["javali", "Javali"], ["urso", "Urso"], ["raposa", "Raposa"]],
+     "pessoas": {"sangue_healer_06_lupa": "lobo", "sangue_guard_16_lobato": "lobo", "sangue_guard_11_rasga": "lobo", "sangue_villager_25_uivo": "lobo", "sangue_merchant_13_raposa_velha": "raposa", "sangue_villager_21_miu": "felino", "sangue_villager_10_nira": "felino", "sangue_guard_23_hiena": "felino", "sangue_villager_18_bodo": "cervo", "sangue_guard_26_corta_vento": "cervo"}}
    }
   },
   "lunari": {
@@ -234,7 +247,8 @@
    "varia": {
     "pele": {"nome": "Pele", "de": [["484c69", "41374f"]]},
     "cor_cabelo": {"nome": "Cor do cabelo", "de": [["d6dee6", "a3acb8"]]},
-    "olhos": {"nome": "Olhos", "de": [["64dde3", "aaffff"]], "opcoes": [["ciano", "Ciano", "64dde3"], ["prata", "Prata", "e0e4ec"], ["ouro", "Ouro", "ecd470"]]}
+    "olhos": {"nome": "Olhos", "de": [["64dde3", "aaffff"]], "opcoes": [["ciano", "Ciano", "64dde3"], ["prata", "Prata", "e0e4ec"], ["ouro", "Ouro", "ecd470"]]},
+    "lua": {"nome": "Lua", "peca": true, "de": [], "opcoes": [["crescente", "Crescente"], ["berco", "Berço e estrela"], ["eclipse", "Eclipse"], ["fases", "Três fases"]]}
    }
   },
   "vultari": {
@@ -244,7 +258,8 @@
    "varia": {
     "pele": {"nome": "Plumagem", "de": [["836042", "644e43"], ["472f28", "372521"], ["b29d76"]]},
     "cor_bico": {"nome": "Cor do bico", "de": [["e29155", "a68544"]]},
-    "olhos": {"nome": "Olhos", "de": [["221e2c", "686472"]], "opcoes": [["preto", "Pretos", "221e2c"], ["ambar", "Âmbar", "d09a3c"], ["azul", "Azuis", "4a7ab0"]]}
+    "olhos": {"nome": "Olhos", "de": [["221e2c", "686472"]], "opcoes": [["preto", "Pretos", "221e2c"], ["ambar", "Âmbar", "d09a3c"], ["azul", "Azuis", "4a7ab0"]]},
+    "crista": {"nome": "Crista", "peca": true, "de": [], "opcoes": [["leque", "Leque"], ["penacho", "Penacho"], ["tufos", "Tufos"], ["gola", "Gola"]]}
    }
   },
   "sibilantes": {
@@ -253,7 +268,8 @@
    "corpo_f": true,
    "varia": {
     "pele": {"nome": "Escamas", "de": [["587d6a", "3d5957"], ["314847", "263334"]]},
-    "olhos": {"nome": "Olhos", "de": [["e2c365", "f6d779"]], "opcoes": [["natural", "Naturais", "e2c365"], ["ambar", "Âmbar", "e2a53c"], ["rubro", "Rubros", "c04038"]]}
+    "olhos": {"nome": "Olhos", "de": [["e2c365", "f6d779"]], "opcoes": [["natural", "Naturais", "e2c365"], ["ambar", "Âmbar", "e2a53c"], ["rubro", "Rubros", "c04038"]]},
+    "capuz": {"nome": "Capuz", "peca": true, "de": [], "opcoes": [["naja", "Naja"], ["vibora", "Víbora"], ["babado", "Babado"], ["basilisco", "Basilisco"]]}
    }
   },
   "musgari": {
@@ -264,7 +280,8 @@
     "pele": {"nome": "Pele", "de": [["6a5044", "4d342e"], ["503c34", "3c2c28"]]},
     "cor_musgo": {"nome": "Cor do musgo", "de": [["70803a", "506230"], ["a3aa52"]]},
     "cor_chapeu": {"nome": "Cor dos cogumelos", "de": [["bb5444", "8c3a36"]]},
-    "olhos": {"nome": "Olhos", "de": [["fbdc78", "ffffbe"]], "opcoes": [["claro", "Claros", "fbdc78"], ["verde", "Verdes", "9ad06a"], ["branco", "Brancos", "dce4e0"]]}
+    "olhos": {"nome": "Olhos", "de": [["fbdc78", "ffffbe"]], "opcoes": [["claro", "Claros", "fbdc78"], ["verde", "Verdes", "9ad06a"], ["branco", "Brancos", "dce4e0"]]},
+    "cogumelos": {"nome": "O que brota", "peca": true, "de": [], "opcoes": [["trio", "Trio"], ["chapelao", "Chapelão"], ["prateleira", "Orelha-de-pau"], ["samambaia", "Samambaia"]]}
    }
   },
   "pedrino": {
@@ -272,9 +289,10 @@
    "porque": "A pele de pedra já é a armadura, e a mão grossa quebra adaga, arco e cajado.",
    "corpo_f": true,
    "varia": {
-    "pele": {"nome": "Rocha", "de": [["969492", "6c6a70"], ["707076", "52525c"], ["7e7c80", "5e5c64"], ["868486", "605e66"], ["4a4854"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "708aaa"], ["amarronzado", "Tom amarronzado", "b09274"]]},
+    "pele": {"nome": "Rocha", "de": [["969492", "6c6a70"], ["707076", "52525c"], ["7e7c80", "5e5c64"], ["868486", "605e66"], ["4a4854"]], "quase_cinza": true},
     "cor_cristal": {"nome": "Cor do cristal", "de": [["c494d6", "784e9e"]]},
-    "olhos": {"nome": "Olhos", "de": [["deb2f0", "fff8ff"]], "opcoes": [["violeta", "Violeta", "deb2f0"], ["ciano", "Ciano", "9ae0e4"], ["ambar", "Âmbar", "f0c070"]]}
+    "olhos": {"nome": "Olhos", "de": [["deb2f0", "fff8ff"]], "opcoes": [["violeta", "Violeta", "deb2f0"], ["ciano", "Ciano", "9ae0e4"], ["ambar", "Âmbar", "f0c070"]]},
+    "cristal": {"nome": "Cristal", "peca": true, "de": [], "opcoes": [["veio", "Veio torto"], ["coroa", "Coroa"], ["obelisco", "Obelisco"], ["geodo", "Geodo"]]}
    }
   },
   "ignari": {
@@ -284,7 +302,8 @@
    "varia": {
     "pele": {"nome": "Pele", "de": [["5c3838", "40282e"]]},
     "cor_fogo": {"nome": "Cor do fogo", "de": [["f08c34", "c84c2a"], ["ffdc78"], ["ffa046"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["brasa", "Brasa", "cc5c28"], ["dourado", "Dourado", "fcbe54"], ["rubro", "Rubro", "dc5848"], ["vivo", "Tom vivo", "fa741c"]]},
-    "olhos": {"nome": "Olhos", "de": [["ffce60", "ffffa6"]], "opcoes": [["fogo", "Fogo", "ffce60"], ["branco", "Brancos", "f4ead0"], ["rubro", "Rubros", "e05a40"]]}
+    "olhos": {"nome": "Olhos", "de": [["ffce60", "ffffa6"]], "opcoes": [["fogo", "Fogo", "ffce60"], ["branco", "Brancos", "f4ead0"], ["rubro", "Rubros", "e05a40"]]},
+    "chama": {"nome": "Chama", "peca": true, "de": [], "opcoes": [["fogueira", "Fogueira"], ["vela", "Vela"], ["chifres", "Chifres"], ["juba", "Juba"]]}
    }
   },
   "ferrugem": {
@@ -292,9 +311,10 @@
    "porque": "O corpo de metal já é a armadura, e os canos da cabeça não deixam pôr elmo.",
    "corpo_f": true,
    "varia": {
-    "pele": {"nome": "Metal", "de": [["849296", "5c6a72"], ["3e4650", "2e343e"], ["68747a", "4a545c"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "6890a8"], ["amarronzado", "Tom amarronzado", "a08a6c"]]},
+    "pele": {"nome": "Metal", "de": [["849296", "5c6a72"], ["3e4650", "2e343e"], ["68747a", "4a545c"]], "quase_cinza": true},
     "cor_oxido": {"nome": "Cor da ferrugem", "de": [["be6838", "8c4830"]]},
-    "olhos": {"nome": "Olhos", "de": [["6ee2cc", "b4ffff"]], "opcoes": [["luz", "Acesos", "6ee2cc"], ["ciano", "Ciano", "7adce0"], ["verde", "Verdes", "9ade7a"]]}
+    "olhos": {"nome": "Olhos", "de": [["6ee2cc", "b4ffff"]], "opcoes": [["luz", "Acesos", "6ee2cc"], ["ciano", "Ciano", "7adce0"], ["verde", "Verdes", "9ade7a"]]},
+    "engrenagem": {"nome": "Máquina", "peca": true, "de": [], "opcoes": [["engrenagem", "Engrenagens"], ["chamine", "Chaminé"], ["lampada", "Lâmpada"], ["antenas", "Antenas"]]}
    }
   },
   "umbrali": {
@@ -302,9 +322,10 @@
    "porque": "Os cacos que flutuam em volta dele não aceitam elmo, escudo nem ferro pesado.",
    "corpo_f": true,
    "varia": {
-    "pele": {"nome": "Pele", "de": [["948a98", "70667a"], ["544a62", "3a324a"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "828cb2"], ["amarronzado", "Tom amarronzado", "b08e80"]]},
+    "pele": {"nome": "Pele", "de": [["948a98", "70667a"], ["544a62", "3a324a"]], "quase_cinza": true},
     "cor_luz": {"nome": "Cor da fenda", "de": [["ceaaff", "f6eaff"], ["dec4ff"]]},
-    "olhos": {"nome": "Olhos", "de": [["eee2ff", "ffffff"]], "opcoes": [["luz", "Violeta", "eee2ff"], ["ciano", "Ciano", "8ae4e8"], ["branco", "Brancos", "e8e4f0"]]}
+    "olhos": {"nome": "Olhos", "de": [["eee2ff", "ffffff"]], "opcoes": [["luz", "Violeta", "eee2ff"], ["ciano", "Ciano", "8ae4e8"], ["branco", "Brancos", "e8e4f0"]]},
+    "cacos": {"nome": "Cacos", "peca": true, "de": [], "opcoes": [["soltos", "Soltos"], ["chifres", "Chifres"], ["halo", "Halo"], ["coluna", "Coluna"]]}
    }
   },
   "velados": {
@@ -312,9 +333,10 @@
    "porque": "O véu cobre o rosto e não aceita elmo; ferro faz barulho, e velado não quer ser notado.",
    "corpo_f": true,
    "varia": {
-    "pele": {"nome": "Pele", "de": [["a69ea0", "827a82"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "8c9eb8"], ["amarronzado", "Tom amarronzado", "b69684"]]},
-    "cor_veu": {"nome": "Cor do véu", "de": [["c4c0cc", "9c98aa"]], "opcoes": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["azulado", "Tom azulado", "a6bcd4"], ["amarronzado", "Tom amarronzado", "d6bea4"]]},
-    "cor_barra": {"nome": "Cor da barra", "de": [["703a4e", "522a3e"]]}
+    "pele": {"nome": "Pele", "de": [["a69ea0", "827a82"]], "quase_cinza": true},
+    "cor_veu": {"nome": "Cor do véu", "de": [["c4c0cc", "9c98aa"]], "quase_cinza": true},
+    "cor_barra": {"nome": "Cor da barra", "de": [["703a4e", "522a3e"]]},
+    "chapeu": {"nome": "Chapéu do véu", "peca": true, "de": [], "opcoes": [["disco", "Disco"], ["cone", "Cone"], ["pontas", "Duas pontas"], ["sino", "Sino de contas"]]}
    }
   },
   "brennan": {
@@ -324,7 +346,8 @@
    "varia": {
     "pele": {"nome": "Pele", "de": [["ce9870", "a8745a"]]},
     "cor_couro": {"nome": "Cor do couro", "de": [["865434", "623c2a"], ["ae6c3e", "885032"]]},
-    "olhos": {"nome": "Olhos", "de": [["342628", "7a6c6e"]], "opcoes": [["escuro", "Escuros", "342628"], ["verde", "Verdes", "4a7a4c"], ["azul", "Azuis", "3c6a9c"]]}
+    "olhos": {"nome": "Olhos", "de": [["342628", "7a6c6e"]], "opcoes": [["escuro", "Escuros", "342628"], ["verde", "Verdes", "4a7a4c"], ["azul", "Azuis", "3c6a9c"]]},
+    "chapeu": {"nome": "Chapéu de couro", "peca": true, "de": [], "opcoes": [["pena", "Aba com pena"], ["vaqueiro", "Vaqueiro"], ["orelheira", "Orelheira"], ["capuz", "Capuz de bico"]]}
    }
   },
   "marechal": {
@@ -334,7 +357,8 @@
    "varia": {
     "pele": {"nome": "Pele", "de": [["d6aa92", "b08274"]]},
     "cor_pelo": {"nome": "Cor da pele de urso", "de": [["6a5248", "503c38"], ["967a64", "7a6052"]]},
-    "olhos": {"nome": "Olhos", "de": [["362e3a", "7c7480"]], "opcoes": [["escuro", "Escuros", "362e3a"], ["azul", "Azuis", "3c6a9c"], ["verde", "Verdes", "4a7a4c"]]}
+    "olhos": {"nome": "Olhos", "de": [["362e3a", "7c7480"]], "opcoes": [["escuro", "Escuros", "362e3a"], ["azul", "Azuis", "3c6a9c"], ["verde", "Verdes", "4a7a4c"]]},
+    "pele_bicho": {"nome": "Pele de bicho", "peca": true, "de": [], "opcoes": [["urso", "Urso"], ["lobo", "Lobo"], ["javali", "Javali"], ["bisao", "Bisão"]]}
    }
   },
   "aurino": {
@@ -344,7 +368,8 @@
    "varia": {
     "pele": {"nome": "Pele", "de": [["a8765c", "80564c"]]},
     "cor_luz": {"nome": "Cor da luz", "de": [["ffe88a", "f0c45c"], ["fff0aa"]]},
-    "olhos": {"nome": "Olhos", "de": [["ffe082", "ffffc8"]], "opcoes": [["ouro", "Ouro", "ffe082"], ["prata", "Prata", "dce4ec"], ["ciano", "Ciano", "84dce4"]]}
+    "olhos": {"nome": "Olhos", "de": [["ffe082", "ffffc8"]], "opcoes": [["ouro", "Ouro", "ffe082"], ["prata", "Prata", "dce4ec"], ["ciano", "Ciano", "84dce4"]]},
+    "aro": {"nome": "Luz", "peca": true, "de": [], "opcoes": [["sol", "Sol"], ["aneis", "Anéis"], ["leque", "Leque"], ["estrela", "Estrela"]]}
    }
   }
  },

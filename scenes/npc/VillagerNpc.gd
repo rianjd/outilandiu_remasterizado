@@ -126,7 +126,7 @@ func _body_height() -> float:
 # elemento usa a folha do 1º estágio no elemento da vila.
 static func look_of(d: NpcDef, elem: String) -> Dictionary:
 	var body := str(d.look.get("body", "dude"))
-	var app := SpeciesConfig.npc_appearance(body, d.sex, d.look, d.id, d.mora_com)   # fixo por NPC
+	var app := SpeciesConfig.npc_appearance(body, d.sex, d.look, d.id, d.mora_com, d.parentes)   # fixo por NPC
 	var equip := ItemConfig.cabe(d.look.get("equip", {}), body)
 	var bid := SpeciesConfig.body_id(body, 1, elem, app.outfit, equip)
 	if not SpriteLibrary.exists(bid):

@@ -2850,6 +2850,15 @@ DRACO_CLOTH = {   # tecido por elemento (o vermelho do fogo é o da referência)
 }
 
 
+def draco_chifres(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    for side in (-1, 1):            # chifres grossos na base, curvam para fora e voltam na ponta
+        pts = [(side * r * 0.42, hy + r * 0.72, -r * 0.1), (side * r * 0.68, hy + r * 1.02, -r * 0.15),
+               (side * r * 0.74, hy + r * 1.36, -r * 0.2), (side * r * 0.6, hy + r * 1.62, -r * 0.2)]
+        for k, rad in enumerate((1.15, 0.85, 0.5)):
+            rig.capsule(pts[k], pts[k + 1], rad, pal["horn"], head_off=0.2 + k * 0.01, group="horn%d" % side)
+
+
 def draco_parts(rig, pose):
     o, pal = rig.o, rig.o["pal"]
     r = o["head_r"]
@@ -2860,11 +2869,6 @@ def draco_parts(rig, pose):
                   add(base, (0, -r * 0.28, 0))], pal["skin"], bias=-0.05, group="ear%d" % side)
         rig.poly([add(base, (0, r * 0.05, 0)), add(base, (side * r * 0.7, r * 0.3, -r * 0.15)),
                   add(base, (0, -r * 0.28, 0))], (pal["skin"][1], pal["skin"][1]), bias=-0.04, group="ear%d" % side)
-    for side in (-1, 1):            # chifres grossos na base, curvam para fora e voltam na ponta
-        pts = [(side * r * 0.42, hy + r * 0.72, -r * 0.1), (side * r * 0.68, hy + r * 1.02, -r * 0.15),
-               (side * r * 0.74, hy + r * 1.36, -r * 0.2), (side * r * 0.6, hy + r * 1.62, -r * 0.2)]
-        for k, rad in enumerate((1.15, 0.85, 0.5)):
-            rig.capsule(pts[k], pts[k + 1], rad, pal["horn"], head_off=0.2 + k * 0.01, group="horn%d" % side)
     tz = o["torso"][2]              # cauda: sai de trás e chicoteia de um lado para o outro
     t = pose.get("tail_t", 0.0)
     amp = pose.get("tail_amp", 1.6)
@@ -2908,11 +2912,34 @@ def draco_evo_parts(rig, pose):
                 b = (side * r * (0.3 + 0.25 * k), hy + r * (0.55 + 0.1 * k), r * 0.8)
                 rig.poly([add(b, (-0.5, 0, 0)), add(b, (0.5, 0, 0)), add(b, (side * 0.3, 1.4, 0.3))],
                          pal["horn"], bias=2.0, group="fspike%d" % side, shade=False)
+    for k in range(ev["spikes"]):   # espinhos nas costas
+        tz = o["torso"][2]
+        base = (0, o["shoulder"][1] - 1.3 * k + pose.get("bob", 0.0), -tz * 0.95)
+        rig.poly([add(base, (-0.6, 0, 0)), add(base, (0.6, 0, 0)), add(base, (0, 0.9, -1.4))],
+                 pal["horn"], bias=-0.2, group="spike")
+    glow = o["elem"][1]             # brasas: peito, ombros e (adulto) joelhos
+    ty, sh, tz = o["torso_y"] + pose.get("bob", 0.0), o["shoulder"], o["torso"][2]
+    pts = [(-1.0, ty + 1.2, tz * 0.95), (1.2, ty + 0.4, tz * 0.95),
+           (-sh[0] - 0.3, sh[1] + pose.get("bob", 0.0), 0.6), (sh[0] + 0.3, sh[1] + pose.get("bob", 0.0), 0.6)]
+    if ev["glow"] > 1:
+        pts += [(0.2, ty - 1.4, tz * 0.95)]
+    rig.dots(pts, glow, bias=1.5)
+
+
+def draco_chifre_longo(rig, pose):
+    ev, pal, r, hy = rig.o["evo"], rig.o["pal"], rig.o["head_r"], rig.head_c[1]
     for side in (-1, 1):            # chifre continua da ponta do de base, curvando para trás
         tip = (side * r * 0.6, hy + r * 1.62, -r * 0.2)
         pts = [tip, (side * r * 0.48, hy + r * 1.9, -r * 0.45), (side * r * 0.3, hy + r * 2.1, -r * 0.8)]
         for k in range(ev["horn_ext"]):
             rig.capsule(pts[k], pts[k + 1], (0.45, 0.32)[k], pal["horn"], head_off=0.24 + k * 0.01, group="horn%d" % side)
+
+
+ASA_MORCEGO = ((5.0, 4.6), ((12.5, 6.2), (11.5, -1.8), (7.5, -4.6)), ((8.6, 2.0), (7.2, -0.8), (4.0, -1.4)))     # pulso, pontas dos dedos, recortes
+
+
+def draco_asas(rig, pose, corte=ASA_MORCEGO):
+    o, pal, ev = rig.o, rig.o["pal"], rig.o["evo"]
     flap = pose.get("flap", pose.get("bob", 0.0) * 9.0)    # asas batem de leve no ritmo do passo
     wk, sh, tz = ev["wing_k"], o["shoulder"], o["torso"][2]
     for side in (-1, 1):
@@ -2921,10 +2948,9 @@ def draco_evo_parts(rig, pose):
         outv = (side * math.cos(spread), 0.0, -math.sin(spread))
         W = lambda u, v: add(root, mul(outv, u * wk), (0, v * wk, 0))
         # morcego pontudo: pulso no alto, 3 dedos terminando em ponta, membrana recortada entre eles
-        wrist, fingers = W(5.0, 4.6), [W(12.5, 6.2), W(11.5, -1.8), W(7.5, -4.6)]
+        wrist, fingers, scal = W(*corte[0]), [W(*p) for p in corte[1]], [W(*p) for p in corte[2]]
         # membrana em painéis entre os dedos, um tom por painel, com uma veia no meio de cada
-        scal = [W(8.6, 2.0), W(7.2, -0.8), W(4.0, -1.4)]
-        panels = [[wrist, W(5.6, 6.6), W(6.4, 5.0), fingers[0], scal[0], fingers[1]],
+        panels = [[wrist, W(corte[0][0] + 0.6, corte[0][1] + 2.0), W(corte[0][0] + 1.4, corte[0][1] + 0.4), fingers[0], scal[0], fingers[1]],
                   [wrist, fingers[1], scal[1], fingers[2]],
                   [wrist, fingers[2], scal[2], W(2.4, -3.8), W(1.4, -1.2), root]]
         mem = pal["wing"]
@@ -2937,17 +2963,6 @@ def draco_evo_parts(rig, pose):
         rig.capsule(root, wrist, 0.55, pal["horn"], bias=2.6, group="wing%d" % side)
         for f, rad in zip(fingers, (0.42, 0.36, 0.32)):
             rig.capsule(wrist, f, rad, pal["horn"], bias=2.6, group="wing%d" % side)
-    for k in range(ev["spikes"]):   # espinhos nas costas
-        base = (0, sh[1] - 1.3 * k + pose.get("bob", 0.0), -tz * 0.95)
-        rig.poly([add(base, (-0.6, 0, 0)), add(base, (0.6, 0, 0)), add(base, (0, 0.9, -1.4))],
-                 pal["horn"], bias=-0.2, group="spike")
-    glow = o["elem"][1]             # brasas: peito, ombros e (adulto) joelhos
-    ty = o["torso_y"] + pose.get("bob", 0.0)
-    pts = [(-1.0, ty + 1.2, tz * 0.95), (1.2, ty + 0.4, tz * 0.95),
-           (-sh[0] - 0.3, sh[1] + pose.get("bob", 0.0), 0.6), (sh[0] + 0.3, sh[1] + pose.get("bob", 0.0), 0.6)]
-    if ev["glow"] > 1:
-        pts += [(0.2, ty - 1.4, tz * 0.95)]
-    rig.dots(pts, glow, bias=1.5)
 
 
 def _dark(c, k):
@@ -2967,7 +2982,7 @@ def draco(stage=1, element="fogo"):
         o["pal"].update(skin=skin, horn=horn, pants=skin[:2], wing=ramp(_dark(skin[0], 0.1), _dark(skin[1], 0.3)),
                         boots=ramp(skin[1], _dark(skin[1], 0.25)))
         o["garments"] = [g if g["kind"] != "capuz_aberto" else dict(g, kind="capa", rh=0.95, hem=0.65) for g in o["garments"]]
-        o["extras"] = (draco_evo_parts,) + tuple(o["extras"])
+        o["extras"] = (draco_evo_parts, draco_chifre_longo, draco_asas) + tuple(o["extras"])
         o["evo"] = ev
         b = ev["bulk"]              # mais forte: tronco, ombros e membros mais grossos
         o.update(shoulder=(o["shoulder"][0] * b, o["shoulder"][1]), arm_r=o["arm_r"] * b,
@@ -2981,7 +2996,7 @@ def draco(stage=1, element="fogo"):
            "boots": ramp(DRACO_SKIN[1], (50, 36, 50)), "horn": DRACO_HORN, "eye": (100, 22, 32)}
     post = (lambda im: horn_shadow(im, DRACO_HORN, DRACO_SKIN),
             lambda im: neck_shadow(im, DRACO_SKIN, cloth, chin=True))
-    return Rig(pal=pal, extras=(draco_parts, garments), flat=True, side_diag=True, hair_style=None,
+    return Rig(pal=pal, extras=(draco_parts, draco_chifres, garments), flat=True, side_diag=True, hair_style=None,
                eye_h=0.02, eye_sep=0.43, eye_l_dx=-1, head_r=5.2, head_ky=0.86, head_split=0.2,
                hand_bias=2.0, arm_fwd=28, arm_open=-7, cloth_amp=1.8, post=post,
                elem=ELEMENTS[element], elem_name=element, body_cast=breath,
@@ -3182,7 +3197,7 @@ def hock_legs(rig, pose):
         rig.ellipsoid((x, 0.75 + lift, stride + 1.0), (1.3, 0.75, 1.5), pal["boots"], bias=0.05)
 
 
-def beast_head(rig, pose):
+def beast_ears(rig, pose):
     o, pal = rig.o, rig.o["pal"]
     r, hy = o["head_r"], rig.head_c[1]
     then = pose.get("late", lambda s: pose)
@@ -3203,6 +3218,14 @@ def beast_head(rig, pose):
         if rig.facing_cam((0, 0, 1)) > 0.05:
             rig.poly([_lerp(base, tip, 0.2) [:2] + (0.9,), add(_lerp(base, tip, 0.2), (side * 1.1, -0.1, 0.8)), add(_lerp(base, tip, 0.72), (0, 0, 0.6)),
                       add(_lerp(base, tip, 0.2), (-side * 0.7, 0.2, 0.8))], pal["ear"], head_off=0.25, group=g, shade=False)
+    for k in range(5):                                          # crina: do alto da cabeça à nuca
+        phi = math.radians(8 + 27 * k)
+        rig.ellipsoid((0, hy + r * 0.9 * math.cos(phi), -r * 0.98 * math.sin(phi)), (r * (0.2 + 0.03 * k), r * 0.26, r * 0.26),
+                      pal["tip"], head_off=0.05, group="mane")
+
+
+def beast_head(rig, pose):
+    pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
     for side in (-1, 1):                                        # tufos da bochecha
         rig.poly([(side * r * 0.9, hy - r * 0.02, 0.1), (side * r * 0.5, hy - r * 0.86, 0.6), (side * r * 1.2, hy - r * 0.72, -0.2)],
                  pal["skin"], head_off=0.02, group="cheek%d" % side)
@@ -3210,10 +3233,6 @@ def beast_head(rig, pose):
     rig.ellipsoid((0, hy - r * 0.5, r * 0.74), (r * 0.5, r * 0.34, r * 0.62), pal["muzzle"], head_off=0.1, group="muzzle")
     if rig._face_visible():
         rig.capsule((-0.4, hy - r * 0.3, r * 1.3), (0.4, hy - r * 0.3, r * 1.3), 0.5, pal["nose"], head_off=0.3, group="nose", shade=False)
-    for k in range(5):                                          # crina: do alto da cabeça à nuca
-        phi = math.radians(8 + 27 * k)
-        rig.ellipsoid((0, hy + r * 0.9 * math.cos(phi), -r * 0.98 * math.sin(phi)), (r * (0.2 + 0.03 * k), r * 0.26, r * 0.26),
-                      pal["tip"], head_off=0.05, group="mane")
 
 
 def chain(rig, pose, root, n, seg, yaw, pitch, lag=0.05, amp=26.0):
@@ -3334,6 +3353,10 @@ def bird_head(rig, pose):
             e, px = (side * r * 0.43, hy - r * 0.02, r * 0.92), 1.0 / RES
             rig.dots([add(e, (0, px, 0)), add(e, (side * px, px, 0)), add(e, (side * px, 0, 0)), add(e, (side * 2 * px, 0, 0))],
                      pal["tip"][0], head_off=0.2)
+
+
+def crista_leque(rig, pose):
+    o, pal, r, hy = rig.o, rig.o["pal"], rig.o["head_r"], rig.head_c[1]
     then = pose.get("late", lambda s: pose)
     back = 0.03 * then(0.06).get("lean", 0.0) + 0.5 * pose.get("cloth", (0.05, 0, 0, 0))[0]
     for k, (dx, L) in enumerate(((-0.62, 3.8), (0.62, 3.8), (-0.3, 5.0), (0.3, 5.0), (0.0, 6.2))):      # crista: cinco penas em leque
@@ -3356,7 +3379,7 @@ def vultari(stage=1, element=None, look="gaviao"):
     p = VULTARI[look]
     pal = {"skin": p["skin"], "wing": p["wing"], "tip": p["tip"], "bar": p["bar"], "face": p["face"], "beak": p["beak"], "leg": p["beak"], "chest": p["face"], "scarf": p["scarf"],
            "shirt": p["cloth"], "sleeve": p["skin"], "pants": p["skin"], "boots": p["beak"], "belt": ramp((110, 86, 52), (77, 52, 46)), "eye": (34, 30, 44)}
-    return Rig(pal=pal, sid="vultari", peca=1.0, lower=bird_legs, extras=(wing_arms, bird_tail, bird_head, scarf), head_r=4.5, eye_h=-0.02, **MOLDE)
+    return Rig(pal=pal, sid="vultari", peca=1.0, lower=bird_legs, extras=(wing_arms, bird_tail, bird_head, crista_leque, scarf), head_r=4.5, eye_h=-0.02, **MOLDE)
 
 
 # ─── Espécies jogáveis dos pontos de nascimento ──────────────────────────────
@@ -3509,11 +3532,15 @@ def shell_plates(rig, pose):
         rig.capsule(_lerp(h, e, 0.45), _lerp(h, e, 0.85), o["arm_r"] + 0.15, pal["shell"], bias=0.9, group="arm%d" % side)
 
 
-def horned_dome(rig, pose):
-    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+def shell_dome(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
     dome = rig.ellipsoid((0, hy + r * 0.24, -r * 0.14), (r * 1.08, r * 0.96, r * 1.06), pal["shell"], head_off=0.02, group="dome")
     if rig._face_visible():
         dome.minus = (rig.P((0, hy - r * 0.5, r * 0.62)), r * 0.86, r * 0.72)
+
+
+def tres_chifres(rig, pose):
+    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
 
     def horn(a, b, tip, radii, group, off):
         curve(rig, a, _lerp(a, b, k), _lerp(a, tip, k), radii, pal["horn"], group=group, head_off=off)
@@ -3590,12 +3617,12 @@ RESIN_DROPS = ((-28, 0.46), (-88, -0.95), (90, -0.4), (-128, -0.45), (126, -1.2)
 RESIN_FRINGE = ((-0.66, 0.3), (-0.1, 0.42), (0.46, 0.26))      # mechas da testa: (lado, até onde descem)
 
 
-def resin_hair(rig, pose):
+def resin_hair(rig, pose, gotas=RESIN_DROPS, franja=RESIN_FRINGE, broto=True):
     r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
     res = pal["resin"]
     dome = rig.ellipsoid((0, hy + r * 0.34, -r * 0.16), (r * 1.12, r * 1.02, r * 1.1), res, head_off=0.02, group="resin")
     hairline(rig, dome, -0.62, 0.8, 0.84)
-    for az, y in RESIN_DROPS:                                   # gotas de comprimento diferente em volta da cabeça
+    for az, y in gotas:                                   # gotas de comprimento diferente em volta da cabeça
         t = math.radians(az)
         d = (math.sin(t), 0.0, math.cos(t))
         a, b = (d[0] * r * 0.95, hy + r * 0.7, d[2] * r * 0.95), (d[0] * r * 1.02, hy + r * y, d[2] * r * 1.02)
@@ -3610,10 +3637,12 @@ def resin_hair(rig, pose):
         px = 1.0 / RES
         rig.dots([(0.3 + x * px, hy + r * 0.12 + y * px, -r) for x, y in ((-1, -1), (0, -1), (0, 0), (1, 0), (1, 1))], pal["bark"][1], head_off=0.35)
     if rig._face_visible():                                     # franja: a resina sai do topo e para em gota acima do olho
-        for x, y in RESIN_FRINGE:
+        for x, y in franja:
             a, b = (x * r * 0.5, hy + r * 1.02, r * 0.3), (x * r * 1.05, hy + r * y, r * 0.86)
             curve(rig, a, add(_lerp(a, b, 0.5), (0, 0.5, 0.9)), b, (1.5, 1.25, 0.8), (res[0], res[0]), group="resin", head_off=0.2)
             rig.ellipsoid(b, (1.15, 1.2, 1.0), res, head_off=0.22, group="resin")
+    if not broto:
+        return
     rig.ellipsoid((0, hy + r * 1.12, -r * 0.1), (r * 0.62, r * 0.42, r * 0.6), res, head_off=0.14, group="resin")       # olho d'água da resina
     top, sw = (0, hy + r * 1.38, -r * 0.1), swing(rig, pose, 0.07, 1.4)
     tip = add(top, (0, 2.3 * rig.o["peca"], 0), mul(sw, 0.5))
@@ -3707,11 +3736,15 @@ def shard(rig, a, b, w, pal, **kw):
 ICE_CROWN = ((0, 0.62, 0.1, 5.4, 1.35), (-26, 0.6, -0.1, 4.6, 1.25), (26, 0.6, -0.1, 4.6, 1.25), (-54, 0.58, -0.3, 3.8, 1.15), (54, 0.58, -0.3, 3.8, 1.15))
 
 
-def ice_crown(rig, pose):
+def ice_cap(rig, pose):
     r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
     cap = rig.ellipsoid((0, hy + r * 0.34, -r * 0.18), (r * 1.05, r * 0.88, r * 1.04), (pal["ice"][1], pal["deep"][0]), head_off=0.02, group="icecap")
     if rig._face_visible():
         cap.minus = (rig.P((0, hy - r * 0.4, r * 0.62)), r * 0.86, r * 0.8)
+
+
+def ice_crown(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
     for k, (ang, k0, z, L, w) in enumerate(ICE_CROWN):          # leque de pé, da testa às têmporas
         L *= rig.o["peca"]
         t = math.radians(ang)
@@ -3950,15 +3983,22 @@ def rocha_corpo(rig, pose):
 
 
 # Ignari: brasa por baixo da pele. O alto da cabeça é fogo e a pele racha em linha de lava.
-def chama(rig, pose):
+def brasa_cabeca(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    base = rig.ellipsoid((0, hy + r * 0.36, -r * 0.14), (r * 1.08, r * 0.86, r * 1.06), (pal["fogo"][1],) * 2, head_off=0.02, group="chama")
+    hairline(rig, base, -0.52, 0.84, 0.8)
+
+
+LINGUAS = (((-1.05, 0.1), (-1.3, 0.75), (-1.02, 1.5), (-0.78, 0.95), (-0.5, 1.75), (-0.42, 2.25), (0.0, 1.7), (0.3, 2.75), (0.52, 1.75), (0.72, 1.3), (1.1, 1.75), (1.02, 1.1), (1.24, 0.6), (1.04, 0.1), (0.7, 0.42), (0.3, 0.56), (-0.1, 0.46), (-0.6, 0.5)),
+           ((-0.86, 0.5), (-0.92, 0.95), (-0.55, 0.95), (-0.36, 1.6), (-0.05, 1.15), (0.24, 2.0), (0.42, 1.2), (0.78, 1.2), (0.86, 0.55), (0.3, 0.72), (-0.2, 0.62)),
+           ((-0.52, 0.72), (-0.3, 1.18), (0.0, 0.86), (0.18, 1.4), (0.34, 0.95), (0.52, 0.76), (0.1, 0.84)))
+
+
+def chama(rig, pose, linguas=LINGUAS):
+    """Três línguas uma dentro da outra (borda, fogo, miolo), em raios da cabeça."""
     r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
     sw, fase = swing(rig, pose, 0.08, 1.6), math.cos(pose.get("breath", 0.0))
     tras = not rig._face_visible()
-    base = rig.ellipsoid((0, hy + r * 0.36, -r * 0.14), (r * 1.08, r * 0.86, r * 1.06), (pal["fogo"][1],) * 2, head_off=0.02, group="chama")
-    hairline(rig, base, -0.52, 0.84, 0.8)
-    linguas = (((-1.05, 0.1), (-1.3, 0.75), (-1.02, 1.5), (-0.78, 0.95), (-0.5, 1.75), (-0.42, 2.25), (0.0, 1.7), (0.3, 2.75), (0.52, 1.75), (0.72, 1.3), (1.1, 1.75), (1.02, 1.1), (1.24, 0.6), (1.04, 0.1), (0.7, 0.42), (0.3, 0.56), (-0.1, 0.46), (-0.6, 0.5)),
-               ((-0.86, 0.5), (-0.92, 0.95), (-0.55, 0.95), (-0.36, 1.6), (-0.05, 1.15), (0.24, 2.0), (0.42, 1.2), (0.78, 1.2), (0.86, 0.55), (0.3, 0.72), (-0.2, 0.62)),
-               ((-0.52, 0.72), (-0.3, 1.18), (0.0, 0.86), (0.18, 1.4), (0.34, 0.95), (0.52, 0.76), (0.1, 0.84)))
     for i, (pts, cor) in enumerate(zip(linguas, (pal["fogo"][1], pal["fogo"][0], pal["miolo"][0]))):
         q = []
         for j, (x, y) in enumerate(pts):                        # quanto mais alto, mais a ponta atrasa e treme
@@ -4030,15 +4070,19 @@ CACOS = (((-1.0, 1.12), ((-1.5, -1.0), (-1.8, 0.9), (-0.3, 1.9), (1.0, 0.6), (0.
          ((1.36, 0.5), ((-0.6, -0.8), (-0.7, 0.8), (0.5, 1.0), (1.0, -0.2))))
 
 
-def cacos(rig, pose):
-    r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
+def casco_partido(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
     casco, luz = pal["casco"], pal["luz"]
     cap = rig.ellipsoid((0, hy + r * 0.24, -r * 0.14), (r * 1.08, r * 0.94, r * 1.06), casco, head_off=0.02, group="casco")
     hairline(rig, cap, -0.52, 0.82, 0.76)
     q = lambda pts: [(x * r, y * r) for x, y in pts]
     placa(rig, (0, hy, 0), q(((-0.92, 0.62), (-0.7, 1.05), (-0.36, 1.0), (-0.1, 1.36), (0.2, 1.02), (0.5, 1.18), (0.66, 0.86), (0.98, 0.66), (0.5, 0.56), (0.1, 0.78), (-0.4, 0.5))), (luz[0],), head_off=0.2, group="luz")
     placa(rig, (0, hy, 0), q(((-0.6, 0.74), (-0.34, 0.86), (-0.08, 1.1), (0.16, 0.9), (0.5, 0.92), (0.5, 0.72), (0.1, 0.86), (-0.36, 0.66))), (luz[1],), head_off=0.21, group="luz")
-    for i, ((x, y), pts) in enumerate(CACOS):                   # cada caco paira com o seu próprio atraso
+
+
+def cacos(rig, pose, lista=CACOS):
+    r, hy, k, casco = rig.o["head_r"], rig.head_c[1], rig.o["peca"], rig.o["pal"]["casco"]
+    for i, ((x, y), pts) in enumerate(lista):                   # cada caco paira com o seu próprio atraso
         sw = swing(rig, pose, 0.05 + 0.02 * i, 0.7 + 0.1 * i)
         paira = 0.3 * math.cos(pose.get("breath", 0.0) + i)
         c = (0, hy, 0)
@@ -4088,6 +4132,14 @@ def veu(rig, pose):
         rig.poly([_lerp(a, d, 0.88), _lerp(b, c, 0.88), c, d], (hem[1] if cor == v[1] else hem[0],) * 2, group="veu", shade=False).depth = rig.head_depth + 3.3 + 0.1 * see
 
 
+def bordado(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    if rig._face_visible():                                     # olho fechado bordado no véu: o único sinal de rosto
+        px, e = 1.0 / RES, (0, hy - r * 0.4, r * 1.4)
+        rig.dots([add(e, (x * px, y * px, 0)) for x, y in ((-4, 1), (-3, 0), (-2, -1), (-1, -1), (0, -1), (1, -1), (2, -1), (3, 0), (4, 1), (-4, -1), (-2, -2), (-2, -3), (0, -2), (0, -3), (2, -2), (2, -3), (4, -1))], pal["barra"][0])
+        rig.out[-1].depth = rig.head_depth + 3.45
+
+
 def disco(rig, pose):
     r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
     c = (0, hy + r * 0.72, 0)
@@ -4099,18 +4151,10 @@ def disco(rig, pose):
     copa.depth = aba.depth + 0.01
     no = rig.ellipsoid(add(c, (0, r * 0.74, 0)), (0.85, 0.85, 0.85), (pal["barra"][0],) * 2, group="copa", shade=False)
     no.depth = aba.depth + 0.02
-    if rig._face_visible():                                     # olho fechado bordado no véu: o único sinal de rosto
-        m = pal["barra"][0]
-        px, e = 1.0 / RES, (0, hy - r * 0.4, r * 1.4)
-        rig.dots([add(e, (x * px, y * px, 0)) for x, y in ((-4, 1), (-3, 0), (-2, -1), (-1, -1), (0, -1), (1, -1), (2, -1), (3, 0), (4, 1), (-4, -1), (-2, -2), (-2, -3), (0, -2), (0, -3), (2, -2), (2, -3), (4, -1))], m)
-        rig.out[-1].group = "bordado"
-        for sh in rig.out:
-            if sh.group == "bordado":
-                sh.depth = rig.head_depth + 3.45
 
 
 # Brennan: clã do couro. Chapéu de aba, poncho de couro com franja e a tenda enrolada nas costas.
-def chapeu_couro(rig, pose):
+def lenco_couro(rig, pose):
     r, hy, pal, sw = rig.o["head_r"], rig.head_c[1], rig.o["pal"], swing(rig, pose, 0.06, 1.0)
     nuca = rig.ellipsoid((0, hy + r * 0.22, -r * 0.14), (r * 1.06, r * 0.94, r * 1.04), pal["lenco"], head_off=0.02, group="lenco")
     hairline(rig, nuca, -0.45, 0.82, 0.76)
@@ -4122,6 +4166,10 @@ def chapeu_couro(rig, pose):
     for side in (-1, 1) if rig.facing_cam((0, 0, -1)) > 0 else ():       # pontas do nó, na nuca
         a = (side * r * 0.5, hy - r * 0.4, -r * 0.9)
         curve(rig, a, add(a, (side * 0.6, -1.6, -0.6)), add(a, (side * 1.1, -4.0, -0.6), mul(sw, 2.0)), (1.0, 1.1, 0.5), pal["lenco"], group="ponta%d" % side, head_off=0.12)
+
+
+def chapeu_couro(rig, pose):
+    r, hy, pal, sw = rig.o["head_r"], rig.head_c[1], rig.o["pal"], swing(rig, pose, 0.06, 1.0)
     c = (0, hy + r * 0.56, 0)
     aba = rig.ellipsoid(c, (r * 1.62, r * 0.24, r * 1.46), pal["couro"], group="chapeu")
     aba.depth = rig.head_depth + 0.6
@@ -4169,22 +4217,14 @@ def fardo(rig, pose):
 
 
 # Marechal: sangue de gigante. Uma cabeça mais alto, ombro de porta e pele de urso inteira por cima.
-def pele_urso(rig, pose):
+def cara_urso(rig, pose):
     r, hy, pal, k = rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o["peca"]
     p = pal["pelo"]
-    dome = rig.ellipsoid((0, hy + r * 0.34, -r * 0.14), (r * 1.2, r * 1.04, r * 1.14), p, head_off=0.02, group="urso")
-    hairline(rig, dome, -0.5, 0.8, 0.84)
     for side in (-1, 1):
         c = add((side * r * 0.86 * k, hy + r * 1.12 * k, -0.2), swing(rig, pose, 0.05, 0.4))
         rig.ellipsoid(c, (1.75, 1.75, 0.9), p, head_off=0.15, group="orelha%d" % side)
         if rig._face_visible():
             rig.ellipsoid(add(c, (0, -0.2, 0.6)), (0.85, 0.85, 0.4), (pal["focinho"][1],) * 2, head_off=0.17, group="orelha%d" % side, shade=False)
-        a = (side * r * 1.0, hy + r * 0.1, 0.1)                # a pele desce dos dois lados do rosto
-        curve(rig, a, add(a, (side * 0.4, -r * 0.6, 0)), add(a, (side * 0.1, -r * 1.25, 0.4)), (1.5, 1.7, 1.1), p, group="aba%d" % side, head_off=0.08)
-    if rig.facing_cam((0, 0, -1)) > 0:                          # nas costas a pele desce inteira, com o rabo de tufos
-        for x, L, w in ((-0.62, 2.2, 1.7), (0.62, 2.0, 1.7), (-0.24, 2.7, 1.8), (0.28, 2.55, 1.8)):
-            a = (x * r, hy + r * 0.1, -r * 0.9)
-            curve(rig, a, add(a, (0, -r * L * 0.5, -0.8)), add(a, (x, -r * L, 0), swing(rig, pose, 0.07, 1.0)), (w, w * 1.05, 0.7), (p[1 if x > 0.5 or x == -0.24 else 0],) * 2, group="urso", head_off=0.12)
     if rig._face_visible():                                     # focinho do urso na testa, dentes à mostra
         rig.ellipsoid((0, hy + r * 0.86, r * 0.86), (r * 0.5, r * 0.32, r * 0.5), (pal["focinho"][0],) * 2, head_off=0.24, group="focinho", shade=False)
         rig.ellipsoid((0, hy + r * 1.02, r * 1.24), (1.0, 0.62, 0.6), (pal["nariz"][0],) * 2, head_off=0.28, group="focinho", shade=False)
@@ -4192,6 +4232,21 @@ def pele_urso(rig, pose):
             rig.dots([(side * r * 0.56, hy + r * 1.02, r * 0.74)], pal["nariz"][0], head_off=0.27)
             a = (side * r * 0.36, hy + r * 0.64, r * 0.94)
             rig.poly([add(a, (-0.6, 0.2, 0)), add(a, (0.6, 0.2, 0)), add(a, (0, -1.25, 0))], (pal["dente"][0],) * 2, head_off=0.26, group="dente%d" % side, shade=False)
+
+
+def pele_urso(rig, pose):
+    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
+    p = pal["pelo"]
+    dome = rig.ellipsoid((0, hy + r * 0.34, -r * 0.14), (r * 1.2, r * 1.04, r * 1.14), p, head_off=0.02, group="urso")
+    hairline(rig, dome, -0.5, 0.8, 0.84)
+    for side in (-1, 1):
+        a = (side * r * 1.0, hy + r * 0.1, 0.1)                # a pele desce dos dois lados do rosto
+        curve(rig, a, add(a, (side * 0.4, -r * 0.6, 0)), add(a, (side * 0.1, -r * 1.25, 0.4)), (1.5, 1.7, 1.1), p, group="aba%d" % side, head_off=0.08)
+    if rig.facing_cam((0, 0, -1)) > 0:                          # nas costas a pele desce inteira, com o rabo de tufos
+        for x, L, w in ((-0.62, 2.2, 1.7), (0.62, 2.0, 1.7), (-0.24, 2.7, 1.8), (0.28, 2.55, 1.8)):
+            a = (x * r, hy + r * 0.1, -r * 0.9)
+            curve(rig, a, add(a, (0, -r * L * 0.5, -0.8)), add(a, (x, -r * L, 0), swing(rig, pose, 0.07, 1.0)), (w, w * 1.05, 0.7), (p[1 if x > 0.5 or x == -0.24 else 0],) * 2, group="urso", head_off=0.12)
+    if rig._face_visible():
         risco(rig, [(-r * 0.66, hy - r * 0.62, r * 0.74), (r * 0.66, hy - r * 0.62, r * 0.74)], pal["tinta"][0], 0.42, head_off=0.12, group="tinta")      # faixa azul no rosto
 
 
@@ -4392,24 +4447,24 @@ POVO_PARTS = {      # as peças de cada povo, e o que muda no Rig
     "ribeirino": dict(head_r=4.5, arm_len=4.5, arm_r=1.15, leg_r=1.35, extras=(newt_tail, newt_gills, lambda rig, pose: face_mask(rig, "belly"), vest,
                       marks([("head", -0.3, 0.8, 0.45), ("head", 0.42, 0.72, 0.3), ("head", 0.1, 0.55, -0.85), ("head", -0.5, 0.2, -0.85), ("head", 0.45, -0.1, -0.88)], "mark", 0.8))),
     "salino": dict(head_r=4.5, arm_len=4.5, arm_r=1.15, leg_r=1.35, extras=(shark_tail, fin_ears, sail_fin, lambda rig, pose: face_mask(rig, "belly", -0.54, 0.34), vest)),
-    "cauri": dict(head_r=4.6, peca=0.86, torso=(3.8, 3.2, 2.6), shoulder=(3.35, 9.6), arm_r=1.3, arm_len=4.4, hip_x=1.7, leg_r=1.5, extras=(beetle_shell, shell_plates, horned_dome)),
+    "cauri": dict(head_r=4.6, peca=0.86, torso=(3.8, 3.2, 2.6), shoulder=(3.35, 9.6), arm_r=1.3, arm_len=4.4, hip_x=1.7, leg_r=1.5, extras=(beetle_shell, shell_plates, shell_dome, tres_chifres)),
     "verdanos": dict(head_r=4.5, alto=0.7, peca=0.82, arm_len=4.7, extras=(leaf_mantle, leaf_mane, antlers)),
     "ambaro": dict(head_r=4.6, arm_r=1.15, leg_r=1.35, extras=(apron, bark_shoulders, resin_hair)),
     "cinzento": dict(head_r=4.5, peca=0.88, arm_len=4.6, extras=(torn_cape, bat_ears, night_mask)),
-    "glaciani": dict(head_r=4.6, alto=0.4, peca=0.85, torso=(3.7, 3.1, 2.5), shoulder=(3.2, 9.6), arm_r=1.2, arm_len=4.5, leg_r=1.4, hip_x=1.6, extras=(fur_collar, ice_shoulders, ice_crown)),
-    "ferano": dict(head_r=4.5, arm_r=1.2, arm_len=4.6, extras=(beast_tail, beast_head, vest), lower=hock_legs, ear="point", eye_h=0.08, elem=CLAW),
+    "glaciani": dict(head_r=4.6, alto=0.4, peca=0.85, torso=(3.7, 3.1, 2.5), shoulder=(3.2, 9.6), arm_r=1.2, arm_len=4.5, leg_r=1.4, hip_x=1.6, extras=(fur_collar, ice_shoulders, ice_cap, ice_crown)),
+    "ferano": dict(head_r=4.5, arm_r=1.2, arm_len=4.6, extras=(beast_tail, beast_head, beast_ears, vest), lower=hock_legs, ear="point", eye_h=0.08, elem=CLAW),
     "lunari": dict(head_r=4.6, alto=0.4, peca=0.8, extras=(robe, silver_hair, moon_crest, marks([("body", -0.45, 0.25, 0.95), ("body", 0.45, -1.2, 1.1), ("body", -0.35, -1.7, 1.1)], "mark", 0.42))),
     "musgari": dict(head_r=4.5, arm_r=1.15, leg_r=1.35, arm_len=4.5, lower=pe_raiz, eye_h=-0.2, extras=(musgo_corpo, musgo_cabeca, cogumelos)),
     "pedrino": dict(head_r=4.5, alto=0.5, torso=(4.4, 3.5, 2.9), shoulder=(4.1, 9.8), arm_r=1.5, arm_len=4.9, leg_r=1.75, hip_x=1.9, extras=(saiote("saia", 10, barra=3.0), rocha_corpo, rocha_cabeca, cristais)),
-    "ignari": dict(head_r=4.5, arm_r=1.15, arm_len=4.5, leg_r=1.3, extras=(saiote("saia"), chama,
+    "ignari": dict(head_r=4.5, arm_r=1.15, arm_len=4.5, leg_r=1.3, extras=(saiote("saia"), brasa_cabeca, chama,
                    rachaduras("fenda", (((-0.86, 0.06, 0.6), (-0.6, -0.14, 0.86), (-0.7, -0.5, 0.74)), ((0.3, -0.94, 0.7), (0.4, -0.62, 0.84), (0.72, -0.5, 0.7)), ((-0.98, 0.0, -0.2), (-0.8, -0.4, -0.4)), ((0.98, -0.1, 0.0), (0.86, -0.5, -0.3))),
                               (((-0.5, 0.7, 0.8), (-0.1, 0.3, 1.02), (-0.3, -0.1, 1.0)), ((-0.1, 0.3, 1.02), (0.4, 0.2, 0.95)), ((0.4, 0.7, -0.8), (0.0, 0.3, -1.02), (0.3, -0.2, -0.98)))))),
     "ferrugem": dict(head_r=4.5, torso=(3.7, 3.2, 2.5), shoulder=(3.3, 9.6), arm_r=1.2, arm_len=4.5, leg_r=1.45, hip_x=1.65, eye_h=-0.16, extras=(canos, apron, chapas, cabeca_metal, engrenagens)),
-    "umbrali": dict(head_r=4.5, arm_len=4.7, extras=(farrapo, cacos,
+    "umbrali": dict(head_r=4.5, arm_len=4.7, extras=(farrapo, casco_partido, cacos,
                     rachaduras("fenda", (((0.16, 0.42, 0.9), (0.02, 0.1, 0.98), (0.2, -0.12, 0.98), (0.0, -0.4, 0.95)), ((0.0, -0.4, 0.95), (-0.36, -0.6, 0.85)),                                          ((-0.5, 0.5, -0.9), (-0.1, 0.1, -1.1), (-0.3, -0.4, -0.95)), ((-0.1, 0.1, -1.1), (0.45, -0.1, -0.95)))))),
-    "velados": dict(head_r=4.5, arm_len=4.6, extras=(robe, veu, disco)),
-    "brennan": dict(head_r=4.6, arm_r=1.15, leg_r=1.35, extras=(fardo, poncho, chapeu_couro)),
-    "marechal": dict(head_r=4.8, alto=2.4, torso=(4.9, 3.9, 3.0), shoulder=(4.7, 9.9), arm_r=1.65, arm_len=5.4, leg_r=1.9, hip_x=2.1, extras=(saiote("saia", 12, barra=3.4), manta_pelo, pele_urso, faixa_braco("tinta", 0.62, 0.68, 0.08))),
+    "velados": dict(head_r=4.5, arm_len=4.6, extras=(robe, veu, bordado, disco)),
+    "brennan": dict(head_r=4.6, arm_r=1.15, leg_r=1.35, extras=(fardo, poncho, lenco_couro, chapeu_couro)),
+    "marechal": dict(head_r=4.8, alto=2.4, torso=(4.9, 3.9, 3.0), shoulder=(4.7, 9.9), arm_r=1.65, arm_len=5.4, leg_r=1.9, hip_x=2.1, extras=(saiote("saia", 12, barra=3.4), manta_pelo, pele_urso, cara_urso, faixa_braco("tinta", 0.62, 0.68, 0.08))),
     "aurino": dict(head_r=4.5, alto=0.3, arm_len=4.6, extras=(aro, robe, tunica_ouro, touca, faixa_braco("marca", 0.45, 0.52, 0.06),
                    rachaduras("marca", (((0.0, -0.5, 0.95), (0.0, -0.74, 0.85)),)))),
 }
@@ -4455,6 +4510,190 @@ def povo(sid, look=None):
         o.update(leg_top=o["leg_top"] + up, torso_y=o["torso_y"] + up, head_y=o["head_y"] + up, shoulder=(o["shoulder"][0], o["shoulder"][1] + up))
         return Rig(pal=pal, sid=sid, **o)
     return make
+
+
+# Os outros animais dos feranos: mesmo corpo e roupa, outra cabeça, cauda e pelo. Pontos da
+# cabeça em raios dela, como em estilos.py.
+def cauda_bicho(n, seg, yaw, pitch, rad, aneis=(), ponta=99.0, cor="tip"):
+    """Cauda de n elos; aneis = (de, até) na cor tip; de ponta em diante, a cor da ponta."""
+    def fn(rig, pose):
+        o, pal = rig.o, rig.o["pal"]
+        root = (0, 5.0 + pose.get("bob", 0.0), -o["torso"][2] * 0.75)
+        wag = 9 * math.cos(pose.get("breath", 0.0))
+        pts = chain(rig, pose, root, n, seg, lambda k: yaw(k) + wag * k / n, pitch)
+        bands = [b for a, z in aneis for b in ((99, 99, a, pal["tip"], False), (99, 99, z, pal["skin"], False))]
+        rig.tube(pts, rad, pal["skin"], bias=-0.3, group="tail", bands=bands + [(99, 99, ponta, pal[cor], False)])
+    return fn
+
+
+def toco(cor, w=1.3, h=1.2, y=5.6):
+    """Cauda curta: um tufo só; cor = parte de baixo."""
+    def fn(rig, pose):
+        o, pal = rig.o, rig.o["pal"]
+        c = (0.5 * hip_sway(pose), y + pose.get("bob", 0.0), -o["torso"][2] * 1.05)
+        rig.ellipsoid(c, (w, h, 1.1), pal["skin"], group="tail")
+        rig.ellipsoid(add(c, (0, -0.55, -0.35)), (w * 0.75, h * 0.7, 0.9), pal[cor], group="tail")
+    return fn
+
+
+def focinho(alto, largo, comprido, nariz=0.4, y=-0.5):
+    """Focinho de bicho e o nariz na ponta dele (meia largura em raios da cabeça)."""
+    def fn(rig, pose):
+        pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
+        face_mask(rig, "cheek", -0.52, 0.32, 0.82)
+        rig.ellipsoid((0, hy + r * y, r * 0.74), (r * largo, r * alto, r * comprido), pal["muzzle"], head_off=0.1, group="muzzle")
+        if rig._face_visible():
+            z = r * (0.74 + 0.82 * comprido)
+            rig.capsule((-nariz, hy + r * (y + alto * 0.6), z), (nariz, hy + r * (y + alto * 0.6), z), 0.5, pal["nose"], head_off=0.3, group="nose", shade=False)
+    return fn
+
+
+def orelhas_cone(raiz, ponta, raio, corte=0.74):
+    """Orelha em pé, em cone, com a ponta escura e o miolo; deita na corrida."""
+    def fn(rig, pose):
+        o, pal = rig.o, rig.o["pal"]
+        r, hy = o["head_r"], rig.head_c[1]
+        back = 0.035 * max(-10.0, min(26.0, pose.get("late", lambda s: pose)(0.05).get("lean", 0.0)))
+        frente = rig.facing_cam((0, 0, 1)) > 0.05
+        for s in (-1, 1):
+            a = (s * r * raiz[0], hy + r * raiz[1], -0.1)
+            b = (s * r * (ponta[0] + 0.1 * back), hy + r * (ponta[1] - 0.25 * back), -0.4 - r * 0.42 * back)
+            for sh in rig.tube([a, _lerp(a, b, 0.5), b], [raio, raio * 0.7, 0.4], (pal["skin"][rig.facing_cam((0, 0, 1)) < 0],) * 2, group="ear%d" % s,
+                               bands=[(99, 99, math.dist(a, b) * corte, pal["tip"], False)]):
+                rig.on_head(sh, a, 0.2)
+            if frente:
+                q = _lerp(a, b, 0.2)
+                rig.poly([add(q, (-s * raio * 0.4, 0, 0.8)), add(q, (s * raio * 0.55, -0.1, 0.8)), add(_lerp(a, b, 0.7), (0, 0, 0.6))],
+                         pal["ear"], head_off=0.25, group="ear%d" % s, shade=False)
+    return fn
+
+
+def orelhas_folha(pts, raios):
+    """Orelha comprida para o lado (cervo) ou caída (javali)."""
+    def fn(rig, pose):
+        pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
+        sw = swing(rig, pose, 0.06, 0.6)
+        for s in (-1, 1):
+            q = [add((s * x * r, hy + y * r, z * r), mul(sw, i / 2)) for i, (x, y, z) in enumerate(pts)]
+            curve(rig, *q, raios, (pal["skin"][rig.facing_cam((0, 0, 1)) < 0],) * 2, head_off=0.12, group="ear%d" % s)
+            if rig._face_visible():
+                rig.capsule(add(_lerp(q[0], q[1], 0.7), (0, -0.1, 0.7)), add(_lerp(q[1], q[2], 0.35), (0, -0.1, 0.7)), raios[1] * 0.42, (pal["ear"][0],) * 2, head_off=0.2, group="ear%d" % s, shade=False)
+    return fn
+
+
+def orelhas_redondas(rig, pose):
+    pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
+    for s in (-1, 1):
+        c = add((s * r * 0.74, hy + r * 0.78, -0.3), swing(rig, pose, 0.05, 0.3))
+        rig.ellipsoid(c, (1.6, 1.6, 0.8), pal["skin"], head_off=0.1, group="ear%d" % s)
+        if rig.facing_cam((0, 0, 1)) > 0.05:
+            rig.ellipsoid(add(c, (0, -0.15, 0.6)), (0.85, 0.85, 0.3), pal["ear"], head_off=0.15, group="ear%d" % s, shade=False)
+
+
+def bochecha(y0, y1, x1, cor="skin"):
+    """Tufo de pelo que sai da bochecha."""
+    def fn(rig, pose):
+        pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
+        for s in (-1, 1):
+            rig.poly([(s * r * 0.86, hy + r * y0, 0.1), (s * r * 0.5, hy + r * (y1 - 0.12), 0.6), (s * r * x1, hy + r * y1, -0.2)],
+                     pal[cor], head_off=0.02, group="cheek%d" % s)
+    return fn
+
+
+def listras(linhas, larg=0.42):
+    """Riscos do pelo na cabeça: cada linha é a -> b, na superfície."""
+    def fn(rig, pose):
+        r, hy, col = rig.o["head_r"], rig.head_c[1], rig.o["pal"]["tip"][0]
+        for a, b in linhas:
+            m = _norm(_lerp(a, b, 0.5))
+            if rig.facing_cam(m) > 0.12:
+                rig.capsule((a[0] * r, hy + a[1] * r, a[2] * r), (b[0] * r, hy + b[1] * r, b[2] * r), larg, (col, col), head_off=0.12, group="listra", shade=False)
+    return fn
+
+
+def galhos(rig, pose):
+    """Galhada de osso do cervo macho: haste para trás e para cima, com duas pontas."""
+    if rig.o.get("sem_galhada"):
+        return
+    pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
+    for s in (-1, 1):
+        q = lambda x, y, z: (s * x * r, hy + y * r, z * r)
+        for a, b, c, w in ((q(0.36, 0.8, 0.0), q(0.95, 1.35, -0.3), q(0.72, 2.25, -0.2), (0.85, 0.75, 0.45)),
+                           (q(0.6, 1.2, -0.15), q(0.55, 1.5, 0.2), q(0.36, 1.75, 0.35), (0.6, 0.55, 0.4)),
+                           (q(0.84, 1.6, -0.25), q(1.1, 1.75, -0.25), q(1.28, 2.1, -0.25), (0.6, 0.55, 0.4))):
+            curve(rig, a, b, c, w, pal["osso"], head_off=0.24, group="galho%d" % s)
+
+
+def tromba(rig, pose):
+    """Javali: focinho grosso que acaba em disco, com as presas para cima."""
+    pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
+    face_mask(rig, "cheek", -0.52, 0.32, 0.82)
+    rig.capsule((0, hy - r * 0.42, r * 0.6), (0, hy - r * 0.46, r * 1.3), r * 0.36, pal["muzzle"], head_off=0.1, group="muzzle")
+    if rig._face_visible():
+        rig.ellipsoid((0, hy - r * 0.42, r * 1.62), (r * 0.42, r * 0.3, r * 0.14), pal["ear"], head_off=0.3, group="nose", shade=False)
+        for s in (-1, 1):
+            if rig.facing_cam((s * 0.35, 0, 0.94)) > 0.1:
+                rig.dots([(s * r * 0.17, hy - r * 0.4, r * 1.78)], pal["nose"][0], head_off=0.4)
+            curve(rig, (s * r * 0.34, hy - r * 0.66, r * 1.25), (s * r * 0.68, hy - r * 0.7, r * 1.3), (s * r * 0.62, hy - r * 0.2, r * 1.4), (0.6, 0.6, 0.4),
+                  (pal["osso"][0],) * 2, head_off=0.34, group="presa%d" % s, shade=False)
+
+
+def cerdas(rig, pose):
+    """Crista de cerdas do javali, da testa à nuca."""
+    pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
+    sw = swing(rig, pose, 0.05, 0.5)
+    for k in range(6):
+        t = math.radians(-28 + 30 * k)
+        a, b = [(0, hy + r * R * math.cos(t), -r * R * math.sin(t)) for R in (0.86, 1.5 - 0.06 * abs(k - 2))]
+        curve(rig, a, _lerp(a, b, 0.5), add(b, (0, -0.2, -0.9), mul(sw, 0.7)), (1.25, 1.0, 0.35), (pal["tip"][k % 2],) * 2, head_off=0.1 - 0.01 * k, group="cerda%d" % k)
+
+
+def lua_peito(rig, pose):
+    """Meia-lua clara no peito do urso, no decote."""
+    pal, (_, tyr, tz) = rig.o["pal"], rig.o["torso"]
+    ty = rig.o["torso_y"] + pose.get("bob", 0.0)
+    rig.capsule((-0.9, ty + tyr * 0.62, tz * 1.0), (0.9, ty + tyr * 0.62, tz * 1.0), 0.4, (pal["muzzle"][0],) * 2, bias=0.7, group="body", shade=False)
+
+
+# animal: partes no lugar das do lobo e as cores do pelo (o lobo é o corpo comum)
+BICHOS = {
+    "felino": dict(extras=(cauda_bicho(8, 1.3, lambda k: -34 - 6 * k, lambda k: -50 + 24 * k, [0.8] * 8 + [0.6], ((3.4, 4.6), (6.0, 7.2)), 8.6),
+                           bochecha(-0.05, -0.62, 1.16), focinho(0.28, 0.5, 0.42, 0.3, -0.46), orelhas_cone((0.64, 0.5), (0.98, 1.26), 1.9),
+                           listras((((0.0, 0.94, 0.4), (0.0, 0.6, 0.8)), ((0.44, 0.84, 0.4), (0.4, 0.62, 0.68)), ((-0.44, 0.84, 0.4), (-0.4, 0.62, 0.68)),
+                                    ((1.0, 0.1, 0.1), (0.9, 0.02, 0.5)), ((-1.0, 0.1, 0.1), (-0.9, 0.02, 0.5)), ((1.0, -0.26, 0.1), (0.9, -0.3, 0.45)), ((-1.0, -0.26, 0.1), (-0.9, -0.3, 0.45)),
+                                    ((-0.5, 0.6, -0.78), (0.5, 0.6, -0.78)), ((-0.62, 0.22, -0.86), (0.62, 0.22, -0.86)), ((-0.5, -0.16, -0.92), (0.5, -0.16, -0.92))))),
+                   pal=dict(skin=((206, 152, 84), (166, 112, 66)), tip=((96, 62, 52), (76, 48, 46)), cheek=((224, 180, 116), (206, 152, 84)), boots=((186, 132, 74), (146, 98, 60)),
+                            muzzle=((244, 228, 200), (212, 186, 156)), chest=((244, 228, 200), (212, 186, 156)), ear=((196, 124, 108), (160, 96, 90)), nose=((150, 72, 70), (150, 72, 70)), eye=(70, 112, 72))),
+    "cervo": dict(extras=(toco("muzzle", 1.15, 1.35, 6.0), focinho(0.27, 0.34, 0.8, 0.45), orelhas_folha(((0.72, 0.5, 0.0), (1.3, 0.5, 0.0), (1.8, 0.86, -0.1)), (0.8, 1.35, 0.3)), galhos,
+                          marks([("head", -0.4, 0.86, -0.5), ("head", 0.35, 0.72, -0.72), ("head", 0.0, 0.42, -0.95), ("head", -0.5, 0.2, -0.88), ("head", 0.5, 0.08, -0.9)], "muzzle", 0.5)),
+                  pal=dict(skin=((172, 112, 78), (134, 82, 64)), tip=((116, 74, 62), (92, 58, 54)), cheek=((192, 136, 98), (172, 112, 78)), boots=((66, 50, 50), (50, 38, 42)),
+                           muzzle=((236, 218, 194), (200, 176, 156)), chest=((236, 218, 194), (200, 176, 156)), ear=((214, 158, 140), (176, 122, 112)), nose=((46, 34, 38), (46, 34, 38)),
+                           osso=((222, 204, 168), (172, 148, 118)), eye=(48, 34, 38))),
+    "javali": dict(extras=(cauda_bicho(5, 1.0, lambda k: -40 - 14 * k, lambda k: 10 - 26 * k, [0.55, 0.5, 0.5, 0.5, 0.95, 0.6], (), 3.7), tromba,
+                           orelhas_folha(((0.7, 0.6, 0.0), (1.1, 1.05, 0.0), (1.42, 0.62, 0.15)), (1.1, 1.15, 0.35)), cerdas),
+                   pal=dict(skin=((124, 104, 100), (94, 76, 78)), tip=((62, 48, 52), (48, 38, 44)), cheek=((142, 120, 112), (124, 104, 100)), boots=((58, 46, 50), (44, 36, 42)),
+                            muzzle=((158, 134, 124), (124, 102, 98)), chest=((158, 134, 124), (124, 102, 98)), ear=((206, 146, 134), (166, 110, 106)), nose=((84, 48, 52), (84, 48, 52)),
+                            osso=((244, 234, 208), (200, 184, 156)))),
+    "urso": dict(extras=(toco("skin"), bochecha(0.1, -0.5, 1.14), focinho(0.38, 0.58, 0.55, 0.35, -0.5), orelhas_redondas, vest, lua_peito),
+                 pal=dict(skin=((86, 66, 62), (64, 48, 50)), tip=((64, 48, 50), (52, 40, 44)), cheek=((104, 80, 72), (86, 66, 62)), boots=((66, 52, 52), (52, 41, 45)),
+                          muzzle=((190, 154, 120), (152, 118, 96)), chest=((86, 66, 62), (64, 48, 50)), ear=((146, 108, 92), (114, 82, 74)), nose=((34, 26, 32), (34, 26, 32)))),
+    "raposa": dict(extras=(cauda_bicho(7, 1.45, lambda k: -34 - 9 * k, lambda k: -46 + 20 * k, [0.8, 1.5, 2.2, 2.6, 2.65, 2.2, 1.5, 0.5], (), 7.3, "muzzle"),
+                           bochecha(0.0, -0.74, 1.4, "muzzle"), focinho(0.24, 0.32, 0.86, 0.35, -0.5), orelhas_cone((0.62, 0.5), (1.02, 1.95), 2.15, 0.56)),
+                   pal=dict(skin=((212, 116, 62), (170, 80, 54)), tip=((74, 48, 52), (58, 40, 46)), cheek=((248, 236, 218), (214, 194, 178)), boots=((78, 52, 54), (60, 42, 48)),
+                            muzzle=((248, 236, 218), (214, 194, 178)), chest=((248, 236, 218), (214, 194, 178)), ear=((236, 200, 168), (196, 154, 132)), nose=((44, 32, 38), (44, 32, 38)), eye=(56, 38, 44))),
+}
+
+
+def bicho(qual, antes=None):
+    """O ferano noutro animal: mesmo corpo, roupa e golpes; antes = ajuste do corpo (o feminino)."""
+    def fn(rig):
+        if antes:
+            antes(rig)
+        o, b = rig.o, BICHOS[qual]
+        o["pal"] = dict(o["pal"], sleeve=b["pal"]["skin"], **b["pal"])
+        o["extras"] = (*b["extras"], *(() if vest in b["extras"] else (vest,)))
+        o["sem_galhada"] = antes is not None                    # só o macho tem
+    return fn
 
 
 # Roupas opcionais por espécie: cada uma muda o boneco e vira outra folha do corpo
@@ -4566,6 +4805,7 @@ OUTFITS = {
              "gorro": _outfit("capuz_gorro", hand_bias=2.0, hide_hair=True, hood_up=True)},
     **{sid: {"f": _povo_f} for sid in ("sibilantes", "vultari", *POVOS)},
 }
+OUTFITS["ferano"].update({k + b: bicho(b, f) for k, f in (("f_", _povo_f), ("", None)) for b in BICHOS})
 
 
 # Regras de cada espécie (ver memória "species design"):

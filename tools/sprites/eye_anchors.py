@@ -61,19 +61,42 @@ def pela_cor(m, im):
     """Rosto de mais de uma cor (máscara, focinho): o olho é achado pela cor dele em
     especies.json ([olho, brilho]); fecha com a cor de cima e um traço da sombra da pele"""
     varia = ESPECIES.get(m.get("species"), {}).get("varia", {})
-    rampa = varia.get("olhos", {}).get("de", [[]])[0]
-    if len(rampa) < 2:
-        return []
     (w, h), (ax, ay) = m["cell"], m["anchor"]
     y0 = m["anims"]["idle_down"]["row"] * h
     q = im[y0:y0 + h, :w]
     hexa = np.array([["%02x%02x%02x" % tuple(c[:3]) for c in linha] for linha in q])
-    sombra, px = varia["pele"]["de"][0][1], {}
-    for y, x in zip(*np.where(hexa == rampa[0])):
-        if hexa[y - 1, x] == rampa[1]:
-            px[x, y - 1] = hexa[y - 2, x]
-            px[x, y] = px[x + (1 if x > ax else -1), y] = sombra
+    peles, olhos = [[r for r in varia.get(t, {}).get("de", []) if len(r) > 1] for t in ("pele", "olhos")]
+    if not peles or not olhos:
+        return []
+    pele = peles[0]
+    if any("corpo" in t for t in varia.values()):       # animal do ferano: o olho e a pele que esta folha tem
+        pele = max(peles, key=lambda r: (hexa == r[0]).sum())
+    else:
+        olhos = olhos[:1]
+    px = {}
+    for rampa in olhos:
+        for y, x in zip(*np.where(hexa == rampa[0])):
+            if hexa[y - 1, x] == rampa[1] and not px.get((x, y)):
+                px[x, y - 1] = hexa[y - 2, x]
+                px[x, y] = px[x + (1 if x > ax else -1), y] = pele[1]
     return [[int(x) - ax, int(y) - ay, str(c)] for (x, y), c in sorted(px.items())]
+
+
+def inteiro(m, im):
+    """A folha com a 1ª opção da peça da espécie por cima (estilos_grava.py), como o jogo mostra"""
+    x0, y0 = m["anchor"]
+    for t, v in ESPECIES.get(m.get("species"), {}).get("varia", {}).items():
+        pose = "_" + m["hold"] if "hold" in m else ""
+        p = os.path.join(DIR, "equip", "%s_%s_%s" % (t, m["id"].removesuffix(pose), v["opcoes"][0][0])) if "peca" in v else ""
+        p += pose if os.path.exists(p + pose + ".json") else ""
+        if os.path.exists(p + ".json"):
+            c = json.load(open(p + ".json"))
+            (w, h), (ax, ay), a = c["cell"], c["anchor"], c["anims"].get("idle_down")
+            if a:
+                x, y = a["cells"][0] % c["cols"] * w, a["cells"][0] // c["cols"] * h
+                peca = Image.open(p + ".png").convert("RGBA").crop((x, y, x + w, y + h))
+                im.alpha_composite(peca, (x0 - ax, m["anims"]["idle_down"]["row"] * m["cell"][1] + y0 - ay))
+    return np.array(im)
 
 
 def main():
@@ -82,7 +105,7 @@ def main():
         m = json.load(open(f))
         if m.get("kind", "body") != "body" or "body_height" not in m or "idle_down" not in m.get("anims", {}) or m.get("res", 1) != 1:
             continue
-        im = np.array(Image.open(f[:-5] + ".png").convert("RGBA"))
+        im = inteiro(m, Image.open(f[:-5] + ".png").convert("RGBA"))
         l = palpebras(m, im) or pela_cor(m, im)
         com, sem = com + bool(l), sem + ([] if l else [m["id"]])
         if l != m.get("lids", []):

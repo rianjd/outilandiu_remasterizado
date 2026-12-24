@@ -99,7 +99,7 @@ MAPAS = {"nodes", "actors", "vars", "places", "convos", "quest", "quest_node", "
          "match", "player_has", "knows_event_min", "knows_event_max", "var_min", "var_max", "add_var", "set_var", "set", "add",
          "fatos", "volta", "rede", "lacos", "routines", "biomas", "tipos", "dentro", "simples", "lembrancas", "geral", "notas", "pontes", "convites", "padrao", "pedido", "equip",
          "descoberta", "conhecimento", "conexao",
-         "especies", "nomes", "varia",
+         "especies", "nomes", "varia", "pessoas",
          "quando", "chaves", "temperamentos", "povos", "tons", "acontecimentos", "lados", "aliases"}
 TIPOS = {  # nome do campo -> tipos aceitos, em qualquer arquivo
     "id": (str,), "x": (int, float), "y": (int, float), "radius": (int, float), "qty": (int,), "text": (str, list), "label": (str, list), "title": (str,),
@@ -432,7 +432,21 @@ def cores():
         if not folhas:
             continue                   # espécie que ainda não tem folha
         folhas |= paleta("equip/hair_%s*.png" % quem)
-        pecas = set().union(*(paleta(os.path.relpath(p, "images/sprites")) for p in glob.glob("images/sprites/equip/*_%s*.png" % quem) if "hair_" not in p))
+        do_corpo = {p for t, x in regras["varia"].items() if "peca" in x for p in glob.glob("images/sprites/equip/%s_%s*.png" % (t, quem))}      # chifre, asa...
+        folhas = folhas.union(*(paleta(os.path.relpath(p, "images/sprites")) for p in do_corpo))
+        for t, x in regras["varia"].items():
+            for o in x["opcoes"] if "peca" in x else []:
+                if not any("_%s." % o[0] in p for p in do_corpo):
+                    acha("peça sem folha", "especies " + quem, "%s %s" % (t, o[0]))
+            if "corpo" in x:           # a opção é o corpo inteiro: a 1ª é a folha comum
+                for o in x["opcoes"][1:]:
+                    for corpo in [quem] + [quem + "_f"] * regras.get("corpo_f", False):
+                        if not os.path.exists("images/sprites/%s_%s.png" % (corpo, o[0])):
+                            acha("corpo sem folha", "especies " + quem, "%s_%s" % (corpo, o[0]))
+            for i, o in x.get("pessoas", {}).items():
+                um_de(i, GENTE, "NPC que não existe", "especies %s %s" % (quem, t))
+                um_de(o, [p[0] for p in x["opcoes"]], "opção que não existe", "especies %s %s" % (quem, t))
+        pecas = set().union(*(paleta(os.path.relpath(p, "images/sprites")) for p in glob.glob("images/sprites/equip/*_%s*.png" % quem) if "hair_" not in p and p not in do_corpo))
         trocadas = [c for t in regras["varia"].values() for rampa in t.get("de", []) for c in rampa]
         for c, n in collections.Counter(trocadas).items():
             for ruim, tipo in ((c not in folhas, "cor que não está na folha"), (n > 1, "cor de dois traços"), (c in pecas, "cor que também é de arma ou armadura")):

@@ -196,7 +196,7 @@ func _show(species: String, element: String, final: bool) -> void:
 	var info: Dictionary = SpeciesConfig.INFO[species]
 	species_label.text = SpeciesConfig.display_name(species, 1)
 	var starter := SpeciesConfig.starter_equip(species)
-	var folha := SpeciesConfig.outfit_key(species, _look.get("sexo", "m"), "")
+	var folha := SpeciesConfig.outfit_key(species, _look.get("sexo", "m"), "", _look)
 	var chr := SpriteLibrary.load_character(SpeciesConfig.body_id(species, 1, element, folha, starter))
 	_frames = chr.frames
 	_sprite.visible = true

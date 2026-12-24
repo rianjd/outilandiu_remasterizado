@@ -160,12 +160,13 @@ func new_game(slot: int, hero_name: String, species: String, village: String = "
 
 # Folha do corpo do jogador: a roupa no corpo do sexo dele
 func player_folha() -> String:
-	return SpeciesConfig.outfit_key(player_species, player_look.get("sexo", "m"), player_outfit)
+	return SpeciesConfig.outfit_key(player_species, player_look.get("sexo", "m"), player_outfit, player_look)
 
-# Aparência de um save (o antigo não tem: fica como a folha foi desenhada)
+# Aparência de um save (o que o antigo não tem fica como a folha foi desenhada)
 static func look_de(d: Dictionary) -> Dictionary:
 	var sp := str(d.get("species", "dude"))
-	return Aparencia.completa(sp, d.look, "") if d.get("look") is Dictionary else Aparencia.natural(sp)
+	var visto := Aparencia.natural(sp)
+	return Aparencia.completa(sp, visto.merged(d.look, true), "") if d.get("look") is Dictionary else visto
 
 # Lê o estado atual do player vivo no mundo
 func capture_from(player: Node) -> void:
