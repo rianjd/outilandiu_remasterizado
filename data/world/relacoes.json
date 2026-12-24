@@ -109,6 +109,7 @@
 		{"ponto": 38, "povo": "vultari", "tipo": "conquista", "gatilho": "recado", "quando": {"como": "tudo"}, "valor": 5, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 40, "povo": "musgari", "tipo": "ofende", "gatilho": "arvore", "quando": {}, "valor": -4, "vale": "povo", "cada": "dia", "ouve": 420, "gesto": "para", "diz": "A vila inteira para e se vira para o som."},
 		{"ponto": 41, "povo": "musgari", "tipo": "conquista", "gatilho": "plant", "quando": {}, "valor": 2, "vale": "povo", "cada": "dia"},
+		{"ponto": 44, "povo": "cauri", "tipo": "conquista", "gatilho": "deu_agua", "quando": {}, "valor": 4, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 47, "povo": "ferano", "tipo": "conquista", "gatilho": "buy", "quando": {"role": "innkeeper", "comida": true, "compras_hoje_min": 2}, "valor": 3, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 49, "povo": "pedrino", "tipo": "ofende", "gatilho": "largou", "quando": {"no_meio": true}, "valor": -2, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 50, "povo": "pedrino", "tipo": "conquista", "gatilho": "sinais", "quando": {"id": "pedrino"}, "valor": 3, "vale": "povo", "cada": "vida"},

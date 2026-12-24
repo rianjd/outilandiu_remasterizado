@@ -24,6 +24,8 @@ enum ID {
 	# Pesca (pescadores no rio)
 	PEIXE        = 62,
 	PEIXE_ASSADO = 63,
+	CANECA       = 64,
+	CANECA_AGUA  = 65,
 	# Grimórios: um por elemento de magia (SpellConfig), equipado em GameData.player_grimoire
 	GRIMORIO_FOGO   = 130,
 	GRIMORIO_AGUA   = 131,
@@ -88,6 +90,8 @@ const ITEMS: Dictionary = {
 	ID.FLOR_BRASA: {"name": "Flor-de-brasa", "type": "Ingrediente", "icon": "res://images/items/quest/flor_brasa.png"},
 	ID.PEIXE: {"name": "Peixe", "type": "Comida", "icon": "res://images/items/icons/peixe.png"},
 	ID.PEIXE_ASSADO: {"name": "Peixe assado", "type": "Comida", "icon": "res://images/items/icons/peixe_assado.png"},
+	ID.CANECA: {"name": "Caneca vazia", "type": "Utensílio", "icon": "res://images/items/icons/caneca_madeira.png"},
+	ID.CANECA_AGUA: {"name": "Caneca com água", "type": "Utensílio", "icon": "res://images/items/icons/caneca_cerveja.png"},
 	# grimório: "element" = elemento de magia; arte do mundo (no chão/pedestal, limpo ou com vinhas)
 	# em images/world/grimorios/<elemento>[_vinhas].png
 	ID.GRIMORIO_FOGO:   {"name": "Grimório do fogo",   "type": "Grimório", "element": "fogo",   "icon": "res://images/items/icons/grimorio_fogo.png"},

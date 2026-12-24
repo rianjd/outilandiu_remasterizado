@@ -408,6 +408,8 @@ func _on_chunk_loaded(coord: Vector2i, layers: Dictionary) -> void:
 			house.up = float(o.get("up", 0))
 			house.position = o.position
 			work_spots.add_child(house)
+			if house.variant in Estrada.dados().fontes:
+				house.add_to_group(WaterSpot.GRUPO)
 			if day_night.lights and not house.lights().is_empty():
 				day_night.lights.register_node(house, house.lights())   # janelas e postes à noite
 			nodes.append(house)

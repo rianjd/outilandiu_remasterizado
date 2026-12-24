@@ -228,7 +228,7 @@ func _materia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	var m := _m_missao(npc, ctx)
 	if not m.is_empty() or str(ctx.relation) == "rival":
 		return NADA if m.is_empty() else m
-	for f in [["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["aviso", _m_vila],
+	for f in [["socorro", povos.sede], ["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["aviso", _m_vila],
 			["oficio", recados.pede], ["lugar", fluxo.lenda], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]:
 		m = f[1].call(npc, ctx) if Relacoes.pode(ctx, f[0]) else {}
 		if str(m.get("text", "")) != "":

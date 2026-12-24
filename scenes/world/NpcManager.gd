@@ -45,6 +45,7 @@ var npcs := {}                    # id -> VillagerNpc (nós ativos)
 var bank: DialogueBank
 var dialogue: DialogueBox
 var quests: QuestSystem            # posto pelo World depois do setup
+var estrada := Estrada.new(self)    # o viajante com sede entre duas vilas
 var rua := Forasteiros.new(self)   # guarda e forasteiro, o que se vê na rua, encontros
 var total_defs := 0
 var loaded := false               # identidades já lidas (a leitura roda numa thread)
@@ -71,6 +72,9 @@ func setup(p: CharacterBody2D) -> void:
 	_npc_root.name = "Npcs"
 	_npc_root.y_sort_enabled = true
 	world.add_child(_npc_root)
+	var agua := WaterSpot.new()
+	agua.mgr = self
+	world.add_child.call_deferred(agua)
 	# ler ~7 mil identidades leva meio segundo: vai numa thread e os NPCs aparecem
 	# quando terminar (sem travar a entrada no mundo)
 	if OS.has_feature("threads"):
@@ -694,7 +698,7 @@ func virtual_pos(d: NpcDef, h: float, blocks := {}):
 		return null
 	return pts[d.ponto(pts.size())]
 
-# Bloco da hora: agenda de missão (QuestSystem "schedules") vence a rotina.
+# Bloco da hora: agenda de missão (QuestSystem "schedules") vence a rotina, e a viagem (Estrada) também.
 # Saída a tempo (regra de toda a agenda): o próximo bloco já vale quando a
 # caminhada de onde ele está até o lugar dele leva mais do que falta para o
 # bloco começar; o bloco devolvido tem "from" = hora da saída.
@@ -771,9 +775,10 @@ func travel_hours(a: Vector2, b: Vector2) -> float:
 	return a.distance_to(b) * TRAVEL_MARGIN / VillagerNpc.SPEED / secs_per_hour
 
 func _quest_block(d: NpcDef, h: float) -> Dictionary:
-	if quests == null or d == null:
+	if d == null:
 		return {}
-	return quests.schedule_block(d.id, h)
+	var b: Dictionary = quests.schedule_block(d.id, h) if quests else {}
+	return b if not b.is_empty() else estrada.bloco(d.id)
 
 # ─── Ciclo: cria os NPCs perto do jogador, remove os longe ───────────────────
 
@@ -870,6 +875,7 @@ func _tick() -> void:
 		new_day(_day)
 	_update_wary()
 	rua.tick(TICK)
+	estrada.tick(TICK)
 	_update_ambient_chat()
 	_track_place(p)
 	# remove: longe, ou entrou em casa
@@ -1011,15 +1017,14 @@ func _gather(p: Vector2, h: float) -> Array:
 			var dist := p.distance_to(vp)
 			if dist < SPAWN_RANGE:
 				cands.append([dist, d, vp])
-	# agenda de missão leva o NPC para fora da vila (mina, estrada...)
-	if quests:
-		for id in quests.scheduled_ids(h):
-			var d := def_of(str(id))
-			if d == null or cands.any(func(c): return c[1] == d):
-				continue
-			var vp = virtual_pos(d, h, blocks)
-			if vp != null and p.distance_to(vp) < SPAWN_RANGE:
-				cands.append([p.distance_to(vp), d, vp])
+	# agenda de missão ou viagem leva o NPC para fora da vila (mina, estrada...)
+	for id in (quests.scheduled_ids(h) if quests else []) + estrada.na_rua():
+		var d := def_of(str(id))
+		if d == null or cands.any(func(c): return c[1] == d):
+			continue
+		var vp = virtual_pos(d, h, blocks)
+		if vp != null and p.distance_to(vp) < SPAWN_RANGE:
+			cands.append([p.distance_to(vp), d, vp])
 	return cands
 
 # Ordem de criação: intercala as profissões (a mais perto de cada uma primeiro),

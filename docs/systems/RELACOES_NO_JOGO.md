@@ -75,7 +75,7 @@ uma linha em `reacoes`. Nenhuma vira missão nem entra na lista do diário: fica
 |---|---|---|---|---|---|
 | Pechinchar (19) | `relacoes.json` `pechincha` e o número `pechincha` de cada temperamento | `pechinchou` {npc, item, como, village} | nada: é entre os dois | `flags.pechincha` {dia, itens} | só quem vende. Aceita, faz contraproposta, recusa ou se ofende (preço sobe até amanhã, relação -1; o anão -3). A resposta diz o que pesou |
 | Recado (38, 95) | `data/dialogue/lacos.json` `recados` | `recado_pego`, `recado` {npc, de, como} | `recado_torto` {npc, de, como} (os dois da conversa; perto; 20), só quando descobrem | `world_flags.recados` {quem mandou: {para, id, dia, como}} | quem recebe reage na hora; quem mandou agradece no outro dia. Escondeu, mudou ou não entregou: os dois descobrem quando se falam, a confiança cai, e a casa e o trabalho ficam sabendo |
-| Água na estrada (44) | `data/world/estrada.json` | `encheu`, `agua` {npc, village}, `passou` {npc} | `agua` (quem bebeu, e só ao chegar em casa; vila; 20); `passou` (quem bebeu; perto; 8), só se ele viu o jogador com água | `world_flags.estrada` {id, x, y, dia, como, chega} | o povo do viajante comenta; o cauri mais |
+| Água na estrada (44) | `data/world/estrada.json` | `encheu`, `deu_agua` {npc, village} | `agua` (quem bebeu, e só ao chegar em casa; vila; 20); `passou` (quem bebeu; perto; 8), só se ele viu o jogador com água | `world_flags.estrada` {id, x, y, dia, como, chega} | o povo do viajante comenta; o cauri mais |
 | Calendário (99) | `data/world/calendario.json` | `data` {id}, `numero` {id, povo} | nada: todo mundo sabe que dia é | `world_flags.calendario` {inicio} | na véspera e no dia, a gente comenta; cada povo diz a sua conta; as luzes da praça se apagam |
 | Túmulo (61) | lote 2 | `tumulo` {id, como} | `tumulo` (quem viu; vila; 20) | `world_flags.tumulos` | quem viu; o cinzento muito mais |
 | Bater no metal (80) | lote 2 | `batida` {npc, certo} | nada | `flags.reacoes` | só quem bateu |
@@ -156,7 +156,7 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 41 | jogo | reação a `plant` | plantar no toco e regar não existem |
 | 42 | fala | | |
 | 43 | fala | | |
-| 44 | falta | não há água para carregar nem gente parada na estrada | |
+| 44 | jogo | viajante com sede + reação a `deu_agua` | |
 | 45 | fala | | |
 | 46 | fala | | |
 | 47 | jogo | reação a `buy` (comida duas vezes na estalagem) | o prato oferecido de graça |
@@ -214,4 +214,4 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo.
 | 99 | falta | o jogo não tem calendário com aniversário | |
 | 100 | jogo | lados no diário; a prova só vale na vida em que foi ouvida | |
 
-Funcionam 46, esperam a fala 48, não cabem ainda 6.
+Funcionam 47, esperam a fala 48, não cabem ainda 5.

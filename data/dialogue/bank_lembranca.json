@@ -1019,6 +1019,72 @@
    },
    "weight": 1,
    "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_agua_01",
+   "intent": "lembranca",
+   "text": "Aquela água me trouxe até em casa. Eu não esqueci.",
+   "tags": {
+    "mem": "self",
+    "deed": "agua"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_agua_02",
+   "intent": "lembranca",
+   "text": "Você parou na estrada quando ninguém parava. Aqui você tem um copo cheio.",
+   "tags": {
+    "mem": "self",
+    "deed": "agua"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_agua_03",
+   "intent": "lembranca",
+   "text": "Contaram que você deu água na estrada a gente nossa. Aqui isso conta muito.",
+   "tags": {
+    "mem": "other",
+    "deed": "agua"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_agua_04",
+   "intent": "lembranca",
+   "text": "Soube da água que você deu {mem_when}. Pouca gente para.",
+   "tags": {
+    "mem": "other",
+    "deed": "agua"
+   },
+   "weight": 1,
+   "tipo": "noticia"
+  },
+  {
+   "id": "lemb_agua_05",
+   "intent": "lembranca",
+   "text": "Você tinha água e passou direto por mim. Eu vi a caneca.",
+   "tags": {
+    "mem": "self",
+    "deed": "passou"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_agua_06",
+   "intent": "lembranca",
+   "text": "Dizem que você passou por gente com sede e nem virou a cabeça.",
+   "tags": {
+    "mem": "other",
+    "deed": "passou"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
   }
  ]
 }

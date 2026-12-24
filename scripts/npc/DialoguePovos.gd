@@ -46,11 +46,24 @@ func _topico(id: String, fala: String, mais := {}) -> Dictionary:
 
 # Um de cada vez, o mais útil primeiro
 func menu(npc: VillagerNpc, ctx: Dictionary) -> Array:
-	for f in [_presente, _bolsa, _verdade, _sinais, _noticia]:
+	for f in [_agua, _presente, _bolsa, _verdade, _sinais, _noticia]:
 		var t: Dictionary = f.call(npc, ctx)
 		if not t.is_empty() and npc.state.asked_today_n(str(t.id), int(ctx.today)) == 0:
 			return [t]
 	return []
+
+# O viajante parado na estrada (Estrada): pede, e o jogador dá ou diz que não tem
+func sede(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	if not mgr.estrada.com_sede(npc) or bool(npc.state.flags.get("sede_dita", false)):
+		return {}
+	npc.state.flags["sede_dita"] = true
+	return {"text": _fala(npc, textos.sede.pede), "next": [_agua(npc, ctx).id], "tipo": "pergunta_agua", "sobre": ["estrada"]}
+
+func _agua(npc: VillagerNpc, _ctx: Dictionary) -> Dictionary:
+	if not mgr.estrada.com_sede(npc):
+		return {}
+	return _topico("agua:da" if mgr.player.item_count(ItemConfig.ID.CANECA_AGUA) > 0 else "agua:nao",
+		textos.sede["da" if mgr.player.item_count(ItemConfig.ID.CANECA_AGUA) > 0 else "nao"].fala)
 
 # Uma vez por dia por pessoa, só o que o povo dela gosta
 func _presente(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
@@ -120,6 +133,10 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 			mgr.player.remove_item(it, 1)
 			npc.state.flags["presente_dia"] = int(ctx.today)
 			mgr.da_presente({"npc": npc.def.id, "item": it, "povo": ctx.do_povo, "village": npc.def.village}, npc.global_position)
+		"agua":
+			out.text = _fala(npc, textos.sede[id].r)
+			mgr.estrada.conversou(npc, id == "da")
+			out.tipo = "agradece" if id == "da" else "fecha"
 		"verdade":
 			# quem odeia não ouve: antes, é preciso ter feito algo por ela
 			if npc.state.relation_to_player < int(Relacoes.dados().regras.prova_min):

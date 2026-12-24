@@ -13,7 +13,7 @@ class_name ShopConfig
 
 const VALUE := {
 	ItemConfig.ID.WOOD: 4, ItemConfig.ID.LEATHER: 8, ItemConfig.ID.WHEAT: 4, ItemConfig.ID.NABO: 4,
-	ItemConfig.ID.PEIXE: 5, ItemConfig.ID.PEIXE_ASSADO: 9,
+	ItemConfig.ID.PEIXE: 5, ItemConfig.ID.PEIXE_ASSADO: 9, ItemConfig.ID.CANECA: 5,
 	ItemConfig.ID.BONE: 3, ItemConfig.ID.GOBLIN_EAR: 6, ItemConfig.ID.HEALTH_POTION: 12,
 	ItemConfig.ID.ERVA_LUAR: 6, ItemConfig.ID.COGUMELO_AZUL: 6, ItemConfig.ID.FLOR_BRASA: 8, ItemConfig.ID.MANDRAGORA: 14,
 	ItemConfig.ID.SEED_TRIGO: 3, ItemConfig.ID.SEED_NABO: 3, ItemConfig.ID.SEED_ERVA: 6, ItemConfig.ID.SEED_BRASA: 8,
@@ -30,7 +30,7 @@ const FOOD := [ItemConfig.ID.WHEAT, ItemConfig.ID.NABO, ItemConfig.ID.PEIXE, Ite
 
 const SHOPS := {
 	"merchant": {"title": "Mercador",
-		"sells": {ItemConfig.ID.HEALTH_POTION: 3, ItemConfig.ID.TORCH: 2, ItemConfig.ID.MAPA: 1, ItemConfig.ID.SEED_TRIGO: 5},
+		"sells": {ItemConfig.ID.HEALTH_POTION: 3, ItemConfig.ID.TORCH: 2, ItemConfig.ID.MAPA: 1, ItemConfig.ID.CANECA: 1, ItemConfig.ID.SEED_TRIGO: 5},
 		"buys": [ItemConfig.ID.WOOD, ItemConfig.ID.LEATHER, ItemConfig.ID.WHEAT, ItemConfig.ID.NABO, ItemConfig.ID.BONE,
 			ItemConfig.ID.GOBLIN_EAR, ItemConfig.ID.MANDRAGORA]},
 	"farmer": {"title": "Fazendeiro",
@@ -47,7 +47,7 @@ const SHOPS := {
 		"sells": {ItemConfig.ID.HEALTH_POTION: 4, ItemConfig.ID.ERVA_LUAR: 2, ItemConfig.ID.SEED_ERVA: 2},
 		"buys": [ItemConfig.ID.ERVA_LUAR, ItemConfig.ID.COGUMELO_AZUL, ItemConfig.ID.FLOR_BRASA, ItemConfig.ID.MANDRAGORA]},
 	"innkeeper": {"title": "Taverneiro",
-		"sells": {ItemConfig.ID.HEALTH_POTION: 1, ItemConfig.ID.NABO: 3, ItemConfig.ID.PEIXE_ASSADO: 3},
+		"sells": {ItemConfig.ID.HEALTH_POTION: 1, ItemConfig.ID.NABO: 3, ItemConfig.ID.PEIXE_ASSADO: 3, ItemConfig.ID.CANECA: 2},
 		"buys": [ItemConfig.ID.WHEAT, ItemConfig.ID.NABO, ItemConfig.ID.PEIXE]},
 	# tipos só da capital
 	"armas": {"title": "Loja de armas",
@@ -66,7 +66,7 @@ const SHOPS := {
 		"sells": {ItemConfig.ID.LEATHER_VEST: 2, ItemConfig.ID.WIZARD_HAT: 1},
 		"buys": [ItemConfig.ID.LEATHER, ItemConfig.ID.LEATHER_VEST, ItemConfig.ID.WIZARD_HAT]},
 	"ferramentas": {"title": "Ferramentas",
-		"sells": {ItemConfig.ID.AXE: 2, ItemConfig.ID.TORCH: 5, ItemConfig.ID.MAPA: 2},
+		"sells": {ItemConfig.ID.AXE: 2, ItemConfig.ID.TORCH: 5, ItemConfig.ID.MAPA: 2, ItemConfig.ID.CANECA: 3},
 		"buys": [ItemConfig.ID.AXE, ItemConfig.ID.WOOD, ItemConfig.ID.TORCH]},
 	"pocoes": {"title": "Poções",
 		"sells": {ItemConfig.ID.HEALTH_POTION: 6},

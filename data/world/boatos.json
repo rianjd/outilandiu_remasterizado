@@ -28,6 +28,8 @@
 		"presente:lugar": {"peso": 2, "dias": 20, "publico": true},
 		"avisado": {"peso": 1, "dias": 5, "alcance": "perto"},
 		"expulso": {"peso": 3, "dias": 20, "alcance": "ligadas"},
+		"agua": {"peso": 3, "dias": 20, "fama": 2},
+		"passou": {"peso": 1, "dias": 8, "alcance": "perto"},
 		"recado_torto": {"peso": 3, "dias": 20, "alcance": "perto"},
 		"verdade": {"peso": 1, "dias": 30, "alcance": "perto"},
 		"spied": {"peso": 1, "dias": 5, "alcance": "perto"},

@@ -1,0 +1,12 @@
+{
+	"_nota": [
+		"Água na estrada (scripts/world/Estrada.gd, scenes/world/WaterSpot.gd; docs/systems/RELACOES_NO_JOGO.md).",
+		"fontes: peças do mundo (tools/world/ruas_modelos.json, images/pack) em que se enche a caneca. Rio e lago valem pela água do mapa.",
+		"viajante: um morador de verdade, um por dia, parado na beira de uma rua. media_s: segundos de estrada, em média, até aparecer um.",
+		"a_frente e longe_vila em px; horas: quando ele pode estar na rua; fica_h: quanto espera antes de seguir."
+	],
+	"fontes": ["poco", "bebedouro", "fonte_concha", "jarros", "bica_leao", "cocho_agua", "espelho_agua", "bebe_passaro", "furo_pesca", "fountain"],
+	"viajante": {"media_s": 120, "horas": [7, 18], "fica_h": 9, "a_frente": [720, 1150], "longe_vila": 500, "beira": 26,
+		"oficios": ["villager", "farmer", "merchant", "fisher"], "ve": 210, "passou": 430, "volta": 560},
+	"valor": {"deu_agua": {"relation": 5, "trust": 6}, "passou": {"relation": -2, "trust": -3}, "noticia": 3}
+}

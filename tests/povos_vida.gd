@@ -4,7 +4,7 @@ extends "res://tests/povos_regras.gd"
 #   SO=pechinchar godot ... res://tests/Regras.tscn -- --saves-dir=<pasta>
 
 func regras() -> Array:
-	return [pechinchar, recado].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
+	return [pechinchar, recado, agua].filter(func(f): return OS.get_environment("SO") in ["", str(f.get_method())])
 
 # O que foi para o save volta igual (o JSON troca chave e número por texto e vírgula)
 func recarrega() -> void:
@@ -167,3 +167,124 @@ func _par_de_recado(vid: String) -> Array:
 				mgr.player.global_position = centro(vid)
 				return [mgr.force_spawn(d, centro(vid)), mgr.force_spawn(o, centro(vid) + Vector2(24, 0))]
 	return []
+
+# 44. encher a caneca, e quem ficou com sede na beira da rua
+func agua() -> void:
+	sou("dude", "brasa")
+	dia(10)
+	var pl = mgr.player
+	var e: Estrada = Estrada.new(mgr)
+	mgr.estrada = e
+	var ponto: WaterSpot = mgr.world.find_children("*", "WaterSpot", true, false)[0]
+	for it in [ItemConfig.ID.CANECA, ItemConfig.ID.CANECA_AGUA]:
+		pl.remove_item(it, pl.item_count(it))
+	# poço ou rio de cada vila serve; e o mar não
+	pl.collect_item(ItemConfig.ID.CANECA, 1)
+	var peca := Node2D.new()
+	mgr.world.add_child(peca)
+	peca.global_position = centro()
+	peca.add_to_group(WaterSpot.GRUPO)
+	pl.global_position = centro() + Vector2(20, 10)
+	ck.call("água: perto de um poço dá para encher a caneca", ponto.can_interact(pl))
+	ponto.work_done(pl)
+	ck.call("água: a caneca vazia vira cheia", pl.item_count(ItemConfig.ID.CANECA) == 0 and pl.item_count(ItemConfig.ID.CANECA_AGUA) == 1 and not ponto.can_interact(pl))
+	peca.free()
+	var rio := 0
+	var mar := 0
+	for vid in mgr.villages:
+		var c := centro(vid)
+		for x in range(-1600, 1601, 64):
+			for y in range(-1600, 1601, 64):
+				if Water.depth_at(mgr, c + Vector2(x, y)) < 0.0:
+					if ponto._doce(c + Vector2(x, y)):
+						rio += 1
+					else:
+						mar += 1
+	ck.call("água: rio serve, mar aberto não", rio > 0 and mar > 0, [rio, mar])
+	# na rua, longe das vilas
+	var rua: Dictionary = GameData.world_manifest().roads[0]
+	var meio: Array = rua.pts[rua.pts.size() / 2]
+	pl.global_position = Vector2(meio[0], meio[1])
+	mgr.world.streamer.update_now()
+	ck.call("água: na vila não aparece ninguém", (func(): 
+		var la: Vector2 = pl.global_position
+		pl.global_position = centro()
+		var r := e.aparece()
+		pl.global_position = la
+		return not r).call())
+	var pos := []
+	var ruins := []
+	for i in 30:
+		GameData.world_flags.erase("estrada")
+		if not e.aparece():
+			ruins.append("não apareceu")
+			continue
+		var a := e.agora()
+		var at := Vector2(a.x, a.y)
+		pos.append(at)
+		if mgr.is_on_screen(at, 40.0) or mgr.village_at(at) != "" or Water.depth_at(mgr, at) <= 0.0 or not mgr.def_of(a.id).village in [rua.a, rua.b] or mgr.is_quest_essential(a.id):
+			ruins.append(a)
+	ck.call("água: aparece na beira da rua, fora da tela, longe de vila e da água", ruins.is_empty() and pos.size() == 30, ruins.slice(0, 2))
+	dia(10, 23.0)
+	GameData.world_flags.erase("estrada")
+	ck.call("água: de noite não há viajante", not e.aparece())
+	dia(11)
+	e.aparece()
+	var a := e.agora()
+	var n := mgr.force_spawn(mgr.def_of(a.id), Vector2(a.x, a.y))
+	ck.call("água: a agenda dele é a estrada, e a vila fica sem ele", mgr.virtual_pos(n.def, 11.0) == Vector2(a.x, a.y) and n.def.id in e.na_rua(), mgr.virtual_pos(n.def, 11.0))
+	pl.global_position = n.global_position + Vector2(24, 0)
+	var guarda := a.duplicate(true)
+	var m: Dictionary = mgr.flow._materia(n, mgr.context(n))
+	ck.call("água: ele pede, e quem tem pode dar", m.tipo == "pergunta_agua" and m.next == ["povo:agua:da"], m)
+	recarrega()
+	e = Estrada.new(mgr)
+	mgr.estrada = e
+	ck.call("água: depois de carregar ele continua lá", e.com_sede(n) and mgr.virtual_pos(n.def, 11.0) == Vector2(a.x, a.y))
+	var r := mgr.run_topic(n, "povo:agua:da")
+	ck.call("água: dar água muda a relação e devolve a caneca vazia", r.text != "" and n.state.relation_to_player >= 5 and pl.item_count(ItemConfig.ID.CANECA) == 1
+		and pl.item_count(ItemConfig.ID.CANECA_AGUA) == 0 and not e.com_sede(n), [r.text, n.state.relation_to_player])
+	ck.call("água: ninguém sabe antes de ele chegar", fato("agua").is_empty() and e.agora().chega > mgr.abs_hour(), [e.agora().chega, mgr.abs_hour()])
+	pl.global_position = centro()
+	e._espera(e.agora())
+	ck.call("água: some fora da vista, e não está em casa ainda", e.agora().foi and not mgr.npcs.has(a.id) and mgr.virtual_pos(mgr.def_of(a.id), 11.0) == null)
+	dia(13)
+	e._espera(e.agora())
+	var ev := fato("agua")
+	var vid: String = mgr.def_of(a.id).village
+	ck.call("água: em casa ele conta, e o povo dele gosta", not ev.is_empty() and sabem(ev, 24.0 * 6, vid) > 0.5 and not e.agora().has("como"), sabem(ev, 24.0 * 6, vid) if ev else "sem fato")
+	dia(19)
+	var viz: NpcDef = mgr.living(vid).filter(func(d): return d.id != a.id and Relacoes.canon(d.species) == ev.data.povo and WorldMemory.knows(d, ev, mgr.abs_hour()))[0]
+	ck.call("água: quem é do povo dele fica melhor com o jogador", Relacoes.noticia(mgr, viz) > 0.0, Relacoes.noticia(mgr, viz))
+	# passar direto: só conta se ele viu e o jogador tinha água
+	for tinha in [false, true]:
+		GameData.world_log.clear()
+		GameData.world_flags["estrada"] = guarda.duplicate(true)
+		GameData.world_flags.estrada.ate = 1e9
+		var q := mgr.force_spawn(mgr.def_of(a.id), Vector2(a.x, a.y))
+		q.state.relation_to_player = 0
+		e = Estrada.new(mgr)
+		mgr.estrada = e
+		if tinha:
+			pl.collect_item(ItemConfig.ID.CANECA_AGUA, 1)
+		pl.global_position = q.global_position + Vector2(90, 0)
+		q.direction = "right"
+		e._espera(e.agora())
+		var chamou: bool = q.bubble.showing()
+		pl.global_position = q.global_position + Vector2(600, 0)
+		e._espera(e.agora())
+		if tinha:
+			e.agora().chega = 0.0
+			e._espera(e.agora())
+			ck.call("água: ele viu a caneca cheia passar, e a notícia começa pela casa dele", chamou and not fato("passou").is_empty() and q.state.relation_to_player == -2
+				and sabem(fato("passou"), 2.0, vid) < 0.1, [chamou, q.state.relation_to_player, sabem(fato("passou"), 2.0, vid) if not fato("passou").is_empty() else -1])
+		else:
+			ck.call("água: quem não tinha água não ofende", chamou and e.com_sede(q))
+	# o cauri guarda mais (ponto 44)
+	var cauri: NpcDef = mgr.living("areal").filter(func(d): return Relacoes.canon(d.species) == "cauri" and d.role == "farmer")[0]
+	GameData.world_flags["estrada"] = guarda.merged({"id": cauri.id}, true)
+	var cn := mgr.force_spawn(cauri, Vector2(a.x, a.y))
+	e.conversou(cn, true)
+	ck.call("água: o cauri guarda mais (ponto 44)", cn.state.relation_to_player == 9, cn.state.relation_to_player)
+	for it in [ItemConfig.ID.CANECA, ItemConfig.ID.CANECA_AGUA]:
+		pl.remove_item(it, pl.item_count(it))

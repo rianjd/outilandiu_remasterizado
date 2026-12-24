@@ -64,6 +64,12 @@
    {"when": {"motivo": "jeito"}, "text": ["Está me chamando de ladrão? {preco}, então.", "Isso não se pede. {preco}, até amanhã."]}
   ]
  },
+ "sede": {
+  "chama": ["Ei! Tem água aí?", "Você aí! Sobrou água?", "Para um pouco, por favor. Você tem água?"],
+  "pede": ["Minha água acabou lá atrás, e a sombra também. Você tem um gole?", "Calculei mal o caminho. Você me daria um pouco de água?", {"when": {"jeito": ["calado"]}, "text": "Água. Se tiver."}, {"when": {"jeito": ["brincalhão"]}, "text": "Estou quase bebendo a poeira. Você tem água?"}],
+  "da": {"fala": "Bebe. Eu trouxe água.", "r": ["Isso eu conto quando chegar. Obrigad{o}, de verdade.", "Muita gente traz mercadoria por aqui. Água, quase ninguém traz.", "Agora eu chego. Lá em casa vão saber quem foi."]},
+  "nao": {"fala": "Água eu não tenho.", "r": ["Tudo bem. Obrigad{o} por parar.", "Paciência. Alguém passa. Boa estrada para você."]}
+ },
  "avisos": ["Este chão tem dono. O portão fica atrás de você.", "É a segunda vez que eu digo. Sai por onde entrou.", "Esta é a última. Depois dela, eu levo você até o portão."],
  "segue": ["Pode passar. Eu vou atrás, e vou olhando.", "Anda onde quiser. Eu ando junto."],
  "escolta": ["Acabou a conversa. Anda, que eu vou do seu lado até o portão."],
