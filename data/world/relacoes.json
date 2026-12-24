@@ -31,6 +31,15 @@
 		{"id": "benquisto", "de": 15, "nome": "Benquisto", "preco": 0.95, "serve": true, "assuntos": ["tudo"], "cumprimento": "bom", "encontro": ["Que bom te ver por aqui.", "Como vai a sua gente?"]},
 		{"id": "de_casa", "de": 50, "nome": "De casa", "preco": 0.9, "serve": true, "assuntos": ["tudo"], "cumprimento": "de_casa", "encontro": ["Vem cá, que eu guardei lugar.", "Já comeu hoje? Senta."]}
 	],
+	"pechincha": {
+		"mestres": ["blacksmith", "armas", "armaduras", "arcos", "magia"], "oficio": -25, "fregues": 3, "fregues_max": 15, "intimo": 10,
+		"respostas": [
+			{"id": "ofende", "de": -200, "preco": 1.25, "relacao": -1, "gesto": "olha"},
+			{"id": "recusa", "de": -25, "preco": 1.0, "relacao": 0},
+			{"id": "contra", "de": 8, "preco": 0.9, "relacao": 0},
+			{"id": "aceita", "de": 30, "preco": 0.8, "relacao": 0}
+		]
+	},
 	"chaves": {
 		"presente": {"nome": "Presente", "como": "Dar, ou deixar na porta, algo que o povo gosta ('presente' em povos). Uma vez por dia por pessoa.", "valor": 8, "vale": "pessoa", "gatilhos": ["presente"]},
 		"troca": {"nome": "Troca honesta", "como": "Comprar ou vender na cidade. Conta uma vez por dia.", "valor": 4, "vale": "pessoa", "gatilhos": ["buy", "sell"]},
@@ -41,21 +50,21 @@
 		"prova": {"nome": "Prova", "como": "Contar o que de fato aconteceu a quem só conhece um lado ('provas').", "valor": 0, "vale": "pessoa"}
 	},
 	"temperamentos": {
-		"hostil": {"nome": "Hostil", "valor": -30, "tom": "desconfianca", "jeito": "Este chão tem dono. Avisa uma vez, avisa duas, e a terceira não é aviso.", "percebe": 12, "guarda": "barra", "avisos": 3, "fala": "curta", "fala_min": -100, "ganho": 0.6, "perda": 1.5, "porta_voz": ["leader", "healer", "innkeeper", "merchant", "blacksmith"], "destrava": ["presente", "feito", "prova"]},
-		"vigilante": {"nome": "Vigilante", "valor": -10, "tom": "desconfianca", "jeito": "Deixa entrar, mas anda atrás. Quer saber o que a pessoa leva quando sai.", "percebe": 10, "guarda": "segue", "avisos": 1, "fala": "livre", "fala_min": -100, "ganho": 0.9, "perda": 1.0, "porta_voz": [], "destrava": ["feito", "cuidado", "prova"]},
-		"desconfiado": {"nome": "Desconfiado", "valor": -15, "tom": "desconfianca", "jeito": "Responde com meia porta aberta. A outra metade se ganha voltando.", "percebe": 7, "guarda": "segue", "avisos": 0, "fala": "curta", "fala_min": -100, "ganho": 0.8, "perda": 1.2, "porta_voz": [], "destrava": ["feito", "troca", "prova"]},
-		"preconceituoso": {"nome": "Preconceituoso", "valor": -10, "tom": "estranheza", "jeito": "Julga pelo que ouviu contar, e só depois olha para quem está na frente.", "percebe": 6, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.0, "perda": 1.2, "porta_voz": [], "destrava": ["feito", "prova"]},
-		"altivo": {"nome": "Altivo", "valor": -5, "tom": "estranheza", "jeito": "Educado, de cima para baixo. Conversa como quem faz favor.", "percebe": 4, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 0.9, "perda": 1.0, "porta_voz": [], "destrava": ["feito", "prova"]},
-		"rancoroso": {"nome": "Rancoroso", "valor": -5, "tom": "desconfianca", "jeito": "Não esquece o que devem a ele. Também não esquece o que ele deve.", "percebe": 5, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.0, "perda": 1.5, "porta_voz": [], "destrava": ["feito", "troca", "prova"]},
-		"arredio": {"nome": "Arredio", "valor": -10, "tom": "medo", "jeito": "Espera ser mandado embora, então se afasta antes. Quem insiste com calma chega perto.", "percebe": 9, "guarda": "nada", "avisos": 0, "fala": "curta", "fala_min": -100, "ganho": 1.2, "perda": 1.3, "porta_voz": [], "destrava": ["presente", "feito", "prova"]},
-		"indiferente": {"nome": "Indiferente", "valor": 0, "tom": "estranheza", "jeito": "Ninguém incomoda e ninguém encanta. O tempo é que decide.", "percebe": 3, "guarda": "nada", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 0.7, "perda": 0.7, "porta_voz": [], "destrava": ["feito"]},
-		"supersticioso": {"nome": "Supersticioso", "valor": 0, "tom": "desconfianca", "jeito": "Primeiro vê se a pessoa traz sorte. Depois pergunta o nome.", "percebe": 6, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.2, "perda": 1.4, "porta_voz": [], "destrava": ["presente", "feito", "prova"]},
-		"esquentado": {"nome": "Esquentado", "valor": 5, "tom": "graca", "jeito": "Briga e abraça na mesma conversa. Não guarda nada para amanhã.", "percebe": 5, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.4, "perda": 1.4, "porta_voz": [], "destrava": ["feito"]},
-		"interesseiro": {"nome": "Interesseiro", "valor": 5, "tom": "comercio", "jeito": "Trata bem quem compra, melhor quem volta, e muito bem quem deve.", "percebe": 5, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.0, "perda": 1.0, "porta_voz": [], "destrava": ["troca", "feito"]},
-		"cortes": {"nome": "Cortês", "valor": 10, "tom": "respeito", "jeito": "A casa recebe qualquer um. Amizade é outra coisa, e demora.", "percebe": 5, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 0.9, "perda": 1.0, "porta_voz": [], "destrava": ["feito", "troca"]},
-		"amigavel": {"nome": "Muito amigável", "valor": 20, "tom": "ternura", "jeito": "Primeiro põe o prato. Depois pergunta de onde a pessoa vem.", "percebe": 7, "guarda": "nada", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.3, "perda": 0.8, "porta_voz": [], "destrava": ["feito"]},
-		"rustico": {"nome": "Rústico", "valor": 0, "tom": "estranheza", "jeito": "Não fala a língua dos outros. Aponta, troca objeto por objeto, bate, acena.", "percebe": 4, "guarda": "olha", "avisos": 0, "fala": "gesto", "fala_min": 5, "ganho": 1.0, "perda": 0.8, "porta_voz": ["leader"], "destrava": ["troca", "sinais", "interprete", "feito", "presente"]},
-		"elemental": {"nome": "Elemental", "valor": 0, "tom": "estranheza", "jeito": "Nem percebe que falaram com ele. É mato, água e vento, até resolver ser gente.", "percebe": 2, "guarda": "nada", "avisos": 0, "fala": "silencio", "fala_min": 15, "ganho": 0.8, "perda": 1.0, "porta_voz": ["leader", "healer"], "destrava": ["cuidado", "presente", "interprete", "feito"]}
+		"hostil": {"nome": "Hostil", "valor": -30, "tom": "desconfianca", "jeito": "Este chão tem dono. Avisa uma vez, avisa duas, e a terceira não é aviso.", "percebe": 12, "guarda": "barra", "avisos": 3, "fala": "curta", "fala_min": -100, "ganho": 0.6, "perda": 1.5, "pechincha": -15, "porta_voz": ["leader", "healer", "innkeeper", "merchant", "blacksmith"], "destrava": ["presente", "feito", "prova"]},
+		"vigilante": {"nome": "Vigilante", "valor": -10, "tom": "desconfianca", "jeito": "Deixa entrar, mas anda atrás. Quer saber o que a pessoa leva quando sai.", "percebe": 10, "guarda": "segue", "avisos": 1, "fala": "livre", "fala_min": -100, "ganho": 0.9, "perda": 1.0, "pechincha": -5, "porta_voz": [], "destrava": ["feito", "cuidado", "prova"]},
+		"desconfiado": {"nome": "Desconfiado", "valor": -15, "tom": "desconfianca", "jeito": "Responde com meia porta aberta. A outra metade se ganha voltando.", "percebe": 7, "guarda": "segue", "avisos": 0, "fala": "curta", "fala_min": -100, "ganho": 0.8, "perda": 1.2, "pechincha": -5, "porta_voz": [], "destrava": ["feito", "troca", "prova"]},
+		"preconceituoso": {"nome": "Preconceituoso", "valor": -10, "tom": "estranheza", "jeito": "Julga pelo que ouviu contar, e só depois olha para quem está na frente.", "percebe": 6, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.0, "perda": 1.2, "pechincha": 0, "porta_voz": [], "destrava": ["feito", "prova"]},
+		"altivo": {"nome": "Altivo", "valor": -5, "tom": "estranheza", "jeito": "Educado, de cima para baixo. Conversa como quem faz favor.", "percebe": 4, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 0.9, "perda": 1.0, "pechincha": -15, "porta_voz": [], "destrava": ["feito", "prova"]},
+		"rancoroso": {"nome": "Rancoroso", "valor": -5, "tom": "desconfianca", "jeito": "Não esquece o que devem a ele. Também não esquece o que ele deve.", "percebe": 5, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.0, "perda": 1.5, "pechincha": -10, "porta_voz": [], "destrava": ["feito", "troca", "prova"]},
+		"arredio": {"nome": "Arredio", "valor": -10, "tom": "medo", "jeito": "Espera ser mandado embora, então se afasta antes. Quem insiste com calma chega perto.", "percebe": 9, "guarda": "nada", "avisos": 0, "fala": "curta", "fala_min": -100, "ganho": 1.2, "perda": 1.3, "pechincha": 10, "porta_voz": [], "destrava": ["presente", "feito", "prova"]},
+		"indiferente": {"nome": "Indiferente", "valor": 0, "tom": "estranheza", "jeito": "Ninguém incomoda e ninguém encanta. O tempo é que decide.", "percebe": 3, "guarda": "nada", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 0.7, "perda": 0.7, "pechincha": 0, "porta_voz": [], "destrava": ["feito"]},
+		"supersticioso": {"nome": "Supersticioso", "valor": 0, "tom": "desconfianca", "jeito": "Primeiro vê se a pessoa traz sorte. Depois pergunta o nome.", "percebe": 6, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.2, "perda": 1.4, "pechincha": 5, "porta_voz": [], "destrava": ["presente", "feito", "prova"]},
+		"esquentado": {"nome": "Esquentado", "valor": 5, "tom": "graca", "jeito": "Briga e abraça na mesma conversa. Não guarda nada para amanhã.", "percebe": 5, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.4, "perda": 1.4, "pechincha": 15, "porta_voz": [], "destrava": ["feito"]},
+		"interesseiro": {"nome": "Interesseiro", "valor": 5, "tom": "comercio", "jeito": "Trata bem quem compra, melhor quem volta, e muito bem quem deve.", "percebe": 5, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.0, "perda": 1.0, "pechincha": 25, "porta_voz": [], "destrava": ["troca", "feito"]},
+		"cortes": {"nome": "Cortês", "valor": 10, "tom": "respeito", "jeito": "A casa recebe qualquer um. Amizade é outra coisa, e demora.", "percebe": 5, "guarda": "olha", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 0.9, "perda": 1.0, "pechincha": 10, "porta_voz": [], "destrava": ["feito", "troca"]},
+		"amigavel": {"nome": "Muito amigável", "valor": 20, "tom": "ternura", "jeito": "Primeiro põe o prato. Depois pergunta de onde a pessoa vem.", "percebe": 7, "guarda": "nada", "avisos": 0, "fala": "livre", "fala_min": -100, "ganho": 1.3, "perda": 0.8, "pechincha": 20, "porta_voz": [], "destrava": ["feito"]},
+		"rustico": {"nome": "Rústico", "valor": 0, "tom": "estranheza", "jeito": "Não fala a língua dos outros. Aponta, troca objeto por objeto, bate, acena.", "percebe": 4, "guarda": "olha", "avisos": 0, "fala": "gesto", "fala_min": 5, "ganho": 1.0, "perda": 0.8, "pechincha": 5, "porta_voz": ["leader"], "destrava": ["troca", "sinais", "interprete", "feito", "presente"]},
+		"elemental": {"nome": "Elemental", "valor": 0, "tom": "estranheza", "jeito": "Nem percebe que falaram com ele. É mato, água e vento, até resolver ser gente.", "percebe": 2, "guarda": "nada", "avisos": 0, "fala": "silencio", "fala_min": 15, "ganho": 0.8, "perda": 1.0, "pechincha": 0, "porta_voz": ["leader", "healer"], "destrava": ["cuidado", "presente", "interprete", "feito"]}
 	},
 	"povos": {
 		"human": {"nome": "humano", "cidade": "brasa", "temperamento": "preconceituoso"},
@@ -86,6 +95,7 @@
 	},
 	"reacoes": [
 		{"ponto": 17, "povo": "human", "tipo": "conquista", "gatilho": "talk", "quando": {"talk_days_min": 3}, "valor": 4, "vale": "pessoa", "cada": "vida"},
+		{"ponto": 19, "povo": "dwarf", "tipo": "ofende", "gatilho": "pechinchou", "quando": {"como": "ofende", "mestre": true}, "valor": -1, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 20, "povo": "dwarf", "tipo": "conquista", "gatilho": "helped", "quando": {"cobrou": false}, "valor": 4, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 22, "povo": "mage", "tipo": "ofende", "gatilho": "action", "quando": {"action": ["fireball", "spell_2"], "em_vila": true, "threat_nearby": false}, "valor": -2, "vale": "povo", "cada": "dia", "gesto": "olha", "diz": "Na rua, os magos param e olham para a sua mão."},
 		{"ponto": 23, "povo": "mage", "tipo": "conquista", "gatilho": "asked_flux", "quando": {}, "valor": 3, "vale": "pessoa", "cada": "dia"},
@@ -96,13 +106,19 @@
 		{"ponto": 31, "povo": "umbrali", "tipo": "ofende", "gatilho": "largou", "quando": {"talk_days_max": 1}, "valor": -3, "vale": "pessoa", "cada": "vida"},
 		{"ponto": 32, "povo": "umbrali", "tipo": "conquista", "gatilho": "visto", "quando": {"parado_min": 20, "perto_max": 64}, "valor": 3, "vale": "pessoa", "cada": "dia", "diz": "Ninguém disse nada, e não fez falta."},
 		{"ponto": 35, "povo": "ribeirino", "tipo": "conquista", "gatilho": "presente", "quando": {"item": 62}, "valor": 4, "vale": "pessoa", "cada": "dia"},
+		{"ponto": 38, "povo": "vultari", "tipo": "conquista", "gatilho": "recado", "quando": {"como": "tudo"}, "valor": 5, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 40, "povo": "musgari", "tipo": "ofende", "gatilho": "arvore", "quando": {}, "valor": -4, "vale": "povo", "cada": "dia", "ouve": 420, "gesto": "para", "diz": "A vila inteira para e se vira para o som."},
 		{"ponto": 41, "povo": "musgari", "tipo": "conquista", "gatilho": "plant", "quando": {}, "valor": 2, "vale": "povo", "cada": "dia"},
+		{"ponto": 44, "povo": "cauri", "tipo": "conquista", "gatilho": "deu_agua", "quando": {}, "valor": 4, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 47, "povo": "ferano", "tipo": "conquista", "gatilho": "buy", "quando": {"role": "innkeeper", "comida": true, "compras_hoje_min": 2}, "valor": 3, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 49, "povo": "pedrino", "tipo": "ofende", "gatilho": "largou", "quando": {"no_meio": true}, "valor": -2, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 50, "povo": "pedrino", "tipo": "conquista", "gatilho": "sinais", "quando": {"id": "pedrino"}, "valor": 3, "vale": "povo", "cada": "vida"},
 		{"ponto": 53, "povo": "ambaro", "tipo": "conquista", "gatilho": "buy", "quando": {"fregues_min": 3}, "valor": 4, "vale": "pessoa", "cada": "vida"},
 		{"ponto": 56, "povo": "salino", "tipo": "conquista", "gatilho": "presente", "quando": {"lugar": true, "item": 62}, "valor": 4, "vale": "povo", "cada": "dia", "diz": "A água leva o peixe. No cais, alguém tira o chapéu."},
+		{"ponto": 61, "povo": "cinzento", "tipo": "ofende", "gatilho": "tumulo_pegou", "quando": {}, "valor": -12, "vale": "povo", "cada": "dia", "gesto": "para", "diz": "A rua inteira para. Ninguém diz nada."},
+		{"ponto": 61, "povo": "cinzento", "tipo": "ofende", "gatilho": "tumulo_desrespeito", "quando": {}, "valor": -4, "vale": "pessoa", "cada": "dia"},
+		{"ponto": 62, "povo": "cinzento", "tipo": "conquista", "gatilho": "tumulo_leu", "quando": {}, "valor": 3, "vale": "pessoa", "cada": "dia"},
+		{"ponto": 62, "povo": "cinzento", "tipo": "conquista", "gatilho": "tumulo_deixou", "quando": {}, "valor": 3, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 62, "povo": "cinzento", "tipo": "conquista", "gatilho": "ask", "quando": {"morto": true}, "valor": 3, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 64, "povo": "ignari", "tipo": "ofende", "gatilho": "largou", "quando": {"como": "calou"}, "valor": -2, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 68, "povo": "glaciani", "tipo": "conquista", "gatilho": "visto", "quando": {"horas_aqui_min": 8, "phase": "dawn"}, "valor": 4, "vale": "povo", "cada": "vida", "diz": "A noite acabou, e você ainda está aqui. Alguém repara nisso."},
@@ -112,7 +128,9 @@
 		{"ponto": 76, "povo": "verdanos", "tipo": "ofende", "gatilho": "visto", "quando": {"madeira_min": 1, "em_vila": true}, "valor": -1, "vale": "pessoa", "cada": "dia", "gesto": "olha", "diz": "Olham para a madeira que você carrega, e depois para a mata."},
 		{"ponto": 77, "povo": "verdanos", "tipo": "conquista", "gatilho": "mostrou", "quando": {}, "valor": 3, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 79, "povo": "ferrugem", "tipo": "ofende", "gatilho": "theft", "quando": {}, "valor": -5, "vale": "povo", "cada": "dia", "gesto": "para", "diz": "As batidas param, uma oficina depois da outra."},
-		{"ponto": 85, "povo": "marechal", "tipo": "ofende", "gatilho": "promise_broken", "quando": {}, "valor": -4, "vale": "pessoa", "cada": "dia"}
+		{"ponto": 80, "povo": "ferrugem", "tipo": "conquista", "gatilho": "batida", "quando": {"certo": true}, "valor": 5, "vale": "pessoa", "cada": "dia"},
+		{"ponto": 85, "povo": "marechal", "tipo": "ofende", "gatilho": "promise_broken", "quando": {}, "valor": -4, "vale": "pessoa", "cada": "dia"},
+		{"ponto": 86, "povo": "marechal", "tipo": "conquista", "gatilho": "carregou", "quando": {"como": ["chegou", "largou"]}, "valor": 4, "vale": "pessoa", "cada": "dia"}
 	],
 	"tons": {
 		"desprezo": {"nome": "Desprezo", "como": "Fala por cima, com apelido e risada curta. Não acha que deve explicação."},
@@ -450,5 +468,14 @@
 		{"de": "sibilantes", "para": "umbrali", "valor": 20, "tom": "irmandade", "evento": "febre_parda", "porque": "Dividimos o degrau de uma porta fechada. Isso é quase parente."},
 		{"de": "sibilantes", "para": "cinzento", "valor": 25, "tom": "gratidao", "evento": "febre_parda", "porque": "Puseram na pedra o nome dos onze. Foi o único lugar."},
 		{"de": "sibilantes", "para": "ferano", "valor": 35, "tom": "gratidao", "evento": "febre_parda", "porque": "Seguraram os doentes a noite toda. Nenhum perguntou de quem era a cura."}
+	],
+	"_mudancas": "Verdade que o jogador consegue pôr no mundo (DialoguePovos._muda, Relacoes.mudou). prova: o que ele precisa saber; onde e quem pode fazer; confianca dessa pessoa; confirma: quantos outros povos de quem_sabe já contaram o acontecimento ao jogador. pares: soma no valor, sem passar do teto. contra: parte (0 a 1) do povo que não gosta, e quanto. rotulo: o que se lê no item antes e depois.",
+	"mudancas": [
+		{"id": "nome_certo", "prova": "nome_no_frasco", "evento": "febre_parda", "vila": "limoeiro", "povo": "ambaro", "oficios": ["merchant", "leader"], "confianca": 25, "confirma": 1,
+			"pares": [{"de": "sibilantes", "para": "ambaro", "valor": 49}],
+			"contra": {"povo": "ambaro", "parte": 0.35, "valor": -8},
+			"agrada": {"povo": "sibilantes", "valor": 12},
+			"item": "HEALTH_POTION", "rotulo": ["No frasco: resina dos âmbaros.", "No frasco: veneno dos sibilantes, resina dos âmbaros."],
+			"legenda": "A pena molha na tinta, e o rótulo ganha mais um nome."}
 	]
 }

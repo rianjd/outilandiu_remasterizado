@@ -1,4 +1,4 @@
-{"_nota": "Formato em docs/systems/NPC_DIALOGUE_SYSTEM.md. Vale o texto com mais condições atendidas; 'peso' desempata a favor.",
+{"_nota": "Formato em docs/systems/NPC_DIALOGUE_SYSTEM.md. Vale o texto com mais condições atendidas; 'peso' desempata a favor. Fala de luz acesa leva escuro: false (com peso -1): não sai no dia em que o calendário apaga as luzes.",
 "cumprimentos": [
  {"when": {"cumprimento": ["hostil"]}, "peso": 4, "text": ["Fala dali mesmo. Não chega mais perto.", "Diz o que veio dizer e vai."], "tipo": "pergunta_quer"},
  {"when": {"cumprimento": ["hostil"]}, "peso": 4, "text": ["Você. Aqui.", "Eu não te chamei."], "tipo": "cumprimento"},
@@ -18,10 +18,11 @@
  {"when": {"talk_days_max": 0}, "text": ["Olá.", "Olá. Rosto novo.", "Oi. Não te conheço, conheço?"], "tipo": "cumprimento"},
  {"when": {"talk_days_max": 0}, "text": ["Oi. Está de passagem?", "Olá. Veio a passeio?"], "tipo": "pergunta_vem"},
  {"when": {"talk_days_max": 0, "phase": ["dawn"]}, "text": ["Bom dia. Cedo, hein.", "Bom dia.", "Bom dia. O sol nem se decidiu ainda.", "Bom dia. Madrugou, é?"], "tipo": "cumprimento"},
- {"when": {"talk_days_max": 0, "phase": ["dusk"]}, "text": ["Boa tarde.", "Boa tarde. O dia já está acabando.", "Boa tarde. Chegou na melhor hora da luz."], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0, "phase": ["dusk"]}, "text": ["Boa tarde.", "Boa tarde. O dia já está acabando."], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0, "phase": ["dusk"], "escuro": false}, "peso": -1, "text": ["Boa tarde. Chegou na melhor hora da luz."], "tipo": "cumprimento"},
  {"when": {"talk_days_max": 0, "phase": ["dusk"]}, "text": ["Boa tarde. Chegando agora?", "Boa tarde. Veio pela estrada?"], "tipo": "pergunta_vem"},
  {"when": {"talk_days_max": 0, "phase": ["night"]}, "text": ["Boa noite. Quem vem aí?", "Boa noite. Está chegando ou indo embora?", "Boa noite. Veio de longe, a esta hora?"], "tipo": "pergunta_vem"},
- {"when": {"talk_days_max": 0, "phase": ["night"]}, "text": ["Boa noite. Tarde para andar na rua.", "Boa noite. Pouca gente sai a esta hora.", "Boa noite. Achei que era o vento.", "Boa noite. Anda perto da luz.", "Boa noite. Já ia trancar a porta."], "tipo": "cumprimento"},
+ {"when": {"talk_days_max": 0, "phase": ["night"]}, "text": ["Boa noite. Tarde para andar na rua.", "Boa noite. Pouca gente sai a esta hora.", "Boa noite. Achei que era o vento.", "Boa noite. Olha onde pisa.", "Boa noite. Já ia trancar a porta."], "tipo": "cumprimento"},
  {"when": {"talk_days_max": 0, "jeito": ["bravo"], "phase": ["day"]}, "text": ["Pois não?", "Precisa de alguma coisa?"], "tipo": "pergunta_quer"},
  {"when": {"talk_days_max": 0, "jeito": ["falante"], "phase": ["day"]}, "text": ["Oi! Cara nova por aqui.", "Olá! Chega mais."], "tipo": "cumprimento"},
  {"when": {"talk_days_max": 0, "jeito": ["calado"], "phase": ["day"]}, "text": ["Oi.", "Hm. Olá."], "tipo": "cumprimento"},
@@ -47,15 +48,43 @@
  "verdade": {"fala": "Me contaram uma coisa sobre o povo {povo}.", "r": ["Isso não foi o que me ensinaram. Repete, por favor. Devagar.", "Então a gente ficou com raiva de quem não devia, esse tempo todo.", "Eu não queria acreditar. Mas encaixa. Encaixa tudo."], "recusa": ["Não quero ouvir isso. Muito menos de você.", "Eu mal te conheço, e você vem falar disso?"]},
  "lado": {"fala": "O que o seu povo conta dos tempos antigos?", "outro": "E tem mais alguma história dessas?"},
  "prova": {"fala": "E o que quase ninguém conta disso?"},
+ "muda": {"nome_certo": {
+   "fala": "Falta um nome no frasco. O dos sibilantes.",
+   "confirma": ["Isso é você quem diz. Traz alguém de outro povo que conte igual, e a gente conversa.", "Um rótulo não muda por uma voz só. Quem mais viu isso?"],
+   "confianca": ["Pode ser verdade. Mas eu ainda não sei o que você quer com isso.", "Você sabe demais para quem comprou tão pouco aqui. Volta outro dia."],
+   "sim": ["A gaveta tem chave. Hoje eu esqueci de trancar. Dois nomes, então.", "Minha avó encheu aqueles frascos. Escreve você a primeira letra, que a minha mão treme."]}},
  "noticia": {"fala": "Trago notícia de {lugar}.", "r": ["Senta e conta desde o começo. Notícia de {lugar} vale o meu tempo.", "De {lugar}? Isso ninguém tinha me dito ainda. Bom saber."]},
  "mostrou": {"fala": "Pode olhar a minha bolsa.", "r": ["Está certo. Fecha isso e anda em paz. Hoje eu não vou atrás.", "Você abriu antes de eu pedir. Quase ninguém faz isso."]},
+ "pechincha": {
+  "aceita": ["Por ser você, {preco}. Não conta para ninguém.", "Está bem, {preco}. Você já levou tanta coisa daqui.", {"when": {"do_povo": "ambaro"}, "text": "{preco}, e amanhã você volta. Assim os dois ganham."}],
+  "contra": ["Tudo isso não dá. {preco}, e hoje eu fico só com o do pão.", "Encontro você no meio do caminho: {preco}.", "{preco}. Leva outras vezes, e a gente volta a conversar."],
+  "recusa": [
+   {"when": {"motivo": "oficio"}, "text": ["O preço é o do trabalho, e o trabalho foi inteiro.", "Pede desconto no que eu compro pronto. Nisto aqui, não."]},
+   {"when": {"motivo": "afeicao"}, "text": ["A gente mal se conhece. Compra mais umas vezes, depois me pede.", "Desconto eu dou para quem volta. Volta."]},
+   {"when": {"motivo": "jeito"}, "text": ["O preço está dito. Eu não repito.", "Aqui não se regateia. Leva ou deixa."]}
+  ],
+  "ofende": [
+   {"when": {"motivo": "oficio"}, "text": ["Minha mão ficou nisso três dias. Agora custa {preco}.", "Você olhou direito para a peça? Olha outra vez. {preco}."]},
+   {"when": {"motivo": "oficio", "do_povo": "dwarf"}, "text": ["Uma moeda é o carvão. Outra, o ferro. O resto é o meu braço. Dá {preco}, contando a ofensa.", "Esta paga o fole, esta paga o aprendiz, esta paga a minha vista. Qual você quer tirar? {preco}."]},
+   {"when": {"motivo": "afeicao"}, "text": ["Para você, {preco}. E agradece que eu ainda vendo.", "Quem não é bem-vindo não pede favor. {preco}."]},
+   {"when": {"motivo": "jeito"}, "text": ["Está me chamando de ladrão? {preco}, então.", "Isso não se pede. {preco}, até amanhã."]}
+  ]
+ },
+ "sede": {
+  "chama": ["Ei! Tem água aí?", "Você aí! Sobrou água?", "Para um pouco, por favor. Você tem água?"],
+  "pede": ["Minha água acabou lá atrás, e a sombra também. Você tem um gole?", "Calculei mal o caminho. Você me daria um pouco de água?", {"when": {"jeito": ["calado"]}, "text": "Água. Se tiver."}, {"when": {"jeito": ["brincalhão"]}, "text": "Estou quase bebendo a poeira. Você tem água?"}],
+  "da": {"fala": "Bebe. Eu trouxe água.", "r": ["Isso eu conto quando chegar. Obrigad{o}, de verdade.", "Muita gente traz mercadoria por aqui. Água, quase ninguém traz.", "Agora eu chego. Lá em casa vão saber quem foi."]},
+  "nao": {"fala": "Água eu não tenho.", "r": ["Tudo bem. Obrigad{o} por parar.", "Paciência. Alguém passa. Boa estrada para você."]}
+ },
  "avisos": ["Este chão tem dono. O portão fica atrás de você.", "É a segunda vez que eu digo. Sai por onde entrou.", "Esta é a última. Depois dela, eu levo você até o portão."],
  "segue": ["Pode passar. Eu vou atrás, e vou olhando.", "Anda onde quiser. Eu ando junto."],
  "escolta": ["Acabou a conversa. Anda, que eu vou do seu lado até o portão."],
  "fora": ["Daqui para lá, o mundo é seu. Para cá, hoje não.", "Pronto. Não volta hoje."],
  "gestos": {
-  "gesto": {"oi": ["Duas batidas no peito, e uma espera. É assim que se cumprimenta aqui.", "Nenhuma palavra. Só a mão aberta, esperando a sua."], "servico": ["Um dedo aponta a mercadoria. Outro mostra o preço."], "presente": ["As duas mãos recebem com cuidado. Depois, uma batida: sim."], "nada": ["A cabeça balança devagar. Isso não se diz com gestos."]},
-  "silencio": {"oi": ["Ninguém responde. Só o vento nas folhas.", "Os olhos passam por você como passam por uma árvore."], "servico": ["Nada é dito. Mas o que você procura está ao alcance da mão."], "presente": ["O vento para um instante. Alguém olha para você, enfim."], "nada": ["Só o vento, outra vez."]}
+  "gesto": {"oi": ["Duas batidas no peito, e uma espera. É assim que se cumprimenta aqui.", "Nenhuma palavra. Só a mão aberta, esperando a sua."], "pechincha": [{"when": {"como": ["aceita", "contra"]}, "text": "Os dedos mostram outro número: {preco}. E uma batida, sim."}, {"when": {"como": "recusa"}, "text": "O dedo volta ao mesmo preço, e fica ali, sem pressa."}, {"when": {"como": "ofende"}, "text": "O número sobe nos dedos: {preco}. E a peça muda de lado."}],
+   "servico": ["Um dedo aponta a mercadoria. Outro mostra o preço."], "presente": ["As duas mãos recebem com cuidado. Depois, uma batida: sim."], "nada": ["A cabeça balança devagar. Isso não se diz com gestos."]},
+  "silencio": {"oi": ["Ninguém responde. Só o vento nas folhas.", "Os olhos passam por você como passam por uma árvore."], "pechincha": [{"when": {"como": ["aceita", "contra"]}, "text": "Uma parte das moedas volta para a sua mão. Fica {preco}."}, {"when": {"como": "recusa"}, "text": "Nada muda. Nem o preço, nem o vento."}, {"when": {"como": "ofende"}, "text": "As folhas se fecham um pouco. Agora são {preco}."}],
+   "servico": ["Nada é dito. Mas o que você procura está ao alcance da mão."], "presente": ["O vento para um instante. Alguém olha para você, enfim."], "nada": ["Só o vento, outra vez."]}
  }
 },
 "cobra_de_novo": ["Não quero ser chat{o}, mas ainda estou esperando {pedido}.", "Eu ainda conto com {pedido}, viu?", {"when": {"jeito": ["bravo"]}, "text": "E {pedido}? Quantas vezes eu vou ter que lembrar?"}, {"when": {"jeito": ["calado"]}, "text": "E {pedido}?"}, {"when": {"jeito": ["falante"]}, "text": "Olha, eu não ia falar, mas vou falar: {pedido}!"}],

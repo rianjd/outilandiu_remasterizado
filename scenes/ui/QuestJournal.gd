@@ -395,7 +395,9 @@ func _anotacoes(pagina: Control, titulo: String, registro: String, y: float) -> 
 func _show_log() -> void:
 	var ink := Folha.cor("tinta")
 	var w := Folha.PAGINA_W
-	var y := Folha.escreve(_list, "Totais", 0, PAGE_TOP, w, Folha.cor("destaque"), Folha.TITULO) + Folha.PAUTA
+	var festa := str(Calendario.data(PlayerLog.day).get("nome", ""))
+	var y := Folha.escreve(_list, Calendario.nome(PlayerLog.day) + ("" if festa == "" else ". " + festa), 0, PAGE_TOP, w, ink) + Folha.PAUTA
+	y = Folha.escreve(_list, "Totais", 0, y, w, Folha.cor("destaque"), Folha.TITULO) + Folha.PAUTA
 	for k in COUNT_PT:
 		var v := PlayerLog.count(k)
 		if v <= 0.0:
@@ -409,7 +411,7 @@ func _show_log() -> void:
 	for e in PlayerLog.recent(LOG_SHOW):
 		if int(e.get("day", 0)) != day:
 			day = int(e.get("day", 0))
-			y = Folha.escreve(_detail, "Dia %d" % day, 0, y + Folha.PAUTA, w, Folha.cor("fraca"), 14)
+			y = Folha.escreve(_detail, Calendario.nome(day), 0, y + Folha.PAUTA, w, Folha.cor("fraca"), 14)
 		var h := float(e.get("h", 0.0))
 		y = Folha.escreve(_detail, "%02d:%02d  %s" % [int(h), int(fmod(h, 1.0) * 60.0), PlayerLog.describe(e)], 0, y, w, ink)
 	_close_page(_detail, y)

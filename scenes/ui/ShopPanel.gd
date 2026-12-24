@@ -2,7 +2,8 @@ extends CanvasLayer
 class_name ShopPanel
 # Banca de qualquer vendedor (ShopConfig): painel pequeno no pé da tela.
 # Esquerda: o que o NPC vende (estoque do dia). Direita: o que ele compra da
-# mochila. Clique = 1 unidade; Shift+clique = tudo. Esc/E/× fecha. Pausa o jogo.
+# mochila. Clique = 1 unidade; Shift+clique = tudo; "desconto?" pede uma vez por item por
+# dia (DialoguePovos.pechincha). Esc/E/× fecha. Pausa o jogo.
 
 const W := 420.0
 
@@ -13,6 +14,7 @@ var _title: Label
 var _money: Label
 var _buy: VBoxContainer
 var _sell: VBoxContainer
+var _diz: Label                    # o que quem vende respondeu
 
 func _ready() -> void:
 	layer = 13
@@ -49,6 +51,10 @@ func _ready() -> void:
 	_buy = _column(cols, "Comprar")
 	_sell = _column(cols, "Vender")
 	root.add_child(cols)
+	_diz = _label("", 12, Color(0.93, 0.93, 0.86))
+	_diz.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_diz.custom_minimum_size.x = W - 24.0
+	root.add_child(_diz)
 	root.add_child(_label("clique: 1   ·   shift+clique: tudo", 9, Color(0.6, 0.6, 0.55)))
 	_panel.add_child(root)
 	add_child(_panel)
@@ -73,6 +79,7 @@ func open(m: NpcManager, who: VillagerNpc) -> void:
 	mgr = m
 	npc = who
 	_panel.visible = true
+	_fala("")
 	get_tree().paused = true
 	refresh()
 
@@ -106,11 +113,39 @@ func _fill(list: VBoxContainer, items: Dictionary, buying: bool) -> void:
 		b.expand_icon = false
 		b.add_theme_constant_override("icon_max_width", 16)
 		b.text = "%s ×%d   %d$" % [ItemConfig.item_name(id), n, price]
+		if Relacoes.rotulo(id) != "":        # o que está escrito no frasco
+			b.text += "\n" + Relacoes.rotulo(id)
 		b.disabled = buying and mgr.player.money < price
 		b.pressed.connect(_trade.bind(id, buying))
-		list.add_child(b)
+		if not buying:
+			list.add_child(b)
+			continue
+		var linha := HBoxContainer.new()
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		linha.add_child(b)
+		linha.add_child(_desconto(id))
+		list.add_child(linha)
 	if items.is_empty():
 		list.add_child(_label("—", 11, Color(0.5, 0.5, 0.5)))
+
+# O pedido, ou o que já deu: o preço de agora perto do que era
+func _desconto(id: int) -> Button:
+	var como := str(Relacoes.pechinchado(mgr, npc.def, id).get("como", ""))
+	var b := Button.new()
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.disabled = como != ""
+	b.add_theme_font_size_override("font_size", 10)
+	b.add_theme_color_override("font_disabled_color", Color(0.95, 0.55, 0.45) if como == "ofende" else Color(0.8, 0.85, 0.65))
+	b.text = "desconto?" if como == "" else {"aceita": "baixou", "contra": "baixou um pouco", "recusa": "não baixa", "ofende": "subiu"}[como]
+	b.pressed.connect(func():
+		_fala(mgr.flow.povos.pechincha(npc, id))
+		refresh())
+	return b
+
+func _fala(texto: String) -> void:
+	_diz.text = texto
+	_diz.visible = texto != ""
 
 func _trade(id: int, buying: bool) -> void:
 	var all := Input.is_key_pressed(KEY_SHIFT)

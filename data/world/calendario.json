@@ -1,0 +1,39 @@
+{
+	"_nota": [
+		"Calendário (scripts/world/Calendario.gd; docs/systems/RELACOES_NO_JOGO.md). Dia 1 é o primeiro dia do jogo; o ano tem `ano` dias.",
+		"lua: volta à primeira fase a cada `ciclo` dias (dia 8, 16, 24... lua cheia). Nada no jogo depende dela ainda.",
+		"datas: dia do ano; vila onde se guarda; apaga: sem luz a até `raio` px da praça, da tarde desse dia à manhã do outro.",
+		"vespera e hoje: o que se comenta (na vila todos; fora dela, só os povos que contam o acontecimento). mortos: a conta de cada povo; padrao: dos outros."
+	],
+	"ano": 40,
+	"lua": {"ciclo": 8, "fases": ["lua cheia", "lua minguante", "quarto minguante", "fim da minguante", "lua nova", "começo da crescente", "quarto crescente", "quase cheia"]},
+	"datas": [
+		{"id": "noite_agua", "nome": "Noite da Água", "dia": 12, "vila": "tharion", "acontecimento": "noite_agua", "apaga": {"raio": 900},
+			"legenda": "As luzes da praça estão apagadas. Ninguém fala alto.",
+			"pergunta": "Quantos morreram naquela noite?",
+			"depois": "E o que o seu povo conta dessa noite?",
+			"vespera": [
+				{"when": {"village": "tharion"}, "text": ["Amanhã as luzes da praça não acendem. É a Noite da Água.", "Compra vela hoje. Amanhã, na Noite da Água, a praça fica no escuro."]},
+				"Amanhã é a Noite da Água. Em Tharion eles apagam a praça inteira.",
+				"Amanhã faz mais um ano da represa. Dorme cedo, que ninguém vai cantar."
+			],
+			"hoje": [
+				{"when": {"village": "tharion"}, "text": ["Hoje a praça fica no escuro. Cada povo conta os seus mortos.", "É a Noite da Água. Hoje aqui não se acende nada."]},
+				"Hoje é a Noite da Água. Em Tharion, a esta hora, está tudo apagado.",
+				"Foi num dia como hoje que a represa desceu. A gente ainda conta."
+			],
+			"mortos": {
+				"human": "Trezentos e doze. É o que está escrito na pedra.",
+				"vultari": "Trezentos e doze em terra. E nove dos nossos, que desceram para avisar.",
+				"dwarf": "Quatrocentos. Contamos pelas botas, que bota não mente.",
+				"mage": "Trezentos e quarenta. Ou trezentos e quatro. A página tem uma rasura.",
+				"ribeirino": "O rio devolveu duzentos. O resto ainda é dele.",
+				"verdanos": "Tiramos sessenta vivos da galhada. Dos outros, a gente parou de contar.",
+				"cinzento": "Quatrocentos e oitenta e um. Temos os nomes. Não se discute."
+			},
+			"padrao": ["Uns dizem trezentos, outros quinhentos. Eu só apago a luz.", "Cada povo diz um número. O meu não estava lá para contar."],
+			"certo": "cinzento",
+			"cala": ["A lista está com vocês.", "Então é esse o número."]
+		}
+	]
+}

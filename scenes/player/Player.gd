@@ -292,7 +292,7 @@ func _physics_process(delta: float) -> void:
 		var want_run := not swimming and run_toggled and _has_action("run")
 		_run_blend = move_toward(_run_blend, 1.0 if want_run else 0.0, delta / RUN_BLEND_TIME)
 		var running := _run_blend >= 0.5
-		var mult := lerpf(WALK_SPEED_MULT, RUN_SPEED_MULT, _run_blend)
+		var mult := lerpf(WALK_SPEED_MULT, RUN_SPEED_MULT, _run_blend) * passo_carga
 		velocity = _limit_water(input_dir * speed * mult * MoveConfig.SCALE * _water_speed(), delta)
 		_update_direction(input_dir)
 		_play_anim(_anim("swim" if swimming else ("run" if running else "walk")))
@@ -308,6 +308,11 @@ func _physics_process(delta: float) -> void:
 	_leave_footprints(delta)
 	_update_interact_target()
 	_handle_actions(input_dir)
+
+var passo_carga := 1.0             # mais devagar enquanto leva uma carga (Carga)
+
+func correndo() -> bool:
+	return is_moving and _run_blend >= 0.5
 
 func _handle_actions(input_dir: Vector2) -> void:
 	if swimming:                 # nadando: só poção e interação
@@ -984,7 +989,9 @@ func _update_interact_target() -> void:
 		if leader:
 			best = leader
 			best_d = position.distance_squared_to(leader.position)
-	for n in get_tree().get_nodes_in_group("interactables"):
+	# conversando, nada mais está ao alcance
+	var conversa := get_tree().get_nodes_in_group("dialogue_box").any(func(d): return d.is_open())
+	for n in [] if conversa else get_tree().get_nodes_in_group("interactables"):
 		var node := n as Node2D
 		if node == null or not node.can_interact(self):
 			continue

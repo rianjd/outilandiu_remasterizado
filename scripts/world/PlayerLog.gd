@@ -126,6 +126,9 @@ static func _quest(d: Dictionary) -> String:
 static func _prova(id: String) -> String:
 	return "".join(Relacoes.dados().provas.filter(func(p): return p.id == id).map(func(p): return p.titulo))
 
+static func _data(id: String) -> String:
+	return "".join(Calendario.dados().datas.filter(func(x): return x.id == id).map(func(x): return x.nome))
+
 static func describe(e: Dictionary) -> String:
 	var d: Dictionary = e.get("d", {})
 	var q := float(e.get("q", 1.0))
@@ -196,12 +199,31 @@ static func describe(e: Dictionary) -> String:
 		"ouviu_lado": s = "Ouviu de %s: %s" % [_npc(d.get("npc", "")), Relacoes.dados().acontecimentos[str(d.id).get_slice(".", 0)].nome]
 		"prova", "verdade": s = "%s uma verdade: %s" % ["Ouviu" if str(e.t) == "prova" else "Contou", _prova(str(d.get("prova", d.get("id", ""))))]
 		"noticia": s = "Levou notícia a %s" % _npc(d.get("npc", ""))
+		"pechinchou": s = "Pediu desconto a %s em %s: %s" % [_npc(d.get("npc", "")), item, {"aceita": "conseguiu", "contra": "conseguiu um pouco",
+			"recusa": "não conseguiu", "ofende": "ofendeu, e o preço subiu"}[str(d.como)]]
+		"recado_pego": s = "Ficou de levar a %s um recado de %s" % [_npc(d.get("other", "")), _npc(d.get("npc", ""))]
+		"recado": s = "Levou a %s o recado de %s, %s" % [_npc(d.get("npc", "")), _npc(d.get("de", "")),
+			{"tudo": "inteiro", "boa": "sem a parte ruim", "outra": "com outras palavras"}[str(d.como)]]
+		"recado_torto": s = "%s soube que o recado de %s não chegou como devia" % [_npc(d.get("npc", "")), _npc(d.get("de", ""))]
+		"encheu": s = "Encheu a caneca de água"
+		"deu_agua": s = "Deu água a %s na estrada" % _npc(d.get("npc", ""))
+		"agua": s = "%s chegou a %s e contou da água" % [_npc(d.get("npc", "")), WorldMemory.place_name(str(d.get("village", "")))]
+		"passou": s = "%s contou em casa que você passou direto" % _npc(d.get("npc", ""))
+		"data": s = "Passou a %s na praça" % _data(str(d.data))
+		"numero": s = "Ouviu de %s a conta dos mortos da %s" % [_npc(d.get("npc", "")), _data(str(d.data))]
+		"batida": s = "%s no metal a batida de %s" % ["Respondeu" if d.get("certo", false) else "Errou", _npc(d.get("npc", ""))]
+		"carregou": s = {"chegou": "Carregou junto com %s até o fim", "largou": "Ajudou %s em parte do caminho", "abandonou": "Deixou %s com a carga na mão"}[str(d.como)] % _npc(d.get("npc", ""))
+		"nome_certo": s = "O nome dos sibilantes entrou no frasco"
+		"tumulo_leu": s = "Leu o nome num túmulo"
+		"tumulo_deixou": s = "Deixou algo num túmulo"
+		"tumulo_pegou": s = "Pegou o que estava num túmulo"
+		"tumulo_desrespeito": s = "Fez barulho junto de um túmulo"
 		"mostrou": s = "Abriu a bolsa para %s" % _npc(d.get("npc", ""))
 		"avisado": s = "Ouviu um aviso para sair de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"recuou": s = "Ouviu o aviso e saiu de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"expulso": s = "Foi levado até o portão de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"agradou", "ofendeu": s = "%s o povo %s" % ["Agradou" if str(e.t) == "agradou" else "Ofendeu", str(Relacoes.povo(str(d.get("povo", ""))).get("nome", ""))]
-		"new_day": s = "Começou o dia %d" % int(d.get("day", 0))
+		"new_day": s = "Começou: %s" % Calendario.nome(int(d.get("day", 0)))
 		"saved": s = "Salvou o jogo"
 		_: s = "%s %s" % [str(e.get("t", "")), JSON.stringify(d)]
 	if x > 1 and not str(e.get("t", "")) in ["hurt", "healed", "money", "travel", "got_item", "lost_item", "rep"]:

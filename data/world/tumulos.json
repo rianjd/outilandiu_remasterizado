@@ -1,0 +1,48 @@
+{
+	"_nota": [
+		"Túmulos (scenes/world/Tumulo.gd; docs/systems/RELACOES_NO_JOGO.md). pedras e cruzes: peças do mundo que são túmulo (tools/world/ruas_modelos.json).",
+		"Pedra é de quem morreu nos tempos antigos (mortos, na ordem em que o jogador as vê). Cruz é de quem morreu agora: a vida passada do jogador, ou gente do mundo.",
+		"ofertas: o que se deixa em cima. cheia: parte das pedras que já tem algo; repoe: dias até alguém pôr outra coisa no lugar do que foi levado.",
+		"respeito: correr ou lutar a menos de px de um túmulo, à vista de alguém. A primeira vez no dia é só um olhar.",
+		"valor: relação de cada pessoa que viu. Quem guarda os mortos sente mais: reacoes em relacoes.json (pontos 61 e 62)."
+	],
+	"pedras": ["lapide"],
+	"cruzes": ["cruz"],
+	"alcance": 30,
+	"ofertas": ["FLOR_BRASA", "ERVA_LUAR", "WHEAT", "COGUMELO_AZUL"],
+	"cheia": 0.5,
+	"repoe": 5,
+	"respeito": {"px": 44, "acoes": ["sword", "fireball", "spell_2"]},
+	"valor": {"pegou": -5, "deixou": 3, "leu": 1, "desrespeito": -2},
+	"falas": {
+		"pegou": ["Põe de volta. Isso não era para você.", "Eu vi a sua mão. Ele também viu.", "Nem dos mortos você tem vergonha?"],
+		"deixou": ["Ele teria gostado.", "Quase ninguém de fora faz isso."],
+		"desrespeito": ["Aqui se anda devagar.", "Tem gente dormindo aí embaixo."]
+	},
+	"textos": {
+		"sem_nome": "A cruz ainda não tem nome. A terra está fofa.",
+		"vida": "A cruz diz {nome}. Você lê o nome duas vezes, bem baixo.",
+		"gente": "A cruz diz {nome}. A tinta ainda está fresca.",
+		"oferta": "Alguém deixou aqui: {item}.",
+		"deixou": "Você deixa {item} junto da pedra.",
+		"pegou": "Você pega o que não deixou aqui: {item}."
+	},
+	"mortos": [
+		{"nome": "Sissara", "linha": "Provou a primeira dose para que outro não provasse.", "de": "febre_parda"},
+		{"nome": "Ofis", "linha": "Secou de tanto dar veneno ao remédio.", "de": "febre_parda"},
+		{"nome": "Naji", "linha": "O frasco leva outro nome. A pedra leva o dele.", "de": "febre_parda"},
+		{"nome": "Ondina", "linha": "Voltou à água para buscar a irmã.", "de": "noite_agua"},
+		{"nome": "Bento Remo", "linha": "Era noite de feira. Vendia castanha.", "de": "noite_agua"},
+		{"nome": "Zashe", "linha": "Três irmãos na mesma semana. Ela foi a última.", "de": "febre_parda"},
+		{"nome": "Arrio", "linha": "Desceu do alto para avisar. Avisou.", "de": "noite_agua"},
+		{"nome": "Velha Tomasa", "linha": "Chegou até o portão. O portão não abriu.", "de": "grande_fuga"},
+		{"nome": "Sem nome, criança", "linha": "Doze dias esperando. Alguém deixou um cavalo de madeira.", "de": "grande_fuga"},
+		{"nome": "Kesse", "linha": "Quarta dos onze.", "de": "febre_parda"},
+		{"nome": "Dário Lenhador", "linha": "Cortou a mata. Morreu tentando apagar o fogo.", "de": "anos_lenha"},
+		{"nome": "Runa", "linha": "Bateu o tambor do almoço. Os dois lados pararam.", "de": "guerra_planicies"},
+		{"nome": "Hassir", "linha": "O último dos onze. Depois dele, a dose estava certa.", "de": "febre_parda"},
+		{"nome": "Lia da Ponte", "linha": "Segurou a corda até a corda acabar.", "de": "noite_agua"},
+		{"nome": "Mateu", "linha": "Dividiu o pão em doze. No décimo terceiro dia, abriram.", "de": "grande_fuga"},
+		{"nome": "Oito sem nome", "linha": "A lista tem o lugar deles, em branco.", "de": "noite_agua"}
+	]
+}

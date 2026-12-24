@@ -14,12 +14,30 @@ func _init(fl) -> void:
 	mgr = fl.mgr
 	textos = fl.textos.povos
 
-func _fala(npc: VillagerNpc, lista: Array) -> String:
-	return str(fluxo.escolhe(DialogueFlow._variantes(lista), mgr.context(npc), npc).get("text", ""))
+func _fala(npc: VillagerNpc, lista: Array, mais := {}) -> String:
+	return str(fluxo.escolhe(DialogueFlow._variantes(lista), mgr.context(npc).merged(mais, true), npc).get("text", ""))
 
 # Quem não fala responde com um gesto, na legenda ("" = fala normalmente)
-func gesto(npc: VillagerNpc, ctx: Dictionary, qual: String) -> String:
-	return _fala(npc, textos.gestos[Relacoes.temperamento(npc.def.species).fala][qual]) if ctx.fechado else ""
+func gesto(npc: VillagerNpc, ctx: Dictionary, qual: String, mais := {}) -> String:
+	return _fala(npc, textos.gestos[Relacoes.temperamento(npc.def.species).fala][qual], mais) if ctx.fechado else ""
+
+# Pediu desconto na banca: a resposta vale para este item até o fim do dia
+func pechincha(npc: VillagerNpc, item: int) -> String:
+	var x := Relacoes.pechincha(mgr, npc.def)
+	var ctx := mgr.context(npc)
+	var de := {"como": x.r.id, "motivo": x.motivo}
+	var fl: Dictionary = npc.state.flags
+	if int(fl.get("pechincha", {}).get("dia", -1)) != int(ctx.today):
+		fl["pechincha"] = {"dia": int(ctx.today), "itens": {}}
+	var preco := maxi(1, roundi(Relacoes.preco(mgr, npc.def, item, true) * float(x.r.preco)))
+	fl.pechincha.itens[str(item)] = {"como": x.r.id, "preco": preco}
+	var t := gesto(npc, ctx, "pechincha", de)
+	t = (t if t != "" else mgr.fala(npc, _fala(npc, textos.pechincha[x.r.id], de))).format({"preco": "%d moeda%s" % [preco, "" if preco == 1 else "s"]})
+	npc.state.relation_to_player += int(x.r.relacao)
+	npc.reage(str(x.r.get("gesto", "")), mgr.player.global_position)
+	mgr.commit(npc.state)
+	PlayerLog.add("pechinchou", {"npc": npc.def.id, "village": npc.def.village, "item": item, "como": x.r.id, "mestre": x.mestre})
+	return t[0].to_upper() + t.substr(1)
 
 # ─── O que o jogador pode puxar ──────────────────────────────────────────────
 
@@ -28,11 +46,41 @@ func _topico(id: String, fala: String, mais := {}) -> Dictionary:
 
 # Um de cada vez, o mais útil primeiro
 func menu(npc: VillagerNpc, ctx: Dictionary) -> Array:
-	for f in [_presente, _bolsa, _verdade, _sinais, _noticia]:
+	for f in [_agua, _numero, _presente, _bolsa, _muda, _verdade, _sinais, _noticia]:
 		var t: Dictionary = f.call(npc, ctx)
 		if not t.is_empty() and npc.state.asked_today_n(str(t.id), int(ctx.today)) == 0:
 			return [t]
 	return []
+
+# O viajante parado na estrada (Estrada): pede, e o jogador dá ou diz que não tem
+func sede(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	if not mgr.estrada.com_sede(npc) or bool(npc.state.flags.get("sede_dita", false)):
+		return {}
+	npc.state.flags["sede_dita"] = true
+	return {"text": _fala(npc, textos.sede.pede), "next": [_agua(npc, ctx).id], "tipo": "pergunta_agua", "sobre": ["estrada"]}
+
+func _agua(npc: VillagerNpc, _ctx: Dictionary) -> Dictionary:
+	if not mgr.estrada.com_sede(npc):
+		return {}
+	return _topico("agua:da" if mgr.player.item_count(ItemConfig.ID.CANECA_AGUA) > 0 else "agua:nao",
+		textos.sede["da" if mgr.player.item_count(ItemConfig.ID.CANECA_AGUA) > 0 else "nao"].fala)
+
+# Uma data do calendário: metade das pessoas comenta na véspera, a outra metade no dia
+func data(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	var hoje := Calendario.data(int(ctx.today))
+	var amanha := Calendario.data(int(ctx.today) + 1)
+	var x := amanha if hoje.is_empty() else hoje
+	var quando := "vespera" if hoje.is_empty() else "hoje"
+	var marca := "%s:%s:%d" % [x.get("id", ""), quando, int(ctx.today)]
+	if not Calendario.guarda(x, npc.def) or bool(ctx.talked_today) or npc.state.flags.get("data_dita", "") == marca \
+			or int(absi(hash(npc.def.id)) % 2 == 0) != int(hoje.is_empty()):
+		return {}
+	npc.state.flags["data_dita"] = marca
+	return {"text": _fala(npc, x[quando]), "next": [] if hoje.is_empty() else [_numero(npc, ctx).id], "tipo": "luto", "sobre": [x.acontecimento]}
+
+func _numero(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	var x := Calendario.data(int(ctx.today))
+	return _topico("numero:" + x.id, x.pergunta) if Calendario.guarda(x, npc.def) and not ctx.fechado else {}
 
 # Uma vez por dia por pessoa, só o que o povo dela gosta
 func _presente(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
@@ -56,6 +104,19 @@ func _verdade(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 		if ctx.do_povo in p.aos_olhos_de and Relacoes.tem_prova(p.id) and not p.id in npc.state.flags.get("provas", []) and not ctx.fechado:
 			return _topico("verdade:" + p.id, textos.verdade.fala.format({"povo": Relacoes.povo(p.melhora).nome}), {"say": p.texto})
 	return {}
+
+# Pedir a quem pode que a verdade entre no mundo (relacoes.json "mudancas")
+func _muda(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	for m in Relacoes.dados().mudancas:
+		if ctx.do_povo == m.povo and npc.def.village == m.vila and npc.def.role in m.oficios and not ctx.fechado and Relacoes.tem_prova(m.prova) and not Relacoes.mudou(m.id):
+			return _topico("muda:" + m.id, textos.muda[m.id].fala)
+	return {}
+
+# O que falta para a pessoa aceitar: "confirma", "confianca" ou "" (aceita)
+func falta_para(npc: VillagerNpc, m: Dictionary) -> String:
+	var p: Dictionary = Relacoes.dados().provas.filter(func(x): return x.id == m.prova)[0]
+	var vozes: int = p.quem_sabe.filter(func(k): return k != m.povo and PlayerLog.has_tag("ouviu_lado:%s.%s" % [m.evento, k])).size()
+	return "confirma" if vozes < int(m.confirma) else ("confianca" if npc.state.trust < int(m.confianca) else "")
 
 # Ensina os sinais de um povo que fala por gestos
 func _sinais(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
@@ -102,6 +163,17 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 			mgr.player.remove_item(it, 1)
 			npc.state.flags["presente_dia"] = int(ctx.today)
 			mgr.da_presente({"npc": npc.def.id, "item": it, "povo": ctx.do_povo, "village": npc.def.village}, npc.global_position)
+		"agua":
+			out.text = _fala(npc, textos.sede[id].r)
+			mgr.estrada.conversou(npc, id == "da")
+			out.tipo = "agradece" if id == "da" else "fecha"
+		"numero":
+			var x := Calendario.data(int(ctx.today))
+			out.text = Calendario.numero(x, npc.def)
+			out.tipo = "luto"
+			if Relacoes.dados().acontecimentos[x.acontecimento].lados.has(ctx.do_povo) and not PlayerLog.has_tag("ouviu_lado:%s.%s" % [x.acontecimento, ctx.do_povo]):
+				out.next = [_topico("lado:" + x.acontecimento, x.depois).id]
+			PlayerLog.add("numero", {"id": "%s.%s" % [id, ctx.do_povo], "npc": npc.def.id, "data": id})
 		"verdade":
 			# quem odeia não ouve: antes, é preciso ter feito algo por ela
 			if npc.state.relation_to_player < int(Relacoes.dados().regras.prova_min):
@@ -110,6 +182,15 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 			out.text = _fala(npc, textos.verdade.r)
 			npc.state.flags["provas"] = npc.state.flags.get("provas", []) + [id]
 			mgr.record_event("verdade", {"npc": npc.def.id, "prova": id}, npc.global_position, [npc.def.id])
+		"muda":
+			var m := Relacoes.mudanca(id)
+			var falta := falta_para(npc, m)
+			out.text = _fala(npc, textos.muda[id][falta if falta != "" else "sim"])
+			if falta == "":
+				out.tipo = "agradece"
+				GameData.world_flags["mudancas"] = GameData.world_flags.get("mudancas", {}).merged({id: {"dia": int(ctx.today), "npc": npc.def.id, "vida": GameData.life}})
+				Caption.say(m.legenda)
+				mgr.record_event(id, {"npc": npc.def.id, "village": npc.def.village, "povo": m.agrada.povo, "valor": int(m.agrada.valor)}, npc.global_position, [npc.def.id])
 		"prova":
 			out.text = Relacoes.dados().provas.filter(func(x): return x.id == id)[0].texto
 			PlayerLog.add("prova", {"id": id, "npc": npc.def.id})

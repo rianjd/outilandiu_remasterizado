@@ -997,6 +997,210 @@
    },
    "weight": 1,
    "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_recado_01",
+   "intent": "lembranca",
+   "text": "Dizem que recado na sua mão chega torto.",
+   "tags": {
+    "mem": "other",
+    "deed": "recado_torto"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_recado_02",
+   "intent": "lembranca",
+   "text": "Soube de um recado que você levou pela metade. A casa inteira comentou.",
+   "tags": {
+    "mem": "other",
+    "deed": "recado_torto"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_agua_01",
+   "intent": "lembranca",
+   "text": "Aquela água me trouxe até em casa. Eu não esqueci.",
+   "tags": {
+    "mem": "self",
+    "deed": "agua"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_agua_02",
+   "intent": "lembranca",
+   "text": "Você parou na estrada quando ninguém parava. Aqui você tem um copo cheio.",
+   "tags": {
+    "mem": "self",
+    "deed": "agua"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_agua_03",
+   "intent": "lembranca",
+   "text": "Contaram que você deu água na estrada a gente nossa. Aqui isso conta muito.",
+   "tags": {
+    "mem": "other",
+    "deed": "agua"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_agua_04",
+   "intent": "lembranca",
+   "text": "Soube da água que você deu {mem_when}. Pouca gente para.",
+   "tags": {
+    "mem": "other",
+    "deed": "agua"
+   },
+   "weight": 1,
+   "tipo": "noticia"
+  },
+  {
+   "id": "lemb_agua_05",
+   "intent": "lembranca",
+   "text": "Você tinha água e passou direto por mim. Eu vi a caneca.",
+   "tags": {
+    "mem": "self",
+    "deed": "passou"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_agua_06",
+   "intent": "lembranca",
+   "text": "Dizem que você passou por gente com sede e nem virou a cabeça.",
+   "tags": {
+    "mem": "other",
+    "deed": "passou"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_tumulo_01",
+   "intent": "lembranca",
+   "text": "Eu vi você levar o que era de um morto.",
+   "tags": {
+    "mem": "self",
+    "deed": "tumulo_pegou"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_tumulo_02",
+   "intent": "lembranca",
+   "text": "Contaram que você tira coisa de cima de túmulo. Aqui não.",
+   "tags": {
+    "mem": "other",
+    "deed": "tumulo_pegou"
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_tumulo_03",
+   "intent": "lembranca",
+   "text": "Vi você deixar algo naquela pedra. Pouca gente de fora para ali.",
+   "tags": {
+    "mem": "self",
+    "deed": "tumulo_deixou"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_tumulo_04",
+   "intent": "lembranca",
+   "text": "Soube que você deixou algo num túmulo {mem_when}. Fez bem.",
+   "tags": {
+    "mem": "other",
+    "deed": "tumulo_deixou"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_nome_certo_01",
+   "intent": "lembranca",
+   "text": "O nosso nome está no frasco. Li três vezes para ter certeza.",
+   "tags": {
+    "mem": "other",
+    "deed": "nome_certo",
+    "do_povo": "sibilantes"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_nome_certo_02",
+   "intent": "lembranca",
+   "text": "Onze pessoas esperaram muito por esse rótulo. Eu queria que elas lessem.",
+   "tags": {
+    "mem": "other",
+    "deed": "nome_certo",
+    "do_povo": "sibilantes"
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_nome_certo_03",
+   "intent": "lembranca",
+   "text": "Foi você que mexeu no rótulo. Aquilo estava quieto numa gaveta.",
+   "tags": {
+    "mem": "other",
+    "deed": "nome_certo",
+    "do_povo": "ambaro",
+    "contra": true
+   },
+   "weight": 1,
+   "tipo": "acusacao"
+  },
+  {
+   "id": "lemb_nome_certo_04",
+   "intent": "lembranca",
+   "text": "Agora o frasco diz a verdade. Vende igual, e eu durmo melhor.",
+   "tags": {
+    "mem": "other",
+    "deed": "nome_certo",
+    "do_povo": "ambaro",
+    "contra": false
+   },
+   "weight": 1,
+   "tipo": "agradece"
+  },
+  {
+   "id": "lemb_nome_certo_05",
+   "intent": "lembranca",
+   "text": "Você viu? O frasco da poção tem dois nomes agora.",
+   "tags": {
+    "mem": "other",
+    "deed": "nome_certo"
+   },
+   "weight": 1,
+   "tipo": "noticia"
+  },
+  {
+   "id": "lemb_nome_certo_06",
+   "intent": "lembranca",
+   "text": "Eu escrevi o nome com a minha mão. Ainda bem que você pediu.",
+   "tags": {
+    "mem": "self",
+    "deed": "nome_certo"
+   },
+   "weight": 1,
+   "tipo": "agradece"
   }
  ]
 }

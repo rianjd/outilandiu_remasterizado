@@ -45,6 +45,9 @@ var npcs := {}                    # id -> VillagerNpc (nós ativos)
 var bank: DialogueBank
 var dialogue: DialogueBox
 var quests: QuestSystem            # posto pelo World depois do setup
+var batida := Batida.new()         # o ritmo no metal
+var carga := Carga.new()           # carregar junto
+var estrada := Estrada.new(self)    # o viajante com sede entre duas vilas
 var rua := Forasteiros.new(self)   # guarda e forasteiro, o que se vê na rua, encontros
 var total_defs := 0
 var loaded := false               # identidades já lidas (a leitura roda numa thread)
@@ -71,6 +74,16 @@ func setup(p: CharacterBody2D) -> void:
 	_npc_root.name = "Npcs"
 	_npc_root.y_sort_enabled = true
 	world.add_child(_npc_root)
+	p.action_used.connect(func(a: String):
+		if a in Tumulo.dados().respeito.acoes:
+			Tumulo.barulho(self))
+	var agua := WaterSpot.new()
+	agua.mgr = self
+	world.add_child.call_deferred(agua)
+	batida.mgr = self
+	world.add_child.call_deferred(batida)
+	carga.mgr = self
+	world.add_child.call_deferred(carga)
 	# ler ~7 mil identidades leva meio segundo: vai numa thread e os NPCs aparecem
 	# quando terminar (sem travar a entrada no mundo)
 	if OS.has_feature("threads"):
@@ -694,7 +707,7 @@ func virtual_pos(d: NpcDef, h: float, blocks := {}):
 		return null
 	return pts[d.ponto(pts.size())]
 
-# Bloco da hora: agenda de missão (QuestSystem "schedules") vence a rotina.
+# Bloco da hora: agenda de missão (QuestSystem "schedules") vence a rotina, e a viagem (Estrada) também.
 # Saída a tempo (regra de toda a agenda): o próximo bloco já vale quando a
 # caminhada de onde ele está até o lugar dele leva mais do que falta para o
 # bloco começar; o bloco devolvido tem "from" = hora da saída.
@@ -771,9 +784,10 @@ func travel_hours(a: Vector2, b: Vector2) -> float:
 	return a.distance_to(b) * TRAVEL_MARGIN / VillagerNpc.SPEED / secs_per_hour
 
 func _quest_block(d: NpcDef, h: float) -> Dictionary:
-	if quests == null or d == null:
+	if d == null:
 		return {}
-	return quests.schedule_block(d.id, h)
+	var b: Dictionary = quests.schedule_block(d.id, h) if quests else {}
+	return b if not b.is_empty() else estrada.bloco(d.id)
 
 # ─── Ciclo: cria os NPCs perto do jogador, remove os longe ───────────────────
 
@@ -823,6 +837,7 @@ var _day := -1
 func new_day(today: int) -> void:
 	heal_rep(today)
 	check_promises(today)
+	flow.recados.confere(today)
 	forget()
 
 # A má fama passa com o tempo; a parte que veio de assassinato, bem mais devagar
@@ -868,7 +883,11 @@ func _tick() -> void:
 		_day = day_number()
 		new_day(_day)
 	_update_wary()
+	Calendario.tick(self)
 	rua.tick(TICK)
+	estrada.tick(TICK)
+	if player.correndo():
+		Tumulo.barulho(self)
 	_update_ambient_chat()
 	_track_place(p)
 	# remove: longe, ou entrou em casa
@@ -1010,15 +1029,14 @@ func _gather(p: Vector2, h: float) -> Array:
 			var dist := p.distance_to(vp)
 			if dist < SPAWN_RANGE:
 				cands.append([dist, d, vp])
-	# agenda de missão leva o NPC para fora da vila (mina, estrada...)
-	if quests:
-		for id in quests.scheduled_ids(h):
-			var d := def_of(str(id))
-			if d == null or cands.any(func(c): return c[1] == d):
-				continue
-			var vp = virtual_pos(d, h, blocks)
-			if vp != null and p.distance_to(vp) < SPAWN_RANGE:
-				cands.append([p.distance_to(vp), d, vp])
+	# agenda de missão ou viagem leva o NPC para fora da vila (mina, estrada...)
+	for id in (quests.scheduled_ids(h) if quests else []) + estrada.na_rua():
+		var d := def_of(str(id))
+		if d == null or cands.any(func(c): return c[1] == d):
+			continue
+		var vp = virtual_pos(d, h, blocks)
+		if vp != null and p.distance_to(vp) < SPAWN_RANGE:
+			cands.append([p.distance_to(vp), d, vp])
 	return cands
 
 # Ordem de criação: intercala as profissões (a mais perto de cada uma primeiro),
@@ -1277,6 +1295,7 @@ func context(npc: VillagerNpc) -> Dictionary:
 	ctx["talk_days"] = s.talk_days
 	ctx["asked"] = s.asked
 	ctx["today"] = today
+	Calendario.contexto(ctx)
 	ctx["flags"] = s.flags
 	ctx["introduced"] = bool(s.flags.get("introduced", false))
 	ctx["knows"] = GameData.knows
@@ -1441,8 +1460,17 @@ func _unhandled_input(ev: InputEvent) -> void:
 				if d < bd:
 					bd = d
 					best = n
-		if best:
+		var tumulos := get_tree().get_nodes_in_group(Tumulo.GRUPO).filter(func(t): return t.oferta() != 0 and t.global_position.distance_to(player.global_position) < bd)
+		if not tumulos.is_empty():
+			tumulos[0].pega(player)
+		elif best:
 			try_steal(best)
+
+# Quem vê este ponto agora, do mais perto ao mais longe: acordado, na rua, com visão livre
+func viram(pos: Vector2) -> Array:
+	var l := npcs.values().filter(func(n): return is_instance_valid(n) and n.visible and not n.inside and is_awake(n) and sees(n, pos, WorldMemory.WITNESS_RANGE))
+	l.sort_custom(func(a, b): return a.global_position.distance_squared_to(pos) < b.global_position.distance_squared_to(pos))
+	return l
 
 # Chance maior pelas costas e à noite; guarda percebe mais. Um roubo por NPC por dia.
 # Devolve "ok", "caught" ou "" (nada a roubar).
@@ -1570,6 +1598,7 @@ func witnesses_of(pos: Vector2, victim: VillagerNpc = null, r := -1.0) -> Array:
 			out.append(n)
 	return out
 
+const PES := Vector2(0, 2)
 const EYE := Vector2(0, -14)       # altura dos olhos / do que é visto
 
 func sees(n: VillagerNpc, pos: Vector2, r: float) -> bool:
@@ -1580,7 +1609,8 @@ func sees(n: VillagerNpc, pos: Vector2, r: float) -> bool:
 	var facing := SpriteLibrary.dir_vector(n.direction).normalized()
 	if d > r * 0.5 and facing != Vector2.ZERO and facing.dot((pos - from).normalized()) < -0.2:
 		return false   # de costas: só percebe de perto
-	return line_clear(from + EYE, pos + EYE)
+	# peça baixa (túmulo, barril) não esconde ninguém: basta ver a cabeça ou os pés
+	return line_clear(from + EYE, pos + EYE) or line_clear(from + PES, pos + PES)
 
 # Raio do mundo (camada 1) ignorando corpos de gente: NPC, jogador, monstro
 func line_clear(a: Vector2, b: Vector2) -> bool:
@@ -1714,6 +1744,9 @@ func _chat_pair(a: VillagerNpc, b: VillagerNpc) -> void:
 # Troca entre dois NPCs: banco "npc_chat" (contexto de A; "with" filtra B).
 # Sem entrada que sirva: uma fala solta de cada um (small_talk).
 func chat_lines(a: VillagerNpc, b: VillagerNpc) -> Array:
+	var contas := Calendario.conversa(Calendario.noite(day_number(), hour()), a.def, b.def)
+	if not contas.is_empty():
+		return contas
 	var ctx := context(a)
 	var bctx := context(b)
 	var fits_b := func(e: Dictionary) -> bool:
