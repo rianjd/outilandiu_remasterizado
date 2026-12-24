@@ -16,8 +16,8 @@ ESPECIES = json.load(open(os.path.join(DIR, "..", "..", "data", "world", "especi
 LUZ = np.array([.299, .587, .114])
 
 
-def olhos(q):
-    """(linha de baixo, coluna esquerda, coluna direita, pele) do par mais afastado do topo"""
+def olhos(q, claros=()):
+    """(linha de baixo, coluna esquerda, coluna direita, pele) do par mais afastado do topo; `claros`: cores de olho mais claras que a pele"""
     h, w = q.shape[:2]
     ig = lambda a, b: (q[a] == q[b]).all()
     for y in range(h - 1, 3, -1):
@@ -26,7 +26,7 @@ def olhos(q):
                 pele = q[y, a - 1]
                 if pele[3] == 255 and all(ig((y, a - 1), p) for p in ((y, a + 1), (y, b - 1), (y, b + 1), (y - 1, a + 1), (y - 1, b - 1))) \
                         and ig((y, a), (y, b)) and ig((y - 1, a), (y - 1, b)) and not ig((y - 1, a), (y, a)) \
-                        and all(q[p][:3] @ LUZ < pele[:3] @ LUZ - 12 or q[p][0] > pele[0] for p in ((y, a), (y - 1, a))):
+                        and all(q[p][:3] @ LUZ < pele[:3] @ LUZ - 12 or q[p][0] > pele[0] or tuple(q[p][:3]) in claros for p in ((y, a), (y - 1, a))):
                     return y, a, b, pele
 
 
@@ -34,7 +34,8 @@ def palpebras(m, im):
     (w, h), (ax, ay), alto = m["cell"], m["anchor"], m["body_height"]
     y0, x0 = m["anims"]["idle_down"]["row"] * h + ay - alto - 1, ax - 12
     q = im[y0:y0 + int(alto * .75), x0:x0 + 24].astype(int)
-    achou = olhos(q)
+    do_olho = ESPECIES.get(m.get("species"), {}).get("varia", {}).get("olhos", {})      # uma cor por elemento (draco)
+    achou = olhos(q, {tuple(bytes.fromhex(c)) for r in do_olho["de"] for c in r} if do_olho.get("estagios") else ())
     if not achou:
         return []
     y, a, b, pele = achou

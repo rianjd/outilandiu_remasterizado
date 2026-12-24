@@ -1486,7 +1486,7 @@ def pose_fairy_attack(i, rig):
 
 CAST_FRAMES = 8
 CAST_RELEASE = 6                 # quadro em que a magia sai da mão (Player.gd usa o mesmo)
-CAST_FX5 = [0, 0, 1, 1, 2, 3, 3, 4]   # efeitos antigos de 5 quadros (fada/dragão)
+CAST_FX5 = [0, 0, 1, 1, 2, 3, 3, 4]   # efeitos antigos de 5 quadros (fada)
 
 
 def pose_cast(i, rig):
@@ -1497,13 +1497,7 @@ def pose_cast(i, rig):
     pose = {"arm_r": a, "arm_l": a, "lean": lean[i], "leg_l": (0.8 + (0.6 if i == 6 else 0), 0),
             "leg_r": (-0.6, 0), "blade": (0.0, 0.85, 0.5), "cast": i, "bob": -0.3 if i in (4, 5) else 0}
     body_fx = rig.o.get("body_cast")
-    if body_fx is breath:             # dragão: junta a energia nas garras (como o mago)
-        fwd = rig.o.get("arm_fwd", 0.0)
-        pose["arm_r"] = pose["arm_l"] = (a[0] - fwd, a[1])
-        hr, hl = rig.hand_of(pose, 1), rig.hand_of(pose, -1)
-        at = add(mul(add(hr, hl), 0.5), (0.0, 0.0, 1.8))
-        pose["fx"] = [magic_orb(i, rig.o["elem"], at=at, element=rig.o.get("elem_name"))]
-    elif body_fx:                     # fada: o efeito é parte do corpo
+    if body_fx:                       # fada: o efeito é parte do corpo
         pose["fx"] = [body_fx(CAST_FX5[i], rig.o["elem"])]
     return pose
 
@@ -1641,21 +1635,6 @@ def fairy_glow(i, colors):
         at = (0.0, 7.5 + rig.o["hover"], 4.5)
         glow_at(at, [1.4, 2.4, 3.4, 4.6, 1.8][i], colors, rig)
         sparks(at, 6 + 2 * i, 4.0 + i, colors[2] if i % 2 else colors[1], 10 + i, rig)
-    return fx
-
-
-def breath(i, colors):
-    """Sopro do dragão: cone do elemento saindo da boca."""
-    def fx(rig):
-        if i == 0:
-            return
-        mouth = add(rig.head_c, (0, -1.6, rig.o["head_r"] + 2.2))
-        n = [0, 2, 4, 6, 4][i]
-        for k in range(n):
-            t = k + 1
-            c = add(mouth, (0, -0.3 * t, 2.4 * t))
-            glow_at(c, 1.2 + 0.6 * t, colors, rig, bias=3.0 + 0.01 * k)
-        sparks(add(mouth, (0, -1, 2.0 * n)), 3 * n, 2 + n, colors[2], 20 + i, rig)
     return fx
 
 
@@ -1946,6 +1925,10 @@ def _cloth(rig, pose, g, group):
             _hood_up(rig, cols, top_y, tz, spec.get("reaper", False), tx)
 
 
+def _dark(c, k):
+    return tuple(int(v * (1 - k)) for v in c)
+
+
 def _hood_up(rig, cols, top_y=None, tz=None, reaper=False, tx=None):
     """Gorro colocado: cobre a cabeça e o cabelo; borda interna de sombra de 1 px,
     sombra projetada no alto do rosto e bordas que descem até o pescoço (decote em V)."""
@@ -2012,42 +1995,6 @@ def cheek_cloth(img, skin, cloth):
                 continue
             if any(src[x + d, y][3] and tuple(src[x + d, y][:3]) in sk for d in (-1, 1)):
                 px[x, y] = src[x, y - 1]
-    return img
-
-
-def horn_shadow(img, horn, skin):
-    """Sombra embaixo dos chifres: pele logo abaixo de um pixel de chifre vira o tom de sombra."""
-    px = img.load()
-    w, h = img.size
-    hc = {tuple(c) for c in horn}
-    for x in range(w):
-        for y in range(h - 1):
-            if px[x, y][3] and px[x, y][:3] in hc and px[x, y + 1][3] and px[x, y + 1][:3] == tuple(skin[0]):
-                px[x, y + 1] = tuple(skin[1]) + (px[x, y + 1][3],)
-    return img
-
-
-def neck_shadow(img, skin, cols, rows=1, chin=False):
-    """Sombra da cabeça no pescoço: na metade de cima do boneco, o tecido logo abaixo
-    de um pixel de pele (queixo) vira o tom de sombra por `rows` px."""
-    px = img.load()
-    w, h = img.size
-    skin_c = {tuple(c) for c in skin}
-    base = tuple(cols[0])
-    ys = [y for y in range(h) for x in range(w) if px[x, y][3]]
-    if not ys:
-        return img
-    top, bot = min(ys), max(ys)
-    lim = top + 2 * (bot - top) // 3        # chifres/orelhas puxam o topo: ir até 2/3
-    for x in range(w):
-        for y in range(top, lim):
-            if px[x, y][:3] in skin_c and px[x, y + 1][3] and px[x, y + 1][:3] not in skin_c:
-                if chin and px[x, y][:3] == tuple(skin[0]):     # 1 linha de sombra no queixo
-                    px[x, y] = tuple(skin[1]) + (px[x, y][3],)
-                for k in range(1, rows + 1):
-                    if y + k < h and px[x, y + k][:3] == base:
-                        px[x, y + k] = tuple(cols[1]) + (px[x, y + k][3],)
-                break
     return img
 
 
@@ -2223,60 +2170,6 @@ def ground_shadow(rig, pose):
     c = project(rig.F.world((0, 0, 0)))
     c = (c[0], FOOT[1] - 0.2)
     rig.out.append(Ellipse(c, 3.2, 1.1, ((20, 26, 30, 90), (20, 26, 30, 90)), -100, outline=False, shade=False))
-
-
-def dragon_parts(rig, pose):
-    o, pal = rig.o, rig.o["pal"]
-    r = o["head_r"]
-    hy = rig.head_c[1]
-    wk, tk, hk = o.get("wing_k", 1.0), o.get("tail_k", 1.0), o.get("horn_k", 1.0)
-    # focinho
-    rig.ellipsoid((0, hy - r * 0.55, r * 0.8), (r * 0.62, r * 0.42, r * 0.6), pal["snout"], head_off=0.1, group="snout")
-    if rig.facing_cam((0, 0, 1)) > -0.2:
-        nose = [(-r * 0.22, hy - r * 0.5, r * 1.35), (r * 0.22, hy - r * 0.5, r * 1.35)]
-        rig.dots(nose, OUTLINE, head_off=0.3)
-    # barriga
-    ty = o["torso_y"] + pose.get("bob", 0.0)
-    rig.ellipsoid(
-        (0, ty - 0.4, o["torso"][2] * 0.55), (o["torso"][0] * 0.66, o["torso"][1] * 0.8, o["torso"][2] * 0.5),
-        pal["belly"], bias=0.02, group="body")
-    # chifres (crescem com o estágio)
-    for side in (-1, 1):
-        a = (side * r * 0.55, hy + r * 0.7, -r * 0.3)
-        b = (side * r * (0.6 + 0.25 * hk), hy + r * (0.85 + 0.5 * hk), -r * (0.4 + 0.55 * hk))
-        rig.capsule(a, b, 0.55 + 0.15 * hk, pal["horn"], head_off=0.2, group="horn%d" % side)
-    # espinhos nas costas (adulto)
-    if o.get("spikes"):
-        for k in range(3):
-            base = (0, o["shoulder"][1] - 1.5 * k, -o["torso"][2] * 0.95)
-            rig.poly([add(base, (-0.7, 0, 0)), add(base, (0.7, 0, 0)), add(base, (0, 1.0, -1.6))],
-                     pal["horn"], bias=-0.2, group="spike")
-    # asas
-    flap = pose.get("flap", 0.0)
-    sh = o["shoulder"]
-    for side in (-1, 1):
-        root = (side * 1.6, sh[1] + 0.6, -o["torso"][2] * 0.7)
-        spread = math.radians(30 + flap)
-        outv = (side * math.cos(spread), 0.0, -math.sin(spread))
-        p1 = add(root, mul(outv, 5.0 * wk), (0, 7.0 * wk, 0))
-        p2 = add(root, mul(outv, 11.0 * wk), (0, 4.5 * wk, 0))
-        p3 = add(root, mul(outv, 9.5 * wk), (0, -1.5 * wk, 0))
-        p4 = add(root, mul(outv, 4.5 * wk), (0, 0.2 * wk, 0))
-        p5 = add(root, mul(outv, 2.0 * wk), (0, -1.8 * wk, 0))
-        rig.poly([root, p1, p2, p3, p4, p5], pal["wing"], bias=1.5, group="wing%d" % side)
-        rig.capsule(root, p1, 0.6, pal["skin"], bias=-0.7, group="wing%d" % side)
-        rig.capsule(p1, p2, 0.55, pal["skin"], bias=-0.7, group="wing%d" % side)
-    # cauda
-    swing = pose.get("tail", 0.0)
-    tz = o["torso"][2]
-    pts = [(0, 3.2 * min(1.0, tk + 0.2), -tz * 0.8), (0.8 + swing, 1.8, -tz - 2.0 * tk),
-           (1.6 + swing * 1.5, 0.9, -tz - 4.2 * tk), (2.6 + swing * 2, 1.0, -tz - 6.0 * tk)]
-    for k in range(len(pts) - 1):
-        rig.capsule(pts[k], pts[k + 1], [1.6, 1.2, 0.8][k] * (0.7 + 0.3 * tk), pal["skin"], bias=-0.3 - k * 0.01,
-                    group="tail")
-    tip = pts[-1]
-    rig.poly([add(tip, (0, 1.4, 0)), add(tip, (0.6, 0, -1.8)), add(tip, (0, -1.0, 0)), add(tip, (-0.6, 0, 0.6))],
-             pal["belly"], bias=-0.25, group="tail")
 
 
 # ─── Itens (peças de lego) ───────────────────────────────────────────────────
@@ -2807,201 +2700,314 @@ def fairy(stage=1, element="terra"):
                hair_front=True, body_cast=fairy_glow, flat=True, side_diag=True, **FAIRY_STAGES[stage])
 
 
-DRAGON_PAL = {  # pele, barriga, asa
-    "fogo":  (ramp((176, 62, 52), (124, 38, 40), (214, 98, 70)), ramp((240, 172, 72), (196, 120, 46), (254, 210, 120)),
-              ramp((110, 40, 44), (76, 26, 34), (150, 62, 56))),
-    "agua":  (ramp((56, 112, 176), (38, 76, 130), (90, 150, 210)), ramp((150, 214, 230), (100, 170, 196), (210, 240, 248)),
-              ramp((40, 82, 140), (28, 56, 104), (70, 120, 180))),
-    "terra": (ramp((104, 124, 62), (70, 86, 44), (140, 164, 86)), ramp((206, 178, 110), (160, 132, 76), (236, 214, 150)),
-              ramp((122, 88, 56), (86, 60, 42), (160, 120, 76))),
-    "ar":    (ramp((206, 214, 226), (150, 160, 184), (240, 244, 250)), ramp((160, 204, 232), (116, 160, 196), (214, 236, 250)),
-              ramp((130, 172, 212), (94, 128, 170), (180, 214, 240))),
+# ─── Draco ───────────────────────────────────────────────────────────────────
+# Corpo no molde dos povos; o que faz dele draco são as peças abaixo. Os outros chifres e asas: estilos.py.
+DRACO_ESCAMA = dict(skin=((96, 84, 112), (70, 60, 86)), dorso=((56, 47, 70), (43, 36, 56)), placa=((158, 142, 156), (118, 102, 124)),
+              horn=((66, 54, 66), (45, 37, 49)), ponta=((122, 104, 110), (90, 76, 86)), pants=((66, 56, 72), (50, 42, 58)), boots=((83, 67, 97), (62, 49, 74)),
+              belt=((196, 150, 74), (146, 104, 54)), boca=((56, 42, 62), (56, 42, 62)))
+DRACO_ELEMENTO = {        # olho (de baixo e de cima), pano, membrana da asa, veia
+    "fogo": dict(eye=(222, 120, 62), brilho=(240, 166, 94), shirt=((122, 44, 50), (86, 32, 44)), wing=((98, 62, 84), (70, 46, 68)), veia=((240, 166, 92), (206, 98, 56))),
+    "agua": dict(eye=(92, 168, 192), brilho=(152, 214, 222), shirt=((48, 72, 108), (36, 50, 82)), wing=((66, 74, 108), (50, 54, 86)), veia=((152, 214, 220), (84, 150, 184))),
+    "terra": dict(eye=(166, 158, 76), brilho=(212, 196, 116), shirt=((80, 86, 54), (58, 62, 44)), wing=((86, 78, 72), (62, 56, 58)), veia=((212, 196, 114), (158, 138, 74))),
+    "ar": dict(eye=(166, 196, 206), brilho=(222, 236, 238), shirt=((122, 128, 142), (90, 94, 112)), wing=((98, 96, 120), (72, 70, 94)), veia=((222, 236, 236), (158, 188, 202))),
 }
-DRAGON_STAGES = {   # filhote -> jovem -> adulto (evolução em linha)
-    1: dict(head_r=5.0, head_y=11.6, torso=(3.4, 3.2, 2.9), torso_y=5.6, shoulder=(3.2, 7.6), arm_len=2.6,
-            arm_r=1.15, leg_top=3.0, leg_r=1.45, hip_x=1.7, wing_k=0.55, tail_k=0.55, horn_k=0.3, shield_r=3.0),
-    2: dict(head_r=5.0, head_y=15.6, torso=(4.6, 4.3, 3.8), torso_y=8.2, shoulder=(4.2, 10.8), arm_len=3.6,
-            arm_r=1.35, leg_top=4.4, leg_r=1.8, hip_x=2.3, wing_k=0.9, tail_k=0.9, horn_k=0.8),
-    3: dict(head_r=5.4, head_y=18.6, torso=(5.4, 5.1, 4.4), torso_y=9.8, shoulder=(5.0, 12.8), arm_len=4.4,
-            arm_r=1.6, leg_top=5.2, leg_r=2.2, hip_x=2.7, wing_k=1.3, tail_k=1.2, horn_k=1.4, spikes=True),
-}
-
-
-def dragon(stage=1, element="fogo"):
-    skin, belly, wing = DRAGON_PAL[element]
-    pal = {
-        "skin": skin, "belly": belly, "wing": wing, "shirt": skin, "pants": skin[:2],
-        "boots": ramp(skin[1], tuple(c * 3 // 4 for c in skin[1])), "eye": ELEMENTS[element][2] if element != "ar" else (60, 90, 160),
-        "snout": ramp(skin[2] if len(skin) > 2 else skin[0], skin[0]), "horn": ramp((236, 214, 170), (186, 156, 116)),
-    }
-    return Rig(pal=pal, hair_style=None, eye_px=2, eye_h=0.22, eye_sep=0.42, extras=(dragon_parts,),
-               elem=ELEMENTS[element], elem_name=element, body_cast=breath, **DRAGON_STAGES[stage])
-
-
-# ─── Draco novo (no Rig), aparência das referências do usuário ──────────────
-# Estágio 1 usa este; 2 e 3 continuam em tools/sprites/draco_ref.py.
-DRACO_SKIN = ramp((92, 70, 94), (66, 48, 66), (110, 86, 108))
-DRACO_HORN = ramp((58, 40, 52), (40, 28, 38), (80, 60, 72))
-DRACO_CLOTH = {   # tecido por elemento (o vermelho do fogo é o da referência)
-    "fogo":  ramp((115, 42, 48), (84, 24, 36), (140, 62, 63)),
-    "agua":  ramp((52, 78, 128), (36, 54, 96), (72, 104, 152)),
-    "terra": ramp((74, 104, 56), (52, 76, 42), (98, 128, 70)),
-    "ar":    ramp((150, 164, 176), (112, 124, 140), (180, 192, 200)),
+# O que cresce em cada estágio. corpo: medidas do Rig · chifre: comprimento e grossura · asa: tamanho e se
+# já tem o recorte do estilo · cauda: elos, tamanho do elo, grossura, espinhos · ombro: espinho da ombreira ·
+# barra: onde o pano acaba, em alturas de perna · veia: brasas a mais (braço, cauda, asa) · garra: tamanho do rastro do golpe ·
+# ponta_asa: ponta do chifre que cai na frente da asa
+DRACO_ESTAGIO = {
+    1: dict(corpo=dict(head_r=4.6, head_y=14.6, torso=(3.7, 3.2, 2.5), torso_y=7.6, shoulder=(3.3, 9.6), arm_r=1.2, arm_len=4.7, leg_r=1.35, hip_x=1.6, leg_top=4.8),
+            chifre=(1.0, 1.0), asa=(1.0, False), cauda=(7, 1.35, 1.0, 0), cauda_sobe=1.0, ombro=0.0, barra=(0.46, 0.69), veia=0, garra=1.0),
+    2: dict(corpo=dict(head_r=4.7, head_y=16.4, torso=(4.2, 3.6, 2.8), torso_y=8.7, shoulder=(3.9, 11.0), arm_r=1.35, arm_len=5.3, leg_r=1.5, hip_x=1.8, leg_top=5.6),
+            chifre=(1.22, 1.08), asa=(1.6, True), cauda=(9, 1.85, 1.15, 4), cauda_sobe=0.8, ombro=1.9, barra=(0.36, 0.64), veia=1, garra=1.25),
+    3: dict(corpo=dict(head_r=4.9, head_y=18.6, torso=(4.9, 4.1, 3.1), torso_y=9.9, shoulder=(4.7, 12.7), arm_r=1.55, arm_len=6.0, leg_r=1.7, hip_x=2.1, leg_top=6.5),
+            chifre=(1.42, 1.2), asa=(2.15, True), cauda=(11, 2.05, 1.3, 6), cauda_sobe=0.72, ombro=2.9, barra=(0.28, 0.6), veia=2, garra=1.55, ponta_asa=((168, 150, 144), (124, 106, 108))),
 }
 
 
-def draco_chifres(rig, pose):
-    r, hy, pal = rig.o["head_r"], rig.head_c[1], rig.o["pal"]
-    for side in (-1, 1):            # chifres grossos na base, curvam para fora e voltam na ponta
-        pts = [(side * r * 0.42, hy + r * 0.72, -r * 0.1), (side * r * 0.68, hy + r * 1.02, -r * 0.15),
-               (side * r * 0.74, hy + r * 1.36, -r * 0.2), (side * r * 0.6, hy + r * 1.62, -r * 0.2)]
-        for k, rad in enumerate((1.15, 0.85, 0.5)):
-            rig.capsule(pts[k], pts[k + 1], rad, pal["horn"], head_off=0.2 + k * 0.01, group="horn%d" % side)
+def draco_olhos(rig, pose):
+    """Olho calmo: duas brasas pequenas sob a pálpebra pesada, que cai para fora."""
+    pal = rig.o["pal"]
+    olhos = [s for s in rig.out if type(s) is Dots and abs(s.depth - rig.head_shape.depth - 0.05) < 0.01]
+    px = sorted({_out_px(p) for s in olhos for p in s.pts})
+    if not px:
+        return
+    prof = max(s.depth for s in olhos)
+    for s in olhos:
+        rig.out.remove(s)
+    cx = _out_px(rig.P(rig.head_c))[0]
+    cmap = {}
+    grupos = []
+    for x in sorted({p[0] for p in px}):             # colunas vizinhas são o mesmo olho (cabeça inclinada)
+        grupos = grupos[:-1] + [grupos[-1] + [x]] if grupos and x - grupos[-1][-1] < 3 else grupos + [[x]]
+    for g in grupos:                                 # sempre uma fenda em pé, de 2 pixels
+        x = max(g, key=lambda v: (sum(a == v for a, _ in px), -abs(v - cx)))
+        y, fora = min(b for a, b in px if a == x), 1 if x >= cx else -1
+        cmap[(x, y)], cmap[(x, y + 1)] = pal["brilho"], pal["eye"]
+        cmap[(x, y - 1)] = cmap[(x - fora, y - 1)] = cmap[(x + fora, y)] = pal["dorso"][1]
+    rig.out.append(Tela(cmap, prof + 3))
 
 
-def draco_parts(rig, pose):
+def draco_focinho(rig, pose, larg=0.4, alto=0.26, longe=0.4, narina=False):
+    """Focinho baixo e liso, da cor da pele, que nasce da testa: sem presa e sem sobrancelha."""
+    pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
+    rig.ellipsoid((0, hy - r * 0.38, r * 0.66), (r * larg, r * alto, r * longe), pal["skin"], head_off=0.1, group="muzzle")
+    if narina and rig._face_visible():
+        rig.dots([(s * r * 0.15, hy - r * 0.34, r * (0.68 + longe)) for s in (-1, 1)], pal["dorso"][0], head_off=0.32)
+
+
+def draco_dorso(rig, pose):
+    """Placas escuras da testa à nuca."""
+    pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
+    for k in range(4):
+        phi = math.radians(12 + 30 * k)
+        rig.ellipsoid((0, hy + r * 0.88 * math.cos(phi), -r * 0.96 * math.sin(phi)), (r * (0.16 + 0.04 * k), r * 0.22, r * 0.22), pal["dorso"], head_off=0.05, group="mane")
+
+
+def draco_orelhas(rig, pose):
+    """Orelha de elfo: grossa na raiz, para trás e para cima."""
+    pal, r, hy = rig.o["pal"], rig.o["head_r"], rig.head_c[1]
+    for s in (-1, 1):
+        a, b, c = [(s * x * r, hy + y * r, z * r) for x, y, z in ((0.8, 0.02, 0.0), (1.28, 0.2, -0.15), (1.72, 0.52, -0.3))]
+        curve(rig, a, b, c, (1.35, 1.0, 0.4), pal["skin"], head_off=0.04, group="ear%d" % s)
+
+
+def draco_chifres(*chifres, ponta="ponta"):
+    """Osso escuro liso; só a ponta clareia um pouco. De cada chifre, os pontos em raios da cabeça (lado, altura,
+    frente) e a grossura; lado 0 = um só, no meio. O tamanho vem da peça (o["peca"]), presa na raiz."""
+    def fn(rig, pose):
+        o, pal = rig.o, rig.o["pal"]
+        for i, (pts, gr) in enumerate(chifres):
+            fim = sum(math.dist(a, b) for a, b in zip(pts, pts[1:])) * o["head_r"] * 0.84 * o["peca"]
+            for s in (-1, 1) if pts[0][0] else (1,):
+                tubo(rig, pose, [(s * x, y, z) for x, y, z in pts], [g * o["chifre_r"] for g in gr], pal["horn"], "horn%d" % (s * (i + 1)), off=0.22,
+                     bands=[(99, 99, fim, pal[ponta], False)])
+    return fn
+
+
+def draco_cauda(rig, pose):
+    """Cauda grossa de lagarto, com a crista escura e a ponta em lança."""
     o, pal = rig.o, rig.o["pal"]
-    r = o["head_r"]
-    hy = rig.head_c[1]
-    for side in (-1, 1):            # orelhas pontudas para os lados, sombra na metade de baixo
-        base = (side * r * 0.8, hy + r * 0.2, -r * 0.1)
-        rig.poly([add(base, (0, r * 0.32, 0)), add(base, (side * r * 0.85, r * 0.38, -r * 0.15)),
-                  add(base, (0, -r * 0.28, 0))], pal["skin"], bias=-0.05, group="ear%d" % side)
-        rig.poly([add(base, (0, r * 0.05, 0)), add(base, (side * r * 0.7, r * 0.3, -r * 0.15)),
-                  add(base, (0, -r * 0.28, 0))], (pal["skin"][1], pal["skin"][1]), bias=-0.04, group="ear%d" % side)
-    tz = o["torso"][2]              # cauda: sai de trás e chicoteia de um lado para o outro
-    t = pose.get("tail_t", 0.0)
-    amp = pose.get("tail_amp", 1.6)
-    sw = [amp * k * math.sin(t - 0.9 * k) for k in range(4)]     # a ponta vem atrasada (chicote)
-    pts = [(-0.4, 3.0, -tz * 0.8), (-1.6 + sw[1], 1.6, -tz - 1.6), (-3.4 + sw[2], 0.8, -tz - 2.6),
-           (-5.0 + sw[3], 1.6, -tz - 2.8)]
-    for k in range(len(pts) - 1):
-        rig.capsule(pts[k], pts[k + 1], [1.3, 1.0, 0.7][k], pal["skin"], bias=-0.3 - k * 0.01, group="tail")
-    tip = pts[-1]
-    rig.poly([add(tip, (0, 1.0, 0)), add(tip, (-1.6, 0.8, 0)), add(tip, (-0.2, -0.8, 0))], pal["skin"],
-             bias=-0.29, group="tail")
-    if o.get("garments"):           # a capa dá uma volta de 1 px no rabo, onde ele sai
-        c = pal["shirt"]
-        a = _lerp(pts[0], pts[1], 0.55)
-        b = _lerp(pts[0], pts[1], 0.8)
-        rig.capsule(a, b, 1.3 + 1.0 / RES, (c[1], c[1]), bias=-0.25, group="tail", shade=False)
+    n, elo, gr, espinhos = o["cauda"]
+    root = (0, o["leg_top"] - 0.2 + pose.get("bob", 0.0), -o["torso"][2] * 0.75)
+    wag = 9 * math.cos(pose.get("breath", 0.0))
+    lado = max((-1, 1), key=lambda s: abs(rig.F0.world((s * 0.56, 0.0, -0.83))[0]) - 0.01 * s)      # sai para o lado em que aparece, igual na esquerda e na direita
+    vento = 24 * pose.get("cloth", (0.05,))[0] + 0.5 * max(0.0, pose.get("lean", 0.0))               # correndo ela estica para trás, por baixo da asa
+    pts = chain(rig, pose, root, n, elo, lambda k: lado * (34 + 4 * k) + wag * k / 7, lambda k: -50 - vento + (15 * k * 7 / n + 0.05 * vento * k) * o["cauda_sobe"])
+    pts = [(x, max(y, 0.9), z) for x, y, z in pts]
+    rig.tube(pts, [gr * (1.7 - 1.0 * k / n) for k in range(n + 1)], pal["skin"], bias=-0.3, group="tail")
+    for k in range(espinhos):        # placas em pé no dorso da cauda
+        a = pts[3 + k]
+        leaf(rig, add(a, (0, 0.3, 0)), add(a, (0, gr * 2.3 - 0.2 * k, -0.9)), 0.8, pal["dorso"], bias=-0.32, group="tail")
+    if o["veia"] > 1:                # o último elo aceso
+        risco(rig, [_lerp(pts[-3], pts[-2], 0.5), pts[-2]], pal["veia"][1], r=0.5, bias=0.4, group="tail")
+    a, b = pts[-2], pts[-1]
+    d = _norm(tuple(q - p for p, q in zip(a, b)))
+    leaf(rig, add(b, mul(d, -0.8)), add(b, mul(d, 2.6 * gr * gr)), 1.25 * math.sqrt(gr), pal["dorso"], bias=-0.2, group="tail")
 
 
-DRACO_EVO = {   # o que cresce em cada estágio (base = estágio 1; ver assets_src/draco_ref/v_2, v_3)
-    2: dict(wing_k=0.75, horn_ext=1, glow=1, spikes=0, dark=0.0, hood=False, bulk=1.15, face_spikes=0),
-    3: dict(wing_k=1.05, horn_ext=2, glow=2, spikes=3, dark=0.35, hood=False, bulk=1.3, face_spikes=3),
-}
+# Asa: pulso, pontas dos dedos, recortes e o trecho aceso da veia
+DRACO_ABRE = math.radians(34)
+DRACO_ASA = ((3.4, 2.2), ((8.6, 2.4), (7.4, -2.6), (4.2, -4.8)), ((6.4, -0.6), (4.6, -2.8)), (0.3, 0.72))
 
 
-def draco_evo_parts(rig, pose):
-    """Evolução do draco: asas de morcego, chifres mais longos, brasas na cor do
-    elemento e (adulto) espinhos nas costas e na cauda."""
+def draco_asas(corte):
+    """Asa de couro: braço e dedos de osso grossos, membrana na cor do elemento em dois tons."""
+    def fn(rig, pose):
+        o, pal, (k, propria) = rig.o, rig.o["pal"], rig.o["asa"]
+        pulso, pontas, recortes, (v0, v1) = corte if propria else DRACO_ASA
+        costas = rig.facing_cam((0, 0, -1)) > 0
+        a = DRACO_ABRE + math.radians(pose.get("flap", pose.get("bob", 0.0) * 9.0))
+        for s in (-1, 1):
+            if abs(rig.F0.world((s * math.cos(DRACO_ABRE), 0.0, -math.sin(DRACO_ABRE)))[0]) < 0.3:       # de perfil a asa vira um fio (pela direção, não pelo quadro: não pisca)
+                continue
+            raiz = (s * 1.1, o["shoulder"][1] - 0.6 + pose.get("bob", 0.0), -o["torso"][2] * 1.05)
+            W = lambda p: add(raiz, mul((s * math.cos(a), 0.0, -math.sin(a)), p[0] * k), (0, p[1] * k, 0))
+            punho, dedos, vaos, fim = W(pulso), [W(p) for p in pontas], [W(p) for p in recortes], W((1.0, -2.4))
+            g, z = "wing%d" % s, (2.4 if costas else -0.4)
+            base = rig.poly([raiz, punho, dedos[0], vaos[0], dedos[1], vaos[1], dedos[2], fim], (pal["wing"][0],) * 2, bias=z, group=g, shade=False)
+            for t in () if rig.facing_cam((0, 0, 1)) > 0.9 and not propria else ([punho, dedos[0], vaos[0]], [punho, dedos[1], vaos[1]]):      # dobra: metade de cada gomo na sombra
+                rig.poly(t, (pal["wing"][1],) * 2, group=g, shade=False).depth = base.depth + 0.01
+            for p, q, rr in [(raiz, punho, 0.62)] + [(punho, d, 0.36) for d in dedos[:2 + propria]]:
+                rig.capsule(p, q, rr, (pal["horn"][0],) * 2, group=g, shade=False).depth = base.depth + 0.02
+            for d, v in ((dedos[0], vaos[0]), (dedos[1], vaos[1]))[:2 if o["veia"] > 1 else 0]:      # pleno: a veia acende no couro, entre um dedo e outro
+                m, cor = _lerp(d, v, 0.62), tuple(round(a) for a in _lerp(pal["veia"][1], pal["wing"][0], 0.45))
+                rig.capsule(_lerp(punho, m, v0), _lerp(punho, m, v1), 0.3, (cor,) * 2, group=g, shade=False).depth = base.depth + 0.03
+    return fn
+
+
+def draco_estilo(chifres, corte=DRACO_ASA):
+    """A camada que troca com o estilo: chifres e, do 2º estágio em diante, o recorte da asa."""
+    asas = draco_asas(corte)
+
+    def fn(rig, pose):
+        asas(rig, pose)
+        chifres(rig, pose)
+    return fn
+
+
+_curvo = draco_estilo(draco_chifres((((0.5, 0.66, 0.1), (0.86, 1.0, -0.3), (1.02, 1.42, -0.85), (0.88, 1.8, -1.45)), (1.5, 1.35, 0.6))))
+
+
+def draco_curvo(rig, pose):
+    """O estilo da folha: a 1ª opção do traço "chifres"."""
+    _curvo(rig, pose)
+
+
+def draco_peito(rig, pose):
+    """Placas claras da garganta à barriga, com a veia do elemento no meio, no decote do pano."""
     o, pal = rig.o, rig.o["pal"]
-    ev = o["evo"]
-    r, hy = o["head_r"], rig.head_c[1]
-    skin = pal["skin"]
-    # mandíbula larga: deixa a cabeça mais quadrada embaixo
-    rig.ellipsoid((0, hy - r * 0.38, r * 0.18), (r * 1.0, r * 0.52, r * 0.78), skin, bias=-1.5, group="jaw")
-    for side in (-1, 1):
-        for k in range(ev["face_spikes"]):   # espinhos no rosto: bochecha e queixo, apontando para fora
-            b = (side * r * (0.9 - 0.12 * k), hy - r * (0.1 + 0.28 * k), r * (0.3 + 0.18 * k))
-            rig.poly([add(b, (0, 0.7, 0)), add(b, (0, -0.7, 0)), add(b, (side * 2.4, -0.4 * k, -0.4))],
-                     pal["horn"], bias=1.2, group="fspike%d" % side, shade=False)
-        if ev["face_spikes"]:       # e uma fileira curta na testa, acima da sobrancelha
-            for k in range(2):
-                b = (side * r * (0.3 + 0.25 * k), hy + r * (0.55 + 0.1 * k), r * 0.8)
-                rig.poly([add(b, (-0.5, 0, 0)), add(b, (0.5, 0, 0)), add(b, (side * 0.3, 1.4, 0.3))],
-                         pal["horn"], bias=2.0, group="fspike%d" % side, shade=False)
-    for k in range(ev["spikes"]):   # espinhos nas costas
-        tz = o["torso"][2]
-        base = (0, o["shoulder"][1] - 1.3 * k + pose.get("bob", 0.0), -tz * 0.95)
-        rig.poly([add(base, (-0.6, 0, 0)), add(base, (0.6, 0, 0)), add(base, (0, 0.9, -1.4))],
-                 pal["horn"], bias=-0.2, group="spike")
-    glow = o["elem"][1]             # brasas: peito, ombros e (adulto) joelhos
-    ty, sh, tz = o["torso_y"] + pose.get("bob", 0.0), o["shoulder"], o["torso"][2]
-    pts = [(-1.0, ty + 1.2, tz * 0.95), (1.2, ty + 0.4, tz * 0.95),
-           (-sh[0] - 0.3, sh[1] + pose.get("bob", 0.0), 0.6), (sh[0] + 0.3, sh[1] + pose.get("bob", 0.0), 0.6)]
-    if ev["glow"] > 1:
-        pts += [(0.2, ty - 1.4, tz * 0.95)]
-    rig.dots(pts, glow, bias=1.5)
+    (tx, ty, tz), y = o["torso"], o["torso_y"] + pose.get("bob", 0.0)
+    for a, b, w, c in ((1.0, -0.12, 1.75, 0), (-0.05, -0.6, 1.2, 1)):      # garganta e peito claros, barriga na sombra
+        rig.poly([(-w, y + ty * a, tz * 0.75), (w, y + ty * a, tz * 0.75), (w * 0.7, y + ty * b, tz * 1.05), (-w * 0.7, y + ty * b, tz * 1.05)],
+                 (pal["placa"][c],) * 2, bias=0.5, group="body", shade=False)
+    if rig.facing_cam((0, 0, 1)) > 0.2:     # veia do elemento: a fresta entre duas placas, acesa
+        fogo = pose.get("brasa", 0.0)       # antes do sopro a brasa sobe pela garganta
+        for k, (alt, w) in enumerate(((0.5, 0.75), (0.08, 0.4), (0.92, 0.75))[:2 + (fogo > 0.5)]):
+            cor = o["elem"][2 if k == 0 else 1] if fogo > 0.8 else pal["veia"][k == 1 and fogo < 0.4]
+            risco(rig, [(-w, y + ty * alt, tz * (1 + 0.04 * (k == 1))), (w, y + ty * alt, tz * (1 + 0.04 * (k == 1)))], cor, r=0.34, bias=0.8, group="body")
 
 
-def draco_chifre_longo(rig, pose):
-    ev, pal, r, hy = rig.o["evo"], rig.o["pal"], rig.o["head_r"], rig.head_c[1]
-    for side in (-1, 1):            # chifre continua da ponta do de base, curvando para trás
-        tip = (side * r * 0.6, hy + r * 1.62, -r * 0.2)
-        pts = [tip, (side * r * 0.48, hy + r * 1.9, -r * 0.45), (side * r * 0.3, hy + r * 2.1, -r * 0.8)]
-        for k in range(ev["horn_ext"]):
-            rig.capsule(pts[k], pts[k + 1], (0.45, 0.32)[k], pal["horn"], head_off=0.24 + k * 0.01, group="horn%d" % side)
+def draco_pano(rig, pose):
+    """Saiote de tiras: a do meio clara na frente, as do lado na sombra."""
+    o, col, n = rig.o, rig.o["pal"]["shirt"], 9
+    (tx, _, tz), bob = o["torso"], pose.get("bob", 0.0)
+    lift, sway, flap, ph = pose.get("cloth", (0.05, 0.0, 0.1, 0.0))
+    y0, barra = o["torso_y"] - 1.9 + bob, [v * o["leg_top"] for v in o["barra"]]
+
+    def at(j, baixo):
+        t = math.tau * j / n
+        s, c = math.sin(t), math.cos(t)
+        k = (1 - c) / 2
+        if not baixo:
+            return (s * tx * 0.94, y0, c * tz * 0.94)
+        return (s * tx * 1.16 + sway * 0.6 * k, barra[int(2 * j) % 2] + 2.4 * lift * k, c * tz * 1.28 - 3.0 * lift * k + 0.25 * flap * math.sin(ph + t))
+    for j in range(n):
+        t = math.tau * j / n
+        rig.poly([at(j - 0.5, 0), at(j + 0.5, 0), at(j + 0.5, 1), at(j, 1), at(j - 0.5, 1)], (col[min(j, n - j) % 2],) * 2,
+                 bias=0.9 if rig.facing_cam((math.sin(t), 0, math.cos(t))) > 0 else -1.0, group="saiote", shade=False)
 
 
-ASA_MORCEGO = ((5.0, 4.6), ((12.5, 6.2), (11.5, -1.8), (7.5, -4.6)), ((8.6, 2.0), (7.2, -0.8), (4.0, -1.4)))     # pulso, pontas dos dedos, recortes
+def draco_ombreiras(rig, pose):
+    """Duas placas de escama sobrepostas em cada ombro; crescido, um espinho sai da de cima."""
+    pal, r = rig.o["pal"], rig.o["arm_r"]
+    for s, h in rig.hands.items():
+        o = rig.shoulder(pose, s)
+        for k in (1, 0):
+            c = add(_lerp(o, h, 0.08 + 0.26 * k), (s * (0.35 - 0.1 * k), 0.15, 0))
+            rig.ellipsoid(c, (r * (1.2 - 0.05 * k), 0.95, r * 1.2), (pal["skin"][1],) * 2 if k else pal["dorso"], bias=1.0 - 0.2 * k, group="arm%d" % s, shade=not k)
+        if rig.o["ombro"]:
+            a, L = add(o, (s * 0.7, 0.5, 0)), rig.o["ombro"]
+            rig.tube([a, add(a, (s * 0.55 * L, 0.45 * L, -0.2 * L)), add(a, (s * 0.75 * L, 1.05 * L, -0.4 * L))], [1.0, 0.75, 0.4], pal["horn"], bias=0.6, group="espinho%d" % s, bands=[(99, 99, L * 0.95, pal["ponta"], False)])
 
 
-def draco_asas(rig, pose, corte=ASA_MORCEGO):
-    o, pal, ev = rig.o, rig.o["pal"], rig.o["evo"]
-    flap = pose.get("flap", pose.get("bob", 0.0) * 9.0)    # asas batem de leve no ritmo do passo
-    wk, sh, tz = ev["wing_k"], o["shoulder"], o["torso"][2]
-    for side in (-1, 1):
-        root = (side * 1.4, sh[1] - 0.8 + pose.get("bob", 0.0), -tz * 1.6)    # sai das costas por fora da capa
-        spread = math.radians(30 + flap)
-        outv = (side * math.cos(spread), 0.0, -math.sin(spread))
-        W = lambda u, v: add(root, mul(outv, u * wk), (0, v * wk, 0))
-        # morcego pontudo: pulso no alto, 3 dedos terminando em ponta, membrana recortada entre eles
-        wrist, fingers, scal = W(*corte[0]), [W(*p) for p in corte[1]], [W(*p) for p in corte[2]]
-        # membrana em painéis entre os dedos, um tom por painel, com uma veia no meio de cada
-        panels = [[wrist, W(corte[0][0] + 0.6, corte[0][1] + 2.0), W(corte[0][0] + 1.4, corte[0][1] + 0.4), fingers[0], scal[0], fingers[1]],
-                  [wrist, fingers[1], scal[1], fingers[2]],
-                  [wrist, fingers[2], scal[2], W(2.4, -3.8), W(1.4, -1.2), root]]
-        mem = pal["wing"]
-        for k, pts in enumerate(panels):
-            col = mem if k % 2 == 0 else (mem[1], _dark(mem[1], 0.25))
-            rig.poly(pts, col, bias=2.5, group="wing%d" % side)
-        for sc in scal:
-            rig.capsule(wrist, _lerp(wrist, sc, 0.8), 0.22, (_dark(mem[1], 0.3),) * 2, bias=2.55,
-                        group="wing%d" % side, shade=False)
-        rig.capsule(root, wrist, 0.55, pal["horn"], bias=2.6, group="wing%d" % side)
-        for f, rad in zip(fingers, (0.42, 0.36, 0.32)):
-            rig.capsule(wrist, f, rad, pal["horn"], bias=2.6, group="wing%d" % side)
+def draco_garras(rig, pose):
+    """Garras claras; crescido, a veia do elemento acende no antebraço."""
+    pal = rig.o["pal"]
+    for s, h in rig.hands.items():
+        for k in range(rig.o["veia"]):
+            rig.dots([_lerp(h, rig.elbows[s], 0.45 + 0.45 * k)], pal["veia"][k], bias=2.6)
+        rig.dots([add(h, (-0.6, -0.9, 0.5)), add(h, (0.6, -0.9, 0.5))], pal["ponta"][0], bias=2.4)
 
 
-def _dark(c, k):
-    return tuple(int(v * (1 - k)) for v in c)
+def draco_boca(rig):
+    r = rig.o["head_r"]
+    return add(rig.head_c, (0, -0.66 * r, 1.05 * r))
 
 
-def draco(stage=1, element="fogo"):
-    """Draco: estágio 1 = túnica com cinto e sainha + capa aberta, na cor do elemento.
-    Estágios 2 e 3 = o mesmo boneco com o que cresce (DRACO_EVO)."""
-    if stage > 1:
-        ev = DRACO_EVO[stage]
-        rig = draco(1, element)
-        o = rig.o
-        k = ev["dark"]
-        skin = ramp(*[_dark(c, k) for c in DRACO_SKIN])
-        horn = ramp(*[_dark(c, k * 0.6) for c in DRACO_HORN])
-        o["pal"].update(skin=skin, horn=horn, pants=skin[:2], wing=ramp(_dark(skin[0], 0.1), _dark(skin[1], 0.3)),
-                        boots=ramp(skin[1], _dark(skin[1], 0.25)))
-        o["garments"] = [g if g["kind"] != "capuz_aberto" else dict(g, kind="capa", rh=0.95, hem=0.65) for g in o["garments"]]
-        o["extras"] = (draco_evo_parts, draco_chifre_longo, draco_asas) + tuple(o["extras"])
-        o["evo"] = ev
-        b = ev["bulk"]              # mais forte: tronco, ombros e membros mais grossos
-        o.update(shoulder=(o["shoulder"][0] * b, o["shoulder"][1]), arm_r=o["arm_r"] * b,
-                 head_ky=0.8, eye_shine=30)   # forte em cima (ombros e braços); a base fica a do estágio 1
-        cloth = DRACO_CLOTH[element]
-        o["post"] = (lambda im: horn_shadow(im, horn, skin), lambda im: neck_shadow(im, skin, cloth, chin=True))
-        return rig
-    cloth = DRACO_CLOTH[element]
-    belt = ((70, 44, 40), (70, 44, 40))
-    pal = {"skin": DRACO_SKIN, "shirt": cloth, "sleeve": cloth, "pants": DRACO_SKIN[:2],
-           "boots": ramp(DRACO_SKIN[1], (50, 36, 50)), "horn": DRACO_HORN, "eye": (100, 22, 32)}
-    post = (lambda im: horn_shadow(im, DRACO_HORN, DRACO_SKIN),
-            lambda im: neck_shadow(im, DRACO_SKIN, cloth, chin=True))
-    return Rig(pal=pal, extras=(draco_parts, draco_chifres, garments), flat=True, side_diag=True, hair_style=None,
-               eye_h=0.02, eye_sep=0.43, eye_l_dx=-1, head_r=5.2, head_ky=0.86, head_split=0.2,
-               hand_bias=2.0, arm_fwd=28, arm_open=-7, cloth_amp=1.8, post=post,
-               elem=ELEMENTS[element], elem_name=element, body_cast=breath,
-               garments=[{"kind": "tunica_corda", "colors": cloth, "rope": belt, "edge_shade": 1, "decote_sombra": True},
-                         {"kind": "capuz_aberto", "colors": cloth, "bias_add": 0.8, "edge_shade": 1}])
+# ─── Poses: as dos humanos; próprios do draco são a asa e o sopro ───
+
+DRACO_FLAP = {    # graus somados à abertura (mais = dobrada para trás), por quadro
+    "idle": (0, -5), "walk": (6, 0, -6, 6, 0, -6), "run": (22, 14, 8, 14, 22, 14, 8, 14), "dash": (24, 30), "attack": (6, 12, 2, -12, -8, 0),
+    "cast": (4, 6, 9, 12, 14, 14, -14, -8), "hurt": (-16, -8)}
+DRACO_SOPRO = [       # (inclinação, braço para trás, abre, altura): enche o peito, segura e despeja
+    (-2, -4, 14, 0.0), (-4, -10, 20, 0.1), (-6, -16, 26, 0.3), (-8, -22, 30, 0.4), (-9, -26, 34, 0.5), (-9, -28, 36, 0.5), (15, -42, 34, -0.5), (9, -30, 28, -0.3)]
+
+
+def pose_sopro(i, rig):
+    """O feitiço do draco sai da boca: as faíscas do elemento entram, a brasa sobe pelo peito e, no quadro
+    CAST_RELEASE, ele se inclina e solta. O cone em si é do SpellFx, por cima da folha."""
+    lean, a, b, bob = DRACO_SOPRO[i]
+    cores = rig.o["elem"]
+
+    def carga(rig):
+        m, (_, sy) = draco_boca(rig), rig.screen_dir()
+        rnd = random.Random(60 + i)
+        if i <= 4:                                   # faíscas puxadas para a boca
+            d, cx, cy = (9.0, 7.0, 5.0, 3.6, 2.4)[i], *rig.P(m)
+            cmap = {}
+            for k in range(6):
+                t = k * math.tau / 6 + 0.35 * i
+                x, y = _out_px((cx + math.cos(t) * d * rnd.uniform(0.8, 1.15), cy + math.sin(t) * d * 0.75))
+                cmap[(x, y)] = cores[1]
+                if i >= 2:
+                    cmap[(x + (1 if math.cos(t) < 0 else -1), y)] = cores[2]
+            rig.out.append(Tela(cmap, rig.head_depth + (3 if sy > -0.1 else -9)))      # de costas, atrás da cabeça
+        raio = (0, 0, 0.7, 0.9, 1.1, 1.25, 1.9, 1.1)[i]
+        if raio and rig.facing_cam((0, 0, 1)) > -0.3:
+            glow_at(add(m, (0, 0, 0.6)), raio, cores, rig, bias=rig.head_depth + 4 - rig.depth(m))
+    return {"arm_r": (a, b), "arm_l": (a, b), "lean": lean, "bob": bob, "leg_l": (0.9 + 0.7 * (i == 6), 0), "leg_r": (-0.7 - 0.5 * (i == 6), 0),
+            "brasa": (0.1, 0.3, 0.5, 0.7, 0.85, 1.0, 1.0, 0.5)[i], "fx": [carga]}
+
+
+def _draco_pose(acao, pose):
+    return lambda i, rig: dict(pose(i, rig), flap=DRACO_FLAP[acao][i])
+
+
+def draco_f(rig):
+    """Aprovada e fora do jogo (o draco não tem gênero): OUTFITS["dragon"] = {"f": draco_f} grava as folhas.
+    Corpo feminino dos povos; chifre um pouco mais fino e o pano mais comprido."""
+    peca_m = rig.o["peca"]
+    _povo_f(rig)
+    rig.o.update(peca=peca_m * 1.04, chifre_r=rig.o["chifre_r"] * 0.86, barra=[v * 0.72 for v in rig.o["barra"]], cauda=(*rig.o["cauda"][:2], rig.o["cauda"][2] * 0.88, rig.o["cauda"][3]))
+
+
+def draco(estagio=1, elemento="fogo"):
+    pal, st = dict(DRACO_ESCAMA, **DRACO_ELEMENTO[elemento]), DRACO_ESTAGIO[estagio]
+    pal.update(sleeve=pal["skin"], chest=pal["placa"], ponta_asa=st.get("ponta_asa", pal["ponta"]))
+    o = dict(Rig.DEFAULTS, **MOLDE)
+    o.update(st["corpo"], peca=st["chifre"][0], chifre_r=st["chifre"][1], **{k: st[k] for k in ("asa", "cauda", "cauda_sobe", "ombro", "barra", "veia", "garra")}, sid="dragon",
+             eye_sep=0.46, eye_h=0.06, eye_l_dx=0, neck=1.5, lower=hock_legs, elem=ELEMENTS[elemento], elem_name=elemento, boca=draco_boca,
+             extras=(draco_curvo, draco_cauda, draco_peito, draco_pano, draco_ombreiras, draco_garras, draco_orelhas, draco_dorso, draco_focinho, draco_olhos))
+    return Rig(pal=pal, **o)
+
+
+# ─── Peças presas na cabeça: pontos em raios dela (x para o lado, y para cima, z para a frente) ───
+
+def cab(rig):
+    return rig.o["head_r"], rig.head_c[1], rig.o["pal"], rig.o.get("peca", 1.0)
+
+
+def pt(rig, p, raiz=None):
+    """Ponto da cabeça; com raiz, a distância até ela cresce com o tamanho da peça."""
+    r, hy, _, k = cab(rig)
+    if raiz:
+        p = tuple(a + (b - a) * k for a, b in zip(raiz, p))
+    return (p[0] * r, hy + p[1] * r, p[2] * r)
+
+
+def suave(pts, n=3):
+    """Curva que passa pelos pontos (Catmull-Rom)."""
+    q = [pts[0], *pts, pts[-1]]
+    out = []
+    for a, b, c, d in zip(q, q[1:], q[2:], q[3:]):
+        for i in range(n):
+            t = i / n
+            out.append(tuple(0.5 * (2 * v1 + (v2 - v0) * t + (2 * v0 - 5 * v1 + 4 * v2 - v3) * t * t + (3 * v1 - v0 - 3 * v2 + v3) * t ** 3)
+                             for v0, v1, v2, v3 in zip(a, b, c, d)))
+    return out + [pts[-1]]
+
+
+def tubo(rig, pose, pts, raios, cor, grupo, off=0.22, solto=0.0, **kw):
+    """Tubo curvo preso na cabeça pelo 1º ponto; solto = quanto a ponta se atrasa do corpo."""
+    n = len(pts)
+    curva = suave([pt(rig, p, pts[0]) for p in pts])
+    rad = [raios[0] + (raios[1] - raios[0]) * 2 * t if t < 0.5 else raios[1] + (raios[2] - raios[1]) * (2 * t - 1) for t in (i / (len(curva) - 1) for i in range(len(curva)))]
+    if solto:
+        sw = swing(rig, pose, 0.06, solto)
+        curva = [add(p, mul(sw, i / (3 * n - 3))) for i, p in enumerate(curva)]
+    for sh, a, b in zip(rig.tube(curva, rad, cor, group=grupo, **kw), curva, curva[1:]):
+        rig.on_head(sh, _lerp(a, b, 0.5), off)
 
 
 # ─── Partes soltas: cauda, penas, orelhas e capuz ───────────────────────────
@@ -4819,8 +4825,9 @@ SPECIES = {
     "mage":   dict(make=mage, equip=True, magic="learn", stages=3, elements=False, run=True),
     "fairy":  dict(make=fairy, equip=False, magic="element", stages=3, elements=True, attack=pose_fairy_attack,
                    run="fly"),
-    "dragon": dict(make=draco, equip=False, magic="element", stages=3, elements=True, attack=pose_claw,
-                   run=True, ),
+    "dragon": dict(make=draco, equip=False, magic="element", stages=3, elements=True, run=True, attack=pose_claw, linhas={"run": (8, 16), "attack": (6, 12)},
+                   poses={a: _draco_pose(a, f) for a, f in {"idle": lambda i, rig: pose_idle(i), "walk": pose_walk6, "run": pose_run8, "dash": pose_dash,
+                                                            "attack": six(pose_claw), "cast": pose_sopro, "hurt": pose_hurt}.items()}),
     "sibilantes": dict(make=sibilante, equip=True, magic="learn", stages=1, elements=False, run=True,
                        poses={"walk": pose_slither6, "run": lambda i, rig: pose_slither_run6(i * 0.75), "attack": six(pose_strike)}),
     "vultari":    dict(make=vultari, equip=True, magic="learn", stages=1, elements=False, run=True,
@@ -5114,13 +5121,6 @@ def decorate(pose, rig, action, i):
             for k in ("arm_l", "arm_r"):  # braços quase parados: só um balanço curto
                 if k in pose:
                     pose[k] = (pose[k][0] * 0.2, pose[k][1])
-    if draco_parts in o["extras"]:   # chicote: um ciclo inteiro em cada animação
-        n = CLOTH_N.get(action, CLOTH_N.get(action.split("_")[0], 4))
-        pose.setdefault("tail_t", 2 * math.pi * i / n)
-        pose.setdefault("tail_amp", 1.6 if action in ("walk", "run", "dash", "attack") else 0.8)
-    if dragon_parts in o["extras"]:
-        pose.setdefault("flap", [0, 10, 18, 8][i % 4] if action != "cast" else 22)
-        pose.setdefault("tail", [0.0, 0.6, 0.0, -0.6][i % 4])
     return pose
 
 
@@ -5336,6 +5336,16 @@ def _write(out_id, folder, rows, box, meta, preview=False, ritmos={}):
     return sheet, cw, ch, anchor
 
 
+def cast_from(rig, spec):
+    """{"cast_height"}: de que altura (px do chão) sai a magia de quem não a solta das mãos (o["boca"])."""
+    if "boca" not in rig.o:
+        return {}
+    rig.side_view = True
+    pose = {a: f for a, _, _, _, f in species_actions(spec)}["cast"](CAST_RELEASE, rig)
+    rig.build(DIRS["down_left"], decorate(pose, rig, "cast", CAST_RELEASE))
+    return {"cast_height": FOOT_PX[1] - _out_px(rig.P(rig.o["boca"](rig)))[1]}
+
+
 def build_species(sid):
     """Corpo de cada estágio/elemento + uma folha por item e por efeito de magia.
     Todas as folhas da espécie usam a mesma célula, então se encaixam."""
@@ -5391,7 +5401,7 @@ def build_species(sid):
         st = int(bid.split("_")[1]) if spec["stages"] > 1 else 1
         outfit = next((of for of in OUTFITS.get(sid, {}) if bid.endswith("_" + of)), "")
         _, cw, ch, _ = _write(bid, "", rows, box, {
-            "species": sid, "stage": st, "body_height": body_h, "kind": "body", "outfit": outfit},
+            "species": sid, "stage": st, "body_height": body_h, "kind": "body", "outfit": outfit, **cast_from(rig, spec)},
             preview=bid in (sid, sid + "_1", sid + "_3", sid + "_1_fogo", sid + "_3_agua"))
         out.append((bid, cw, ch, body_h))
     for name, rows in extra.items():

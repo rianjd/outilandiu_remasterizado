@@ -7,7 +7,7 @@ Ficam fora do Godot (.gdignore). As ferramentas em tools/ leem daqui e geram ima
 - goblin/ — Goblin Pack #1
 - misc/ — tocha, animais (só referência: estilo com contorno grosso)
 - draco_ref/ — referência do usuário (2026-12-16) do draco nos 3 estágios; stageN.png = pixels
-  nativos (escala 5,25×), paleta limpa, sem a espada. tools/sprites/draco_ref.py monta as folhas.
+  nativos (escala 5,25×), paleta limpa, sem a espada. O draco do jogo (2026-12-24) sai de tools/sprites/chibi.py.
 - fada_ref/, mago_ref/, humano_ref/ — referências do usuário (2026-12-16) para refazer fada,
   magos e humanos do mesmo jeito do draco (pixels da referência, sem armas).
 

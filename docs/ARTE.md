@@ -25,8 +25,8 @@ de mundo) segue **estritamente** a estética do pack que o jogo usa
    beirada de cima acesa; nada de degradê de esfera ("boneco de massinha").
    Proporção **menos chibi/kawaii**: cabeça menor e mais quadrada, corpo mais
    longo, olho em traço (`PROPORTION`, `SQUARE`).
-   - Draco: meio dragão, meio elfo, **sinistro** (pele pálida, chifres escuros,
-     orelha pontuda, olho que brilha, asas de membrana a partir do estágio 2).
+   - Draco: dragão de pé, **sombrio mas sem cara de mau** (escama escura, focinho curto
+     sem presas, chifre inteiriço, olho em fenda na cor do elemento, asas a partir do estágio 2).
    - Fada: **misteriosa** (cores apagadas e escuras, olhos que brilham, sem antenas).
    **Proporção:** humano ~30 px; goblin menor que humano; esqueleto do tamanho de
    humano; chefes maiores. Se a arte baixada destoar, reescalar.
@@ -57,6 +57,6 @@ Ficam em `assets_src/` (fora do Godot, `.gdignore`); as ferramentas geram `image
 Novo caminho: os pixels de frente vêm **literalmente** das imagens de referência do usuário
 (assets_src/*_ref/), limpos (paleta reduzida, sem armas) e as outras vistas saem editando esses
 pixels (costas = sem olhos; 3/4 = espelho + lado de longe comprimido + olhos deslocados).
-- Draco: tools/sprites/draco_ref.py → dragon_{1..3}_{elemento}; elemento recolore o vermelho.
-- Próximos: fada (fada_ref), magos (mago_ref), humanos (humano_ref). chibi.py não refaz o draco.
+- Draco (refeito em 2026-12-24): `draco()` em tools/sprites/chibi.py → dragon_{1..3}_{elemento}; chifres em estilos.py.
+- Próximos: fada (fada_ref), magos (mago_ref), humanos (humano_ref). A referência do draco (assets_src/draco_ref) fica guardada.
 - Desenhar personagem "de cabeça" em mapa de letras ficou feio: não repetir.
