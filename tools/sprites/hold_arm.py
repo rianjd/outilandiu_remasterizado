@@ -229,7 +229,7 @@ def build_items(sid, spec, pose):
     draws = {k: it["draw"] for k, it in C.ITEMS.items() if it["kind"] == hold["items"] and sid in it["species"]}
     out = {k: ("equip", f"{k}_{sid}") for k in draws}
     if spec["magic"]:
-        out.update({el: ("fx", f"cast_{el}_{sid}") for el in C.ELEMENTS})
+        out.update({el: ("fx", f"cast_{el}_{sid}") for el in C.COMUNS})
     sheets = {k: _sheet(*v) for k, v in out.items()}
     # quem tem cabelo em folha à parte: ele conta como cabeça (nos povos já está no corpo)
     hair_m, hair = _sheet("equip", "hair_" + C.body_id(sid, 1, None)) if rig.o.get("hair_layer") else (None, None)
@@ -270,7 +270,7 @@ def build_items(sid, spec, pose):
                     for k, fn in draws.items()}
             if "cast" in p:
                 shift = _tip_shift(rig, p, turns[i])
-                for el in C.ELEMENTS:
+                for el in C.COMUNS:
                     proj = rig.P
                     rig.P = lambda q: tuple(a + b for a, b in zip(proj(q), shift))
                     ex = rig.draw(C.cast_glow(el), p)
@@ -305,7 +305,7 @@ def main(poses, ids):
     for sid in ids:
         spec = C.SPECIES[sid]
         stages = spec.get("built_stages") or range(1, spec["stages"] + 1)
-        elements = list(C.ELEMENTS) if spec["elements"] else [None]
+        elements = C.elementos(sid)
         outfits = [None] + list(C.OUTFITS.get(sid, {}))
         for pose in poses:
             if not any(sid in it["species"] and (not HOLDS[pose]["items"] or it["kind"] == HOLDS[pose]["items"])
