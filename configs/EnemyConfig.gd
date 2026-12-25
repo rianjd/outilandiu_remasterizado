@@ -19,7 +19,6 @@ static func _criaturas() -> Dictionary:
 	for t in todas:
 		var c: Dictionary = todas.get(todas[t].get("base", ""), {}).merged(todas[t], true)
 		c.footprint = Vector2(c.footprint[0], c.footprint[1])
-		c.drop_item_id = int(c.drop_item_id)
 		out[t] = c
 	return out
 

@@ -3,7 +3,7 @@ class_name ChoppableTree
 # Árvore do pack (images/pack/trees.png, tools/world/pack_trees.py) que o
 # jogador corta. Todas as árvores do mapa são destas: build_world.py planta a
 # floresta (tools/world/forest.py) e o World cria uma por objeto "tree".
-# Três machadadas derrubam; cai madeira, fica o toco e ela volta a crescer.
+# Três machadadas derrubam; cai o que a árvore tinha (data/world/drops.json), fica o toco e ela volta a crescer.
 #
 # A arte do pack é desenhada 1:1 no mundo (mesma densidade dos personagens; o
 # "res" do json permite outra), com a base do tronco na origem do nó (y-sort).
@@ -12,7 +12,6 @@ class_name ChoppableTree
 const HITS := 3
 const REGROW_TIME := 90.0
 const REACH := 22.0                  # distância da base do tronco
-const WOOD_DROPS := 2
 const SHEET := "res://images/pack/trees.png"
 const META := "res://images/pack/trees.json"
 const DEFAULT_VARIANT := "green_tree2"
@@ -184,12 +183,11 @@ func chop_hit(player: Node2D) -> void:
 	felled_msec = Time.get_ticks_msec()
 	_set_solid(false)
 	var world := get_tree().get_first_node_in_group("world")
-	for i in WOOD_DROPS:
-		var off := Vector2(randf_range(-12, 12), randf_range(4, 10))
+	for c in Drops.cai(variant):
 		if world and world.has_method("spawn_drop"):
-			world.spawn_drop(position + off, ItemConfig.ID.WOOD)
+			world.spawn_drop(position + Vector2(randf_range(-12, 12), randf_range(4, 10)), c[0], c[1])
 		elif player.has_method("collect_item"):
-			player.collect_item(ItemConfig.ID.WOOD, 1)
+			player.collect_item(c[0], c[1])
 	get_tree().create_timer(REGROW_TIME).timeout.connect(_regrow)
 
 # Tomba para o lado oposto ao jogador, some e deixa o toco

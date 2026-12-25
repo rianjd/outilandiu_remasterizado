@@ -51,7 +51,7 @@
 		"lento": {"passo": 0.5, "tom": "#b9d8ea", "efeito": "estado_molhado", "cada": 0.25},
 		"gruda": {"passo": 0.35, "tom": "#f0c070", "efeito": "estado_resina", "cada": 0.3},
 		"prende": {"passo": 0.0, "desenho": "raiz", "efeito": "estado_raiz", "cada": 0.3},
-		"queima": {"tique": 0.6, "dano": 0.12, "tom": "#ffb890", "efeito": "estado_queima", "cada": 0.12},
+		"queima": {"elemento": "fogo", "tique": 0.6, "dano": 0.12, "tom": "#ffb890", "efeito": "estado_queima", "cada": 0.12},
 		"veneno": {"tique": 0.8, "dano": 0.13, "tom": "#b8d890", "efeito": "estado_veneno", "cada": 0.3},
 		"congela": {"para": true, "duro": true, "tom": "#9fd4f0", "efeito": "estado_gelo", "cada": 0.3},
 		"dorme": {"para": true, "acorda": true, "efeito": "estado_dorme", "cada": 0.35},

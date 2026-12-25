@@ -188,7 +188,7 @@ def bodies(sid, spec):
         return
     fns = {a: f for a, n, fps, loop, f in C.species_actions(spec)}
     stages = spec.get("built_stages") or range(1, spec["stages"] + 1)
-    elements = list(C.ELEMENTS) if spec["elements"] else [None]
+    elements = C.elementos(sid)
     outfits = [None] + list(C.OUTFITS.get(sid, {}))
     for st in stages:
         for el in elements:

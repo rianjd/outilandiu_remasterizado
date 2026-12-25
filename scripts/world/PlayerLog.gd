@@ -194,6 +194,8 @@ static func describe(e: Dictionary) -> String:
 			"cell": "noite na cela", "refuse": "recusou e fugiu"}.get(str(d.get("outcome", "")), str(d.get("outcome", "")))]
 		"deal": s = "Acordo com %s (reputação %+d%s)" % [_npc(d.get("npc", "")), int(d.get("rep", 0)), ", pagou %d" % int(d.pay) if int(d.get("pay", 0)) > 0 else ""]
 		"arvore": s = "Derrubou uma árvore"
+		"comeu": s = "Comeu %s" % item
+		"assou": s = "Assou %s" % item
 		"largou": s = "Deixou %s falando" % _npc(d.get("npc", ""))
 		"presente": s = "Deu %s de presente" % item
 		"sinais": s = "Aprendeu os sinais do povo %s" % str(Relacoes.povo(str(d.get("id", ""))).get("nome", ""))

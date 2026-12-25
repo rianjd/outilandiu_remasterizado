@@ -5,24 +5,46 @@
 
 **Juntado em 23/12 à noite (casa):**
 - `criaturas`: ogro, minotauro, morte dos esqueletos e goblins na mina, com o dano no quadro do acerto.
-- `relacoes`, parte 1: lore e tabela dos 25 povos. **Grade aprovada pelo usuário.** Ele achou pouco só 5 pontos e pediu uns 100: estão em `docs/lore/CEM_PONTOS_DOS_POVOS.md`, esperando ele ler.
-- Falta: parte 2 (no jogo, com os 100 pontos virando dado) e parte 3 (falas por espécie). Instruções em `docs/agentes/TAREFA_RELACOES.md`.
+- `relacoes`, parte 1: lore e tabela dos 25 povos. **Grade aprovada pelo usuário.** Ele achou pouco só 5 pontos e pediu uns 100: estão em `docs/lore/CEM_PONTOS_DOS_POVOS.md`, **aprovados em 24/12**.
+- **Relações entre povos: os 100 pontos estão no jogo desde 24/12** (`docs/systems/RELACOES_NO_JOGO.md`): as 8 mecânicas e as falas dos 25 povos (`data/dialogue/especies.json`). Som de bater no metal aprovado. A ler pelo usuário: os 29 apelidos entre povos (invenção nossa). Sem teste: save de mapa antigo.
 
 Tudo sobre os agentes (regras, tarefas, estado): `docs/agentes/PASSAGEM.md`.
 
 **Fila, nesta ordem (até 2 agentes por vez, sempre com prévia antes de arte):**
-1. Arco: refazer o tiro (em pé, corda sempre visível, um braço firme e o outro puxando); a corrida está aprovada.
-2. Estilos dos 25 povos (chifres, barbatanas, cascos, penteados).
-3. Armas, armaduras e especiais por povo (X magia, C cura, E especial).
-4. Interiores por tipo de casa e povo.
-5. Roupas: 3 exclusivas por povo.
-6. Retoques no mapa (postos de guarda, barracas).
-7. Missões iniciais dos 11 nascimentos que faltam e lua cheia a cada 8 dias.
-8. Teaser.
-9. Entrar no escuro (portões, mina, grutas).
-10. Revisão das animações de ataque com armas.
+1. ~~Arco~~: feito em 23/12, no jogo.
+2. Estilos dos 25 povos: no jogo desde 23/12 (feranos = seis animais: urso, felino, lobo, raposa, javali, cervo).
+   - **Draco novo no jogo desde 24/12**: 3 estágios, chifres Curvo, Carneiro, Lança e Coroa, magia saindo da boca. Sem gênero (a fêmea está pronta na receita, `tools/sprites/draco_novo.py`; o usuário não respondeu). Cone de fogo fica para o especial (E), em `TAREFA_ESPECIAIS.md`. A ver: a ficha ainda diz "descendente mutado de elfos escuros"; no retrato do HUD o pleno fica pequeno por causa da asa.
+   - **Efeitos e sensação das ações** (usuário, 24/12): "falta efeitos especiais, mais fumaça no dash, tremidas se encaixar, efeitos de tela, efeito de velocidade, hoje tá tudo meio estático"; satisfatório e suave. **Na `main` desde 25/12**, com a fumaça e a freada do dash aprovadas (freada em todos os povos). Sem resposta: corpo branco no golpe; riscos na borda também na corrida. A conferir depois: sons (ninguém ouviu), neve, deserto, noite, dentro de casa.
+3. **Teclas (X magia, C cura, E especial) e o especial de cada povo**: `docs/agentes/TAREFA_ESPECIAIS.md`, `docs/systems/ESPECIAIS.md`. **5 primeiros aprovados e na `main` em 25/12** (humano, anão, mago, salino, cauri). **Os outros 20 aprovados e na `main` em 25/12.** Junto entrou a regra dos elementos: só mago, fada, draco e humano escolhem elemento (Arcade); dez povos têm elemento fixo e os outros onze nenhum (`elementos` em `nascimentos.json`). **Guarda usando o golpe do povo dele e elementos novos (luz do aurino, natureza dos povos da floresta) aprovados e na `main` em 25/12.** Fada pode ser de natureza (usuário, 25/12): cor B aprovada em 25/12 (cabelo de flor com folhas); **folhas na `main`**; a escolha na criação abre com o feitiço básico (`TAREFA_MAGIAS.md`). Falta vê-la no jogo. **Ícones da tecla E na `main` em 25/12.** Falta: som de cada golpe e morador comentando. Elementos novos (natureza, trevas proibida, raio, tempo, tóxico): na `TAREFA_MAGIAS.md`.
+4. **Reencarnar no modo ???**: `docs/agentes/TAREFA_REENCARNACAO.md`, `docs/systems/REENCARNACAO.md`. **Aprovado e na `main` em 25/12**, com a voz do mundo. Falta: morrer dentro de casa e na mina, save antigo de verdade, som, e escolher as consequências de cada reencarnação.
+5. **Monstros, 20 espécies**: `docs/agentes/TAREFA_MONSTROS_20.md`. **Lote 1 aprovado e na `main` em 25/12.** **Aranha aprovada.** Agora o resto do lote 2 (morcego, caranguejo, jacaré, besouro); depois os 8 animais comuns e o lote 3.
+6. **Trilha da curiosidade** (usuário, 25/12): `docs/agentes/TAREFA_DESCOBERTAS.md`. Ver já é descobrir; descoberta vira dúvida, conversa, lenda, lugar, e a missão começa no lugar. Base das missões.
+   - **Missões dúvida** (usuário, 25/12): `docs/agentes/TAREFA_MISSOES_DUVIDA.md`. Começam por 1 a 3 anotações. Ordem: sapo e rio (piloto), mina de Brasa ajustada (modelo), lote 1, secundárias aprovadas (urso, terra morna, chave, boato, túmulo, salamandra).
+   - **Missões iniciais**, todas no formato dúvida: `docs/agentes/TAREFA_MISSOES_INICIAIS.md`. **11 sinopses aprovadas em 25/12**, cada uma com um fio do Fluxo. Lote 1: Ravendell, Areal, Brisa, Forte Rubro, logo depois da trilha.
+7. **Drops lógicos em tudo** (usuário, 25/12): `docs/agentes/TAREFA_DROPS.md`. Cai o que a coisa tinha; entram carne, comer, assar e saquear morto. **Tabela aprovada em 25/12**; falta pôr no jogo.
+8. **Povos e bichos** (usuário, 25/12): `docs/agentes/TAREFA_POVOS_E_BICHOS.md`. Cada bicho sente cada povo de um jeito: draco assusta todos, humano não assusta vaca, ferano não assusta nada, umbrali não é atacado por criatura do Fluxo. Pode começar. Primeiro a tabela, para ele trocar.
+9. **Magias, muitas** (usuário, 25/12): `docs/agentes/TAREFA_MAGIAS.md`. Acervo comum por elemento, e conjuração e magias só de mago, fada, draco e aurino. Primeiro a lista, para ele cortar.
+10. Armas e armaduras por povo: `docs/agentes/TAREFA_GOLPES.md`.
+11. Interiores por tipo de casa e povo: `docs/agentes/TAREFA_INTERIORES_2.md`. Não depende dos outros.
+12. Roupas, 3 exclusivas por povo: `docs/agentes/TAREFA_ROUPAS.md`. Depois das armaduras.
+13. Retoques no mapa (postos de guarda, barracas: `arte`) e lua cheia a cada 8 dias (`codigo`).
+14. Entrar no escuro (portões, mina, grutas): `docs/agentes/TAREFA_ENTRAR_NO_ESCURO.md`.
+15. Revisão das animações de ataque com armas: `docs/agentes/TAREFA_REVISAO_ATAQUES.md`. Sempre por último.
 
-Fora da fila: propor as consequências de cada reencarnação; ligar `Rebirth.renasce` à morte no modo ???.
+**Um modelo para cada trabalho (usuário, 25/12: economizar sem perder qualidade).** Agentes em `.claude/agents/`, regras em `docs/agentes/REGRAS.md`; cada tarefa diz no topo quem faz cada parte.
+| Agente | Modelo | Faz |
+|---|---|---|
+| `arte` | Opus | tudo que se desenha ou se mexe, pela página `docs/agentes/ANIMACAO.md` (no lugar da skill codixel) |
+| `codigo` | Sonnet | código comum, tabelas, testes, ligar no jogo a arte aprovada |
+| `historia` | Sonnet | falas, missões, lore |
+| `apoio` | Haiku | conferências e trabalho repetitivo |
+| coordenador | Opus | revisa tudo antes do usuário ver, código delicado, juntar na `main` |
+
+Duas vagas: uma de `arte` (segue 5, 9, 10, 11, 12) e uma de `codigo` ou `historia` (segue 6, 7, 8 e o que a arte aprovada liberar). Trabalho que não sair bom no modelo menor volta para o Opus.
+
+Teaser: aprovado em 23/12 (`docs/TEASER_PASSOS.md`); regravar só quando o usuário pedir.
+
+Fora da fila: propor as consequências de cada reencarnação (vai junto do item 4).
 
 
 Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_SISTEMA.md`; foi juntado aqui.)
@@ -168,6 +190,7 @@ Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_S
   - NPC e inimigo já se enxergam (guarda luta, monstro ataca NPC); falta a FSM do inimigo.
 
 ## Pendências menores
+- [ ] Fada: dois modelos de asa alta saem até 13 px do topo do quadro em todas as animações, até parada (estágios 2 e 3). Aumentar a célula das folhas dela. (visto em 25/12)
 - **Próximo da fila, muito importante (usuário 23/12): relações entre as espécies.** Temperamento de cada povo com forasteiros (hostil, preconceituoso, amigável, rústico que não fala, elemental que ignora mortais...), opinião de cada povo sobre os outros com razão na lore (ex.: humano despreza vultari), quase tudo pode melhorar, poucos pares têm teto; e falas por espécie, não só por profissão.
 - [ ] Arco: refazer a pose de tiro (arco em pé, corda sempre visível, um braço firme no arco e o outro puxando); a corrida com arco está aprovada. Prévia antes.
 - **Roupas das 25 espécies: agente próprio, logo depois do de armas e armaduras.** 3 exclusivas por espécie, do bioma dela, respeitando cauda, chifre, asa etc., combinando com as armaduras; prévia antes.

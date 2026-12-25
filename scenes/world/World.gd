@@ -458,22 +458,9 @@ func is_area_loaded(world_pos: Vector2) -> bool:
 
 # ─── Drops ────────────────────────────────────────────────────────────────────
 
-const GEAR_DROP_CHANCE := 0.15
+# coisas: [[item, quantidade]] (Drops.cai)
+func _on_enemy_died(drop_position: Vector2, coisas: Array) -> void:
+	Drops.no_chao(self, drop_position, coisas)
 
-func _on_enemy_died(drop_position: Vector2, item_id: int) -> void:
-	_spawn_drop(drop_position, item_id)
-	# às vezes cai também um equipamento que o jogador ainda não tem
-	if randf() < GEAR_DROP_CHANCE:
-		var missing: Array = ItemConfig.GEAR_DROPS.filter(func(id):
-			return ItemConfig.can_equip(id, player.species) and player._inventory_count(id) <= 0)
-		if not missing.is_empty():
-			_spawn_drop(drop_position + Vector2(14, 4), missing.pick_random())
-
-func spawn_drop(pos: Vector2, item_id: int) -> void:
-	_spawn_drop(pos, item_id)
-
-func _spawn_drop(pos: Vector2, item_id: int) -> void:
-	var drop = preload("res://scenes/effects/ItemDrop.tscn").instantiate()
-	drop.position = pos
-	drop.item_id = item_id
-	add_child.call_deferred(drop)
+func spawn_drop(pos: Vector2, item_id: int, qtd := 1) -> void:
+	Drops.no_chao(self, pos, [[item_id, qtd]])

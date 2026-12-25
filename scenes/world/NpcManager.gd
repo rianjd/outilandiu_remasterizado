@@ -80,6 +80,7 @@ func setup(p: CharacterBody2D) -> void:
 	var agua := WaterSpot.new()
 	agua.mgr = self
 	world.add_child.call_deferred(agua)
+	world.add_child.call_deferred(FireSpot.new())
 	batida.mgr = self
 	world.add_child.call_deferred(batida)
 	carga.mgr = self
@@ -1504,17 +1505,29 @@ func try_steal(npc: VillagerNpc, roll := -1.0) -> String:
 	player.money += coins
 	if player.has_signal("money_changed"):
 		player.emit_signal("money_changed", player.money)
-	# alguém em volta pode ter visto (sem ser a vítima)
-	for id in npcs:
-		var w: VillagerNpc = npcs[id]
-		if is_instance_valid(w) and w != npc and w.visible and not w.inside \
-				and is_awake(w) and sees(w, npc.global_position, STEAL_SEE) and randf() < 0.5:
-			record_event("theft", {"npc": npc.def.id, "caught": false, "seen_by": w.def.id}, npc.global_position, [w.def.id], true)
-			w.say(_line_or(w, "steal_seen", ["Eu vi isso!", "Ei! Vi o que você fez."]), 2.5)
-			commit_crime(npc, "steal_seen", npc.global_position, [w])
-			return "ok"
-	record_event("crime_unseen", {"reason": "steal", "npc": npc.def.id, "by": "unknown"}, npc.global_position, [npc.def.id], true)
+	_testemunha_roubo(npc.def.id, npc, npc.global_position, [npc.def.id])
 	return "ok"
+
+# Alguém em volta pode ter visto (sem ser a vítima); senão o crime fica sem testemunha
+func _testemunha_roubo(id: String, vitima: VillagerNpc, pos: Vector2, sabem: Array) -> void:
+	for outro in npcs:
+		var w: VillagerNpc = npcs[outro]
+		if is_instance_valid(w) and outro != id and w.visible and not w.inside \
+				and is_awake(w) and sees(w, pos, STEAL_SEE) and randf() < 0.5:
+			record_event("theft", {"npc": id, "caught": false, "seen_by": w.def.id}, pos, [w.def.id], true)
+			w.say(_line_or(w, "steal_seen", ["Eu vi isso!", "Ei! Vi o que você fez."]), 2.5)
+			commit_crime(vitima, "steal_seen", pos, [w])
+			return
+	record_event("crime_unseen", {"reason": "steal", "npc": id, "by": "unknown"}, pos, sabem, true)
+
+# Pegou o que um morador morto deixou: é o roubo de hoje, contado uma vez por morto
+func saque(id: String, pos: Vector2) -> void:
+	var s := state(id)
+	if s.flags.get("saqueado", false):
+		return
+	s.flags["saqueado"] = true
+	commit(s)
+	_testemunha_roubo(id, null, pos, [])
 
 func on_saved_npc(npc) -> void:
 	if not npc is VillagerNpc or not is_instance_valid(npc):
@@ -1558,6 +1571,9 @@ func on_npc_hit_by_player(npc: VillagerNpc) -> void:
 
 func on_npc_down(npc: VillagerNpc, by_player: bool) -> void:
 	if by_player:
+		# o que ele vestia e o do ofício (antes de die: o líder perde o cargo)
+		Drops.no_chao(world, npc.global_position, Drops.cai(npc.def.role, false,
+			ItemConfig.cabe(npc.def.look.get("equip", {}), npc.especie).values()), npc.def.id)
 		die(npc.def.id, "player")
 		record_event("npc_dead", {"npc": npc.def.id, "by": "player"}, npc.global_position,
 			witnesses_of(npc.global_position).map(func(w): return w.def.id), true)

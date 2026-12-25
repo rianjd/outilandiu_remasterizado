@@ -3,6 +3,7 @@ class_name Especial
 # conta de quem é pego e o que acontece com ele. Serve para o jogador e para NPC.
 
 const DADOS := "res://data/world/especiais.json"
+const ICONE := "res://images/items/icons/especial_%s.png"   # por povo, 20x20
 static var _d: Dictionary
 
 static func dados() -> Dictionary:

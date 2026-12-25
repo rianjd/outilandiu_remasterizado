@@ -31,6 +31,7 @@ var _item_rows: Dictionary = {}   # item_id -> {row, label, quantity, timer}
 const SLOT_SCALE := 0.72   # barra de ações discreta, na lateral
 
 var especial_slot: ActionSlot        # especial do povo (E)
+var food_slot: ActionSlot            # comida (F)
 
 func connect_to_player(p: Player) -> void:
 	player = p
@@ -40,7 +41,12 @@ func connect_to_player(p: Player) -> void:
 		especial_slot = fire_slot.duplicate() as ActionSlot
 		especial_slot.key_text = "E"
 		fire_slot.add_sibling(especial_slot)
-	for slot in [sword_slot, fire_slot, especial_slot, dash_slot, potion_slot]:
+	if food_slot == null:
+		food_slot = potion_slot.duplicate() as ActionSlot
+		food_slot.key_text = "F"
+		food_slot.tooltip_text = "Comer"
+		potion_slot.add_sibling(food_slot)
+	for slot in [sword_slot, fire_slot, especial_slot, dash_slot, potion_slot, food_slot]:
 		slot.display_scale = SLOT_SCALE
 	name_label.text = GameData.player_name
 	level_label.text = "Nv %d" % GameData.player_level
@@ -77,7 +83,7 @@ func _refresh_equipment() -> void:
 	var e := Especial.de(player.species)
 	especial_slot.visible = not e.is_empty()
 	if not e.is_empty():
-		especial_slot.icon = load(ItemConfig.FIST_ICON)
+		especial_slot.icon = load(Especial.ICONE % player.species)
 		especial_slot.tooltip_text = str(e.nome)
 
 # Ícone do feitiço: o projétil (spells/<arte>) ou, para sopro/raio/feixe, um
@@ -126,6 +132,12 @@ func _update_stats(_instant: bool) -> void:
 	potion_slot.count = player.health_potions
 	potion_slot.visible = player.health_potions > 0
 	potion_slot.available = alive and player.health_potions > 0
+	var comida := player.comida()
+	food_slot.visible = comida != 0
+	if comida != 0:
+		food_slot.icon = load(ItemConfig.get_icon(comida))
+		food_slot.count = player.item_count(comida)
+	food_slot.available = alive and comida != 0
 
 	if day_night:
 		time_label.text = "%s  %s" % [day_night.phase, day_night.clock_text()]
@@ -199,6 +211,7 @@ func _on_action_used(action: String) -> void:
 		"especial": especial_slot.pulse()
 		"dash":     dash_slot.pulse()
 		"potion":   potion_slot.pulse()
+		"food":     food_slot.pulse()
 
 # ─── Itens coletados ─────────────────────────────────────────────────────────
 

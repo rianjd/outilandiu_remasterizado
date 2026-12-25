@@ -132,11 +132,11 @@ func _golpes() -> void:
 			foi += 1.0 / 60.0
 			correu = correu or String(e.sprite.animation).begins_with("run")
 		_check("%s: persegue correndo e acerta" % t, apanhou[0] > 0 and correu and e.global_position.distance_to(player.global_position) < d0, "%.1f s, %.0f px" % [foi, e.global_position.distance_to(player.global_position)])
-		var caiu := [Vector2.INF, 0]
+		var caiu := [Vector2.INF, []]
 		e.died.connect(func(p, i): caiu[0] = p; caiu[1] = i)
 		e.take_damage(9999.0, player)
 		await _espera(0.1)
-		_check("%s: morre e deixa o item" % t, e.is_dead and caiu[1] == e.cfg.drop_item_id and e.sprite.animation == &"death")
+		_check("%s: morre e deixa o item" % t, e.is_dead and caiu[1].all(func(c): return Drops.dono(e.desenho).cai.any(func(l): return ItemConfig.id_of(l[0]) == c[0])) and e.sprite.animation == &"death")
 	player.take_damage_filter = func(_d): return false
 	_limpa()
 
@@ -261,9 +261,10 @@ func _caca() -> void:
 	player.global_position = CLAREIRA
 	await _espera(0.2)
 	var n0 := PlayerLog.count("cacou")
+	var mortes := PlayerLog.count("kill")      # as partes de antes já mataram monstro
 	await _mata(CLAREIRA + Vector2(30, 0))
 	_check("caçar longe dali: só o diário", PlayerLog.count("cacou") == n0 + 1 and _cacadas().is_empty() and PlayerLog.recent(1, "cacou")[0].d == {"enemy": "javali_comum"})
-	_check("caçar não é matar monstro", PlayerLog.recent(3, "kill").is_empty())
+	_check("caçar não é matar monstro", PlayerLog.count("kill") == mortes, [mortes, PlayerLog.count("kill")])
 	var mgr: NpcManager = world.npc_manager
 	var c: Array = GameData.world_manifest().villages.sangue.center
 	var onde: Vector2 = mgr.villages.sangue.center + Vector2(0, 60)

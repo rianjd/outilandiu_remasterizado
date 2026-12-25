@@ -26,6 +26,41 @@ enum ID {
 	PEIXE_ASSADO = 63,
 	CANECA       = 64,
 	CANECA_AGUA  = 65,
+	# Drops (data/world/drops.json): carne, o que sai do corpo, das árvores e das pedras
+	CARNE = 70,
+	CARNE_ASSADA = 71,
+	AVE = 72,
+	AVE_ASSADA = 73,
+	OVO = 74,
+	LEITE = 75,
+	LA = 76,
+	PENA = 77,
+	CHIFRES = 78,
+	GOSMA = 79,
+	PEDRA = 80,
+	MINERIO_FERRO = 81,
+	CARVAO = 82,
+	PINHA = 83,
+	BOLOTA = 84,
+	MACA = 85,
+	GRAVETO = 86,
+	RUBI = 87,
+	# Partes marcadas pelo Fluxo: material para armas e armaduras (tarefa futura)
+	ESPINHO = 150,
+	VIDRO = 151,
+	FOGO_FATUO = 152,
+	BRASA_VIVA = 153,
+	CRISTAL_URSO = 154,
+	FIO_LUZ = 155,
+	ASA_FUMACA = 156,
+	RUNA_RUINA = 157,
+	RAIZ_VIVA = 158,
+	PLACA_BESOURO = 159,
+	PRESA_VERME = 160,
+	PENA_RAIO = 161,
+	RUNA_TROLL = 162,
+	VEU = 163,
+	ISCA_LUZ = 164,
 	# Grimórios: um por elemento de magia (SpellConfig), equipado em GameData.player_grimoire
 	GRIMORIO_FOGO   = 130,
 	GRIMORIO_AGUA   = 131,
@@ -84,14 +119,48 @@ const ITEMS: Dictionary = {
 	ID.SEED_ERVA: {"name": "Sementes de erva-luar", "type": "Semente", "icon": "res://images/items/icons/algibeira.png"},
 	ID.SEED_BRASA: {"name": "Sementes de flor-de-brasa", "type": "Semente", "icon": "res://images/items/icons/algibeira.png"},
 	ID.SEED_MANDRA: {"name": "Semente de mandrágora", "type": "Semente", "icon": "res://images/items/icons/algibeira.png"},
-	ID.NABO: {"name": "Nabo", "type": "Comida", "icon": "res://images/items/icons/nabo.png"},
+	ID.NABO: {"name": "Nabo", "type": "Comida", "icon": "res://images/items/icons/nabo.png", "fome": 12},
 	ID.MANDRAGORA: {"name": "Mandrágora", "type": "Ingrediente", "icon": "res://images/items/icons/mandragora.png"},
 	ID.MAPA: {"name": "Mapa", "type": "Ferramenta", "icon": "res://images/items/icons/mapa.png"},
 	ID.FLOR_BRASA: {"name": "Flor-de-brasa", "type": "Ingrediente", "icon": "res://images/items/quest/flor_brasa.png"},
-	ID.PEIXE: {"name": "Peixe", "type": "Comida", "icon": "res://images/items/icons/peixe.png"},
-	ID.PEIXE_ASSADO: {"name": "Peixe assado", "type": "Comida", "icon": "res://images/items/icons/peixe_assado.png"},
+	ID.PEIXE: {"name": "Peixe", "type": "Comida", "icon": "res://images/items/icons/peixe.png", "fome": 8, "assado": ID.PEIXE_ASSADO},
+	ID.PEIXE_ASSADO: {"name": "Peixe assado", "type": "Comida", "icon": "res://images/items/icons/peixe_assado.png", "fome": 35},
 	ID.CANECA: {"name": "Caneca vazia", "type": "Utensílio", "icon": "res://images/items/icons/caneca_madeira.png"},
 	ID.CANECA_AGUA: {"name": "Caneca com água", "type": "Utensílio", "icon": "res://images/items/icons/caneca_cerveja.png"},
+	# drops: "fome" = quanto enche, "assado" = o que vira no fogo; "icon": "" = falta o desenho, ainda não cai
+	ID.CARNE: {"name": "Carne crua", "type": "Comida", "icon": "res://images/items/icons/carne_crua.png", "fome": 10, "assado": ID.CARNE_ASSADA},
+	ID.CARNE_ASSADA: {"name": "Carne assada", "type": "Comida", "icon": "res://images/items/icons/carne_assada.png", "fome": 45},
+	ID.AVE: {"name": "Ave crua", "type": "Comida", "icon": "res://images/items/icons/frango_cru.png", "fome": 8, "assado": ID.AVE_ASSADA},
+	ID.AVE_ASSADA: {"name": "Ave assada", "type": "Comida", "icon": "res://images/items/icons/frango_assado.png", "fome": 35},
+	ID.OVO: {"name": "Ovo", "type": "Comida", "icon": "res://images/items/icons/ovo.png", "fome": 15},
+	ID.LEITE: {"name": "Leite", "type": "Comida", "icon": "", "fome": 15},
+	ID.LA: {"name": "Lã", "type": "Material", "icon": "res://images/items/icons/la.png"},
+	ID.PENA: {"name": "Pena", "type": "Material", "icon": "res://images/items/icons/pena.png"},
+	ID.CHIFRES: {"name": "Chifres", "type": "Material", "icon": "res://images/items/icons/chifres.png"},
+	ID.GOSMA: {"name": "Gosma", "type": "Material", "icon": "res://images/items/icons/gosma.png"},
+	ID.PEDRA: {"name": "Pedra", "type": "Material", "icon": "res://images/items/icons/minerio_pedra.png"},
+	ID.MINERIO_FERRO: {"name": "Minério de ferro", "type": "Material", "icon": "res://images/items/icons/minerio_ferro.png"},
+	ID.CARVAO: {"name": "Carvão", "type": "Material", "icon": "res://images/items/icons/carvao.png"},
+	ID.PINHA: {"name": "Pinha", "type": "Material", "icon": "res://images/items/icons/pinha.png"},
+	ID.BOLOTA: {"name": "Bolota", "type": "Material", "icon": "res://images/items/icons/bolota.png"},
+	ID.MACA: {"name": "Maçã", "type": "Comida", "icon": "res://images/items/icons/maca.png", "fome": 12},
+	ID.GRAVETO: {"name": "Graveto", "type": "Material", "icon": "res://images/items/icons/graveto.png"},
+	ID.RUBI: {"name": "Rubi", "type": "Material", "icon": "res://images/items/icons/rubi.png"},
+	ID.ESPINHO: {"name": "Espinho do Fluxo", "type": "Material", "icon": ""},
+	ID.VIDRO: {"name": "Vidro de escorpião", "type": "Material", "icon": ""},
+	ID.FOGO_FATUO: {"name": "Fogo-fátuo", "type": "Material", "icon": ""},
+	ID.BRASA_VIVA: {"name": "Brasa viva", "type": "Material", "icon": ""},
+	ID.CRISTAL_URSO: {"name": "Cristal de urso", "type": "Material", "icon": "res://images/items/icons/cristal.png"},
+	ID.FIO_LUZ: {"name": "Fio de luz", "type": "Material", "icon": ""},
+	ID.ASA_FUMACA: {"name": "Asa de fumaça", "type": "Material", "icon": ""},
+	ID.RUNA_RUINA: {"name": "Runa de ruína", "type": "Material", "icon": ""},
+	ID.RAIZ_VIVA: {"name": "Raiz viva", "type": "Material", "icon": ""},
+	ID.PLACA_BESOURO: {"name": "Placa de fornalha", "type": "Material", "icon": ""},
+	ID.PRESA_VERME: {"name": "Dente de verme", "type": "Material", "icon": ""},
+	ID.PENA_RAIO: {"name": "Pena de raio", "type": "Material", "icon": ""},
+	ID.RUNA_TROLL: {"name": "Runa de troll", "type": "Material", "icon": ""},
+	ID.VEU: {"name": "Véu de espectro", "type": "Material", "icon": ""},
+	ID.ISCA_LUZ: {"name": "Isca de luz", "type": "Material", "icon": ""},
 	# grimório: "element" = elemento de magia; arte do mundo (no chão/pedestal, limpo ou com vinhas)
 	# em images/world/grimorios/<elemento>[_vinhas].png
 	ID.GRIMORIO_FOGO:   {"name": "Grimório do fogo",   "type": "Grimório", "element": "fogo",   "icon": "res://images/items/icons/grimorio_fogo.png"},
@@ -143,10 +212,6 @@ const ITEMS: Dictionary = {
 		"light": true, "held": "tocha", "hold": "tocha"},
 }
 
-# Equipamento que pode cair de inimigos
-const GEAR_DROPS := [ID.IRON_SWORD, ID.EMBER_SWORD, ID.AXE, ID.IRON_DAGGER, ID.VENOM_DAGGER,
-	ID.SHORT_BOW, ID.ELVEN_BOW, ID.OAK_STAFF, ID.CRYSTAL_STAFF, ID.IRON_ARMOR, ID.LEATHER_VEST,
-	ID.IRON_HELMET, ID.HORNED_HELMET, ID.KNIGHT_HELMET, ID.WIZARD_HAT, ID.WOOD_SHIELD, ID.IRON_SHIELD]
 const FIST_ICON := EQUIP_ICONS + "punho.png"
 
 static func item_name(id: int) -> String:
@@ -161,6 +226,16 @@ static func get_icon(id: int) -> String:
 		return EQUIP_ICONS + it.art + ".png"
 	var path := str(it.get("icon", ""))
 	return path if path == "" or ResourceLoader.exists(path) else MISSING_ICON
+
+# Quanto a comida enche a barra de fome (0 = não se come) e o que vira assada (0 = não assa)
+static func fome(id: int) -> float:
+	return float(ITEMS.get(id, {}).get("fome", 0.0))
+
+static func assado(id: int) -> int:
+	return int(ITEMS.get(id, {}).get("assado", 0))
+
+static func id_of(nome: String) -> int:
+	return int(ID.get(nome, 0))
 
 static func is_grimoire(id: int) -> bool:
 	return ITEMS.get(id, {}).has("element") and str(ITEMS.get(id, {}).get("type", "")) == "Grimório"

@@ -102,7 +102,7 @@ func _wire(enemy: Enemy) -> void:
 	enemy.add_to_group("enemies")
 	var kind := enemy.enemy_type
 	var animal := EnemyConfig.animal(kind)
-	enemy.died.connect(world.spawn_drop if animal else world._on_enemy_died)      # bicho não carrega equipamento
+	enemy.died.connect(world._on_enemy_died)
 	enemy.died.connect(func(p, _i):
 		var qd := {"type": kind, "tag": str(enemy.get_meta("quest_tag", "")), "pos": p,
 			"boss": bool(enemy.cfg.get("boss", false)) or enemy.has_meta("quest_boss"), "by_player": enemy.killed_by_player}
