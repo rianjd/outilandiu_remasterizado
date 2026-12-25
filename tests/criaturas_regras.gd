@@ -4,6 +4,7 @@ extends "res://tests/efeitos_regras.gd"
 
 const PARTES := ["dados", "nascem", "golpes", "especiais", "animais", "caca", "jogador", "tempo"]
 const CLAREIRA := Vector2(48690, 17422)
+const LOTE2 := ["aranha", "morcego", "caranguejo", "jacare", "besouro", "jacare_comum", "caranguejo_comum"]
 
 func _run() -> void:
 	seed(3)
@@ -38,10 +39,10 @@ func _novas() -> Array:
 func _dados() -> void:
 	var d := EnemyConfig.dados()
 	var ruins := []
-	for b in d.biomas:
-		for l in d.biomas[b]:
+	for b in d.biomas.values() + d.lugares.values().map(func(x): return x.linhas):
+		for l in b:
 			if not EnemyConfig.ENEMIES.has(l.tipo) or float(l.peso) <= 0.0:
-				ruins.append([b, l])
+				ruins.append(l)
 	_check("biomas só citam criatura que existe", ruins.is_empty(), ruins)
 	ruins = []
 	for t in EnemyConfig.ENEMIES:
@@ -53,11 +54,23 @@ func _dados() -> void:
 			for k in [x.get("estado"), x.get("bate")]:
 				if k and not Especial.dados().estados.has(k.tipo):
 					ruins.append([t, k])
-			for a in (x.get("desenho") if x.get("desenho") is Array else [x.get("desenho"), x.get("acaba")]):
+			var desenhos := [x.get("acaba"), x.get("caminho"), x.get("segura"), x.get("amarra")]
+			desenhos.append_array(x.get("desenho") if x.get("desenho") is Array else [x.get("desenho")])
+			for a in desenhos:
 				if a and not SpriteLibrary.load_character(Perigo.FOLHA).frames.has_animation(a):
 					ruins.append([t, a])
 	_check("toda criatura nasce em algum bioma, com temperamento, estado e desenho que existem", ruins.is_empty(), ruins)
-	_check("hora que vira a noite", EnemyConfig.dados().biomas.grass.size() == 3 and EnemyConfig.do_bioma("grass", 23.0, true).is_empty() and EnemyConfig.do_bioma("grass", 12.0, true).size() == 1)
+	_check("hora que vira a noite", EnemyConfig.do_bioma("grass", 23.0, true).is_empty() and EnemyConfig.do_bioma("grass", 12.0, true).size() == 1)
+	var tipos := func(ls: Array) -> Array: return ls.map(func(l): return l.tipo)
+	_check("jacaré e caranguejo do mato só na beira d'água", not tipos.call(EnemyConfig.do_bioma("grass", 12.0, false, 4.0)).has("jacare")
+		and tipos.call(EnemyConfig.do_bioma("grass", 12.0, false, 1.0)).has("jacare") and tipos.call(EnemyConfig.do_bioma("grass", 12.0, false, 1.0)).has("caranguejo"))
+	_check("morcego na mata só de noite", tipos.call(EnemyConfig.do_bioma("forest", 22.0, false)).has("morcego") and not tipos.call(EnemyConfig.do_bioma("forest", 12.0, false)).has("morcego"))
+	var pontos: Array = GameData.world_manifest().points
+	var mina: Dictionary = pontos.filter(func(q): return q.kind == "mina")[0]
+	var ruina: Dictionary = pontos.filter(func(q): return q.kind == "ruina" and q.biome == "grass")[0]
+	var na_mina: Array = tipos.call(EnemyConfig.do_bioma("grass", 12.0, false, 4.0, Vector2(mina.x + 200, mina.y)))
+	var na_ruina: Array = tipos.call(EnemyConfig.do_bioma("grass", 12.0, false, 4.0, Vector2(ruina.x, ruina.y)))
+	_check("aranha e morcego na mina, morcego na ruína, a qualquer hora", na_mina.has("aranha") and na_mina.has("morcego") and na_ruina.has("morcego") and not na_ruina.has("aranha"), [na_mina, na_ruina])
 
 # ─── Nascer ──────────────────────────────────────────────────────────────────
 
@@ -65,23 +78,31 @@ func _nascem() -> void:
 	var sp: Node = world.enemy_spawner
 	var fora := []
 	var visto := {}
-	for r in GameData.world_manifest().regions:
+	var pontos: Array = GameData.world_manifest().points.filter(func(q): return q.kind in ["mina", "ruina"]).slice(0, 4)
+	for r in GameData.world_manifest().regions + pontos.map(func(q): return {"at": [q.x, q.y]}):
+		world.day_night.freeze_hour = 22.0 if visto.size() % 2 else 12.0
+		world.day_night.set_hour(world.day_night.freeze_hour)
 		player.global_position = Vector2(r.at[0], r.at[1])
 		world.streamer.update_now()
 		await get_tree().process_frame
 		_limpa()
 		var tela: Rect2 = sp._view_rect()
-		for i in 25:
+		for i in 40:
 			for e in get_tree().get_nodes_in_group("enemies"):
 				e.free()
 			sp._check_and_spawn()
 			for e in get_tree().get_nodes_in_group("enemies"):
 				var b: String = world.biome_at(e.position)
-				var na_lista: bool = EnemyConfig.dados().biomas.get(b, []).any(func(l): return l.tipo == e.enemy_type)
+				var na_lista: bool = EnemyConfig.do_bioma(b, world.day_night.hour, EnemyConfig.animal(e.enemy_type),
+						world.streamer.water_depth(e.position), e.position).any(func(l): return l.tipo == e.enemy_type)
 				visto[e.enemy_type] = visto.get(e.enemy_type, 0) + 1
-				if not na_lista and EnemyConfig.dados().biomas.get(b, []).is_empty() or sp.is_safe(e.position) or tela.has_point(e.position) or not world.is_walkable(e.position):
+				# o grupo se espalha 60 px do primeiro: só o primeiro tem de cumprir água e lugar
+				if not na_lista and not EnemyConfig.dados().biomas.get(b, []).any(func(l): return l.tipo == e.enemy_type) \
+						and not [Vector2.ZERO, Vector2(64, 0), Vector2(-64, 0), Vector2(0, 64), Vector2(0, -64)].any(func(v): return EnemyConfig.dos_lugares(e.position + v).any(func(l): return l.tipo == e.enemy_type)) or sp.is_safe(e.position) or tela.has_point(e.position) or not world.is_walkable(e.position):
 					fora.append([e.enemy_type, b, e.position])
 	_check("nascem no bioma delas, em chão livre, nunca em vila nem à vista", fora.is_empty(), fora.slice(0, 4))
+	world.day_night.freeze_hour = 12.0
+	world.day_night.set_hour(12.0)
 	_check("todas as novas apareceram", _novas().all(func(t): return visto.has(t)), visto)
 	_limpa()
 	player.global_position = CLAREIRA
@@ -107,6 +128,8 @@ func _espada_alcanca() -> void:
 			await _espera(0.05)
 			var e := _solta(t, d * (float(EnemyConfig.for_type(t).attack_range) - 1.0))
 			e.set_physics_process(false)
+			await get_tree().process_frame      # o NavService pousa quem é largo; o que se mede é o alcance
+			e.global_position = player.global_position + d * (float(EnemyConfig.for_type(t).attack_range) - 1.0)
 			e.direction = -d
 			e._play(e._anim("idle"))
 			var vida := e.health
@@ -123,7 +146,13 @@ func _golpes() -> void:
 		await _espera(0.2)
 		var e := _solta(t, Vector2(130, 10))
 		var apanhou := [0]
-		player.take_damage_filter = func(_d): apanhou[0] += 1; return false
+		var quadro := [-1, -1]
+		player.take_damage_filter = func(_d):
+			if apanhou[0] == 0:
+				quadro[0] = e.sprite.frame
+				quadro[1] = int(e.sprite.sprite_frames.get_meta(SpriteLibrary.HITS_META, {}).get(String(e.sprite.animation), -1))
+			apanhou[0] += 1
+			return false
 		var d0: float = e.global_position.distance_to(player.global_position)
 		var foi := 0.0
 		var correu := false
@@ -132,13 +161,30 @@ func _golpes() -> void:
 			foi += 1.0 / 60.0
 			correu = correu or String(e.sprite.animation).begins_with("run")
 		_check("%s: persegue correndo e acerta" % t, apanhou[0] > 0 and correu and e.global_position.distance_to(player.global_position) < d0, "%.1f s, %.0f px" % [foi, e.global_position.distance_to(player.global_position)])
+		_check("%s: o dano sai no quadro do golpe" % t, quadro[1] >= 0 and absi(quadro[0] - quadro[1]) <= 1, quadro)
 		var caiu := [Vector2.INF, []]
 		e.died.connect(func(p, i): caiu[0] = p; caiu[1] = i)
 		e.take_damage(9999.0, player)
 		await _espera(0.1)
-		_check("%s: morre e deixa o item" % t, e.is_dead and caiu[1].all(func(c): return Drops.dono(e.desenho).cai.any(func(l): return ItemConfig.id_of(l[0]) == c[0])) and e.sprite.animation == &"death")
+		_morreu(t, e, caiu[1])
+	for t in _novas().filter(func(x): return EnemyConfig.animal(x)):
+		_limpa()
+		var e := _solta(t, Vector2(130, 10))
+		var caiu := [[]]
+		e.died.connect(func(_p, i): caiu[0] = i)
+		e.take_damage(9999.0, player)
+		await _espera(0.1)
+		_morreu(t, e, caiu[0])
 	player.take_damage_filter = func(_d): return false
 	_limpa()
+
+# Caiu o que é certo (100% e com ícone) e nada que não seja dele
+func _morreu(t: String, e: Enemy, coisas: Array) -> void:
+	var linhas: Array = Drops.dono(e.desenho).cai
+	var ids := coisas.map(func(c): return c[0])
+	var certo := linhas.filter(func(l): return float(l[1]) >= 100.0 and l.size() < 5 and ItemConfig.ITEMS[ItemConfig.id_of(l[0])].get("icon", "") != "").slice(0, 3)
+	_check("%s: morre e deixa o item" % t, e.is_dead and e.sprite.animation == &"death" and not Drops.dono(e.desenho).has("falta")
+		and certo.all(func(l): return ids.has(ItemConfig.id_of(l[0]))) and ids.all(func(i): return linhas.any(func(l): return ItemConfig.id_of(l[0]) == i)), [ids, certo])
 
 # ─── Especial ────────────────────────────────────────────────────────────────
 
@@ -158,7 +204,7 @@ func _especiais() -> void:
 		player.take_damage_filter = func(d): golpes.append(d); return false
 		await get_tree().physics_frame
 		b.especial_left = 0.0
-		_check("%s: especial pronto na distância certa" % t, EspecialBicho.pronto(b, player))
+		_check("%s: especial pronto na distância certa" % t, EspecialBicho.pronto(b, player), [b.global_position.distance_to(player.global_position), b.is_attacking, b.especial_left])
 		b.is_attacking = false
 		EspecialBicho.usa(b, player)
 		var aviso := SpriteLibrary.hit_time(b.sprite.sprite_frames, b.sprite.animation)
@@ -166,14 +212,50 @@ func _especiais() -> void:
 		_check("%s: avisa antes (%.2f s) sem machucar" % [t, aviso], golpes.is_empty() and aviso >= 0.4 and String(b.sprite.animation).begins_with("special"), b.sprite.animation)
 		var estado := ""
 		var foi := 0.0
-		while foi < 4.0 and (b.is_attacking or estado == ""):
+		var longe_dele := 0.0
+		while foi < 4.0 and (b.is_attacking or (estado == "" and e.has("estado"))):
+			longe_dele = maxf(longe_dele, player.global_position.distance_to(b.global_position))
 			await get_tree().physics_frame
 			foi += 1.0 / 60.0
 			if estado == "" and not player.estados.ativos.is_empty():
 				estado = str(player.estados.ativos.keys()[0])
-		var quer: String = e.estado.tipo
-		_check("%s: acerta e deixa %s" % [t, quer], not golpes.is_empty() and estado == quer, [golpes.slice(0, 3), estado, "%.2f s" % foi])
+		var quer: String = e.get("estado", {}).get("tipo", "")
+		_check("%s: acerta e deixa %s" % [t, quer if quer != "" else "empurrado"], not golpes.is_empty() and estado == quer, [golpes.slice(0, 3), estado, "%.2f s" % foi])
+		if e.forma == "fio":
+			_check("%s: o fio puxa o alvo para perto e solta as raízes de lado" % t, player.global_position.distance_to(b.global_position) < longe - 15.0
+				and player.estados._desenhos.is_empty(), [longe, player.global_position.distance_to(b.global_position)])
+		if e.forma == "travessia":
+			_check("%s: passa para o outro lado e se vira" % t, b.global_position.x > player.global_position.x and b.direction.x < -0.7, [b.global_position - player.global_position, b.direction])
+		if float(e.get("empurra", 0.0)) > 20.0 and quer == "":
+			_check("%s: joga o alvo para longe" % t, longe_dele > longe + 15.0, [longe, longe_dele])
 		_check("%s: termina e volta a agir" % t, not b.is_attacking and b.embalo == Vector2.ZERO and b.especial_left > 0.0)
+	# quem sai da frente do fio e das raízes escapa
+	for t in ["aranha", "jacare"]:
+		_limpa()
+		player.global_position = CLAREIRA
+		await _espera(0.2)
+		var b := _solta(t, Vector2(-80, 0))
+		var levou := [0]
+		player.take_damage_filter = func(_d): levou[0] += 1; return false
+		await get_tree().physics_frame
+		EspecialBicho.usa(b, player)
+		await _espera(SpriteLibrary.time_until(b.sprite.sprite_frames, b.sprite.animation, 4) + 0.02 if t == "jacare" else 0.2)
+		player.global_position += Vector2(0, 80)
+		await _espera(2.0)
+		_check("%s: dá para sair da frente do especial" % t, levou[0] == 0 and player.estados.ativos.is_empty(), [levou[0], player.estados.ativos.keys()])
+	# aranha ferida no meio do arrasto solta o alvo
+	_limpa()
+	player.global_position = CLAREIRA
+	await _espera(0.2)
+	var ar := _solta("aranha", Vector2(-110, 0))
+	player.take_damage_filter = func(_d): return false
+	await get_tree().physics_frame
+	EspecialBicho.usa(ar, player)
+	await _espera(SpriteLibrary.time_until(ar.sprite.sprite_frames, ar.sprite.animation, 6))
+	ar.take_damage(1.0, player)
+	await _espera(0.2)
+	_check("aranha: apanhar solta o fio e o casulo", not ar.get_children().any(func(n): return n is EspecialBicho.Fio and not n.is_queued_for_deletion())
+		and not world.get_children().any(func(n): return n is Perigo) and not ar.is_attacking)
 	# quem sai da frente não é pego
 	_limpa()
 	player.global_position = CLAREIRA
@@ -242,6 +324,29 @@ func _animais() -> void:
 	var perto := u.global_position.distance_to(player.global_position)
 	await _espera(1.5)
 	_check("urso comum: ferido, foge", u.target == null and u.global_position.distance_to(player.global_position) > perto + 40.0, [perto, u.global_position.distance_to(player.global_position)])
+	_limpa()
+	for x in [["jacare_comum", 110.0, 40.0], ["caranguejo_comum", 50.0, 18.0]]:
+		player.global_position = CLAREIRA
+		await _espera(0.2)
+		var a := _solta(x[0], Vector2(-x[1], 0))
+		await _espera(1.0)
+		_check("%s: avisa e encara antes de atacar" % x[0], Instinto.reacao(a, player) == "avisa" and a.target == null and a.velocity == Vector2.ZERO and a.direction.x > 0.5, [a.direction, a.velocity])
+		a.global_position = player.global_position - Vector2(x[2] - 4.0, 0)
+		await _espera(0.8)
+		_check("%s: chegou perto demais, ataca" % x[0], a.target == player and a.ameaca())
+		_limpa()
+	# o caranguejo anda de lado: vira pela diagonal ao sair
+	player.global_position = CLAREIRA
+	var c := _solta("caranguejo", Vector2(150, 0))
+	c.set_physics_process(false)
+	var vistas := []
+	c.direction = Vector2.LEFT
+	for i in 20:
+		c._mostra("idle" if i < 2 else "walk")
+		if vistas.is_empty() or vistas[-1] != String(c.sprite.animation):
+			vistas.append(String(c.sprite.animation))
+		await get_tree().physics_frame
+	_check("caranguejo: vira pela diagonal antes de andar de lado", vistas == ["idle_left", "idle_down_left", "walk_left"], vistas)
 	_limpa()
 
 # ─── Caça ────────────────────────────────────────────────────────────────────
@@ -384,7 +489,7 @@ func _tempo() -> void:
 	player.global_position = CLAREIRA
 	await _espera(0.5)
 	var custo := {"ninguém": _media(await _mede())}
-	for grupo in [["ogre"], ["ogre"], ["goblin"], ["wolf"], ["javali"], ["escorpiao"], ["sapo"], ["salamandra"], ["urso"], ["javali_comum", "urso_comum"], _novas()]:
+	for grupo in [["ogre"], LOTE2, ["ogre"], ["goblin"], ["wolf"], ["javali"], ["escorpiao"], ["sapo"], ["salamandra"], ["urso"], ["javali_comum", "urso_comum"], _novas()]:
 		_limpa()
 		await _espera(0.3)
 		for i in 10:
@@ -392,8 +497,9 @@ func _tempo() -> void:
 			e.especial_left = randf()
 		if custo.has(grupo[0]):
 			print("primeira vez: ", custo[grupo[0]])
-		custo["todas" if grupo.size() > 2 else grupo[0]] = _media(await _mede())
+		custo["lote2" if grupo == LOTE2 else ("todas" if grupo.size() > 2 else grupo[0])] = _media(await _mede())
 	print(custo)
+	_check("10 vivas do lote 2 cabem no quadro", custo.lote2 < custo["ninguém"] * 1.5 + 8.0, custo)
 	_check("10 vivas das novas cabem no quadro", custo.todas < custo["ninguém"] * 1.5 + 8.0, custo)      # só o que foge muito: a medida oscila
 	_limpa()
 

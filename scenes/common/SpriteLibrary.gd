@@ -83,7 +83,7 @@ class CharacterData:
 	var scale := Vector2.ONE  # aplicar em AnimatedSprite2D.scale (= 1/res)
 	var lids: Array           # olho fechado: [[x, y, cor], ...] a partir do pé (tools/sprites/eye_anchors.py)
 	var hands: Dictionary     # "main"|"off" -> linha -> [[x, y, frente], ...]: cada mão a partir do pé (tools/sprites/hand_anchors.py)
-	var extra := {}           # criatura (tools/sprites/monstros_anim.py): passada, ritmo, sombra e eventos por quadro; volta (efeito em laço)
+	var extra := {}           # criatura (tools/sprites/monstros_anim.py): passada, ritmo, sombra e eventos por quadro, fio (a fiandeira); volta (efeito em laço)
 	var hand: String          # folha presa à mão (tocha): em qual delas; a âncora é o ponto do cabo que fica nela
 
 static func exists(id: String) -> bool:
@@ -120,7 +120,7 @@ static func load_character(id: String) -> CharacterData:
 	data.hands = _derived_hands(_breathe_hands(manifest.get("hands", {}), BREATH_LOW.get(texture.resource_path, {})))
 	data.lids = manifest.get("lids", [])
 	data.hand = str(manifest.get("hand", ""))
-	for k in ["passada", "sombra", "eventos"]:
+	for k in ["passada", "sombra", "eventos", "fio"]:
 		data.extra[k] = manifest.get(k, {})
 	for k in ["ritmo", "volta"]:
 		data.extra[k] = {}

@@ -5,6 +5,7 @@ extends Node2D
 # o (criaturas.json): desenho, raio, mult, estado, empurra; dura = s aceso; tique = s entre dois
 # acertos na mesma pessoa (sem ele, uma vez só); quica, alto, corre e acaba, se anda;
 # espalha = px de desvio do ponto, para uma trilha não sair em fila.
+# Sem `raio` é só desenho (casulo, raízes); segue = quem ele acompanha.
 
 const FOLHA := "fx/bichos"
 const ARMA := 0.12               # s até machucar: dá para ver nascer
@@ -13,6 +14,8 @@ var o: Dictionary
 var de: Enemy
 var ataque := 0.0
 var vel := Vector2.ZERO
+var segue: Node2D
+var _fora := Vector2.ZERO        # onde fica em relação a quem segue
 var pegos := {}                  # id de quem já apanhou -> quando (os da mesma fila ou trilha dividem este)
 var _t := 0.0
 var _andou := 0.0
@@ -28,6 +31,8 @@ static func nasce(quem: Enemy, onde: Vector2, dados: Dictionary, desenho: String
 	for k in mais:
 		p.set(k, mais[k])
 	quem.get_parent().add_child(p)
+	if is_instance_valid(p.segue):
+		p._fora = onde - p.segue.global_position
 	p._toca(desenho)
 	return p
 
@@ -62,6 +67,10 @@ func _laco() -> void:
 
 func _physics_process(delta: float) -> void:
 	_t += delta
+	if is_instance_valid(segue):
+		global_position = segue.global_position + _fora
+	if not o.has("raio"):
+		return
 	if _acabou or (_t < ARMA and vel == Vector2.ZERO):
 		return
 	if vel != Vector2.ZERO and _voa(delta):

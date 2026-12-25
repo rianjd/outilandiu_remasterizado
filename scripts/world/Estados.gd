@@ -62,7 +62,8 @@ func limpa() -> void:
 		_sai(t)
 	_vira(false)
 
-func poe(tipo: String, s: float, de: Node2D, ataque := 0.0) -> void:
+# desenhado = false: quem pôs o estado já desenha o que prende
+func poe(tipo: String, s: float, de: Node2D, ataque := 0.0, desenhado := true) -> void:
 	var i: Dictionary = Especial.dados().estados[tipo]
 	if dono.get("is_dead") or (dono is VillagerNpc and dono.state.health <= 0.0):
 		return
@@ -73,7 +74,7 @@ func poe(tipo: String, s: float, de: Node2D, ataque := 0.0) -> void:
 	ativos[tipo] = a
 	if i.has("tom"):
 		_pinta()
-	if i.has("desenho") and not _desenhos.has(tipo):
+	if i.has("desenho") and desenhado and not _desenhos.has(tipo):
 		_desenhos[tipo] = EstadoDesenho.new()
 		dono.add_child(_desenhos[tipo])
 	if i.get("deita", false) and dono.sprite.sprite_frames.has_animation("death"):

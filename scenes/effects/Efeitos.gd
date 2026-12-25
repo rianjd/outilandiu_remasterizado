@@ -171,6 +171,11 @@ func _toca(nome: String, de: Node, o: Dictionary) -> float:
 	if e.is_empty():
 		push_warning("efeito '%s' não existe em %s" % [nome, DADOS])
 		return 0.0
+	if e.has("junta"):
+		var rumo: Vector2 = o.get("dir", Vector2.RIGHT)
+		for j in e.junta:
+			_toca(j.efeito, de, o.merged({"dir": rumo.rotated(deg_to_rad(float(j.get("gira", 0.0)))), "forca": j.get("forca", 1.0), "alt": j.get("alto", 0.0)}, true))
+		return 0.0
 	var forca := float(o.get("forca", 1.0))
 	var dir: Vector2 = (o.get("dir", Vector2.ZERO) as Vector2).normalized()
 	var perto := _perto(onde)

@@ -12,7 +12,7 @@ func _ready() -> void:
 		get_tree().quit(2)
 		return
 	_run.call_deferred()
-	get_tree().create_timer(60.0).timeout.connect(func(): print("TIMEOUT"); get_tree().quit(1))
+	get_tree().create_timer(150.0).timeout.connect(func(): print("TIMEOUT"); get_tree().quit(1))
 
 # a legenda está mostrando (ou vai mostrar) algo com essa voz
 func _caption_has(world: Node, voice: String) -> bool:
@@ -78,6 +78,7 @@ func _test_golpes(player: Player, spawner: Node) -> void:
 	var mgr = spawner.world.npc_manager       # só os dois na luta: guarda de passagem vira alvo da criatura
 	mgr.process_mode = Node.PROCESS_MODE_DISABLED
 	mgr._despawn_all()
+	var onde := player.global_position    # bicho largo nasce encostado e empurra o jogador: devolve no fim
 	for t in EnemyConfig.ENEMIES:
 		player.health = player.max_health
 		player.is_noc = false
@@ -115,6 +116,7 @@ func _test_golpes(player: Player, spawner: Node) -> void:
 		_check("morte de %s: o corpo fica até a animação acabar" % t, is_instance_valid(e) and e.modulate.a == 1.0 and e.sprite.animation == "death", "%.2f s" % morte)
 		if is_instance_valid(e):
 			e.queue_free()
+	player.global_position = onde
 	player.health = player.max_health
 	player.is_noc = false
 	mgr.process_mode = Node.PROCESS_MODE_INHERIT

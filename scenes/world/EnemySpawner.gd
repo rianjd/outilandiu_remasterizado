@@ -75,7 +75,7 @@ func _spawn_enemy(animal := false, cabe := 1) -> void:
 			continue                     # nunca nasce à vista do jogador
 		if is_safe(world_pos):
 			continue                     # não nascem monstros dentro das vilas
-		var linhas := EnemyConfig.do_bioma(biome, world.day_night.hour, animal)
+		var linhas := EnemyConfig.do_bioma(biome, world.day_night.hour, animal, world.streamer.water_depth(world_pos), world_pos)
 		if linhas.is_empty() or not world.is_walkable(world_pos):
 			continue
 		var l := EnemyConfig.sorteia(linhas)

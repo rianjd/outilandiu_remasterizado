@@ -71,7 +71,8 @@ func _dados() -> void:
 	for c in EnemyConfig.ENEMIES:           # o que a folha da criatura chama em cada quadro
 		for a in SpriteLibrary.load_character(EnemyConfig.ENEMIES[c].get("sprites", [c])[0]).extra.eventos.values():
 			for v in a.values():
-				if not SpriteLibrary.load_character(Perigo.FOLHA).frames.has_animation(v[0]):
+				# o que não é efeito é o próprio especial: um desenho de Perigo, ou a forma dele (o fio)
+				if not SpriteLibrary.load_character(Perigo.FOLHA).frames.has_animation(v[0]) and EnemyConfig.ENEMIES[c].get("especial", {}).get("forma") != v[0]:
 					chamados[v[0]] = c
 	for n in ef:
 		if ef[n].has("na_agua"):
