@@ -2,9 +2,12 @@ extends "res://tests/efeitos_regras.gd"
 # Criaturas de data/world/criaturas.json: onde nascem, como agem, especial, caça e animais.
 # Rodar: res://tests/CriaturasRegras.tscn -- --saves-dir=<pasta nova>. env QUAL: uma parte só (nome da função).
 
-const PARTES := ["dados", "nascem", "golpes", "especiais", "animais", "caca", "jogador", "tempo"]
+const PARTES := ["dados", "nascem", "golpes", "especiais", "somem", "animais", "caca", "jogador", "tempo"]
 const CLAREIRA := Vector2(48690, 17422)
 const LOTE2 := ["aranha", "morcego", "caranguejo", "jacare", "besouro", "jacare_comum", "caranguejo_comum"]
+
+func _init() -> void:
+	limite = 600.0
 
 func _run() -> void:
 	seed(3)
@@ -302,6 +305,119 @@ func _especiais() -> void:
 	_check("urso: apanhar no preparo corta o especial", not world.get_children().any(func(n): return n is Perigo) and not u.is_attacking)
 	player.take_damage_filter = func(_d): return false
 	_limpa()
+
+# ─── Quem some no meio ───────────────────────────────────────────────────────
+
+# Todo erro do motor ou de script que sair enquanto a parte roda
+class Erros extends Logger:
+	var lista := []
+	func _log_error(_f: String, file: String, line: int, code: String, why: String, _n: bool, tipo: int, _b: Array) -> void:
+		if tipo != ERROR_TYPE_WARNING:
+			lista.append("%s:%d %s" % [file.get_file(), line, why if why != "" else code])
+
+# Um morador para ser o alvo (ou o guarda), sem rotina
+func _morador(onde: Vector2, povo := "") -> VillagerNpc:
+	var mgr: NpcManager = world.npc_manager
+	var d: NpcDef = mgr.living("sangue").filter(func(x): return not mgr.npcs.has(x.id) and (povo == "" or x.species == povo))[0]
+	return mgr.force_spawn(d, onde)
+
+func _tira(n: Node) -> void:
+	if n is VillagerNpc:
+		world.npc_manager.npcs.erase(n.def.id)
+	n.free()
+
+# Todas as criaturas com especial de uma vez; some `quem` (alvo ou bicho) `depois` s do quadro que solta
+# a forma (negativo: ainda no preparo). "isca": o alvo é o pano do velado, parado ali até o fim
+func _rodada(quem: String, depois: float) -> Array:
+	_limpa()
+	var casos := []
+	var i := 0
+	for t in EnemyConfig.ENEMIES:
+		var e: Dictionary = EnemyConfig.for_type(t).get("especial", {})
+		if e.is_empty():
+			continue
+		var onde := CLAREIRA + Vector2((i % 4) * 170, (i / 4) * 120)
+		i += 1
+		var alvo: Node2D = _morador(onde)
+		if quem == "isca":
+			var dono := alvo
+			alvo = EspecialIsca.deixa(dono, 99.0)
+			_tira(dono)
+		var b := _solta(t, onde - player.global_position - Vector2(clampf(70.0, float(e.de), float(e.ate) - 14.0), 0))
+		b.target = alvo
+		casos.append({"t": t, "b": b, "alvo": alvo, "solto": false})
+	await get_tree().physics_frame
+	for c in casos:
+		EspecialBicho.usa(c.b, c.alvo)
+		var s: AnimatedSprite2D = c.b.sprite
+		var e: Dictionary = c.b.cfg.especial
+		var acerta := SpriteLibrary.time_until(s.sprite_frames, s.animation, int(e.quadro)) if e.has("quadro") else SpriteLibrary.hit_time(s.sprite_frames, s.animation)
+		c.quando = acerta * 0.5 if depois < 0.0 else acerta + depois
+	var foi := 0.0
+	while foi < 7.0 and casos.any(func(c): return not c.solto):
+		for c in casos:
+			if quem in ["alvo", "bicho"] and not c.has("sumiu") and foi >= c.quando:
+				c.sumiu = true
+				if quem == "alvo":
+					_tira(c.alvo)
+				else:
+					c.b.free()
+					c.solto = true
+			if not c.solto and not c.b.is_attacking:
+				c.solto = true
+		await get_tree().physics_frame
+		foi += 1.0 / 60.0
+	await _espera(1.5)       # o que ficou voando, grudado ou no chão
+	var presos := casos.filter(func(c): return not c.solto).map(func(c): return c.t)
+	for c in casos:
+		if is_instance_valid(c.alvo):
+			_tira(c.alvo)
+	_limpa()
+	return presos
+
+func _somem() -> void:
+	var erros := Erros.new()
+	OS.add_logger(erros)
+	var mgr: NpcManager = world.npc_manager
+	player.global_position = CLAREIRA + Vector2(250, 420)
+	world.streamer.update_now()
+	mgr.process_mode = Node.PROCESS_MODE_DISABLED
+	await _espera(0.3)
+	for r in [["alvo", -1.0], ["alvo", 0.03], ["alvo", 0.35], ["bicho", -1.0], ["bicho", 0.03], ["bicho", 0.35], ["isca", 0.0]]:
+		var antes := erros.lista.size()
+		var presos: Array = await _rodada(r[0], r[1])
+		var quando: String = "com o alvo sendo a isca" if r[0] == "isca" else "%s some %s" % [r[0], "no preparo" if r[1] < 0.0 else "%.2f s dentro da forma" % r[1]]
+		_check("especial: %s, sem erro e a criatura volta a agir" % quando, presos.is_empty() and erros.lista.size() == antes, [presos, erros.lista.slice(antes, antes + 4)])
+	await _somem_moradores(erros)
+	OS.remove_logger(erros)
+	mgr.process_mode = Node.PROCESS_MODE_INHERIT
+	player.global_position = CLAREIRA
+	world.streamer.update_now()
+
+# O mesmo do lado dos moradores: o guarda no meio do especial, o golpe dele no ar
+func _somem_moradores(erros: Erros) -> void:
+	var mgr: NpcManager = world.npc_manager
+	var povo: String = mgr.living("sangue").map(func(x): return x.species).filter(func(s): return not Especial.de(s).is_empty())[0]
+	for s in [0.05, 0.7]:
+		var antes := erros.lista.size()
+		var g := _morador(CLAREIRA, povo)
+		var alvo := _solta("sapo", CLAREIRA + Vector2(30, 0) - player.global_position)      # guarda briga com criatura
+		alvo.set_physics_process(false)
+		g.fight_target = alvo
+		EspecialNpc.usa(g, alvo)
+		await _espera(s)
+		_tira(g)
+		await _espera(2.0)
+		_check("guarda some %.2f s depois de começar o especial" % s, erros.lista.size() == antes, erros.lista.slice(antes, antes + 4))
+		alvo.free()
+	var antes := erros.lista.size()
+	var g := _morador(CLAREIRA)
+	var com_tiro: Dictionary = Especial.dados().povos.values().filter(func(e): return e.has("tiro"))[0]
+	EspecialTiro.solta(g, com_tiro, Vector2.RIGHT, 5.0, 14.0)
+	await get_tree().physics_frame
+	_tira(g)
+	await _espera(1.0)
+	_check("quem atirou some com o golpe no ar", erros.lista.size() == antes, erros.lista.slice(antes, antes + 4))
 
 # ─── Animais ─────────────────────────────────────────────────────────────────
 

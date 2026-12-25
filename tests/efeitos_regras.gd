@@ -4,13 +4,14 @@ extends Node
 var world: Node2D
 var player: Player
 var falhas := 0
+var limite := 120.0     # s até desistir
 
 func _ready() -> void:
 	if SaveManager.SAVE_DIR == SaveManager.DEFAULT_SAVE_DIR:
 		get_tree().quit(2)
 		return
 	_run.call_deferred()
-	get_tree().create_timer(120.0).timeout.connect(func(): print("TIMEOUT"); get_tree().quit(1))
+	get_tree().create_timer(limite).timeout.connect(func(): print("TIMEOUT"); get_tree().quit(1))
 
 func _check(nome: String, ok: bool, extra = "") -> void:
 	falhas += int(not ok)

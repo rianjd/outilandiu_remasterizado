@@ -27,7 +27,7 @@ static func atinge(alvo: Node2D, ataque: float, e: Dictionary, de: Node2D, dir :
 				NavService.empurrao(alvo, alvo.nav_body.nav, v, Vector2.ZERO, alvo.nav_body), 0.15)
 	else:
 		alvo.take_hit(dano, de, empurra)
-	if e.has("estado"):
+	if e.has("estado") and alvo.get("estados"):      # a isca é só um pano: não fica presa nem tonta
 		alvo.estados.poe(str(e.estado.tipo), float(e.estado.s), de, ataque, bool(e.estado.get("desenho", true)))
 	return true
 
@@ -59,6 +59,8 @@ static func usa(b: Enemy, alvo: Node2D) -> void:
 	var acerta := SpriteLibrary.time_until(fr, anim, int(e.quadro)) if e.has("quadro") else SpriteLibrary.hit_time(fr, anim)
 	await _espera(b, acerta)
 	if not _cortado(b):
+		if not is_instance_valid(alvo):      # sumiu no preparo: o gesto sai no vazio
+			alvo = null
 		await {"golpe": _golpe, "fila": _fila, "projetil": _projetil, "corrida": _corrida, "fio": _fio, "travessia": _travessia,
 			"cerco": _cerco, "leque": _leque}[e.forma].call(b, alvo, e, SpriteLibrary.duration(fr, anim) - acerta)
 	if is_instance_valid(b):
@@ -114,12 +116,14 @@ static func _travessia(b: Enemy, alvo: Node2D, e: Dictionary, resto: float) -> v
 		return
 	var tree := b.get_tree()
 	var vel := float(b.folha.extra.passada.special_vai)
+	var corpo := alvo as PhysicsBody2D      # só corpo tem colisão para furar
 	var meta := alvo.global_position + b.global_position.direction_to(alvo.global_position) * float(e.alem)
 	var dir := b.global_position.direction_to(meta)
 	var longe := b.global_position.distance_to(meta)
 	var andou := 0.0
 	var preso := 0
-	b.add_collision_exception_with(alvo)
+	if corpo:
+		b.add_collision_exception_with(corpo)
 	while not _cortado(b) and andou < longe and preso <= 8:
 		b.direction = dir
 		b.embalo = dir * vel
@@ -132,8 +136,8 @@ static func _travessia(b: Enemy, alvo: Node2D, e: Dictionary, resto: float) -> v
 		andou += passo
 		preso = preso + 1 if passo < 0.5 else 0
 	b.embalo = Vector2.ZERO
-	if is_instance_valid(alvo):
-		b.remove_collision_exception_with(alvo)
+	if is_instance_valid(corpo):
+		b.remove_collision_exception_with(corpo)
 	if _cortado(b) or not is_instance_valid(alvo):
 		return
 	b.direction = b.global_position.direction_to(alvo.global_position)
@@ -158,11 +162,12 @@ static func _fio(b: Enemy, alvo: Node2D, e: Dictionary, resto: float) -> void:
 	var fio := Fio.new()
 	fio.de = b
 	fio.alvo = alvo
-	fio.voa = float(e.voa)
+	var voa := float(e.voa)      # o fio é filho do bicho: some junto com ele
+	fio.voa = voa
 	b.add_child(fio)
-	await _espera(b, fio.voa)
-	resto -= fio.voa
-	if _cortado(b) or not is_instance_valid(alvo) or not atinge(alvo, b.attack_damage, e, b):
+	await _espera(b, voa)
+	resto -= voa
+	if _cortado(b) or not is_instance_valid(alvo) or not atinge(alvo, b.attack_damage, e, b) or not alvo.get("estados"):
 		if is_instance_valid(fio):
 			fio.queue_free()
 		if is_instance_valid(b):

@@ -34,10 +34,13 @@ static func solta(de: Node2D, esp: Dictionary, para: Vector2, atk: float, altura
 	return t
 
 func _physics_process(delta: float) -> void:
+	if not is_instance_valid(quem):      # quem soltou sumiu: o golpe some junto
+		queue_free()
+		return
 	_t += delta
 	var passo := float(e.tiro.vel) * delta
 	if _voltando:
-		if not is_instance_valid(quem) or global_position.distance_to(quem.global_position) < passo + 6.0:
+		if global_position.distance_to(quem.global_position) < passo + 6.0:
 			queue_free()
 			return
 		dir = global_position.direction_to(quem.global_position)
@@ -50,9 +53,6 @@ func _physics_process(delta: float) -> void:
 	position += dir * passo
 	_andou += passo
 	queue_redraw()
-	if not is_instance_valid(quem):
-		queue_free()
-		return
 	for n in Especial.vivos(quem):
 		if n in _pegos or not Especial.caixa(n).grow(RAIO).has_point(global_position - Vector2(0, alt)):
 			continue
