@@ -46,6 +46,8 @@ var _step := -1
 var _anim_time := 0.0
 var _bars := {}
 var _result := {}          # {species, village, element} depois do sorteio
+var _sorte := {}           # já sorteado: a morte sorteia antes, e fechar o jogo não muda (Rebirth)
+var _fluxo: Fluxo          # nesta roleta, o corpo é Fluxo até tomar a forma sorteada
 var _rolling := false
 var _modo := VillageConfig.MODO_PADRAO
 var _botoes := {}         # modo -> botão do topo
@@ -78,6 +80,17 @@ func open() -> void:
 	_reset()
 	visible = true
 	name_edit.grab_focus.call_deferred()
+
+# Outra vida do mesmo jogo: o modo é o dele e a roleta para em quem já foi sorteado
+func renasce(sorte: Dictionary, titulo: String) -> void:
+	_sorte = sorte
+	_modo = GameData.game_mode
+	$VBox/Title.text = titulo
+	for b in _botoes.values():
+		b.visible = false
+	_fluxo = Fluxo.forma(_sprite)
+	open()
+	_on_start()      # ele já escolheu reviver
 
 func _reset() -> void:
 	_result = {}
@@ -173,9 +186,11 @@ func _on_start() -> void:
 # Roleta: passa pelas espécies e para na sorteada
 func _roll() -> void:
 	_rolling = true
+	if _fluxo:
+		_fluxo.gira()
 	_look = {}
 	start_button.disabled = true
-	var result := VillageConfig.reincarnate(rng)
+	var result: Dictionary = _sorte if not _sorte.is_empty() else VillageConfig.reincarnate(rng)
 	var t := 0.0
 	var wait := 0.06
 	var i := 0
@@ -188,8 +203,11 @@ func _roll() -> void:
 		wait *= 1.12
 		i += 1
 	_nasce(result)
+	if _fluxo:
+		_fluxo.toma_forma()
 	start_button.disabled = false
-	start_button.grab_focus()
+	if name_edit.text == "":      # quem já está escrevendo o nome continua
+		start_button.grab_focus()
 	_rolling = false
 
 func _show(species: String, element: String, final: bool) -> void:
@@ -283,6 +301,8 @@ func _process(delta: float) -> void:
 	if not visible or _frames == null:
 		return
 	_sprite.position = Vector2(preview.size.x / 2.0, preview.size.y - 28.0)
+	if _fluxo:
+		_fluxo.acerta(_scale)
 	if _rolling or _result.is_empty():
 		return
 	_anim_time += delta

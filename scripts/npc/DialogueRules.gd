@@ -15,6 +15,10 @@ static func check(cond, env: Dictionary) -> bool:
 			return false
 	return true
 
+# Ouviu nesta vida: o que se lembra de outra não fecha a conversa que ensina de novo
+static func _ouviu(fato) -> bool:
+	return fato != null and (not fato is Dictionary or int(fato.get("vida", 1)) == GameData.life)
+
 static func _rank(label: String) -> int:
 	return RELATION_ORDER.find(label)
 
@@ -49,7 +53,7 @@ static func _one(key: String, want, env: Dictionary) -> bool:
 			return _all(want, func(f): return kn.has(str(f)))
 		"not_knows":
 			var kn: Dictionary = env.get("knows", {})
-			return _all(want, func(f): return not kn.has(str(f)))
+			return _all(want, func(f): return not _ouviu(kn.get(str(f))))
 		"descobriu", "entende", "ligou":      # registros do Discovery: tem todos
 			var rg: Dictionary = env.get(key, {})
 			return _all(want, func(x): return rg.has(str(x)))

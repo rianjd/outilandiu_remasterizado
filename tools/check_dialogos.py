@@ -148,7 +148,7 @@ def fluxo():
         if base.get("descobriu") != c["de"] or len({d["descoberta"][x]["lugar"] for x in c["de"]}) < 2:
             acha("Fluxo: a pergunta não bate com a ligação", k, "")
     for k, x in d["descoberta"].items():
-        if x["lugar"] not in VILA or any(v not in fatos for v in x["vem"].get("knows", [])):
+        if x.get("lugar", "brasa") not in VILA or any(v not in fatos for v in x["vem"].get("knows", [])):
             acha("Fluxo: descoberta sem origem", k, "")
     geral = next(a for a in f["assuntos"] if a["id"] == "fluxo")["camadas"][0]["r"]
     for v in visoes:

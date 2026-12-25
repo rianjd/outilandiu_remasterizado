@@ -1,0 +1,345 @@
+{
+	"_nota": [
+		"Morrer e renascer (docs/systems/REENCARNACAO.md). tela: resumo e botões. voz: a voz do mundo no escuro, uma linha por vez (primeira morte; depois, uma lista por vida, em roda). pensa: o que o jogador pensa ao acordar em outro corpo. jogador: o que ele pode dizer. povos: a voz de cada um (especies.json).",
+		"{nome} quem morreu, {item} em minúscula e sem artigo ({Item} no começo da frase), {dono} com quem está, {feito} de morte.json, {lugar}, {preco}, {oferta}.",
+		"amigo: gostava de quem morreu. ouviu: só sabia quem era. feito: o que se conta. tem, sabe, sumiu, nao_sabe: resposta de onde foi parar um item. da, nao: entrega ou não. prova: o jogador disse o que só o morto sabia."
+	],
+	"tela": {
+		"titulo": "Uma vida acabou",
+		"dias": ["Um dia de vida", "{n} dias de vida"],
+		"onde": "{especie}. Caiu em {lugar}.",
+		"seguir": "Seguir",
+		"reviver": "Reviver",
+		"ainda": "Ainda não",
+		"renascer": "Outra vida",
+		"espera": "Entre uma vida e outra"
+	},
+	"voz": {
+		"primeira": ["Acabou. Pode soltar.", "O que vivia em você é Fluxo.", "O Fluxo não se desfaz. Ele se transforma.", "Já foi rio, bicho, pedra. Já foi você.", "Quer ser de novo?"],
+		"depois": [
+			["Você de novo.", "Nada se perdeu. Só mudou.", "Outra forma, então?"],
+			["O escuro já conhece você.", "Quantas vidas? O Fluxo não conta.", "Mais uma?"],
+			["Soltou mais depressa agora.", "O rio passa. A água fica.", "Quer outra margem?"]
+		],
+		"ainda": "O escuro espera."
+	},
+	"pensa": {
+		"primeira": ["Estas mãos... não são as minhas.", "Eu era {nome}. Caí em {lugar}. Eu lembro de tudo.", "Por que eu lembro?"],
+		"depois": ["De novo.", "Lembro de {nome}. Lembro de todos.", "Ninguém devia lembrar."]
+	},
+	"jogador": {
+		"onde": ["{nome} andava com {item}. Com quem ficou?", "Procuro uma coisa que era de {nome}: {item}.", "Sabe quem guardou o que era de {nome}? Falo de {item}."],
+		"volta": ["Vim por causa de uma coisa que era de {nome}: {item}."],
+		"pedir": ["Isso era importante para {nome}. Posso levar?", "Me deixa cuidar disso daqui em diante?"],
+		"comprar": "Eu compro. ({preco} moedas)",
+		"trocar": "Troco por {oferta}.",
+		"provar": ["{nome} me contou o que você disse quando estavam a sós."],
+		"deixa": ["Pode ficar. Está em boas mãos."]
+	},
+	"gestos": {
+		"deixa": "Vocês dois olham para {item} mais um pouco. Fica onde está.",
+		"faltam": "Você conta as moedas duas vezes. Faltam {n}."
+	},
+	"povos": {
+		"human": {
+			"amigo": ["Soube de {nome}? Eu ainda deixo a porta encostada, por costume.", "{nome} comprava fiado e pagava antes. Agora quem me conta da rua?"],
+			"ouviu": ["Morreu gente, sabia? {nome}. A vizinhança inteira perguntou de onde era.", "Enterraram {nome} aqui mesmo. A feira abriu mais tarde nesse dia."],
+			"feito": "{nome}, da cruz nova? A vizinha jura que {feito}.",
+			"tem": "{Item}? Ficou lá em casa. Quem te indicou para perguntar?",
+			"sabe": "{Item}? {dono} levou, a rua inteira viu.",
+			"sumiu": "{Item}? Quando a gente chegou, já não estava. E olha que eu perguntei.",
+			"nao_sabe": "Isso eu não sei, e olha que eu sei de tudo nesta rua.",
+			"da": "Leva. Na minha gaveta só servia para me dar tristeza.",
+			"nao": "Ah, não. Nem sei quem são os seus, vou dar assim, de graça?",
+			"prova": "Isso eu falei baixo, na cozinha, de porta fechada. ...Toma. Toma logo."
+		},
+		"dwarf": {
+			"amigo": ["{nome} me devia uma visita. Está anotado. Não vou riscar.", "Fiz a base da cruz de {nome}. Três medidas. Nenhuma ficou certa."],
+			"ouviu": ["Uma cova nova. {nome}. Sete palmos, eu medi.", "{nome} morreu. Uma pessoa a menos, a mesma obra."],
+			"feito": "{nome}? Consta que {feito}. Uma linha no livro.",
+			"tem": "{Item}. Uma unidade, inteira. Está no meu armário.",
+			"sabe": "{Item}: ficou com {dono}. Eu conferi.",
+			"sumiu": "{Item}. Contei o que havia duas vezes. Faltou isso.",
+			"nao_sabe": "Não anotei. Então não sei.",
+			"da": "Saída: um item. Preço: zero. Não repito a conta.",
+			"nao": "Peça guardada tem custo. De graça, só parede torta.",
+			"prova": "Eu disse isso uma vez, para uma pessoa. Uma. ...Leve. Está quitado."
+		},
+		"mage": {
+			"amigo": ["{nome} fazia perguntas ótimas. Ou melhor: fazia as que eu evitava.", "Guardei a cadeira de {nome}. Não por sentimento. Bem... por sentimento."],
+			"ouviu": ["Faleceu {nome}. Ou melhor: morreu. Falecer é resumo.", "Há uma cruz nova. {nome}. Procurei o nome nos livros e não achei."],
+			"feito": "{nome}, segundo relatos, {feito}. Três relatos, um deles sóbrio.",
+			"tem": "{Item}? Está comigo, em estudo. Ou melhor: em cima da mesa.",
+			"sabe": "{Item} encontra-se com {dono}. Encontrava-se. Encontra-se, sim.",
+			"sumiu": "{Item} não constava entre os pertences. Página faltando. Detesto isso.",
+			"nao_sabe": "Boa pergunta. Ou seja: não sei a resposta.",
+			"da": "Leve. Já aprendi o que podia. Mentira, mas leve.",
+			"nao": "Ceder sem motivo seria... como dizer... não.",
+			"prova": "Essa frase não está em livro nenhum. Eu a disse. Uma vez. ...Leve, por favor."
+		},
+		"fairy": {
+			"amigo": ["{nome} ficou de voltar para ver a flor abrir. Ela abriu. E aí...", "As folhas ainda desviam onde {nome} pisava. Eu disse que podiam parar, mas..."],
+			"ouviu": ["Tem um nome novo debaixo da terra. {nome}. As raízes estão repetindo.", "{nome} dormiu e não... Bom. A mata ficou quieta um dia inteiro."],
+			"feito": "{nome}? O vento conta que {feito}. O vento aumenta, mas...",
+			"tem": "{Item}? Escondi. Escondi tão bem que quase... Está aqui.",
+			"sabe": "{Item}... quem brinca com isso agora é {dono}. Shhh.",
+			"sumiu": "{Item}? Procuramos até dentro das flores. Nem o cheiro ficou.",
+			"nao_sabe": "Não sei. Perguntei à grama e ela riu.",
+			"da": "Pega. Coisa de quem dormiu pesa mais do que parece.",
+			"nao": "Se eu der, acaba a brincadeira. Então não.",
+			"prova": "Isso só a árvore ouviu. A árvore e... Pega. Pega e não me olha."
+		},
+		"dragon": {
+			"amigo": ["{nome} cumpriu a palavra até o fim. O ninho sabe.", "Fiz uma ronda por {nome}. Ninguém pediu."],
+			"ouviu": ["{nome} caiu. Caiu de frente.", "Há uma cova. {nome}. Passe devagar."],
+			"feito": "{nome}. Dizem que {feito}. Basta.",
+			"tem": "{Item}. Está sob a minha guarda.",
+			"sabe": "{Item}. Está com {dono}. Peça direito.",
+			"sumiu": "{Item} não estava lá quando chegamos. Aviso dado.",
+			"nao_sabe": "Não sei. Pergunte a quem viu.",
+			"da": "Leve. E honre.",
+			"nao": "Não. O que eu guardo, eu guardo.",
+			"prova": "Essas palavras eram do ninho. Não pergunto como. Leve, e saia andando."
+		},
+		"umbrali": {
+			"amigo": ["O chão ainda procura o passo de {nome}. Eu também.", "{nome} sentava comigo e não perguntava nada. Faz falta."],
+			"ouviu": ["{nome} morreu. Antes que perguntem: não fui eu que chamei.", "Senti o chão ceder naquele dia. Depois me disseram: {nome}."],
+			"feito": "Falam baixo que {nome} {feito}. Falam baixo até demais.",
+			"tem": "{Item}. Está comigo. Ninguém quis tocar.",
+			"sabe": "{dono} ficou com isso. {Item}. Eu vi de longe.",
+			"sumiu": "{Item}... O lugar estava vazio quando cheguei. Não fui eu.",
+			"nao_sabe": "Não sei. O chão também não.",
+			"da": "Leve. Vai descansar melhor com você.",
+			"nao": "Deixe aqui. Se sumir da minha mão, já sabem de quem vão falar.",
+			"prova": "...Só o escuro ouviu isso. Leve. Não me diga como soube."
+		},
+		"ribeirino": {
+			"amigo": ["{nome} foi, como o rio vai. Só que o rio a gente vê passar todo dia.", "Deixei um lugar no barco para {nome}. O barco anda torto, mas anda."],
+			"ouviu": ["A água trouxe a notícia antes da gente: {nome} não volta mais.", "Deitamos {nome} em terra. Eu achava que devia ser na água, mas cada um."],
+			"feito": "{nome}, contam rio acima, {feito}. Rio abaixo contam mais.",
+			"tem": "{Item}? Veio parar na minha margem, feito galho em cheia.",
+			"sabe": "{Item} foi descendo, descendo, e encostou na casa de {dono}.",
+			"sumiu": "{Item}? Esse a correnteza levou. E ela não devolve.",
+			"nao_sabe": "Isso não passou pela minha curva do rio.",
+			"da": "Leva. Coisa parada muito tempo vira lama.",
+			"nao": "Rede minha não se abre no primeiro puxão. Volta com outra maré.",
+			"prova": "Isso eu contei com o remo na mão, no meio da água. ...Leva. A água sabe."
+		},
+		"vultari": {
+			"amigo": ["Avisei {nome} do tempo, dos caminhos, de tudo. Disso não vi a tempo.", "Vejo a cruz de {nome} daqui de cima. Todas as manhãs. É um fato."],
+			"ouviu": ["Vi levarem {nome}. Quatro pessoas, uma lanterna, passo lento.", "{nome} está sob a cruz nova. Estou informando, não lamentando."],
+			"feito": "Sobre {nome}, relataram que {feito}. Relatos. Não vi.",
+			"tem": "{Item} está em meu poder, no estado em que recebi.",
+			"sabe": "{Item}: vi nas mãos de {dono}. Duas vezes.",
+			"sumiu": "{Item} já não estava com o corpo. Foi o que vi. Nada mais.",
+			"nao_sabe": "Não vi. Portanto, não digo.",
+			"da": "Entrego inteiro, como me entregaram.",
+			"nao": "Não há motivo registrado para eu lhe entregar isso.",
+			"prova": "Palavra por palavra. Não é possível, e foi exato. ...Leve o que pediu."
+		},
+		"musgari": {
+			"amigo": ["Hmm. {nome} sentava nesta pedra. Ontem. A pedra ainda está morna.", "Plantei uma muda junto de {nome}. Daqui a cem anos a gente conversa."],
+			"ouviu": ["Alguém voltou para a terra. {nome}. A terra gosta do nome.", "{nome}... Tão depressa. Vocês são todos tão depressa."],
+			"feito": "Hmm. {nome}. As raízes dizem que {feito}.",
+			"tem": "{Item}... Sim. Guardei no oco. Acho que nesta estação.",
+			"sabe": "{Item}... {dono}. Sim. Vi passar, faz um outono ou uma hora.",
+			"sumiu": "{Item}? O musgo não cobriu nada disso. Foi embora antes.",
+			"nao_sabe": "Hmm. Não lembro. E eu lembro de muito.",
+			"da": "Leva. Fruta madura não se segura.",
+			"nao": "Ainda não. Volte quando a gente se conhecer. Vinte invernos bastam.",
+			"prova": "...Isso eu disse a {nome}, na chuva. Raiz que volta a brotar. Leva."
+		},
+		"cauri": {
+			"amigo": ["A sombra de {nome} ninguém ocupou.", "Bebo o primeiro gole por {nome}. Todo dia. Um gole só."],
+			"ouviu": ["{nome} secou. Cobrimos com areia limpa.", "Cruz nova. {nome}. Deixei água lá. Sei que não bebe."],
+			"feito": "{nome}. No poço dizem que {feito}.",
+			"tem": "{Item}. Comigo, na sombra. Senta e fala.",
+			"sabe": "{Item}? {dono} carrega agora.",
+			"sumiu": "{Item}: o vento levou. Areia não guarda nada.",
+			"nao_sabe": "Não sei. Quer água?",
+			"da": "Leva. Peso dividido é meio peso.",
+			"nao": "Água eu dou. Isso, não.",
+			"prova": "Disse isso com sede, só para {nome}. Leva. Não gasta palavra explicando."
+		},
+		"ferano": {
+			"amigo": ["Pus um prato para {nome} na fogueira! O bando inteiro fingiu que não viu.", "Ainda acho o cheiro de {nome} no vento! Aí eu corro, e não é."],
+			"ouviu": ["{nome} morreu, soube? Comemos em silêncio! O bando nunca come em silêncio!", "Uivamos por {nome}! Nem era do bando, mas cova sem uivo é muito triste!"],
+			"feito": "{nome}! Na fogueira contam que {feito}! Eu acredito!",
+			"tem": "{Item}! Está na minha toca! Tem o cheiro de {nome} ainda!",
+			"sabe": "{Item}? Farejei com {dono}! Pode ir que está lá!",
+			"sumiu": "{Item}? Farejei em volta tudo! O rastro acaba no nada!",
+			"nao_sabe": "Não sei! E não saber me dá uma fome!",
+			"da": "Leva! E come alguma coisa antes, que essa cara é de fome!",
+			"nao": "Osso meu ninguém puxa assim! Come comigo primeiro, uns dias!",
+			"prova": "Eu falei isso no ouvido de {nome}! No ouvido! ...Leva. Você cheira a outra pessoa."
+		},
+		"pedrino": {
+			"amigo": ["{nome} parou. Eu também.", "Pedra de {nome}. Bati três vezes."],
+			"ouviu": ["Cova nova. {nome}. Chão bom.", "{nome} morreu. É isso."],
+			"feito": "{nome}. Dizem: {feito}.",
+			"tem": "{Item}. Está comigo.",
+			"sabe": "{Item}. Com {dono}.",
+			"sumiu": "{Item}. Não estava. Olhei.",
+			"nao_sabe": "Não sei. Pronto.",
+			"da": "Pega. Era de {nome}.",
+			"nao": "Não. Fica aqui.",
+			"prova": "Só {nome} sabia. ...Pega."
+		},
+		"ambaro": {
+			"amigo": ["{nome} era freguesia da boa. O frasco do pedido ainda está na prateleira.", "Fiz um perfume para a cova de {nome}. Não cobrei. Não espalhe."],
+			"ouviu": ["Que pena, {nome}. Tão pouca idade e tanta conta em aberto.", "Vendi flor o dia inteiro para a cova de {nome}. Triste. E bem vendido."],
+			"feito": "{nome}, meu bem? Dizem que {feito}. Eu vendi o curativo.",
+			"tem": "{Item}? Que olho bom o seu. Está comigo, em ótimo estado.",
+			"sabe": "{Item} foi para {dono}. Eu teria dado melhor destino, mas enfim.",
+			"sumiu": "{Item}? Quem dera. Eu procurei muito, querendo guardar com carinho.",
+			"nao_sabe": "Não sei, doçura, e me dói perder uma venda dessas.",
+			"da": "Para você, nada. Freguês que volta não paga lembrança.",
+			"nao": "De graça, meu bem? De graça só o aroma.",
+			"prova": "Essa eu guardei na gaveta de baixo, com chave. ...Leve. E feche a gaveta."
+		},
+		"salino": {
+			"amigo": ["Bati na madeira por {nome}, olha, três vezes. A maré não quis saber.", "Tem um lugar vago no barco desde {nome}. Ninguém senta. Ninguém!"],
+			"ouviu": ["Gaivota de costas, nó desfeito... e aí veio a notícia: {nome}.", "{nome} se foi com a lua baixa. Eu disse que a lua estava baixa."],
+			"feito": "{nome}? Bate na madeira: contam que {feito}.",
+			"tem": "{Item}? Está comigo, olhando para o mar, que é para não chamar nada.",
+			"sabe": "{Item} ficou com {dono}. Pegou com a mão esquerda. Eu vi.",
+			"sumiu": "{Item}? Sumiu. Coisa que some assim, deixa sumida.",
+			"nao_sabe": "Não sei, e perguntar duas vezes dá azar.",
+			"da": "Leva, leva! Desde que está aqui, a rede só vem vazia.",
+			"nao": "Dar o que era de morto? No dia de hoje? Nem pensar!",
+			"prova": "Isso eu falei para {nome} de costas para o mar! ...Leva. E sai com o pé direito."
+		},
+		"aurino": {
+			"amigo": ["{nome} perguntava de mim. Quase ninguém... Você está com frio?", "Senti quando {nome}... Foi aqui, do lado. Ainda dói quando chove."],
+			"ouviu": ["Foi {nome}. Cheguei tarde. Não dava para... enfim.", "Arrumei as mãos de {nome} antes da terra. Alguém tinha de arrumar."],
+			"feito": "{nome}... dizem que {feito}. Eu senti só o cansaço.",
+			"tem": "{Item}... está comigo. Às vezes eu seguro. Não sei por quê.",
+			"sabe": "{Item}? Está com {dono}. Pergunta devagar, foi difícil.",
+			"sumiu": "{Item}... não estava mais. Procurei enquanto... Desculpa.",
+			"nao_sabe": "Não sei. Você precisa muito? Dá para sentir que precisa.",
+			"da": "Toma. Em você dói menos. Dá para sentir.",
+			"nao": "Ainda não consigo soltar. Me pergunta outro dia. Como você está?",
+			"prova": "Eu só... foi só para {nome}. E você sente igual. Leva. Leva, por favor."
+		},
+		"cinzento": {
+			"amigo": ["{nome} fica na terceira fila. Dou bom dia. Responde o mesmo de sempre.", "Escrevi o nome de {nome} com a minha mão. Saiu sem erro. Fiquei olhando."],
+			"ouviu": ["Mais um nome: {nome}. Chegou no horário, como todos.", "{nome} está bem instalado. Terra seca, boa vista."],
+			"feito": "{nome}. Consta que {feito}. Os mortos não discutem.",
+			"tem": "{Item}. Guardei com o nome. {nome} não tem pressa.",
+			"sabe": "{Item} de {nome} está com {dono}. Os vivos gostam de coisas.",
+			"sumiu": "{Item} não veio com {nome}. A conta não fecha, e eu detesto isso.",
+			"nao_sabe": "Não sei. Perguntei a {nome}. Nada ainda.",
+			"da": "Leve. {nome} não reclamou.",
+			"nao": "Prefiro não. Vou ter de explicar isso a {nome} um dia.",
+			"prova": "Só {nome} ouviu isso, e {nome} não sai muito. ...Leve. Boa noite."
+		},
+		"ignari": {
+			"amigo": ["{nome} apagou! Apagou, entende? Eu gritei com a fogueira a noite toda!", "Ei! Briguei com {nome} na véspera! E era briga boa! Quem briga comigo agora?"],
+			"ouviu": ["Morreu {nome}! Fizemos uma fogueira que se via do outro lado do vale!", "Tem cruz nova, viu? {nome}! Cruz de pedra, que madeira aqui não dura!"],
+			"feito": "{nome}! Contam que {feito}! Quem queima assim queima rápido!",
+			"tem": "{Item}! Comigo! Só chamuscou na ponta!",
+			"sabe": "{Item}? {dono} pegou antes de mim! Eu ia pegar!",
+			"sumiu": "{Item}? Sumiu! E não, não queimei! Dessa vez não fui eu!",
+			"nao_sabe": "Sei lá! Pergunta mais alto para outro!",
+			"da": "Toma! Já! Antes que eu pense!",
+			"nao": "Não! Quer brigar por isso? Então volta amanhã e briga direito!",
+			"prova": "EU DISSE ISSO SÓ PARA... Só para {nome}. Toma. Me arrepiou até a brasa."
+		},
+		"glaciani": {
+			"amigo": ["{nome} fechava a porta ao entrar. Agora ela bate sozinha.", "Deixo o fogo de {nome} aceso. Gasta pouco."],
+			"ouviu": ["Enterramos {nome}. O chão demorou a abrir.", "{nome} morreu. Nevou depois."],
+			"feito": "{nome}. Dizem que {feito}. Não perguntei.",
+			"tem": "{Item}. Está na minha casa. Longe da neve.",
+			"sabe": "{Item}. {dono}. Bata antes.",
+			"sumiu": "{Item} não estava. A neve cobriu o resto.",
+			"nao_sabe": "Não sei.",
+			"da": "Leve. Feche a porta.",
+			"nao": "Não. Ainda não.",
+			"prova": "...Não havia mais ninguém naquela sala. Leve. Não volte a dizer isso."
+		},
+		"lunari": {
+			"amigo": ["{nome} batia tão baixo... Ainda abro, às vezes, achando que ouvi.", "Quem é? ...Ah. É que hoje a noite está clara, como {nome} gostava."],
+			"ouviu": ["Fale baixo. Enterraram {nome} há pouco, e a noite escuta.", "Acendemos uma vela só para {nome}. O vento respeitou."],
+			"feito": "{nome}... cochicham que {feito}. Só cochicham.",
+			"tem": "{Item}... está comigo. Fica perto da janela. De dia eu cubro.",
+			"sabe": "{Item}? Vi à luz da lua, com {dono}.",
+			"sumiu": "{Item}... não estava. A noite levou, e a noite não conta.",
+			"nao_sabe": "Não sei. Quem está perguntando?",
+			"da": "Leve com passo leve. Eu fico com a lembrança.",
+			"nao": "Não... Eu nem sei quem é você. Deixe a porta como estava.",
+			"prova": "Quem é você? ...Não responda. Leve, e saia sem bater a porta."
+		},
+		"brennan": {
+			"amigo": ["Eu guardava um caso para {nome}... Três paradas, uma ponte, e ninguém para ouvir.", "{nome} sabia ouvir até o fim da história. Sabe quanto isso é raro na estrada?"],
+			"ouviu": ["Notícia ruim anda sem roda: {nome} morreu. Eu soube em duas paradas.", "Tem cruz nova no caminho. {nome}. A carroça passa devagar ali, até o burro."],
+			"feito": "{nome}? Essa eu conto: {feito}. E isso é só até a segunda curva.",
+			"tem": "{Item}? Anda na minha carroça, debaixo do banco. Longa história.",
+			"sabe": "{Item}? Essa peça já fez estrada: está com {dono}.",
+			"sumiu": "{Item}? Perguntei em toda parada. Nem história tem, e isso é raro.",
+			"nao_sabe": "Sem notícia. E eu sem notícia é roda sem eixo.",
+			"da": "Leva! Coisa boa é a que continua viagem.",
+			"nao": "Assim, sem uma história em troca? Anda umas léguas comigo antes.",
+			"prova": "Esse caso eu só contei uma vez, sem fogueira. ...Leva. E não me conta o seu."
+		},
+		"verdanos": {
+			"amigo": ["Uma muda de carvalho para {nome}. Pegou. Rego às seis.", "A linha de {nome} no caderno de entrada segue sem hora de saída."],
+			"ouviu": ["Registro: {nome}, uma cova, terra devolvida ao lugar. Obrigado a todos.", "{nome}. Entrou andando, não saiu. Anotado, com pesar."],
+			"feito": "Sobre {nome}, anotei: {feito}. Fonte: duas pessoas.",
+			"tem": "{Item}, uma unidade, guardada na prateleira três. Comigo.",
+			"sabe": "{Item}: entregue a {dono}. Está no caderno.",
+			"sumiu": "{Item}: consta na lista, não consta na bolsa. Risquei com lápis.",
+			"nao_sabe": "Sem registro. Lamento.",
+			"da": "Saída autorizada. Assine aqui. Não precisa, pode levar.",
+			"nao": "Retirada sem vínculo com o dono. Não autorizada. Bom passeio.",
+			"prova": "Isso não foi anotado. Eu não anotei de propósito. ...Leve. Não anoto."
+		},
+		"ferrugem": {
+			"amigo": ["{nome}. Troca justa. Faz falta.", "Bati {nome} no metal. Nome bom de bater."],
+			"ouviu": ["{nome}. Morreu. Trabalho parou. Uma hora.", "Cruz nova. {nome}. Pedra boa."],
+			"feito": "{nome}. Dizem: {feito}. Bom.",
+			"tem": "{Item}. Aqui. Limpei.",
+			"sabe": "{Item}. {dono} tem.",
+			"sumiu": "{Item}. Faltou. Procurei.",
+			"nao_sabe": "Não sei. Trabalho.",
+			"da": "Leva. Sem troca. Hoje.",
+			"nao": "Sem troca, não.",
+			"prova": "Bati isso só para {nome}. ...Leva. Agora."
+		},
+		"velados": {
+			"amigo": ["Você conheceu {nome}? Não? Melhor. Quem conheceu dorme pior.", "Por que eu iria à cova de {nome} toda semana? Quem disse que eu vou?"],
+			"ouviu": ["Já reparou na cruz nova? {nome}. Bonito o dia, não?", "Quem era {nome}? Era essa a pergunta que faltou fazer, não era?"],
+			"feito": "E se eu disser que {nome} {feito}? Você ouviu de outro, certo?",
+			"tem": "{Item}? E se estivesse comigo, o que você faria?",
+			"sabe": "Já olhou nas mãos de {dono}? {Item}, não era?",
+			"sumiu": "{Item}? Tem certeza de que existiu? Ninguém mais tem.",
+			"nao_sabe": "Por que eu saberia? Por que você quer saber?",
+			"da": "Que coisa? Não vi você sair com nada.",
+			"nao": "E dar assim, a quem ainda não me disse quem é?",
+			"prova": "Quem te disse isso? Não. Não diga. Leve, e nós nunca nos vimos."
+		},
+		"marechal": {
+			"amigo": ["Mandei encher um prato para {nome} e a tropa ficou de pé! Todos! Sem ordem!", "{nome} era dos meus! Quem cumpre palavra é da tropa, na vida e na cova!"],
+			"ouviu": ["Tambor baixo hoje: foi {nome}. Depois sopa, que luto de barriga vazia é pior.", "Enterramos {nome} com continência! A panela esperou, e panela não espera ninguém!"],
+			"feito": "{nome}! No rancho contam que {feito}! Repito e bato na mesa!",
+			"tem": "{Item}! Está na minha barraca, com guarda e tudo!",
+			"sabe": "{Item}? Está com {dono}! Marche até lá!",
+			"sumiu": "{Item}? Três voltas no terreno! Nada! Baixa em combate!",
+			"nao_sabe": "Não sei! E isso eu digo de peito aberto!",
+			"da": "Leva! E almoça antes, que ninguém marcha em jejum!",
+			"nao": "Alto lá! Isso se ganha, não se pede! Volta e me mostra quem é!",
+			"prova": "Isso eu disse a {nome} na véspera, longe da tropa. ...Leva. E chega, que eu choro."
+		},
+		"sibilantes": {
+			"amigo": ["{nome} bebia do meu copo... sem perguntar o que tinha. Só {nome}.", "Lavei o copo de {nome}. Guardei. Metade de mim acha graça disso."],
+			"ouviu": ["{nome} morreu... e, não, não foi nada que bebeu. Já perguntaram.", "Uma cova nova. {nome}. Olharam para mim por três dias."],
+			"feito": "{nome}... metade do que dizem é isto: {feito}. E a outra metade?",
+			"tem": "{Item}... está comigo. Pode chegar perto. Dois passos.",
+			"sabe": "{Item}... Olhe para as mãos de {dono}. O resto você vê.",
+			"sumiu": "{Item}... não estava. Vão dizer que fui eu. Digam.",
+			"nao_sabe": "Não sei. E isso é a verdade inteira, para variar.",
+			"da": "Leve... sem rótulo. Confie.",
+			"nao": "Você ainda olha para o copo antes de beber. Então, não.",
+			"prova": "...Essa era a metade que eu nunca digo. Leve. Não me diga a outra."
+		}
+	}
+}

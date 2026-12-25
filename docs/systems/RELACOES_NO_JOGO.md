@@ -254,3 +254,5 @@ conquista só pode dizer `jogo` se tiver reação no JSON, do povo certo, e pont
 | 100 | jogo | lados no diário; a prova só vale na vida em que foi ouvida | |
 
 Funcionam 100, esperam a fala 0, não cabem ainda 0.
+
+Morrer e renascer (o que fica, o que some, com quem estão as coisas): `docs/systems/REENCARNACAO.md`.

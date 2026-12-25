@@ -38,6 +38,8 @@ static func start_position(village := "") -> Vector2:
 	return Vector2(float(s[0]), float(s[1])) if s is Array and s.size() == 2 else START_POSITION
 
 var game_mode: String = VillageConfig.MODO_PADRAO      # "misterio" (???) ou "arcade"
+var death_rule := "volta"             # "renasce" = quem morre não volta (nascimentos.json); save sem isto: "volta"
+var between_lives := {}               # morreu e ainda não nasceu: {nasce: {species, village, element}} (Rebirth)
 var player_name: String = "Aventureiro"
 var player_species: String = "dude"
 var player_outfit: String = ""       # roupa opcional da espécie (SpeciesConfig.outfits)
@@ -100,35 +102,10 @@ func _process(delta: float) -> void:
 func new_game(slot: int, hero_name: String, species: String, village: String = "brasa", outfit: String = "",
 		look: Dictionary = {}, modo := VillageConfig.MODO_PADRAO) -> void:
 	game_mode         = modo
-	var stats := SpeciesConfig.stats_for(species)
 	current_slot      = slot
-	player_name       = hero_name
-	player_species    = species
-	player_look       = Aparencia.completa(species, look, "%s %d" % [hero_name, randi()])
-	player_outfit     = outfit if outfit in SpeciesConfig.outfits(species, player_look.sexo) else ""
-	player_x          = start_position(village).x
-	player_y          = start_position(village).y
-	player_max_health = stats.max_health
-	player_health     = stats.max_health
-	player_hunger     = 100.0
-	player_attack     = stats.attack
-	player_defense    = stats.defense
-	player_power      = stats.power
-	player_speed      = stats.speed
-	player_money      = 0
-	player_level      = 1
-	player_xp         = 0
-	player_inventory  = {15: 3}
-	player_equip      = SpeciesConfig.starter_equip(species)
-	player_village    = village
-	player_element    = VillageConfig.element_of(village)
-	# quem usa magia já nasce sabendo a do seu elemento
-	player_spells     = SpeciesConfig.starting_spells(species, player_element)
-	player_spell_slots = default_slots(player_spells)
-	player_runes      = [0, 0, 0]
-	player_grimoire   = 0
-	for gear_slot in player_equip:
-		player_inventory[player_equip[gear_slot]] = 1
+	death_rule        = VillageConfig.morte(modo)
+	between_lives     = {}
+	new_body(hero_name, species, village, outfit, look)
 	playtime          = 0.0
 	npc_states        = {}
 	knows             = {}
@@ -158,6 +135,40 @@ func new_game(slot: int, hero_name: String, species: String, village: String = "
 	map_dest          = []
 	map_seen          = ""
 
+# Um corpo novo, no lugar onde ele nasce: o que é da pessoa, sem tocar no mundo (Rebirth.nasce)
+func new_body(hero_name: String, species: String, village: String, outfit: String, look: Dictionary) -> void:
+	var stats := SpeciesConfig.stats_for(species)
+	player_name       = hero_name
+	player_species    = species
+	player_look       = Aparencia.completa(species, look, "%s %d" % [hero_name, randi()])
+	player_outfit     = outfit if outfit in SpeciesConfig.outfits(species, player_look.sexo) else ""
+	player_x          = start_position(village).x
+	player_y          = start_position(village).y
+	player_max_health = stats.max_health
+	player_health     = stats.max_health
+	player_hunger     = 100.0
+	player_attack     = stats.attack
+	player_defense    = stats.defense
+	player_power      = stats.power
+	player_speed      = stats.speed
+	player_money      = 0
+	player_level      = 1
+	player_xp         = 0
+	player_inventory  = {15: 3}
+	player_equip      = SpeciesConfig.starter_equip(species)
+	player_village    = village
+	player_element    = VillageConfig.element_of(village)
+	# quem usa magia já nasce sabendo a do seu elemento
+	player_spells     = SpeciesConfig.starting_spells(species, player_element)
+	player_spell_slots = default_slots(player_spells)
+	player_runes      = [0, 0, 0]
+	player_grimoire   = 0
+	for gear_slot in player_equip:
+		player_inventory[player_equip[gear_slot]] = 1
+	player_attack_speed = 500.0
+	map_dest          = []
+	seed_choice       = ""
+
 # Folha do corpo do jogador: a roupa no corpo do sexo dele
 func player_folha() -> String:
 	return SpeciesConfig.outfit_key(player_species, player_look.get("sexo", "m"), player_outfit, player_look)
@@ -170,6 +181,8 @@ static func look_de(d: Dictionary) -> Dictionary:
 
 # Lê o estado atual do player vivo no mundo
 func capture_from(player: Node) -> void:
+	if not between_lives.is_empty():      # o boneco caído já não é ninguém
+		return
 	# dentro de uma construção: salva na porta (o interior fica fora do mapa)
 	var w := player.get_tree().get_first_node_in_group("world") if player.is_inside_tree() else null
 	var pos: Vector2 = w.call("outside_position") if w and w.has_method("outside_position") else player.global_position
@@ -209,6 +222,8 @@ func to_dict() -> Dictionary:
 		"inventory": player_inventory,
 		"equip": player_equip,
 		"mode": game_mode,
+		"death_rule": death_rule,
+		"between_lives": between_lives,
 		"village": player_village,
 		"element": player_element,
 		"spells": player_spells,
@@ -276,6 +291,9 @@ func apply_dict(d: Dictionary) -> void:
 	player_equip      = read_equip(d.get("equip"), player_species)
 	player_village    = str(d.get("village", "brasa"))
 	game_mode         = str(d.get("mode", VillageConfig.MODO_PADRAO))
+	death_rule        = str(d.get("death_rule", "volta"))
+	var bl = d.get("between_lives", {})
+	between_lives     = bl.duplicate(true) if bl is Dictionary else {}
 	player_element    = ElementConfig.valid(str(d.get("element", VillageConfig.element_of(player_village))))
 	var spells = d.get("spells")
 	if spells is Array:

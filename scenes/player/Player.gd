@@ -591,6 +591,9 @@ func die() -> void:
 	velocity = Vector2.ZERO
 	_play_death()
 	died.emit()
+	if Rebirth.definitiva():      # no ??? ninguém volta: outra vida, no mesmo mundo
+		DeathScreen.caiu(get_tree())
+		return
 	get_tree().call_group("hud", "show_message", "Você morreu...", 2.5)
 
 	await get_tree().create_timer(3.0).timeout

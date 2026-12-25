@@ -22,7 +22,8 @@ const MATRIX_TYPES := [
 	"kill", "boss_kill", "npc_dead", "crime_unseen", "crime_reported", "theft",
 	"saved_npc", "helped", "deal", "surrender", "escort_fled", "judged",
 	"quest_done", "world_event", "player_down", "hated", "introduced", "fed_village", "spied", "promise_broken",
-	"asked_flux", "estranhou", "agradou", "ofendeu", "presente", "avisado", "expulso", "verdade", "recado_torto", "agua", "passou", "tumulo_pegou", "tumulo_deixou", "nome_certo", "defendeu"
+	"asked_flux", "estranhou", "agradou", "ofendeu", "presente", "avisado", "expulso", "verdade", "recado_torto", "agua", "passou", "tumulo_pegou", "tumulo_deixou", "nome_certo", "defendeu",
+	"vida_acabou", "herdou", "recuperou"
 ]
 const RULES := "res://data/world/boatos.json"
 

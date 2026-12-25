@@ -1,8 +1,9 @@
 {
-	"_doc": "Quem nasce onde. 'modos': o que cada modo de jogo deixa (??? sorteia uma linha de 'nascimentos', chance em %, soma 100; 'escolhe' = o jogador escolhe espécie e lugar). 'lugares': nome que aparece e elemento de quem nasce ali. 'especie': a única que mora ali; sem ela (só a capital), moram todas. Só é jogável no modo quem estiver na lista dele.",
+	"_doc": "Quem nasce onde. 'modos': o que cada modo de jogo deixa (??? sorteia uma linha de 'nascimentos', chance em %, soma 100; 'escolhe' = o jogador escolhe espécie e lugar; 'morte' = o que acontece com quem morre: renasce em outra vida ou volta ao ponto de nascimento). 'lugares': nome que aparece e elemento de quem nasce ali. 'especie': a única que mora ali; sem ela (só a capital), moram todas. Só é jogável no modo quem estiver na lista dele.",
 	"modos": {
 		"misterio": {
 			"nome": "???",
+			"morte": "renasce",
 			"texto": "Ninguém escolhe onde renasce. A espécie, a cidade e o elemento são do destino.",
 			"nascimentos": [
 				{"lugar": "brasa", "especie": "dude", "chance": 20},
@@ -21,6 +22,7 @@
 		},
 		"arcade": {
 			"nome": "Arcade",
+			"morte": "volta",
 			"texto": "Viva Outlandiu do seu jeito: escolha a espécie e onde começar.",
 			"escolhe": true,
 			"especies": ["dude", "anao", "mage", "ribeirino", "salino", "cauri", "verdanos", "ambaro", "cinzento", "glaciani", "ferano", "lunari", "fairy", "dragon"]

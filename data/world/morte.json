@@ -1,0 +1,39 @@
+{
+	"_nota": [
+		"Morrer no modo que renasce (scripts/world/Rebirth.gd e Heranca.gd; docs/systems/REENCARNACAO.md).",
+		"some: chance de cada tipo de coisa sumir para sempre. Item de missão aberta nunca some.",
+		"pessoas: quantas ficam com as coisas. idade: menor que isso não herda. pede: afeição para dar de graça. amigo: relação que ele tinha com o morto.",
+		"comenta: parte dos moradores que puxa o assunto sem ter sido amigo dele, até comenta_dias depois.",
+		"missoes_fecham: missões que acabam com ele; todas as outras voltam a ninguém começou.",
+		"marcos: o que entra no resumo, do mais marcante ao menos. conta: chaves de PlayerLog.count somadas; min: a partir de quanto; texto: na tela; feito: na boca dos outros.",
+		"cova: a cruz e o espaço livre em volta, em px: [para os lados, para cima, para baixo] até a base de cada objeto do mapa."
+	],
+	"some": {"equipamento": 0.25, "grimorio": 0.25, "comum": 0.6},
+	"pessoas": 3,
+	"idade": 16,
+	"pede": 15,
+	"amigo": 12,
+	"valor_sem_preco": 60,
+	"comenta": 0.35,
+	"comenta_dias": 12,
+	"esquece_vidas": 5,
+	"missoes_fecham": ["carga_porto"],
+	"resumo": 3,
+	"marcos": [
+		{"conta": ["boss_kill"], "min": 1, "texto": ["Derrubou um chefe que ninguém mais enfrentava.", "Derrubou {n} chefes que ninguém mais enfrentava."], "feito": "derrubou o que ninguém enfrentava"},
+		{"conta": ["npc_dead"], "min": 1, "texto": ["Tirou uma vida que não devia.", "Tirou {n} vidas que não devia."], "feito": "tinha sangue nas mãos"},
+		{"conta": ["quest_done"], "min": 1, "texto": ["Levou uma história dos outros até o fim.", "Levou {n} histórias dos outros até o fim."], "feito": "terminava o que começava"},
+		{"conta": ["saved_npc"], "min": 1, "texto": ["Salvou uma pessoa.", "Salvou {n} pessoas."], "feito": "salvou gente daqui de perto"},
+		{"conta": ["helped"], "min": 1, "texto": ["Cumpriu uma promessa.", "Cumpriu {n} promessas."], "feito": "cumpria o que prometia"},
+		{"conta": ["theft"], "min": 2, "texto": ["", "Roubou {n} vezes."], "feito": "levava o que não era dele"},
+		{"conta": ["presente"], "min": 1, "texto": ["Deu um presente.", "Deu {n} presentes."], "feito": "dava presente sem data"},
+		{"conta": ["kill"], "min": 5, "texto": ["", "Acabou com {n} monstros."], "feito": "limpou a estrada de monstro"},
+		{"conta": ["harvest"], "min": 3, "texto": ["", "Colheu {n} vezes o que plantou."], "feito": "plantava e colhia"},
+		{"conta": ["talk"], "min": 5, "texto": ["", "Parou para conversar {n} vezes."], "feito": "conversava com todo mundo"}
+	],
+	"sem_marco": "Não deu tempo de fazer quase nada.",
+	"cova": {
+		"folha": "rua_ravendell", "peca": "cruz", "passo": 24, "ate": 900, "beira": 0.85, "entre": 48,
+		"livre": {"house": [110, 30, 130], "tree": [34, 14, 56], "prop": [34, 22, 44]}
+	}
+}

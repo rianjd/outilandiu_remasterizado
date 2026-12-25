@@ -2,12 +2,17 @@
 	"_nota": [
 		"Descoberta progressiva do Fluxo (scripts/world/Discovery.gd). Três registros: descoberta, conhecimento, conexao.",
 		"descoberta: `vem` = de onde ela nasce: tag do PlayerLog (o que o jogador fez) e/ou fato aprendido (`knows`). `primeira` abre a trilha;",
-		"as outras só contam depois dela. `lugar` = vila ou região onde fica. `texto` é o que ele escreve no diário; `aviso`, o que aparece na hora.",
+		"as outras só contam depois dela. `lugar` = vila ou região onde fica (sem ele: não fica em lugar nenhum). `texto` é o que ele escreve no diário; `aviso`, o que aparece na hora.",
 		"conhecimento: só nasce de conversa (efeito `entende` ou `versao` em data/dialogue/fluxo.json).",
 		"conexao: `de` = as descobertas que ela junta; só nasce quando o jogador diz isso a alguém que reconhece (efeito `liga`).",
 		"progresso: contas sobre os registros. Nenhuma missão liga um marco à mão."
 	],
 	"descoberta": {
+		"voz_escuro": {
+			"nome": "A voz no escuro", "primeira": true, "vem": {"tag": ["voz:voz_escuro"]},
+			"aviso": "Você não vai esquecer essa voz.",
+			"texto": "Entre uma vida e outra tem um escuro, e no escuro uma voz. Ela disse que o que vivia em mim é Fluxo. Que ele não se desfaz, só se transforma."
+		},
 		"pedra_mina": {
 			"nome": "A pedra da mina", "lugar": "brasa", "primeira": true, "vem": {"tag": ["interact:monolito_fluxo"]},
 			"aviso": "Você não vai esquecer essa pedra.",

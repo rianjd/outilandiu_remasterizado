@@ -838,6 +838,7 @@ func new_day(today: int) -> void:
 	heal_rep(today)
 	check_promises(today)
 	flow.recados.confere(today)
+	Heranca.confere(self)
 	forget()
 
 # A má fama passa com o tempo; a parte que veio de assassinato, bem mais devagar

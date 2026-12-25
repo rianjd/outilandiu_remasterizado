@@ -20,6 +20,10 @@ static func modos() -> Dictionary:
 static func modo(id: String) -> Dictionary:
 	return modos().get(id, modos()[MODO_PADRAO])
 
+# O que acontece com quem morre neste modo: "renasce" ou "volta"
+static func morte(id: String) -> String:
+	return str(modo(id).get("morte", "volta"))
+
 # Quem pode ser jogado no modo: a lista dele, ou quem está no sorteio
 static func especies(id_modo: String) -> Array:
 	var m := modo(id_modo)

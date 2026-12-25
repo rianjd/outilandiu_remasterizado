@@ -130,7 +130,7 @@ func _refresh_continue() -> void:
 			d.get("name", "?"),
 			SpeciesConfig.display_name(d.get("species", "dude")),
 			SaveManager.format_playtime(d.get("playtime", 0.0)),
-		]
+		] if d.get("between_lives", {}).is_empty() else DialogueHeranca.textos().tela.espera
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and slots_panel.visible:
@@ -225,7 +225,7 @@ func _make_slot_card(slot: int, data: Dictionary) -> Button:
 
 	var sub := Label.new()
 	sub.text = "%s de %s  ·  Nível %d" % [SpeciesConfig.display_name(sp, SpeciesConfig.stage_for_level(sp, lvl)),
-		ElementConfig.display_name(el), lvl]
+		ElementConfig.display_name(el), lvl] if data.get("between_lives", {}).is_empty() else DialogueHeranca.textos().tela.espera
 	sub.add_theme_font_size_override("font_size", 15)
 	info.add_child(sub)
 
@@ -289,6 +289,10 @@ func _start_game() -> void:
 	if _starting:
 		return
 	_starting = true
+	if not GameData.between_lives.is_empty():      # parou entre uma vida e outra
+		$UI.visible = false
+		DeathScreen.continua(get_tree())
+		return
 	create_tween().tween_property(music, "volume_db", -40.0, 0.4)
 	GameData.in_game = true
 	Transition.change_scene(WORLD_SCENE)

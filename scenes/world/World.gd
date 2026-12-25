@@ -66,6 +66,7 @@ func _setup() -> void:
 	hud.add_child(hints)
 	hud.move_child(hints, 0)       # atrás das barras e dos botões
 	hints.setup(self, player)
+	Rebirth.poe_covas(self)
 	var caption := Caption.new()
 	caption.name = "Caption"
 	hud.add_child(caption)
@@ -107,6 +108,7 @@ func _setup() -> void:
 
 	if GameData.playtime < 1.0:
 		hud.show_message("Bem-vindo, %s" % GameData.player_name, 2.5)
+	Rebirth.chegada(player)
 
 func is_loading_complete() -> bool:
 	return _loading_complete

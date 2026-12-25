@@ -101,7 +101,7 @@ static func recent(n := 50, type := "") -> Array:
 static func from_world(ev: Dictionary) -> void:
 	var t := str(ev.get("type", ""))
 	var d: Dictionary = ev.get("data", {})
-	if t in ["npc_hurt", "world_event"] or str(d.get("by", "")) == "guard":
+	if t in ["npc_hurt", "world_event"] or str(d.get("by", "")) in ["guard", "outra_vida"]:
 		return
 	if t == "visit":
 		return      # o ActivityLogger já registra a chegada ("enter_place")
@@ -224,6 +224,11 @@ static func describe(e: Dictionary) -> String:
 		"tumulo_deixou": s = "Deixou algo num túmulo"
 		"tumulo_pegou": s = "Pegou o que estava num túmulo"
 		"tumulo_desrespeito": s = "Fez barulho junto de um túmulo"
+		"vida_acabou": s = "Morreu perto de %s. Chamava-se %s" % [WorldMemory.place_name(str(d.get("village", ""))), str(d.get("nome", ""))]
+		"voz": s = "Ouviu uma voz no escuro"
+		"nasceu": s = "Acordou em %s, em outro corpo" % WorldMemory.place_name(str(d.get("village", "")))
+		"paradeiro": s = "Soube por %s que %s %s" % [_npc(d.get("npc", "")), item, "ficou com " + _npc(d.dono) if str(d.get("dono", "?")) != "?" else "sumiu"]
+		"recuperou": s = "Teve de volta %s, das mãos de %s" % [item, _npc(d.get("npc", ""))]
 		"mostrou": s = "Abriu a bolsa para %s" % _npc(d.get("npc", ""))
 		"avisado": s = "Ouviu um aviso para sair de %s" % WorldMemory.place_name(str(d.get("village", "")))
 		"recuou": s = "Ouviu o aviso e saiu de %s" % WorldMemory.place_name(str(d.get("village", "")))
