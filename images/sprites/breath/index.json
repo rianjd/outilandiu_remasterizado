@@ -104,7 +104,7 @@
   }
  },
  "anao": {
-  "md5": "8f0a29ae27c6a4f69e9978f6726f0cdf",
+  "md5": "7ef77eb49539d6ffb75fc4775999be70",
   "low": {
    "idle_down": 36,
    "idle_down_left": 37,
@@ -117,7 +117,7 @@
   }
  },
  "anao_cajado": {
-  "md5": "d5fc826f88954ef37bfcda504ba8e4d6",
+  "md5": "98137bf37969ad952346170ff33921dd",
   "low": {
    "idle_down": 36,
    "idle_down_left": 37,
@@ -130,7 +130,7 @@
   }
  },
  "anao_tocha": {
-  "md5": "9ab231885a960fc620e929ce5890cb49",
+  "md5": "11075f6dae47f450d1fa45f601fe10d1",
   "low": {
    "idle_down": 37,
    "idle_down_left": 37,
@@ -358,68 +358,68 @@
   }
  },
  "cauri": {
-  "md5": "178ba67ff776fd1f40f4f24b1c0225c6",
+  "md5": "3411d0dcf3eceeeefa8dcfc088ce4670",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 65.0,
-   "idle_up": 63.0,
-   "idle_up_right": 65.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 61,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 65,
+   "idle_up": 63,
+   "idle_up_right": 65,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "cauri_cajado": {
-  "md5": "3e1d507b9853a3ee738670f40560e94e",
+  "md5": "94974d7ac4c3f28d6bdce2d5e82c7cf4",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 65.0,
-   "idle_up": 63.0,
-   "idle_up_right": 65.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 61,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 65,
+   "idle_up": 63,
+   "idle_up_right": 65,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "cauri_f": {
-  "md5": "c967d1d07211de41c1a1203aff15447f",
+  "md5": "329cd323c87e9c766e191e210ab24bb3",
   "low": {
-   "idle_down": 62.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 65.0,
-   "idle_up": 64.0,
-   "idle_up_right": 65.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 62,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 65,
+   "idle_up": 64,
+   "idle_up_right": 65,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "cauri_f_cajado": {
-  "md5": "9aab7ede9202b6e1439867d5e31bb1a1",
+  "md5": "0ce6aadd9ff6f8c4bb9289783e5b7883",
   "low": {
-   "idle_down": 62.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 65.0,
-   "idle_up": 64.0,
-   "idle_up_right": 65.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 62,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 65,
+   "idle_up": 64,
+   "idle_up_right": 65,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "cauri_f_tocha": {
-  "md5": "e8523d5f811d0d41054ae6cf0a576955",
+  "md5": "02106d2b0cf6415c00ce6f3dcd3cdbe3",
   "low": {
-   "idle_down": 62.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 65.0,
-   "idle_up": 64.0,
-   "idle_up_right": 65.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 62,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 65,
+   "idle_up": 64,
+   "idle_up_right": 65,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "cauri_f_tocha_mao": {
@@ -436,16 +436,16 @@
   }
  },
  "cauri_tocha": {
-  "md5": "7b3ba389b488f00df2c811fd8dd64b58",
+  "md5": "5d8260372286cc95b9dc29dca78dda98",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 65.0,
-   "idle_up": 63.0,
-   "idle_up_right": 65.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 61,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 65,
+   "idle_up": 63,
+   "idle_up_right": 65,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "cauri_tocha_mao": {
@@ -722,94 +722,94 @@
   }
  },
  "dude": {
-  "md5": "dcfc6a6325cbb2a633ea9e2982520515",
+  "md5": "287f38430ee27003ec850d89d3f1f641",
   "low": {
-   "idle_down": 60.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 61.0,
-   "idle_up": 60.0,
-   "idle_up_right": 61.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 60,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 61,
+   "idle_up": 60,
+   "idle_up_right": 61,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "dude_cajado": {
-  "md5": "1f38699b47943413641080901c7737a2",
+  "md5": "2b1351598f4ff17b726b88122d006c0e",
   "low": {
-   "idle_down": 60.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 61.0,
-   "idle_up": 60.0,
-   "idle_up_right": 60.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 60,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 61,
+   "idle_up": 60,
+   "idle_up_right": 60,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "dude_f": {
-  "md5": "41b8f7b57cc20c712c2884734ede40a1",
+  "md5": "f622142316ded152ea805cc2b9e5b4c6",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 61.0,
-   "idle_up": 60.0,
-   "idle_up_right": 61.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 61,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 61,
+   "idle_up": 60,
+   "idle_up_right": 61,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "dude_f_cajado": {
-  "md5": "57493495397903fc5ed248df75ec2428",
+  "md5": "c5104d5a7cfa152f298fdc8a6a4274ec",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 61.0,
-   "idle_up": 60.0,
-   "idle_up_right": 60.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 61,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 61,
+   "idle_up": 60,
+   "idle_up_right": 60,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "dude_f_saia": {
-  "md5": "9216b28f3f70a85d83c3d75348627e97",
+  "md5": "635c58b4029958fabf0f87b452f1b418",
   "low": {
-   "idle_down": 67.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 67.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 67,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 67,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "dude_f_saia_cajado": {
-  "md5": "a9e52bb607cdd3b74962ba7aff981954",
+  "md5": "470d745af0cbcb8121e654ae001441ce",
   "low": {
-   "idle_down": 67.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 67.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 67,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 67,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "dude_f_saia_tocha": {
-  "md5": "f5dedc009430c3c05eef5cc6e8974503",
+  "md5": "b74a138dc3b83fa37e29b7bf2fcc50a1",
   "low": {
-   "idle_down": 67.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 67.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 67,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 67,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "dude_f_saia_tocha_mao": {
@@ -826,16 +826,16 @@
   }
  },
  "dude_f_tocha": {
-  "md5": "8022c38a9133178869ae4a2323d8d085",
+  "md5": "5776deea4f2618e459f04569010adff9",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 59.0,
-   "idle_up": 60.0,
-   "idle_up_right": 61.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 61,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 59,
+   "idle_up": 60,
+   "idle_up_right": 61,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "dude_f_tocha_mao": {
@@ -852,42 +852,42 @@
   }
  },
  "dude_f_tunica": {
-  "md5": "bcb8e6ba670b1c358d12fd20ddbd57eb",
+  "md5": "d9d88cb0ef7ebd2da412f5e13b69e441",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 63.0,
-   "idle_left": 63.0,
-   "idle_up_left": 63.0,
-   "idle_up": 63.0,
-   "idle_up_right": 63.0,
-   "idle_right": 63.0,
-   "idle_down_right": 63.0
+   "idle_down": 63,
+   "idle_down_left": 63,
+   "idle_left": 63,
+   "idle_up_left": 63,
+   "idle_up": 63,
+   "idle_up_right": 63,
+   "idle_right": 63,
+   "idle_down_right": 63
   }
  },
  "dude_f_tunica_cajado": {
-  "md5": "388026fdc3859e8f604c32e62d303638",
+  "md5": "28ccb0ff83ad202ef03f48f1c691bb52",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 63.0,
-   "idle_left": 63.0,
-   "idle_up_left": 63.0,
-   "idle_up": 63.0,
-   "idle_up_right": 63.0,
-   "idle_right": 63.0,
-   "idle_down_right": 63.0
+   "idle_down": 63,
+   "idle_down_left": 63,
+   "idle_left": 63,
+   "idle_up_left": 63,
+   "idle_up": 63,
+   "idle_up_right": 63,
+   "idle_right": 63,
+   "idle_down_right": 63
   }
  },
  "dude_f_tunica_tocha": {
-  "md5": "8468a547a181caf501c911b89a3b05d0",
+  "md5": "f903a2bd18b0a2f6c20083b57ffc91fa",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 63.0,
-   "idle_left": 63.0,
-   "idle_up_left": 63.0,
-   "idle_up": 63.0,
-   "idle_up_right": 63.0,
-   "idle_right": 63.0,
-   "idle_down_right": 63.0
+   "idle_down": 63,
+   "idle_down_left": 63,
+   "idle_left": 63,
+   "idle_up_left": 63,
+   "idle_up": 63,
+   "idle_up_right": 63,
+   "idle_right": 63,
+   "idle_down_right": 63
   }
  },
  "dude_f_tunica_tocha_mao": {
@@ -904,42 +904,42 @@
   }
  },
  "dude_f_vestido": {
-  "md5": "e5202966879ca1d9f922d7c75165618a",
+  "md5": "28b430caa2b4998a0fc27ab4b1a3528d",
   "low": {
-   "idle_down": 68.0,
-   "idle_down_left": 68.0,
-   "idle_left": 68.0,
-   "idle_up_left": 68.0,
-   "idle_up": 68.0,
-   "idle_up_right": 68.0,
-   "idle_right": 68.0,
-   "idle_down_right": 68.0
+   "idle_down": 68,
+   "idle_down_left": 68,
+   "idle_left": 68,
+   "idle_up_left": 68,
+   "idle_up": 68,
+   "idle_up_right": 68,
+   "idle_right": 68,
+   "idle_down_right": 68
   }
  },
  "dude_f_vestido_cajado": {
-  "md5": "9f3e6b96ba568c32a9f55456bb03bbdd",
+  "md5": "947a6c8220d4b0acc1a727ee433be8d2",
   "low": {
-   "idle_down": 68.0,
-   "idle_down_left": 68.0,
-   "idle_left": 68.0,
-   "idle_up_left": 68.0,
-   "idle_up": 68.0,
-   "idle_up_right": 68.0,
-   "idle_right": 68.0,
-   "idle_down_right": 68.0
+   "idle_down": 68,
+   "idle_down_left": 68,
+   "idle_left": 68,
+   "idle_up_left": 68,
+   "idle_up": 68,
+   "idle_up_right": 68,
+   "idle_right": 68,
+   "idle_down_right": 68
   }
  },
  "dude_f_vestido_tocha": {
-  "md5": "0c819203d0806f83f5fa66b641d017bd",
+  "md5": "66f17ae9e5ea06a3d2cd884e605ad84a",
   "low": {
-   "idle_down": 68.0,
-   "idle_down_left": 68.0,
-   "idle_left": 68.0,
-   "idle_up_left": 68.0,
-   "idle_up": 68.0,
-   "idle_up_right": 68.0,
-   "idle_right": 68.0,
-   "idle_down_right": 68.0
+   "idle_down": 68,
+   "idle_down_left": 68,
+   "idle_left": 68,
+   "idle_up_left": 68,
+   "idle_up": 68,
+   "idle_up_right": 68,
+   "idle_right": 68,
+   "idle_down_right": 68
   }
  },
  "dude_f_vestido_tocha_mao": {
@@ -956,16 +956,16 @@
   }
  },
  "dude_tocha": {
-  "md5": "90527299a170d58c2bde0a7cc38c3156",
+  "md5": "0409eb7a037888e7417b94dba43cabaa",
   "low": {
-   "idle_down": 60.0,
-   "idle_down_left": 59.0,
-   "idle_left": 59.0,
-   "idle_up_left": 59.0,
-   "idle_up": 60.0,
-   "idle_up_right": 61.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 60,
+   "idle_down_left": 59,
+   "idle_left": 59,
+   "idle_up_left": 59,
+   "idle_up": 60,
+   "idle_up_right": 61,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "dude_tocha_mao": {
@@ -980,42 +980,42 @@
   }
  },
  "dude_tunica": {
-  "md5": "fc8737116dedcca862a5ce44c704c6a9",
+  "md5": "1b2b40a17f6aa424c04055e017852d8e",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 64.0,
-   "idle_up": 63.0,
-   "idle_up_right": 64.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 63,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 64,
+   "idle_up": 63,
+   "idle_up_right": 64,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "dude_tunica_cajado": {
-  "md5": "4aff48264144b2a9da2485aa36b545a6",
+  "md5": "a7f7a9317fbdefe93ba7e8b1e9e93cd9",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 64.0,
-   "idle_up": 63.0,
-   "idle_up_right": 64.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 63,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 64,
+   "idle_up": 63,
+   "idle_up_right": 64,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "dude_tunica_tocha": {
-  "md5": "e867c8bc939a92bd2cef85ad14916cf5",
+  "md5": "bc545e59974b497994293e526c7f6d36",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 64.0,
-   "idle_up": 63.0,
-   "idle_up_right": 64.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 63,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 64,
+   "idle_up": 63,
+   "idle_up_right": 64,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "dude_tunica_tocha_mao": {
@@ -2093,68 +2093,68 @@
   }
  },
  "mage_1": {
-  "md5": "81791bca1c212ae5c38a7ce714dfd03f",
+  "md5": "d3c4369596009133b95f9bb3c7c55411",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_1_cajado": {
-  "md5": "64acd0048904a64f64801d2b6fd306b0",
+  "md5": "d8d5d60fe51cd6edc42ce3cebede94dc",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_1_capuz": {
-  "md5": "ec99230f61cc475de84db531e78cafb7",
+  "md5": "beef935bd3079753e35e488ec3d697ca",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_1_capuz_cajado": {
-  "md5": "93fc93dbd6742384ddf076af565d6f03",
+  "md5": "dcb2110b7bab97bd303aa0ea6a28b42c",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_1_capuz_tocha": {
-  "md5": "dd0bf006c444d4ca889236a23c6a67ca",
+  "md5": "6001e5809dfd6b7ae4f4191fd40c71a5",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_1_capuz_tocha_mao": {
@@ -2171,42 +2171,42 @@
   }
  },
  "mage_1_gorro": {
-  "md5": "6aaa83b9fdbf998b42b0f8385e2d556b",
+  "md5": "0aa28875777037cfb1ede3d44089eb03",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "mage_1_gorro_cajado": {
-  "md5": "5f833bfba8843073e6a05dc14e16e01a",
+  "md5": "99fce5562a291f2982195e63e0f81f64",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "mage_1_gorro_tocha": {
-  "md5": "ad5837a35f10ec9fcff92ac0a42d81bd",
+  "md5": "a82723a4e4e68c3f7774dd9c1372ffca",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "mage_1_gorro_tocha_mao": {
@@ -2223,16 +2223,16 @@
   }
  },
  "mage_1_tocha": {
-  "md5": "bef95470fdb6cf3b784e944a934d686e",
+  "md5": "263fda6db4df29317bb583deb351e3bb",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_1_tocha_mao": {
@@ -2247,68 +2247,68 @@
   }
  },
  "mage_2": {
-  "md5": "2785e90775b049dd6e92c040df6ad00c",
+  "md5": "fcfad3c65a5e8c644fe403a0aa90b4dc",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_2_cajado": {
-  "md5": "c29d8cfb690495ae3c5333e6f3a19d51",
+  "md5": "ed0ee51842b91dd69db05b1b6cb50cc5",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_2_capuz": {
-  "md5": "abcf285f9b0f053471aa5df0726273a7",
+  "md5": "6e7a6f1b7a882035db7a3cbfdbd294b4",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_2_capuz_cajado": {
-  "md5": "3d05d5f33358e57a5b6001d9ad61cd44",
+  "md5": "b582da3bb7b8a360d909663473becf78",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_2_capuz_tocha": {
-  "md5": "05f68138f330fcf509ada029e520a05d",
+  "md5": "9aaf86497d7adc32b66edb4404992702",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_2_capuz_tocha_mao": {
@@ -2325,42 +2325,42 @@
   }
  },
  "mage_2_gorro": {
-  "md5": "d14950295a82564d4dc4dcd2bb4b821c",
+  "md5": "a7295552a15eceb9e04cc2889c5cf259",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "mage_2_gorro_cajado": {
-  "md5": "c363d105428215dd82e59d51c80f3ff7",
+  "md5": "25875112d82e681f0eb2ff53e6b3537d",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "mage_2_gorro_tocha": {
-  "md5": "a25c49c6f87c872e0f32c447cb7d384f",
+  "md5": "d802df936784acc6e80f547a20d104a6",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "mage_2_gorro_tocha_mao": {
@@ -2377,16 +2377,16 @@
   }
  },
  "mage_2_tocha": {
-  "md5": "701b930f1b49c5f30cca875157fdc8e0",
+  "md5": "8540ce51dd0e27c30b81c4c8af09c021",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_2_tocha_mao": {
@@ -2401,68 +2401,68 @@
   }
  },
  "mage_3": {
-  "md5": "ca3edfe2acf29339acdd131896c9103e",
+  "md5": "f605e45437bb9f625fcd00ce8b57830f",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_3_cajado": {
-  "md5": "8caa4a889f2e4eff90ca31a4ccf47ec8",
+  "md5": "6a64a9d22994dd3700ba9d18c7e90dfb",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_3_capuz": {
-  "md5": "01d39e3c13865fdef2893badfee87f79",
+  "md5": "4148450cf4a13671944bca4790994806",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_3_capuz_cajado": {
-  "md5": "643bd215cbb9187cfcad007b72114c87",
+  "md5": "acff02dc7e04476f9579d7e087714406",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_3_capuz_tocha": {
-  "md5": "e1ef59c1904eb4f75220f51ea4040b5c",
+  "md5": "904012d877835399d4a07c592dc53c00",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_3_capuz_tocha_mao": {
@@ -2479,42 +2479,42 @@
   }
  },
  "mage_3_gorro": {
-  "md5": "51b2b9bcf20960fd987152b0bbf9504c",
+  "md5": "c2b417db3e18659671a6e73eb99db2ad",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "mage_3_gorro_cajado": {
-  "md5": "b86aa4c0227647a945b9095cd9a265e7",
+  "md5": "47533e0b37c7308a62ef7bad5b22b4fd",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "mage_3_gorro_tocha": {
-  "md5": "40483d24eefc9d0c762a5bd4bd69e56d",
+  "md5": "88ef7bf2d17d44f809b838f89d8f6bef",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 67.0,
-   "idle_left": 67.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 67,
+   "idle_left": 67,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "mage_3_gorro_tocha_mao": {
@@ -2531,16 +2531,16 @@
   }
  },
  "mage_3_tocha": {
-  "md5": "9675ef14fec680dee7e187077d4c6c14",
+  "md5": "e0c90724e0bfc8d2f823788a655db28b",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 66.0,
-   "idle_up": 66.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 66,
+   "idle_up": 66,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "mage_3_tocha_mao": {
@@ -2927,68 +2927,68 @@
   }
  },
  "salino": {
-  "md5": "9f1ec28a61486b7918ade3a09fea2900",
+  "md5": "37c07a5fd68c38a36e3dfd4a4f2fa94c",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 65.0,
-   "idle_up": 66.0,
-   "idle_up_right": 64.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 61,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 65,
+   "idle_up": 66,
+   "idle_up_right": 64,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "salino_cajado": {
-  "md5": "c1c78aa487796b0501c18f7cbf81b2b7",
+  "md5": "f0c8ceb0a92ce6868113b86fe5d9ad1b",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 65.0,
-   "idle_up": 66.0,
-   "idle_up_right": 64.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 61,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 65,
+   "idle_up": 66,
+   "idle_up_right": 64,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "salino_f": {
-  "md5": "5133af673610f2ed8bd04eba9950a20e",
+  "md5": "506a2b55b721dc74c64f93843ea8ee3f",
   "low": {
-   "idle_down": 62.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 64.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 62,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 64,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "salino_f_cajado": {
-  "md5": "2dff631cdeee088b10ef970befc209fe",
+  "md5": "b270a44ce246210bca288409fd30345a",
   "low": {
-   "idle_down": 62.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 64.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 62,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 64,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "salino_f_tocha": {
-  "md5": "d164b60e4fd81eedab2dfb63632deaef",
+  "md5": "907d495681471a49e5ec376275c00bc3",
   "low": {
-   "idle_down": 62.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 67.0,
-   "idle_up": 66.0,
-   "idle_up_right": 64.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 62,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 67,
+   "idle_up": 66,
+   "idle_up_right": 64,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "salino_f_tocha_mao": {
@@ -3005,16 +3005,16 @@
   }
  },
  "salino_tocha": {
-  "md5": "df8a234e6e7efc14ccf10b1e93cf3474",
+  "md5": "99c264132b06ba4efd41a9c6652a2cf4",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 65.0,
-   "idle_up": 66.0,
-   "idle_up_right": 64.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 61,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 65,
+   "idle_up": 66,
+   "idle_up_right": 64,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "salino_tocha_mao": {
@@ -3604,16 +3604,16 @@
   }
  },
  "equip/adaga_ferro_anao": {
-  "md5": "c7aadfd8936ca21758e5942799d5e2b7",
+  "md5": "23469c9b99e9e1e871ea0db8f2179658",
   "low": {
-   "idle_down": 39.0,
-   "idle_down_left": 38.0,
-   "idle_left": 38.0,
-   "idle_up_left": 33.0,
-   "idle_up": 35.0,
-   "idle_up_right": 38.0,
-   "idle_right": 40.0,
-   "idle_down_right": 40.0
+   "idle_down": 39,
+   "idle_down_left": 38,
+   "idle_left": 38,
+   "idle_up_left": 33,
+   "idle_up": 35,
+   "idle_up_right": 38,
+   "idle_right": 40,
+   "idle_down_right": 40
   }
  },
  "equip/adaga_ferro_brennan": {
@@ -3628,15 +3628,15 @@
   }
  },
  "equip/adaga_ferro_cauri": {
-  "md5": "11d9108b667be69861999e64e5098842",
+  "md5": "7a4f8a7785eedb6a68f14e09b7443562",
   "low": {
-   "idle_down": 64.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up": 61.0,
-   "idle_up_right": 63.0,
-   "idle_right": 65.0,
-   "idle_down_right": 65.0
+   "idle_down": 64,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up": 61,
+   "idle_up_right": 63,
+   "idle_right": 65,
+   "idle_down_right": 65
   }
  },
  "equip/adaga_ferro_cinzento": {
@@ -3651,16 +3651,16 @@
   }
  },
  "equip/adaga_ferro_dude": {
-  "md5": "a2eef7befbff8ee4d59146eddc8cb239",
+  "md5": "7f40e5ecf24cbb37be7836323eb4fd2d",
   "low": {
-   "idle_down": 64.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up_left": 58.0,
-   "idle_up": 61.0,
-   "idle_up_right": 62.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 64,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up_left": 58,
+   "idle_up": 61,
+   "idle_up_right": 62,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "equip/adaga_ferro_glaciani": {
@@ -3702,16 +3702,16 @@
   }
  },
  "equip/adaga_ferro_mage": {
-  "md5": "305b682f9cfd8e47da75aab456e8644b",
+  "md5": "98f487ad0d5494c1da859655e53a334f",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 57.0,
-   "idle_up": 60.0,
-   "idle_up_right": 61.0,
-   "idle_right": 63.0,
-   "idle_down_right": 63.0
+   "idle_down": 63,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 57,
+   "idle_up": 60,
+   "idle_up_right": 61,
+   "idle_right": 63,
+   "idle_down_right": 63
   }
  },
  "equip/adaga_ferro_ribeirino": {
@@ -3728,16 +3728,16 @@
   }
  },
  "equip/adaga_ferro_salino": {
-  "md5": "dc4350c96ee13de5f85507840ae538ec",
+  "md5": "38d689f8d1a269b670598719e2ddabbe",
   "low": {
-   "idle_down": 64.0,
-   "idle_down_left": 63.0,
-   "idle_left": 63.0,
-   "idle_up_left": 58.0,
-   "idle_up": 60.0,
-   "idle_up_right": 63.0,
-   "idle_right": 65.0,
-   "idle_down_right": 65.0
+   "idle_down": 64,
+   "idle_down_left": 63,
+   "idle_left": 63,
+   "idle_up_left": 58,
+   "idle_up": 60,
+   "idle_up_right": 63,
+   "idle_right": 65,
+   "idle_down_right": 65
   }
  },
  "equip/adaga_ferro_sibilantes": {
@@ -3813,16 +3813,16 @@
   }
  },
  "equip/adaga_veneno_anao": {
-  "md5": "62333c5c1cf2f0911a3b1bcd7de83768",
+  "md5": "c261447ae9a3bb45191ae0f9dd04e028",
   "low": {
-   "idle_down": 39.0,
-   "idle_down_left": 38.0,
-   "idle_left": 38.0,
-   "idle_up_left": 33.0,
-   "idle_up": 35.0,
-   "idle_up_right": 38.0,
-   "idle_right": 40.0,
-   "idle_down_right": 40.0
+   "idle_down": 39,
+   "idle_down_left": 38,
+   "idle_left": 38,
+   "idle_up_left": 33,
+   "idle_up": 35,
+   "idle_up_right": 38,
+   "idle_right": 40,
+   "idle_down_right": 40
   }
  },
  "equip/adaga_veneno_brennan": {
@@ -3837,15 +3837,15 @@
   }
  },
  "equip/adaga_veneno_cauri": {
-  "md5": "7904cafccf848ab9c398bfb639edc399",
+  "md5": "b3d9b9f925e582f7422776d92b287dec",
   "low": {
-   "idle_down": 64.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up": 61.0,
-   "idle_up_right": 63.0,
-   "idle_right": 65.0,
-   "idle_down_right": 65.0
+   "idle_down": 64,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up": 61,
+   "idle_up_right": 63,
+   "idle_right": 65,
+   "idle_down_right": 65
   }
  },
  "equip/adaga_veneno_cinzento": {
@@ -3860,16 +3860,16 @@
   }
  },
  "equip/adaga_veneno_dude": {
-  "md5": "bd068175bed037ef797f421eee52b126",
+  "md5": "b821bc25dd66c73b05c7b0fbbb29dcd3",
   "low": {
-   "idle_down": 64.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up_left": 58.0,
-   "idle_up": 61.0,
-   "idle_up_right": 62.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 64,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up_left": 58,
+   "idle_up": 61,
+   "idle_up_right": 62,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "equip/adaga_veneno_glaciani": {
@@ -3911,16 +3911,16 @@
   }
  },
  "equip/adaga_veneno_mage": {
-  "md5": "c5814d6c5b8ccf2d4d759a30f700ef3e",
+  "md5": "6e6b74d87f303d1b66ec93a67ec1a1d7",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 57.0,
-   "idle_up": 60.0,
-   "idle_up_right": 61.0,
-   "idle_right": 63.0,
-   "idle_down_right": 63.0
+   "idle_down": 63,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 57,
+   "idle_up": 60,
+   "idle_up_right": 61,
+   "idle_right": 63,
+   "idle_down_right": 63
   }
  },
  "equip/adaga_veneno_ribeirino": {
@@ -3937,16 +3937,16 @@
   }
  },
  "equip/adaga_veneno_salino": {
-  "md5": "31de45716509dc4245e7bf90e887363d",
+  "md5": "e66f2faef4fdb76bfe70e264a0d19492",
   "low": {
-   "idle_down": 64.0,
-   "idle_down_left": 63.0,
-   "idle_left": 63.0,
-   "idle_up_left": 58.0,
-   "idle_up": 60.0,
-   "idle_up_right": 63.0,
-   "idle_right": 65.0,
-   "idle_down_right": 65.0
+   "idle_down": 64,
+   "idle_down_left": 63,
+   "idle_left": 63,
+   "idle_up_left": 58,
+   "idle_up": 60,
+   "idle_up_right": 63,
+   "idle_right": 65,
+   "idle_down_right": 65
   }
  },
  "equip/adaga_veneno_sibilantes": {
@@ -4010,16 +4010,16 @@
   }
  },
  "equip/arco_curto_anao": {
-  "md5": "038cde5136c8043c1721b5e1ded8aaa3",
+  "md5": "8b4f08ff1adde551e9a6cf7d4432f0a6",
   "low": {
-   "idle_down": 37.0,
-   "idle_down_left": 38.0,
-   "idle_left": 38.0,
-   "idle_up_left": 37.0,
-   "idle_up": 36.0,
-   "idle_up_right": 36.0,
-   "idle_right": 41.0,
-   "idle_down_right": 41.0
+   "idle_down": 37,
+   "idle_down_left": 38,
+   "idle_left": 38,
+   "idle_up_left": 37,
+   "idle_up": 36,
+   "idle_up_right": 36,
+   "idle_right": 41,
+   "idle_down_right": 41
   }
  },
  "equip/arco_curto_aurino": {
@@ -4048,14 +4048,14 @@
   }
  },
  "equip/arco_curto_cauri": {
-  "md5": "b35fd3f3422506cb5dea643bbcbab1d6",
+  "md5": "b71006e941d1e2a1dc5f026fe4f2679f",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up_left": 60.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 61,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up_left": 60,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "equip/arco_curto_cinzento": {
@@ -4071,16 +4071,16 @@
   }
  },
  "equip/arco_curto_dude": {
-  "md5": "f3774e1bf0862899dfcaf878d9b37824",
+  "md5": "e5c94165774c79dcffd38348db5a2d65",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up_left": 61.0,
-   "idle_up": 60.0,
-   "idle_up_right": 59.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 61,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up_left": 61,
+   "idle_up": 60,
+   "idle_up_right": 59,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "equip/arco_curto_glaciani": {
@@ -4109,16 +4109,16 @@
   }
  },
  "equip/arco_curto_mage": {
-  "md5": "3011746246fba010f0bd7854b7ee0241",
+  "md5": "9e9ca1a8ee80a06605d169e3bac93c07",
   "low": {
-   "idle_down": 60.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 60.0,
-   "idle_up": 59.0,
-   "idle_up_right": 58.0,
-   "idle_right": 63.0,
-   "idle_down_right": 63.0
+   "idle_down": 60,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 60,
+   "idle_up": 59,
+   "idle_up_right": 58,
+   "idle_right": 63,
+   "idle_down_right": 63
   }
  },
  "equip/arco_curto_ribeirino": {
@@ -4135,16 +4135,16 @@
   }
  },
  "equip/arco_curto_salino": {
-  "md5": "209f964eecc597a4dca9ce6f906d5833",
+  "md5": "bd798896dc2af1457ee881d7d3778b0d",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up_left": 61.0,
-   "idle_up": 58.0,
-   "idle_up_right": 59.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 61,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up_left": 61,
+   "idle_up": 58,
+   "idle_up_right": 59,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "equip/arco_curto_sibilantes": {
@@ -4186,16 +4186,16 @@
   }
  },
  "equip/arco_elfico_anao": {
-  "md5": "29e98a6fc38961ae5da08f303b6f567e",
+  "md5": "b70c1876a173db55bc0f19281c910e15",
   "low": {
-   "idle_down": 37.0,
-   "idle_down_left": 38.0,
-   "idle_left": 38.0,
-   "idle_up_left": 37.0,
-   "idle_up": 36.0,
-   "idle_up_right": 36.0,
-   "idle_right": 41.0,
-   "idle_down_right": 41.0
+   "idle_down": 37,
+   "idle_down_left": 38,
+   "idle_left": 38,
+   "idle_up_left": 37,
+   "idle_up": 36,
+   "idle_up_right": 36,
+   "idle_right": 41,
+   "idle_down_right": 41
   }
  },
  "equip/arco_elfico_aurino": {
@@ -4224,14 +4224,14 @@
   }
  },
  "equip/arco_elfico_cauri": {
-  "md5": "5379790526ab73931b3e40fd76b06283",
+  "md5": "b948dae56ff0853076e9de6cf337136f",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up_left": 60.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 61,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up_left": 60,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "equip/arco_elfico_cinzento": {
@@ -4247,16 +4247,16 @@
   }
  },
  "equip/arco_elfico_dude": {
-  "md5": "039d18eedd96a4d571a3f239b4fed281",
+  "md5": "e74a0d052d111ff6997bf35db32b25dd",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up_left": 61.0,
-   "idle_up": 60.0,
-   "idle_up_right": 59.0,
-   "idle_right": 64.0,
-   "idle_down_right": 64.0
+   "idle_down": 61,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up_left": 61,
+   "idle_up": 60,
+   "idle_up_right": 59,
+   "idle_right": 64,
+   "idle_down_right": 64
   }
  },
  "equip/arco_elfico_glaciani": {
@@ -4285,16 +4285,16 @@
   }
  },
  "equip/arco_elfico_mage": {
-  "md5": "dc2119fb1b9abc5dee607f5529ff09fa",
+  "md5": "3d3373be4a4f4ed6c3b307d770efd858",
   "low": {
-   "idle_down": 60.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 60.0,
-   "idle_up": 59.0,
-   "idle_up_right": 58.0,
-   "idle_right": 63.0,
-   "idle_down_right": 63.0
+   "idle_down": 60,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 60,
+   "idle_up": 59,
+   "idle_up_right": 58,
+   "idle_right": 63,
+   "idle_down_right": 63
   }
  },
  "equip/arco_elfico_ribeirino": {
@@ -4311,16 +4311,16 @@
   }
  },
  "equip/arco_elfico_salino": {
-  "md5": "33288c5578ef65097f38b7569708bd35",
+  "md5": "30be89d97c3763afe44d8cf31f7ed549",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up_left": 61.0,
-   "idle_up": 58.0,
-   "idle_up_right": 59.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 61,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up_left": 61,
+   "idle_up": 58,
+   "idle_up_right": 59,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "equip/arco_elfico_sibilantes": {
@@ -4362,29 +4362,29 @@
   }
  },
  "equip/armadura_ferro_anao": {
-  "md5": "021c68e084466e9d199a8e70e4360df7",
+  "md5": "d71e6d8cf93a5b9d95d63c615291f66d",
   "low": {
-   "idle_down": 37.0,
-   "idle_down_left": 34.0,
-   "idle_left": 34.0,
-   "idle_up_left": 37.0,
-   "idle_up": 37.0,
-   "idle_up_right": 37.0,
-   "idle_right": 34.0,
-   "idle_down_right": 34.0
+   "idle_down": 37,
+   "idle_down_left": 34,
+   "idle_left": 34,
+   "idle_up_left": 37,
+   "idle_up": 37,
+   "idle_up_right": 37,
+   "idle_right": 34,
+   "idle_down_right": 34
   }
  },
  "equip/armadura_ferro_dude": {
-  "md5": "3fd5efde77498ac7e111762eb480022d",
+  "md5": "76b0e1741b52a784bdd80df1103c500f",
   "low": {
-   "idle_down": 61.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 61.0,
-   "idle_up": 61.0,
-   "idle_up_right": 61.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 61,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 61,
+   "idle_up": 61,
+   "idle_up_right": 61,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "equip/armadura_ferro_glaciani": {
@@ -4414,16 +4414,16 @@
   }
  },
  "equip/armadura_ferro_mage": {
-  "md5": "59699c33b1ee505237894afbb2dde77a",
+  "md5": "6d91e33ed769e517b094e9ec033b33ce",
   "low": {
-   "idle_down": 60.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 60.0,
-   "idle_up": 60.0,
-   "idle_up_right": 60.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 60,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 60,
+   "idle_up": 60,
+   "idle_up_right": 60,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/aro_aurino_aneis": {
@@ -5285,198 +5285,198 @@
   }
  },
  "equip/barbatana_salino_f_leao": {
-  "md5": "7ca400340fbfe13cac9bcad8d9e81c02",
+  "md5": "e79aad8af06ff8ac74e607a474acd148",
   "low": {
-   "idle_down": 54.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 54.0,
-   "idle_up": 54.0,
-   "idle_up_right": 54.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 54,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 31,
+   "idle_up": 54,
+   "idle_up_right": 54,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/barbatana_salino_f_leao_tocha": {
-  "md5": "89b5f0db3fa658a454addd454d9636ec",
+  "md5": "1cde582c57b488177c80e6a7ca1f94f7",
   "low": {
-   "idle_down": 54.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 54.0,
-   "idle_up": 54.0,
-   "idle_up_right": 54.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 54,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 31,
+   "idle_up": 54,
+   "idle_up_right": 54,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/barbatana_salino_f_martelo": {
-  "md5": "8d7656d68051f7f6395e9cbbd0258a7f",
+  "md5": "13aa94dafd1f0763a0c7e1e815aebc6b",
   "low": {
-   "idle_down": 52.0,
-   "idle_down_left": 52.0,
-   "idle_left": 52.0,
-   "idle_up_left": 52.0,
-   "idle_up": 52.0,
-   "idle_up_right": 22.0,
-   "idle_right": 22.0,
-   "idle_down_right": 52.0
+   "idle_down": 52,
+   "idle_down_left": 52,
+   "idle_left": 52,
+   "idle_up_left": 52,
+   "idle_up": 27,
+   "idle_up_right": 22,
+   "idle_right": 52,
+   "idle_down_right": 22
   }
  },
  "equip/barbatana_salino_f_martelo_tocha": {
-  "md5": "97c72ed6b547a466abcc99af5ddde081",
+  "md5": "6215fa36ccebc24bebd5a43b1e1611a3",
   "low": {
-   "idle_down": 52.0,
-   "idle_down_left": 52.0,
-   "idle_left": 52.0,
-   "idle_up_left": 52.0,
-   "idle_up": 52.0,
-   "idle_up_right": 22.0,
-   "idle_right": 22.0,
-   "idle_down_right": 52.0
+   "idle_down": 52,
+   "idle_down_left": 52,
+   "idle_left": 52,
+   "idle_up_left": 52,
+   "idle_up": 27,
+   "idle_up_right": 22,
+   "idle_right": 52,
+   "idle_down_right": 22
   }
  },
  "equip/barbatana_salino_f_vela": {
-  "md5": "615e40f834110a85af4130b86ee292b4",
+  "md5": "48786e2872bf8c27459a22f53b324de5",
   "low": {
-   "idle_down": 50.0,
-   "idle_down_left": 26.0,
-   "idle_left": 26.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 27.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 50,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 26,
+   "idle_down_right": 26
   }
  },
  "equip/barbatana_salino_f_veu": {
-  "md5": "57e82216354a749fc46e5302b1977f25",
+  "md5": "b1047e829da6fb1aa31bfd9c67d1fb2d",
   "low": {
-   "idle_down": 50.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 33.0,
-   "idle_down_right": 33.0
+   "idle_down": 32,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 50,
+   "idle_up": 34,
+   "idle_up_right": 35,
+   "idle_right": 32,
+   "idle_down_right": 32
   }
  },
  "equip/barbatana_salino_f_veu_cajado": {
-  "md5": "32a9cff7d930fb7679099029ccb4a599",
+  "md5": "aa3a290cd1a3c34d71341b21f5f30ed4",
   "low": {
-   "idle_down": 50.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 33.0,
-   "idle_down_right": 33.0
+   "idle_down": 32,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 50,
+   "idle_up": 34,
+   "idle_up_right": 35,
+   "idle_right": 32,
+   "idle_down_right": 32
   }
  },
  "equip/barbatana_salino_f_veu_tocha": {
-  "md5": "cdad6778b1d0a6d9f2579f6fc636e576",
+  "md5": "ab6de67edd9ca5db1436b4fb5a0dde5e",
   "low": {
-   "idle_down": 50.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 33.0,
-   "idle_down_right": 33.0
+   "idle_down": 32,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 50,
+   "idle_up": 34,
+   "idle_up_right": 35,
+   "idle_right": 32,
+   "idle_down_right": 32
   }
  },
  "equip/barbatana_salino_leao": {
-  "md5": "a5c470dfb1239db78a6648ff6895aa11",
+  "md5": "ea8e2cc1202b335b9ecdcf78a1b380d8",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 51.0,
-   "idle_left": 51.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 51.0,
-   "idle_down_right": 51.0
+   "idle_down": 51,
+   "idle_down_left": 51,
+   "idle_left": 51,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 28,
+   "idle_down_right": 28
   }
  },
  "equip/barbatana_salino_martelo": {
-  "md5": "3b875030c6d145554d279f598c66b759",
+  "md5": "35e819149d76858e84fecfec23d210d9",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 51.0,
-   "idle_left": 51.0,
-   "idle_up_left": 20.0,
-   "idle_up": 26.0,
-   "idle_up_right": 51.0,
-   "idle_right": 51.0,
-   "idle_down_right": 51.0
+   "idle_down": 51,
+   "idle_down_left": 21,
+   "idle_left": 21,
+   "idle_up_left": 20,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 51,
+   "idle_down_right": 51
   }
  },
  "equip/barbatana_salino_martelo_tocha": {
-  "md5": "7ce83819fb18abb583bcdd289dc5ecbb",
+  "md5": "3656873c1810a544895e6601f107b148",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 51.0,
-   "idle_left": 51.0,
-   "idle_up_left": 20.0,
-   "idle_up": 26.0,
-   "idle_up_right": 51.0,
-   "idle_right": 51.0,
-   "idle_down_right": 51.0
+   "idle_down": 51,
+   "idle_down_left": 21,
+   "idle_left": 21,
+   "idle_up_left": 20,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 51,
+   "idle_down_right": 51
   }
  },
  "equip/barbatana_salino_vela": {
-  "md5": "ab1377de00dcf97f6fd736936dce0641",
+  "md5": "8f0fd1f58583ff7986f6fba59acdb502",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 48.0,
-   "idle_left": 48.0,
-   "idle_up_left": 48.0,
-   "idle_up": 48.0,
-   "idle_up_right": 48.0,
-   "idle_right": 48.0,
-   "idle_down_right": 48.0
+   "idle_down": 48,
+   "idle_down_left": 48,
+   "idle_left": 48,
+   "idle_up_left": 48,
+   "idle_up": 48,
+   "idle_up_right": 48,
+   "idle_right": 48,
+   "idle_down_right": 48
   }
  },
  "equip/barbatana_salino_veu": {
-  "md5": "340b9ddc68d0b9338d03c31129599331",
+  "md5": "b69bb4485e72d122685b87bbb57a6f00",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 48.0,
-   "idle_left": 48.0,
-   "idle_up_left": 48.0,
-   "idle_up": 48.0,
-   "idle_up_right": 48.0,
-   "idle_right": 30.0,
-   "idle_down_right": 30.0
+   "idle_down": 27,
+   "idle_down_left": 48,
+   "idle_left": 48,
+   "idle_up_left": 48,
+   "idle_up": 30,
+   "idle_up_right": 28,
+   "idle_right": 28,
+   "idle_down_right": 28
   }
  },
  "equip/barbatana_salino_veu_cajado": {
-  "md5": "41b5703053eadf4f94b0aecb1c9a65e5",
+  "md5": "6ba7ae43def860995658efe1b2fceffd",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 48.0,
-   "idle_left": 48.0,
-   "idle_up_left": 48.0,
-   "idle_up": 48.0,
-   "idle_up_right": 48.0,
-   "idle_right": 30.0,
-   "idle_down_right": 30.0
+   "idle_down": 27,
+   "idle_down_left": 48,
+   "idle_left": 48,
+   "idle_up_left": 48,
+   "idle_up": 30,
+   "idle_up_right": 31,
+   "idle_right": 28,
+   "idle_down_right": 28
   }
  },
  "equip/barbatana_salino_veu_tocha": {
-  "md5": "159d272f069a501cb04d476500582b6f",
+  "md5": "47e10d701942b32dbe99b6025686e72e",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 48.0,
-   "idle_left": 48.0,
-   "idle_up_left": 48.0,
-   "idle_up": 48.0,
-   "idle_up_right": 48.0,
-   "idle_right": 30.0,
-   "idle_down_right": 30.0
+   "idle_down": 28,
+   "idle_down_left": 48,
+   "idle_left": 48,
+   "idle_up_left": 48,
+   "idle_up": 30,
+   "idle_up_right": 28,
+   "idle_right": 28,
+   "idle_down_right": 28
   }
  },
  "equip/branquias_ribeirino_coroa": {
@@ -5805,29 +5805,29 @@
   }
  },
  "equip/cajado_carvalho_anao": {
-  "md5": "e7e1f2d2daa9c48535d10cdd52b26a7f",
+  "md5": "c07ff7592d4b031385991bf1c276b047",
   "low": {
-   "idle_down": 42.0,
-   "idle_down_left": 37.0,
-   "idle_left": 37.0,
-   "idle_up_left": 31.0,
-   "idle_up": 42.0,
-   "idle_up_right": 43.0,
-   "idle_right": 40.0,
-   "idle_down_right": 42.0
+   "idle_down": 42,
+   "idle_down_left": 37,
+   "idle_left": 37,
+   "idle_up_left": 31,
+   "idle_up": 42,
+   "idle_up_right": 43,
+   "idle_right": 40,
+   "idle_down_right": 42
   }
  },
  "equip/cajado_carvalho_anao_cajado": {
-  "md5": "e7ab0092acb1bc3153c9556728c3d004",
+  "md5": "3b14484af7aa5de72c715c3ea715bccd",
   "low": {
-   "idle_down": 41.0,
-   "idle_down_left": 40.0,
-   "idle_left": 40.0,
-   "idle_up_left": 29.0,
-   "idle_up": 40.0,
-   "idle_up_right": 42.0,
-   "idle_right": 40.0,
-   "idle_down_right": 42.0
+   "idle_down": 41,
+   "idle_down_left": 40,
+   "idle_left": 40,
+   "idle_up_left": 29,
+   "idle_up": 40,
+   "idle_up_right": 42,
+   "idle_right": 40,
+   "idle_down_right": 42
   }
  },
  "equip/cajado_carvalho_aurino": {
@@ -5882,29 +5882,29 @@
   }
  },
  "equip/cajado_carvalho_cauri": {
-  "md5": "cbe00c72da33423c06944f77867e874a",
+  "md5": "5877088dafcb1ae23d159edb9c16965a",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 50.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 65.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 50,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 65,
+   "idle_down_right": 67
   }
  },
  "equip/cajado_carvalho_cauri_cajado": {
-  "md5": "278943e0077e5c165a650d74dba15be7",
+  "md5": "4b73fe46cc4261a9f8307a01fb18ced6",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 50.0,
-   "idle_up": 64.0,
-   "idle_up_right": 66.0,
-   "idle_right": 65.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 50,
+   "idle_up": 64,
+   "idle_up_right": 66,
+   "idle_right": 65,
+   "idle_down_right": 67
   }
  },
  "equip/cajado_carvalho_cinzento": {
@@ -5934,29 +5934,29 @@
   }
  },
  "equip/cajado_carvalho_dude": {
-  "md5": "7b2ad631ffb10d94eb5778f3a52cb89f",
+  "md5": "dfc31b78bc21a207fae4df1a79fba8c0",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up_left": 60.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 65.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up_left": 60,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 65,
+   "idle_down_right": 66
   }
  },
  "equip/cajado_carvalho_dude_cajado": {
-  "md5": "90119a465f42b9f9d29e1340bb792b84",
+  "md5": "851862d7ee4920fc701ff93c3e5248ca",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 54.0,
-   "idle_up": 64.0,
-   "idle_up_right": 66.0,
-   "idle_right": 65.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 54,
+   "idle_up": 64,
+   "idle_up_right": 66,
+   "idle_right": 65,
+   "idle_down_right": 66
   }
  },
  "equip/cajado_carvalho_glaciani": {
@@ -6010,29 +6010,29 @@
   }
  },
  "equip/cajado_carvalho_mage": {
-  "md5": "8e9cb1685e4a80de4a286632f986d3a9",
+  "md5": "a162659bcadf82722f12dbf8d849318e",
   "low": {
-   "idle_down": 65.0,
-   "idle_down_left": 59.0,
-   "idle_left": 59.0,
-   "idle_up_left": 58.0,
-   "idle_up": 65.0,
-   "idle_up_right": 66.0,
-   "idle_right": 64.0,
-   "idle_down_right": 65.0
+   "idle_down": 65,
+   "idle_down_left": 59,
+   "idle_left": 59,
+   "idle_up_left": 58,
+   "idle_up": 65,
+   "idle_up_right": 66,
+   "idle_right": 64,
+   "idle_down_right": 65
   }
  },
  "equip/cajado_carvalho_mage_cajado": {
-  "md5": "6ed1c5877ed9582d7a7695cc1c1dc20a",
+  "md5": "ff70837ecc616b7ea9c94f5e0329176f",
   "low": {
-   "idle_down": 65.0,
-   "idle_down_left": 63.0,
-   "idle_left": 63.0,
-   "idle_up_left": 53.0,
-   "idle_up": 63.0,
-   "idle_up_right": 65.0,
-   "idle_right": 64.0,
-   "idle_down_right": 65.0
+   "idle_down": 65,
+   "idle_down_left": 63,
+   "idle_left": 63,
+   "idle_up_left": 53,
+   "idle_up": 63,
+   "idle_up_right": 65,
+   "idle_right": 64,
+   "idle_down_right": 65
   }
  },
  "equip/cajado_carvalho_musgari": {
@@ -6088,29 +6088,29 @@
   }
  },
  "equip/cajado_carvalho_salino": {
-  "md5": "1cf4f9c692e6a1770d4deb13ee58abf9",
+  "md5": "6ed262b6929b8f3b6b465d70fc0b8dd4",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 57.0,
-   "idle_left": 57.0,
-   "idle_up_left": 56.0,
-   "idle_up": 67.0,
-   "idle_up_right": 67.0,
-   "idle_right": 65.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 57,
+   "idle_left": 57,
+   "idle_up_left": 56,
+   "idle_up": 67,
+   "idle_up_right": 67,
+   "idle_right": 65,
+   "idle_down_right": 67
   }
  },
  "equip/cajado_carvalho_salino_cajado": {
-  "md5": "139d9691d9ec3a0c92df39e841a99cde",
+  "md5": "278783f84a6f55b61d0cd570bc333eca",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 65.0,
-   "idle_left": 65.0,
-   "idle_up_left": 54.0,
-   "idle_up": 65.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 65,
+   "idle_left": 65,
+   "idle_up_left": 54,
+   "idle_up": 65,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 67
   }
  },
  "equip/cajado_carvalho_sibilantes": {
@@ -6270,29 +6270,29 @@
   }
  },
  "equip/cajado_cristal_anao": {
-  "md5": "23df9944497f9c207512a45680fba061",
+  "md5": "9a4b06f05b1ce1a748ceed0b05d30028",
   "low": {
-   "idle_down": 42.0,
-   "idle_down_left": 37.0,
-   "idle_left": 37.0,
-   "idle_up_left": 31.0,
-   "idle_up": 42.0,
-   "idle_up_right": 43.0,
-   "idle_right": 40.0,
-   "idle_down_right": 42.0
+   "idle_down": 42,
+   "idle_down_left": 37,
+   "idle_left": 37,
+   "idle_up_left": 31,
+   "idle_up": 42,
+   "idle_up_right": 43,
+   "idle_right": 40,
+   "idle_down_right": 42
   }
  },
  "equip/cajado_cristal_anao_cajado": {
-  "md5": "79da04dbcedfb9507f908996211071bd",
+  "md5": "2723c5157c1216cc4a40576980a1b541",
   "low": {
-   "idle_down": 41.0,
-   "idle_down_left": 40.0,
-   "idle_left": 40.0,
-   "idle_up_left": 29.0,
-   "idle_up": 40.0,
-   "idle_up_right": 42.0,
-   "idle_right": 40.0,
-   "idle_down_right": 42.0
+   "idle_down": 41,
+   "idle_down_left": 40,
+   "idle_left": 40,
+   "idle_up_left": 29,
+   "idle_up": 40,
+   "idle_up_right": 42,
+   "idle_right": 40,
+   "idle_down_right": 42
   }
  },
  "equip/cajado_cristal_aurino": {
@@ -6348,29 +6348,29 @@
   }
  },
  "equip/cajado_cristal_cauri": {
-  "md5": "f7ac7d7c830337491c69638867fbf1e5",
+  "md5": "c249c3ed0e390a84922da6633ab063a3",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 56.0,
-   "idle_left": 56.0,
-   "idle_up_left": 50.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 65.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 56,
+   "idle_left": 56,
+   "idle_up_left": 50,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 65,
+   "idle_down_right": 67
   }
  },
  "equip/cajado_cristal_cauri_cajado": {
-  "md5": "f98246df162917409f4c8f7a843a857b",
+  "md5": "2d066f3d9d15a0e824a20aba2fcd3752",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 50.0,
-   "idle_up": 64.0,
-   "idle_up_right": 66.0,
-   "idle_right": 65.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 50,
+   "idle_up": 64,
+   "idle_up_right": 66,
+   "idle_right": 65,
+   "idle_down_right": 67
   }
  },
  "equip/cajado_cristal_cinzento": {
@@ -6400,29 +6400,29 @@
   }
  },
  "equip/cajado_cristal_dude": {
-  "md5": "323b03914ca21e30468ea70fd3bef59d",
+  "md5": "d2cc8dd3487687562a3d408b007b86c2",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 62.0,
-   "idle_left": 62.0,
-   "idle_up_left": 60.0,
-   "idle_up": 66.0,
-   "idle_up_right": 67.0,
-   "idle_right": 65.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 62,
+   "idle_left": 62,
+   "idle_up_left": 60,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 65,
+   "idle_down_right": 66
   }
  },
  "equip/cajado_cristal_dude_cajado": {
-  "md5": "732e494765c1e90176b5f92e0de02718",
+  "md5": "b86dc98e802bc736782f575f9eba2384",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 54.0,
-   "idle_up": 64.0,
-   "idle_up_right": 66.0,
-   "idle_right": 65.0,
-   "idle_down_right": 66.0
+   "idle_down": 66,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 54,
+   "idle_up": 64,
+   "idle_up_right": 66,
+   "idle_right": 65,
+   "idle_down_right": 66
   }
  },
  "equip/cajado_cristal_glaciani": {
@@ -6476,29 +6476,29 @@
   }
  },
  "equip/cajado_cristal_mage": {
-  "md5": "bc722bc84efb71ecb73c3dc3a60394f5",
+  "md5": "ed5639d2ac1eec8f3fd1df90fa205cd4",
   "low": {
-   "idle_down": 65.0,
-   "idle_down_left": 59.0,
-   "idle_left": 59.0,
-   "idle_up_left": 58.0,
-   "idle_up": 65.0,
-   "idle_up_right": 66.0,
-   "idle_right": 64.0,
-   "idle_down_right": 65.0
+   "idle_down": 65,
+   "idle_down_left": 59,
+   "idle_left": 59,
+   "idle_up_left": 58,
+   "idle_up": 65,
+   "idle_up_right": 66,
+   "idle_right": 64,
+   "idle_down_right": 65
   }
  },
  "equip/cajado_cristal_mage_cajado": {
-  "md5": "06dac9bea09d5d688d800b8c10ecd2af",
+  "md5": "11dd227fd0cb85aa3b8c854810f92a7e",
   "low": {
-   "idle_down": 65.0,
-   "idle_down_left": 63.0,
-   "idle_left": 63.0,
-   "idle_up_left": 53.0,
-   "idle_up": 63.0,
-   "idle_up_right": 65.0,
-   "idle_right": 64.0,
-   "idle_down_right": 65.0
+   "idle_down": 65,
+   "idle_down_left": 63,
+   "idle_left": 63,
+   "idle_up_left": 53,
+   "idle_up": 63,
+   "idle_up_right": 65,
+   "idle_right": 64,
+   "idle_down_right": 65
   }
  },
  "equip/cajado_cristal_musgari": {
@@ -6554,29 +6554,29 @@
   }
  },
  "equip/cajado_cristal_salino": {
-  "md5": "9d0e7073a3cb3b6a33a9f06108fa3737",
+  "md5": "28a9c184c03194791556496a28a8dbd2",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 57.0,
-   "idle_left": 57.0,
-   "idle_up_left": 56.0,
-   "idle_up": 67.0,
-   "idle_up_right": 67.0,
-   "idle_right": 65.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 57,
+   "idle_left": 57,
+   "idle_up_left": 56,
+   "idle_up": 67,
+   "idle_up_right": 67,
+   "idle_right": 65,
+   "idle_down_right": 67
   }
  },
  "equip/cajado_cristal_salino_cajado": {
-  "md5": "5874bb51e9dccb41efc2397c0ae937a0",
+  "md5": "c8a621d06680aa789432a7344de8e48e",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 65.0,
-   "idle_left": 65.0,
-   "idle_up_left": 54.0,
-   "idle_up": 65.0,
-   "idle_up_right": 66.0,
-   "idle_right": 66.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 65,
+   "idle_left": 65,
+   "idle_up_left": 54,
+   "idle_up": 65,
+   "idle_up_right": 66,
+   "idle_right": 66,
+   "idle_down_right": 67
   }
  },
  "equip/cajado_cristal_sibilantes": {
@@ -7230,29 +7230,29 @@
   }
  },
  "equip/chapeu_mago_dude": {
-  "md5": "d50fe58ee600014a2d729193669869ee",
+  "md5": "d7d10bd73642a3e419d59ab765eba93f",
   "low": {
-   "idle_down": 45.0,
-   "idle_down_left": 45.0,
-   "idle_left": 45.0,
-   "idle_up_left": 45.0,
-   "idle_up": 45.0,
-   "idle_up_right": 45.0,
-   "idle_right": 45.0,
-   "idle_down_right": 45.0
+   "idle_down": 45,
+   "idle_down_left": 45,
+   "idle_left": 45,
+   "idle_up_left": 45,
+   "idle_up": 45,
+   "idle_up_right": 45,
+   "idle_right": 45,
+   "idle_down_right": 45
   }
  },
  "equip/chapeu_mago_mage": {
-  "md5": "97794e84f5d4ae3d73e5d97caf6e52fe",
+  "md5": "f21ad1ab132271ff66309ba21f210407",
   "low": {
-   "idle_down": 44.0,
-   "idle_down_left": 44.0,
-   "idle_left": 44.0,
-   "idle_up_left": 44.0,
-   "idle_up": 44.0,
-   "idle_up_right": 44.0,
-   "idle_right": 44.0,
-   "idle_down_right": 44.0
+   "idle_down": 44,
+   "idle_down_left": 44,
+   "idle_left": 44,
+   "idle_up_left": 44,
+   "idle_up": 44,
+   "idle_up_right": 44,
+   "idle_right": 44,
+   "idle_down_right": 44
   }
  },
  "equip/chapeu_velados_cone": {
@@ -7360,107 +7360,107 @@
   }
  },
  "equip/chifres_cauri_f_hercules": {
-  "md5": "aa675da8b1338e7bc9b5fe1d8e283716",
+  "md5": "075439e9b18f281d19d6cfe36bf155cf",
   "low": {
-   "idle_down": 29.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 50.0,
-   "idle_up": 25.0,
-   "idle_up_right": 25.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 50,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 25,
+   "idle_up": 25,
+   "idle_up_right": 25,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/chifres_cauri_f_pinca": {
-  "md5": "7a3d78775b13525d29c21e1ce61fbff9",
+  "md5": "f13d3eaaff040a911c7c1bc421ad6d92",
   "low": {
-   "idle_down": 54.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 54.0,
-   "idle_up": 54.0,
-   "idle_up_right": 23.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 54,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 54,
+   "idle_up": 20,
+   "idle_up_right": 54,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/chifres_cauri_f_touro": {
-  "md5": "fe5b05c453b785fd36c77785e85ca9a0",
+  "md5": "c11a0998febf054e98cc4afb6ce31534",
   "low": {
-   "idle_down": 52.0,
-   "idle_down_left": 52.0,
-   "idle_left": 52.0,
-   "idle_up_left": 18.0,
-   "idle_up": 16.0,
-   "idle_up_right": 18.0,
-   "idle_right": 52.0,
-   "idle_down_right": 52.0
+   "idle_down": 52,
+   "idle_down_left": 52,
+   "idle_left": 52,
+   "idle_up_left": 52,
+   "idle_up": 16,
+   "idle_up_right": 52,
+   "idle_right": 52,
+   "idle_down_right": 52
   }
  },
  "equip/chifres_cauri_f_tres": {
-  "md5": "fbd752e8c0dc5fc9b77c9ccccc02f074",
+  "md5": "d9d6fa22811393662902ddd6f0d8a40d",
   "low": {
-   "idle_down": 52.0,
-   "idle_down_left": 52.0,
-   "idle_left": 52.0,
-   "idle_up_left": 21.0,
-   "idle_up": 20.0,
-   "idle_up_right": 21.0,
-   "idle_right": 52.0,
-   "idle_down_right": 52.0
+   "idle_down": 52,
+   "idle_down_left": 52,
+   "idle_left": 52,
+   "idle_up_left": 21,
+   "idle_up": 20,
+   "idle_up_right": 52,
+   "idle_right": 52,
+   "idle_down_right": 52
   }
  },
  "equip/chifres_cauri_hercules": {
-  "md5": "23c24a35bb068fc0315fc43c99f03fdd",
+  "md5": "3edcf657c7b43136195ce5ce3e14c81c",
   "low": {
-   "idle_down": 49.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 24.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 49,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 24,
+   "idle_up": 24,
+   "idle_up_right": 24,
+   "idle_right": 49,
+   "idle_down_right": 47
   }
  },
  "equip/chifres_cauri_pinca": {
-  "md5": "8cac3d0854efd2729c5796df879c0007",
+  "md5": "a8c3bceb78108253b5c1959f6628c98b",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 51.0,
-   "idle_left": 51.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 21.0,
-   "idle_right": 51.0,
-   "idle_down_right": 51.0
+   "idle_down": 51,
+   "idle_down_left": 51,
+   "idle_left": 51,
+   "idle_up_left": 51,
+   "idle_up": 18,
+   "idle_up_right": 51,
+   "idle_right": 51,
+   "idle_down_right": 51
   }
  },
  "equip/chifres_cauri_touro": {
-  "md5": "014b7448179e1bf115a330ae7917a9c9",
+  "md5": "c38f70871a0aba63ba397e600c980bdf",
   "low": {
-   "idle_down": 49.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 17.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 49,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 14,
+   "idle_up_right": 49,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/chifres_cauri_tres": {
-  "md5": "947a93f263a52f2bebb1274118cdc2fa",
+  "md5": "2ca34450f31c8886a1055f398e73cf5a",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 51.0,
-   "idle_left": 51.0,
-   "idle_up_left": 19.0,
-   "idle_up": 18.0,
-   "idle_up_right": 19.0,
-   "idle_right": 51.0,
-   "idle_down_right": 49.0
+   "idle_down": 51,
+   "idle_down_left": 19,
+   "idle_left": 19,
+   "idle_up_left": 19,
+   "idle_up": 18,
+   "idle_up_right": 51,
+   "idle_right": 49,
+   "idle_down_right": 51
   }
  },
  "equip/chifres_dragon_1_agua_carneiro": {
@@ -8478,120 +8478,120 @@
   }
  },
  "equip/elmo_cavaleiro_anao": {
-  "md5": "0c06bacbd73dd98bbdf41d0b4f36b007",
+  "md5": "5567eb827deb3cb02d568b6be7210c52",
   "low": {
-   "idle_down": 27.0,
-   "idle_down_left": 27.0,
-   "idle_left": 27.0,
-   "idle_up_left": 27.0,
-   "idle_up": 27.0,
-   "idle_up_right": 27.0,
-   "idle_right": 27.0,
-   "idle_down_right": 27.0
+   "idle_down": 27,
+   "idle_down_left": 27,
+   "idle_left": 27,
+   "idle_up_left": 27,
+   "idle_up": 27,
+   "idle_up_right": 27,
+   "idle_right": 27,
+   "idle_down_right": 27
   }
  },
  "equip/elmo_cavaleiro_dude": {
-  "md5": "bc85592b5d6a22137662192fcecd9130",
+  "md5": "9a99974060fecb3363ae7f757cfa510d",
   "low": {
-   "idle_down": 50.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 49.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 50,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 49,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/elmo_cavaleiro_mage": {
-  "md5": "1c2f11df0c5c0c9242811056f004892d",
+  "md5": "1135f296663142dbd0adb7dfb4f3d7eb",
   "low": {
-   "idle_down": 49.0,
-   "idle_down_left": 48.0,
-   "idle_left": 48.0,
-   "idle_up_left": 48.0,
-   "idle_up": 48.0,
-   "idle_up_right": 48.0,
-   "idle_right": 48.0,
-   "idle_down_right": 48.0
+   "idle_down": 49,
+   "idle_down_left": 48,
+   "idle_left": 48,
+   "idle_up_left": 48,
+   "idle_up": 48,
+   "idle_up_right": 48,
+   "idle_right": 48,
+   "idle_down_right": 48
   }
  },
  "equip/elmo_chifres_anao": {
-  "md5": "2d14643d89392d715158c364d71ab353",
+  "md5": "0d2c85ffe635776fc6fd884428d19e6f",
   "low": {
-   "idle_down": 27.0,
-   "idle_down_left": 27.0,
-   "idle_left": 27.0,
-   "idle_up_left": 27.0,
-   "idle_up": 27.0,
-   "idle_up_right": 27.0,
-   "idle_right": 27.0,
-   "idle_down_right": 27.0
+   "idle_down": 27,
+   "idle_down_left": 27,
+   "idle_left": 27,
+   "idle_up_left": 27,
+   "idle_up": 27,
+   "idle_up_right": 27,
+   "idle_right": 27,
+   "idle_down_right": 27
   }
  },
  "equip/elmo_chifres_dude": {
-  "md5": "bcab5e4c356125ed6e6479a3b045cc74",
+  "md5": "ddce9c046b649f62bede6f1275d1d6d8",
   "low": {
-   "idle_down": 50.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 49.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 50,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 49,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/elmo_chifres_mage": {
-  "md5": "d5deae0fa4f9490a60601463bb104e5a",
+  "md5": "09b7deaf14e4910865ec133cde631d54",
   "low": {
-   "idle_down": 49.0,
-   "idle_down_left": 48.0,
-   "idle_left": 48.0,
-   "idle_up_left": 48.0,
-   "idle_up": 48.0,
-   "idle_up_right": 48.0,
-   "idle_right": 48.0,
-   "idle_down_right": 48.0
+   "idle_down": 49,
+   "idle_down_left": 48,
+   "idle_left": 48,
+   "idle_up_left": 48,
+   "idle_up": 48,
+   "idle_up_right": 48,
+   "idle_right": 48,
+   "idle_down_right": 48
   }
  },
  "equip/elmo_ferro_anao": {
-  "md5": "c97f0d2404b3c05e554c5732961b689b",
+  "md5": "ffd9976f58ed9d08518461577555a692",
   "low": {
-   "idle_down": 27.0,
-   "idle_down_left": 27.0,
-   "idle_left": 27.0,
-   "idle_up_left": 27.0,
-   "idle_up": 27.0,
-   "idle_up_right": 27.0,
-   "idle_right": 27.0,
-   "idle_down_right": 27.0
+   "idle_down": 27,
+   "idle_down_left": 27,
+   "idle_left": 27,
+   "idle_up_left": 27,
+   "idle_up": 27,
+   "idle_up_right": 27,
+   "idle_right": 27,
+   "idle_down_right": 27
   }
  },
  "equip/elmo_ferro_dude": {
-  "md5": "3f934c03a1246e81f6aaed44235a4218",
+  "md5": "1d643280921e73f34149d8656dcbf830",
   "low": {
-   "idle_down": 50.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 49.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 50,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 49,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/elmo_ferro_mage": {
-  "md5": "ec8d3e0dad23ce14da40d0d5f364c8c5",
+  "md5": "cbb7717533a699b6fd34fc04eb03beb0",
   "low": {
-   "idle_down": 49.0,
-   "idle_down_left": 48.0,
-   "idle_left": 48.0,
-   "idle_up_left": 48.0,
-   "idle_up": 48.0,
-   "idle_up_right": 48.0,
-   "idle_right": 48.0,
-   "idle_down_right": 48.0
+   "idle_down": 49,
+   "idle_down_left": 48,
+   "idle_left": 48,
+   "idle_up_left": 48,
+   "idle_up": 48,
+   "idle_up_right": 48,
+   "idle_right": 48,
+   "idle_down_right": 48
   }
  },
  "equip/engrenagem_ferrugem_antenas": {
@@ -8725,41 +8725,41 @@
   }
  },
  "equip/escudo_ferro_anao": {
-  "md5": "4dce5ae74ddc88b9b6a79ba1a11578ce",
+  "md5": "2d8385e8bab38aec9e5c13a15f59fc37",
   "low": {
-   "idle_down": 41.0,
-   "idle_down_left": 42.0,
-   "idle_left": 42.0,
-   "idle_up_left": 40.0,
-   "idle_up": 42.0,
-   "idle_up_right": 42.0,
-   "idle_right": 37.0,
-   "idle_down_right": 37.0
+   "idle_down": 41,
+   "idle_down_left": 42,
+   "idle_left": 42,
+   "idle_up_left": 40,
+   "idle_up": 42,
+   "idle_up_right": 42,
+   "idle_right": 37,
+   "idle_down_right": 37
   }
  },
  "equip/escudo_ferro_cauri": {
-  "md5": "c0be92f8697656c62146f1acaad69247",
+  "md5": "39dbdfc2cb4ba19bfd8a6c408396bce9",
   "low": {
-   "idle_down": 64.0,
-   "idle_down_left": 65.0,
-   "idle_left": 65.0,
-   "idle_up_left": 63.0,
-   "idle_up": 63.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 64,
+   "idle_down_left": 65,
+   "idle_left": 65,
+   "idle_up_left": 63,
+   "idle_up": 63,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "equip/escudo_ferro_dude": {
-  "md5": "377f0d85092c9277890e467cd62a48a2",
+  "md5": "d39a9653dd91cd388e125480ace749bf",
   "low": {
-   "idle_down": 64.0,
-   "idle_down_left": 65.0,
-   "idle_left": 65.0,
-   "idle_up_left": 65.0,
-   "idle_up": 64.0,
-   "idle_up_right": 64.0,
-   "idle_right": 63.0,
-   "idle_down_right": 63.0
+   "idle_down": 64,
+   "idle_down_left": 65,
+   "idle_left": 65,
+   "idle_up_left": 65,
+   "idle_up": 64,
+   "idle_up_right": 64,
+   "idle_right": 63,
+   "idle_down_right": 63
   }
  },
  "equip/escudo_ferro_ferrugem": {
@@ -8802,16 +8802,16 @@
   }
  },
  "equip/escudo_ferro_mage": {
-  "md5": "b98ab4197d07feed7a29a93bd33f93d4",
+  "md5": "fa1ad3dc752122449273304083cc8912",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 64.0,
-   "idle_up": 63.0,
-   "idle_up_right": 63.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 63,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 64,
+   "idle_up": 63,
+   "idle_up_right": 63,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "equip/escudo_ferro_marechal": {
@@ -8853,16 +8853,16 @@
   }
  },
  "equip/escudo_madeira_anao": {
-  "md5": "d9312c38a68c99d4586c33e4187de5c2",
+  "md5": "01460013615c0c0e5a80caadc1eb5558",
   "low": {
-   "idle_down": 39.0,
-   "idle_down_left": 40.0,
-   "idle_left": 40.0,
-   "idle_up_left": 40.0,
-   "idle_up": 38.0,
-   "idle_up_right": 40.0,
-   "idle_right": 37.0,
-   "idle_down_right": 37.0
+   "idle_down": 39,
+   "idle_down_left": 40,
+   "idle_left": 40,
+   "idle_up_left": 40,
+   "idle_up": 38,
+   "idle_up_right": 40,
+   "idle_right": 37,
+   "idle_down_right": 37
   }
  },
  "equip/escudo_madeira_aurino": {
@@ -8891,28 +8891,28 @@
   }
  },
  "equip/escudo_madeira_cauri": {
-  "md5": "46da5f13481b82213abba94370b73d92",
+  "md5": "390b215819aa7208faad728edbdafe8b",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 63.0,
-   "idle_up": 63.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 63,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 63,
+   "idle_up": 63,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "equip/escudo_madeira_dude": {
-  "md5": "008bfc6dfa24496b4f2d0f55a61436e1",
+  "md5": "7802ef7b1959ea573792fe579eb524d9",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 63.0,
-   "idle_up": 62.0,
-   "idle_up_right": 62.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 63,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 63,
+   "idle_up": 62,
+   "idle_up_right": 62,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "equip/escudo_madeira_glaciani": {
@@ -8929,16 +8929,16 @@
   }
  },
  "equip/escudo_madeira_mage": {
-  "md5": "2ddb700cfaa49d0fd74807a1d7e2b55b",
+  "md5": "3ae69d1fc570774c2b3a18afac38a026",
   "low": {
-   "idle_down": 62.0,
-   "idle_down_left": 63.0,
-   "idle_left": 63.0,
-   "idle_up_left": 62.0,
-   "idle_up": 61.0,
-   "idle_up_right": 61.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 62,
+   "idle_down_left": 63,
+   "idle_left": 63,
+   "idle_up_left": 62,
+   "idle_up": 61,
+   "idle_up_right": 61,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "equip/escudo_madeira_musgari": {
@@ -8968,16 +8968,16 @@
   }
  },
  "equip/escudo_madeira_salino": {
-  "md5": "fa27e087f587c9ef05c6e5cdd0b4d10e",
+  "md5": "369086b3d238fc59c67ce59f1b446b26",
   "low": {
-   "idle_down": 63.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 64.0,
-   "idle_up": 62.0,
-   "idle_up_right": 62.0,
-   "idle_right": 62.0,
-   "idle_down_right": 62.0
+   "idle_down": 63,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 64,
+   "idle_up": 62,
+   "idle_up_right": 62,
+   "idle_right": 62,
+   "idle_down_right": 62
   }
  },
  "equip/escudo_madeira_verdanos": {
@@ -9006,16 +9006,16 @@
   }
  },
  "equip/espada_brasa_anao": {
-  "md5": "0ac8af8e9d313558c4540c4514ac1d1f",
+  "md5": "9d852ca1d8c98c7ac9445442770c59c4",
   "low": {
-   "idle_down": 43.0,
-   "idle_down_left": 40.0,
-   "idle_left": 40.0,
-   "idle_up_left": 33.0,
-   "idle_up": 37.0,
-   "idle_up_right": 40.0,
-   "idle_right": 43.0,
-   "idle_down_right": 43.0
+   "idle_down": 43,
+   "idle_down_left": 40,
+   "idle_left": 40,
+   "idle_up_left": 33,
+   "idle_up": 37,
+   "idle_up_right": 40,
+   "idle_right": 43,
+   "idle_down_right": 43
   }
  },
  "equip/espada_brasa_aurino": {
@@ -9044,15 +9044,15 @@
   }
  },
  "equip/espada_brasa_cauri": {
-  "md5": "4b1b120d8254d7fe6efcb62efa722b22",
+  "md5": "86a308fa128b6c468384677a0ecafc17",
   "low": {
-   "idle_down": 67.0,
-   "idle_down_left": 65.0,
-   "idle_left": 65.0,
-   "idle_up": 62.0,
-   "idle_up_right": 64.0,
-   "idle_right": 68.0,
-   "idle_down_right": 68.0
+   "idle_down": 67,
+   "idle_down_left": 65,
+   "idle_left": 65,
+   "idle_up": 62,
+   "idle_up_right": 64,
+   "idle_right": 68,
+   "idle_down_right": 68
   }
  },
  "equip/espada_brasa_cinzento": {
@@ -9068,16 +9068,16 @@
   }
  },
  "equip/espada_brasa_dude": {
-  "md5": "56ac49a218da659a93952a7e2b2a7fe8",
+  "md5": "b4c9ef71b036f709b7d3d97ac5898653",
   "low": {
-   "idle_down": 67.0,
-   "idle_down_left": 65.0,
-   "idle_left": 65.0,
-   "idle_up_left": 58.0,
-   "idle_up": 62.0,
-   "idle_up_right": 64.0,
-   "idle_right": 68.0,
-   "idle_down_right": 68.0
+   "idle_down": 67,
+   "idle_down_left": 65,
+   "idle_left": 65,
+   "idle_up_left": 58,
+   "idle_up": 62,
+   "idle_up_right": 64,
+   "idle_right": 68,
+   "idle_down_right": 68
   }
  },
  "equip/espada_brasa_ferrugem": {
@@ -9119,16 +9119,16 @@
   }
  },
  "equip/espada_brasa_mage": {
-  "md5": "20d0410864cd6aac442be72f1354ea92",
+  "md5": "e78ec81bd3f89d898abab0daed1d0e7d",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 57.0,
-   "idle_up": 61.0,
-   "idle_up_right": 63.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 57,
+   "idle_up": 61,
+   "idle_up_right": 63,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "equip/espada_brasa_marechal": {
@@ -9169,16 +9169,16 @@
   }
  },
  "equip/espada_brasa_salino": {
-  "md5": "b699470b5e0e74898045804c0e32ff68",
+  "md5": "dde4417ae841d5c1502bd02e9d728c3d",
   "low": {
-   "idle_down": 68.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 58.0,
-   "idle_up": 62.0,
-   "idle_up_right": 64.0,
-   "idle_right": 68.0,
-   "idle_down_right": 68.0
+   "idle_down": 68,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 58,
+   "idle_up": 62,
+   "idle_up_right": 64,
+   "idle_right": 68,
+   "idle_down_right": 68
   }
  },
  "equip/espada_brasa_umbrali": {
@@ -9218,16 +9218,16 @@
   }
  },
  "equip/espada_ferro_anao": {
-  "md5": "77eb992dadcadbf37158d797c3cb1d30",
+  "md5": "c79651ef18996c3bd147490e1e5cd026",
   "low": {
-   "idle_down": 43.0,
-   "idle_down_left": 40.0,
-   "idle_left": 40.0,
-   "idle_up_left": 33.0,
-   "idle_up": 37.0,
-   "idle_up_right": 40.0,
-   "idle_right": 43.0,
-   "idle_down_right": 43.0
+   "idle_down": 43,
+   "idle_down_left": 40,
+   "idle_left": 40,
+   "idle_up_left": 33,
+   "idle_up": 37,
+   "idle_up_right": 40,
+   "idle_right": 43,
+   "idle_down_right": 43
   }
  },
  "equip/espada_ferro_aurino": {
@@ -9256,15 +9256,15 @@
   }
  },
  "equip/espada_ferro_cauri": {
-  "md5": "2a4b98b44fdee08e1fbde5452f2965f4",
+  "md5": "9f699718d2b3353b8b520cb9134c8c67",
   "low": {
-   "idle_down": 67.0,
-   "idle_down_left": 65.0,
-   "idle_left": 65.0,
-   "idle_up": 62.0,
-   "idle_up_right": 64.0,
-   "idle_right": 68.0,
-   "idle_down_right": 68.0
+   "idle_down": 67,
+   "idle_down_left": 65,
+   "idle_left": 65,
+   "idle_up": 62,
+   "idle_up_right": 64,
+   "idle_right": 68,
+   "idle_down_right": 68
   }
  },
  "equip/espada_ferro_cinzento": {
@@ -9280,16 +9280,16 @@
   }
  },
  "equip/espada_ferro_dude": {
-  "md5": "e13a54b0a1cebae2e371aa485116e250",
+  "md5": "e7c3217ac7da6ab0f21c7f248b3ba71e",
   "low": {
-   "idle_down": 67.0,
-   "idle_down_left": 65.0,
-   "idle_left": 65.0,
-   "idle_up_left": 58.0,
-   "idle_up": 62.0,
-   "idle_up_right": 64.0,
-   "idle_right": 68.0,
-   "idle_down_right": 68.0
+   "idle_down": 67,
+   "idle_down_left": 65,
+   "idle_left": 65,
+   "idle_up_left": 58,
+   "idle_up": 62,
+   "idle_up_right": 64,
+   "idle_right": 68,
+   "idle_down_right": 68
   }
  },
  "equip/espada_ferro_ferrugem": {
@@ -9331,16 +9331,16 @@
   }
  },
  "equip/espada_ferro_mage": {
-  "md5": "e792888d51f07a93aa0e034f025503e1",
+  "md5": "a0097d0dfd15cf079a2dd9a1476af09e",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 57.0,
-   "idle_up": 61.0,
-   "idle_up_right": 63.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 57,
+   "idle_up": 61,
+   "idle_up_right": 63,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "equip/espada_ferro_marechal": {
@@ -9381,16 +9381,16 @@
   }
  },
  "equip/espada_ferro_salino": {
-  "md5": "494ac2ac7633b3e76a91c526da2c4564",
+  "md5": "592fb7300af68f06bfcb974d91b00d9e",
   "low": {
-   "idle_down": 68.0,
-   "idle_down_left": 66.0,
-   "idle_left": 66.0,
-   "idle_up_left": 58.0,
-   "idle_up": 62.0,
-   "idle_up_right": 64.0,
-   "idle_right": 68.0,
-   "idle_down_right": 68.0
+   "idle_down": 68,
+   "idle_down_left": 66,
+   "idle_left": 66,
+   "idle_up_left": 58,
+   "idle_up": 62,
+   "idle_up_right": 64,
+   "idle_right": 68,
+   "idle_down_right": 68
   }
  },
  "equip/espada_ferro_umbrali": {
@@ -9626,16 +9626,16 @@
   }
  },
  "equip/gibao_couro_anao": {
-  "md5": "0a4430f84fa6bab7bf404c9f5d95c7be",
+  "md5": "870e5f0348d644cf360f1a84deea6e33",
   "low": {
-   "idle_down": 36.0,
-   "idle_down_left": 35.0,
-   "idle_left": 35.0,
-   "idle_up_left": 31.0,
-   "idle_up": 32.0,
-   "idle_up_right": 31.0,
-   "idle_right": 35.0,
-   "idle_down_right": 36.0
+   "idle_down": 36,
+   "idle_down_left": 35,
+   "idle_left": 35,
+   "idle_up_left": 31,
+   "idle_up": 32,
+   "idle_up_right": 31,
+   "idle_right": 35,
+   "idle_down_right": 36
   }
  },
  "equip/gibao_couro_aurino": {
@@ -9677,16 +9677,16 @@
   }
  },
  "equip/gibao_couro_dude": {
-  "md5": "0e34f6032cb864fd27fc13bb9534e370",
+  "md5": "b72acf3ee81d01791e1a381816c9ab15",
   "low": {
-   "idle_down": 60.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 57.0,
-   "idle_up": 56.0,
-   "idle_up_right": 57.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 60,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 57,
+   "idle_up": 56,
+   "idle_up_right": 57,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/gibao_couro_ferano": {
@@ -9729,16 +9729,16 @@
   }
  },
  "equip/gibao_couro_mage": {
-  "md5": "721f4c6a6e50d6bfab49869b174e23f3",
+  "md5": "7f6f9c6d7f1c89ff8d0d63f1206416c1",
   "low": {
-   "idle_down": 59.0,
-   "idle_down_left": 59.0,
-   "idle_left": 59.0,
-   "idle_up_left": 56.0,
-   "idle_up": 55.0,
-   "idle_up_right": 56.0,
-   "idle_right": 59.0,
-   "idle_down_right": 59.0
+   "idle_down": 59,
+   "idle_down_left": 59,
+   "idle_left": 59,
+   "idle_up_left": 56,
+   "idle_up": 55,
+   "idle_up_right": 56,
+   "idle_right": 59,
+   "idle_down_right": 59
   }
  },
  "equip/gibao_couro_ribeirino": {
@@ -9755,16 +9755,16 @@
   }
  },
  "equip/gibao_couro_salino": {
-  "md5": "fcb2493b74733a5f3a07674f35e8b6d4",
+  "md5": "118c0adb6d8716711cc32ab6527e8bf9",
   "low": {
-   "idle_down": 60.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 57.0,
-   "idle_up": 56.0,
-   "idle_up_right": 57.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 60,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 57,
+   "idle_up": 56,
+   "idle_up_right": 57,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/gibao_couro_sibilantes": {
@@ -9829,1706 +9829,1706 @@
   }
  },
  "equip/hair_anao": {
-  "md5": "55b02468f451edcd06560feb5cfca85d",
+  "md5": "edf0c464445a72927410f26fe087bccd",
   "low": {
-   "idle_down": 25.0,
-   "idle_down_left": 27.0,
-   "idle_left": 27.0,
-   "idle_up_left": 28.0,
-   "idle_up": 28.0,
-   "idle_up_right": 28.0,
-   "idle_right": 27.0,
-   "idle_down_right": 27.0
+   "idle_down": 25,
+   "idle_down_left": 27,
+   "idle_left": 27,
+   "idle_up_left": 28,
+   "idle_up": 28,
+   "idle_up_right": 28,
+   "idle_right": 27,
+   "idle_down_right": 27
   }
  },
  "equip/hair_dude": {
-  "md5": "cee05179384f55870b1bd1592e2f933a",
+  "md5": "3739ae70d985b25f6aef7ad6f084f9a5",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_cacheado": {
-  "md5": "7d70e1c137ba934c5734fe780ea484f7",
+  "md5": "c6f420fd225202dbc747cc43b788a466",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_coque": {
-  "md5": "927d8e5ec469c5b08f0bfa9aad1a26fa",
+  "md5": "08ea0f8b1b5c9da1ec56c5f86f8732d5",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_curto": {
-  "md5": "cee05179384f55870b1bd1592e2f933a",
+  "md5": "3739ae70d985b25f6aef7ad6f084f9a5",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_espetado": {
-  "md5": "5b7df5e21b4b37b5436901348427defa",
+  "md5": "088b2bc2fa92423db0eeb7eb960f3a16",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f": {
-  "md5": "915663e95fd7c5478a317d3e088c8e1b",
+  "md5": "a9a1b85805da6771005257d22dfc0f36",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_chanel": {
-  "md5": "333515326f55cd5f5303ea9dcb334675",
+  "md5": "32ebca9ca95bf5563b678010760adf64",
   "low": {
-   "idle_down": 52.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 56.0,
-   "idle_up": 57.0,
-   "idle_up_right": 56.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 52,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 56,
+   "idle_up": 57,
+   "idle_up_right": 56,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_dude_f_coque": {
-  "md5": "9d7a2febe188e24bfec95e6bed92872f",
+  "md5": "a851e37b4b72f4e59cba31846b5bb89f",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_curto": {
-  "md5": "915663e95fd7c5478a317d3e088c8e1b",
+  "md5": "a9a1b85805da6771005257d22dfc0f36",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_longo": {
-  "md5": "e1586f395a68d8458592f269f1a9247b",
+  "md5": "2970994f305695281e9434cf61ab7f8b",
   "low": {
-   "idle_down": 55.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 62.0,
-   "idle_up": 62.0,
-   "idle_up_right": 62.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 55,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 62,
+   "idle_up": 62,
+   "idle_up_right": 62,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/hair_dude_f_rabo": {
-  "md5": "2e547d3af30418a0e865148d3d98f5b6",
+  "md5": "8f4d59a840a50c51a1b02d7cee3fada5",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 58.0,
-   "idle_up": 58.0,
-   "idle_up_right": 58.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 48,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 58,
+   "idle_up": 58,
+   "idle_up_right": 58,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_dude_f_saia": {
-  "md5": "3857979eb71c34d3ab95ac4b68eea380",
+  "md5": "9abaac7bbd315aaf6aad805f2c3aaf10",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_saia_chanel": {
-  "md5": "e8a45d3a256a9b739a684acc44e9358b",
+  "md5": "52d66416e5ae7bd2ed9152f08aecd844",
   "low": {
-   "idle_down": 52.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 52,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_dude_f_saia_coque": {
-  "md5": "1b1ff38231c712cc5b870337af9b8c5b",
+  "md5": "5d4d311b21036aaa3cb7ad1b7b8d6b5a",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_saia_curto": {
-  "md5": "3857979eb71c34d3ab95ac4b68eea380",
+  "md5": "9abaac7bbd315aaf6aad805f2c3aaf10",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_saia_longo": {
-  "md5": "15330ad5eb37e18a36c1896efbaf0643",
+  "md5": "a6bd1ef5fd5b94a8e51381e7a8054c82",
   "low": {
-   "idle_down": 55.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 61.0,
-   "idle_up": 57.0,
-   "idle_up_right": 61.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 55,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 61,
+   "idle_up": 57,
+   "idle_up_right": 61,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/hair_dude_f_saia_rabo": {
-  "md5": "28e3027dbfbd191e9e5fae70797d0707",
+  "md5": "9f1f0f3fabdd7ba394e4fcead348210d",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 58.0,
-   "idle_up": 57.0,
-   "idle_up_right": 58.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 48,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 58,
+   "idle_up": 57,
+   "idle_up_right": 58,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_dude_f_saia_trancas": {
-  "md5": "cee5008929b903c051181ca52c111d3d",
+  "md5": "5fa75dcadfb1d7661d2d0ecfac280b88",
   "low": {
-   "idle_down": 59.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 59.0,
-   "idle_up": 59.0,
-   "idle_up_right": 59.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 59,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 59,
+   "idle_up": 59,
+   "idle_up_right": 59,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/hair_dude_f_trancas": {
-  "md5": "7b402d3799264cf46019dcb2224278b2",
+  "md5": "284b51af3fd6dd23983df21a9d2ffd0d",
   "low": {
-   "idle_down": 60.0,
-   "idle_down_left": 61.0,
-   "idle_left": 61.0,
-   "idle_up_left": 60.0,
-   "idle_up": 58.0,
-   "idle_up_right": 60.0,
-   "idle_right": 61.0,
-   "idle_down_right": 61.0
+   "idle_down": 60,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 60,
+   "idle_up": 58,
+   "idle_up_right": 60,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "equip/hair_dude_f_tunica": {
-  "md5": "3c4debb406452296c7612f0a602c16e5",
+  "md5": "8786f4df65a4fff7f77b2968dfe7feee",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_tunica_chanel": {
-  "md5": "186f0dea272ca30cb7b527778c6b19ba",
+  "md5": "4c58e60f79352bfc1c704fcac500d1eb",
   "low": {
-   "idle_down": 52.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 56.0,
-   "idle_up": 57.0,
-   "idle_up_right": 56.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 52,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 56,
+   "idle_up": 57,
+   "idle_up_right": 56,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_dude_f_tunica_coque": {
-  "md5": "9d7a2febe188e24bfec95e6bed92872f",
+  "md5": "a851e37b4b72f4e59cba31846b5bb89f",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_tunica_curto": {
-  "md5": "3c4debb406452296c7612f0a602c16e5",
+  "md5": "8786f4df65a4fff7f77b2968dfe7feee",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_tunica_longo": {
-  "md5": "03964e02ac88514f0496c4bfa46deb01",
+  "md5": "011cd37013dfd740ee70f8b41f45fe01",
   "low": {
-   "idle_down": 55.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 62.0,
-   "idle_up": 57.0,
-   "idle_up_right": 62.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 55,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 62,
+   "idle_up": 57,
+   "idle_up_right": 62,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/hair_dude_f_tunica_rabo": {
-  "md5": "baf213d8badaa11fc6fbc0fec6f78ae4",
+  "md5": "dc0de549f92f2a447ba9abb6d942d719",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 58.0,
-   "idle_up": 57.0,
-   "idle_up_right": 58.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 48,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 58,
+   "idle_up": 57,
+   "idle_up_right": 58,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_dude_f_tunica_trancas": {
-  "md5": "1392ca05f943530168b92149b682f198",
+  "md5": "c0b70672a54ee3d26c89fed0ad343100",
   "low": {
-   "idle_down": 60.0,
-   "idle_down_left": 58.0,
-   "idle_left": 58.0,
-   "idle_up_left": 60.0,
-   "idle_up": 58.0,
-   "idle_up_right": 60.0,
-   "idle_right": 58.0,
-   "idle_down_right": 58.0
+   "idle_down": 60,
+   "idle_down_left": 58,
+   "idle_left": 58,
+   "idle_up_left": 60,
+   "idle_up": 58,
+   "idle_up_right": 60,
+   "idle_right": 58,
+   "idle_down_right": 58
   }
  },
  "equip/hair_dude_f_vestido": {
-  "md5": "f73e82c742783ee047b382226eae2b49",
+  "md5": "5427fc931f88c74c32fb67b6953175a1",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_vestido_chanel": {
-  "md5": "280c047de7b1aaca07d3c9e66014375f",
+  "md5": "57f6e3b6527687fe8ba1083f4a6ab32a",
   "low": {
-   "idle_down": 53.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 53,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_dude_f_vestido_coque": {
-  "md5": "48cc0e63a2f748558b078ea7816314a2",
+  "md5": "e05cefd6a3c8078bb3f0968dde4309f9",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_vestido_curto": {
-  "md5": "f73e82c742783ee047b382226eae2b49",
+  "md5": "5427fc931f88c74c32fb67b6953175a1",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_f_vestido_longo": {
-  "md5": "e649dd29eaa0dc5ba562436604707e05",
+  "md5": "7f2ef0a8c948d0bbad2674b315cfafd6",
   "low": {
-   "idle_down": 56.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 61.0,
-   "idle_up": 57.0,
-   "idle_up_right": 61.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 56,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 61,
+   "idle_up": 57,
+   "idle_up_right": 61,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/hair_dude_f_vestido_rabo": {
-  "md5": "b7d0349f1544bbd134f5332a0f8e2316",
+  "md5": "064737202fe830da8d4f25f9a5f26117",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 58.0,
-   "idle_up": 57.0,
-   "idle_up_right": 58.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 48,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 58,
+   "idle_up": 57,
+   "idle_up_right": 58,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_dude_f_vestido_trancas": {
-  "md5": "71891b545986309c83a7157d5934b5fe",
+  "md5": "1562d9db7a5a4c63371a254451ebe4ee",
   "low": {
-   "idle_down": 59.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 59.0,
-   "idle_up": 59.0,
-   "idle_up_right": 59.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 59,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 59,
+   "idle_up": 59,
+   "idle_up_right": 59,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/hair_dude_longo_m": {
-  "md5": "4edfd410a5f77658584c055fea79c1b6",
+  "md5": "00baf3d2110536b1831e10795927476d",
   "low": {
-   "idle_down": 52.0,
-   "idle_down_left": 56.0,
-   "idle_left": 56.0,
-   "idle_up_left": 58.0,
-   "idle_up": 58.0,
-   "idle_up_right": 58.0,
-   "idle_right": 56.0,
-   "idle_down_right": 56.0
+   "idle_down": 52,
+   "idle_down_left": 56,
+   "idle_left": 56,
+   "idle_up_left": 58,
+   "idle_up": 58,
+   "idle_up_right": 58,
+   "idle_right": 56,
+   "idle_down_right": 56
   }
  },
  "equip/hair_dude_moicano": {
-  "md5": "38f9fbae9a01779fdcb75406a49e3847",
+  "md5": "67e5c083796addbea818654d30fe69d6",
   "low": {
-   "idle_down": 43.0,
-   "idle_down_left": 43.0,
-   "idle_left": 43.0,
-   "idle_up_left": 50.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 43.0,
-   "idle_down_right": 43.0
+   "idle_down": 43,
+   "idle_down_left": 43,
+   "idle_left": 43,
+   "idle_up_left": 50,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 43,
+   "idle_down_right": 43
   }
  },
  "equip/hair_dude_rabo": {
-  "md5": "0713a8d2c2f392da54313dc37295111b",
+  "md5": "46c40e1175ac4384b826826a5a714a21",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 58.0,
-   "idle_up": 58.0,
-   "idle_up_right": 58.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 48,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 58,
+   "idle_up": 58,
+   "idle_up_right": 58,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_dude_raspado": {
-  "md5": "c507cc3254131509d59bd20bc3ecb998",
+  "md5": "3503f460114321e5612012a1aca2b657",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_tunica": {
-  "md5": "f190bdd20851526e91a607842d9f9962",
+  "md5": "fc1ca88d939b0ae40d2c5b37027b9c06",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_tunica_cacheado": {
-  "md5": "293326388cbfb49af5a086958d930726",
+  "md5": "e7018ea9a67a67ad0c9a7837536fbf68",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_tunica_coque": {
-  "md5": "7d74b7732dbca336a4fb02cc3f1330de",
+  "md5": "94679406516f495b88dd61cbec2699ab",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_tunica_curto": {
-  "md5": "f190bdd20851526e91a607842d9f9962",
+  "md5": "fc1ca88d939b0ae40d2c5b37027b9c06",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_tunica_espetado": {
-  "md5": "fdf0e578afde745e3a4d800b0c289831",
+  "md5": "16e6d5ab1f833d9ff834a623cedd9265",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_dude_tunica_longo_m": {
-  "md5": "b91279a82b41ea6f973b6c3fe32c9205",
+  "md5": "40ea812080f41fade4e6bfeb44641549",
   "low": {
-   "idle_down": 52.0,
-   "idle_down_left": 56.0,
-   "idle_left": 56.0,
-   "idle_up_left": 58.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 56.0,
-   "idle_down_right": 56.0
+   "idle_down": 52,
+   "idle_down_left": 56,
+   "idle_left": 56,
+   "idle_up_left": 58,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 56,
+   "idle_down_right": 56
   }
  },
  "equip/hair_dude_tunica_moicano": {
-  "md5": "38f9fbae9a01779fdcb75406a49e3847",
+  "md5": "67e5c083796addbea818654d30fe69d6",
   "low": {
-   "idle_down": 43.0,
-   "idle_down_left": 43.0,
-   "idle_left": 43.0,
-   "idle_up_left": 50.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 43.0,
-   "idle_down_right": 43.0
+   "idle_down": 43,
+   "idle_down_left": 43,
+   "idle_left": 43,
+   "idle_up_left": 50,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 43,
+   "idle_down_right": 43
   }
  },
  "equip/hair_dude_tunica_rabo": {
-  "md5": "8ed1e7805cdbfca942a96665324b5edf",
+  "md5": "3a263b698cd26794011ccabf8f180982",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 58.0,
-   "idle_up": 57.0,
-   "idle_up_right": 58.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 48,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 58,
+   "idle_up": 57,
+   "idle_up_right": 58,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_dude_tunica_raspado": {
-  "md5": "c507cc3254131509d59bd20bc3ecb998",
+  "md5": "3503f460114321e5612012a1aca2b657",
   "low": {
-   "idle_down": 48.0,
-   "idle_down_left": 50.0,
-   "idle_left": 50.0,
-   "idle_up_left": 51.0,
-   "idle_up": 51.0,
-   "idle_up_right": 51.0,
-   "idle_right": 50.0,
-   "idle_down_right": 50.0
+   "idle_down": 48,
+   "idle_down_left": 50,
+   "idle_left": 50,
+   "idle_up_left": 51,
+   "idle_up": 51,
+   "idle_up_right": 51,
+   "idle_right": 50,
+   "idle_down_right": 50
   }
  },
  "equip/hair_mage_1": {
-  "md5": "dadece19ece08dc2e60b82a8b07a90e0",
+  "md5": "2afae91c929baeaed124303ef9a1fb89",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_cacheado": {
-  "md5": "4ac479c3660caf3c9294e176c1cba5d5",
+  "md5": "942c9ad168b695f0fa9b93aa750a1e79",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_capuz": {
-  "md5": "91e40c3bf2d3a659e3301e3e9b948303",
+  "md5": "5f2470bf51117637284041983a49d297",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_capuz_cacheado": {
-  "md5": "18dbe45a57bc5e24d9488e7bacb8b831",
+  "md5": "0fab13f109e09e85893cc27b44b7e90d",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_capuz_chanel": {
-  "md5": "40f025715629e7c65cc400d4414b0750",
+  "md5": "822be99d3148104e9b96c59c147d0926",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 54.0,
-   "idle_up": 52.0,
-   "idle_up_right": 54.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 51,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 54,
+   "idle_up": 52,
+   "idle_up_right": 54,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_1_capuz_coque": {
-  "md5": "3efd2096e9069556cd76e156d9389f86",
+  "md5": "061bde37d6a160cfcccf071d23de994e",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_capuz_coque_f": {
-  "md5": "2dfe0ec0fb901951a894e27ddbd59042",
+  "md5": "0072cb7fa0d0f1154aba6b1c9084f2d7",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_capuz_curto": {
-  "md5": "91e40c3bf2d3a659e3301e3e9b948303",
+  "md5": "5f2470bf51117637284041983a49d297",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_capuz_espetado": {
-  "md5": "72784380d32bf1c5c10c060d631f4ffd",
+  "md5": "1138fadaa6d4ce156aa556e140f8233d",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_capuz_longo": {
-  "md5": "f9a59bac4c4d8a72811f4ececd6c03fd",
+  "md5": "a562b517d9dca7e2fc77b7cf5980af6e",
   "low": {
-   "idle_down": 53.0,
-   "idle_down_left": 58.0,
-   "idle_left": 58.0,
-   "idle_up_left": 60.0,
-   "idle_up": 54.0,
-   "idle_up_right": 60.0,
-   "idle_right": 56.0,
-   "idle_down_right": 56.0
+   "idle_down": 53,
+   "idle_down_left": 58,
+   "idle_left": 58,
+   "idle_up_left": 60,
+   "idle_up": 54,
+   "idle_up_right": 60,
+   "idle_right": 56,
+   "idle_down_right": 56
   }
  },
  "equip/hair_mage_1_capuz_longo_m": {
-  "md5": "060a2346b8092bcb0c5087aa594fbc22",
+  "md5": "cf3f1bdc89d3ab40e29f40c85aaf5a26",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 56.0,
-   "idle_up": 53.0,
-   "idle_up_right": 56.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 51,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 56,
+   "idle_up": 53,
+   "idle_up_right": 56,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_mage_1_capuz_moicano": {
-  "md5": "9029397705f92022a776835ad76a4f54",
+  "md5": "92c3766bcbccfc988a3ec08700579064",
   "low": {
-   "idle_down": 42.0,
-   "idle_down_left": 42.0,
-   "idle_left": 42.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 42.0,
-   "idle_down_right": 42.0
+   "idle_down": 42,
+   "idle_down_left": 42,
+   "idle_left": 42,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 42,
+   "idle_down_right": 42
   }
  },
  "equip/hair_mage_1_capuz_rabo": {
-  "md5": "83a2e5e59b8cbc60cc78ef4583eadfcb",
+  "md5": "2125cae17cc3c3655ef085f7a9469936",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 50.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 50,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_1_capuz_rabo_f": {
-  "md5": "03857b836047d78a9a163722cb3acb27",
+  "md5": "ffed863cee8761e7ac632c0244f4dd75",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 50.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 50,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_1_capuz_raspado": {
-  "md5": "0cf44771f4d6cb88af06a73bc1e62585",
+  "md5": "dfb53828dd270ef9f483d37cccf2b40b",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 49.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 49,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_capuz_trancas": {
-  "md5": "eb79c1509405188ef96d1ae763fce0f3",
+  "md5": "9cc9242b9921e308724da3dc388ad239",
   "low": {
-   "idle_down": 57.0,
-   "idle_down_left": 57.0,
-   "idle_left": 57.0,
-   "idle_up_left": 58.0,
-   "idle_up": 57.0,
-   "idle_up_right": 58.0,
-   "idle_right": 57.0,
-   "idle_down_right": 57.0
+   "idle_down": 57,
+   "idle_down_left": 57,
+   "idle_left": 57,
+   "idle_up_left": 58,
+   "idle_up": 57,
+   "idle_up_right": 58,
+   "idle_right": 57,
+   "idle_down_right": 57
   }
  },
  "equip/hair_mage_1_chanel": {
-  "md5": "93d66465509c823dcf51fc189c5ca63d",
+  "md5": "1da24a69a66ace636c8245a81f7571cc",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 55.0,
-   "idle_up": 56.0,
-   "idle_up_right": 55.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 51,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 55,
+   "idle_up": 56,
+   "idle_up_right": 55,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_1_coque": {
-  "md5": "72f3c32c09f57701d8b759ff0287d804",
+  "md5": "75c8bc46ef487e47864587bf309e9e05",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_coque_f": {
-  "md5": "4cc846a476c6188e5130905e14902b49",
+  "md5": "922649293ece72699a884e74924f971b",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_curto": {
-  "md5": "dadece19ece08dc2e60b82a8b07a90e0",
+  "md5": "2afae91c929baeaed124303ef9a1fb89",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_espetado": {
-  "md5": "1109668a0054bb2cb64a6b060d30712e",
+  "md5": "3807eae5d23b053ada73d7defa79ce96",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_longo": {
-  "md5": "56aa65f3516111a8acb4857dadba4b7c",
+  "md5": "605bee9ad2a7d195552675d9d8ae0e07",
   "low": {
-   "idle_down": 54.0,
-   "idle_down_left": 59.0,
-   "idle_left": 59.0,
-   "idle_up_left": 61.0,
-   "idle_up": 61.0,
-   "idle_up_right": 61.0,
-   "idle_right": 59.0,
-   "idle_down_right": 59.0
+   "idle_down": 54,
+   "idle_down_left": 59,
+   "idle_left": 59,
+   "idle_up_left": 61,
+   "idle_up": 61,
+   "idle_up_right": 61,
+   "idle_right": 59,
+   "idle_down_right": 59
   }
  },
  "equip/hair_mage_1_longo_m": {
-  "md5": "49f6beb14afd778a0a34783f2ba3e3cc",
+  "md5": "1968138f00d1a0d76cb3f9c82996dd5d",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 55.0,
-   "idle_left": 55.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 55.0,
-   "idle_down_right": 55.0
+   "idle_down": 51,
+   "idle_down_left": 55,
+   "idle_left": 55,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 55,
+   "idle_down_right": 55
   }
  },
  "equip/hair_mage_1_moicano": {
-  "md5": "23c0390363dcf73ad825174ccae7bec3",
+  "md5": "18828192431db90d5f787436b86d6d96",
   "low": {
-   "idle_down": 42.0,
-   "idle_down_left": 42.0,
-   "idle_left": 42.0,
-   "idle_up_left": 49.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 42.0,
-   "idle_down_right": 42.0
+   "idle_down": 42,
+   "idle_down_left": 42,
+   "idle_left": 42,
+   "idle_up_left": 49,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 42,
+   "idle_down_right": 42
   }
  },
  "equip/hair_mage_1_rabo": {
-  "md5": "c9a83452dd03a19708bcf0453969f81d",
+  "md5": "558dba0b0693aecc02819bee3cbc2eb0",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_1_rabo_f": {
-  "md5": "5974bcab02a534dfcb5c02c1bac4ac71",
+  "md5": "1eac0ced0fd4f9e982faef642ec4d1a0",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_1_raspado": {
-  "md5": "c56bcf7ab1f53dd39938020fbf240cd1",
+  "md5": "8fed6f3816c8f589ca6a25f012325aaf",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_1_trancas": {
-  "md5": "3b8937537b3ec26e22d0abfd0bce9977",
+  "md5": "f979eef931ac04c4f2dc9a86fb7c9165",
   "low": {
-   "idle_down": 59.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 59.0,
-   "idle_up": 57.0,
-   "idle_up_right": 59.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 59,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 59,
+   "idle_up": 57,
+   "idle_up_right": 59,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/hair_mage_2": {
-  "md5": "76e6e0edc85bda5de4b300415f07477e",
+  "md5": "841ed3e90ce7db03861936d71925e4d2",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_cacheado": {
-  "md5": "fa8b32601bccf21987f4a137ebfdce19",
+  "md5": "caa22d7c5df6f982fa66445c87442e2d",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_capuz": {
-  "md5": "5dc2a5013744b8c2c08e747b50f93f09",
+  "md5": "d59493fc93df0d14cd214dc2f03f1712",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_capuz_cacheado": {
-  "md5": "bf98735dfc0168c912fa02d1c4d9dfa6",
+  "md5": "26ca18d54e7b90646edfaa2550ad390d",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_capuz_chanel": {
-  "md5": "f8ac0197790b60728a84c023b7de66d7",
+  "md5": "0decbfad889bcf667712110763d0f975",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 54.0,
-   "idle_up": 52.0,
-   "idle_up_right": 54.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 51,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 54,
+   "idle_up": 52,
+   "idle_up_right": 54,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_2_capuz_coque": {
-  "md5": "773a327083667d5d7ccdc9be81504743",
+  "md5": "449c028797962ceddce3dbea85e4a8b0",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_capuz_coque_f": {
-  "md5": "25669acaeba5ae33dff5185abf290dd4",
+  "md5": "732a9a3699c8cd75130b066a785447e0",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_capuz_curto": {
-  "md5": "5dc2a5013744b8c2c08e747b50f93f09",
+  "md5": "d59493fc93df0d14cd214dc2f03f1712",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_capuz_espetado": {
-  "md5": "49308fd0dca2264872fd48f6e1ef3671",
+  "md5": "be8533447b75fdd6b7e212aab47bb218",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_capuz_longo": {
-  "md5": "40ce4c462335de1abca52b9804ed0a50",
+  "md5": "81162bb55593def2c70fcfddea7cdd8f",
   "low": {
-   "idle_down": 53.0,
-   "idle_down_left": 58.0,
-   "idle_left": 58.0,
-   "idle_up_left": 60.0,
-   "idle_up": 54.0,
-   "idle_up_right": 60.0,
-   "idle_right": 56.0,
-   "idle_down_right": 56.0
+   "idle_down": 53,
+   "idle_down_left": 58,
+   "idle_left": 58,
+   "idle_up_left": 60,
+   "idle_up": 54,
+   "idle_up_right": 60,
+   "idle_right": 56,
+   "idle_down_right": 56
   }
  },
  "equip/hair_mage_2_capuz_longo_m": {
-  "md5": "6898df0d270d980dda50772b7961b75c",
+  "md5": "c787a330ad648166e4574cbea0be4c62",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 56.0,
-   "idle_up": 53.0,
-   "idle_up_right": 56.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 51,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 56,
+   "idle_up": 53,
+   "idle_up_right": 56,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_mage_2_capuz_moicano": {
-  "md5": "6ff3530bdec1ca1bdd6b97f1e8cd76df",
+  "md5": "5fa0e07c2cee1533d7e6cc01498429a9",
   "low": {
-   "idle_down": 42.0,
-   "idle_down_left": 42.0,
-   "idle_left": 42.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 42.0,
-   "idle_down_right": 42.0
+   "idle_down": 42,
+   "idle_down_left": 42,
+   "idle_left": 42,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 42,
+   "idle_down_right": 42
   }
  },
  "equip/hair_mage_2_capuz_rabo": {
-  "md5": "09bac9cd873c913dfd5dab0617352340",
+  "md5": "90be5af2d71d4f2dba760aa31f091e78",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 50.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 50,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_2_capuz_rabo_f": {
-  "md5": "ed5c7ce8a849ee76258ff221284102c6",
+  "md5": "a7f91266d26e9a1fc15ddfea0f4669b7",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 50.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 50,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_2_capuz_raspado": {
-  "md5": "b8321974bf90677769ecf6c7ed01fc2c",
+  "md5": "f113f3dcf3cefcd0eae02c7c5180449c",
   "low": {
-   "idle_down": 45.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 49.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 45,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 49,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_capuz_trancas": {
-  "md5": "1b552b1c70f5ce3279364f376c1611d1",
+  "md5": "06fd129e849890683438f3e9ba708307",
   "low": {
-   "idle_down": 57.0,
-   "idle_down_left": 57.0,
-   "idle_left": 57.0,
-   "idle_up_left": 58.0,
-   "idle_up": 57.0,
-   "idle_up_right": 58.0,
-   "idle_right": 57.0,
-   "idle_down_right": 57.0
+   "idle_down": 57,
+   "idle_down_left": 57,
+   "idle_left": 57,
+   "idle_up_left": 58,
+   "idle_up": 57,
+   "idle_up_right": 58,
+   "idle_right": 57,
+   "idle_down_right": 57
   }
  },
  "equip/hair_mage_2_chanel": {
-  "md5": "03a4c57bbb4b53db5ed4d6c968384c15",
+  "md5": "2588fc3908819d2b9529d49811406cb7",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 55.0,
-   "idle_up": 56.0,
-   "idle_up_right": 55.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 51,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 55,
+   "idle_up": 56,
+   "idle_up_right": 55,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_2_coque": {
-  "md5": "b831d84300075623eeb5ffd87a709616",
+  "md5": "acbbe6c00a401985e05a414f9113b893",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_coque_f": {
-  "md5": "2819140b9acedaf81f8c5a247bc89130",
+  "md5": "531f237f0753c00a1ccf9dd1825fddfa",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_curto": {
-  "md5": "76e6e0edc85bda5de4b300415f07477e",
+  "md5": "841ed3e90ce7db03861936d71925e4d2",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_espetado": {
-  "md5": "7b7745c527211bddda5234a9c5db0ba9",
+  "md5": "8317d94c78457f2b186ef9ac05de15e0",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_longo": {
-  "md5": "f08713be40aec33dfd0d198b6c0311ab",
+  "md5": "a7fa219e6e0ab4a0ceefbd73d257cb84",
   "low": {
-   "idle_down": 54.0,
-   "idle_down_left": 59.0,
-   "idle_left": 59.0,
-   "idle_up_left": 61.0,
-   "idle_up": 61.0,
-   "idle_up_right": 61.0,
-   "idle_right": 59.0,
-   "idle_down_right": 59.0
+   "idle_down": 54,
+   "idle_down_left": 59,
+   "idle_left": 59,
+   "idle_up_left": 61,
+   "idle_up": 61,
+   "idle_up_right": 61,
+   "idle_right": 59,
+   "idle_down_right": 59
   }
  },
  "equip/hair_mage_2_longo_m": {
-  "md5": "e0a6d443b4489e065f6b9bfc2fac58eb",
+  "md5": "149f007fd3b344c8be2522843558a4ca",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 55.0,
-   "idle_left": 55.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 55.0,
-   "idle_down_right": 55.0
+   "idle_down": 51,
+   "idle_down_left": 55,
+   "idle_left": 55,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 55,
+   "idle_down_right": 55
   }
  },
  "equip/hair_mage_2_moicano": {
-  "md5": "50322d724c8cd5536338fe7858c4a9b0",
+  "md5": "75bdc68654e904a55ab76d41a3ac8688",
   "low": {
-   "idle_down": 42.0,
-   "idle_down_left": 42.0,
-   "idle_left": 42.0,
-   "idle_up_left": 49.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 42.0,
-   "idle_down_right": 42.0
+   "idle_down": 42,
+   "idle_down_left": 42,
+   "idle_left": 42,
+   "idle_up_left": 49,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 42,
+   "idle_down_right": 42
   }
  },
  "equip/hair_mage_2_rabo": {
-  "md5": "17ac9ef87a4441a7836867368eeb5b6c",
+  "md5": "8288c6a52bc820f6398f9488657c4306",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_2_rabo_f": {
-  "md5": "d6eb7e35240c1e0d0bfb973ae4093283",
+  "md5": "894675fd68248c582f19e34768da4193",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_2_raspado": {
-  "md5": "ef2e8068e8c2ff62f53d4ece3e6f6a5a",
+  "md5": "b3567989e594eba99a62908678d01b17",
   "low": {
-   "idle_down": 45.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 45,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_2_trancas": {
-  "md5": "619433fd577a284c6b4873df08b5983a",
+  "md5": "bbfef245a8f7d6c8996085e67e9811d0",
   "low": {
-   "idle_down": 59.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 59.0,
-   "idle_up": 57.0,
-   "idle_up_right": 59.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 59,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 59,
+   "idle_up": 57,
+   "idle_up_right": 59,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/hair_mage_3": {
-  "md5": "73eb11d433669f8f0d0c353d4ebd8b1a",
+  "md5": "a6a48538d1bcace76ada94471e02d658",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_cacheado": {
-  "md5": "1df3c0dff7706b73082a15e4fb8e2f08",
+  "md5": "74ae473a8317dedf77d2cc124ebfda00",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_capuz": {
-  "md5": "88897cd646fbde5673832fbb51cc45e0",
+  "md5": "b06b88196bb89caa043562d4c924a498",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_capuz_cacheado": {
-  "md5": "27f6a0c67c16aff9424f5b327e3aa122",
+  "md5": "0030bb153cfc9b89750d28919f8cd5ed",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_capuz_chanel": {
-  "md5": "2a93d0d8c97237429c14af455b2cc08d",
+  "md5": "cafe207ec629d46b241c2d3d4365a6c8",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 54.0,
-   "idle_up": 52.0,
-   "idle_up_right": 54.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 51,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 54,
+   "idle_up": 52,
+   "idle_up_right": 54,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_3_capuz_coque": {
-  "md5": "03b1194d446a916b3fa3f7ee5ed29d78",
+  "md5": "03b9489487da5cd9979e62884a2f09eb",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_capuz_coque_f": {
-  "md5": "60cd72e73146b162ca04e5823afbb756",
+  "md5": "e61ff15589eef014e78c34cdd40a88f8",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_capuz_curto": {
-  "md5": "88897cd646fbde5673832fbb51cc45e0",
+  "md5": "b06b88196bb89caa043562d4c924a498",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_capuz_espetado": {
-  "md5": "3122d535533f1f25d095dde529b27799",
+  "md5": "2d99a90925d4ebb1f44a2ba2c4d20fc0",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_capuz_longo": {
-  "md5": "2894950b319b1896304814a828024d19",
+  "md5": "dc93757d2e97d4229aca4910981b8bb4",
   "low": {
-   "idle_down": 53.0,
-   "idle_down_left": 58.0,
-   "idle_left": 58.0,
-   "idle_up_left": 60.0,
-   "idle_up": 54.0,
-   "idle_up_right": 60.0,
-   "idle_right": 56.0,
-   "idle_down_right": 56.0
+   "idle_down": 53,
+   "idle_down_left": 58,
+   "idle_left": 58,
+   "idle_up_left": 60,
+   "idle_up": 54,
+   "idle_up_right": 60,
+   "idle_right": 56,
+   "idle_down_right": 56
   }
  },
  "equip/hair_mage_3_capuz_longo_m": {
-  "md5": "15d40e173ebd66e21ac6f59a464cb554",
+  "md5": "d959df8a07701a216cd59e835f31d95f",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 54.0,
-   "idle_left": 54.0,
-   "idle_up_left": 56.0,
-   "idle_up": 53.0,
-   "idle_up_right": 56.0,
-   "idle_right": 54.0,
-   "idle_down_right": 54.0
+   "idle_down": 51,
+   "idle_down_left": 54,
+   "idle_left": 54,
+   "idle_up_left": 56,
+   "idle_up": 53,
+   "idle_up_right": 56,
+   "idle_right": 54,
+   "idle_down_right": 54
   }
  },
  "equip/hair_mage_3_capuz_moicano": {
-  "md5": "4c9ac07d5d889ffdabf3ef976e145241",
+  "md5": "3f6228d82b2f01cb275eaa6fc5264d3b",
   "low": {
-   "idle_down": 42.0,
-   "idle_down_left": 42.0,
-   "idle_left": 42.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 50.0,
-   "idle_right": 42.0,
-   "idle_down_right": 42.0
+   "idle_down": 42,
+   "idle_down_left": 42,
+   "idle_left": 42,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 50,
+   "idle_right": 42,
+   "idle_down_right": 42
   }
  },
  "equip/hair_mage_3_capuz_rabo": {
-  "md5": "2b2bf47e320294ac1e473b143f8cdb7f",
+  "md5": "86f4f0bb70d4ab983e4fd37678036263",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 50.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 50,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_3_capuz_rabo_f": {
-  "md5": "448a6c3657bb40bb5668ec25532f8fd1",
+  "md5": "1837ebb36721e2451a385ecb32211fe1",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 50.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 50,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_3_capuz_raspado": {
-  "md5": "54122bed0df6dc0758645a7afe51b09b",
+  "md5": "626708d72f5ddc44efab31657d9360c1",
   "low": {
-   "idle_down": 45.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 49.0,
-   "idle_up": 49.0,
-   "idle_up_right": 49.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 45,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 49,
+   "idle_up": 49,
+   "idle_up_right": 49,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_capuz_trancas": {
-  "md5": "4eb5e403dc6cce5c4194fe999711ce39",
+  "md5": "42aa3afe1d30b2cd2775e429b1c4562f",
   "low": {
-   "idle_down": 57.0,
-   "idle_down_left": 57.0,
-   "idle_left": 57.0,
-   "idle_up_left": 58.0,
-   "idle_up": 57.0,
-   "idle_up_right": 58.0,
-   "idle_right": 57.0,
-   "idle_down_right": 57.0
+   "idle_down": 57,
+   "idle_down_left": 57,
+   "idle_left": 57,
+   "idle_up_left": 58,
+   "idle_up": 57,
+   "idle_up_right": 58,
+   "idle_right": 57,
+   "idle_down_right": 57
   }
  },
  "equip/hair_mage_3_chanel": {
-  "md5": "9048fb3e027c5e91d08fb88238242947",
+  "md5": "9870920cdf37ec292f6d5ee91ce6f320",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 55.0,
-   "idle_up": 56.0,
-   "idle_up_right": 55.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 51,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 55,
+   "idle_up": 56,
+   "idle_up_right": 55,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_3_coque": {
-  "md5": "97cbd4cd1b3ec2b7b8363208b012bc71",
+  "md5": "a4fd4b367896d5081bd149acbcab10b1",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_coque_f": {
-  "md5": "8780dd2214c19f6109230c54841c3df1",
+  "md5": "41b39705e2408caf6cc8cb2b11908cb8",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_curto": {
-  "md5": "73eb11d433669f8f0d0c353d4ebd8b1a",
+  "md5": "a6a48538d1bcace76ada94471e02d658",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_espetado": {
-  "md5": "657164b27fca5f3763195e7382cecc09",
+  "md5": "99500fe0c5229f13c6880248df5ec66b",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 47,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_longo": {
-  "md5": "2bd68b4c9630a51b8d22e1b7526b7c0a",
+  "md5": "b57bdfe3b5a9355ba3e7667557d1f99c",
   "low": {
-   "idle_down": 54.0,
-   "idle_down_left": 59.0,
-   "idle_left": 59.0,
-   "idle_up_left": 61.0,
-   "idle_up": 61.0,
-   "idle_up_right": 61.0,
-   "idle_right": 59.0,
-   "idle_down_right": 59.0
+   "idle_down": 54,
+   "idle_down_left": 59,
+   "idle_left": 59,
+   "idle_up_left": 61,
+   "idle_up": 61,
+   "idle_up_right": 61,
+   "idle_right": 59,
+   "idle_down_right": 59
   }
  },
  "equip/hair_mage_3_longo_m": {
-  "md5": "87748f614e2ceb24827a7addebd6d411",
+  "md5": "90cb1c4e655cbbcbf3eab694f4fc2caf",
   "low": {
-   "idle_down": 51.0,
-   "idle_down_left": 55.0,
-   "idle_left": 55.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 55.0,
-   "idle_down_right": 55.0
+   "idle_down": 51,
+   "idle_down_left": 55,
+   "idle_left": 55,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 55,
+   "idle_down_right": 55
   }
  },
  "equip/hair_mage_3_moicano": {
-  "md5": "8908b64ff478efb6dc2f446813a1952d",
+  "md5": "2f33f573171bd77994ffd143570b387e",
   "low": {
-   "idle_down": 42.0,
-   "idle_down_left": 42.0,
-   "idle_left": 42.0,
-   "idle_up_left": 49.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 42.0,
-   "idle_down_right": 42.0
+   "idle_down": 42,
+   "idle_down_left": 42,
+   "idle_left": 42,
+   "idle_up_left": 49,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 42,
+   "idle_down_right": 42
   }
  },
  "equip/hair_mage_3_rabo": {
-  "md5": "6875484399ac36180273e0e110ef3af3",
+  "md5": "9df4c391d649580d518922950cb908e3",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_3_rabo_f": {
-  "md5": "8a6ad81f16eaf6064fcfa5ba5436c387",
+  "md5": "b9b052765476440b59033d1cb3619246",
   "low": {
-   "idle_down": 47.0,
-   "idle_down_left": 53.0,
-   "idle_left": 53.0,
-   "idle_up_left": 57.0,
-   "idle_up": 57.0,
-   "idle_up_right": 57.0,
-   "idle_right": 53.0,
-   "idle_down_right": 53.0
+   "idle_down": 47,
+   "idle_down_left": 53,
+   "idle_left": 53,
+   "idle_up_left": 57,
+   "idle_up": 57,
+   "idle_up_right": 57,
+   "idle_right": 53,
+   "idle_down_right": 53
   }
  },
  "equip/hair_mage_3_raspado": {
-  "md5": "d84020acce69a3b1e601176a7b415776",
+  "md5": "c31503dc9396562a38b46caba5f1ebdc",
   "low": {
-   "idle_down": 45.0,
-   "idle_down_left": 49.0,
-   "idle_left": 49.0,
-   "idle_up_left": 50.0,
-   "idle_up": 50.0,
-   "idle_up_right": 50.0,
-   "idle_right": 49.0,
-   "idle_down_right": 49.0
+   "idle_down": 45,
+   "idle_down_left": 49,
+   "idle_left": 49,
+   "idle_up_left": 50,
+   "idle_up": 50,
+   "idle_up_right": 50,
+   "idle_right": 49,
+   "idle_down_right": 49
   }
  },
  "equip/hair_mage_3_trancas": {
-  "md5": "bc07f05a8a870427d3d1aaa1f3546bbb",
+  "md5": "6b68a4723276b0aec9a8d8153fc3f5f4",
   "low": {
-   "idle_down": 59.0,
-   "idle_down_left": 60.0,
-   "idle_left": 60.0,
-   "idle_up_left": 59.0,
-   "idle_up": 57.0,
-   "idle_up_right": 59.0,
-   "idle_right": 60.0,
-   "idle_down_right": 60.0
+   "idle_down": 59,
+   "idle_down_left": 60,
+   "idle_left": 60,
+   "idle_up_left": 59,
+   "idle_up": 57,
+   "idle_up_right": 59,
+   "idle_right": 60,
+   "idle_down_right": 60
   }
  },
  "equip/lua_lunari_berco": {
@@ -11649,16 +11649,16 @@
   }
  },
  "equip/machado_anao": {
-  "md5": "500e0f59e8694f29003dee2cd62d871a",
+  "md5": "61084b62ec31b15c219fa718e010e9cc",
   "low": {
-   "idle_down": 42.0,
-   "idle_down_left": 39.0,
-   "idle_left": 39.0,
-   "idle_up_left": 33.0,
-   "idle_up": 37.0,
-   "idle_up_right": 39.0,
-   "idle_right": 43.0,
-   "idle_down_right": 43.0
+   "idle_down": 42,
+   "idle_down_left": 39,
+   "idle_left": 39,
+   "idle_up_left": 33,
+   "idle_up": 37,
+   "idle_up_right": 39,
+   "idle_right": 43,
+   "idle_down_right": 43
   }
  },
  "equip/machado_brennan": {
@@ -11674,28 +11674,28 @@
   }
  },
  "equip/machado_cauri": {
-  "md5": "258e966bb0450979b1cb797fa6e91cf3",
+  "md5": "e50ef0ece3edb56112b69e3225300a1b",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up": 61.0,
-   "idle_up_right": 63.0,
-   "idle_right": 68.0,
-   "idle_down_right": 68.0
+   "idle_down": 66,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up": 61,
+   "idle_up_right": 63,
+   "idle_right": 68,
+   "idle_down_right": 68
   }
  },
  "equip/machado_dude": {
-  "md5": "670397c56fb161684a5b7ba82c4ae4cb",
+  "md5": "16adc6c19f98a1423c91e57676d1bc1a",
   "low": {
-   "idle_down": 66.0,
-   "idle_down_left": 64.0,
-   "idle_left": 64.0,
-   "idle_up_left": 58.0,
-   "idle_up": 61.0,
-   "idle_up_right": 63.0,
-   "idle_right": 67.0,
-   "idle_down_right": 67.0
+   "idle_down": 66,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 58,
+   "idle_up": 61,
+   "idle_up_right": 63,
+   "idle_right": 67,
+   "idle_down_right": 67
   }
  },
  "equip/machado_ferrugem": {
@@ -11874,16 +11874,16 @@
   }
  },
  "equip/machado_mage": {
-  "md5": "512de4b4d0e9eb1e652a30f2dfe322b3",
+  "md5": "90a18820a67d43a8f7db3a030ceb8624",
   "low": {
-   "idle_down": 65.0,
-   "idle_down_left": 63.0,
-   "idle_left": 63.0,
-   "idle_up_left": 57.0,
-   "idle_up": 60.0,
-   "idle_up_right": 62.0,
-   "idle_right": 66.0,
-   "idle_down_right": 66.0
+   "idle_down": 65,
+   "idle_down_left": 63,
+   "idle_left": 63,
+   "idle_up_left": 57,
+   "idle_up": 60,
+   "idle_up_right": 62,
+   "idle_right": 66,
+   "idle_down_right": 66
   }
  },
  "equip/machado_marechal": {

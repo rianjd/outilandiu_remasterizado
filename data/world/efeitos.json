@@ -88,6 +88,13 @@
 			"pausa": 0.05,
 			"estica": [1.06, 0.96, 0.16]
 		},
+		"golpe_critico": {
+			"pausa": 0.12,
+			"estica": [1.12, 0.92, 0.2],
+			"treme": {"px": 3.4, "s": 0.3},
+			"coice": 5.0,
+			"tela": {"cor": "#fff1d0", "a": 0.09, "s": 0.22}
+		},
 		"acerto": {
 			"particulas": [
 				{"tipo": "risco", "n": 6, "cor": ["#fff8e2", "#ffe7ae", "#f3c274"], "tam": [9, 16], "vel": [150, 280], "leque": 130, "freio": 5, "vida": [0.16, 0.26], "frente": true, "grosso": 2, "adiante": [7, 11]},
@@ -271,6 +278,13 @@
 				{"tipo": "anel", "n": 1, "fixo": true, "cor": ["#e0f6f2"], "tam": [3, 16], "oval": 0.4, "vida": 0.45, "a": 0.6, "espera": 0.12}
 			],
 			"estica": [1.12, 0.86, 0.26]
-		}
+		},
+		"esp_soco": {"particulas": [{"tipo": "risco", "n": 11, "cor": ["#fff8e2", "#ffe7ae", "#f3c274"], "tam": [10, 20], "vel": [170, 340], "leque": 70, "freio": 5, "vida": [0.16, 0.3], "frente": true, "grosso": 2, "adiante": [12, 18]}, {"tipo": "anel", "n": 1, "fixo": true, "cor": ["#fff1d0"], "tam": [3, 15], "oval": 0.9, "vida": 0.2, "a": 0.7, "adiante": 18}, {"tipo": "nuvem", "cor": "chao", "n": 5, "tam": [2, 4], "vel": [20, 80], "leque": 360, "sobe": [4, 12], "freio": 5, "vida": [0.4, 0.7], "achata": 0.5, "larg": [5, 2], "alt": 0.0}], "treme": {"px": 2.0, "s": 0.2}, "coice": 3.0},
+		"esp_cabeca": {"particulas": [{"tipo": "risco", "n": 8, "cor": ["#fff8e2", "#ffe7ae", "#f3c274"], "tam": [6, 13], "vel": [170, 340], "leque": 120, "freio": 5, "vida": [0.16, 0.3], "frente": true, "grosso": 2, "adiante": [12, 18]}, {"tipo": "anel", "n": 1, "fixo": true, "cor": ["#fff1d0"], "tam": [2, 11], "oval": 0.9, "vida": 0.18, "a": 0.7, "adiante": 12}, {"tipo": "nuvem", "cor": "chao", "n": 9, "tam": [2, 4], "vel": [20, 80], "leque": 360, "sobe": [4, 12], "freio": 5, "vida": [0.4, 0.7], "achata": 0.5, "larg": [7, 2], "alt": 0.0}], "treme": {"px": 2.4, "s": 0.24}, "coice": 3.5},
+		"esp_fluxo": {"particulas": [{"tipo": "risco", "n": 12, "cor": "tema", "tam": [12, 24], "vel": [200, 400], "leque": 60, "freio": 5, "vida": [0.16, 0.3], "frente": true, "grosso": 2, "adiante": [12, 18]}, {"tipo": "anel", "n": 1, "fixo": true, "cor": "tema", "tam": [4, 24], "oval": 0.85, "vida": 0.28, "a": 0.8, "adiante": 18}, {"tipo": "anel", "n": 1, "fixo": true, "cor": "tema", "tam": [3, 16], "oval": 0.85, "vida": 0.26, "a": 0.6, "adiante": 26, "espera": 0.06}, {"tipo": "lasca", "n": 10, "cor": "tema", "tam": [1, 2], "vel": [60, 170], "leque": 70, "sobe": [10, 50], "grav": 60, "vida": [0.4, 0.7], "adiante": 14}], "treme": {"px": 1.8, "s": 0.2}, "coice": 2.5},
+		"esp_giro": {"particulas": [{"tipo": "anel", "n": 1, "fixo": true, "cor": "tema", "tam": [10, 33], "oval": 0.5, "vida": 0.3, "a": 0.75, "alt": 0.25}, {"tipo": "risco", "n": 14, "cor": "tema", "tam": [7, 14], "vel": [110, 210], "leque": 360, "freio": 5, "vida": [0.18, 0.32], "achata": 0.6, "alt": 0.25}, {"tipo": "nuvem", "cor": "chao", "n": 10, "tam": [2, 4], "vel": [20, 80], "leque": 360, "sobe": [4, 12], "freio": 5, "vida": [0.4, 0.7], "achata": 0.5, "larg": [12, 5], "alt": 0.0}], "treme": {"px": 1.6, "s": 0.24}},
+		"estado_tonto": {"particulas": [{"tipo": "lasca", "n": 2, "cor": ["#ffe7ae", "#fff8e2"], "tam": [1, 2], "vel": [8, 22], "leque": 360, "sobe": [6, 14], "grav": 20, "vida": [0.35, 0.55], "larg": [8, 2], "frente": true}]},
+		"estado_sangra": {"particulas": [{"tipo": "lasca", "n": 2, "cor": "materia", "tam": [1, 2], "vel": [4, 18], "leque": 360, "sobe": [4, 16], "grav": 220, "vida": [0.35, 0.55], "larg": [4, 3], "alt": 0.5}]},
+		"estado_raiva": {"particulas": [{"tipo": "risco", "n": 3, "cor": ["#e8604a", "#f3a274"], "tam": [3, 6], "vel": [25, 50], "leque": 60, "rumo": 0, "freio": 3, "vida": [0.2, 0.32], "larg": [6, 1], "frente": true}]}
 	}
 }

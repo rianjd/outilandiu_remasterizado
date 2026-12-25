@@ -198,7 +198,7 @@ layout_mode = 2
 tooltip_text = "Poção de vida"
 script = ExtResource("4_slot")
 icon = ExtResource("9_potion")
-key_text = "E"
+key_text = "C"
 count = 0
 
 [node name="InteractHint" type="Label" parent="."]

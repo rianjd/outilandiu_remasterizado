@@ -97,7 +97,7 @@
 		{"ponto": 17, "povo": "human", "tipo": "conquista", "gatilho": "talk", "quando": {"talk_days_min": 3}, "valor": 4, "vale": "pessoa", "cada": "vida"},
 		{"ponto": 19, "povo": "dwarf", "tipo": "ofende", "gatilho": "pechinchou", "quando": {"como": "ofende", "mestre": true}, "valor": -1, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 20, "povo": "dwarf", "tipo": "conquista", "gatilho": "helped", "quando": {"cobrou": false}, "valor": 4, "vale": "pessoa", "cada": "dia"},
-		{"ponto": 22, "povo": "mage", "tipo": "ofende", "gatilho": "action", "quando": {"action": ["fireball", "spell_2"], "em_vila": true, "threat_nearby": false}, "valor": -2, "vale": "povo", "cada": "dia", "gesto": "olha", "diz": "Na rua, os magos param e olham para a sua mão."},
+		{"ponto": 22, "povo": "mage", "tipo": "ofende", "gatilho": "action", "quando": {"action": ["fireball"], "em_vila": true, "threat_nearby": false}, "valor": -2, "vale": "povo", "cada": "dia", "gesto": "olha", "diz": "Na rua, os magos param e olham para a sua mão."},
 		{"ponto": 23, "povo": "mage", "tipo": "conquista", "gatilho": "asked_flux", "quando": {}, "valor": 3, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 25, "povo": "fairy", "tipo": "ofende", "gatilho": "visto", "quando": {"arma": true, "em_vila": true}, "valor": -1, "vale": "pessoa", "cada": "dia", "gesto": "afasta", "diz": "As luzes da praça se afastam da sua arma."},
 		{"ponto": 26, "povo": "fairy", "tipo": "conquista", "gatilho": "presente", "quando": {"lugar": true}, "valor": 4, "vale": "povo", "cada": "dia"},

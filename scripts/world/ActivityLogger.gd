@@ -16,7 +16,7 @@ var _inv := {}
 var _money := 0
 var _equip := {}
 var _spells: Array = []
-var _slots: Array = []
+var _spell := ""
 var _hp := -1.0
 var _level := -1
 var _place := ""
@@ -51,7 +51,7 @@ func _snapshot() -> void:
 	_inv = (player.inventory as Dictionary).duplicate()
 	_equip = (player.equip as Dictionary).duplicate()
 	_spells = GameData.player_spells.duplicate()
-	_slots = GameData.player_spell_slots.duplicate()
+	_spell = GameData.player_spell
 	_level = int(player.level)
 	_hp = float(player.get("health")) if player.get("health") != null else -1.0
 	_money = int(player.get("money")) if player.get("money") != null else GameData.player_money
@@ -184,12 +184,9 @@ func _poll_spells() -> void:
 		if not sp in _spells:
 			PlayerLog.add("spell_learned", {"spell": str(sp)})
 	_spells = GameData.player_spells.duplicate()
-	var slots: Array = GameData.player_spell_slots
-	for i in slots.size():
-		var old := str(_slots[i]) if i < _slots.size() else ""
-		if str(slots[i]) != old and str(slots[i]) != "":
-			PlayerLog.add("spell_slot", {"spell": str(slots[i]), "button": ["X", "C"][i] if i < 2 else str(i)})
-	_slots = slots.duplicate()
+	if GameData.player_spell != _spell and GameData.player_spell != "":
+		PlayerLog.add("spell_slot", {"spell": GameData.player_spell, "button": "X"})
+	_spell = GameData.player_spell
 	var lvl := int(player.level)
 	if lvl > _level:
 		for lv in range(_level + 1, lvl + 1):

@@ -5,7 +5,8 @@ extends Node
 
 const CLAREIRA := Vector2(48690, 17422)
 const TOMADAS := {"dash": 150, "corre": 170, "vazio": 80, "acerta": 150, "morte": 120, "magia": 150, "dano": 130,
-	"arvore": 190, "ogro": 190, "agua": 170, "nivel": 90, "freia": 330}
+	"arvore": 190, "ogro": 190, "agua": 170, "nivel": 90, "freia": 330,
+	"esp_dude": 120, "esp_anao": 130, "esp_mage": 120, "esp_salino": 170, "esp_cauri": 130}
 
 var world: Node2D
 var player: Player
@@ -93,13 +94,20 @@ func _grava(nome: String) -> void:
 	player.can_dodge = true
 	player.direction = "right"
 	player.facing_h = "right"
-	if has_method("_arma_" + nome):
+	if nome.begins_with("esp_"):
+		_veste(nome.trim_prefix("esp_"), [])
+		for d in ([Vector2(34, 0), Vector2(-30, 8), Vector2(6, -30)] if nome == "esp_salino" else [Vector2(36, 0)]):
+			_bicho("goblin", d, 8.0)
+	elif has_method("_arma_" + nome):
 		await call("_arma_" + nome)
 	player.get_node("Camera2D").reset_smoothing()
 	for i in 20: await get_tree().process_frame
 	print("TOMADA ", nome, " ", TOMADAS[nome])
 	for i in TOMADAS[nome]:
-		call("_" + nome, i)
+		if nome.begins_with("esp_"):
+			_esp(i)
+		else:
+			call("_" + nome, i)
 		SpeechBubble.hide_all_outside(null)
 		_capa.visible = false
 		await get_tree().process_frame
@@ -120,6 +128,15 @@ func _anda(a: String) -> void:
 		Input.action_release(x)
 	if a != "":
 		Input.action_press(a)
+
+# O especial do povo: os goblins só começam a agir depois do golpe
+func _esp(i: int) -> void:
+	if i == 25:
+		player.especial_left = 0.0
+		player._especial(Especial.de(player.species), Vector2.RIGHT)
+	elif i == 26:
+		for b in _bichos:
+			b.set_physics_process(true)
 
 func _dash(i: int) -> void:
 	match i:

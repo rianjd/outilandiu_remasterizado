@@ -951,6 +951,15 @@ def pose_run8(i, rig=None):
             "arm_r": (55 * c, 22), "bob": 1.04 if i % 4 else 0.0, "lean": 12, "elbow": 50}
 
 
+def flux_glow(r):
+    """Luz do Fluxo entre as mãos, do tamanho r."""
+    def fn(rig):
+        c = add(_lerp(rig.hands[-1], rig.hands[1], 0.5), (0, 0, 1.4))
+        rig.ellipsoid(c, (r, r, r), ((127, 227, 240), (76, 178, 214)), bias=2.6, outline=False, shade=False, group="fluxo")
+        rig.ellipsoid(c, (r * 0.55,) * 3, ((236, 255, 255),) * 2, bias=3.2, outline=False, shade=False, group="fluxo2")
+    return fn
+
+
 DASH = [  # arrancada e esticado: tronco bem à frente, braços para trás
     {"leg_l": (2.6, 0.8), "leg_r": (-3.4, 0.6), "knee_l": 1.0, "knee_r": 0.3,
      "arm_l": (-55, 32), "arm_r": (-55, 32), "elbow": 15, "bob": 0.4, "lean": 24},
@@ -979,6 +988,58 @@ def pose_freia(i, rig=None):
     a = math.radians(-resto["lean"])
     chao = lambda z: (z, (1.2 - z * math.sin(a)) / math.cos(a) - 1.2)     # o tronco inclina, o pé não sai do chão
     return dict(resto, leg_l=chao(zf), leg_r=chao(zt), knee_l=kf, knee_r=kt)
+
+
+def _planta(p):
+    """Pés no chão com o tronco inclinado: leg_l e leg_r são só o passo."""
+    a = math.radians(-p.get("lean", 0))
+    return dict(p, **{k: (p[k], (1.2 - p[k] * math.sin(a)) / math.cos(a) - 1.2) for k in ("leg_l", "leg_r")})
+
+
+# Especial de cada povo (tecla E; o que faz está em data/world/especiais.json), em 6 quadros:
+# recolhe, segura, sai, ACERTA, acompanha, volta. Exagerado de propósito: é o golpe crítico.
+GUARDA = (0.15, 0.9, -0.45)            # a arma fica para trás e para cima: quem bate é o corpo
+ESPECIAL = {
+    "dude": [   # soco forte: o braço vai todo atrás, o corpo torce e o punho atravessa
+        {"arm_r": (-45, 26), "elbow_r": 40, "arm_l": (50, 20), "lean": -8, "bob": -0.6, "leg_l": 1.6, "leg_r": -1.4, "twist": -20},
+        {"arm_r": (-82, 34), "elbow_r": 55, "arm_l": (72, 24), "lean": -17, "bob": -1.8, "leg_l": 2.2, "leg_r": -2.4, "knee_l": 0.8, "knee_r": 1.4, "twist": -38},
+        {"arm_r": (86, 8), "arm_l": (-20, 30), "lean": 8, "bob": -0.8, "leg_l": 3.6, "leg_r": -2.8, "twist": 25},
+        {"arm_r": (112, 0), "arm_l": (-58, 36), "lean": 15, "bob": -1.4, "leg_l": 4.6, "leg_r": -3.8, "knee_l": 1.6, "twist": 62, "ahead": {"arm_r": (112, -34), "twist": 74}},
+        {"arm_r": (100, -14), "arm_l": (-46, 34), "lean": 13, "bob": -1.2, "leg_l": 4.2, "leg_r": -3.4, "knee_l": 1.4, "twist": 58, "ahead": {"arm_r": (100, -44), "twist": 70}},
+        {"arm_r": (34, 12), "arm_l": (-10, 18), "lean": 6, "bob": -0.5, "leg_l": 2.2, "leg_r": -1.8, "twist": 12}],
+    "anao": [   # cabeçada: arqueia para trás e desce a testa
+        {"arm_r": (20, 34), "arm_l": (20, 34), "elbow": 40, "lean": -10, "bob": -0.4, "leg_l": 1.6, "leg_r": -1.2},
+        {"arm_r": (38, 56), "arm_l": (38, 56), "elbow": 50, "lean": -24, "bob": -1.2, "leg_l": 2.4, "leg_r": -1.8, "knee_r": 1.4},
+        {"arm_r": (-30, 44), "arm_l": (-30, 44), "lean": 18, "bob": -0.6, "leg_l": 3.4, "leg_r": -2.4},
+        {"arm_r": (-74, 44), "arm_l": (-74, 44), "lean": 32, "bob": -1.0, "leg_l": 4.2, "leg_r": -3.2, "knee_l": 1.8},
+        {"arm_r": (-60, 40), "arm_l": (-60, 40), "lean": 27, "bob": -1.0, "leg_l": 4.0, "leg_r": -3.0, "knee_l": 1.6},
+        {"arm_r": (-16, 24), "arm_l": (-16, 24), "lean": 12, "bob": -0.6, "leg_l": 2.0, "leg_r": -1.6}],
+    "mage": [   # soco com Fluxo: junta as mãos no quadril e empurra com as duas
+        {"arm_r": (-20, 14), "arm_l": (20, -10), "elbow": 40, "lean": -4, "bob": -0.8, "leg_l": 1.4, "leg_r": -1.4, "fx": [flux_glow(1.1)]},
+        {"arm_r": (-48, 10), "arm_l": (4, -26), "elbow": 55, "lean": -13, "bob": -2.0, "leg_l": 2.0, "leg_r": -2.4, "knee_l": 0.8, "knee_r": 1.4, "twist": -36, "fx": [flux_glow(2.0)]},
+        {"arm_r": (64, -6), "arm_l": (64, -6), "lean": 8, "bob": -1.0, "leg_l": 3.2, "leg_r": -2.6, "fx": [flux_glow(1.6)]},
+        {"arm_r": (90, -8), "arm_l": (90, -8), "lean": 17, "bob": -1.8, "leg_l": 4.2, "leg_r": -3.6, "knee_l": 1.6, "fx": [flux_glow(2.6)]},
+        {"arm_r": (88, 4), "arm_l": (88, 4), "lean": 12, "bob": -1.6, "leg_l": 4.0, "leg_r": -3.4, "knee_l": 1.4, "fx": [flux_glow(1.2)]},
+        {"arm_r": (36, 12), "arm_l": (36, 12), "lean": 3, "bob": -0.6, "leg_l": 2.0, "leg_r": -1.8}],
+    "salino": [  # giro de cauda: agacha, abre os braços e a cauda varre (o jogo gira o corpo)
+        {"arm_r": (30, 20), "arm_l": (-30, 24), "elbow": 40, "lean": 6, "bob": -1.0, "leg_l": 1.8, "leg_r": -1.4, "twist": -24},
+        {"arm_r": (52, 10), "arm_l": (-46, 30), "elbow": 45, "lean": 16, "bob": -2.4, "leg_l": 2.6, "leg_r": -2.2, "knee_l": 1.4, "knee_r": 1.4, "twist": -40},
+        {"arm_r": (0, 74), "arm_l": (0, 74), "lean": 24, "bob": -2.0, "leg_l": 2.4, "leg_r": -2.4, "knee_l": 1.2, "varre": 1.0},
+        {"arm_r": (-10, 84), "arm_l": (-10, 84), "lean": 28, "bob": -2.2, "leg_l": 2.8, "leg_r": -2.8, "knee_l": 1.4, "varre": 1.0},
+        {"arm_r": (-10, 70), "arm_l": (-10, 70), "lean": 20, "bob": -1.8, "leg_l": 2.6, "leg_r": -2.4, "knee_l": 1.0, "varre": 0.8},
+        {"arm_r": (0, 34), "arm_l": (0, 34), "lean": 8, "bob": -0.8, "leg_l": 1.6, "leg_r": -1.4, "varre": 0.3}],
+    "cauri": [  # chifrada: baixa a cabeça, avança rente e joga para cima
+        {"arm_r": (-24, 26), "arm_l": (-24, 26), "lean": 16, "bob": -0.8, "leg_l": 1.4, "leg_r": -1.8},
+        {"arm_r": (-52, 34), "arm_l": (-52, 34), "lean": 38, "bob": -2.4, "leg_l": 2.4, "leg_r": -3.0, "knee_l": 1.6, "knee_r": 1.0},
+        {"arm_r": (-70, 38), "arm_l": (-70, 38), "lean": 42, "bob": -2.0, "leg_l": 4.0, "leg_r": -3.6, "knee_l": 1.6},
+        {"arm_r": (-30, 62), "arm_l": (-30, 62), "lean": -16, "bob": 0.6, "leg_l": 3.4, "leg_r": -2.6},
+        {"arm_r": (-14, 52), "arm_l": (-14, 52), "lean": -20, "bob": 0.4, "leg_l": 3.2, "leg_r": -2.4},
+        {"arm_r": (-4, 24), "arm_l": (-4, 24), "lean": -4, "bob": -0.2, "leg_l": 1.8, "leg_r": -1.4}],
+}
+
+
+def pose_especial(sid):
+    return lambda i, rig=None: _planta(dict(ESPECIAL[sid][i], blade=GUARDA, staff=(0.12, 1.0, 0.1), tool=GUARDA))
 
 
 def pose_fly6(i, rig=None):
@@ -1260,7 +1321,8 @@ def _strike(steps, i):
 STRIKE = {"frames": 6, "times": [0.75, 0.85, 0.4, 0.9, 0.5, 0.6], "hit": 3}
 STAB = {"frames": 6, "times": [0.4, 0.6, 0.5, 1.1, 0.7, 0.7], "hit": 2}       # estocada: acerta ao esticar
 BOW = {"frames": 6, "times": [0.5, 0.5, 0.5, 0.5, 1.0, 1.0], "hit": 4}     # os 4 de antes tinham 1 cada e a flecha saía no 3º: aos mesmos 0,2 s
-TIMING = {"attack_bow": BOW, "attack": STRIKE, "attack_sword": STRIKE, "attack_staff": STRIKE, "chop": STRIKE, "attack_dagger": STAB}
+CRITICO = {"frames": 6, "times": [0.7, 2.0, 0.4, 1.9, 0.9, 0.8], "hit": 3}  # segura antes, e o acerto fica
+TIMING = {"especial": CRITICO, "attack_bow": BOW, "attack": STRIKE, "attack_sword": STRIKE, "attack_staff": STRIKE, "chop": STRIKE, "attack_dagger": STAB}
 
 
 PUNCH_AHEAD = {"arm_r": (88, -45), "twist": 60}   # ombro gira e o braço cruza: o punho passa do corpo
@@ -1750,7 +1812,7 @@ GARMENTS["saiote"] = dict(arc=(0, 360), top="waist", hem=0.5, rt=0.9, rh=1.12, w
 # gorro colocado = manto de ceifador: até o chão, abre embaixo, capuz unido aos ombros,
 # ponta caída para trás e o alto do rosto na sombra
 GARMENTS["capuz_gorro"] = dict(GARMENTS["capuz"], hood="up", hem=0.12, rh=1.4, folds=12, reaper=True)
-CLOTH_N = {"idle": 2, "walk": 6, "run": 8, "dash": 2, "freia": 4, "attack": 6, "hurt": 2, "swim": 4, "chop": 6, "plant": 4}
+CLOTH_N = {"especial": 6, "idle": 2, "walk": 6, "run": 8, "dash": 2, "freia": 4, "attack": 6, "hurt": 2, "swim": 4, "chop": 6, "plant": 4}
 
 
 def cloth_motion(action, i, n=None):
@@ -3529,7 +3591,8 @@ def fin_ears(rig, pose):
 def shark_tail(rig, pose):
     o, pal = rig.o, rig.o["pal"]
     root = (0, 5.4 + pose.get("bob", 0.0), -o["torso"][2] * 0.7)
-    pts = chain(rig, pose, root, 5, 1.35, lambda k: -16 - 12 * k, lambda k: -44 + 12 * k)
+    v = pose.get("varre", 0.0)       # especial: a cauda estica rente ao chão
+    pts = chain(rig, pose, root, 5, 1.35 + 0.6 * v, lambda k: -16 - 12 * k, lambda k: (-44 + 12 * k) * (1 - v) - 22 * v)
     rig.tube(pts, [1.6, 1.45, 1.2, 0.95, 0.75, 0.6], pal["skin"], bias=-0.3, group="tail")
     d = _norm(add(pts[-1], mul(pts[-2], -1)))
     up = _norm(add((0, 1, 0), mul(d, 0.6)))
@@ -4889,6 +4952,10 @@ def body_id(species, stage, element):
     return out
 
 
+for _sid in ESPECIAL:
+    SPECIES[_sid]["especial"] = pose_especial(_sid)
+
+
 def species_actions(spec):
     """(ação, quadros, fps, loop, pose) de cada linha da folha do corpo."""
     acts = [("idle", 2, 2, True, lambda i, rig: pose_idle(i)),
@@ -4915,6 +4982,8 @@ def species_actions(spec):
         acts += [("chop", 6, 10, False, pose_chop), ("plant", 4, 7, False, pose_plant)]
         acts += [("swim", 4, 6, True, pose_swim), ("swim_idle", 2, 3, True, pose_swim_idle)]
     acts.append(("hurt", 2, 10, False, pose_hurt))
+    if "especial" in spec:
+        acts.append(("especial", 6, 12, False, spec["especial"]))
     own = spec.get("poses", {})       # jeito próprio do povo: mesma linha, mesmos quadros, outra pose
     tempo = spec.get("linhas", {})     # quadros e fps próprios da linha: {ação: (quadros, fps)}
     return [(a, *tempo.get(a, (n, fps)), loop, own.get(a, fn)) for a, n, fps, loop, fn in acts]

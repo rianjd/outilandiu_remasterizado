@@ -27,6 +27,7 @@ const ACTION_FALLBACK := {
 	"run": "walk",         # sem folha de correr: anda
 	"swim_idle": "idle",
 	"cast": "attack",
+	"especial": "attack",
 	"attack": "idle",
 	"hurt": "idle",
 	"freia": "idle",

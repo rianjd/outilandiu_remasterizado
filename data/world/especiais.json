@@ -1,0 +1,29 @@
+{
+	"_nota": [
+		"O ataque especial de cada povo, na tecla E (scripts/world/Especial.gd; docs/systems/ESPECIAIS.md).",
+		"regra: igual para todos. custo = fôlego; espera = s até poder usar de novo; chefe = quanto do tempo de um estado pega em chefe.",
+		"povos: forma frente (leque de `abre` graus) ou volta (em torno; não pega morador que não está brigando). alcance em px a partir do centro do corpo.",
+		"  mult = parte do ataque; avanca = px que o corpo anda no bote; gira = s da volta completa. O desenho e o tempo do acerto são os da linha `especial` da folha do povo.",
+		"  empurra = px que joga o alvo; estado = o que fica no alvo; guarda = quem usa recebe `mult` do dano por `s`; magia = preço do próximo feitiço; efeito e cor = efeitos.json.",
+		"estados: para = não age; deita = cai e levanta; mira = só enxerga quem provocou; tique e dano = perde `dano` do ataque a cada `tique` s; efeito a cada `cada` s."
+	],
+	"regra": {"custo": 35, "espera": 5.0, "chefe": 0.35},
+	"povos": {
+		"dude": {"nome": "Soco forte", "forma": "frente", "abre": 80, "alcance": 27, "mult": 1.6, "avanca": 7, "empurra": 14,
+			"estado": {"tipo": "atordoa", "s": 0.6}, "efeito": "esp_soco"},
+		"anao": {"nome": "Cabeçada", "forma": "frente", "abre": 90, "alcance": 21, "mult": 1.7, "avanca": 16, "empurra": 6,
+			"estado": {"tipo": "derruba", "s": 1.0}, "efeito": "esp_cabeca"},
+		"mage": {"nome": "Soco com Fluxo", "forma": "frente", "abre": 80, "alcance": 28, "mult": 1.3, "avanca": 4, "empurra": 48,
+			"magia": 0.5, "efeito": "esp_fluxo", "cor": "#7fe3f0"},
+		"salino": {"nome": "Giro de cauda", "forma": "volta", "alcance": 33, "mult": 1.1, "gira": 0.4, "empurra": 12,
+			"estado": {"tipo": "sangra", "s": 3.0}, "efeito": "esp_giro", "cor": "#a8e4e8"},
+		"cauri": {"nome": "Cabeçada com o chifre", "forma": "frente", "abre": 90, "alcance": 25, "mult": 1.4, "avanca": 18, "empurra": 10,
+			"estado": {"tipo": "provoca", "s": 0.8}, "guarda": {"mult": 0.5, "s": 0.8}, "efeito": "esp_cabeca"}
+	},
+	"estados": {
+		"atordoa": {"para": true, "efeito": "estado_tonto", "cada": 0.2},
+		"derruba": {"para": true, "deita": true, "efeito": "estado_tonto", "cada": 0.2},
+		"sangra": {"tique": 0.6, "dano": 0.12, "efeito": "estado_sangra", "cada": 0.3},
+		"provoca": {"mira": true, "efeito": "estado_raiva", "cada": 0.3}
+	}
+}

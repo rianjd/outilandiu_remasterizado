@@ -203,10 +203,11 @@ func refresh() -> void:
 	SpriteLibrary.set_layers(_preview, SpeciesConfig.layer_ids(player.species, player.stage, player.element, player.equip, GameData.player_folha(), GameData.player_look))
 	Aparencia.pinta(_preview, player.species, GameData.player_look)
 
-# ─── Magia: grimório, runas e o feitiço de cada botão ────────────────────────
+# ─── Magia: grimório, runas e o feitiço do X ────────────────────────
 var _grimoire_l: Label
 var _rune_l: Array = []
-var _spell_rows: Array = []      # [{label, button}] por botão (X, C)
+var _spell_l: Label
+var _spell_btn: Button
 var _magic_box: Control
 
 func _build_magic(parent: Control) -> void:
@@ -240,26 +241,16 @@ func _build_magic(parent: Control) -> void:
 		runes.add_child(box)
 		_rune_l.append(l)
 
-	# direita: feitiço escolhido para cada botão
+	# direita: o feitiço escolhido
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cols.add_child(right)
-	for b in SpellConfig.BUTTONS:
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 8)
-		right.add_child(h)
-		var key := Label.new()
-		key.text = ["X", "C"][b]
-		key.theme_type_variation = &"MutedLabel"
-		h.add_child(key)
-		var l := Label.new()
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(l)
-		var btn := Button.new()
-		btn.text = "Trocar"
-		btn.pressed.connect(_cycle_spell.bind(b))
-		h.add_child(btn)
-		_spell_rows.append({"label": l, "button": btn})
+	_spell_l = _slot_line(right, "X")
+	_spell_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_spell_btn = Button.new()
+	_spell_btn.text = "Trocar"
+	_spell_btn.pressed.connect(_cycle_spell)
+	_spell_l.add_sibling(_spell_btn)
 
 func _slot_line(parent: Control, title: String) -> Label:
 	var h := HBoxContainer.new()
@@ -273,11 +264,10 @@ func _slot_line(parent: Control, title: String) -> Label:
 	h.add_child(l)
 	return l
 
-# Botão X/C: passa pelos feitiços conhecidos (e vazio)
-func _cycle_spell(b: int) -> void:
+# Passa pelos feitiços conhecidos (e vazio)
+func _cycle_spell() -> void:
 	var cycle := [""] + GameData.player_spells
-	var cur := str(GameData.player_spell_slots[b])
-	GameData.player_spell_slots[b] = cycle[(cycle.find(cur) + 1) % cycle.size()]
+	GameData.player_spell = cycle[(cycle.find(GameData.player_spell) + 1) % cycle.size()]
 	player.equipment_changed.emit()
 	refresh()
 
@@ -289,14 +279,9 @@ func _refresh_magic() -> void:
 		_rune_l[i].text = ItemConfig.item_name(id) if id != 0 else "Runa %d\nvazia" % (i + 1)
 	var fixed := SpeciesConfig.magic(player.species) == "element"   # fada/dragão: só o básico
 	var learns := SpeciesConfig.magic(player.species) != ""
-	for b in _spell_rows.size():
-		var r: Dictionary = _spell_rows[b]
-		var sid := player.spell_for_button(b)
-		if not learns:
-			r.label.text = "%s não usa magia" % SpeciesConfig.display_name(player.species)
-		else:
-			r.label.text = SpellConfig.spell_name(sid) if sid != "" else "—"
-		r.button.disabled = fixed or not learns or GameData.player_spells.is_empty()
+	_spell_l.text = SpellConfig.spell_name(player.active_spell()) if learns \
+		else "%s não usa magia" % SpeciesConfig.display_name(player.species)
+	_spell_btn.disabled = fixed or not learns or GameData.player_spells.is_empty()
 
 func _process(delta: float) -> void:
 	if not visible or _preview.sprite_frames == null:

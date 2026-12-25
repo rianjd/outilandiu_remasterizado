@@ -60,7 +60,7 @@ var player_equip: Dictionary = {}           # espaço ("weapon", "armor"...) -> 
 var player_village: String = "brasa"        # onde nasceu (define o elemento)
 var player_element: String = "fogo"
 var player_spells: Array = ["bola_fogo"]    # feitiços conhecidos (grimório): ids de SpellConfig
-var player_spell_slots: Array = ["bola_fogo", ""]   # feitiço escolhido para cada botão (X, C)
+var player_spell: String = "bola_fogo"       # feitiço escolhido para o X ("" = nenhum)
 var player_runes: Array = [0, 0, 0]          # espaços de runa (ids de item; 0 = vazio)
 var player_grimoire: int = 0                 # grimório equipado (id de item; 0 = nenhum)
 var playtime: float = 0.0          # segundos
@@ -124,7 +124,7 @@ func new_game(slot: int, hero_name: String, species: String, village: String = "
 	player_element    = VillageConfig.element_of(village)
 	# quem usa magia já nasce sabendo a do seu elemento
 	player_spells     = SpeciesConfig.starting_spells(species, player_element)
-	player_spell_slots = default_slots(player_spells)
+	player_spell      = first_spell(player_spells)
 	player_runes      = [0, 0, 0]
 	player_grimoire   = 0
 	for gear_slot in player_equip:
@@ -212,7 +212,7 @@ func to_dict() -> Dictionary:
 		"village": player_village,
 		"element": player_element,
 		"spells": player_spells,
-		"spell_slots": player_spell_slots,
+		"spell": player_spell,
 		"runes": player_runes,
 		"grimoire": player_grimoire,
 		"playtime": playtime,
@@ -282,12 +282,11 @@ func apply_dict(d: Dictionary) -> void:
 		player_spells = SpellConfig.migrate(spells)
 	else:
 		player_spells = SpeciesConfig.starting_spells(player_species, player_element)
-	var slots = d.get("spell_slots")
-	player_spell_slots = default_slots(player_spells)
-	if slots is Array:
-		for i in mini(slots.size(), SpellConfig.BUTTONS):
-			var sid := str(slots[i])
-			player_spell_slots[i] = sid if player_spells.has(sid) else ""
+	if d.has("spell"):
+		player_spell = str(d.spell) if player_spells.has(str(d.spell)) else ""
+	else:                       # save de quando eram dois botões (X e C): fica o do X
+		var antes = d.get("spell_slots")
+		player_spell = first_spell(antes.filter(func(s): return player_spells.has(s)) if antes is Array else player_spells)
 	var runes = d.get("runes")
 	player_runes = [0, 0, 0]
 	if runes is Array:
@@ -368,18 +367,13 @@ func read_equip(raw, species: String) -> Dictionary:
 			out[str(slot)] = id
 	return out
 
-# Botões de feitiço: o 1º recebe o primeiro feitiço conhecido, o 2º o segundo
-static func default_slots(spells: Array) -> Array:
-	var out := []
-	for i in SpellConfig.BUTTONS:
-		out.append(str(spells[i]) if i < spells.size() else "")
-	return out
+static func first_spell(spells: Array) -> String:
+	return str(spells[0]) if not spells.is_empty() else ""
 
-# Aprende um feitiço (grimório) e põe num botão vazio
+# Aprende um feitiço (grimório); vai para o X se não havia nenhum escolhido
 func learn_spell(id: String) -> void:
 	if not SpellConfig.exists(id) or player_spells.has(id):
 		return
 	player_spells.append(id)
-	var i := player_spell_slots.find("")
-	if i >= 0:
-		player_spell_slots[i] = id
+	if player_spell == "":
+		player_spell = id

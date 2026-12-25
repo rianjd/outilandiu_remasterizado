@@ -333,7 +333,7 @@ func _arma_ogro() -> void:
 	_veste("mage", [114], 5)
 	player.power = 80.0
 	player.stamina_percentage = 100.0
-	GameData.player_spell_slots = ["bola_fogo", ""]
+	GameData.player_spell = "bola_fogo"
 	player.global_position = DUNA + Vector2(-70, 0)
 	player._face_now(Vector2.RIGHT)
 	_bicho("ogre", DUNA + Vector2(118, 0))
@@ -341,7 +341,6 @@ func _arma_ogro() -> void:
 func _ogro(i: int) -> void:
 	if i == 0:
 		player.is_attacking = true
-		player._cast_button = 0
 		player._cast_action = "cast_staff"
 		player._play_anim(player._anim("cast_staff"), true)
 		player._charge_glow(true)

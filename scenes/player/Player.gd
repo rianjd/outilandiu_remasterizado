@@ -230,6 +230,8 @@ func body_center() -> Vector2:
 	return global_position + Vector2(0, -body_height / 2.0)
 
 func _process(delta: float) -> void:
+	especial_left = maxf(0.0, especial_left - delta)
+	_guarda_left -= delta
 	if dash_cooldown_left > 0.0:
 		dash_cooldown_left = maxf(0.0, dash_cooldown_left - delta)
 	if stamina_percentage < 100.0:
@@ -276,7 +278,7 @@ func _physics_process(delta: float) -> void:
 	if _desliza(delta):
 		return
 	if is_attacking or is_noc:
-		velocity = Vector2.ZERO
+		velocity = _limit_water(_impulso, delta) if is_attacking and _impulso != Vector2.ZERO else Vector2.ZERO
 		hunger_decay_rate = 1.0
 		move_and_slide()
 		return
@@ -332,9 +334,9 @@ func _handle_actions(input_dir: Vector2) -> void:
 		justice.surrender()               # guardas atrás + ESPAÇO: se rende
 		return
 	if Input.is_action_just_pressed("fireball") and not on_ui:
-		_try_cast(0)
-	elif Input.is_action_just_pressed(SPELL2_ACTION) and not on_ui:
-		_try_cast(1)
+		_try_cast()
+	elif Input.is_action_just_pressed(ESPECIAL_ACTION) and not on_ui:
+		_try_especial()
 	elif on_ui and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) \
 			and (Input.is_action_just_pressed("sword_attack") or Input.is_action_just_pressed("fireball")):
 		pass                              # clique num menu/opção: não ataca (Z/Q no teclado atacam)
@@ -362,6 +364,7 @@ func resume_after_justice() -> void:
 	_bow_charge = false
 	is_dodging = false
 	_dash_t = -1.0
+	_impulso = Vector2.ZERO
 	dash_dir = Vector2.ZERO
 	is_noc = false
 	_charge_glow(false)
@@ -581,6 +584,8 @@ func take_damage(damage: float, from_enemy: Node) -> void:
 		return
 	if take_damage_filter.is_valid() and not take_damage_filter.call(damage):
 		return
+	if _guarda_left > 0.0:
+		damage *= _guarda_mult
 	health -= maxf(0.0, damage - stat_total("defense") / 10.0)
 	health = maxf(0.0, health)
 	health_changed.emit(health, max_health)
@@ -681,36 +686,24 @@ func _on_hunger_tick() -> void:
 # ─── Ataques ──────────────────────────────────────────────────────────────────
 
 # Magia: anão não usa; dragão e fada só o feitiço básico do elemento (botão X);
-# humano e mago usam o feitiço escolhido para cada botão (X e C), do grimório
-const SPELL2_ACTION := "spell_2"
-const SPELL_BUTTON_ACTIONS := ["fireball", SPELL2_ACTION]
-var _cast_button := 0
-
-func can_cast(button: int = -1) -> bool:
-	if SpeciesConfig.magic(species) == "":
-		return false
-	if button < 0:
-		return spell_for_button(0) != "" or spell_for_button(1) != ""
-	return spell_for_button(button) != ""
-
-func spell_for_button(button: int) -> String:
-	if SpeciesConfig.magic(species) == "element":
-		return SpellConfig.basic_for(element) if button == 0 else ""
-	var slots := GameData.player_spell_slots
-	return str(slots[button]) if button < slots.size() and SpellConfig.exists(str(slots[button])) else ""
+# os outros usam o feitiço escolhido no Equipamento, do grimório
+func can_cast() -> bool:
+	return active_spell() != ""
 
 func active_spell() -> String:
-	return spell_for_button(_cast_button)
+	match SpeciesConfig.magic(species):
+		"": return ""
+		"element": return SpellConfig.basic_for(element)
+	return GameData.player_spell if SpellConfig.exists(GameData.player_spell) else ""
 
-func _try_cast(button: int = 0) -> void:
-	if not can_cast(button):
+func _try_cast() -> void:
+	if not can_cast():
 		$ErrorSound.play()
-		var msg := "%s não usa magia" % SpeciesConfig.display_name(species) if not can_cast() \
-			else "Nenhum feitiço neste botão (escolha no Equipamento)"
+		var msg := "%s não usa magia" % SpeciesConfig.display_name(species) if SpeciesConfig.magic(species) == "" \
+			else "Nenhum feitiço escolhido (escolha no Equipamento)"
 		get_tree().call_group("hud", "show_toast", msg)
 		return
-	if stamina_percentage >= FIREBALL_COST:
-		_cast_button = button
+	if stamina_percentage >= custo_magia():
 		_start_charge()
 
 # Nível do feitiço. Hoje: 1, ou 2 quando conjurado pelo cajado.
@@ -782,7 +775,7 @@ func _start_charge() -> void:
 	is_attacking = true
 	is_charging = true
 	charge = 0.0
-	take_stamina(FIREBALL_COST)
+	_paga_magia()
 	_cast_action = "cast_staff" if strike_kind() == "staff" else "cast"
 	_face_now(_mouse_vec())
 	_play_anim(_anim(_cast_action), true)
@@ -814,7 +807,7 @@ func _update_charge(delta: float) -> void:
 	if _bow_charge:
 		if not Input.is_action_pressed("sword_attack"):
 			_release_arrow(v, charge)
-	elif not Input.is_action_pressed(SPELL_BUTTON_ACTIONS[_cast_button]):
+	elif not Input.is_action_pressed("fireball"):
 		_release_spell(v, charge)
 
 # Sopro, raio e feixe: a carga é desenhada em código (cor do feitiço, sempre
@@ -900,8 +893,8 @@ func _shoot_arrow(dir: Vector2 = Vector2.ZERO, k: float = 0.3) -> void:
 func _cast_fireball(dir: Vector2 = Vector2.ZERO, k: float = 0.35, pay: bool = true) -> void:
 	is_attacking = true
 	if pay:
-		take_stamina(FIREBALL_COST)
-	action_used.emit("fireball" if _cast_button == 0 else "spell_2")
+		_paga_magia()
+	action_used.emit("fireball")
 	if dir == Vector2.ZERO:
 		dir = _dir_vector()
 	dir = dir.normalized()
@@ -965,6 +958,80 @@ func strike_kind() -> String:
 func _strike() -> Dictionary:
 	return STRIKES[strike_kind()]
 
+# ─── Especial do povo (E) ─────────────────────────────────────────────────────
+# O que cada um faz está em data/world/especiais.json (Especial)
+const ESPECIAL_ACTION := "especial"
+const ESPECIAL_BOTE := 0.08        # s em que o corpo avança, logo antes de acertar
+var especial_left := 0.0           # s até poder usar de novo
+var _impulso := Vector2.ZERO       # o corpo avança durante o golpe
+var _guarda_left := 0.0            # recebe só _guarda_mult do dano
+var _guarda_mult := 1.0
+var _magia_mult := 1.0             # preço do próximo feitiço
+
+func custo_magia() -> float:
+	return FIREBALL_COST * _magia_mult
+
+func _paga_magia() -> void:
+	take_stamina(custo_magia())
+	_magia_mult = 1.0
+
+func pode_especial() -> bool:
+	return especial_left <= 0.0 and stamina_percentage >= float(Especial.dados().regra.custo)
+
+func _try_especial() -> void:
+	var e := Especial.de(species)
+	if e.is_empty() or not pode_especial():
+		$ErrorSound.play()
+		if e.is_empty():
+			get_tree().call_group("hud", "show_toast", "%s ainda não tem especial" % SpeciesConfig.display_name(species))
+		return
+	_especial(e, _mouse_vec().normalized())
+
+func _especial(e: Dictionary, dir: Vector2) -> void:
+	var regra: Dictionary = Especial.dados().regra
+	is_attacking = true
+	especial_left = float(regra.espera)
+	take_stamina(float(regra.custo))
+	action_used.emit("especial")
+	_face_now(dir)
+	var anim := _anim("especial")
+	var ate_acertar := SpriteLibrary.hit_time(sprite.sprite_frames, anim)
+	var resto := SpriteLibrary.duration(sprite.sprite_frames, anim) - ate_acertar
+	_play_anim(anim, true)
+	$SwordSound.pitch_scale = 0.9
+	$SwordSound.play()
+	if e.has("guarda"):
+		_guarda_left = float(e.guarda.s)
+		_guarda_mult = float(e.guarda.mult)
+	var o := {"dir": dir, "alt": body_height * 0.5}
+	if e.has("cor"):
+		o.cor = Color(e.cor)
+	await get_tree().create_timer(maxf(0.0, ate_acertar - ESPECIAL_BOTE)).timeout
+	if not is_dead and is_attacking:
+		_impulso = dir * float(e.get("avanca", 0.0)) / ESPECIAL_BOTE
+		if e.has("gira"):
+			_gira(float(e.gira))
+			resto = maxf(resto, float(e.gira))
+	await get_tree().create_timer(ESPECIAL_BOTE).timeout
+	_impulso = Vector2.ZERO
+	if not is_dead and is_attacking:             # preso ou morto no meio: não acerta
+		Efeitos.toca(self, str(e.efeito), o)
+		if Especial.bate(self, e, dir, stat_total("attack")) > 0:
+			Efeitos.toca(self, "golpe_critico", {"dir": dir})
+			_magia_mult = float(e.get("magia", _magia_mult))
+	await get_tree().create_timer(resto).timeout
+	$SwordSound.pitch_scale = 1.0
+	is_attacking = false
+
+# Uma volta completa, passando pelas 8 direções
+func _gira(s: float) -> void:
+	var i := SpriteLibrary.DIR_NAMES.find(direction)
+	create_tween().tween_method(func(k: float):
+		var d: String = SpriteLibrary.DIR_NAMES[(i + int(k)) % 8]
+		if is_attacking and not is_dead and d != direction:
+			direction = d
+			_play_anim(_anim("especial")), 0.0, 8.0, s)
+
 func _sword_attack(aim: Vector2 = Vector2.ZERO) -> void:
 	var aim_dir: Vector2 = aim.normalized() if aim != Vector2.ZERO else _dir_vector()
 	var kind := strike_kind()
@@ -988,7 +1055,7 @@ func _sword_attack(aim: Vector2 = Vector2.ZERO) -> void:
 
 # Espaço = interagir (registrado aqui para não mexer no project.godot)
 # Teclas do jogo (definidas aqui; o project.godot fica como está):
-# correr = Ctrl (toggle), dash = Shift, golpe = clique / Z / Q
+# correr = Ctrl (toggle), dash = Shift, golpe = clique / Z / Q, magia = X, cura = C, especial = E
 static func _set_keys(action: String, keys: Array) -> void:
 	if not InputMap.has_action(action):
 		InputMap.add_action(action)
@@ -1004,6 +1071,8 @@ static func _ensure_interact_action() -> void:
 	_set_keys("run", [KEY_CTRL])
 	_set_keys("dodge", [KEY_SHIFT])
 	_set_keys("sword_attack", [KEY_Z, KEY_Q])
+	_set_keys("use_potion", [KEY_C])
+	_set_keys(ESPECIAL_ACTION, [KEY_E])
 	# clique esquerdo = ataque comum (mira do mouse)
 	if InputMap.has_action("sword_attack"):
 		var has_click := InputMap.action_get_events("sword_attack").any(
@@ -1012,11 +1081,6 @@ static func _ensure_interact_action() -> void:
 			var click := InputEventMouseButton.new()
 			click.button_index = MOUSE_BUTTON_LEFT
 			InputMap.action_add_event("sword_attack", click)
-	if not InputMap.has_action(SPELL2_ACTION):       # 2º botão de feitiço: C
-		InputMap.add_action(SPELL2_ACTION)
-		var c := InputEventKey.new()
-		c.physical_keycode = KEY_C
-		InputMap.action_add_event(SPELL2_ACTION, c)
 	if InputMap.has_action(INTERACT_ACTION):
 		return
 	InputMap.add_action(INTERACT_ACTION)

@@ -74,7 +74,7 @@ class Folha:
         self.tela = tela
         for k, q in linhas.items():
             r = n + novas.index(k) if k in novas else self.m["anims"][k]["row"]
-            self.m["anims"][k] = {"row": r, "frames": len(q), "fps": fps, "loop": loop}
+            self.m["anims"][k] = {"row": r, "frames": len(q), "fps": fps, "loop": loop, **{c: v for c, v in C.TIMING.get(C.row_action(k), {}).items() if c != "frames"}}
             tela[r * h:(r + 1) * h] = 0
             for i, c in enumerate(q):
                 self.quadro(k, i)[:] = c
