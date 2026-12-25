@@ -261,11 +261,11 @@ func _enche(g: Dictionary, cores: Array, onde: Vector2, alt: float, dir: Vector2
 	var tons := Nuvem.quatro(cores[0], cores[1])
 	var nv: Nuvem = null
 	for x in _nuvens:
-		if x.aceita(onde, tons) and x.tufos.size() < MAX_TUFOS:
+		if x.aceita(onde, tons, g.get("frente", false)) and x.tufos.size() < MAX_TUFOS:
 			nv = x
 	if nv == null:
 		nv = _pega(_nuvens, MAX_NUVENS, func(): return Nuvem.new())
-		nv.comeca(onde, tons)
+		nv.comeca(onde, tons, g.get("frente", false))
 	var base := dir if dir != Vector2.ZERO else Vector2.UP
 	var larg: Array = g.get("larg", [0, 0])
 	var leque := deg_to_rad(float(g.get("leque", 0.0))) * 0.5
@@ -275,7 +275,7 @@ func _enche(g: Dictionary, cores: Array, onde: Vector2, alt: float, dir: Vector2
 		p.vel.y *= float(g.get("achata", 0.6))
 		p.sobe = _entre(g.get("sobe", 8.0))
 		p.raio = _entre(g.tam) * lerpf(1.0, forca, 0.4)
-		p.pos = onde - nv.position + base * _entre(g.get("adiante", 0.0)) \
+		p.pos = onde - nv.position + base * Vector2(1, float(g.get("achata", 1.0))) * _entre(g.get("adiante", 0.0)) \
 			+ Vector2(_rng.randf_range(-1, 1) * float(larg[0]), _rng.randf_range(-1, 1) * float(larg[1]) - alt * float(g.get("alt", 1.0)) - p.raio * 0.5)
 		p.vida = _entre(g.get("vida", 0.5)) * (0.7 + 0.3 * p.raio / float(g.tam[1]))   # o pequeno some antes
 		p.t = -_entre(g.get("espera", 0.0))

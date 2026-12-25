@@ -29,6 +29,7 @@ const ACTION_FALLBACK := {
 	"cast": "attack",
 	"attack": "idle",
 	"hurt": "idle",
+	"freia": "idle",
 	"walk": "idle",
 	"harvest": "plant",
 	"plant": "idle",

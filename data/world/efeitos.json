@@ -1,7 +1,7 @@
 {
 	"_nota": [
 		"A sensação de cada ação (scenes/effects/Efeitos.gd). O código chama pelo nome; aqui está o que aparece e com que força.",
-		"particulas: nuvem (fumaça: os tufos se juntam numa massa e somem encolhendo; sobe = px/s para cima), lasca (quadradinho com peso), risco (traço rápido), anel. Números em px do mundo e segundos; [a, b] = sorteado entre os dois. rumo: graus a partir da direção da ação (180 = para trás); leque: abertura; adiante: px na direção; larg: espalha [x, y]; alt: fração da altura pedida; corpo: espalha do pé até essa altura; espera: nasce depois; achata: multiplica a velocidade em y (chão visto de lado); fixo: a força não muda a quantidade; frente: na frente de quem estiver ali.",
+		"particulas: nuvem (fumaça: os tufos se juntam numa massa e somem encolhendo; sobe = px/s para cima), lasca (quadradinho com peso), risco (traço rápido), anel. Números em px do mundo e segundos; [a, b] = sorteado entre os dois. rumo: graus a partir da direção da ação (180 = para trás); leque: abertura; adiante: px na direção; larg: espalha [x, y]; alt: fração da altura pedida; corpo: espalha do pé até essa altura; espera: nasce depois; achata: multiplica a velocidade em y (chão visto de lado); na nuvem, também o adiante; fixo: a força não muda a quantidade; frente: na frente de quem estiver ali.",
 		"cor: chao (do bioma; some na água e no ar), materia (do que o alvo é feito), tema (do feitiço) ou lista de cores.",
 		"treme: px, duração e hz (não soma; vale a mais forte). coice: px que a câmera anda na direção e volta. branco: [força, s] no corpo do alvo. estica: [na direção, na outra, s]. pausa: s em que o desenho para. tela: clarão fraco da tela. silhueta: vulto que fica para trás. som: arquivo de audio/, db, tom, de (s em que o som começa).",
 		"na_agua: o efeito que toca no lugar deste quando o pé está na água."
@@ -48,9 +48,17 @@
 		"dash_vulto": {"silhueta": {"cor": "#dbeaf2", "a": 0.68, "s": 0.36}},
 		"dash_para": {
 			"particulas": [
-				{"tipo": "nuvem", "cor": "chao", "n": 7, "tam": [3, 6], "vel": [20, 120], "leque": 90, "sobe": [5, 14], "adiante": [0, 6], "larg": [6, 2], "freio": 6, "vida": [0.45, 0.75]}
+				{"tipo": "nuvem", "cor": "chao", "n": 6, "tam": [2, 4], "vel": [10, 50], "leque": 110, "achata": 0.4, "sobe": [0, 3], "adiante": [0, 9], "larg": [3, 1], "freio": 6, "vida": [0.4, 0.65]},
+				{"tipo": "nuvem", "cor": "chao", "n": 3, "tam": [1, 2], "vel": [30, 90], "leque": 60, "achata": 0.4, "sobe": [0, 2], "adiante": [10, 14], "larg": [2, 1], "freio": 6, "vida": [0.35, 0.55], "frente": true},
+				{"tipo": "lasca", "n": 5, "cor": "chao", "tam": 1, "vel": [40, 100], "leque": 70, "achata": 0.4, "adiante": [6, 11], "sobe": [20, 55], "grav": 300, "vida": [0.25, 0.4]}
 			],
-			"estica": [0.88, 1.08, 0.2], "na_agua": "dash_agua"
+			"estica": [0.94, 1.04, 0.2], "na_agua": "dash_agua"
+		},
+		"freia_trilha": {
+			"particulas": [
+				{"tipo": "nuvem", "cor": "chao", "n": 2, "tam": [2, 4], "vel": [5, 35], "rumo": 180, "leque": 160, "achata": 0.4, "sobe": [1, 4], "adiante": [-5, 6], "larg": [4, 1], "freio": 5, "vida": [0.35, 0.6]}
+			],
+			"na_agua": "dash_agua_trilha"
 		},
 		"dash_agua": {
 			"particulas": [

@@ -176,13 +176,31 @@ func _dash() -> void:
 	player.can_dodge = true
 	var x := player.global_position
 	var passos := 0
+	var intocavel := 0
+	var anims := {}
+	var vs: Array[float] = []
 	player._dodge(Vector2.RIGHT)
-	while player.is_dodging and passos < 60:
+	while player._dash_t >= 0.0 and passos < 60:
 		await get_tree().physics_frame
 		passos += 1
+		intocavel += int(player.is_dodging)
+		anims[String(player.sprite.animation).get_slice("_", 0)] = true
+		vs.append(player.velocity.length())
 	var d := player.global_position.distance_to(x)
 	var certo: float = player.speed * Player.DASH_SPEED_MULT * Player.DASH_TIME
-	_check("dash: dura 0,15 s e anda o mesmo de antes", absf(d - certo) < 14.0 and absi(passos - 9) <= 2, "%.1f px de %.1f em %d passos" % [d, certo, passos])
+	_check("dash: 0,15 s sem ser atingido e anda o mesmo de antes", absf(d - certo) < 14.0 and absi(intocavel - 9) <= 2, "%.1f px de %.1f, %d passos" % [d, certo, intocavel])
+	var cai := true
+	for k in range(2, vs.size()):      # o 1º é lido antes de o corpo andar
+		cai = cai and vs[k] <= vs[k - 1] + 0.1
+	_check("dash: freia até parar, sem tranco", cai and absi(passos - 22) <= 3 and anims.has("freia"), [passos, anims.keys()])
+	player.can_dodge = true
+	player._dodge(Vector2.RIGHT)
+	while player.is_dodging:
+		await get_tree().physics_frame
+	player._sword_attack(Vector2.RIGHT)
+	for k in 3: await get_tree().physics_frame
+	_check("dash: o golpe corta a freada", player.is_attacking and player._dash_t < 0.0 and player.velocity == Vector2.ZERO, [player.is_attacking, player._dash_t])
+	await _espera(0.8)
 
 func _nos() -> void:
 	await _espera(2.0)

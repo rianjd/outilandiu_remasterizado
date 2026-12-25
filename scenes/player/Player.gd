@@ -11,7 +11,9 @@ const DASH_SPEED_MULT := 4.0
 const RUN_SPEED_MULT := 1.2   # correndo (Ctrl liga/desliga)
 const WALK_SPEED_MULT := 0.4 # andar um pouco mais devagar que a velocidade base
 const TURN_STEP := 0.06       # s por direção intermediária ao virar (S -> SE -> L)
-const DASH_TIME := 0.15
+const DASH_TIME := 0.15        # s em que nada o acerta
+const DASH_CHEIO := 0.1        # s na velocidade toda; daí em diante ele freia
+const FREIA_TIME := 0.26       # s até parar
 const DASH_COOLDOWN := 3.0
 const STAMINA_REGEN := 10.0   # por segundo
 const FIREBALL_COST := 50.0
@@ -64,6 +66,7 @@ var run_toggled: bool = false
 var can_dodge: bool = true
 var dash_cooldown_left: float = 0.0
 var dash_dir := Vector2.ZERO
+var _dash_t := -1.0           # s desde a arrancada, até parar de deslizar; -1 = fora dela
 var spawn_position := Vector2.ZERO
 var body_height: float = 32.0
 var _chr: SpriteLibrary.CharacterData
@@ -268,16 +271,10 @@ func _physics_process(delta: float) -> void:
 	_update_water()
 	_update_shadow(delta)
 
-	if is_dodging:
-		velocity = _limit_water(dash_dir * speed * DASH_SPEED_MULT, delta)
-		_dash_trail(delta)
-		if not swimming:
-			_play_anim(_anim("dash"))
-		move_and_slide()
-		return
-
 	if is_charging:
 		_update_charge(delta)
+	if _desliza(delta):
+		return
 	if is_attacking or is_noc:
 		velocity = Vector2.ZERO
 		hunger_decay_rate = 1.0
@@ -364,6 +361,7 @@ func resume_after_justice() -> void:
 	is_charging = false
 	_bow_charge = false
 	is_dodging = false
+	_dash_t = -1.0
 	dash_dir = Vector2.ZERO
 	is_noc = false
 	_charge_glow(false)
@@ -472,13 +470,17 @@ func _update_shadow(delta: float) -> void:
 			stretch = Vector2(1.25, 0.85)
 			amp = 1.0
 			stride = 1.0
-	if amp > 0.0 and action != "dash":
+		"freia":
+			stretch = Vector2(1.15, 0.95)
+			amp = 1.0
+			stride = 1.0
+	if amp > 0.0 and stride == 0.0:
 		stride = cos(TAU * phase) * amp      # mesma curva das pernas (pose_walk6/pose_run6)
 	var s := sin(TAU * phase)
 	var air_a := maxf(0.0, -s) if action in ["walk", "run"] else 0.0
 	var air_b := maxf(0.0, s) if action in ["walk", "run"] else 0.0
 	var alpha := 0.0 if swimming else (0.5 if water_depth <= 0.0 else 1.0)
-	var dir := dash_dir if is_dodging else SpriteLibrary.dir_vector(direction)
+	var dir := dash_dir if _dash_t >= 0.0 else SpriteLibrary.dir_vector(direction)
 	_shadow.tick(delta, lift, stretch, alpha, dir, stride, air_a, air_b)
 
 func _leave_footprints(delta: float) -> void:
@@ -498,14 +500,49 @@ func _leave_footprints(delta: float) -> void:
 	if running:
 		Efeitos.toca(self, "corre", {"em": p.position, "dir": fwd})
 
+# Arrancada e freada. Freando, já aceita golpe e magia (que cortam o deslize), e quem segue
+# andando sai dela quando o deslize fica mais lento que o passo. false = não está deslizando
+func _desliza(delta: float) -> bool:
+	if _dash_t < 0.0:
+		return false
+	var antes := _dash_t
+	_dash_t += delta
+	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var v := speed * DASH_SPEED_MULT * dash_embalo(_dash_t)
+	var passo := speed * (RUN_SPEED_MULT if run_toggled else WALK_SPEED_MULT) * MoveConfig.SCALE
+	if not is_dodging and (is_attacking or is_noc or _dash_t >= DASH_CHEIO + FREIA_TIME or (input_dir != Vector2.ZERO and v < passo)):
+		_dash_t = -1.0
+		return false
+	var freia := _dash_t >= DASH_CHEIO
+	if freia and antes < DASH_CHEIO:
+		_trail_t = 0.0
+		Efeitos.toca(self, "dash_para", {"dir": dash_dir, "no_ar": flies()})
+	velocity = _limit_water(dash_dir * v, delta)
+	_dash_trail(delta, freia)
+	if not swimming:
+		_play_anim(_anim("freia" if freia else "dash"))
+	move_and_slide()
+	if not is_dodging:
+		_update_interact_target()
+		_handle_actions(input_dir)
+	return true
+
+# Fração da velocidade do dash, t segundos depois da saída: cheia, e cai depressa até zero
+static func dash_embalo(t: float) -> float:
+	return pow(clampf(1.0 - (t - DASH_CHEIO) / FREIA_TIME, 0.0, 1.0), 3.0)
+
 # Rastro do dash: poeira, riscos e silhueta (Efeitos escolhe pelo chão)
 var _trail_t := 0.0
 var _trail_n := 0
-func _dash_trail(delta: float) -> void:
+func _dash_trail(delta: float, freia := false) -> void:
 	_trail_t -= delta
 	if _trail_t > 0.0:
 		return
 	_trail_t = 0.022
+	if freia:
+		if dash_embalo(_dash_t) > 0.04:        # quase parado já não levanta poeira
+			Efeitos.toca(self, "freia_trilha", {"dir": dash_dir, "no_ar": flies()})
+		return
 	_trail_n += 1
 	Efeitos.toca(self, "dash_trilha", {"dir": dash_dir, "no_ar": flies()})
 	if _trail_n % 2:                      # vultos mais espaçados que a poeira, para se ver cada um
@@ -593,6 +630,7 @@ func cure(amount) -> void:
 
 func die() -> void:
 	is_dead = true
+	_dash_t = -1.0
 	velocity = Vector2.ZERO
 	_play_death()
 	died.emit()
@@ -619,6 +657,7 @@ func _dodge(dir: Vector2) -> void:
 	can_dodge = false
 	is_dodging = true
 	dash_dir = dir.normalized()
+	_dash_t = 0.0
 	_trail_t = 0.0
 	_trail_n = 0
 	Efeitos.toca(self, "dash_sai", {"dir": dash_dir, "no_ar": flies()})
@@ -626,7 +665,6 @@ func _dodge(dir: Vector2) -> void:
 	action_used.emit("dash")
 	await get_tree().create_timer(DASH_TIME).timeout
 	is_dodging = false
-	Efeitos.toca(self, "dash_para", {"dir": dash_dir, "no_ar": flies()})
 	dash_cooldown_left = DASH_COOLDOWN
 
 	await get_tree().create_timer(DASH_COOLDOWN).timeout

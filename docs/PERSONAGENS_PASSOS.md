@@ -46,6 +46,10 @@ Nunca rode o script sem nome: ele gera de novo todas as espécies, e os ajustes 
 - **Por que abrir os braços:** só para trás, eles sobem na vista de frente e aparecem do lado do rosto.
 - **No jogo:** a ação `dodge` agora é o F (no `project.godot`), e o atalho na tela mostra "F". Durante o `is_dodging` toca a animação `dash`.
 
+- **Freada (`freia`, 4 quadros, 15 fps, 2026-12-25, aprovada):** no fim do dash o corpo joga o peso para trás com os pés plantados (`pose_freia`; a fada freia no ar com `pose_freia_voa`, o vultari com `pose_freia_asa`, o draco com as asas). Em `Player.gd`: 0,1 s na velocidade toda e 0,26 s até parar (`FREIA_TIME`), golpe ou magia cortam. Poeira rasteira nos pés: `dash_para` e `freia_trilha` em `efeitos.json`.
+- **Ação nova em todo mundo:** `python tools/sprites/linha_nova.py <ação> [espécie]` acrescenta só as linhas dela às folhas prontas, sem tocar nas outras. Depois: importar, `BakeBreath.tscn`, importar. No anão, a barba feita à mão é copiada inteira do parado e anda com a cabeça.
+- **Falta (tarefa das armaduras):** na freada do anão, armadura e gibão passam por cima da barba; nas outras ações ela os cobre.
+
 ## 5. Transição entre direções (só no código, vale para todas as espécies)
 - **Virada:** em `Player.gd`, `_step_turn` passa por cada direção do meio (S, SE, L), a cada 0,06 s (`TURN_STEP`).
 - **Mira:** golpes, feitiços e flechas usam `_aim_dir()`, que é a direção pedida, mesmo no meio da virada.

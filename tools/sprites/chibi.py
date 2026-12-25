@@ -963,6 +963,24 @@ def pose_dash(i, rig=None):
     return dict(DASH[i])
 
 
+# Freada no fim da arrancada, por quadro: (passo do pé da frente, do pé de trás, joelho da
+# frente, de trás, resto da pose). O pé da frente finca e o corpo cai para trás e afunda na
+# perna de trás; os braços, que vinham atrás, abrem; o peso volta e ele se endireita.
+FREIA = [
+    (4.6, -2.6, 0.4, 0.8, {"arm_l": (-24, 46), "arm_r": (-30, 42), "elbow": 20, "bob": -0.8, "lean": 2}),
+    (5.6, -3.4, 0.2, 2.0, {"arm_l": (34, 60), "arm_r": (-28, 58), "elbow": 25, "bob": -2.2, "lean": -15}),
+    (5.2, -3.2, 0.4, 2.0, {"arm_l": (28, 52), "arm_r": (-22, 50), "elbow": 30, "bob": -2.0, "lean": -11}),
+    (2.8, -1.8, 0.8, 1.0, {"arm_l": (6, 26), "arm_r": (-6, 26), "elbow": 25, "bob": -1.0, "lean": 4}),
+]
+
+
+def pose_freia(i, rig=None):
+    zf, zt, kf, kt, resto = FREIA[i]
+    a = math.radians(-resto["lean"])
+    chao = lambda z: (z, (1.2 - z * math.sin(a)) / math.cos(a) - 1.2)     # o tronco inclina, o pé não sai do chão
+    return dict(resto, leg_l=chao(zf), leg_r=chao(zt), knee_l=kf, knee_r=kt)
+
+
 def pose_fly6(i, rig=None):
     """Voo rápido (fada correndo): tronco inclinado, pernas juntas para trás
     batendo de leve, braços para trás; as asas batem mais rápido (decorate)."""
@@ -978,6 +996,19 @@ def pose_flydash(i, rig=None):
     return {"leg_l": (-2.6, 1.0), "leg_r": (-3.0, 1.2), "knee_l": 0.3, "knee_r": 0.2,
             "arm_l": (-60, 30), "arm_r": (-60, 30), "elbow": 10, "lean": 26 + 4 * i,
             "hover_bob": 0.4, "flap": 40 - 30 * i, "flap_prev": 40 - 30 * (i - 1)}
+
+
+def pose_freia_voa(i, rig=None):
+    """Freada no ar: o corpo empina, as pernas passam para a frente e as asas abrem contra o vento."""
+    lean, a, b, flap = ((4, -20, 34, 24), (-18, 30, 60, 44), (-13, 24, 52, 34), (2, 4, 24, 12))[i]
+    return {"arm_l": (a, b), "arm_r": (a, b), "elbow": 15, "lean": lean, "hover_bob": (0.5, 1.2, 1.0, 0.6)[i],
+            "flap": flap, "flap_prev": (40, 24, 44, 34)[i]}
+
+
+def pose_freia_asa(i, rig=None):
+    """Ave: a freada comum com as asas abertas segurando o ar."""
+    abre = (54, 84, 78, 40)[i]
+    return dict(pose_freia(i), arm_l=(-14, abre), arm_r=(-14, abre), elbow=8)
 
 
 def pose_slither6(i, rig=None):
@@ -1719,7 +1750,7 @@ GARMENTS["saiote"] = dict(arc=(0, 360), top="waist", hem=0.5, rt=0.9, rh=1.12, w
 # gorro colocado = manto de ceifador: até o chão, abre embaixo, capuz unido aos ombros,
 # ponta caída para trás e o alto do rosto na sombra
 GARMENTS["capuz_gorro"] = dict(GARMENTS["capuz"], hood="up", hem=0.12, rh=1.4, folds=12, reaper=True)
-CLOTH_N = {"idle": 2, "walk": 6, "run": 8, "dash": 2, "attack": 6, "hurt": 2, "swim": 4, "chop": 6, "plant": 4}
+CLOTH_N = {"idle": 2, "walk": 6, "run": 8, "dash": 2, "freia": 4, "attack": 6, "hurt": 2, "swim": 4, "chop": 6, "plant": 4}
 
 
 def cloth_motion(action, i, n=None):
@@ -1735,6 +1766,8 @@ def cloth_motion(action, i, n=None):
         return 0.8 + 0.25 * abs(math.sin(t)), -1.1 * math.cos(t), 0.8, t
     if a == "dash":
         return 0.85 + 0.1 * i, 0.0, 0.6, t
+    if a == "freia":                # a barra passa do corpo e volta
+        return (0.6, 0.35, 0.25, 0.15)[i], 0.0, 0.5, t
     if a == "hurt":
         return 0.35, 0.0, 0.3, t
     if a in ("cast",):
@@ -2918,7 +2951,7 @@ def draco_boca(rig):
 # ─── Poses: as dos humanos; próprios do draco são a asa e o sopro ───
 
 DRACO_FLAP = {    # graus somados à abertura (mais = dobrada para trás), por quadro
-    "idle": (0, -5), "walk": (6, 0, -6, 6, 0, -6), "run": (22, 14, 8, 14, 22, 14, 8, 14), "dash": (24, 30), "attack": (6, 12, 2, -12, -8, 0),
+    "idle": (0, -5), "walk": (6, 0, -6, 6, 0, -6), "run": (22, 14, 8, 14, 22, 14, 8, 14), "dash": (24, 30), "freia": (6, -16, -12, -2), "attack": (6, 12, 2, -12, -8, 0),
     "cast": (4, 6, 9, 12, 14, 14, -14, -8), "hurt": (-16, -8)}
 DRACO_SOPRO = [       # (inclinação, braço para trás, abre, altura): enche o peito, segura e despeja
     (-2, -4, 14, 0.0), (-4, -10, 20, 0.1), (-6, -16, 26, 0.3), (-8, -22, 30, 0.4), (-9, -26, 34, 0.5), (-9, -28, 36, 0.5), (15, -42, 34, -0.5), (9, -30, 28, -0.3)]
@@ -3077,7 +3110,7 @@ def vest(rig, pose):
 
 # Sibilantes: do quadril para baixo é serpente, com capuz de naja atrás da cabeça.
 SNAKE_LEN = 17                     # trechos da cauda no chão
-COIL = {"walk": 0.0, "run": 0.0, "dash": 0.0, "swim": 0.0, "swim_idle": 0.0, "death": 0.0}   # resto: enrolada
+COIL = {"walk": 0.0, "run": 0.0, "dash": 0.0, "freia": 0.0, "swim": 0.0, "swim_idle": 0.0, "death": 0.0}   # resto: enrolada
 
 
 def snake_body(rig, pose):
@@ -4826,12 +4859,12 @@ SPECIES = {
     "fairy":  dict(make=fairy, equip=False, magic="element", stages=3, elements=True, attack=pose_fairy_attack,
                    run="fly"),
     "dragon": dict(make=draco, equip=False, magic="element", stages=3, elements=True, run=True, attack=pose_claw, linhas={"run": (8, 16), "attack": (6, 12)},
-                   poses={a: _draco_pose(a, f) for a, f in {"idle": lambda i, rig: pose_idle(i), "walk": pose_walk6, "run": pose_run8, "dash": pose_dash,
+                   poses={a: _draco_pose(a, f) for a, f in {"idle": lambda i, rig: pose_idle(i), "walk": pose_walk6, "run": pose_run8, "dash": pose_dash, "freia": pose_freia,
                                                             "attack": six(pose_claw), "cast": pose_sopro, "hurt": pose_hurt}.items()}),
     "sibilantes": dict(make=sibilante, equip=True, magic="learn", stages=1, elements=False, run=True,
                        poses={"walk": pose_slither6, "run": lambda i, rig: pose_slither_run6(i * 0.75), "attack": six(pose_strike)}),
     "vultari":    dict(make=vultari, equip=True, magic="learn", stages=1, elements=False, run=True,
-                       poses={"run": lambda i, rig: pose_glide6(i * 0.75), "attack": six(pose_talon)}),
+                       poses={"run": lambda i, rig: pose_glide6(i * 0.75), "freia": pose_freia_asa, "attack": six(pose_talon)}),
     **{sid: dict(make=povo(sid), equip=True, magic="learn", stages=1, elements=False, run=True) for sid in POVOS},
 }
 # Peças de cada povo: só o que ele usa (data/world/especies.json e "peso" do ItemConfig), mais a ferramenta
@@ -4861,10 +4894,10 @@ def species_actions(spec):
     acts = [("idle", 2, 2, True, lambda i, rig: pose_idle(i)),
             ("walk", 4, 8, True, lambda i, rig: pose_walk(i))]
     if spec.get("run") == "fly":       # quem voa: voo rápido em vez de passada
-        acts += [("run", 6, 12, True, pose_fly6), ("dash", 2, 12, False, pose_flydash)]
+        acts += [("run", 6, 12, True, pose_fly6), ("dash", 2, 12, False, pose_flydash), ("freia", 4, 15, False, pose_freia_voa)]
     elif spec.get("run"):              # humanoides refeitos: andar em 6 quadros
         acts[1] = ("walk", 6, 8, True, pose_walk6)
-        acts += [("run", 6, 12, True, pose_run6), ("dash", 2, 12, False, pose_dash)]
+        acts += [("run", 6, 12, True, pose_run6), ("dash", 2, 12, False, pose_dash), ("freia", 4, 15, False, pose_freia)]
     if spec["equip"]:
         acts[2] = ("run", 8, 16, True, pose_run8)
         acts += [("attack", 6, 12, False, pose_punch),
@@ -5114,7 +5147,7 @@ def decorate(pose, rig, action, i):
         if action.startswith(GAIT):   # voando: pernas soltas, só balançam de leve (pêndulo)
             n = {"run": 6, "dash": 2, "idle": 2}.get(action, 4)
             sw = 0.3 * math.sin(2 * math.pi * i / n)
-            back = 0.8 if action in ("run", "dash") else 0.2      # rápido: pernas ficam para trás
+            back = {"run": 0.8, "dash": 0.8, "freia": -1.2}.get(action, 0.2)      # rápido: pernas ficam para trás; freando, passam à frente
             pose["leg_l"] = (-back + sw, 0.3)
             pose["leg_r"] = (-back - 0.2 - sw, 0.4)
             pose["knee_l"], pose["knee_r"] = 0.45 + 0.1 * sw, 0.35 - 0.1 * sw
@@ -5139,7 +5172,7 @@ def _diff(base, comp):
     return out
 
 
-GAIT = ("walk", "run", "dash", "swim", "idle")
+GAIT = ("walk", "run", "dash", "freia", "swim", "idle")
 
 
 HAND_BEHIND = ("right", "down_right", "up_left")   # vistas em que a mão da arma fica do lado de trás

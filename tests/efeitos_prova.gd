@@ -5,7 +5,7 @@ extends Node
 
 const CLAREIRA := Vector2(48690, 17422)
 const TOMADAS := {"dash": 150, "corre": 170, "vazio": 80, "acerta": 150, "morte": 120, "magia": 150, "dano": 130,
-	"arvore": 190, "ogro": 190, "agua": 170, "nivel": 90}
+	"arvore": 190, "ogro": 190, "agua": 170, "nivel": 90, "freia": 330}
 
 var world: Node2D
 var player: Player
@@ -129,6 +129,22 @@ func _dash(i: int) -> void:
 		90:
 			player.can_dodge = true
 			player._dodge(Vector2(-1, 0.6))
+
+# A freada em seis direções, soltando a tecla; a última segue correndo
+func _freia(i: int) -> void:
+	var ds := [["right"], ["left"], ["down"], ["up"], ["right", "down"], ["right"]]
+	var k := i / 55
+	match i % 55:
+		0:
+			_anda("move_" + ds[k][0])
+			if ds[k].size() > 1:
+				Input.action_press("move_" + ds[k][1])
+		18:
+			player.can_dodge = true
+			player.run_toggled = k == 5
+			player._dodge(Input.get_vector("move_left", "move_right", "move_up", "move_down"))
+		22:
+			if k < 5: _anda("")
 
 func _corre(i: int) -> void:
 	match i:

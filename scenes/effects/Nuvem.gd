@@ -29,6 +29,7 @@ class T:
 var tufos: Array[T] = []
 var tons: Array[Color] = []
 var livre := true
+var frente := false
 var _tela := Node2D.new()
 static var _tex: Texture2D
 
@@ -38,12 +39,13 @@ func _init() -> void:
 	self_modulate.a = VEU
 	fit_margin = 4.0
 
-func aceita(onde: Vector2, t: Array[Color]) -> bool:
-	return not livre and tons == t and position.distance_to(onde) < JUNTA
+func aceita(onde: Vector2, t: Array[Color], na_frente: bool) -> bool:
+	return not livre and frente == na_frente and tons == t and position.distance_to(onde) < JUNTA
 
-func comeca(onde: Vector2, t: Array[Color]) -> void:
+func comeca(onde: Vector2, t: Array[Color], na_frente: bool) -> void:
 	tufos.clear()
-	position = onde.round() - Vector2(0, 1)     # atrás de quem levantou a poeira
+	frente = na_frente
+	position = onde.round() + Vector2(0, 1 if frente else -1)     # à frente ou atrás de quem levantou a poeira
 	tons = t
 	livre = false
 	visible = true
