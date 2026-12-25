@@ -1,17 +1,23 @@
 extends "res://tests/efeitos_regras.gd"
 # Especial de cada povo (tecla E), estados e teclas. Rodar: res://tests/EspecialRegras.tscn -- --saves-dir=<pasta nova>
 
+# env SO=povos|estados|guardas: só aquela parte (as três podem rodar ao mesmo tempo)
 func _run() -> void:
-	_saves()
+	var so := OS.get_environment("SO")
 	await _abre()
-	_teclas()
-	_elementos()
-	for sp in Especial.dados().povos:
-		await _povo(sp)
-	_dano()
-	await _estados()
-	await _estados_novos()
-	await _npc()
+	if so in ["", "povos"]:
+		_saves()
+		_teclas()
+		_elementos()
+		_dano()
+		for sp in Especial.dados().povos:
+			await _povo(sp)
+	if so in ["", "estados"]:
+		await _estados()
+		await _estados_novos()
+		await _npc()
+	if so in ["", "guardas"]:
+		await _guardas()
 	print("ESPECIAL " + ("tudo certo" if falhas == 0 else "%d falhas" % falhas))
 	get_tree().quit(int(falhas > 0))
 
@@ -33,13 +39,15 @@ func _teclas() -> void:
 	_check("X magia, C cura, E especial", KEY_X in t.call("fireball") and t.call("use_potion") == [KEY_C] and t.call("especial") == [KEY_E] and not InputMap.has_action("spell_2"))
 
 func _elementos() -> void:
-	var livres := ["dude", "mage", "fairy", "dragon", "aurino"]
+	var livres := ["dude", "mage", "fairy", "dragon"]
 	for sp in livres:
 		_check("%s escolhe o elemento, ou herda o do lugar" % sp, VillageConfig.nascimento(sp, "brasa", "ar").element == "ar"
 			and VillageConfig.nascimento(sp, "brasa").element == VillageConfig.element_of("brasa"))
-	for c in [["salino", "agua"], ["ignari", "fogo"], ["pedrino", "terra"], ["vultari", "ar"]]:
+	for c in [["aurino", "luz"], ["salino", "agua"], ["ignari", "fogo"], ["musgari", "natureza"], ["pedrino", "terra"], ["vultari", "ar"]]:
 		_check("%s é sempre de %s" % c, VillageConfig.nascimento(c[0], "brasa", "ar" if c[1] != "ar" else "terra").element == c[1])
 	_check("anão não tem elemento para mostrar", VillageConfig.elemento_nome("anao", "fogo") == "" and VillageConfig.elemento_nome("mage", "fogo") != "")
+	for x in ["luz", "natureza", "sombra"]:
+		_check("%s: ninguém escolhe" % x, not x in ElementConfig.all() and VillageConfig.nascimento("mage", "brasa", x).element != x)
 	var todos: Array = VillageConfig.dados().elementos.values().reduce(func(a, b): return a + b, [])
 	_check("lista de elementos: só povos que existem, sem repetir", todos.all(func(s): return Especial.dados().povos.has(s) and todos.count(s) == 1), todos)
 
@@ -263,3 +271,87 @@ func _npc() -> void:
 	_check("mas pega quem está brigando com ele", n in Especial.alvos(player, Especial.de("salino"), Vector2.RIGHT))
 	n.fight_target = null
 	_check("soco pega quem está na frente", n in Especial.alvos(player, Especial.de("dude"), Vector2.RIGHT))
+
+# O guarda de cada povo usa o golpe dele: avisa, acerta se ninguém sair, e só em quem briga com ele
+func _guarda(povo: String, onde: Vector2) -> VillagerNpc:
+	var mgr = world.npc_manager
+	var d := NpcDef.new()
+	d.id = "teste_" + povo
+	d.role = "guard"
+	d.village = mgr.villages.keys()[0]
+	d.display_name = "Guarda"
+	d.look = {"body": povo}
+	var g: VillagerNpc = VillagerNpc.new()
+	g.def = d
+	g.state = NpcState.new()
+	g.state.npc_id = d.id
+	g.manager = mgr
+	g.nav = world.npc_manager.nav if "nav" in world.npc_manager else null
+	g.position = player.global_position + onde
+	mgr._npc_root.add_child(g)
+	g.set_process(false)
+	return g
+
+func _guardas() -> void:
+	var regra: Dictionary = Especial.dados().regra.npc
+	var calado := []
+	var errou := []
+	var preso := []
+	for sp in Especial.dados().povos:
+		var e := Especial.de(sp)
+		var g := _guarda(sp, Vector2(-120, 0))
+		var b := _alvo("goblin", Vector2(-120 + 22, 0))
+		b.set_physics_process(false)
+		await _espera(0.1)
+		g._engage(b)
+		g.especial_left = 0.0
+		if not EspecialNpc.alcanca(g, b):
+			calado.append(sp)
+		EspecialNpc.usa(g, b)
+		var acerta := SpriteLibrary.hit_time(g.sprite.sprite_frames, g.sprite.animation)
+		await _espera(float(regra.aviso))
+		if b.health < 500.0:
+			errou.append(sp + " sem aviso")
+		await _espera(acerta + 0.35)
+		if b.health >= 500.0:
+			errou.append(sp)
+		for i in 60:
+			if not g.no_especial:
+				break
+			await _espera(0.1)
+		if g.no_especial or g.especial_left < 4.0 or absf(g.sprite.position.y) > 0.01:
+			preso.append(sp)
+		g.queue_free()
+		b.queue_free()
+		await _espera(0.05)
+	_check("guarda: todo povo sabe usar o golpe dele", calado.is_empty(), calado)
+	_check("guarda: avisa antes e acerta quem ficou", errou.is_empty(), errou)
+	_check("guarda: volta ao normal e espera para repetir", preso.is_empty(), preso)
+
+	var h := _guarda("dude", Vector2(-24, 0))
+	await _espera(0.1)
+	var livre: Callable = player.take_damage_filter
+	player.take_damage_filter = Callable()
+	player.health = player.max_health
+	_check("guarda em paz: o jogador não é alvo", not player in Especial.vivos(h))
+	h._engage(player)
+	world.npc_manager._hostile_village = h.def.village
+	world.npc_manager._hostile_until = Time.get_ticks_msec() + 999999
+	_check("guarda hostil: o jogador é alvo, outro morador nunca", player in Especial.vivos(h) and not Especial.vivos(h).any(func(x): return x is VillagerNpc), world.npc_manager.player_hostile_to(h))
+	EspecialNpc.usa(h, player)
+	await _espera(1.2)
+	_check("guarda hostil: acerta o jogador, e fica anotado", player.health < player.max_health and PlayerLog.count("especial_sofrido") > 0, player.max_health - player.health)
+	await _espera(1.0)
+	player.health = player.max_health
+	EspecialNpc.usa(h, player)
+	await _espera(0.35)
+	h.take_hit(1.0, player)
+	await _espera(1.0)
+	_check("bater durante o aviso corta o golpe", player.health == player.max_health and not h.no_especial, player.health)
+	EspecialNpc.usa(h, player)
+	await _espera(0.35)
+	world.npc_manager._hostile_until = 0
+	await _espera(1.0)
+	_check("rendeu-se no meio: o golpe não sai", player.health == player.max_health, player.health)
+	player.take_damage_filter = livre
+	h.queue_free()

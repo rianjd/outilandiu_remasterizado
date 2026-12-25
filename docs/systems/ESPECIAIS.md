@@ -49,10 +49,19 @@ Golpe em volta não pega morador que não está brigando. Chefe recebe 35% do te
 ## O que grava e como o mundo reage
 - `PlayerLog`: a ação `especial`, a cada uso.
 - `WorldMemory`: nada próprio. Bater em morador e matar já gravam agressão e morte, e os vizinhos reagem a isso, com especial ou sem.
-- Falta: morador que viu o golpe comenta; NPC usa o dele em briga, com aviso antes, nunca em quem está em paz.
+- `PlayerLog`: `especial_sofrido` (npc, povo), quando um guarda acerta o jogador.
+- Falta: morador que viu o golpe comenta (as falas são da outra IA).
+
+## Na mão do guarda
+- `scripts/world/EspecialNpc.gd`. Só quem briga usa, e hoje quem briga é o guarda. Os números estão em `regra.npc`: 2 a 4 s até o primeiro, 8 a 12 s entre um e outro, 0,45 s de aviso.
+- **Aviso:** o anel no chão fecha e ele para na pose de preparo. A direção já está decidida: quem sai da frente escapa, e o dash atravessa. Bater nele durante o aviso corta o golpe; se o jogador se rende, o golpe não sai.
+- Só pega criatura e o jogador com quem ele briga. Nunca outro morador, nunca o jogador em paz.
+
+## Ícone (tecla E)
+Ainda é o punho para todos. Um ícone por golpe está em `docs/agentes/TAREFA_ICONES_ESPECIAIS.md`.
 
 ## Equilíbrio
 O dano total (golpe mais o que queima, sangra ou envenena) do mais forte não passa do dobro do mais fraco; o teste confere. Quem bate menos controla mais.
 
 ## Conferir
-`res://tests/EspecialRegras.tscn -- --saves-dir=<pasta nova>`.
+`res://tests/EspecialRegras.tscn -- --saves-dir=<pasta nova>`. Com `SO=povos`, `SO=estados` ou `SO=guardas` no ambiente, roda só aquela parte.

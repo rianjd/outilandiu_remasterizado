@@ -6,7 +6,7 @@ extends Node
 const CLAREIRA := Vector2(48690, 17422)
 const TOMADAS := {"dash": 150, "corre": 170, "vazio": 80, "acerta": 150, "morte": 120, "magia": 150, "dano": 130,
 	"arvore": 190, "ogro": 190, "agua": 170, "nivel": 90, "freia": 330,
-	"esp_dude": 120, "esp_anao": 130, "esp_mage": 120, "esp_salino": 170, "esp_cauri": 130,
+	"esp_dude": 120, "esp_anao": 130, "esp_mage": 120, "esp_salino": 170, "esp_cauri": 130, "guarda_dude": 150, "guarda_anao": 150, "guarda_dragon": 160, "guarda_mage": 150,
 	"esp_ribeirino": 130, "esp_verdanos": 130, "esp_ambaro": 130, "esp_cinzento": 130, "esp_glaciani": 150, "esp_ferano": 130, "esp_lunari": 130, "esp_musgari": 130, "esp_marechal": 130, "esp_ignari": 130, "esp_ferrugem": 130, "esp_umbrali": 130, "esp_pedrino": 190, "esp_aurino": 130, "esp_brennan": 130, "esp_velados": 190, "esp_sibilantes": 130, "esp_vultari": 130, "esp_fairy": 160, "esp_dragon": 130}
 # Onde ficam os goblins de quem não bate de perto; em volta = três deles
 const ESP_LONGE := {"ribeirino": 44, "ambaro": 80, "cinzento": 76, "glaciani": 40, "ferano": 62, "lunari": 60, "ferrugem": 36, "umbrali": 64, "brennan": 84, "velados": 24, "sibilantes": 40, "vultari": 62, "dragon": 44}
@@ -104,6 +104,8 @@ func _grava(nome: String) -> void:
 		var volta: bool = Especial.de(sp).forma == "volta" and not sp in ["velados", "vultari"]
 		for d in ([Vector2(x, 0), Vector2(-30, 8), Vector2(6, -30)] if volta else [Vector2(x, 0), Vector2(x + 14, 12)] if sp in ["ribeirino", "glaciani", "lunari", "ferrugem", "umbrali", "dragon", "vultari"] else [Vector2(x, 0)]):
 			_bicho("goblin", d - Vector2(0, 2), 8.0)
+	elif nome.begins_with("guarda_"):
+		_poe_guarda(nome.trim_prefix("guarda_"))
 	elif has_method("_arma_" + nome):
 		await call("_arma_" + nome)
 	player.get_node("Camera2D").reset_smoothing()
@@ -112,6 +114,8 @@ func _grava(nome: String) -> void:
 	for i in TOMADAS[nome]:
 		if nome.begins_with("esp_"):
 			_esp(i)
+		elif nome.begins_with("guarda_"):
+			_guarda(nome.trim_prefix("guarda_"), i)
 		else:
 			call("_" + nome, i)
 		SpeechBubble.hide_all_outside(null)
@@ -143,6 +147,45 @@ func _esp(i: int) -> void:
 	elif i == 26:
 		for b in _bichos:
 			b.set_physics_process(true)
+
+# Guarda usando o golpe do povo dele: humano e mago no jogador parado, anão no jogador que sai com o
+# dash, draco em dois goblins
+var _g: VillagerNpc
+func _poe_guarda(povo: String) -> void:
+	var mgr = world.npc_manager
+	var d := NpcDef.new()
+	d.id = "prova_guarda"
+	d.role = "guard"
+	d.village = mgr.villages.keys()[0]
+	d.display_name = "Guarda"
+	d.look = {"body": povo}
+	_g = VillagerNpc.new()
+	_g.def = d
+	_g.state = NpcState.new()
+	_g.state.npc_id = d.id
+	_g.manager = mgr
+	_g.position = _onde + (Vector2(-34, 10) if povo == "dragon" else Vector2(38, 0))
+	mgr._npc_root.add_child(_g)
+	if povo == "dragon":
+		_bicho("goblin", Vector2(14, 8), 8.0)
+		_bicho("goblin", Vector2(28, 20), 8.0)
+	else:
+		mgr._hostile_village = d.village
+		mgr._hostile_until = Time.get_ticks_msec() + 999999
+	_g.set_process(false)
+	_g._face(_g.position + (Vector2.RIGHT if povo == "dragon" else Vector2.LEFT) * 40.0)
+	_g._play("idle")
+
+func _guarda(povo: String, i: int) -> void:
+	var alvo: Node2D = _bichos[0] if povo == "dragon" else player
+	if i == 25:
+		_g._engage(alvo)
+		EspecialNpc.usa(_g, alvo)
+	elif i == 48 and povo == "anao":
+		player._dodge(Vector2(-0.3, 1).normalized())
+	elif i == TOMADAS["guarda_" + povo] - 1:
+		world.npc_manager._hostile_until = 0
+		_g.queue_free()
 
 func _dash(i: int) -> void:
 	match i:

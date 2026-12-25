@@ -6,7 +6,7 @@ const VISTA := 110.0
 var dura := 2.0
 var _t := 0.0
 
-static func deixa(de: Player, s: float) -> EspecialIsca:
+static func deixa(de: Node2D, s: float) -> EspecialIsca:
 	var i := EspecialIsca.new()
 	i.dura = s
 	i.position = de.position
@@ -14,7 +14,7 @@ static func deixa(de: Player, s: float) -> EspecialIsca:
 	copia.sprite_frames = de.sprite.sprite_frames
 	copia.offset = de.sprite.offset
 	copia.scale = de.sprite.scale
-	copia.play(de._anim("idle"))
+	copia.play(SpriteLibrary.resolve(copia.sprite_frames, "idle", de.direction, "left" if "left" in de.direction else "right"))
 	copia.modulate = Color(1.15, 1.15, 1.3, 0.75)
 	i.add_child(copia)
 	de.get_parent().add_child(i)

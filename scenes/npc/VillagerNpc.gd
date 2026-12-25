@@ -85,6 +85,13 @@ var _scan_left := 0.0
 var _flee_left := 0.0
 var _hurt_left := 0.0
 var estados := Estados.new(self)   # atordoado, sangrando... (Especial)
+# Especial do povo dele, em briga (EspecialNpc)
+var especie := "dude"
+var no_especial := false          # no meio do golpe: não anda nem bate
+var especial_prepara := false     # ainda no aviso: apanhar interrompe
+var especial_vez := 0             # qual golpe é este (o anterior, cortado, não continua)
+var especial_left := 0.0          # s até poder de novo
+var guarda := {}                  # {ate (ms), mult, devolve}: apanha menos enquanto dura
 var hurtbox: Area2D
 var notice := 0.0                 # desconfiado: tempo vendo o jogador (NpcManager._update_wary)
 var _blink_left := 0.0            # "onde está?": nome pisca
@@ -147,6 +154,7 @@ func _build_body() -> void:
 	add_child(sprite)
 	var look := look_of(def, element)
 	var body: String = look.body
+	especie = body
 	outfit = look.outfit
 	body_id = look.body_id
 	var chr := SpriteLibrary.load_character(body_id)
@@ -327,7 +335,11 @@ func _process(delta: float) -> void:
 	_unstack(delta)
 	_hit_cd -= delta
 	_hurt_left -= delta
-	if estados.passa(delta) or _hurt_left > 0.0:
+	especial_left -= delta
+	if estados.passa(delta):
+		para_especial()
+		return
+	if no_especial or _hurt_left > 0.0:
 		return
 	if _combat_step(delta):
 		return
@@ -829,6 +841,14 @@ func take_hit(damage: float, from: Node, empurra := 8.0) -> void:
 		return
 	var by_player: bool = from == null or from == manager.player
 	damage = estados.apanha(damage)
+	if Time.get_ticks_msec() < int(guarda.get("ate", 0)):
+		if guarda.devolve > 0.0 and from is Enemy:
+			from.sofre(damage * guarda.devolve, self)
+		elif guarda.devolve > 0.0 and by_player and manager.player.global_position.distance_to(global_position) < GUARD_REACH * 2.0:
+			manager.player.take_damage(damage * guarda.devolve, self)
+		damage *= guarda.mult
+	elif especial_prepara:
+		para_especial()
 	var essential := _perde(damage)
 	_hurt_left = 0.35
 	Efeitos.acerto(self, from, damage / maxf(_max_hp(), 1.0), state.health <= 0.0)
@@ -871,6 +891,7 @@ func sofre(damage: float, de: Node) -> void:
 		_fall(de == manager.player)
 
 func _fall(by_player: bool) -> void:
+	para_especial()
 	estados.limpa()
 	_play("idle")
 	fight_target = null
@@ -905,6 +926,7 @@ func start_escort(target: Vector2, slot: int = 0, jeito := {}) -> void:
 	escort_jeito = ESCOLTA.merged(jeito, true)
 	mover.priority = 3 - slot        # escolta passa; o 1º guarda antes do 2º
 	fight_target = null
+	para_especial()
 	_flee_left = 0.0
 	_escort_wait = 0.0
 	_escort_repath_left = 0.0
@@ -953,6 +975,8 @@ func _escort_step(delta: float) -> void:
 func _engage(t: Node2D) -> void:
 	if fight_target == null:
 		_fight_home = position
+		var espera: Array = Especial.dados().regra.npc.primeiro      # nunca abre a briga com ele
+		especial_left = maxf(especial_left, randf_range(espera[0], espera[1]))
 	fight_target = t
 	_path = PackedVector2Array()
 
@@ -1040,6 +1064,38 @@ func _nearest_enemy(r: float) -> Node2D:
 			best = e
 	return best
 
+func comeca_especial(espera: float) -> void:
+	no_especial = true
+	especial_prepara = true
+	especial_vez += 1
+	especial_left = espera
+	_path = PackedVector2Array()
+
+func para_especial() -> void:
+	if no_especial:
+		no_especial = false
+		especial_prepara = false
+		if sprite:
+			sprite.play()
+
+# A pose do golpe, virado para dir. do_zero: do começo; senão no quadro em que estava
+func toca_especial(dir: Vector2, do_zero := true) -> void:
+	_face(global_position + dir * 50.0)
+	var q := sprite.frame
+	sprite.play(SpriteLibrary.resolve(sprite.sprite_frames, "especial", direction, facing_h))
+	sprite.frame = 0 if do_zero else q
+
+# Uma volta completa, passando pelas 8 direções
+func gira_especial(s: float) -> void:
+	var i := SpriteLibrary.DIR_NAMES.find(direction)
+	create_tween().tween_method(func(k: float):
+		var d: String = SpriteLibrary.DIR_NAMES[(i + int(k)) % 8]
+		if no_especial and d != direction:
+			direction = d
+			var q := sprite.frame
+			sprite.play(SpriteLibrary.resolve(sprite.sprite_frames, "especial", d, facing_h))
+			sprite.frame = q, 0.0, 8.0, s)
+
 func _target_alive(t) -> bool:
 	if t == null or not is_instance_valid(t):
 		return false
@@ -1060,6 +1116,9 @@ func _guard_step(delta: float) -> bool:
 	var tp: Vector2 = t.global_position
 	var d := position.distance_to(tp)
 	_face(tp)
+	if especial_left <= 0.0 and EspecialNpc.alcanca(self, t):
+		EspecialNpc.usa(self, t)
+		return true
 	if d > GUARD_REACH:
 		# perseguindo: o mesmo passo de todos; refaz o caminho quando o alvo anda
 		if _path.is_empty() or _goal.distance_to(tp) > NavAgent.GOAL_MOVED:

@@ -30,10 +30,12 @@
 	},
 	"_elementos": "Quem tem elemento. livre = pode ser qualquer um (no Arcade o jogador escolhe; no ??? vem do lugar onde nasce); os outros nascem sempre com o do corpo. Povo fora daqui não tem elemento.",
 	"elementos": {
-		"livre": ["dude", "mage", "fairy", "dragon", "aurino"],
+		"livre": ["dude", "mage", "fairy", "dragon"],
+		"luz": ["aurino"],
 		"agua": ["ribeirino", "salino", "glaciani"],
 		"fogo": ["ignari"],
-		"terra": ["verdanos", "ambaro", "musgari", "pedrino"],
+		"natureza": ["verdanos", "musgari", "ambaro"],
+		"terra": ["pedrino"],
 		"ar": ["vultari"]
 	},
 	"lugares": {

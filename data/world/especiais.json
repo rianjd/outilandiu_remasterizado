@@ -10,7 +10,7 @@
 		"  empurra = px que joga o alvo; estado = o que fica no alvo; guarda = quem usa recebe `mult` do dano por `s` e devolve `devolve` dele; magia = preço do próximo feitiço; efeito e cor = efeitos.json.",
 		"estados: para = não age; duro = o desenho congela; passo = parte da velocidade que sobra; cego = não enxerga ninguém; vaga = anda sem rumo; recebe = vezes o dano; acorda = passa ao apanhar; tom = cor no corpo; deita = cai e levanta; mira = só enxerga quem provocou; tique e dano = perde `dano` do ataque a cada `tique` s; efeito a cada `cada` s."
 	],
-	"regra": {"custo": 35, "espera": 5.0, "chefe": 0.35},
+	"regra": {"custo": 35, "espera": 5.0, "chefe": 0.35, "npc": {"primeiro": [2.0, 4.0], "espera": [8.0, 12.0], "aviso": 0.45}},
 	"povos": {
 		"dude": {"nome": "Soco forte", "forma": "frente", "abre": 80, "alcance": 27, "mult": 1.6, "avanca": 7, "empurra": 14,
 			"estado": {"tipo": "atordoa", "s": 0.6}, "efeito": "esp_soco"},

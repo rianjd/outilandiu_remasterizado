@@ -129,6 +129,16 @@ Como cada povo trata os outros, e por quê: `RELACOES_ENTRE_POVOS.md`.
 
 ---
 
+## Os elementos e quem nasce com eles (usuário, 2026-12-25)
+- **Fogo, água, terra e ar:** os comuns. Humano, mago, fada e draco nascem com um dos quatro. Alguns povos têm sempre o do corpo: ribeirino, salino e glaciani, água; ignari, fogo; pedrino, terra; vultari, ar.
+- **Natureza:** dos povos da floresta. Verdanos, musgaris e âmbaros nascem com ela.
+- **Luz:** ninguém nasce com ela, a não ser os **Aurinos**, os celestiais, que o povo chama de anjos dourados.
+- **Trevas:** ninguém nasce com ela. Alguns magos a usam fora das cidades, às escondidas. É **magia proibida**.
+- **Raio, tempo e tóxico:** só existem como magia. Ninguém nasce com eles.
+- **Grimórios:** luz e trevas podem ser aprendidas por outros povos, por grimório. O de trevas é proibido como a magia: ninguém o vende às claras.
+- Os demais povos não têm elemento.
+- Nas conversas, ninguém explica por que as trevas são proibidas nem de onde vem a luz dos aurinos.
+
 ## Notas de uso (jogo)
 - `species` no banco de diálogo pode usar: `human,dwarf,mage,fairy,dragon,umbrali,ribeirino,vultari,musgari,cauri,ferano,pedrino,ambaro,salino,aurino`.
 - O id técnico `dragon` é legado; o nome canônico da espécie é **Draco**.

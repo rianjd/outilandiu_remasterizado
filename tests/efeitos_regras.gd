@@ -78,6 +78,7 @@ func _dados() -> void:
 			if v.has("tiro") and v.tiro.bate != "":
 				chamados[v.tiro.bate] = "especiais.json"
 	chamados["explosao"] = "Fireball"
+	chamados["esp_aviso"] = "EspecialNpc"
 	_check("todo efeito chamado existe no dado", chamados.keys().all(func(n): return ef.has(n)), chamados.keys().filter(func(n): return not ef.has(n)))
 	_check("todo efeito do dado é chamado", ef.keys().all(func(n): return chamados.has(n)), ef.keys().filter(func(n): return not chamados.has(n)))
 	var sons := ef.values().filter(func(e): return e.has("som")).map(func(e): return "res://audio/" + e.som.arq)
