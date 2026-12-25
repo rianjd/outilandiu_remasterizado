@@ -5,7 +5,7 @@ Leia nesta ordem: este arquivo, `TODO.md` (seção PAROU AQUI), `CLAUDE.md`. As 
 ## Como o usuário quer trabalhar
 - Português, resposta curta, um assunto por mensagem. **Não colar relatório de agente no chat**: só 1 a 3 linhas do que entrou no jogo, ou uma imagem com uma pergunta.
 - Até **2 agentes por vez**, cada um numa cópia própria do projeto; juntar os que têm o mesmo assunto. Eles leem pouco e imprimem totais.
-- **Arte: prévia primeiro, jogo só depois do OK.** Skill codixel só para personagem, criatura, animação e efeito.
+- **Arte: prévia primeiro, jogo só depois do OK.** Animação segue `ANIMACAO.md`; a skill codixel saiu em 25/12. Cada agente tem seu modelo: `.claude/agents/`.
 - "sem if, sem gambiarra, sem exceção": cada conserto é uma regra global, por dado.
 - Commit e push só quando ele pedir. `git pull --ff-only` antes de começar.
 - Testes sempre com `--saves-dir=<pasta temporária>`: nunca tocar nos saves dele. Não fechar o Godot dele.
@@ -22,6 +22,7 @@ Leia nesta ordem: este arquivo, `TODO.md` (seção PAROU AQUI), `CLAUDE.md`. As 
 | Personagens | machado, goblins e queda da morte já no jogo | fazer o arco |
 
 ## Fila, nesta ordem
+**Mudou em 24/12: vale a fila do `TODO.md` (seção PAROU AQUI).** A lista abaixo é a de 23/12.
 1. Arco: `TAREFA_ARCO.md`. A corrida está aprovada; o tiro foi reprovado (`previas/arco_mao.png` é a versão reprovada).
 2. Estilos dos 25 povos: `TAREFA_ESTILOS_25.md`, do item 2 em diante.
 3. Armas, armaduras e especiais: `TAREFA_GOLPES.md`. Teclas: X magia, C cura, E especial com potencializador.

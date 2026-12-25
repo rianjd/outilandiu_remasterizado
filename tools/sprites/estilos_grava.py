@@ -54,7 +54,7 @@ def corpos(sid):
     """(rig cheio, rig sem a peça, folha) de cada estágio, elemento e sexo."""
     spec = C.SPECIES[sid]
     for st in range(1, spec["stages"] + 1):
-        for el in list(C.ELEMENTS) if spec["elements"] else [None]:
+        for el in C.elementos(sid):
             for sexo in ("m", "f") if "f" in C.OUTFITS.get(sid, {}) else ("m",):
                 cheio = spec["make"](st, el) if el else spec["make"](st)
                 if sexo == "f":

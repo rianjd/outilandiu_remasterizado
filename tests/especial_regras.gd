@@ -8,6 +8,7 @@ func _run() -> void:
 	if so in ["", "povos"]:
 		_saves()
 		_teclas()
+		_icones()
 		_elementos()
 		_dano()
 		for sp in Especial.dados().povos:
@@ -37,6 +38,21 @@ func _saves() -> void:
 		_check("save de dois botões %s: fica %s" % [c[0], c[1]], GameData.player_spell == c[1] and "sopro" in GameData.player_spells, GameData.player_spell)
 	GameData.player_spells = antes
 
+func _icones() -> void:
+	var vistos := {}
+	var ruins := []
+	for sp in Especial.dados().povos:
+		var arq: String = Especial.ICONE % sp
+		var marca := FileAccess.get_md5(arq) if FileAccess.file_exists(arq) else ""
+		if marca == "" or vistos.has(marca) or (load(arq) as Texture2D).get_size() != Vector2(20, 20):
+			ruins.append(sp)
+		vistos[marca] = sp
+	_check("cada povo tem o ícone do seu golpe, sem repetir", ruins.is_empty(), ruins)
+	var hud = get_tree().get_first_node_in_group("hud")
+	for sp in ["salino", "dragon"]:
+		_vira(sp)
+		_check("%s: a tecla E mostra o ícone dele" % sp, hud.especial_slot.icon.resource_path == Especial.ICONE % sp)
+
 func _teclas() -> void:
 	var t := func(a): return InputMap.action_get_events(a).filter(func(e): return e is InputEventKey).map(func(e): return e.physical_keycode)
 	_check("X magia, C cura, E especial", KEY_X in t.call("fireball") and t.call("use_potion") == [KEY_C] and t.call("especial") == [KEY_E] and not InputMap.has_action("spell_2"))
@@ -53,6 +69,17 @@ func _elementos() -> void:
 		_check("%s: ninguém escolhe" % x, not x in ElementConfig.all() and VillageConfig.nascimento("mage", "brasa", x).element != x)
 	var todos: Array = VillageConfig.dados().elementos.values().reduce(func(a, b): return a + b, [])
 	_check("lista de elementos: só povos que existem, sem repetir", todos.all(func(s): return Especial.dados().povos.has(s) and todos.count(s) == 1), todos)
+
+	# a fada de natureza tem corpo e asas próprios, mas na criação ninguém a escolhe (falta o feitiço básico)
+	for st in range(1, SpeciesConfig.max_stage("fairy") + 1):
+		var bid := SpeciesConfig.body_id("fairy", st, "natureza")
+		var folha := SpriteLibrary.load_character(bid)
+		_check("fada de natureza, estágio %d: carrega o corpo dela" % st, bid == "fairy_%d_natureza" % st
+			and ["idle_down", "run_left", "attack_up", "death"].all(func(a): return folha.frames.has_animation(a)), bid)
+		for t in Aparencia.tracos("fairy").keys().filter(func(k): return Aparencia.tracos("fairy")[k].has("peca")):
+			for o in Aparencia.tracos("fairy")[t].opcoes:
+				var asa := "equip/%s_%s_%s" % [t, bid, o[0]]
+				_check("  asa %s" % o[0], asa in SpeciesConfig.layer_ids("fairy", st, "natureza", {}, "", {t: o[0]}), asa)
 
 func _vira(sp: String) -> void:
 	player.species = sp

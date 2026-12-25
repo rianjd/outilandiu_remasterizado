@@ -76,7 +76,7 @@ def main(ids):
         if spec.get("keep_body"):
             continue
         stages = spec.get("built_stages") or range(1, spec["stages"] + 1)
-        elements = list(C.ELEMENTS) if spec["elements"] else [None]
+        elements = C.elementos(sid)
         outfits = [None] + list(C.OUTFITS.get(sid, {}))
         for st in stages:
             for el in elements:
