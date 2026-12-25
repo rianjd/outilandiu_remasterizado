@@ -58,7 +58,7 @@ Só a barra se move, e o topo fica preso ao corpo. Cada ação dá três valores
    ```
 2. **Mangas:** os braços continuam com a cor de `pal["shirt"]`. Para casaco ou camisa larga, ponha em `pal["shirt"]` as mesmas cores da roupa, e as mangas acompanham.
 3. **Cores:** só tons do pack (docs/ARTE.md), com 3 tons: base, sombra e brilho.
-4. **Prévia antes de gerar:** monte uma folha com parado de frente, andar, correr e dash de lado, e correr de costas. Use o `P.sheet` do codixel e salve em `assets_src/humano_ref/preview/`. Mostre ao usuário.
+4. **Prévia antes de gerar:** monte uma folha com parado de frente, andar, correr e dash de lado, e correr de costas. Monte com PIL e salve em `assets_src/humano_ref/preview/`. Mostre ao usuário.
 5. **Depois de aprovado:** `python3 tools/sprites/chibi.py <espécie>`, a importação do Godot, o teste rápido com `--saves-dir` e o `graphify update .`.
 
 ## 5. Ajustes comuns

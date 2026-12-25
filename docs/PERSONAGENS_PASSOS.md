@@ -73,7 +73,7 @@ Nunca rode o script sem nome: ele gera de novo todas as espécies, e os ajustes 
 ## Para aplicar em outra espécie
 1. Pôr a paleta do pack e `flat=True, side_diag=True` (e `fringe=True` se tiver cabelo) na função dela, como em `human()`.
 2. Pôr `run=True` na espécie, em `SPECIES`.
-3. Fazer uma prévia antes: um script que importa `chibi`, desenha algumas poses e monta a folha com o `P.sheet` do codixel em `assets_src/humano_ref/preview/`. Mostrar ao usuário.
+3. Fazer uma prévia antes: um script que importa `chibi`, desenha algumas poses e monta a folha com PIL em `assets_src/humano_ref/preview/`. Mostrar ao usuário.
 4. Depois de aprovado: `python3 tools/sprites/chibi.py <espécie>`, a importação do Godot, o teste rápido com `--saves-dir` e o `graphify update .`.
 - fairy (3 estágios × 4 elementos), em 2026-12-16: pack, `flat`, `side_diag`; `run="fly"` em `SPECIES` dá corrida = voo inclinado (`pose_fly6`) e dash voando (`pose_flydash`); o andar continua de 4 quadros flutuando.
 - draco (`draco()` em `chibi.py`), refeito em 2026-12-24: 3 estágios × 4 elementos, sem gênero; corrida em 8 quadros (16/s) e golpe em 6 (12/s), pela `linhas` da espécie. A magia sai da boca (`pose_sopro`), e `cast_from` grava essa altura (`cast_height`) no json. Chifre é traço (`chifres`: curvo, carneiro, lanca, coroa) em `estilos.py`, com camada própria. Gerar, nesta ordem: `chibi.py dragon`, `estilos_grava.py dragon`, `hand_anchors.py dragon`, `eye_anchors.py`, importar, `BakeBreath.tscn`, importar. Fada: no andar voando as pernas só balançam (20%, em `decorate`).

@@ -1,4 +1,5 @@
 # INTERIORES POR TIPO DE CASA (usuário, 23/12: "ajustar interiores para cada tipo de casa, não precisa criar do zero tudo, mas casas da floresta e do gelo são iguais às casas de vila humana; trabalho complexo")
+**Quem faz (25/12):** `arte`: as salas de cada estilo e a prancha. `codigo`: a tabela por estilo, os pontos e os testes de caminho. Coordenador: confere no jogo.
 Hoje: a sala sai de `scenes/interior/Interior.gd` + `tools/world/pack_interior.py` (sala por categoria: moradia, loja, estalagem, forja, clínica...), aprovada pela pessoa. O problema é que a mesma sala humana serve às 21 cidades.
 Objetivo: quem entra numa casa sabe em que cidade e de que povo ela é, sem ver o lado de fora.
 1. REAPROVEITE a sala, os móveis, os pontos (balcão, cama, mesa...) e o código. O que muda vem de uma tabela por estilo de cidade (`style` do continent.json, `tools/world/town_styles.py`) + espécie da cidade (`especie` em data/world/nascimentos.json): casca (parede, piso, soleira, janela), forma da sala, luz, e um conjunto de móveis próprios que substituem os humanos na mesma vaga.
