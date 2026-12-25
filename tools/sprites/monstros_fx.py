@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Efeitos dos especiais do lote 1, esculpidos com o mesmo motor e as mesmas cores dos bichos.
+"""Efeitos dos especiais, esculpidos com o mesmo motor e as mesmas cores dos bichos.
 
 Cada efeito devolve [(duração em quadros, imagem)], com o chão em (OX, OY). `volta` = quadros que repetem enquanto dura.
 Uso: python tools/sprites/monstros_fx.py <pasta>
@@ -16,7 +16,7 @@ from PIL import Image
 import monstros as M
 from monstros_motor import Bicho
 
-W, H, OX, OY = 64, 64, 32, 44
+W, H, OX, OY = 96, 80, 48, 54
 sen, cos = math.sin, math.cos
 BRASEIRO = ((96, 62, 60), (68, 44, 50), (48, 32, 42), (36, 26, 36))
 
@@ -140,7 +140,145 @@ def ferroada():
     return out, None, 14
 
 
-FX = dict(brasa=brasa, fatuo=fatuo, fatuo_estoura=fatuo_estoura, cristal=cristal, cristal_b=lambda: cristal(1), ferroada=ferroada)
+def casulo():
+    """O fio da aranha no alvo: dá a volta de baixo para cima, aperta, a luz corre enquanto prende (volta) e arrebenta."""
+    out = []
+    voltas = ((2.5, 6.6, 1.0), (5.5, 6.4, -1.6), (8.0, 6.2, 1.8), (11.5, 6.0, -1.8), (14.0, 5.8, 1.2))          # (altura, raio, inclinação); só a metade da frente aparece
+    for k in range(12):
+        b = tela()
+        abre = 0 if k < 9 else k - 8                                         # 9-11: arrebenta, as pontas saltam e somem
+        aperta = 1 + (0.35, 0.15)[k] if k < 2 else 1 + 0.04 * sen(math.pi * (k - 3) / 3)
+        for i, (h, r, d) in enumerate(voltas[:(2, 4)[k] if k < 2 else 5]):
+            r *= aperta + abre * 0.30
+            arco = [(cos(math.pi * u) * r, sen(math.pi * u) * r * 0.55, h + d * cos(math.pi * u) - abre * abre * 0.6) for u in np.linspace(0.02, 0.98, 9)]
+            for j in range(8):
+                if not abre or (j + i) % 4 >= abre:
+                    b.linha(arco[j:j + 2], M.L_OVO, 0 if not abre and (j + i * 3 - k * 2) % 12 < 3 else 1, folga=30)
+        out.append(((0.7, 0.8, 1, 1, 1, 1, 1, 1, 1, 0.8, 0.8, 0.8)[k], b))
+    return out, (3, 8), 12
+
+
+def amarra():
+    """Quatro fios retesados do casulo até o chão: nascem quando o arrasto acaba, tremem e arrebentam junto com ele."""
+    out = []
+    for k in range(8):
+        b = tela()
+        for i, (x, z, h) in enumerate(((18, 0, 8), (11, 9, 4), (-12, 8, 4), (-18, -1, 8))):
+            de, ate_ = np.array((x * 0.42, z * 0.38, h)), np.array((x, z, 0.3))
+            if k < 1:
+                ate_ = de + (ate_ - de) * 0.55
+            if k > 5:                                                        # rompe no meio: sobra a ponta no chão
+                de = de + (ate_ - de) * (0.55 if k == 6 else 0.8)
+            else:
+                b.px(tuple(ate_ + (1 if x > 0 else -1, 0, 0)), M.L_OVO, 1, folga=30)
+            b.linha([tuple(de), tuple(ate_)], M.L_OVO, 0 if (k + i) % 4 == 0 and 0 < k < 6 else 1, folga=30, inteira=True)
+        out.append((1, b))
+    return out, (2, 5), 12
+
+
+def runa_estoura():
+    """A runa do caranguejo estoura: um anel de luz corre pelo chão e empurra; os traços da runa voam para fora, viram e apagam."""
+    out = []
+    for k in range(9):
+        b, t = tela(), (k + 1) / 9
+        r = 42 * (1 - (1 - t) ** 2.4)
+        g = 3.6 * (1 - t) ** 1.2                                             # a onda afina até sumir
+        n = 34
+        for i in range(n):
+            a, a2 = math.tau * i / n, math.tau * (i + 1) / n
+            if k > 4 and (i * 7 + 3) % 9 < (k - 4) * 2:                       # e se parte em pedaços
+                continue
+            e = max(0.45, g * (0.75 + 0.25 * (i % 2)))
+            b.osso((cos(a) * r, sen(a) * r, 0.4 + e * 0.5), (cos(a2) * r, sen(a2) * r, 0.4 + e * 0.5), e, e, M.L_RUNA, f"anel{i % 2}")
+        for i in range(8):                                                   # os traços: riscos curtos que sobem girando
+            a = math.tau * i / 8 + 0.25
+            d, h = r * (0.72 + 0.10 * (i % 3)), 5 + 26 * t - 25 * t * t + (i % 3) * 2
+            c, giro_, l = np.array((cos(a) * d, sen(a) * d, h)), a + 5 * t + i, 2.6 * (1 - t) ** 0.7
+            if 0 < k < 8 and l > 0.6:
+                v = np.array((cos(giro_) * l, 0, sen(giro_) * l))
+                b.linha([tuple(c - v), tuple(c + v)], M.L_RUNA, 0 if k < 5 else 1, folga=40, inteira=True)
+                if i % 2:
+                    b.linha([tuple(c), tuple(c + (-v[2] * 0.8, 0, v[0] * 0.8))], M.L_RUNA, 0 if k < 5 else 1, folga=40, inteira=True)
+        out.append(((0.7, 0.8, 1, 1, 1, 1.1, 1.1, 1.2, 1.2)[k], b))
+    return out, None, 18
+
+
+def raizes(frente):
+    """As raízes do jacaré no alvo: a terra racha, elas estouram para cima, passam do ponto, se curvam e apertam (volta); depois murcham para dentro do chão.
+    frente = a metade que passa na frente do alvo; a outra se desenha atrás dele."""
+    #        ângulo do pé, altura, grossura, para que lado a ponta enrosca, atraso do tremor: cada raiz é uma
+    todas = [(0.05, 9, 1.4, 1, 0.1), (0.75, 13, 1.7, -1, 0.6), (1.45, 7, 1.2, 1, 0.3), (2.15, 9.5, 1.5, 1, 0.8), (2.95, 16, 1.9, -1, 0.0), (3.9, 18, 1.6, 1, 0.5), (4.7, 13, 1.3, -1, 0.2), (5.6, 20, 1.9, -1, 0.9)]
+    out = []
+    #        sobe  fecha
+    fases = ((0.10, 0.0), (0.75, 0.0), (1.15, 0.15), (1.0, 0.85), (1.0, 1.0), (1.0, 1.06), (1.0, 1.0), (1.0, 0.94), (0.8, 0.9), (0.5, 0.8), (0.22, 0.6))
+    for k, (g, fecha) in enumerate(fases):
+        b = tela()
+        for i, (a, alto, e, lado, fs) in enumerate(todas):
+            x, z = cos(a) * 11.5, sen(a) * 7.5
+            if (z > 0) != frente:
+                continue
+            h, treme = alto * g, 0.5 * sen(math.tau * (k / 5 + fs)) if 3 <= k < 8 else 0
+            mat = M.RAIZ if k < 9 else M.tons(M.RAIZ, M.MORTO, 0.5)
+            tx, tz = -sen(a) * lado, cos(a) * lado * 0.65                     # de lado, no rumo em que ela enrosca
+            P = lambda perto, torce, alt, e: (x * perto + tx * torce + treme * alt, z * perto + tz * torce, h * alt, e)
+            pts = [P(1.10, 0, -0.05, e * 1.2), P(1.22, -1.8, 0.30, e), P(1.05 - 0.15 * fecha, 0.8, 0.62, e * 0.85), P(0.95 - 0.40 * fecha, 3.5 * fecha, 0.95, e * 0.6), P(0.85 - 0.45 * fecha, 8.5 * fecha, 1.0 - 0.22 * fecha, e * 0.45), P(0.95 - 0.45 * fecha, 11 * fecha, 1.0 - 0.45 * fecha, 0.4)]
+            if g > 0.2:
+                b.cadeia(pts, mat, f"r{i}")
+                b.macio[f"r{i}"] = 0.8
+                b.cadeia([pts[2][:3] + (e * 0.6,), P(1.35, 2.5 * lado, 0.85, e * 0.4), P(1.45, 4.0 * lado, 1.10, 0.35)], mat, f"r{i}")      # um ramo solto para fora
+                if 1 < k < 9:
+                    for q, l in ((np.array(pts[3][:3]), 3.2 * lado), (np.array(P(1.45, 4.0 * lado, 1.10, 0)[:3]), 2.8 * (1 if x > 0 else -1)))[:1 + i % 2]:
+                        b.plano([tuple(q), tuple(q + (l * 0.6, 1, 2.0)), tuple(q + (l, 1, 0.2)), tuple(q + (l * 0.5, 0, -1.0))], M.MUSGO, 0 if i % 2 else 1, f"f{i}", b=1)
+            for j in range(3):                                               # torrões em volta do pé
+                t = a + (j - 1) * 0.5
+                d = 1.0 + 0.10 * j + (0.12 if k > 7 else 0)
+                b.massa((cos(t) * 12.5 * d, sen(t) * 8.5 * d, 0.3 + (3.5 * (1 + j % 2) if k == 1 else 1.5 if k == 2 else 0)), (1.5, 1.4, 1.1), BRASEIRO, f"t{j}")
+            if k < 3:
+                b.linha([(x * 0.6, z * 0.6, 0.3), (x, z, 0.3), (x * 1.25, z * 1.3, 0.3)], M.L_OVO, 1, folga=20)
+        out.append(((0.8, 0.8, 1, 1, 1, 1, 1, 1, 1.2, 1.2, 1.2)[k], b))
+    return out, (4, 7), 14
+
+
+def raiz_curta():
+    """O caminho até o alvo: uma raiz pequena rompe a terra e torna a entrar."""
+    out = []
+    for k, g in enumerate((0.0, 0.7, 1.1, 1.0, 0.8, 0.4, 0.0)):
+        b = tela()
+        if g:
+            b.cadeia([(-3.5, 0, -1, 1.8), (-2.0, 0, 6.5 * g, 1.5), (2.0, 0.5, 7.0 * g, 1.1), (4.5, 1, 1.5 * g, 0.6)], M.RAIZ, "r")
+            b.cadeia([(1.5, 2, -1, 1.2), (0.5, 2.5, 4.5 * g, 0.9), (-2.0, 3, 6.0 * g, 0.5)], M.RAIZ, "s")
+        else:
+            b.linha([(-5, 1, 0.3), (-1, 0, 0.3), (2, 1, 0.3), (5, 0, 0.3)], M.L_OVO if k == 0 else BRASEIRO, 1, folga=20)
+        for i in range(5):
+            a = math.tau * i / 5
+            b.massa((cos(a) * 5.5, sen(a) * 3.5, 0.3 + (3.0 * (i % 2 + 0.5) if k == 1 else 0)), (1.3, 1.2, 0.9), BRASEIRO, "t")
+        out.append(((0.7, 0.8, 1, 1.2, 1.2, 1, 1.5)[k], b))
+    return out, None, 14
+
+
+def fio(im, a, c, t, folga=0.0):
+    """O fio esticado de a (fiandeira) até c (alvo), 1 px com halo; `folga` = px de barriga; contas de luz correm para a aranha. O jogo desenha igual."""
+    (xa, ya), (xc, yc) = a, c
+    n = int(max(abs(xc - xa), abs(yc - ya), 1))
+    nucleo, halo = {}, set()
+    for i in range(n + 1):
+        u = i / n
+        x, y = int(math.floor(xa + (xc - xa) * u)), int(math.floor(ya + (yc - ya) * u + folga * 4 * u * (1 - u)))
+        nucleo[x, y] = M.L_OVO[0] if (i + t * 150) % 17 < 4 else M.L_OVO[1]
+        halo |= {(x + dx, y + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))}
+    veu = Image.new("RGBA", im.size)
+    for q, cor in [(q, M.L_OVO[2] + (105,)) for q in halo - set(nucleo)] + [(q, v + (255,)) for q, v in nucleo.items()]:
+        if 0 <= q[0] < im.width and 0 <= q[1] < im.height:
+            veu.putpixel(q, cor)
+    im.alpha_composite(veu)
+
+
+# Partículas que faltam em data/world/efeitos.json (mesmo formato): a sombra_some nas cores da fumaça do morcego.
+PARTICULAS = {
+    "fumo_some": {"particulas": [{"tipo": "nuvem", "cor": ["#56485c", "#352b3e"], "n": 14, "tam": [4, 8], "vel": [10, 50], "leque": 360, "vida": [0.35, 0.65], "sobe": [6, 18], "freio": 4, "larg": [7, 9], "alt": 0.7}]},
+    "fumo_chamine": {"particulas": [{"tipo": "nuvem", "cor": ["#8c8288", "#5e565e"], "n": 3, "tam": [1.5, 3], "vel": [2, 10], "leque": 360, "vida": [0.5, 0.9], "sobe": [14, 26], "freio": 3, "larg": [6, 1], "alt": 1.0}]},
+}
+FX = dict(brasa=brasa, fatuo=fatuo, fatuo_estoura=fatuo_estoura, cristal=cristal, cristal_b=lambda: cristal(1), ferroada=ferroada, casulo=casulo, amarra=amarra, runa_estoura=runa_estoura, raizes=lambda: raizes(True), raizes_tras=lambda: raizes(False), raiz_curta=raiz_curta)
 
 
 def pronto(nome):

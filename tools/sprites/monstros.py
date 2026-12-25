@@ -40,13 +40,21 @@ RAIZ = ((156, 118, 82), (116, 84, 64), (82, 58, 52), (56, 40, 44))
 
 # tronco/mundo = (pitch, roll, yaw, r, z, h): o tronco inclina em cima dos pés; o mundo leva o bicho inteiro (salto, queda).
 # cab = o mesmo para a cabeça, na ordem (r, z, h, pitch, yaw, roll). luz: a magia acesa (preparo do especial); apaga: morrendo.
-BASE = dict(pes=(), cab=(0, 0, 0), sobe=0.0, boca=0.0, cauda=0.0, asa=0.0, papo=0.0, lingua=0.0, fogo=1.0, onda=0.0, tronco=(0,) * 6, mundo=(0,) * 6, luz=0.0, apaga=0.0, fase=0.0, amassa=(1, 1, 1), salto=0.0)
+BASE = dict(pes=(), cab=(0, 0, 0), sobe=0.0, boca=0.0, cauda=0.0, asa=0.0, papo=0.0, lingua=0.0, fogo=1.0, onda=0.0, tronco=(0,) * 6, mundo=(0,) * 6, luz=0.0, apaga=0.0, fase=0.0, amassa=(1, 1, 1), salto=0.0,
+            dobra=0.0, ponta=0.0, varre=0.0, ouvido=0.0, fumo=0.0, chato=0.0, garra=(0,) * 4, pinca=(0,) * 4, olhos=(0, 0), fecha=0.0, racha=0.0, ruina=0.0,
+            cauda_h=0.0, crava=0.0, mato=0.0, vento=0.0, morto=0.0)
 MORTO = ((150, 142, 146), (110, 102, 110), (78, 70, 82), (54, 46, 60))          # a magia que se apagou
 L_ESPINHO = Luz(((255, 240, 200), (240, 150, 104), (190, 78, 66)))
 
 
 def pe(p, i):
     return p["pes"][i] if i < len(p["pes"]) else (0, 0, 0)
+
+
+def larga(p, *pares):
+    """Perna de bicho morto: cada (ponto vivo, ponto largado) a caminho do segundo, conforme `morto`."""
+    k = p["morto"]
+    return [tuple(float(x + (y - x) * k) for x, y in zip(a, z)) if k else a for a, z in pares]
 
 
 def longe(b, l):
@@ -459,121 +467,212 @@ def urso(b, p, c):
 
 # ─── Lote 2 ──────────────────────────────────────────────────────────────────
 
-def aranha(b, p, c):
-    corpo, perna_, s = c["corpo"], c["perna"], p["sobe"]
-    g = c.get("abdome", 1.0)
-    i = 0
-    for z, zj, zp, rp in ((3.5, 11, 18, 12.5), (1.5, 2, 1, 18), (0, -6, -10, 17.5), (-1.5, -13, -21, 13)):
-        for l in LADOS:
-            f = soma((rp * l, zp, 0.4), pe(p, i))
-            b.cadeia([(3 * l, z, 6.5 + s, 1.5), (rp * 0.68 * l, zj, 14.5 + s, 1.25), f + (0.6,)], perna_, f"perna{i}", liso=False,
-                     marcas=[(lambda u, v: abs(u - 0.46) < 0.07, c["anel"], 1), (lambda u, v: abs(u - 0.8) < 0.05, c["anel"], 2)])
-            i += 1
-    faixa = lambda r, z, h: (h > 0.05) & (abs(r) < 0.42 - abs(((z * 2.4 + 0.2) % 1.0) - 0.5) * 0.62)
-    ovos = [(math.cos(t) * math.cos(f), math.sin(t) * math.cos(f), math.sin(f)) for f, n, d in ((0.05, 7, 0.2), (0.72, 5, 0.6), (1.45, 1, 0)) for t in [d + k * math.tau / n for k in range(n)]]
+PATAS = ((3.5, 11, 18, 12.5), (1.5, 2, 1, 18), (0, -6, -10, 17.5), (-1.5, -13, -21, 13))      # aranha: (z do quadril, z do joelho, z do pé, r do pé), da frente para trás
 
-    def perto(t, x=0.0, y=0.0):                                              # x, y: passo na tela, para o filhote enrolado ficar fora do centro
+
+def aranha(b, p, c):
+    """pes = 8 pés no chão do mundo (direita, esquerda, da frente para trás); cauda = o abdômen dobra para baixo do corpo;
+    papo = ele incha; onda = vida (ovos piscando em turnos, o fio balança na fase); lingua = comprimento do fio (-1 recolhido); asa = o fio arrasta atrás."""
+    corpo, perna_, s = c["corpo"], c["perna"], p["sobe"]
+    g, morre, vida = c.get("abdome", 1.0) * (1 + p["papo"]), p["apaga"], p["onda"]
+    b.solta()                                                                # o pé é do chão; só o quadril vai com o corpo
+    for i in range(8):
+        (z, zj, zp, rp), l = PATAS[i // 2], LADOS[i % 2]
+        q, j, f = (np.array(v, float) for v in ((3 * l, z, 6.5), (rp * 0.68 * l, zj, 14.5), (rp * l, zp, 0.4)))
+        quadril = b.no_tronco((3 * l, z, 6.5 + s))
+        dobra = j - q - (f - q) * ((j - q) @ (f - q)) / ((f - q) @ (f - q))
+        dobra = dobra + (np.array((9 * l, (7, 2, -3, -7)[i // 2], -4)) - dobra) * min(1, 1.6 * morre)       # morta, o joelho cai para o lado da barriga
+        joelho, pisa = ik3(quadril, tuple(f + pe(p, i)), np.linalg.norm(j - q), np.linalg.norm(f - j), tuple(dobra))
+        b.cadeia([tuple(quadril) + (1.5,), joelho + (1.25,), pisa + (0.6,)], perna_, f"perna{i}", liso=False,
+                 marcas=[(lambda u, v: abs(u - 0.46) < 0.07, c["anel"], 1), (lambda u, v: abs(u - 0.8) < 0.05, c["anel"], 2)])
+    b.move()
+    ovos = [(math.cos(t) * math.cos(f), math.sin(t) * math.cos(f), math.sin(f)) for f, n, d in ((0.05, 7, 0.2), (0.72, 5, 0.6), (1.45, 1, 0), (-0.75, 5, 0.5)) for t in [d + k * math.tau / n for k in range(n)]]
+    vivos = [(k * 0.37 + 0.1) % 1 >= morre for k in range(len(ovos))]        # morrendo, os ovos se apagam um a um
+    pulsa = [(1 + 0.20 * vida * math.sin(math.tau * (p["fase"] + k * 0.37)) + 0.22 * p["luz"]) * (1 if o[2] > 0 else min(1, max(0, p["cauda"]))) for k, o in enumerate(ovos)]    # os de baixo só aparecem quando o abdômen dobra
+
+    def perto(t, x=0.0, y=0.0, vivo=True):                                   # x, y: passo na tela, para o filhote enrolado ficar fora do centro
         dr, dz = (-x, 0) if b.frente() else (0, -x)
-        return lambda r, z, h: sum(((r - a - dr) ** 2 + (z - d - dz) ** 2 + (h - e - y) ** 2 < t * t).astype(int) for a, d, e in ovos) > 0
-    b.massa((0, -12.5, 13.5 + s), (10.4 * g, 11.6 * g, 9.8 * g), SEDA, "abdome", pitch=-0.12, marcas=[(perto(0.27), L_OVO, 1), (perto(0.17, -0.07, 0.09), L_OVO, 0), (perto(0.10, 0.12, -0.10), corpo, 3)])
-    fio = [(-8, -18, 13 + s), (-14, -20, 10 + s), (-19, -18, 4), (-23, -13, 0.5), (-27, -8, 0.3)] if b.frente() else [(0, -23, 13 + s), (0, -28, 9 + s), (0, -31, 3), (0, -35, 0.5), (0, -40, 0.3)]
-    b.linha(fio, L_OVO, 1, folga=40)
+        return lambda r, z, h: sum(((r - a - dr) ** 2 + (z - d - dz) ** 2 + (h - e - y) ** 2 < (t * m) ** 2).astype(int) for (a, d, e), m, v in zip(ovos, pulsa, vivos) if v == vivo) > 0
+    pino = (0, -3, 8 + s)
+    b.move(pitch=p["cauda"], eixo=pino)
+    seda = tons(SEDA, MORTO, 0.55 * morre) if morre else SEDA
+    b.massa((0, -12.5, 13.5 + s), (10.4 * g, 11.6 * g, 9.8 * g), seda, "abdome", pitch=-0.12,
+            marcas=[(perto(0.27), L_OVO, 1), (perto(0.17, -0.07, 0.09), L_OVO, 0), (perto(0.10, 0.12, -0.10), corpo, 3)] + ([(perto(0.24, vivo=False), corpo, 2)] if morre else []))
+    bico = (0, -12.5 - 11.0 * g, 12.6 + s)                                   # a fiandeira: de onde sai o fio (o jogo prende o fio do especial aqui)
+    x, y, _ = b.tela(bico)
+    b.fio = (x * (-1 if b.espelha else 1), y)
+    if p["luz"] > 0.3:
+        b.massa(bico, (2.6 * p["luz"],) * 3, L_OVO, "gota")
+    raiz = b.G @ np.array((0, -23, 13 + s)) + b.g if not b.frente() else b.G @ np.array((-8, -18, 13 + s)) + b.g
+    b.solta()
+    raiz = b.G.T @ (raiz - b.g)                                              # o fio nasce no abdômen e o resto cai no chão
+    if p["lingua"] > -1 and morre < 0.6:
+        fio = [(-8, -18, 13 + s), (-13, -23, 10 + s), (-18, -25, 4.5), (-21, -28, 0.5), (-25, -29, 0.3)] if b.frente() else [(0, -23, 13 + s), (0, -28, 9 + s), (0, -31, 3), (0, -35, 0.5), (0, -40, 0.3)]
+        if b.frente():                                                       # parada ou andando, ele fica atrás e do mesmo lado; o passo só o estica
+            fio = [tuple(x + (y - x) * p["asa"] for x, y in zip(q, v)) for q, v in zip(fio, ((-7, -19, 13 + s), (-12, -25, 10 + s), (-16, -31, 4.5), (-20, -36, 0.5), (-22, -42, 0.3)))]
+        anda, fio = raiz - np.array(fio[0], float), [np.array(q, float) for q in fio]
+        fio = [q + anda * (1, 1, (1, 0.6, 0.15, 0, 0)[k]) for k, q in enumerate(fio)]
+        for k in range(1, 5):                                                # cada pedaço atrasa em relação ao de antes
+            v = vida * (0, 0.8, 2.0, 3.0, 3.8)[k] * math.sin(math.tau * (p["fase"] - k * 0.24))
+            fio[k] = fio[0] + (fio[k] - fio[0]) * (1 + p["lingua"] * k / 4) + ((0, v, 0) if b.frente() else (v, 0, 0)) + (0, 0, abs(v) * 0.4 + max(0, p["lingua"]) * k * 0.9)
+        b.linha([tuple(q) for q in fio], L_OVO, 1, folga=14, inteira=True)
+    b.move()
     b.massa((0, 3, 7.4 + s), (5.6, 6.6, 4.8), corpo, "torax")
     b.massa((0, 7.6, 7.0 + s), (4.4, 4.0, 4.0), corpo, "torax")
+    ab = p["boca"]
     for l in LADOS:
-        b.osso((1.9 * l, 9.0, 5.6 + s), (1.9 * l, 12.6, 4.4 + s), 1.9, 1.6, corpo, "torax")
-        b.osso((1.6 * l, 12.6, 4.0 + s), (1.2 * l, 13.0 + p["boca"], 1.0 + s), 1.0, 0.4, OSSO, f"presa{l}")
+        b.osso((1.9 * l, 9.0, 5.6 + s), ((1.9 + ab * 0.9) * l, 12.6 + ab, 4.4 + s), 1.9, 1.6, corpo, "torax")
+        b.osso(((1.6 + ab * 0.9) * l, 12.6 + ab, 4.0 + s), ((1.2 + ab * 1.3) * l, 13.0 + ab * 2.4, 1.0 + s - ab * 0.4), 1.0 + ab * 0.15, 0.4, OSSO, f"presa{l}")
+    olho = (CASCO[1], CASCO[2]) if morre > 0.8 else c["olho"]
     if b.frente():
-        b.desenho((0, 10.6, 9.4 + s), ("a.b..b.a", ".bB..Bb.", ".bb..bb."), {"a": (c["olho"], 1), "b": (c["olho"], 1), "B": (c["olho"], 0)}, folga=9)
-    else:
-        b.desenho((-3.6, 9.4, 8.8 + s), (".a.a.", ".Bb.b", ".bb.b"), {"a": (c["olho"], 1), "b": (c["olho"], 1), "B": (c["olho"], 0)}, folga=9)
+        b.desenho((0, 10.6, 9.4 + s), ("a.b..b.a", ".bB..Bb.", ".bb..bb."), {"a": (olho, 1), "b": (olho, 1), "B": (olho, 0)}, folga=9)
+    elif not b.costas:
+        b.desenho((-3.6, 9.4, 8.8 + s), (".a.a.", ".Bb.b", ".bb.b"), {"a": (olho, 1), "b": (olho, 1), "B": (olho, 0)}, folga=9)
+    b.move(pitch=p["cauda"], eixo=pino)
     for r, z, h, dr, dz, dh, e in c.get("cristais", ()):
         b.osso((r, z, h + s), (r + dr, z + dz, h + dh + s), e, 0.4, c["marca"], f"cristal{r}{z}")
+    b.move()
 
 
 def morcego(b, p, c):
+    """asa = altura da batida (-1 embaixo, 1 em cima); ponta = a mão da asa atrasa em relação ao braço; dobra = o punho fecha; varre = a asa vai para
+    a frente (+) ou para trás; chato = morta, ela se abre no chão. cauda = o rastro deita para trás; onda = a fumaça ferve na `fase`; fumo = quanto do corpo já é nuvem (papo = tamanho dela,
+    lingua = o quanto ela se estica no caminho)."""
     pelo, couro, h = c["pelo"], c["couro"], 19 + p["sobe"]
-    a = p["asa"]                                                             # -1 asa embaixo .. 1 asa em cima
-    b.massa((0, 0, h), (4.4, 3.8, 5.6), pelo, marcas=[(lambda r, z, k: (z > 0.45) & (abs(r) < 0.6), c["peito"], None)])
-    for l in LADOS:
-        P = lambda r, z, k: (r * l, z, h + k + a * (r - 3) * 0.45)
-        punho, ponta = P(9.0, -2.5, 9.0), P(19.5, -10, 7.5)
-        dedos = [ponta, P(16.0, -13, -2.5), P(9.8, -12, -6.5)]
-        fundo = [ponta, P(16.6, -11, 2.2), dedos[1], P(12.2, -11.5, -1.6), dedos[2], P(6.0, -8, -2.8), P(2.6, -3, -4.5)]
-        b.plano([P(2.6, 0, 3.0), punho] + fundo, couro, 1, f"asa{l}")
-        b.plano([punho, P(14.0, -6, 9.6), ponta, dedos[1]], couro, 2 if l < 0 else 1, f"asa{l}", b=0.1)
-        for d in dedos[1:]:
-            b.linha([punho, d], couro, 3, folga=4)
-        b.cadeia([P(2.6, 0, 3.4) + (1.3,), punho + (1.0,), P(14.5, -6.5, 9.8) + (0.8,), ponta + (0.5,)], pelo, f"braco{l}")
-        for r, z, k, e in ((18.5, -11, 3.5, 2.4), (16.8, -12.5, -1.0, 2.9), (13.0, -12, -3.2, 2.6), (10.0, -12, -6.4, 3.0), (6.2, -8.5, -4.6, 2.6),          # a beira da asa ferve
-                           (21.6, -12, 0.4, 1.7), (18.8, -14, -5.0, 1.8), (13.6, -13.5, -8.0, 1.9), (22.6, -13, -4.0, 0.9), (16.0, -15, -10.5, 1.0)):
-            b.massa(P(r, z, k), (e, e, e * 0.9), FUMO, f"fumo{l}")
+    a, f, vivo = p["asa"], p["fumo"], 1 - p["apaga"]
+    ferve = lambda i, k=0.24: 1 + k * p["onda"] * math.sin(math.tau * (p["fase"] + i * 0.29))
+    nuvem = lambda q, e, m, i=0: b.massa(q, (e, e, e * 0.9), FUMO, m) if e > 0.45 else None
+    corpo = 1 - f                                                            # o corpo encolhe para dentro da nuvem
+    if f < 0.75:
+        b.massa((0, 0, h), (4.4 * corpo ** 0.4, 3.8 * corpo ** 0.4, 5.6 * corpo ** 0.4), pelo, marcas=[(lambda r, z, k: (z > 0.45) & (abs(r) < 0.6), c["peito"], None)])
+        for l in LADOS:
+            def P(r, z, k):
+                u, t = max(r - 3, 0) * (1 - 0.6 * f), min(1, max(0, (r - 9) / 10.5))
+                u *= 1 - 0.13 * max(0, abs(a) - 1) - 0.55 * p["dobra"] * (0.35 + 0.65 * t)
+                return ((min(r, 3) + u) * l, z * (1 - p["chato"]) + p["chato"] * k * (0.55 if b.vista in ("down", "down_left") else -0.55) + p["varre"] * u * 0.55, h + k * (1 - 0.3 * p["dobra"] * t) + a * (r - 3) * 0.45 + t * (8 * p["ponta"] - 4 * p["dobra"]))
+            punho, ponta = P(9.0, -2.5, 9.0), P(19.5, -10, 7.5)
+            dedos = [ponta, P(16.0, -13, -2.5), P(9.8, -12, -6.5)]
+            fundo = [ponta, P(16.6, -11, 2.2), dedos[1], P(12.2, -11.5, -1.6), dedos[2], P(6.0, -8, -2.8), P(2.6, -3, -4.5)]
+            b.plano([P(2.6, 0, 3.0), punho] + fundo, couro, 1, f"asa{l}")
+            b.plano([punho, P(14.0, -6, 9.6), ponta, dedos[1]], couro, 2 if l < 0 else 1, f"asa{l}", b=0.1)
+            for d in dedos[1:]:
+                b.linha([punho, d], couro, 3, folga=4)
+            b.cadeia([P(2.6, 0, 3.4) + (1.3,), punho + (1.0,), P(14.5, -6.5, 9.8) + (0.8,), ponta + (0.5,)], pelo, f"braco{l}")
+            for i, (r, z, k, e) in enumerate(((18.5, -11, 3.5, 2.4), (16.8, -12.5, -1.0, 2.9), (13.0, -12, -3.2, 2.6), (10.0, -12, -6.4, 3.0), (6.2, -8.5, -4.6, 2.6),          # a beira da asa ferve
+                                              (21.6, -12, 0.4, 1.7), (18.8, -14, -5.0, 1.8), (13.6, -13.5, -8.0, 1.9), (22.6, -13, -4.0, 0.9), (16.0, -15, -10.5, 1.0))):
+                nuvem(P(r, z, k), e * vivo * ferve(i), f"fumo{l}")
     # do peito para baixo já é fumaça, afinando para trás
-    for r, z, k, e in ((0, -0.5, -4.5, 4.6), (-1.4, -2.5, -9.0, 3.7), (1.4, -5.0, -13.0, 2.8), (-1.2, -8.0, -16.6, 2.0), (1.2, -11.5, -19.6, 1.4), (-0.6, -14.5, -22.4, 0.9)):
-        b.massa((r, z, h + k), (e, e, e * 0.9), FUMO, "rastro")
-    b.move(*p["cab"])
+    for i, (r, z, k, e) in enumerate(((0, -0.5, -4.5, 4.6), (-1.4, -2.5, -9.0, 3.7), (1.4, -5.0, -13.0, 2.8), (-1.2, -8.0, -16.6, 2.0), (1.2, -11.5, -19.6, 1.4), (-0.6, -14.5, -22.4, 0.9))):
+        v, d = p["onda"] * i * 0.55 * math.sin(math.tau * (p["fase"] - i * 0.17)), p["cauda"]
+        nuvem((r + v, z + (k * 0.95 + 1 - z) * d, h + k * (1 - 0.72 * d) + (0 if b.ponta() else v * 0.5 * d)), e * vivo * ferve(i, 0.12) * (1 - f), "rastro")
+    if f:                                                                    # a nuvem: bolas que rolam, a da frente leva os olhos
+        g, b.macio["nuvem"] = p["papo"], 1.0
+        nuvem((0, 2.0 * g, h + 2 * g), 4.6 * g * f, "nuvem")
+        for i in range(17):
+            t, y = i * 2.4 + p["fase"] * 1.6, 1 - 2 * (i + 0.5) / 17
+            rr = math.sqrt(1 - y * y) * (8.5 + i * 5 % 4) * g
+            q = (math.cos(t) * rr, math.sin(t) * rr * (1 + 0.4 * p["lingua"]) - p["lingua"] * (3 + i % 5 * 5.0), h + 1 + y * 8.0 * g * (1 - 0.35 * p["lingua"]))
+            nuvem(q, (4.7 - 0.7 * (i % 4) - 0.42 * p["lingua"] * (i % 5)) * g * f * ferve(i, 0.16), "nuvem")
+    if f >= 0.75:
+        if p["luz"] > 0 and not b.costas:                                    # os olhos são a última coisa a sumir
+            q, x = b.face((0, 2 * p["papo"], h + 2 * p["papo"]), 4.0 * p["papo"], 0 if b.frente() else -1.5), 3 if b.frente() else 2
+            for dx in (-x, x - 1 if b.frente() else x - 2):
+                b.px(q, c["olho"], 0, dx=dx, folga=30)
+                b.px(q, c["olho"], 1, dx=dx + (1 if dx < 0 else -1), dy=0, folga=30)
+        return
+    b.move(*p["cab"], eixo=(0, 1.5, h + 4))
+    ab, olho, arde = p["boca"], c["olho"] if p["apaga"] < 0.8 else (CASCO[1], CASCO[2]), p["luz"] > 0.6
     b.massa((0, 2.2, h + 7.2), (4.8, 4.4, 4.4), pelo, "cabeca")
     for l in LADOS:
-        b.plano([(0.6 * l, 2.4, h + 9.5), (5.4 * l, 2.0, h + 7.6), (6.6 * l, 1.0, h + 16.6)], pelo, 0 if l > 0 else 1, f"orelha{l}", b=0.5)
-        b.plano([(2.2 * l, 2.8, h + 10.4), (4.2 * l, 2.4, h + 9.6), (5.6 * l, 1.4, h + 14.6)], c["peito"], 2, f"orelha{l}", b=1.2)
+        b.plano([(0.6 * l, 2.4, h + 9.5), (5.4 * l, 2.0, h + 7.6), (6.6 * l, 1.0 - 5 * p["ouvido"], h + 16.6 - 4 * p["ouvido"])], pelo, 0 if l > 0 else 1, f"orelha{l}", b=0.5)
+        b.plano([(2.2 * l, 2.8, h + 10.4), (4.2 * l, 2.4, h + 9.6), (5.6 * l, 1.4 - 5 * p["ouvido"], h + 14.6 - 4 * p["ouvido"])], c["peito"], 2, f"orelha{l}", b=1.2)
     if b.frente():
-        b.desenho((0, 6.4, h + 7.6), ("eE..Ee", "e.nn.e", "......", ".t..t.", ".t..t."), {"e": (c["olho"], 1), "E": (c["olho"], 0), "n": (PRETO, 1), "t": (OSSO, 0)}, folga=9)
-        b.linha([(-2.5, 6, h + 5.4), (2.5, 6, h + 5.4)], BOCA, 2, folga=9)
-    else:
+        cara = ("eE..Ee", "EEnnEE" if arde else "e.nn.e") + (("......", ".t..t.", ".t..t.") if ab < 0.35 else (".tbbt.", ".tBBt.", ".bBBb.", "..bb.."))
+        b.desenho((0, 6.4, h + 7.6 - (0.5 if ab >= 0.35 else 0)), cara, {"e": (olho, 1), "E": (olho, 0), "n": (PRETO, 1), "t": (OSSO, 0), "b": (BOCA, 2), "B": (BOCA, 0)}, folga=9)
+        if ab < 0.35:
+            b.linha([(-2.5, 6, h + 5.4), (2.5, 6, h + 5.4)], BOCA, 2, folga=9)
+    elif not b.costas or not b.ponta():
         b.osso((0, 5.0, h + 6.2), (0, 7.4, h + 5.8), 2.4, 1.5, c["peito"], "focinho")
+        if ab >= 0.35:
+            b.osso((0, 4.0, h + 4.4), (0, 6.6, h + 4.2 - 1.6 * ab), 1.6, 1.0, BOCA, "goela")
+            b.osso((0, 3.5, h + 3.4), (0, 7.0, h + 3.4 - 3.2 * ab), 1.5, 0.9, pelo, "queixo")
         b.px((0, 9.0, h + 6.6), PRETO, 2, folga=9)
-        b.desenho((-3.0, 5.0, h + 8.2), ("Ee", "e."), {"e": (c["olho"], 1), "E": (c["olho"], 0)}, folga=9)
+        b.desenho(b.adiante((-3.0, 5.0, h + 8.2), 28 if b.costas and p["apaga"] < 0.8 else 0), ("EEe", "EE.") if arde else ("Ee", "e."), {"e": (olho, 1), "E": (olho, 0)}, folga=9)
         b.px((-1.0, 7.0, h + 3.8), OSSO, 0, folga=9)
         b.px((-1.0, 7.0, h + 2.8), OSSO, 0, folga=9)
     b.move()
 
 
 def caranguejo(b, p, c):
-    casco, s = c["casco"], p["sobe"]
+    """pes = 6 pés (direita, esquerda, da frente para trás). garra = (r para fora, z, h, pitch) das duas pinças, pinca = o mesmo só da grande.
+    fecha = recolhe-se debaixo do casco; racha = as pedras se soltam com a runa por dentro; ruina = as de cima já caíram (morte)."""
+    casco, s, fecha, magia = c["casco"], p["sobe"] - 8.0 * p["fecha"], p["fecha"], not c.get("comum")
     i = 0
+    b.solta()
     for z, zj, zp, rp in ((4, 7, 10, 18), (1, 0, 0, 22), (-3, -7, -9, 21)):
         for l in LADOS:
-            f = soma((rp * l, zp, 0.4), pe(p, i))
-            b.cadeia([(8 * l, z, 6 + s, 1.9), (rp * 0.78 * l, zj, 9.5 + s, 1.6), f + (0.6,)], casco, f"perna{i}", liso=False, dt=1)
+            f = soma((rp * l * (1 - 0.52 * fecha), zp * (1 - 0.45 * fecha), 0.4), pe(p, i))
+            q, m = np.array(b.no_tronco((8 * l, z, 6 + s))), pe(p, i)
+            j = np.array((rp * 0.78 * l * (1 - 0.45 * fecha), zj * (1 - 0.4 * fecha), 9.5 + s * 0.8)) + (q - (8 * l, z, 6 + s)) * 0.6 + np.array(m, float) * (0.55, 0.55, 0.8)
+            # morto: esparramadas no chão; o comum, de costas, fecha-as em cima da barriga
+            j, f = larga(p, (j, (13.5 * l, zj * 1.2, 2.4) if magia else (15.0 * l, zj, 4.5)), (f, ((20.5 + abs(z - 1) * 0.2) * l, zj * 1.9, 0.5) if magia else (6.0 * l, zj * 0.6, 0.0)))
+            b.cadeia([tuple(q) + (1.9,), tuple(j) + (1.6,), f + (0.6,)], casco, f"perna{i}", liso=False, dt=1)
             i += 1
+    b.move()
     pintas = lambda r, z, h: ((r / 0.13) ** 2 + ((z + 0.05) / 0.13) ** 2 < 1) | (((abs(r) - 0.45) / 0.12) ** 2 + ((z - 0.05) / 0.15) ** 2 < 1) \
         | (((abs(r) - 0.28) / 0.10) ** 2 + ((z + 0.55) / 0.12) ** 2 < 1)
-    b.massa((0, 0, 6.5 + s), (11.0, 8.6, 4.6), c["ventre"], "ventre")
-    if not c.get("comum"):                                                   # um pedaço de parede no lugar do casco
-        base = b.bloco((0, -2.5, 14.0 + s), (12.0, 8.5, 5.6), RUINA, "pedra", roll=0.10, b=1)
-        topo = b.bloco((-3.6, -4.0, 22.5 + s), (6.8, 6.0, 4.2), RUINA, "pedra", yaw=0.12, roll=0.10, b=1)
-        b.bloco((8.0, -5.0, 20.8 + s), (2.8, 3.6, 2.4), RUINA, "pedra", yaw=-0.3, roll=0.25, b=1)
+    b.massa((0, -1.5 * fecha, 6.5 + s + 7 * fecha), (11.0 - 2 * fecha, 8.6 - 1.5 * fecha, 4.6), c["ventre"], "ventre")
+    if magia:                                                                # um pedaço de parede no lugar do casco
+        x, treme = p["racha"], 1.3 * p["luz"] * math.sin(math.tau * 3 * p["fase"])
+        cai, junta = p["ruina"], (L_RUNA, 0) if p["luz"] > 0.75 or x > 0.2 else (RUINA, 3)
+        if x > 0.15:                                                         # a runa por dentro, à vista nas frestas
+            b.massa((0, -3, 17 + s + 3 * x), (9.5, 7.0, 4.0 + 5 * x), L_RUNA, "miolo", b=-2)
+        base = b.bloco((treme, -2.5, 14.0 + s + 1.2 * x), (12.0, 8.5, 5.6), RUINA, "pedra", roll=0.10 * (1 - fecha), b=1)
+        T = lambda q, fim: tuple(u + (v - u) * cai for u, v in zip(q, fim))  # morta, as pedras de cima escorregam para o chão
+        topo = b.bloco(T((-3.6 - 2.5 * x - treme, -4.0, 22.5 + s + 8.0 * x), (-21.5, 9.0, 4.4)), (6.8, 6.0, 4.2), RUINA, "pedra", yaw=0.12 + 0.35 * x + 0.75 * cai, roll=0.10 - 0.30 * x - 1.5 * cai, b=1)
+        b.bloco(T((8.0 + 5.0 * x, -5.0, 20.8 + s + 6.5 * x + treme), (18.5, 7.5, 2.6)), (2.8, 3.6, 2.4), RUINA, "pedra", yaw=-0.3 - 0.6 * x, roll=0.25 + 0.7 * x + 1.3 * cai, b=1)
         for P, us in ((base, (-0.45, 0.42)), (topo, (0.15,))):               # juntas das pedras
-            b.linha([P(-1, 1, 0.0), P(1, 1, 0.0)], RUINA, 3, folga=4)
-            b.linha([P(-1, -1, 0.0), P(-1, 1, 0.0)], RUINA, 3, folga=4)
+            b.linha([P(-1, 1, 0.0), P(1, 1, 0.0)], *junta, folga=4)
+            b.linha([P(-1, -1, 0.0), P(-1, 1, 0.0)], *junta, folga=4)
             for k, u in enumerate(us):
-                b.linha([P(u, 1, 0.0), P(u, 1, 1 if k % 2 else -1)], RUINA, 3, folga=4)
-                b.linha([P(-1, u, 0.0), P(-1, u, 1 if k % 2 else -1)], RUINA, 3, folga=4)
+                b.linha([P(u, 1, 0.0), P(u, 1, 1 if k % 2 else -1)], *junta, folga=4)
+                b.linha([P(-1, u, 0.0), P(-1, u, 1 if k % 2 else -1)], *junta, folga=4)
         for q, e in ((base(0.8, 0.9, 1), 2.2), (base(0.55, 0.95, 0.95), 1.7), (topo(-0.8, 0.7, 1), 2.0), (topo(-0.95, 0.2, 0.9), 1.6), (base(-1, -0.6, 0.8), 1.8)):
             b.massa(q, (e, e, e * 0.7), MUSGO, "musgo", b=1)
         runa = ("..R..", ".R.R.", "R.R.R", "..R..", ".RRR.", "..R..")
-        b.desenho(base(-0.02, 1, 0.16) if b.frente() else base(-1, 0.02, 0.16), runa, {"R": (L_RUNA, 0)}, folga=9)
+        acesa = ("...R...", "..RRR..", ".RR.RR.", "RR.R.RR", "...R...", ".RRRRR.", "...R...") if p["luz"] > 0.4 else runa
+        b.desenho(base(-0.02, 1, 0.16) if b.frente() else base(-1, 0.02, 0.16), acesa if p["apaga"] < 0.6 else runa, {"R": (L_RUNA, 0) if p["apaga"] < 0.6 else (RUINA, 3)}, folga=9)
     else:
         b.massa((0, -1, 9.2 + s), (12.8, 9.4, 5.0), casco, marcas=[(lambda r, z, h: (h > 0.3) & pintas(r, z, h), c["pinta"], None), (lambda r, z, h: h < -0.12, None, 3)])
     for l in LADOS:                                                          # serrilha da beira
-        for r, z in ((12.0, 2.0), (10.2, 5.4)):
-            b.osso((r * l, z, 9 + s), ((r + 2.0) * l, z + 1.6, 9.6 + s), 1.6, 0.5, casco, "beira")
-        b.osso((3.4 * l, 6, 11 + s), (4.2 * l, 7.4, 20.0 + s), 1.3, 1.1, casco, f"talo{l}", dt=1)
-        b.massa((4.2 * l, 7.8, 21.4 + s), (1.9, 1.9, 2.0), PRETO, f"olho{l}")
-        b.px((4.2 * l - 0.7, 9.6, 22.6 + s), OSSO, 0, folga=6)
+        if fecha < 0.6:
+            for r, z in ((12.0, 2.0), (10.2, 5.4)):
+                b.osso((r * l, z, 9 + s), ((r + 2.0) * l, z + 1.6, 9.6 + s), 1.6, 0.5, casco, "beira")
+            o, mole = np.array((3.4 * l, 6, 11 + s)), p["apaga"]             # o olho murcha quando ele morre e entra no casco quando se fecha
+            olho = o + (np.array((4.2 * l, 7.8, 21.4 + s)) - o) * (1 - 1.2 * fecha) * (1 - 0.35 * mole) + (mole * 2.5 * l + p["olhos"][0], mole * 2 + p["olhos"][1], -3 * mole)
+            b.osso(tuple(o), tuple(olho - (0, 0.4, 1.4)), 1.3, 1.1, casco, f"talo{l}", dt=1)
+            b.massa(tuple(olho), (1.9, 1.9, 2.0), PRETO, f"olho{l}")
+            if mole < 0.8:
+                b.px((olho[0] - 0.7, olho[1] + 1.8, olho[2] + 1.2), OSSO, 0, folga=6)
         e = 1.25 if l > 0 else 0.85                                          # uma pinça maior que a outra
         dr, dz, dh = (0, 0, 0) if b.frente() else (-6, 6, -4) if l > 0 else (3, 3, -4)      # de lado as duas vão para a frente
+        g = np.array(p["garra"][:4], float) * (l, 1, 1, 1) + (np.array(p["pinca"][:4], float) if l > 0 else 0)
+        abre, g = g[3], g[:3]
+        punho = np.array((17.0 * l + dr, 10 + dz, 14 + dh + s)) + g
         b.move(*p["cab"])
-        b.cadeia([(9 * l, 5, 8 + s, 2.0), (17.0 * l + dr, 8.0 + dz * 0.8, 10.0 + dh * 0.5 + s, 2.0), (17.0 * l + dr, 10 + dz, 14 + dh + s, 1.8)], casco, f"braco{l}", liso=False, dt=1)
-        b.move(p["cab"][0] + dr, p["cab"][1] + dz, p["cab"][2] + 6.5 + dh + s)
+        b.cadeia([(9 * l, 5, 8 + s, 2.0), tuple(np.array((17.0 * l + dr, 8.0 + dz * 0.8, 10.0 + dh * 0.5 + s)) + g * 0.55) + (2.0,), tuple(punho) + (1.8,)], casco, f"braco{l}", liso=False, dt=1)
+        q = (p["cab"][0] + dr + g[0], p["cab"][1] + dz + g[1], p["cab"][2] + 6.5 + dh + s + g[2])
+        b.move(*q, pitch=abre, eixo=(17.0 * l, 10, 9))
+        if p["morto"] and not magia:                                         # de costas, a pinça cai aberta para o lado
+            b.junta((17.0 * l, 10, 9), 0.0, 0.0, 1.35 * l * p["morto"])
         b.massa((18.0 * l, 11.0, 13.0), (4.0 * e, 3.4 * e, 4.4 * e), casco, f"pinca{l}")
         ab = p["boca"] * 1.5
         b.cadeia([(19.6 * l, 12.5, 15.5, 2.8 * e), (19.4 * l + ab * l, 13, 20.6, 2.1 * e), (16.0 * l + ab * l, 13.6, 24.6, 0.6)], casco, f"pinca{l}",
                  marcas=[(lambda u, v: u > 0.76, OSSO, 1)])
-        b.cadeia([(15.4 * l, 13.0, 15.0, 2.0 * e), (13.2 * l, 13.6, 18.4, 1.4 * e), (13.8 * l, 14, 21.6, 0.5)], casco, f"dedo{l}",
+        b.cadeia([(15.4 * l, 13.0, 15.0, 2.0 * e), (13.2 * l - ab * 0.4 * l, 13.6, 18.4, 1.4 * e), (13.8 * l - ab * 0.7 * l, 14, 21.6, 0.5)], casco, f"dedo{l}",
                  marcas=[(lambda u, v: u > 0.70, OSSO, 1)])
         b.move()
-    if b.frente():
+    if b.frente() and fecha < 0.5:
         b.linha([(-2.5, 9, 6.6 + s), (2.5, 9, 6.6 + s)], BOCA, 1, folga=9)
         b.linha([(-1.5, 9, 5.6 + s), (1.5, 9, 5.6 + s)], BOCA, 2, folga=9)
     for r, z, h, dr, dz, dh, e in c.get("coral", ()):
@@ -582,89 +681,162 @@ def caranguejo(b, p, c):
 
 
 def jacare(b, p, c):
-    couro, s, q = c["couro"], p["sobe"], p["cauda"]
+    """pes = 4 pés (direita, esquerda; frente, trás). cauda = para que lado o rabo dobra, cauda_h = o quanto ele levanta; onda = o corpo serpenteia na `fase`.
+    boca = graus de verdade na dobradiça (1 = escancarada). mato = o que cresce no dorso balança; crava = as raízes do flanco entram no chão."""
+    couro, s, q, w = c["couro"], p["sobe"], p["cauda"], p["onda"]
     escama = lambda r, z, h: (h > 0.1) & (((z * 5.0) % 1.0) < 0.42) & (((abs(r) * 3.4 + 0.42) % 1.0) < 0.6) & (abs(r) < 0.8)
+    viva = 1 - p["apaga"]
+    verde, casca = (tons(MUSGO, ((132, 112, 82), (102, 84, 68), (76, 60, 58), (54, 42, 48)), 0.75 * p["apaga"]), tons(RAIZ, MORTO, 0.35 * p["apaga"])) if p["apaga"] else (MUSGO, RAIZ)
+    sai = lambda k: w * math.sin(math.tau * (p["fase"] - k))                 # a onda corre da cabeça para a ponta do rabo
     i = 0
+    b.solta()
+    alto = max(0.0, p["tronco"][5] + s)                                      # erguido, o joelho sobe e entra para baixo do corpo
     for z, zc, zp in ((7, 7, 11), (-9, -10, -7)):
         for l in LADOS:
-            f = soma((12.5 * l, zp, 0.8), pe(p, i))
-            k = (6.5 * l, zc, 3.4) if longe(b, l) else (11 * l, zc, 5.0)
-            b.cadeia([(4 * l, z, 5 + s, 3.0), k + (2.5,), f + (1.8,)], couro, f"perna{i}", liso=False)
-            for k in (-0.4, 0.3, 1.0):
-                b.osso(f, (f[0] + math.sin(k) * 3.8 * l, f[1] + math.cos(k) * 3.8, 0.6), 1.1, 0.6, couro, f"perna{i}")
+            m = np.array(pe(p, i), float)
+            f = soma((12.5 * l, zp, 0.8), m)
+            k = np.array((6.5 * l, zc, 3.4) if longe(b, l) else (11 * l, zc, 5.0))
+            h = np.array((4 * l, z, 5 + s))
+            quadril = np.array(b.no_tronco(tuple(h)))
+            k = k + (quadril - (4 * l, z, 5)) * 0.62 + m * (0.5, 0.5, 0.75) - (0.18 * alto * l, 0, 0)
+            tras = 0 if z > 0 else 1                                         # morto: as patas escorregam para fora e ficam deitadas ao longo do corpo
+            k, f = larga(p, (tuple(k), ((11.5 * l, 4 + 2 * l, 2.0), (11.0 * l, -13, 2.0))[tras]), (f, ((15.5 * l, -3 + 5 * l, 0.8), (14.5 * l, -20 + 2 * l, 0.8))[tras]))
+            b.cadeia([tuple(quadril) + (3.0,), tuple(k) + (2.5,), f + (1.8,)], couro, f"perna{i}", liso=False)
+            for a in np.array((-0.4, 0.3, 1.0)) + 1.6 * p["morto"]:
+                b.osso(f, (f[0] + math.sin(a) * 3.8 * l, f[1] + math.cos(a) * 3.8, max(0.6, f[2] - 0.4)), 1.1, 0.6, couro, f"perna{i}")
             i += 1
-    rabo = [(0, -13, 5.4 + s, 5.2), (1.5 + q * 0.5, -21, 4.4, 4.0), (-1 + q, -29, 3.4, 2.8), (-5 + q * 2, -36, 2.4, 1.7), (-10 + q * 2.5, -40, 1.6, 0.7)]
-    b.cadeia(rabo, couro)
-    b.massa((0, -3, 5.4 + s), (9.0, 14.5, 5.2), couro, marcas=[(escama, None, 3), (lambda r, z, h: h < -0.25, c["ventre"], None)])
+    b.move()
+    ergue = p["cauda_h"]
+    rabo = [(0, -13, 5.4 + s, 5.2), (1.5 + q * 0.5, -21, 4.4 + s * 0.8, 4.0), (-1 + q, -29, 3.4 + s * 0.5, 2.8), (-5 + q * 2, -36, 2.4 + s * 0.3, 1.7), (-10 + q * 2.5, -40, 1.6 + s * 0.2, 0.7)]
+    R = [(r + sai(0.10 + 0.13 * k) * (0, 1.6, 3.4, 5.4, 7.0)[k], z, h + ergue * (0, 0.8, 2.6, 5.0, 7.0)[k], e) for k, (r, z, h, e) in enumerate(rabo)]
+    b.cadeia(R, couro)
+    b.massa((0, -3, 5.4 + s), (9.0, 14.5, 5.2), couro, yaw=0.030 * sai(0.05), marcas=[(escama, None, 3), (lambda r, z, h: h < -0.25, c["ventre"], None)])
     if not c.get("comum"):
         for r, z, h, x, y, e in ((0, -2, 10, 8.6, 9.5, 5.0), (-1.5, -10, 9.6, 7.0, 6.0, 4.2), (2, 5, 9.4, 6.5, 5.5, 4.0), (0, -18, 7.4, 4.6, 5.5, 3.2)):
-            b.massa((r, z, h + s), (x, y, e), MUSGO, "musgo")
+            b.massa((r, z, h + s), (x, y, e), verde, "musgo")
+        g, v = p["crava"], p["mato"]
+        chao_ = lambda q: tuple(b.G.T @ (np.array(b.mundo[0] @ np.array(q, float) + b.mundo[1]) - b.g))      # um ponto do chão do bicho, nos eixos do tronco
         for l in LADOS:                                                      # raízes que abraçam o corpo e pegam no chão
             for z, dz in ((4.5, 3), (-8.0, -3.5)):
-                b.cadeia([(1.5 * l, z, 13.6 + s, 1.3), (6.0 * l, z + dz * 1.1, 12.6 + s, 1.2), (9.8 * l, z - dz * 0.3, 8.0, 1.0), (11.2 * l, z + dz * 1.3, 4.0, 0.9), (13.8 * l, z + dz * 1.0, 0.6, 0.6)], RAIZ, f"raiz{l}{z}")
+                ponta = np.array((13.8 * l, z + dz * 1.0, 0.6)) + (g * 5 * l, g * dz * 0.8, 0)
+                pega = max(0.0, 1 - alto / 3) if g < 0.1 else 1.0            # de pé, a ponta solta do chão e fica pendurada
+                ponta = np.array(chao_(ponta)) * pega + (ponta + (-1.5 * l, 0, s)) * (1 - pega)
+                ponta = ponta + (np.array((8.6 * l, z + dz * 1.2, 4.6 + s)) - ponta) * p["morto"]       # murcha, a raiz solta do chão e gruda no flanco
+                b.cadeia([(1.5 * l, z, 13.6 + s, 1.3), (6.0 * l, z + dz * 1.1, 12.6 + s, 1.2), (9.8 * l + g * l - 1.4 * l * p["morto"], z - dz * 0.3, 8.0 + s + 2 * g, 1.0 + 0.3 * g), (11.2 * l + 2.5 * g * l - 2.4 * l * p["morto"], z + dz * 1.3, 4.0 + s + g + 1.6 * p["morto"], 0.9 + 0.4 * g), tuple(ponta) + (0.6 + 0.5 * g,)], casca, f"raiz{l}{z}")
+        murcha = 1 - 0.55 * p["apaga"] - 0.12 * p["morto"]
         for r, z, h, t, dr, dz in ((-2, -5, 13, 14, -2.5, 2), (1.5, -7.5, 13, 18, 1.5, -3), (-3.5, -10, 12, 11, -3, -5)):       # taboa
-            b.cadeia([(r, z, h + s, 0.8), (r + dr * 0.4, z + dz * 0.4, h + t * 0.6 + s, 0.7), (r + dr, z + dz, h + t + s, 0.5)], MUSGO, f"talo{r}")
-            b.osso((r + dr * 0.8, z + dz * 0.8, h + t * 0.72 + s), (r + dr * 0.95, z + dz * 0.95, h + t * 0.92 + s), 1.2, 1.1, RAIZ, f"taboa{r}")
+            x, y, t = dr + v * t * 0.10 * math.sin(math.tau * (p["fase"] + r * 0.05)) + 5 * p["apaga"] * (1 if r > 0 else -1), dz - p["vento"] * t * 0.45, t * murcha
+            b.cadeia([(r, z, h + s, 0.8), (r + x * 0.4, z + y * 0.4, h + t * 0.6 + s, 0.7), (r + x, z + y, h + t + s, 0.5)], verde, f"talo{r}")
+            b.osso((r + x * 0.8, z + y * 0.8, h + t * 0.72 + s), (r + x * 0.95, z + y * 0.95, h + t * 0.92 + s), 1.2, 1.1, casca, f"taboa{r}")
         for r, z, h, dr, dz, dh in ((-5, 2, 13, -6, 3, 4), (5, 1, 13, 6, 3, 4), (-4.5, -13, 11, -5.5, -3, 4), (4.5, -13, 11, 5.5, -3, 4), (0, 8, 12.5, 1, 5, 5)):   # folhas
-            b.plano([(r - 1.2, z, h + s), (r + dr * 0.5 - 1.0, z + dz * 0.5, h + dh + 1.2 + s), (r + dr, z + dz, h + dh * 0.7 + s), (r + dr * 0.5 + 1.2, z + dz * 0.5 + 1, h + dh * 0.6 + s)], MUSGO, 0 if r <= 0 else 1, f"folha{r}{z}")
+            dh = dh * (1 - 1.3 * p["apaga"]) + v * 1.2 * math.sin(math.tau * (p["fase"] + z * 0.06))
+            b.plano([(r - 1.2, z, h + s), (r + dr * 0.5 - 1.0, z + dz * 0.5, h + dh + 1.2 + s), (r + dr, z + dz, h + dh * 0.7 + s), (r + dr * 0.5 + 1.2, z + dz * 0.5 + 1, h + dh * 0.6 + s)], verde, 0 if r <= 0 else 1, f"folha{r}{z}")
         for r, z, h in ((-6.4, -6, 12.4), (-5.2, -3.4, 13.2), (3.4, 4.5, 13.6)):                                              # cogumelos acesos
+            e = 1.5 + 1.0 * p["luz"]
             b.osso((r, z, h - 1 + s), (r, z, h + 1.6 + s), 0.7, 0.6, OSSO, f"cogu{r}")
-            b.massa((r, z, h + 2.6 + s), (1.5, 1.5, 1.0), L_OVO, f"cogu{r}")
-    for z, r, h in ((-14, 0.4, 10.2), (-18, 1.0, 9.2), (-22, 1.2, 8.0), (-26, 0.3, 6.8), (-30, -1.6, 5.4)):
-        b.osso((r + q * 0.5, z, h - 1), (r + q * 0.5, z - 2.4, h + 2.0), 1.5, 0.5, couro, "crista", dt=1)
-    b.move(*p["cab"])
-    ab = p["boca"]
+            b.massa((r, z, h + 2.6 + s), (e, e, 1.0 + 0.6 * p["luz"]), L_OVO if viva > 0.45 else MORTO, f"cogu{r}")
+    for k, (z, r, h) in enumerate(((-14, 0.4, 10.2), (-18, 1.0, 9.2), (-22, 1.2, 8.0), (-26, 0.3, 6.8), (-30, -1.6, 5.4))):
+        u = (-z - 13) / 8
+        j = min(3, int(u))
+        x = sum((R[n][0] - rabo[n][0]) * m for n, m in ((j, 1 - (u - j)), (j + 1, u - j)))
+        d = sum((R[n][2] - (5.4, 4.4, 3.4, 2.4, 1.6)[n]) * m for n, m in ((j, 1 - (u - j)), (j + 1, u - j)))
+        b.osso((r + q * 0.5 + x, z, h - 1 + d), (r + q * 0.5 + x, z - 2.4, h + 2.0 + d), 1.5, 0.5, couro, "crista", dt=1)
+    b.move(*p["cab"], eixo=(0, 6, 5))
+    ab, dobra = p["boca"], (0, 13, 5 + s)                                    # a dobradiça da boca, atrás dos olhos
     b.massa((0, 10.5, 6.0 + s), (7.0, 6.5, 4.8), couro, "cabeca")
-    b.massa((0, 21, 3.0 + s - ab), (4.6, 9.4, 1.9), c["ventre"], "queixo")
+    antes = b.junta(dobra, -0.32 * ab)
+    b.massa((0, 21, 3.0 + s), (4.6, 9.4, 1.9), c["ventre"], "queixo")
+    if ab > 0.15:
+        b.massa((0, 20.5, 4.4 + s), (3.8, 8.2, 1.0), BOCA, "goela", dt=-1)
+        for l in LADOS:
+            for z, r in ((28.5, 3.0), (25.0, 4.0), (21.5, 4.4), (18.5, 4.5)):
+                b.osso((r * l, z, 4.0 + s), (r * l, z, 6.2 + s), 0.75, 0.3, OSSO, f"dentes{l}")
+    b.G, b.g = antes
+    b.junta(dobra, 0.42 * ab)
     b.massa((0, 16, 6.0 + s), (5.6, 6.0, 3.6), couro, "cabeca")
-    b.massa((0, 22, 5.6 + s + ab * 0.4), (4.2, 8.6, 2.5), couro, "cabeca", pitch=0.04)
-    b.massa((0, 28.6, 6.2 + s + ab * 0.5), (3.5, 2.6, 2.4), couro, "cabeca")
+    b.massa((0, 22, 5.6 + s), (4.2, 8.6, 2.5), couro, "cabeca", pitch=0.04)
+    b.massa((0, 28.6, 6.2 + s), (3.5, 2.6, 2.4), couro, "cabeca")
+    if ab > 0.15:
+        b.massa((0, 20.5, 3.8 + s), (4.0, 8.4, 1.5), BOCA, "ceu")
+    fechado = c["olho"] if p["apaga"] < 0.8 else (CASCO[1], CASCO[2], CASCO[2])
     for l in LADOS:
         b.massa((3.9 * l, 14, 10.0 + s), (2.3, 2.6, 2.4), couro, f"olho{l}")
         b.px((1.5 * l, 29.0, 8.8 + s), PRETO, 2, folga=6)
         for z, r in ((29.5, 3.3), (26.5, 4.3), (23.5, 4.5), (20.5, 4.9)):
-            if l < 0 or b.frente():
+            if ab > 0.15:
+                b.osso((r * l * 0.92, z, 4.4 + s), (r * l * 0.92, z, 2.0 + s), 0.75, 0.3, OSSO, f"dentes{l}")
+            elif l < 0 or b.frente():
                 b.px((r * l, z, 4.2 + s), OSSO, 0, folga=6)
                 b.px((r * l, z, 3.2 + s), OSSO, 1, folga=6)
         if b.frente():
-            b.px((3.5 * l, 16.4, 11.0 + s), c["olho"], 0, folga=6)
-            b.px((3.5 * l, 16.4, 10.0 + s), c["olho"], 1, folga=6)
-            b.px((3.5 * l + l, 16.4, 11.0 + s), c["olho"], 1, folga=6)
+            b.px((3.5 * l, 16.4, 11.0 + s), fechado, 0, folga=6)
+            b.px((3.5 * l, 16.4, 10.0 + s), fechado, 1, folga=6)
+            b.px((3.5 * l + l, 16.4, 11.0 + s), fechado, 1, folga=6)
     if not b.frente():
-        b.px((-5.6, 15.4, 10.6 + s), c["olho"], 0, folga=6)
+        b.px((-5.6, 15.4, 10.6 + s), fechado, 0, folga=6)
         b.px((-5.6, 15.4, 10.6 + s), PRETO, 2, dx=1, folga=6)
     b.move()
 
 
 def besouro(b, p, c):
-    ferro, s = c["ferro"], p["sobe"]
-    i = 0
+    """pes = 6 pés (direita, esquerda, da frente para trás). racha = a couraça abre em duas tampas e mostra a fornalha; luz = ela acesa (fenda, grades e
+    chaminés); apaga = esfria até virar ferro velho; boca = mandíbulas."""
+    ferro, s, x, luz, frio = c["ferro"], p["sobe"], p["racha"], p["luz"], p["apaga"]
+    brasa = L_BRASA if frio < 0.45 else L_FOGO if frio < 0.70 else ((150, 70, 50), (112, 52, 46), (76, 40, 44)) if frio < 0.90 else (CASCO[1], CASCO[2], CASCO[3])
+    i, lado = 0, min(1.0, abs(p["mundo"][1]))                                 # lado = o quanto ele está tombado
+    b.solta()
     for z, zj, zp in ((7, 11, 14), (0, 0, -1), (-7, -12, -16)):
         for l in LADOS:
-            f = soma((15.5 * l, zp, 0.6), pe(p, i))
-            b.cadeia([(6 * l, z, 6 + s, 2.3), (13.5 * l, zj, 8.0 + s, 1.9), f + (0.9,)], PRETO, f"perna{i}", liso=False)
-            b.osso(f, (f[0] + 1.6 * l, f[1] + 2.4, 0.4), 1.1, 0.6, PRETO, f"perna{i}")
+            m = np.array(pe(p, i), float)
+            f = soma((15.5 * l, zp, 0.6), m)
+            q = np.array(b.no_tronco((6 * l, z, 6 + s)))
+            j = np.array((13.5 * l, zj, 8.0 + s)) + (q - (6 * l, z, 6 + s)) * 0.55 + m * (0.5, 0.5, 0.8)
+            j, f = larga(p, (j, (14.5 * l - 2.5 * lado * l, zj * 0.8, 2.6 - 1.6 * lado)), (f, (7.5 * l - 3.5 * lado * l, zj * 0.5, 0.6 - 5.6 * lado)))     # morto: dobradas para dentro
+            b.cadeia([tuple(q) + (2.3,), tuple(j) + (1.9,), f + (0.9,)], PRETO, f"perna{i}", liso=False)
+            b.osso(f, (f[0] + 1.6 * l, f[1] + 2.4, f[2] - 0.2), 1.1, 0.6, PRETO, f"perna{i}")
             i += 1
-    fenda = lambda r, z, h: (abs(r) < 0.04 + 0.08 * (0.75 - z).clip(0, 1)) & (h > 0) & (z < 0.80)
-    grade = lambda r, z, h: (abs(r) > 0.62) & (h > 0.12) & (h < 0.56) & (((z * 2.0 + 0.3) % 1.0) < 0.34) & (abs(z) < 0.72)
+    b.move()
+    fenda = lambda r, z, h: (abs(r) < 0.04 + (0.08 + 0.09 * luz + 0.55 * x) * (0.75 - z).clip(0, 1)) & (h > 0) & (z < 0.80)
+    grade = lambda r, z, h: (abs(r) > 0.62) & (h > 0.12) & (h < 0.56) & (((z * 2.0 + 0.3) % 1.0) < 0.34 + 0.16 * luz) & (abs(z) < 0.72)
     sulco = lambda r, z, h: (abs(abs(r) - 0.5) < 0.05) & (h > 0.1) & (z < 0.62) & (z > -0.75)
     beira = lambda r, z, h: (h < 0.02) & (h > -0.22)
-    b.massa((0, -5.5, 8.6 + s), (11.4, 12.6, 8.6), ferro, marcas=[(sulco, *c["sulco"]), (grade, L_BRASA, None), (fenda, L_BRASA, None), (beira, c["filete"], None), (lambda r, z, h: h <= -0.22, PRETO, None)])
+    barriga = (lambda r, z, h: h <= -0.22, PRETO, None)
+    if x < 0.34:
+        b.massa((0, -5.5, 8.6 + s), (11.4, 12.6, 8.6), ferro, marcas=[(sulco, *c["sulco"]), (grade, brasa, None), (fenda, brasa, None), (beira, c["filete"], None), barriga])
+    else:                                                                    # as tampas giram no ombro, para fora e para cima
+        b.massa((0, -6.0, 7.6 + s), (9.2, 11.6, 7.0), brasa, "fornalha", marcas=[(lambda r, z, h: h <= -0.05, PRETO, 2), (lambda r, z, h: (((z * 2.4 + 0.2) % 1.0) < 0.22) & (h > -0.05), PRETO, 1)])
+        for l in LADOS:
+            antes = b.junta((2.0 * l, 4.5, 11 + s), -0.30 * x, -0.34 * x * l, 0.30 * x * l)
+            b.massa((3.6 * l, -5.5, 8.8 + s), (7.9, 12.6, 8.5), ferro, f"tampa{l}", marcas=[(lambda r, z, h: (abs(r * l - 0.25) < 0.06) & (h > 0.1) & (z < 0.62) & (z > -0.75), *c["sulco"]), (lambda r, z, h: (r * l > 0.52) & (h > 0.12) & (h < 0.56) & (((z * 2.0 + 0.3) % 1.0) < 0.45) & (abs(z) < 0.72), brasa, None),
+                                                                              (lambda r, z, h: (r * l < -0.12) & (h > -0.1), c["filete"], 1), (lambda r, z, h: (r * l < -0.24) & (h > -0.2), brasa, None), (lambda r, z, h: (r * l < -0.24) & (h > -0.2) & (((z * 2.4 + 0.2) % 1.0) < 0.20), PRETO, 1), (beira, c["filete"], None), barriga])
+            b.G, b.g = antes
     b.massa((0, 7.4, 8.6 + s), (9.8, 6.2, 6.4), ferro, "peito", marcas=[(lambda r, z, h: (z < -0.35) & (z > -0.62), c["filete"], None), (lambda r, z, h: h < -0.4, PRETO, None)])
+    gira = x if x >= 0.34 else 0                                             # com a couraça fechada as chaminés não saem do lugar
     # duas chaminés no fim da couraça
     for l in LADOS:
+        antes = b.junta((2.0 * l, 4.5, 11 + s), -0.30 * gira, -0.34 * gira * l, 0.30 * gira * l)
+        if p["morto"]:                                                       # a chaminé quebra no pé e tomba para fora
+            k = max(0.0, (p["morto"] - 0.6) / 0.4)
+            b.junta((5.6 * l, -11.5, 13 + s), 1.1 * k, 0.0, 1.6 * l * k)
         b.osso((5.6 * l, -11.5, 13 + s), (7.0 * l, -13.5, 22.5 + s), 2.4, 2.2, ferro, f"chamine{l}", dt=1)
         b.osso((6.8 * l, -13.2, 21.0 + s), (7.0 * l, -13.5, 22.8 + s), 2.9, 2.9, ferro, f"chamine{l}", dt=1)
-        b.px((7.0 * l, -13.5, 25.4 + s), L_BRASA, 0, folga=9)
-        b.px((7.0 * l, -13.5, 25.4 + s), L_BRASA, 0, dx=-1, folga=9)
-    b.move(*p["cab"])
+        if luz > 0.45:                                                       # a fornalha transborda pela chaminé
+            v = 0.8 * math.sin(math.tau * (3 * p["fase"] + 0.3 * l))
+            b.cadeia([(7.0 * l, -13.5, 23.5 + s, 1.9), (7.2 * l + v * 0.4, -14.0, 26 + 2 * luz + s, 1.4), (7.4 * l + v, -14.5, 27.5 + 4.5 * luz + s, 0.4)], CHAMA if frio < 0.45 else brasa, f"fogo{l}")
+        b.px((7.0 * l, -13.5, 25.4 + s), brasa, 0, folga=9)
+        b.px((7.0 * l, -13.5, 25.4 + s), brasa, 0, dx=-1, folga=9)
+        b.G, b.g = antes
+    b.move(*p["cab"], eixo=(0, 10, 7))
     b.massa((0, 13.4, 6.4 + s), (5.4, 4.4, 4.2), ferro, "cabeca", dt=1)
     b.cadeia([(0, 15.0, 7.5 + s, 2.8), (0, 21.5, 9.0 + s, 2.2), (0, 23.5, 15.0 + s, 1.7), (0, 21.0, 20.5 + s, 1.3)], c["filete"], "chifre")
+    ab = p["boca"]
     for l in LADOS:
         b.osso((0, 21.0, 20.2 + s), (4.6 * l, 18.0 + l, 24.0 + s), 1.4, 0.6, c["filete"], "chifre")
         if not longe(b, l):
-            b.massa((4.8 * l, 14.0, 8.4 + s), (1.5, 1.5, 1.5), c["olho"], f"olho{l}")
-        b.cadeia([(1.8 * l, 16.0, 4.4 + s, 1.3), (3.6 * l, 18.6, 3.8 + s, 1.0), (1.4 * l, 20.8, 3.6 + s, 0.5)], PRETO, f"mandibula{l}")
+            b.massa((4.8 * l, 14.0, 8.4 + s), (1.5, 1.5, 1.5), c["olho"] if frio < 0.70 else CASCO, f"olho{l}")
+        b.cadeia([(1.8 * l, 16.0, 4.4 + s, 1.3), ((3.6 + 1.6 * ab) * l, 18.6, 3.8 + s, 1.0), ((1.4 + 2.8 * ab) * l, 20.8, 3.6 + s, 0.5)], PRETO, f"mandibula{l}")
+    if ab > 0.4 and luz > 0.4:                                               # a boca da fornalha
+        b.massa((0, 16.6, 4.6 + s), (2.6, 1.6, 1.8), brasa, "goela")
     b.move()
 
 
@@ -1137,7 +1309,7 @@ ESPECIES = {
         "pardo": dict(pelo=((160, 112, 80), (124, 82, 62), (92, 60, 52), (62, 42, 46)), focinho=((206, 166, 124), (178, 134, 98), (138, 98, 78), (100, 70, 62))),
         "branco": dict(pelo=((240, 238, 226), (216, 216, 208), (170, 178, 186), (124, 134, 152)), focinho=((228, 220, 204), (200, 190, 178), (158, 152, 152), (120, 116, 126)),
                        corcova=0, olho=PRETO)}),
-    "aranha": dict(nome="Aranha", lugar="mata escura, mina", bioma="darkwood", fn=aranha, prof=0.52, altura=18, subs={
+    "aranha": dict(nome="Aranha", lugar="mata escura, mina", bioma="darkwood", fn=aranha, prof=0.52, altura=18, garupa=(0, -1, 7), tomba=(0, 0, 8), subs={
         "parda": dict(corpo=((162, 122, 92), (124, 88, 70), (90, 62, 58), (60, 42, 48)), perna=((142, 106, 84), (106, 76, 66), (78, 54, 54), (54, 38, 46)),
                       anel=((206, 172, 122), (176, 138, 98), (132, 98, 78)), marca=((226, 200, 148), (200, 164, 112), (152, 116, 86), (104, 76, 66)), olho=OLHO_RUBRO),
         "viúva": dict(corpo=((112, 100, 124), (62, 52, 72), (44, 36, 54), (32, 26, 40)), perna=((92, 82, 104), (56, 48, 66), (42, 34, 50), (32, 26, 40)),
@@ -1146,23 +1318,23 @@ ESPECIES = {
                            anel=((206, 238, 236), (150, 208, 216), (106, 160, 184)), marca=((226, 246, 242), (160, 216, 222), (106, 164, 190), (76, 116, 156)),
                            olho=((226, 246, 242), (150, 214, 220), (46, 34, 47)),
                            cristais=((0, -8, 15, 0, -2, 9, 2.4), (4.5, -10, 14, 3.5, -2, 6, 1.9), (-4.5, -10, 14, -3.5, -2, 6, 1.9), (2, -15, 13, 1.5, -5, 5, 1.8), (-2.5, -4, 14.5, -1.5, 1, 5, 1.6)))}),
-    "morcego": dict(nome="Morcego", lugar="mina, ruínas, à noite", bioma="rock", fn=morcego, prof=0.4, altura=16, voa=1, pose=dict(asa=0.35), lado=dict(asa=0.95), subs={
+    "morcego": dict(nome="Morcego", lugar="mina, ruínas, à noite", bioma="rock", fn=morcego, prof=0.4, altura=16, voa=1, garupa=(0, 0, 19), tomba=(0, 0, 19), pose=dict(asa=0.35), lado=dict(asa=0.95), subs={
         "de fumaça": dict(pelo=((104, 88, 104), (74, 60, 78), (54, 42, 60), (38, 29, 44)), couro=((96, 76, 94), (70, 54, 72), (52, 40, 57), (38, 29, 44)),
                           peito=((104, 88, 104), (74, 60, 78), (54, 42, 60), (38, 29, 44)), olho=L_BRASA),
         "de cinza": dict(pelo=((112, 106, 112), (80, 74, 84), (58, 52, 64), (42, 36, 48)), couro=((210, 112, 72), (164, 72, 56), (118, 50, 50), (76, 36, 44)),
                          peito=((156, 148, 148), (124, 116, 120), (90, 84, 92), (64, 58, 70)), olho=((252, 214, 122), (240, 150, 70), (46, 34, 47))),
         "branco": dict(pelo=((240, 236, 224), (212, 208, 204), (166, 166, 178), (120, 120, 142)), couro=((206, 170, 168), (176, 138, 144), (134, 104, 120), (96, 74, 96)),
                        peito=((244, 228, 206), (226, 200, 184), (184, 152, 150), (136, 110, 122)), olho=OLHO_RUBRO)}),
-    "caranguejo": dict(nome="Caranguejo", lugar="litoral, mangue", bioma="desert", fn=caranguejo, prof=0.55, altura=20, subs={
+    "caranguejo": dict(nome="Caranguejo", lugar="litoral, mangue", bioma="desert", fn=caranguejo, prof=0.55, altura=20, tomba=(0, 0, 7), garupa=(0, 0, 6), subs={
         "da costa": dict(casco=((226, 132, 94), (190, 86, 66), (140, 56, 56), (92, 40, 50)), ventre=((230, 206, 164), (206, 172, 134), (160, 122, 104), (112, 82, 82)),
                          pinta=((240, 200, 144), (226, 166, 112), (180, 116, 86), (124, 76, 70))),
         "de coral": dict(casco=((116, 158, 160), (78, 118, 130), (56, 84, 104), (42, 56, 78)), ventre=((220, 214, 190), (190, 180, 162), (146, 134, 130), (102, 92, 102)),
                          pinta=((244, 186, 170), (222, 134, 130), (172, 90, 104), (118, 62, 84)),
                          coral=((-5, -3, 13, -2.5, 0, 8, 1.6), (4, -4, 13, 2, -1, 9.5, 1.8), (0, 2, 13.5, -0.5, 0, 5, 1.4)))}),
-    "jacare": dict(nome="Jacaré", lugar="pântano, rios", bioma="swamp", fn=jacare, prof=0.6, altura=13, subs={
+    "jacare": dict(nome="Jacaré", lugar="pântano, rios", bioma="swamp", fn=jacare, prof=0.6, altura=13, tomba=(0, 0, 6), garupa=(0, -8, 4), subs={
         "do mangue": dict(couro=((146, 152, 104), (108, 118, 80), (76, 88, 66), (50, 60, 54)), ventre=((224, 208, 158), (196, 176, 130), (150, 130, 102), (106, 90, 80)), olho=L_OVO),
         "pálido": dict(couro=((238, 230, 214), (210, 200, 188), (166, 156, 158), (120, 110, 124)), ventre=((244, 214, 194), (222, 180, 164), (176, 134, 130), (126, 94, 104)), olho=OLHO_RUBRO)}),
-    "besouro": dict(nome="Besouro couraçado", lugar="planície vermelha, cinzas, mina", bioma="redland", fn=besouro, prof=0.56, altura=23, subs={
+    "besouro": dict(nome="Besouro couraçado", lugar="planície vermelha, cinzas, mina", bioma="redland", fn=besouro, prof=0.56, altura=23, tomba=(0, 0, 6), garupa=(0, -3, 5), subs={
         "de ferro": dict(ferro=((190, 200, 208), (122, 134, 150), (84, 92, 112), (56, 58, 78)), filete=((236, 204, 140), (200, 150, 92), (148, 100, 72), (100, 66, 60)),
                          sulco=(None, 3), fenda=(None, 3), olho=OLHO_AMAR),
         "de brasa": dict(ferro=((130, 112, 118), (84, 70, 80), (60, 48, 60), (44, 34, 46)), filete=((240, 160, 96), (206, 100, 62), (150, 62, 54), (96, 42, 50)),
@@ -1223,7 +1395,7 @@ COMUNS = {
     "javali": dict(nome="Javali", esc=0.80, lado=dict(pes=((0, 1, 0), (0, 0, 0), (-3.0, 2.5, 0), (0, -1, 0)))),
     "urso": dict(nome="Urso", esc=0.92, lado=dict(pes=((0, 1, 0), (0, 0, 0), (-4.0, 3.5, 0), (0, -1.5, 0)))),
     "jacare": dict(nome="Jacaré", esc=0.88, cor=dict(olho=OLHO_AMAR)),
-    "caranguejo": dict(nome="Caranguejo", esc=0.40),
+    "caranguejo": dict(nome="Caranguejo", esc=0.40, pressa=1.6),              # bicho pequeno mexe as pernas mais depressa
 }
 
 

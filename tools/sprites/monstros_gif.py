@@ -20,6 +20,7 @@ import monstros_fx as F
 import monstros_prancha as P
 
 EF = json.load(open(os.path.join(P.ROOT, "data/world/efeitos.json"), encoding="utf8"))
+EF["efeitos"].update(F.PARTICULAS)
 DT = 0.04
 W, H, Z = 340, 112, 3                                                        # a cena, em px do mundo
 VET = {"down": (0, 1), "down_left": (-.707, .707), "left": (-1, 0), "up_left": (-.707, -.707), "up": (0, -1), "up_right": (.707, -.707), "right": (1, 0), "down_right": (.707, .707)}
@@ -56,14 +57,14 @@ def clareia(q, n):
 
 
 # ─── Poeira e faísca (Nuvem.gd, Rajada.gd) ───────────────────────────────────
-def solta(cena, nome, x, y, d, forca):
+def solta(cena, nome, x, y, d, forca, alto=0):
     for g in EF["efeitos"][nome].get("particulas", []):
         cores = [cor(c) for c in (EF["chao"].get(cena.bioma, EF["chao"][""]) if g["cor"] == "chao" else EF["materia"]["carne"] if g["cor"] == "materia" else g["cor"])]
         nuvem, larg, leque = g["tipo"] == "nuvem", g.get("larg", [0, 0]), math.radians(g.get("leque", 0)) / 2
         for _ in range(round(g.get("n", 1) * (1 if g.get("fixo") else 1 + (forca - 1) * 0.7))):
             a = math.atan2(d[1], d[0]) + math.radians(g.get("rumo", 0)) + rng.uniform(-leque, leque)
             v, ad = entre(g.get("vel", 0)), entre(g.get("adiante", 0))
-            p = dict(g=g, x=x + rng.uniform(-1, 1) * larg[0] + d[0] * ad, y=y + rng.uniform(-1, 1) * larg[1] + d[1] * ad - (rng.random() * g["corpo"] if "corpo" in g else 0),
+            p = dict(g=g, x=x + rng.uniform(-1, 1) * larg[0] + d[0] * ad, y=y + rng.uniform(-1, 1) * larg[1] + d[1] * ad - alto * g.get("alt", 1) - (rng.random() * g["corpo"] if "corpo" in g else 0),
                      vx=math.cos(a) * v, vy=math.sin(a) * v * g.get("achata", 0.6 if nuvem else 1), t=-entre(g.get("espera", 0)), vida=entre(g.get("vida", 0.3)), freio=g.get("freio", 4 if nuvem else 0))
             if nuvem:
                 e, c = cores[1], cores[0]
@@ -156,7 +157,7 @@ def sombra(im, x, y, s):
 # ─── Atores ──────────────────────────────────────────────────────────────────
 class Bicho:
     def __init__(self, chave, res):
-        self.chave, self.res, self.ac, self.ev = chave, res, A.acoes(chave), A.EVENTOS[chave.partition(":")[0]]
+        self.chave, self.res, self.ac, self.ev = chave, res, A.acoes(chave), A.eventos(chave)
         self.dire = "left"
         self.toca("idle")
 
@@ -217,31 +218,52 @@ class Cena:
         self.b, self.tufos, self.parts, self.fx, self.quadros, self.rola = Bicho(chave, res), [], [], [], [], {}
         self.fundo = P.chao(self.bioma, W, H)
         self.fxs = {n: F.pronto(n) for n in F.FX}
+        self.fio, self.pontas = None, {d: A.ponta_do_fio(chave, "special", d) for d in VET} if chave == "aranha" else {}
         self.hum = {a: humano(a + "_right") for a in ("idle", "hurt")}
+        self.estado = ["", 0.0]
         self.y, self.x, self.hx, self.hv, self.ht, self.lado, self.andou = 78, 200, 40, 0.0, 9.0, 0, 0.0
 
     def efeito(self, nome, x, y, espera=0.0, **k):
         """Os efeitos com desenho próprio (monstros_fx)."""
         self.fx.append(dict(n=nome, x=x, y=y, t=-espera, q=0, fim=False, **k))
 
-    def acerta(self, empurra=60):
-        solta(self, "acerto_forte" if empurra > 60 else "acerto", self.hx + 5, self.y - 16, (-1, 0), 1)
-        self.ht, self.hv = 0.0, -empurra
+    def acerta(self, empurra=60, estado=None):
+        lado = -1 if self.hx < self.x else 1
+        solta(self, "acerto_forte" if empurra > 60 else "acerto", self.hx - 5 * lado, self.y - 16, (lado, 0), 1)
+        self.ht, self.hv = 0.0, lado * empurra
+        if estado:                                                            # o que fica no alvo, do jogo: (estado, segundos)
+            self.estado = list(estado)
 
     def evento(self, k):
         e = self.b.ev.get(self.b.acao, {}).get(k)
         if not e:
             return
-        nome, forca, ad = e
+        nome, forca, ad, alto = (*e, 0)[:4]
         d = VET[self.b.dire]
         x = self.x + d[0] * ad * self.esc
         if nome == "ferroada":
             self.efeito("ferroada", x, self.y + 3)
+        elif nome == "runa_estoura":
+            self.efeito("runa_estoura", x, self.y - 1)
+            solta(self, "esp_rocha", x, self.y, d, 1)
+        elif nome == "bafo":                                                 # o vapor em leque, com a fagulha da fornalha dentro
+            for a in (-0.42, 0, 0.42):
+                solta(self, "esp_vapor", x, self.y, (d[0] - d[1] * a, d[1] + d[0] * a), 0.8, 9)
+            solta(self, "brasa_sai", x, self.y - 5, d, 1.4)
+        elif nome == "raizes":                                               # vão rompendo o chão até o alvo e o agarram
+            n = 3
+            for i in range(n):
+                self.efeito("raiz_curta", self.x - 30 - (self.x - self.hx - 42) * i / (n - 1), self.y + (3 if i % 2 else -3), espera=i * 0.03)
+            solta(self, "esp_raiz", self.hx + 16, self.y, (-1, 0), 0.7)
+            for k, dy in (("raizes_tras", -1), ("raizes", 1)):
+                self.efeito(k, self.hx, self.y + dy, espera=0.10, arde=1.7, segue=True)
+        elif nome == "fio":
+            self.fio = dict(t=0.0, longe=self.x - self.hx, preso=False)
         elif nome == "fatuo":
             self.efeito("fatuo", x, self.y + 1, h=9.0, vh=40.0)
         else:
-            solta(self, nome, x, self.y, d, forca * self.esc)
-            if nome == "pancada" and self.b.acao == "special":               # os cristais nascem em linha, um depois do outro
+            solta(self, nome, x, self.y, d, forca * self.esc, alto)
+            if nome == "pancada" and self.b.acao == "special" and self.esp == "urso":               # os cristais nascem em linha, um depois do outro
                 for i in range(6):
                     self.efeito("cristal_b" if i % 2 else "cristal", self.x - 40 - i * 17, self.y + (3 if i % 2 else -2), espera=0.10 + i * 0.075, dano=True)
 
@@ -276,6 +298,35 @@ class Cena:
             f["dano"] = False
             self.acerta(110)
 
+    def puxa(self):
+        """O fio da aranha: chega no alvo em 2 quadros do GIF, enrola, e cada mão que ela troca traz o alvo um tanto."""
+        f, b = self.fio, self.b
+        f["t"] += DT
+        if b.acao != "special" or b.q > 8:                                    # acabou o arrasto: solta o fio e amarra o alvo ali
+            self.fio = None
+            self.efeito("amarra", self.hx, self.y + 1, arde=1.55, segue=True)
+            return
+        if not f["preso"] and f["t"] >= 2 * DT:
+            f["preso"] = True
+            self.acerta(0)
+            self.efeito("casulo", self.hx, self.y + 1, arde=2.1, segue=True)
+        if f["preso"] and b.q >= 5:
+            ini, fim = b.ate(b.q), b.ate(b.q + 1)
+            u = min(1, (b.t - ini) / (fim - ini) + 0.15)
+            anda = (b.q - 5 + 1 - (1 - u) ** 2) / 4                           # arranca e afrouxa, uma vez por mão
+            self.hx = self.x - (f["longe"] + (34 - f["longe"]) * anda)
+            self.ht = 0.14
+            if int(f["t"] / DT) % 3 == 0:
+                solta(self, "corre", self.hx - 4, self.y, (1, 0), 0.8)
+
+    def desenha_fio(self, im, dire, x, y, alvo):
+        """alvo = (x, y) na imagem; o fio ainda voando fica no meio do caminho."""
+        f = self.fio
+        px, py = self.pontas[dire][self.b.q]
+        k = 1 if f["preso"] else min(1, (f["t"] + DT) / (2 * DT) * 0.62)
+        a = (x + px, y + py)
+        F.fio(im, a, (a[0] + (alvo[0] - a[0]) * k, a[1] + (alvo[1] - a[1]) * k), f["t"], 0 if self.b.q >= 5 else 5 * (1 - f["t"] / 0.2))
+
     def tique(self, legenda):
         """Um quadro do GIF."""
         self.andou = 0.0
@@ -291,6 +342,13 @@ class Cena:
             self.anda_fx(f)
         self.fx = [f for f in self.fx if not f["fim"]]
         self.ht += DT
+        self.estado[1] -= DT
+        if self.estado[1] > 0 and int(self.estado[1] / DT) % 3 == 0:
+            solta(self, self.estado[0], self.hx, self.y + 1, (0, -1), 1, 30)
+        if self.fio:
+            self.puxa()
+        for f in self.fx:
+            f["x"] = self.hx if f.get("segue") else f["x"]
         self.hx, self.hv = self.hx + self.hv * DT, self.hv * math.exp(-7 * DT)
 
         im = self.fundo.copy()
@@ -306,8 +364,12 @@ class Cena:
         poe(im, clareia(q, 4) if self.ht < 0.10 else q, hx - ox, self.y - oy)
         if self.b.acao == "hurt" and self.b.t < 0.10:                        # o clarão é do jogo (Efeitos), não da folha
             bi = clareia(bi, 3)
+        if self.fio and "up" in self.b.dire:                                  # de costas o fio sai por trás dela
+            self.desenha_fio(im, self.b.dire, x, self.y, (hx + 5, self.y - 10))
         poe(im, bi, x - A.OX, self.y - A.OY)
         self.cola_fx(im, [f for f in vivos if f["y"] > self.y])
+        if self.fio and "up" not in self.b.dire:
+            self.desenha_fio(im, self.b.dire, x, self.y, (hx + 5, self.y - 10))
         pinta_nuvem(im, [p for p in self.tufos if p["g"].get("frente")])
         pinta_parts(im, [p for p in self.parts if p["g"].get("frente")])
         self.quadros.append(self.monta(im, legenda))
@@ -335,13 +397,18 @@ class Cena:
             c = chao2(self.bioma).crop((x0, y0, x0 + w, y0 + h))
             bi, bs = self.b.img(n)
             sombra(c, w // 2, h - 26, bs)
-            poe(c, bi, w // 2 - A.OX, h - 26 - A.OY)
+            camadas = [lambda: poe(c, bi, w // 2 - A.OX, h - 26 - A.OY)]
+            if self.fio:
+                camadas.insert(0 if "up" in n else 1, lambda: self.desenha_fio(c, n, w // 2, h - 26, (w // 2 + VET[n][0] * 90, h - 36 + VET[n][1] * 90)))
+            for desenha in camadas:
+                desenha()
             out.paste(c.resize((w * 2, h * 2), 0), (i * w * 2, H * Z + 4))
         return out.convert("RGB")
 
 
 # ─── Roteiro ─────────────────────────────────────────────────────────────────
-ALCANCE = dict(javali=34, urso=38, escorpiao=40, sapo=38, salamandra=36)      # do pé do bicho ao pé do alvo, no golpe comum
+CORRIDA = dict(javali=dict(x=270, hx=90, fim=118), salamandra=dict(x=270, hx=90, fim=64), morcego=dict(x=236, hx=128, fim=100, volta=True))      # especial em linha; volta = para do outro lado e se vira
+ALCANCE = dict(besouro=38, jacare=46, caranguejo=40, morcego=30, javali=34, urso=38, escorpiao=40, sapo=38, salamandra=36, aranha=37)      # do pé do bicho ao pé do alvo, no golpe comum
 
 
 def roteiro(chave, res):
@@ -358,9 +425,9 @@ def roteiro(chave, res):
             if faz:
                 faz()
 
-    def uma(leg, acao, no_golpe=None, vx=0.0):
+    def uma(leg, acao, no_golpe=None, vx=0.0, dire="left"):
         """Toca a ação inteira uma vez; no quadro do acerto chama no_golpe."""
-        b.toca(acao, "left")
+        b.toca(acao, dire)
         hit, feito = b.ac[acao]["hit"], []
 
         def ve():
@@ -370,13 +437,18 @@ def roteiro(chave, res):
         fica(leg, b.ate(), vx, ve)
 
     def marca(x, dire="left", hx=40):
-        c.x, c.hx, c.hv, c.ht = x, hx, 0.0, 9.0
+        c.x, c.hx, c.hv, c.ht, c.estado = x, hx, 0.0, 9.0, ["", 0.0]
         c.tufos.clear(), c.parts.clear(), c.fx.clear()
         b.toca("idle", dire)
 
     marca(110)
     fica("parado", b.ate() * (2 if b.ate() < 1.2 else 1.6))
     marca(230)
+    if "de_lado" in b.ac["walk"]["quadros"][0][1]:                           # antes de sair de lado, vira o corpo passando pela diagonal
+        b.toca("idle", "left")
+        fica("andar", 0.5)
+        b.toca("idle", "down_left")
+        fica("andar", 0.12)
     b.toca("walk", "left")
     c.lado = -1
     fica("andar", b.ate() * 4 if b.ac["walk"]["ritmo"] else min(3.0, 150 / v["walk"]))
@@ -393,7 +465,10 @@ def roteiro(chave, res):
             for _ in range(round(b.ate() / DT)):
                 vf *= 0.62
                 fica("freada", DT, sinal * vf if vf > 8 else 0)
-            b.toca("idle")
+            if "de_lado" in b.ac["run"]["quadros"][0][1]:
+                b.toca("idle", "down_" + dire)
+                fica("freada", 0.12)
+            b.toca("idle", dire)
             fica("freada", 0.4)
     marca(70 + alc, hx=70)
     fica("ataque comum", 0.4)
@@ -401,7 +476,8 @@ def roteiro(chave, res):
     b.toca("idle")
     fica("ataque comum", 0.7)
     if tem and "special_vai" in b.ac:                                         # corre em linha até o alvo e passa
-        marca(270, hx=90)
+        linha = CORRIDA[esp]
+        marca(linha["x"], hx=linha["hx"])
         fica("ESPECIAL", 0.4)
         ult, bateu = [c.x], []
 
@@ -409,7 +485,7 @@ def roteiro(chave, res):
             if esp == "salamandra" and abs(c.x - ult[0]) > 11 and b.acao != "special_fim":
                 ult[0] = c.x
                 c.efeito("brasa", c.x + 12, c.y - 1, arde=1.5)
-            if not bateu and c.x < c.hx + alc * 0.8:
+            if not bateu and "volta" not in linha and c.x < c.hx + alc * 0.8:
                 bateu.append(1)
                 c.acerta(150 if esp == "javali" else 50)
         b.toca("special", "left")
@@ -417,21 +493,25 @@ def roteiro(chave, res):
         fica("ESPECIAL", b.ate(solto))
         fica("ESPECIAL", b.ate() - b.ate(solto), -v["special_vai"], vai)
         b.toca("special_vai", "left")
-        while c.x > (118 if esp == "javali" else 64):
+        while c.x > linha["fim"]:
             fica("ESPECIAL", DT, -v["special_vai"], vai)
-        b.toca("special_fim", "left")
-        vf = v["special_vai"]
-        for _ in range(round(b.ate() / DT)):                                  # freia deslizando
-            vf *= 0.72
-            fica("ESPECIAL", DT, -vf if vf > 8 else 0)
+        if "volta" in linha:
+            uma("ESPECIAL", "special_fim", lambda: c.acerta(70, ("estado_cego", 1.6)), dire="right")
+        else:
+            b.toca("special_fim", "left")
+            vf = v["special_vai"]
+            for _ in range(round(b.ate() / DT)):                              # freia deslizando
+                vf *= 0.72
+                fica("ESPECIAL", DT, -vf if vf > 8 else 0)
         b.toca("idle")
-        fica("ESPECIAL", 1.4 if esp == "salamandra" else 0.7)
+        fica("ESPECIAL", 1.4 if esp in ("salamandra", "morcego") else 0.7)
     elif tem:
-        marca(60 + dict(urso=112, sapo=130, escorpiao=36)[esp], hx=60)
+        hx = 90 if esp == "caranguejo" else 60
+        marca(hx + dict(urso=112, sapo=130, escorpiao=36, aranha=112, caranguejo=36, jacare=60, besouro=66)[esp], hx=hx)
         fica("ESPECIAL", 0.4)
-        uma("ESPECIAL", "special", (lambda: c.acerta(90)) if esp == "escorpiao" else None)
+        uma("ESPECIAL", "special", {"escorpiao": lambda: c.acerta(90), "caranguejo": lambda: c.acerta(330), "besouro": lambda: c.acerta(110, ("estado_queima", 1.6)), "jacare": lambda: c.acerta(0, ("estado_raiz", 1.4))}.get(esp))
         b.toca("idle")
-        fica("ESPECIAL", 1.0)
+        fica("ESPECIAL", 1.7 if esp in ("aranha", "jacare", "besouro") else 1.0)
     marca(70 + alc, hx=70)
     for _ in range(2):
         solta(c, "acerto", c.x - 6, c.y - 14, (1, 0), 1)

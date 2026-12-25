@@ -91,6 +91,12 @@ class Bicho:
         """O que vem depois anda (r, z, h) e gira em volta de `eixo`, em cima da pose do tronco."""
         self.G, self.g = depois(self.mundo, depois(self.tronco, giro(pitch, yaw, roll, eixo, (r, z, h))))
 
+    def junta(self, eixo, pitch=0.0, yaw=0.0, roll=0.0):
+        """O que vem depois gira em volta de `eixo`, em cima do movimento em vigor (queixo, tampa); devolve o de antes, para desfazer."""
+        antes = self.G, self.g
+        self.G, self.g = depois(antes, giro(pitch, yaw, roll, eixo))
+        return antes
+
     def solta(self):
         """O que vem depois não segue o tronco (pernas: o pé é do chão)."""
         self.G, self.g = self.mundo
@@ -258,7 +264,12 @@ class Bicho:
         """O ponto da superfície de um membro virado para quem olha (x = passo para o lado na tela)."""
         return tuple(np.array(q[:3], float) + (self.V @ self.G).T @ np.array([x, raio * 0.92, raio * 0.4]))
 
-    def linha(self, pts, mat, tom=1, folga=2.5):
+    def adiante(self, q, k):
+        """O mesmo ponto na tela, k px mais perto de quem olha (traço que nada pode cobrir)."""
+        return tuple(np.array(q[:3], float) + (self.V @ self.G).T @ np.array([0, 1.0, self.prof]) * k)
+
+    def linha(self, pts, mat, tom=1, folga=2.5, inteira=False):
+        """inteira: nunca tira dois degraus seguidos, para o fio não abrir buraco (os do lote 1 foram aprovados sem isso)."""
         usados = []
         for a, b in zip(pts[:-1], pts[1:]):
             a, b = np.array(a, float), np.array(b, float)
@@ -269,11 +280,11 @@ class Bicho:
                 k = (math.floor(x + 1e-6), math.floor(y + 1e-6))
                 if k not in [u[0] for u in usados]:
                     usados.append((k, tuple(a + (b - a) * t)))
-        ks = [u[0] for u in usados]
+        ks, tirou = [u[0] for u in usados], False
         for i, (k, q) in enumerate(usados):                            # sem degrau em L
-            if 0 < i < len(ks) - 1 and abs(ks[i - 1][0] - ks[i + 1][0]) == 1 and abs(ks[i - 1][1] - ks[i + 1][1]) == 1:
-                continue
-            self.px(q, mat, tom, folga=folga)
+            tirou = not (tirou and inteira) and 0 < i < len(ks) - 1 and abs(ks[i - 1][0] - ks[i + 1][0]) == 1 and abs(ks[i - 1][1] - ks[i + 1][1]) == 1
+            if not tirou:
+                self.px(q, mat, tom, folga=folga)
 
     def desenho(self, q, linhas, leg, folga=3.0, espelha=False):
         """Rosto pixel a pixel: `linhas` de texto centradas no ponto; leg = {letra: (material, tom)}."""
