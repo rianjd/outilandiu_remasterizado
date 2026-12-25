@@ -31,7 +31,6 @@ const SPELLS := {
 const BASIC := {"fogo": "bola_fogo", "agua": "bola_agua", "terra": "pedra", "ar": "sopro",
 	"raio": "descarga", "luz": "feixe_luz", "sombra": "feixe_sombra"}
 
-const BUTTONS := 2          # botões de feitiço (X e C), cada um com um feitiço escolhido
 const RUNE_SLOTS := 3
 
 static func exists(id: String) -> bool:

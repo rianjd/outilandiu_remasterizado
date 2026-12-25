@@ -233,6 +233,7 @@ func enter_building(bid: String) -> void:
 	_entering = true
 	_door_return = b.door
 	open_door(bid, DOOR_ANIM + 0.6)
+	Efeitos.toca(self, "porta", {"em": b.door, "dir": Vector2.DOWN})
 	await get_tree().create_timer(0.15).timeout
 	await _player_door_anim(Vector2(0, -12), false)
 	await Transition.fade_out()

@@ -530,6 +530,16 @@ func _ponto(g: Grid, c: Vector2i, meio: Vector2) -> Vector2:
 	return p
 
 # Dá para ir reto de a até b com a largura do corpo
+# Até onde um corpo empurrado vai: para antes de casa, pedra e água
+static func empurrao(n: Node2D, nav: NavService, v: Vector2, pe: Vector2, a: NavAgent) -> Vector2:
+	var de := n.global_position + pe
+	if nav == null or not nav.covers(de):
+		return n.global_position + v.limit_length(10.0)
+	for k in [1.0, 0.75, 0.5, 0.25]:
+		if nav.clear_line(de, de + v * k, a.large, a.meio):
+			return n.global_position + v * k
+	return n.global_position
+
 func clear_line(a: Vector2, b: Vector2, large := false, meio := Vector2.ZERO) -> bool:
 	if _grid == null:
 		return false

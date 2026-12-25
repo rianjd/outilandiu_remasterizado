@@ -30,17 +30,17 @@ var _item_rows: Dictionary = {}   # item_id -> {row, label, quantity, timer}
 
 const SLOT_SCALE := 0.72   # barra de ações discreta, na lateral
 
-var spell2_slot: ActionSlot          # 2º botão de feitiço (C), cópia do X
+var especial_slot: ActionSlot        # especial do povo (E)
 
 func connect_to_player(p: Player) -> void:
 	player = p
 	dash_slot.key_text = "Shift"
 	sword_slot.key_text = "Q"
-	if spell2_slot == null:
-		spell2_slot = fire_slot.duplicate() as ActionSlot
-		spell2_slot.key_text = "C"
-		fire_slot.add_sibling(spell2_slot)
-	for slot in [sword_slot, fire_slot, spell2_slot, dash_slot, potion_slot]:
+	if especial_slot == null:
+		especial_slot = fire_slot.duplicate() as ActionSlot
+		especial_slot.key_text = "E"
+		fire_slot.add_sibling(especial_slot)
+	for slot in [sword_slot, fire_slot, especial_slot, dash_slot, potion_slot]:
 		slot.display_scale = SLOT_SCALE
 	name_label.text = GameData.player_name
 	level_label.text = "Nv %d" % GameData.player_level
@@ -67,16 +67,18 @@ func _refresh_equipment() -> void:
 		sword_slot.icon = load(icon_path)
 	var names := {"claw": "Garras", "magic": "Rajada mágica", "": "Soco"}
 	sword_slot.tooltip_text = ItemConfig.item_name(weapon) if weapon != 0 else names.get(player.strike_kind(), "Soco")
-	# magia: um botão por feitiço escolhido (X e C); some o que não tem feitiço
+	# magia (X) e especial (E): some o que ele não tem
 	var tier := player.spell_tier(player.strike_kind() == "staff")
-	for b in 2:
-		var slot: ActionSlot = fire_slot if b == 0 else spell2_slot
-		var spell := player.spell_for_button(b)
-		slot.visible = spell != ""
-		if spell == "":
-			continue
-		slot.icon = spell_icon(spell, tier)
-		slot.tooltip_text = SpellConfig.spell_name(spell) + ("" if tier == 1 else " (nível %d, pelo cajado)" % tier)
+	var spell := player.active_spell()
+	fire_slot.visible = spell != ""
+	if spell != "":
+		fire_slot.icon = spell_icon(spell, tier)
+		fire_slot.tooltip_text = SpellConfig.spell_name(spell) + ("" if tier == 1 else " (nível %d, pelo cajado)" % tier)
+	var e := Especial.de(player.species)
+	especial_slot.visible = not e.is_empty()
+	if not e.is_empty():
+		especial_slot.icon = load(ItemConfig.FIST_ICON)
+		especial_slot.tooltip_text = str(e.nome)
 
 # Ícone do feitiço: o projétil (spells/<arte>) ou, para sopro/raio/feixe, um
 # círculo na cor do feitiço até ter arte própria
@@ -116,9 +118,9 @@ func _update_stats(_instant: bool) -> void:
 
 	var alive := not player.is_dead
 	sword_slot.available = alive and player.stamina_percentage >= Player.SWORD_COST
-	fire_slot.available = alive and player.stamina_percentage >= Player.FIREBALL_COST
-	if spell2_slot:
-		spell2_slot.available = fire_slot.available
+	fire_slot.available = alive and player.stamina_percentage >= player.custo_magia()
+	especial_slot.available = alive and player.stamina_percentage >= float(Especial.dados().regra.custo)
+	especial_slot.cooldown = clampf(player.especial_left / float(Especial.dados().regra.espera), 0.0, 1.0)
 	dash_slot.cooldown = clampf(player.dash_cooldown_left / Player.DASH_COOLDOWN, 0.0, 1.0)
 	dash_slot.available = alive
 	potion_slot.count = player.health_potions
@@ -138,7 +140,7 @@ func _update_vignette(delta: float) -> void:
 		if ratio < 0.3 and not player.is_dead:
 			# pulsa mais forte quanto menos vida
 			low = (0.3 - ratio) / 0.3 * 0.35 + 0.35 + sin(_time * 5.0) * 0.1
-	vignette.material.set_shader_parameter("intensity", clampf(maxf(low, _hurt), 0.0, 1.0))
+	vignette.material.set_shader_parameter("intensity", clampf(maxf(low, smoothstep(0.0, 1.0, _hurt) * Settings.claroes), 0.0, 1.0))
 
 # ─── Chamados pelo jogo (grupo "hud") ────────────────────────────────────────
 
@@ -194,9 +196,7 @@ func _on_action_used(action: String) -> void:
 	match action:
 		"sword":    sword_slot.pulse()
 		"fireball": fire_slot.pulse()
-		"spell_2":
-			if spell2_slot:
-				spell2_slot.pulse()
+		"especial": especial_slot.pulse()
 		"dash":     dash_slot.pulse()
 		"potion":   potion_slot.pulse()
 

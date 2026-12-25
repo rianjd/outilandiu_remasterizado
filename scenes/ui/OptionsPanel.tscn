@@ -119,6 +119,62 @@ layout_mode = 2
 tooltip_text = "Água e plantas balançando ao vento. Desligue se o jogo ficar lento."
 text = "Animar água e vento"
 
+[node name="TremidaRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TremidaLabel" type="Label" parent="VBox/TremidaRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+tooltip_text = "A câmera treme e acompanha os golpes, o dash e a corrida. 0% = parada."
+mouse_filter = 0
+text = "Tremida"
+
+[node name="TremidaSlider" type="HSlider" parent="VBox/TremidaRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+
+[node name="TremidaValue" type="Label" parent="VBox/TremidaRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "80%"
+horizontal_alignment = 2
+
+[node name="ClaroesRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ClaroesLabel" type="Label" parent="VBox/ClaroesRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+tooltip_text = "Clarões de golpe e magia, borda vermelha de dano e riscos de velocidade."
+mouse_filter = 0
+text = "Clarões"
+
+[node name="ClaroesSlider" type="HSlider" parent="VBox/ClaroesRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+
+[node name="ClaroesValue" type="Label" parent="VBox/ClaroesRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "80%"
+horizontal_alignment = 2
+
 [node name="Sep2" type="HSeparator" parent="VBox"]
 layout_mode = 2
 

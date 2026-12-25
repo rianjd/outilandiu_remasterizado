@@ -9,6 +9,8 @@ uniform float under_alpha = 0.2;         // vulto embaixo d'água
 uniform vec3 water_tint : source_color = vec3(0.35, 0.56, 0.56);
 uniform vec3 surface : source_color = vec3(0.86, 0.96, 0.94);
 
+uniform float clarao : hint_range(0.0, 1.0) = 0.0;   // 3) Levou um golpe: some no branco (Efeitos.gd)
+
 uniform int cores = 0;                   // quantas trocas valem
 uniform vec3 de[48];                     // cor como está na folha (Aparencia.MAX_CORES)
 uniform vec3 para[48];
@@ -28,6 +30,7 @@ void fragment() {
 			break;
 		}
 	}
+	COLOR.rgb = mix(COLOR.rgb, vec3(1.0, 0.97, 0.9), clarao);
 	if (water_line > 0.0) {
 		float h = -ly;
 		if (h < water_line - 0.5) {

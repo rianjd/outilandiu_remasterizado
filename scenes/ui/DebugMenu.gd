@@ -345,7 +345,7 @@ func _apply_species() -> void:
 	GameData.player_element = el
 	player.equip = ItemConfig.cabe(player.equip, sp)
 	GameData.player_spells = SpeciesConfig.starting_spells(sp, el)
-	GameData.player_spell_slots = GameData.default_slots(GameData.player_spells)
+	GameData.player_spell = GameData.first_spell(GameData.player_spells)
 	player._setup_sprite()
 	player.equipment_changed.emit()
 	_stage.value = st

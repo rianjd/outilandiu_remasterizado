@@ -32,6 +32,7 @@ var _rest_left := 0.0            # pausa depois do golpe (attack_rest), até pod
 
 var player: Player
 var target: Node2D               # quem ele persegue: o jogador ou um NPC
+var estados := Estados.new(self) # atordoado, sangrando... (Especial)
 var killed_by_player := true     # guarda que mata não dá XP nem vira "feito" do jogador
 var _scan_left := 0.0
 const NPC_SIGHT := 0.75          # vê NPC a 75% do alcance com que vê o jogador
@@ -79,6 +80,7 @@ func _ready() -> void:
 	health_bar.max_value = max_health
 	health_bar.value     = health
 	health_bar.visible   = false
+	Efeitos.passos(self, sprite)
 
 # Hurtbox: o corpo inteiro (do pé à cabeça) pode ser atingido por golpes e
 # projéteis; a colisão física continua só na pegada (pés).
@@ -109,7 +111,9 @@ static func from_hurtbox(area: Area2D) -> Enemy:
 	return e if is_instance_valid(e) and not e.is_dead else null
 
 func _physics_process(delta: float) -> void:
-	if is_dead or is_noc or not is_instance_valid(player):
+	if is_dead or not is_instance_valid(player):
+		return
+	if estados.passa(delta) or is_noc or is_dead:
 		return
 
 	_scan_left -= delta
@@ -253,8 +257,10 @@ func _attack() -> void:
 	var total := SpriteLibrary.duration(sprite.sprite_frames, sprite.animation)
 
 	await get_tree().create_timer(hit).timeout
+	if not is_dead and not estados.parado():
+		Efeitos.pancada(self, direction, attack_range * 0.7)
 	var t = target
-	if not is_dead and _target_ok(t) \
+	if not is_dead and not estados.parado() and _target_ok(t) \
 			and global_position.distance_to(t.global_position) < attack_range * 1.2:
 		if t == player:
 			player.take_damage(attack_damage, self)
@@ -265,7 +271,22 @@ func _attack() -> void:
 	is_attacking = false
 	_rest_left = cfg.get("attack_rest", 0.0)
 
-func take_damage(damage: float, from: Node = null) -> void:
+# Perde vida sem o tranco do golpe (sangrando)
+func sofre(damage: float, de: Node) -> void:
+	if is_dead:
+		return
+	killed_by_player = de == player
+	health -= damage
+	health_bar.value = health
+	if health <= 0.0:
+		_die()
+
+# Só enxerga quem o provocou, por s segundos
+func provocado(de: Node2D, s: float) -> void:
+	target = de
+	_scan_left = s
+
+func take_damage(damage: float, from: Node = null, empurra := 10.0) -> void:
 	if is_dead:
 		return
 	killed_by_player = from == null or from == player
@@ -276,6 +297,8 @@ func take_damage(damage: float, from: Node = null) -> void:
 	health -= damage
 	health_bar.value = health
 	health_bar.visible = true
+	var src: Node2D = from if from is Node2D and is_instance_valid(from) else player
+	var pausa := Efeitos.acerto(self, src, damage / max_health, health <= 0.0)
 
 	if health <= 0.0:
 		_die()
@@ -295,11 +318,11 @@ func take_damage(damage: float, from: Node = null) -> void:
 
 	is_noc = true
 	# Empurrãozinho para trás, como o knockback do original
-	var src: Node2D = from if from is Node2D and is_instance_valid(from) else player
 	if is_instance_valid(src):
-		var tw := create_tween()
+		var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(pausa)      # parado no impacto; depois é jogado para trás
 		tw.tween_property(self, "global_position",
-			global_position + src.global_position.direction_to(global_position) * 10.0, 0.15)
+			NavService.empurrao(self, _nav_service(), src.global_position.direction_to(global_position) * empurra, _foot_off, nav_agent), 0.15)
 	_play(_anim("hurt"), true)
 	sprite.modulate = Color(1.8, 0.5, 0.5)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.25)
@@ -308,6 +331,7 @@ func take_damage(damage: float, from: Node = null) -> void:
 
 func _die() -> void:
 	is_dead = true
+	estados.limpa()
 	velocity = Vector2.ZERO
 	health_bar.visible = false
 	body_shape.set_deferred("disabled", true)

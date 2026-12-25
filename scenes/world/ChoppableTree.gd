@@ -170,6 +170,7 @@ func chop_hit(player: Node2D) -> void:
 	var side := signf(position.x - player.position.x)
 	if side == 0.0:
 		side = 1.0
+	Efeitos.toca(self, "machadada", {"dir": Vector2(side, 0), "alt": 8.0, "alvo": player})
 	if hits_left > 0:
 		# balança para longe do machado e volta
 		var t := _new_tween()
@@ -199,6 +200,8 @@ func _fall(side: float) -> void:
 	var t := _new_tween()
 	t.tween_property(sprite, "rotation", side * PI * 0.5, 0.85).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.tween_callback(_leaves.bind(14))
+	var meio := float(_variants[variant].base[1]) / _res * 0.5      # metade da altura: o meio da árvore deitada
+	t.tween_callback(func(): Efeitos.toca(self, "arvore_cai", {"em": global_position + Vector2(side * meio, 1), "dir": Vector2.DOWN}))
 	t.tween_property(sprite, "modulate:a", 0.0, 0.35)
 	t.tween_callback(_show_stump)
 

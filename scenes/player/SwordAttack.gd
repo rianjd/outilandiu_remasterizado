@@ -69,4 +69,5 @@ func golpe(direction, damage: float, reach: float = REACH, delay: float = HIT_DE
 		if n and not hit.has(n):
 			hit[n] = true
 			n.take_hit(damage, get_parent())
+	Efeitos.toca(get_parent(), "golpe_vazio" if hit.is_empty() else "golpe_meu", {"dir": dir, "alt": -center.y})
 	monitoring = false

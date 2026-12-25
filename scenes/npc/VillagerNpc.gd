@@ -84,6 +84,7 @@ var _hit_cd := 0.0
 var _scan_left := 0.0
 var _flee_left := 0.0
 var _hurt_left := 0.0
+var estados := Estados.new(self)   # atordoado, sangrando... (Especial)
 var hurtbox: Area2D
 var notice := 0.0                 # desconfiado: tempo vendo o jogador (NpcManager._update_wary)
 var _blink_left := 0.0            # "onde está?": nome pisca
@@ -110,11 +111,12 @@ func _ready() -> void:
 	add_to_group("interactables")
 	add_to_group("npcs")
 	_build_body()
+	var altura := maxf(_body_height(), SpriteLibrary.load_character(body_id).body_height)   # nome e balão acima do chifre
 	_name_label = _make_label(def.display_name, Color(1.0, 0.93, 0.72), 9)
-	_name_label.position = Vector2(-60, -_body_height() - 14)
+	_name_label.position = Vector2(-60, -altura - 14)
 	_name_label.visible = false
 	bubble = SpeechBubble.new()
-	bubble.head = _body_height()
+	bubble.head = altura
 	add_child(bubble)
 	_bark_left = randf_range(5.0, 20.0)
 
@@ -325,7 +327,7 @@ func _process(delta: float) -> void:
 	_unstack(delta)
 	_hit_cd -= delta
 	_hurt_left -= delta
-	if _hurt_left > 0.0:
+	if estados.passa(delta) or _hurt_left > 0.0:
 		return
 	if _combat_step(delta):
 		return
@@ -819,26 +821,20 @@ static func from_hurtbox(area: Area2D) -> VillagerNpc:
 	return n if is_instance_valid(n) and n.can_be_hit() else null
 
 # Golpe do jogador (from = jogador), de um monstro ou de outro guarda
-func take_hit(damage: float, from: Node) -> void:
+func take_hit(damage: float, from: Node, empurra := 8.0) -> void:
 	if not can_be_hit():
 		return
 	var by_player: bool = from == null or from == manager.player
-	var essential := manager != null and manager.is_quest_essential(def.id)
-	if essential:
-		state.alive = true
-		state.health = maxf(state.health, NpcManager.ESSENTIAL_HP)
-		state.health = maxf(0.0, state.health - damage)
-		manager.commit(state)
-	else:
-		state.health = maxf(0.0, state.health - damage / _max_hp())
+	var essential := _perde(damage)
 	_hurt_left = 0.35
+	Efeitos.acerto(self, from, damage / maxf(_max_hp(), 1.0), state.health <= 0.0)
 	_path = PackedVector2Array()
 	if talking:
 		manager.end_talk_if(self)
 	var src: Node2D = from if from is Node2D and is_instance_valid(from) else null
 	if src:
 		var tw := create_tween()
-		tw.tween_property(self, "position", position + src.global_position.direction_to(global_position) * 8.0, 0.15)
+		tw.tween_property(self, "position", NavService.empurrao(self, nav, src.global_position.direction_to(global_position) * empurra, Vector2.ZERO, mover) - global_position + position, 0.15)
 		_face(src.global_position)
 	if sprite:
 		sprite.modulate = Color(1.8, 0.5, 0.5)
@@ -854,7 +850,24 @@ func take_hit(damage: float, from: Node) -> void:
 	elif src:
 		_flee_from(src.global_position)
 
+# Tira a vida. true = alguém de quem uma missão precisa, que nunca morre
+func _perde(damage: float) -> bool:
+	if manager != null and manager.is_quest_essential(def.id):
+		state.alive = true
+		state.health = maxf(state.health, NpcManager.ESSENTIAL_HP)
+		state.health = maxf(0.0, state.health - damage)
+		manager.commit(state)
+		return true
+	state.health = maxf(0.0, state.health - damage / _max_hp())
+	return false
+
+# Perde vida sem o tranco do golpe (sangrando)
+func sofre(damage: float, de: Node) -> void:
+	if state.alive and state.health > 0.0 and not _perde(damage) and state.health <= 0.0:
+		_fall(de == manager.player)
+
 func _fall(by_player: bool) -> void:
+	estados.limpa()
 	_play("idle")
 	fight_target = null
 	if by_player:

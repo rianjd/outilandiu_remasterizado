@@ -177,14 +177,13 @@ colunas: left andar, left correr, down andar, down correr) e `roupas_anim_frames
 
 - Gerador: `OUTFITS` em `tools/sprites/chibi.py` (dude: tunica; mage: capuz, gorro) → folhas extras
   `dude_tunica`, `mage_N_capuz`, `mage_N_gorro` (gorro sem folha de cabelo). `python tools/sprites/chibi.py dude mage`.
-- Draco estágio 1 = `draco()` no Rig (túnica + capa aberta, tecido na cor do elemento, rabo chicote,
-  sombras por `post`). Estágios 2/3 continuam no `draco_ref.py` (que agora pula o 1).
+- Draco: refeito em 2026-12-24, os 3 estágios em `draco()` no Rig (ver PERSONAGENS_PASSOS.md).
 - Jogo: `SpeciesConfig.OUTFITS`, `body_id(..., outfit)`, `layer_ids(..., outfit)` (gorro: sem cabelo nem capacete).
   Jogador: `GameData.player_outfit`, sorteado ao renascer (CharacterCreator) e salvo. NPC: `outfit_for_seed(id)`.
 
 ## 14. Garras, carga do draco, cajado e arco (2026-12-17)
 - Garra do draco: `claw_sweep` = 3 arcos paralelos em tela (R 7/9.6/12.2, achatado 0.6) varrendo de cima-trás para baixo-frente; quadros 1-3 mostram trechos (0..0.55, 0.25..1, 0.75..1). De costas: atrás do corpo, na altura dos ombros.
-- Carga do draco: `magic_orb` entre as mãos (como o mago), não mais o sopro com rastro. `hand_of` agora soma `arm_fwd`.
+- Carga do draco: energia na boca (`pose_sopro`, 2026-12-24). `hand_of` agora soma `arm_fwd`.
 - Cajado: `CAST_STAFF_STEPS` ergue o cajado na vertical acima da cabeça; a esfera junta 2.2 acima da ponta e sai para frente no quadro 6. Cajado de cristal: ponta em volume (2 cápsulas) em vez de polígono.
 - Arco (Player.gd): segurar o clique puxa a corda (quadro 1), solta = flecha para o mouse; alcance 110-320, velocidade 430-640, dano x0.7-1.6, arte 0.6.
 - Segurar um item (2026-12-22): uma regra só. O item diz a pose (`ItemConfig.hold_pose`: tocha, cajado); `SpeciesConfig.posed` usa `<folha>_<pose>` se existir, senão a comum. Vale para corpo, camadas e brilho da magia, em jogador, NPC, retrato e telas.

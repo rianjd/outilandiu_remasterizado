@@ -6,6 +6,8 @@ const BUSES := {"master": "Master", "music": "Music", "sfx": "SFX"}
 
 var volumes := {"master": 0.8, "music": 0.6, "sfx": 0.8}   # 0..1 linear
 var fullscreen := false
+var tremida := 1.0        # 0..1: tremida e movimento extra da câmera (Efeitos.gd)
+var claroes := 1.0        # 0..1: clarões, vinheta de dano e riscos de velocidade
 var ambient_fx := true    # água/vento animados (AmbientFx); desligar em PCs fracos
 
 func _ready() -> void:
@@ -40,6 +42,8 @@ func save() -> void:
 		cfg.set_value("audio", key, volumes[key])
 	cfg.set_value("video", "fullscreen", fullscreen)
 	cfg.set_value("video", "ambient_fx", ambient_fx)
+	cfg.set_value("video", "tremida", tremida)
+	cfg.set_value("video", "claroes", claroes)
 	cfg.save(PATH)
 
 func _load() -> void:
@@ -50,6 +54,8 @@ func _load() -> void:
 		volumes[key] = cfg.get_value("audio", key, volumes[key])
 	fullscreen = cfg.get_value("video", "fullscreen", false)
 	ambient_fx = cfg.get_value("video", "ambient_fx", true)
+	tremida = cfg.get_value("video", "tremida", 1.0)
+	claroes = cfg.get_value("video", "claroes", 1.0)
 
 func _apply_volume(key: String) -> void:
 	var idx := AudioServer.get_bus_index(BUSES[key])

@@ -896,6 +896,174 @@
    "frames": 6,
    "fps": 8,
    "loop": false
+  },
+  "freia_down": {
+   "row": 88,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_down_left": {
+   "row": 89,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_left": {
+   "row": 90,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_up_left": {
+   "row": 91,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_up": {
+   "row": 92,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_up_right": {
+   "row": 93,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_right": {
+   "row": 94,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_down_right": {
+   "row": 95,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "especial_down": {
+   "row": 96,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_down_left": {
+   "row": 97,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_left": {
+   "row": 98,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_up_left": {
+   "row": 99,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_up": {
+   "row": 100,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_up_right": {
+   "row": 101,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_right": {
+   "row": 102,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_down_right": {
+   "row": 103,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
   }
  },
  "generated_by": "tools/sprites/chibi.py",

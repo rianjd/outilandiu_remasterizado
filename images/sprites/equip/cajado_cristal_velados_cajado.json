@@ -458,6 +458,54 @@
    "frames": 6,
    "fps": 8,
    "loop": false
+  },
+  "freia_down": {
+   "row": 63,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_down_left": {
+   "row": 64,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_left": {
+   "row": 65,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_up_left": {
+   "row": 66,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_up": {
+   "row": 67,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_up_right": {
+   "row": 68,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_right": {
+   "row": 69,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_down_right": {
+   "row": 70,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
   }
  },
  "generated_by": "tools/sprites/hold_arm.py",

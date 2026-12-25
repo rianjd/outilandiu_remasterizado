@@ -12,7 +12,7 @@
 	"ofertas": ["FLOR_BRASA", "ERVA_LUAR", "WHEAT", "COGUMELO_AZUL"],
 	"cheia": 0.5,
 	"repoe": 5,
-	"respeito": {"px": 44, "acoes": ["sword", "fireball", "spell_2"]},
+	"respeito": {"px": 44, "acoes": ["sword", "fireball", "especial"]},
 	"valor": {"pegou": -5, "deixou": 3, "leu": 1, "desrespeito": -2},
 	"falas": {
 		"pegou": ["Põe de volta. Isso não era para você.", "Eu vi a sua mão. Ele também viu.", "Nem dos mortos você tem vergonha?"],

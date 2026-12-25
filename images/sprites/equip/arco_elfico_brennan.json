@@ -410,6 +410,54 @@
    "frames": 6,
    "fps": 8,
    "loop": false
+  },
+  "freia_down": {
+   "row": 55,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_down_left": {
+   "row": 56,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_left": {
+   "row": 57,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_up_left": {
+   "row": 58,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_up": {
+   "row": 59,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_up_right": {
+   "row": 60,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_right": {
+   "row": 61,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
+  },
+  "freia_down_right": {
+   "row": 62,
+   "frames": 4,
+   "fps": 15,
+   "loop": false
   }
  },
  "generated_by": "tools/sprites/chibi.py",

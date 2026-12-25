@@ -27,8 +27,10 @@ const ACTION_FALLBACK := {
 	"run": "walk",         # sem folha de correr: anda
 	"swim_idle": "idle",
 	"cast": "attack",
+	"especial": "attack",
 	"attack": "idle",
 	"hurt": "idle",
+	"freia": "idle",
 	"walk": "idle",
 	"harvest": "plant",
 	"plant": "idle",
@@ -75,6 +77,7 @@ class CharacterData:
 	var offset: Vector2       # aplicar em AnimatedSprite2D.offset
 	var cell: Vector2i
 	var body_height: int      # altura do corpo parado, em pixels do mundo
+	var cast_height: float    # altura de onde a magia sai sem cajado (a mão; no draco, a boca)
 	var anchor: Vector2i      # pé, dentro da célula
 	var res := 1.0            # pixels da textura por pixel do mundo (arte HD = 2)
 	var scale := Vector2.ONE  # aplicar em AnimatedSprite2D.scale (= 1/res)
@@ -111,6 +114,7 @@ static func load_character(id: String) -> CharacterData:
 	data.res = float(manifest.get("res", 1))
 	data.scale = Vector2.ONE / data.res
 	data.body_height = int(round(float(manifest.get("body_height", ch)) / data.res))
+	data.cast_height = float(manifest.cast_height) / data.res if manifest.has("cast_height") else data.body_height * 0.5
 	data.anchor = Vector2i(int(manifest.anchor[0]), int(manifest.anchor[1]))
 	data.hands = _derived_hands(_breathe_hands(manifest.get("hands", {}), BREATH_LOW.get(texture.resource_path, {})))
 	data.lids = manifest.get("lids", [])

@@ -3,7 +3,7 @@
 Feito em 2026-12-16, depois de voltar o humano às animações de 2026-12-15.
 Tudo fica em `tools/sprites/chibi.py`, e só a espécie que pedir muda.
 Para gerar de novo uma única espécie: `python3 tools/sprites/chibi.py <espécie>`.
-Nunca rode o script sem nome: ele gera de novo todas as espécies (menos o draco), e os ajustes feitos à mão nas outras se perdem.
+Nunca rode o script sem nome: ele gera de novo todas as espécies, e os ajustes feitos à mão nas outras se perdem.
 
 ## 1. Sem contorno, cores do pack e penteado
 - **Opções na função da espécie**, `Rig(..., flat=True, fringe=True, side_diag=True)`:
@@ -46,6 +46,10 @@ Nunca rode o script sem nome: ele gera de novo todas as espécies (menos o draco
 - **Por que abrir os braços:** só para trás, eles sobem na vista de frente e aparecem do lado do rosto.
 - **No jogo:** a ação `dodge` agora é o F (no `project.godot`), e o atalho na tela mostra "F". Durante o `is_dodging` toca a animação `dash`.
 
+- **Freada (`freia`, 4 quadros, 15 fps, 2026-12-25, aprovada):** no fim do dash o corpo joga o peso para trás com os pés plantados (`pose_freia`; a fada freia no ar com `pose_freia_voa`, o vultari com `pose_freia_asa`, o draco com as asas). Em `Player.gd`: 0,1 s na velocidade toda e 0,26 s até parar (`FREIA_TIME`), golpe ou magia cortam. Poeira rasteira nos pés: `dash_para` e `freia_trilha` em `efeitos.json`.
+- **Ação nova em todo mundo:** `python tools/sprites/linha_nova.py <ação> [espécie]` acrescenta só as linhas dela às folhas prontas, sem tocar nas outras. Depois: importar, `BakeBreath.tscn`, importar. No anão, a barba feita à mão é copiada inteira do parado e anda com a cabeça.
+- **Falta (tarefa das armaduras):** na freada do anão, armadura e gibão passam por cima da barba; nas outras ações ela os cobre.
+
 ## 5. Transição entre direções (só no código, vale para todas as espécies)
 - **Virada:** em `Player.gd`, `_step_turn` passa por cada direção do meio (S, SE, L), a cada 0,06 s (`TURN_STEP`).
 - **Mira:** golpes, feitiços e flechas usam `_aim_dir()`, que é a direção pedida, mesmo no meio da virada.
@@ -72,7 +76,7 @@ Nunca rode o script sem nome: ele gera de novo todas as espécies (menos o draco
 3. Fazer uma prévia antes: um script que importa `chibi`, desenha algumas poses e monta a folha com o `P.sheet` do codixel em `assets_src/humano_ref/preview/`. Mostrar ao usuário.
 4. Depois de aprovado: `python3 tools/sprites/chibi.py <espécie>`, a importação do Godot, o teste rápido com `--saves-dir` e o `graphify update .`.
 - fairy (3 estágios × 4 elementos), em 2026-12-16: pack, `flat`, `side_diag`; `run="fly"` em `SPECIES` dá corrida = voo inclinado (`pose_fly6`) e dash voando (`pose_flydash`); o andar continua de 4 quadros flutuando.
-- draco (`draco_ref.py`), em 2026-12-17: andar e corrida em 6 quadros montados das partes (cabeça, tronco, pernas, asas/cauda), iguais nos 3 estágios; lados pela diagonal; os quadros desenhados (`w_1_*`) não são mais usados. `dash` = corpo e cabeça à frente, asas/cauda para trás. Fada: no andar voando as pernas só balançam (20%, em `decorate`). Gerar: `.venv/bin/python tools/sprites/draco_ref.py`.
+- draco (`draco()` em `chibi.py`), refeito em 2026-12-24: 3 estágios × 4 elementos, sem gênero; corrida em 8 quadros (16/s) e golpe em 6 (12/s), pela `linhas` da espécie. A magia sai da boca (`pose_sopro`), e `cast_from` grava essa altura (`cast_height`) no json. Chifre é traço (`chifres`: curvo, carneiro, lanca, coroa) em `estilos.py`, com camada própria. Gerar, nesta ordem: `chibi.py dragon`, `estilos_grava.py dragon`, `hand_anchors.py dragon`, `eye_anchors.py`, importar, `BakeBreath.tscn`, importar. Fada: no andar voando as pernas só balançam (20%, em `decorate`).
 - **Fadas, dragões e outros que não equipam:** a corrida tem pose de humanoide, então para eles vale conferir na prévia primeiro (asas, cauda, flutuar).
 - **Prévias do humano:** `assets_src/humano_ref/preview/dude_passo1.png`, `dude_jogo.png`, `dude_corrida.*` e `dude_dash.*`.
 
