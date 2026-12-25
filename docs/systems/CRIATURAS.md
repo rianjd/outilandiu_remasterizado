@@ -11,7 +11,7 @@ Monstros do Fluxo e animais comuns saem da mesma tabela. Nenhum `if` por espéci
 - Desenho: `tools/sprites/monstros*.py`. Folha em `images/sprites/<id>`, com `passada`, `sombra` e `eventos` no json.
 
 ## Espécie nova
-Folha importada, `BakeBreath.tscn`, uma entrada em `criaturas`, linhas em `biomas`. Subespécie: `base` e só o que muda.
+Folha importada, `BakeBreath.tscn`, uma entrada em `criaturas`, linhas em `biomas`, uma linha em `data/world/drops.json` (ver `DROPS.md`). Subespécie: `base` e só o que muda.
 
 ## Caça em terra ferana
 - Vale para animal comum morto pelo jogador dentro de `caca.terras`. Ferano, ou quem eles já aceitam, pode caçar.

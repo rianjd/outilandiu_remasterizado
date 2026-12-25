@@ -37,6 +37,8 @@ var raiva := {}                  # id de quem bateu nele -> até quando (Instint
 var especial_left := 0.0
 var embalo := Vector2.ZERO       # velocidade durante o golpe (a investida anda)
 var folha: SpriteLibrary.CharacterData
+var desenho := ""                # a folha sorteada: é ela que diz o que cai (Drops)
+var golpe := ""                  # elemento do último dano ("fogo" assa a carne)
 var body_height := 0.0            # do pé ao alto, parado
 var killed_by_player := true     # guarda que mata não dá XP nem vira "feito" do jogador
 var _scan_left := 0.0
@@ -47,13 +49,14 @@ var nav_agent: NavAgent
 var _nav: NavService
 var _foot_off := Vector2.ZERO    # centro da pegada em relação à origem (pés)
 
-signal died(drop_position: Vector2, item_id: int)
+signal died(position: Vector2, coisas: Array)
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	cfg             = EnemyConfig.for_type(enemy_type)
 	var sprite_ids: Array = cfg.get("sprites", [enemy_type])
-	folha = SpriteLibrary.load_character(str(sprite_ids.pick_random()))
+	desenho = str(sprite_ids.pick_random())
+	folha = SpriteLibrary.load_character(desenho)
 	max_health      = cfg.get("max_health", 25.0)
 	health          = max_health
 	attack_damage   = cfg.get("attack_damage", 10.0)
@@ -444,9 +447,10 @@ func _attack() -> void:
 	_rest_left = cfg.get("attack_rest", 0.0)
 
 # Perde vida sem o tranco do golpe (sangrando)
-func sofre(damage: float, de: Node) -> void:
+func sofre(damage: float, de: Node, elemento := "") -> void:
 	if is_dead:
 		return
+	golpe = elemento
 	killed_by_player = de == player
 	health -= damage
 	health_bar.value = health
@@ -458,9 +462,10 @@ func provocado(de: Node2D, s: float) -> void:
 	target = de
 	_scan_left = s
 
-func take_damage(damage: float, from: Node = null, empurra := 10.0) -> void:
+func take_damage(damage: float, from: Node = null, empurra := 10.0, elemento := "") -> void:
 	if is_dead:
 		return
+	golpe = elemento
 	killed_by_player = from == null or from == player
 	Instinto.irrita(self, from if from else player)
 	# apanhou de um NPC (guarda): briga com ele
@@ -515,7 +520,7 @@ func _die() -> void:
 	# salvou um NPC que o monstro estava atacando
 	if killed_by_player and is_instance_valid(target) and target != player:
 		get_tree().call_group("world_memory", "on_saved_npc", target)
-	died.emit(global_position, cfg.get("drop_item_id", 4))
+	died.emit(global_position, Drops.cai(desenho, golpe == "fogo"))
 	if killed_by_player and is_instance_valid(player) and player.has_method("gain_xp"):
 		player.gain_xp(int(cfg.get("xp", 10)))
 

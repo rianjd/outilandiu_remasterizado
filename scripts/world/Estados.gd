@@ -135,7 +135,7 @@ func passa(delta: float) -> bool:
 			a.tique -= delta
 			if a.tique <= 0.0:
 				a.tique += float(i.tique)
-				dono.sofre(float(a.ataque) * float(i.dano), de)
+				dono.sofre(float(a.ataque) * float(i.dano), de, str(i.get("elemento", "")))
 		a.foi += delta
 		if i.get("duro", false):
 			dono.sprite.pause()

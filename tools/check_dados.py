@@ -98,7 +98,7 @@ MAPAS = {"nodes", "actors", "vars", "places", "convos", "quest", "quest_node", "
          "quest_not_obj", "quest_var_min", "quest_var_max", "give", "take", "world_flag", "not_world_flag", "flag", "not_flag", "relation", "trust",
          "match", "player_has", "knows_event_min", "knows_event_max", "var_min", "var_max", "add_var", "set_var", "set", "add",
          "fatos", "volta", "rede", "lacos", "routines", "biomas", "tipos", "dentro", "simples", "lembrancas", "geral", "notas", "pontes", "convites", "padrao", "pedido", "equip",
-         "descoberta", "conhecimento", "conexao",
+         "descoberta", "conhecimento", "conexao", "donos",
          "especies", "nomes", "varia", "pessoas", "criaturas", "limites", "peso", "passo", "pancada",
          "efeitos", "quando", "chaves", "temperamentos", "povos", "tons", "acontecimentos", "lados", "aliases"}
 TIPOS = {  # nome do campo -> tipos aceitos, em qualquer arquivo
@@ -462,6 +462,30 @@ def cores():
                 um_de(n["look"][t], [o[0] for o in varia[t].get("opcoes", dados["tons"])], "cor que esse corpo não tem", i)
 
 
+def drops():
+    d = ARQ["data/world/drops.json"]
+    desenhos = {}
+    for i, o in d["donos"].items():
+        for x in o.get("desenhos", [i]):
+            if x in desenhos:
+                acha("desenho com dois donos", "drops", x)
+            desenhos[x] = o
+        for l in o["cai"]:
+            item(l[0], "drops " + i)
+            if not (0 < l[1] <= 100 and 0 < l[2] <= l[3]):
+                acha("chance ou quantidade torta", "drops " + i, l)
+    for x in d["queimado_some"]:
+        item(x, "drops queimado_some")
+    folhas = {s for t, c in ARQ["data/world/criaturas.json"]["criaturas"].items() for s in c.get("sprites", [t])}
+    arvores = {v["id"] for v in json.load(open(ROOT + "/images/pack/trees.json", encoding="utf-8"))["variants"]}
+    jogo = folhas | arvores | OFICIOS
+    for x in sorted(jogo - set(desenhos) - {"leader"} | {"leader"} - set(desenhos)):
+        acha("dono sem linha em drops.json", "drops", x)
+    for x, o in desenhos.items():
+        if (x in jogo) == bool(o.get("falta")):
+            acha("dono que não existe" if x not in jogo else "dono marcado como falta já está no jogo", "drops", x)
+
+
 def mapa():
     if "--mapa" in sys.argv:
         import check_places
@@ -469,7 +493,7 @@ def mapa():
 
 
 def main():
-    for parte in (ids, campos, gente, casas, condicoes, missoes, mundo, povos, cores, falas, mapa):
+    for parte in (ids, campos, gente, casas, condicoes, missoes, mundo, povos, cores, falas, drops, mapa):
         try:
             parte()
         except (KeyError, TypeError, ValueError, AttributeError) as e:      # o dado está tão errado que a conferência não anda
