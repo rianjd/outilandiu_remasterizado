@@ -67,6 +67,7 @@ var can_dodge: bool = true
 var dash_cooldown_left: float = 0.0
 var dash_dir := Vector2.ZERO
 var _dash_t := -1.0           # s desde a arrancada, até parar de deslizar; -1 = fora dela
+var estados := Estados.new(self)   # queimando, lento, caído... (golpe de criatura); não vai para o save
 var spawn_position := Vector2.ZERO
 var body_height: float = 32.0
 var _chr: SpriteLibrary.CharacterData
@@ -198,7 +199,7 @@ func has_weapon() -> bool:
 	return equipped("weapon") != 0
 
 func equip_item(item_id: int) -> bool:
-	if not ItemConfig.can_equip(item_id, species) or _inventory_count(item_id) <= 0:
+	if not ItemConfig.can_equip(item_id, species) or _inventory_count(item_id) <= 0 or estados.parado():
 		return false
 	for clash in ItemConfig.conflict(item_id, equip):
 		var off := int(equip[clash])
@@ -209,7 +210,7 @@ func equip_item(item_id: int) -> bool:
 	return true
 
 func unequip(slot: String) -> void:
-	if equip.erase(slot):
+	if not estados.parado() and equip.erase(slot):
 		_on_equipment_changed()
 
 func _on_equipment_changed() -> void:
@@ -270,6 +271,9 @@ func _physics_process(delta: float) -> void:
 		_join_crowd()
 	if is_dead:
 		return
+	if estados.passa(delta) or is_dead:
+		_larga()
+		return
 	_step_turn(delta)
 	_update_water()
 	_update_shadow(delta)
@@ -286,13 +290,13 @@ func _physics_process(delta: float) -> void:
 
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
-	if input_dir != Vector2.ZERO:
+	if input_dir != Vector2.ZERO and estados.passo() > 0.0:
 		hunger_decay_rate = 3.0
 		is_moving = true
 		var want_run := not swimming and run_toggled and _has_action("run")
 		_run_blend = move_toward(_run_blend, 1.0 if want_run else 0.0, delta / RUN_BLEND_TIME)
 		var running := _run_blend >= 0.5
-		var mult := lerpf(WALK_SPEED_MULT, RUN_SPEED_MULT, _run_blend) * passo_carga * (_ligeiro_mult if _ligeiro_left > 0.0 else 1.0)
+		var mult := lerpf(WALK_SPEED_MULT, RUN_SPEED_MULT, _run_blend) * passo_carga * estados.passo() * (_ligeiro_mult if _ligeiro_left > 0.0 else 1.0)
 		velocity = _limit_water(input_dir * speed * mult * MoveConfig.SCALE * _water_speed(), delta)
 		_update_direction(input_dir)
 		_play_anim(_anim("swim" if swimming else ("run" if running else "walk")))
@@ -349,7 +353,7 @@ func _handle_actions(input_dir: Vector2) -> void:
 		_sword_attack(_mouse_vec())
 	elif Input.is_action_just_pressed("use_potion"):
 		cure("max")
-	elif Input.is_action_just_pressed("dodge") and can_dodge and water_depth > -0.6:
+	elif Input.is_action_just_pressed("dodge") and can_dodge and water_depth > -0.6 and estados.passo() > 0.0:
 		_dodge(input_dir)
 	elif Input.is_action_just_pressed(INTERACT_ACTION) and interact_target:
 		interact_target.interact(self)
@@ -358,6 +362,13 @@ func _handle_actions(input_dir: Vector2) -> void:
 # uma animação de ataque ou carga ainda está terminando). O julgamento encerra
 # esse controle especial e precisa devolver o jogador a um estado jogável.
 func resume_after_justice() -> void:
+	_larga()
+	estados.limpa()
+	is_noc = false
+	_play_anim(_anim("idle"), true)
+
+# Para tudo o que estava fazendo: golpe, magia sendo puxada, dash
+func _larga() -> void:
 	velocity = Vector2.ZERO
 	is_moving = false
 	is_attacking = false
@@ -367,11 +378,9 @@ func resume_after_justice() -> void:
 	_dash_t = -1.0
 	_impulso = Vector2.ZERO
 	dash_dir = Vector2.ZERO
-	is_noc = false
 	_charge_glow(false)
 	if _aim:
 		_aim.visible = false
-	_play_anim(_anim("idle"), true)
 
 func _mouse_on_dialogue() -> bool:
 	# mouse em cima de qualquer menu/botão (debug, equipamento...): não ataca
@@ -585,6 +594,7 @@ func take_damage(damage: float, from_enemy: Node) -> void:
 		return
 	if take_damage_filter.is_valid() and not take_damage_filter.call(damage):
 		return
+	damage = estados.apanha(damage)
 	if _guarda_left > 0.0:
 		if _guarda_devolve > 0.0 and from_enemy and from_enemy.has_method("sofre"):
 			from_enemy.sofre(damage * _guarda_devolve, self)
@@ -603,12 +613,23 @@ func take_damage(damage: float, from_enemy: Node) -> void:
 		return
 
 	is_noc = true
-	_play_anim(_anim("hurt"), true)
+	if not estados.parado():
+		_play_anim(_anim("hurt"), true)
 	_flash()
 	get_tree().call_group("hud", "show_damage_flash")
 
 	await get_tree().create_timer(0.2).timeout
 	is_noc = false
+
+# Perde vida sem o tranco do golpe (queimando, sangrando)
+func sofre(damage: float, _de: Node) -> void:
+	if is_dead or (take_damage_filter.is_valid() and not take_damage_filter.call(damage)):
+		return
+	health = maxf(0.0, health - damage)
+	health_changed.emit(health, max_health)
+	if health <= 0.0:
+		Efeitos.toca(self, "morre", {"alt": body_height * 0.55})
+		die()
 
 func take_stamina(amount: float) -> void:
 	stamina_percentage = maxf(0.0, stamina_percentage - amount)
@@ -638,6 +659,7 @@ func cure(amount) -> void:
 
 func die() -> void:
 	is_dead = true
+	estados.limpa()
 	_dash_t = -1.0
 	velocity = Vector2.ZERO
 	_play_death()
@@ -1307,6 +1329,7 @@ func gain_xp(amount: int) -> void:
 		evolve(st)
 
 func evolve(new_stage: int) -> void:
+	estados.limpa()
 	var gained := new_stage - stage
 	stage = new_stage
 	max_health += float(SpeciesConfig.STAGE_BONUS.max_health) * gained

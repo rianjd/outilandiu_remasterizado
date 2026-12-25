@@ -66,8 +66,42 @@ static func attach(owner: Node2D, sprite: AnimatedSprite2D, foot_width: float) -
 	sh._last_pos = owner.global_position
 	return sh
 
+# Criatura cuja folha diz a sombra de cada quadro (SpriteLibrary: extra.sombra): [x, y, raio
+# maior, raio menor, giro, altura no ar]. No ar, ela encolhe e clareia.
+var _quadros := {}
+
+static func attach_folha(owner: Node2D, sprite: AnimatedSprite2D, sombra: Dictionary) -> GroundShadow:
+	var sh := attach(owner, sprite, 16.0)
+	sh._quadros = sombra
+	var meia := 0.0
+	for a in sombra.values():
+		for s in a:
+			meia = maxf(meia, float(s[2]) + maxf(absf(s[0]), absf(s[1])))
+	var lado := ceilf(meia) * 2.0 + 8.0
+	sh._rect.size = Vector2(lado, lado)
+	sh._rect.position = -sh._rect.size / 2.0
+	var pes_fora := Vector2(9999, 9999)      # sem as manchas dos dois pés
+	for par in [["size_px", sh._rect.size], ["borda", Vector2(1.14, 1.14)], ["foot_a", pes_fora], ["foot_b", pes_fora]]:
+		sh._mat.set_shader_parameter(par[0], par[1])
+	return sh
+
+func _segue_quadro() -> void:
+	var a: Array = _quadros.get(String(_auto.animation), [])
+	if a.is_empty():
+		return
+	var s: Array = a[mini(_auto.frame, a.size() - 1)]
+	var k := 1.0 - minf(0.5, float(s[5]) / 26.0)
+	var vira := -1.0 if _auto.flip_h else 1.0
+	_mat.set_shader_parameter("centro", Vector2(float(s[0]) * vira, s[1]))
+	_mat.set_shader_parameter("giro", float(s[4]) * vira)
+	_mat.set_shader_parameter("body_r", Vector2(float(s[2]) * k + 1.0, maxf(2.0, float(s[3]) * k)))
+	modulate.a = k
+
 func _process(delta: float) -> void:
 	if _auto == null or not is_instance_valid(_auto) or delta <= 0.0:
+		return
+	if not _quadros.is_empty():
+		_segue_quadro()
 		return
 	var owner := get_parent() as Node2D
 	var moved := owner.global_position - _last_pos

@@ -13294,5 +13294,53 @@
   "low": {
 
   }
+ },
+ "escorpiao": {
+  "md5": "c968f7450b70d4b2db9c13c05469272e",
+  "low": {
+
+  }
+ },
+ "javali": {
+  "md5": "512d724be15619662851939038339e6c",
+  "low": {
+
+  }
+ },
+ "javali_comum": {
+  "md5": "9ff20ba3a5f823353b7eaec3ddfc3b7f",
+  "low": {
+
+  }
+ },
+ "salamandra": {
+  "md5": "1c4057bf5dbf40ab83e658265f11486a",
+  "low": {
+
+  }
+ },
+ "sapo": {
+  "md5": "4594f7baa9ce56c43be360b4d5a27eab",
+  "low": {
+
+  }
+ },
+ "urso": {
+  "md5": "9369eb3cf61fb81cc78670c5332b4b09",
+  "low": {
+
+  }
+ },
+ "urso_comum": {
+  "md5": "6035a7eb8363347b1126a38c84401ea1",
+  "low": {
+
+  }
+ },
+ "fx/bichos": {
+  "md5": "c9348e808b7edfee18c4d91c2fbb3d7f",
+  "low": {
+
+  }
  }
 }

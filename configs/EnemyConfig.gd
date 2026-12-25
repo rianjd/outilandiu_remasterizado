@@ -1,107 +1,64 @@
 extends RefCounted
 class_name EnemyConfig
+# As criaturas do mundo, monstros e animais. Tudo está em data/world/criaturas.json.
 
-# Inimigos que uma missão pode pôr no mundo (spawn_enemy / objetivos kill e boss).
-const SCENES := {
-	"ogre": "res://scenes/enemies/Ogre.tscn", "wolf": "res://scenes/enemies/Wolf.tscn",
-	"skeleton": "res://scenes/enemies/Skeleton.tscn", "goblin": "res://scenes/enemies/Goblin.tscn",
-	"goblin_chief": "res://scenes/enemies/GoblinChief.tscn", "minotaur": "res://scenes/enemies/Minotaur.tscn",
-}
+const DADOS := "res://data/world/criaturas.json"
+const CENA := "res://scenes/enemies/Criatura.tscn"      # quem não tem cena própria
 
-# "sprites" = visuais sorteados ao nascer (sem ele: o próprio tipo). Só entra aqui arte
-# oficial, no estilo do jogo.
-# "attack_rest" = pausa (s) entre o fim de um golpe e o próximo; o golpe em si dura o
-# que a animação dura.
-const ENEMIES: Dictionary = {
-	"ogre": {
-		"max_health":     25.0,
-		"attack_damage":  10.0,
-		"move_speed":     20.0,
-		"chase_speed":    80.0,
-		"detection_range": 200.0,
-		"attack_range":   27.0,
-		"drop_item_id":   4,     # couro
-		"xp":             12,
-		"footprint":      Vector2(22, 10),
-		"roar_sound":     "res://audio/enemies/ogre_roar.mp3",
-		"spawn_biome":    "grass",
-	},
-	"wolf": {
-		"max_health":     20.0,
-		"attack_damage":  8.0,
-		"move_speed":     30.0,
-		"chase_speed":    100.0,
-		"detection_range": 250.0,
-		"attack_range":   18.0,
-		"attack_rest":    0.4,
-		"drop_item_id":   4,
-		"xp":             10,
-		"footprint":      Vector2(15, 8),
-		"roar_sound":     "res://audio/enemies/wolf_roar.wav",
-		"spawn_biome":    "snow",
-	},
-	# Machado de cabo longo: pesado, lento e de alcance maior que o do ogro
-	"minotaur": {
-		"max_health":     60.0,
-		"attack_damage":  18.0,
-		"move_speed":     18.0,
-		"chase_speed":    70.0,
-		"detection_range": 220.0,
-		"attack_range":   36.0,
-		"drop_item_id":   4,
-		"xp":             40,
-		"footprint":      Vector2(32, 14),
-	},
-	# Arqueiro, adaga, mago e espadachim (tools/sprites/criaturas.py)
-	"skeleton": {
-		"sprites":        ["skeleton_1", "skeleton_2", "skeleton_3", "skeleton_4"],
-		"max_health":     22.0,
-		"attack_damage":  9.0,
-		"move_speed":     22.0,
-		"chase_speed":    55.0,
-		"detection_range": 220.0,
-		"attack_range":   20.0,
-		"attack_rest":    0.15,
-		"drop_item_id":   6,     # osso
-		"xp":             12,
-		"footprint":      Vector2(14, 7),
-		"spawn_biome":    "cursed",
-	},
-	# Goblins (tools/sprites/goblins.py): bando comum e chefes (bárbaro/rei)
-	"goblin": {
-		"sprites":        ["goblin_warrior", "goblin_hunter", "goblin_rogue", "goblin_poison"],
-		"max_health":     16.0,
-		"attack_damage":  7.0,
-		"move_speed":     28.0,
-		"chase_speed":    65.0,
-		"detection_range": 230.0,
-		"attack_range":   20.0,
-		"attack_rest":    0.6,
-		"drop_item_id":   7,     # bugiganga goblin
-		"xp":             9,
-		"footprint":      Vector2(12, 6),
-		"spawn_biome":    "forest",
-	},
-	"goblin_chief": {
-		"sprites":        ["goblin_barbarian", "goblin_king"],
-		"max_health":     45.0,
-		"attack_damage":  14.0,
-		"move_speed":     20.0,
-		"chase_speed":    48.0,
-		"detection_range": 220.0,
-		"attack_range":   26.0,
-		"attack_rest":    0.6,
-		"drop_item_id":   7,
-		"xp":             30,
-		"footprint":      Vector2(18, 8),
-		"spawn_biome":    "hills",
-	},
-}
+static var _d := {}
+static var ENEMIES := _criaturas()       # tipo -> números
+
+static func dados() -> Dictionary:
+	if _d.is_empty():
+		_d = JSON.parse_string(FileAccess.get_file_as_string(DADOS))
+	return _d
+
+static func _criaturas() -> Dictionary:
+	var out := {}
+	var todas: Dictionary = dados().criaturas
+	for t in todas:
+		var c: Dictionary = todas.get(todas[t].get("base", ""), {}).merged(todas[t], true)
+		c.footprint = Vector2(c.footprint[0], c.footprint[1])
+		c.drop_item_id = int(c.drop_item_id)
+		out[t] = c
+	return out
 
 static func for_type(enemy_type: String) -> Dictionary:
 	return ENEMIES.get(enemy_type, {})
 
-const NAMES_PT := {"ogre": "ogro", "minotaur": "minotauro", "wolf": "lobo", "skeleton": "esqueleto", "goblin": "goblin", "goblin_chief": "chefe goblin"}
-
 static func display_name(enemy_type: String) -> String:
-	return str(NAMES_PT.get(enemy_type, enemy_type))
+	return str(for_type(enemy_type).get("nome", enemy_type))
+
+static func animal(enemy_type: String) -> bool:
+	return for_type(enemy_type).get("animal", false)
+
+# Tipo desconhecido (missão antiga) vira ogro
+static func nova(enemy_type: String) -> Enemy:
+	var t := enemy_type if ENEMIES.has(enemy_type) else "ogre"
+	var e: Enemy = (load(ENEMIES[t].get("cena", CENA)) as PackedScene).instantiate()
+	e.enemy_type = t
+	return e
+
+# O que pode nascer neste bioma a esta hora
+static func do_bioma(bioma: String, hora: float, animais: bool) -> Array:
+	return dados().biomas.get(bioma, []).filter(func(l):
+		var h: Array = l.get("hora", [0, 24])
+		var agora: bool = hora >= h[0] and hora < h[1] if h[0] < h[1] else hora >= h[0] or hora < h[1]
+		return agora and animal(l.tipo) == animais)
+
+# Uma linha da lista, pelo peso ({} = lista vazia)
+static func sorteia(linhas: Array) -> Dictionary:
+	var falta: float = randf() * linhas.reduce(func(s, l): return s + float(l.peso), 0.0)
+	for l in linhas:
+		falta -= float(l.peso)
+		if falta <= 0.0:
+			return l
+	return {} if linhas.is_empty() else linhas[-1]
+
+# Povo que não gosta de ver animal caçado neste lugar ("" = ninguém liga)
+static func terra_de_caca(p: Vector2) -> String:
+	var vilas: Dictionary = GameData.world_manifest().get("villages", {})
+	for t in dados().caca.terras:
+		if vilas.has(t.vila) and p.distance_to(Vector2(vilas[t.vila].center[0], vilas[t.vila].center[1])) < float(t.raio):
+			return str(t.povo)
+	return ""

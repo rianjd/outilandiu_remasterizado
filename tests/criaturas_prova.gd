@@ -1,0 +1,183 @@
+extends Node
+# Filma as criaturas no jogo de verdade (tests/criaturas_prova.py monta o GIF). env QUAIS: tomadas
+# separadas por vírgula; SAIDA: pasta dos quadros.
+
+const REC := Vector2i(560, 350)
+const TOMADAS := {
+	"javali": ["grass", 9.0], "escorpiao": ["desert", 7.5], "sapo": ["swamp", 8.0],
+	"salamandra": ["ash", 8.0], "urso": ["forest", 9.2], "animais": ["meadow", 6.5], "caca": ["sangue", 5.5]}
+
+var world: Node2D
+var player: Player
+var n := 0
+var _passou := 0.0
+var _b: Array = []
+
+func _ready() -> void:
+	if SaveManager.SAVE_DIR == SaveManager.DEFAULT_SAVE_DIR:
+		get_tree().quit(2)
+		return
+	_run.call_deferred()
+
+func _run() -> void:
+	seed(5)
+	world = load("res://scenes/world/World.tscn").instantiate()
+	get_tree().root.add_child(world)
+	player = world.get_node("Player")
+	while not world.npc_manager.loaded:
+		await get_tree().process_frame
+	world.enemy_spawner.spawn_timer.stop()
+	world.day_night.freeze_hour = 11.0
+	world.day_night.set_hour(11.0)
+	await get_tree().create_timer(9.0).timeout       # o "bem-vindo" some
+	var quais := OS.get_environment("QUAIS").split(",", false)
+	for nome in (quais if not quais.is_empty() else PackedStringArray(TOMADAS.keys())):
+		await _filma(nome)
+	get_tree().quit()
+
+# Campo aberto deste bioma, o mais perto do ponto da região
+func _campo(bioma: String) -> Vector2:
+	var melhor := Vector2.INF
+	var menos := INF
+	for r in GameData.world_manifest().regions:
+		if r.biome != bioma:
+			continue
+		for longe in [0, 1200, 2400, 3600]:
+			for a in (1 if longe == 0 else 8):
+				var m: Vector2 = Vector2(r.at[0], r.at[1]) + Vector2.from_angle(a * TAU / 8.0) * longe
+				player.global_position = m
+				world.streamer.update_now()
+				for i in 3: await get_tree().process_frame
+				for y0 in range(-480, 481, 48):
+					for x0 in range(-600, 601, 48):
+						var c: Vector2 = m + Vector2(x0, y0)
+						if not world.enemy_spawner.is_safe(c) and world.biome_at(c) == bioma and _livre(c):
+							var t := _tampa(c)
+							if t < 1.0:
+								return c
+							if t < menos:
+								menos = t
+								melhor = c
+	print("campo ", bioma, " tampado ", int(menos))
+	return melhor
+
+# Quanto as copas de quem fica na frente cobrem o meio da cena (px²)
+func _tampa(c: Vector2) -> float:
+	var meio := Rect2(c - Vector2(190, 75), Vector2(380, 130))
+	var soma := 0.0
+	for t in get_tree().get_nodes_in_group("trees"):
+		if t.global_position.y > c.y - 60.0 and absf(t.global_position.x - c.x) < 400.0:
+			soma += (t.sprite.global_transform * t.sprite.get_rect()).intersection(meio).get_area()
+	return soma
+
+func _livre(c: Vector2) -> bool:
+	for y in range(-72, 73, 16):
+		for x in range(-168, 169, 16):
+			if not world.is_walkable(c + Vector2(x, y)):
+				return false
+	return true
+
+func _vai(p: Vector2) -> void:
+	player.global_position = p
+	world.streamer.update_now()
+	for i in 40:
+		world.npc_manager.refresh_now()
+		await get_tree().process_frame
+	player.get_node("Camera2D").reset_smoothing()
+
+func _filma(nome: String) -> void:
+	var t: Array = TOMADAS[nome]
+	var onde: Vector2 = world.npc_manager.villages.sangue.center + Vector2(0, 150) if t[0] == "sangue" else await _campo(t[0])
+	if onde == Vector2.INF:
+		print("sem campo para ", nome)
+		return
+	await _vai(onde)
+	player.health = player.max_health
+	player.can_dodge = true
+	player.stamina_percentage = 100.0
+	call("_" + nome, onde)
+	var foi := 0.0
+	var prox := 0.0
+	print("TOMADA ", nome, " ", n)
+	while foi < float(t[1]):
+		await get_tree().process_frame
+		foi += get_process_delta_time()
+		if foi >= prox:
+			prox += 0.05
+			await RenderingServer.frame_post_draw
+			var im := get_viewport().get_texture().get_image()
+			im.get_region(Rect2i((im.get_size() - REC) / 2 - Vector2i(0, 10), REC)).save_png("%s/q_%05d.png" % [OS.get_environment("SAIDA"), n])
+			n += 1
+	for e in _b:
+		if is_instance_valid(e):
+			e.queue_free()
+	_b.clear()
+	player.estados.limpa()
+	for a in ["move_left", "move_right", "move_up", "move_down"]:
+		Input.action_release(a)
+
+func _cria(tipo: String, onde: Vector2, espera := 0.6) -> Enemy:
+	var e: Enemy = world.enemy_spawner.spawn_at(tipo, onde)
+	e.especial_left = espera
+	_b.append(e)
+	return e
+
+func _em(s: float, f: Callable) -> void:
+	get_tree().create_timer(s).timeout.connect(f)
+
+func _tecla(a: String, s: float) -> void:
+	Input.action_press(a)
+	_em(s, func(): Input.action_release(a))
+
+func _bate(e, v := 0) -> void:
+	if is_instance_valid(e) and not e.is_dead and not player.estados.parado():
+		var d: Vector2 = player.global_position.direction_to(e.global_position)
+		player._face_now(d)
+		player._sword_attack(d)
+
+func _mata(e: Enemy, de: float, ate: float) -> void:
+	var s := de
+	while s < ate:
+		_em(s, func(): _bate(e))
+		s += 0.55
+
+# A primeira investida passa ao lado; a segunda pega
+func _javali(c: Vector2) -> void:
+	var e := _cria("javali", c + Vector2(-150, 0), 0.4)
+	_em(1.6, func(): _tecla("move_down", 0.75))
+	_em(3.4, func(): e.especial_left = 0.0)
+	_mata(e, 6.2, 9.0)
+
+func _escorpiao(c: Vector2) -> void:
+	var e := _cria("escorpiao", c + Vector2(120, 10), 3.2)
+	_mata(e, 5.4, 7.5)
+
+func _sapo(c: Vector2) -> void:
+	var e := _cria("sapo", c + Vector2(150, -20), 0.9)
+	_em(3.2, func(): _tecla("move_left", 1.2))
+	_mata(e, 5.4, 8.0)
+
+func _salamandra(c: Vector2) -> void:
+	var e := _cria("salamandra", c + Vector2(140, 20), 0.7)
+	_mata(e, 5.2, 8.0)
+
+func _urso(c: Vector2) -> void:
+	var e := _cria("urso", c + Vector2(-130, 0), 0.6)
+	e.health = 30.0
+	_mata(e, 5.0, 8.0)
+
+func _animais(c: Vector2) -> void:
+	for d in [Vector2(120, -30), Vector2(150, 10), Vector2(135, 45)]:
+		_cria("javali_comum", c + d)
+	_cria("urso_comum", c + Vector2(-125, -20))
+	_em(1.0, func(): _tecla("move_right", 1.3))
+
+func _caca(c: Vector2) -> void:
+	var mgr: NpcManager = world.npc_manager
+	var d: NpcDef = mgr.living("sangue").filter(func(x): return x.species == "ferano" and x.role == "villager" and not mgr.npcs.has(x.id))[0]
+	var v := mgr.force_spawn(d, c + Vector2(-60, 10))
+	v.direction = "right"
+	var e := _cria("javali_comum", c + Vector2(24, 4))
+	e.health = 1.0
+	e.set_physics_process(false)          # não viu ninguém ainda
+	_em(0.5, func(): _bate(e))

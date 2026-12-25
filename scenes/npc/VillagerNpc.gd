@@ -1056,7 +1056,7 @@ func _scan_threats() -> void:
 func _nearest_enemy(r: float) -> Node2D:
 	var best: Node2D = null
 	for e in get_tree().get_nodes_in_group("enemies"):
-		if not is_instance_valid(e) or bool(e.get("is_dead")):
+		if not is_instance_valid(e) or not e.ameaca():
 			continue
 		var d := global_position.distance_to(e.global_position)
 		if d < r:

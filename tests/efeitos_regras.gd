@@ -68,6 +68,11 @@ func _dados() -> void:
 		for v in Efeitos.dados()[g].values():
 			if v is String:
 				chamados[v] = g
+	for c in EnemyConfig.ENEMIES:           # o que a folha da criatura chama em cada quadro
+		for a in SpriteLibrary.load_character(EnemyConfig.ENEMIES[c].get("sprites", [c])[0]).extra.eventos.values():
+			for v in a.values():
+				if not SpriteLibrary.load_character(Perigo.FOLHA).frames.has_animation(v[0]):
+					chamados[v[0]] = c
 	for n in ef:
 		if ef[n].has("na_agua"):
 			chamados[ef[n].na_agua] = n

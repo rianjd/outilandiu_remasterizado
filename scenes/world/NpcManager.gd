@@ -1357,7 +1357,7 @@ func context(npc: VillagerNpc) -> Dictionary:
 
 func _threat_near(p: Vector2) -> bool:
 	for e in get_tree().get_nodes_in_group("enemies"):
-		if is_instance_valid(e) and e.global_position.distance_to(p) < 260.0:
+		if is_instance_valid(e) and e.ameaca() and e.global_position.distance_to(p) < 260.0:
 			return true
 	return false
 
@@ -2803,10 +2803,22 @@ func on_act(tipo: String, data: Dictionary) -> void:
 			continue
 		if r.has("diz"):
 			Caption.say(str(r.diz))
+		if r.has("fala"):
+			_alguem_diz(sentiu, r.fala)
 		if r.get("aviso", false):
 			rua.gasta_aviso()
 		if r.vale == "povo":
 			_noticia_do_povo(r, sentiu)
+
+# Dos que sentiram, o mais perto diz
+func _alguem_diz(ids: Array, falas: Array) -> void:
+	var perto: VillagerNpc = null
+	for id in ids:
+		var n: VillagerNpc = npcs.get(id)
+		if is_instance_valid(n) and (perto == null or n.global_position.distance_to(player.global_position) < perto.global_position.distance_to(player.global_position)):
+			perto = n
+	if perto:
+		perto.say(fala(perto, falas.pick_random()), 4.0)
 
 func _quem_sente(r: Dictionary, data: Dictionary) -> Array:
 	var serve := func(d: NpcDef) -> bool:
@@ -2828,7 +2840,7 @@ func _ato(d: NpcDef, s: NpcState, data: Dictionary) -> Dictionary:
 	var n = npcs.get(d.id)
 	var freg: Dictionary = s.flags.get("fregues", {})
 	return {"talk_days": s.talk_days, "role": d.role, "phase": phase_tag(hour()), "threat_nearby": _threat_near(p),
-		"em_vila": village_at(p) == d.village, "perto": n.global_position.distance_to(p) if is_instance_valid(n) else 0.0,
+		"em_vila": village_at(p) == d.village, "afeicao": Relacoes.afeicao(self, d), "perto": n.global_position.distance_to(p) if is_instance_valid(n) else 0.0,
 		"comida": int(data.get("item", 0)) in ShopConfig.FOOD, "fregues": int(freg.get("dias", 0)), "compras_hoje": int(freg.get("hoje", 0))}
 
 # Uma notícia por dia de cada coisa, em cada vila
@@ -3164,7 +3176,7 @@ func deed_line(npc: VillagerNpc) -> String:
 
 func _threat_within(p: Vector2, r: float) -> bool:
 	for en in get_tree().get_nodes_in_group("enemies"):
-		if is_instance_valid(en) and not bool(en.get("is_dead")) and en.global_position.distance_to(p) < r:
+		if is_instance_valid(en) and en.ameaca() and en.global_position.distance_to(p) < r:
 			return true
 	return false
 

@@ -217,7 +217,7 @@ def codigo():
     """Velocidades, tempo do golpe e o que toca quando falta a ação, lidos do jogo."""
     num = lambda pat, txt, g=1: float(re.search(pat, txt).group(g))
     pl, npc, en = _le("scenes/player/Player.gd"), _le("scenes/npc/VillagerNpc.gd"), _le("scenes/enemies/Enemy.gd")
-    lib, cfg, sp = _le("scenes/common/SpriteLibrary.gd"), _le("configs/EnemyConfig.gd"), _le("configs/SpeciesConfig.gd")
+    lib, sp = _le("scenes/common/SpriteLibrary.gd"), _le("configs/SpeciesConfig.gd")
     c = {"queda": dict(re.findall(r'"(\w+)": "(\w+)"', lib.split("ACTION_FALLBACK := {")[1].split("}")[0])),
          "derivada": dict(re.findall(r'"(\w+)": \{"from": "(\w+)"', lib)),
          "golpe": num(r"const ATTACK_TIME := ([\d.]+)", en)}
@@ -230,12 +230,11 @@ def codigo():
         for nome, var, act in (("NPC anda", "SPEED", "walk"), ("NPC foge", "FLEE_SPEED", "walk"),
                                ("guarda persegue", "GUARD_SPEED", "run")):
             vel[fam].append((nome, act, num(r"const %s := ([\d.]+)" % var, npc) * escala))
-    for bloco in re.findall(r'"\w+": \{\n.*?\n\t\}', cfg.split("ENEMIES")[1], re.S):
-        nome = re.match(r'"(\w+)"', bloco).group(1)
-        ids = re.search(r'"sprites":\s*\[(.*?)\]', bloco)
-        for fid in re.findall(r'"(\w+)"', ids.group(1)) if ids else [nome]:
-            vel[fid] = [("passeia", "walk", num(r'"move_speed":\s*([\d.]+)', bloco) * escala),
-                        ("persegue", "run", num(r'"chase_speed":\s*([\d.]+)', bloco) * escala)]
+    for nome, b in json.loads(_le("data/world/criaturas.json"))["criaturas"].items():
+        for fid in b.get("sprites", [nome]):
+            passada = json.loads(_le("images/sprites/%s.json" % fid)).get("passada", {})
+            vel[fid] = [("passeia", "walk", b.get("move_speed", passada.get("walk", 0)) * escala),
+                        ("persegue", "run", b.get("chase_speed", passada.get("run", 0)) * escala)]
     c["vel"] = vel
     c["golpe_do_guarda"] = re.search(r'_hit_cd = GUARD_COOLDOWN\s+_play\("(\w+)"\)', npc)
     c["golpe_do_guarda"] = c["golpe_do_guarda"].group(1) if c["golpe_do_guarda"] else ""

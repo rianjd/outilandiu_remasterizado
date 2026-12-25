@@ -158,6 +158,7 @@ static func describe(e: Dictionary) -> String:
 		"evolved": s = "Evoluiu para o estágio %d" % int(d.get("stage", 0))
 		"kill": s = "Matou %s" % EnemyConfig.display_name(str(d.get("enemy", "")))
 		"boss_kill": s = "Derrotou o chefe %s" % EnemyConfig.display_name(str(d.get("enemy", "")))
+		"cacou": s = "Caçou %s" % EnemyConfig.display_name(str(d.get("enemy", "")))
 		"plant": s = "Plantou trigo"
 		"harvest": s = "Colheu trigo"
 		"sleep": s = "Dormiu %d h" % roundi(float(d.get("hours", 0.0)))

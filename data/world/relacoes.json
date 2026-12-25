@@ -15,7 +15,7 @@
 		"regras.socorro_oficios: atendem sempre. laco: quanto vale um laço escrito entre dois NPCs.",
 		"chaves.gatilhos e reacoes.gatilho: o que o jogador faz (tipo do PlayerLog, ou visto, ver scripts/world/Forasteiros.gd). quando = condições da conversa.",
 		"reacoes: ofensas e conquistas, uma regra só (NpcManager.on_act). ponto = número em docs/lore/CEM_PONTOS_DOS_POVOS.md; valor vai para a relação de quem viu.",
-		"gatilho falou: o que o jogador disse numa cena ou pergunta (data/dialogue/especies.json, fx.falou ou cala). cita: povos de que se ouve falar no acontecimento.", "  vale pessoa ou povo (vira notícia); cada dia ou vida; ouve = px; gesto olha, para ou afasta; diz = legenda; aviso = gasta um aviso do guarda.",
+		"gatilho falou: o que o jogador disse numa cena ou pergunta (data/dialogue/especies.json, fx.falou ou cala). cita: povos de que se ouve falar no acontecimento.", "  ponto 0 = fora dos cem pontos. fala = um dos que viram diz, em balão. vale pessoa ou povo (vira notícia); cada dia ou vida; ouve = px; gesto olha, para ou afasta; diz = legenda; aviso = gasta um aviso do guarda.",
 		"povos.deixa: lugar onde se deixa presente (margem = na beira da água da cidade).",
 		"provas: fato que muda a opinião de quem só conhece um lado. quem_sabe conta; aos_olhos_de muda; não passa do teto."
 	],
@@ -111,6 +111,9 @@
 		{"ponto": 41, "povo": "musgari", "tipo": "conquista", "gatilho": "plant", "quando": {}, "valor": 2, "vale": "povo", "cada": "dia"},
 		{"ponto": 44, "povo": "cauri", "tipo": "conquista", "gatilho": "deu_agua", "quando": {}, "valor": 4, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 47, "povo": "ferano", "tipo": "conquista", "gatilho": "buy", "quando": {"role": "innkeeper", "comida": true, "compras_hoje_min": 2}, "valor": 3, "vale": "pessoa", "cada": "dia"},
+		{"ponto": 0, "povo": "ferano", "tipo": "ofende", "gatilho": "cacou", "quando": {"terra": "ferano", "vistas_max": 0, "afeicao_max": 49}, "valor": 0, "vale": "pessoa", "cada": "vida", "gesto": "para",
+			"fala": ["Esse aí bebia água comigo toda manhã.", "Meu avô corria com os avós dele. Só estou contando.", "Hm. Aqui a gente costuma pedir licença antes."]},
+		{"ponto": 0, "povo": "ferano", "tipo": "ofende", "gatilho": "cacou", "quando": {"terra": "ferano", "vistas_min": 1, "afeicao_max": 49}, "valor": -3, "vale": "povo", "cada": "dia", "gesto": "olha"},
 		{"ponto": 49, "povo": "pedrino", "tipo": "ofende", "gatilho": "largou", "quando": {"no_meio": true}, "valor": -2, "vale": "pessoa", "cada": "dia"},
 		{"ponto": 50, "povo": "pedrino", "tipo": "conquista", "gatilho": "sinais", "quando": {"id": "pedrino"}, "valor": 3, "vale": "povo", "cada": "vida"},
 		{"ponto": 53, "povo": "ambaro", "tipo": "conquista", "gatilho": "buy", "quando": {"fregues_min": 3}, "valor": 4, "vale": "pessoa", "cada": "vida"},

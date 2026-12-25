@@ -21,10 +21,10 @@ ESTADOS = ("jogo", "fala", "falta")
 LIMITE = 90                     # letras por fala
 LUGAR = {"{Os_povos}": "Os sibilantes", "{os_povos}": "os sibilantes", "{dos_povos}": "dos sibilantes", "{nome}": "Fulano", "{player}": "Viajante", "{o}": "o"}
 DE_QUEM_FALA = r"(?<!do )\b(obrigado|cansado|preocupado|sozinho|satisfeito|curioso|agradecido|grato)\b"
-REACAO = {"ponto", "povo", "tipo", "gatilho", "quando", "valor", "vale", "cada", "gesto", "diz", "ouve", "aviso"}
+REACAO = {"ponto", "povo", "tipo", "gatilho", "quando", "valor", "vale", "cada", "gesto", "diz", "ouve", "aviso", "fala"}
 # o que uma reação pode olhar: NpcManager._ato e o que vem em cada gatilho (_min e _max valem para número)
 OLHA = {"talk_days", "role", "phase", "threat_nearby", "em_vila", "perto", "comida", "fregues", "compras_hoje", "item", "lugar", "action", "cobrou",
-        "avisos", "no_meio", "como", "id", "morto", "arma", "luz", "correndo", "parado", "madeira", "horas_aqui", "mestre", "certo"}
+        "avisos", "no_meio", "como", "id", "morto", "arma", "luz", "correndo", "parado", "madeira", "horas_aqui", "mestre", "certo", "terra", "vistas", "afeicao"}
 
 
 def le():
@@ -60,11 +60,12 @@ def confere_reacoes(d, codigo, itens):
         onde = "ponto %s" % r["ponto"]
         if set(r) - REACAO or not {"ponto", "povo", "tipo", "gatilho", "quando", "valor", "vale", "cada"} <= set(r):
             out.append(("reação com campo errado", onde, sorted(r)))
+        avulsa = r["ponto"] == 0                 # fora dos cem pontos
         olha = {re.sub("_(min|max)$", "", k) if re.sub("_(min|max)$", "", k) in OLHA else k for k in r["quando"]}
         ruins = [x for x, ok in [("povo", r["povo"] in d["povos"]), ("gatilho", r["gatilho"] in codigo), ("quando", olha <= OLHA), ("vale", r["vale"] in VALE),
                                  ("cada", r["cada"] in ("dia", "vida")), ("gesto", r.get("gesto", "olha") in ("olha", "para", "afasta")),
-                                 ("item", r["quando"].get("item", min(itens)) in itens), ("tipo", tipo.get(r["ponto"]) == {"ofende": "ofende", "conquista": "conquista"}.get(r["tipo"])),
-                                 ("valor", r["valor"] != 0 and (r["valor"] > 0) == (r["tipo"] == "conquista")), ("tabela", estado.get(r["ponto"]) == "jogo")] if not ok]
+                                 ("item", r["quando"].get("item", min(itens)) in itens), ("tipo", avulsa or tipo.get(r["ponto"]) == {"ofende": "ofende", "conquista": "conquista"}.get(r["tipo"])),
+                                 ("valor", "fala" in r if r["valor"] == 0 else (r["valor"] > 0) == (r["tipo"] == "conquista")), ("tabela", avulsa or estado.get(r["ponto"]) == "jogo")] if not ok]
         out.extend(("reação que não funciona", onde, x) for x in ruins)
     tem = {r["ponto"] for r in d["reacoes"]}
     out.extend(("ponto dito pronto sem reação", str(n), tipo[n]) for n, e in linhas if e == "jogo" and tipo.get(n) and n not in tem)

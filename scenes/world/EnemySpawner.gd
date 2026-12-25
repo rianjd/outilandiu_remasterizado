@@ -1,25 +1,13 @@
 extends Node
-# Substitui spawnEnemy()/checkEnemies() de world.js
+# Substitui spawnEnemy()/checkEnemies() de world.js. O que nasce em cada bioma, a que horas, em que
+# grupo e quantos vivem por perto: data/world/criaturas.json (EnemyConfig)
 
-const MAX_ENEMIES := 6
 const DESPAWN_DISTANCE := 2000.0
 const SPAWN_MIN_DISTANCE := 350.0
 const VIEW_MARGIN := 96.0            # px além da borda da tela: nada nasce à vista
 const SPAWN_MAX_DISTANCE := 1200.0
 const SPAWN_INTERVAL := 5.0
 const SAFE_MARGIN := 200.0           # px além do raio de cada vila/cidade do mapa
-
-const OGRE := preload("res://scenes/enemies/Ogre.tscn")
-const WOLF := preload("res://scenes/enemies/Wolf.tscn")
-const GOBLIN := preload("res://scenes/enemies/Goblin.tscn")
-const GOBLIN_CHIEF := preload("res://scenes/enemies/GoblinChief.tscn")
-const SKELETON := preload("res://scenes/enemies/Skeleton.tscn")
-# bioma -> inimigos possíveis (sorteia um); a casa de cada um é o "spawn_biome" do EnemyConfig
-const ENEMY_SCENES := {
-	"grass": [OGRE], "forest": [OGRE, WOLF, GOBLIN, GOBLIN], "meadow": [OGRE], "darkwood": [OGRE, WOLF, WOLF], "cursed": [OGRE, WOLF, SKELETON, SKELETON],
-	"hills": [OGRE, WOLF, GOBLIN_CHIEF], "redland": [OGRE], "desert": [OGRE], "ash": [OGRE], "rock": [OGRE, WOLF], "swamp": [OGRE],
-	"snow": [WOLF],
-}
 
 # vilas e cidades do mundo (world.json "villages"): sem monstros dentro
 var _safe: Array = []     # [[centro, raio x, raio y]]
@@ -64,8 +52,11 @@ func _check_and_spawn() -> void:
 				or (world.has_method("is_area_loaded") and not world.is_area_loaded(enemy.global_position)):
 			enemy.queue_free()
 
-	if enemies.size() < MAX_ENEMIES:
-		_spawn_enemy()
+	for qual in ["criatura", "animal"]:
+		var vivos := enemies.filter(func(e): return bool(e.cfg.get("animal", false)) == (qual == "animal")).size()
+		var cabe := int(EnemyConfig.dados().limites[qual]) - vivos
+		if cabe > 0:
+			_spawn_enemy(qual == "animal", cabe)
 
 # Retângulo do mundo que a câmera mostra, com margem
 func _view_rect() -> Rect2:
@@ -73,37 +64,54 @@ func _view_rect() -> Rect2:
 	var r := vp.get_canvas_transform().affine_inverse() * vp.get_visible_rect()
 	return r.grow(VIEW_MARGIN)
 
-func _spawn_enemy() -> void:
+func _spawn_enemy(animal := false, cabe := 1) -> void:
 	var view := _view_rect()
 	for _attempt in range(30):
 		var offset := Vector2.from_angle(randf() * TAU) * randf_range(SPAWN_MIN_DISTANCE, SPAWN_MAX_DISTANCE)
-		var world_pos := player.global_position + offset
+		var world_pos := _no_tile(player.global_position + offset)
 
 		var biome: String = world.biome_at(world_pos)
 		if view.has_point(world_pos):
 			continue                     # nunca nasce à vista do jogador
 		if is_safe(world_pos):
 			continue                     # não nascem monstros dentro das vilas
-		if biome not in ENEMY_SCENES or not world.is_walkable(world_pos):
+		var linhas := EnemyConfig.do_bioma(biome, world.day_night.hour, animal)
+		if linhas.is_empty() or not world.is_walkable(world_pos):
 			continue
-
-		var enemy: Enemy = (ENEMY_SCENES[biome] as Array).pick_random().instantiate()
-		# Centraliza no tile
-		enemy.position = (world_pos / 16.0).floor() * 16.0 + Vector2(8, 8)
-		_wire(enemy)
-		world.add_child(enemy)
+		var l := EnemyConfig.sorteia(linhas)
+		var g: Array = l.get("grupo", [1, 1])
+		var onde := world_pos
+		for i in mini(randi_range(int(g[0]), int(g[1])), cabe):
+			if world.is_walkable(onde) and not view.has_point(onde) and not is_safe(onde):
+				_poe(EnemyConfig.nova(l.tipo), onde)
+			onde = _no_tile(world_pos + Vector2.from_angle(randf() * TAU) * randf_range(28.0, 60.0))
 		return
+
+# O meio do tile deste ponto
+func _no_tile(p: Vector2) -> Vector2:
+	return (p / 16.0).floor() * 16.0 + Vector2(8, 8)
+
+func _poe(enemy: Enemy, pos: Vector2) -> void:
+	enemy.position = pos
+	_wire(enemy)
+	world.add_child(enemy)
 
 # Liga um inimigo novo ao mundo: drop, missões (kill com tipo/tag/posição) e matriz
 func _wire(enemy: Enemy) -> void:
 	enemy.player   = player
 	enemy.add_to_group("enemies")
-	enemy.died.connect(world._on_enemy_died)
 	var kind := enemy.enemy_type
+	var animal := EnemyConfig.animal(kind)
+	enemy.died.connect(world.spawn_drop if animal else world._on_enemy_died)      # bicho não carrega equipamento
 	enemy.died.connect(func(p, _i):
 		var qd := {"type": kind, "tag": str(enemy.get_meta("quest_tag", "")), "pos": p,
 			"boss": bool(enemy.cfg.get("boss", false)) or enemy.has_meta("quest_boss"), "by_player": enemy.killed_by_player}
 		get_tree().call_group("quest_system", "on_event", "kill", qd))
+	if animal:
+		enemy.died.connect(func(p, _i):
+			if enemy.killed_by_player:
+				_cacou(kind, p))
+		return
 	enemy.died.connect(func(p, _i):
 		var data := {"enemy": kind}
 		if bool(enemy.cfg.get("boss", false)) or enemy.has_meta("quest_boss"):
@@ -115,20 +123,26 @@ func _wire(enemy: Enemy) -> void:
 		var event_type := "boss_kill" if bool(data.get("boss", false)) and enemy.killed_by_player else "kill"
 		get_tree().call_group("world_memory", "record_event", event_type, data, p))
 
-
+# Caçar é do diário do jogador. Só vira notícia em terra de quem se importa (criaturas.json: caca),
+# e só sabe quem viu: a reação é a de relacoes.json (gatilho cacou), e `vistas` = quantas vezes
+# já o viram caçar ali nesta vida.
+func _cacou(kind: String, p: Vector2) -> void:
+	var povo := EnemyConfig.terra_de_caca(p)
+	if povo == "":
+		PlayerLog.add("cacou", {"enemy": kind})
+		return
+	var vistas := GameData.world_log.filter(func(ev): return ev.type == "cacou" and ev.data.terra == povo and not ev.w.is_empty()).size()
+	get_tree().call_group("world_memory", "record_event", "cacou", {"enemy": kind, "terra": povo, "vistas": vistas}, p)
 
 # Missões: cria um inimigo num ponto (chefe, emboscada). opts: tag, boss,
-# hp_mult, dmg_mult, name. Fica de fora do limite de MAX_ENEMIES.
+# hp_mult, dmg_mult, name. Fica de fora do limite de vivos.
 func spawn_at(kind: String, pos: Vector2, opts: Dictionary = {}) -> Enemy:
-	var sc: PackedScene = load(EnemyConfig.SCENES.get(kind, EnemyConfig.SCENES.ogre))
-	var enemy: Enemy = sc.instantiate()
-	enemy.position = pos
+	var enemy := EnemyConfig.nova(kind)
 	if opts.has("tag"):
 		enemy.set_meta("quest_tag", str(opts.tag))
 	if bool(opts.get("boss", false)):
 		enemy.set_meta("quest_boss", true)
-	_wire(enemy)
-	world.add_child(enemy)
+	_poe(enemy, pos)
 	var hm := float(opts.get("hp_mult", 1.0))
 	if hm != 1.0:
 		enemy.max_health *= hm

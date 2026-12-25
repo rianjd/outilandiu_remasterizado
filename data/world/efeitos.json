@@ -11,7 +11,7 @@
 	"coice_max": 6.0,
 	"camera": {"dash": 20.0, "corre": 16.0, "rapidez": 4.0, "rapidez_dash": 11.0, "vento_dash": 0.55, "vento_corre": 0.12},
 	"acerto": {"leve": "acerto", "forte": "acerto_forte", "forte_de": 0.5, "mata": "morte", "alheio": "briga"},
-	"peso": {"ogre": 1.35, "minotaur": 1.7, "goblin_chief": 1.3, "wolf": 0.9, "goblin": 0.9},
+	"peso": {"ogre": 1.35, "minotaur": 1.7, "goblin_chief": 1.3, "wolf": 0.9, "goblin": 0.9, "javali": 1.15, "urso": 1.6, "urso_comum": 1.35, "escorpiao": 1.1},
 	"passo": {"ogre": "passo_pesado", "minotaur": "passo_pesado"},
 	"pancada": {"ogre": "pancada", "minotaur": "pancada", "goblin_chief": "pancada"},
 	"explode": {"flecha": "flecha_bate"},
@@ -150,6 +150,21 @@
 				{"tipo": "anel", "n": 1, "fixo": true, "cor": ["#f0e6cc"], "tam": [4, 22], "oval": 0.42, "vida": 0.28, "a": 0.45}
 			],
 			"treme": {"px": 1.5, "s": 0.24, "hz": 11}
+		},
+		"brasa_sai": {
+			"_nota": "Arrancada da salamandra: labareda para trás, rente ao chão.",
+			"particulas": [
+				{"tipo": "fogo", "cor": ["#ffe896", "#f08c34", "#c44e28"], "n": 22, "tam": [2, 6], "vel": [40, 170], "rumo": 180, "leque": 70, "sobe": [8, 34], "larg": [8, 4], "freio": 5, "vida": [0.25, 0.55]}
+			],
+			"som": {"arq": "fight/knife_swoosh.wav", "db": -4, "tom": [0.7, 0.8]}
+		},
+		"pouso": {
+			"_nota": "Bicho mole que cai de um pulo (sapo): poeira que abre para os lados e pingos do chão; sem tremer a câmera, porque ele pula o tempo todo.",
+			"particulas": [
+				{"tipo": "nuvem", "cor": "chao", "n": 12, "tam": [2, 5], "vel": [50, 120], "leque": 360, "sobe": [2, 9], "freio": 5, "vida": [0.35, 0.6], "achata": 0.45, "larg": [24, 5]},
+				{"tipo": "lasca", "n": 9, "cor": "chao", "tam": [1, 2], "vel": [40, 95], "leque": 360, "achata": 0.4, "larg": [20, 4], "sobe": [45, 100], "grav": 320, "vida": [0.3, 0.5]}
+			],
+			"na_agua": "dash_agua"
 		},
 		"passo_pesado": {
 			"particulas": [

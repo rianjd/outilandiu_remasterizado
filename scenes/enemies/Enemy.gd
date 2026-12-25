@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Enemy
 # Classe base que substitui enemies.js
-# Ogre.tscn e Wolf.tscn só definem `enemy_type`; sprites e números vêm do EnemyConfig.
+# A cena só define `enemy_type`; sprites, números e jeito de agir vêm do EnemyConfig (criaturas.json).
 # A barra de vida é um filho da cena (ProgressBar), não um sprite separado.
 # Visual padronizado via SpriteLibrary (images/sprites/<tipo>): origem no pé.
 
@@ -33,6 +33,11 @@ var _rest_left := 0.0            # pausa depois do golpe (attack_rest), até pod
 var player: Player
 var target: Node2D               # quem ele persegue: o jogador ou um NPC
 var estados := Estados.new(self) # atordoado, sangrando... (Especial)
+var raiva := {}                  # id de quem bateu nele -> até quando (Instinto)
+var especial_left := 0.0
+var embalo := Vector2.ZERO       # velocidade durante o golpe (a investida anda)
+var folha: SpriteLibrary.CharacterData
+var body_height := 0.0            # do pé ao alto, parado
 var killed_by_player := true     # guarda que mata não dá XP nem vira "feito" do jogador
 var _scan_left := 0.0
 const NPC_SIGHT := 0.75          # vê NPC a 75% do alcance com que vê o jogador
@@ -47,16 +52,21 @@ signal died(drop_position: Vector2, item_id: int)
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	cfg             = EnemyConfig.for_type(enemy_type)
+	var sprite_ids: Array = cfg.get("sprites", [enemy_type])
+	folha = SpriteLibrary.load_character(str(sprite_ids.pick_random()))
 	max_health      = cfg.get("max_health", 25.0)
 	health          = max_health
 	attack_damage   = cfg.get("attack_damage", 10.0)
-	move_speed      = cfg.get("move_speed", 20.0) * MoveConfig.SCALE
-	chase_speed     = cfg.get("chase_speed", 50.0) * MoveConfig.SCALE
+	move_speed      = cfg.get("move_speed", folha.extra.passada.get("walk", 20.0)) * MoveConfig.SCALE
+	chase_speed     = cfg.get("chase_speed", folha.extra.passada.get("run", 50.0)) * MoveConfig.SCALE
 	detection_range = cfg.get("detection_range", 200.0)
 	attack_range    = cfg.get("attack_range", 28.0)
+	especial_left   = float(cfg.get("especial", {}).get("espera", 0.0)) * randf_range(0.2, 0.5)   # não começa por ele
+	if roar_sound.stream == null and cfg.has("roar_sound"):
+		roar_sound.stream = load(cfg.roar_sound)
+		roar_sound.pitch_scale = cfg.get("roar_tom", 1.0)
 
-	var sprite_ids: Array = cfg.get("sprites", [enemy_type])
-	var chr := SpriteLibrary.load_character(str(sprite_ids.pick_random()))
+	var chr := folha
 	sprite.sprite_frames = chr.frames
 	sprite.offset = chr.offset
 	sprite.scale = chr.scale
@@ -72,8 +82,15 @@ func _ready() -> void:
 	nav_agent = NavAgent.com_pegada(rect.size)
 	add_to_group("nav_agents")
 	_nav_service.call_deferred()    # entra na multidão (NavService.register)
-	GroundShadow.attach(self, sprite, rect.size.x * 0.8)
+	if folha.extra.sombra.is_empty():
+		GroundShadow.attach(self, sprite, rect.size.x * 0.8)
+	else:
+		GroundShadow.attach_folha(self, sprite, folha.extra.sombra)
+	body_height = chr.body_height
 	_make_hurtbox(chr.body_height, rect.size)
+	if not folha.extra.sombra.is_empty():
+		sprite.animation_changed.connect(_corpo_da_pose)
+		_corpo_da_pose()
 	var bar_w := health_bar.size.x
 	health_bar.position = Vector2(-bar_w / 2.0, -chr.body_height - 12.0)
 
@@ -81,6 +98,9 @@ func _ready() -> void:
 	health_bar.value     = health
 	health_bar.visible   = false
 	Efeitos.passos(self, sprite)
+	if not folha.extra.eventos.is_empty():
+		sprite.frame_changed.connect(_evento)
+		sprite.animation_changed.connect(_evento)
 
 # Hurtbox: o corpo inteiro (do pé à cabeça) pode ser atingido por golpes e
 # projéteis; a colisão física continua só na pegada (pés).
@@ -104,6 +124,21 @@ func _make_hurtbox(body_h: float, foot: Vector2) -> void:
 	hurtbox.add_child(cs)
 	add_child(hurtbox)
 
+# Bicho comprido: de lado a cabeça passa longe dos pés; de frente o corpo passa para baixo e para
+# cima deles. O que leva golpe segue a sombra da pose (meio x, meio y, raio maior, menor, giro).
+func _corpo_da_pose() -> void:
+	var linha: Array = folha.extra.sombra.get(String(sprite.animation), [])
+	if linha.is_empty():
+		return
+	var s: Array = linha[0]
+	var meio := Vector2(float(s[2]) * cos(float(s[4])), float(s[3]) * sin(float(s[4]))).length()
+	var fundo := Vector2(float(s[2]) * sin(float(s[4])), float(s[3]) * cos(float(s[4]))).length()
+	var alto := maxf(folha.body_height, fundo + folha.body_height * 0.6)
+	var baixo := maxf(0.0, fundo - 2.0)
+	var cs: CollisionShape2D = hurtbox.get_child(0)
+	(cs.shape as RectangleShape2D).size = Vector2(maxf(meio * 2.0 + 6.0, folha.body_height * 0.6), alto + baixo)
+	cs.position = Vector2(float(s[0]), (baixo - alto) / 2.0)
+
 static func from_hurtbox(area: Area2D) -> Enemy:
 	if area == null or not area.has_meta("owner_enemy"):
 		return null
@@ -118,6 +153,7 @@ func _physics_process(delta: float) -> void:
 
 	_scan_left -= delta
 	_rest_left -= delta
+	especial_left -= delta
 	if not is_instance_valid(target):
 		target = null
 	if _scan_left <= 0.0 or not _target_ok(target):
@@ -125,7 +161,7 @@ func _physics_process(delta: float) -> void:
 		target = _pick_target()
 
 	if is_attacking:
-		velocity = Vector2.ZERO
+		velocity = embalo
 	elif target:
 		if not has_roared:
 			_roar()
@@ -170,6 +206,8 @@ func _pick_target() -> Node2D:
 func _target_ok(t) -> bool:
 	if t == null or not is_instance_valid(t) or estados.marca("cego") or estados.marca("vaga"):
 		return false
+	if Instinto.reacao(self, t) != "ataca":
+		return false
 	if t == player:
 		return not player.is_dead and global_position.distance_to(player.global_position) < detection_range * 1.5
 	return t.has_method("can_be_hit") and t.can_be_hit() \
@@ -191,9 +229,16 @@ func _nav_service() -> NavService:
 	return _nav
 
 func _chase(dist: float) -> void:
+	Instinto.irrita(self, target)     # começou a briga: não larga porque ele deu um passo atrás
+	if _no_ar():
+		_anda(_salto)
+		return
+	if EspecialBicho.pronto(self, target) and _rest_left <= 0.0:
+		EspecialBicho.usa(self, target)
+		return
 	if dist < attack_range:
 		direction = global_position.direction_to(target.global_position)
-		velocity = Vector2.ZERO
+		_anda(Vector2.ZERO)
 		if _rest_left <= 0.0:
 			_attack()
 		return
@@ -202,12 +247,20 @@ func _chase(dist: float) -> void:
 	# trecho dos outros, não entra em ninguém; o alvo pode ser alcançado
 	nav_agent.priority = 1
 	nav_agent.ignore = target
-	velocity = nav_agent.chase(_nav_service(), target.global_position + _foot_off,
-		get_physics_process_delta_time(), chase_speed)
-	if velocity != Vector2.ZERO:
-		direction = velocity.normalized()
+	_segue(target.global_position)
+
+func _segue(onde: Vector2) -> void:
+	var v := nav_agent.chase(_nav_service(), onde + _foot_off, get_physics_process_delta_time(), chase_speed)
+	if v != Vector2.ZERO:
+		direction = v.normalized()
+	_anda(v)
 
 func _wander(delta: float) -> void:
+	if _no_ar():
+		_anda(_salto)
+		return
+	if _reage(delta):
+		return
 	if nav_agent.goal != Vector2.INF:
 		nav_agent.reset()             # perdeu o alvo: esquece o caminho
 		nav_agent.priority = 0
@@ -216,7 +269,7 @@ func _wander(delta: float) -> void:
 	if _wander_left <= 0.0:
 		_wander_left = randf_range(1.5, 4.0)
 		# Às vezes fica parado, às vezes anda numa direção aleatória (livre)
-		velocity = Vector2.ZERO
+		_passeio = Vector2.ZERO
 		if randf() >= 0.35:
 			var nav := _nav_service()
 			var foot := global_position + _foot_off
@@ -225,12 +278,102 @@ func _wander(delta: float) -> void:
 				if nav == null or not nav.covers(foot) \
 						or nav.clear_line(foot, foot + d * 48.0, nav_agent.large, nav_agent.meio):
 					direction = d
-					velocity = direction * move_speed
+					_passeio = direction * move_speed
 					break
 	if get_slide_collision_count() > 0:
 		_wander_left = 0.0
+	_anda(_passeio)
 
+var _passeio := Vector2.ZERO
+var _salto := Vector2.ZERO       # quem anda aos pulos: o rumo que tomou no chão
+
+# Velocidade deste quadro. Folha com `ritmo` (sapo): no chão está parado e escolhe o rumo; no ar
+# vai mais depressa que a média, sempre em linha reta.
+func _anda(v: Vector2) -> void:
+	var r := _ritmo()
+	if r < 0.0:
+		velocity = v
+		return
+	if r == 0.0:
+		_salto = v
+	velocity = _salto * r
+
+func _ritmo() -> float:
+	if folha.extra.ritmo.is_empty():
+		return -1.0
+	var a: Array = folha.extra.ritmo.get(String(sprite.animation), [])
+	return float(a[mini(sprite.frame, a.size() - 1)]) if not a.is_empty() else 0.0
+
+func _no_ar() -> bool:
+	return _ritmo() > 0.0
+
+# ─── Medo e aviso (Instinto): só quem não está brigando com ninguém ───────────
+
+const SENTE := 0.25
+var _sente_left := randf() * SENTE
+var _medo: Node2D                # de quem foge
+var _encara: Node2D              # para quem avisa
+var _fuga := Vector2.INF
+
+# true = cuidou deste quadro
+func _reage(delta: float) -> bool:
+	_sente_left -= delta
+	if _sente_left <= 0.0:
+		_sente_left = SENTE
+		var foge := Instinto.quem(self, "foge")
+		if foge or not is_instance_valid(_medo) or global_position.distance_to(_medo.global_position) > detection_range * 1.3:
+			_medo = foge             # só para de correr quando já está longe
+		_encara = Instinto.quem(self, "avisa")
+		if _medo:
+			_escolhe_fuga()
+	if is_instance_valid(_medo) and _fuga != Vector2.INF:
+		if global_position.distance_to(_fuga) < 12.0:
+			_escolhe_fuga()
+		if _fuga != Vector2.INF:
+			nav_agent.priority = 1
+			_segue(_fuga)
+			return true
+	if is_instance_valid(_encara):
+		if not has_roared:
+			_roar()
+		direction = global_position.direction_to(_encara.global_position)
+		_passeio = Vector2.ZERO
+		_anda(Vector2.ZERO)
+		return true
+	return false
+
+# O ponto livre mais longe de quem assusta; encurralado não acha nenhum, e aí ele enfrenta
+func _escolhe_fuga() -> void:
+	if _fuga != Vector2.INF and global_position.distance_to(_fuga) > 40.0 \
+			and _fuga.distance_to(_medo.global_position) > global_position.distance_to(_medo.global_position):
+		return
+	_fuga = Vector2.INF
+	var nav := _nav_service()
+	var pe := global_position + _foot_off
+	var para := _medo.global_position.direction_to(global_position)
+	for px in [150.0, 70.0]:
+		for ang in [0.0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6]:
+			var p: Vector2 = pe + para.rotated(ang + randf_range(-0.15, 0.15)) * px
+			if nav == null or not nav.covers(pe) or nav.clear_line(pe, p, nav_agent.large, nav_agent.meio):
+				_fuga = p - _foot_off
+				return
+	raiva[_medo.get_instance_id()] = Time.get_ticks_msec() + 4000
+
+# Os outros têm medo dele? Animal comum só quando está atacando
+func ameaca() -> bool:
+	return not is_dead and (not cfg.get("animal", false) or is_instance_valid(target))
+
+# Bateu em casa, árvore ou pedra no último passo
+func parede() -> bool:
+	for i in get_slide_collision_count():
+		if not get_slide_collision(i).get_collider() is CharacterBody2D:
+			return true
+	return false
+
+# Folha com sombra por quadro tem as 8 direções desenhadas
 func _dir_name() -> String:
+	if not folha.extra.sombra.is_empty():
+		return SpriteLibrary.dir_name(direction)
 	if absf(direction.x) >= absf(direction.y):
 		return "left" if direction.x < 0 else "right"
 	return "up" if direction.y < 0 else "down"
@@ -246,10 +389,32 @@ func _play(anim: String, restart: bool = false) -> void:
 			sprite.frame = 0
 
 func _play_move_anim() -> void:
-	if is_attacking and sprite.is_playing():
+	if is_attacking and (sprite.is_playing() or String(sprite.animation).begins_with("special")):
 		return                        # golpe em curso; acabou o desenho, espera parado
-	# perseguindo: corre (folha sem "run" cai no "walk")
-	_play(_anim("idle" if velocity == Vector2.ZERO else ("run" if target else "walk")))
+	var parou := velocity == Vector2.ZERO and _salto == Vector2.ZERO and not _no_ar()
+	# vinha correndo e parou: freia, se a folha tem o desenho
+	var agora := String(sprite.animation)
+	if parou and sprite.sprite_frames.has_animation("freia_down"):
+		if agora.begins_with("run"):
+			_play(_anim("freia"), true)
+		if String(sprite.animation).begins_with("freia") and sprite.is_playing():
+			return
+	# perseguindo ou fugindo: corre (folha sem "run" cai no "walk")
+	_play(_anim("idle" if parou else ("run" if target or is_instance_valid(_medo) else "walk")))
+
+# O que acontece em cada quadro da folha (poeira do passo, freada, queda): `eventos`
+var _ultimo := []
+func _evento() -> void:
+	var agora := [sprite.animation, sprite.frame]
+	if agora == _ultimo:
+		return
+	_ultimo = agora
+	var a := String(sprite.animation)
+	for d in SpriteLibrary.DIR_NAMES:
+		a = a.trim_suffix("_" + d) if a.ends_with("_" + d) and folha.extra.eventos.has(a.trim_suffix("_" + d)) else a
+	var ev: Array = folha.extra.eventos.get(a, {}).get(str(sprite.frame), [])
+	if not ev.is_empty() and Efeitos.dados().efeitos.has(ev[0]):      # os outros são o próprio especial
+		Efeitos.toca(self, ev[0], {"dir": direction, "forca": ev[1], "em": global_position + direction * float(ev[2])})
 
 # ─── Combate ──────────────────────────────────────────────────────────────────
 
@@ -297,6 +462,7 @@ func take_damage(damage: float, from: Node = null, empurra := 10.0) -> void:
 	if is_dead:
 		return
 	killed_by_player = from == null or from == player
+	Instinto.irrita(self, from if from else player)
 	# apanhou de um NPC (guarda): briga com ele
 	if from and from != player and is_instance_valid(from) and from.has_method("can_be_hit"):
 		target = from

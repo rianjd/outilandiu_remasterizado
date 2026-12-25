@@ -63,7 +63,7 @@ def tabela(arquivo, nome):
 
 ITENS = tabela("configs/ItemConfig.gd", "ID")
 NUM_ITENS = {int(x) for x in re.findall(r"^\t[A-Z_]+\s*=\s*(\d+)", fonte("configs/ItemConfig.gd"), re.M)}
-INIMIGOS = {"any"} | set(re.findall(r'"(\w+)": "res://scenes/enemies', fonte("configs/EnemyConfig.gd")))
+INIMIGOS = {"any"} | set(ARQ["data/world/criaturas.json"]["criaturas"])
 LOJAS = tabela("configs/ShopConfig.gd", "SHOPS")
 VILAS = MUNDO["villages"]
 CASAS = {b["id"]: dict(b, vila=v) for v, d in VILAS.items() for b in d.get("buildings", [])}
@@ -99,7 +99,7 @@ MAPAS = {"nodes", "actors", "vars", "places", "convos", "quest", "quest_node", "
          "match", "player_has", "knows_event_min", "knows_event_max", "var_min", "var_max", "add_var", "set_var", "set", "add",
          "fatos", "volta", "rede", "lacos", "routines", "biomas", "tipos", "dentro", "simples", "lembrancas", "geral", "notas", "pontes", "convites", "padrao", "pedido", "equip",
          "descoberta", "conhecimento", "conexao",
-         "especies", "nomes", "varia", "pessoas",
+         "especies", "nomes", "varia", "pessoas", "criaturas", "limites", "peso", "passo", "pancada",
          "efeitos", "quando", "chaves", "temperamentos", "povos", "tons", "acontecimentos", "lados", "aliases"}
 TIPOS = {  # nome do campo -> tipos aceitos, em qualquer arquivo
     "id": (str,), "x": (int, float), "y": (int, float), "radius": (int, float), "qty": (int,), "text": (str, list), "label": (str, list), "title": (str,),

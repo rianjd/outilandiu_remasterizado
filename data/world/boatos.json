@@ -12,6 +12,7 @@
 	"padrao": {"peso": 1, "dias": 10, "alcance": "vila"},
 	"fatos": {
 		"kill": {"peso": 1, "dias": 6, "fama": 1},
+		"cacou": {"peso": 1, "dias": 12},
 		"boss_kill": {"peso": 6, "dias": 60, "alcance": "ligadas", "fama": 6},
 		"player_down": {"peso": 1, "dias": 4, "alcance": "perto"},
 		"introduced": {"peso": 1, "dias": 30},

@@ -104,6 +104,7 @@ func surrender() -> bool:
 	# todos param de bater; os 2 mais perto escoltam
 	for g in ch:
 		g.fight_target = null
+	player.estados.limpa()               # rendido não morre sangrando
 	_escorts = ch.slice(0, 2)
 	if _hq != "":
 		# o líder espera dentro da sede; os guardas ficam dos lados da porta

@@ -281,8 +281,19 @@ func _tab_world() -> void:
 			_close()
 			world.sleep())
 	p.add_child(HSeparator.new())
-	_btn(p, "Criar ogro aqui perto", func(): _spawn("res://scenes/enemies/Ogre.tscn"))
-	_btn(p, "Criar lobo aqui perto", func(): _spawn("res://scenes/enemies/Wolf.tscn"))
+	var hb := _row(p, "Criatura")
+	var qual := OptionButton.new()
+	for t in EnemyConfig.ENEMIES:
+		qual.add_item(EnemyConfig.display_name(t))
+		qual.set_item_metadata(qual.item_count - 1, t)
+	qual.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hb.add_child(qual)
+	_btn(p, "Criar aqui perto", func(): _spawn(qual.get_item_metadata(qual.selected)))
+	_btn(p, "Criaturas perto usam o especial", func():
+		for e in get_tree().get_nodes_in_group("enemies"):
+			if e.cfg.has("especial") and not e.is_dead and not e.is_attacking and e.global_position.distance_to(player.global_position) < 300.0:
+				e.target = player
+				EspecialBicho.usa(e, player))
 	_btn(p, "Matar todos os inimigos", func():
 		for e in get_tree().get_nodes_in_group("enemies"):
 			if is_instance_valid(e) and not e.is_dead:
@@ -385,14 +396,8 @@ func _nearest_walkable(pos: Vector2) -> Vector2:
 					return p
 	return pos
 
-func _spawn(path: String) -> void:
-	var enemy: Node2D = load(path).instantiate()
-	enemy.position = player.global_position + Vector2.from_angle(randf() * TAU) * 90.0
-	enemy.player = player
-	enemy.add_to_group("enemies")
-	if world.has_method("_on_enemy_died"):
-		enemy.died.connect(world._on_enemy_died)
-	world.add_child(enemy)
+func _spawn(tipo: String) -> void:
+	world.enemy_spawner.spawn_at(tipo, player.global_position + Vector2.from_angle(randf() * TAU) * 90.0)
 
 func _open() -> void:
 	_sync_character()

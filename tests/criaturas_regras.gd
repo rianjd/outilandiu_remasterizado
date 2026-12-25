@@ -1,0 +1,407 @@
+extends "res://tests/efeitos_regras.gd"
+# Criaturas de data/world/criaturas.json: onde nascem, como agem, especial, caça e animais.
+# Rodar: res://tests/CriaturasRegras.tscn -- --saves-dir=<pasta nova>. env QUAL: uma parte só (nome da função).
+
+const PARTES := ["dados", "nascem", "golpes", "especiais", "animais", "caca", "jogador", "tempo"]
+const CLAREIRA := Vector2(48690, 17422)
+
+func _run() -> void:
+	seed(3)
+	await _abre()
+	var qual := OS.get_environment("QUAL")
+	for p in PARTES:
+		if qual == "" or qual == p:
+			await call("_" + p)
+	print("CRIATURAS " + ("tudo certo" if falhas == 0 else "%d falhas" % falhas))
+	get_tree().quit(int(falhas > 0))
+
+func _limpa() -> void:
+	for e in get_tree().get_nodes_in_group("enemies"):
+		e.free()
+	for p in world.get_children():
+		if p is Perigo:
+			p.free()
+	player.estados.limpa()
+	player.health = player.max_health
+	player.is_noc = false
+
+func _solta(tipo: String, onde: Vector2) -> Enemy:
+	var e: Enemy = world.enemy_spawner.spawn_at(tipo, player.global_position + onde)
+	e.especial_left = 99.0
+	return e
+
+func _novas() -> Array:
+	return EnemyConfig.ENEMIES.keys().filter(func(t): return SpriteLibrary.load_character(EnemyConfig.ENEMIES[t].get("sprites", [t])[0]).extra.sombra.size() > 0)
+
+# ─── Dado ────────────────────────────────────────────────────────────────────
+
+func _dados() -> void:
+	var d := EnemyConfig.dados()
+	var ruins := []
+	for b in d.biomas:
+		for l in d.biomas[b]:
+			if not EnemyConfig.ENEMIES.has(l.tipo) or float(l.peso) <= 0.0:
+				ruins.append([b, l])
+	_check("biomas só citam criatura que existe", ruins.is_empty(), ruins)
+	ruins = []
+	for t in EnemyConfig.ENEMIES:
+		var c := EnemyConfig.for_type(t)
+		if not d.temperamentos.has(c.get("temperamento", "hostil")) or not d.biomas.values().any(func(ls): return ls.any(func(l): return l.tipo == t)) and t != "minotaur":
+			ruins.append(t)
+		var e: Dictionary = c.get("especial", {})
+		for x in [e, e.get("solta", {})]:
+			for k in [x.get("estado"), x.get("bate")]:
+				if k and not Especial.dados().estados.has(k.tipo):
+					ruins.append([t, k])
+			for a in (x.get("desenho") if x.get("desenho") is Array else [x.get("desenho"), x.get("acaba")]):
+				if a and not SpriteLibrary.load_character(Perigo.FOLHA).frames.has_animation(a):
+					ruins.append([t, a])
+	_check("toda criatura nasce em algum bioma, com temperamento, estado e desenho que existem", ruins.is_empty(), ruins)
+	_check("hora que vira a noite", EnemyConfig.dados().biomas.grass.size() == 3 and EnemyConfig.do_bioma("grass", 23.0, true).is_empty() and EnemyConfig.do_bioma("grass", 12.0, true).size() == 1)
+
+# ─── Nascer ──────────────────────────────────────────────────────────────────
+
+func _nascem() -> void:
+	var sp: Node = world.enemy_spawner
+	var fora := []
+	var visto := {}
+	for r in GameData.world_manifest().regions:
+		player.global_position = Vector2(r.at[0], r.at[1])
+		world.streamer.update_now()
+		await get_tree().process_frame
+		_limpa()
+		var tela: Rect2 = sp._view_rect()
+		for i in 25:
+			for e in get_tree().get_nodes_in_group("enemies"):
+				e.free()
+			sp._check_and_spawn()
+			for e in get_tree().get_nodes_in_group("enemies"):
+				var b: String = world.biome_at(e.position)
+				var na_lista: bool = EnemyConfig.dados().biomas.get(b, []).any(func(l): return l.tipo == e.enemy_type)
+				visto[e.enemy_type] = visto.get(e.enemy_type, 0) + 1
+				if not na_lista and EnemyConfig.dados().biomas.get(b, []).is_empty() or sp.is_safe(e.position) or tela.has_point(e.position) or not world.is_walkable(e.position):
+					fora.append([e.enemy_type, b, e.position])
+	_check("nascem no bioma delas, em chão livre, nunca em vila nem à vista", fora.is_empty(), fora.slice(0, 4))
+	_check("todas as novas apareceram", _novas().all(func(t): return visto.has(t)), visto)
+	_limpa()
+	player.global_position = CLAREIRA
+	world.streamer.update_now()
+	await _espera(0.3)
+	for i in 40:
+		sp._check_and_spawn()
+	var vivos := get_tree().get_nodes_in_group("enemies")
+	var animais := vivos.filter(func(e): return e.cfg.get("animal", false)).size()
+	_check("limite de vivos", vivos.size() - animais <= int(EnemyConfig.dados().limites.criatura) and animais <= int(EnemyConfig.dados().limites.animal), [vivos.size() - animais, animais])
+	_limpa()
+
+# ─── Golpe, perseguição, morte ───────────────────────────────────────────────
+
+# De onde o bicho para e bate, o soco (o golpe mais curto) também alcança ele, dos quatro lados
+func _espada_alcanca() -> void:
+	player.take_damage_filter = func(_d): return false
+	for t in _novas():
+		var errou := []
+		for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			_limpa()
+			player.global_position = CLAREIRA
+			await _espera(0.05)
+			var e := _solta(t, d * (float(EnemyConfig.for_type(t).attack_range) - 1.0))
+			e.set_physics_process(false)
+			e.direction = -d
+			e._play(e._anim("idle"))
+			var vida := e.health
+			await player.sword.golpe(player.sword.global_position.direction_to(e.global_position + Vector2(0, -e.folha.body_height * 0.4)), 1.0, Player.STRIKES[""].reach, 0.05)
+			if e.health >= vida:
+				errou.append([d, e.global_position - player.global_position, Especial.caixa(e), player.sword.global_position - player.global_position])
+		_check("%s: o soco alcança de onde ele bate" % t, errou.is_empty(), errou)
+
+func _golpes() -> void:
+	await _espada_alcanca()
+	for t in _novas().filter(func(x): return not EnemyConfig.animal(x)):
+		_limpa()
+		player.global_position = CLAREIRA
+		await _espera(0.2)
+		var e := _solta(t, Vector2(130, 10))
+		var apanhou := [0]
+		player.take_damage_filter = func(_d): apanhou[0] += 1; return false
+		var d0: float = e.global_position.distance_to(player.global_position)
+		var foi := 0.0
+		var correu := false
+		while apanhou[0] == 0 and foi < 7.0:
+			await get_tree().physics_frame
+			foi += 1.0 / 60.0
+			correu = correu or String(e.sprite.animation).begins_with("run")
+		_check("%s: persegue correndo e acerta" % t, apanhou[0] > 0 and correu and e.global_position.distance_to(player.global_position) < d0, "%.1f s, %.0f px" % [foi, e.global_position.distance_to(player.global_position)])
+		var caiu := [Vector2.INF, 0]
+		e.died.connect(func(p, i): caiu[0] = p; caiu[1] = i)
+		e.take_damage(9999.0, player)
+		await _espera(0.1)
+		_check("%s: morre e deixa o item" % t, e.is_dead and caiu[1] == e.cfg.drop_item_id and e.sprite.animation == &"death")
+	player.take_damage_filter = func(_d): return false
+	_limpa()
+
+# ─── Especial ────────────────────────────────────────────────────────────────
+
+func _especiais() -> void:
+	for t in _novas():
+		var e: Dictionary = EnemyConfig.for_type(t).get("especial", {})
+		if e.is_empty():
+			continue
+		_limpa()
+		player.global_position = CLAREIRA
+		await _espera(0.2)
+		var longe := clampf(70.0, float(e.de), float(e.ate) - 14.0)
+		var b := _solta(t, Vector2(-longe, 0))
+		b.target = player
+		b.set_physics_process(true)
+		var golpes := []
+		player.take_damage_filter = func(d): golpes.append(d); return false
+		await get_tree().physics_frame
+		b.especial_left = 0.0
+		_check("%s: especial pronto na distância certa" % t, EspecialBicho.pronto(b, player))
+		b.is_attacking = false
+		EspecialBicho.usa(b, player)
+		var aviso := SpriteLibrary.hit_time(b.sprite.sprite_frames, b.sprite.animation)
+		await _espera(aviso * 0.8)
+		_check("%s: avisa antes (%.2f s) sem machucar" % [t, aviso], golpes.is_empty() and aviso >= 0.4 and String(b.sprite.animation).begins_with("special"), b.sprite.animation)
+		var estado := ""
+		var foi := 0.0
+		while foi < 4.0 and (b.is_attacking or estado == ""):
+			await get_tree().physics_frame
+			foi += 1.0 / 60.0
+			if estado == "" and not player.estados.ativos.is_empty():
+				estado = str(player.estados.ativos.keys()[0])
+		var quer: String = e.estado.tipo
+		_check("%s: acerta e deixa %s" % [t, quer], not golpes.is_empty() and estado == quer, [golpes.slice(0, 3), estado, "%.2f s" % foi])
+		_check("%s: termina e volta a agir" % t, not b.is_attacking and b.embalo == Vector2.ZERO and b.especial_left > 0.0)
+	# quem sai da frente não é pego
+	_limpa()
+	player.global_position = CLAREIRA
+	await _espera(0.2)
+	var j := _solta("javali", Vector2(-110, 0))
+	var bateu := [0]
+	player.take_damage_filter = func(_d): bateu[0] += 1; return false
+	await get_tree().physics_frame
+	EspecialBicho.usa(j, player)
+	await _espera(0.9)
+	player.global_position += Vector2(0, 60)
+	await _espera(1.6)
+	_check("javali: dá para sair da frente da investida", bateu[0] == 0 and j.global_position.x > CLAREIRA.x + 20.0, [bateu[0], j.global_position - CLAREIRA])
+	# parede: fica tonto
+	_limpa()
+	var muro := StaticBody2D.new()
+	var cs := CollisionShape2D.new()
+	cs.shape = RectangleShape2D.new()
+	cs.shape.size = Vector2(16, 90)
+	muro.add_child(cs)
+	muro.position = CLAREIRA + Vector2(60, 0)
+	world.add_child(muro)
+	player.global_position = CLAREIRA
+	j = _solta("javali", Vector2(-60, 0))
+	await get_tree().physics_frame
+	EspecialBicho.usa(j, player)
+	await _espera(0.9)
+	player.global_position += Vector2(0, 70)
+	var tonto := false
+	for i in 120:
+		await get_tree().physics_frame
+		tonto = tonto or j.estados.tem("atordoa")
+	_check("javali: bate na parede e fica tonto", tonto, j.global_position - CLAREIRA)
+	muro.free()
+	# apanhar no preparo corta
+	_limpa()
+	player.global_position = CLAREIRA
+	var u := _solta("urso", Vector2(-70, 0))
+	await get_tree().physics_frame
+	EspecialBicho.usa(u, player)
+	await _espera(0.3)
+	u.take_damage(1.0, player)
+	await _espera(1.2)
+	_check("urso: apanhar no preparo corta o especial", not world.get_children().any(func(n): return n is Perigo) and not u.is_attacking)
+	player.take_damage_filter = func(_d): return false
+	_limpa()
+
+# ─── Animais ─────────────────────────────────────────────────────────────────
+
+func _animais() -> void:
+	_limpa()
+	player.global_position = CLAREIRA
+	await _espera(0.2)
+	var j := _solta("javali_comum", Vector2(90, 0))
+	_check("javali comum: gente longe não importa, perto foge, colado ataca", Instinto.reacao(j, player) == "foge")
+	_check("animal quieto não assusta ninguém", not j.ameaca())
+	await _espera(2.5)
+	_check("javali comum: fugiu", j.global_position.distance_to(player.global_position) > 130.0 and j.target == null, j.global_position.distance_to(player.global_position))
+	var u := _solta("urso_comum", Vector2(-110, 0))
+	await _espera(1.0)
+	_check("urso comum: avisa e encara, sem atacar", Instinto.reacao(u, player) == "avisa" and u.target == null and u.direction.x > 0.5 and u.velocity == Vector2.ZERO, [u.direction, u.velocity])
+	u.take_damage(1.0, player)
+	await _espera(1.0)
+	_check("urso comum: apanhou, ataca", u.target == player and u.ameaca())
+	u.health = u.max_health * 0.2
+	var perto := u.global_position.distance_to(player.global_position)
+	await _espera(1.5)
+	_check("urso comum: ferido, foge", u.target == null and u.global_position.distance_to(player.global_position) > perto + 40.0, [perto, u.global_position.distance_to(player.global_position)])
+	_limpa()
+
+# ─── Caça ────────────────────────────────────────────────────────────────────
+
+func _cacadas() -> Array:
+	return GameData.world_log.filter(func(ev): return ev.type == "cacou")
+
+func _mata(p: Vector2) -> void:
+	var j: Enemy = world.enemy_spawner.spawn_at("javali_comum", p)
+	j.take_damage(9999.0, player)
+	await _espera(0.1)
+
+func _caca() -> void:
+	_limpa()
+	player.species = "dude"
+	GameData.player_species = "dude"
+	player.global_position = CLAREIRA
+	await _espera(0.2)
+	var n0 := PlayerLog.count("cacou")
+	await _mata(CLAREIRA + Vector2(30, 0))
+	_check("caçar longe dali: só o diário", PlayerLog.count("cacou") == n0 + 1 and _cacadas().is_empty() and PlayerLog.recent(1, "cacou")[0].d == {"enemy": "javali_comum"})
+	_check("caçar não é matar monstro", PlayerLog.recent(3, "kill").is_empty())
+	var mgr: NpcManager = world.npc_manager
+	var c: Array = GameData.world_manifest().villages.sangue.center
+	var onde: Vector2 = mgr.villages.sangue.center + Vector2(0, 60)
+	_check("terra ferana é por raio", EnemyConfig.terra_de_caca(Vector2(c[0], c[1]) + Vector2(3000, 0)) == "ferano" and EnemyConfig.terra_de_caca(Vector2(c[0], c[1]) + Vector2(3400, 0)) == "")
+	player.global_position = onde
+	world.streamer.update_now()
+	await _espera(0.3)
+	mgr._despawn_all()
+	mgr.process_mode = Node.PROCESS_MODE_DISABLED
+	await _mata(onde + Vector2(20, 0))
+	_check("caçar em terra ferana sem ninguém ver: ninguém sabe", _cacadas().size() == 1 and _cacadas()[0].w.is_empty())
+	var d: NpcDef = mgr.living("sangue").filter(func(x): return x.species == "ferano" and x.role == "villager")[0]
+	var n := mgr.force_spawn(d, onde + Vector2(50, 0))
+	n.direction = "left"
+	await _espera(0.2)
+	var antes := n.state.relation_to_player
+	await _mata(onde + Vector2(20, 0))
+	_check("ferano vê: avisa em balão, de passagem, e nada muda ainda", _cacadas()[-1].w == [d.id] and n.bubble.showing() and n.state.relation_to_player == antes, [_cacadas()[-1].w, n.state.relation_to_player - antes])
+	n.state.flags.reacoes = {}
+	await _mata(onde + Vector2(20, 0))
+	_check("repetiu: a confiança cai um pouco, sem briga", n.state.relation_to_player == antes - 3 and n.fight_target == null and GameData.world_log.any(func(ev): return ev.type == "ofendeu" and ev.data.povo == "ferano"), n.state.relation_to_player - antes)
+	n.state.flags.reacoes = {}
+	await _mata(onde + Vector2(20, 0))
+	_check("e de novo, aos poucos", n.state.relation_to_player == antes - 6)
+	GameData.player_species = "ferano"
+	n.state.flags.reacoes = {}
+	await _mata(onde + Vector2(20, 0))
+	_check("jogador ferano pode caçar", n.state.relation_to_player == antes - 6)
+	GameData.player_species = "dude"
+	n.state.flags.reacoes = {}
+	var s: Enemy = world.enemy_spawner.spawn_at("escorpiao", onde + Vector2(20, 0))
+	var k := _cacadas().size()
+	s.take_damage(9999.0, player)
+	await _espera(0.1)
+	_check("criatura do Fluxo não é caça", _cacadas().size() == k and n.state.relation_to_player == antes - 6)
+	_check("diário conta em palavras", PlayerLog.describe({"t": "cacou", "d": {"enemy": "javali_comum"}}) == "Caçou javali")
+	n.free()
+	mgr.npcs.erase(d.id)
+	mgr.process_mode = Node.PROCESS_MODE_INHERIT
+	_limpa()
+
+# ─── Estados no jogador ──────────────────────────────────────────────────────
+
+# O especial de um guarda deixa no jogador o mesmo estado que deixaria numa criatura, e passa
+func _guarda_no_jogador() -> void:
+	var mgr: NpcManager = world.npc_manager
+	var n := mgr.force_spawn(mgr.living("sangue").filter(func(x): return not mgr.npcs.has(x.id))[0], player.global_position + Vector2(-30, 0))
+	mgr.process_mode = Node.PROCESS_MODE_DISABLED
+	var ruins := []
+	var visto := {}
+	for povo in Especial.dados().povos:
+		var e: Dictionary = Especial.de(povo)
+		if not e.has("estado"):
+			continue
+		var tipo := str(e.estado.tipo)
+		player.health = player.max_health
+		Especial.acerta(n, player, e, 5.0)
+		await _espera(0.12)
+		if not player.estados.tem(tipo) or player.health >= player.max_health or player.is_dead or (player.estados.parado() and player.velocity != Vector2.ZERO):
+			ruins.append([povo, tipo, player.estados.ativos.keys(), player.health])
+		visto[tipo] = true
+		player.resume_after_justice()
+		await _espera(0.05)
+		if not player.estados.ativos.is_empty() or player.sprite.self_modulate != Color.WHITE or player.sprite.flip_h or not String(player.sprite.animation).begins_with("idle"):
+			ruins.append([povo, "não limpou", player.sprite.animation])
+	_check("especial de guarda: o estado pega no jogador, e some quando o guarda o solta", ruins.is_empty() and visto.size() > 5, [ruins, visto.keys()])
+	n.free()
+	mgr.npcs.clear()
+	mgr.process_mode = Node.PROCESS_MODE_INHERIT
+	player.health = player.max_health
+
+func _jogador() -> void:
+	_limpa()
+	player.global_position = CLAREIRA
+	await _espera(0.3)
+	var b := _solta("sapo", Vector2(200, 0))
+	b.set_physics_process(false)
+	player.take_damage_filter = Callable()
+	player.health = player.max_health
+	player.estados.poe("queima", 1.4, b, 10.0)
+	await _espera(1.6)
+	_check("queima tira vida aos poucos e acaba", player.health < player.max_health and player.health > player.max_health - 6.0 and not player.estados.tem("queima"), player.max_health - player.health)
+	Input.action_press("move_right")
+	await _espera(0.3)
+	var solto := player.velocity.x
+	player.estados.poe("lento", 1.0, b)
+	await _espera(0.1)
+	_check("lento: anda pela metade", is_equal_approx(player.velocity.x, solto * 0.5), [solto, player.velocity.x])
+	player.estados.limpa()
+	player.estados.poe("prende", 0.5, b)
+	await _espera(0.1)
+	_check("preso: não anda, e não fica marchando", player.velocity == Vector2.ZERO and String(player.sprite.animation).begins_with("idle"))
+	player.estados.limpa()
+	player.estados.poe("derruba", 0.8, b)
+	await _espera(0.4)
+	var hp := player.health
+	_check("derrubado: caído, vivo, sem andar nem golpear", player.sprite.animation == &"death" and not player.is_dead and player.velocity == Vector2.ZERO and not player.is_attacking)
+	_check("derrubado: as peças do corpo viram junto", player.sprite.get_children().filter(func(l): return l is AnimatedSprite2D and l.visible and l.has_meta(SpriteLibrary.LAYER_META) and not l.has_meta(SpriteLibrary.HAND_META)).all(func(l): return l.flip_h == player.sprite.flip_h))
+	await _espera(0.8)
+	_check("levanta e volta a andar", player.velocity.x > 0.0 and String(player.sprite.animation).begins_with("walk") and not player.sprite.flip_h and player.health == hp, player.sprite.animation)
+	Input.action_release("move_right")
+	_check("estado não vai para o save", not JSON.stringify(GameData.to_dict()).contains("\"estados\""))
+	await _guarda_no_jogador()
+	player.estados.poe("queima", 5.0, b, 10.0)
+	player.health = 1.0
+	await _espera(0.9)
+	_check("morre queimando, e o estado some", player.is_dead and player.estados.ativos.is_empty())
+	await _espera(3.2)
+	_check("volta de pé", not player.is_dead and player.health > 1.0, player.health)
+	player.take_damage_filter = func(_d): return false
+	_limpa()
+
+# ─── Tempo de quadro ─────────────────────────────────────────────────────────
+
+func _tempo() -> void:
+	_limpa()
+	player.global_position = CLAREIRA
+	await _espera(0.5)
+	var custo := {"ninguém": _media(await _mede())}
+	for grupo in [["ogre"], ["ogre"], ["goblin"], ["wolf"], ["javali"], ["escorpiao"], ["sapo"], ["salamandra"], ["urso"], ["javali_comum", "urso_comum"], _novas()]:
+		_limpa()
+		await _espera(0.3)
+		for i in 10:
+			var e := _solta(grupo[i % grupo.size()], Vector2.from_angle(i * TAU / 10.0) * 120.0)
+			e.especial_left = randf()
+		if custo.has(grupo[0]):
+			print("primeira vez: ", custo[grupo[0]])
+		custo["todas" if grupo.size() > 2 else grupo[0]] = _media(await _mede())
+	print(custo)
+	_check("10 vivas das novas cabem no quadro", custo.todas < custo["ninguém"] * 1.5 + 8.0, custo)      # só o que foge muito: a medida oscila
+	_limpa()
+
+func _mede() -> Array:
+	var out := []
+	for i in 180:
+		await get_tree().process_frame
+		out.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0 + Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
+	return out
+
+func _media(a: Array) -> float:
+	return a.reduce(func(s, x): return s + x, 0.0) / a.size()

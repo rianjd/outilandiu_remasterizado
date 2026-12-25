@@ -83,6 +83,7 @@ class CharacterData:
 	var scale := Vector2.ONE  # aplicar em AnimatedSprite2D.scale (= 1/res)
 	var lids: Array           # olho fechado: [[x, y, cor], ...] a partir do pé (tools/sprites/eye_anchors.py)
 	var hands: Dictionary     # "main"|"off" -> linha -> [[x, y, frente], ...]: cada mão a partir do pé (tools/sprites/hand_anchors.py)
+	var extra := {}           # criatura (tools/sprites/monstros_anim.py): passada, ritmo, sombra e eventos por quadro; volta (efeito em laço)
 	var hand: String          # folha presa à mão (tocha): em qual delas; a âncora é o ponto do cabo que fica nela
 
 static func exists(id: String) -> bool:
@@ -119,6 +120,13 @@ static func load_character(id: String) -> CharacterData:
 	data.hands = _derived_hands(_breathe_hands(manifest.get("hands", {}), BREATH_LOW.get(texture.resource_path, {})))
 	data.lids = manifest.get("lids", [])
 	data.hand = str(manifest.get("hand", ""))
+	for k in ["passada", "sombra", "eventos"]:
+		data.extra[k] = manifest.get(k, {})
+	for k in ["ritmo", "volta"]:
+		data.extra[k] = {}
+		for a in manifest.anims:
+			if manifest.anims[a].has(k):
+				data.extra[k][a] = manifest.anims[a][k]
 	frames.set_meta(HANDS_META, data.hands)
 	_guarda(id, data)
 	return data
@@ -449,6 +457,9 @@ static func sync_layers(body: AnimatedSprite2D) -> void:
 			if layer.animation != body.animation:
 				layer.animation = body.animation
 			layer.frame = mini(body.frame, layer.sprite_frames.get_frame_count(body.animation) - 1)
+			if layer.flip_h != body.flip_h:       # corpo que cai para o outro lado (Estados)
+				layer.flip_h = body.flip_h
+				layer.offset.x *= -1.0
 
 # A mão do quadro: [x, y, frente] a partir do pé; vazio = o corpo não tem mãos nesta animação
 static func hand_at(frames: SpriteFrames, side: String, anim: String, frame: int) -> Array:

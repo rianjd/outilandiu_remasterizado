@@ -15,7 +15,10 @@ func _run() -> void:
 	if so in ["", "estados"]:
 		await _estados()
 		await _estados_novos()
+		var campo := player.global_position
 		await _npc()
+		player.global_position = campo                # longe da vila: os guardas de lá batem no alvo do teste
+		world.streamer.update_now()
 	if so in ["", "guardas"]:
 		await _guardas()
 	print("ESPECIAL " + ("tudo certo" if falhas == 0 else "%d falhas" % falhas))

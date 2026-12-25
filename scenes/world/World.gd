@@ -196,7 +196,7 @@ func can_sleep() -> String:
 	if _sleeping or _entering or player.is_dead:
 		return "Agora não dá."
 	for e in get_tree().get_nodes_in_group("enemies"):
-		if is_instance_valid(e) and not e.is_dead and e.global_position.distance_to(player.global_position) < SLEEP_ENEMY_RANGE:
+		if is_instance_valid(e) and e.ameaca() and e.global_position.distance_to(player.global_position) < SLEEP_ENEMY_RANGE:
 			return "Não dá pra dormir com inimigos por perto."
 	return ""
 
