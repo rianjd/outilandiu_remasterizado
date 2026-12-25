@@ -1330,14 +1330,22 @@ def sparks(local, n, spread, color, seed, rig):
 
 
 # ─── Elementos ───────────────────────────────────────────────────────────────
-# (borda, meio, núcleo). Por enquanto os quatro clássicos.
+# (borda, meio, núcleo). COMUNS: os quatro que todo povo místico e feitiço têm; o resto é só de quem está em elementos().
 
 ELEMENTS = {
     "fogo":  ((222, 84, 48), (255, 160, 60), (255, 236, 170)),
     "agua":  ((40, 110, 200), (90, 176, 240), (220, 246, 255)),
     "terra": ((128, 92, 52), (186, 146, 78), (238, 214, 150)),
     "ar":    ((120, 176, 200), (196, 232, 240), (255, 255, 255)),
+    "natureza": ((74, 120, 52), (140, 188, 84), (232, 244, 176)),
 }
+COMUNS = ("fogo", "agua", "terra", "ar")
+
+
+def elementos(sid):
+    """Elementos que têm corpo próprio nesta espécie; [None] = o corpo não muda com o elemento."""
+    spec = SPECIES[sid]
+    return [*COMUNS, *spec.get("so_dele", ())] if spec["elements"] else [None]
 
 
 # ─── Rastros (desenhados na tela, como o golpe do ogro) ──────────────────────
@@ -2915,7 +2923,9 @@ FAIRY_HAIR = {   # (estágios 1-2, estágio 3 mais claro) — ref. fada_estilo
     "fogo":  (ramp((214, 150, 128), (176, 106, 98), (236, 190, 160)), ramp((236, 200, 178), (200, 150, 136), (250, 226, 206))),
     "terra": (ramp((150, 184, 120), (108, 146, 96), (190, 212, 150)), ramp((200, 222, 176), (156, 190, 140), (230, 240, 206))),
     "ar":    (ramp((206, 198, 222), (164, 156, 190), (232, 228, 240)), ramp((232, 228, 240), (196, 190, 216), (248, 246, 250))),
+    "natureza": (ramp((206, 126, 164), (160, 88, 134), (236, 170, 192)), ramp((230, 170, 196), (188, 124, 164), (250, 210, 222))),
 }
+FAIRY_FOLHA = ((104, 152, 76), (72, 114, 62))
 FAIRY_CLOTH = {1: ramp((104, 150, 132), (78, 118, 108), (132, 176, 152)),
                2: ramp((168, 200, 196), (128, 166, 170), (206, 226, 220)),
                3: ramp((220, 226, 220), (176, 190, 196), (244, 244, 236))}
@@ -2927,6 +2937,15 @@ FAIRY_STAGES = {
     3: dict(head_r=4.5, head_y=13.2, torso=(2.8, 3.0, 2.2), torso_y=6.8, shoulder=(2.6, 8.8), arm_len=3.5,
             arm_r=0.95, leg_top=4.3, leg_r=1.0, hip_x=1.2, hover=4.5, wing_k=1.25),
 }
+
+
+def fairy_folhas(rig, pose):
+    """Fada de natureza: duas folhas de cada lado do cabelo cor de flor."""
+    r, hy = rig.o["head_r"], rig.head_c[1]
+    for s, az, k, cor in ((1, 70, 1.0, FAIRY_FOLHA), (-1, -70, 1.0, FAIRY_FOLHA), (1, 40, 0.7, FAIRY_FOLHA[1:] * 2), (-1, -40, 0.7, FAIRY_FOLHA[1:] * 2)):
+        t = math.radians(az)
+        a = (math.sin(t) * r * 0.8, hy + r * 0.66, math.cos(t) * r * 0.75)
+        leaf(rig, a, add(a, (s * r * 0.62 * k, r * 0.42 * k, 0)), 0.9, cor, group="folha%d" % az, head_off=0.32)
 
 
 def fairy(stage=1, element="terra"):
@@ -2943,7 +2962,7 @@ def fairy(stage=1, element="terra"):
     if stage == 3:                  # olho dourado só no último estágio
         pal["eye"] = (214, 150, 70)
     extras = [ground_shadow, fairy_wings, elf_ears, garments, fairy_pads]
-    extras += ([fairy_crown] if stage >= 2 else []) + ([fairy_tiara] if stage == 3 else [])
+    extras += ([fairy_crown] if stage >= 2 else []) + ([fairy_tiara] if stage == 3 else []) + ([fairy_folhas] if element == "natureza" else [])
     return Rig(pal=pal, hair_style="long", extras=tuple(extras), elem=ELEMENTS[element], fstage=stage,
                garments=[{"kind": "tunica_corda", "colors": cl}], cloth_amp=1.4, fringe=True, lashes=True,
                hair_front=True, body_cast=fairy_glow, flat=True, side_diag=True, **FAIRY_STAGES[stage])
@@ -5075,7 +5094,7 @@ SPECIES = {
     # keep_body: corpo ajustado à mão, nenhuma ferramenta regrava as folhas dele
     "anao":   dict(make=dwarf, equip=True, magic=None, stages=1, elements=False, run=True, keep_body=True),
     "mage":   dict(make=mage, equip=True, magic="learn", stages=3, elements=False, run=True),
-    "fairy":  dict(make=fairy, equip=False, magic="element", stages=3, elements=True, attack=pose_fairy_attack,
+    "fairy":  dict(make=fairy, equip=False, magic="element", stages=3, elements=True, so_dele=("natureza",), attack=pose_fairy_attack,
                    run="fly"),
     "dragon": dict(make=draco, equip=False, magic="element", stages=3, elements=True, run=True, attack=pose_claw, linhas={"run": (8, 16), "attack": (6, 12)},
                    poses={a: _draco_pose(a, f) for a, f in {"idle": lambda i, rig: pose_idle(i), "walk": pose_walk6, "run": pose_run8, "dash": pose_dash, "freia": pose_freia,
@@ -5620,7 +5639,7 @@ def build_species(sid):
     Todas as folhas da espécie usam a mesma célula, então se encaixam."""
     spec = SPECIES[sid]
     stages = spec.get("built_stages") or range(1, spec["stages"] + 1)
-    elements = list(ELEMENTS) if spec["elements"] else [None]
+    elements = elementos(sid)
     outfits = [None] + list(OUTFITS.get(sid, {}))
     bodies = {}
     for st in stages:
@@ -5645,7 +5664,7 @@ def build_species(sid):
             if sid in it["species"]:
                 layers["item:" + key] = it["draw"]
     if spec["magic"] and spec["equip"]:
-        for el in ELEMENTS:
+        for el in COMUNS:
             layers["fx:" + el] = cast_glow(el)
     all_acts = [a for a, *_ in species_actions(spec)]
     needs = {n: set(item_actions(ITEMS[n[5:]], all_acts)) for n in layers if n.startswith("item:")}
@@ -5829,7 +5848,7 @@ def build_spells():
     for tier in SPELL_TIER_K:
         k = RES * SPELL_TIER_K[tier]
         W, H = round(SPELL_CELL[0] * k), round(SPELL_CELL[1] * k)
-        for el in ELEMENTS:
+        for el in COMUNS:
             rows = {"fly": [_spell_frame(el, "fly", i, tier) for i in range(4)],
                     "hit": [_spell_frame(el, "hit", i, tier) for i in range(5)]}
             sheet = Image.new("RGBA", (W * 5, H * 2), (0, 0, 0, 0))
@@ -5875,7 +5894,7 @@ def build_spells():
     with open(os.path.join(d, "flecha.json"), "w") as f:
         json.dump({"id": "flecha", "cell": [W2 * SCALE, H2 * SCALE], "anchor": [W2 * SCALE // 2, H2 * SCALE // 2],
                    "anims": anims, "generated_by": "tools/sprites/chibi.py"}, f, indent=1)
-    print("magias:", ", ".join(ELEMENTS), "+ flecha")
+    print("magias:", ", ".join(COMUNS), "+ flecha")
 
 
 if __name__ == "__main__":

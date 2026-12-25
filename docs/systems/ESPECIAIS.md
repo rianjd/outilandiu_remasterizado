@@ -58,7 +58,7 @@ Golpe em volta não pega morador que não está brigando. Chefe recebe 35% do te
 - Só pega criatura e o jogador com quem ele briga. Nunca outro morador, nunca o jogador em paz.
 
 ## Ícone (tecla E)
-Ainda é o punho para todos. Um ícone por golpe está em `docs/agentes/TAREFA_ICONES_ESPECIAIS.md`.
+Um por povo, mostrando o golpe: `images/items/icons/especial_<povo>.png`, 20x20 (aprovados em 25/12). Povo novo precisa do seu: o teste cobra. O do draco é de fogo para todos os elementos.
 
 ## Equilíbrio
 O dano total (golpe mais o que queima, sangra ou envenena) do mais forte não passa do dobro do mais fraco; o teste confere. Quem bate menos controla mais.

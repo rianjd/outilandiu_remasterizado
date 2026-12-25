@@ -77,7 +77,7 @@ func _refresh_equipment() -> void:
 	var e := Especial.de(player.species)
 	especial_slot.visible = not e.is_empty()
 	if not e.is_empty():
-		especial_slot.icon = load(ItemConfig.FIST_ICON)
+		especial_slot.icon = load(Especial.ICONE % player.species)
 		especial_slot.tooltip_text = str(e.nome)
 
 # Ícone do feitiço: o projétil (spells/<arte>) ou, para sopro/raio/feixe, um

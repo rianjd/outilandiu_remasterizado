@@ -34,7 +34,7 @@ def corpos(sid):
     """(rig, folha, sexo, estágio, elemento) de cada corpo da espécie que está no jogo."""
     spec = C.SPECIES[sid]
     for st in spec.get("built_stages") or range(1, spec["stages"] + 1):
-        for el in list(C.ELEMENTS) if spec["elements"] else [None]:
+        for el in C.elementos(sid):
             for of in [None] + list(C.OUTFITS.get(sid, {})):
                 bid = C.body_id(sid, st, el) + ("_" + of if of else "")
                 if existe(bid):
@@ -158,9 +158,9 @@ TODAS = C.species_actions
 
 def especie(sid, acao, confere):
     spec = C.SPECIES[sid]
-    ato = next(a for a in TODAS(spec) if a[0] == acao)
+    ato = next((a for a in TODAS(spec) if a[0] == acao), ("death", 6, 8, False, None))       # a queda não é por direção
     C.species_actions = lambda s: [a for a in TODAS(s) if a[0] == acao]
-    nomes = [f"{acao}_{d}" for d in C.DIRS]
+    nomes = ["death"] if acao == "death" else [f"{acao}_{d}" for d in C.DIRS]
     peca = E.PECAS.get(sid)
     ids = [o[0] for o in E._DADOS["especies"][sid]["varia"][peca["traco"]]["opcoes"]] if peca and peca["traco"] in E._DADOS["especies"][sid]["varia"] else []
     for rig, bid, sexo, st, el in corpos(sid):
