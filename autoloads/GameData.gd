@@ -100,12 +100,12 @@ func _process(delta: float) -> void:
 		playtime += delta
 
 func new_game(slot: int, hero_name: String, species: String, village: String = "brasa", outfit: String = "",
-		look: Dictionary = {}, modo := VillageConfig.MODO_PADRAO) -> void:
+		look: Dictionary = {}, modo := VillageConfig.MODO_PADRAO, elemento := "") -> void:
 	game_mode         = modo
 	current_slot      = slot
 	death_rule        = VillageConfig.morte(modo)
 	between_lives     = {}
-	new_body(hero_name, species, village, outfit, look)
+	new_body(hero_name, species, village, outfit, look, elemento)
 	playtime          = 0.0
 	npc_states        = {}
 	knows             = {}
@@ -136,7 +136,7 @@ func new_game(slot: int, hero_name: String, species: String, village: String = "
 	map_seen          = ""
 
 # Um corpo novo, no lugar onde ele nasce: o que é da pessoa, sem tocar no mundo (Rebirth.nasce)
-func new_body(hero_name: String, species: String, village: String, outfit: String, look: Dictionary) -> void:
+func new_body(hero_name: String, species: String, village: String, outfit: String, look: Dictionary, elemento := "") -> void:
 	var stats := SpeciesConfig.stats_for(species)
 	player_name       = hero_name
 	player_species    = species
@@ -157,7 +157,7 @@ func new_body(hero_name: String, species: String, village: String, outfit: Strin
 	player_inventory  = {15: 3}
 	player_equip      = SpeciesConfig.starter_equip(species)
 	player_village    = village
-	player_element    = VillageConfig.element_of(village)
+	player_element    = VillageConfig.nascimento(species, village, elemento).element
 	# quem usa magia já nasce sabendo a do seu elemento
 	player_spells     = SpeciesConfig.starting_spells(species, player_element)
 	player_spell      = first_spell(player_spells)

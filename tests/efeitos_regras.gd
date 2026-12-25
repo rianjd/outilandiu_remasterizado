@@ -75,6 +75,8 @@ func _dados() -> void:
 		for v in Especial.dados()[g].values():
 			if v.has("efeito"):
 				chamados[v.efeito] = "especiais.json"
+			if v.has("tiro") and v.tiro.bate != "":
+				chamados[v.tiro.bate] = "especiais.json"
 	chamados["explosao"] = "Fireball"
 	_check("todo efeito chamado existe no dado", chamados.keys().all(func(n): return ef.has(n)), chamados.keys().filter(func(n): return not ef.has(n)))
 	_check("todo efeito do dado é chamado", ef.keys().all(func(n): return chamados.has(n)), ef.keys().filter(func(n): return not chamados.has(n)))

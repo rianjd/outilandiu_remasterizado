@@ -251,6 +251,9 @@ func _solta(lista: Array, onde: Vector2, alt: float, dir: Vector2, forca: float,
 			p.tam = Vector2(_entre(g.tam), 0.0)
 			p.cor = cores[_rng.randi() % cores.size()]
 			p.cor.a = float(g.get("a", 1.0))
+			if p.tipo == Rajada.FOGO:
+				p.tons = cores.duplicate()
+				p.tons.sort_custom(func(a: Color, b: Color): return a.get_luminance() < b.get_luminance())
 			if p.tipo == Rajada.ANEL:
 				p.tam = Vector2(float(g.tam[0]), float(g.tam[1]) * forca)
 				p.grav = float(g.get("oval", 0.5))

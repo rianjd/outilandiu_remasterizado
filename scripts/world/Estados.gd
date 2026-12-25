@@ -5,6 +5,7 @@ class_name Estados
 var dono: Node2D
 var ativos := {}          # tipo -> {s, de, ataque, tique, efeito, foi}
 var _virado := false
+var _desenhos := {}      # tipo -> EstadoDesenho
 
 func _init(d: Node2D) -> void:
 	dono = d
@@ -12,11 +13,53 @@ func _init(d: Node2D) -> void:
 func tem(tipo: String) -> bool:
 	return ativos.has(tipo)
 
+# Algum estado ativo tem esta marca (para, cego, vaga...)
+func marca(campo: String) -> bool:
+	return ativos.keys().any(func(t): return Especial.dados().estados[t].get(campo, false))
+
 func parado() -> bool:
-	return ativos.keys().any(func(t): return Especial.dados().estados[t].get("para", false))
+	return marca("para")
+
+# Quanto do passo normal sobra (preso = 0)
+func passo() -> float:
+	return ativos.keys().reduce(func(p, t): return minf(p, float(Especial.dados().estados[t].get("passo", 1.0))), 1.0)
+
+# Quanto do dano entra, e quem dormia acorda
+func apanha(dano: float) -> float:
+	for t in ativos.keys():
+		var i: Dictionary = Especial.dados().estados[t]
+		dano *= float(i.get("recebe", 1.0))
+		if i.get("acorda", false):
+			_sai(t)
+	return dano
+
+func _sai(tipo: String) -> void:
+	ativos.erase(tipo)
+	var i: Dictionary = Especial.dados().estados[tipo]
+	if i.get("deita", false):
+		_vira(false)
+	if i.get("duro", false) and dono.sprite:
+		dono.sprite.play()
+	if i.has("tom"):
+		_pinta()
+	if is_instance_valid(_desenhos.get(tipo)):
+		_desenhos[tipo].saindo = true
+	_desenhos.erase(tipo)
+
+# A cor do estado no corpo e em tudo que ele veste
+func _pinta() -> void:
+	var cor := Color.WHITE
+	for t in ativos:
+		cor = Color(Especial.dados().estados[t].get("tom", cor))
+	var s: Node = dono.get("sprite")
+	if s:
+		for n in [s] + s.get_children():
+			if n is CanvasItem:
+				n.self_modulate = cor
 
 func limpa() -> void:
-	ativos.clear()
+	for t in ativos.keys():
+		_sai(t)
 	_vira(false)
 
 func poe(tipo: String, s: float, de: Node2D, ataque := 0.0) -> void:
@@ -28,6 +71,11 @@ func poe(tipo: String, s: float, de: Node2D, ataque := 0.0) -> void:
 	var a: Dictionary = ativos.get(tipo, {"s": 0.0, "tique": float(i.get("tique", 0.0)), "efeito": 0.0})
 	a.merge({"s": maxf(a.s, s), "de": de, "ataque": ataque, "foi": 0.0}, true)
 	ativos[tipo] = a
+	if i.has("tom"):
+		_pinta()
+	if i.has("desenho") and not _desenhos.has(tipo):
+		_desenhos[tipo] = EstadoDesenho.new()
+		dono.add_child(_desenhos[tipo])
 	if i.get("deita", false) and dono.sprite.sprite_frames.has_animation("death"):
 		dono.sprite.play("death")
 		dono.sprite.pause()
@@ -89,10 +137,10 @@ func passa(delta: float) -> bool:
 				a.tique += float(i.tique)
 				dono.sofre(float(a.ataque) * float(i.dano), de)
 		a.foi += delta
+		if i.get("duro", false):
+			dono.sprite.pause()
 		if i.get("deita", false):
 			_deita(a.foi, a.s)
 		if a.s <= 0.0:
-			ativos.erase(tipo)
-			if i.get("deita", false):
-				_vira(false)
+			_sai(tipo)
 	return parado()

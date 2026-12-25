@@ -6,7 +6,7 @@ extends PanelContainer
 # deixa mudar (Aparencia.escolhas).
 # (A cutscene do bebê nascendo entra aqui depois.)
 
-signal confirmed(hero_name: String, species: String, village: String, outfit: String, look: Dictionary, modo: String)
+signal confirmed(hero_name: String, species: String, village: String, outfit: String, look: Dictionary, modo: String, elemento: String)
 signal cancelled
 
 const STAT_LABELS := {
@@ -137,9 +137,14 @@ func _troca_especie(passo: int) -> void:
 	_nasce(VillageConfig.nascimento(todas[posmod(todas.find(_result.species) + passo, todas.size())], _result.village))
 
 func _troca_lugar(lugar: String) -> void:
-	_result = VillageConfig.nascimento(_result.species, lugar)
+	_result = VillageConfig.nascimento(_result.species, lugar)      # o elemento livre segue o lugar, até ele trocar
 	_mostra_nascido()
 	_tracos.get_node("lugar").grab_focus()
+
+func _troca_elemento(elemento: String) -> void:
+	_result = VillageConfig.nascimento(_result.species, _result.village, elemento)
+	_mostra_nascido()
+	_tracos.get_node("elemento").grab_focus()
 
 # Quem vai nascer está decidido (sorteado ou escolhido): aparência ao acaso e a ficha
 func _nasce(result: Dictionary) -> void:
@@ -151,8 +156,8 @@ func _nasce(result: Dictionary) -> void:
 func _mostra_nascido() -> void:
 	_show(_result.species, _result.element, true)
 	_mostra_tracos()
-	counter_label.text = "%s  ·  %s" % [VillageConfig.display_name(_result.village),
-		ElementConfig.display_name(_result.element)]
+	var elemento := VillageConfig.elemento_nome(_result.species, _result.element)
+	counter_label.text = VillageConfig.display_name(_result.village) + ("  ·  " + elemento if elemento != "" else "")
 
 func _build_stat_rows() -> void:
 	for key in STAT_LABELS:
@@ -181,7 +186,7 @@ func _on_start() -> void:
 		_roll()
 	else:
 		var hero_name := name_edit.text.strip_edges()
-		confirmed.emit(hero_name if hero_name != "" else "Aventureiro", _result.species, _result.village, "", _look, _modo)
+		confirmed.emit(hero_name if hero_name != "" else "Aventureiro", _result.species, _result.village, "", _look, _modo, _result.element)
 
 # Roleta: passa pelas espécies e para na sorteada
 func _roll() -> void:
@@ -252,6 +257,9 @@ func _mostra_tracos() -> void:
 	if VillageConfig.modo(_modo).get("escolhe", false):
 		_linha("lugar", "Lugar", VillageConfig.lugares().map(func(l): return [l, VillageConfig.display_name(l)]),
 			_result.village, _troca_lugar)
+		if VillageConfig.elemento_do_povo(_result.species) == "livre":
+			_linha("elemento", "Elemento", ElementConfig.all().map(func(e): return [e, ElementConfig.display_name(e)]),
+				_result.element, _troca_elemento)
 	for e in Aparencia.escolhas(_result.species, _look):
 		_linha(e.chave, e.nome, e.opcoes, str(_look.get(e.chave)), _muda.bind(e.chave))
 

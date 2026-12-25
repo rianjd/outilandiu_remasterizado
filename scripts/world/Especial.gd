@@ -13,32 +13,62 @@ static func dados() -> Dictionary:
 static func de(especie: String) -> Dictionary:
 	return dados().povos.get(especie, {})
 
+# Todos que um golpe de `quem` pode pegar
+static func vivos(quem: Node2D) -> Array:
+	return (quem.get_tree().get_nodes_in_group("enemies") + quem.get_tree().get_nodes_in_group("npcs")).filter(func(n):
+		return n != quem and n.get("hurtbox") and (not n.is_dead if n is Enemy else n.can_be_hit()))
+
+static func caixa(n: Node2D) -> Rect2:
+	var cs: CollisionShape2D = n.hurtbox.get_child(0)
+	return Rect2(cs.global_position - cs.shape.size / 2.0, cs.shape.size)
+
 # Quem está ao alcance: conta o corpo inteiro, não só o pé
-static func alvos(quem: Node2D, e: Dictionary, dir: Vector2) -> Array:
+static func alvos(quem: Node2D, e: Dictionary, dir: Vector2, alcance := 0.0) -> Array:
 	var centro := quem.global_position - Vector2(0, Efeitos.altura(quem) * 0.5)
 	var volta: bool = e.forma == "volta"
-	var out := []
-	for n in quem.get_tree().get_nodes_in_group("enemies") + quem.get_tree().get_nodes_in_group("npcs"):
-		if n == quem or not n.get("hurtbox") or (n.is_dead if n is Enemy else not n.can_be_hit()):
-			continue
+	return vivos(quem).filter(func(n):
 		if volta and n is VillagerNpc and n.fight_target != quem:
-			continue
-		var cs: CollisionShape2D = n.hurtbox.get_child(0)
-		var caixa := Rect2(cs.global_position - cs.shape.size / 2.0, cs.shape.size)
-		if centro.distance_to(centro.clamp(caixa.position, caixa.end)) > float(e.alcance):
-			continue
-		if volta or caixa.has_point(centro) or absf(dir.angle_to(caixa.get_center() - centro)) <= deg_to_rad(float(e.abre)) / 2.0:
-			out.append(n)
-	return out
+			return false
+		var c := caixa(n)
+		if centro.distance_to(centro.clamp(c.position, c.end)) > maxf(alcance, float(e.alcance)):
+			return false
+		if volta or c.has_point(centro):
+			return true
+		# no leque estreito conta o corpo dele, não só o meio
+		var folga := atan2(minf(c.size.x, c.size.y) * 0.5, centro.distance_to(c.get_center()))
+		return absf(dir.angle_to(c.get_center() - centro)) <= deg_to_rad(float(e.abre)) / 2.0 + folga)
 
 # Acerta todos eles. Devolve quantos
 static func bate(quem: Node2D, e: Dictionary, dir: Vector2, ataque: float) -> int:
 	var pegos := alvos(quem, e, dir)
 	for n in pegos:
-		if n is Enemy:
-			n.take_damage(ataque * float(e.mult), quem, float(e.empurra))
-		else:
-			n.take_hit(ataque * float(e.mult), quem, float(e.empurra))
-		if e.has("estado"):
-			n.estados.poe(str(e.estado.tipo), float(e.estado.s), quem, ataque)
+		acerta(quem, n, e, ataque)
 	return pegos.size()
+
+static func acerta(quem: Node2D, n: Node2D, e: Dictionary, ataque: float) -> void:
+	var dano := ataque * mult(quem, e)
+	if n is Enemy:
+		n.take_damage(dano, quem, float(e.empurra))
+	else:
+		n.take_hit(dano, quem, float(e.empurra))
+	if e.has("estado"):
+		n.estados.poe(str(e.estado.tipo), float(e.estado.s), quem, ataque)
+
+# Parte do ataque; em quem luta melhor ferido, cresce conforme a vida cai
+static func mult(quem: Node2D, e: Dictionary) -> float:
+	var falta := 0.0
+	if e.has("ferido") and quem is Player:
+		falta = 1.0 - quem.health / maxf(quem.max_health, 1.0)
+	return float(e.mult) * (1.0 + float(e.get("ferido", 0.0)) * falta)
+
+# Quanto dano o golpe tira ao todo de um alvo, em partes do ataque (para comparar os povos)
+static func dano_total(e: Dictionary) -> float:
+	var d := float(e.mult) * (2.0 if e.get("tiro", {}).get("volta", false) else 1.0)
+	if e.has("estado"):
+		var i: Dictionary = dados().estados[e.estado.tipo]
+		if i.has("tique"):
+			d += float(i.dano) * floorf(float(e.estado.s) / float(i.tique))
+	return d
+
+static func noite() -> bool:
+	return PlayerLog.hour < 6.0 or PlayerLog.hour >= 19.0

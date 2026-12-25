@@ -3,8 +3,8 @@ extends Node2D
 # Uma leva de partículas de um efeito (Efeitos.gd): lascas, riscos e anéis, tudo em pixel
 # inteiro (a fumaça é a Nuvem.gd). Os nós são reaproveitados (Efeitos guarda os livres). A origem é o chão.
 
-enum {LASCA, RISCO, ANEL}
-const TIPOS := {"lasca": LASCA, "risco": RISCO, "anel": ANEL}
+enum {LASCA, RISCO, ANEL, FOGO}
+const TIPOS := {"lasca": LASCA, "risco": RISCO, "anel": ANEL, "fogo": FOGO}
 
 class P:
 	var tipo: int
@@ -18,6 +18,7 @@ class P:
 	var freio := 0.0
 	var grosso := 1.0            # risco: px de espessura (afina para 1 no fim)
 	var chao := INF              # y em que a lasca quica
+	var tons: Array              # fogo: da borda (escura) ao miolo (claro)
 
 var parts: Array[P] = []
 var livre := true
@@ -49,6 +50,7 @@ func solta() -> void:
 	set_process(false)
 
 func _draw() -> void:
+	_fogo()
 	for p in parts:
 		if p.t < 0.0 or p.t >= p.vida:
 			continue
@@ -62,6 +64,34 @@ func _draw() -> void:
 			ANEL:
 				var e := 1.0 - (1.0 - k) * (1.0 - k)
 				_elipse(p.pos, lerpf(p.tam.x, p.tam.y, e), p.grav, Color(p.cor, p.cor.a * (1.0 - k)))
+
+# Labareda: as bolas se juntam numa massa só; borda escura, miolo claro. Ao envelhecer, cada uma
+# perde o miolo, depois o meio, e encolhe até sumir
+const CAMADAS := [[1.0, 0.0], [0.74, 0.28], [0.46, 0.52]]      # parte do raio, calor que precisa
+func _fogo() -> void:
+	for c in CAMADAS.size():
+		for p in parts:
+			var calor := 1.0 - p.t / p.vida
+			if p.tipo != FOGO or p.t < 0.0 or calor <= CAMADAS[c][1]:
+				continue
+			_chama(p.pos, p.tam.x * CAMADAS[c][0] * minf(1.0, 0.15 + calor * 1.15), calor, p.tons[mini(c, p.tons.size() - 1)])
+
+# Gota de fogo: embaixo redonda, em cima uma ponta que torce; quanto mais fria, mais comprida e fina
+func _chama(o: Vector2, r: float, calor: float, c: Color) -> void:
+	if r < 0.8:
+		draw_rect(Rect2(o.round(), Vector2.ONE), c)
+		return
+	var alto := r * lerpf(2.6, 1.3, calor)
+	for y in range(-int(alto), int(r * 0.8) + 1):
+		var l: float
+		var torce := 0.0
+		if y < 0:
+			var s := -y / alto
+			l = r * (1.0 - s) * (1.0 + s * 0.4)
+			torce = sin(s * 3.0 + o.x * 0.7 + calor * 6.0) * s * r * 0.5
+		else:
+			l = sqrt(maxf(0.0, r * r - y * y * 1.5))
+		draw_rect(Rect2((o + Vector2(torce - l, y)).round(), Vector2(roundf(l * 2.0) + 1.0, 1)), c)
 
 # Reta em pixels inteiros (nada de borda na resolução da tela)
 func _linha(a: Vector2, b: Vector2, c: Color, gordo := 0.0) -> void:

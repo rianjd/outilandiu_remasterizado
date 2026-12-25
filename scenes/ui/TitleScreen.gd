@@ -224,8 +224,9 @@ func _make_slot_card(slot: int, data: Dictionary) -> Button:
 	info.add_child(name_lbl)
 
 	var sub := Label.new()
-	sub.text = "%s de %s  ·  Nível %d" % [SpeciesConfig.display_name(sp, SpeciesConfig.stage_for_level(sp, lvl)),
-		ElementConfig.display_name(el), lvl] if data.get("between_lives", {}).is_empty() else DialogueHeranca.textos().tela.espera
+	var elemento := VillageConfig.elemento_nome(sp, el)
+	sub.text = "%s%s  ·  Nível %d" % [SpeciesConfig.display_name(sp, SpeciesConfig.stage_for_level(sp, lvl)),
+		" de " + elemento if elemento != "" else "", lvl] if data.get("between_lives", {}).is_empty() else DialogueHeranca.textos().tela.espera
 	sub.add_theme_font_size_override("font_size", 15)
 	info.add_child(sub)
 
@@ -280,8 +281,8 @@ func _on_continue() -> void:
 	if slot >= 0 and SaveManager.load_game(slot):
 		_start_game()
 
-func _on_character_created(hero_name: String, species: String, village: String, outfit: String, look: Dictionary, modo: String) -> void:
-	GameData.new_game(_new_game_slot, hero_name, species, village, outfit, look, modo)
+func _on_character_created(hero_name: String, species: String, village: String, outfit: String, look: Dictionary, modo: String, elemento: String) -> void:
+	GameData.new_game(_new_game_slot, hero_name, species, village, outfit, look, modo, elemento)
 	SaveManager.save_game()      # cria o save já no início
 	_start_game()
 

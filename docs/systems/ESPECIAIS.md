@@ -4,7 +4,9 @@ Um golpe crítico próprio do corpo de cada povo. Não é magia (X) e não se es
 ## Onde está
 - `data/world/especiais.json`: a regra igual para todos (fôlego, espera, resistência de chefe), o golpe de cada povo e os estados.
 - `scripts/world/Especial.gd`: quem é pego e o que acontece com ele. Serve para o jogador e para NPC.
-- `scripts/world/Estados.gd`: atordoa, derruba, sangra, provoca. Inimigo e morador têm um (`estados`).
+- `scripts/world/Estados.gd`: os 14 estados. O que cada um faz está no JSON: `para`, `passo` (quanto anda), `tique` e `dano`, `recebe`, `cego`, `vaga`, `acorda`, `tom` (cor no corpo), `desenho` (`EstadoDesenho.gd`). Inimigo e morador têm um (`estados`).
+- `scripts/world/EspecialTiro.gd`: o golpe que sai voando (`tiro`). `scripts/world/EspecialIsca.gd`: o véu que atrai (`isca`).
+- Campos do golpe: `bote` (s do avanço), `salta` (px), `surge` (px até onde acha o alvo), `segura` (s na pose), `guarda.devolve`, `cura` e `noite`, `ferido`, `ligeiro`, `cor: "elemento"`.
 - `Player._especial`: prepara, dá o bote, acerta, recupera.
 - Desenho: linha `especial_*` da folha do povo (`ESPECIAL` e `pose_especial` em `tools/sprites/chibi.py`), 6 quadros. O acerto é o quadro `hit`; o código lê o tempo dele na folha, não há número repetido no JSON. Depois de mudar a pose: `python tools/sprites/linha_nova.py especial <povo>`, importar, `BakeBreath.tscn`, importar.
 - Impacto: `golpe_critico` em `efeitos.json` (pausa maior, tremida e clarão fraco), só quando pega alguém.
@@ -18,12 +20,39 @@ Um golpe crítico próprio do corpo de cada povo. Não é magia (X) e não se es
 | Salino | giro de cauda, em volta | sangrando 3 s |
 | Cauri | cabeçada com o chifre | só enxerga o cauri 0,8 s; ele recebe metade do dano nesse tempo |
 
-O giro não pega morador que não está brigando. Chefe recebe 35% do tempo de cada estado.
+## Os outros vinte
+| Povo | Golpe | Efeito |
+|---|---|---|
+| Ribeirino | jato d'água | lento 2,0 s |
+| Verdanos | galhada no chão | preso por raízes 1,2 s |
+| Âmbaro | cuspe de resina | grudado, quase não anda 2,5 s |
+| Cinzento | salto da sombra | cego, perde o alvo 1,0 s; aparece atrás do alvo |
+| Glaciani | sopro de gelo | congelado 1,0 s |
+| Ferano | bote | sangrando 3,0 s |
+| Lunari | feixe da lua | ela recupera 30% do dano, o dobro de noite |
+| Musgari | nuvem de esporos, em volta | andando sem rumo 1,5 s |
+| Marechal | pisão, em volta | derrubado 0,8 s |
+| Ignari | estouro da chama, em volta | queimando 1,2 s; quanto mais ferido, mais forte |
+| Ferrugem | vapor | recebendo 30% a mais de dano 3,0 s |
+| Umbrali | cacos | acerta na ida e na volta |
+| Pedrino | vira rocha, em volta | fica 1,5 s de pedra: quase não sente e devolve metade do golpe |
+| Aurino | clarão, em volta | cego, perde o alvo 1,5 s |
+| Brennan | arremesso do fardo | atordoado 0,6 s; depois anda mais rápido por 2 s |
+| Velado | véu | salta para trás e deixa um véu que atrai os inimigos por 2 s |
+| Sibilante | bote com as presas | envenenado 4,0 s |
+| Vultari | mergulho, em volta | joga longe |
+| Fada | pó de encanto, em volta | dormindo; acorda se apanhar 1,6 s |
+| Draco | sopro | queimando 3,0 s; na cor do elemento dele |
+
+Golpe em volta não pega morador que não está brigando. Chefe recebe 35% do tempo de cada estado.
 
 ## O que grava e como o mundo reage
 - `PlayerLog`: a ação `especial`, a cada uso.
 - `WorldMemory`: nada próprio. Bater em morador e matar já gravam agressão e morte, e os vizinhos reagem a isso, com especial ou sem.
-- Falta (etapa 2, com os outros 20 povos): morador que viu o golpe comenta; NPC usa o dele em briga, com aviso antes, nunca em quem está em paz.
+- Falta: morador que viu o golpe comenta; NPC usa o dele em briga, com aviso antes, nunca em quem está em paz.
+
+## Equilíbrio
+O dano total (golpe mais o que queima, sangra ou envenena) do mais forte não passa do dobro do mais fraco; o teste confere. Quem bate menos controla mais.
 
 ## Conferir
 `res://tests/EspecialRegras.tscn -- --saves-dir=<pasta nova>`.

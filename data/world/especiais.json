@@ -4,8 +4,11 @@
 		"regra: igual para todos. custo = fôlego; espera = s até poder usar de novo; chefe = quanto do tempo de um estado pega em chefe.",
 		"povos: forma frente (leque de `abre` graus) ou volta (em torno; não pega morador que não está brigando). alcance em px a partir do centro do corpo.",
 		"  mult = parte do ataque; avanca = px que o corpo anda no bote; gira = s da volta completa. O desenho e o tempo do acerto são os da linha `especial` da folha do povo.",
-		"  empurra = px que joga o alvo; estado = o que fica no alvo; guarda = quem usa recebe `mult` do dano por `s`; magia = preço do próximo feitiço; efeito e cor = efeitos.json.",
-		"estados: para = não age; deita = cai e levanta; mira = só enxerga quem provocou; tique e dano = perde `dano` do ataque a cada `tique` s; efeito a cada `cada` s."
+		"  bote = s do avanço (padrão 0,08); salta = px que o corpo sobe nele; surge = px até onde procura um alvo para aparecer atrás; segura = s parado na pose do acerto;",
+		"  tiro = o golpe sai voando (EspecialTiro): vel em px/s, um = para no primeiro, volta = acerta de novo na volta, bate = efeito onde acerta; isca = s que o véu engana os inimigos (EspecialIsca);",
+		"  cura = parte do dano que volta como vida, vezes `noite` à noite; ferido = quanto o dano cresce com a vida no fim; ligeiro = anda mais rápido por `s`; cor elemento = a do elemento dele.",
+		"  empurra = px que joga o alvo; estado = o que fica no alvo; guarda = quem usa recebe `mult` do dano por `s` e devolve `devolve` dele; magia = preço do próximo feitiço; efeito e cor = efeitos.json.",
+		"estados: para = não age; duro = o desenho congela; passo = parte da velocidade que sobra; cego = não enxerga ninguém; vaga = anda sem rumo; recebe = vezes o dano; acorda = passa ao apanhar; tom = cor no corpo; deita = cai e levanta; mira = só enxerga quem provocou; tique e dano = perde `dano` do ataque a cada `tique` s; efeito a cada `cada` s."
 	],
 	"regra": {"custo": 35, "espera": 5.0, "chefe": 0.35},
 	"povos": {
@@ -18,12 +21,42 @@
 		"salino": {"nome": "Giro de cauda", "forma": "volta", "alcance": 33, "mult": 1.1, "gira": 0.4, "empurra": 12,
 			"estado": {"tipo": "sangra", "s": 3.0}, "efeito": "esp_giro", "cor": "#a8e4e8"},
 		"cauri": {"nome": "Cabeçada com o chifre", "forma": "frente", "abre": 90, "alcance": 25, "mult": 1.4, "avanca": 18, "empurra": 10,
-			"estado": {"tipo": "provoca", "s": 0.8}, "guarda": {"mult": 0.5, "s": 0.8}, "efeito": "esp_cabeca"}
+			"estado": {"tipo": "provoca", "s": 0.8}, "guarda": {"mult": 0.5, "s": 0.8}, "efeito": "esp_cabeca"},
+		"ribeirino": {"nome": "Jato d'água", "forma": "frente", "abre": 60, "alcance": 52, "mult": 1.0, "avanca": 2, "empurra": 34, "estado": {"tipo": "lento", "s": 2.0}, "efeito": "esp_jato"},
+		"verdanos": {"nome": "Galhada no chão", "forma": "frente", "abre": 100, "alcance": 34, "mult": 1.1, "avanca": 6, "empurra": 0, "estado": {"tipo": "prende", "s": 1.2}, "efeito": "esp_raiz"},
+		"ambaro": {"nome": "Cuspe de resina", "forma": "frente", "abre": 30, "alcance": 90, "mult": 1.0, "avanca": 2, "empurra": 0, "estado": {"tipo": "gruda", "s": 2.5}, "efeito": "esp_cospe", "tiro": {"desenho": "resina", "vel": 260, "um": true, "bate": "esp_resina"}},
+		"cinzento": {"nome": "Salto da sombra", "forma": "frente", "abre": 110, "alcance": 28, "mult": 1.5, "surge": 84, "empurra": 6, "estado": {"tipo": "cego", "s": 1.0}, "efeito": "esp_sombra"},
+		"glaciani": {"nome": "Sopro de gelo", "forma": "frente", "abre": 64, "alcance": 46, "mult": 0.95, "avanca": 2, "empurra": 4, "estado": {"tipo": "congela", "s": 1.0}, "efeito": "esp_gelo"},
+		"ferano": {"nome": "Bote", "forma": "frente", "abre": 100, "alcance": 24, "mult": 1.2, "avanca": 44, "bote": 0.16, "salta": 9, "empurra": 8, "estado": {"tipo": "sangra", "s": 3.0}, "efeito": "esp_garra"},
+		"lunari": {"nome": "Feixe da lua", "forma": "frente", "abre": 16, "alcance": 104, "mult": 1.2, "empurra": 6, "cura": 0.3, "noite": 2.0, "efeito": "esp_lua"},
+		"musgari": {"nome": "Nuvem de esporos", "forma": "volta", "alcance": 38, "mult": 0.95, "empurra": 4, "estado": {"tipo": "sem_rumo", "s": 1.5}, "efeito": "esp_esporo"},
+		"marechal": {"nome": "Pisão", "forma": "volta", "alcance": 40, "mult": 1.3, "empurra": 10, "estado": {"tipo": "derruba", "s": 0.8}, "efeito": "esp_pisao"},
+		"ignari": {"nome": "Estouro da chama", "forma": "volta", "alcance": 36, "mult": 1.1, "empurra": 16, "ferido": 0.7, "estado": {"tipo": "queima", "s": 1.2}, "efeito": "esp_chama"},
+		"ferrugem": {"nome": "Vapor", "forma": "frente", "abre": 80, "alcance": 42, "mult": 1.1, "avanca": 2, "empurra": 16, "estado": {"tipo": "exposto", "s": 3.0}, "efeito": "esp_vapor"},
+		"umbrali": {"nome": "Cacos", "forma": "frente", "abre": 40, "alcance": 92, "mult": 0.8, "empurra": 5, "efeito": "esp_caco", "tiro": {"desenho": "cacos", "vel": 300, "volta": true, "bate": ""}},
+		"pedrino": {"nome": "Vira rocha", "forma": "volta", "alcance": 28, "mult": 0.95, "empurra": 18, "segura": 1.5, "guarda": {"mult": 0.15, "s": 1.9, "devolve": 0.5}, "efeito": "esp_rocha"},
+		"aurino": {"nome": "Clarão", "forma": "volta", "alcance": 46, "mult": 0.95, "empurra": 8, "estado": {"tipo": "cego", "s": 1.5}, "efeito": "esp_clarao"},
+		"brennan": {"nome": "Arremesso do fardo", "forma": "frente", "abre": 30, "alcance": 96, "mult": 1.5, "avanca": 4, "empurra": 22, "estado": {"tipo": "atordoa", "s": 0.6}, "efeito": "esp_joga", "tiro": {"desenho": "fardo", "vel": 240, "um": true, "bate": "esp_fardo"}, "ligeiro": {"mult": 1.25, "s": 2.0}},
+		"velados": {"nome": "Véu", "forma": "volta", "alcance": 26, "mult": 0.95, "avanca": -36, "bote": 0.14, "empurra": 6, "isca": 2.0, "efeito": "esp_veu"},
+		"sibilantes": {"nome": "Bote com as presas", "forma": "frente", "abre": 80, "alcance": 24, "mult": 1.0, "avanca": 26, "bote": 0.1, "empurra": 4, "estado": {"tipo": "veneno", "s": 4.0}, "efeito": "esp_presa"},
+		"vultari": {"nome": "Mergulho", "forma": "volta", "alcance": 32, "mult": 1.5, "avanca": 46, "bote": 0.18, "salta": 20, "empurra": 22, "efeito": "esp_mergulho"},
+		"fairy": {"nome": "Pó de encanto", "forma": "volta", "alcance": 38, "mult": 0.95, "empurra": 0, "estado": {"tipo": "dorme", "s": 1.6}, "efeito": "esp_po"},
+		"dragon": {"nome": "Sopro", "forma": "frente", "abre": 56, "alcance": 60, "mult": 0.95, "avanca": -4, "empurra": 10, "estado": {"tipo": "queima", "s": 3.0}, "efeito": "esp_sopro", "cor": "elemento"}
 	},
 	"estados": {
 		"atordoa": {"para": true, "efeito": "estado_tonto", "cada": 0.2},
 		"derruba": {"para": true, "deita": true, "efeito": "estado_tonto", "cada": 0.2},
 		"sangra": {"tique": 0.6, "dano": 0.12, "efeito": "estado_sangra", "cada": 0.3},
-		"provoca": {"mira": true, "efeito": "estado_raiva", "cada": 0.3}
+		"provoca": {"mira": true, "efeito": "estado_raiva", "cada": 0.3},
+		"lento": {"passo": 0.5, "tom": "#b9d8ea", "efeito": "estado_molhado", "cada": 0.25},
+		"gruda": {"passo": 0.35, "tom": "#f0c070", "efeito": "estado_resina", "cada": 0.3},
+		"prende": {"passo": 0.0, "desenho": "raiz", "efeito": "estado_raiz", "cada": 0.3},
+		"queima": {"tique": 0.6, "dano": 0.12, "tom": "#ffb890", "efeito": "estado_queima", "cada": 0.12},
+		"veneno": {"tique": 0.8, "dano": 0.13, "tom": "#b8d890", "efeito": "estado_veneno", "cada": 0.3},
+		"congela": {"para": true, "duro": true, "tom": "#9fd4f0", "efeito": "estado_gelo", "cada": 0.3},
+		"dorme": {"para": true, "acorda": true, "efeito": "estado_dorme", "cada": 0.35},
+		"cego": {"cego": true, "efeito": "estado_cego", "cada": 0.2},
+		"sem_rumo": {"vaga": true, "tom": "#cfd69a", "efeito": "estado_esporo", "cada": 0.25},
+		"exposto": {"recebe": 1.3, "tom": "#f0c8b0", "efeito": "estado_exposto", "cada": 0.35}
 	}
 }

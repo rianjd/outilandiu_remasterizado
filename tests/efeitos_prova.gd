@@ -6,7 +6,10 @@ extends Node
 const CLAREIRA := Vector2(48690, 17422)
 const TOMADAS := {"dash": 150, "corre": 170, "vazio": 80, "acerta": 150, "morte": 120, "magia": 150, "dano": 130,
 	"arvore": 190, "ogro": 190, "agua": 170, "nivel": 90, "freia": 330,
-	"esp_dude": 120, "esp_anao": 130, "esp_mage": 120, "esp_salino": 170, "esp_cauri": 130}
+	"esp_dude": 120, "esp_anao": 130, "esp_mage": 120, "esp_salino": 170, "esp_cauri": 130,
+	"esp_ribeirino": 130, "esp_verdanos": 130, "esp_ambaro": 130, "esp_cinzento": 130, "esp_glaciani": 150, "esp_ferano": 130, "esp_lunari": 130, "esp_musgari": 130, "esp_marechal": 130, "esp_ignari": 130, "esp_ferrugem": 130, "esp_umbrali": 130, "esp_pedrino": 190, "esp_aurino": 130, "esp_brennan": 130, "esp_velados": 190, "esp_sibilantes": 130, "esp_vultari": 130, "esp_fairy": 160, "esp_dragon": 130}
+# Onde ficam os goblins de quem não bate de perto; em volta = três deles
+const ESP_LONGE := {"ribeirino": 44, "ambaro": 80, "cinzento": 76, "glaciani": 40, "ferano": 62, "lunari": 60, "ferrugem": 36, "umbrali": 64, "brennan": 84, "velados": 24, "sibilantes": 40, "vultari": 62, "dragon": 44}
 
 var world: Node2D
 var player: Player
@@ -96,8 +99,11 @@ func _grava(nome: String) -> void:
 	player.facing_h = "right"
 	if nome.begins_with("esp_"):
 		_veste(nome.trim_prefix("esp_"), [])
-		for d in ([Vector2(34, 0), Vector2(-30, 8), Vector2(6, -30)] if nome == "esp_salino" else [Vector2(36, 0)]):
-			_bicho("goblin", d, 8.0)
+		var sp := nome.trim_prefix("esp_")
+		var x: float = ESP_LONGE.get(sp, 34)
+		var volta: bool = Especial.de(sp).forma == "volta" and not sp in ["velados", "vultari"]
+		for d in ([Vector2(x, 0), Vector2(-30, 8), Vector2(6, -30)] if volta else [Vector2(x, 0), Vector2(x + 14, 12)] if sp in ["ribeirino", "glaciani", "lunari", "ferrugem", "umbrali", "dragon", "vultari"] else [Vector2(x, 0)]):
+			_bicho("goblin", d - Vector2(0, 2), 8.0)
 	elif has_method("_arma_" + nome):
 		await call("_arma_" + nome)
 	player.get_node("Camera2D").reset_smoothing()

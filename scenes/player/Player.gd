@@ -232,6 +232,7 @@ func body_center() -> Vector2:
 func _process(delta: float) -> void:
 	especial_left = maxf(0.0, especial_left - delta)
 	_guarda_left -= delta
+	_ligeiro_left -= delta
 	if dash_cooldown_left > 0.0:
 		dash_cooldown_left = maxf(0.0, dash_cooldown_left - delta)
 	if stamina_percentage < 100.0:
@@ -291,7 +292,7 @@ func _physics_process(delta: float) -> void:
 		var want_run := not swimming and run_toggled and _has_action("run")
 		_run_blend = move_toward(_run_blend, 1.0 if want_run else 0.0, delta / RUN_BLEND_TIME)
 		var running := _run_blend >= 0.5
-		var mult := lerpf(WALK_SPEED_MULT, RUN_SPEED_MULT, _run_blend) * passo_carga
+		var mult := lerpf(WALK_SPEED_MULT, RUN_SPEED_MULT, _run_blend) * passo_carga * (_ligeiro_mult if _ligeiro_left > 0.0 else 1.0)
 		velocity = _limit_water(input_dir * speed * mult * MoveConfig.SCALE * _water_speed(), delta)
 		_update_direction(input_dir)
 		_play_anim(_anim("swim" if swimming else ("run" if running else "walk")))
@@ -585,6 +586,8 @@ func take_damage(damage: float, from_enemy: Node) -> void:
 	if take_damage_filter.is_valid() and not take_damage_filter.call(damage):
 		return
 	if _guarda_left > 0.0:
+		if _guarda_devolve > 0.0 and from_enemy and from_enemy.has_method("sofre"):
+			from_enemy.sofre(damage * _guarda_devolve, self)
 		damage *= _guarda_mult
 	health -= maxf(0.0, damage - stat_total("defense") / 10.0)
 	health = maxf(0.0, health)
@@ -969,6 +972,9 @@ var especial_left := 0.0           # s até poder usar de novo
 var _impulso := Vector2.ZERO       # o corpo avança durante o golpe
 var _guarda_left := 0.0            # recebe só _guarda_mult do dano
 var _guarda_mult := 1.0
+var _guarda_devolve := 0.0         # parte do golpe que volta em quem bateu
+var _ligeiro_left := 0.0           # anda mais rápido por um tempo
+var _ligeiro_mult := 1.0
 var _magia_mult := 1.0             # preço do próximo feitiço
 
 func custo_magia() -> float:
@@ -998,6 +1004,7 @@ func _especial(e: Dictionary, dir: Vector2) -> void:
 	action_used.emit("especial")
 	_face_now(dir)
 	var anim := _anim("especial")
+	var bote := float(e.get("bote", ESPECIAL_BOTE))
 	var ate_acertar := SpriteLibrary.hit_time(sprite.sprite_frames, anim)
 	var resto := SpriteLibrary.duration(sprite.sprite_frames, anim) - ate_acertar
 	_play_anim(anim, true)
@@ -1006,25 +1013,100 @@ func _especial(e: Dictionary, dir: Vector2) -> void:
 	if e.has("guarda"):
 		_guarda_left = float(e.guarda.s)
 		_guarda_mult = float(e.guarda.mult)
-	var o := {"dir": dir, "alt": body_height * 0.5}
-	if e.has("cor"):
-		o.cor = Color(e.cor)
-	await get_tree().create_timer(maxf(0.0, ate_acertar - ESPECIAL_BOTE)).timeout
-	if not is_dead and is_attacking:
-		_impulso = dir * float(e.get("avanca", 0.0)) / ESPECIAL_BOTE
+		_guarda_devolve = float(e.guarda.get("devolve", 0.0))
+	await get_tree().create_timer(maxf(0.0, ate_acertar - bote)).timeout
+	if _livre_no_golpe():
+		if e.has("surge"):
+			dir = _surge(e, dir)
+		if e.has("isca"):
+			EspecialIsca.deixa(self, float(e.isca))
+			Efeitos.toca(self, str(e.efeito), _golpe(e, dir))
+			_pegou(e, dir, Especial.bate(self, e, dir, stat_total("attack")))      # acerta ao sair, não onde cai
+		_impulso = dir * float(e.get("avanca", 0.0)) / bote
+		if e.has("salta"):
+			_salta(float(e.salta), bote)
 		if e.has("gira"):
 			_gira(float(e.gira))
 			resto = maxf(resto, float(e.gira))
-	await get_tree().create_timer(ESPECIAL_BOTE).timeout
+	await get_tree().create_timer(bote).timeout
 	_impulso = Vector2.ZERO
-	if not is_dead and is_attacking:             # preso ou morto no meio: não acerta
-		Efeitos.toca(self, str(e.efeito), o)
-		if Especial.bate(self, e, dir, stat_total("attack")) > 0:
-			Efeitos.toca(self, "golpe_critico", {"dir": dir})
-			_magia_mult = float(e.get("magia", _magia_mult))
+	if _livre_no_golpe():                        # preso ou morto no meio: não acerta
+		if not e.has("isca"):
+			Efeitos.toca(self, str(e.efeito), _golpe(e, dir))
+			if e.has("tiro"):
+				EspecialTiro.solta(self, e, dir, stat_total("attack"), body_height * 0.5, _pegou.bind(e, dir, 1))
+			else:
+				_pegou(e, dir, Especial.bate(self, e, dir, stat_total("attack")))
+		if e.has("ligeiro"):
+			_ligeiro_left = float(e.ligeiro.s) + resto
+			_ligeiro_mult = float(e.ligeiro.mult)
+		if e.has("segura"):
+			await _segura(float(e.segura))
 	await get_tree().create_timer(resto).timeout
 	$SwordSound.pitch_scale = 1.0
 	is_attacking = false
+
+func _livre_no_golpe() -> bool:
+	return not is_dead and is_attacking
+
+func _golpe(e: Dictionary, dir: Vector2) -> Dictionary:
+	var o := {"dir": dir, "alt": body_height * 0.5}
+	if e.has("cor"):
+		o.cor = ElementConfig.color(element) if e.cor == "elemento" else Color(e.cor)
+	return o
+
+# O golpe pegou n: o impacto de crítico e o que ele devolve a quem bateu
+func _pegou(e: Dictionary, dir: Vector2, n: int) -> void:
+	if n <= 0 or is_dead:
+		return
+	Efeitos.toca(self, "golpe_critico", {"dir": dir})
+	_magia_mult = float(e.get("magia", _magia_mult))
+	if e.has("cura"):
+		var volta := stat_total("attack") * Especial.mult(self, e) * float(e.cura) * (float(e.noite) if Especial.noite() else 1.0)
+		health = minf(max_health, health + volta)
+		health_changed.emit(health, max_health)
+		Efeitos.toca(self, "esp_cura", {"alt": body_height * 0.5})
+
+# Some e aparece atrás do primeiro que estiver na frente, virado para ele
+func _surge(e: Dictionary, dir: Vector2) -> Vector2:
+	var perto := Especial.alvos(self, e, dir, float(e.surge))
+	if perto.is_empty():
+		return dir
+	perto.sort_custom(func(a, b): return global_position.distance_squared_to(a.global_position) < global_position.distance_squared_to(b.global_position))
+	var alvo: Node2D = perto[0]
+	var nav := NavService.em(get_tree(), global_position)
+	for lado in [dir, dir.orthogonal(), -dir.orthogonal()]:
+		var p: Vector2 = alvo.global_position + lado * 20.0
+		if test_move(Transform2D(0.0, p), Vector2.ZERO) or not _water_allowed(Water.depth_at(self, p)) \
+				or (nav and nav.covers(p) and not nav.clear_line(alvo.global_position, p)):
+			continue
+		Efeitos.toca(self, "sombra_some", {"alt": body_height * 0.5})
+		global_position = p
+		Efeitos.toca(self, "sombra_some", {"alt": body_height * 0.2, "forca": 0.35})
+		var novo := p.direction_to(alvo.global_position)
+		_face_now(novo)
+		_play_anim(_anim("especial"))
+		return novo
+	return dir
+
+# O corpo sobe e desce durante o bote (a sombra fica no chão)
+func _salta(px: float, s: float) -> void:
+	var base := sprite.position.y
+	create_tween().tween_method(func(k: float): sprite.position.y = base - roundf(sin(k * PI) * px), 0.0, 1.0, s)
+
+# Fica na pose do golpe por s segundos
+func _segura(s: float) -> void:
+	var q := sprite.frame
+	var falta := s
+	while falta > 0.0 and _livre_no_golpe():
+		if not is_noc:
+			sprite.pause()
+			sprite.frame = q
+		await get_tree().process_frame
+		falta -= get_process_delta_time()
+	if _livre_no_golpe():
+		sprite.play()
+		Efeitos.toca(self, "rocha_solta", {"alt": body_height * 0.5})
 
 # Uma volta completa, passando pelas 8 direções
 func _gira(s: float) -> void:

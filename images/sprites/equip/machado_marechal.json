@@ -446,6 +446,126 @@
    "frames": 4,
    "fps": 15,
    "loop": false
+  },
+  "especial_down": {
+   "row": 61,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_down_left": {
+   "row": 62,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_left": {
+   "row": 63,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_up_left": {
+   "row": 64,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_up": {
+   "row": 65,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_up_right": {
+   "row": 66,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_right": {
+   "row": 67,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
+  },
+  "especial_down_right": {
+   "row": 68,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "times": [
+    0.7,
+    2.0,
+    0.4,
+    1.9,
+    0.9,
+    0.8
+   ],
+   "hit": 3
   }
  },
  "generated_by": "tools/sprites/chibi.py",

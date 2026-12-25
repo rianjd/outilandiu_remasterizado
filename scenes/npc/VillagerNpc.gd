@@ -409,9 +409,12 @@ func _walk(delta: float) -> void:
 func _walk_status(delta: float, speed: float, anim: String) -> int:
 	if _path.is_empty():
 		return NavAgent.ARRIVED
+	if estados.passo() <= 0.0:
+		_play("idle")
+		return NavAgent.WAITING
 	var before := position
 	var v := _path[0] - position
-	var st := mover.follow(delta, speed)
+	var st := mover.follow(delta, speed * estados.passo())
 	if st == NavAgent.WAITING:
 		_play("idle")
 		return st
@@ -825,6 +828,7 @@ func take_hit(damage: float, from: Node, empurra := 8.0) -> void:
 	if not can_be_hit():
 		return
 	var by_player: bool = from == null or from == manager.player
+	damage = estados.apanha(damage)
 	var essential := _perde(damage)
 	_hurt_left = 0.35
 	Efeitos.acerto(self, from, damage / maxf(_max_hp(), 1.0), state.health <= 0.0)
@@ -1050,6 +1054,9 @@ func _guard_step(delta: float) -> bool:
 		mover.priority = 0
 		_go_to(_fight_home)
 		return false
+	if estados.marca("cego") or estados.marca("vaga"):   # não acha quem procura
+		_play("idle")
+		return true
 	var tp: Vector2 = t.global_position
 	var d := position.distance_to(tp)
 	_face(tp)

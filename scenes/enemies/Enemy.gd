@@ -133,8 +133,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		_wander(delta)
 
-	velocity = Water.limit_velocity(self, velocity, delta, _on_land)   # inimigos não entram na água
+	if estados.marca("vaga") and not is_attacking:      # sem rumo: anda para onde calhar
+		velocity = Vector2.from_angle(sin(Time.get_ticks_msec() * 0.004 + get_instance_id() % 97) * TAU) * move_speed
+	var solto := velocity
+	velocity = Water.limit_velocity(self, velocity * estados.passo(), delta, _on_land)   # inimigos não entram na água
 	move_and_slide()
+	if estados.passo() < 1.0 and get_slide_collision_count() == 0:
+		velocity = solto                  # o passeio guarda a velocidade: não encolhe a cada quadro
 	_play_move_anim()
 
 # ─── Movimento ────────────────────────────────────────────────────────────────
@@ -144,11 +149,13 @@ func _on_land(d: float) -> bool:
 
 # Jogador primeiro (se estiver no alcance); senão o NPC mais perto à vista.
 func _pick_target() -> Node2D:
-	if not player.is_dead and global_position.distance_to(player.global_position) < detection_range:
+	if _target_ok(player) and global_position.distance_to(player.global_position) < detection_range:
 		if target and target != player and _target_ok(target) \
 				and global_position.distance_to(target.global_position) < global_position.distance_to(player.global_position):
 			return target   # já brigando com um guarda/NPC mais perto: continua
 		return player
+	if estados.marca("cego") or estados.marca("vaga"):
+		return null
 	var best: Node2D = null
 	var best_d := detection_range * NPC_SIGHT
 	for n in get_tree().get_nodes_in_group("npcs"):
@@ -161,7 +168,7 @@ func _pick_target() -> Node2D:
 	return best
 
 func _target_ok(t) -> bool:
-	if t == null or not is_instance_valid(t):
+	if t == null or not is_instance_valid(t) or estados.marca("cego") or estados.marca("vaga"):
 		return false
 	if t == player:
 		return not player.is_dead and global_position.distance_to(player.global_position) < detection_range * 1.5
@@ -294,6 +301,7 @@ func take_damage(damage: float, from: Node = null, empurra := 10.0) -> void:
 	if from and from != player and is_instance_valid(from) and from.has_method("can_be_hit"):
 		target = from
 
+	damage = estados.apanha(damage)
 	health -= damage
 	health_bar.value = health
 	health_bar.visible = true

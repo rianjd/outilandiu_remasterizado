@@ -2,7 +2,7 @@ extends RefCounted
 class_name VillageConfig
 # Onde se nasce, em cada modo de jogo. Tudo vem de data/world/nascimentos.json: as
 # chances do "???", quem é jogável no Arcade, e o nome e o elemento de cada lugar
-# (quem nasce lá herda esse elemento).
+# (o povo de elemento livre herda o do lugar; ver "elementos" no arquivo).
 
 const FILE := "res://data/world/nascimentos.json"
 const MODO_PADRAO := "misterio"
@@ -38,8 +38,23 @@ static func element_of(village: String) -> String:
 static func display_name(village: String) -> String:
 	return dados().lugares.get(village, {}).get("nome", village.capitalize())
 
-static func nascimento(species: String, village: String) -> Dictionary:
-	return {"species": species, "village": village, "element": element_of(village)}
+# "livre", um elemento fixo do corpo, ou "" (povo sem elemento)
+static func elemento_do_povo(species: String) -> String:
+	for e in dados().elementos:
+		if species in dados().elementos[e]:
+			return e
+	return ""
+
+# O nome do elemento para mostrar; "" em quem não tem
+static func elemento_nome(species: String, element: String) -> String:
+	return "" if elemento_do_povo(species) == "" else ElementConfig.display_name(element)
+
+# elemento: o escolhido, só vale para povo de elemento livre
+static func nascimento(species: String, village: String, elemento := "") -> Dictionary:
+	var e := elemento_do_povo(species)
+	if e in ["livre", ""]:
+		e = elemento if e == "livre" and elemento in ElementConfig.all() else element_of(village)
+	return {"species": species, "village": village, "element": e}
 
 # "???": ninguém escolhe onde reencarna; sorteia uma linha da tabela pelas chances
 static func reincarnate(rng: RandomNumberGenerator = null) -> Dictionary:

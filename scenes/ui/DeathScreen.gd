@@ -250,7 +250,7 @@ func _roleta() -> void:
 	creator.confirmed.connect(_nasce)
 	creator.renasce(GameData.between_lives.nasce, DialogueHeranca.textos().tela.renascer)
 
-func _nasce(nome: String, _especie: String, _lugar: String, _roupa: String, look: Dictionary, _modo: String) -> void:
+func _nasce(nome: String, _especie: String, _lugar: String, _roupa: String, look: Dictionary, _modo: String, _elemento: String) -> void:
 	if GameData.between_lives.is_empty():
 		return
 	Rebirth.nasce(nome, look)

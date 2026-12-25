@@ -951,6 +951,24 @@ def pose_run8(i, rig=None):
             "arm_r": (55 * c, 22), "bob": 1.04 if i % 4 else 0.0, "lean": 12, "elbow": 50}
 
 
+LUZES = {"agua": ((92, 178, 214), (56, 128, 180), (214, 244, 250)), "resina": ((232, 158, 52), (180, 104, 36), (255, 224, 140)),
+         "gelo": ((168, 220, 238), (112, 172, 208), (244, 254, 255)), "lua": ((198, 200, 246), (138, 140, 210), (255, 255, 246)),
+         "fogo": ((240, 140, 52), (196, 78, 40), (255, 232, 150)), "sol": ((246, 214, 112), (210, 158, 62), (255, 252, 226)),
+         "po": ((246, 200, 226), (206, 140, 190), (255, 250, 230))}
+
+
+def luz(cor, r, mao=0, boca=False):
+    """Bola de luz do raio r: entre as mãos, na mão (1 ou -1) ou na boca."""
+    base, sombra, miolo = LUZES[cor]
+
+    def fn(rig):
+        hr = rig.o["head_r"]
+        c = add(rig.head_c, (0, -0.45 * hr, 1.1 * hr)) if boca else add(rig.hands[mao], (0, 0, 1.2)) if mao else add(_lerp(rig.hands[-1], rig.hands[1], 0.5), (0, 0, 1.4))
+        rig.ellipsoid(c, (r, r, r), (base, sombra), bias=2.6, outline=False, shade=False, group="fluxo")
+        rig.ellipsoid(c, (r * 0.55,) * 3, (miolo,) * 2, bias=3.2, outline=False, shade=False, group="fluxo2")
+    return fn
+
+
 def flux_glow(r):
     """Luz do Fluxo entre as mãos, do tamanho r."""
     def fn(rig):
@@ -1035,11 +1053,147 @@ ESPECIAL = {
         {"arm_r": (-30, 62), "arm_l": (-30, 62), "lean": -16, "bob": 0.6, "leg_l": 3.4, "leg_r": -2.6},
         {"arm_r": (-14, 52), "arm_l": (-14, 52), "lean": -20, "bob": 0.4, "leg_l": 3.2, "leg_r": -2.4},
         {"arm_r": (-4, 24), "arm_l": (-4, 24), "lean": -4, "bob": -0.2, "leg_l": 1.8, "leg_r": -1.4}],
+    "ribeirino": [  # jato d'água: junta a água na palma e empurra
+        {"arm_r": (-24, 20), "arm_l": (36, 18), "elbow": 45, "lean": -4, "bob": -0.6, "leg_l": 1.4, "leg_r": -1.4, "fx": [luz("agua", 0.9)]},
+        {"arm_r": (-54, 18), "arm_l": (62, 10), "elbow": 50, "lean": -14, "bob": -1.8, "leg_l": 2.2, "leg_r": -2.4, "knee_l": 0.8, "knee_r": 1.4, "twist": -34, "fx": [luz("agua", 1.8, mao=1)]},
+        {"arm_r": (70, 0), "arm_l": (-10, 30), "lean": 8, "bob": -0.8, "leg_l": 3.4, "leg_r": -2.6, "twist": 14, "fx": [luz("agua", 1.6, mao=1)]},
+        {"arm_r": (96, 0), "arm_l": (-40, 34), "lean": 14, "bob": -1.6, "leg_l": 4.2, "leg_r": -3.6, "knee_l": 1.6, "twist": 34, "ahead": {"arm_r": (96, -24)}, "fx": [luz("agua", 2.2, mao=1)]},
+        {"arm_r": (92, 4), "arm_l": (-34, 32), "lean": 10, "bob": -1.4, "leg_l": 4.0, "leg_r": -3.4, "knee_l": 1.4, "twist": 30, "ahead": {"arm_r": (92, -20)}, "fx": [luz("agua", 1.2, mao=1)]},
+        {"arm_r": (34, 12), "arm_l": (-8, 18), "lean": 3, "bob": -0.5, "leg_l": 2.0, "leg_r": -1.8, "twist": 8}],
+    "verdanos": [  # galhada no chão: ergue o corpo e crava os galhos
+        {"arm_r": (30, 40), "arm_l": (30, 40), "elbow": 20, "lean": -10, "bob": 0.4, "leg_l": 1.4, "leg_r": -1.2},
+        {"arm_r": (60, 62), "arm_l": (60, 62), "elbow": 20, "lean": -26, "bob": 0.8, "leg_l": 2.2, "leg_r": -1.8},
+        {"arm_r": (20, 50), "arm_l": (20, 50), "lean": 26, "bob": -1.0, "leg_l": 3.2, "leg_r": -2.4},
+        {"arm_r": (34, 30), "arm_l": (34, 30), "lean": 34, "bob": -3.6, "leg_l": 3.8, "leg_r": -3.0, "knee_l": 2.0, "knee_r": 1.0},
+        {"arm_r": (32, 32), "arm_l": (32, 32), "lean": 31, "bob": -3.4, "leg_l": 3.8, "leg_r": -3.0, "knee_l": 2.0, "knee_r": 1.0},
+        {"arm_r": (10, 22), "arm_l": (10, 22), "lean": 6, "bob": -1.0, "leg_l": 2.0, "leg_r": -1.6}],
+    "ambaro": [  # cuspe de resina: enche o peito e joga a cabeça à frente
+        {"arm_r": (-10, 26), "arm_l": (-10, 26), "elbow": 20, "lean": -8, "bob": 0.0, "leg_l": 1.2, "leg_r": -1.2},
+        {"arm_r": (-34, 46), "arm_l": (-34, 46), "elbow": 30, "lean": -24, "bob": -0.8, "leg_l": 2.0, "leg_r": -2.0, "knee_r": 1.0, "fx": [luz("resina", 1.0, boca=True)]},
+        {"arm_r": (-44, 34), "arm_l": (-44, 34), "lean": 12, "bob": -0.4, "leg_l": 2.8, "leg_r": -2.2, "fx": [luz("resina", 1.5, boca=True)]},
+        {"arm_r": (-62, 34), "arm_l": (-62, 34), "lean": 28, "bob": -0.8, "leg_l": 3.4, "leg_r": -2.8, "knee_l": 1.2, "fx": [luz("resina", 1.8, boca=True)]},
+        {"arm_r": (-50, 32), "arm_l": (-50, 32), "lean": 22, "bob": -0.8, "leg_l": 3.2, "leg_r": -2.6, "knee_l": 1.0},
+        {"arm_r": (-14, 20), "arm_l": (-14, 20), "lean": 6, "bob": -0.3, "leg_l": 1.6, "leg_r": -1.4}],
+    "cinzento": [  # salto da sombra: encolhe, some, e já corta por trás com as duas mãos
+        {"arm_r": (40, -10), "arm_l": (40, -10), "elbow": 40, "lean": 14, "bob": -1.4, "leg_l": 1.6, "leg_r": -1.6, "knee_l": 0.8},
+        {"arm_r": (58, -24), "arm_l": (58, -24), "elbow": 60, "lean": 30, "bob": -3.2, "leg_l": 2.0, "leg_r": -2.0, "knee_l": 2.2, "knee_r": 1.4},
+        {"arm_r": (-60, 50), "arm_l": (-60, 50), "lean": 20, "bob": 0.6, "leg_l": 3.0, "leg_r": -3.0},
+        {"arm_r": (80, -26), "arm_l": (80, -26), "lean": 24, "bob": -1.6, "leg_l": 4.2, "leg_r": -3.6, "knee_l": 1.8},
+        {"arm_r": (60, -34), "arm_l": (60, -34), "lean": 20, "bob": -1.6, "leg_l": 4.0, "leg_r": -3.4, "knee_l": 1.6},
+        {"arm_r": (20, 10), "arm_l": (20, 10), "lean": 8, "bob": -0.6, "leg_l": 1.8, "leg_r": -1.6}],
+    "glaciani": [  # sopro de gelo: puxa o ar com os braços abertos e sopra com as mãos em volta da boca
+        {"arm_r": (0, 50), "arm_l": (0, 50), "elbow": 10, "lean": -8, "bob": 0.2, "leg_l": 1.4, "leg_r": -1.2},
+        {"arm_r": (-20, 76), "arm_l": (-20, 76), "elbow": 10, "lean": -20, "bob": 0.4, "leg_l": 2.2, "leg_r": -2.0, "fx": [luz("gelo", 0.8, boca=True)]},
+        {"arm_r": (80, -10), "arm_l": (80, -10), "elbow": 50, "lean": 6, "bob": -0.6, "leg_l": 3.0, "leg_r": -2.4, "fx": [luz("gelo", 1.4, boca=True)]},
+        {"arm_r": (96, -14), "arm_l": (96, -14), "elbow": 40, "lean": 20, "bob": -1.2, "leg_l": 3.8, "leg_r": -3.2, "knee_l": 1.4, "fx": [luz("gelo", 2.0, boca=True)]},
+        {"arm_r": (92, -10), "arm_l": (92, -10), "elbow": 40, "lean": 17, "bob": -1.2, "leg_l": 3.8, "leg_r": -3.2, "knee_l": 1.4, "fx": [luz("gelo", 1.3, boca=True)]},
+        {"arm_r": (30, 12), "arm_l": (30, 12), "elbow": 10, "lean": 5, "bob": -0.4, "leg_l": 1.8, "leg_r": -1.6}],
+    "ferano": [  # bote: quase deita no chão e salta com as garras na frente
+        {"arm_r": (20, 20), "arm_l": (20, 20), "elbow": 30, "lean": 20, "bob": -1.6, "leg_l": 1.6, "leg_r": -2.0, "knee_l": 1.0},
+        {"arm_r": (46, 22), "arm_l": (46, 22), "elbow": 30, "lean": 44, "bob": -3.8, "leg_l": 2.4, "leg_r": -2.8, "knee_l": 2.6, "knee_r": 1.6},
+        {"arm_r": (120, 26), "arm_l": (120, 26), "lean": 34, "bob": 1.0, "leg_l": -1.6, "leg_r": -4.4, "knee_r": 0.4},
+        {"arm_r": (74, -8), "arm_l": (74, -8), "lean": 40, "bob": -1.6, "leg_l": 4.2, "leg_r": -4.0, "knee_l": 1.8},
+        {"arm_r": (40, -16), "arm_l": (40, -16), "lean": 36, "bob": -2.0, "leg_l": 4.0, "leg_r": -3.6, "knee_l": 1.8},
+        {"arm_r": (14, 14), "arm_l": (14, 14), "lean": 14, "bob": -0.8, "leg_l": 2.0, "leg_r": -1.8}],
+    "lunari": [  # feixe da lua: ergue as mãos para o céu e desce a luz à frente
+        {"arm_r": (80, 18), "arm_l": (80, 18), "lean": -4, "bob": 0.2, "leg_l": 1.0, "leg_r": -1.0, "fx": [luz("lua", 1.0)]},
+        {"arm_r": (164, 14), "arm_l": (164, 14), "lean": -12, "bob": 0.8, "leg_l": 1.6, "leg_r": -1.6, "fx": [luz("lua", 2.4)]},
+        {"arm_r": (120, 0), "arm_l": (120, 0), "lean": 2, "bob": 0.0, "leg_l": 2.4, "leg_r": -2.0, "fx": [luz("lua", 2.0)]},
+        {"arm_r": (92, -8), "arm_l": (92, -8), "lean": 12, "bob": -1.0, "leg_l": 3.4, "leg_r": -3.0, "knee_l": 1.2, "fx": [luz("lua", 2.6)]},
+        {"arm_r": (90, -4), "arm_l": (90, -4), "lean": 10, "bob": -1.0, "leg_l": 3.4, "leg_r": -3.0, "knee_l": 1.2, "fx": [luz("lua", 1.6)]},
+        {"arm_r": (40, 10), "arm_l": (40, 10), "lean": 2, "bob": -0.3, "leg_l": 1.6, "leg_r": -1.4}],
+    "musgari": [  # nuvem de esporos: se encolhe apertando o corpo e se abre de uma vez
+        {"arm_r": (30, 0), "arm_l": (30, 0), "elbow": 40, "lean": 10, "bob": -1.2, "leg_l": 1.0, "leg_r": -1.0, "knee_l": 0.6, "knee_r": 0.6},
+        {"arm_r": (54, -30), "arm_l": (54, -30), "elbow": 70, "lean": 26, "bob": -3.4, "leg_l": 1.4, "leg_r": -1.4, "knee_l": 2.0, "knee_r": 2.0},
+        {"arm_r": (0, 60), "arm_l": (0, 60), "lean": -4, "bob": 0.4, "leg_l": 1.8, "leg_r": -1.8},
+        {"arm_r": (-10, 104), "arm_l": (-10, 104), "lean": -14, "bob": 1.0, "leg_l": 2.2, "leg_r": -2.2},
+        {"arm_r": (-10, 92), "arm_l": (-10, 92), "lean": -10, "bob": 0.6, "leg_l": 2.0, "leg_r": -2.0},
+        {"arm_r": (0, 34), "arm_l": (0, 34), "lean": -2, "bob": 0.0, "leg_l": 1.2, "leg_r": -1.2}],
+    "marechal": [  # pisão: levanta o joelho alto, segura, e desce o pé
+        {"arm_r": (-20, 40), "arm_l": (-20, 40), "elbow": 20, "lean": -6, "bob": 0.0, "leg_l": (0.0, 0.0), "leg_r": (0.8, 1.6), "knee_r": 1.4},
+        {"arm_r": (-30, 74), "arm_l": (-30, 74), "elbow": 20, "lean": -18, "bob": 0.6, "leg_l": (-0.6, 0.0), "leg_r": (2.8, 4.6), "knee_r": 2.6},
+        {"arm_r": (10, 56), "arm_l": (10, 56), "lean": 4, "bob": 0.4, "leg_l": (-1.4, 0.0), "leg_r": (3.4, 2.2), "knee_r": 1.8},
+        {"arm_r": (30, 60), "arm_l": (30, 60), "lean": 22, "bob": -2.8, "leg_l": (-2.8, 0.4), "leg_r": (3.6, -0.6), "knee_r": 2.0, "knee_l": 1.4},
+        {"arm_r": (26, 52), "arm_l": (26, 52), "lean": 19, "bob": -2.6, "leg_l": (-2.8, 0.4), "leg_r": (3.6, -0.5), "knee_r": 1.8, "knee_l": 1.2},
+        {"arm_r": (4, 26), "arm_l": (4, 26), "lean": 6, "bob": -0.8, "leg_l": (-1.4, 0.0), "leg_r": (1.8, 0.0)}],
+    "ignari": [  # a chama estoura: junta os punhos, cresce e explode para os lados
+        {"arm_r": (50, -10), "arm_l": (50, -10), "elbow": 50, "lean": 8, "bob": -1.0, "leg_l": 1.4, "leg_r": -1.4, "knee_l": 0.6, "knee_r": 0.6, "fx": [luz("fogo", 1.0)]},
+        {"arm_r": (60, -30), "arm_l": (60, -30), "elbow": 70, "lean": 22, "bob": -3.0, "leg_l": 2.0, "leg_r": -2.0, "knee_l": 1.8, "knee_r": 1.8, "fx": [luz("fogo", 2.2)]},
+        {"arm_r": (20, 60), "arm_l": (20, 60), "lean": 0, "bob": -0.4, "leg_l": 2.4, "leg_r": -2.4},
+        {"arm_r": (-20, 86), "arm_l": (-20, 86), "elbow": -10, "lean": -18, "bob": 0.6, "leg_l": 3.0, "leg_r": -3.0},
+        {"arm_r": (-20, 78), "arm_l": (-20, 78), "lean": -14, "bob": 0.2, "leg_l": 2.8, "leg_r": -2.8},
+        {"arm_r": (-4, 30), "arm_l": (-4, 30), "lean": -3, "bob": -0.2, "leg_l": 1.6, "leg_r": -1.6}],
+    "ferrugem": [  # vapor: trava o corpo, prende a pressão e se inclina soltando tudo
+        {"arm_r": (10, 26), "arm_l": (10, 26), "elbow": 50, "lean": -4, "bob": -0.8, "leg_l": 1.6, "leg_r": -1.4},
+        {"arm_r": (20, 34), "arm_l": (20, 34), "elbow": 80, "lean": -14, "bob": -2.2, "leg_l": 2.4, "leg_r": -2.2, "knee_l": 1.2, "knee_r": 1.4},
+        {"arm_r": (-20, 40), "arm_l": (-20, 40), "elbow": 30, "lean": 12, "bob": -1.2, "leg_l": 3.2, "leg_r": -2.6},
+        {"arm_r": (-46, 44), "arm_l": (-46, 44), "elbow": 10, "lean": 22, "bob": -1.6, "leg_l": 4.0, "leg_r": -3.6, "knee_l": 1.6},
+        {"arm_r": (-42, 42), "arm_l": (-42, 42), "elbow": 10, "lean": 19, "bob": -1.4, "leg_l": 3.8, "leg_r": -3.4, "knee_l": 1.5},
+        {"arm_r": (-10, 22), "arm_l": (-10, 22), "elbow": 10, "lean": 8, "bob": -0.5, "leg_l": 1.8, "leg_r": -1.6}],
+    "umbrali": [  # cacos: chama os pedaços com o braço atrás e varre a mão à frente
+        {"arm_r": (-10, 50), "arm_l": (20, 20), "lean": -4, "bob": 0.0, "leg_l": 1.4, "leg_r": -1.2, "twist": -16},
+        {"arm_r": (-40, 92), "arm_l": (40, 14), "elbow": 10, "lean": -14, "bob": -0.6, "leg_l": 2.2, "leg_r": -2.0, "knee_r": 1.0, "twist": -40},
+        {"arm_r": (60, 50), "arm_l": (0, 26), "lean": 6, "bob": -0.6, "leg_l": 3.0, "leg_r": -2.4, "twist": 20},
+        {"arm_r": (100, 0), "arm_l": (-40, 40), "lean": 14, "bob": -1.2, "leg_l": 4.0, "leg_r": -3.4, "knee_l": 1.4, "twist": 48, "ahead": {"arm_r": (100, -30)}},
+        {"arm_r": (92, -6), "arm_l": (-34, 36), "lean": 11, "bob": -1.0, "leg_l": 3.8, "leg_r": -3.2, "knee_l": 1.2, "twist": 42, "ahead": {"arm_r": (92, -34)}},
+        {"arm_r": (36, 14), "arm_l": (-8, 20), "lean": 3, "bob": -0.4, "leg_l": 1.8, "leg_r": -1.6, "twist": 10}],
+    "pedrino": [  # vira rocha: bate os punhos no peito e se fecha
+        {"arm_r": (40, 30), "arm_l": (40, 30), "elbow": 20, "lean": -6, "bob": 0.0, "leg_l": 1.2, "leg_r": -1.2},
+        {"arm_r": (60, 60), "arm_l": (60, 60), "elbow": 30, "lean": -16, "bob": 0.4, "leg_l": 1.8, "leg_r": -1.8},
+        {"arm_r": (60, -10), "arm_l": (60, -10), "elbow": 50, "lean": 14, "bob": -2.0, "leg_l": 1.6, "leg_r": -1.6, "knee_l": 1.4, "knee_r": 1.4},
+        {"arm_r": (58, -36), "arm_l": (58, -36), "elbow": 80, "lean": 34, "bob": -4.4, "leg_l": 1.4, "leg_r": -1.4, "knee_l": 2.8, "knee_r": 2.8},
+        {"arm_r": (58, -36), "arm_l": (58, -36), "elbow": 80, "lean": 33, "bob": -4.2, "leg_l": 1.4, "leg_r": -1.4, "knee_l": 2.8, "knee_r": 2.8},
+        {"arm_r": (30, 10), "arm_l": (30, 10), "elbow": 30, "lean": 10, "bob": -1.6, "leg_l": 1.2, "leg_r": -1.2, "knee_l": 0.8, "knee_r": 0.8}],
+    "aurino": [  # clarão: junta as mãos no peito, sobe na ponta do pé e abre
+        {"arm_r": (60, -16), "arm_l": (60, -16), "elbow": 60, "lean": 4, "bob": -0.6, "leg_l": 0.8, "leg_r": -0.8, "fx": [luz("sol", 0.9)]},
+        {"arm_r": (70, -24), "arm_l": (70, -24), "elbow": 70, "lean": 16, "bob": -1.8, "leg_l": 1.2, "leg_r": -1.2, "knee_l": 1.0, "knee_r": 1.0, "fx": [luz("sol", 2.0)]},
+        {"arm_r": (90, 40), "arm_l": (90, 40), "lean": -6, "bob": 0.8, "leg_l": 1.0, "leg_r": -1.0, "fx": [luz("sol", 1.4)]},
+        {"arm_r": (60, 116), "arm_l": (60, 116), "lean": -14, "bob": 1.4, "leg_l": 1.2, "leg_r": -1.2},
+        {"arm_r": (50, 104), "arm_l": (50, 104), "lean": -11, "bob": 1.0, "leg_l": 1.2, "leg_r": -1.2},
+        {"arm_r": (10, 40), "arm_l": (10, 40), "lean": -2, "bob": 0.2, "leg_l": 0.8, "leg_r": -0.8}],
+    "brennan": [  # arremesso do fardo: puxa das costas por cima do ombro e lança com as duas mãos
+        {"arm_r": (120, 24), "arm_l": (120, 24), "elbow": 60, "lean": -4, "bob": -0.4, "leg_l": 1.4, "leg_r": -1.2},
+        {"arm_r": (190, 18), "arm_l": (190, 18), "elbow": 50, "lean": -24, "bob": -0.8, "leg_l": 2.4, "leg_r": -2.2, "knee_r": 1.4},
+        {"arm_r": (140, 6), "arm_l": (140, 6), "lean": 6, "bob": 0.0, "leg_l": 3.2, "leg_r": -2.4},
+        {"arm_r": (88, 0), "arm_l": (88, 0), "sem_fardo": True, "lean": 28, "bob": -1.4, "leg_l": 4.2, "leg_r": -3.4, "knee_l": 1.8},
+        {"arm_r": (64, 2), "arm_l": (64, 2), "sem_fardo": True, "lean": 30, "bob": -1.6, "leg_l": 4.0, "leg_r": -3.2, "knee_l": 1.8},
+        {"arm_r": (20, 14), "arm_l": (20, 14), "sem_fardo": True, "lean": 10, "bob": -0.6, "leg_l": 1.8, "leg_r": -1.6}],
+    "velados": [  # deixa o véu: cruza os braços puxando o pano e solta para trás
+        {"arm_r": (50, -20), "arm_l": (50, -20), "elbow": 40, "lean": 6, "bob": -0.6, "leg_l": 1.2, "leg_r": -1.4},
+        {"arm_r": (70, -44), "arm_l": (70, -44), "elbow": 60, "lean": 18, "bob": -2.4, "leg_l": 2.2, "leg_r": -2.2, "knee_l": 1.6, "knee_r": 1.0},
+        {"arm_r": (30, 60), "arm_l": (30, 60), "lean": -14, "bob": 1.0, "leg_l": 2.6, "leg_r": -1.0},
+        {"arm_r": (54, 84), "arm_l": (54, 84), "lean": -22, "bob": -0.8, "leg_l": 3.6, "leg_r": -2.6, "knee_r": 1.6},
+        {"arm_r": (44, 70), "arm_l": (44, 70), "lean": -16, "bob": -1.0, "leg_l": 3.2, "leg_r": -2.4, "knee_r": 1.4},
+        {"arm_r": (10, 26), "arm_l": (10, 26), "lean": -4, "bob": -0.4, "leg_l": 1.6, "leg_r": -1.4}],
+    "sibilantes": [  # bote com as presas: o tronco recua enrolado e se lança inteiro
+        {"arm_r": (-24, 26), "arm_l": (-24, 26), "lean": -12, "bob": -0.6},
+        {"arm_r": (-46, 40), "arm_l": (-46, 40), "elbow": 20, "lean": -32, "bob": -1.4},
+        {"arm_r": (-54, 34), "arm_l": (-54, 34), "lean": 22, "bob": 0.4},
+        {"arm_r": (-66, 34), "arm_l": (-66, 34), "lean": 48, "bob": -0.6},
+        {"arm_r": (-58, 32), "arm_l": (-58, 32), "lean": 42, "bob": -0.6},
+        {"arm_r": (-14, 20), "arm_l": (-14, 20), "lean": 12, "bob": 0.0}],
+    "vultari": [  # mergulho: abre as asas no alto, fecha e cai de pés na frente
+        {"arm_r": (-10, 70), "arm_l": (-10, 70), "lean": 4, "bob": -1.4, "leg_l": (0.6, 0.0), "leg_r": (-0.8, 0.0), "knee_l": 0.8, "knee_r": 0.8},
+        {"arm_r": (-10, 128), "arm_l": (-10, 128), "lean": -6, "bob": 1.0, "leg_l": (-0.8, 0.8), "leg_r": (-1.4, 1.2), "knee_l": 0.6, "knee_r": 0.6},
+        {"arm_r": (-70, 40), "arm_l": (-70, 40), "lean": 24, "bob": 0.6, "leg_l": (1.8, 1.4), "leg_r": (2.4, 1.8), "knee_l": 0.8, "knee_r": 0.8},
+        {"arm_r": (-24, 84), "arm_l": (-24, 84), "lean": -4, "bob": -2.8, "leg_l": (3.0, -0.2), "leg_r": (1.6, -0.2), "knee_l": 2.0, "knee_r": 2.0},
+        {"arm_r": (-20, 74), "arm_l": (-20, 74), "lean": 4, "bob": -2.4, "leg_l": (2.8, -0.2), "leg_r": (1.4, -0.2), "knee_l": 1.8, "knee_r": 1.8},
+        {"arm_r": (-10, 36), "arm_l": (-10, 36), "lean": 6, "bob": -0.8, "leg_l": (1.2, 0.0), "leg_r": (-0.4, 0.0), "knee_l": 0.6}],
+    "fairy": [  # pó de encanto: junta as mãos sob o queixo, rodopia e solta o pó
+        {"arm_r": (60, -14), "arm_l": (60, -14), "elbow": 60, "lean": 4, "hover_bob": 0.2, "leg_l": (-0.4, 0.4), "leg_r": (-0.8, 0.5), "flap": 28, "flap_prev": 0, "fx": [luz("po", 0.9)]},
+        {"arm_r": (76, -22), "arm_l": (76, -22), "elbow": 70, "lean": 12, "hover_bob": -0.6, "leg_l": (-0.8, 0.8), "leg_r": (-1.2, 1.0), "knee_l": 0.8, "knee_r": 0.8, "flap": 44, "flap_prev": 28, "fx": [luz("po", 1.7)]},
+        {"arm_r": (60, 60), "arm_l": (60, 60), "lean": -6, "hover_bob": 1.4, "leg_l": (-0.6, 0.2), "leg_r": (-1.2, 0.2), "flap": 6, "flap_prev": 44},
+        {"arm_r": (20, 100), "arm_l": (20, 100), "lean": -14, "hover_bob": 2.2, "leg_l": (0.4, 0.0), "leg_r": (-0.6, 0.0), "flap": 0, "flap_prev": 20},
+        {"arm_r": (14, 88), "arm_l": (14, 88), "lean": -10, "hover_bob": 1.8, "leg_l": (0.2, 0.1), "leg_r": (-0.6, 0.1), "flap": 24, "flap_prev": 0},
+        {"arm_r": (6, 34), "arm_l": (6, 34), "lean": -2, "hover_bob": 0.8, "leg_l": (-0.2, 0.3), "leg_r": (-0.5, 0.3), "flap": 40, "flap_prev": 24}],
 }
 
 
 def pose_especial(sid):
-    return lambda i, rig=None: _planta(dict(ESPECIAL[sid][i], blade=GUARDA, staff=(0.12, 1.0, 0.1), tool=GUARDA))
+    def pose(i, rig=None):
+        p = dict(ESPECIAL[sid][i], blade=GUARDA, staff=(0.12, 1.0, 0.1), tool=GUARDA)
+        return _planta(p) if type(p.get("leg_l", 0) if "leg_l" in p else None) in (int, float) else p     # pé fora do chão ou sem perna: como está
+    return pose
 
 
 def pose_fly6(i, rig=None):
@@ -4306,6 +4460,8 @@ def poncho(rig, pose):
 
 def fardo(rig, pose):
     """Tenda enrolada, atravessada nas costas do quadril ao alto do ombro."""
+    if pose.get("sem_fardo"):                                   # acabou de arremessar
+        return
     o, pal, k = rig.o, rig.o["pal"], rig.o["peca"]
     y, z = o["shoulder"][1] - 0.4 + pose.get("bob", 0.0), -o["torso"][2] - 2.0
     b = 3.2 if rig.facing_cam((0, 0, -1)) > 0 else -2.0
@@ -4954,6 +5110,17 @@ def body_id(species, stage, element):
 
 for _sid in ESPECIAL:
     SPECIES[_sid]["especial"] = pose_especial(_sid)
+
+
+def pose_sopro_forte(i, rig):
+    """Especial do draco: o sopro do feitiço com o corpo todo, asas abertas segurando o tranco."""
+    p = pose_sopro((1, 4, 5, 6, 6, 7)[i], rig)
+    return dict(_planta(dict(p, lean=(-8, -24, 4, 26, 22, 6)[i], bob=(-0.4, -0.6, -0.6, -1.6, -1.4, -0.4)[i], leg_l=(1.4, 2.4, 3.2, 4.2, 4.0, 1.8)[i], leg_r=(-1.2, -2.2, -2.6, -3.6, -3.4, -1.6)[i],
+                         arm_l=((-10, 30), (-30, 60), (-40, 50), (-56, 56), (-50, 52), (-10, 26))[i], arm_r=((-10, 30), (-30, 60), (-40, 50), (-56, 56), (-50, 52), (-10, 26))[i])),
+                flap=(10, 34, 18, -6, 0, 10)[i])
+
+
+SPECIES["dragon"]["especial"] = pose_sopro_forte
 
 
 def species_actions(spec):
