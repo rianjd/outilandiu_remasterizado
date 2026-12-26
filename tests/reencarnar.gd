@@ -103,7 +103,7 @@ func misterio() -> void:
 	for i in 9:
 		await espera(0.4)
 		await foto("2_fluxo_%d" % i)
-	_check("queda: o corpo vira Fluxo", p.sprite.get_parent() is CanvasGroup)
+	_check("queda: o corpo vira Fluxo", p._caido.sprite.get_parent() is CanvasGroup and not p.sprite.visible)
 	SaveManager.save_game(p)      # salvar por outro caminho com o corpo no chão
 	_check("queda: salvar de novo não ressuscita ninguém", no_disco(0).between_lives.nasce == nasce)
 	w._autosave()

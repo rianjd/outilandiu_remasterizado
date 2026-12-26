@@ -7,7 +7,9 @@ class_name ChoppableTree
 #
 # A arte do pack é desenhada 1:1 no mundo (mesma densidade dos personagens; o
 # "res" do json permite outra), com a base do tronco na origem do nó (y-sort).
-# Sem folhas de animação: balanço, queda e rebrota são tweens.
+# Balanço e rebrota são tweens. O corte é no próprio desenho (tools/world/queda_grava.py): o talho que
+# cresce a cada machadada, o toco e a faixa da queda são da mesma árvore, para os dois lados. A faixa
+# (images/pack/queda/<variante>) abre em segundo plano na 1ª machadada e é solta quando a árvore some.
 
 const HITS := 3
 const REGROW_TIME := 90.0
@@ -15,8 +17,12 @@ const REACH := 22.0                  # distância da base do tronco
 const SHEET := "res://images/pack/trees.png"
 const META := "res://images/pack/trees.json"
 const DEFAULT_VARIANT := "green_tree2"
+const CORTE := "res://images/pack/trees_corte"
+const QUEDA := "res://images/pack/queda/"
+const SOMBRA_DEITADA := Color(0.1, 0.07, 0.14, 0.31)
 
 static var _variants := {}           # id -> dados do json
+static var _cortes := {}             # id -> toco, talhos, lado para onde sempre cai (0 = longe do machado)
 static var _res := 2.0
 static var _shadow_tex: Texture2D
 
@@ -25,6 +31,12 @@ var hits_left := HITS
 var felled_msec := -1                # quando caiu (o streaming guarda ao descarregar o chunk)
 var sprite: Sprite2D
 var _stump: Sprite2D
+var _talho: Sprite2D
+var _tomba: Sprite2D                 # a árvore caindo, e a sombra dela no chão
+var _tomba_sombra: Sprite2D
+var _pedida := false                 # a faixa da queda já está sendo aberta
+var _madeira := []                   # o que ainda vai cair dela: [[item, quantidade]]
+var _lado := 1                       # para onde ela cai
 var _shadow: Sprite2D
 var _body: StaticBody2D
 var _tween: Tween
@@ -45,14 +57,13 @@ func _ready() -> void:
 	_shadow.z_index = -1               # acima do chão, abaixo de tudo que anda
 	add_child(_shadow)
 
-	_stump = Sprite2D.new()
-	_stump.centered = false
-	_stump.scale = Vector2.ONE * k
-	if v.has("stump"):
-		_stump.texture = SheetCut.of(SHEET, v.stump.rect)
-		_stump.offset = -Vector2(float(v.stump.base[0]), float(v.stump.base[1]))
+	_stump = _peca()
+	_tomba_sombra = _peca()
+	_tomba_sombra.z_index = -1
+	_tomba = _peca()
+	_lado = int(_cortes[variant].cai) if int(_cortes[variant].cai) != 0 else 1
+	_mostra(_stump, _cortes[variant].toco[str(_lado)])
 	_stump.visible = false
-	add_child(_stump)
 
 	sprite = Sprite2D.new()
 	sprite.centered = false
@@ -61,6 +72,9 @@ func _ready() -> void:
 	sprite.scale = Vector2.ONE * k
 	add_child(sprite)
 	AmbientFx.apply_to_sprite(sprite, float(v.canopy_y))
+	_talho = _peca()
+	_talho.reparent(sprite, false)
+	_talho.scale = Vector2.ONE
 
 	# tronco sólido: só onde ele toca o chão, para passar por trás da copa
 	_body = StaticBody2D.new()
@@ -95,6 +109,9 @@ func _pegada() -> Array:
 
 func _exit_tree() -> void:
 	_set_nav(false)
+	_entrega()                 # saiu de perto no meio da queda: a madeira cai do mesmo jeito
+	if _pedida:
+		_faixa()
 
 # ─── Arte ─────────────────────────────────────────────────────────────────────
 
@@ -105,6 +122,23 @@ static func _load_meta() -> void:
 	_res = float(j.get("res", 2))
 	for v in j.variants:
 		_variants[str(v.id)] = v
+	_cortes = (load(CORTE + ".json") as JSON).data
+
+func _peca() -> Sprite2D:
+	var s := Sprite2D.new()
+	s.centered = false
+	s.region_enabled = true
+	s.texture = load(CORTE + ".png")
+	s.scale = Vector2.ONE / _res
+	s.visible = false
+	add_child(s)
+	return s
+
+# p: [x, y, largura, altura, pé x, pé y] na folha
+func _mostra(s: Sprite2D, p: Array) -> void:
+	s.region_rect = Rect2(p[0], p[1], p[2], p[3])
+	s.offset = -Vector2(p[4], p[5])
+	s.visible = true
 
 static func variant_ids() -> Array:
 	_load_meta()
@@ -140,6 +174,7 @@ func _show_standing() -> void:
 	sprite.scale = Vector2.ONE / _res
 	_shadow.visible = true
 	_stump.visible = false
+	_talho.visible = false
 	AmbientFx.apply_to_sprite(sprite, float(_variants[variant].canopy_y))
 
 func _show_stump() -> void:
@@ -147,6 +182,9 @@ func _show_stump() -> void:
 	_shadow.visible = false
 	_stump.visible = true
 	AmbientFx.remove_from_sprite(sprite)
+	for p in [_tomba, _tomba_sombra]:
+		p.visible = false
+		p.texture = null               # solta a faixa
 
 # ─── Interação ────────────────────────────────────────────────────────────────
 
@@ -164,6 +202,8 @@ func chop_hit(player: Node2D) -> void:
 	if not is_standing():
 		return
 	hits_left -= 1
+	if not _pedida and hits_left > 0:
+		_pedida = ResourceLoader.load_threaded_request(QUEDA + variant + ".png") == OK
 	_chips()
 	_leaves(6)
 	var side := signf(position.x - player.position.x)
@@ -171,37 +211,84 @@ func chop_hit(player: Node2D) -> void:
 		side = 1.0
 	Efeitos.toca(self, "machadada", {"dir": Vector2(side, 0), "alt": 8.0, "alvo": player})
 	if hits_left > 0:
+		_lado = int(_cortes[variant].cai) if int(_cortes[variant].cai) != 0 else int(side)
+		_mostra(_talho, _cortes[variant].talho[str(_lado)][HITS - 1 - hits_left])
 		# balança para longe do machado e volta
 		var t := _new_tween()
-		t.tween_property(sprite, "rotation", 0.07 * side, 0.07)
-		t.tween_property(sprite, "rotation", -0.04 * side, 0.12)
-		t.tween_property(sprite, "rotation", 0.015 * side, 0.1)
+		t.tween_property(sprite, "rotation", 0.035 * side, 0.07)
+		t.tween_property(sprite, "rotation", -0.02 * side, 0.12)
+		t.tween_property(sprite, "rotation", 0.008 * side, 0.1)
 		t.tween_property(sprite, "rotation", 0.0, 0.1)
 		return
-	_fall(side)
+	_madeira = Drops.cai(variant)
+	_lado = int(_cortes[variant].cai) if int(_cortes[variant].cai) != 0 else int(side)
+	_fall()
 	PlayerLog.add("arvore")
 	felled_msec = Time.get_ticks_msec()
 	_set_solid(false)
-	var world := get_tree().get_first_node_in_group("world")
-	for c in Drops.cai(variant):
-		if world and world.has_method("spawn_drop"):
-			world.spawn_drop(position + Vector2(randf_range(-12, 12), randf_range(4, 10)), c[0], c[1])
-		elif player.has_method("collect_item"):
-			player.collect_item(c[0], c[1])
 	get_tree().create_timer(REGROW_TIME).timeout.connect(_regrow)
 
-# Tomba para o lado oposto ao jogador, some e deixa o toco
-func _fall(side: float) -> void:
+# Estala no talho, tomba longe do machado, bate, fica um instante no chão e se desfaz em madeira
+func _fall() -> void:
 	AmbientFx.remove_from_sprite(sprite)
-	_stump.visible = true
-	_shadow.visible = false
+	var quadros: Array = (load(QUEDA + variant + ".json") as JSON).data[str(_lado)]
+	_tomba.texture = _faixa()
+	_tomba_sombra.texture = _tomba.texture
+	sprite.visible = false
+	_mostra(_stump, _cortes[variant].toco[str(_lado)])
+	move_child(_stump, _tomba.get_index())
 	var t := _new_tween()
-	t.tween_property(sprite, "rotation", side * PI * 0.5, 0.85).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	t.tween_callback(_leaves.bind(14))
-	var meio := float(_variants[variant].base[1]) / _res * 0.5      # metade da altura: o meio da árvore deitada
-	t.tween_callback(func(): Efeitos.toca(self, "arvore_cai", {"em": global_position + Vector2(side * meio, 1), "dir": Vector2.DOWN}))
-	t.tween_property(sprite, "modulate:a", 0.0, 0.35)
+	for q in quadros:
+		t.tween_callback(_quadro.bind(q))
+		t.tween_interval(q[0])
 	t.tween_callback(_show_stump)
+
+func _faixa() -> Texture2D:
+	var f := QUEDA + variant + ".png"
+	var tex: Texture2D = ResourceLoader.load_threaded_get(f) if _pedida else load(f)
+	_pedida = false
+	return tex
+
+# q: [segundos, marca, quanto já deitou, pedaço da faixa]
+func _quadro(q: Array) -> void:
+	var p: Array = q[3]
+	var deitou := float(q[2])
+	_mostra(_tomba, p)
+	_mostra(_tomba_sombra, p)
+	_tomba_sombra.scale.y = (0.25 + 0.75 * deitou) / _res
+	_tomba_sombra.position.y = 4.0
+	_tomba_sombra.modulate = Color(SOMBRA_DEITADA, SOMBRA_DEITADA.a * deitou)
+	_shadow.modulate.a = 1.0 - deitou
+	_shadow.position.x = (float(p[2]) * 0.5 - float(p[4])) / _res
+	if deitou > 0.0:
+		move_child(_stump, -1)         # deitada, a boca do tronco encosta atrás do toco
+	var folha := str(_variants[variant].leaf)
+	var meio := global_position + Vector2(_shadow.position.x, 1.0)
+	match str(q[1]):
+		"estala":
+			Efeitos.toca(self, "arvore_estala", {"dir": Vector2(_lado, 0), "alt": float(_cortes[variant].alto) / _res})
+			_leaves(8)
+		"bate":
+			Efeitos.toca(self, "arvore_cai", {"em": meio + Vector2(0, maxf(4.0, (float(p[3]) - float(p[5])) * 0.55) / _res), "dir": Vector2.DOWN})      # na beira da copa
+			_folhas(folha, meio, 1.0)
+			if variant.begins_with("snow"):
+				Efeitos.toca(self, "neve_solta", {"em": meio})
+		"some":
+			_folhas(folha, meio, 0.5)
+			_entrega()
+
+func _folhas(folha: String, onde: Vector2, forca: float) -> void:
+	if folha != "":
+		Efeitos.toca(self, "folhas_voam", {"em": onde, "cor": Color(folha), "forca": forca, "alt": 6.0})
+
+# A madeira cai ao longo do tronco; onde não dá para pisar, no pé da árvore
+func _entrega() -> void:
+	var world := get_tree().get_first_node_in_group("world")
+	for c in _madeira:
+		var onde := position + Vector2(_lado * randf_range(12, 26), randf_range(3, 9))
+		if world and world.has_method("spawn_drop"):
+			world.spawn_drop(onde if world.is_walkable(onde) else position + Vector2(randf_range(-12, 12), randf_range(4, 10)), c[0], c[1])
+	_madeira = []
 
 # Chunk recarregado: a árvore volta como toco e rebrota no tempo que faltava
 func restore_felled(elapsed: float) -> void:
@@ -216,6 +303,9 @@ func restore_felled(elapsed: float) -> void:
 func _regrow() -> void:
 	if not is_inside_tree() or is_standing():
 		return
+	_talho.visible = false
+	_shadow.position.x = 0.0
+	_shadow.modulate.a = 1.0
 	sprite.visible = true
 	sprite.rotation = 0.0
 	sprite.modulate.a = 1.0

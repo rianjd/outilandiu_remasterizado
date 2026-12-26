@@ -27,11 +27,11 @@ var creator: Control
 var _tw: Tween
 
 # O jogador acabou de cair
-static func caiu(tree: SceneTree) -> void:
+static func caiu(tree: SceneTree, corpo: Queda) -> void:
 	var p: Player = tree.get_first_node_in_group("player")
 	Rebirth.morre(tree.get_first_node_in_group("world_memory"))
-	Fluxo.desfaz(p.sprite)
-	_abre(tree, QUEDA, ESCURECE, p.get_global_transform_with_canvas().origin)
+	Fluxo.desfaz(corpo.sprite if corpo else p.sprite)
+	_abre(tree, maxf(QUEDA, corpo.dura if corpo else 0.0), ESCURECE, p.get_global_transform_with_canvas().origin)
 
 # Continuar um jogo que parou entre uma vida e outra
 static func continua(tree: SceneTree) -> void:

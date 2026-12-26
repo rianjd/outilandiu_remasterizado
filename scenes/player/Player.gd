@@ -76,6 +76,7 @@ var _chr: SpriteLibrary.CharacterData
 # corpo na linha d'água (shaders/personagem.gdshader) e anel de ondinhas
 var water_depth: float = 1.0
 var _shadow := GroundShadow.new()
+var _caido: Queda                  # o corpo no chão, enquanto morto
 var _step_dist := 0.0          # distância andada desde a última pegada
 var _step_side := 1.0
 var _run_blend := 0.0          # 0 = andando, 1 = correndo (a troca é gradual)
@@ -615,6 +616,7 @@ func take_damage(damage: float, from_enemy: Node) -> void:
 	health = maxf(0.0, health)
 	health_changed.emit(health, max_health)
 	$HitSound.play()
+	Queda.pede(self, _chr.id)
 	var golpe := {"alt": body_height * 0.55, "forca": Efeitos.peso(from_enemy)}
 	if from_enemy is Node2D:
 		golpe.dir = (from_enemy as Node2D).global_position.direction_to(global_position)
@@ -677,12 +679,16 @@ func die() -> void:
 	_play_death()
 	died.emit()
 	if Rebirth.definitiva():      # no ??? ninguém volta: outra vida, no mesmo mundo
-		DeathScreen.caiu(get_tree())
+		DeathScreen.caiu(get_tree(), _caido)
 		return
 	get_tree().call_group("hud", "show_message", "Você morreu...", 2.5)
 
 	await get_tree().create_timer(3.0).timeout
 	position = spawn_position
+	if is_instance_valid(_caido):
+		_caido.queue_free()
+	sprite.visible = true
+	_shadow.visible = not flies()
 	sprite.modulate = Color.WHITE
 	sprite.rotation = 0.0
 	_play_anim(_anim("idle"), true)
@@ -1457,6 +1463,9 @@ func _flash_color(c: Color) -> void:
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.25)
 
 func _play_death() -> void:
+	for r in [_ripple_back, _ripple_front]:
+		r.line = 0.0
+	_caido = Queda.cai(self, _chr.id, direction)
 	if sprite.sprite_frames.has_animation("death"):
 		sprite.play("death")
 		return

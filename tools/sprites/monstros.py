@@ -10,7 +10,7 @@ import math
 
 import numpy as np
 
-from monstros_motor import Bicho, Luz, Vapor, giro, ik3
+from monstros_motor import Bicho, Luz, Vapor, depois, giro, ik3
 
 LADOS = (1, -1)
 
@@ -1282,6 +1282,72 @@ def coelho(b, p, c):
     b.move()
 
 
+def lobo(b, p, c):
+    """Peito fundo, cintura fina, perna comprida; juba no pescoço, sela escura nas costas e cauda cheia e baixa."""
+    pelo, sela, claro, s = c["pelo"], c["sela"], c["claro"], p["sobe"]
+    atras, quina = b.vista == "up", b.vista == "up_left"
+    if atras:                                                                    # de costas o corpo encurta: garupa larga na frente, o resto quase escondido por ela
+        b.prof = 0.20 + 0.22 * min(1.0, p["apaga"] * 1.4)                        # caído, volta a mostrar o comprimento
+        b.d = np.array([0, 1.0, b.prof])
+    if (b.ponta() or quina) and p["apaga"] > 0.4:                                # cai atravessado: de frente e de costas o corpo morto também mostra o flanco
+        g = (-1.2 if atras else -0.6 if quina else 1.05) * min(1.0, (p["apaga"] - 0.4) / 0.4)      # sempre com a barriga para quem olha: pata no chão, nunca para cima
+        b.mundo = depois(giro(0, g), b.mundo)
+        b.move()
+    if quina:                                                                    # na diagonal as patas do par se cobrem: abre a passada
+        p = dict(p, pes=[soma(pe(p, i), d) for i, d in enumerate(((0, 3.4, 0), (0, -1.6, 0), (0, 5.0, 0), (0, 0.6, 0)))])
+    inteiro(b, p, pelo, [(0, -13.5, 17.0, 5.6), (0, -8, 16.8, 5.8), (0, -2, 16.2, 6.0), (0, 4.5, 16.0, 6.8), (0, 9, 17.4, 6.2), (0, 12.5, 19.6, 4.9)] if atras else
+            [(0, -13.5, 17.4, 4.9), (0, -8, 17.4, 5.2), (0, -2, 17.0, 5.5), (0, 4.5, 16.6, 6.8), (0, 9, 18.6, 6.2), (0, 12.5, 21.6, 4.9)],
+            [(2.6, 6.4, 15, 4.4), (3.3, 6.6, 9.6, 2.5), (3.4, 6.2, 5.0, 1.6), (3.4, 6.8, 1.9, 1.5)],
+            [(3.6, -11.0, 15.4, 4.9), (4.6, -10.4, 10.4, 3.2), (4.7, -13.0, 6.2, 1.7), (4.7, -12.0, 1.9, 1.5)] if atras else
+            [(3.4, -10.4, 14.4, 5.4), (4.0, -9.8, 10.2, 3.6), (3.8, -11.4, 6.2, 1.7), (3.6, -10.8, 1.9, 1.3)] if quina else
+            [(2.7, -11.0, 16, 5.0), (3.4, -9.6, 10.6, 3.2), (3.7, -13.6, 6.2, 1.6), (3.7, -12.4, 1.9, 1.5)],
+            lambda r, z, h, m, i: b.massa((r, z + 1.3, h + 1.5), (1.6, 2.0, 1.4) if quina else (2.0, 2.7, 1.5), c["pata"], m, dt=1 if m != "corpo" else 0))
+    b.mancha([(0, -5, 22.4 + s, 4.6, 8.5, 3.0), (0, 4.5, 23.4 + s, 5.6, 7.0, 4.0)] if atras else [(0, -7, 23.4 + s, 6.0, 9.5, 4.4), (0, 4.5, 24.4 + s, 6.4, 7.0, 4.0)], sela)
+    b.mancha([(0, 6.5, 9.4 + s, 5.0, 6.5, 3.6), (0, -5, 11.4 + s, 4.0, 7.0, 1.6)], claro)
+    a, v = p["cauda"], p["varre"]                                                # cauda: levanta e varre
+    pt = [(0, -16.5, 18.4 + s, 2.0), (v * 1.5, -20.5, 16.4 + a * 3 + s, 2.9), (v * 3.5, -23.4, 12.0 + a * 9 + s, 3.1), (v * 5, -24.6, 7.6 + a * 15 + s, 1.0)]
+    if b.vista == "up":                                                          # de costas ela cai entre as pernas, sem passar do pé
+        pt = [(0, -17.5, 19.0 + s, 1.6), (0.4 + v * 2, -20.0, 15.6 + a * 3 + s, 2.3), (0.8 + v * 4, -20.6, 10.8 + a * 8 + s, 2.6), (1.0 + v * 6, -20.2, 6.0 + a * 13 + s, 0.9)]
+        b.mancha([(0, -18.0, 12.0 + s, 3.6, 5.0, 7.5)], pelo, 2)                 # o vão atrás da cauda, na sombra
+    b.cadeia(pt, pelo, "cauda", dt=-1 if atras else 0 if b.costas else 1, marcas=[(lambda u, h: u > 0.66, sela, 2)])
+    cab = list(p["cab"]) + [0] * (6 - len(p["cab"]))
+    if b.costas:                                                                 # de costas a cabeça iria parar em cima do corpo: leva-a mais baixa
+        cab = soma(cab, (0, -1.0, -3.6, 0, 0, 0) if atras else (0, -1.5, -3.4, 0, 0, 0))
+    b.move(*cab, eixo=(0, 9, 18))
+    b.cadeia([(0, 8.5, 18.0 + s, 6.2), (0, 12.0, 21.4 + s, 5.6), (0, 14.0, 24.0 + s, 4.4)], pelo, "juba")
+    b.mancha([(0, 15.0, 16.5 + s, 5.0, 4.6, 5.0)], claro, m="juba")
+    b.mancha([(0, 7.0, 26.0 + s, 5.0, 6.4, 3.6)], sela, m="juba")
+    b.massa((0, 16.6, 25.4 + s), (4.7, 4.6, 4.3), pelo, "cabeca", dt=-1 if b.vista == "up" else 0)
+    for l in LADOS:                                                             # bochecha peluda
+        b.osso((3.4 * l, 16.6, 24.4 + s), (4.9 * l, 14.2, 21.6 + s), 2.3, 0.8, claro if not b.costas else pelo, "cabeca")
+        k = 0.42 if longe(b, l) else 1
+        z = 1.8 if longe(b, l) else 0
+        b.osso((2.9 * l * k, 14.8 + z, 28.2 + s), ((3.7 + 1.6 * p["ouvido"]) * l * k, 13.8 + z - 1.8 * p["ouvido"], 32.6 - 0.7 * z - 2.6 * p["ouvido"] + s), 2.3, 0.7, pelo, f"orelha{l}", dt=-1 if l < 0 else 0)
+        if b.vista == "up":
+            b.osso((3.0 * l, 12.4, 27.4 + s), (4.4 * l, 12.0, 32.4 + s), 2.4, 0.6, sela, f"orelha{l}", dt=1)
+        if b.frente():
+            b.linha([(3.1 * l, 16.4, 28.8 + s), (3.5 * l, 15.8, 30.8 + s)], sela, 2, folga=9)
+    b.osso((0, 19.0, 24.2 + s), (0, 25.0, 23.0 + s), 2.9, 1.8, claro, "focinho", marcas=[(lambda u, h: h > 0.62, pelo, None)])
+    if p["boca"]:
+        b.osso((0, 19.0, 22.2 + s), (0, 23.6 - p["boca"], 21.4 - 2.6 * p["boca"] + s), 1.9, 1.1, claro, "queixo", dt=1)
+        b.linha([(0, 21.0, 21.4 + s), (0, 23.8, 21.4 - 0.8 * p["boca"] + s)], BOCA, 1, folga=9)
+    b.massa((0, 26.4, 23.7 + s), (1.3, 1.0, 1.1), PRETO, "nariz")
+    vivo = p["apaga"] < 0.5
+    if b.frente():
+        for l in LADOS:
+            b.px((2.5 * l, 20.4, 26.4 + s), c["olho"] if vivo else PRETO, 1, folga=9)
+            b.px((3.5 * l, 20.4, 27.4 + s), sela, 3, folga=9)
+            b.px((2.5 * l, 20.4, 27.4 + s), sela, 3, folga=9)
+        b.linha([(-0.9, 25.6, 21.4 + s), (0.9, 25.6, 21.4 + s)], PRETO, 2, folga=9)
+    else:
+        b.px((-4.2, 19.0, 26.4 + s), c["olho"] if vivo else PRETO, 1, folga=9)
+        b.px((-4.2, 19.0, 26.4 + s), PRETO, 2, dx=1, folga=9)
+        b.px((-4.2, 19.0, 27.4 + s), sela, 3, folga=9)
+        b.px((-4.2, 19.0, 27.4 + s), sela, 3, dx=1, folga=9)
+        b.linha([(-1.8, 25.0, 21.8 + s), (-2.6, 21.0, 21.8 + s)], PRETO, 2, folga=9)
+    b.move()
+
+
 # ─── Espécies e subespécies (dado) ───────────────────────────────────────────
 
 PARDO = ((168, 124, 88), (134, 92, 66), (101, 67, 56), (70, 47, 48))
@@ -1381,6 +1447,13 @@ ANIMAIS = {
         "pintado": dict(pelo=((206, 142, 92), (172, 108, 70), (126, 76, 60), (86, 52, 52)), claro=((242, 226, 190), (220, 196, 158), (172, 146, 124), (120, 100, 96)), galhada=((214, 190, 150), (176, 148, 118), (130, 104, 92), (90, 70, 72)))}),
     "coelho": dict(nome="Coelho", fn=coelho, prof=0.42, subs={
         "do mato": dict(pelo=((182, 156, 130), (146, 120, 102), (106, 86, 80), (74, 60, 62)), claro=((240, 230, 210), (216, 200, 178), (168, 150, 140), (120, 106, 106)), orelha=ROSA)}),
+    "lobo": dict(nome="Lobo", lugar="mata, mata escura, colinas, rocha, neve", bioma="forest", fn=lobo, prof=0.42, altura=30, garupa=(0, -11, 13), tomba=(4, 0, 0), lado=dict(pes=((0, 1, 0), (0, -0.5, 0), (-2.2, 3.6, 0), (0, -1.5, 0))), subs={
+        "cinza": dict(pelo=((172, 166, 158), (132, 126, 124), (94, 88, 96), (62, 56, 70)), sela=((112, 104, 108), (82, 74, 82), (60, 52, 64), (42, 36, 48)),
+                      claro=((226, 216, 196), (196, 184, 168), (148, 138, 134), (104, 94, 100)), pata=((206, 196, 178), (172, 162, 150), (126, 116, 118), (84, 76, 86)), olho=OLHO_AMAR),
+        "branco": dict(pelo=((240, 238, 226), (216, 216, 208), (170, 178, 186), (124, 134, 152)), sela=((212, 210, 204), (186, 188, 188), (146, 154, 166), (106, 114, 134)),
+                       claro=((246, 242, 230), (228, 224, 212), (184, 186, 188), (136, 142, 156)), pata=((236, 232, 220), (208, 208, 202), (162, 170, 180), (118, 126, 146)), olho=OLHO_AMAR),
+        "negro": dict(pelo=((134, 126, 142), (90, 82, 98), (63, 55, 72), (44, 37, 54)), sela=((102, 94, 114), (68, 60, 78), (50, 42, 60), (36, 30, 46)),
+                      claro=((158, 146, 150), (118, 107, 116), (82, 72, 86), (56, 48, 64)), pata=((122, 113, 128), (86, 77, 92), (61, 53, 69), (44, 37, 54)), olho=OLHO_AMAR)}),
     "galinha": dict(nome="Galinha", fn=galinha, prof=0.42, subs={
         "branca": dict(pena=((246, 238, 218), (226, 212, 188), (180, 162, 148), (130, 114, 114)), cauda=((224, 208, 184), (190, 170, 152), (144, 124, 120), (104, 88, 94)),
                        bico=((244, 200, 104), (224, 160, 66), (166, 108, 56)), crista=((222, 100, 82), (190, 62, 56), (134, 42, 50)))}),

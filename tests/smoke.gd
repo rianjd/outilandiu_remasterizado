@@ -748,6 +748,8 @@ func _run() -> void:
 				_check("machado aparece ao cortar", axe_on)
 			await get_tree().create_timer(0.5).timeout
 		_check("árvore derrubada", not tree.is_standing())
+		while not tree._madeira.is_empty():      # a madeira cai quando ela, já no chão, se desfaz
+			await get_tree().process_frame
 		for i in 3:
 			await get_tree().physics_frame
 		# a madeira cai no chão (ou já foi pega, se caiu em cima do jogador)

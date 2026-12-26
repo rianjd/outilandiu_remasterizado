@@ -186,3 +186,26 @@ static func pinta(body: AnimatedSprite2D, species: String, look: Dictionary) -> 
 		m.set_shader_parameter("cores", tab.size())
 		m.set_shader_parameter("de", de)
 		m.set_shader_parameter("para", para)
+
+# Cores que a folha da queda apaga ou desbota: [cor nela, cor de que saiu, para onde foi, quanto].
+# Quem tem a cor de origem trocada tem a apagada trocada junto; quem não tem fica com a da folha
+static func soma_tons(m: ShaderMaterial, listas: Array) -> void:
+	var n := int(m.get_shader_parameter("cores") if m.get_shader_parameter("cores") != null else 0)
+	if n == 0:
+		return
+	var de: PackedVector3Array = m.get_shader_parameter("de")
+	var para: PackedVector3Array = m.get_shader_parameter("para")
+	for tons in listas:
+		for t in tons:
+			var nova := _v3(Color(t[0]))
+			var era := range(n).filter(func(i): return de[i].distance_to(_v3(Color(t[1]))) < 0.004)
+			if n < MAX_CORES and not era.is_empty() and not range(n).any(func(i): return de[i].distance_to(nova) < 0.004):
+				de[n] = nova
+				para[n] = para[era[0]].lerp(_v3(Color(t[2])), float(t[3]))
+				n += 1
+	m.set_shader_parameter("cores", n)
+	m.set_shader_parameter("de", de)
+	m.set_shader_parameter("para", para)
+
+static func _v3(c: Color) -> Vector3:
+	return Vector3(c.r, c.g, c.b)
