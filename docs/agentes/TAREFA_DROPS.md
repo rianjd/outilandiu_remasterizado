@@ -35,3 +35,11 @@ Pontos da proposta: goblin e esqueleto soltam conforme o desenho sorteado; mater
 ## Etapas
 1. **Proposta, sem mexer no jogo:** uma prancha PNG que o usuário entenda de relance: cada dono (bicho, monstro, árvore, pedra, gente) com o desenho dele e os ícones do que solta, chance e quantidade em português simples. Junto, um arquivo curto com o que muda, o que depende de drop e as dúvidas de verdade (no máximo 3). **PARE para o OK do usuário.**
 2. Depois do OK: tabela, itens, carne, código e testes (`tests/DropsRegras.tscn`): todo dono solta só o que está na tabela, as chances batem em muitas rodadas, nada pedido por missão ficou sem origem. GIF curto do jogo real: caçar, cortar e saquear. **PARE de novo.**
+
+## Etapa 2 na `main` em 25/12 (feitos os itens 1 e 2)
+Revisada pelo coordenador; GIF `previas/drops/drops_jogo.gif`, esperando o OK do usuário. Falta, para o `codigo`:
+1. **Coisa de morador morto não se pega só de encostar.** Hoje o item no chão entra na mochila ao passar por cima, e isso conta como roubo sem querer. Com `de` preenchido, só pega com Espaço ("Pegar"), com teste.
+2. Trazer a `main` para a branch, rodar de novo `DropsRegras`, `CriaturasRegras` (falha antiga: "caçar não é matar monstro" só passa com `QUAL=caca`, porque o diário das partes anteriores não é limpo; limpar no teste) e Smoke.
+3. Os 15 ícones (`arte`): leite e as 14 partes do Fluxo. Sem ícone, o item não cai.
+4. Falas (`historia`), sem pressa: quem vê o saque de um morto, o parente que descobre, o comerciante que compra parte do Fluxo, quem vê o jogador assar na casa dos outros.
+5. Peso de item não existe no jogo e não foi inventado. Falta pôr fogueiras no mapa: ao ar livre só há a do clã.

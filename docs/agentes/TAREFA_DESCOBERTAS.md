@@ -35,3 +35,14 @@ Plano: `docs/agentes/PLANO_DESCOBERTAS.md`. Valem as quatro recomendações dele
 4. Quem descobre várias coisas numa caminhada recebe um aviso por vez, e nenhum durante luta: guarda e mostra depois.
 5. As falas do plano são provisórias: o `historia` reescreve.
 Ordem: `historia` (dados do sapo e a missão curta) → `codigo` (etapa 2) → `arte` (luz na água) → vídeo para o usuário.
+
+## História do sapo pronta em 25/12 (cópia `efeitos`, sem commit), revisada pelo coordenador
+Ficha: `previas/descobertas/ficha_sapo.md`. Dados: `data/quests/agua_acesa.json`, `assuntos.json`, `facts.json`, `descobertas.json` (bloco `curiosidade`). Para o `codigo`, na etapa 2:
+- Criar `curiosidade`, `ctx.intriga` e o olhar (`ver`, `hora`, `luz`); `depois_nao` não anota o que foi pulado; `aviso` vazio não avisa.
+- `parte`: resposta com `when` e `leigo: true` não conta como quem sabe. `retoma`: falas de `reage` no formato das do assunto.
+- `check_dados.py` tem de aceitar `hour_min`/`hour_max`, `intriga` e assunto sem `vila` (hoje 13 achados, 1 deles `KeyError`). Ajustar em `tests/conversa_regras.gd` o teste "descobrir o fato abre a pergunta com alguém", que supõe que `base` = saber o fato (hoje 2 falhas no Smoke por isso).
+- Ligar `agua_acesa` em `_ativas.json` junto com o olhar e a luz.
+- Trocar duas falas presas a um gênero, ditas por homem ou mulher: "quando eu era menino" (velho sibilante, `rio_visto`) por "quando eu era criança", e "eu durmo tranquila" (mercador mago, `sapo_brejo`) por "eu durmo em paz".
+- Para o `arte`: pote de barro amarrado numa raiz (hoje o ícone da caneca de madeira quebra o galho) e a água acesa.
+- Faltam as falas de depois, para os `world_flag` dos finais (`historia`, sem pressa).
+- **Fatos novos aprovados pelo usuário em 25/12** ("gostei de todos"): a avó de Vesha e as três gotas, com quem acordava falando de um escuro e de alguém lá dentro; alguém de Azhara ainda busca essa água em segredo; a lenda de que os sapos bebem do rio. Registrar na lore de Azhara.
