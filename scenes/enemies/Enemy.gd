@@ -502,6 +502,7 @@ func take_damage(damage: float, from: Node = null, empurra := 10.0, elemento := 
 	health -= damage
 	health_bar.value = health
 	health_bar.visible = true
+	Queda.pede(self, folha.id)
 	var src: Node2D = from if from is Node2D and is_instance_valid(from) else player
 	var pausa := Efeitos.acerto(self, src, damage / max_health, health <= 0.0)
 
@@ -550,6 +551,7 @@ func _die() -> void:
 	if killed_by_player and is_instance_valid(player) and player.has_method("gain_xp"):
 		player.gain_xp(int(cfg.get("xp", 10)))
 
+	Queda.cai(self, folha.id, _dir_name())      # quem tem morte própria à parte deixa o corpo no chão
 	if sprite.sprite_frames.has_animation("death"):
 		_play("death", true)
 		await sprite.animation_finished

@@ -76,6 +76,11 @@ func _dados() -> void:
 				# o que não é efeito é o próprio especial: um desenho de Perigo, ou a forma dele (o fio)
 				if not SpriteLibrary.load_character(Perigo.FOLHA).frames.has_animation(v[0]) and EnemyConfig.ENEMIES[c].get("especial", {}).get("forma") != v[0]:
 					chamados[v[0]] = c
+	for id in SpriteLibrary.all_ids().filter(func(i): return i.begins_with(Queda.PASTA)):      # o que se solta de quem cai
+		for a in SpriteLibrary.load_character(id).extra.eventos.values():
+			for v in a.values():
+				for x in v:
+					chamados[x[0]] = id
 	for n in ef:
 		if ef[n].has("na_agua"):
 			chamados[ef[n].na_agua] = n

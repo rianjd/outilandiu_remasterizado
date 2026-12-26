@@ -97,7 +97,7 @@ func _pontos() -> void:
 		for x in im.get_width():
 			if im.get_pixel(x, y).a > 0.5 and _rng.randf() < 0.24:
 				var p := (Vector2(x, y) - Vector2(im.get_size()) / 2.0 + _sprite.offset) * _sprite.scale
-				_solta.append([_ordem.get_pixelv(Vector2i(p.floor()) + Vector2i(LADO, LADO) / 2).r, p])
+				_solta.append([_ordem.get_pixel(posmod(floori(p.x) + LADO / 2, LADO), posmod(floori(p.y) + LADO / 2, LADO)).r, p])
 	_solta.sort_custom(func(a, b): return a[0] > b[0])
 
 # ─── O corpo que começa ──────────────────────────────────────────────────────
@@ -128,13 +128,8 @@ func _process(delta: float) -> void:
 	_tempo += delta
 	_mat.set_shader_parameter("tempo", _tempo)
 	if _espera > 0.0:
-		# a segunda metade da queda é o corpo virando pó: em vez dela, o Fluxo
-		var cai := _sprite.sprite_frames.get_frame_count(_sprite.animation) / 2 - 1
-		if _sprite.animation == &"death" and _sprite.is_playing():
-			if _sprite.frame < cai:
-				return
-			_sprite.pause()
-			_sprite.frame = cai
+		if _sprite.is_playing() and _sprite.frame < _sprite.sprite_frames.get_frame_count(_sprite.animation) - 1:
+			return                  # ainda cai (Queda)
 		_espera -= delta
 		if _espera <= 0.0:
 			_pontos()

@@ -274,11 +274,54 @@
 		},
 		"arvore_cai": {
 			"particulas": [
-				{"tipo": "nuvem", "cor": "chao", "n": 24, "tam": [3, 7], "vel": [15, 70], "leque": 360, "sobe": [5, 14], "freio": 5, "vida": [0.55, 1.0], "achata": 0.8, "larg": [32, 12]},
+				{"tipo": "nuvem", "cor": "chao", "n": 20, "tam": [2, 5], "vel": [12, 60], "leque": 360, "sobe": [2, 9], "freio": 5, "vida": [0.45, 0.85], "achata": 0.6, "larg": [48, 4]},
 				{"tipo": "lasca", "n": 12, "cor": ["#d9b27c", "#a87c4c", "#7c5636"], "tam": [1, 2], "vel": [40, 110], "leque": 360, "sobe": [30, 90], "grav": 300, "vida": [0.35, 0.6], "larg": [24, 3]}
 			],
 			"treme": {"px": 3.6, "s": 0.45, "hz": 11},
 			"som": {"arq": "world/chop_hit.wav", "db": 1, "tom": [0.55, 0.62], "de": 0.28}
+		},
+		"corpo_cai": {
+			"_nota": "Joelho, mão ou corpo leve batendo no chão (Queda, folhas de images/sprites/morte/). corpo_pesado: quem é grande cai inteiro.",
+			"particulas": [
+				{"tipo": "nuvem", "cor": "chao", "n": 4, "tam": [1, 3], "vel": [14, 50], "leque": 360, "sobe": [2, 7], "freio": 5, "vida": [0.35, 0.6], "achata": 0.5, "larg": [10, 1]}
+			],
+			"som": {"arq": "world/chop_hit.wav", "db": -16, "tom": [0.42, 0.5], "de": 0.28},
+			"na_agua": "cai_agua"
+		},
+		"corpo_pesado": {
+			"particulas": [
+				{"tipo": "nuvem", "cor": "chao", "n": 9, "tam": [2, 5], "vel": [50, 120], "leque": 360, "sobe": [1, 5], "freio": 5, "vida": [0.4, 0.7], "achata": 0.45, "larg": [26, 2]},
+				{"tipo": "lasca", "n": 8, "cor": "chao", "tam": [1, 2], "vel": [20, 70], "leque": 360, "sobe": [20, 60], "grav": 260, "vida": [0.3, 0.5], "larg": [14, 2]}
+			],
+			"treme": {"px": 1.4, "s": 0.26, "hz": 11},
+			"som": {"arq": "world/chop_hit.wav", "db": -9, "tom": [0.32, 0.38], "de": 0.28},
+			"na_agua": "cai_agua"
+		},
+		"lasca_pedra": {"particulas": [{"tipo": "lasca", "n": 5, "cor": ["#969492", "#6c6a70", "#52505c"], "tam": [1, 2], "vel": [8, 40], "leque": 360, "sobe": [5, 25], "grav": 260, "vida": [0.35, 0.6], "larg": [3, 3], "alt": 1.0}]},
+		"lasca_gelo": {"particulas": [{"tipo": "lasca", "n": 5, "cor": ["#f4feff", "#a8dcee", "#70acd0"], "tam": [1, 2], "vel": [8, 40], "leque": 360, "sobe": [5, 25], "grav": 240, "vida": [0.35, 0.65], "larg": [3, 3], "alt": 1.0}]},
+		"nevoa_fria": {"particulas": [{"tipo": "nuvem", "n": 3, "cor": ["#eefaff", "#b8dcea"], "tam": [1, 3], "vel": [3, 12], "leque": 360, "sobe": [2, 6], "freio": 2, "vida": [0.7, 1.1], "achata": 0.5, "larg": [9, 2], "alt": 1.0}]},
+		"brasa_solta": {"particulas": [{"tipo": "lasca", "n": 6, "cor": ["#ffd678", "#f08c34", "#c8502a"], "tam": 1, "vel": [4, 16], "leque": 360, "sobe": [14, 30], "grav": -6, "freio": 1.5, "vida": [0.5, 1.0], "larg": [4, 3], "alt": 1.0}]},
+		"fumaca_fina": {"particulas": [{"tipo": "nuvem", "n": 1, "cor": ["#8a848a", "#5c565e"], "tam": [1, 2], "vel": [0, 3], "leque": 360, "sobe": [12, 16], "freio": 1, "vida": [0.8, 1.2], "achata": 1.0, "larg": [1, 0], "alt": 1.0}]},
+		"brilho_solta": {"particulas": [{"tipo": "lasca", "n": 8, "cor": ["#fade8c", "#c8f0d0", "#f4fff0"], "tam": 1, "vel": [4, 18], "leque": 360, "sobe": [0, 8], "grav": 14, "freio": 1.5, "vida": [0.6, 1.1], "larg": [6, 5], "alt": 1.0}]},
+		"pena_solta": {"particulas": [{"tipo": "lasca", "n": 4, "cor": ["#e8dcc4", "#a08468", "#6c5444"], "tam": [1, 2], "vel": [4, 18], "leque": 360, "sobe": [6, 16], "grav": 26, "freio": 2, "vida": [0.8, 1.3], "larg": [4, 3], "alt": 1.0}]},
+		"faisca": {"particulas": [{"tipo": "risco", "n": 5, "cor": ["#fff8e2", "#ffd678", "#f08c34"], "tam": [2, 5], "vel": [30, 90], "leque": 360, "freio": 4, "vida": [0.12, 0.24], "larg": [2, 2], "frente": true, "alt": 1.0}]},
+		"arvore_estala": {
+			"particulas": [
+				{"tipo": "lasca", "n": 12, "cor": ["#d9b27c", "#a87c4c", "#7c5636"], "tam": [1, 2], "vel": [20, 90], "leque": 200, "sobe": [30, 100], "grav": 300, "vida": [0.35, 0.6], "larg": [4, 1], "alt": 1.0}
+			],
+			"som": {"arq": "world/chop_hit.wav", "db": -3, "tom": [0.74, 0.8], "de": 0.28}
+		},
+		"folhas_voam": {
+			"_nota": "tema = a cor da folha da árvore (ChoppableTree).",
+			"particulas": [
+				{"tipo": "lasca", "cor": "tema", "n": 34, "tam": [1, 2], "vel": [10, 70], "leque": 360, "sobe": [20, 70], "grav": 70, "freio": 2.2, "vida": [0.7, 1.5], "larg": [34, 10]}
+			]
+		},
+		"neve_solta": {
+			"particulas": [
+				{"tipo": "lasca", "cor": ["#ffffff", "#e6eef4", "#c4d2de"], "n": 60, "tam": [1, 2], "vel": [10, 60], "leque": 360, "sobe": [10, 50], "grav": 150, "freio": 1.5, "vida": [0.5, 1.0], "larg": [30, 10]},
+				{"tipo": "nuvem", "cor": ["#ffffff", "#ccd8e2"], "n": 14, "tam": [3, 6], "vel": [8, 40], "leque": 360, "sobe": [2, 9], "freio": 5, "vida": [0.5, 0.9], "achata": 0.8, "larg": [30, 8]}
+			]
 		},
 		"pega_item": {
 			"particulas": [

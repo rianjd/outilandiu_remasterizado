@@ -467,6 +467,33 @@ def besouro():
                                (1, cede(0.96, 0.44, 0.75, 0.9, luz=0.3)), (1.4, cede(1.0, 0.6, 0.50)), (1.4, cede(1.0, 0.80, 0.55)), (4, cede(1.0, 1.0, 0.55))])))
 
 
+def lobo():
+    """Bicho comum: sem especial. Orelha e cauda contam o humor: baixas no medo e no golpe, soltas no passo, altas no uivo."""
+    cheio = dict(sobe=0.8, cab=(0, 0, -0.3, -0.05, 0, 0), cauda=0.05, varre=0.25)
+    olha = lambda y, **m: dict(dict(cab=(0, 0, 0.6, 0.06, y, 0), ouvido=-0.25), **m)
+    # farejar: o focinho vai ao chão e varre de um lado para o outro, com puxadas curtas de ar
+    cheira = lambda y, k=0.0: dict(tronco=(-0.14, 0, 0, 0, 1.0, -1.0), cab=(0, 3.5, -6.0 + 0.6 * k, -0.66 + 0.07 * k, y, 0), pes=[(0, 1.5, 0), (0, 3, 0), (0, 0, 0), (0, 0, 0)], cauda=-0.05, varre=y * 2, ouvido=0.1 * k)
+    # uivar: finca, encolhe a cabeça, joga o focinho para o céu e segura, com o peito cheio
+    junta_ = dict(tronco=(-0.05, 0, 0, 0, -1.0, -0.8), cab=(0, -1.0, -2.5, -0.40, 0, 0), ouvido=0.5, cauda=-0.1)
+    uiva = lambda k, b_: dict(tronco=(0.16, 0, 0, 0, -1.5, -0.6 + 0.3 * k), sobe=0.5 * k, cab=(0, -2.0, 1.5 + 0.3 * k, 0.92 + 0.05 * k, 0, 0), boca=b_, ouvido=0.9, cauda=0.0, pes=[(0, 1, 0), (0, 1, 0), (0, 2, 0), (0, 2, 0)])
+    # golpe: abaixa a frente e recua por cima das patas de trás, orelha colada, e segura; salta com a boca aberta e fecha embaixo
+    arma = dict(tronco=(-0.17, 0, 0, 0, -5.0, -2.0), cab=(0, -2.0, -0.5, 0.08, 0, 0), ouvido=1.0, boca=0.35, cauda=0.35, pes=[(0.5, 2, 0), (-0.5, 1, 0), (0, 0, 0), (0, 0, 0)])
+    salta = dict(mundo=(0, 0, 0, 0, 3, 2.6), tronco=(0.16, 0, 0, 0, 3, 0.5), cab=(0, 1.5, 0.5, 0.18, 0, 0), ouvido=1.0, boca=1.5, cauda=0.2, pes=[(0, 7, 5), (0, 6, 6), (0, -6, 0), (0, -7, 0)])
+    morde = dict(mundo=(0, 0, 0, 0, 5, 0), tronco=(-0.10, 0, 0.05, 0, 4, -1.0), cab=(0, 2.5, -0.5, -0.30, 0.10, 0.12), ouvido=1.0, boca=0.15, cauda=0.3, varre=-0.6, pes=[(0.5, 5, 0), (-0.5, 4, 0), (0, -3, 0), (0, -2, 0)])
+    puxa = dict(morde, tronco=(-0.06, 0, -0.08, 0, 1.0, -1.2), cab=(0, 0.5, 0.5, -0.12, -0.28, -0.22), varre=0.6)
+    dor = [(d, dict(q, ouvido=1.0 * k, cauda=-0.15 * k)) for (d, q), k in zip(apanha4(1.1), (1, 0.8, 0.4))]
+    return dict(
+        idle=(4, True, [(1.6, {}), (1, vai({}, cheio, 0.5)), (1.6, cheio), (1, vai({}, cheio, 0.5)), (1.4, {}), (0.8, vai({}, olha(0.38), 0.6)), (2.4, olha(0.42)), (0.8, dict(vai({}, olha(0.38), 0.4), sobe=0.4))]),
+        fareja=(8, False, [(1, vai({}, cheira(0), 0.5)), (1.2, cheira(0.0)), (0.8, cheira(0.16, 1)), (0.8, cheira(0.24)), (0.8, cheira(0.30, 1)), (1.0, cheira(0.10)), (0.8, cheira(-0.14, 1)), (0.8, cheira(-0.24)), (0.8, cheira(-0.28, 1)), (1.2, vai(cheira(0), {}, 0.5)), (2.4, olha(0.0, ouvido=-0.4))]),
+        uiva=(8, False, [(1.2, vai({}, junta_, 0.6)), (1.8, junta_), (0.8, vai(junta_, uiva(0, 0.3), 0.6)), (1.4, uiva(0.2, 0.5)), (2.2, uiva(1.0, 0.8)), (1.6, uiva(0.7, 0.7)), (2.2, uiva(1.0, 0.8)), (1.8, uiva(0.3, 0.45)), (1.2, vai(uiva(0, 0.1), {}, 0.45)), (1.2, vai(uiva(0, 0), {}, 0.85))]),
+        walk=(11, True, [(d, dict(q, varre=0.7 * sen(PI2 * k / 8), cauda=0.04)) for k, (d, q) in enumerate(anda4(6.0, 3.4, 0.5, 0.05))], (6.0, 0.66)),
+        run=(15, True, [(d, dict(q, cauda=0.62 + 0.14 * sen(PI2 * (k / 8 - 0.2)), ouvido=0.75, boca=0.25)) for k, (d, q) in enumerate(galopa(11.5, 5.0, 3.4, 0.17, cab=-0.04))], (11.5, 0.30)),
+        freia=(11, False, [(d, dict(q, cauda=c, ouvido=0.6)) for (d, q), c in zip(freia4(), (0.5, 0.3, 0.1, 0, 0))]),
+        attack=(12, False, [(1, vai({}, arma, 0.45)), (1, vai({}, arma, 0.9)), (3.4, arma), (0.8, salta), (2, morde), (1.2, puxa), (1.3, vai(puxa, {}, 0.45)), (1.1, vai(puxa, {}, 0.8))], 0, 4),
+        hurt=(10, False, dor),
+        death=(9, False, [(d, dict(q, ouvido=min(1, 0.3 * k), cauda=-0.05 * min(k, 3))) for k, (d, q) in enumerate(morre4(5, 15))]))
+
+
 # O que o jogo toca de data/world/efeitos.json (ou fx_lote1) em cada quadro: {ação: {quadro: (efeito, força, px adiante[, altura do corpo])}}.
 # Passo pesado cai nos quadros 0 e n/2, como Efeitos.passos espera.
 EVENTOS = {
@@ -488,9 +515,10 @@ EVENTOS = {
     "escorpiao": dict(special={5: ("ferroada", 1.0, 32)}, death={4: ("passo_pesado", 0.6, 0)}),
     "sapo": dict(walk={2: ("corre", 0.8, -14), 6: ("pouso", 1.0, 0)}, run={2: ("corre", 1.0, -14), 6: ("pouso", 1.2, 0)}, special={5: ("fatuo", 1.0, 25)}),
     "aranha": dict(attack={4: ("passo_pesado", 0.5, 14)}, special={4: ("fio", 1.0, 0)}, death={4: ("passo_pesado", 0.6, 0)}),
+    "lobo": dict(run={0: ("passo_pesado", 0.4, 0), 4: ("passo_pesado", 0.4, 8)}, freia={0: ("dash_para", 0.8, 6), 1: ("freia_trilha", 1.0, 4)}, attack={4: ("corre", 0.8, 10)}, death={5: ("passo_pesado", 1.0, 0)}),
     "salamandra": dict(special={5: ("brasa_sai", 1.0, 0)}, special_fim={0: ("dash_para", 0.7, 6)}),
 }
-ACOES = dict(javali=javali, urso=urso, escorpiao=escorpiao, sapo=sapo, salamandra=salamandra, aranha=aranha, morcego=morcego, caranguejo=caranguejo, jacare=jacare, besouro=besouro)
+ACOES = dict(javali=javali, urso=urso, escorpiao=escorpiao, sapo=sapo, salamandra=salamandra, aranha=aranha, morcego=morcego, caranguejo=caranguejo, jacare=jacare, besouro=besouro, lobo=lobo)
 
 
 def eventos(chave):

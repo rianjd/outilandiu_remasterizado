@@ -209,6 +209,8 @@ func _arvore() -> void:
 	world.work_spots.add_child(a)
 	for i in ChoppableTree.HITS:
 		a.chop_hit(player)
+	while not a._madeira.is_empty():      # cai quando a árvore, já no chão, se desfaz
+		await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var madeira := _no_chao().filter(func(n): return n.item_id == ItemConfig.ID.WOOD)

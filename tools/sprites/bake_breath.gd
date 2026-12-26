@@ -11,7 +11,7 @@ func _ready() -> void:
 	var old = JSON.parse_string(FileAccess.get_file_as_string(index_path)) if FileAccess.file_exists(index_path) else {}
 	var index := {}
 	var made := 0
-	for id in SpriteLibrary.all_ids():
+	for id in SpriteLibrary.all_ids().filter(func(i): return not i.begins_with(Queda.PASTA)):      # caído não tem idle
 		var md5 := FileAccess.get_md5(SpriteLibrary.DIR + id + ".png")
 		if str(old.get(id, {}).get("md5", "")) == md5:
 			index[id] = old[id]

@@ -850,6 +850,7 @@ func take_hit(damage: float, from: Node, empurra := 8.0) -> void:
 	elif especial_prepara:
 		para_especial()
 	var essential := _perde(damage)
+	Queda.pede(self, body_id)
 	_hurt_left = 0.35
 	Efeitos.acerto(self, from, damage / maxf(_max_hp(), 1.0), state.health <= 0.0)
 	_path = PackedVector2Array()
@@ -894,6 +895,8 @@ func _fall(by_player: bool) -> void:
 	para_especial()
 	estados.limpa()
 	_play("idle")
+	if visible and Queda.cai(self, body_id, direction, not by_player):
+		work_prop.visible = false
 	fight_target = null
 	if by_player:
 		state.alive = false     # antes do commit: morto fica morto no save
@@ -907,7 +910,13 @@ func _fall(by_player: bool) -> void:
 		tw.tween_callback(func():
 			inside = true
 			modulate.a = 1.0
+			_mostra_corpo()
 			_apply_inside())
+
+# O corpo caído (Queda) é outro nó: quem só desmaiou volta a ser visto quando sair de casa
+func _mostra_corpo() -> void:
+	for n in get_children().filter(func(c): return c is GroundShadow or c == sprite or c == work_prop):
+		n.visible = true
 
 # ─── Escolta (jogador rendido) ───────────────────────────────────────────────
 # Anda até o líder; espera se o jogador fica para trás e manda ele andar.

@@ -122,6 +122,7 @@ static func load_character(id: String) -> CharacterData:
 	data.hand = str(manifest.get("hand", ""))
 	for k in ["passada", "sombra", "eventos", "fio"]:
 		data.extra[k] = manifest.get(k, {})
+	data.extra.tons = manifest.get("tons", [])      # quem apaga ou desbota ao cair (Queda)
 	for k in ["ritmo", "volta"]:
 		data.extra[k] = {}
 		for a in manifest.anims:
@@ -238,7 +239,7 @@ static func all_ids(sub := "") -> Array:
 
 # ids sem o quadro da respiração em dia (rodar tools/sprites/bake_breath.gd)
 static func stale_breath() -> Array:
-	return all_ids().filter(func(id): return _baked_breath(id).is_empty())
+	return all_ids().filter(func(id): return not id.begins_with(Queda.PASTA) and _baked_breath(id).is_empty())     # caído não tem idle
 
 const BREATH_DIR := "res://images/sprites/breath/"
 static var _breath_index = null
