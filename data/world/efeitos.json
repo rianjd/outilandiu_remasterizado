@@ -9,7 +9,16 @@
 	"pausa_max": 0.12,
 	"treme_max": 5.0,
 	"coice_max": 6.0,
-	"camera": {"dash": 20.0, "corre": 16.0, "rapidez": 4.0, "rapidez_dash": 11.0, "vento_dash": 0.55, "vento_corre": 0.12},
+	"camera": {
+		"usa": "a",
+		"a": {"mola": 10.0, "adianta": 0.12, "teto": 18.0, "vento": {
+			"dash": {"por_s": 50, "lado": [9, 44], "adiante": [-10, 70], "tam": [26, 48], "vel": [90, 170], "vida": [0.26, 0.42], "a": 0.55}
+		}},
+		"b": {"mola": 8.0, "adianta": 0.25, "teto": 34.0, "vento": {
+			"dash": {"por_s": 80, "lado": [14, 110], "adiante": [-30, 130], "tam": [40, 80], "vel": [120, 240], "vida": [0.3, 0.5], "a": 0.5},
+			"corre": {"por_s": 4, "lado": [20, 120], "adiante": [20, 150], "tam": [30, 54], "vel": [60, 100], "vida": [0.5, 0.8], "a": 0.22}
+		}}
+	},
 	"acerto": {"leve": "acerto", "forte": "acerto_forte", "forte_de": 0.5, "mata": "morte", "alheio": "briga"},
 	"peso": {"ogre": 1.35, "minotaur": 1.7, "goblin_chief": 1.3, "wolf": 0.9, "goblin": 0.9, "javali": 1.15, "urso": 1.6, "urso_comum": 1.35, "escorpiao": 1.1, "caranguejo": 1.35, "jacare": 1.4, "jacare_comum": 1.1, "besouro": 1.4},
 	"passo": {"ogre": "passo_pesado", "minotaur": "passo_pesado"},
@@ -21,6 +30,10 @@
 		"cursed": ["#c1bbc8", "#ada7b5"], "hills": ["#dad1b9", "#c3bba7"], "redland": ["#e4c1ae", "#d0ac9c"], "desert": ["#f3e3c1", "#e0cdad"],
 		"ash": ["#cecac8", "#b8b5b4"], "lava": ["#cabdb9", "#b2a6a4"], "rock": ["#d6d2cb", "#bfbcb6"], "snow": ["#f3f6f7", "#dce4e9"],
 		"swamp": ["#c8c6af", "#b2b19e"], "peak": ["#e4e5e7", "#ccd0d3"]
+	},
+	"capim": {
+		"grass": ["#5d7a3c", "#c6cc78", "#a9b85c"], "meadow": ["#6b8842", "#d2cf80", "#b4c066"], "forest": ["#4d6a38", "#a9b066", "#b98f4a"],
+		"darkwood": ["#3f5640", "#8a9a68"], "hills": ["#6c7c42", "#c9c377"], "swamp": ["#515f3c", "#a5a368"], "redland": ["#8e5f3c", "#dcb478"], "cursed": ["#55546a", "#a09cab"]
 	},
 	"materia": {
 		"de": {"skeleton": "osso"},
@@ -74,7 +87,8 @@
 		},
 		"corre": {
 			"particulas": [
-				{"tipo": "nuvem", "cor": "chao", "n": 3, "tam": [2, 4], "vel": [6, 30], "rumo": 180, "leque": 80, "sobe": [5, 12], "larg": [3, 1], "freio": 5, "vida": [0.35, 0.6]}
+				{"tipo": "nuvem", "cor": "chao", "n": 3, "tam": [2, 4], "vel": [6, 30], "rumo": 180, "leque": 80, "sobe": [5, 12], "larg": [3, 1], "freio": 5, "vida": [0.35, 0.6]},
+				{"tipo": "folha", "cor": "capim", "n": 2, "tam": [0, 1], "vel": [10, 60], "leque": 150, "achata": 0.6, "sobe": [26, 52], "larg": [5, 2], "grav": 46, "freio": 1.6, "vida": [0.6, 1.1]}
 			]
 		},
 		"golpe_vazio": {

@@ -3,8 +3,8 @@ extends Node2D
 # Uma leva de partículas de um efeito (Efeitos.gd): lascas, riscos e anéis, tudo em pixel
 # inteiro (a fumaça é a Nuvem.gd). Os nós são reaproveitados (Efeitos guarda os livres). A origem é o chão.
 
-enum {LASCA, RISCO, ANEL, FOGO}
-const TIPOS := {"lasca": LASCA, "risco": RISCO, "anel": ANEL, "fogo": FOGO}
+enum {LASCA, RISCO, ANEL, FOGO, FOLHA}
+const TIPOS := {"lasca": LASCA, "risco": RISCO, "anel": ANEL, "fogo": FOGO, "folha": FOLHA}
 
 class P:
 	var tipo: int
@@ -58,6 +58,11 @@ func _draw() -> void:
 		match p.tipo:
 			LASCA:
 				draw_rect(Rect2(p.pos.round(), Vector2.ONE * maxf(1.0, roundf(p.tam.x))), Color(p.cor, p.cor.a * minf(1.0, (1.0 - k) * 3.0)))
+			FOLHA:       # fiapo de capim: plana de um lado a outro e vira no ar
+				var g := p.t * 9.0 + p.tam.x * 40.0
+				var o := (p.pos + Vector2(sin(g) * 2.0 * minf(1.0, p.t * 5.0), 0.0)).round()
+				var deitado := cos(g * 0.5) > 0.0
+				draw_rect(Rect2(o, Vector2(2, 1) if deitado else Vector2(1, 2)), Color(p.cor, p.cor.a * minf(1.0, (1.0 - k) * 3.0)))
 			RISCO:       # encurta pela cauda enquanto some
 				var d := p.vel.normalized() * p.tam.x * (1.0 - k * k)
 				_linha(p.pos, p.pos - d, Color(p.cor, p.cor.a * (1.0 - k * k)), 0.0 if k > 0.55 else p.grosso - 1.0)

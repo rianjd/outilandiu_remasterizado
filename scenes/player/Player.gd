@@ -148,6 +148,16 @@ func _ready() -> void:
 	hunger_timer.timeout.connect(_on_hunger_tick)
 	hunger_timer.start()
 
+	# A física dá 60 passos por segundo e a tela pode ser mais rápida: o corpo desliza de um passo ao
+	# outro, junto com a câmera, e leva o que pende dele (sprite, sombra, ferramenta)
+	RenderingServer.canvas_item_set_interpolated(get_canvas_item(), true)
+	set_notify_transform(true)
+
+# Mudou de lugar fora do passo da física (teletransporte, porta): já aparece lá, sem deslizar
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED and not Engine.is_in_physics_frame():
+		RenderingServer.canvas_item_reset_physics_interpolation(get_canvas_item())
+
 # Corpo (espécie/estágio/elemento) + uma camada por peça equipada
 func _setup_sprite() -> void:
 	var current := sprite.animation

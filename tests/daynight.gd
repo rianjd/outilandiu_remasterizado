@@ -56,7 +56,7 @@ func _run() -> void:
 	for spot in spots:
 		player.global_position = spots[spot]
 		var cam := player.get_node("Camera2D") as Camera2D
-		cam.reset_smoothing()
+		player.get_node("Camera2D").corta()
 		await frames(3)
 		for h in hours:
 			dn.set_hour(h)

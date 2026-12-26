@@ -120,7 +120,7 @@ func _cena_fogo() -> void:
 	await _pausa(1.8)
 	var fogo: Node2D = get_tree().get_nodes_in_group(FireSpot.GRUPO).filter(func(x): return x.is_visible_in_tree())[0]
 	player.global_position = fogo.global_position + Vector2(-36, 26)
-	player.get_node("Camera2D").reset_smoothing()
+	player.get_node("Camera2D").corta()
 	await _grava("fogo", func():
 		await _pausa(0.5)
 		await _anda(fogo.global_position + Vector2(0, 16), 4.0)

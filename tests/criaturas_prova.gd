@@ -85,7 +85,7 @@ func _vai(p: Vector2) -> void:
 	for i in 40:
 		world.npc_manager.refresh_now()
 		await get_tree().process_frame
-	player.get_node("Camera2D").reset_smoothing()
+	player.get_node("Camera2D").corta()
 
 func _filma(nome: String) -> void:
 	var t: Array = TOMADAS[nome]

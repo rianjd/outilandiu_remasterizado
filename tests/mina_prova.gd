@@ -88,7 +88,7 @@ func _walk(way: Array, nome: String) -> void:
 	print("andar até %s: %d passos, travou %d, faltam %.0f px" % [nome, way.size(), travou, _p.global_position.distance_to(way[-1]) if not way.is_empty() else -1.0])
 
 func _photo(nome: String, frames: int) -> void:
-	_p.get_node("Camera2D").reset_smoothing()
+	_p.get_node("Camera2D").corta()
 	for i in frames: await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(_out + nome + ".png")
