@@ -23,6 +23,8 @@ func _ready() -> void:
 	if not vs.has(variant):
 		variant = vs.keys()[0]
 	var v: Dictionary = vs[variant]
+	if variant in Drops.dados().assa_em:
+		add_to_group(FireSpot.GRUPO)
 	var night_tex = m.get("night")
 	night = Node2D.new() if night_tex else null
 	if night:

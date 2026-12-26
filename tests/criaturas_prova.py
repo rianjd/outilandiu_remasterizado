@@ -5,7 +5,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOME = {"javali": "Javali de espinhos", "escorpiao": "Escorpião de vidro", "sapo": "Sapo do brejo", "salamandra": "Salamandra", "urso": "Urso de cristal",
-        "animais": "Javalis e urso comuns", "caca": "Caçar no Forte Rubro"}
+        "animais": "Javalis e urso comuns", "caca": "Caçar no Forte Rubro",
+        "aranha": "Aranha de luz", "morcego": "Morcego de fumaça", "caranguejo": "Caranguejo de ruína", "jacare": "Jacaré de brejo vivo", "besouro": "Besouro fornalha",
+        "animais2": "Jacaré e caranguejo comuns"}
 
 
 def filma(pasta, quais):

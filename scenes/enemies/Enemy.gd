@@ -37,6 +37,8 @@ var raiva := {}                  # id de quem bateu nele -> até quando (Instint
 var especial_left := 0.0
 var embalo := Vector2.ZERO       # velocidade durante o golpe (a investida anda)
 var folha: SpriteLibrary.CharacterData
+var desenho := ""                # a folha sorteada: é ela que diz o que cai (Drops)
+var golpe := ""                  # elemento do último dano ("fogo" assa a carne)
 var body_height := 0.0            # do pé ao alto, parado
 var killed_by_player := true     # guarda que mata não dá XP nem vira "feito" do jogador
 var _scan_left := 0.0
@@ -47,13 +49,14 @@ var nav_agent: NavAgent
 var _nav: NavService
 var _foot_off := Vector2.ZERO    # centro da pegada em relação à origem (pés)
 
-signal died(drop_position: Vector2, item_id: int)
+signal died(position: Vector2, coisas: Array)
 
 func _ready() -> void:
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	cfg             = EnemyConfig.for_type(enemy_type)
 	var sprite_ids: Array = cfg.get("sprites", [enemy_type])
-	folha = SpriteLibrary.load_character(str(sprite_ids.pick_random()))
+	desenho = str(sprite_ids.pick_random())
+	folha = SpriteLibrary.load_character(desenho)
 	max_health      = cfg.get("max_health", 25.0)
 	health          = max_health
 	attack_damage   = cfg.get("attack_damage", 10.0)
@@ -106,6 +109,7 @@ func _ready() -> void:
 # projéteis; a colisão física continua só na pegada (pés).
 const HURTBOX_LAYER := 1 << 5     # camada 6: só hurtboxes
 var hurtbox: Area2D
+const ALTO_MIN := 16.0            # bicho rasteiro: senão o golpe de cima passa por cima dele
 
 func _make_hurtbox(body_h: float, foot: Vector2) -> void:
 	if hurtbox:
@@ -118,9 +122,9 @@ func _make_hurtbox(body_h: float, foot: Vector2) -> void:
 	hurtbox.set_meta("owner_enemy", self)
 	var cs := CollisionShape2D.new()
 	var r := RectangleShape2D.new()
-	r.size = Vector2(maxf(foot.x + 6.0, body_h * 0.6), body_h)
+	r.size = Vector2(maxf(foot.x + 6.0, body_h * 0.6), maxf(body_h, ALTO_MIN))
 	cs.shape = r
-	cs.position = Vector2(0, -body_h / 2.0)
+	cs.position = Vector2(0, -r.size.y / 2.0)
 	hurtbox.add_child(cs)
 	add_child(hurtbox)
 
@@ -133,7 +137,7 @@ func _corpo_da_pose() -> void:
 	var s: Array = linha[0]
 	var meio := Vector2(float(s[2]) * cos(float(s[4])), float(s[3]) * sin(float(s[4]))).length()
 	var fundo := Vector2(float(s[2]) * sin(float(s[4])), float(s[3]) * cos(float(s[4]))).length()
-	var alto := maxf(folha.body_height, fundo + folha.body_height * 0.6)
+	var alto := maxf(maxf(folha.body_height, ALTO_MIN), fundo + folha.body_height * 0.6)
 	var baixo := maxf(0.0, fundo - 2.0)
 	var cs: CollisionShape2D = hurtbox.get_child(0)
 	(cs.shape as RectangleShape2D).size = Vector2(maxf(meio * 2.0 + 6.0, folha.body_height * 0.6), alto + baixo)
@@ -390,6 +394,7 @@ func _play(anim: String, restart: bool = false) -> void:
 
 func _play_move_anim() -> void:
 	if is_attacking and (sprite.is_playing() or String(sprite.animation).begins_with("special")):
+		_olhar = Vector2.ZERO
 		return                        # golpe em curso; acabou o desenho, espera parado
 	var parou := velocity == Vector2.ZERO and _salto == Vector2.ZERO and not _no_ar()
 	# vinha correndo e parou: freia, se a folha tem o desenho
@@ -400,7 +405,30 @@ func _play_move_anim() -> void:
 		if String(sprite.animation).begins_with("freia") and sprite.is_playing():
 			return
 	# perseguindo ou fugindo: corre (folha sem "run" cai no "walk")
-	_play(_anim("idle" if parou else ("run" if target or is_instance_valid(_medo) else "walk")))
+	_mostra("idle" if parou else ("run" if target or is_instance_valid(_medo) else "walk"))
+
+# Quem anda de lado (`de_lado`): indo para um lado, o corpo olha para outro (tools/sprites/
+# monstros_anim.py: CAMINHO). Entre parado e andando ele vira passando pela diagonal.
+const OLHA := {"left": "down", "right": "down", "down": "left", "up": "left", "down_left": "down_right",
+	"up_right": "down_right", "up_left": "down_left", "down_right": "down_left"}
+const VIRA := 0.12
+var _olhar := Vector2.ZERO
+var _virando := 0.0
+
+func _mostra(acao: String) -> void:
+	if cfg.get("de_lado", false):
+		_virando -= get_physics_process_delta_time()
+		if _virando > 0.0:
+			return
+		var d := _dir_name()
+		var olha := SpriteLibrary.dir_vector(d if acao == "idle" else str(OLHA[d]))
+		if _olhar != Vector2.ZERO and absf(_olhar.angle_to(olha)) > PI * 0.4:
+			_olhar = (_olhar + olha).normalized() if (_olhar + olha).length() > 0.1 else _olhar.orthogonal()
+			_virando = VIRA
+			_play(SpriteLibrary.resolve(sprite.sprite_frames, "idle", SpriteLibrary.dir_name(_olhar)))
+			return
+		_olhar = olha
+	_play(_anim(acao))
 
 # O que acontece em cada quadro da folha (poeira do passo, freada, queda): `eventos`
 var _ultimo := []
@@ -414,7 +442,8 @@ func _evento() -> void:
 		a = a.trim_suffix("_" + d) if a.ends_with("_" + d) and folha.extra.eventos.has(a.trim_suffix("_" + d)) else a
 	var ev: Array = folha.extra.eventos.get(a, {}).get(str(sprite.frame), [])
 	if not ev.is_empty() and Efeitos.dados().efeitos.has(ev[0]):      # os outros são o próprio especial
-		Efeitos.toca(self, ev[0], {"dir": direction, "forca": ev[1], "em": global_position + direction * float(ev[2])})
+		Efeitos.toca(self, ev[0], {"dir": direction, "forca": ev[1], "em": global_position + direction * float(ev[2]),
+			"alt": ev[3] if ev.size() > 3 else 0.0})
 
 # ─── Combate ──────────────────────────────────────────────────────────────────
 
@@ -444,9 +473,10 @@ func _attack() -> void:
 	_rest_left = cfg.get("attack_rest", 0.0)
 
 # Perde vida sem o tranco do golpe (sangrando)
-func sofre(damage: float, de: Node) -> void:
+func sofre(damage: float, de: Node, elemento := "") -> void:
 	if is_dead:
 		return
+	golpe = elemento
 	killed_by_player = de == player
 	health -= damage
 	health_bar.value = health
@@ -458,9 +488,10 @@ func provocado(de: Node2D, s: float) -> void:
 	target = de
 	_scan_left = s
 
-func take_damage(damage: float, from: Node = null, empurra := 10.0) -> void:
+func take_damage(damage: float, from: Node = null, empurra := 10.0, elemento := "") -> void:
 	if is_dead:
 		return
+	golpe = elemento
 	killed_by_player = from == null or from == player
 	Instinto.irrita(self, from if from else player)
 	# apanhou de um NPC (guarda): briga com ele
@@ -515,7 +546,7 @@ func _die() -> void:
 	# salvou um NPC que o monstro estava atacando
 	if killed_by_player and is_instance_valid(target) and target != player:
 		get_tree().call_group("world_memory", "on_saved_npc", target)
-	died.emit(global_position, cfg.get("drop_item_id", 4))
+	died.emit(global_position, Drops.cai(desenho, golpe == "fogo"))
 	if killed_by_player and is_instance_valid(player) and player.has_method("gain_xp"):
 		player.gain_xp(int(cfg.get("xp", 10)))
 

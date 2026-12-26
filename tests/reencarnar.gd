@@ -319,7 +319,7 @@ func vai(w: Node2D, p: Player, onde: Vector2) -> void:
 		w.npc_manager.refresh_now()
 		await get_tree().process_frame
 	p.global_position = w.nav.nearest_free(onde)
-	p.get_node("Camera2D").reset_smoothing()
+	p.get_node("Camera2D").corta()
 	await espera(0.8)
 
 # Fechar o jogo é perder tudo o que não está no disco

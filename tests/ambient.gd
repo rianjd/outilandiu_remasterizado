@@ -54,8 +54,7 @@ func _run() -> void:
 	if dn.has_method("set_hour"):
 		dn.set_hour(12.0)
 	var cam: Camera2D = player.get_node("Camera2D")
-	cam.position_smoothing_enabled = false
-	cam.reset_smoothing()
+	player.get_node("Camera2D").corta()
 	for i in 10:
 		await get_tree().process_frame
 	print("ambient enabled: ", AmbientFx.enabled)

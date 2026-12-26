@@ -19,7 +19,6 @@ static func _criaturas() -> Dictionary:
 	for t in todas:
 		var c: Dictionary = todas.get(todas[t].get("base", ""), {}).merged(todas[t], true)
 		c.footprint = Vector2(c.footprint[0], c.footprint[1])
-		c.drop_item_id = int(c.drop_item_id)
 		out[t] = c
 	return out
 
@@ -39,12 +38,26 @@ static func nova(enemy_type: String) -> Enemy:
 	e.enemy_type = t
 	return e
 
-# O que pode nascer neste bioma a esta hora
-static func do_bioma(bioma: String, hora: float, animais: bool) -> Array:
-	return dados().biomas.get(bioma, []).filter(func(l):
+# O que pode nascer neste bioma a esta hora. `fundo` = tiles até a água (linhas com `agua` só
+# nascem perto dela); `p` = o ponto do mundo, para as linhas dos lugares (mina, ruína)
+static func do_bioma(bioma: String, hora: float, animais: bool, fundo := INF, p := Vector2.INF) -> Array:
+	var linhas: Array = dados().biomas.get(bioma, [])
+	if linhas.is_empty():                # fora dos biomas de caça, lugar nenhum vale
+		return []
+	return (linhas + dos_lugares(p)).filter(func(l):
 		var h: Array = l.get("hora", [0, 24])
 		var agora: bool = hora >= h[0] and hora < h[1] if h[0] < h[1] else hora >= h[0] or hora < h[1]
-		return agora and animal(l.tipo) == animais)
+		return agora and animal(l.tipo) == animais and fundo <= float(l.get("agua", INF)))
+
+# As linhas a mais dos lugares que alcançam este ponto
+static func dos_lugares(p: Vector2) -> Array:
+	var out := []
+	var lugares: Dictionary = dados().lugares
+	for q in GameData.world_manifest().get("points", []):
+		var l: Dictionary = lugares.get(q.kind, {})
+		if not l.is_empty() and p.distance_to(Vector2(q.x, q.y)) < float(l.raio):
+			out.append_array(l.linhas)
+	return out
 
 # Uma linha da lista, pelo peso ({} = lista vazia)
 static func sorteia(linhas: Array) -> Dictionary:

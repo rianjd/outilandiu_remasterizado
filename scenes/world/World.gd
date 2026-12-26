@@ -242,14 +242,14 @@ func enter_building(bid: String) -> void:
 	day_night.ambient_override = interior.ambient
 	day_night.indoor_night = interior.night
 	_set_world_active(false)
-	var cam := player.get_node_or_null("Camera2D") as Camera2D
+	var cam := player.get_node_or_null("Camera2D") as CameraJogador
 	if cam:
 		_cam_limits = [cam.limit_left, cam.limit_top, cam.limit_right, cam.limit_bottom]
 	player.global_position = interior.entry + Vector2(0, 12)
 	_frame_room()
 	interior.comodo_changed.connect(_frame_room)
 	if cam:
-		cam.reset_smoothing()
+		cam.corta()
 	interior.exit_requested.connect(exit_building, CONNECT_ONE_SHOT)
 	Transition.fade_in()
 	await _player_door_anim(Vector2(0, -12), true)
@@ -258,7 +258,7 @@ func enter_building(bid: String) -> void:
 
 # A câmera fica no cômodo do jogador: o que cabe na tela aparece inteiro e centralizado
 func _frame_room() -> void:
-	var cam := player.get_node_or_null("Camera2D") as Camera2D
+	var cam := player.get_node_or_null("Camera2D") as CameraJogador
 	if cam == null:
 		return
 	var room := interior.rect()
@@ -281,7 +281,7 @@ func exit_building() -> void:
 	day_night.ambient_override = Color(0, 0, 0, 0)
 	day_night.indoor_night = Color(0, 0, 0, 0)
 	_set_world_active(true)
-	var cam := player.get_node_or_null("Camera2D") as Camera2D
+	var cam := player.get_node_or_null("Camera2D") as CameraJogador
 	if cam and _cam_limits.size() == 4:
 		cam.limit_left = _cam_limits[0]
 		cam.limit_top = _cam_limits[1]
@@ -292,7 +292,7 @@ func exit_building() -> void:
 	open_door(interior_bid, DOOR_ANIM + 0.6)
 	_door_return = Vector2.INF
 	if cam:
-		cam.reset_smoothing()
+		cam.corta()
 	Transition.fade_in()
 	await _player_door_anim(Vector2(0, 12), true)
 	_entering = false
@@ -383,7 +383,7 @@ func _setup_tilemap() -> void:
 	player.position = streamer.open_spot(player.position)      # o mapa pode ter mudado desde o save
 	nav.setup(streamer, player)
 	# câmera presa ao tamanho do mundo (que agora pode ter dezenas de milhares de tiles)
-	var cam := player.get_node_or_null("Camera2D") as Camera2D
+	var cam := player.get_node_or_null("Camera2D") as CameraJogador
 	if cam:
 		cam.limit_right = streamer.world_size_px().x
 		cam.limit_bottom = streamer.world_size_px().y
@@ -458,22 +458,9 @@ func is_area_loaded(world_pos: Vector2) -> bool:
 
 # ─── Drops ────────────────────────────────────────────────────────────────────
 
-const GEAR_DROP_CHANCE := 0.15
+# coisas: [[item, quantidade]] (Drops.cai)
+func _on_enemy_died(drop_position: Vector2, coisas: Array) -> void:
+	Drops.no_chao(self, drop_position, coisas)
 
-func _on_enemy_died(drop_position: Vector2, item_id: int) -> void:
-	_spawn_drop(drop_position, item_id)
-	# às vezes cai também um equipamento que o jogador ainda não tem
-	if randf() < GEAR_DROP_CHANCE:
-		var missing: Array = ItemConfig.GEAR_DROPS.filter(func(id):
-			return ItemConfig.can_equip(id, player.species) and player._inventory_count(id) <= 0)
-		if not missing.is_empty():
-			_spawn_drop(drop_position + Vector2(14, 4), missing.pick_random())
-
-func spawn_drop(pos: Vector2, item_id: int) -> void:
-	_spawn_drop(pos, item_id)
-
-func _spawn_drop(pos: Vector2, item_id: int) -> void:
-	var drop = preload("res://scenes/effects/ItemDrop.tscn").instantiate()
-	drop.position = pos
-	drop.item_id = item_id
-	add_child.call_deferred(drop)
+func spawn_drop(pos: Vector2, item_id: int, qtd := 1) -> void:
+	Drops.no_chao(self, pos, [[item_id, qtd]])

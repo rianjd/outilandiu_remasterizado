@@ -148,6 +148,16 @@ func _ready() -> void:
 	hunger_timer.timeout.connect(_on_hunger_tick)
 	hunger_timer.start()
 
+	# A física dá 60 passos por segundo e a tela pode ser mais rápida: o corpo desliza de um passo ao
+	# outro, junto com a câmera, e leva o que pende dele (sprite, sombra, ferramenta)
+	RenderingServer.canvas_item_set_interpolated(get_canvas_item(), true)
+	set_notify_transform(true)
+
+# Mudou de lugar fora do passo da física (teletransporte, porta): já aparece lá, sem deslizar
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED and not Engine.is_in_physics_frame():
+		RenderingServer.canvas_item_reset_physics_interpolation(get_canvas_item())
+
 # Corpo (espécie/estágio/elemento) + uma camada por peça equipada
 func _setup_sprite() -> void:
 	var current := sprite.animation
@@ -319,6 +329,8 @@ func correndo() -> bool:
 	return is_moving and _run_blend >= 0.5
 
 func _handle_actions(input_dir: Vector2) -> void:
+	if Input.is_action_just_pressed("comer"):
+		come()
 	if swimming:                 # nadando: só poção e interação
 		if Input.is_action_just_pressed("use_potion"):
 			cure("max")
@@ -622,7 +634,7 @@ func take_damage(damage: float, from_enemy: Node) -> void:
 	is_noc = false
 
 # Perde vida sem o tranco do golpe (queimando, sangrando)
-func sofre(damage: float, _de: Node) -> void:
+func sofre(damage: float, _de: Node, _elemento := "") -> void:
 	if is_dead or (take_damage_filter.is_valid() and not take_damage_filter.call(damage)):
 		return
 	health = maxf(0.0, health - damage)
@@ -710,6 +722,27 @@ func _on_hunger_tick() -> void:
 	hunger_changed.emit(hungry_percentage)
 	if hungry_percentage <= 0.0 and not is_dead:
 		take_damage(5.0, null)
+
+# Come a melhor comida que leva (ItemConfig "fome"); a crua só quando não há outra
+func comida() -> int:
+	var melhor := 0
+	for id in ItemConfig.ITEMS:
+		if ItemConfig.fome(id) > ItemConfig.fome(melhor) and _inventory_count(id) > 0:
+			melhor = id
+	return melhor
+
+func come() -> void:
+	var id := comida()
+	if id == 0 or hungry_percentage >= 100.0 or is_dead:
+		$ErrorSound.play()
+		return
+	remove_item(id, 1)
+	hungry_percentage = minf(100.0, hungry_percentage + ItemConfig.fome(id))
+	hunger_changed.emit(hungry_percentage)
+	action_used.emit("food")
+	PlayerLog.add("comeu", {"item": id})
+	_play_sfx("collect", "res://audio/world/collectable_item.wav")
+	get_tree().call_group("hud", "show_toast", "Comeu %s" % ItemConfig.item_name(id))
 
 # ─── Ataques ──────────────────────────────────────────────────────────────────
 
@@ -1162,7 +1195,7 @@ func _sword_attack(aim: Vector2 = Vector2.ZERO) -> void:
 
 # Espaço = interagir (registrado aqui para não mexer no project.godot)
 # Teclas do jogo (definidas aqui; o project.godot fica como está):
-# correr = Ctrl (toggle), dash = Shift, golpe = clique / Z / Q, magia = X, cura = C, especial = E
+# correr = Ctrl (toggle), dash = Shift, golpe = clique / Z / Q, magia = X, cura = C, comer = F, especial = E
 static func _set_keys(action: String, keys: Array) -> void:
 	if not InputMap.has_action(action):
 		InputMap.add_action(action)
@@ -1179,6 +1212,7 @@ static func _ensure_interact_action() -> void:
 	_set_keys("dodge", [KEY_SHIFT])
 	_set_keys("sword_attack", [KEY_Z, KEY_Q])
 	_set_keys("use_potion", [KEY_C])
+	_set_keys("comer", [KEY_F])
 	_set_keys(ESPECIAL_ACTION, [KEY_E])
 	# clique esquerdo = ataque comum (mira do mouse)
 	if InputMap.has_action("sword_attack"):

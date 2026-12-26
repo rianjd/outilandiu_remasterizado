@@ -59,7 +59,6 @@ LIM = {                 # limite: passou, vai para o relatório
     "cor": 20,          # distância (Lab) até a cor mais perto do pack
     "branco": 0.15,     # parte do quadro em branco puro
     "impacto": 0.12,    # s entre o golpe desenhado e o dano
-    "congela": 0.3,     # s parado no último quadro do golpe
 }
 GRAV = {"QUEBRADO": 0, "FEIO": 1, "DETALHE": 2}
 Achado = collections.namedtuple("Achado", "grav cod texto folha acao dire quadros valor")
@@ -113,9 +112,10 @@ class Folha:
         return self.anims[row]["frames"]
 
     def q(self, row, f):
-        """Quadro em cores (int, -1 = vazio)."""
-        r = self.anims[row]["row"]
-        return self.cor[r * self.ch:(r + 1) * self.ch, f * self.cw:(f + 1) * self.cw]
+        """Quadro em cores (int, -1 = vazio). Folha recortada ("cells") diz a célula de cada um, como SpriteLibrary."""
+        a = self.anims[row]
+        r, k = (a["row"], f) if "cells" not in a else divmod(a["cells"][f], self.m["cols"])
+        return self.cor[r * self.ch:(r + 1) * self.ch, k * self.cw:(k + 1) * self.cw]
 
     def rows(self, acoes=None, loop=None):
         for row, a in self.anims.items():
@@ -209,18 +209,17 @@ def respira(q0, q1):
 # ─── O que o código do jogo faz ──────────────────────────────────────────────
 
 def _le(rel):
-    with open(os.path.join(ROOT, rel)) as f:
+    with open(os.path.join(ROOT, rel), encoding="utf8") as f:
         return f.read()
 
 
 def codigo():
-    """Velocidades, tempo do golpe e o que toca quando falta a ação, lidos do jogo."""
+    """Velocidades e o que toca quando falta a ação, lidos do jogo."""
     num = lambda pat, txt, g=1: float(re.search(pat, txt).group(g))
-    pl, npc, en = _le("scenes/player/Player.gd"), _le("scenes/npc/VillagerNpc.gd"), _le("scenes/enemies/Enemy.gd")
+    pl, npc = _le("scenes/player/Player.gd"), _le("scenes/npc/VillagerNpc.gd")
     lib, sp = _le("scenes/common/SpriteLibrary.gd"), _le("configs/SpeciesConfig.gd")
     c = {"queda": dict(re.findall(r'"(\w+)": "(\w+)"', lib.split("ACTION_FALLBACK := {")[1].split("}")[0])),
-         "derivada": dict(re.findall(r'"(\w+)": \{"from": "(\w+)"', lib)),
-         "golpe": num(r"const ATTACK_TIME := ([\d.]+)", en)}
+         "derivada": dict(re.findall(r'"(\w+)": \{"from": "(\w+)"', lib))}
     escala = num(r"SCALE := ([\d.]+)", _le("configs/MoveConfig.gd"))
     anda_k, corre_k = num(r"WALK_SPEED_MULT := ([\d.]+)", pl), num(r"RUN_SPEED_MULT := ([\d.]+)", pl)
     vel = {}                                   # família/folha -> [(quem, ação pedida, px/s)]
@@ -504,24 +503,21 @@ def soco(f):
             anota("QUEBRADO" if f.m.get("kind") else "DETALHE", "alcance", "o golpe não sai do corpo nesta direção", f.id, row, [], "%d px" % alc)
 
 
-def tempos(f, cod):
+def tempos(f):
     """Golpe do inimigo: quadro do impacto x o instante em que o jogo dá o dano."""
     row = next((r for r in ("attack_left", "attack_right") if r in f.anims), None)
     if row is None or f.m.get("kind"):
         return
-    a, total = f.anims[row], cod["golpe"]
+    a = f.anims[row]
     frente = [f.ax - caixa(f.q(row, i))[0] if row.endswith("left") else caixa(f.q(row, i))[2] - f.ax
               for i in range(a["frames"])]
     k = next(i for i, v in enumerate(frente) if v >= max(frente) - 2)      # primeiro quadro esticado
     tempo = a.get("times", [1] * a["frames"])
-    dur, quando = sum(tempo) / a["fps"], sum(tempo[:k]) / a["fps"]
+    quando = sum(tempo[:k]) / a["fps"]
     dano = sum(tempo[:a.get("hit", a["frames"] - 1)]) / a["fps"]             # como SpriteLibrary.hit_time
     if mede("impacto", abs(quando - dano), f.id) > LIM["impacto"]:
         anota("QUEBRADO", "impacto", "o dano não cai no quadro do golpe", f.id, row, [k],
               "golpe aos %.2f s, dano aos %.2f s" % (quando, dano))
-    if mede("congela", total - dur, f.id) > LIM["congela"]:
-        anota("FEIO", "congela", "acaba o golpe e fica parado no último quadro", f.id, row, [a["frames"] - 1],
-              "%.2f s" % (total - dur))
 
 
 # ─── Medidas: camadas ────────────────────────────────────────────────────────
@@ -896,7 +892,7 @@ def main(args):
                 clarao(f)
                 olhos(f)
                 soco(f)
-                tempos(f, cod)
+                tempos(f)
         elif tipo in ("hair", "item"):
             camada(f, corpo_de(f), cod)
         if not copia:

@@ -108,7 +108,7 @@ func _grava(nome: String) -> void:
 		_poe_guarda(nome.trim_prefix("guarda_"))
 	elif has_method("_arma_" + nome):
 		await call("_arma_" + nome)
-	player.get_node("Camera2D").reset_smoothing()
+	player.get_node("Camera2D").corta()
 	for i in 20: await get_tree().process_frame
 	print("TOMADA ", nome, " ", TOMADAS[nome])
 	for i in TOMADAS[nome]:
@@ -315,7 +315,7 @@ func _mede() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	await _vai(CLAREIRA)
 	_veste("dude", [106, 112, 110])
-	player.get_node("Camera2D").reset_smoothing()
+	player.get_node("Camera2D").corta()
 	for i in 10:
 		var e := _bicho(["goblin", "ogre", "skeleton"][i % 3], Vector2.from_angle(TAU * i / 10.0) * 60.0, 60.0, true)
 		e.attack_damage = 0.2

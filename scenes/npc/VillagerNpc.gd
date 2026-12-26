@@ -886,7 +886,7 @@ func _perde(damage: float) -> bool:
 	return false
 
 # Perde vida sem o tranco do golpe (sangrando)
-func sofre(damage: float, de: Node) -> void:
+func sofre(damage: float, de: Node, _elemento := "") -> void:
 	if state.alive and state.health > 0.0 and not _perde(damage) and state.health <= 0.0:
 		_fall(de == manager.player)
 

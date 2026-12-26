@@ -12,7 +12,7 @@ static func alcanca(n: VillagerNpc, alvo: Node2D) -> bool:
 		and (n.nav == null or not n.nav.covers(n.global_position) or n.nav.clear_line(n.global_position, alvo.global_position))
 
 # Ainda vale continuar o golpe?
-static func _segue(n: VillagerNpc, vez: int) -> bool:
+static func _segue(n, vez: int) -> bool:      # sem tipo: ele pode ter sumido na espera
 	return is_instance_valid(n) and n.is_inside_tree() and n.especial_vez == vez and n.no_especial and n.state.alive and n.state.health > 0.0
 
 static func usa(n: VillagerNpc, alvo: Node2D) -> void:

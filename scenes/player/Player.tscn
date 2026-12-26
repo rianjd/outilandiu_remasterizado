@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" path="res://audio/world/health.wav" id="4_health"]
 [ext_resource type="AudioStream" path="res://audio/fight/sword_swoosh.mp3" id="5_sword"]
 [ext_resource type="AudioStream" path="res://audio/player/hit_player.mp3" id="6_hit"]
+[ext_resource type="Script" path="res://scenes/player/CameraJogador.gd" id="7_camera"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
 size = Vector2(24, 16)
@@ -45,10 +46,11 @@ volume_db = -8.0
 bus = &"SFX"
 
 [node name="Camera2D" type="Camera2D" parent="."]
+physics_interpolation_mode = 1
+process_callback = 0
 zoom = Vector2(1.6, 1.6)
 limit_left = 0
 limit_top = 0
 limit_right = 8000
 limit_bottom = 8000
-position_smoothing_enabled = true
-position_smoothing_speed = 8.0
+script = ExtResource("7_camera")

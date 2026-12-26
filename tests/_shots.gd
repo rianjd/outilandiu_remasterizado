@@ -32,7 +32,7 @@ func _run() -> void:
 		var cam: Camera2D = player.get_node("Camera2D")
 		if OS.get_environment("ZOOM") != "":
 			cam.zoom = Vector2.ONE * float(OS.get_environment("ZOOM"))
-		cam.reset_smoothing()
+		player.get_node("Camera2D").corta()
 		for i in 12:
 			world.npc_manager.refresh_now()
 			await get_tree().process_frame

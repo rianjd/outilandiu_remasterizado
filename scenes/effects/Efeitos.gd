@@ -30,6 +30,10 @@ static func dados() -> Dictionary:
 		_d = JSON.parse_string(FileAccess.get_file_as_string(DADOS))
 	return _d
 
+# A câmera e o vento em uso: camera.usa escolhe entre as opções do dado
+static func camera() -> Dictionary:
+	return dados().camera[dados().camera.usa]
+
 static func em(de: Node) -> Efeitos:
 	var e: Efeitos = _vivo.get_ref() if _vivo else null
 	if e and e.is_inside_tree() and not e.is_queued_for_deletion():
@@ -101,37 +105,25 @@ var _brancos := {}                # ShaderMaterial -> [força, t, s]
 var _treme := {"px": 0.0, "t": 0.0, "s": 1.0, "dir": Vector2.RIGHT, "hz": 14.0}
 var _coice := Vector2.ZERO        # empurrão da câmera, volta por mola
 var _coice_v := Vector2.ZERO
-var _frente := Vector2.ZERO       # quanto a câmera olha adiante
-var _frente_v := Vector2.ZERO
-var _vento := 0.0
-var _vento_corre := 0.0
+var _vento := Vento.new()
 var _desde_clarao := 9.0
 var _brilho := [0.0, 1.0, 0.0]    # clarão da tela: força, duração, t
 var _camada: CanvasLayer
 var _tela: ColorRect
-var _riscos: ColorRect
 
 func _init() -> void:
 	add_to_group(GRUPO)
 	y_sort_enabled = true
-	process_priority = -10         # antes da Camera2D: mudar o offset depois dela a faria dar dois passos no quadro
 	_rng.randomize()
 	_camada = CanvasLayer.new()      # mesma camada do HUD, mas embaixo dele (índice menor na árvore)
 	_camada.layer = 1
 	add_child(_camada)
-	_riscos = _cobre()
-	var m := ShaderMaterial.new()
-	m.shader = preload("res://scenes/effects/vento.gdshader")
-	_riscos.material = m
-	_tela = _cobre()
-
-func _cobre() -> ColorRect:
-	var r := ColorRect.new()
-	r.set_anchors_preset(Control.PRESET_FULL_RECT)
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	r.visible = false
-	_camada.add_child(r)
-	return r
+	_tela = ColorRect.new()
+	_tela.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_tela.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tela.visible = false
+	_camada.add_child(_tela)
+	add_child(_vento)
 
 # Saiu de cena (troca de mapa, volta ao título): devolve tudo o que emprestou
 func _exit_tree() -> void:
@@ -155,6 +147,9 @@ func _process(delta: float) -> void:
 	_passa_estica(delta)
 	_passa_brancos(delta)
 	_passa_tela(delta)
+	_passa_vento(delta)
+
+func _physics_process(delta: float) -> void:
 	_passa_camera(delta)
 
 # ─── Tocar ───────────────────────────────────────────────────────────────────
@@ -170,6 +165,11 @@ func _toca(nome: String, de: Node, o: Dictionary) -> float:
 		e = d.efeitos[e.na_agua]
 	if e.is_empty():
 		push_warning("efeito '%s' não existe em %s" % [nome, DADOS])
+		return 0.0
+	if e.has("junta"):
+		var rumo: Vector2 = o.get("dir", Vector2.RIGHT)
+		for j in e.junta:
+			_toca(j.efeito, de, o.merged({"dir": rumo.rotated(deg_to_rad(float(j.get("gira", 0.0)))), "forca": j.get("forca", 1.0), "alt": j.get("alto", 0.0)}, true))
 		return 0.0
 	var forca := float(o.get("forca", 1.0))
 	var dir: Vector2 = (o.get("dir", Vector2.ZERO) as Vector2).normalized()
@@ -300,6 +300,9 @@ func _cores(g: Dictionary, onde: Vector2, o: Dictionary, molhado: bool) -> Array
 			var st := Water.streamer(self)
 			var chaos: Dictionary = dados().chao
 			return chaos.get(st.biome_at(onde) if st else "", chaos[""]).map(func(x): return Color(x))
+		"capim":                       # só onde há o que levantar do chão
+			var onde_ha := Water.streamer(self)
+			return dados().capim.get(onde_ha.biome_at(onde) if onde_ha else "", []).map(func(x): return Color(x))
 		"materia":
 			var m: Dictionary = dados().materia
 			return m[m.de.get(_tipo(o.get("alvo")), "carne")].map(func(x): return Color(x))
@@ -438,23 +441,14 @@ func _passa_tela(delta: float) -> void:
 	var k: float = clampf(_brilho[2] / _brilho[1], 0.0, 1.0)
 	_tela.color.a = _brilho[0] * smoothstep(0.0, 0.12, k) * (1.0 - smoothstep(0.12, 1.0, k))
 	_tela.visible = _tela.color.a > 0.002
-	var c: Dictionary = dados().camera
+
+func _passa_vento(delta: float) -> void:
 	var j := _jogador()
-	var quer := 0.0
-	var rumo := Vector2.ZERO
-	if j:
-		rumo = j.dash_dir if j.is_dodging else j.velocity.normalized()
-		quer = float(c.vento_dash) if j.is_dodging else (float(c.vento_corre) if j.correndo() else 0.0)
-	_vento = lerpf(_vento, quer, 1.0 - exp(-delta * (22.0 if quer > _vento else 5.0)))
-	_riscos.visible = _vento * Settings.claroes > 0.01
-	if _riscos.visible:
-		_vento_corre += delta * lerpf(240.0, 900.0, _vento)
-		var m := _riscos.material as ShaderMaterial
-		if rumo != Vector2.ZERO:
-			m.set_shader_parameter("rumo", rumo)
-		m.set_shader_parameter("forca", _vento * Settings.claroes)
-		m.set_shader_parameter("corre", _vento_corre)
-		m.set_shader_parameter("px", _px_tela())
+	if j == null:
+		return
+	var como := "dash" if j.is_dodging else ("corre" if j.correndo() else "")
+	var rumo := j.dash_dir if j.is_dodging else j.velocity.normalized()
+	_vento.sopra(camera().vento.get(como, {}) if rumo != Vector2.ZERO else {}, delta, j.body_center(), rumo, Settings.claroes, _rng)
 
 # ─── Câmera ──────────────────────────────────────────────────────────────────
 
@@ -484,7 +478,6 @@ func _passa_camera(delta: float) -> void:
 	var cam := _camera()
 	if cam == null:
 		return
-	delta = minf(delta, 0.05)
 	_treme.t += delta
 	var f := _tremendo()
 	var w: float = _treme.t * TAU * _treme.hz
@@ -492,23 +485,6 @@ func _passa_camera(delta: float) -> void:
 	# mola criticamente amortecida: vai e volta sem passar do ponto
 	_coice_v += (-_coice * 100.0 - _coice_v * 20.0) * delta
 	_coice = (_coice + _coice_v * delta).limit_length(float(dados().coice_max))
-	var c: Dictionary = dados().camera
-	var j := _jogador()
-	var alvo := Vector2.ZERO
-	if j.is_dodging:
-		alvo = j.dash_dir * float(c.dash)
-	elif j.correndo():
-		alvo = j.velocity.normalized() * float(c.corre)
-	var rapidez := float(c.rapidez_dash) if j.is_dodging else float(c.rapidez)
-	_frente_v += ((alvo - _frente) * rapidez * rapidez - _frente_v * 2.0 * rapidez) * delta
-	_frente += _frente_v * delta
 	var px := _px_tela()
-	# a tremida anda em pixel inteiro da tela (a arte não cintila); o olhar adiante é contínuo
-	cam.offset = (((treme + _coice) * px).round() / px + _na_borda(cam, _frente)) * Settings.tremida
-
-# A câmera olha adiante só até o limite do mapa (ou do cômodo)
-func _na_borda(cam: Camera2D, v: Vector2) -> Vector2:
-	var meia := get_viewport_rect().size / cam.zoom * 0.5
-	var c := cam.get_screen_center_position() - cam.offset
-	return Vector2(clampf(v.x, minf(0.0, cam.limit_left + meia.x - c.x), maxf(0.0, cam.limit_right - meia.x - c.x)),
-		clampf(v.y, minf(0.0, cam.limit_top + meia.y - c.y), maxf(0.0, cam.limit_bottom - meia.y - c.y)))
+	# em pixel inteiro da tela: a arte não cintila
+	cam.offset = ((treme + _coice) * px).round() / px * Settings.tremida

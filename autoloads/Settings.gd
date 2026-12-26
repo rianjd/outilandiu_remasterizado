@@ -12,6 +12,8 @@ var ambient_fx := true    # água/vento animados (AmbientFx); desligar em PCs fr
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# desliza entre dois passos da física só quem pede (o corpo do jogador e a câmera dele); o resto anda no quadro da tela
+	get_tree().root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_ensure_buses()
 	_load()
 	apply()

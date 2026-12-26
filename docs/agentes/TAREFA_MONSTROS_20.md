@@ -1,6 +1,6 @@
 # MONSTROS: umas 20 espécies, sem contar as subespécies (usuário, 24/12)
 **Aranha aprovada em 25/12** (`previas/monstros/lote2/`), feita sem a skill codixel, que fica fora de vez. Antes de entrar no jogo: o fio não pode trocar de lado de repente do parado para o andar, de frente. Peças em `lote2/folhas/`; o fio esticado se desenha em código (`fio()` de `monstros_fx.py`).
-**Próximo:** prévia de morcego, caranguejo (duas versões), jacaré (duas versões) e besouro; com o OK, o lote 2 inteiro no jogo. Depois os 8 animais comuns e o lote 3.
+**Lote 2 inteiro APROVADO em 25/12** (aranha, morcego, caranguejo e jacaré nas duas versões, besouro). **No jogo e na `main` em 25/12.** Depois os 8 animais comuns, com tarefa própria (`TAREFA_ANIMAIS.md`: desenho, lugar, bandos e predadores, um agente só), e o lote 3.
 **Quem faz (25/12):** `arte`: prancha, animação, efeito do especial e GIF de cada lote. `codigo`: ligar no jogo o lote aprovado, copiando o caminho do lote 1 (`docs/systems/CRIATURAS.md`), e os testes. Coordenador: compara cada criatura com as do lote 1 antes de mostrar e revisa o código.
 "quero ter umas 20 especies de monstros, sem contar com as subespecies."
 Leia antes: `REGRAS.md`, `docs/ARTE.md`, `docs/REVISAO_ANIMACOES.md` (defeitos que não podem voltar). Animação: `ANIMACAO.md`, sem a skill codixel. Não confundir com os 25 povos: monstro não é gente, e nenhum pode parecer um povo do jogo (feranos são animais, vultaris são aves, sibilantes são serpentes).
@@ -107,3 +107,23 @@ Leia antes: `REGRAS.md`, `docs/ARTE.md`, `docs/REVISAO_ANIMACOES.md` (defeitos q
 
 ## Conferir
 Teste por espécie: nasce só no bioma dela, nunca em vila nem à vista, persegue, acerta, morre, deixa o item; nenhum bioma com menos de 3 espécies no fim. Tempo de quadro com o máximo de vivos. Smoke sem FAIL.
+
+## Ligar o lote 2 no jogo (`codigo`), na cópia `personagens`
+Folhas e gerador já estão lá, sem commit. Copiar o caminho do lote 1 (`docs/systems/CRIATURAS.md`); nada de `if` por espécie.
+- Quadro do acerto: golpe comum 4 em todos. Especial: morcego `special_fim` 5, caranguejo 7, jacaré 6 (raízes saem no 4), besouro 6; aranha, na folha dela.
+- Especial do morcego em três partes: `special`, `special_vai` (230 px/s), `special_fim` (já virado para o outro lado).
+- Pôr `fumo_some` e `fumo_chamine` (em `PARTICULAS`, `monstros_fx.py`) em `data/world/efeitos.json`. EVENTOS aceitam um 4º valor, a altura. `runa_estoura`, `raizes` e `bafo` (3 `esp_vapor` em leque + `brasa_sai`) só existem na cena da prévia: fazer no jogo com os mesmos desenhos.
+- A célula da folha de efeitos passou de 64x64 (âncora 32,44) para 96x80 (âncora 48,54): conferir quem lê `images/sprites/fx/bichos.json`, inclusive o lote 1. Célula e âncora dos bichos saem do JSON da folha.
+- Caranguejo anda de lado: para esquerda e direita aparece de frente; para cima e baixo, de perfil; vira pela diagonal ao sair e ao parar.
+- O fio da aranha esticado é desenhado em código (`fio()` de `monstros_fx.py`).
+- Efeito no alvo, bioma e temperamento: tabelas acima. Jacaré e caranguejo comuns são animais (avisam, só brigam se chegar perto demais ou se apanham).
+- O que cada um solta já está em `data/world/drops.json` (cópia `povos`), marcado `falta`: tirar a marca.
+- `anim_check.py` está quebrado (procura `ATTACK_TIME` em `Enemy.gd`, não lê camada recortada): consertar junto.
+- Testes como no lote 1, vídeo do jogo real, e PARE para o OK.
+
+## Lote 2 na `main` em 25/12: o que sobrou
+- `cego` não faz nada no jogador além das partículas (o morcego usa); `sem_rumo` idem. Tarefa curta de `codigo`.
+- Aranha e morcego não soltam nada até os ícones dos drops existirem.
+- Não feitos: caranguejo fraco por trás, couraça do besouro que quebra.
+- O mapa não separa rio, lago e mar (jacaré e caranguejo nascem na beira de qualquer água). Interessa a `TAREFA_ANIMAIS.md`.
+- Não conferido: especiais novos contra NPC, som de ouvido.

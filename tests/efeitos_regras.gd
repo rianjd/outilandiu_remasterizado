@@ -4,13 +4,14 @@ extends Node
 var world: Node2D
 var player: Player
 var falhas := 0
+var limite := 120.0     # s até desistir
 
 func _ready() -> void:
 	if SaveManager.SAVE_DIR == SaveManager.DEFAULT_SAVE_DIR:
 		get_tree().quit(2)
 		return
 	_run.call_deferred()
-	get_tree().create_timer(120.0).timeout.connect(func(): print("TIMEOUT"); get_tree().quit(1))
+	get_tree().create_timer(limite).timeout.connect(func(): print("TIMEOUT"); get_tree().quit(1))
 
 func _check(nome: String, ok: bool, extra = "") -> void:
 	falhas += int(not ok)
@@ -46,6 +47,7 @@ func _run() -> void:
 	_dados()
 	await _pausa()
 	await _camera()
+	await _segue()
 	await _opcoes()
 	await _dash()
 	await _nos()
@@ -71,7 +73,8 @@ func _dados() -> void:
 	for c in EnemyConfig.ENEMIES:           # o que a folha da criatura chama em cada quadro
 		for a in SpriteLibrary.load_character(EnemyConfig.ENEMIES[c].get("sprites", [c])[0]).extra.eventos.values():
 			for v in a.values():
-				if not SpriteLibrary.load_character(Perigo.FOLHA).frames.has_animation(v[0]):
+				# o que não é efeito é o próprio especial: um desenho de Perigo, ou a forma dele (o fio)
+				if not SpriteLibrary.load_character(Perigo.FOLHA).frames.has_animation(v[0]) and EnemyConfig.ENEMIES[c].get("especial", {}).get("forma") != v[0]:
 					chamados[v[0]] = c
 	for n in ef:
 		if ef[n].has("na_agua"):
@@ -155,6 +158,46 @@ func _camera() -> void:
 	await _espera(2.0)
 	_check("a tremida zera e a câmera volta ao lugar", _cam().offset.length() < 0.05, _cam().offset)
 
+# Onde o meio da tela está, no mundo
+func _meio() -> Vector2:
+	return get_viewport().get_canvas_transform().affine_inverse() * (get_viewport().get_visible_rect().size * 0.5)
+
+func _segue() -> void:
+	var cfg: Dictionary = Efeitos.dados().camera
+	var usa: String = cfg.usa
+	for op in cfg.keys().filter(func(k): return k != "usa"):
+		cfg.usa = op
+		_cam().corta()
+		await _espera(0.1)
+		var de := player.global_position
+		var passo := 0.0                 # o maior avanço da câmera num passo da física
+		var antes := _cam().global_position
+		for a in ["move_right", "move_left", ""]:
+			for x in ["move_right", "move_left"]:
+				Input.action_release(x)
+			if a != "":
+				Input.action_press(a)
+			for i in 40:
+				player.run_toggled = true
+				await get_tree().physics_frame
+				passo = maxf(passo, _cam().global_position.distance_to(antes))
+				antes = _cam().global_position
+		await _espera(1.2)
+		_check("câmera %s: segue sem passar de 1,5x a corrida e para no jogador" % op,
+			passo > 1.0 and passo < player.speed * Player.RUN_SPEED_MULT / 60.0 * 1.5 and _meio().distance_to(player.global_position) < 0.5,
+			"%.2f px por passo, para a %.2f px" % [passo, _meio().distance_to(player.global_position)])
+		player.global_position = de
+	cfg.usa = usa
+	player.global_position += Vector2(3000, 0)
+	_cam().corta()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_check("câmera cortada já aparece no jogador", _meio().distance_to(player.global_position) < 0.5, _meio().distance_to(player.global_position))
+	player.global_position -= Vector2(3000, 0)
+	await _espera(0.1)
+	_check("teletransporte: a câmera não atravessa o mapa correndo", _meio().distance_to(player.global_position) < 0.5, _meio().distance_to(player.global_position))
+	await _espera(0.3)
+
 func _opcoes() -> void:
 	Settings.tremida = 0.0
 	Settings.claroes = 0.0
@@ -170,7 +213,7 @@ func _opcoes() -> void:
 		Efeitos.toca(player, "dano", {"dir": Vector2.RIGHT})
 		await get_tree().process_frame
 		maior = maxf(maior, _cam().offset.length())
-		tela = tela or ef._tela.visible or ef._riscos.visible
+		tela = tela or ef._tela.visible or ef._vento.fios.any(func(f): return f.a > 0.0)
 		branco = maxf(branco, player.sprite.material.get_shader_parameter("clarao"))
 	_check("tremida em 0%: a câmera não sai do lugar", maior == 0.0, maior)
 	_check("clarões em 0%: nem tela, nem riscos, nem corpo branco", not tela and branco == 0.0, [tela, branco])
@@ -219,7 +262,7 @@ func _nos() -> void:
 	var ef := Efeitos.em(player)
 	for i in 400:
 		Efeitos.toca(player, ["morte", "dash_sai", "dash_vulto", "arvore_cai", "explosao"][i % 5], {"dir": Vector2.from_angle(i), "em": player.global_position + Vector2(i % 90, i % 37)})
-	var teto := Efeitos.MAX_RAJADAS + Efeitos.MAX_SILHUETAS + Efeitos.MAX_NUVENS + Efeitos.MAX_VOZES + 1
+	var teto := Efeitos.MAX_RAJADAS + Efeitos.MAX_SILHUETAS + Efeitos.MAX_NUVENS + Efeitos.MAX_VOZES + 2      # a camada da tela e o vento
 	_check("400 efeitos de uma vez: nós dentro do teto", ef.get_child_count() <= teto, "%d de %d" % [ef.get_child_count(), teto])
 	_check("nenhuma nuvem passa do teto de tufos", ef._nuvens.all(func(n): return n.tufos.size() <= Efeitos.MAX_TUFOS + 30))
 	var n := ef.get_child_count()

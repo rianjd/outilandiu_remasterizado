@@ -5,7 +5,9 @@ extends Node
 const REC := Vector2i(560, 350)
 const TOMADAS := {
 	"javali": ["grass", 9.0], "escorpiao": ["desert", 7.5], "sapo": ["swamp", 8.0],
-	"salamandra": ["ash", 8.0], "urso": ["forest", 9.2], "animais": ["meadow", 6.5], "caca": ["sangue", 5.5]}
+	"salamandra": ["ash", 8.0], "urso": ["forest", 9.2], "animais": ["meadow", 6.5], "caca": ["sangue", 5.5],
+	"aranha": ["darkwood", 7.8], "morcego": ["cursed", 8.0], "caranguejo": ["desert", 9.0], "jacare": ["swamp", 8.6], "besouro": ["ash", 8.4],
+	"animais2": ["swamp", 9.0]}
 
 var world: Node2D
 var player: Player
@@ -83,7 +85,7 @@ func _vai(p: Vector2) -> void:
 	for i in 40:
 		world.npc_manager.refresh_now()
 		await get_tree().process_frame
-	player.get_node("Camera2D").reset_smoothing()
+	player.get_node("Camera2D").corta()
 
 func _filma(nome: String) -> void:
 	var t: Array = TOMADAS[nome]
@@ -181,3 +183,56 @@ func _caca(c: Vector2) -> void:
 	e.health = 1.0
 	e.set_physics_process(false)          # não viu ninguém ainda
 	_em(0.5, func(): _bate(e))
+
+# Lote 2: chega andando, usa o especial no tempo pedido, bate e cai aos `morre` segundos
+func _lote2(tipo: String, onde: Vector2, especial_em: float, morre: float) -> void:
+	var e := _cria(tipo, onde, 99.0)
+	_em(especial_em, func(): e.especial_left = 0.0)
+	_em(morre - 1.2, func(): _bate(e))
+	_em(morre, func():
+		_bate(e)
+		e.take_damage(9999.0, player))
+
+func _aranha(c: Vector2) -> void:
+	_lote2("aranha", c + Vector2(150, -10), 0.5, 6.4)
+
+func _morcego(c: Vector2) -> void:
+	_lote2("morcego", c + Vector2(-190, -20), 2.6, 6.0)
+
+func _caranguejo(c: Vector2) -> void:
+	_lote2("caranguejo", c + Vector2(180, 0), 4.2, 7.3)
+
+func _jacare(c: Vector2) -> void:
+	_lote2("jacare", c + Vector2(-190, 0), 1.6, 7.2)
+
+func _besouro(c: Vector2) -> void:
+	_lote2("besouro", c + Vector2(170, 15), 3.0, 6.8)
+
+# Os comuns avisam antes: o jogador chega perto do jacaré e do caranguejo
+func _animais2(c: Vector2) -> void:
+	var j := _cria("jacare_comum", c + Vector2(-110, -5))
+	_em(1.6, func(): _chega(j, 52.0))
+	_mata(j, 3.6, 4.4)
+	_em(4.5, func(): if is_instance_valid(j): j.take_damage(9999.0, player))
+	# o caranguejo aparece ao lado: avisa, e só belisca quando ele chega em cima
+	_em(5.0, func():
+		var k := _cria("caranguejo_comum", player.global_position + Vector2(52, 14))
+		_em(1.2, func(): _chega(k, 20.0))
+		_mata(k, 2.8, 3.2)
+		_em(3.3, func(): if is_instance_valid(k): k.take_damage(9999.0, player)))
+
+# Anda até ficar a `perto` px do bicho
+func _chega(e, perto: float) -> void:
+	var teclas := {"move_left": Vector2.LEFT, "move_right": Vector2.RIGHT, "move_up": Vector2.UP, "move_down": Vector2.DOWN}
+	var foi := 0.0
+	while foi < 2.0 and is_instance_valid(e) and player.global_position.distance_to(e.global_position) > perto:
+		var d: Vector2 = player.global_position.direction_to(e.global_position)
+		for a in teclas:
+			if d.dot(teclas[a]) > 0.4:
+				Input.action_press(a)
+			else:
+				Input.action_release(a)
+		await get_tree().process_frame
+		foi += get_process_delta_time()
+	for a in teclas:
+		Input.action_release(a)

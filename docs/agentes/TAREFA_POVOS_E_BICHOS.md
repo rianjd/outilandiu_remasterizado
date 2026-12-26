@@ -3,7 +3,7 @@
 "igual tem a relação entre espécies, tem a relação entre espécies e animais, tipo um draco bota medo em qualquer animal, já o humano não assusta vacas, feranos não assustam nada e aquele roxo de cabeça rachada não é nem atacado por criaturas corrompidas e por aí vai com diversos comportamentos."
 
 **Na fila:** logo depois do lote 1 dos monstros no jogo (item 5), quando já houver animal e criatura do Fluxo andando. Vale também para os lotes 2 e 3 sem código novo.
-Leia antes: `REGRAS.md`, `docs/lore/RACAS_E_POVOS.md`, `docs/lore/RELACOES_ENTRE_POVOS.md`, `docs/systems/RELACOES_NO_JOGO.md`, `TAREFA_MONSTROS_20.md` (as espécies e "Caçar e os feranos").
+Bicho com bicho e bandos: `TAREFA_ANIMAIS.md`, que vem antes; usar a mesma função e o mesmo bando. Leia antes: `REGRAS.md`, `docs/lore/RACAS_E_POVOS.md`, `docs/lore/RELACOES_ENTRE_POVOS.md`, `docs/systems/RELACOES_NO_JOGO.md`, `TAREFA_MONSTROS_20.md` (as espécies e "Caçar e os feranos").
 
 ## O que o usuário decidiu (não muda)
 - **Draco:** bota medo em qualquer animal.

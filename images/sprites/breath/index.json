@@ -152,6 +152,12 @@
    "idle_down_right": 35.0
   }
  },
+ "aranha": {
+  "md5": "76da134ab50067bc7a040b6308b75237",
+  "low": {
+
+  }
+ },
  "aurino": {
   "md5": "4a983f26ec670968e64a41ed9972e78f",
   "low": {
@@ -255,6 +261,12 @@
    "idle_down_right": 56.0
   }
  },
+ "besouro": {
+  "md5": "d7422e4ec297f43f828d424ff0fc3336",
+  "low": {
+
+  }
+ },
  "brennan": {
   "md5": "faedfb60d6de757d9f9d638eb9cf5625",
   "low": {
@@ -355,6 +367,18 @@
    "idle_up": 54.0,
    "idle_right": 55.0,
    "idle_down_right": 55.0
+  }
+ },
+ "caranguejo": {
+  "md5": "170829caf362aab26ff16d792f3e52b7",
+  "low": {
+
+  }
+ },
+ "caranguejo_comum": {
+  "md5": "4ee0151a3c55ef2abdf9964c2216299b",
+  "low": {
+
   }
  },
  "cauri": {
@@ -1077,14 +1101,14 @@
  "fairy_1_natureza": {
   "md5": "83635ff994f39cff71b6535b062f4ccc",
   "low": {
-   "idle_down": 37,
-   "idle_down_left": 37,
-   "idle_left": 37,
-   "idle_up_left": 37,
-   "idle_up": 37,
-   "idle_up_right": 37,
-   "idle_right": 37,
-   "idle_down_right": 37
+   "idle_down": 37.0,
+   "idle_down_left": 37.0,
+   "idle_left": 37.0,
+   "idle_up_left": 37.0,
+   "idle_up": 37.0,
+   "idle_up_right": 37.0,
+   "idle_right": 37.0,
+   "idle_down_right": 37.0
   }
  },
  "fairy_1_terra": {
@@ -1142,14 +1166,14 @@
  "fairy_2_natureza": {
   "md5": "86daef7b220490da74f53cb5e6b02935",
   "low": {
-   "idle_down": 36,
-   "idle_down_left": 36,
-   "idle_left": 36,
-   "idle_up_left": 36,
-   "idle_up": 36,
-   "idle_up_right": 36,
-   "idle_right": 36,
-   "idle_down_right": 36
+   "idle_down": 36.0,
+   "idle_down_left": 36.0,
+   "idle_left": 36.0,
+   "idle_up_left": 36.0,
+   "idle_up": 36.0,
+   "idle_up_right": 36.0,
+   "idle_right": 36.0,
+   "idle_down_right": 36.0
   }
  },
  "fairy_2_terra": {
@@ -1207,14 +1231,14 @@
  "fairy_3_natureza": {
   "md5": "8a6c59600522351e05d973d3b10e39a2",
   "low": {
-   "idle_down": 36,
-   "idle_down_left": 36,
-   "idle_left": 36,
-   "idle_up_left": 36,
-   "idle_up": 36,
-   "idle_up_right": 36,
-   "idle_right": 36,
-   "idle_down_right": 51
+   "idle_down": 36.0,
+   "idle_down_left": 36.0,
+   "idle_left": 36.0,
+   "idle_up_left": 36.0,
+   "idle_up": 36.0,
+   "idle_up_right": 36.0,
+   "idle_right": 36.0,
+   "idle_down_right": 51.0
   }
  },
  "fairy_3_terra": {
@@ -2035,6 +2059,18 @@
    "idle_down_right": 55.0
   }
  },
+ "jacare": {
+  "md5": "a7adeff0aa3b0ef4022c43f4ebf824c0",
+  "low": {
+
+  }
+ },
+ "jacare_comum": {
+  "md5": "9a1f6085cd4b47257bee3538a75f829d",
+  "low": {
+
+  }
+ },
  "javali": {
   "md5": "512d724be15619662851939038339e6c",
   "low": {
@@ -2691,6 +2727,12 @@
  },
  "minotaur": {
   "md5": "ba03286e1e5592e1607d952f558ccea1",
+  "low": {
+
+  }
+ },
+ "morcego": {
+  "md5": "7d992f1be101e21076ed949c73204e52",
   "low": {
 
   }
@@ -12537,7 +12579,7 @@
   }
  },
  "fx/bichos": {
-  "md5": "c9348e808b7edfee18c4d91c2fbb3d7f",
+  "md5": "a612fb0ef5e35683c7e1dfcdd25a11b9",
   "low": {
 
   }

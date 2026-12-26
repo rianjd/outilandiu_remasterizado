@@ -75,7 +75,7 @@ func _spawn_enemy(animal := false, cabe := 1) -> void:
 			continue                     # nunca nasce à vista do jogador
 		if is_safe(world_pos):
 			continue                     # não nascem monstros dentro das vilas
-		var linhas := EnemyConfig.do_bioma(biome, world.day_night.hour, animal)
+		var linhas := EnemyConfig.do_bioma(biome, world.day_night.hour, animal, world.streamer.water_depth(world_pos), world_pos)
 		if linhas.is_empty() or not world.is_walkable(world_pos):
 			continue
 		var l := EnemyConfig.sorteia(linhas)
@@ -102,7 +102,7 @@ func _wire(enemy: Enemy) -> void:
 	enemy.add_to_group("enemies")
 	var kind := enemy.enemy_type
 	var animal := EnemyConfig.animal(kind)
-	enemy.died.connect(world.spawn_drop if animal else world._on_enemy_died)      # bicho não carrega equipamento
+	enemy.died.connect(world._on_enemy_died)
 	enemy.died.connect(func(p, _i):
 		var qd := {"type": kind, "tag": str(enemy.get_meta("quest_tag", "")), "pos": p,
 			"boss": bool(enemy.cfg.get("boss", false)) or enemy.has_meta("quest_boss"), "by_player": enemy.killed_by_player}
