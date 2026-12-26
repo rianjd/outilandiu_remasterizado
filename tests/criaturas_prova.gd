@@ -7,7 +7,8 @@ const TOMADAS := {
 	"javali": ["grass", 9.0], "escorpiao": ["desert", 7.5], "sapo": ["swamp", 8.0],
 	"salamandra": ["ash", 8.0], "urso": ["forest", 9.2], "animais": ["meadow", 6.5], "caca": ["sangue", 5.5],
 	"aranha": ["darkwood", 7.8], "morcego": ["cursed", 8.0], "caranguejo": ["desert", 9.0], "jacare": ["swamp", 8.6], "besouro": ["ash", 8.4],
-	"animais2": ["swamp", 9.0]}
+	"animais2": ["swamp", 9.0],
+	"rebanho": ["fazenda", 7.0], "cabras": ["hills", 13.0], "galinhas": ["fazenda", 7.5], "margem": ["margem", 10.0], "matilha": ["forest", 14.0]}
 
 var world: Node2D
 var player: Player
@@ -25,6 +26,7 @@ func _run() -> void:
 	seed(5)
 	world = load("res://scenes/world/World.tscn").instantiate()
 	get_tree().root.add_child(world)
+	get_tree().root.set_disable_input(true)      # quem estiver digitando na máquina não mexe na cena
 	player = world.get_node("Player")
 	while not world.npc_manager.loaded:
 		await get_tree().process_frame
@@ -89,11 +91,19 @@ func _vai(p: Vector2) -> void:
 
 func _filma(nome: String) -> void:
 	var t: Array = TOMADAS[nome]
-	var onde: Vector2 = world.npc_manager.villages.sangue.center + Vector2(0, 150) if t[0] == "sangue" else await _campo(t[0])
+	seed(hash(nome))      # cada tomada sai igual sozinha ou no meio das outras
+	var onde: Vector2 = world.npc_manager.villages.sangue.center + Vector2(0, 150) if t[0] == "sangue" else (_pasto(nome) if t[0] == "fazenda" else (await _beira() if t[0] == "margem" else await _campo(t[0])))
 	if onde == Vector2.INF:
 		print("sem campo para ", nome)
 		return
-	await _vai(onde)
+	await _vai(onde + (Vector2(0, 330) if nome in DE_FORA else Vector2.ZERO))
+	if nome in DE_FORA:              # o jogador fica fora do quadro: a câmera é da cena
+		_foco = Camera2D.new()
+		_foco.zoom = Vector2(2, 2)
+		_foco.position = onde
+		world.add_child(_foco)
+		_foco.make_current()
+		await get_tree().process_frame
 	player.health = player.max_health
 	player.can_dodge = true
 	player.stamina_percentage = 100.0
@@ -104,12 +114,22 @@ func _filma(nome: String) -> void:
 	while foi < float(t[1]):
 		await get_tree().process_frame
 		foi += get_process_delta_time()
+		if _foco and _segue and not _segue.vivos().is_empty():
+			var olha := _segue._centro(_segue.vivos())
+			if is_instance_valid(_segue.presa):      # a caçada: entre a matilha e a presa
+				olha = olha.lerp(_segue.presa.global_position, 0.6)
+			_foco.position = _foco.position.lerp(olha, get_process_delta_time() * 2.2)
 		if foi >= prox:
 			prox += 0.05
 			await RenderingServer.frame_post_draw
 			var im := get_viewport().get_texture().get_image()
 			im.get_region(Rect2i((im.get_size() - REC) / 2 - Vector2i(0, 10), REC)).save_png("%s/q_%05d.png" % [OS.get_environment("SAIDA"), n])
 			n += 1
+	if _foco:
+		player.get_node("Camera2D").make_current()
+		_foco.queue_free()
+		_foco = null
+		_segue = null
 	for e in _b:
 		if is_instance_valid(e):
 			e.queue_free()
@@ -236,3 +256,102 @@ func _chega(e, perto: float) -> void:
 		foi += get_process_delta_time()
 	for a in teclas:
 		Input.action_release(a)
+
+# ─── Bandos ──────────────────────────────────────────────────────────────────
+
+const DE_FORA := ["cabras", "margem", "matilha", "rebanho", "galinhas"]
+const VILA := "brisa"
+var _foco: Camera2D
+var _segue: Bando
+
+func _hora(h: float) -> void:
+	world.day_night.freeze_hour = h
+	world.day_night.set_hour(h)
+
+func _pasto(nome: String) -> Vector2:
+	_hora(10.0)
+	var tipo := "galinha" if nome == "galinhas" else "ovelha"
+	var f: Dictionary = EnemyConfig.fazendas()[VILA].filter(func(x): return x.tipo == tipo)[0]
+	return Vector2(f.em[0], f.em[1])
+
+func _da_fazenda(tipo: String) -> Bando:
+	world.enemy_spawner._fazendas()
+	return world.enemy_spawner._de_fazenda.values().filter(func(b): return b.casa.tipo == tipo and b.casa.vila == VILA and not b.vivos().is_empty())[0]
+
+# Margem aberta de rio ou lago, com terra livre de um lado
+func _beira() -> Vector2:
+	_hora(7.5)
+	var melhor := Vector2.INF
+	var menos := INF
+	for r in GameData.world_manifest().regions:
+		if not r.biome in ["meadow", "forest", "grass"]:
+			continue
+		for tenta in 700:
+			var c: Vector2 = Vector2(r.at[0], r.at[1]) + Vector2.from_angle(randf() * TAU) * randf_range(300.0, 5000.0)
+			var d: float = world.streamer.water_depth(c)
+			if d < 1.0 or d > 2.0 or world.enemy_spawner.is_safe(c) or world.enemy_spawner.na_estrada(c):
+				continue
+			player.global_position = c + Vector2(0, 330)
+			world.streamer.update_now()
+			for i in 3: await get_tree().process_frame
+			var livres := 0
+			var molhados := 0
+			for y in range(-96, 97, 24):
+				for x in range(-168, 169, 24):
+					livres += int(world.is_walkable(c + Vector2(x, y)))
+					molhados += int(world.streamer.water_depth(c + Vector2(x, y)) < 0.0)
+			var copa := _tampa(c) + _tampa(c + Vector2(190, -130)) + _tampa(c + Vector2(0, -220))      # aqui e para onde fogem
+			if livres > 65 and molhados > 20 and copa < menos:
+				melhor = c
+				menos = copa
+				if menos < 6000.0:
+					return c
+	return melhor
+
+func _junta(tipo: String, c: Vector2, n: int) -> Bando:
+	var b: Bando = world.enemy_spawner.nasce_bando(tipo, c, n)
+	_b.append_array(b.bichos)
+	b._fome = 999.0
+	return b
+
+func _rebanho(_c: Vector2) -> void:
+	_segue = _da_fazenda("ovelha")
+	_segue._muda = 2.0
+
+func _cabras(c: Vector2) -> void:
+	_hora(9.0)
+	_segue = _junta("cabra", c, 6)
+	_segue._muda = 1.2
+	_em(7.5, func(): _segue._muda = 0.0)
+
+func _galinhas(c: Vector2) -> void:
+	var b := _da_fazenda("galinha")
+	b._muda = 3.0
+	player.global_position = c + Vector2(130, 45)
+	_em(3.0, func():
+		for e in b.vivos():
+			await _chega(e, 8.0))
+
+func _margem(c: Vector2) -> void:
+	var bando := _junta("veado", c, 4)
+	_em(1.1, func(): _segue = bando)
+	for e in bando.vivos():
+		e._faz = "come"
+		e._faz_left = 5.0
+	for raio in [165.0, 150.0, 180.0, 135.0]:      # o jacaré vem pela beira
+		for i in 24:
+			var p: Vector2 = c + Vector2.from_angle((i + 2) * TAU / 24.0) * raio
+			var d: float = world.streamer.water_depth(p)
+			if d > 0.3 and d < 2.0 and world.is_walkable(p):
+				var j := _junta("jacare_comum", p, 1)
+				j._fome = 0.6
+				_foco.position = c.lerp(p, 0.5)      # começa com os dois no quadro
+				return
+
+func _matilha(c: Vector2) -> void:
+	_hora(6.6)
+	_segue = _junta("veado", c, 4)
+	_segue.vivos()[1].vigor = 0.72
+	var l := _junta("wolf", c + Vector2(-290, 20), 4)
+	l._fome = 1.0
+	_segue = l

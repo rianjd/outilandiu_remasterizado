@@ -86,34 +86,38 @@ func _test_golpes(player: Player, spawner: Node) -> void:
 		var e: Enemy = spawner.spawn_at(t, player.global_position + Vector2(14, 0), {"tag": "teste_golpe"})
 		e.attack_damage = 5.0 + player.stat_total("defense")
 		e.cfg = e.cfg.merged({"attack_rest": 1.0}, true)      # um golpe só, para medir
+		Instinto.irrita(e, player)
+		if Instinto.temperamento(e).has("encurralado"):       # quem foge de gente só bate encurralado
+			e.acuado[player.get_instance_id()] = Time.get_ticks_msec() + 60000
 		for i in 120:
 			if e.is_attacking:
 				break
 			await get_tree().process_frame
 		var fr := e.sprite.sprite_frames
-		var anim := String(e.sprite.animation)
-		var dura := SpriteLibrary.duration(fr, anim)
-		var acerto := SpriteLibrary.hit_time(fr, anim)
-		var t0 := Time.get_ticks_msec()
-		var hp := player.health
-		var visto := -1.0
-		var quem := ""
-		var de := [e.global_position, player.global_position]
-		while e.is_attacking and Time.get_ticks_msec() - t0 < 4000:
-			await get_tree().process_frame
-			if quem == "" and Time.get_ticks_msec() - t0 >= acerto * 1000.0:
-				quem = "a %.0f px (%.0f no começo; ele andou %.0f, eu %.0f)" % [e.global_position.distance_to(player.global_position), de[0].distance_to(de[1]), e.global_position.distance_to(de[0]), player.global_position.distance_to(de[1])]
-			if visto < 0.0 and player.health < hp:
-				visto = (Time.get_ticks_msec() - t0) / 1000.0
-		var real := (Time.get_ticks_msec() - t0) / 1000.0
-		_check("golpe de %s dura o que a animação dura" % t, anim.begins_with("attack") and absf(real - dura) < 0.12, "%s: %.2f s de %.2f s" % [anim, real, dura])
-		_check("golpe de %s tira vida no quadro do acerto" % t, absf(visto - acerto) < 0.12, "%.2f s de %.2f s, %s" % [visto, acerto, quem])
-		_check("golpe de %s sem virar a folha" % t, not e.sprite.flip_h)
+		if e.sabe("attack") or fr.has_animation("attack"):    # bicho manso não tem golpe
+			var anim := String(e.sprite.animation)
+			var dura := SpriteLibrary.duration(fr, anim)
+			var acerto := SpriteLibrary.hit_time(fr, anim)
+			var t0 := Time.get_ticks_msec()
+			var hp := player.health
+			var visto := -1.0
+			var quem := ""
+			var de := [e.global_position, player.global_position]
+			while e.is_attacking and Time.get_ticks_msec() - t0 < 4000:
+				await get_tree().process_frame
+				if quem == "" and Time.get_ticks_msec() - t0 >= acerto * 1000.0:
+					quem = "a %.0f px (%.0f no começo; ele andou %.0f, eu %.0f)" % [e.global_position.distance_to(player.global_position), de[0].distance_to(de[1]), e.global_position.distance_to(de[0]), player.global_position.distance_to(de[1])]
+				if visto < 0.0 and player.health < hp:
+					visto = (Time.get_ticks_msec() - t0) / 1000.0
+			var real := (Time.get_ticks_msec() - t0) / 1000.0
+			_check("golpe de %s dura o que a animação dura" % t, anim.begins_with("attack") and absf(real - dura) < 0.12, "%s: %.2f s de %.2f s" % [anim, real, dura])
+			_check("golpe de %s tira vida no quadro do acerto" % t, absf(visto - acerto) < 0.12, "%.2f s de %.2f s, %s" % [visto, acerto, quem])
+			_check("golpe de %s sem virar a folha" % t, not e.sprite.flip_h)
 		e.set_physics_process(false)
 		e.take_damage(99999.0)
 		var morte := SpriteLibrary.duration(fr, "death")
 		await get_tree().create_timer(morte - 0.15).timeout
-		_check("morte de %s: o corpo fica até a animação acabar" % t, is_instance_valid(e) and e.modulate.a == 1.0 and e.sprite.animation == "death", "%.2f s" % morte)
+		_check("morte de %s: o corpo fica até a animação acabar" % t, is_instance_valid(e) and e.modulate.a == 1.0 and String(e.sprite.animation).begins_with("death"), "%.2f s" % morte)
 		if is_instance_valid(e):
 			e.queue_free()
 	player.global_position = onde
@@ -602,7 +606,7 @@ func _run() -> void:
 	for i in 10:
 		spawner._spawn_enemy()
 	await get_tree().physics_frame
-	var enemies := get_tree().get_nodes_in_group("enemies")
+	var enemies := get_tree().get_nodes_in_group("enemies").filter(func(e): return not e.is_queued_for_deletion() and (e.bando == null or e.bando.casa.is_empty()))
 	_check("inimigos spawnados", enemies.size() > 0, enemies.size())
 	for en in enemies:
 		var p: Vector2 = en.global_position
@@ -1349,7 +1353,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 		player.health = php
 		mgr._hostile_until = 0
 		# monstro vê NPC quando o jogador está longe
-		var ens := get_tree().get_nodes_in_group("enemies").filter(func(x): return is_instance_valid(x) and not x.is_dead)
+		var ens := get_tree().get_nodes_in_group("enemies").filter(func(x): return is_instance_valid(x) and not x.is_dead and x.bando == null)
 		if ens.size() > 0:
 			var en: Enemy = ens[0]
 			var ep := en.global_position

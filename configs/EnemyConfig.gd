@@ -13,6 +13,13 @@ static func dados() -> Dictionary:
 		_d = JSON.parse_string(FileAccess.get_file_as_string(DADOS))
 	return _d
 
+# vila -> os pastos dela: [{tipo, n, em, raio, abrigo, dono}]
+static var _fazendas := {}
+static func fazendas() -> Dictionary:
+	if _fazendas.is_empty():
+		_fazendas = JSON.parse_string(FileAccess.get_file_as_string("res://data/world/fazendas.json")).vilas
+	return _fazendas
+
 static func _criaturas() -> Dictionary:
 	var out := {}
 	var todas: Dictionary = dados().criaturas

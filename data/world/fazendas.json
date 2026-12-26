@@ -1,0 +1,91 @@
+{
+	"_nota": "Bichos de fazenda (tools/world/pastos.py grava; EnemySpawner.gd lê): em e raio = o pasto; abrigo = onde passam a noite; n = quantos; dono = quem dá falta deles.",
+	"vilas": {
+		"brasa": [
+			{"tipo": "vaca", "n": [2, 5], "em": [41960, 20200], "raio": 74, "abrigo": [41960, 20184], "dono": "brasa_casa_0004_melis"},
+			{"tipo": "ovelha", "n": [5, 8], "em": [41912, 20056], "raio": 60, "abrigo": [41944, 20056], "dono": "brasa_casa_0006_nil"},
+			{"tipo": "galinha", "n": [3, 6], "em": [42104, 19944], "raio": 40, "abrigo": [42104, 19944], "dono": "brasa_cauri_farmer_00002_kira"}
+		],
+		"pedrafria": [
+			{"tipo": "ovelha", "n": [5, 8], "em": [67992, 15032], "raio": 60, "abrigo": [67992, 15032], "dono": "pedrafria_brennan_farmer_00002_vanda"},
+			{"tipo": "cabra", "n": [2, 5], "em": [67960, 14856], "raio": 58, "abrigo": [67976, 14856], "dono": "pedrafria_cauri_farmer_00001_kira"}
+		],
+		"vale_lua": [
+			{"tipo": "porco", "n": [2, 4], "em": [31144, 17736], "raio": 44, "abrigo": [31144, 17736], "dono": "vale_lua_brennan_farmer_00002_carro"},
+			{"tipo": "galinha", "n": [3, 6], "em": [31144, 17848], "raio": 40, "abrigo": [31144, 17848], "dono": "vale_lua_casa_0062_açoa"}
+		],
+		"raiz": [
+			{"tipo": "porco", "n": [2, 4], "em": [16136, 18264], "raio": 44, "abrigo": [16136, 18264], "dono": "raiz_cauri_farmer_00007_zahir"},
+			{"tipo": "galinha", "n": [3, 6], "em": [15944, 18280], "raio": 40, "abrigo": [15944, 18280], "dono": "raiz_dragon_farmer_00007_vorun"}
+		],
+		"brisa": [
+			{"tipo": "ovelha", "n": [5, 8], "em": [25736, 26232], "raio": 60, "abrigo": [25752, 26216], "dono": "brisa_casa_0011_linae"},
+			{"tipo": "vaca", "n": [2, 5], "em": [25576, 26264], "raio": 74, "abrigo": [25576, 26232], "dono": "brisa_casa_0012_mella"},
+			{"tipo": "galinha", "n": [3, 6], "em": [25784, 26040], "raio": 40, "abrigo": [25768, 26040], "dono": "brisa_casa_0013_orien"}
+		],
+		"mare": [
+			{"tipo": "porco", "n": [2, 4], "em": [8888, 33368], "raio": 44, "abrigo": [8888, 33368], "dono": "mare_casa_0029_gel"},
+			{"tipo": "galinha", "n": [3, 6], "em": [8616, 33576], "raio": 40, "abrigo": [8616, 33576], "dono": "mare_casa_0030_savia"}
+		],
+		"limoeiro": [
+			{"tipo": "cabra", "n": [2, 5], "em": [25080, 38648], "raio": 58, "abrigo": [25080, 38648], "dono": "limoeiro_casa_0027_rolo"},
+			{"tipo": "ovelha", "n": [5, 8], "em": [24824, 38664], "raio": 60, "abrigo": [24824, 38664], "dono": "limoeiro_cauri_farmer_00005_zara"},
+			{"tipo": "galinha", "n": [3, 6], "em": [24952, 38664], "raio": 40, "abrigo": [24952, 38664], "dono": "limoeiro_cinzento_farmer_00002_ash"}
+		],
+		"areal": [
+			{"tipo": "cabra", "n": [2, 5], "em": [38072, 41256], "raio": 58, "abrigo": [38072, 41256], "dono": "areal_ambaro_farmer_00001_mella"},
+			{"tipo": "galinha", "n": [3, 6], "em": [38088, 41064], "raio": 40, "abrigo": [38088, 41064], "dono": "areal_dragon_farmer_00007_sarith"}
+		],
+		"forjapreta": [
+			{"tipo": "cabra", "n": [2, 5], "em": [51752, 33672], "raio": 58, "abrigo": [51752, 33672], "dono": "forjapreta_casa_0021_aurel"},
+			{"tipo": "porco", "n": [2, 4], "em": [51768, 33480], "raio": 44, "abrigo": [51768, 33480], "dono": "forjapreta_casa_0023_lina"}
+		],
+		"porto_sal": [
+			{"tipo": "cabra", "n": [2, 5], "em": [70984, 41624], "raio": 58, "abrigo": [70984, 41624], "dono": "porto_sal_brennan_farmer_00015_miri"},
+			{"tipo": "galinha", "n": [3, 6], "em": [71224, 41624], "raio": 40, "abrigo": [71240, 41608], "dono": "porto_sal_cauri_farmer_00007_naja"}
+		],
+		"nerath": [
+			{"tipo": "cabra", "n": [2, 5], "em": [52440, 18872], "raio": 58, "abrigo": [52440, 18872], "dono": "nerath_farmer_27_nabor"},
+			{"tipo": "galinha", "n": [3, 6], "em": [52712, 18840], "raio": 40, "abrigo": [52696, 18856], "dono": "nerath_farmer_28_tilda"}
+		],
+		"boreal": [
+			{"tipo": "ovelha", "n": [5, 8], "em": [38184, 4920], "raio": 60, "abrigo": [38184, 4920], "dono": "boreal_farmer_25_tundra"},
+			{"tipo": "cabra", "n": [2, 5], "em": [37928, 4936], "raio": 58, "abrigo": [37928, 4936], "dono": "boreal_farmer_26_egil"}
+		],
+		"kragdor": [
+			{"tipo": "vaca", "n": [2, 5], "em": [76280, 25720], "raio": 74, "abrigo": [76280, 25720], "dono": "kragdor_farmer_25_ruda"},
+			{"tipo": "porco", "n": [2, 4], "em": [76536, 25704], "raio": 44, "abrigo": [76536, 25704], "dono": "kragdor_farmer_26_bjor"},
+			{"tipo": "galinha", "n": [3, 6], "em": [76552, 25512], "raio": 40, "abrigo": [76552, 25512], "dono": "kragdor_farmer_25_ruda"}
+		],
+		"drakthar": [
+			{"tipo": "cabra", "n": [2, 5], "em": [62712, 42600], "raio": 58, "abrigo": [62712, 42600], "dono": "drakthar_farmer_24_terracor"},
+			{"tipo": "galinha", "n": [3, 6], "em": [62728, 42408], "raio": 40, "abrigo": [62728, 42408], "dono": "drakthar_farmer_25_lavínia"}
+		],
+		"azhara": [
+			{"tipo": "porco", "n": [2, 4], "em": [23464, 51640], "raio": 44, "abrigo": [23464, 51640], "dono": "azhara_farmer_25_verdiana"},
+			{"tipo": "galinha", "n": [3, 6], "em": [23464, 51752], "raio": 40, "abrigo": [23464, 51752], "dono": "azhara_farmer_26_baruk"}
+		],
+		"sangue": [
+			{"tipo": "vaca", "n": [2, 5], "em": [62856, 25944], "raio": 74, "abrigo": [62840, 25944], "dono": "sangue_farmer_27_mourão"},
+			{"tipo": "porco", "n": [2, 4], "em": [62584, 25960], "raio": 44, "abrigo": [62584, 25960], "dono": "sangue_farmer_28_suma"},
+			{"tipo": "galinha", "n": [3, 6], "em": [62696, 25960], "raio": 40, "abrigo": [62696, 25960], "dono": "sangue_farmer_27_mourão"}
+		],
+		"cinzas": [
+			{"tipo": "cabra", "n": [2, 5], "em": [48440, 50632], "raio": 58, "abrigo": [48440, 50632], "dono": "cinzas_farmer_26_adubo"},
+			{"tipo": "porco", "n": [2, 4], "em": [48424, 50856], "raio": 44, "abrigo": [48440, 50840], "dono": "cinzas_farmer_27_nina"}
+		],
+		"ravendell": [
+			{"tipo": "porco", "n": [2, 4], "em": [26664, 9912], "raio": 44, "abrigo": [26664, 9912], "dono": "ravendell_farmer_26_torvin"},
+			{"tipo": "galinha", "n": [3, 6], "em": [26776, 9912], "raio": 40, "abrigo": [26776, 9912], "dono": "ravendell_farmer_27_ilda"}
+		],
+		"eterna": [
+			{"tipo": "porco", "n": [2, 4], "em": [8776, 9128], "raio": 44, "abrigo": [8776, 9128], "dono": "eterna_farmer_25_pétala"},
+			{"tipo": "galinha", "n": [3, 6], "em": [8808, 9016], "raio": 40, "abrigo": [8792, 9016], "dono": "eterna_farmer_26_broto"}
+		],
+		"velmora": [
+			{"tipo": "cabra", "n": [2, 5], "em": [15256, 42008], "raio": 58, "abrigo": [15256, 42008], "dono": "velmora_farmer_26_sulco"},
+			{"tipo": "ovelha", "n": [5, 8], "em": [14984, 42216], "raio": 60, "abrigo": [14984, 42216], "dono": "velmora_farmer_27_melis"},
+			{"tipo": "galinha", "n": [3, 6], "em": [14968, 42040], "raio": 40, "abrigo": [14968, 42040], "dono": "velmora_farmer_28_colme"}
+		]
+	}
+}

@@ -7,7 +7,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NOME = {"javali": "Javali de espinhos", "escorpiao": "Escorpião de vidro", "sapo": "Sapo do brejo", "salamandra": "Salamandra", "urso": "Urso de cristal",
         "animais": "Javalis e urso comuns", "caca": "Caçar no Forte Rubro",
         "aranha": "Aranha de luz", "morcego": "Morcego de fumaça", "caranguejo": "Caranguejo de ruína", "jacare": "Jacaré de brejo vivo", "besouro": "Besouro fornalha",
-        "animais2": "Jacaré e caranguejo comuns"}
+        "animais2": "Jacaré e caranguejo comuns",
+        "rebanho": "O rebanho no pasto da fazenda", "cabras": "O bando anda junto", "galinhas": "Galinhas da fazenda", "margem": "Veados na margem, e o jacaré", "matilha": "Matilha atrás de um bando"}
 
 
 def filma(pasta, quais):

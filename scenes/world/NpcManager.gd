@@ -1520,6 +1520,29 @@ func _testemunha_roubo(id: String, vitima: VillagerNpc, pos: Vector2, sabem: Arr
 			return
 	record_event("crime_unseen", {"reason": "steal", "npc": id, "by": "unknown"}, pos, sabem, true)
 
+# Mataram um bicho da fazenda. Jogador: é roubo contra o dono, se alguém viu (o dono conta). Outro
+# bicho: só o dono fica sabendo, e se está por ali comenta.
+func perdeu_bicho(vila: String, dono: String, tipo: String, do_jogador: bool, pos: Vector2) -> void:
+	if not is_alive(dono):
+		var outros := living(vila).filter(func(d): return d.role == "farmer")
+		if outros.is_empty():
+			return
+		dono = outros[0].id
+	var n: VillagerNpc = npcs.get(dono)
+	if not do_jogador:
+		record_event("perdeu_bicho", {"npc": dono, "enemy": tipo, "by": "bicho"}, pos, [dono], true)
+		if is_instance_valid(n) and n.visible and not n.inside and is_awake(n) and n.global_position.distance_to(pos) < WITNESS_SIGHT * 2.0:
+			n.say(_line_or(n, "perdeu_bicho", ["O bicho do mato levou mais um dos meus.", "Lá se foi mais um. Preciso de uma cerca melhor."]), 3.5)
+		return
+	var viram := witnesses_of(pos, null, STEAL_SEE)
+	if viram.is_empty():
+		record_event("crime_unseen", {"reason": "steal", "npc": dono, "enemy": tipo, "by": "unknown"}, pos, [dono], true)
+		return
+	var w: VillagerNpc = n if n in viram else viram[0]
+	record_event("theft", {"npc": dono, "enemy": tipo, "caught": w == n, "seen_by": w.def.id}, pos, viram.map(func(x): return x.def.id), true)
+	w.say(_line_or(w, "steal_seen", ["Eu vi isso!", "Ei! Vi o que você fez."]), 2.5)
+	commit_crime(null, "steal_seen", pos, viram)
+
 # Pegou o que um morador morto deixou: é o roubo de hoje, contado uma vez por morto
 func saque(id: String, pos: Vector2) -> void:
 	var s := state(id)
@@ -3093,7 +3116,8 @@ func enemy_bark(enemy: Node2D, kind: String) -> void:
 	if not is_instance_valid(enemy):
 		return
 	var now := Time.get_ticks_msec()
-	if kind != "die" and now - int(enemy.get_meta("bark_t", -99999)) < ENEMY_BARK_GAP:
+	var voz: Object = enemy.bando if enemy.get("bando") else enemy      # um bando fala um de cada vez
+	if kind != "die" and now - int(voz.get_meta("bark_t", -99999)) < ENEMY_BARK_GAP:
 		return
 	var cfg: Dictionary = enemy.get("cfg") if enemy.get("cfg") is Dictionary else {}
 	var hp := float(enemy.get("health")) / maxf(float(cfg.get("max_health", 1.0)), 1.0)
@@ -3113,7 +3137,7 @@ func enemy_bark(enemy: Node2D, kind: String) -> void:
 	var text := str(e.get("text", ""))
 	if text == "":
 		return
-	enemy.set_meta("bark_t", now)
+	voz.set_meta("bark_t", now)
 	var b: SpeechBubble = enemy.get_meta("bubble") if enemy.has_meta("bubble") else null
 	if b == null or not is_instance_valid(b):
 		b = SpeechBubble.new()

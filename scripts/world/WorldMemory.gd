@@ -23,7 +23,7 @@ const MATRIX_TYPES := [
 	"saved_npc", "helped", "deal", "surrender", "escort_fled", "judged",
 	"quest_done", "world_event", "player_down", "hated", "introduced", "fed_village", "spied", "promise_broken",
 	"asked_flux", "estranhou", "agradou", "ofendeu", "presente", "avisado", "expulso", "verdade", "recado_torto", "agua", "passou", "tumulo_pegou", "tumulo_deixou", "nome_certo", "defendeu",
-	"vida_acabou", "herdou", "recuperou", "cacou"
+	"vida_acabou", "herdou", "recuperou", "cacou", "perdeu_bicho"
 ]
 const RULES := "res://data/world/boatos.json"
 

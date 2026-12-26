@@ -2,7 +2,7 @@
 	"_nota": [
 		"A sensação de cada ação (scenes/effects/Efeitos.gd). O código chama pelo nome; aqui está o que aparece e com que força.",
 		"particulas: nuvem (fumaça: os tufos se juntam numa massa e somem encolhendo; sobe = px/s para cima), lasca (quadradinho com peso), risco (traço rápido), anel, fogo (labareda: massa de borda escura e miolo claro). Números em px do mundo e segundos; [a, b] = sorteado entre os dois. rumo: graus a partir da direção da ação (180 = para trás); leque: abertura; adiante: px na direção; larg: espalha [x, y]; alt: fração da altura pedida; corpo: espalha do pé até essa altura; espera: nasce depois; achata: multiplica a velocidade em y (chão visto de lado); na nuvem, também o adiante; fixo: a força não muda a quantidade; frente: na frente de quem estiver ali.",
-		"cor: chao (do bioma; some na água e no ar), materia (do que o alvo é feito), tema (do feitiço) ou lista de cores.",
+		"cor: chao (do bioma; some na água e no ar), materia (do que o alvo é feito: osso, pena, carne), tema (do feitiço) ou lista de cores.",
 		"treme: px, duração e hz (não soma; vale a mais forte). coice: px que a câmera anda na direção e volta. branco: [força, s] no corpo do alvo. estica: [na direção, na outra, s]. pausa: s em que o desenho para. tela: clarão fraco da tela. silhueta: vulto que fica para trás. som: arquivo de audio/, db, tom, de (s em que o som começa).",
 		"na_agua: o efeito que toca no lugar deste quando o pé está na água."
 	],
@@ -36,9 +36,10 @@
 		"darkwood": ["#3f5640", "#8a9a68"], "hills": ["#6c7c42", "#c9c377"], "swamp": ["#515f3c", "#a5a368"], "redland": ["#8e5f3c", "#dcb478"], "cursed": ["#55546a", "#a09cab"]
 	},
 	"materia": {
-		"de": {"skeleton": "osso"},
+		"de": {"skeleton": "osso", "galinha": "pena", "pato": "pena"},
 		"carne": ["#b5483a", "#8c3230", "#d8785a"],
-		"osso": ["#e6dcc0", "#c2b494", "#978a70"]
+		"osso": ["#e6dcc0", "#c2b494", "#978a70"],
+		"pena": ["#f2ead6", "#d9cbb0", "#a98a63"]
 	},
 	"efeitos": {
 		"dash_sai": {
@@ -201,6 +202,10 @@
 				{"efeito": "brasa_sai", "forca": 1.4, "alto": 5}
 			]
 		},
+		"poeirinha": {"particulas": [{"tipo": "nuvem", "cor": "chao", "n": 1, "tam": [1, 2], "vel": [4, 18], "rumo": 180, "leque": 80, "sobe": [3, 8], "larg": [2, 1], "freio": 5, "vida": [0.25, 0.4]}]},
+		"cisca": {"particulas": [{"tipo": "lasca", "n": 3, "cor": "chao", "tam": 1, "vel": [15, 40], "rumo": 180, "leque": 70, "achata": 0.5, "sobe": [18, 40], "grav": 260, "vida": [0.2, 0.35]}]},
+		"penas": {"particulas": [{"tipo": "lasca", "n": 5, "fixo": true, "cor": "materia", "tam": [1, 2], "vel": [12, 34], "leque": 360, "sobe": [14, 34], "grav": 46, "freio": 2.5, "vida": [0.6, 1.1]}]},
+		"onda": {"particulas": [{"tipo": "anel", "n": 1, "fixo": true, "cor": ["#a9d8d6"], "tam": [4, 11], "oval": 0.42, "vida": 0.6, "a": 0.6}]},
 		"passo_pesado": {
 			"particulas": [
 				{"tipo": "nuvem", "cor": "chao", "n": 4, "tam": [2, 4], "vel": [10, 45], "leque": 360, "sobe": [5, 14], "freio": 5, "vida": [0.35, 0.6], "achata": 0.5, "larg": [7, 2]}

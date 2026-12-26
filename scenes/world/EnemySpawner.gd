@@ -1,6 +1,7 @@
 extends Node
 # Substitui spawnEnemy()/checkEnemies() de world.js. O que nasce em cada bioma, a que horas, em que
-# grupo e quantos vivem por perto: data/world/criaturas.json (EnemyConfig)
+# grupo e quantos vivem por perto: data/world/criaturas.json (EnemyConfig). Animal nasce e some em
+# bando (scripts/world/Bando.gd); os de fazenda têm lugar e dono: data/world/fazendas.json
 
 const DESPAWN_DISTANCE := 2000.0
 const SPAWN_MIN_DISTANCE := 350.0
@@ -42,21 +43,41 @@ func setup(p: Player, _ground: TileMapLayer) -> void:
 	spawn_timer.timeout.connect(_check_and_spawn)
 	add_child(spawn_timer)
 	spawn_timer.start()
+	world.streamer.chunk_loaded.connect(func(_c, _l): _fazendas.call_deferred())
+	world.streamer.chunk_unloaded.connect(func(_c, _l): _some_bandos.call_deferred())
+	_fazendas.call_deferred()
+
+# Os bandos que ficaram longe demais, ou em chão descarregado, somem inteiros. Devolve os que ficam
+func _some_bandos() -> Array:
+	var bandos := {}
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if e.bando and not e.is_queued_for_deletion():
+			bandos[e.bando] = true
+	return bandos.keys().filter(func(b: Bando):
+		if not b.vivos().any(func(e): return player.global_position.distance_to(e.global_position) > DESPAWN_DISTANCE or not world.is_area_loaded(e.global_position)):
+			return true
+		for e in b.bichos:
+			e.queue_free()
+		return false)
 
 func _check_and_spawn() -> void:
 	var enemies := get_tree().get_nodes_in_group("enemies")
 
 	for enemy in enemies:
 		# longe demais ou num chunk já descarregado (lá não há colisão)
-		if player.global_position.distance_to(enemy.global_position) > DESPAWN_DISTANCE \
-				or (world.has_method("is_area_loaded") and not world.is_area_loaded(enemy.global_position)):
+		if enemy.bando == null and (player.global_position.distance_to(enemy.global_position) > DESPAWN_DISTANCE \
+				or world.has_method("is_area_loaded") and not world.is_area_loaded(enemy.global_position)):
 			enemy.queue_free()
 
-	for qual in ["criatura", "animal"]:
-		var vivos := enemies.filter(func(e): return bool(e.cfg.get("animal", false)) == (qual == "animal")).size()
-		var cabe := int(EnemyConfig.dados().limites[qual]) - vivos
-		if cabe > 0:
-			_spawn_enemy(qual == "animal", cabe)
+	var lim: Dictionary = EnemyConfig.dados().limites
+	var soltos := enemies.filter(func(e): return e.bando == null).size()
+	if soltos < int(lim.criatura):
+		_spawn_enemy(false, int(lim.criatura) - soltos)
+	var selvagens := _some_bandos().filter(func(b): return b.casa.is_empty())
+	var animais: int = selvagens.reduce(func(s, b): return s + b.vivos().size(), 0)
+	if selvagens.size() < int(lim.bandos) and animais < int(lim.animal) and randf() < float(lim.chance):
+		_spawn_enemy(true, int(lim.animal) - animais)
+	_fazendas()
 
 # Retângulo do mundo que a câmera mostra, com margem
 func _view_rect() -> Rect2:
@@ -76,16 +97,108 @@ func _spawn_enemy(animal := false, cabe := 1) -> void:
 		if is_safe(world_pos):
 			continue                     # não nascem monstros dentro das vilas
 		var linhas := EnemyConfig.do_bioma(biome, world.day_night.hour, animal, world.streamer.water_depth(world_pos), world_pos)
-		if linhas.is_empty() or not world.is_walkable(world_pos):
+		if linhas.is_empty():
 			continue
 		var l := EnemyConfig.sorteia(linhas)
 		var g: Array = l.get("grupo", [1, 1])
+		if animal:
+			var n := mini(randi_range(int(g[0]), int(g[1])), cabe)
+			if n >= int(g[0]) and serve(EnemyConfig.for_type(l.tipo), world_pos) and nasce_bando(l.tipo, world_pos, n, view, int(g[0])):
+				return
+			continue
+		if not world.is_walkable(world_pos):
+			continue
 		var onde := world_pos
 		for i in mini(randi_range(int(g[0]), int(g[1])), cabe):
 			if world.is_walkable(onde) and not view.has_point(onde) and not is_safe(onde):
 				_poe(EnemyConfig.nova(l.tipo), onde)
 			onde = _no_tile(world_pos + Vector2.from_angle(randf() * TAU) * randf_range(28.0, 60.0))
 		return
+
+# Este lugar é o do bicho? Fora de estrada, na distância certa da água e do mato
+func serve(c: Dictionary, p: Vector2) -> bool:
+	var fundo: float = world.streamer.water_depth(p)
+	var agua: Array = c.get("lugar", {}).get("agua", [0.0, INF])
+	if fundo < float(agua[0]) or fundo > float(agua[1]) or fundo >= 0.0 and not world.is_walkable(p) or na_estrada(p):
+		return false
+	var mata := float(c.get("lugar", {}).get("mata", 0.0))
+	return mata == 0.0 or get_tree().get_nodes_in_group("trees").any(func(t): return absf(t.global_position.x - p.x) < mata and t.global_position.distance_to(p) < mata)
+
+# Perto do meio de uma estrada do mapa (world.json roads)
+const ESTRADA := 40.0
+var _estradas := {}              # quadrado de 128 px -> [pontos]
+
+func na_estrada(p: Vector2) -> bool:
+	if _estradas.is_empty():
+		_estradas[Vector2i.MAX] = []
+		for r in GameData.world_manifest().get("roads", []):
+			for q in r.pts:
+				var v := Vector2(q[0], q[1])
+				_estradas.get_or_add(Vector2i((v / 128.0).floor()), []).append(v)
+	for y in [-ESTRADA, ESTRADA]:
+		for x in [-ESTRADA, ESTRADA]:
+			if _estradas.get(Vector2i(((p + Vector2(x, y)) / 128.0).floor()), []).any(func(v): return v.distance_to(p) < ESTRADA):
+				return true
+	return false
+
+# n animais em volta de p; nascem ao menos `minimo` ou nenhum. null = não coube
+func nasce_bando(tipo: String, p: Vector2, n: int, view := Rect2(), minimo := 1, casa := {}) -> Bando:
+	var c := EnemyConfig.for_type(tipo)
+	var raio := float(c.bando.raio)
+	var folga := Bando.folga(c)
+	var agua: Array = c.get("lugar", {}).get("agua", [0.0, INF])
+	var postos := []
+	for tenta in n * 14:
+		var q := p if tenta == 0 else p + Vector2.from_angle(randf() * TAU) * sqrt(randf()) * raio
+		var d: float = world.streamer.water_depth(q)
+		if postos.size() < n and not view.has_point(q) and postos.all(func(o): return o.distance_to(q) > folga) and d >= float(agua[0]) \
+				and (d < 0.0 or world.is_walkable(q)) and d <= float(c.get("margem", INF)) and (not casa.is_empty() or not is_safe(q) and not na_estrada(q) and world.biome_at(q) == world.biome_at(p)):
+			postos.append(q)
+	if postos.size() < minimo:
+		return null
+	var b := Bando.new(c, casa)
+	for q in postos:
+		var e := EnemyConfig.nova(tipo)
+		b.entra(e)
+		_poe(e, q)
+	return b
+
+# ─── Fazendas ────────────────────────────────────────────────────────────────
+# Os bichos de cada vila vivem no pasto dela enquanto ele está carregado. Morto fica morto: um
+# volta a cada RENOVA dias (GameData.fazendas).
+
+const RENOVA := 3
+var _de_fazenda := {}            # "vila:n" -> Bando
+
+func _fazendas() -> void:
+	var vilas: Dictionary = EnemyConfig.fazendas()
+	for v in vilas:
+		for i in vilas[v].size():
+			var f: Dictionary = vilas[v][i]
+			var id := "%s:%d" % [v, i]
+			if _de_fazenda.has(id) and not _de_fazenda[id].vivos().is_empty() or not world.is_area_loaded(Vector2(f.em[0], f.em[1])):
+				continue
+			_de_fazenda.erase(id)
+			var n := quantos(id, f)
+			if n > 0:
+				var h: float = world.day_night.hour
+				var p: Array = f.abrigo if h >= Bando.NOITE[0] or h < Bando.NOITE[1] else f.em
+				_de_fazenda[id] = nasce_bando(f.tipo, Vector2(p[0], p[1]), n, Rect2(), 1, f.merged({"id": id, "vila": v}))
+				if _de_fazenda[id] == null:
+					_de_fazenda.erase(id)
+
+# Quantos vivem neste pasto hoje
+func quantos(id: String, f: Dictionary) -> int:
+	var cheio := int(f.n[0]) + absi(hash(id)) % (int(f.n[1]) - int(f.n[0]) + 1)
+	var m: Dictionary = GameData.fazendas.get(id, {})
+	return cheio - maxi(0, int(m.get("n", 0)) - (world.day_night.day_number() - int(m.get("dia", 0))) / RENOVA)
+
+func _perdeu(e: Enemy, p: Vector2) -> void:
+	var id: String = e.bando.casa.id
+	var f := e.bando.casa
+	var cheio := int(f.n[0]) + absi(hash(id)) % (int(f.n[1]) - int(f.n[0]) + 1)
+	GameData.fazendas[id] = {"n": cheio - quantos(id, f) + 1, "dia": world.day_night.day_number()}
+	get_tree().call_group("world_memory", "perdeu_bicho", str(f.vila), str(f.dono), e.enemy_type, e.killed_by_player, p)
 
 # O meio do tile deste ponto
 func _no_tile(p: Vector2) -> Vector2:
@@ -109,7 +222,9 @@ func _wire(enemy: Enemy) -> void:
 		get_tree().call_group("quest_system", "on_event", "kill", qd))
 	if animal:
 		enemy.died.connect(func(p, _i):
-			if enemy.killed_by_player:
+			if enemy.bando and not enemy.bando.casa.is_empty():
+				_perdeu(enemy, p)
+			elif enemy.killed_by_player:
 				_cacou(kind, p))
 		return
 	enemy.died.connect(func(p, _i):

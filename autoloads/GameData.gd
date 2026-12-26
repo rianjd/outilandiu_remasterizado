@@ -91,6 +91,7 @@ var farm_plots: Dictionary = {}    # "x,y" do canteiro -> hora de jogo do planti
 var quest_hints: Dictionary = {}   # missão -> pista mostrada no diário (antes ou durante a missão)     # missão mostrada na HUD
 var map_marks: Array = []          # marcas do jogador no mapa ([x, y] em pixels do mundo; WorldMap)
 var map_dest: Array = []           # destino marcado no mapa ([] ou [x, y]; WorldMap)
+var fazendas: Dictionary = {}      # "vila:pasto" -> {n: bichos mortos, dia: o último} (EnemySpawner)
 var map_seen: String = ""         # regiões vistas (WorldMap: grade comprimida em base64)
 
 signal stats_loaded
@@ -130,6 +131,7 @@ func new_game(slot: int, hero_name: String, species: String, village: String = "
 	quest_tracked     = ""
 	quest_hints       = {}
 	farm_plots        = {}
+	fazendas          = {}
 	seed_choice       = ""
 	map_marks         = []
 	map_dest          = []
@@ -253,6 +255,7 @@ func to_dict() -> Dictionary:
 		"quest_tracked": quest_tracked,
 		"quest_hints": quest_hints,
 		"farm_plots": farm_plots,
+		"fazendas": fazendas,
 		"seed_choice": seed_choice,
 		"map_marks": map_marks,
 		"map_dest": map_dest,
@@ -350,6 +353,7 @@ func apply_dict(d: Dictionary) -> void:
 	quest_hints       = qh.duplicate(true) if qh is Dictionary else {}
 	var fp = d.get("farm_plots", {})
 	farm_plots        = fp.duplicate(true) if fp is Dictionary else {}
+	fazendas          = (d.get("fazendas", {}) as Dictionary).duplicate(true)
 	seed_choice       = str(d.get("seed_choice", ""))
 	var mm = d.get("map_marks", [])
 	map_marks         = mm.duplicate(true) if mm is Array else []

@@ -2,12 +2,12 @@ extends "res://tests/efeitos_regras.gd"
 # Criaturas de data/world/criaturas.json: onde nascem, como agem, especial, caça e animais.
 # Rodar: res://tests/CriaturasRegras.tscn -- --saves-dir=<pasta nova>. env QUAL: uma parte só (nome da função).
 
-const PARTES := ["dados", "nascem", "golpes", "especiais", "somem", "animais", "caca", "jogador", "tempo"]
+const PARTES := ["dados", "nascem", "golpes", "especiais", "somem", "animais", "bandos", "medos", "fugas", "cacadas", "fazendas", "caca", "jogador", "tempo"]
 const CLAREIRA := Vector2(48690, 17422)
 const LOTE2 := ["aranha", "morcego", "caranguejo", "jacare", "besouro", "jacare_comum", "caranguejo_comum"]
 
 func _init() -> void:
-	limite = 600.0
+	limite = 2400.0
 
 func _run() -> void:
 	seed(3)
@@ -50,7 +50,7 @@ func _dados() -> void:
 	ruins = []
 	for t in EnemyConfig.ENEMIES:
 		var c := EnemyConfig.for_type(t)
-		if not d.temperamentos.has(c.get("temperamento", "hostil")) or not d.biomas.values().any(func(ls): return ls.any(func(l): return l.tipo == t)) and t != "minotaur":
+		if not d.temperamentos.has(c.get("temperamento", "hostil")) or not (d.biomas.values() + EnemyConfig.fazendas().values()).any(func(ls): return ls.any(func(l): return l.tipo == t)) and t != "minotaur":
 			ruins.append(t)
 		var e: Dictionary = c.get("especial", {})
 		for x in [e, e.get("solta", {})]:
@@ -81,9 +81,13 @@ func _nascem() -> void:
 	var sp: Node = world.enemy_spawner
 	var fora := []
 	var visto := {}
+	var vez := 0
+	var partidos := []
 	var pontos: Array = GameData.world_manifest().points.filter(func(q): return q.kind in ["mina", "ruina"]).slice(0, 4)
-	for r in GameData.world_manifest().regions + pontos.map(func(q): return {"at": [q.x, q.y]}):
-		world.day_night.freeze_hour = 22.0 if visto.size() % 2 else 12.0
+	var beiras: Array = _beiras()
+	for r in GameData.world_manifest().regions + beiras + beiras + pontos.map(func(q): return {"at": [q.x, q.y]}):
+		vez += 1
+		world.day_night.freeze_hour = [12.0, 22.0, 7.0, 18.0][vez % 4]
 		world.day_night.set_hour(world.day_night.freeze_hour)
 		player.global_position = Vector2(r.at[0], r.at[1])
 		world.streamer.update_now()
@@ -91,22 +95,30 @@ func _nascem() -> void:
 		_limpa()
 		var tela: Rect2 = sp._view_rect()
 		for i in 40:
-			for e in get_tree().get_nodes_in_group("enemies"):
-				e.free()
+			_limpa()
 			sp._check_and_spawn()
-			for e in get_tree().get_nodes_in_group("enemies"):
+			for e in get_tree().get_nodes_in_group("enemies").filter(func(x): return x.bando == null or x.bando.casa.is_empty()):      # os de fazenda: _fazendas
 				var b: String = world.biome_at(e.position)
 				var na_lista: bool = EnemyConfig.do_bioma(b, world.day_night.hour, EnemyConfig.animal(e.enemy_type),
 						world.streamer.water_depth(e.position), e.position).any(func(l): return l.tipo == e.enemy_type)
 				visto[e.enemy_type] = visto.get(e.enemy_type, 0) + 1
 				# o grupo se espalha 60 px do primeiro: só o primeiro tem de cumprir água e lugar
 				if not na_lista and not EnemyConfig.dados().biomas.get(b, []).any(func(l): return l.tipo == e.enemy_type) \
-						and not [Vector2.ZERO, Vector2(64, 0), Vector2(-64, 0), Vector2(0, 64), Vector2(0, -64)].any(func(v): return EnemyConfig.dos_lugares(e.position + v).any(func(l): return l.tipo == e.enemy_type)) or sp.is_safe(e.position) or tela.has_point(e.position) or not world.is_walkable(e.position):
+						and not [Vector2.ZERO, Vector2(64, 0), Vector2(-64, 0), Vector2(0, 64), Vector2(0, -64)].any(func(v): return EnemyConfig.dos_lugares(e.position + v).any(func(l): return l.tipo == e.enemy_type)) or sp.is_safe(e.position) or tela.has_point(e.position) or not (world.is_walkable(e.position) or e.cfg.get("nada", false) and world.streamer.water_depth(e.position) >= Water.DEEP) \
+						or e.bando and (sp.na_estrada(e.position) or not Bando.pisa(e, e.position)):
 					fora.append([e.enemy_type, b, e.position])
+				if e.bando and e == e.bando.bichos[0]:
+					if not sp.serve(e.cfg, e.position):
+						fora.append([e.enemy_type, "lugar errado", e.position])
+					var minimo: int = EnemyConfig.dados().biomas[b].filter(func(l): return l.tipo == e.enemy_type).reduce(func(m, l): return mini(m, int(l.get("grupo", [1])[0])), 9)
+					if e.bando.bichos.size() < minimo:
+						partidos.append([e.enemy_type, e.bando.bichos.size()])
 	_check("nascem no bioma delas, em chão livre, nunca em vila nem à vista", fora.is_empty(), fora.slice(0, 4))
+	_check("animal nasce no lugar dele e com o bando inteiro", partidos.is_empty(), partidos.slice(0, 4))
 	world.day_night.freeze_hour = 12.0
 	world.day_night.set_hour(12.0)
-	_check("todas as novas apareceram", _novas().all(func(t): return visto.has(t)), visto)
+	var faltou := _novas().filter(func(t): return not visto.has(t) and EnemyConfig.dados().biomas.values().any(func(ls): return ls.any(func(l): return l.tipo == t)))
+	_check("todas as novas apareceram", faltou.is_empty(), [faltou, visto])
 	_limpa()
 	player.global_position = CLAREIRA
 	world.streamer.update_now()
@@ -114,9 +126,27 @@ func _nascem() -> void:
 	for i in 40:
 		sp._check_and_spawn()
 	var vivos := get_tree().get_nodes_in_group("enemies")
-	var animais := vivos.filter(func(e): return e.cfg.get("animal", false)).size()
+	var animais := vivos.filter(func(e): return e.bando and e.bando.casa.is_empty()).size()
+	var grupos := {}
+	for e in vivos:
+		if e.bando:
+			grupos[e.bando] = true
+	_check("limite de bandos", grupos.size() <= int(EnemyConfig.dados().limites.bandos), grupos.size())
 	_check("limite de vivos", vivos.size() - animais <= int(EnemyConfig.dados().limites.criatura) and animais <= int(EnemyConfig.dados().limites.animal), [vivos.size() - animais, animais])
 	_limpa()
+
+# Pontos à beira d'água em cada bioma que tem rio ou lago
+func _beiras() -> Array:
+	var out := []
+	var st: ChunkStreamer = world.streamer
+	for r in GameData.world_manifest().regions:
+		for tenta in 400:
+			var p := Vector2(r.at[0], r.at[1]) + Vector2.from_angle(randf() * TAU) * randf_range(500.0, 6000.0)
+			var d := st.water_depth(p)
+			if d > 0.5 and d < 2.0 and not world.enemy_spawner.is_safe(p):
+				out.append({"at": [p.x, p.y]})
+				break
+	return out
 
 # ─── Golpe, perseguição, morte ───────────────────────────────────────────────
 
@@ -129,10 +159,10 @@ func _espada_alcanca() -> void:
 			_limpa()
 			player.global_position = CLAREIRA
 			await _espera(0.05)
-			var e := _solta(t, d * (float(EnemyConfig.for_type(t).attack_range) - 1.0))
+			var e := _solta(t, d * (float(EnemyConfig.for_type(t).get("attack_range", 14.0)) - 1.0))
 			e.set_physics_process(false)
 			await get_tree().process_frame      # o NavService pousa quem é largo; o que se mede é o alcance
-			e.global_position = player.global_position + d * (float(EnemyConfig.for_type(t).attack_range) - 1.0)
+			e.global_position = player.global_position + d * (float(EnemyConfig.for_type(t).get("attack_range", 14.0)) - 1.0)
 			e.direction = -d
 			e._play(e._anim("idle"))
 			var vida := e.health
@@ -186,7 +216,7 @@ func _morreu(t: String, e: Enemy, coisas: Array) -> void:
 	var linhas: Array = Drops.dono(e.desenho).cai
 	var ids := coisas.map(func(c): return c[0])
 	var certo := linhas.filter(func(l): return float(l[1]) >= 100.0 and l.size() < 5 and ItemConfig.ITEMS[ItemConfig.id_of(l[0])].get("icon", "") != "").slice(0, 3)
-	_check("%s: morre e deixa o item" % t, e.is_dead and e.sprite.animation == &"death" and not Drops.dono(e.desenho).has("falta")
+	_check("%s: morre e deixa o item" % t, e.is_dead and String(e.sprite.animation).begins_with("death") and not Drops.dono(e.desenho).has("falta")
 		and certo.all(func(l): return ids.has(ItemConfig.id_of(l[0]))) and ids.all(func(i): return linhas.any(func(l): return ItemConfig.id_of(l[0]) == i)), [ids, certo])
 
 # ─── Especial ────────────────────────────────────────────────────────────────
@@ -441,7 +471,7 @@ func _animais() -> void:
 	await _espera(1.5)
 	_check("urso comum: ferido, foge", u.target == null and u.global_position.distance_to(player.global_position) > perto + 40.0, [perto, u.global_position.distance_to(player.global_position)])
 	_limpa()
-	for x in [["jacare_comum", 110.0, 40.0], ["caranguejo_comum", 50.0, 18.0]]:
+	for x in [["jacare_comum", 110.0, 40.0]]:
 		player.global_position = CLAREIRA
 		await _espera(0.2)
 		var a := _solta(x[0], Vector2(-x[1], 0))
@@ -451,6 +481,13 @@ func _animais() -> void:
 		await _espera(0.8)
 		_check("%s: chegou perto demais, ataca" % x[0], a.target == player and a.ameaca())
 		_limpa()
+	player.global_position = CLAREIRA
+	await _espera(0.2)
+	var foge := _solta("caranguejo_comum", Vector2(-50, 0))
+	_check("caranguejo comum: foge de gente", Instinto.reacao(foge, player) == "foge")
+	foge.global_position = player.global_position - Vector2(14, 0)
+	_check("caranguejo comum: pisou nele, belisca", Instinto.reacao(foge, player) == "ataca")
+	_limpa()
 	# o caranguejo anda de lado: vira pela diagonal ao sair
 	player.global_position = CLAREIRA
 	var c := _solta("caranguejo", Vector2(150, 0))
@@ -465,9 +502,395 @@ func _animais() -> void:
 	_check("caranguejo: vira pela diagonal antes de andar de lado", vistas == ["idle_left", "idle_down_left", "walk_left"], vistas)
 	_limpa()
 
+# ─── Bandos ──────────────────────────────────────────────────────────────────
+
+func _bando(tipo: String, onde: Vector2, n: int) -> Bando:
+	var b := Bando.new(EnemyConfig.for_type(tipo))
+	for i in n:
+		var e := EnemyConfig.nova(tipo)
+		b.entra(e)
+		world.enemy_spawner._poe(e, onde + Vector2.from_angle(i * 2.4) * 9.0 * sqrt(i) * (1.0 + e.scale.x * EnemyConfig.for_type(tipo).footprint.x / 24.0))
+	return b
+
+# Deixa o jogo andar s segundos, depressa
+func _anda(s: float, vezes := 6.0) -> void:
+	Engine.time_scale = vezes
+	Engine.max_physics_steps_per_frame = 40
+	await get_tree().create_timer(s).timeout
+	Engine.time_scale = 1.0
+	Engine.max_physics_steps_per_frame = 8
+
+func _largura(b: Bando) -> float:
+	var l := b.vivos()
+	return l.reduce(func(m, e): return maxf(m, e.global_position.distance_to(b._centro(l))), 0.0)
+
+func _longe_do_jogador(px := 420.0) -> void:
+	_limpa()
+	world.npc_manager.process_mode = Node.PROCESS_MODE_DISABLED
+	player.global_position = CLAREIRA + Vector2(0, px)
+	world.streamer.update_now()
+	await _espera(0.3)
+
+func _bandos() -> void:
+	for x in [["ovelha", 7], ["vaca", 4], ["porco", 3], ["galinha", 5], ["cabra", 4], ["veado", 4], ["coelho", 3], ["javali_comum", 3], ["wolf", 4]]:
+		await _longe_do_jogador()
+		var b := _bando(x[0], CLAREIRA, x[1])
+		b._fome = 9999.0
+		var antes: Array = b.vivos().map(func(e): return e.global_position)
+		var andou := 0.0
+		var pior := 0.0
+		var juntos := 0
+		var ruins := []
+		for i in 16:
+			await _anda(4.0)
+			var l := b.vivos()
+			pior = maxf(pior, _largura(b))
+			for k in l.size():
+				andou = maxf(andou, l[k].global_position.distance_to(antes[k]))
+				if not range(8).any(func(i): return world.is_walkable(l[k].global_position + Vector2.from_angle(i * TAU / 8.0) * 7.0)):      # em cima de tronco, casa ou água, e não só encostado
+					ruins.append(l[k].global_position)
+				for j in k:
+					juntos += int(l[k].global_position.distance_to(l[j].global_position) < 5.0)
+		_check("%s: um minuto depois o bando está junto, mudou de lugar e ninguém se empilhou" % x[0], b.vivos().size() == x[1] and pior < b._raio() + 130.0 and _largura(b) < b._raio() + 90.0 and andou > 25.0 and juntos == 0 and ruins.is_empty(),
+			["mais espalhado", int(pior), "fim", int(_largura(b)), "andou", int(andou), "empilhados", juntos, ruins.slice(0, 2)])
+	await _patos()
+	world.npc_manager.process_mode = Node.PROCESS_MODE_INHERIT
+	_limpa()
+
+# Pato: na margem e na água rasa, nunca na funda
+func _patos() -> void:
+	_limpa()
+	var sp: Node = world.enemy_spawner
+	var c := EnemyConfig.for_type("pato")
+	for r in _beiras():
+		var p := Vector2(r.at[0], r.at[1])
+		player.global_position = p + Vector2(0, 260)
+		world.streamer.update_now()
+		await _espera(0.2)
+		if not sp.serve(c, p):
+			continue
+		var b: Bando = sp.nasce_bando("pato", p, 4)
+		if b == null or b.bichos.size() < 4:
+			_limpa()
+			continue
+		var fora := []
+		var nadou := false
+		var desenho := true
+		for i in 60:
+			await _anda(1.0)
+			for e in b.vivos():
+				var d: float = world.streamer.water_depth(e.global_position)
+				if d < Water.DEEP or d > 4.0:
+					fora.append(d)
+				if e.na_agua():
+					nadou = true
+					desenho = desenho and (String(e.sprite.animation).get_slice("_", 0) in ["boia", "nada"] or e.is_noc)
+		_check("pato: nada na água rasa, com o desenho de nadar, e não vai para a funda", fora.is_empty() and nadou and desenho and _largura(b) < 130.0, [fora.slice(0, 3), nadou, desenho, int(_largura(b))])
+		_limpa()
+		return
+	_check("pato: achou margem para o teste", false)
+
+# ─── Quem foge de quem ───────────────────────────────────────────────────────
+
+const TEME := {"galinha": ["wolf"], "porco": ["wolf", "urso_comum"], "ovelha": ["wolf"], "vaca": ["wolf", "urso_comum"], "cabra": ["wolf"],
+	"pato": ["jacare_comum", "wolf"], "coelho": ["wolf", "urso_comum", "jacare_comum", "javali_comum"], "veado": ["wolf", "urso_comum", "jacare_comum"],
+	"javali_comum": ["urso_comum"], "urso_comum": [], "jacare_comum": [], "caranguejo_comum": ["wolf", "urso_comum", "jacare_comum", "javali_comum"], "wolf": ["urso_comum"]}
+
+func _medos() -> void:
+	await _longe_do_jogador()
+	var errados := []
+	for a in TEME:
+		var b := _bando(a, CLAREIRA, 3)
+		for o in ["wolf", "urso_comum", "jacare_comum", "javali_comum", "sapo", "goblin"]:
+			if o == a:
+				continue
+			var p: Enemy = world.enemy_spawner.spawn_at(o, CLAREIRA + Vector2(30, 0))
+			p.set_physics_process(false)
+			var e: Enemy = b.bichos[0]
+			e.global_position = CLAREIRA
+			p.global_position = CLAREIRA + Vector2(40, 0)
+			var deve: bool = o in TEME[a] or o in ["sapo", "goblin"]
+			if (Instinto.reacao(e, p) == "foge") != deve:
+				errados.append([a, o, Instinto.reacao(e, p)])
+			p.free()
+		for e in b.bichos.duplicate():
+			e.free()
+	_check("cada par da tabela: foge de quem deve, e só dele", errados.is_empty(), errados)
+	var so := _bando("javali_comum", CLAREIRA, 1)
+	var lobo: Enemy = world.enemy_spawner.spawn_at("wolf", CLAREIRA + Vector2(40, 0))
+	_check("javali sozinho foge do lobo", Instinto.reacao(so.bichos[0], lobo) == "foge")
+	_check("lobo sozinho evita gente; na matilha, encara", Instinto.temperamento(lobo).has("encurralado") and not Instinto.temperamento(_bando("wolf", CLAREIRA + Vector2(0, 90), 3).bichos[0]).has("encurralado"))
+	world.npc_manager.process_mode = Node.PROCESS_MODE_INHERIT
+	_limpa()
+
+func _fugas() -> void:
+	for x in [["ovelha", 6, "wolf"], ["vaca", 4, "urso_comum"], ["veado", 4, "jacare_comum"], ["cabra", 4, "wolf"], ["coelho", 3, "wolf"], ["galinha", 5, "wolf"], ["porco", 3, "sapo"]]:
+		await _longe_do_jogador()
+		var b := _bando(x[0], CLAREIRA, x[1])
+		await _espera(0.3)
+		var p: Enemy = world.enemy_spawner.spawn_at(x[2], CLAREIRA + Vector2(-85, 0))
+		p.set_physics_process(false)
+		p.global_position = b._centro(b.vivos()) + Vector2(-85, 0)
+		var antes: Array = b.vivos().map(func(e): return e.global_position)
+		var parou := false
+		for i in 50:
+			await _espera(0.1)
+			if b.estado == Bando.FOGE:
+				break
+		_check("%s: um vê o %s e o bando inteiro foge" % [x[0], x[2]], b.estado == Bando.FOGE)
+		var ruins := []
+		for i in 24:
+			await _espera(0.25)
+			for e in b.vivos():
+				if not Bando.pisa(e, e.global_position):
+					ruins.append(e.global_position)
+			parou = parou or b.estado in [Bando.RESPIRA, Bando.PASTA]
+		var l := b.vivos()
+		var perto: float = l.reduce(func(m, e): return minf(m, e.global_position.distance_to(p.global_position)), INF)
+		var passos: Array = range(l.size()).map(func(k): return l[k].global_position - antes[k])
+		var media: Vector2 = passos.reduce(func(s, v): return s + v, Vector2.ZERO).normalized()
+		var espalha: bool = b.cfg.foge.get("jeito", "") == "espalha"
+		_check("%s: todos longe, no mesmo rumo, sem atravessar nada, e depois param" % x[0], perto > 125.0 and (espalha or passos.all(func(v): return v.normalized().dot(media) > 0.4)) and ruins.is_empty() and parou,
+			["mais perto", int(perto), "parou", parou, ruins.slice(0, 2), b.estado])
+	await _canto()
+	await _na_mata()
+	world.npc_manager.process_mode = Node.PROCESS_MODE_INHERIT
+	_limpa()
+
+# Encostado na cerca da roça e o lobo vindo pelo lado livre: sai pela volta ou enfrenta, não treme no lugar
+func _canto() -> void:
+	var r: Array = GameData.world_manifest().villages.brisa.farm.rect
+	for x in [["ovelha", 4], ["cabra", 3]]:
+		_limpa()
+		var cerca := Vector2(r[0] + r[2] / 2.0, r[1] - 14.0)
+		player.global_position = cerca + Vector2(0, -330)
+		world.streamer.update_now()
+		await _espera(1.0)
+		_limpa()
+		var b := _bando(x[0], cerca, x[1])
+		var lobos := _bando("wolf", cerca + Vector2(0, -90), 3)
+		lobos._fome = 9999.0
+		var antes: Array = b.vivos().map(func(e): return e.global_position)
+		var parados := 0
+		for i in 40:
+			await _espera(0.1)
+			for w in lobos.vivos():
+				w.global_position = w.global_position.move_toward(b._centro(b.vivos()), 3.0) if i < 20 else w.global_position
+			if i > 14 and b.estado == Bando.FOGE:
+				parados += b.vivos().filter(func(e): return e.velocity.length() < 5.0 and e.target == null and not e.is_noc and not e.is_attacking).size()
+		var l := b.vivos()
+		var presos := range(l.size()).filter(func(k): return l[k].global_position.distance_to(antes[k]) < 45.0 and l[k].target == null)
+		_check("%s contra a cerca: ninguém fica preso nem tremendo" % x[0], presos.is_empty() and l.all(func(e): return Bando.pisa(e, e.global_position)), [presos, parados, range(l.size()).map(func(k): return int(l[k].global_position.distance_to(antes[k])))])
+
+const PENINSULA := Vector2(43470, 29225)      # terra estreita entre dois braços de rio
+
+# Fugindo entre árvores e na ponta de uma península: ninguém corre sem sair do lugar
+func _na_mata() -> void:
+	var presos := []
+	var semlugar := []
+	var vezes := 0
+	for r in [{"at": PENINSULA}] + GameData.world_manifest().regions.filter(func(x): return x.biome == "forest"):
+		for i in 12:
+			var p: Vector2 = Vector2(r.at[0], r.at[1]) + Vector2.from_angle(i * 2.4) * (300.0 + 220.0 * i) if r.has("biome") else PENINSULA + Vector2(i * 9, 0)
+			if vezes >= 14 or i > 2 and not r.has("biome"):
+				break
+			_limpa()
+			player.global_position = p + Vector2(0, 430)
+			world.streamer.update_now()
+			await _espera(0.6)
+			_limpa()
+			var b: Bando = world.enemy_spawner.nasce_bando("veado", p, 4)
+			if b == null or b.vivos().size() < 3:
+				semlugar.append([p.round(), world.biome_at(p), world.is_walkable(p), world.enemy_spawner.is_safe(p)])
+				continue
+			vezes += 1
+			b._fome = 999.0
+			var lobo: Enemy = world.enemy_spawner.spawn_at("wolf", p + Vector2(-70 if r.has("biome") else 70, 0))
+			lobo.bando._fome = 9999.0
+			var de := {}
+			for k in 50:
+				await _espera(0.1)
+				if is_instance_valid(lobo) and k < 30:
+					lobo.global_position = lobo.global_position.move_toward(b._centro(b.vivos()), 6.0)
+				for e in b.vivos():
+					var d: Array = de.get_or_add(e, [e.global_position, 0])
+					if e.global_position.distance_to(d[0]) > 14.0 or not String(e.sprite.animation).begins_with("run"):
+						de[e] = [e.global_position, 0]
+					else:
+						d[1] += 1
+						if d[1] == 22:
+							presos.append([e.global_position.round(), b.estado, e == b.guia, e.fuga, b.fuga])
+	_check("na mata e na beira do rio: ninguém corre sem sair do lugar por mais de 2 s", presos.is_empty() and vezes >= 6, [vezes, presos, semlugar.slice(0, 6)])
+	_limpa()
+
+# ─── Predador ────────────────────────────────────────────────────────────────
+
+func _no_chao() -> int:
+	return world.get_children().filter(func(n): return n.get("item_id") != null).size()
+
+func _cacadas() -> void:
+	await _longe_do_jogador()
+	Bando._cacas.clear()
+	var no_chao := _no_chao()
+	var k := [PlayerLog.count("kill"), PlayerLog.count("cacou"), GameData.world_log.size()]
+	var presas := _bando("ovelha", CLAREIRA, 5)
+	var lobos := _bando("wolf", CLAREIRA + Vector2(-210, 0), 4)
+	lobos._fome = 0.0
+	var viu := {}
+	for i in 360:
+		await _espera(0.1)
+		viu[lobos.estado] = true
+		if viu.has(Bando.COME) and lobos.estado == Bando.PASTA:
+			break
+	_check("matilha: espreita, corre atrás, pega uma e come", viu.has(Bando.ESPREITA) and viu.has(Bando.PERSEGUE) and viu.has(Bando.COME) and presas.vivos().size() == 4, [viu.keys(), presas.vivos().size()])
+	_check("depois de comer fica calma", lobos._fome > 200.0 and lobos.vivos().all(func(e): return e.target == null), lobos._fome)
+	await _espera(1.5)
+	_check("não conta para o jogador, não larga item, não vira notícia", k == [PlayerLog.count("kill"), PlayerLog.count("cacou"), GameData.world_log.size()] and _no_chao() == no_chao)
+	# enxotada no meio da refeição: a carcaça fica
+	await _longe_do_jogador()
+	presas = _bando("ovelha", CLAREIRA, 3)
+	lobos = _bando("wolf", CLAREIRA + Vector2(-60, 0), 3)
+	presas.bichos[0].take_damage(999.0, lobos.bichos[0])
+	await _espera(2.0)
+	_check("a matilha come a caça", lobos.estado == Bando.COME and is_instance_valid(lobos.comida))
+	lobos._larga()
+	await _espera(1.0)
+	_check("largou a caça: sobra o que o bicho tem", _no_chao() > no_chao)
+	# presa, caçador e guia que somem no meio
+	var erros := Erros.new()
+	OS.add_logger(erros)
+	for caso in ["presa", "caçador", "guia", "comida", "dono da caça"]:
+		await _longe_do_jogador()
+		Bando._cacas.clear()
+		presas = _bando("ovelha", CLAREIRA, 3)
+		lobos = _bando("wolf", CLAREIRA + Vector2(-110, 0), 3)
+		lobos._fome = 0.0
+		var esperado := Bando.COME if caso in ["comida", "dono da caça"] else Bando.PERSEGUE
+		for i in 200:
+			await _espera(0.05)
+			if lobos.estado == esperado:
+				break
+		await _espera(0.2)
+		match caso:
+			"presa": if is_instance_valid(lobos.presa): lobos.presa.free()
+			"caçador": lobos.bichos[1].free()
+			"guia":
+				presas.guia.free()
+				lobos.guia.free()
+			"comida": if is_instance_valid(lobos.comida): lobos.comida.free()
+			"dono da caça":
+				for e in lobos.bichos.duplicate():
+					e.free()
+		await _espera(2.0)
+	_check("presa, predador ou guia some no meio: sem erro", erros.lista.is_empty(), erros.lista.slice(0, 4))
+	OS.remove_logger(erros)
+	await _dez_minutos()
+	world.npc_manager.process_mode = Node.PROCESS_MODE_INHERIT
+	_limpa()
+
+func _dez_minutos() -> void:
+	await _longe_do_jogador()
+	Bando._cacas.clear()
+	var rebanhos := [_bando("ovelha", CLAREIRA + Vector2(120, 0), 8), _bando("veado", CLAREIRA + Vector2(0, -160), 5), _bando("coelho", CLAREIRA + Vector2(-120, 80), 3)]
+	var lobos := _bando("wolf", CLAREIRA + Vector2(-230, -60), 5)
+	var urso := _bando("urso_comum", CLAREIRA + Vector2(200, 200), 1)
+	lobos._fome = 0.0
+	urso._fome = 0.0
+	await _anda(600.0, 12.0)
+	var vivos: int = rebanhos.reduce(func(s, b): return s + b.vivos().size(), 0)
+	_check("dez minutos com matilha e urso soltos: a área não esvazia", vivos >= 11 and rebanhos.all(func(b): return not b.vivos().is_empty()), [vivos, "de 16"])
+
+# ─── Fazenda ─────────────────────────────────────────────────────────────────
+
+func _fazendas() -> void:
+	var sp: Node = world.enemy_spawner
+	var mgr: NpcManager = world.npc_manager
+	mgr.process_mode = Node.PROCESS_MODE_DISABLED
+	var ruins := []
+	var n := 0
+	var data: WorldData = world.streamer.data
+	for v in EnemyConfig.fazendas():
+		_limpa()
+		player.global_position = Vector2(EnemyConfig.fazendas()[v][0].em[0], EnemyConfig.fazendas()[v][0].em[1])
+		world.streamer.update_now()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		for i in EnemyConfig.fazendas()[v].size():
+			var f: Dictionary = EnemyConfig.fazendas()[v][i]
+			var b: Bando = sp._de_fazenda.get("%s:%d" % [v, i])
+			n += 1
+			if b == null or b.vivos().size() < int(f.n[0]) or mgr.def_of(f.dono) == null or mgr.def_of(f.dono).role != "farmer" \
+					or b.vivos().any(func(e): return not Bando.pisa(e, e.global_position) or e.global_position.distance_to(Vector2(f.em[0], f.em[1])) > float(f.raio) + 30.0):
+				ruins.append([v, f.tipo, b.vivos().size() if b else -1])
+	_check("toda vila com roça tem os seus bichos no pasto, com dono", ruins.is_empty() and n >= 45, [n, ruins])
+	_limpa()
+	sp._de_fazenda.clear()
+	world.day_night.freeze_hour = 12.0
+	world.day_night.set_hour(12.0)
+	var f: Dictionary = EnemyConfig.fazendas().brisa[0]
+	var em := Vector2(f.em[0], f.em[1])
+	player.global_position = em + Vector2(0, -350)
+	world.streamer.update_now()
+	await _espera(0.5)
+	sp._fazendas()
+	var b: Bando = sp._de_fazenda["brisa:0"]
+	var cheio := b.vivos().size()
+	var p: Enemy = sp.spawn_at("urso", b._centro(b.vivos()) + Vector2(-50, 0))
+	p.set_physics_process(false)
+	await _espera(3.0)
+	var longe: float = b._centro(b.vivos()).distance_to(em)
+	p.free()
+	await _anda(40.0)
+	_check("assustados, saem; depois voltam ao pasto", longe > 60.0 and b.vivos().all(func(e): return e.global_position.distance_to(em) < float(f.raio) + 40.0), [int(longe), b.vivos().map(func(e): return int(e.global_position.distance_to(em)))])
+	world.day_night.freeze_hour = 22.0
+	world.day_night.set_hour(22.0)
+	await _anda(50.0)
+	_check("de noite se recolhem", b.vivos().all(func(e): return e.global_position.distance_to(Vector2(f.abrigo[0], f.abrigo[1])) < 60.0 and e._faz == ""), b.vivos().map(func(e): return int(e.global_position.distance_to(Vector2(f.abrigo[0], f.abrigo[1])))))
+	world.day_night.freeze_hour = 12.0
+	world.day_night.set_hour(12.0)
+	await _anda(20.0)
+	await _roubo(b, f, cheio)
+	mgr.process_mode = Node.PROCESS_MODE_INHERIT
+	GameData.fazendas.clear()
+	_limpa()
+
+func _roubo(b: Bando, f: Dictionary, cheio: int) -> void:
+	var sp: Node = world.enemy_spawner
+	var mgr: NpcManager = world.npc_manager
+	mgr._despawn_all()
+	var log0 := GameData.world_log.size()
+	var caca := PlayerLog.count("cacou")
+	b.vivos()[0].take_damage(999.0, player)
+	await _espera(0.2)
+	var ev: Dictionary = GameData.world_log[-1]
+	_check("matar bicho de fazenda sem ninguém ver: o dono só dá falta", GameData.world_log.size() == log0 + 1 and ev.type == "crime_unseen" and ev.data.npc == f.dono and ev.w == [f.dono] and PlayerLog.count("cacou") == caca, ev)
+	var alvo: Enemy = b.vivos()[0]
+	alvo.set_physics_process(false)
+	var rep := NpcManager.rep_of("brisa")
+	var d: NpcDef = mgr.def_of(f.dono)
+	var n := mgr.force_spawn(d, alvo.global_position + Vector2(40, 0))
+	n.direction = "left"
+	await _espera(0.2)
+	alvo.take_damage(999.0, player)
+	await _espera(0.2)
+	ev = GameData.world_log.filter(func(x): return x.type == "theft")[-1] if GameData.world_log.any(func(x): return x.type == "theft") else {}
+	_check("o dono viu: é roubo contra ele", ev.get("data", {}).get("npc", "") == f.dono and ev.data.caught and ev.data.enemy == f.tipo and not mgr.crimes.is_empty() or NpcManager.rep_of("brisa") < rep, [ev, mgr.crimes.size()])
+	log0 = GameData.world_log.size()
+	var lobo: Enemy = sp.spawn_at("wolf", b.vivos()[0].global_position + Vector2(-20, 0))
+	b.vivos()[0].take_damage(999.0, lobo)
+	await _espera(0.2)
+	ev = GameData.world_log[-1]
+	_check("o lobo levou uma: só o dono sabe, e comenta", GameData.world_log.size() == log0 + 1 and ev.type == "perdeu_bicho" and ev.w == [f.dono] and n.bubble.showing() and PlayerLog.recent(1)[0].t != "perdeu_bicho", ev)
+	_check("morto fica morto: o pasto volta com três a menos", sp.quantos("brisa:0", f) == cheio - 3, [sp.quantos("brisa:0", f), cheio])
+	var guardado: Dictionary = JSON.parse_string(JSON.stringify(GameData.to_dict()))
+	_check("vai no save", int(guardado.fazendas["brisa:0"].n) == 3)
+	n.free()
+	mgr.npcs.erase(d.id)
+	mgr.crimes.clear()
+
 # ─── Caça ────────────────────────────────────────────────────────────────────
 
-func _cacadas() -> Array:
+func _cacou() -> Array:
 	return GameData.world_log.filter(func(ev): return ev.type == "cacou")
 
 func _mata(p: Vector2) -> void:
@@ -484,7 +907,7 @@ func _caca() -> void:
 	var n0 := PlayerLog.count("cacou")
 	var mortes := PlayerLog.count("kill")      # as partes de antes já mataram monstro
 	await _mata(CLAREIRA + Vector2(30, 0))
-	_check("caçar longe dali: só o diário", PlayerLog.count("cacou") == n0 + 1 and _cacadas().is_empty() and PlayerLog.recent(1, "cacou")[0].d == {"enemy": "javali_comum"})
+	_check("caçar longe dali: só o diário", PlayerLog.count("cacou") == n0 + 1 and _cacou().is_empty() and PlayerLog.recent(1, "cacou")[0].d == {"enemy": "javali_comum"})
 	_check("caçar não é matar monstro", PlayerLog.count("kill") == mortes, [mortes, PlayerLog.count("kill")])
 	var mgr: NpcManager = world.npc_manager
 	var c: Array = GameData.world_manifest().villages.sangue.center
@@ -496,14 +919,14 @@ func _caca() -> void:
 	mgr._despawn_all()
 	mgr.process_mode = Node.PROCESS_MODE_DISABLED
 	await _mata(onde + Vector2(20, 0))
-	_check("caçar em terra ferana sem ninguém ver: ninguém sabe", _cacadas().size() == 1 and _cacadas()[0].w.is_empty())
+	_check("caçar em terra ferana sem ninguém ver: ninguém sabe", _cacou().size() == 1 and _cacou()[0].w.is_empty())
 	var d: NpcDef = mgr.living("sangue").filter(func(x): return x.species == "ferano" and x.role == "villager")[0]
 	var n := mgr.force_spawn(d, onde + Vector2(50, 0))
 	n.direction = "left"
 	await _espera(0.2)
 	var antes := n.state.relation_to_player
 	await _mata(onde + Vector2(20, 0))
-	_check("ferano vê: avisa em balão, de passagem, e nada muda ainda", _cacadas()[-1].w == [d.id] and n.bubble.showing() and n.state.relation_to_player == antes, [_cacadas()[-1].w, n.state.relation_to_player - antes])
+	_check("ferano vê: avisa em balão, de passagem, e nada muda ainda", _cacou()[-1].w == [d.id] and n.bubble.showing() and n.state.relation_to_player == antes, [_cacou()[-1].w, n.state.relation_to_player - antes])
 	n.state.flags.reacoes = {}
 	await _mata(onde + Vector2(20, 0))
 	_check("repetiu: a confiança cai um pouco, sem briga", n.state.relation_to_player == antes - 3 and n.fight_target == null and GameData.world_log.any(func(ev): return ev.type == "ofendeu" and ev.data.povo == "ferano"), n.state.relation_to_player - antes)
@@ -517,10 +940,10 @@ func _caca() -> void:
 	GameData.player_species = "dude"
 	n.state.flags.reacoes = {}
 	var s: Enemy = world.enemy_spawner.spawn_at("escorpiao", onde + Vector2(20, 0))
-	var k := _cacadas().size()
+	var k := _cacou().size()
 	s.take_damage(9999.0, player)
 	await _espera(0.1)
-	_check("criatura do Fluxo não é caça", _cacadas().size() == k and n.state.relation_to_player == antes - 6)
+	_check("criatura do Fluxo não é caça", _cacou().size() == k and n.state.relation_to_player == antes - 6)
 	_check("diário conta em palavras", PlayerLog.describe({"t": "cacou", "d": {"enemy": "javali_comum"}}) == "Caçou javali")
 	n.free()
 	mgr.npcs.erase(d.id)
@@ -614,7 +1037,18 @@ func _tempo() -> void:
 		if custo.has(grupo[0]):
 			print("primeira vez: ", custo[grupo[0]])
 		custo["lote2" if grupo == LOTE2 else ("todas" if grupo.size() > 2 else grupo[0])] = _media(await _mede())
+	_limpa()
+	for x in [["vaca", 5], ["ovelha", 8], ["galinha", 6], ["veado", 5], ["coelho", 3], ["cabra", 4]]:      # fazenda cheia e três bandos do mato
+		_bando(x[0], CLAREIRA + Vector2.from_angle(randf() * TAU) * randf_range(60.0, 260.0), x[1])
+	custo["animais"] = _media(await _mede())
+	var pasta := await _conta()
+	for i in 6:
+		_solta("javali", Vector2.from_angle(i * TAU / 6.0) * 150.0)
+	await _espera(1.0)
+	custo["cheio"] = _media(await _mede())
+	var fogem := await _conta()
 	print(custo)
+	_check("31 animais pastando, ou fugindo de 6 criaturas: menos de 5 ms de conta por quadro", pasta < 5.0 and fogem < 5.0, [pasta, fogem])
 	_check("10 vivas do lote 2 cabem no quadro", custo.lote2 < custo["ninguém"] * 1.5 + 8.0, custo)
 	_check("10 vivas das novas cabem no quadro", custo.todas < custo["ninguém"] * 1.5 + 8.0, custo)      # só o que foge muito: a medida oscila
 	_limpa()
@@ -625,6 +1059,17 @@ func _mede() -> Array:
 		await get_tree().process_frame
 		out.append(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0 + Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0)
 	return out
+
+# ms por quadro só da conta de todos os bichos (não depende do que mais roda na máquina)
+func _conta() -> float:
+	var soma := 0
+	for i in 120:
+		await get_tree().physics_frame
+		var antes := Time.get_ticks_usec()
+		for e in get_tree().get_nodes_in_group("enemies"):
+			e._physics_process(1.0 / 60.0)
+		soma += Time.get_ticks_usec() - antes
+	return soma / 120000.0
 
 func _media(a: Array) -> float:
 	return a.reduce(func(s, x): return s + x, 0.0) / a.size()

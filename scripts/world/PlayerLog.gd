@@ -101,7 +101,7 @@ static func recent(n := 50, type := "") -> Array:
 static func from_world(ev: Dictionary) -> void:
 	var t := str(ev.get("type", ""))
 	var d: Dictionary = ev.get("data", {})
-	if t in ["npc_hurt", "world_event"] or str(d.get("by", "")) in ["guard", "outra_vida"]:
+	if t in ["npc_hurt", "world_event"] or str(d.get("by", "")) in ["guard", "outra_vida", "bicho"]:
 		return
 	if t == "visit":
 		return      # o ActivityLogger já registra a chegada ("enter_place")
@@ -159,6 +159,7 @@ static func describe(e: Dictionary) -> String:
 		"kill": s = "Matou %s" % EnemyConfig.display_name(str(d.get("enemy", "")))
 		"boss_kill": s = "Derrotou o chefe %s" % EnemyConfig.display_name(str(d.get("enemy", "")))
 		"cacou": s = "Caçou %s" % EnemyConfig.display_name(str(d.get("enemy", "")))
+		"viu_bicho": s = "Viu pela primeira vez: %s" % EnemyConfig.display_name(str(d.get("id", "")))
 		"plant": s = "Plantou trigo"
 		"harvest": s = "Colheu trigo"
 		"sleep": s = "Dormiu %d h" % roundi(float(d.get("hours", 0.0)))

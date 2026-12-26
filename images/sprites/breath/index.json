@@ -369,6 +369,12 @@
    "idle_down_right": 55.0
   }
  },
+ "cabra": {
+  "md5": "5b156f2511b2e52e9520d0cfc62425d1",
+  "low": {
+
+  }
+ },
  "caranguejo": {
   "md5": "170829caf362aab26ff16d792f3e52b7",
   "low": {
@@ -587,6 +593,12 @@
    "idle_up_right": 56.0,
    "idle_right": 56.0,
    "idle_down_right": 56.0
+  }
+ },
+ "coelho": {
+  "md5": "1b642f505360ca2566e8fda1ec540af9",
+  "low": {
+
   }
  },
  "dragon_1_agua": {
@@ -1799,6 +1811,18 @@
    "idle_down_right": 55.0
   }
  },
+ "galinha": {
+  "md5": "093a74c485f5a24a520ddd897302ba48",
+  "low": {
+
+  }
+ },
+ "galinha_ruiva": {
+  "md5": "b78f0f4b7cc5602f13edf4785fa101ae",
+  "low": {
+
+  }
+ },
  "glaciani": {
   "md5": "3b4e0bf3fe84fffdffc35eca14d79f38",
   "low": {
@@ -2847,6 +2871,30 @@
 
   }
  },
+ "ovelha": {
+  "md5": "bef52c2dfafc5476c22b6a033cae0a17",
+  "low": {
+
+  }
+ },
+ "ovelha_escura": {
+  "md5": "1851b51e0cd75e3b995b752ef57643ff",
+  "low": {
+
+  }
+ },
+ "pato": {
+  "md5": "8080d54e1f6ef3c14e6edb9aecddc37d",
+  "low": {
+
+  }
+ },
+ "pato_femea": {
+  "md5": "6f4323ddedce45da9e4159d93df2c51b",
+  "low": {
+
+  }
+ },
  "pedrino": {
   "md5": "893a0bbb6d64643bbee1abda80334b27",
   "low": {
@@ -2919,6 +2967,12 @@
    "idle_up_left": 61.0,
    "idle_right": 59.0,
    "idle_down_right": 59.0
+  }
+ },
+ "porco": {
+  "md5": "8373bf147170a60c2ff173b4e13bf485",
+  "low": {
+
   }
  },
  "ribeirino": {
@@ -3393,6 +3447,30 @@
  },
  "urso_comum": {
   "md5": "6035a7eb8363347b1126a38c84401ea1",
+  "low": {
+
+  }
+ },
+ "vaca": {
+  "md5": "632dfba40a22e1de9cbc67aaf92c340a",
+  "low": {
+
+  }
+ },
+ "vaca_parda": {
+  "md5": "c735ae464690a962704eafa4cb599667",
+  "low": {
+
+  }
+ },
+ "veado": {
+  "md5": "cda3c49fc8508c25b4cc2c013f0a498f",
+  "low": {
+
+  }
+ },
+ "veado_femea": {
+  "md5": "474a51c7b53d2f8dc34fd0c52d63d615",
   "low": {
 
   }

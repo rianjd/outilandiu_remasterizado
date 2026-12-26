@@ -34,12 +34,16 @@ var player: Player
 var target: Node2D               # quem ele persegue: o jogador ou um NPC
 var estados := Estados.new(self) # atordoado, sangrando... (Especial)
 var raiva := {}                  # id de quem bateu nele -> até quando (Instinto)
+var acuado := {}                 # id de quem o encurralou -> até quando (Bando, Instinto)
+var bando: Bando                 # animal comum: com quem anda
+var vigor := 1.0                 # uns correm mais que os outros
 var especial_left := 0.0
 var embalo := Vector2.ZERO       # velocidade durante o golpe (a investida anda)
 var folha: SpriteLibrary.CharacterData
 var desenho := ""                # a folha sorteada: é ela que diz o que cai (Drops)
 var golpe := ""                  # elemento do último dano ("fogo" assa a carne)
 var body_height := 0.0            # do pé ao alto, parado
+var cacador: Enemy                # o bicho que deu o último golpe
 var killed_by_player := true     # guarda que mata não dá XP nem vira "feito" do jogador
 var _scan_left := 0.0
 const NPC_SIGHT := 0.75          # vê NPC a 75% do alcance com que vê o jogador
@@ -65,6 +69,10 @@ func _ready() -> void:
 	detection_range = cfg.get("detection_range", 200.0)
 	attack_range    = cfg.get("attack_range", 28.0)
 	especial_left   = float(cfg.get("especial", {}).get("espera", 0.0)) * randf_range(0.2, 0.5)   # não começa por ele
+	if cfg.get("animal", false):
+		vigor = 0.8 if randf() < 0.2 else randf_range(0.93, 1.0)
+		if bando == null:
+			Bando.new(cfg).entra(self)
 	if roar_sound.stream == null and cfg.has("roar_sound"):
 		roar_sound.stream = load(cfg.roar_sound)
 		roar_sound.pitch_scale = cfg.get("roar_tom", 1.0)
@@ -154,6 +162,17 @@ func _physics_process(delta: float) -> void:
 		return
 	if estados.passa(delta) or is_noc or is_dead:
 		return
+	if bando:
+		bando.pensa(delta)
+		# longe da vista decide menos vezes; no meio tempo só segue andando
+		_pulou = (_pulou + 1) % (Bando.PREGUICA if global_position.distance_to(player.global_position) > Bando.LONGE_DO_JOGADOR else 1)
+		_acumula += delta
+		if _pulou != 0:
+			if velocity != Vector2.ZERO:
+				move_and_slide()
+			return
+		delta = _acumula
+		_acumula = 0.0
 
 	_scan_left -= delta
 	_rest_left -= delta
@@ -163,6 +182,8 @@ func _physics_process(delta: float) -> void:
 	if _scan_left <= 0.0 or not _target_ok(target):
 		_scan_left = 0.4
 		target = _pick_target()
+
+	nav_agent.solid = bando == null or target != null      # bicho pastando não tranca o caminho de ninguém
 
 	if is_attacking:
 		velocity = embalo
@@ -176,7 +197,7 @@ func _physics_process(delta: float) -> void:
 	if estados.marca("vaga") and not is_attacking:      # sem rumo: anda para onde calhar
 		velocity = Vector2.from_angle(sin(Time.get_ticks_msec() * 0.004 + get_instance_id() % 97) * TAU) * move_speed
 	var solto := velocity
-	velocity = Water.limit_velocity(self, velocity * estados.passo(), delta, _on_land)   # inimigos não entram na água
+	velocity = Water.limit_velocity(self, velocity * estados.passo(), delta, _on_land)   # só quem nada entra na água
 	move_and_slide()
 	if estados.passo() < 1.0 and get_slide_collision_count() == 0:
 		velocity = solto                  # o passeio guarda a velocidade: não encolhe a cada quadro
@@ -185,7 +206,14 @@ func _physics_process(delta: float) -> void:
 # ─── Movimento ────────────────────────────────────────────────────────────────
 
 func _on_land(d: float) -> bool:
-	return d >= 0.0
+	return d >= fundo()
+
+# Até que profundidade entra na água (tiles; 0 = fica na terra)
+func fundo() -> float:
+	return Water.DEEP * 0.9 if cfg.get("nada", false) else 0.0
+
+func na_agua() -> bool:
+	return cfg.get("nada", false) and Water.depth_at(self, global_position) < -0.1
 
 # Jogador primeiro (se estiver no alcance); senão o NPC mais perto à vista.
 func _pick_target() -> Node2D:
@@ -205,6 +233,8 @@ func _pick_target() -> Node2D:
 		if d < best_d:
 			best_d = d
 			best = n
+	if best == null and bando and _target_ok(bando.presa):
+		return bando.presa
 	return best
 
 func _target_ok(t) -> bool:
@@ -220,6 +250,8 @@ func _target_ok(t) -> bool:
 func _exit_tree() -> void:
 	if is_instance_valid(_nav):
 		_nav.unregister(nav_agent)
+	if bando:
+		bando.sai(self)
 
 func _nav_service() -> NavService:
 	if not is_instance_valid(_nav):
@@ -251,13 +283,36 @@ func _chase(dist: float) -> void:
 	# trecho dos outros, não entra em ninguém; o alvo pode ser alcançado
 	nav_agent.priority = 1
 	nav_agent.ignore = target
-	_segue(target.global_position)
-
-func _segue(onde: Vector2) -> void:
-	var v := nav_agent.chase(_nav_service(), onde + _foot_off, get_physics_process_delta_time(), chase_speed)
+	if target is Enemy:                # a caça foge: vai no arranque, sem ceder a vez
+		_com_o_bando(target.global_position, chase_speed * float(cfg.caca.arranque), get_physics_process_delta_time())
+		return
+	var v := nav_agent.chase(_nav_service(), target.global_position + _foot_off, get_physics_process_delta_time(), chase_speed)
 	if v != Vector2.ZERO:
 		direction = v.normalized()
 	_anda(v)
+
+# Anda até lá junto dos seus: desvia de casa, cerca e água, e não sobe em cima de ninguém do bando
+func _com_o_bando(onde: Vector2, vel: float, delta: float) -> void:
+	var pe := global_position + _foot_off
+	var nav := _nav_service()
+	var reto: bool = cfg.get("nada", false) and nav and not (nav.walkable(pe) and nav.walkable(onde + _foot_off))      # na água não há grade
+	var v := global_position.direction_to(onde) if reto else nav_agent.steer(nav, pe, onde + _foot_off, delta)
+	if v == Vector2.ZERO:
+		v = global_position.direction_to(onde)
+	var afasta := Vector2.ZERO
+	var folga := Bando.folga(cfg) * (0.5 if bando.estado == Bando.COME else 0.75)      # comendo, ombro a ombro
+	for o in bando.bichos:
+		if o != self and is_instance_valid(o) and not o.is_dead:
+			var d: Vector2 = global_position - o.global_position
+			if d.length() < folga:
+				afasta += d.normalized() * (1.0 - d.length() / folga)
+	v = (v + afasta * 1.4).limit_length(1.0)
+	if v.length() < 0.25:
+		_anda(Vector2.ZERO)
+		return
+	# o rumo vira aos poucos: o empurrão de um vizinho não troca o desenho a cada quadro
+	direction = direction.slerp(v.normalized(), minf(1.0, delta * 14.0)) if direction.length() > 0.5 and direction.dot(v) > -0.9 * v.length() else v.normalized()
+	_anda(v.normalized() * vel)
 
 func _wander(delta: float) -> void:
 	if _no_ar():
@@ -296,6 +351,7 @@ var _salto := Vector2.ZERO       # quem anda aos pulos: o rumo que tomou no chã
 func _anda(v: Vector2) -> void:
 	var r := _ritmo()
 	if r < 0.0:
+		_salto = Vector2.ZERO
 		velocity = v
 		return
 	if r == 0.0:
@@ -306,62 +362,98 @@ func _ritmo() -> float:
 	if folha.extra.ritmo.is_empty():
 		return -1.0
 	var a: Array = folha.extra.ritmo.get(String(sprite.animation), [])
-	return float(a[mini(sprite.frame, a.size() - 1)]) if not a.is_empty() else 0.0
+	if a.is_empty():                   # parado; ou correndo sem pulos marcados (coelho)
+		return -1.0 if String(sprite.animation).begins_with("run") else 0.0
+	return float(a[mini(sprite.frame, a.size() - 1)])
 
 func _no_ar() -> bool:
 	return _ritmo() > 0.0
 
-# ─── Medo e aviso (Instinto): só quem não está brigando com ninguém ───────────
+# ─── Animal: medo, aviso e bando ──────────────────────────────────────────────
+# Instinto diz quem assusta e a quem ele avisa; Bando diz para onde vão e o que fazem parados.
 
 const SENTE := 0.25
 var _sente_left := randf() * SENTE
-var _medo: Node2D                # de quem foge
 var _encara: Node2D              # para quem avisa
-var _fuga := Vector2.INF
+var _pulou := 0
+var _acumula := 0.0
+var _corre := false              # o que o bando mandou neste quadro
+var _corria := false
+var _faz := ""                   # parado: come, gesto, vigia ou nada
+var _faz_left := randf_range(0.5, 3.0)
+var posto := Vector2.ZERO        # o seu canto em volta do meio do bando
+var fuga := Vector2.INF          # quem foge espalhado tem o seu ponto
+var comido := false
+var _espera := 0.0
+var _indo := false
+var _indo_t := 0.0
+var _chegou := false
+var _licenca := 0.0
+var _preso_t := -1.0             # correndo: olha de tempo em tempo se saiu do lugar (Bando)
+var _preso_de := Vector2.ZERO
+var _preso_n := 0
+var _volta := Vector2.INF        # andando com o bando: o desvio de quem esbarrou
+var _zig := 1.0
+var _zig_left := 0.0
 
 # true = cuidou deste quadro
 func _reage(delta: float) -> bool:
+	if bando == null:
+		return false
 	_sente_left -= delta
 	if _sente_left <= 0.0:
 		_sente_left = SENTE
-		var foge := Instinto.quem(self, "foge")
-		if foge or not is_instance_valid(_medo) or global_position.distance_to(_medo.global_position) > detection_range * 1.3:
-			_medo = foge             # só para de correr quando já está longe
+		var susto := Instinto.quem(self, "foge")
+		if susto:
+			bando.assusta(self, susto)
 		_encara = Instinto.quem(self, "avisa")
-		if _medo:
-			_escolhe_fuga()
-	if is_instance_valid(_medo) and _fuga != Vector2.INF:
-		if global_position.distance_to(_fuga) < 12.0:
-			_escolhe_fuga()
-		if _fuga != Vector2.INF:
-			nav_agent.priority = 1
-			_segue(_fuga)
-			return true
-	if is_instance_valid(_encara):
+	var onde := bando.destino(self, delta)
+	if is_instance_valid(_encara) and bando.estado in [Bando.PASTA, Bando.ESPREITA]:
 		if not has_roared:
 			_roar()
 		direction = global_position.direction_to(_encara.global_position)
-		_passeio = Vector2.ZERO
+		_corre = false
+		_faz = "vigia"
 		_anda(Vector2.ZERO)
-		return true
-	return false
+	elif onde == Vector2.INF or not _corre and _erguendo():
+		_anda(Vector2.ZERO)
+	else:
+		var nada := na_agua()
+		var p: Dictionary = folha.extra.passada
+		_com_o_bando(onde, (float(p.nada_corre) if nada else chase_speed) * vigor if _corre else (float(p.nada) if nada else move_speed), delta)
+	return true
 
-# O ponto livre mais longe de quem assusta; encurralado não acha nenhum, e aí ele enfrenta
-func _escolhe_fuga() -> void:
-	if _fuga != Vector2.INF and global_position.distance_to(_fuga) > 40.0 \
-			and _fuga.distance_to(_medo.global_position) > global_position.distance_to(_medo.global_position):
+func sabe(acao: String) -> bool:
+	return sprite.sprite_frames.has_animation(acao + "_down")
+
+# Estava de cabeça baixa: levanta antes de sair andando
+func _erguendo() -> bool:
+	var a := String(sprite.animation)
+	if sabe("levanta") and (a.begins_with("come") or a.begins_with("baixa")):
+		_play(_anim("levanta"), true)
+		return true
+	return a.begins_with("levanta") and sprite.is_playing()
+
+# Parado: pasta, olha em volta ou fica à toa
+func _parado() -> void:
+	var a := String(sprite.animation)
+	if a.begins_with("baixa") and sprite.is_playing():
 		return
-	_fuga = Vector2.INF
-	var nav := _nav_service()
-	var pe := global_position + _foot_off
-	var para := _medo.global_position.direction_to(global_position)
-	for px in [150.0, 70.0]:
-		for ang in [0.0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6]:
-			var p: Vector2 = pe + para.rotated(ang + randf_range(-0.15, 0.15)) * px
-			if nav == null or not nav.covers(pe) or nav.clear_line(pe, p, nav_agent.large, nav_agent.meio):
-				_fuga = p - _foot_off
-				return
-	raiva[_medo.get_instance_id()] = Time.get_ticks_msec() + 4000
+	if _faz == "come" and sabe("come") and not na_agua():
+		if sabe("baixa") and not a.begins_with("come") and not a.begins_with("baixa"):
+			_play(_anim("baixa"), true)
+		else:
+			_play(_anim("come"))
+		return
+	if _erguendo():
+		return
+	if _faz == "gesto":              # uma vez só
+		if a.begins_with("gesto") and not sprite.is_playing() or na_agua() or not sabe("gesto"):
+			_faz = ""
+		else:
+			_play(_anim("gesto"))
+			return
+	_mostra("vigia" if _faz == "vigia" and sabe("vigia") and not na_agua() else "idle")
 
 # Os outros têm medo dele? Animal comum só quando está atacando
 func ameaca() -> bool:
@@ -404,8 +496,11 @@ func _play_move_anim() -> void:
 			_play(_anim("freia"), true)
 		if String(sprite.animation).begins_with("freia") and sprite.is_playing():
 			return
+	if parou and bando:
+		_parado()
+		return
 	# perseguindo ou fugindo: corre (folha sem "run" cai no "walk")
-	_mostra("idle" if parou else ("run" if target or is_instance_valid(_medo) else "walk"))
+	_mostra("idle" if parou else ("run" if target or _corre else "walk"))
 
 # Quem anda de lado (`de_lado`): indo para um lado, o corpo olha para outro (tools/sprites/
 # monstros_anim.py: CAMINHO). Entre parado e andando ele vira passando pela diagonal.
@@ -415,7 +510,11 @@ const VIRA := 0.12
 var _olhar := Vector2.ZERO
 var _virando := 0.0
 
+const NADANDO := {"idle": "boia", "walk": "nada", "run": "nada_corre"}
+
 func _mostra(acao: String) -> void:
+	if na_agua():
+		acao = NADANDO.get(acao, "boia")
 	if cfg.get("de_lado", false):
 		_virando -= get_physics_process_delta_time()
 		if _virando > 0.0:
@@ -442,7 +541,7 @@ func _evento() -> void:
 		a = a.trim_suffix("_" + d) if a.ends_with("_" + d) and folha.extra.eventos.has(a.trim_suffix("_" + d)) else a
 	var ev: Array = folha.extra.eventos.get(a, {}).get(str(sprite.frame), [])
 	if not ev.is_empty() and Efeitos.dados().efeitos.has(ev[0]):      # os outros são o próprio especial
-		Efeitos.toca(self, ev[0], {"dir": direction, "forca": ev[1], "em": global_position + direction * float(ev[2]),
+		Efeitos.toca(self, ev[0], {"dir": direction, "forca": ev[1], "alvo": self, "em": global_position + direction * float(ev[2]),
 			"alt": ev[3] if ev.size() > 3 else 0.0})
 
 # ─── Combate ──────────────────────────────────────────────────────────────────
@@ -454,6 +553,8 @@ func _attack() -> void:
 	if randf() < 0.2:
 		_bark("attack")
 	_play(_anim("attack"), true)
+	if target is Enemy:              # morde correndo: a caça não espera
+		embalo = target.velocity.limit_length(chase_speed * 1.3)
 	var hit := SpriteLibrary.hit_time(sprite.sprite_frames, sprite.animation)
 	var total := SpriteLibrary.duration(sprite.sprite_frames, sprite.animation)
 
@@ -468,6 +569,7 @@ func _attack() -> void:
 		else:
 			t.call("take_hit", attack_damage, self)
 
+	embalo = Vector2.ZERO
 	await get_tree().create_timer(total - hit).timeout
 	is_attacking = false
 	_rest_left = cfg.get("attack_rest", 0.0)
@@ -483,6 +585,13 @@ func sofre(damage: float, de: Node, elemento := "") -> void:
 	if health <= 0.0:
 		_die()
 
+# O que quem morde espera de um alvo (gente tem os seus)
+func can_be_hit() -> bool:
+	return not is_dead
+
+func take_hit(damage: float, de: Node, empurra := 0.0) -> void:
+	take_damage(damage, de, empurra)
+
 # Só enxerga quem o provocou, por s segundos
 func provocado(de: Node2D, s: float) -> void:
 	target = de
@@ -493,7 +602,10 @@ func take_damage(damage: float, from: Node = null, empurra := 10.0, elemento := 
 		return
 	golpe = elemento
 	killed_by_player = from == null or from == player
+	cacador = from as Enemy
 	Instinto.irrita(self, from if from else player)
+	if bando:
+		bando.apanhou(self, from if from else player)
 	# apanhou de um NPC (guarda): briga com ele
 	if from and from != player and is_instance_valid(from) and from.has_method("can_be_hit"):
 		target = from
@@ -546,16 +658,25 @@ func _die() -> void:
 	# salvou um NPC que o monstro estava atacando
 	if killed_by_player and is_instance_valid(target) and target != player:
 		get_tree().call_group("world_memory", "on_saved_npc", target)
-	died.emit(global_position, Drops.cai(desenho, golpe == "fogo"))
+	# morto por outro bicho: a carcaça é de quem caçou, e só sobra algo se ele a largar
+	var de_quem: Enemy = cacador if is_instance_valid(cacador) and cacador.bando else null
+	var caca := de_quem != null
+	if caca:
+		de_quem.bando.pegou(self)
+	died.emit(global_position, [] if caca else Drops.cai(desenho, golpe == "fogo"))
 	if killed_by_player and is_instance_valid(player) and player.has_method("gain_xp"):
 		player.gain_xp(int(cfg.get("xp", 10)))
 
 	if sprite.sprite_frames.has_animation("death"):
-		_play("death", true)
+		_play(_anim("death"), true)
 		await sprite.animation_finished
 	else:
 		_play(_anim("hurt"), true)
 		await get_tree().create_timer(0.4).timeout
+	while is_instance_valid(de_quem) and not de_quem.is_dead and de_quem.bando.comida == self:
+		await get_tree().create_timer(0.4).timeout
+	if caca and not comido:
+		get_parent()._on_enemy_died(global_position, Drops.cai(desenho))
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 0.0, 0.8)
 	await tw.finished
