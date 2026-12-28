@@ -432,14 +432,24 @@ def layout_gates():
 
 
 def _fatias(linha, x0, y0, x1, sw=16):
-    """Fatias de `sw` px de uma peça, cada uma no y-sort pelo próprio pé (muro diagonal: o pé
-    desce coluna a coluna). linha = {x: y do pé}; devolve [(x, largura, y do pé)]."""
-    out = []
-    for x in range(x0, x1, sw):
-        pes = [linha[c] for c in range(x, min(x1, x + sw)) if c in linha]
-        if pes:
-            out.append((x, min(sw, x1 - x), min(p for p in pes if max(pes) - p <= sw)))      # a ponta mais funda: quem encosta nela fica na frente
-    return out
+    """Fatias de até `sw` px de uma peça, cada uma no y-sort pelo próprio pé (muro diagonal: o pé
+    desce coluna a coluna). Uma fatia não junta pés que diferem mais que o corpo de quem anda,
+    senão a ponta funda cobre quem está na frente da rasa. linha = {x: y do pé}; devolve
+    [(x, largura, y do pé)]."""
+    passo, degrau, out = pegada.PASSO, pegada.CORPO[1], []
+    for x in range(x0, x1, passo):
+        pes = [linha[c] for c in range(x, min(x1, x + passo)) if c in linha]
+        if not pes:
+            continue
+        hi = max(pes)
+        lo, w = min(p for p in pes if hi - p <= degrau), min(passo, x1 - x)      # a ponta mais funda: quem encosta nela fica na frente
+        if out and out[-1][0] + out[-1][1] == x and out[-1][1] + w <= sw and max(hi, out[-1][3]) - min(lo, out[-1][2]) <= degrau:
+            a, larg, l0, h0 = out.pop()
+            x_, w, lo, hi = a, larg + w, min(lo, l0), max(hi, h0)
+        else:
+            x_ = x
+        out.append((x_, w, lo, hi))
+    return [f[:3] for f in out]
 
 
 def _pecas(m):

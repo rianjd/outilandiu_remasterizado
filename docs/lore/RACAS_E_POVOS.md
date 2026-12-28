@@ -7,27 +7,27 @@ Como cada povo trata os outros, e por quê: `RELACOES_ENTRE_POVOS.md`.
 ## Princípios
 - Espécie != cultura. Dois assentamentos da mesma espécie podem ser inimigos.
 - Nenhuma raça é “boa” ou “má” por padrão.
-- O Fluxo toca povos de formas diferentes (afinidade, marca, doença, bênção, ou nada).
+- O Éter toca povos de formas diferentes (afinidade, marca, doença, bênção, ou nada).
 - Pós-Ruptura: linhagens mudam, aparecem, somem. Algumas “raças” são na verdade condições herdadas.
 
 ## Espécies já estabelecidas (base)
 - **Humanos** — diversos, adaptáveis, sem traço mágico inato.
 - **Anões** — montanha/forja/mineração/tradição, resistentes.
-- **Fadas** — ligação forte com natureza e Fluxo, tamanho/forma variáveis por linhagem.
+- **Fadas** — ligação forte com natureza e Éter, tamanho/forma variáveis por linhagem.
 - **Dracos** — descendentes mutados de elfos escuros que tentaram absorver o poder dos dragões; poderosos, territoriais e herdeiros da inteligência élfica.
-- **Magos** — linhagem humana ancestral com Fluxo incorporado; aptidão mágica inata, mas estudo ainda é necessário.
+- **Magos** — linhagem humana ancestral com Éter incorporado; aptidão mágica inata, mas estudo ainda é necessário.
 
 ---
 
 ## DRACO — os herdeiros do poder dracônico
 
 - **Nome:** Draco (singular), dracos (plural). “Dragão” é o nome antigo e impreciso dado por quem os confundiu com os dragões verdadeiros.
-- **Origem:** um círculo de elfos escuros tentou concentrar a essência de dragões no próprio corpo para herdar longevidade, sopro elemental e invulnerabilidade. Rituais, escamas enxertadas e exposição prolongada ao Fluxo alteraram sua linhagem. Os sobreviventes transmitiram a mutação; com o tempo, deixaram de ser elfos e se tornaram um povo próprio.
-- **Aparência:** humanoides altos e densos, com traços faciais élficos, escamas em placas, chifres, pupilas verticais e asas atrofiadas ou funcionais conforme a linhagem. Veios de Fluxo marcam a pele; a cor acompanha o elemento do território.
-- **Fisiologia:** força, resistência e sentidos muito acima do comum; garras e sopro elemental; longevidade élfica. A regeneração é lenta e cobra preço: excesso de Fluxo causa febre, fissuras nas escamas e perda de controle.
+- **Origem:** um círculo de elfos escuros tentou concentrar a essência de dragões no próprio corpo para herdar longevidade, sopro elemental e invulnerabilidade. Rituais, escamas enxertadas e exposição prolongada ao Éter, sem preparo, deixaram o Caos entrar e alteraram sua linhagem. Os sobreviventes transmitiram a mutação; com o tempo, deixaram de ser elfos e se tornaram um povo próprio.
+- **Aparência:** humanoides altos e densos, com traços faciais élficos, escamas em placas, chifres, pupilas verticais e asas atrofiadas ou funcionais conforme a linhagem. Veios de Éter marcam a pele; a cor acompanha o elemento do território.
+- **Fisiologia:** força, resistência e sentidos muito acima do comum; garras e sopro elemental; longevidade élfica. A regeneração é lenta e cobra preço: excesso de Éter abre caminho ao Caos: causa febre, fissuras nas escamas e perda de controle.
 - **Inteligência:** herdam a mente dos elfos escuros — memória longa, estratégia, linguagem e talento para magia —, mas não herdam sua cultura. Um draco pode ser erudito e ainda agir por instinto territorial.
 - **Comportamento:** inicialmente hostis e territoriais, sobretudo perto de ninhos, filhotes e passagens. Costumam avisar antes de atacar; ignorar o aviso é considerado insulto. Não são maus por natureza: são desconfiados, orgulhosos e lentos para perdoar.
-- **Fama de imbatíveis:** em confronto direto, poucos sobrevivem a um draco adulto. A fama é exagerada: juntas, garganta, asas e sobrecarga de Fluxo são vulnerabilidades reais. “Imbatível” é o que os inimigos dizem depois de perder.
+- **Fama de imbatíveis:** em confronto direto, poucos sobrevivem a um draco adulto. A fama é exagerada: juntas, garganta, asas e sobrecarga de Éter são vulnerabilidades reais. “Imbatível” é o que os inimigos dizem depois de perder.
 - **Sociedade:** clãs pequenos e dispersos, ninhos de pedra em montanhas, ruínas e regiões vulcânicas. Hierarquia por idade e feitos; memória oral; ritos de disputa que preferem exibir força a derramar sangue.
 - **Relação com outros:** temidos como guardiões e mercenários, estudados por magos, hostilizados por quem os vê como aberrações. Alguns vivem em vilas; outros consideram isso uma traição ao sangue.
 - **Ganchos:** o ritual original foi redescoberto; um clã quer reverter a mutação; caçadores vendem escamas de draco; um filhote nasceu sem asas; um dragão verdadeiro acordou perto do território.
@@ -40,7 +40,7 @@ Como cada povo trata os outros, e por quê: `RELACOES_ENTRE_POVOS.md`.
 ### 1. Umbralis (marcados pela Ruptura)
 - **Origem:** surgiram/foram alterados em regiões atingidas pela Ruptura. Alguns nascem assim; outros “marcam” ao sobreviver a uma zona de distorção.
 - **Aparência:** pele com veios escuros ou pálidos como cinza; olhos com brilho fraco em breu; marcas que lembram rachaduras ou mapas.
-- **Traço:** percebem distorções do Fluxo (lugares “errados”, ruínas ativas, fendas). Às vezes ouvem ecos.
+- **Traço:** percebem distorções do Éter (o Caos aparecendo) (lugares “errados”, ruínas ativas, fendas). Às vezes ouvem ecos.
 - **Cultura comum:** comunidades discretas, guias de ruína, vigias de fronteira. Muitos carregam estigma (“traz azar”).
 - **Relação com outros:** variada. Em cidades grandes, úteis e temidos. Em vilas pequenas, tratados com suspeita.
 - **Ganchos:** um Umbrali sente a Ruína X “pulsar”; alguém caça Umbralis por suas marcas.
@@ -65,7 +65,7 @@ Como cada povo trata os outros, e por quê: `RELACOES_ENTRE_POVOS.md`.
 - **Tendências:** alertas, orgulhosos, diretos.
 
 ### 4. Musgari (povo-musgo)
-- **Origem:** florestas antigas e pântanos onde o Fluxo se mistura à vida vegetal.
+- **Origem:** florestas antigas e pântanos onde o Éter se mistura à vida vegetal.
 - **Aparência:** pele com textura de casca/musgo, cabelo como folhas/raízes finas, cheiro de terra molhada; crescem brotos quando saudáveis.
 - **Traço:** regeneram devagar em contato com terra/água limpa; sentem saúde da floresta; sensíveis a fogo e podridão.
 - **Cultura comum:** ciclos longos, memória oral, cuidado com nascentes e árvores antigas.
@@ -118,10 +118,10 @@ Como cada povo trata os outros, e por quê: `RELACOES_ENTRE_POVOS.md`.
 - **Ganchos:** tempestade, navio sumido, criatura do fundo.
 - **Tendências:** supersticiosos, ousados, livres.
 
-### 10. Aurinos (tocados pelo Fluxo luminoso)
-- **Origem:** nascimentos raros em locais de Fluxo intenso; podem nascer em qualquer espécie, mas comunidades Aurinas existem.
+### 10. Aurinos (tocados pelo Éter luminoso)
+- **Origem:** nascimentos raros em locais de Éter intenso; podem nascer em qualquer espécie, mas comunidades Aurinas existem.
 - **Aparência:** halo sutil, olhos luminosos, marcas que brilham ao usar magia.
-- **Traço:** sensibilidade alta ao Fluxo; facilidade em detectar magia; às vezes sobrecarga emocional.
+- **Traço:** sensibilidade alta ao Éter; facilidade em detectar magia; às vezes sobrecarga emocional.
 - **Cultura comum:** estudiosos, oráculos de vila, curandeiros, ou eremitas (por medo de exploração).
 - **Relação com outros:** procurados por templos, reis e criminosos.
 - **Ganchos:** criança Aurina nasceu; alguém quer capturar; visão de perigo.

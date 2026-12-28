@@ -1428,7 +1428,7 @@
     {
       "id": "sense_flux",
       "type": "magic",
-      "label": "Sentir o Fluxo",
+      "label": "Sentir o Éter",
       "weight": 2,
       "tags": {
         "species": [

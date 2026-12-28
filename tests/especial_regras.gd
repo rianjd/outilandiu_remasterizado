@@ -91,7 +91,7 @@ func _vira(sp: String) -> void:
 	player.attack = 10.0
 
 func _alvo(tipo: String, onde: Vector2) -> Enemy:
-	var e: Enemy = world.enemy_spawner.spawn_at(tipo, player.global_position + onde)
+	var e: Enemy = world.enemy_spawner.spawn_at(tipo, player.global_position + onde, {"nivel": player.level})
 	e.health = 500.0
 	e.max_health = 500.0
 	return e

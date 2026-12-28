@@ -982,7 +982,7 @@
 			"tipo": "preocupacao",
 			"camadas": [
 				{
-					"pergunta": "Dá para saber se uma água tem Fluxo?",
+					"pergunta": "Dá para saber se uma água tem Éter?",
 					"r": [
 						{
 							"when": {
@@ -1217,7 +1217,7 @@
 									"pedra_mina"
 								]
 							},
-							"text": "Encostei numa pedra que acendeu azul e falou em Fluxo. Sabe o que é?"
+							"text": "Encostei numa pedra que acendeu azul e falou em Éter. Sabe o que é?"
 						},
 						{
 							"when": {
@@ -1233,7 +1233,7 @@
 									"pedra_mina"
 								]
 							},
-							"text": "O nome Fluxo te diz alguma coisa?"
+							"text": "O nome Éter te diz alguma coisa?"
 						},
 						{
 							"when": {
@@ -1249,7 +1249,7 @@
 									"pedra_mina"
 								]
 							},
-							"text": "Uma pedra me disse que guarda uma veia do Fluxo. Entende disso?"
+							"text": "Uma pedra me disse que guarda uma veia do Éter. Entende disso?"
 						},
 						{
 							"when": {
@@ -1268,7 +1268,7 @@
 									"healer"
 								]
 							},
-							"text": "Encostei numa pedra que acendeu e falou em Fluxo. Isso faz mal a alguém?"
+							"text": "Encostei numa pedra que acendeu e falou em Éter. Isso faz mal a alguém?"
 						},
 						{
 							"when": {
@@ -1301,7 +1301,7 @@
 									"innkeeper"
 								]
 							},
-							"text": "Algum hóspede já falou de pedra que acende? Ou de Fluxo?"
+							"text": "Algum hóspede já falou de pedra que acende? Ou de Éter?"
 						},
 						{
 							"when": {
@@ -1312,7 +1312,7 @@
 									"merchant"
 								]
 							},
-							"text": "Nas suas viagens, já ouviu falar de Fluxo?"
+							"text": "Nas suas viagens, já ouviu falar de Éter?"
 						},
 						{
 							"when": {
@@ -1334,7 +1334,7 @@
 									"old"
 								]
 							},
-							"text": "Você viveu mais do que eu. Já ouviu falar de Fluxo?"
+							"text": "Você viveu mais do que eu. Já ouviu falar de Éter?"
 						},
 						{
 							"when": {
@@ -1345,7 +1345,7 @@
 									"brasa"
 								]
 							},
-							"text": "Tem uma pedra no fundo da mina que acende azul e fala em Fluxo. Sabia?"
+							"text": "Tem uma pedra no fundo da mina que acende azul e fala em Éter. Sabia?"
 						},
 						{
 							"when": {
@@ -1367,7 +1367,7 @@
 									"mage"
 								]
 							},
-							"text": "Uma pedra me falou de Fluxo. Você, que mexe com magia, sabe o que é?"
+							"text": "Uma pedra me falou de Éter. Você, que mexe com magia, sabe o que é?"
 						},
 						{
 							"when": {
@@ -1388,7 +1388,7 @@
 									"magia"
 								]
 							},
-							"text": "Sei, e não sei. O Fluxo corre por baixo de tudo. O que eu faço com a mão é só mexer num pouquinho dele.",
+							"text": "Sei, e não sei. O Éter está por baixo de tudo. O que eu faço com a mão é só mexer num pouquinho dele.",
 							"tipo": "confissao",
 							"fx": {
 								"entende": "fluxo_corre"
@@ -1451,7 +1451,7 @@
 							},
 							"text": [
 								"Eu sinto, mas não sei explicar. É um zumbido por baixo do chão. Tem lugar em que ele sobe.",
-								"Fluxo é o nome que dão. Para mim é um arrepio que vem do pé, em certos lugares."
+								"Éter é o nome que gente estudada dá. Para mim é um arrepio que vem do pé, em certos lugares."
 							],
 							"tipo": "confissao",
 							"fx": {
@@ -1485,8 +1485,8 @@
 								]
 							},
 							"text": [
-								"De Fluxo eu não sei falar. De pedra, sim. Ela estava em pé? Então alguém pôs.",
-								"Fluxo é conversa de mago. Agora, pedra em pé com corte limpo não nasce assim."
+								"De Éter eu não sei falar. De pedra, sim. Ela estava em pé? Então alguém pôs.",
+								"Isso é bruxaria, ou conversa de mago. Agora, pedra em pé com corte limpo não nasce assim."
 							],
 							"tipo": "conta",
 							"fx": {
@@ -1519,7 +1519,7 @@
 									"cura"
 								]
 							},
-							"text": "O nome eu ouvi de quem me ensinou. Fluxo demais no corpo dá uma febre que treme e não passa para ninguém da casa.",
+							"text": "O nome eu ouvi de quem me ensinou. Éter demais no corpo dá uma febre que treme e não passa para ninguém da casa.",
 							"tipo": "preocupacao",
 							"fx": {
 								"entende": "fluxo_corpo"
@@ -1551,7 +1551,7 @@
 									"agua"
 								]
 							},
-							"text": "Fluxo, não conheço. Mas água que clareia por baixo, sem lua, eu já vi. Azul também.",
+							"text": "Éter, não conheço. Mas água que clareia por baixo, sem lua, eu já vi. Azul também.",
 							"tipo": "confissao",
 							"next": [
 								{
@@ -1627,7 +1627,7 @@
 									"mare"
 								]
 							},
-							"text": "De Fluxo não sei. Mas pedra esquisita tem lá no costão, umas ruínas que nem o mar derruba.",
+							"text": "De Éter não sei. Mas pedra esquisita tem lá no costão, umas ruínas que nem o mar derruba.",
 							"tipo": "indicacao",
 							"fx": {
 								"learn": "mare_ruina_costa"
@@ -1658,7 +1658,7 @@
 									]
 								},
 								{
-									"fala": "E Fluxo, já ouviu o nome?",
+									"fala": "E Éter, já ouviu o nome?",
 									"r": [
 										{
 											"text": "Na boca de um mago, depois do terceiro copo. Não guardei o resto.",
@@ -1738,7 +1738,7 @@
 							},
 							"text": [
 								"Esse nome a minha avó não deixava dizer dentro de casa. Era coisa de antes da Ruptura, e ponto final.",
-								"Fluxo... Faz tempo que ninguém diz isso na minha frente. Os velhos falavam junto com a Ruptura, sempre baixo.",
+								"Éter... Faz tempo que ninguém diz isso na minha frente. Os velhos falavam junto com a Ruptura. E tinha outro nome, Caos, que era mais baixo ainda.",
 								"Meu avô fazia um sinal com a mão quando ouvia esse nome. Dizia que vinha de antes da Ruptura."
 							],
 							"tipo": "aviso",
@@ -1968,7 +1968,7 @@
 									"calado"
 								]
 							},
-							"text": "Fluxo? Não.",
+							"text": "Éter? Não.",
 							"tipo": "fecha"
 						},
 						{
@@ -1980,7 +1980,7 @@
 									"falante"
 								]
 							},
-							"text": "Fluxo? Nunca ouvi. E olha que eu ouço tudo nesta vila.",
+							"text": "Éter? Nunca ouvi. E olha que eu ouço tudo nesta vila.",
 							"tipo": "fecha"
 						},
 						{
@@ -2002,7 +2002,7 @@
 								]
 							},
 							"text": [
-								"Fluxo... não me diz nada. Eu sei da minha vida, e já é bastante.",
+								"Éter... não me diz nada. Eu sei da minha vida, e já é bastante.",
 								"Nunca ouvi esse nome. Quem sabe alguém mais velho, ou gente de estudo.",
 								"Não faço ideia. Aqui a gente trabalha em cima da terra, não embaixo."
 							],
@@ -2035,7 +2035,7 @@
 			"tipo": "misterio",
 			"puxa": [
 				"Me disseram que você anda perguntando de pedra que fala.",
-				"Você é quem anda perguntando de Fluxo por aí, não é? Já chegou até mim."
+				"Você é quem anda perguntando de um tal de Éter por aí, não é? Já chegou até mim."
 			],
 			"reage": [
 				{
@@ -2154,7 +2154,7 @@
 									"antigos"
 								]
 							},
-							"text": "Já ouvi falar de gente assim. Diziam que o Fluxo não esquece. Pensei que era história de dormir.",
+							"text": "Já ouvi falar de gente assim. Diziam que o Éter não esquece. Pensei que era história de dormir.",
 							"tipo": "misterio"
 						},
 						"Então lembra mais baixo. O povo se assusta fácil."
@@ -2197,7 +2197,7 @@
 					],
 					"next": [
 						{
-							"fala": "A pedra chamou isso de Fluxo.",
+							"fala": "A pedra chamou isso de Éter.",
 							"r": [
 								{
 									"text": "Ter nome não me acalma. Mas agora eu sei o que não pescar.",
@@ -2345,7 +2345,7 @@
 			],
 			"reage": [
 				{
-					"fala": "Pode ser o Fluxo na água?",
+					"fala": "Pode ser o Éter na água?",
 					"r": [
 						{
 							"text": "Quem me ensinou dizia isso, e eu achava que era exagero. Você é a segunda pessoa que me diz.",
@@ -2837,7 +2837,7 @@
 			],
 			"reage": [
 				{
-					"fala": "É o Fluxo?",
+					"fala": "É o Éter?",
 					"r": [
 						{
 							"text": "Quem te ensinou esse nome? É. Ele corre por baixo, e hoje corre com pressa.",
@@ -3289,7 +3289,7 @@
 			],
 			"reage": [
 				{
-					"fala": "Pode ter uma pedra do Fluxo enterrada ali.",
+					"fala": "Pode ter uma pedra do Éter enterrada ali.",
 					"r": [
 						{
 							"text": "Enterrada? Então eu piso nela toda noite. Obrigad{o}, agora vou pisar mais leve.",
@@ -3419,7 +3419,7 @@
 			],
 			"reage": [
 				{
-					"fala": "O que treme pode ser o Fluxo.",
+					"fala": "O que treme pode ser o Éter.",
 					"r": [
 						{
 							"text": "Ele tinha outro nome para isso. Dizia: estão virando na cama. Eu era criança, e ria.",
@@ -3618,7 +3618,7 @@
 			],
 			"reage": [
 				{
-					"fala": "Bicho sente o Fluxo antes da gente.",
+					"fala": "Bicho sente o Éter antes da gente.",
 					"r": [
 						{
 							"text": "Então avisa os galos que eu também quero dormir.",
@@ -3756,7 +3756,7 @@
 			],
 			"reage": [
 				{
-					"fala": "O Fluxo passa por baixo da terra.",
+					"fala": "O Éter passa por baixo da terra.",
 					"r": [
 						{
 							"text": "Por baixo do meu quintal? E ninguém me pede licença?",
@@ -3825,7 +3825,7 @@
 			],
 			"reage": [
 				{
-					"fala": "Ela pode ter virado para o Fluxo.",
+					"fala": "Ela pode ter virado para o Éter.",
 					"r": [
 						{
 							"text": "Desde que não vire erva ruim, pode olhar para onde quiser.",

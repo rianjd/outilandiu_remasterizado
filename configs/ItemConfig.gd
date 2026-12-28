@@ -146,7 +146,7 @@ const ITEMS: Dictionary = {
 	ID.MACA: {"name": "Maçã", "type": "Comida", "icon": "res://images/items/icons/maca.png", "fome": 12},
 	ID.GRAVETO: {"name": "Graveto", "type": "Material", "icon": "res://images/items/icons/graveto.png"},
 	ID.RUBI: {"name": "Rubi", "type": "Material", "icon": "res://images/items/icons/rubi.png"},
-	ID.ESPINHO: {"name": "Espinho do Fluxo", "type": "Material", "icon": ""},
+	ID.ESPINHO: {"name": "Espinho do Éter", "type": "Material", "icon": ""},
 	ID.VIDRO: {"name": "Vidro de escorpião", "type": "Material", "icon": ""},
 	ID.FOGO_FATUO: {"name": "Fogo-fátuo", "type": "Material", "icon": ""},
 	ID.BRASA_VIVA: {"name": "Brasa viva", "type": "Material", "icon": ""},

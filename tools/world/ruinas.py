@@ -29,6 +29,7 @@ import pegada
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(AQUI, "ruinas.json")))
 T, FIADA, TIJOLO = 16, 8, 17             # tile; altura e comprimento do tijolo do pack
+ORDEM = pegada.PASSO                     # fundo de cada fileira do y-sort: o da grade da pegada
 MARGEM = 64                              # chão em volta da planta (entulho, areia, sombra)
 NADA, PAREDE, COLUNA, BLOCO, PISO, MONTE, TAMBOR, ROCHA = range(8)       # ROCHA: pedra viva (pontos.py)
 SOL = (.48, -.26)                        # para onde a sombra corre no chão, por px de altura
@@ -410,7 +411,7 @@ class Ruina:
             xs = np.nonzero(alt[y])[0]
             if not len(xs):
                 continue
-            im = camadas.setdefault(y // T, np.zeros((H + CEU, W, 4), np.uint8))
+            im = camadas.setdefault(y // ORDEM, np.zeros((H + CEU, W, 4), np.uint8))
             for x in xs:
                 h, mt, u = int(alt[y, x]), int(self.mat[y, x]), int(self.u[y, x])
                 nx = float(self.nx[y, x])
@@ -490,7 +491,7 @@ class Ruina:
                     im[Y0 - z, x] = (*c, 255)
         self.capim(camadas, chao, mato, CEU)
         out = [(-1, np.pad(chao, ((CEU, 0), (0, 0), (0, 0))))]
-        out += [((k + 1) * T - 1, camadas[k]) for k in sorted(camadas)]
+        out += [((k + 1) * ORDEM - 1, camadas[k]) for k in sorted(camadas)]
         return CEU, out
 
     def raizes(self):
@@ -572,7 +573,7 @@ class Ruina:
             q = TUFOS[int(r.integers(len(TUFOS)))]
             q = q[:, ::-1] if r.random() < .5 else q
             h, w = q.shape
-            k = (y + 1) // T
+            k = (y + 1) // ORDEM
             im = camadas.setdefault(k, np.zeros((self.H_ + CEU, self.W, 4), np.uint8))
             Y, X = CEU + y + 2 - h - int(self.alt[y, x]), x - w // 2
             if Y < 0 or X < 0 or X + w > self.W or Y + h > im.shape[0]:
@@ -741,12 +742,12 @@ PLANTAS = {f.__name__: f for f in (casa, templo, capela, torre, posto, muralha, 
 
 def _fatias(q, x0, y0, base, pegadas):
     """[(de, até, linha do y-sort)]: a peça de uma fileira em fatias finas, cada uma na linha da
-    pedra que está de pé nela (a fileira tem T px de fundo e a pedra pode acabar no meio). Fatia
-    sem pé (travessa entre dois postes) fica na linha do pé vizinho mais perto do fundo do mapa"""
+    pedra que está de pé nela ou acaba até uma fiada acima. Fatia sem pé (travessa entre dois
+    postes) fica na linha do pé vizinho mais perto do fundo do mapa"""
     ys = np.nonzero((q[..., 3] >= pegada.CHEIO).any(1))[0]
     pe, w, passo, linhas, out = min(base, y0 + int(ys[-1]) if len(ys) else base), q.shape[1], pegada.PASSO, [], []
     for a in range(0, w, passo):
-        fim = [y + h for x, y, l, h in pegadas if x < x0 + a + passo and x + l > x0 + a and base - T < y + h <= base + 1]
+        fim = [y + h for x, y, l, h in pegadas if x < x0 + a + passo and x + l > x0 + a and y <= base and y + h > base - ORDEM - FIADA]
         linhas.append(min(base, min(fim) + pegada.CORPO[1] - 1) if fim else None)
     for i, a in enumerate(range(0, w, passo)):
         lados = [next((v for v in lado if v is not None), pe) for lado in (linhas[i::-1], linhas[i:])]

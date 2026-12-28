@@ -44,6 +44,7 @@
 - [Fumaça tipo nuvem](smoke-like-cloud.md) — mesclada, some encolhendo e não só clareando; vale para dash, corrida e impacto
 - [Status geral ao terminar](status-geral-ao-terminar.md) — toda vez que algo acaba, dar o quadro geral: pronto, rodando, esperando por ele, próximo
 - [Nível do mundo](world-levels.md) — bicho e monstro com nível próprio sorteado; longe dos nascimentos 25 a 50; máximo 50; subir é difícil desde o início
-- [Grinding e qualidade dos itens](grinding-item-quality.md) — jogo de grinding; variação própria por item (chifre comum/refinado/do fluxo/perfeito), nunca raro/lendário; forja no centro; evolução difícil
+- [Grinding e qualidade dos itens](grinding-item-quality.md) — jogo de grinding; variação própria por item (chifre comum/refinado/do Éter/perfeito), nunca raro/lendário; forja no centro; evolução difícil
 - [Éter e Caos](eter-and-caos.md) — a magia é o Éter (não Fluxo), usar é canalizar; Caos = arte das trevas dentro do Éter, corrompe animal despreparado; o povo diz energia mágica, magia, bruxaria
 - [Sem resposta = espera](standby-without-approval.md) — sem OK logo na sequência, pôr em espera e seguir para a próxima tarefa que não precisa de aprovação
+- [Crime fica na vila](crime-stays-in-village.md) — crime pesa só onde foi cometido; fora é só notícia que o líder e alguns guardas sabem

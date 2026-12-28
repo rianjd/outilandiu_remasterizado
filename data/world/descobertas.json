@@ -12,12 +12,12 @@
 		"voz_escuro": {
 			"nome": "A voz no escuro", "primeira": true, "vem": {"tag": ["voz:voz_escuro"]},
 			"aviso": "Você não vai esquecer essa voz.",
-			"texto": "Entre uma vida e outra tem um escuro, e no escuro uma voz. Ela disse que o que vivia em mim é Fluxo. Que ele não se desfaz, só se transforma."
+			"texto": "Entre uma vida e outra tem um escuro, e no escuro uma voz. Ela disse que o que vivia em mim é Éter. Que ele não se desfaz, só se transforma."
 		},
 		"pedra_mina": {
 			"nome": "A pedra da mina", "lugar": "brasa", "primeira": true, "vem": {"tag": ["interact:monolito_fluxo"]},
 			"aviso": "Você não vai esquecer essa pedra.",
-			"texto": "No fundo da mina velha, em Brasa, tem uma pedra em pé que acende azul. Encostei a mão e ela falou. Disse que guarda uma veia do Fluxo."
+			"texto": "No fundo da mina velha, em Brasa, tem uma pedra em pé que acende azul. Encostei a mão e ela falou. Disse que guarda uma veia do Éter."
 		},
 		"pedra_canta": {
 			"nome": "A pedra que canta", "lugar": "pedrafria", "vem": {"knows": ["pedrafria_pedra_que_canta"]},
@@ -42,16 +42,16 @@
 	},
 	"conhecimento": {
 		"fluxo_corre": {
-			"nome": "O Fluxo corre por baixo", "aviso": "Você entendeu melhor o que a pedra disse.",
-			"texto": "O Fluxo está em tudo e corre por baixo da terra. Quase sempre fundo. Em alguns lugares sobe e a gente percebe."
+			"nome": "O Éter está por baixo", "aviso": "Você entendeu melhor o que a pedra disse.",
+			"texto": "O Éter está em tudo, por baixo da terra. Quase sempre fundo. Em alguns lugares sobe e a gente percebe."
 		},
 		"fluxo_magia": {
-			"nome": "Magia é mexer no Fluxo", "aviso": "Então a magia vem daí.",
-			"texto": "Quem faz magia não tira nada do nada: mexe no Fluxo. Mago já nasce com ele no corpo."
+			"nome": "Magia é mexer no Éter", "aviso": "Então a magia vem daí.",
+			"texto": "Quem faz magia não tira nada do nada: mexe no Éter. Mago já nasce com ele no corpo."
 		},
 		"fluxo_corpo": {
-			"nome": "O Fluxo no corpo", "aviso": "Isso explica a água.",
-			"texto": "Fluxo demais no corpo dá febre e tremor. Pode entrar pela água, onde ele sobe."
+			"nome": "O Éter no corpo", "aviso": "Isso explica a água.",
+			"texto": "Éter demais no corpo dá febre e tremor. Pode entrar pela água, onde ele sobe."
 		},
 		"pedra_posta": {
 			"nome": "A pedra foi posta ali", "aviso": "Alguém pôs aquela pedra ali.",
@@ -77,7 +77,7 @@
 		},
 		"mina_cisterna": {
 			"nome": "A água que muda", "de": ["pedra_mina", "cisterna_areal"], "aviso": "Onde ele sobe, a água muda.",
-			"texto": "Em Brasa a água escureceu perto da pedra. No Areal, a cisterna secou de um dia para o outro. Onde o Fluxo se mexe, a água sente primeiro."
+			"texto": "Em Brasa a água escureceu perto da pedra. No Areal, a cisterna secou de um dia para o outro. Onde o Éter se mexe, a água sente primeiro."
 		}
 	},
 	"curiosidade": {

@@ -30,7 +30,7 @@ func _limpa() -> void:
 	player.is_noc = false
 
 func _solta(tipo: String, onde: Vector2) -> Enemy:
-	var e: Enemy = world.enemy_spawner.spawn_at(tipo, player.global_position + onde)
+	var e: Enemy = world.enemy_spawner.spawn_at(tipo, player.global_position + onde, {"nivel": player.level})   # sem sorte no dano
 	e.especial_left = 99.0
 	return e
 
@@ -907,7 +907,7 @@ func _caca() -> void:
 	var n0 := PlayerLog.count("cacou")
 	var mortes := PlayerLog.count("kill")      # as partes de antes já mataram monstro
 	await _mata(CLAREIRA + Vector2(30, 0))
-	_check("caçar longe dali: só o diário", PlayerLog.count("cacou") == n0 + 1 and _cacou().is_empty() and PlayerLog.recent(1, "cacou")[0].d == {"enemy": "javali_comum"})
+	_check("caçar longe dali: só o diário", PlayerLog.count("cacou") == n0 + 1 and _cacou().is_empty() and PlayerLog.recent(1, "cacou")[0].d.enemy == "javali_comum" and PlayerLog.recent(1, "cacou")[0].d.has("nivel"))
 	_check("caçar não é matar monstro", PlayerLog.count("kill") == mortes, [mortes, PlayerLog.count("kill")])
 	var mgr: NpcManager = world.npc_manager
 	var c: Array = GameData.world_manifest().villages.sangue.center
@@ -984,13 +984,13 @@ func _jogador() -> void:
 	_limpa()
 	player.global_position = CLAREIRA
 	await _espera(0.3)
-	var b := _solta("sapo", Vector2(200, 0))
+	var b := _solta("sapo", Vector2(-200, 0))   # atrás: o jogador anda para a direita
 	b.set_physics_process(false)
 	player.take_damage_filter = Callable()
 	player.health = player.max_health
 	player.estados.poe("queima", 1.4, b, 10.0)
 	await _espera(1.6)
-	_check("queima tira vida aos poucos e acaba", player.health < player.max_health and player.health > player.max_health - 6.0 and not player.estados.tem("queima"), player.max_health - player.health)
+	_check("queima tira vida aos poucos e acaba", player.health < player.max_health and player.health > player.max_health - 6.0 * b.peso_no_jogador() and not player.estados.tem("queima"), player.max_health - player.health)
 	Input.action_press("move_right")
 	await _espera(0.3)
 	var solto := player.velocity.x

@@ -109,9 +109,12 @@ func _spawn_enemy(animal := false, cabe := 1) -> void:
 		if not world.is_walkable(world_pos):
 			continue
 		var onde := world_pos
+		var base := EnemyConfig.nivel_em(world_pos)
 		for i in mini(randi_range(int(g[0]), int(g[1])), cabe):
 			if world.is_walkable(onde) and not view.has_point(onde) and not is_safe(onde):
-				_poe(EnemyConfig.nova(l.tipo), onde)
+				var um := EnemyConfig.nova(l.tipo)
+				um.nivel = EnemyConfig.nivel_junto(base, world_pos)
+				_poe(um, onde)
 			onde = _no_tile(world_pos + Vector2.from_angle(randf() * TAU) * randf_range(28.0, 60.0))
 		return
 
@@ -157,8 +160,10 @@ func nasce_bando(tipo: String, p: Vector2, n: int, view := Rect2(), minimo := 1,
 	if postos.size() < minimo:
 		return null
 	var b := Bando.new(c, casa)
+	var base := EnemyConfig.nivel_em(p)
 	for q in postos:
 		var e := EnemyConfig.nova(tipo)
+		e.nivel = EnemyConfig.nivel_junto(base, p)
 		b.entra(e)
 		_poe(e, q)
 	return b
@@ -225,10 +230,10 @@ func _wire(enemy: Enemy) -> void:
 			if enemy.bando and not enemy.bando.casa.is_empty():
 				_perdeu(enemy, p)
 			elif enemy.killed_by_player:
-				_cacou(kind, p))
+				_cacou(kind, p, {"nivel": enemy.nivel, "nivel_quem": enemy.nivel_algoz}))
 		return
 	enemy.died.connect(func(p, _i):
-		var data := {"enemy": kind}
+		var data := {"enemy": kind, "nivel": enemy.nivel, "nivel_quem": enemy.nivel_algoz}
 		if bool(enemy.cfg.get("boss", false)) or enemy.has_meta("quest_boss"):
 			data["boss"] = true
 		if enemy.has_meta("quest_tag"):
@@ -241,18 +246,20 @@ func _wire(enemy: Enemy) -> void:
 # Caçar é do diário do jogador. Só vira notícia em terra de quem se importa (criaturas.json: caca),
 # e só sabe quem viu: a reação é a de relacoes.json (gatilho cacou), e `vistas` = quantas vezes
 # já o viram caçar ali nesta vida.
-func _cacou(kind: String, p: Vector2) -> void:
+func _cacou(kind: String, p: Vector2, niveis := {}) -> void:
 	var povo := EnemyConfig.terra_de_caca(p)
 	if povo == "":
-		PlayerLog.add("cacou", {"enemy": kind})
+		PlayerLog.add("cacou", {"enemy": kind}.merged(niveis))
 		return
 	var vistas := GameData.world_log.filter(func(ev): return ev.type == "cacou" and ev.data.terra == povo and not ev.w.is_empty()).size()
-	get_tree().call_group("world_memory", "record_event", "cacou", {"enemy": kind, "terra": povo, "vistas": vistas}, p)
+	get_tree().call_group("world_memory", "record_event", "cacou", {"enemy": kind, "terra": povo, "vistas": vistas}.merged(niveis), p)
 
 # Missões: cria um inimigo num ponto (chefe, emboscada). opts: tag, boss,
 # hp_mult, dmg_mult, name. Fica de fora do limite de vivos.
 func spawn_at(kind: String, pos: Vector2, opts: Dictionary = {}) -> Enemy:
 	var enemy := EnemyConfig.nova(kind)
+	if opts.has("nivel"):           # o dado da missão; sem ele, o do lugar
+		enemy.nivel = clampi(int(opts.nivel), 1, int(EnemyConfig.regra_nivel().max))
 	if opts.has("tag"):
 		enemy.set_meta("quest_tag", str(opts.tag))
 	if bool(opts.get("boss", false)):

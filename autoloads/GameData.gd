@@ -57,6 +57,7 @@ var player_speed: float = 100.0
 var player_money: int = 0
 var player_level: int = 1
 var player_xp: int = 0
+var player_stage: int = 1       # o estágio já alcançado: mudar a regra não o tira
 var player_inventory: Dictionary = {15: 3}   # 15 = poção de vida
 var player_equip: Dictionary = {}           # espaço ("weapon", "armor"...) -> id do item
 var player_village: String = "brasa"        # onde nasceu (define o elemento)
@@ -156,6 +157,7 @@ func new_body(hero_name: String, species: String, village: String, outfit: Strin
 	player_money      = 0
 	player_level      = 1
 	player_xp         = 0
+	player_stage      = 1
 	player_inventory  = {15: 3}
 	player_equip      = SpeciesConfig.starter_equip(species)
 	player_village    = village
@@ -198,6 +200,7 @@ func capture_from(player: Node) -> void:
 	player_equip     = player.equip.duplicate()
 	player_level     = player.level
 	player_xp        = player.xp
+	player_stage     = player.stage
 
 func to_dict() -> Dictionary:
 	return {
@@ -221,6 +224,7 @@ func to_dict() -> Dictionary:
 		"money": player_money,
 		"level": player_level,
 		"xp": player_xp,
+		"stage": stage(),
 		"inventory": player_inventory,
 		"equip": player_equip,
 		"mode": game_mode,
@@ -288,8 +292,10 @@ func apply_dict(d: Dictionary) -> void:
 	player_speed      = st.get("speed", 100.0)
 	player_attack_speed = st.get("attack_speed", 500.0)
 	player_money      = int(d.get("money", 0))
-	player_level      = int(d.get("level", 1))
+	player_level      = mini(int(d.get("level", 1)), int(EnemyConfig.regra_nivel().max))
 	player_xp         = int(d.get("xp", 0))
+	# save antigo não traz o estágio: vale o que a regra de antes já tinha dado
+	player_stage      = int(d.get("stage", SpeciesConfig.stage_for_level(str(d.get("species", "dude")), int(d.get("level", 1)), "antes")))
 	player_inventory  = d.get("inventory", {})
 	player_equip      = read_equip(d.get("equip"), player_species)
 	player_village    = str(d.get("village", "brasa"))
@@ -374,10 +380,10 @@ func apply_dict(d: Dictionary) -> void:
 # ─── Nível e evolução ────────────────────────────────────────────────────────
 
 func stage() -> int:
-	return SpeciesConfig.stage_for_level(player_species, player_level)
+	return SpeciesConfig.estagio(player_species, player_level, player_stage)
 
 static func xp_to_next(level: int) -> int:
-	return 20 + level * 10
+	return EnemyConfig.xp_para_subir(level)
 
 # O equipamento vem do JSON (chaves texto, números float). Saves antigos
 # guardavam uma lista vazia: esses ganham a arma da espécie, como antes.

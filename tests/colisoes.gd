@@ -2,7 +2,7 @@ extends Node
 # Todas as peças do mundo, com a física e o y-sort do jogo: colisão x desenho e
 # quem cobre quem (regras em tests/colisao_regras.gd). Imprime totais e erros.
 #   godot --headless --path . res://tests/Colisoes.tscn -- --saves-dir=<pasta>
-#   SO=rua_,fm     só estas folhas        LISTA=<arquivo>  grava os erros em json
+#   SO=rua_,tharion:wall_3   só estas folhas ou peças       LISTA=<arquivo>  grava os erros em json
 const Regras := preload("res://tests/colisao_regras.gd")
 var world: Node2D
 
@@ -28,7 +28,7 @@ func _run() -> void:
 	var mato := 0
 	for key: String in amostra:
 		var folha := key.get_slice(":", 0)
-		if not so.is_empty() and not Array(so).any(func(s): return folha.begins_with(s)):
+		if not so.is_empty() and not Array(so).any(func(s): return key.begins_with(s)):
 			continue
 		var tipo := folha.get_slice("/", 0) + ("/" + folha.get_file().get_slice("_", 0) if "/" in folha else "")
 		var t: Array = tipos.get_or_add(tipo, [0, 0, 0])

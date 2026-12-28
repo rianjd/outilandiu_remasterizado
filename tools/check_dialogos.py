@@ -162,9 +162,37 @@ def fluxo():
             acha("Fluxo: quem ouve não tem resposta", v, "")
 
 
+def nome_antigo():
+    """A magia se chama Éter: "Fluxo" só sobra em id, chave, flag e nota (chaves com _)."""
+    def vale(s):
+        return re.search(r"\bfluxo\b", s, re.I) and (" " in s or "Fluxo" in s)
+
+    def anda(o, onde):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if not k.startswith("_"):
+                    anda(v, onde)
+        elif isinstance(o, list):
+            for v in o:
+                anda(v, onde)
+        elif isinstance(o, str) and vale(o):
+            acha('texto com "Fluxo"', onde, o)
+
+    for f in glob.glob(ROOT + "/data/**/*.json", recursive=True):
+        anda(le(f), os.path.basename(f))
+    for pasta in ("configs", "scripts", "scenes"):
+        for f in glob.glob(ROOT + "/%s/**/*.gd" % pasta, recursive=True):
+            for linha in open(f, encoding="utf-8"):
+                if not linha.lstrip().startswith("#"):
+                    for s in re.findall(r'"([^"\n]*)"', linha):
+                        if vale(s):
+                            acha('texto com "Fluxo"', os.path.basename(f), s)
+
+
 def dados():
     lacos()
     fluxo()
+    nome_antigo()
     # a resposta do NPC cabe em todos os jeitos de dizer aquela opção?
     for t, i, o in GERAIS:
         for fala in o["fala"] if isinstance(o["fala"], list) else [o["fala"]]:

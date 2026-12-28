@@ -138,7 +138,7 @@ func _tab_character() -> void:
 	_row(p, "Elemento").add_child(_element)
 	_btn(p, "Aplicar raça / estágio / elemento", _apply_species)
 	p.add_child(HSeparator.new())
-	_level = _spin(_row(p, "Nível"), 1, 99, player.level)
+	_level = _spin(_row(p, "Nível"), 1, int(EnemyConfig.regra_nivel().max), player.level)
 	_btn(p, "Definir nível (evolui se a raça evoluir)", _apply_level)
 	_btn(p, "+1 nível", func(): player.gain_xp(player.xp_needed() - player.xp))
 	_btn(p, "+100 XP", func(): player.gain_xp(100))

@@ -84,7 +84,7 @@ def donos(ponto, ceu, mat=R.ROCHA):
         h, d = ponto.alt[y], np.maximum(sul[y], 0)
         topo, face = Y == ceu + y - h, (Y > ceu + y - h) & (Y <= ceu + y - np.minimum(h, d))
         v = (h > 0) & (topo | face)
-        fila[v] = y // R.T
+        fila[v] = y // R.ORDEM
         tipo[v] = np.where(ponto.mat[y] == mat, np.where(topo | (h - d <= 3), 1, 2), 0)[v]
     return fila, tipo
 
@@ -98,7 +98,7 @@ def refaz(ponto, ceu, camadas, rampa, semente=1, tam=(18, 40), mat=R.ROCHA):
     m = nd.binary_closing(tipo == 2, iterations=2) & (tipo > 0) if em_pe else tipo > 0
     relevo = np.full(m.shape, -1)                                              # face em pé recebe menos luz que o patamar
     cores = np.asarray(rampa, int) @ [65536, 256, 1]
-    onde = [(im, m & (fila == (base + 1) // R.T - 1) & (im[..., 3] == 255) & np.isin(im[..., :3].astype(int) @ [65536, 256, 1], cores))
+    onde = [(im, m & (fila == (base + 1) // R.ORDEM - 1) & (im[..., 3] == 255) & np.isin(im[..., :3].astype(int) @ [65536, 256, 1], cores))
             for base, im in camadas[1:]]                                       # musgo e neve por cima ficam
     if not em_pe:
         luz = np.zeros(m.shape)

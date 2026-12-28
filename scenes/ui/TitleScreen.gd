@@ -176,6 +176,10 @@ func _build_slot_list() -> void:
 	else:
 		%SlotsBackButton.grab_focus.call_deferred()
 
+# O do save; save antigo não traz: o que a regra de antes já tinha dado
+static func _estagio(data: Dictionary, sp: String, lvl: int) -> int:
+	return SpeciesConfig.estagio(sp, lvl, int(data.get("stage", SpeciesConfig.stage_for_level(sp, lvl, "antes"))))
+
 func _make_slot_card(slot: int, data: Dictionary) -> Button:
 	var card := Button.new()
 	card.custom_minimum_size = Vector2(440, 78)
@@ -200,7 +204,7 @@ func _make_slot_card(slot: int, data: Dictionary) -> Button:
 	var sp: String = data.get("species", "dude")
 	var lvl := int(data.get("level", 1))
 	var el := ElementConfig.valid(str(data.get("element", VillageConfig.element_of(str(data.get("village", ""))))))
-	portrait.texture = SpeciesConfig.portrait(sp, SpeciesConfig.stage_for_level(sp, lvl), el,
+	portrait.texture = SpeciesConfig.portrait(sp, _estagio(data, sp, lvl), el,
 		GameData.read_equip(data.get("equip"), sp),
 		SpeciesConfig.outfit_key(sp, GameData.look_de(data).sexo, str(data.get("outfit", "")), GameData.look_de(data)), GameData.look_de(data))
 	portrait.custom_minimum_size = Vector2(56, 56)
@@ -225,7 +229,7 @@ func _make_slot_card(slot: int, data: Dictionary) -> Button:
 
 	var sub := Label.new()
 	var elemento := VillageConfig.elemento_nome(sp, el)
-	sub.text = "%s%s  ·  Nível %d" % [SpeciesConfig.display_name(sp, SpeciesConfig.stage_for_level(sp, lvl)),
+	sub.text = "%s%s  ·  Nível %d" % [SpeciesConfig.display_name(sp, _estagio(data, sp, lvl)),
 		" de " + elemento if elemento != "" else "", lvl] if data.get("between_lives", {}).is_empty() else DialogueHeranca.textos().tela.espera
 	sub.add_theme_font_size_override("font_size", 15)
 	info.add_child(sub)

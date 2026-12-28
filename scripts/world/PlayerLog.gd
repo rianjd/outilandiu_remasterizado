@@ -171,7 +171,7 @@ static func describe(e: Dictionary) -> String:
 		"viu": s = "Viu: %s" % Discovery.dados().curiosidade[str(d.ref)].nome
 		"curiosidade": s = "Anotou uma dúvida: %s" % Discovery.dados().curiosidade[str(d.ref)].nome
 		"perguntou": s = "Perguntou a %s sobre: %s" % [_npc(d.get("npc", "")), Discovery.dados().curiosidade.get(str(d.about), {}).get("nome", d.about)]
-		"asked_flux": s = "Perguntou do Fluxo a %s" % _npc(d.get("npc", ""))
+		"asked_flux": s = "Perguntou do Éter a %s" % _npc(d.get("npc", ""))
 		"estranhou": s = "%s estranhou uma pergunta sua" % _npc(d.get("npc", ""))
 		"laco": s = "Soube que %s e %s são ligados (%s)" % [_npc(d.get("npc", "")), _npc(d.get("other", "")), str(d.get("kind", ""))]
 		"lembranca": s = "Ouviu de %s uma lembrança de %s" % [_npc(d.get("npc", "")), _npc(d.get("other", ""))]

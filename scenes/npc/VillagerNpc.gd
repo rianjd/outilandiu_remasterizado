@@ -839,12 +839,15 @@ static func from_hurtbox(area: Area2D) -> VillagerNpc:
 	var n = area.get_meta("owner_npc")
 	return n if is_instance_valid(n) and n.can_be_hit() else null
 
+var nivel: int:
+	get: return EnemyConfig.nivel_morador(def.role, position)
+
 # Golpe do jogador (from = jogador), de um monstro ou de outro guarda
 func take_hit(damage: float, from: Node, empurra := -1.0) -> void:
 	if not can_be_hit():
 		return
 	var by_player: bool = from == null or from == manager.player
-	damage = estados.apanha(damage)
+	damage = estados.apanha(damage) * EnemyConfig.fator_nivel(from if from else manager.player, self)
 	if Time.get_ticks_msec() < int(guarda.get("ate", 0)):
 		if guarda.devolve > 0.0 and from is Enemy:
 			from.sofre(damage * guarda.devolve, self)
@@ -892,6 +895,7 @@ func _perde(damage: float) -> bool:
 
 # Perde vida sem o tranco do golpe (sangrando)
 func sofre(damage: float, de: Node, _elemento := "") -> void:
+	damage *= EnemyConfig.fator_nivel(de, self)
 	if state.alive and state.health > 0.0 and not _perde(damage) and state.health <= 0.0:
 		_fall(de == manager.player)
 

@@ -8,7 +8,7 @@ O que isso muda no dia a dia, em cem pontos: `CEM_PONTOS_DOS_POVOS.md`.
   amizades que esta tabela não prevê: a guarda Vera, humana, é amiga da Ala, vultari.
 - **Cada lado lembra do seu jeito.** A tabela tem direção. O que um chama de abandono, o outro chama de aviso ignorado.
 - **Ninguém sabe a história inteira.** O jogador é quem pode juntar os lados.
-- **Ninguém entende o Fluxo**, e a Ruptura continua sem explicação. Aqui só se conta o que as pessoas fizeram umas às outras.
+- **Ninguém entende o Éter**, e a Ruptura continua sem explicação. Aqui só se conta o que as pessoas fizeram umas às outras.
 
 ---
 

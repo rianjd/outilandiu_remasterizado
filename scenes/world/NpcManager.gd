@@ -71,7 +71,7 @@ func setup(p: CharacterBody2D) -> void:
 	add_to_group("world_memory")
 	add_to_group("npc_manager")
 	if player.has_signal("died"):
-		player.died.connect(func(): record_event("player_down", {}, player.global_position))
+		player.died.connect(func(): record_event("player_down", {"nivel": player.level}.merged(player.algoz), player.global_position))
 	_npc_root = Node2D.new()
 	_npc_root.name = "Npcs"
 	_npc_root.y_sort_enabled = true
@@ -1628,7 +1628,7 @@ func on_npc_down(npc: VillagerNpc, by_player: bool) -> void:
 		Drops.no_chao(world, npc.global_position, Drops.cai(npc.def.role, false,
 			ItemConfig.cabe(npc.def.look.get("equip", {}), npc.especie).values()), npc.def.id)
 		die(npc.def.id, "player")
-		record_event("npc_dead", {"npc": npc.def.id, "by": "player"}, npc.global_position,
+		record_event("npc_dead", {"npc": npc.def.id, "by": "player", "nivel": npc.nivel, "nivel_quem": player.level}, npc.global_position,
 			witnesses_of(npc.global_position).map(func(w): return w.def.id), true)
 		# o corpo é achado horas depois por quem é próximo, sem culpado; se o
 		# jogador foi visto por perto, a notícia corre com a desconfiança

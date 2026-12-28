@@ -42,8 +42,12 @@ const STAGE_NAMES := {
 	"dragon": ["Draco", "Draco desperto", "Draco pleno"],
 }
 
-# Nível em que cada estágio é alcançado (estágio 1 = nível 1)
-const EVOLUTION_LEVELS := [1, 5, 10]
+# O que cada estágio pede (especies.json "evolucao": "estagios"; "antes" = a regra dos saves antigos)
+static var _evolucao := {}
+static func evolucao() -> Dictionary:
+	if _evolucao.is_empty():
+		_evolucao = JSON.parse_string(FileAccess.get_file_as_string("res://data/world/especies.json")).evolucao
+	return _evolucao
 
 const INFO: Dictionary = {
 	"dude": {
@@ -159,12 +163,21 @@ static func stats_for(species: String) -> Dictionary:
 	return INFO.get(species, INFO["dude"]).stats
 
 # Estágio que corresponde a um nível
-static func stage_for_level(species: String, level: int) -> int:
+static func stage_for_level(species: String, level: int, regra := "estagios") -> int:
+	var pede: Array = evolucao()[regra]
 	var st := 1
 	for i in range(max_stage(species)):
-		if level >= EVOLUTION_LEVELS[i]:
+		if _cumpre(pede[i], level):
 			st = i + 1
 	return st
+
+# Cada condição é um campo do estágio; as futuras entram aqui
+static func _cumpre(pede: Dictionary, level: int) -> bool:
+	return level >= int(pede.get("nivel", 1))
+
+# Quem já evoluiu não volta atrás
+static func estagio(species: String, level: int, alcancado: int) -> int:
+	return clampi(maxi(alcancado, stage_for_level(species, level)), 1, max_stage(species))
 
 # ─── Camadas do sprite ────────────────────────────────────────────────────────
 

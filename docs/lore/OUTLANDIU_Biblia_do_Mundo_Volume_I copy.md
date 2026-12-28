@@ -35,13 +35,13 @@ Nenhuma civilização conseguiu estabelecer com certeza o que existia antes das 
 
 Esse período desconhecido é chamado, em algumas classificações históricas, de **Era do Desconhecido**.
 
-# 3. O Fluxo e a Magia
+# 3. O Éter e a Magia
 
-O Fluxo é uma propriedade fundamental da realidade de Outlandiu.
+O Éter é uma propriedade fundamental da realidade de Outlandiu.
 
 Está presente no mundo natural, em determinadas criaturas, materiais, regiões e formas de vida.
 
-A magia consiste na capacidade de interagir com o Fluxo e produzir diferentes manifestações.
+A magia consiste na capacidade de interagir com o Éter e produzir diferentes manifestações.
 
 Ao longo da história, diferentes civilizações desenvolveram maneiras de estudar, manipular e utilizar essa energia.
 
@@ -57,11 +57,22 @@ Entre as práticas mágicas conhecidas estão:
 
 A magia é conhecida pelas civilizações, mas seu domínio não é universal.
 
-Nem todos conseguem utilizá-la. O conhecimento, a aptidão individual, a espécie, a linhagem e os meios disponíveis influenciam a capacidade de manipular o Fluxo.
+Nem todos conseguem utilizá-la. O conhecimento, a aptidão individual, a espécie, a linhagem e os meios disponíveis influenciam a capacidade de manipular o Éter.
 
 O uso da magia pode exigir estudo, prática, instrumentos, grimórios ou outras formas de conhecimento.
 
 Conhecer a existência da magia não significa necessariamente saber utilizá-la.
+
+## Éter e Caos
+
+Verdade do mundo para quem escreve; no jogo ninguém sabe tudo. Cada um conta um pedaço, muitas vezes errado, e o jogador junta.
+
+- **Éter**: a magia originária (quintessência). Usá-lo é a **canalização do éter**.
+- **Quem diz o quê:** gente comum diz "magia" ou "energia mágica"; desconfiado ou com medo diz "bruxaria"; estudioso, mago e povo antigo dizem "Éter". O jogador só diz Éter depois de descobrir o nome.
+- **Caos**: magia corrompida que surgiu na Ruptura, a arte das trevas. Não é outra força: está dentro do Éter. Nome raro, dito baixo.
+- Uma criatura não preparada para receber o Éter pode acabar incorporando o Caos. É o que acontece com os animais (sapo de fogo, escorpião de vidro, urso de cristal).
+- A origem da Ruptura continua sem resposta.
+- **No código**, `fluxo` (ids, flags, chaves, nomes de arquivo como `fluxo.json`, `fluxo_descoberto`, `main_fenda_fluxo`) quer dizer Éter/Caos. Não se renomeia: saves e código dependem deles.
 
 # 4. As Espécies Conhecidas
 
@@ -79,13 +90,13 @@ Uma espécie com tradições historicamente associadas às montanhas, mineraçã
 
 **Fadas**
 
-Uma espécie com relações particulares com a natureza e manifestações do Fluxo. Suas características, sociedades e capacidades ainda serão desenvolvidas.
+Uma espécie com relações particulares com a natureza e manifestações do Éter. Suas características, sociedades e capacidades ainda serão desenvolvidas.
 
 **Dracos**
 
-Os dracos não são dragões. São descendentes mutados de um grupo de elfos escuros que tentou concentrar o poder dos dragões no próprio corpo, buscando longevidade, sopro elemental e invulnerabilidade. Rituais, escamas enxertadas e exposição prolongada ao Fluxo alteraram sua linhagem; os sobreviventes transmitiram a mutação e, com o tempo, deixaram de ser elfos.
+Os dracos não são dragões. São descendentes mutados de um grupo de elfos escuros que tentou concentrar o poder dos dragões no próprio corpo, buscando longevidade, sopro elemental e invulnerabilidade. Rituais, escamas enxertadas e exposição prolongada ao Éter, sem preparo, deixaram o Caos entrar e alteraram sua linhagem; os sobreviventes transmitiram a mutação e, com o tempo, deixaram de ser elfos.
 
-Herdeiros da inteligência élfica — memória longa, estratégia, linguagem e talento mágico —, os dracos são inicialmente hostis e territoriais, sobretudo perto de ninhos, filhotes e passagens. São muito poderosos e têm fama de imbatíveis em confronto direto, mas não são literalmente invulneráveis: juntas, garganta, asas e sobrecarga de Fluxo continuam sendo fraquezas reais.
+Herdeiros da inteligência élfica — memória longa, estratégia, linguagem e talento mágico —, os dracos são inicialmente hostis e territoriais, sobretudo perto de ninhos, filhotes e passagens. São muito poderosos e têm fama de imbatíveis em confronto direto, mas não são literalmente invulneráveis: juntas, garganta, asas e sobrecarga de Éter continuam sendo fraquezas reais.
 
 Nenhuma linhagem draco é igual à outra. Algumas têm asas funcionais; outras, apenas cicatrizes. Algumas vivem em clãs isolados nas montanhas; outras negociam com vilas e reinos. O nome “dragão” ainda é usado por leigos, mas estudiosos o consideram impreciso.
 
@@ -93,11 +104,11 @@ Nenhuma linhagem draco é igual à outra. Algumas têm asas funcionais; outras, 
 
 Uma linhagem humana ancestral que surgiu em um passado distante.
 
-Originalmente, os magos eram humanos que desenvolveram características relacionadas à incorporação do Fluxo ao próprio organismo.
+Originalmente, os magos eram humanos que desenvolveram características relacionadas à incorporação do Éter ao próprio organismo.
 
 Com o passar das gerações, essas características tornaram-se hereditárias, dando origem a uma linhagem que eventualmente passou a ser reconhecida como uma espécie distinta.
 
-Atualmente, os magos já nascem com o Fluxo incorporado ao organismo.
+Atualmente, os magos já nascem com o Éter incorporado ao organismo.
 
 Essa característica lhes concede uma aptidão natural para a magia, mas não significa que nasçam conhecendo feitiços ou possuindo domínio automático sobre suas capacidades.
 
@@ -226,7 +237,7 @@ Os seguintes elementos ainda precisam ser definidos:
 3. Origem e características das fadas.
 4. Origem e linhagens dos dracos, incluindo a relação com dragões verdadeiros.
 5. História detalhada da separação entre humanos e magos.
-6. Natureza e funcionamento completo do Fluxo.
+6. Natureza e funcionamento completo do Éter.
 7. Origem verdadeira da Ruptura.
 8. Existência, natureza e influência de entidades divinas.
 9. Geografia dos continentes, oceanos e dimensões.

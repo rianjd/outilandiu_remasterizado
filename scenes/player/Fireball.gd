@@ -190,7 +190,7 @@ func _physics_process(delta: float) -> void:
 		var e := Enemy.from_hurtbox(area)
 		if e:
 			_hit[e] = true
-			e.take_damage(damage, null, 10.0, art)
+			e.take_damage(damage, caster if is_instance_valid(caster) else null, 10.0, art)
 			_explode()
 			return
 		var n := VillagerNpc.from_hurtbox(area)
@@ -203,7 +203,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		if body is Enemy:
 			_hit[body] = true
-			body.take_damage(damage, null, 10.0, art)
+			body.take_damage(damage, caster if is_instance_valid(caster) else null, 10.0, art)
 		_explode()
 		return
 
@@ -232,7 +232,7 @@ func _explode() -> void:
 			var en := n as Enemy
 			if en and not en.is_dead and not _hit.has(en) and en.global_position.distance_to(global_position) <= blast:
 				_hit[en] = true
-				en.take_damage(damage * 0.6, null, 10.0, art)
+				en.take_damage(damage * 0.6, caster if is_instance_valid(caster) else null, 10.0, art)
 	if art != "flecha":
 		_play_sound(SOUND_EXPLODE, -10.0)
 	if _trail:                      # as faíscas que já saíram terminam sozinhas

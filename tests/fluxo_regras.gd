@@ -63,7 +63,7 @@ func antes() -> void:
 		var l: Dictionary = mgr.flow.fluxo.lenda(n, mgr.context(n))
 		if not l.is_empty():
 			falou += 1
-			respostas += mgr.options_for(n, l.next, {"usados": {}, "assuntos": 1, "fala": l}).filter(func(t): return str(t.id).begins_with("lenda:") and JSON.stringify([t.label, t.replies]).contains("Fluxo"))
+			respostas += mgr.options_for(n, l.next, {"usados": {}, "assuntos": 1, "fala": l}).filter(func(t): return str(t.id).begins_with("lenda:") and JSON.stringify([t.label, t.replies]).contains("Éter"))
 	ck.call("fluxo: antes de tocar na pedra ninguém pode ser perguntado", perguntas.is_empty(), perguntas)
 	ck.call("fluxo: antes, o NPC pode citar uma luz, mas ninguém pergunta nem responde sobre o Fluxo", falou > 10 and respostas.is_empty(), [falou, respostas.size()])
 
@@ -198,7 +198,7 @@ func diario() -> void:
 	jr._refresh_journal(true)
 	var texto := func(p: Control) -> String: return " ".join(p.get_children().filter(func(c): return c is Label).map(func(c): return c.text))
 	ck.call("fluxo: o diário só tem achados depois do primeiro", some and jr._tabs[2].visible)
-	ck.call("fluxo: o que viu numa página, o que entendeu na outra", texto.call(jr._list).contains("acende azul") and texto.call(jr._detail).contains("corre por baixo")
+	ck.call("fluxo: o que viu numa página, o que entendeu na outra", texto.call(jr._list).contains("acende azul") and texto.call(jr._detail).contains("por baixo da terra")
 		and not texto.call(jr._detail).contains("O que combina"), texto.call(jr._detail))
 	jr._mode = "quests"
 	jr.close()

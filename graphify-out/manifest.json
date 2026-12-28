@@ -2796,9 +2796,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/actions.json": {
-    "mtime": 1797987542.871795,
-    "seen": 1798467784.0238085,
-    "ast_hash": "31bab6515f711071e214243e5dfc2f4d",
+    "mtime": 1798476717.7828734,
+    "seen": 1798476902.4884436,
+    "ast_hash": "7652a6ffed187087eb7c51fe7f65deda",
     "semantic_hash": ""
   },
   "data/dialogue/bank_boss_line.json": {
@@ -2814,9 +2814,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_confront.json": {
-    "mtime": 1797981132.6793294,
-    "seen": 1798467784.0238197,
-    "ast_hash": "3b074d169c953b7c779860447824915f",
+    "mtime": 1798476717.782958,
+    "seen": 1798476902.4885554,
+    "ast_hash": "9a77467d3ed49535e3775b98261226ac",
     "semantic_hash": ""
   },
   "data/dialogue/bank_danger_warning.json": {
@@ -2898,9 +2898,9 @@
     "semantic_hash": ""
   },
   "docs/lore/RACAS_E_POVOS.md": {
-    "mtime": 1798457073.6677144,
-    "seen": 1798467784.0297515,
-    "ast_hash": "5f0aa138daf5f1737b3056626e8b3cb0",
+    "mtime": 1798476717.7835085,
+    "seen": 1798476902.5787537,
+    "ast_hash": "5ccdfa50f7d7c31b47ac5599b8da4bbc",
     "semantic_hash": ""
   },
   "docs/systems/NPC_DIALOGUE_SYSTEM.md": {
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_greeting.json": {
-    "mtime": 1797981132.6793294,
-    "seen": 1798467784.0238287,
-    "ast_hash": "78e1b17182ee387d653ff5ba1200c110",
+    "mtime": 1798476717.7829874,
+    "seen": 1798476902.4886293,
+    "ast_hash": "d1d40a230f3ced23e5696939aabef68d",
     "semantic_hash": ""
   },
   "data/dialogue/bank_mood_line.json": {
@@ -3330,9 +3330,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_refuse.json": {
-    "mtime": 1797981132.680573,
-    "seen": 1798467784.0238883,
-    "ast_hash": "0cc105a7f510d110235b21e0f6ad34aa",
+    "mtime": 1798476717.7830229,
+    "seen": 1798476902.4893782,
+    "ast_hash": "0b150d2a77a64446d1abfededeb0827b",
     "semantic_hash": ""
   },
   "data/dialogue/facts.json": {
@@ -3402,9 +3402,9 @@
     "semantic_hash": ""
   },
   "data/quests/sombras_mina.json": {
-    "mtime": 1798467756.8738897,
-    "seen": 1798467784.024078,
-    "ast_hash": "b759e994b3243cb135beb2d93eb74580",
+    "mtime": 1798476717.7831724,
+    "seen": 1798476902.4920824,
+    "ast_hash": "c6d3c1806dc449acb8bfc9fcf1671f34",
     "semantic_hash": ""
   },
   "tools/tiles/biome_textures.py": {
@@ -7128,15 +7128,15 @@
     "semantic_hash": ""
   },
   "docs/lore/OUTLANDIU_Biblia_do_Mundo_Volume_I copy.md": {
-    "mtime": 1797518959.6623077,
-    "seen": 1798467784.0297487,
-    "ast_hash": "21d2d6f4fd6b1c13ae33a693c4676a23",
+    "mtime": 1798476717.783407,
+    "seen": 1798476902.5787497,
+    "ast_hash": "9aca0a9ce47f6c3f4920fa982cfd625e",
     "semantic_hash": ""
   },
   "docs/lore/OUTLANDIU_Biblia_do_Mundo_Volume_II.md": {
-    "mtime": 1797518973.6769788,
-    "seen": 1798467784.0297503,
-    "ast_hash": "2c3aa49eb5596792f2a606d0301f9717",
+    "mtime": 1798476717.7834766,
+    "seen": 1798476902.5787518,
+    "ast_hash": "1f32fb52e43e55f4899239cc59a1a6c0",
     "semantic_hash": ""
   },
   "docs/prompts/ia_lider.md": {
@@ -7224,9 +7224,9 @@
     "semantic_hash": ""
   },
   "data/quests/main_fenda_fluxo.json": {
-    "mtime": 1798005616.168766,
-    "seen": 1798467784.024065,
-    "ast_hash": "eddaffff7351afefecc778188b9b0eb1",
+    "mtime": 1798476717.783097,
+    "seen": 1798476902.4919097,
+    "ast_hash": "98fa43aec434d3f46b13013afe1a3e97",
     "semantic_hash": ""
   },
   "tools/sprites/deoutline.py": {
@@ -9414,9 +9414,9 @@
     "semantic_hash": ""
   },
   "images/pack/tharion.json": {
-    "mtime": 1798042512.2596622,
-    "seen": 1798467784.0248814,
-    "ast_hash": "aa4ecfc9a18ca6a6b8e0e63fbccf0620",
+    "mtime": 1798476717.7918286,
+    "seen": 1798476902.500238,
+    "ast_hash": "b19ea6846d3bf60bff08e679e5249dd0",
     "semantic_hash": ""
   },
   "tools/world/city_walls.py": {
@@ -9426,9 +9426,9 @@
     "semantic_hash": ""
   },
   "tools/world/tharion.py": {
-    "mtime": 1798045117.2734935,
-    "seen": 1798467784.0295851,
-    "ast_hash": "139096dd13729b1dd339b1f71b581131",
+    "mtime": 1798476717.792967,
+    "seen": 1798476902.5744298,
+    "ast_hash": "5cce39aaabe28f3b4efec45d097a73e2",
     "semantic_hash": ""
   },
   "images/pack/tharion.png": {
@@ -11766,663 +11766,663 @@
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_05.json": {
-    "mtime": 1798026821.437528,
-    "seen": 1798467784.0246172,
-    "ast_hash": "2debbc1f8017fec167aea00182ffdee1",
+    "mtime": 1798476717.783538,
+    "seen": 1798476902.5000162,
+    "ast_hash": "fb9f1e3edd6781a55cc402fb3a4328a3",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_110.json": {
-    "mtime": 1798026821.438528,
-    "seen": 1798467784.0246198,
-    "ast_hash": "4511ea42428dd85d46ec7931df68fa53",
+    "mtime": 1798476717.783644,
+    "seen": 1798476902.5000186,
+    "ast_hash": "2f5a94713452fb29c98a779308950fa3",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_112.json": {
-    "mtime": 1798026821.438528,
-    "seen": 1798467784.024622,
-    "ast_hash": "d1033013b8488b2f90b467a87c5747c3",
+    "mtime": 1798476717.7837048,
+    "seen": 1798476902.5000207,
+    "ast_hash": "effdac9c1db920e6cf6e348970be17a7",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_12.json": {
-    "mtime": 1798026821.438528,
-    "seen": 1798467784.0246248,
-    "ast_hash": "7c1cd03d917d6fc3d88e9ea91c2b65e0",
+    "mtime": 1798476717.7837687,
+    "seen": 1798476902.5000222,
+    "ast_hash": "cafc68240448d948dd9c663231db6bb8",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_18.json": {
-    "mtime": 1798026821.438528,
-    "seen": 1798467784.0246272,
-    "ast_hash": "5739bdc68c98f07ea4e34e5bf0880ec6",
+    "mtime": 1798476717.7838285,
+    "seen": 1798476902.500024,
+    "ast_hash": "44953478789c55c995c839c36f5b41d4",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_21.json": {
-    "mtime": 1798026821.439528,
-    "seen": 1798467784.0246296,
-    "ast_hash": "b434bc69b57179807ef2505402b0c138",
+    "mtime": 1798476717.7838883,
+    "seen": 1798476902.5000253,
+    "ast_hash": "00076ebe4f440dcf4f2bb90d504a46e5",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_27.json": {
-    "mtime": 1798026821.439528,
-    "seen": 1798467784.0246317,
-    "ast_hash": "f30fadd0e5f1e650cea5fccce1abe890",
+    "mtime": 1798476717.7839475,
+    "seen": 1798476902.5000272,
+    "ast_hash": "ed7996a3699d197c3be2a9d30d274abe",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_31.json": {
-    "mtime": 1798026821.439528,
-    "seen": 1798467784.0246346,
-    "ast_hash": "8130660272b9b25b670f87d3b3d94965",
+    "mtime": 1798476717.7840064,
+    "seen": 1798476902.5000293,
+    "ast_hash": "0b9ee9bbda87a0894eb5981a94420dab",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_32.json": {
-    "mtime": 1798026821.439528,
-    "seen": 1798467784.0246375,
-    "ast_hash": "71310e81dba30806bb78193c5f689d71",
+    "mtime": 1798476717.784316,
+    "seen": 1798476902.5000317,
+    "ast_hash": "9e5592e4c4a284a6d6b43e6387bbe1a3",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_35.json": {
-    "mtime": 1798026821.439528,
-    "seen": 1798467784.0246403,
-    "ast_hash": "b66c2ca442b1d99b202ad3aa0b3c3cab",
+    "mtime": 1798476717.7843754,
+    "seen": 1798476902.500034,
+    "ast_hash": "934d14a6fe65cfd897c1334130d0602a",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_37.json": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.0246425,
-    "ast_hash": "7a985126aba87c400df7292e02522398",
+    "mtime": 1798476717.784556,
+    "seen": 1798476902.500036,
+    "ast_hash": "9341f7a4661f9a73aeecc0b1f68d3aad",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_39.json": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.024645,
-    "ast_hash": "44222917d3ad457657a85064bd26348c",
+    "mtime": 1798476717.7846189,
+    "seen": 1798476902.5000381,
+    "ast_hash": "a1573dba6cf35e9c4762d32ca8fb1ba5",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_43.json": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.0246477,
-    "ast_hash": "de5c4d82755befc2919233c720de5cc0",
+    "mtime": 1798476717.7846816,
+    "seen": 1798476902.50004,
+    "ast_hash": "224be0c30400c5ca17cfa73c1b509b14",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_44.json": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.0246496,
-    "ast_hash": "50fac95febaf3567300e380c6d82d4c8",
+    "mtime": 1798476717.7847452,
+    "seen": 1798476902.5000415,
+    "ast_hash": "3141c3d15d9c70175d0d04e025cb6b69",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_50.json": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.0246522,
-    "ast_hash": "7ed8fcd8ff890a7d5f1710a0ad7ba133",
+    "mtime": 1798476717.7848046,
+    "seen": 1798476902.5000432,
+    "ast_hash": "3b2e18758050be2e91796b5ec8127c38",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_55.json": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.0246549,
-    "ast_hash": "20d12b755a5a0732b554cd18c0c1fd1f",
+    "mtime": 1798476717.7848668,
+    "seen": 1798476902.5000453,
+    "ast_hash": "e023362befe7d1010a59de3c7dbe3391",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_63.json": {
-    "mtime": 1798026821.441528,
-    "seen": 1798467784.0246575,
-    "ast_hash": "cb0e06c5bc7783693fa85c7146eb6768",
+    "mtime": 1798476717.7849264,
+    "seen": 1798476902.5000472,
+    "ast_hash": "cf4f8b6f474f19c37d5ee3cd9d6f891c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_66.json": {
-    "mtime": 1798026821.441528,
-    "seen": 1798467784.0246596,
-    "ast_hash": "1b1b17dadbc69c7ce8fba0f8ba56dec8",
+    "mtime": 1798476717.7849872,
+    "seen": 1798476902.5000486,
+    "ast_hash": "10efeb75999469f2b26386cabac75614",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_68.json": {
-    "mtime": 1798026821.441528,
-    "seen": 1798467784.024662,
-    "ast_hash": "7a52acb4114316914252c3e646a15a82",
+    "mtime": 1798476717.785048,
+    "seen": 1798476902.5000505,
+    "ast_hash": "7ed168a83cbadcf64b0ab5a6728f2725",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_73.json": {
-    "mtime": 1798026821.441528,
-    "seen": 1798467784.0246644,
-    "ast_hash": "0bb26ae1d1e187a753cb417c02b3fa27",
+    "mtime": 1798476717.7851126,
+    "seen": 1798476902.500052,
+    "ast_hash": "f47c5350f38c19e225688f648e04d028",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_75.json": {
-    "mtime": 1798026821.441528,
-    "seen": 1798467784.0246665,
-    "ast_hash": "0bfbc7305335fd705a045605e7c43ef0",
+    "mtime": 1798476717.7851777,
+    "seen": 1798476902.5000536,
+    "ast_hash": "393f411f2c51e1fec67157fe201ee2fe",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_89.json": {
-    "mtime": 1798026821.442528,
-    "seen": 1798467784.024669,
-    "ast_hash": "bc619cc4aebf4225d566ba958f2a1623",
+    "mtime": 1798476717.7852376,
+    "seen": 1798476902.5000553,
+    "ast_hash": "6bf3775298992f0a570954892e6f5f5b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_97.json": {
-    "mtime": 1798026821.442528,
-    "seen": 1798467784.0246713,
-    "ast_hash": "f1f020d75f547ef4edca43354396b9d2",
+    "mtime": 1798476717.7852988,
+    "seen": 1798476902.5000567,
+    "ast_hash": "89e1700b2af41720f0402806df01e06f",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_06.json": {
-    "mtime": 1798026821.442528,
-    "seen": 1798467784.0246735,
-    "ast_hash": "4a0869857fcebdea1999d1b988147600",
+    "mtime": 1798476717.7853608,
+    "seen": 1798476902.500059,
+    "ast_hash": "4050578e05c00d95d8fafdea2e5808b0",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_08.json": {
-    "mtime": 1798026821.442528,
-    "seen": 1798467784.0246758,
-    "ast_hash": "d3880e7e76d3d67d52c43745c236b0ce",
+    "mtime": 1798476717.7854352,
+    "seen": 1798476902.5000603,
+    "ast_hash": "95bd23bce49c6f4108d057536ff6a470",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_11.json": {
-    "mtime": 1798026821.442528,
-    "seen": 1798467784.0246787,
-    "ast_hash": "f5352924f66497e684c8d22467512501",
+    "mtime": 1798476717.7855062,
+    "seen": 1798476902.5000622,
+    "ast_hash": "64301e2d6aa47495485ae242fe86ad17",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_13.json": {
-    "mtime": 1798026821.443528,
-    "seen": 1798467784.0246809,
-    "ast_hash": "0e3c1f063b0843f36e8e749c82fddcbd",
+    "mtime": 1798476717.7855723,
+    "seen": 1798476902.5000637,
+    "ast_hash": "db35a63ccafaccbd2a4e0047e5ca48cb",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_16.json": {
-    "mtime": 1798026821.443528,
-    "seen": 1798467784.0246832,
-    "ast_hash": "6a31eab9697bcb0d38cdd116f22e03af",
+    "mtime": 1798476717.78564,
+    "seen": 1798476902.5000656,
+    "ast_hash": "5d6f91f39f5b455cc7e1ec9ba803581d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_34.json": {
-    "mtime": 1798026821.443528,
-    "seen": 1798467784.0246859,
-    "ast_hash": "91dc11f1ebdf740a16a368e6a23d426d",
+    "mtime": 1798476717.7857063,
+    "seen": 1798476902.500067,
+    "ast_hash": "3cfad71e091c656ef4d4b5c54478f9c9",
     "semantic_hash": ""
   },
   "images/pack/ruinas/mirante_00.json": {
-    "mtime": 1798026821.443528,
-    "seen": 1798467784.0246882,
-    "ast_hash": "996405b477e0982f4895adde08258363",
+    "mtime": 1798476717.7857778,
+    "seen": 1798476902.5000684,
+    "ast_hash": "8cd2bd46d5fb770f923176414359d1e1",
     "semantic_hash": ""
   },
   "images/pack/ruinas/mirante_01.json": {
-    "mtime": 1798026821.444528,
-    "seen": 1798467784.0246904,
-    "ast_hash": "d2efe5138313b1e1b0bfa6479f045b9d",
+    "mtime": 1798476717.785845,
+    "seen": 1798476902.50007,
+    "ast_hash": "26a4b7ded35afb6c8348c099cb895a0c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/mirante_02.json": {
-    "mtime": 1798026821.444528,
-    "seen": 1798467784.0246925,
-    "ast_hash": "efceb6fd9fdbb9cdfe999bafa7abbca6",
+    "mtime": 1798476717.7859144,
+    "seen": 1798476902.500072,
+    "ast_hash": "7819fd6943b0565512c1ceef331446bd",
     "semantic_hash": ""
   },
   "images/pack/ruinas/mirante_03.json": {
-    "mtime": 1798026821.444528,
-    "seen": 1798467784.0246952,
-    "ast_hash": "6ea6bd43a6bbcd2c6350f9c17a453e39",
+    "mtime": 1798476717.7859824,
+    "seen": 1798476902.5000734,
+    "ast_hash": "17d9504591e4c64b8074ad2ca9b659b3",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_103.json": {
-    "mtime": 1798026821.444528,
-    "seen": 1798467784.0246973,
-    "ast_hash": "3e56b6f74dbe239d90f6718aaf5aeb1e",
+    "mtime": 1798476717.7860556,
+    "seen": 1798476902.5000749,
+    "ast_hash": "2577d931ddb5d901758df1547912f683",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_108.json": {
-    "mtime": 1798026821.444528,
-    "seen": 1798467784.0246997,
-    "ast_hash": "049b08c7bcf57c0d0d751bf4eaeb5b28",
+    "mtime": 1798476717.7861485,
+    "seen": 1798476902.5000765,
+    "ast_hash": "85d2105d67f15c89aab5bc02058c870c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_114.json": {
-    "mtime": 1798026821.445528,
-    "seen": 1798467784.0247023,
-    "ast_hash": "41b4a81904c9a22d8766171ad1046354",
+    "mtime": 1798476717.7862315,
+    "seen": 1798476902.5000787,
+    "ast_hash": "134d8d4e376a2f729c78c14898b7bf40",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_14.json": {
-    "mtime": 1798026821.445528,
-    "seen": 1798467784.0247042,
-    "ast_hash": "03f07a5fbbe6df5bac7f9285d1c8fca5",
+    "mtime": 1798476717.7863138,
+    "seen": 1798476902.5000799,
+    "ast_hash": "4e8ad4f99561449cb843638f9fd9496d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_17.json": {
-    "mtime": 1798026821.445528,
-    "seen": 1798467784.0247064,
-    "ast_hash": "e1e9f4f83cc3e3d40fbbb3b0787f8e51",
+    "mtime": 1798476717.7864006,
+    "seen": 1798476902.5000813,
+    "ast_hash": "2387f7b99e93e001429d29e7d9a1f385",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_20.json": {
-    "mtime": 1798026821.446528,
-    "seen": 1798467784.0247085,
-    "ast_hash": "d941ebec3b3db08880ba2b2e93a7477e",
+    "mtime": 1798476717.786499,
+    "seen": 1798476902.5000827,
+    "ast_hash": "ce052ba187c7403abdcd9ceb11a74695",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_22.json": {
-    "mtime": 1798026821.446528,
-    "seen": 1798467784.024711,
-    "ast_hash": "2ee7cacb111c3f3e1d11c21d5be5017d",
+    "mtime": 1798476717.7865965,
+    "seen": 1798476902.5000844,
+    "ast_hash": "76147fec22d6aab8042bbd1f797e7d35",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_30.json": {
-    "mtime": 1798026821.446528,
-    "seen": 1798467784.024713,
-    "ast_hash": "f0e409083761f6bfb682e658ea0c8efd",
+    "mtime": 1798476717.7866945,
+    "seen": 1798476902.500086,
+    "ast_hash": "6f5ecd5701ecd813935cd12aeb7257d8",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_38.json": {
-    "mtime": 1798026821.4475281,
-    "seen": 1798467784.0247152,
-    "ast_hash": "84444cc85d65f124301f8e3fd3cf3161",
+    "mtime": 1798476717.786795,
+    "seen": 1798476902.5000873,
+    "ast_hash": "67064dae9ec4fe2803e377f98ae72f6c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_53.json": {
-    "mtime": 1798026821.4475281,
-    "seen": 1798467784.0247176,
-    "ast_hash": "2d4bd509a79691ba35e4cb9cd0cd232a",
+    "mtime": 1798476717.7868853,
+    "seen": 1798476902.5000896,
+    "ast_hash": "e6b53110bb9e72d6868baba59cab97c3",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_57.json": {
-    "mtime": 1798026821.448528,
-    "seen": 1798467784.0247197,
-    "ast_hash": "84595c5d1abfc0a8d861361d309364fb",
+    "mtime": 1798476717.7869518,
+    "seen": 1798476902.5000908,
+    "ast_hash": "0417e8982bf45effe084bc9462e383df",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_58.json": {
-    "mtime": 1798026821.448528,
-    "seen": 1798467784.0247216,
-    "ast_hash": "5d4a6bdbb791b8b3e5df932b8622e063",
+    "mtime": 1798476717.7870162,
+    "seen": 1798476902.5000923,
+    "ast_hash": "f811b1788130882867b3435d56112e33",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_59.json": {
-    "mtime": 1798026821.448528,
-    "seen": 1798467784.024724,
-    "ast_hash": "75aac25b8e5263311ccd1bd6021d658d",
+    "mtime": 1798476717.7870774,
+    "seen": 1798476902.5000935,
+    "ast_hash": "8a0172f5e2d1872e38b583a7bc3257f2",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_65.json": {
-    "mtime": 1798026821.449528,
-    "seen": 1798467784.0247266,
-    "ast_hash": "826ec36c8e01a1ad4a9bcc92b2da114f",
+    "mtime": 1798476717.7871397,
+    "seen": 1798476902.500095,
+    "ast_hash": "3e7e643401ec8379d0516a6dd1b75803",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_78.json": {
-    "mtime": 1798026821.449528,
-    "seen": 1798467784.024729,
-    "ast_hash": "3768c0707a8de81a7b00b17d8b0380b6",
+    "mtime": 1798476717.7871988,
+    "seen": 1798476902.5000966,
+    "ast_hash": "be7c6c51e7e0bde8749d4dca1bd353e4",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_88.json": {
-    "mtime": 1798026821.449528,
-    "seen": 1798467784.0247314,
-    "ast_hash": "6b1e545bd7304c40694018bac87cd9fb",
+    "mtime": 1798476717.7872658,
+    "seen": 1798476902.500098,
+    "ast_hash": "dd7aded0ff546613fdae2413e950d493",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_94.json": {
-    "mtime": 1798026821.4505281,
-    "seen": 1798467784.0247338,
-    "ast_hash": "c99c65f2319b1fb939a23e9f91a81fe5",
+    "mtime": 1798476717.7873259,
+    "seen": 1798476902.5001,
+    "ast_hash": "e64566463e094f2464244762e17ce091",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_95.json": {
-    "mtime": 1798026821.4505281,
-    "seen": 1798467784.0247357,
-    "ast_hash": "d954cd1e18e0abcbd34334c66cb483c9",
+    "mtime": 1798476717.7873905,
+    "seen": 1798476902.500101,
+    "ast_hash": "320d27c8b821737313c0e96fcd8ea42b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_100.json": {
-    "mtime": 1798026821.4505281,
-    "seen": 1798467784.024738,
-    "ast_hash": "3b4f1602f874b2cc81d6504a319aad8d",
+    "mtime": 1798476717.7874644,
+    "seen": 1798476902.5001028,
+    "ast_hash": "647c6c1b8a54ee7c47ed0c4706696e1a",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_101.json": {
-    "mtime": 1798026821.451528,
-    "seen": 1798467784.0247407,
-    "ast_hash": "90bc69b4b82a50062e0f534ec7487d6e",
+    "mtime": 1798476717.787521,
+    "seen": 1798476902.5001042,
+    "ast_hash": "d57a34b10a95a76a123a125c9acaaf78",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_102.json": {
-    "mtime": 1798026821.451528,
-    "seen": 1798467784.024743,
-    "ast_hash": "fab56daf35e89fbc8a7d30357ed01aa9",
+    "mtime": 1798476717.787577,
+    "seen": 1798476902.500106,
+    "ast_hash": "008f07e029fefab61aadcfa730c50949",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_104.json": {
-    "mtime": 1798026821.451528,
-    "seen": 1798467784.0247455,
-    "ast_hash": "f6ffc78ccc69e6737396cd64cf16cdd7",
+    "mtime": 1798476717.78764,
+    "seen": 1798476902.5001078,
+    "ast_hash": "1b60f9200c8187c736e16bf40f64ad2b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_106.json": {
-    "mtime": 1798026821.451528,
-    "seen": 1798467784.0247478,
-    "ast_hash": "ca01070e38f6a8dd9c96dc70d36689da",
+    "mtime": 1798476717.7877007,
+    "seen": 1798476902.5001097,
+    "ast_hash": "267cf1f2e4a7b871080161c7c2ed3875",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_107.json": {
-    "mtime": 1798026821.452528,
-    "seen": 1798467784.0247498,
-    "ast_hash": "397fc374c98b438cfe698f2a6b593e74",
+    "mtime": 1798476717.7877545,
+    "seen": 1798476902.500111,
+    "ast_hash": "491b56a4201b12eef1a73dd930a15a59",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_109.json": {
-    "mtime": 1798026821.452528,
-    "seen": 1798467784.0247521,
-    "ast_hash": "e0e510c09d0cdb9c335ea4967f40cfea",
+    "mtime": 1798476717.7878103,
+    "seen": 1798476902.500113,
+    "ast_hash": "02742bc323eb1a9a44153a042738988b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_113.json": {
-    "mtime": 1798026821.452528,
-    "seen": 1798467784.0247543,
-    "ast_hash": "8f79a1677603972967bc12adeae6ccfa",
+    "mtime": 1798476717.7878642,
+    "seen": 1798476902.5001142,
+    "ast_hash": "5dee511040988f76f7eb2439e440dcda",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_115.json": {
-    "mtime": 1798026821.452528,
-    "seen": 1798467784.0247567,
-    "ast_hash": "404f82b3dd7cf26948889907cfdfa9bf",
+    "mtime": 1798476717.7879214,
+    "seen": 1798476902.5001159,
+    "ast_hash": "c8548a7b435b7730fb0d27fdeb047d3c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_116.json": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.0247588,
-    "ast_hash": "c4f3448357eb875abb9b84924a76d3b1",
+    "mtime": 1798476717.7879944,
+    "seen": 1798476902.5001173,
+    "ast_hash": "8f5fbdbf4c9b00ce1889acff13b49e83",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_15.json": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.0247612,
-    "ast_hash": "984567932f8e9418844847310b8e7568",
+    "mtime": 1798476717.7880623,
+    "seen": 1798476902.5001185,
+    "ast_hash": "52c4b6a7e108d2ebccd59bd64a2405d3",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_19.json": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.0247638,
-    "ast_hash": "25e52c7cbdabbf0c48da32cdfc86bf57",
+    "mtime": 1798476717.7881281,
+    "seen": 1798476902.5001206,
+    "ast_hash": "62446acd2e3b6b4de0fc531badea0638",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_23.json": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.0247662,
-    "ast_hash": "c12270b6bbf805fe790a6549dcaf3954",
+    "mtime": 1798476717.788194,
+    "seen": 1798476902.500122,
+    "ast_hash": "6c268c1c627bd6681e89676691f28db5",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_24.json": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.0247684,
-    "ast_hash": "1deddcdf309648d0fa853fa36f946efc",
+    "mtime": 1798476717.7882605,
+    "seen": 1798476902.500124,
+    "ast_hash": "76e8caaac5b32fc5d713d3ad383db216",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_26.json": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.0247705,
-    "ast_hash": "4fd11eb45e7ff2df75027f5d874bba21",
+    "mtime": 1798476717.7883315,
+    "seen": 1798476902.5001254,
+    "ast_hash": "a52690fd4b9e4b03d919114a8e24360f",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_28.json": {
-    "mtime": 1798026821.454528,
-    "seen": 1798467784.024773,
-    "ast_hash": "a7540f0627eb40a2496e56d04bd2c508",
+    "mtime": 1798476717.7884293,
+    "seen": 1798476902.5001268,
+    "ast_hash": "22cac4e66bd3a53e705bf6cf6fd8a701",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_29.json": {
-    "mtime": 1798026821.454528,
-    "seen": 1798467784.0247753,
-    "ast_hash": "6e40277396c7c55ccfe24deb8dbd0724",
+    "mtime": 1798476717.7885022,
+    "seen": 1798476902.5001283,
+    "ast_hash": "df0eb1dfebe83cfb8b78796a22984147",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_33.json": {
-    "mtime": 1798026821.454528,
-    "seen": 1798467784.0247774,
-    "ast_hash": "0fd7f27a96655113eb487587a0d4242b",
+    "mtime": 1798476717.7885702,
+    "seen": 1798476902.5001295,
+    "ast_hash": "2f0986d3c563315d67a71d9cffd71ea5",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_41.json": {
-    "mtime": 1798026821.455528,
-    "seen": 1798467784.02478,
-    "ast_hash": "db0011e58c607ff94cc2e298d3e24c83",
+    "mtime": 1798476717.7886498,
+    "seen": 1798476902.500131,
+    "ast_hash": "7901196007cea2a429160ea28da728b6",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_45.json": {
-    "mtime": 1798026821.455528,
-    "seen": 1798467784.0247824,
-    "ast_hash": "7d3e7a3e9679189f9c59b9dc5bf13358",
+    "mtime": 1798476717.788721,
+    "seen": 1798476902.5001323,
+    "ast_hash": "934bf4bd86c8e6a1c0c0f9b747a45bec",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_46.json": {
-    "mtime": 1798026821.455528,
-    "seen": 1798467784.0247848,
-    "ast_hash": "5f7ed8a4ce26b85b8b8f64a55d590cfd",
+    "mtime": 1798476717.788795,
+    "seen": 1798476902.500134,
+    "ast_hash": "249a34916a7ac8d250371d7a3b6a3d0d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_49.json": {
-    "mtime": 1798026821.455528,
-    "seen": 1798467784.024787,
-    "ast_hash": "cb1eeb6c5a51f5d46ef061e33361262e",
+    "mtime": 1798476717.7888653,
+    "seen": 1798476902.5001354,
+    "ast_hash": "24271157863f879018ad2cbc92a4ef66",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_51.json": {
-    "mtime": 1798026821.4565282,
-    "seen": 1798467784.0247893,
-    "ast_hash": "4070404c9a328c2f4b64a4e5afe5f566",
+    "mtime": 1798476717.7889411,
+    "seen": 1798476902.5001369,
+    "ast_hash": "e783a890573d231a132bde618ebb1471",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_52.json": {
-    "mtime": 1798026821.4565282,
-    "seen": 1798467784.0247915,
-    "ast_hash": "cb859c268c896237a47e617465457455",
+    "mtime": 1798476717.789008,
+    "seen": 1798476902.5001385,
+    "ast_hash": "0dfeaf41057ca986b2f57a1d9aa4f12b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_56.json": {
-    "mtime": 1798026821.4565282,
-    "seen": 1798467784.0247939,
-    "ast_hash": "9837c114ab218e9a141c0fecbf90827e",
+    "mtime": 1798476717.7890882,
+    "seen": 1798476902.5001397,
+    "ast_hash": "4fcdf3d0306149f76c8760e1cd840a76",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_61.json": {
-    "mtime": 1798026821.4565282,
-    "seen": 1798467784.0247962,
-    "ast_hash": "ba2bf89f7f44dfb887fc45ada04fd490",
+    "mtime": 1798476717.7891583,
+    "seen": 1798476902.5001414,
+    "ast_hash": "e2a639cef66eaf8ccf11ac41d9b0850b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_62.json": {
-    "mtime": 1798026821.457528,
-    "seen": 1798467784.0247986,
-    "ast_hash": "04028080113e91a072abbcb2426b1bd7",
+    "mtime": 1798476717.7892404,
+    "seen": 1798476902.5001426,
+    "ast_hash": "8f5be0bb5cb23b1f6054ec018764f1c2",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_64.json": {
-    "mtime": 1798026821.457528,
-    "seen": 1798467784.0248013,
-    "ast_hash": "bcc7ddf05b8be34448c99d898b7f9999",
+    "mtime": 1798476717.7893312,
+    "seen": 1798476902.5001447,
+    "ast_hash": "f40c87412c2b043419917d8dc6c9852f",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_70.json": {
-    "mtime": 1798026821.457528,
-    "seen": 1798467784.024804,
-    "ast_hash": "9861c9e0d88fa10edb68b4c7d8b08ff4",
+    "mtime": 1798476717.7894046,
+    "seen": 1798476902.5001462,
+    "ast_hash": "e9f54837b96f8c93328454e757cd509d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_71.json": {
-    "mtime": 1798026821.458528,
-    "seen": 1798467784.0248067,
-    "ast_hash": "34bc90b14e6721c44b9a09d1d7fca21b",
+    "mtime": 1798476717.7894862,
+    "seen": 1798476902.5001473,
+    "ast_hash": "645b7f0ee81ca9580f4929d6ef032de2",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_72.json": {
-    "mtime": 1798026821.458528,
-    "seen": 1798467784.024809,
-    "ast_hash": "82dad5181295ae9f826cdef5d6c3f53b",
+    "mtime": 1798476717.789556,
+    "seen": 1798476902.500149,
+    "ast_hash": "c5f3282d7d660a624d4088ed1d2b0dc1",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_74.json": {
-    "mtime": 1798026821.458528,
-    "seen": 1798467784.0248113,
-    "ast_hash": "16199d08c4223052599385e58479fa71",
+    "mtime": 1798476717.7896266,
+    "seen": 1798476902.5001507,
+    "ast_hash": "790b01f55840529aad9cdf9425575f29",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_76.json": {
-    "mtime": 1798026821.458528,
-    "seen": 1798467784.0248141,
-    "ast_hash": "7d1ddf1486b30aac0f614706b11bad04",
+    "mtime": 1798476717.789702,
+    "seen": 1798476902.5001526,
+    "ast_hash": "3f207efc8472916993ac9577376ed870",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_80.json": {
-    "mtime": 1798026821.4595282,
-    "seen": 1798467784.024816,
-    "ast_hash": "694b3d2d0343b4fbceca795833c0ae73",
+    "mtime": 1798476717.7897804,
+    "seen": 1798476902.500154,
+    "ast_hash": "568224e1dc2b1005ce8d6308a19ea4f0",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_81.json": {
-    "mtime": 1798026821.4595282,
-    "seen": 1798467784.0248187,
-    "ast_hash": "22fa4b5a9969733412b17336ca53a4a9",
+    "mtime": 1798476717.78986,
+    "seen": 1798476902.5001554,
+    "ast_hash": "0affc89a9a2490d88c07f0d0b66a060c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_83.json": {
-    "mtime": 1798026821.4595282,
-    "seen": 1798467784.0248213,
-    "ast_hash": "14036879aba1f2d0197fe7c290dd0d74",
+    "mtime": 1798476717.7899313,
+    "seen": 1798476902.500157,
+    "ast_hash": "d8c7841fcbfb31f9bab3094c8b8668ea",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_84.json": {
-    "mtime": 1798026821.4595282,
-    "seen": 1798467784.0248232,
-    "ast_hash": "c61134732fc72797a3d4a3b847526f21",
+    "mtime": 1798476717.7900229,
+    "seen": 1798476902.5001588,
+    "ast_hash": "f6dd219607d0db1443a5947cc054f132",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_85.json": {
-    "mtime": 1798026821.4605281,
-    "seen": 1798467784.0248258,
-    "ast_hash": "fd1aaffd9972f9279948d98b90ea4569",
+    "mtime": 1798476717.7901077,
+    "seen": 1798476902.50016,
+    "ast_hash": "bbd686561659e4c76fd633e527537dfe",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_86.json": {
-    "mtime": 1798026821.4605281,
-    "seen": 1798467784.0248284,
-    "ast_hash": "f187aa86018ff1cce596301502bb5881",
+    "mtime": 1798476717.7901788,
+    "seen": 1798476902.5001616,
+    "ast_hash": "1024d5c569b8b7d15a98368bb864a922",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_90.json": {
-    "mtime": 1798026821.4605281,
-    "seen": 1798467784.0248308,
-    "ast_hash": "ec2ce697681b71e4f74d19ec7126d072",
+    "mtime": 1798476717.7902517,
+    "seen": 1798476902.500163,
+    "ast_hash": "14d9566edc59ff7156ce3e3d4c300652",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_92.json": {
-    "mtime": 1798026821.4605281,
-    "seen": 1798467784.0248334,
-    "ast_hash": "bf3ba99cd54a42f321b9efa0902ac959",
+    "mtime": 1798476717.7903178,
+    "seen": 1798476902.5001647,
+    "ast_hash": "ccd6812df44a1789452f493ac195b27d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_93.json": {
-    "mtime": 1798026821.461528,
-    "seen": 1798467784.024836,
-    "ast_hash": "51ad16a03319ce6cebf662c011751ee1",
+    "mtime": 1798476717.7903917,
+    "seen": 1798476902.5001667,
+    "ast_hash": "e254fc80cf6efb08f82ea7fb5b11853a",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_96.json": {
-    "mtime": 1798026821.461528,
-    "seen": 1798467784.0248384,
-    "ast_hash": "968b9037b91ea3397e78f6e865ef6b52",
+    "mtime": 1798476717.7904701,
+    "seen": 1798476902.5001678,
+    "ast_hash": "b0164ddb0e011bcb963ba807efb82a0c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_98.json": {
-    "mtime": 1798026821.461528,
-    "seen": 1798467784.0248406,
-    "ast_hash": "96990c71be37604f1986f9f4495fbc16",
+    "mtime": 1798476717.790544,
+    "seen": 1798476902.5001698,
+    "ast_hash": "1d885cef7e5e2af6b3ccddbd42eaeb2b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_99.json": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.024843,
-    "ast_hash": "df31c1f858397b910fdfb0b9604a57ae",
+    "mtime": 1798476717.7906332,
+    "seen": 1798476902.5001712,
+    "ast_hash": "49098890fdd1b26871edfbd55477fce3",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_04.json": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.0248451,
-    "ast_hash": "e9373bedce523dd5804f1b0875bced3d",
+    "mtime": 1798476717.7907066,
+    "seen": 1798476902.5001729,
+    "ast_hash": "df8477939cad5fcd7c27b1963b31357b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_09.json": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.0248473,
-    "ast_hash": "7bd3762bd82ea901b097146956efe5ea",
+    "mtime": 1798476717.7908423,
+    "seen": 1798476902.500174,
+    "ast_hash": "bb6d0d86559d1df3fc48b21b6a80e83e",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_111.json": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.02485,
-    "ast_hash": "267975980ad86ae20c7742a8c62dafd7",
+    "mtime": 1798476717.7909596,
+    "seen": 1798476902.5001762,
+    "ast_hash": "61555f747ff0a653de1b1228cad55307",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_36.json": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.0248525,
-    "ast_hash": "dfed3cae835734b185126d2fc377c651",
+    "mtime": 1798476717.7910266,
+    "seen": 1798476902.5001779,
+    "ast_hash": "2289c37a300fb63d964954f6fc732217",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_42.json": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.024855,
-    "ast_hash": "d6133f46df19b409d359090aa6f51089",
+    "mtime": 1798476717.7910922,
+    "seen": 1798476902.5001793,
+    "ast_hash": "8c68d611474bfeedb34629d49f9d7cc9",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_47.json": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.0248575,
-    "ast_hash": "1099c68c6db8115e5c4ed45c28df75b7",
+    "mtime": 1798476717.7911572,
+    "seen": 1798476902.5001807,
+    "ast_hash": "e98fef1e21a3f9a2d6d52eee9214ae96",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_48.json": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.02486,
-    "ast_hash": "e018f1d0678648887c5790f50aa368c7",
+    "mtime": 1798476717.7912226,
+    "seen": 1798476902.5001829,
+    "ast_hash": "682b8b06439525fe45e0123fa6c4c938",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_54.json": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.0248623,
-    "ast_hash": "85bbc8f68780339d3ddf761e1e026069",
+    "mtime": 1798476717.7912884,
+    "seen": 1798476902.5001845,
+    "ast_hash": "2e3722dbe26a7f753909d3e0d2bdb74b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_60.json": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.0248644,
-    "ast_hash": "ad26ac6336a3c0f3a70ec44d888c24a0",
+    "mtime": 1798476717.7913556,
+    "seen": 1798476902.5001862,
+    "ast_hash": "713ac3c1300ebaffe8b1dc4b3f33603d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_67.json": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.024867,
-    "ast_hash": "56d18a6e51ea3124122cc30d82865759",
+    "mtime": 1798476717.791476,
+    "seen": 1798476902.5001876,
+    "ast_hash": "1c6e1bf2d3ab67b70e96062854641a4f",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_69.json": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.0248694,
-    "ast_hash": "20daa535cced23d2d742b182d3a99028",
+    "mtime": 1798476717.7915463,
+    "seen": 1798476902.500189,
+    "ast_hash": "2a179e2491e6762a34bb6158520d9812",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_77.json": {
-    "mtime": 1798026821.464528,
-    "seen": 1798467784.0248716,
-    "ast_hash": "f83a4262a465b3ffaaf81845a7715188",
+    "mtime": 1798476717.7916143,
+    "seen": 1798476902.5001907,
+    "ast_hash": "8225c00a64bd24868b388430819e3ccb",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_79.json": {
-    "mtime": 1798026821.464528,
-    "seen": 1798467784.024874,
-    "ast_hash": "7bf30c8fd38518372a19f3dbbb0253a3",
+    "mtime": 1798476717.7916808,
+    "seen": 1798476902.5001922,
+    "ast_hash": "7a712988a36c64d998d35be6d08f77fc",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_91.json": {
-    "mtime": 1798026821.464528,
-    "seen": 1798467784.0248764,
-    "ast_hash": "c67ae57b049766520329ce7c672439da",
+    "mtime": 1798476717.791797,
+    "seen": 1798476902.500195,
+    "ast_hash": "c59f2c388866f8370b0df3e8f0c4f4c0",
     "semantic_hash": ""
   },
   "images/pack/simbolos_fluxo.json": {
@@ -12534,15 +12534,15 @@
     "semantic_hash": ""
   },
   "tools/world/pontos.py": {
-    "mtime": 1798026821.4725282,
-    "seen": 1798467784.0295665,
-    "ast_hash": "c738135617fd7118d0f752a58405121f",
+    "mtime": 1798476717.792803,
+    "seen": 1798476902.573953,
+    "ast_hash": "505dd45f7e2a710a3c174f19d02ade0f",
     "semantic_hash": ""
   },
   "tools/world/rocha.py": {
-    "mtime": 1797969106.5159464,
-    "seen": 1798467784.0295722,
-    "ast_hash": "5c853d05d4b9f30a66ed8bee88887e6b",
+    "mtime": 1798476717.7929165,
+    "seen": 1798476902.574052,
+    "ast_hash": "0b84f078911f9428bd50b61463660c6a",
     "semantic_hash": ""
   },
   "tools/world/ruas.py": {
@@ -12564,9 +12564,9 @@
     "semantic_hash": ""
   },
   "tools/world/ruinas.py": {
-    "mtime": 1798026821.4735281,
-    "seen": 1798467784.0295775,
-    "ast_hash": "63db3a87b1f995ac8726707879585ec8",
+    "mtime": 1798476717.7929368,
+    "seen": 1798476902.5741675,
+    "ast_hash": "c82a856bbb02450008f4329fd3a1ca70",
     "semantic_hash": ""
   },
   "tools/world/shops.py": {
@@ -13536,663 +13536,663 @@
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_05.png": {
-    "mtime": 1798026821.437528,
-    "seen": 1798467784.0310328,
-    "ast_hash": "2bec0bcfcd356f18f668900b08180984",
+    "mtime": 1798476717.78361,
+    "seen": 1798476902.6078038,
+    "ast_hash": "4f759b413b6a9e2cf9b4ca323112a3c4",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_110.png": {
-    "mtime": 1798026821.438528,
-    "seen": 1798467784.0310354,
-    "ast_hash": "00f0a6ba1866f9d4dba4b9f25630f4e1",
+    "mtime": 1798476717.7836716,
+    "seen": 1798476902.607807,
+    "ast_hash": "85302a818aa84ea283c1b172c3d01791",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_112.png": {
-    "mtime": 1798026821.438528,
-    "seen": 1798467784.031038,
-    "ast_hash": "d20cc617d13c023045487c445ee8d2b7",
+    "mtime": 1798476717.7837343,
+    "seen": 1798476902.6078105,
+    "ast_hash": "1107698458b224128864dc004a1c59cb",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_12.png": {
-    "mtime": 1798026821.438528,
-    "seen": 1798467784.0310404,
-    "ast_hash": "af3ff97b73775a0f4a35c22403d8ff20",
+    "mtime": 1798476717.7837968,
+    "seen": 1798476902.6078136,
+    "ast_hash": "51c4a936a03d6878ea69324416a88efe",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_18.png": {
-    "mtime": 1798026821.439528,
-    "seen": 1798467784.0310433,
-    "ast_hash": "79963af3573863b8d6e3ec4eec90294b",
+    "mtime": 1798476717.7838554,
+    "seen": 1798476902.6078162,
+    "ast_hash": "111064f796df3e33d469a4999a620aea",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_21.png": {
-    "mtime": 1798026821.439528,
-    "seen": 1798467784.0310454,
-    "ast_hash": "d1f0e2d26a35a0a1eee18199e2a02535",
+    "mtime": 1798476717.7839153,
+    "seen": 1798476902.607819,
+    "ast_hash": "9ed73663f8091af57372087f07c1dc2d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_27.png": {
-    "mtime": 1798026821.439528,
-    "seen": 1798467784.0310476,
-    "ast_hash": "e9b821ef36674b54eafc1cebd2379061",
+    "mtime": 1798476717.7839742,
+    "seen": 1798476902.6078215,
+    "ast_hash": "505d4a5dc96308caa86f4650c0b49d06",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_31.png": {
-    "mtime": 1798026821.439528,
-    "seen": 1798467784.03105,
-    "ast_hash": "f5e488ffe733d568c41f9f415151d74e",
+    "mtime": 1798476717.7840335,
+    "seen": 1798476902.6078238,
+    "ast_hash": "97bf924d22d3007ce6cc832310fa1c80",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_32.png": {
-    "mtime": 1798026821.439528,
-    "seen": 1798467784.0310526,
-    "ast_hash": "12d61453b4def9fec3340ac2ef97cf84",
+    "mtime": 1798476717.7843435,
+    "seen": 1798476902.607827,
+    "ast_hash": "ee8928d726c251e156a4e728030406f4",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_35.png": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.0310547,
-    "ast_hash": "65fa9348b3b286cd504e6a8ca476a32f",
+    "mtime": 1798476717.784402,
+    "seen": 1798476902.6078296,
+    "ast_hash": "6d606edd9e8d6bc2c86fe1dd390adf88",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_37.png": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.0310574,
-    "ast_hash": "046b6d0c08d4ea01ca0457778d6b329e",
+    "mtime": 1798476717.7845855,
+    "seen": 1798476902.6078317,
+    "ast_hash": "b680599375540fe244c9b68a6aed255f",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_39.png": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.03106,
-    "ast_hash": "c19364168baf16d28ffc491953125048",
+    "mtime": 1798476717.7846467,
+    "seen": 1798476902.6078343,
+    "ast_hash": "f60a0bcaa741fd41e72f2e88dadb9467",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_43.png": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.0310626,
-    "ast_hash": "059261bd4cdc330c885eecff88e034de",
+    "mtime": 1798476717.7847106,
+    "seen": 1798476902.607837,
+    "ast_hash": "43c67040fadd2f24202b590034114181",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_44.png": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.031065,
-    "ast_hash": "4d9324e49085366714f5f3a4a6010b30",
+    "mtime": 1798476717.7847729,
+    "seen": 1798476902.6078396,
+    "ast_hash": "ee7b9f33c7ddfe1d622dfcc087547765",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_50.png": {
-    "mtime": 1798026821.440528,
-    "seen": 1798467784.0310674,
-    "ast_hash": "3882d7c6c8a3b5d0ddfa72c1f18cc1ae",
+    "mtime": 1798476717.7848325,
+    "seen": 1798476902.6078415,
+    "ast_hash": "ef172f56d7ae179afaa9f7ebc600c298",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_55.png": {
-    "mtime": 1798026821.441528,
-    "seen": 1798467784.0310705,
-    "ast_hash": "fe23d17c79c6aa61b48486f39807a297",
+    "mtime": 1798476717.7848947,
+    "seen": 1798476902.6078444,
+    "ast_hash": "78a31fc77edfaa7a0872477b28ea5a32",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_63.png": {
-    "mtime": 1798026821.441528,
-    "seen": 1798467784.0310733,
-    "ast_hash": "49a98bfe711b18352af271bed496ae29",
+    "mtime": 1798476717.7849543,
+    "seen": 1798476902.6078472,
+    "ast_hash": "c89ed59dedf7fd8dadea188b76d1f3fe",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_66.png": {
-    "mtime": 1798026821.441528,
-    "seen": 1798467784.0310755,
-    "ast_hash": "d3b546f501ce3fdf5a127fe40e4a2345",
+    "mtime": 1798476717.785015,
+    "seen": 1798476902.6078498,
+    "ast_hash": "fa2828035c7d0f17160ed6567bd2bcd8",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_68.png": {
-    "mtime": 1798026821.441528,
-    "seen": 1798467784.031078,
-    "ast_hash": "6a57004dc5af781274b3be2cdc386181",
+    "mtime": 1798476717.7850764,
+    "seen": 1798476902.6078515,
+    "ast_hash": "38aa33694258087c04d30809d671a188",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_73.png": {
-    "mtime": 1797969977.9904454,
-    "seen": 1798467784.031081,
-    "ast_hash": "2f38756492dd23b6d7184e1dac4fcc3d",
+    "mtime": 1798476717.785142,
+    "seen": 1798476902.6078532,
+    "ast_hash": "ec75d8bdac6e3fa53ae2dcf01aeb6f5b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_75.png": {
-    "mtime": 1798026821.442528,
-    "seen": 1798467784.0310833,
-    "ast_hash": "82e5031a2f346a912c6cb5bd03963af6",
+    "mtime": 1798476717.7852054,
+    "seen": 1798476902.6078548,
+    "ast_hash": "d56206b9c32b53b79d70f4f02cf5a8cb",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_89.png": {
-    "mtime": 1797969998.1496184,
-    "seen": 1798467784.031086,
-    "ast_hash": "87916db649c52030d1cf87a0de233d78",
+    "mtime": 1798476717.7852657,
+    "seen": 1798476902.6078563,
+    "ast_hash": "ef65162c97e2f2dea1eb8537ce2c5fff",
     "semantic_hash": ""
   },
   "images/pack/ruinas/acampamento_97.png": {
-    "mtime": 1798026821.442528,
-    "seen": 1798467784.0310886,
-    "ast_hash": "543e12777af31e83c39022b9e1f5d288",
+    "mtime": 1798476717.7853258,
+    "seen": 1798476902.607858,
+    "ast_hash": "e5fe528adb7461195b13315ea6ddc21c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_06.png": {
-    "mtime": 1798026821.442528,
-    "seen": 1798467784.0310907,
-    "ast_hash": "32c09a3fa3267e425a2e937497b07a0f",
+    "mtime": 1798476717.7853942,
+    "seen": 1798476902.6078594,
+    "ast_hash": "bb51e42bca4045c0d65af789c5273c91",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_08.png": {
-    "mtime": 1798026821.442528,
-    "seen": 1798467784.031093,
-    "ast_hash": "5c316f624474b5b91cfa0e25412433aa",
+    "mtime": 1798476717.785469,
+    "seen": 1798476902.607861,
+    "ast_hash": "124326b6c5ae7b197e689171e7465f47",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_11.png": {
-    "mtime": 1798026821.442528,
-    "seen": 1798467784.0310953,
-    "ast_hash": "c9cc5c2f32e8d13a22de97e4dfff3a36",
+    "mtime": 1798476717.7855372,
+    "seen": 1798476902.6078625,
+    "ast_hash": "becb77613c651cbd3e105463f35ed2e8",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_13.png": {
-    "mtime": 1798026821.443528,
-    "seen": 1798467784.0310977,
-    "ast_hash": "e9bbf1e01eb1304f9ef9bc4049d2b104",
+    "mtime": 1798476717.785604,
+    "seen": 1798476902.6078641,
+    "ast_hash": "3773eaf1bd39f121fea1942911bd4850",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_16.png": {
-    "mtime": 1798026821.443528,
-    "seen": 1798467784.0310998,
-    "ast_hash": "4cdac358317ae58c5adf9f2397bb6e17",
+    "mtime": 1798476717.7856712,
+    "seen": 1798476902.6078656,
+    "ast_hash": "3ae2a3dfb11c0b5773bf5cfdb8d1e6be",
     "semantic_hash": ""
   },
   "images/pack/ruinas/fazenda_34.png": {
-    "mtime": 1798026821.443528,
-    "seen": 1798467784.0311024,
-    "ast_hash": "1227d06345cc38a74f0bee84823e1146",
+    "mtime": 1798476717.7857394,
+    "seen": 1798476902.6078672,
+    "ast_hash": "17f360e2fcf03b912a3c1c2552c54272",
     "semantic_hash": ""
   },
   "images/pack/ruinas/mirante_00.png": {
-    "mtime": 1798026821.443528,
-    "seen": 1798467784.0311048,
-    "ast_hash": "3e7704c18a6c6c76dbf35ce7060ec395",
+    "mtime": 1798476717.7858083,
+    "seen": 1798476902.607869,
+    "ast_hash": "51fc0120fe877ca5008bc7e01640a85c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/mirante_01.png": {
-    "mtime": 1798026821.444528,
-    "seen": 1798467784.0311065,
-    "ast_hash": "0a8af9cc0752399a0c208bc4276754d4",
+    "mtime": 1798476717.7858777,
+    "seen": 1798476902.6078708,
+    "ast_hash": "26dc7900e59775c9ab83d1f6b24fc404",
     "semantic_hash": ""
   },
   "images/pack/ruinas/mirante_02.png": {
-    "mtime": 1798026821.444528,
-    "seen": 1798467784.0311089,
-    "ast_hash": "0624e04249b8b25545afc9298a1c754d",
+    "mtime": 1798476717.7859452,
+    "seen": 1798476902.6078722,
+    "ast_hash": "551a2395cce0eb017202954d4d2db77d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/mirante_03.png": {
-    "mtime": 1798026821.444528,
-    "seen": 1798467784.031111,
-    "ast_hash": "51501a9d913f10a4e7ffcace5854e2dd",
+    "mtime": 1798476717.7860126,
+    "seen": 1798476902.6078734,
+    "ast_hash": "1c9709731daef7be3b18b65f8d7baafc",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_103.png": {
-    "mtime": 1798026821.444528,
-    "seen": 1798467784.0311131,
-    "ast_hash": "3d00aba4108f2aa1ca3fe4a8b71cd91c",
+    "mtime": 1798476717.7860956,
+    "seen": 1798476902.6078749,
+    "ast_hash": "7082aa97c352964a97e0736a0cf3f38c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_108.png": {
-    "mtime": 1798026821.445528,
-    "seen": 1798467784.0311158,
-    "ast_hash": "9f860d1fe41a8c1eead116e21b7b8254",
+    "mtime": 1798476717.7861836,
+    "seen": 1798476902.6078763,
+    "ast_hash": "31b3d491563a3b335e3b564dc31bcbfd",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_114.png": {
-    "mtime": 1798026821.445528,
-    "seen": 1798467784.0311182,
-    "ast_hash": "9b7d29e771a3bfc85988330e2fc0e967",
+    "mtime": 1798476717.7862666,
+    "seen": 1798476902.6078777,
+    "ast_hash": "719d49e82e061a75a3b8afee877dd621",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_14.png": {
-    "mtime": 1798026821.445528,
-    "seen": 1798467784.03112,
-    "ast_hash": "01727cf5691dc404cf3b2c40b5402037",
+    "mtime": 1798476717.786349,
+    "seen": 1798476902.6078792,
+    "ast_hash": "3caa92cd9083dd5cdb1e9931ea9aca84",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_17.png": {
-    "mtime": 1798026821.446528,
-    "seen": 1798467784.0311222,
-    "ast_hash": "ca2364f762b21aedc2e4f18f13456994",
+    "mtime": 1798476717.786449,
+    "seen": 1798476902.6078806,
+    "ast_hash": "7b09bef4dfc3e582532d205246f1cdd0",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_20.png": {
-    "mtime": 1798026821.446528,
-    "seen": 1798467784.0311246,
-    "ast_hash": "4b647fc68412f325eb31ed883bb13121",
+    "mtime": 1798476717.7865384,
+    "seen": 1798476902.607882,
+    "ast_hash": "b43dc1a90248a2a36826416d9147fe6e",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_22.png": {
-    "mtime": 1798026821.446528,
-    "seen": 1798467784.0311267,
-    "ast_hash": "63c008de99a160ea35b2f9647268c19f",
+    "mtime": 1798476717.786636,
+    "seen": 1798476902.6078835,
+    "ast_hash": "4147fdee52c2d2ea2a9d62a2e9805262",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_30.png": {
-    "mtime": 1798026821.4475281,
-    "seen": 1798467784.0311294,
-    "ast_hash": "00c1554a10a5ddb03cacbf41129832f4",
+    "mtime": 1798476717.7867413,
+    "seen": 1798476902.6078851,
+    "ast_hash": "8a8819dd5a695ae357d960269782f262",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_38.png": {
-    "mtime": 1798026821.4475281,
-    "seen": 1798467784.0311317,
-    "ast_hash": "35da1f4e29125da2a65585236d31cc0c",
+    "mtime": 1798476717.7868345,
+    "seen": 1798476902.6078866,
+    "ast_hash": "4a431bdd9ab9705c0e49735f7cc42b3e",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_53.png": {
-    "mtime": 1798026821.4475281,
-    "seen": 1798467784.031134,
-    "ast_hash": "3b5c826f54c133a8f55f3501c3d3d6ae",
+    "mtime": 1798476717.7869127,
+    "seen": 1798476902.6078885,
+    "ast_hash": "96536b5b271dd2efa28d5cf4ee1dc9f5",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_57.png": {
-    "mtime": 1798026821.448528,
-    "seen": 1798467784.031136,
-    "ast_hash": "96e1a6c340279e7475973dc725756379",
+    "mtime": 1798476717.786978,
+    "seen": 1798476902.6078901,
+    "ast_hash": "2964832763707025c6a1fb69a4bd1e03",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_58.png": {
-    "mtime": 1798026821.448528,
-    "seen": 1798467784.0311384,
-    "ast_hash": "a50176e3db36b927a3c29ff949627306",
+    "mtime": 1798476717.7870426,
+    "seen": 1798476902.607892,
+    "ast_hash": "b6f18f0be30128c09cdfa3403e6c15e1",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_59.png": {
-    "mtime": 1798026821.449528,
-    "seen": 1798467784.0311406,
-    "ast_hash": "923eb46550d655dee3c49b93e40d1741",
+    "mtime": 1798476717.7871025,
+    "seen": 1798476902.6078935,
+    "ast_hash": "f36fa858db8a79e2427e7ac573051639",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_65.png": {
-    "mtime": 1798026821.449528,
-    "seen": 1798467784.031143,
-    "ast_hash": "5ebe8781b12f1927b6e09e5947ca1e34",
+    "mtime": 1798476717.787164,
+    "seen": 1798476902.607895,
+    "ast_hash": "4f706c5d78f225b0e37177644d3a9216",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_78.png": {
-    "mtime": 1798026821.449528,
-    "seen": 1798467784.0311456,
-    "ast_hash": "aa77a9e7eb09d6f442eb5536a3772ac9",
+    "mtime": 1798476717.7872267,
+    "seen": 1798476902.6078966,
+    "ast_hash": "fde41f87197dcd01aa83ec60519080c9",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_88.png": {
-    "mtime": 1798026821.4505281,
-    "seen": 1798467784.031148,
-    "ast_hash": "2a4555a163211c01e345cba96e2b1c86",
+    "mtime": 1798476717.7872915,
+    "seen": 1798476902.6078987,
+    "ast_hash": "1c545b6cdc94c0f84303309234a4911e",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_94.png": {
-    "mtime": 1798026821.4505281,
-    "seen": 1798467784.0311506,
-    "ast_hash": "f210140ce439abb9f36695b6e6e6f8f8",
+    "mtime": 1798476717.7873518,
+    "seen": 1798476902.6079006,
+    "ast_hash": "cfe3491d0072e31c6dc4b00c29c32a82",
     "semantic_hash": ""
   },
   "images/pack/ruinas/pedreira_95.png": {
-    "mtime": 1798026821.4505281,
-    "seen": 1798467784.0311532,
-    "ast_hash": "fdae7f11e1fd293a314cf64690011f97",
+    "mtime": 1798476717.7874234,
+    "seen": 1798476902.6079023,
+    "ast_hash": "8dcbd9834fba6a79f5763481ee2ee11a",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_100.png": {
-    "mtime": 1798026821.451528,
-    "seen": 1798467784.0311558,
-    "ast_hash": "da3b97f5a38439fd8a2c031a6fc0ed14",
+    "mtime": 1798476717.787489,
+    "seen": 1798476902.6079037,
+    "ast_hash": "60914a2ac5839a1a37f93cb27e225f16",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_101.png": {
-    "mtime": 1798026821.451528,
-    "seen": 1798467784.0311582,
-    "ast_hash": "8906248c8a9bb80f067c7d7792d30d51",
+    "mtime": 1798476717.7875462,
+    "seen": 1798476902.607905,
+    "ast_hash": "c544f8b3e528298e73f8f60c465603f0",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_102.png": {
-    "mtime": 1798026821.451528,
-    "seen": 1798467784.0311608,
-    "ast_hash": "fb360e3d07f1772e9d65debb6f7d9183",
+    "mtime": 1798476717.7876089,
+    "seen": 1798476902.6079066,
+    "ast_hash": "1108a23543de82bb718264ff3a40db19",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_104.png": {
-    "mtime": 1798026821.451528,
-    "seen": 1798467784.0311637,
-    "ast_hash": "dbb767dda1c3fbec6e5efa6afe539544",
+    "mtime": 1798476717.7876678,
+    "seen": 1798476902.607908,
+    "ast_hash": "ca32eb332fda97905b19cb270481b5eb",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_106.png": {
-    "mtime": 1798026821.452528,
-    "seen": 1798467784.0311666,
-    "ast_hash": "62a49e71288d9544fe6d89891842d63e",
+    "mtime": 1798476717.7877247,
+    "seen": 1798476902.6079104,
+    "ast_hash": "fcfb43dde41f4752ec106f69ceb3e641",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_107.png": {
-    "mtime": 1798026821.452528,
-    "seen": 1798467784.0311692,
-    "ast_hash": "81e7f87d7aa50afb6cb42ee63b11ab87",
+    "mtime": 1798476717.7877831,
+    "seen": 1798476902.6079125,
+    "ast_hash": "5baee11000d07af37bbae4a67e821832",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_109.png": {
-    "mtime": 1798026821.452528,
-    "seen": 1798467784.031172,
-    "ast_hash": "8100ddb9e07a7145b3dfa2fb7a002f5e",
+    "mtime": 1798476717.7878358,
+    "seen": 1798476902.607914,
+    "ast_hash": "785fb89dfb3846b35851b7077fd8e3d9",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_113.png": {
-    "mtime": 1798026821.452528,
-    "seen": 1798467784.0311754,
-    "ast_hash": "dfb56f4cb55b610f3861f3ff0db8a348",
+    "mtime": 1798476717.7878914,
+    "seen": 1798476902.6079159,
+    "ast_hash": "1cde49cf4f78a36e8e8a73cb9018eaf5",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_115.png": {
-    "mtime": 1798026821.452528,
-    "seen": 1798467784.0311775,
-    "ast_hash": "620e9ae131762977a8813f7c80f19472",
+    "mtime": 1798476717.7879543,
+    "seen": 1798476902.6079173,
+    "ast_hash": "50e462fde62b77f4a41276d9c1754e5c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_116.png": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.0311794,
-    "ast_hash": "d5f9f689f02b1123e0f1202f7492c7c4",
+    "mtime": 1798476717.7880275,
+    "seen": 1798476902.6079187,
+    "ast_hash": "50419d392d848cb4072689f8c9ed28ec",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_15.png": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.0311816,
-    "ast_hash": "d9877af12f87ba279ab4642d593cc5d7",
+    "mtime": 1798476717.7880936,
+    "seen": 1798476902.6079204,
+    "ast_hash": "193fe85643586e2a83c281d520f1099d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_19.png": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.031184,
-    "ast_hash": "4ce8834e7b2c662a14ebaf816c655872",
+    "mtime": 1798476717.7881598,
+    "seen": 1798476902.6079218,
+    "ast_hash": "a4a1c9dfb47b46c622504ce62be496ce",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_23.png": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.0311863,
-    "ast_hash": "50b27a3b2fc828ba2a280e613b7409c8",
+    "mtime": 1798476717.7882276,
+    "seen": 1798476902.6079233,
+    "ast_hash": "a7fef96ee9b37f71f73c25a64a3e067a",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_24.png": {
-    "mtime": 1798026821.4535282,
-    "seen": 1798467784.031189,
-    "ast_hash": "c406de0211bd140c2d2bb0f35316a783",
+    "mtime": 1798476717.7882934,
+    "seen": 1798476902.6079247,
+    "ast_hash": "e3bcdc4b8628548c25bf42809dcd230f",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_26.png": {
-    "mtime": 1798026821.454528,
-    "seen": 1798467784.031191,
-    "ast_hash": "202bb0300c70b54030a8396f75cbdbec",
+    "mtime": 1798476717.788369,
+    "seen": 1798476902.6079261,
+    "ast_hash": "06e7fc6f2a3fd4f80a57d2157639c9d6",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_28.png": {
-    "mtime": 1798026821.454528,
-    "seen": 1798467784.0311933,
-    "ast_hash": "caa58be59382a2bd883a00c9edb6ef93",
+    "mtime": 1798476717.7884648,
+    "seen": 1798476902.6079276,
+    "ast_hash": "c3de89a036243b66e34b436175bc452a",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_29.png": {
-    "mtime": 1798026821.454528,
-    "seen": 1798467784.0311956,
-    "ast_hash": "839e3c24580f190926466db70dea13b3",
+    "mtime": 1798476717.7885354,
+    "seen": 1798476902.6079292,
+    "ast_hash": "e463ba7e3ab2750cc70dba75fb41470b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_33.png": {
-    "mtime": 1798026821.455528,
-    "seen": 1798467784.0311983,
-    "ast_hash": "6995c12097f4592757b24185288f2d38",
+    "mtime": 1798476717.7886062,
+    "seen": 1798476902.6079314,
+    "ast_hash": "3037ebc202afa0c3ab370c6660d8398b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_41.png": {
-    "mtime": 1798026821.455528,
-    "seen": 1798467784.0312002,
-    "ast_hash": "3ae4ed2b754541e1106179e3991e851a",
+    "mtime": 1798476717.7886832,
+    "seen": 1798476902.6079326,
+    "ast_hash": "0eecd6aa8871d60c7714482c058f6450",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_45.png": {
-    "mtime": 1798026821.455528,
-    "seen": 1798467784.0312028,
-    "ast_hash": "72e213eca66960cf313ad94a944f36a1",
+    "mtime": 1798476717.7887545,
+    "seen": 1798476902.607934,
+    "ast_hash": "eed7a1a11771b25cc495213c24a29b0e",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_46.png": {
-    "mtime": 1798026821.455528,
-    "seen": 1798467784.0312052,
-    "ast_hash": "60ca8659fa402bc656d0d45b20ffd4a0",
+    "mtime": 1798476717.7888296,
+    "seen": 1798476902.6079354,
+    "ast_hash": "73f21f72895d290125ac92c5498da67c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_49.png": {
-    "mtime": 1798026821.4565282,
-    "seen": 1798467784.031207,
-    "ast_hash": "619c32e49c991507005de3cd5e16ea9a",
+    "mtime": 1798476717.7889037,
+    "seen": 1798476902.607937,
+    "ast_hash": "1ab186bb26e2d65ef3fc5cbe4e8f7645",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_51.png": {
-    "mtime": 1798026821.4565282,
-    "seen": 1798467784.0312097,
-    "ast_hash": "ed20b707db03174e09461a81916f4f02",
+    "mtime": 1798476717.788974,
+    "seen": 1798476902.6079392,
+    "ast_hash": "ccec2efc71d42022fbabda21a75af75c",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_52.png": {
-    "mtime": 1798026821.4565282,
-    "seen": 1798467784.0312126,
-    "ast_hash": "5746beacdaa4e66b845a205dc2fc17bd",
+    "mtime": 1798476717.7890444,
+    "seen": 1798476902.6079416,
+    "ast_hash": "65782d9cb10dbad86555eb4e9d901d81",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_56.png": {
-    "mtime": 1798026821.4565282,
-    "seen": 1798467784.0312154,
-    "ast_hash": "4c0c30e3724131a0eb7aaa30f75cd695",
+    "mtime": 1798476717.7891207,
+    "seen": 1798476902.6079435,
+    "ast_hash": "e5251d266a6d8b4fc6b556111c0abb8b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_61.png": {
-    "mtime": 1798026821.457528,
-    "seen": 1798467784.0312176,
-    "ast_hash": "0ac80e1fa88552d8f02ff4992fedcda4",
+    "mtime": 1798476717.7892,
+    "seen": 1798476902.607945,
+    "ast_hash": "ffa2cd154e5c24f175f2f1ee4562b312",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_62.png": {
-    "mtime": 1798026821.457528,
-    "seen": 1798467784.0312197,
-    "ast_hash": "2a87cd50b587cda2b2b53a6a5f88a2ff",
+    "mtime": 1798476717.7892785,
+    "seen": 1798476902.6079464,
+    "ast_hash": "262a848047a4bed0d55b8c69b19aaba9",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_64.png": {
-    "mtime": 1798026821.457528,
-    "seen": 1798467784.0312214,
-    "ast_hash": "f9d7d621740e4e189c485ed2c642caa2",
+    "mtime": 1798476717.7893667,
+    "seen": 1798476902.607948,
+    "ast_hash": "bbcfca4ee401bc9fb105f4ffc41208cd",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_70.png": {
-    "mtime": 1798026821.458528,
-    "seen": 1798467784.0312243,
-    "ast_hash": "a66cb6fafffbad7850c30b33768cf07a",
+    "mtime": 1798476717.7894452,
+    "seen": 1798476902.6079495,
+    "ast_hash": "eb823484729d54b550761953c08dca7b",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_71.png": {
-    "mtime": 1798026821.458528,
-    "seen": 1798467784.0312264,
-    "ast_hash": "e9280b531154d30f6ba4d1b16e6822bb",
+    "mtime": 1798476717.7895198,
+    "seen": 1798476902.6079512,
+    "ast_hash": "e57341e08f1d9fdc43e555f765c5cae0",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_72.png": {
-    "mtime": 1798026821.458528,
-    "seen": 1798467784.031229,
-    "ast_hash": "842268d4b4e2df1a497a078097cb5c29",
+    "mtime": 1798476717.7895913,
+    "seen": 1798476902.6079526,
+    "ast_hash": "4068b45aba7b9921ab0cafa2226bd933",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_74.png": {
-    "mtime": 1798026821.458528,
-    "seen": 1798467784.0312312,
-    "ast_hash": "043307ea04f4fde66a7ee10b1a49a94b",
+    "mtime": 1798476717.7896616,
+    "seen": 1798476902.6079543,
+    "ast_hash": "dbc72f7b22808c38db47be7f1ff0bd78",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_76.png": {
-    "mtime": 1798026821.4595282,
-    "seen": 1798467784.0312335,
-    "ast_hash": "b2a3b4821fe61f30dd288c7e044edfc0",
+    "mtime": 1798476717.7897365,
+    "seen": 1798476902.607956,
+    "ast_hash": "67e79ff2f85090d7041ce4204aa3a8f2",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_80.png": {
-    "mtime": 1798026821.4595282,
-    "seen": 1798467784.031236,
-    "ast_hash": "ba6fe5e436f308d2a65ecf7783613883",
+    "mtime": 1798476717.789815,
+    "seen": 1798476902.6079574,
+    "ast_hash": "47702ba78703de47b9ea1ce88dd01b7f",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_81.png": {
-    "mtime": 1798026821.4595282,
-    "seen": 1798467784.031238,
-    "ast_hash": "3b504b8492f69c0797462cc2df487daf",
+    "mtime": 1798476717.7898943,
+    "seen": 1798476902.6079586,
+    "ast_hash": "11bb57341abe8b9310af2a407d6a4f4d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_83.png": {
-    "mtime": 1798026821.4595282,
-    "seen": 1798467784.0312405,
-    "ast_hash": "5dce6016441dcbd3771f4d961b9a644f",
+    "mtime": 1798476717.7899716,
+    "seen": 1798476902.60796,
+    "ast_hash": "6cb58ea2fd0a02b6432af5b338e0ec9f",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_84.png": {
-    "mtime": 1798026821.4605281,
-    "seen": 1798467784.0312426,
-    "ast_hash": "a5697482130e8c99867e310aeee85d82",
+    "mtime": 1798476717.790062,
+    "seen": 1798476902.6079614,
+    "ast_hash": "32107b8df863cecc986632a9e36cfe03",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_85.png": {
-    "mtime": 1798026821.4605281,
-    "seen": 1798467784.0312457,
-    "ast_hash": "13a5f1e145a5fb44534bb7106de67d61",
+    "mtime": 1798476717.7901418,
+    "seen": 1798476902.6079628,
+    "ast_hash": "7cb10f926bbc9d0f5dcaa00b0a5cd794",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_86.png": {
-    "mtime": 1798026821.4605281,
-    "seen": 1798467784.0312483,
-    "ast_hash": "e4d1ea1db0a52e4399b122783b821848",
+    "mtime": 1798476717.7902138,
+    "seen": 1798476902.607965,
+    "ast_hash": "85c09e7e279c6b29f0bdf3017b28acd7",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_90.png": {
-    "mtime": 1798026821.4605281,
-    "seen": 1798467784.0312512,
-    "ast_hash": "eeaf52a39e6bb16164035116575ce00a",
+    "mtime": 1798476717.7902842,
+    "seen": 1798476902.6079667,
+    "ast_hash": "01ab59af8c175ce8ced61b865fc3a822",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_92.png": {
-    "mtime": 1798026821.461528,
-    "seen": 1798467784.0312533,
-    "ast_hash": "94aec0ae8911b9aebc52fbc91c2d3385",
+    "mtime": 1798476717.7903538,
+    "seen": 1798476902.607968,
+    "ast_hash": "321b8543acc5d7c74224515574ade8a8",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_93.png": {
-    "mtime": 1798026821.461528,
-    "seen": 1798467784.031256,
-    "ast_hash": "2cfd8061a1a834858bc7b93d18e33f42",
+    "mtime": 1798476717.790431,
+    "seen": 1798476902.6079695,
+    "ast_hash": "fe4b90a47490dc5caace7dc58f6a087e",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_96.png": {
-    "mtime": 1798026821.461528,
-    "seen": 1798467784.0312586,
-    "ast_hash": "ef1c2a529da8475db6d6b3af700235fe",
+    "mtime": 1798476717.7905037,
+    "seen": 1798476902.6079714,
+    "ast_hash": "fe55dc68bc8f6c686ef432c744185e6e",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_98.png": {
-    "mtime": 1798026821.461528,
-    "seen": 1798467784.0312612,
-    "ast_hash": "d4f21ecb40d9ba4621ecf384d4be524a",
+    "mtime": 1798476717.790586,
+    "seen": 1798476902.607973,
+    "ast_hash": "1d448d214511f18391584e99ad2d37e2",
     "semantic_hash": ""
   },
   "images/pack/ruinas/ruina_99.png": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.0312636,
-    "ast_hash": "1ae693606baeec6f7770f30b4f30a1f1",
+    "mtime": 1798476717.7906682,
+    "seen": 1798476902.6079743,
+    "ast_hash": "dd53e8bf2b9545dd447b88ac80caed72",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_04.png": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.0312657,
-    "ast_hash": "7039565a8f1c58cb960accd16e06f49c",
+    "mtime": 1798476717.7907379,
+    "seen": 1798476902.6079762,
+    "ast_hash": "07c5a6ecfa1fe4d18538a4ba52150b8f",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_09.png": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.0312681,
-    "ast_hash": "cf5efb4b1e469192f1c8f79b91e4f933",
+    "mtime": 1798476717.7908738,
+    "seen": 1798476902.6079779,
+    "ast_hash": "f693335e86a4fb131633236a0bd47172",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_111.png": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.0312705,
-    "ast_hash": "f5f1ef60d883ce36f0d2926a7a02ad07",
+    "mtime": 1798476717.79099,
+    "seen": 1798476902.6079793,
+    "ast_hash": "9c58de097a20bc1fc58e65260c3e772f",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_36.png": {
-    "mtime": 1798026821.4625282,
-    "seen": 1798467784.0312726,
-    "ast_hash": "93c23ee1522c3af3064392edb5af0aec",
+    "mtime": 1798476717.7910566,
+    "seen": 1798476902.607981,
+    "ast_hash": "95f7be3b6d986790bcf840362b476f4e",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_42.png": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.031275,
-    "ast_hash": "c54084c7af5c17f6a454e5b7d88ead1b",
+    "mtime": 1798476717.7911217,
+    "seen": 1798476902.6079826,
+    "ast_hash": "117d14c3bba30d31ef41d74f95a2168a",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_47.png": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.031278,
-    "ast_hash": "6daef43cdab710f848e6feb20fffc774",
+    "mtime": 1798476717.7911875,
+    "seen": 1798476902.607984,
+    "ast_hash": "f9b163f36d46d1ae31ab848e47fe1d5a",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_48.png": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.0312798,
-    "ast_hash": "b6b1932000de60b94b35d15b3aba9386",
+    "mtime": 1798476717.7912524,
+    "seen": 1798476902.607986,
+    "ast_hash": "2cfa40a7e6b14ac33f2e8033da3d9917",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_54.png": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.0312824,
-    "ast_hash": "7446e570b81d3061cf35fcdbf7063e94",
+    "mtime": 1798476717.7913196,
+    "seen": 1798476902.6079879,
+    "ast_hash": "4eeecaef5f4c4f14c824feedeeb93761",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_60.png": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.0312848,
-    "ast_hash": "7f6f17ef2ae8e82dc6e8e2253880d81a",
+    "mtime": 1798476717.7913866,
+    "seen": 1798476902.60799,
+    "ast_hash": "8b99e41258215b22bc1730c3846f1ce4",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_67.png": {
-    "mtime": 1798026821.4635282,
-    "seen": 1798467784.031287,
-    "ast_hash": "83a20e105b571027b107e8e1bdcd746b",
+    "mtime": 1798476717.791509,
+    "seen": 1798476902.6079912,
+    "ast_hash": "aec9c3c7e4c747d0eea04fa27ee05d66",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_69.png": {
-    "mtime": 1798026821.464528,
-    "seen": 1798467784.0312893,
-    "ast_hash": "d2505cab4a4f9125b0deece55d020c13",
+    "mtime": 1798476717.791579,
+    "seen": 1798476902.6079931,
+    "ast_hash": "daac2364d30209906d2e296eaf4514e6",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_77.png": {
-    "mtime": 1798026821.464528,
-    "seen": 1798467784.031292,
-    "ast_hash": "1425302c19297d74c488baf51dbfbea9",
+    "mtime": 1798476717.7916446,
+    "seen": 1798476902.6079948,
+    "ast_hash": "be9c77c2ee11e95232612e5059288da3",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_79.png": {
-    "mtime": 1798026821.464528,
-    "seen": 1798467784.0312943,
-    "ast_hash": "e614982c69f9b144bc3e435f956c93c1",
+    "mtime": 1798476717.7917118,
+    "seen": 1798476902.6079965,
+    "ast_hash": "1dcc9b695df86cc5c59633084b91012d",
     "semantic_hash": ""
   },
   "images/pack/ruinas/santuario_91.png": {
-    "mtime": 1798026821.464528,
-    "seen": 1798467784.0312972,
-    "ast_hash": "f583578215ee14a3439092384e2fc42f",
+    "mtime": 1798476717.7918286,
+    "seen": 1798476902.6079981,
+    "ast_hash": "b7e3fffc813d1b6e689f2c1ef363ac26",
     "semantic_hash": ""
   },
   "images/pack/simbolos_fluxo.png": {
@@ -14250,9 +14250,9 @@
     "semantic_hash": ""
   },
   "tools/check_dialogos.py": {
-    "mtime": 1798467757.1390924,
-    "seen": 1798467784.0294104,
-    "ast_hash": "c46af3d2efb9838d7c3505788a5a207a",
+    "mtime": 1798476717.792803,
+    "seen": 1798476902.5703268,
+    "ast_hash": "635fbffa23849f9e5e901b9b53ab466d",
     "semantic_hash": ""
   },
   "tools/npc_gente.py": {
@@ -14286,15 +14286,15 @@
     "semantic_hash": ""
   },
   "data/dialogue/fluxo.json": {
-    "mtime": 1798015327.2276237,
-    "seen": 1798467784.023928,
-    "ast_hash": "2c206d1f522b8d38e7d8e8c97c037ec6",
+    "mtime": 1798476717.7830486,
+    "seen": 1798476902.4898953,
+    "ast_hash": "bc9f4cec9f340491b3a14eba6dc1487e",
     "semantic_hash": ""
   },
   "data/world/descobertas.json": {
-    "mtime": 1798470574.6392717,
-    "seen": 1798475849.8534725,
-    "ast_hash": "f9859e23c2789c28336081ce289b0752",
+    "mtime": 1798476717.783246,
+    "seen": 1798476902.4924002,
+    "ast_hash": "46cfbe659d0591f15eac57d8466eb936",
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
@@ -14616,9 +14616,9 @@
     "semantic_hash": ""
   },
   "data/world/especies.json": {
-    "mtime": 1798469595.2918146,
-    "seen": 1798475849.8535447,
-    "ast_hash": "7d848c69d43f0ba6f669d165962ff084",
+    "mtime": 1798476717.783305,
+    "seen": 1798476902.492483,
+    "ast_hash": "ada8ea6a14d8a41bac19efb6132f88b4",
     "semantic_hash": ""
   },
   "assets_src/muralha/tharion_reserva.png": {
@@ -22710,9 +22710,9 @@
     "semantic_hash": ""
   },
   "docs/lore/RELACOES_ENTRE_POVOS.md": {
-    "mtime": 1798457073.6677144,
-    "seen": 1798467784.029753,
-    "ast_hash": "89d20a75adb2dd6a122fd633a12a8314",
+    "mtime": 1798476717.783538,
+    "seen": 1798476902.5787556,
+    "ast_hash": "88d2a25dcc184d5b97656fc030a59098",
     "semantic_hash": ""
   },
   "assets_src/criaturas/goblin_barbarian.png": {
@@ -28902,15 +28902,15 @@
     "semantic_hash": ""
   },
   "data/dialogue/outra_vida.json": {
-    "mtime": 1798457073.6587143,
-    "seen": 1798467784.0239363,
-    "ast_hash": "d1be9e2fa9d4d0f41d97ce87223589ad",
+    "mtime": 1798476717.783097,
+    "seen": 1798476902.4899662,
+    "ast_hash": "51123e16885d0261e22ce7561f3cab6b",
     "semantic_hash": ""
   },
   "data/world/especiais.json": {
-    "mtime": 1798457073.6597142,
-    "seen": 1798467784.0241125,
-    "ast_hash": "217b4707f835697f9ce57b3e89da0c87",
+    "mtime": 1798476717.7832775,
+    "seen": 1798476902.4924808,
+    "ast_hash": "633d3cd9388a453ef91264f8b99c1aa1",
     "semantic_hash": ""
   },
   "data/world/morte.json": {
@@ -28950,9 +28950,9 @@
     "semantic_hash": ""
   },
   "data/world/criaturas.json": {
-    "mtime": 1798469595.2918146,
-    "seen": 1798475849.8534706,
-    "ast_hash": "b26de53a416e98acdf0642acba71db95",
+    "mtime": 1798476717.7831724,
+    "seen": 1798476902.4923978,
+    "ast_hash": "0e7546a4a4ebeee84cb828767096cf60",
     "semantic_hash": ""
   },
   "images/sprites/equip/asas_fairy_1_natureza_borboleta.json": {
@@ -39792,9 +39792,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/MEMORY.md": {
-    "mtime": 1798475834.3212876,
-    "seen": 1798475849.941574,
-    "ast_hash": "d59b163d9f76a0aea8ff43cd9506dbdb",
+    "mtime": 1798476860.340491,
+    "seen": 1798476902.576518,
+    "ast_hash": "d87793692d861a69512c9546f45f3a32",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/agent-models-by-task.md": {
@@ -40110,9 +40110,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/coordenador.md": {
-    "mtime": 1798471847.8446205,
-    "seen": 1798475849.9434884,
-    "ast_hash": "f7854a00ee098caa304bfb1206faa37f",
+    "mtime": 1798476860.3401005,
+    "seen": 1798476902.5784962,
+    "ast_hash": "43b986a60a116421233b139b97c94733",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/desempenho.md": {
@@ -40194,9 +40194,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/grinding-item-quality.md": {
-    "mtime": 1798469195.4494562,
-    "seen": 1798475849.9420981,
-    "ast_hash": "c42bbffbd11129b05d2372ff6372b030",
+    "mtime": 1798476860.340292,
+    "seen": 1798476902.5770504,
+    "ast_hash": "825c69b6c67307b5ae7664ab1c761664",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/standby-without-approval.md": {
@@ -40218,9 +40218,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/combate.md": {
-    "mtime": 1798469595.2918146,
-    "seen": 1798475849.9434862,
-    "ast_hash": "fbd6e90a6943ddab9c55dca9eb8ce15d",
+    "mtime": 1798476717.7833784,
+    "seen": 1798476902.5784945,
+    "ast_hash": "3b702d72b0e512135f06d1a39d7e12a1",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/missao_ravendell.md": {
@@ -40239,6 +40239,36 @@
     "mtime": 1798470574.639519,
     "seen": 1798475849.9650984,
     "ast_hash": "8542494455f68547c588f297fd53a185",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/crime-stays-in-village.md": {
+    "mtime": 1798476427.0683465,
+    "seen": 1798476902.5768378,
+    "ast_hash": "16f8714c74d02c747bf694463fc9ab46",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/colisoes.md": {
+    "mtime": 1798476717.783305,
+    "seen": 1798476902.5784922,
+    "ast_hash": "c5551d2337300df78c7346bbc6f28d6b",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/eter.md": {
+    "mtime": 1798476717.783407,
+    "seen": 1798476902.5785344,
+    "ast_hash": "8583c5db9af1ac5c738cf1486f29b8dd",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/itens_e_forja.md": {
+    "mtime": 1798476850.2487855,
+    "seen": 1798476902.578572,
+    "ast_hash": "b7cc150bd879cd0806a281de5d9771b0",
+    "semantic_hash": ""
+  },
+  "docs/systems/ITENS_E_FORJA.md": {
+    "mtime": 1798476850.25008,
+    "seen": 1798476902.579315,
+    "ast_hash": "f7d59a8d6143485cf9c1f7e64067a599",
     "semantic_hash": ""
   }
 }

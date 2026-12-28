@@ -237,7 +237,7 @@ func _check_gear(player: Player) -> void:
 	_test_draco()
 	_check("anão não usa magia", SpeciesConfig.magic("anao") == "")
 	_check("draco evolui em 3 estágios", SpeciesConfig.stage_for_level("dragon", 1) == 1
-		and SpeciesConfig.stage_for_level("dragon", 5) == 2 and SpeciesConfig.stage_for_level("dragon", 12) == 3)
+		and SpeciesConfig.stage_for_level("dragon", 15) == 2 and SpeciesConfig.stage_for_level("dragon", 35) == 3)
 	_check("humano e anão não evoluem", SpeciesConfig.stage_for_level("dude", 20) == 1
 		and SpeciesConfig.stage_for_level("anao", 20) == 1)
 

@@ -38,10 +38,13 @@ func _run() -> void:
 				ruins.get_or_add(m.luta, []).append([nivel, t, erro])
 	for tipo in FAIXAS:
 		_check("faixas do tipo %s nos níveis 1, 5 e 10" % tipo, not ruins.has(tipo), ruins.get(tipo, ""))
+	await _niveis()
 	_veste(5)
 	var j: Enemy = _bicho("javali_comum")
+	j.nivel = 5
 	_check("animal de caça não muda", is_equal_approx(_tira(j, 10.0, player), 10.0) and _golpeia(j, 1.0) == j.attack_damage)
 	var o: Enemy = _bicho("ogre")
+	o.nivel = 5
 	_check("quem não é o jogador bate no monstro como antes", is_equal_approx(_tira(o, 10.0, j), 10.0))
 	var cru := _tira(o, 10.0, player)
 	o.health = 1000.0
@@ -86,7 +89,7 @@ func _mede(t: String) -> Dictionary:
 	var chefe := t.begins_with("chefe:")
 	var tipo := t.trim_prefix("chefe:")
 	var e: Enemy = world.enemy_spawner.spawn_at(tipo, player.global_position + Vector2(24, 0),
-		{"boss": true, "hp_mult": 4, "dmg_mult": 1.5} if chefe else {})
+		{"boss": true, "hp_mult": 4, "dmg_mult": 1.5, "nivel": player.level} if chefe else {"nivel": player.level})
 	e.set_physics_process(false)
 	var soco: Dictionary = Player.STRIKES[player.strike_kind()]
 	var def := player.stat_total("defense") / 10.0
@@ -103,6 +106,186 @@ func _mede(t: String) -> Dictionary:
 	e.free()
 	await get_tree().process_frame
 	return out
+
+# ─── Nível (criaturas.json: combate.nivel) ───────────────────────────────────
+
+func _niveis() -> void:
+	var r := EnemyConfig.regra_nivel()
+	var teto := float(r.teto)
+	var soco: Dictionary
+	# entre iguais, os mesmos golpes em qualquer nível; com diferença, o fator
+	var tab := PackedStringArray()
+	var iguais := {}
+	var ruins := []
+	for nivel in [1, 5, 15, 30, 50]:
+		_veste_nivel(nivel)
+		soco = Player.STRIKES[player.strike_kind()]
+		for t in ["goblin", "skeleton", "ogre"]:
+			for d in [-10, 0, 5, 10, 20]:
+				var m: int = nivel + d
+				if m < 1 or m > int(r.max):
+					continue
+				var e: Enemy = _bicho(t)
+				e.nivel = m
+				e.health = e.max_health
+				var cheio := e.max_health
+				# vida folgada: conta o golpe sem o teto
+				e.max_health = 1e9
+				e.health = 1000.0
+				e.take_damage(player.stat_total("attack") * float(soco.mult), player, 0.0)
+				var matar := ceili(cheio / (1000.0 - e.health) - 0.001)
+				var dano := _golpeia(e, 1.0) - player.stat_total("defense") / 10.0
+				var morrer := ceili(player.max_health / minf(dano, player.max_health * teto) - 0.001)
+				tab.append("jogador %d  %s %+d: matar %d morrer %d" % [nivel, t, d, maxi(matar, ceili(1.0 / teto)), morrer])
+				var k := "%s %d" % [t, d]
+				if not iguais.has(k):
+					iguais[k] = []
+				iguais[k].append([matar, morrer])
+				e.free()
+	if OS.get_environment("TABELA") != "":
+		FileAccess.open(OS.get_environment("TABELA") + ".niveis", FileAccess.WRITE).store_string("\n".join(tab) + "\n")
+	for t in ["goblin", "skeleton", "ogre"]:
+		var v: Array = iguais[t + " 0"]
+		var ms := v.map(func(a): return a[0])
+		var ds := v.map(func(a): return a[1])
+		if ms.max() - ms.min() > 1 or ds.max() - ds.min() > 2:
+			ruins.append([t, v])
+		for d in [-10, 5, 10, 20]:
+			var x: Array = iguais["%s %d" % [t, d]]
+			if signi(x[0][0] - v[0][0]) == -signi(d):
+				ruins.append([t, d, x[0], v[0]])
+	_check("iguais: mesma faixa nos níveis 1, 5, 15, 30 e 50; a diferença pesa para o lado certo", ruins.is_empty(), ruins)
+
+	_veste_nivel(1)
+	var forte: Enemy = _bicho("ogre")
+	forte.nivel = 50
+	_check("nível 50 contra 1: um golpe leva no máximo o teto",
+		_chega(forte, 1e5) <= player.max_health * teto + 0.01 and player.health > 0.0, player.health)
+	var fraco: Enemy = _bicho("goblin")
+	fraco.nivel = 1
+	fraco.health = fraco.max_health
+	_veste_nivel(50)
+	fraco.take_damage(player.stat_total("attack") * float(soco.mult), player, 0.0)
+	_check("o teto é só do jogador: nível 50 mata o goblin 1 cheio de um golpe", fraco.is_dead, fraco.health)
+	var registro: Dictionary = GameData.world_log.filter(func(ev): return ev.type == "kill").back().data
+	_check("o registro leva o nível de quem morreu e de quem matou", registro.nivel == 1 and registro.nivel_quem == 50, registro)
+	forte.free()
+
+	# quem nasce: nível próprio, na faixa do lugar, baixos mais comuns
+	var centro: Array = GameData.world_manifest().villages.brasa.center
+	var perto := Vector2(centro[0], centro[1])
+	var borda := _onde([1, 15])
+	var vistos := {}
+	for k in 2000:
+		var n := EnemyConfig.nivel_em(borda)
+		vistos[n] = int(vistos.get(n, 0)) + 1
+	_check("nasce de 1 a 15, com o 15 raro", vistos.keys().min() == 1 and vistos.keys().max() <= 15
+		and vistos.get(1, 0) > vistos.get(15, 0) * 10, vistos)
+	var fora := []
+	for modo in VillageConfig.modos().values():
+		for l in modo.get("nascimentos", []):
+			var c: Array = GameData.world_manifest().villages[l.lugar].center
+			if EnemyConfig.faixa_em(Vector2(c[0], c[1])) != [1, 8]:
+				fora.append(l.lugar)
+	_check("toda cidade onde se nasce começa em 1 a 8", fora.is_empty(), fora)
+	_check("existe meio (8 a 25) e ermo (25 a 50) no mapa", _onde([8, 25]) != Vector2.INF and _onde([25, 50]) != Vector2.INF)
+	var salto := 0
+	var antes := EnemyConfig.faixa_em(perto)
+	for k in range(1, 300):
+		var f := EnemyConfig.faixa_em(perto + Vector2(0, -100.0 * k))
+		salto = maxi(salto, absi(f[1] - antes[1]))
+		antes = f
+	_check("a faixa muda aos poucos, sem degrau", salto <= 2, salto)
+	var b: Bando = world.enemy_spawner.nasce_bando("wolf", player.global_position + Vector2(200, 0), 4)
+	var ns: Array = b.bichos.map(func(e): return e.nivel) if b else []
+	_check("bando com níveis próximos", not ns.is_empty() and ns.max() - ns.min() <= 2 * int(r.lugar.bando), ns)
+	for e in (b.bichos.duplicate() if b else []):
+		e.free()
+
+	_experiencia()
+	_evolucao()
+
+	# o guarda não perde para bicho comum da região dele
+	var perde := []
+	for t in EnemyConfig.ENEMIES:
+		var c: Dictionary = EnemyConfig.ENEMIES[t]
+		if not c.get("luta", "") in ["bando", "comum"]:
+			continue
+		# pior caso: o bicho no teto da região, o mesmo nível do guarda (fator 1)
+		var guarda_mata := ceili(float(c.max_health) / VillagerNpc.GUARD_DAMAGE) * VillagerNpc.GUARD_COOLDOWN
+		var e: Enemy = _bicho(t)
+		var fr := e.sprite.sprite_frames
+		var ciclo := SpriteLibrary.duration(fr, SpriteLibrary.resolve(fr, "attack", "left", "left")) + float(c.get("attack_rest", 0.0))
+		var bicho_mata := ceili(VillagerNpc.GUARD_HP / float(c.attack_damage)) * ciclo
+		e.free()
+		if guarda_mata >= bicho_mata:
+			perde.append([t, guarda_mata, bicho_mata])
+	_check("guarda vence bicho comum do teto da região", perde.is_empty(), perde)
+
+	# nível 50 para de subir; salvar e abrir
+	_veste_nivel(49)
+	player.xp = 0
+	player.gain_xp(1000000)
+	_check("para no 50", player.level == 50 and GameData.player_level == 50, player.level)
+	var d: Dictionary = JSON.parse_string(JSON.stringify(GameData.to_dict()))
+	d.level = 50
+	d.xp = 7
+	GameData.player_level = 1
+	GameData.apply_dict(d)
+	_check("salvar e abrir mantém o 50 e a experiência", GameData.player_level == 50 and GameData.player_xp == 7, [GameData.player_level, GameData.player_xp])
+	d.level = 70
+	GameData.apply_dict(d)
+	_check("save antigo acima de 50 abre em 50", GameData.player_level == 50, GameData.player_level)
+
+# Nível sem trocar a roupa: a arma da faixa dele
+func _veste_nivel(nivel: int) -> void:
+	_veste(10 if nivel >= 10 else (5 if nivel >= 5 else 1))
+	player.level = nivel
+	GameData.player_level = nivel
+	player.stage = 1
+	player.max_health = 100.0 + 5.0 * (nivel - 1)
+	player.health = player.max_health
+
+# Um ponto do mapa com essa faixa de nível
+func _onde(faixa: Array) -> Vector2:
+	for x in range(2000, 82000, 2000):
+		for y in range(2000, 64000, 2000):
+			if EnemyConfig.faixa_em(Vector2(x, y)) == faixa:
+				return Vector2(x, y)
+	return Vector2.INF
+
+func _experiencia() -> void:
+	var sobe := true
+	for n in range(2, 50):
+		sobe = sobe and EnemyConfig.xp_para_subir(n) > EnemyConfig.xp_para_subir(n - 1)
+	_check("cada nível pede mais que o anterior", sobe)
+	var lutas := func(n: int): return float(GameData.xp_to_next(n)) / EnemyConfig.xp_de(11.0, n, n)
+	_check("lutas do mesmo nível: 8 a 10 no primeiro, 60 a 80 no último",
+		lutas.call(1) >= 8.0 and lutas.call(1) <= 10.0 and lutas.call(49) >= 60.0 and lutas.call(49) <= 80.0,
+		[lutas.call(1), lutas.call(49)])
+	var igual := EnemyConfig.xp_de(12.0, 20, 20)
+	_check("muito abaixo quase nada, acima rende mais", EnemyConfig.xp_de(12.0, 20, 40) * 20 <= igual
+		and EnemyConfig.xp_de(12.0, 25, 20) > EnemyConfig.xp_de(12.0, 25, 25), [EnemyConfig.xp_de(12.0, 20, 40), igual])
+
+func _evolucao() -> void:
+	_check("evolui em 15 e 35", [1, 14, 15, 34, 35].map(func(n): return SpeciesConfig.stage_for_level("dragon", n)) == [1, 1, 2, 2, 3])
+	var d: Dictionary = JSON.parse_string(JSON.stringify(GameData.to_dict()))
+	d.species = "dragon"
+	d.level = 6
+	d.erase("stage")
+	GameData.apply_dict(d)
+	_check("save antigo que já evoluiu não volta", GameData.stage() == 2, GameData.stage())
+	GameData.apply_dict(JSON.parse_string(JSON.stringify(GameData.to_dict())))
+	_check("e continua assim depois de salvar", GameData.stage() == 2 and GameData.player_stage == 2, GameData.stage())
+
+# O golpe de `e` com esse dano, pelo caminho de verdade (com defesa e teto)
+func _chega(e: Enemy, dano: float) -> float:
+	player.take_damage_filter = Callable()
+	player.health = player.max_health
+	player.is_dodging = false
+	e.is_noc = false
+	player.take_damage(dano, e, 0.0)
+	return player.max_health - player.health
 
 # ─── Empurrão (criaturas.json: combate.tranco) ───────────────────────────────
 

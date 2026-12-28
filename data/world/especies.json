@@ -20,7 +20,8 @@
  },
  "tons": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["acinzentado", "Tom cinza", [0.58, 1.0]], ["vivo", "Tom vivo", [1.28, 1.08]]],
  "tons_cinza": [["natural", "Tom natural", [1.0, 1.0]], ["escuro", "Tom escuro", [1.05, 0.7]], ["claro", "Tom claro", [0.82, 1.24]], ["acinzentado", "Tom cinza", [0.25, 0.85]], ["vivo", "Tom vivo", [1.45, 1.13]]],
- "sangue": ["filho", "pai", "irmão"],
+ "evolucao": {"estagios": [{"nivel": 1}, {"nivel": 15}, {"nivel": 35}], "antes": [{"nivel": 1}, {"nivel": 5}, {"nivel": 10}]},
+  "sangue": ["filho", "pai", "irmão"],
  "trocados": {"azulado": "vivo", "amarronzado": "acinzentado"},
  "especies": {
   "dude": {
@@ -100,7 +101,7 @@
   "mage": {
    "peso": 0.9,
    "usa": {"weapon": ["staff", "dagger"], "armor": ["leve"], "helmet": ["leve"], "shield": []},
-   "porque": "Metal atrapalha o Fluxo: o mago usa cajado ou adaga e só veste o que é leve.",
+   "porque": "Metal atrapalha a magia: o mago usa cajado ou adaga e só veste o que é leve.",
    "cabelo": {
     "m": ["curto", "raspado", "careca", "moicano", "cacheado", "espetado", "longo_m", "rabo", "coque"],
     "f": ["curto", "longo", "chanel", "rabo", "coque", "trancas"]
@@ -383,7 +384,7 @@
   "aurino": {
    "peso": 1.0,
    "usa": {"weapon": ["sword", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
-   "porque": "O aro de luz não aceita elmo, e o ferro pesado apaga o Fluxo dele.",
+   "porque": "O aro de luz não aceita elmo, e o ferro pesado apaga a magia dele.",
    "corpo_f": true,
    "varia": {
     "pele": {"nome": "Pele", "de": [["a8765c", "80564c"]]},

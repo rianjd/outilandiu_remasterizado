@@ -15,6 +15,8 @@ class_name Enemy
 var cfg: Dictionary
 
 var max_health: float
+var nivel := 0                  # 0 = o do lugar onde nasce
+var nivel_algoz := 0            # nível de quem deu o último golpe (vai para o registro)
 var health: float
 var attack_damage: float
 var move_speed: float
@@ -60,6 +62,8 @@ func _ready() -> void:
 	cfg             = EnemyConfig.for_type(enemy_type)
 	var sprite_ids: Array = cfg.get("sprites", [enemy_type])
 	desenho = str(sprite_ids.pick_random())
+	if nivel <= 0:               # o de missão é o típico do lugar: não muda a cada vez que volta
+		nivel = EnemyConfig.nivel_em(position, 0.5 if has_meta("quest_tag") or has_meta("quest_boss") else -1.0)
 	folha = SpriteLibrary.load_character(desenho)
 	max_health      = cfg.get("max_health", 25.0)
 	health          = max_health
@@ -108,10 +112,34 @@ func _ready() -> void:
 	health_bar.max_value = max_health
 	health_bar.value     = health
 	health_bar.visible   = false
+	_poe_nivel()
 	Efeitos.passos(self, sprite)
 	if not folha.extra.eventos.is_empty():
 		sprite.frame_changed.connect(_evento)
 		sprite.animation_changed.connect(_evento)
+
+# "Nv 15" sobre a barra de vida, sempre à vista: dá para ver o perigo antes de ele chegar
+var nivel_label: Label
+
+func _poe_nivel() -> void:
+	nivel_label = Label.new()
+	nivel_label.text = "Nv %d" % nivel
+	nivel_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nivel_label.size = Vector2(60, 0)
+	nivel_label.position = health_bar.position + Vector2(health_bar.size.x / 2.0 - 30.0, -13.0)
+	nivel_label.add_theme_font_size_override("font_size", 9)
+	nivel_label.add_theme_color_override("font_outline_color", Color(0.08, 0.06, 0.05))
+	nivel_label.add_theme_constant_override("outline_size", 4)
+	nivel_label.z_index = 60
+	add_child(nivel_label)
+	pinta_nivel()
+
+# A cor diz o quanto ele está acima do jogador
+func pinta_nivel() -> void:
+	var r: Dictionary = EnemyConfig.regra_nivel().tela
+	var d := nivel - GameData.player_level
+	var cor: String = r.cor_perigo if d >= int(r.perigo) else (r.cor_alerta if d >= int(r.alerta) else r.cor)
+	nivel_label.add_theme_color_override("font_color", Color(cor))
 
 # Hurtbox: o corpo inteiro (do pé à cabeça) pode ser atingido por golpes e
 # projéteis; a colisão física continua só na pegada (pés).
@@ -581,20 +609,22 @@ func _luta() -> Dictionary:
 # Quanto vale em vida deste bicho 1 de dano do jogador
 func vale_o_golpe() -> float:
 	var t := _luta()
+	var dif := EnemyConfig.fator_nivel(player, self)
 	if t.is_empty():
-		return 1.0
+		return dif
 	var vida: float = max_health if has_meta("quest_boss") else float(cfg.get("max_health", 25.0))
 	return vida / (float(t.golpes) * float(cfg.get("vida", 1.0)) * float(EnemyConfig.dados().combate.vida)
-		* EnemyConfig.referencia("dano", GameData.player_level))
+		* EnemyConfig.referencia("dano", GameData.player_level)) * dif
 
 # Quanto vale no jogador 1 de dano deste bicho
 func peso_no_jogador() -> float:
 	var t := _luta()
+	var dif := EnemyConfig.fator_nivel(self, player)
 	if t.is_empty():
-		return 1.0
+		return dif
 	var ataque: float = attack_damage if has_meta("quest_boss") else float(cfg.get("attack_damage", 10.0))
 	return EnemyConfig.referencia("vida", GameData.player_level) / float(t.aguenta) \
-		* float(cfg.get("dano", 1.0)) * float(EnemyConfig.dados().combate.dano) / ataque
+		* float(cfg.get("dano", 1.0)) * float(EnemyConfig.dados().combate.dano) / ataque * dif
 
 # Força do golpe comum dele: a do tipo de luta, ou a `empurra` da criatura
 func forca() -> float:
@@ -606,12 +636,16 @@ func sofre(damage: float, de: Node, elemento := "") -> void:
 		return
 	golpe = elemento
 	killed_by_player = de == player
-	if killed_by_player:
-		damage *= vale_o_golpe()
+	damage *= vale_o_golpe() if killed_by_player else EnemyConfig.fator_nivel(de, self)
+	_anota_algoz(de)
 	health -= damage
 	health_bar.value = health
 	if health <= 0.0:
 		_die()
+
+func _anota_algoz(de: Variant) -> void:
+	if is_instance_valid(de) and de.get("nivel") != null:
+		nivel_algoz = int(de.nivel)
 
 # O que quem morde espera de um alvo (gente tem os seus)
 func can_be_hit() -> bool:
@@ -639,8 +673,8 @@ func take_damage(damage: float, from: Node = null, empurra := -1.0, elemento := 
 		target = from
 
 	damage = estados.apanha(damage)
-	if from == null or from == player:
-		damage *= vale_o_golpe()
+	damage *= vale_o_golpe() if from == null or from == player else EnemyConfig.fator_nivel(from, self)
+	_anota_algoz(from if from else player)
 	health -= damage
 	health_bar.value = health
 	health_bar.visible = true
@@ -679,6 +713,7 @@ func _die() -> void:
 	estados.limpa()
 	velocity = Vector2.ZERO
 	health_bar.visible = false
+	nivel_label.visible = false
 	body_shape.set_deferred("disabled", true)
 	if hurtbox:
 		hurtbox.set_deferred("monitorable", false)
@@ -693,7 +728,7 @@ func _die() -> void:
 		de_quem.bando.pegou(self)
 	died.emit(global_position, [] if caca else Drops.cai(desenho, golpe == "fogo"))
 	if killed_by_player and is_instance_valid(player) and player.has_method("gain_xp"):
-		player.gain_xp(int(cfg.get("xp", 10)))
+		player.gain_xp(EnemyConfig.xp_de(float(cfg.get("xp", 10)), nivel, GameData.player_level))
 
 	Queda.cai(self, folha.id, _dir_name())      # quem tem morte própria à parte deixa o corpo no chão
 	if sprite.sprite_frames.has_animation("death"):

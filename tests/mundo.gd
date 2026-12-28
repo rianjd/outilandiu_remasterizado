@@ -28,6 +28,7 @@ func _run() -> void:
 	for i in 5: await get_tree().process_frame
 	mgr = world.npc_manager
 	player = world.get_node("Player")
+	player.take_damage_filter = func(_d): return false      # aqui se prova o mundo, não a luta: parado, ele morreria na mina
 	nav = world.nav
 	while not mgr.loaded: await get_tree().process_frame
 	man = GameData.world_manifest()

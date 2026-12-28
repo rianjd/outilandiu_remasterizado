@@ -15,10 +15,10 @@
 		"espera": "Entre uma vida e outra"
 	},
 	"voz": {
-		"primeira": ["Acabou. Pode soltar.", "O que vivia em você é Fluxo.", "O Fluxo não se desfaz. Ele se transforma.", "Já foi rio, bicho, pedra. Já foi você.", "Quer ser de novo?"],
+		"primeira": ["Acabou. Pode soltar.", "O que vivia em você é Éter.", "O Éter não se desfaz. Ele se transforma.", "Já foi rio, bicho, pedra. Já foi você.", "Quer ser de novo?"],
 		"depois": [
 			["Você de novo.", "Nada se perdeu. Só mudou.", "Outra forma, então?"],
-			["O escuro já conhece você.", "Quantas vidas? O Fluxo não conta.", "Mais uma?"],
+			["O escuro já conhece você.", "Quantas vidas? O Éter não conta.", "Mais uma?"],
 			["Soltou mais depressa agora.", "O rio passa. A água fica.", "Quer outra margem?"]
 		],
 		"ainda": "O escuro espera."

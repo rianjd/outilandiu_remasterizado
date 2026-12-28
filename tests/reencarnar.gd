@@ -134,7 +134,7 @@ func misterio() -> void:
 			_check("voz: uma tecla passa à linha seguinte", tela()._linha_voz == 2, tela()._linha_voz)
 	await ate(func(): return tela()._botoes != null, 10.0)
 	ditas.append(tela()._fala.text)
-	_check("voz: as cinco linhas, na ordem, sem pular nenhuma", ditas == DialogueHeranca.textos().voz.primeira and "O Fluxo não se desfaz. Ele se transforma." in ditas, ditas)
+	_check("voz: as cinco linhas, na ordem, sem pular nenhuma", ditas == DialogueHeranca.textos().voz.primeira and "O Éter não se desfaz. Ele se transforma." in ditas, ditas)
 	var bs: Array = tela()._botoes.get_children()
 	tecla()
 	_check("escolha: quem vinha adiantando não escolhe sem querer", bs[0].disabled and tela().creator == null)

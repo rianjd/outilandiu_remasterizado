@@ -543,7 +543,7 @@
   {
    "id": "greet_mg_913e0a4cca",
    "intent": "greeting",
-   "text": "Oi. O Fluxo tá estranho hoje.",
+   "text": "Oi. O Éter tá estranho hoje.",
    "tags": {
     "species": "mage",
     "sex": "f"

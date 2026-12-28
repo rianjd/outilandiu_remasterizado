@@ -1,6 +1,6 @@
 {
   "id": "main_fenda_fluxo",
-  "title": "A Fenda do Fluxo",
+  "title": "A Fenda sob o Rio",
   "kind": "main",
   "anonymous": true,
   "can_abandon": false,
@@ -78,7 +78,7 @@
     },
     {
       "id": "fenda_fluxo",
-      "title": "A Fenda do Fluxo",
+      "title": "A Fenda sob o Rio",
       "text": "Sob a mina velha corre uma fenda que alimenta o rio de Brasa; contrabandistas usaram a passagem durante anos.",
       "map": {
         "at": "brasa",
@@ -97,7 +97,7 @@
     {
       "id": "fenda_fluxo_selada",
       "title": "A fenda selada",
-      "text": "A Fenda do Fluxo foi fechada e o rio de Brasa voltou a correr claro.",
+      "text": "A fenda sob o rio foi fechada, e o rio de Brasa voltou a correr claro.",
       "map": {
         "at": "brasa",
         "off": [-736, -1346]
@@ -167,10 +167,10 @@
       ]
     },
     "ato1_mira": {
-      "title": "A Fenda do Fluxo",
+      "title": "A Fenda sob o Rio",
       "reveal_title": true,
       "done_text": "Mira examinou a amostra e apontou a mina velha.",
-      "text": "Mira, estudiosa de Brasa, examina a amostra e reconhece a assinatura mineral da mina velha. Ela fala de uma Fenda do Fluxo sob a rocha.",
+      "text": "Mira, estudiosa de Brasa, examina a amostra e reconhece a assinatura mineral da mina velha. Ela fala de uma fenda sob a rocha, por onde o Éter sobe.",
       "on_enter": {
         "hint": "Mostre a amostra a Mira, a estudiosa de Brasa.",
         "interact": [
@@ -180,11 +180,11 @@
             "label": "Ler",
             "building": "home:estudiosa",
             "title": "Caderno de Mira",
-            "text": "A luz do rio não é fogo nem magia comum.\n\nEm toda Era das Rupturas, a fenda só se abriu quando alguém tentou usar o Fluxo como arma.\n\nDoran acha que é lenda. Osvaldo vende mapas para quem acredita nela.",
+            "text": "A luz do rio não é fogo nem magia comum.\n\nEm toda Era das Rupturas, a fenda só se abriu quando alguém tentou fazer do Éter uma arma.\n\nDoran acha que é lenda. Osvaldo vende mapas para quem acredita nela.",
             "fact": "leu_diario_mira",
             "think": "Mira estuda a fenda há anos... e Doran não acredita nela.",
             "effects": {
-              "hint": "O caderno de Mira explica que a fenda está ligada ao Fluxo.",
+              "hint": "O caderno de Mira explica que a fenda está ligada ao Éter.",
               "set": {
                 "pistas": 1
               }
@@ -614,7 +614,7 @@
             "label": "Ler inscrição",
             "place": "camara",
             "title": "Inscrição na pedra",
-            "text": "ONDE O FLUXO CORRE, A PEDRA ESCUTA.\n\nSE O SELO QUEBRAR, O RIO LEMBRARÁ O QUE FOI FEITO.",
+            "text": "ONDE O ÉTER DORME, A PEDRA ESCUTA.\n\nSE O SELO QUEBRAR, O RIO LEMBRARÁ O QUE FOI FEITO.",
             "fact": "leu_placa_fenda",
             "think": "Isto foi escrito por quem selou a fenda.",
             "effects": {
@@ -706,7 +706,7 @@
     "ato2_decisao": {
       "title": "O plano de Bruno",
       "done_text": "Bruno explicou a rota até o fundo da fenda.",
-      "text": "Bruno conhece duas rotas: seguir o fluxo e expor o contrabando, ou selar a fenda antes que mais alguém a use.",
+      "text": "Bruno conhece duas rotas: seguir a água e expor o contrabando, ou selar a fenda antes que mais alguém a use.",
       "places": {
         "fenda": {
           "at": "brasa",
@@ -734,7 +734,7 @@
     "ato2_escolha": {
       "title": "A rota da fenda",
       "done_text": "Escolhi como atravessar o fundo da fenda.",
-      "text": "Bruno espera a decisão: seguir o fluxo para expor o contrabando ou usar a passagem para selar a fenda.",
+      "text": "Bruno espera a decisão: seguir a água para expor o contrabando ou usar a passagem para selar a fenda.",
       "on_enter": {
         "hint": "Diga a Bruno qual rota seguir."
       },
@@ -749,7 +749,7 @@
     "ato3_abertura": {
       "title": "A boca da fenda",
       "done_text": "Cheguei à boca da fenda.",
-      "text": "A fenda se abre numa ponte subterrânea. O fluxo escuro pulsa como se respirasse e ervas-luar brilham nas pedras.",
+      "text": "A fenda se abre numa ponte subterrânea. A água escura pulsa como se respirasse e ervas-luar brilham nas pedras.",
       "places": {
         "boca": {
           "at": "brasa",
@@ -792,7 +792,7 @@
     "ato3_ponte": {
       "title": "A ponte de ossos",
       "done_text": "A ponte de ossos foi atravessada.",
-      "text": "Uma ponte de ossos cruza o fluxo. Esqueletos se erguem e um ogro toma a saída.",
+      "text": "Uma ponte de ossos cruza a água escura. Esqueletos se erguem e um ogro toma a saída.",
       "places": {
         "ponte_fenda": {
           "at": "brasa",
@@ -964,7 +964,7 @@
     },
     "ato3_escolha": {
       "title": "O destino da fenda",
-      "done_text": "Escolhi o destino da Fenda do Fluxo.",
+      "done_text": "Escolhi o destino da fenda sob o rio.",
       "text": "Mira espera no fundo da fenda. Selar, expor ou transformar a passagem em aliança: cada escolha mudará o que Brasa lembrará de você.",
       "places": {
         "fenda": {
@@ -1006,7 +1006,7 @@
     "final_selar": {
       "end": "success",
       "title": "A fenda selada",
-      "text": "A Fenda do Fluxo foi fechada com pedra e palavra. O rio de Brasa voltou a correr claro, e ninguém mais atravessará aquela passagem.",
+      "text": "A fenda sob o rio foi fechada com pedra e palavra. O rio de Brasa voltou a correr claro, e ninguém mais atravessará aquela passagem.",
       "rewards": {
         "xp": 250,
         "money": 150,
@@ -1114,7 +1114,7 @@
     "fenda_perdida": {
       "end": "fail",
       "title": "A fenda se fechou",
-      "text": "Demorei demais. A fenda desabou sobre o fluxo escuro, e o que havia para descobrir ficou enterrado com ela.",
+      "text": "Demorei demais. A fenda desabou sobre a água escura, e o que havia para descobrir ficou enterrado com ela.",
       "rewards": {
         "relation": {
           "lider": -3,
@@ -1164,7 +1164,7 @@
     },
     {
       "id": "q_fenda_mira_2",
-      "label": "O que é a Fenda do Fluxo?",
+      "label": "Que fenda é essa sob o rio?",
       "follow_only": true,
       "requires": {
         "quest_actor": {
@@ -1173,7 +1173,7 @@
       },
       "replies": [
         {
-          "text": "Uma rachadura antiga que liga a mina velha à nascente. Os antigos a chamavam de Fenda do Fluxo, porque era por ela que a água achava caminho.",
+          "text": "Uma rachadura antiga que liga a mina velha à nascente. Os antigos a chamavam de Fenda do Éter, porque diziam que era por ali que ele subia.",
           "next": [
             "q_fenda_mira_3"
           ]
@@ -1573,7 +1573,7 @@
       },
       "replies": [
         {
-          "text": "Tem duas rotas: seguir o fluxo até a câmara e expor o contrabando, ou usar a passagem antiga para selar a fenda de vez.",
+          "text": "Tem duas rotas: seguir a água até a câmara e expor o contrabando, ou usar a passagem antiga para selar a fenda de vez.",
           "effects": {
             "quest": {
               "id": "main_fenda_fluxo",
@@ -1642,7 +1642,7 @@
       },
       "replies": [
         {
-          "text": "Então seguimos o fluxo. Que a verdade chegue à vila antes que Osvaldo enterre as caixas de novo.",
+          "text": "Então seguimos a água. Que a verdade chegue à vila antes que Osvaldo enterre as caixas de novo.",
           "effects": {
             "quest": {
               "id": "main_fenda_fluxo",

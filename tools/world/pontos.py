@@ -301,7 +301,7 @@ class Ponto(R.Ruina):
             chao[v] = R.SOMBRA
             v = m & (chao[..., 3] == 255)
             chao[v, :3] = (chao[v, :3] * .72 + np.array(R.SOMBRA[:3]) * .2).astype(np.uint8)
-            c = camadas.setdefault((base - 1) // R.T, nova())
+            c = camadas.setdefault((base - 1) // R.ORDEM, nova())
             c[CEU + y:CEU + y + h, x:x + w][cheio] = im[cheio]
         super().capim(camadas, chao, mato, CEU)
         # o mato tomou a roça: nas falhas e em cima da fileira
@@ -311,7 +311,7 @@ class Ponto(R.Ruina):
             q = R.TUFOS[int(r.integers(len(R.TUFOS)))]
             q = q[:, ::-1] if r.random() < .5 else q
             h, w = q.shape
-            a = camadas.setdefault(y // R.T, nova())[CEU + y + 2 - h:CEU + y + 2, x - w // 2:x - w // 2 + w]
+            a = camadas.setdefault(y // R.ORDEM, nova())[CEU + y + 2 - h:CEU + y + 2, x - w // 2:x - w // 2 + w]
             a[q >= 0, :3], a[q >= 0, 3] = mato[np.minimum(q[q >= 0], 3)], 255
 
     def barraca(self, x, y, w, h, fundo, cor):

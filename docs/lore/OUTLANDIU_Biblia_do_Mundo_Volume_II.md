@@ -160,7 +160,7 @@ O desenvolvimento tecnológico de Outlandiu não é uniforme.
 
 Diferentes civilizações possuem níveis distintos de conhecimento e capacidade produtiva.
 
-Uma região pode dominar técnicas avançadas de metalurgia enquanto outra possui conhecimentos superiores em agricultura, navegação, arquitetura ou manipulação do Fluxo.
+Uma região pode dominar técnicas avançadas de metalurgia enquanto outra possui conhecimentos superiores em agricultura, navegação, arquitetura ou manipulação do Éter.
 
 Não existe necessariamente uma progressão tecnológica compartilhada por todas as sociedades.
 
@@ -189,7 +189,7 @@ A presença da magia pode influenciar diferentes atividades:
 
 Entretanto, a existência de uma aplicação mágica não significa que ela seja acessível, barata ou simples.
 
-O domínio do Fluxo exige aptidão, conhecimento e desenvolvimento individual.
+O domínio do Éter exige aptidão, conhecimento e desenvolvimento individual.
 
 Materiais, instrumentos, especialistas e conhecimentos específicos podem ser escassos.
 
@@ -398,6 +398,6 @@ As histórias de cada região devem surgir de suas próprias características.
 
 Os conflitos locais podem envolver interesses econômicos, relações familiares, disputas territoriais, problemas ambientais, acontecimentos históricos ou circunstâncias individuais.
 
-Nem todo acontecimento precisa estar conectado à Ruptura, ao Fluxo ou às grandes civilizações antigas.
+Nem todo acontecimento precisa estar conectado à Ruptura, ao Éter ou às grandes civilizações antigas.
 
 Uma história pode existir exclusivamente por causa das decisões de alguns habitantes

@@ -97,6 +97,9 @@ var species: String = "dude"
 var stage: int = 1
 var element: String = "fogo"
 var level: int = 1
+var nivel: int:                   # o mesmo nome que bicho e gente usam na conta da luta
+	get: return level
+var algoz := {}                   # quem o derrubou por último (vai para o registro)
 var xp: int = 0
 
 signal health_changed(current: float, maximum: float)
@@ -235,6 +238,8 @@ func stat_total(stat: String) -> float:
 	base += float(SpeciesConfig.STAGE_BONUS.get(stat, 0.0)) * (stage - 1)
 	for slot in equip:
 		base += float(ItemConfig.bonus(int(equip[slot])).get(stat, 0.0))
+	if stat == "attack":          # arma nenhuma sustenta até o 50: o braço cresce um pouco por nível
+		base *= 1.0 + float(EnemyConfig.regra_nivel().ataque_por_nivel) * (level - 1)
 	return base
 
 # Centro do corpo em coordenadas do mundo (para efeitos e projéteis)
@@ -609,11 +614,13 @@ func take_damage(damage: float, from_enemy: Node, empurra := -1.0, dir := Vector
 	if take_damage_filter.is_valid() and not take_damage_filter.call(damage):
 		return
 	damage = estados.apanha(damage)
+	if not from_enemy is Enemy:      # o bicho já manda o golpe com o nível (peso_no_jogador)
+		damage *= EnemyConfig.fator_nivel(from_enemy, self)
 	if _guarda_left > 0.0:
 		if _guarda_devolve > 0.0 and from_enemy and from_enemy.has_method("sofre"):
 			from_enemy.sofre(damage * _guarda_devolve, self)
 		damage *= _guarda_mult
-	health -= maxf(0.0, damage - stat_total("defense") / 10.0)
+	health -= EnemyConfig.teto(maxf(0.0, damage - stat_total("defense") / 10.0), health, max_health, from_enemy)
 	health = maxf(0.0, health)
 	health_changed.emit(health, max_health)
 	$HitSound.play()
@@ -624,6 +631,7 @@ func take_damage(damage: float, from_enemy: Node, empurra := -1.0, dir := Vector
 
 	Efeitos.toca(self, "morre" if health <= 0.0 else ("dano" if golpe.has("dir") else "dano_leve"), golpe)
 	if health <= 0.0:
+		algoz = {"algoz": from_enemy.enemy_type, "nivel_quem": from_enemy.nivel} if from_enemy is Enemy else {}
 		die()
 		return
 
@@ -1362,7 +1370,7 @@ func xp_needed() -> int:
 
 func gain_xp(amount: int) -> void:
 	xp += amount
-	while xp >= xp_needed():
+	while xp >= xp_needed() and level < int(EnemyConfig.regra_nivel().max):
 		xp -= xp_needed()
 		level += 1
 		max_health += 5.0
@@ -1370,10 +1378,11 @@ func gain_xp(amount: int) -> void:
 		health_changed.emit(health, max_health)
 		get_tree().call_group("hud", "show_toast", "Nível %d!" % level)
 		Efeitos.toca(self, "sobe_nivel")
+		get_tree().call_group("enemies", "pinta_nivel")
 	GameData.player_level = level
 	GameData.player_xp = xp
 	xp_changed.emit(xp, xp_needed(), level)
-	var st := SpeciesConfig.stage_for_level(species, level)
+	var st := SpeciesConfig.estagio(species, level, stage)
 	if st != stage:
 		evolve(st)
 
