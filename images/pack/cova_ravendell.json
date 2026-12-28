@@ -1,0 +1,145 @@
+{
+ "res": 1,
+ "sheet": "cova_ravendell.png",
+ "night": "cova_ravendell_night.png",
+ "variants": [
+  {
+   "id": "cova_aberta",
+   "width": 52,
+   "rect": [
+    0,
+    0,
+    52,
+    58
+   ],
+   "base": [
+    20,
+    46
+   ],
+   "foot": [
+    20,
+    34
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "cova_fechada",
+   "width": 52,
+   "rect": [
+    54,
+    0,
+    52,
+    58
+   ],
+   "base": [
+    20,
+    46
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "pedra_branco",
+   "width": 26,
+   "rect": [
+    108,
+    0,
+    26,
+    36
+   ],
+   "base": [
+    9,
+    30
+   ],
+   "foot": [
+    24,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "pedra_branco_riscada",
+   "width": 26,
+   "rect": [
+    136,
+    0,
+    26,
+    36
+   ],
+   "base": [
+    9,
+    30
+   ],
+   "foot": [
+    24,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "trouxa_morto",
+   "width": 24,
+   "rect": [
+    164,
+    0,
+    24,
+    20
+   ],
+   "base": [
+    8,
+    13
+   ],
+   "foot": [
+    12,
+    5
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "pa",
+   "width": 16,
+   "rect": [
+    190,
+    0,
+    16,
+    33
+   ],
+   "base": [
+    4,
+    29
+   ],
+   "foot": [
+    8,
+    4
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

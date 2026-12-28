@@ -33,6 +33,7 @@ var world: Node
 var npcs: Node        # NpcManager
 var player: Node
 var events: Array = []
+var visitantes: Array = []   # gente certa que uma vila recebe (events.json)
 var cfg := {"max_events_per_day": 2, "max_total": 12}
 var _t := 0.0
 var _here := ""       # vila onde o jogador está ("" = fora de vila)
@@ -48,6 +49,7 @@ func setup(w: Node, mgr: Node, p: Node) -> void:
 	var d = JSON.parse_string(f.get_as_text())
 	if d is Dictionary:
 		events = d.get("events", [])
+		visitantes = d.get("visitantes", [])
 		var o = d.get("offline_sim", {})
 		if o is Dictionary:
 			cfg.merge(o, true)
@@ -223,13 +225,28 @@ func _add_visitor(vid: String, day: int, rng: RandomNumberGenerator) -> Dictiona
 	var names: Array = VISITOR_NAMES_F if sex == "f" else VISITOR_NAMES_M
 	var nm: String = names[rng.randi() % names.size()]
 	var id := "visit_%s_%d_%d" % [vid, day, rng.randi() % 1000]
+	var certo := _quem_vem(vid)
 	var e := {"kind": "visitor", "village": vid, "day": day, "until": day + VISIT_DAYS, "template": tpl.id,
-		"def": {"display_name": nm, "species": tpl.species, "sex": sex, "age": rng.randi_range(20, 55),
+		"def": {"display_name": nm, "species": str(certo.get("species", tpl.species)), "sex": sex, "age": rng.randi_range(20, 55),
 			"role": "villager", "role_label": "Forasteira" if sex == "f" else "Forasteiro",
 			"values": ["a estrada"], "knowledge": ["travel_news"]}}
 	GameData.world_actors[id] = e
 	npcs.add_world_actor(id, e)
+	if certo.has("flags"):
+		var st: NpcState = npcs.state(id)
+		for f in certo.flags:
+			st.flags[str(f)] = true
+		npcs.commit(st)
 	return {"visitor": id, "visitor_name": nm}
+
+# A entrada de "visitantes" desta vila cujo "when" passa; {} = forasteiro qualquer.
+# Um de cada vez: com ele ainda na vila, o próximo é qualquer um.
+func _quem_vem(vid: String) -> Dictionary:
+	for c in visitantes:
+		var aqui := GameData.world_actors.values().any(func(a): return str(a.get("village", "")) == vid and a.get("def", {}).get("species") == c.species)
+		if c.vila == vid and not aqui and DialogueRules.check(c.get("when", {}), {"knows": GameData.knows}):
+			return c
+	return {}
 
 func _add_baby(vid: String, day: int, rng: RandomNumberGenerator, parent: NpcDef) -> Dictionary:
 	var nm: String = BABY_NAMES[rng.randi() % BABY_NAMES.size()]

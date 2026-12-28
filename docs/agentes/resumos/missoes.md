@@ -37,3 +37,9 @@ NPC visitante; pontos `at`+`off` fora de lugares.json (Ravendell, Forte Rubro); 
 
 ## Não reler
 PLANO_DESCOBERTAS.md, TAREFA_DESCOBERTAS.md, GUIA_MISSOES.md, criaturas.json, sombras_mina.json inteiro (só os tópicos citados na ficha de Brasa).
+
+## Reaproveitar (de Ravendell, 28/12)
+- Peça no mapa que muda com a história: uma linha em `data/world/cenario.json` (folha, at+off, estados com `when` de world_flags, `chao`, `solido`). Sem código.
+- Pessoa de fora certa (ex.: velho vultari de Forte Rubro): uma linha em "visitantes" no `data/world/events.json` (vila, species, flags, when); a fala pede `{"flag": {...}}`. Chegada é sorteada.
+- Ponto `ver` sobre peça sólida: se for `chao`, não tapa a vista; peça em pé tapa, ponha o `ver` fora dela.
+- Teste no molde de tests/pedra_missao.gd (finais, saves, sem ouvir nada, NPC morto, visitante).

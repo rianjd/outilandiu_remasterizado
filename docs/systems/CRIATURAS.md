@@ -15,6 +15,9 @@ Monstros do Fluxo e animais comuns saem da mesma tabela. Nenhum `if` por espéci
 ## Espécie nova
 Folha importada, `BakeBreath.tscn`, uma entrada em `criaturas`, linhas em `biomas`, uma linha em `data/world/drops.json` (ver `DROPS.md`). Subespécie: `base` e só o que muda.
 
+## Vida e dano contra o jogador
+Tabela única em `criaturas.json`, `combate`: `vida` e `dano` (fatores gerais), `tipos` (bando, comum, pesado, chefe: golpes para matar e golpes para matar o jogador) e `referencia` (ataque e vida do jogador nos níveis 1, 5, 10). A criatura diz o `luta` dela e, se quiser, os fatores `vida` e `dano`. Sem `luta` (bicho de caça), nada muda. O `max_health` e o `attack_damage` da criatura continuam valendo entre bichos, guardas e moradores; contra o jogador o golpe é convertido (`Enemy.vale_o_golpe`, `Enemy.peso_no_jogador`), crescendo com o nível dele. Arma melhor que a da referência continua ajudando. Teste: `python3 tools/testes.py combate`.
+
 ## Bandos, fuga e caça
 - Pastam em volta do guia, cada um com o seu canto (`Bando.folga`: o corpo de cada um aparece), e de tempo em tempo mudam de lugar juntos. O guia morreu: outro assume.
 - `teme` diz de quem foge e a que distância; vale menos se está de cabeça baixa, mais se é o vigia (`medo`). Um vê, todos correm: `foge` tem o jeito (junta, sobe, espalha, ziguezague).

@@ -1,0 +1,12 @@
+# Borrão de movimento da borda da tela (28/12) — espera o OK do usuário
+- **Pronto na cópia `borrao`** (sem commit): os fios de vento saíram (`Vento.gd` apagado) e a borda da tela borra no rumo da câmera.
+- Como é: `CameraJogador.andar` (px/s da câmera, já macio pela mola) -> `Efeitos._passa_borrao` -> `scenes/effects/borrao.gdshader`. 5 leituras por pixel só na borda; o meio é descartado; parado ou andando o retângulo fica invisível.
+- Força: `camera.<opção>.borrao` em `data/world/efeitos.json`. `de` 108 px/s, `por` 0.065, `teto` 9 px do mundo, `borda` [0.5, 1.1]. Mais forte no dash: suba `por`. Nada na corrida (a câmera vai a uns 120 px/s): `de` 125.
+- Tremida em 0% desliga (multiplica o tamanho). Clarões não mexem mais nele; as dicas das opções foram trocadas.
+- Teste: `python3 tools/testes.py efeitos` (`_borrao` em `tests/efeitos_regras.gd`).
+- Prévia: tomada `borrao` em `tests/efeitos_prova.gd`; `efeitos_prova.py grava <raiz> <avi> borrao` e depois `lado <antes.avi> <depois.avi> <mp4> <png>` (QUADRO = quadro da imagem). No Linux: `flock /tmp/claude-1000/godot.lock xvfb-run -a -s "-screen 0 1280x720x24" ...`, com GODOT e FFMPEG.
+- Tempo de quadro: `MEDE=borrao` na mesma cena reveza com e sem. No xvfb (processador): 26,9 -> 30,5 ms em 1280x720. Falta medir na placa de vídeo do usuário.
+- Ficaram os traços curtos junto do corpo na saída do dash (`risco` em `dash_sai` e `dash_trilha`): não são da borda. Se o usuário não quiser, apagar as duas linhas do dado.
+- `todos terminam e ficam livres` falhava às vezes (bicho solto ciscando perto, nada do borrão): agora o teste espera até 3 s pela hora sem efeito.
+- Não deu certo: `await` dentro de `a if x else b` (GDScript não compila e a gravação não termina sozinha); carregar os 656 quadros inteiros em numpy (falta memória).
+- Não é preciso ler: `Rajada.gd`, `Nuvem.gd`, `Silhueta.gd`.

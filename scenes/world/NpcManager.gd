@@ -1695,7 +1695,7 @@ func line_clear(a: Vector2, b: Vector2) -> bool:
 		if hit.is_empty():
 			return true
 		var c = hit.get("collider")
-		if c is CharacterBody2D or (c is Node and c.get_parent() is VillagerNpc):
+		if c is CharacterBody2D or (c is Node and (c.get_parent() is VillagerNpc or c.is_in_group("rasteiro"))):
 			ex.append(hit.rid)
 			continue
 		return false

@@ -126,7 +126,7 @@ theme_override_constants/separation = 12
 [node name="TremidaLabel" type="Label" parent="VBox/TremidaRow"]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
-tooltip_text = "A câmera treme e acompanha os golpes, o dash e a corrida. 0% = parada."
+tooltip_text = "A câmera treme e acompanha os golpes, o dash e a corrida, e a borda da tela borra no dash. 0% = parada e nítida."
 mouse_filter = 0
 text = "Tremida"
 
@@ -154,7 +154,7 @@ theme_override_constants/separation = 12
 [node name="ClaroesLabel" type="Label" parent="VBox/ClaroesRow"]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
-tooltip_text = "Clarões de golpe e magia, borda vermelha de dano e riscos de velocidade."
+tooltip_text = "Clarões de golpe e magia e borda vermelha de dano."
 mouse_filter = 0
 text = "Clarões"
 

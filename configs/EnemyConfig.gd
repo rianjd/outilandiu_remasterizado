@@ -8,6 +8,10 @@ const CENA := "res://scenes/enemies/Criatura.tscn"      # quem não tem cena pr�
 static var _d := {}
 static var ENEMIES := _criaturas()       # tipo -> números
 
+# Força do golpe comum de quem bate (px num corpo de peso 1)
+static func forca(de: Node) -> float:
+	return de.forca() if de is Enemy else float(dados().combate.tranco.golpe)
+
 static func dados() -> Dictionary:
 	if _d.is_empty():
 		_d = JSON.parse_string(FileAccess.get_file_as_string(DADOS))
@@ -28,6 +32,15 @@ static func _criaturas() -> Dictionary:
 		c.footprint = Vector2(c.footprint[0], c.footprint[1])
 		out[t] = c
 	return out
+
+# O ataque ("dano") ou a vida ("vida") do jogador de referência neste nível
+static func referencia(chave: String, nivel: int) -> float:
+	var r: Dictionary = dados().combate.referencia
+	var n: Array = r.nivel
+	for i in range(1, n.size()):
+		if nivel <= n[i]:
+			return lerpf(r[chave][i - 1], r[chave][i], clampf(inverse_lerp(n[i - 1], n[i], nivel), 0.0, 1.0))
+	return r[chave][-1]
 
 static func for_type(enemy_type: String) -> Dictionary:
 	return ENEMIES.get(enemy_type, {})

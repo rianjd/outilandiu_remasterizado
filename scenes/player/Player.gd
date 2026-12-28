@@ -602,7 +602,8 @@ func _aim_dir() -> String:
 
 var take_damage_filter: Callable      # menu de debug (modo deus): devolve false para ignorar
 
-func take_damage(damage: float, from_enemy: Node) -> void:
+# empurra = força do golpe (-1 = golpe comum de quem bateu; 0 = não empurra)
+func take_damage(damage: float, from_enemy: Node, empurra := -1.0, dir := Vector2.ZERO) -> void:
 	if is_dead or is_dodging or (from_enemy and from_enemy.get("is_noc")):
 		return
 	if take_damage_filter.is_valid() and not take_damage_filter.call(damage):
@@ -626,6 +627,9 @@ func take_damage(damage: float, from_enemy: Node) -> void:
 		die()
 		return
 
+	if from_enemy is Node2D:
+		tranco(from_enemy, empurra, dir)
+
 	is_noc = true
 	if not estados.parado():
 		_play_anim(_anim("hurt"), true)
@@ -634,6 +638,11 @@ func take_damage(damage: float, from_enemy: Node) -> void:
 
 	await get_tree().create_timer(0.2).timeout
 	is_noc = false
+
+# O empurrão de um golpe (NavService.tranco) com o peso da espécie
+func tranco(de: Node2D, empurra := -1.0, dir := Vector2.ZERO) -> void:
+	NavService.tranco(self, nav_body.nav, dir if dir != Vector2.ZERO else de.global_position.direction_to(global_position),
+		empurra if empurra >= 0.0 else EnemyConfig.forca(de), float(Aparencia.regras(species).get("peso", 1.0)), Vector2.ZERO, nav_body)
 
 # Perde vida sem o tranco do golpe (queimando, sangrando)
 func sofre(damage: float, _de: Node, _elemento := "") -> void:

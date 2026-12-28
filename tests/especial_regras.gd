@@ -142,7 +142,7 @@ func _povo(sp: String) -> void:
 		player.take_damage_filter = Callable()
 		player.take_damage(20.0, perto)
 		player.take_damage_filter = protegido
-		_check("%s: devolve parte do golpe" % sp, is_equal_approx(v - perto.health, 10.0), v - perto.health)
+		_check("%s: devolve parte do golpe" % sp, is_equal_approx(v - perto.health, 10.0 * perto.vale_o_golpe()), v - perto.health)
 		_check("%s: quase não sente" % sp, player.max_health - player.health <= 3.1, player.max_health - player.health)
 	if e.has("isca"):
 		_check("%s: o véu fica e atrai" % sp, perto.target is EspecialIsca and tras.target is EspecialIsca)
@@ -248,7 +248,7 @@ func _estados_novos() -> void:
 	var h := g.health
 	g.estados.poe("exposto", 1.0, player)
 	g.take_damage(10.0, player, 0.0)
-	_check("exposto: recebe mais", is_equal_approx(h - g.health, 13.0), h - g.health)
+	_check("exposto: recebe mais", is_equal_approx(h - g.health, 13.0 * g.vale_o_golpe()), h - g.health)
 	g.queue_free()
 	await _espera(0.1)
 

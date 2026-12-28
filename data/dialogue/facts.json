@@ -230,6 +230,10 @@
     {"id": "eterna_bolota", "title": "Correio em bolota", "text": "No Coração da Floresta as cartas vão dentro de bolotas, e às vezes um esquilo entrega antes ou nunca.", "village": "eterna"},
     {"id": "eterna_pequeno", "title": "Casas pequenas", "text": "As casinhas do Coração da Floresta são feitas em cogumelo e madeira caída, porque ali não se corta árvore em pé.", "village": "eterna"},
     {"id": "rio_que_brilha", "title": "O rio que brilha", "text": "Uma lenda do brejo fala de um rio que acende de noite, e de sapos que bebem dele.", "village": "azhara"},
-    {"id": "rio_onde", "title": "Onde a água acende", "text": "Dizem que é a sudeste de Azhara, onde o rio faz a volta, depois de escurecer.", "village": "azhara"}
+    {"id": "rio_onde", "title": "Onde a água acende", "text": "Dizem que é a sudeste de Azhara, onde o rio faz a volta, depois de escurecer.", "village": "azhara"},
+    {"id": "cova_sem_nome", "title": "A pedra lisa", "text": "Em Ravendell há uma cova aberta para um viajante, e a pedra ainda está sem nome.", "village": "ravendell"},
+    {"id": "xicara_do_viajante", "title": "A xícara do viajante", "text": "A xícara posta ao viajante morto amanhece morna e vazia.", "village": "ravendell"},
+    {"id": "passageiro_sumido", "title": "O passageiro que desceu", "text": "Um passageiro desceu da carroça perto de Ravendell, com a passagem paga até o fim, e sumiu.", "village": "ravendell"},
+    {"id": "morto_fugia", "title": "Ele olhava a porta", "text": "Murk diz que o morto fugia de alguém, e que quem procura lê pedra.", "village": "ravendell"}
   ]
 }

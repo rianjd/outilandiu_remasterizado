@@ -61,6 +61,10 @@ func _setup() -> void:
 		if door:
 			extra_buildings[door.building_id] = {"id": door.building_id, "door": door.position, "use": "mine"}
 			add_child(door)
+	var cenario := Cenario.new()
+	cenario.name = "Cenario"
+	add_child(cenario)
+	cenario.setup(self, quests)
 	var hints := PointHints.new()
 	hints.name = "PointHints"
 	hud.add_child(hints)

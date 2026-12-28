@@ -59,7 +59,7 @@ static func acerta(quem: Node2D, n: Node2D, e: Dictionary, ataque: float) -> voi
 	elif n is Player:
 		if n.is_dodging or n.is_dead:        # o dash atravessa o golpe
 			return
-		n.take_damage(dano, quem)
+		n.take_damage(dano, quem, float(e.empurra))
 		PlayerLog.add("especial_sofrido", {"npc": quem.def.id, "povo": quem.especie})
 	else:
 		n.take_hit(dano, quem, float(e.empurra))

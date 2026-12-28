@@ -70,6 +70,10 @@
       "script": "tools/check_dados.py",
       "pico_mb": 300
     },
+    "combate": {
+      "cena": "CombateRegras",
+      "pico_mb": 3500
+    },
     "smoke-curiosidade": {
       "cena": "Smoke",
       "arg": "--parte=regras-curiosidade_regras",
@@ -91,9 +95,16 @@
     "reencarnar": "Reencarnar",
     "regras": "Regras",
     "mina": "MinaProva",
+    "pedra": "PedraMissao",
     "curiosidade": "CuriosidadeProva"
   },
   "ligacoes": {
+    "tests/combate_regras.gd": [
+      "combate"
+    ],
+    "tests/CombateRegras.tscn": [
+      "combate"
+    ],
     "scripts/npc/": [
       "smoke-npcs",
       "smoke-missoes",
@@ -184,6 +195,20 @@
     ],
     "tests/curiosidade_prova.gd": [
       "curiosidade"
+    ],
+    "tests/pedra_missao.gd": [
+      "pedra"
+    ],
+    "scripts/world/Cenario.gd": [
+      "pedra"
+    ],
+    "data/world/cenario.json": [
+      "dados",
+      "pedra"
+    ],
+    "data/quests/pedra_em_branco.json": [
+      "dados",
+      "pedra"
     ],
     "tests/mina_missao.gd": [
       "mina"

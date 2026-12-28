@@ -1,11 +1,12 @@
 extends Node
 # Grava as ações do jogo (a câmera e o HUD são os de verdade) para ver os efeitos: python
 # tests/efeitos_prova.py. Roda igual em qualquer versão do código, para comparar antes e depois.
-# env QUAIS: tomadas separadas por vírgula. MEDE=1: combate com vários inimigos e tempo de quadro.
+# env QUAIS: tomadas separadas por vírgula. MEDE=1: combate com vários inimigos e tempo de quadro;
+# MEDE=borrao: a mesma cena parada com e sem o borrão da borda.
 
 const CLAREIRA := Vector2(48690, 17422)
 const TOMADAS := {"dash": 150, "corre": 170, "vazio": 80, "acerta": 150, "morte": 120, "magia": 150, "dano": 130,
-	"arvore": 190, "ogro": 190, "agua": 170, "nivel": 90, "freia": 330,
+	"arvore": 190, "ogro": 190, "agua": 170, "nivel": 90, "freia": 330, "borrao": 330,
 	"esp_dude": 120, "esp_anao": 130, "esp_mage": 120, "esp_salino": 170, "esp_cauri": 130, "guarda_dude": 150, "guarda_anao": 150, "guarda_dragon": 160, "guarda_mage": 150,
 	"esp_ribeirino": 130, "esp_verdanos": 130, "esp_ambaro": 130, "esp_cinzento": 130, "esp_glaciani": 150, "esp_ferano": 130, "esp_lunari": 130, "esp_musgari": 130, "esp_marechal": 130, "esp_ignari": 130, "esp_ferrugem": 130, "esp_umbrali": 130, "esp_pedrino": 190, "esp_aurino": 130, "esp_brennan": 130, "esp_velados": 190, "esp_sibilantes": 130, "esp_vultari": 130, "esp_fairy": 160, "esp_dragon": 130}
 # Onde ficam os goblins de quem não bate de perto; em volta = três deles
@@ -46,7 +47,7 @@ func _run() -> void:
 	for som in [world.day_night.ambient_player, world.day_night.night_player, world.day_night.music_player]:
 		som.stream = null
 	if OS.get_environment("MEDE") != "":
-		await _mede()
+		await call("_mede_borrao" if OS.get_environment("MEDE") == "borrao" else "_mede")
 		get_tree().quit()
 		return
 	var quais := OS.get_environment("QUAIS").split(",", false)
@@ -219,6 +220,20 @@ func _corre(i: int) -> void:
 		125: _anda("move_left"); player.run_toggled = true
 		160: _anda("")
 
+# Corrida, duas viradas, parada e dois dashes: o borrão da borda da tela
+func _borrao(i: int) -> void:
+	match i:
+		5: _anda("move_right"); player.run_toggled = true
+		70: _anda("move_down"); player.run_toggled = true
+		115: _anda("move_left"); player.run_toggled = true
+		165: _anda("")
+		215:
+			player.can_dodge = true
+			player._dodge(Vector2.RIGHT)
+		270:
+			player.can_dodge = true
+			player._dodge(Vector2(-1, 0.6))
+
 func _golpe(v := Vector2.RIGHT) -> void:
 	player._face_now(v)
 	player._sword_attack(v)
@@ -309,6 +324,28 @@ func _nivel(i: int) -> void:
 		player.gain_xp(player.xp_needed())
 
 # ─── Tempo de quadro ─────────────────────────────────────────────────────────
+
+# Reveza com e sem, para a carga do PC pesar igual nos dois
+func _mede_borrao() -> void:
+	_capa.visible = false
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	await _vai(CLAREIRA)
+	player.get_node("Camera2D").corta()
+	var ef := Efeitos.em(player)
+	ef.set_process(false)
+	ef._borrao.material.set_shader_parameter("rastro", Vector2(20, 0))
+	var q := {false: [], true: []}
+	for volta in 12:
+		for liga in q:
+			ef._borrao.visible = liga
+			for i in 45:
+				var ini := Time.get_ticks_usec()
+				await get_tree().process_frame
+				if i >= 5:
+					q[liga].append((Time.get_ticks_usec() - ini) / 1000.0)
+	for liga in q:
+		q[liga].sort()
+		print("MEDE borrao %s mediana %.2f ms p95 %.2f, %d quadros, %s" % ["com" if liga else "sem", q[liga][q[liga].size() / 2], q[liga][int(q[liga].size() * 0.95)], q[liga].size(), get_window().size])
 
 func _mede() -> void:
 	_capa.visible = false

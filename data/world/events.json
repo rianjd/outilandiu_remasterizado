@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Tipos de evento do mundo. WorldDirector escolhe por peso/condição (seedado) e registra no EventLog. Só estes efeitos existem: food_delta, injury_chance, actor_injured, remove_actor, spawn_visitor, add_actor, item_lost.",
+  "description": "Tipos de evento do mundo. WorldDirector escolhe por peso/condição (seedado) e registra no EventLog. Só estes efeitos existem: food_delta, injury_chance, actor_injured, remove_actor, spawn_visitor, add_actor, item_lost. visitantes: quem chega a uma vila no lugar do forasteiro qualquer (species; flags: nomes postos no NPC, para as falas reconhecerem; when).",
   "events": [
     {"id":"harvest_good","weight":18,"biomes":["grass"],"roles":["farmer"],"place":"farm","effects":{"food_delta":2},"tags":{"event":"harvest_good","tone":"positive"}},
     {"id":"harvest_bad","weight":10,"biomes":["grass"],"roles":["farmer"],"place":"farm","effects":{"food_delta":-2},"tags":{"event":"harvest_bad","tone":"negative"}},
@@ -20,6 +20,9 @@
     {"id":"well_poisoned","weight":1,"biomes":["grass","desert"],"roles":["healer","villager"],"place":"well","tags":{"event":"theft","tone":"danger"}},
     {"id":"fire","weight":2,"biomes":["grass","desert"],"roles":["villager","blacksmith"],"place":"village","tags":{"event":"monster_attack","tone":"danger"}},
     {"id":"hero_helped","weight":5,"biomes":["grass","snow","desert","swamp"],"roles":["villager"],"place":"village","tags":{"event":"npc_helped","tone":"positive"}}
+  ],
+  "visitantes": [
+    {"vila":"ravendell","species":"brennan","flags":["carroceiro_ravendell"],"when":{"not_knows":["passageiro_sumido"]}}
   ],
   "offline_sim": {
     "max_events_per_day": 2,

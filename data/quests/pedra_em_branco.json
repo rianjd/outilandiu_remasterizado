@@ -1,0 +1,624 @@
+{
+ "id": "pedra_em_branco",
+ "title": "Pedra em branco",
+ "kind": "side",
+ "summary": "Uma cova aberta na beira de Ravendell e uma pedra sem nada escrito. Os cinzentos não deitam ninguém debaixo dela. Quem era?",
+ "sobre": [
+  "familia"
+ ],
+ "start_node": "cova",
+ "triggers": [
+  {
+   "reach": {
+    "at": "ravendell",
+    "off": [
+     -900,
+     -240
+    ],
+    "radius": 56
+   },
+   "silent": true
+  }
+ ],
+ "places": {},
+ "nodes": {
+  "cova": {
+   "title": "A cova e a trouxa",
+   "text": "Cova aberta, pá encostada, pedra lisa. Ao lado, a trouxa de alguém, amarrada com cuidado. Cuidado de quem não era o dono.",
+   "done_text": "Mexi nas coisas de um morto que não conheci.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "pertences_morto",
+      "label": "Abrir a trouxa",
+      "think": "Um casaco gasto, uma passagem de carroça paga até o fim da linha, meio pão. Por dentro da gola, costurado miúdo: Ivo Sarmento.",
+      "time": 1.6,
+      "anim": "plant",
+      "at": "ravendell",
+      "off": [
+       -930,
+       -234
+      ]
+     },
+     {
+      "id": "pedra_lisa",
+      "label": "Passar a mão na pedra",
+      "think": "Lisa. Nem um risco de ensaio. Está esperando há dias.",
+      "at": "ravendell",
+      "off": [
+       -900,
+       -284
+      ]
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "pertences",
+     "type": "interact",
+     "target": "pertences_morto",
+     "text": "Abri a trouxa"
+    },
+    {
+     "id": "pedra",
+     "type": "interact",
+     "target": "pedra_lisa",
+     "text": "Toquei a pedra",
+     "optional": true
+    }
+   ],
+   "next": [
+    {
+     "to": "nome"
+    }
+   ]
+  },
+  "nome": {
+   "title": "O nome no forro",
+   "text": "Ivo Sarmento, costurado onde ninguém olha. Alguém pôs ali para ele não se perder. Ou para só ser achado depois. A pedra continua lisa.",
+   "done_text": "Sabia um nome que não estava na pedra.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "gravar_nome",
+      "label": "Riscar o nome do forro",
+      "think": "Ivo Sarmento. Risquei fundo, para a chuva não levar.",
+      "time": 2.0,
+      "anim": "plant",
+      "at": "ravendell",
+      "off": [
+       -918,
+       -280
+      ]
+     },
+     {
+      "id": "gravar_outro",
+      "label": "Riscar um nome inventado",
+      "think": "Amaro da Estrada. Nunca existiu. Agora tem pedra.",
+      "time": 2.0,
+      "anim": "plant",
+      "at": "ravendell",
+      "off": [
+       -882,
+       -280
+      ]
+     },
+     {
+      "id": "deixar_lisa",
+      "label": "Cobrir a cova e deixar a pedra lisa",
+      "think": "Cobri. Não risquei nada. O corvo ficou olhando para mim, e depois para a pedra.",
+      "time": 2.4,
+      "anim": "plant",
+      "at": "ravendell",
+      "off": [
+       -900,
+       -232
+      ]
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "verdadeiro",
+     "type": "interact",
+     "target": "gravar_nome",
+     "text": "Risquei o nome do forro",
+     "optional": true
+    },
+    {
+     "id": "inventado",
+     "type": "interact",
+     "target": "gravar_outro",
+     "text": "Risquei outro nome",
+     "optional": true
+    },
+    {
+     "id": "lisa",
+     "type": "interact",
+     "target": "deixar_lisa",
+     "text": "Deixei a pedra lisa",
+     "optional": true
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "pedra_em_branco": [
+        "verdadeiro"
+       ]
+      }
+     },
+     "to": "com_nome"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "pedra_em_branco": [
+        "inventado"
+       ]
+      }
+     },
+     "to": "outro_nome"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "pedra_em_branco": [
+        "lisa"
+       ]
+      }
+     },
+     "to": "lisa"
+    }
+   ]
+  },
+  "com_nome": {
+   "end": "success",
+   "title": "Ivo Sarmento",
+   "text": "A pedra diz Ivo Sarmento. Desceram o moço antes de escurecer. O nome é dele, e dá para ler da estrada.",
+   "rewards": {
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "xp": 40
+   }
+  },
+  "outro_nome": {
+   "end": "success",
+   "title": "Amaro da Estrada",
+   "text": "A pedra diz Amaro da Estrada. Já tem gente dizendo o nome devagar, para decorar. O outro nome ficou comigo.",
+   "rewards": {
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "xp": 40
+   }
+  },
+  "lisa": {
+   "end": "success",
+   "title": "Só desta vez",
+   "text": "A pedra ficou lisa em cima de terra fechada. Em Ravendell ninguém lembra de ter visto isso.",
+   "rewards": {
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "xp": 40
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_pedra_gris",
+   "label": "Quem era ele?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco": [
+      "cova",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Desceu da carroça, pagou uma noite no Murk e não acordou. A trouxa eu deixei junto da cova. Não é minha para abrir."
+    }
+   ],
+   "puxa": [
+    "Chão mole. A cova está pronta faz dias. Cova pronta e vazia me tira o sono."
+   ]
+  },
+  {
+   "id": "q_pedra_gris_nome",
+   "label": "Grava Ivo Sarmento.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ivo Sarmento. Bom nome, cabe na pedra e sobra margem. Vou buscar o ponteiro.",
+     "effects": {
+      "quest": {
+       "goto": "com_nome"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pedra_gris_outro",
+   "label": "Grava Amaro da Estrada. Inventei.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Inventou. Bem, soa como gente. Eu gravo, e você não me conta isso de novo.",
+     "effects": {
+      "quest": {
+       "goto": "outro_nome"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pedra_gris_lisa",
+   "label": "Deixa a pedra lisa, só desta vez.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Só desta vez. Vão falar disso até o meu enterro. Segura a outra pá.",
+     "effects": {
+      "quest": {
+       "goto": "lisa"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pedra_murk",
+   "label": "O moço da cova dormiu aqui?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco": [
+      "cova",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ],
+    "not_knows": [
+     "passageiro_sumido"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Dormiu. Quarto do fundo. Pagou adiantado e sentou virado para a porta a noite inteira. Vela é à parte, ele pagou também.",
+     "next": [
+      {
+       "label": "Achei um nome no forro do casaco.",
+       "replies": [
+        {
+         "text": "Então não grave esse. Quem foge troca de nome, se dá tempo. Pedra se lê da estrada, e quem procura sabe ler.",
+         "effects": {
+          "learn": "morto_fugia"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pedra_murk_ouviu",
+   "label": "O moço da cova dormiu aqui?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco": [
+      "cova",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ],
+    "knows": [
+     "passageiro_sumido"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Brennan andou falando, é? Então fale baixo você. Ele dormiu no quarto do fundo, virado para a porta.",
+     "next": [
+      {
+       "label": "Achei um nome no forro do casaco.",
+       "replies": [
+        {
+         "text": "Então não grave esse. Quem foge troca de nome, se dá tempo. Pedra se lê da estrada, e quem procura sabe ler.",
+         "effects": {
+          "learn": "morto_fugia"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pedra_ashel",
+   "label": "Você viu o corpo?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco": [
+      "cova",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_healer_07_ashel"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Vi! Nenhum golpe, nenhuma febre. Pés abertos e um cansaço que não sai com sono. Se me chamam antes, eu dava caldo e cama!"
+    }
+   ]
+  },
+  {
+   "id": "q_pedra_velia",
+   "label": "Não dá para enterrar sem nome?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco": [
+      "cova",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Quem chega sem história ganha uma pedra com o nome, é o mínimo. Você também chegou sem nenhuma. Acho justo que seja você a olhar as coisas dele."
+    }
+   ],
+   "puxa": [
+    "Os corvos estão todos na árvore e nenhum desce. Há uma cova esperando."
+   ]
+  },
+  {
+   "id": "q_pedra_mem_gris_nome",
+   "label": "Como está a cova do Ivo?",
+   "requires": {
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "village": [
+     "ravendell"
+    ],
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Assentou bem. Pus uma flor. Vão pensar que foi parente."
+    }
+   ],
+   "puxa": [
+    "Gravei fundo o Ivo Sarmento. Dá para ler da carroça, sem descer."
+   ]
+  },
+  {
+   "id": "q_pedra_mem_murk_nome",
+   "label": "Alguém perguntou pelo Ivo?",
+   "requires": {
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "village": [
+     "ravendell"
+    ],
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Se perguntarem, eu nunca vi. Já fiz isso por gente pior."
+    }
+   ],
+   "puxa": [
+    "Agora eu durmo de frente para a porta. Pedra com nome se lê da estrada."
+   ]
+  },
+  {
+   "id": "q_pedra_mem_gris_outro",
+   "label": "E o Amaro?",
+   "requires": {
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "village": [
+     "ravendell"
+    ],
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Levo flor. Ele não reclama do nome, e eu também não."
+    }
+   ],
+   "puxa": [
+    "Três pessoas já choraram pelo Amaro. Uma jura que ele lhe devia um chá."
+   ]
+  },
+  {
+   "id": "q_pedra_mem_sable_outro",
+   "label": "Você conheceu o Amaro?",
+   "requires": {
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "village": [
+     "ravendell"
+    ],
+    "npc_id": [
+     "ravendell_merchant_09_sable"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Conheci depois da pedra, como quase todos. Grande sujeito. O casaco dele vale mais agora."
+    }
+   ],
+   "puxa": [
+    "Puseram a cadeira para o Amaro este mês. Contaram a ele o preço do trigo."
+   ]
+  },
+  {
+   "id": "q_pedra_mem_velia_lisa",
+   "label": "Ainda falam da pedra?",
+   "requires": {
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "village": [
+     "ravendell"
+    ],
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Falam. Eu digo que foi só desta vez. Digo desde cedo, sem parar para comer."
+    }
+   ],
+   "puxa": [
+    "Sentei para contar os corvos e vieram me contar que há pedra lisa em cima de terra. Eu sei."
+   ]
+  },
+  {
+   "id": "q_pedra_mem_ashel_lisa",
+   "label": "A pedra lisa incomoda?",
+   "requires": {
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "village": [
+     "ravendell"
+    ],
+    "npc_id": [
+     "ravendell_healer_07_ashel"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Incomoda! O que eu digo a ele no dia do chá? Começo por onde, sem o nome?"
+    }
+   ]
+  },
+  {
+   "id": "q_pedra_mem_nome",
+   "label": "E a pedra nova?",
+   "requires": {
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "village": [
+     "ravendell"
+    ],
+    "role": [
+     "villager",
+     "farmer",
+     "guard"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ivo Sarmento. Não era daqui e não era de ninguém daqui. Agora é um pouco."
+    }
+   ]
+  },
+  {
+   "id": "q_pedra_mem_outro",
+   "label": "E a pedra nova?",
+   "requires": {
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "village": [
+     "ravendell"
+    ],
+    "role": [
+     "villager",
+     "farmer",
+     "guard"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Amaro da Estrada. Coitado. Guardei uma cadeira boa para ele."
+    }
+   ]
+  },
+  {
+   "id": "q_pedra_mem_lisa",
+   "label": "E a pedra lisa?",
+   "requires": {
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "village": [
+     "ravendell"
+    ],
+    "role": [
+     "villager",
+     "farmer",
+     "guard"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Meu avô contava covas. Não contou nenhuma dessas. Passo pelo outro lado."
+    }
+   ]
+  }
+ ]
+}

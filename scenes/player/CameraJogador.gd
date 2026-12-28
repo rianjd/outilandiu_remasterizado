@@ -7,6 +7,7 @@ extends Camera2D
 # A tremida e o coice são o `offset`, de Efeitos.gd.
 
 var _v := Vector2.ZERO
+var andar := Vector2.ZERO        # px/s da câmera neste passo, sem a tremida: o borrão da borda (Efeitos.gd)
 @onready var _quem := get_parent() as Player
 
 func _ready() -> void:
@@ -17,6 +18,7 @@ func _ready() -> void:
 func corta() -> void:
 	global_position = _mira()
 	_v = Vector2.ZERO
+	andar = Vector2.ZERO
 	reset_physics_interpolation()
 
 func _physics_process(delta: float) -> void:
@@ -29,7 +31,9 @@ func _physics_process(delta: float) -> void:
 	var x := (_v + falta * m) * delta
 	var some := exp(-m * delta)
 	_v = (_v - x * m) * some
-	global_position = alvo + (falta + x) * some
+	var novo := alvo + (falta + x) * some
+	andar = (novo - global_position) / delta
+	global_position = novo
 
 # Dentro do mapa (ou do cômodo): na beirada, a mola freia antes de encostar
 func _mira() -> Vector2:

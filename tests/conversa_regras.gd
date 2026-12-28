@@ -86,7 +86,8 @@ func perguntas() -> void:
 				for i in a.base.intriga:
 					GameData.discoveries.curiosidade[i] = {"day": 1, "from": "outro", "vida": GameData.life}
 			else:
-				GameData.knows[a.id] = {"day": 1, "from": "outro"}
+				for f in a.base.get("knows", [a.id]):
+					GameData.knows[f] = {"day": 1, "from": "outro"}
 			if not id in ids(fl._perguntas(n, mgr.context(n))):
 				continue
 			achou = true

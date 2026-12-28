@@ -840,7 +840,7 @@ static func from_hurtbox(area: Area2D) -> VillagerNpc:
 	return n if is_instance_valid(n) and n.can_be_hit() else null
 
 # Golpe do jogador (from = jogador), de um monstro ou de outro guarda
-func take_hit(damage: float, from: Node, empurra := 8.0) -> void:
+func take_hit(damage: float, from: Node, empurra := -1.0) -> void:
 	if not can_be_hit():
 		return
 	var by_player: bool = from == null or from == manager.player
@@ -862,8 +862,8 @@ func take_hit(damage: float, from: Node, empurra := 8.0) -> void:
 		manager.end_talk_if(self)
 	var src: Node2D = from if from is Node2D and is_instance_valid(from) else null
 	if src:
-		var tw := create_tween()
-		tw.tween_property(self, "position", NavService.empurrao(self, nav, src.global_position.direction_to(global_position) * empurra, Vector2.ZERO, mover) - global_position + position, 0.15)
+		NavService.tranco(self, nav, src.global_position.direction_to(global_position),
+			empurra if empurra >= 0.0 else EnemyConfig.forca(src), float(Aparencia.regras(especie).get("peso", 1.0)), Vector2.ZERO, mover)
 		_face(src.global_position)
 	if sprite:
 		sprite.modulate = Color(1.8, 0.5, 0.5)

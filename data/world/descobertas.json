@@ -228,6 +228,34 @@
 			"depois_nao": ["missao:sombras_mina"],
 			"aviso": "",
 			"texto": "Marca nova de roda pesada na lama junto ao rio, onde não passa estrada. Carroça carregada de quê, e para onde?"
+		},
+		"cova_aberta": {
+			"nome": "A cova aberta",
+			"ver": {"at": "ravendell", "off": [-900, -240], "raio": 150},
+			"vem": {
+				"tag": [
+					"viu:cova_aberta"
+				]
+			},
+			"depois_nao": [
+				"missao:pedra_em_branco"
+			],
+			"aviso": "Descobriu: a cova aberta",
+			"texto": "Uma cova aberta e a pedra sem nome. Cavaram para alguém que ninguém sabe dizer quem era."
+		},
+		"xicara_morna": {
+			"nome": "A xícara morna",
+			"vem": {
+				"knows": [
+					"ravendell_visita",
+					"xicara_do_viajante"
+				]
+			},
+			"depois_nao": [
+				"missao:pedra_em_branco"
+			],
+			"aviso": "Descobriu: a xícara morna",
+			"texto": "Servem chá a uma cadeira vazia e deixam a xícara até de manhã. Perguntei. Disseram que amanhece morna e vazia. Ninguém bebeu."
 		}
 	},
 	"progresso": [

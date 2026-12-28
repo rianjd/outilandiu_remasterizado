@@ -8,7 +8,7 @@ extends Node2D
 # - A pausa de impacto para só o DESENHO de quem bateu e de quem apanhou, e a animação corre um
 #   pouco depois para acabar na mesma hora. Engine.time_scale, timers e comandos não são tocados.
 # - Tremida: vale a mais forte do momento (não soma) e sempre morre. Tudo que mexe na câmera é
-#   multiplicado por Settings.tremida; clarões, por Settings.claroes.
+#   multiplicado por Settings.tremida, e o borrão da borda também; clarões, por Settings.claroes.
 # - Rajadas e silhuetas são reaproveitadas, com teto de nós vivos.
 # Nasce sozinho no mundo na primeira ação; sem mundo (tela inicial), não faz nada.
 
@@ -30,7 +30,7 @@ static func dados() -> Dictionary:
 		_d = JSON.parse_string(FileAccess.get_file_as_string(DADOS))
 	return _d
 
-# A câmera e o vento em uso: camera.usa escolhe entre as opções do dado
+# A câmera e o borrão em uso: camera.usa escolhe entre as opções do dado
 static func camera() -> Dictionary:
 	return dados().camera[dados().camera.usa]
 
@@ -105,11 +105,11 @@ var _brancos := {}                # ShaderMaterial -> [força, t, s]
 var _treme := {"px": 0.0, "t": 0.0, "s": 1.0, "dir": Vector2.RIGHT, "hz": 14.0}
 var _coice := Vector2.ZERO        # empurrão da câmera, volta por mola
 var _coice_v := Vector2.ZERO
-var _vento := Vento.new()
 var _desde_clarao := 9.0
 var _brilho := [0.0, 1.0, 0.0]    # clarão da tela: força, duração, t
 var _camada: CanvasLayer
 var _tela: ColorRect
+var _borrao: ColorRect            # some quando a câmera está parada ou devagar: não custa nada
 
 func _init() -> void:
 	add_to_group(GRUPO)
@@ -118,12 +118,19 @@ func _init() -> void:
 	_camada = CanvasLayer.new()      # mesma camada do HUD, mas embaixo dele (índice menor na árvore)
 	_camada.layer = 1
 	add_child(_camada)
-	_tela = ColorRect.new()
-	_tela.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_tela.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_tela.visible = false
-	_camada.add_child(_tela)
-	add_child(_vento)
+	_borrao = _cobre()
+	_borrao.material = ShaderMaterial.new()
+	_borrao.material.shader = preload("res://scenes/effects/borrao.gdshader")
+	_tela = _cobre()
+
+# Retângulo da tela inteira, apagado
+func _cobre() -> ColorRect:
+	var r := ColorRect.new()
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.visible = false
+	_camada.add_child(r)
+	return r
 
 # Saiu de cena (troca de mapa, volta ao título): devolve tudo o que emprestou
 func _exit_tree() -> void:
@@ -147,7 +154,7 @@ func _process(delta: float) -> void:
 	_passa_estica(delta)
 	_passa_brancos(delta)
 	_passa_tela(delta)
-	_passa_vento(delta)
+	_passa_borrao()
 
 func _physics_process(delta: float) -> void:
 	_passa_camera(delta)
@@ -442,13 +449,15 @@ func _passa_tela(delta: float) -> void:
 	_tela.color.a = _brilho[0] * smoothstep(0.0, 0.12, k) * (1.0 - smoothstep(0.12, 1.0, k))
 	_tela.visible = _tela.color.a > 0.002
 
-func _passa_vento(delta: float) -> void:
-	var j := _jogador()
-	if j == null:
-		return
-	var como := "dash" if j.is_dodging else ("corre" if j.correndo() else "")
-	var rumo := j.dash_dir if j.is_dodging else j.velocity.normalized()
-	_vento.sopra(camera().vento.get(como, {}) if rumo != Vector2.ZERO else {}, delta, j.body_center(), rumo, Settings.claroes, _rng)
+# O que borra é a imagem andar: vem da velocidade da câmera, que arranca, vira e para por mola
+func _passa_borrao() -> void:
+	var cam := _camera() as CameraJogador
+	var b: Dictionary = camera().borrao
+	var v := cam.andar if cam else Vector2.ZERO
+	var tam := clampf((v.length() - float(b.de)) * float(b.por), 0.0, float(b.teto)) * Settings.tremida * _px_tela()
+	_borrao.visible = tam > 0.2
+	_borrao.material.set_shader_parameter("rastro", v.normalized() * tam)
+	_borrao.material.set_shader_parameter("borda", Vector2(b.borda[0], b.borda[1]))
 
 # ─── Câmera ──────────────────────────────────────────────────────────────────
 

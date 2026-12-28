@@ -2964,9 +2964,9 @@
     "semantic_hash": ""
   },
   "data/world/events.json": {
-    "mtime": 1798005616.168766,
-    "seen": 1798467784.0241203,
-    "ast_hash": "65e9879952b8f68cb6b872ff3250bc1f",
+    "mtime": 1798470574.6392999,
+    "seen": 1798475849.8535805,
+    "ast_hash": "a8ba2932b97cceaaeb6bf1a499be85bf",
     "semantic_hash": ""
   },
   "data/world/routines.json": {
@@ -3336,9 +3336,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/facts.json": {
-    "mtime": 1798467756.8597105,
-    "seen": 1798467784.023925,
-    "ast_hash": "7b34210e6a16809d5483d38af0dd8052",
+    "mtime": 1798470574.639152,
+    "seen": 1798475849.8511941,
+    "ast_hash": "0af1cd29439554ea9bad189b277d55b7",
     "semantic_hash": ""
   },
   "data/dialogue/topics.json": {
@@ -7350,9 +7350,9 @@
     "semantic_hash": ""
   },
   "data/quests/_ativas.json": {
-    "mtime": 1797602330.1245077,
-    "seen": 1798467784.0240564,
-    "ast_hash": "9eb01ddf96bbbff67bfe6d323cf2812c",
+    "mtime": 1798470574.639152,
+    "seen": 1798475849.8529227,
+    "ast_hash": "9b18bc2fe041d8a0820a7d2f77f4239a",
     "semantic_hash": ""
   },
   "images/interior/mina_interior.json": {
@@ -14226,9 +14226,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/assuntos.json": {
-    "mtime": 1798467756.8496027,
-    "seen": 1798467784.0238118,
-    "ast_hash": "c109e75d4ba4bab1b59aaf33a304e4da",
+    "mtime": 1798470574.6380868,
+    "seen": 1798475849.849793,
+    "ast_hash": "4faad1c84a54409074a2aa54a560651e",
     "semantic_hash": ""
   },
   "data/dialogue/conversa.json": {
@@ -14292,9 +14292,9 @@
     "semantic_hash": ""
   },
   "data/world/descobertas.json": {
-    "mtime": 1798467756.8927343,
-    "seen": 1798467784.0241044,
-    "ast_hash": "3ae7affb634ad1f575a89eb8463ff74a",
+    "mtime": 1798470574.6392717,
+    "seen": 1798475849.8534725,
+    "ast_hash": "f9859e23c2789c28336081ce289b0752",
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
@@ -14466,9 +14466,9 @@
     "semantic_hash": ""
   },
   "images/pack/pegadas.json": {
-    "mtime": 1798026821.4345279,
-    "seen": 1798467784.0242975,
-    "ast_hash": "e07bac5bb0955bd5e644d89948c66808",
+    "mtime": 1798475069.7746427,
+    "seen": 1798475849.8560178,
+    "ast_hash": "bc82ee5b5402617fb3ad97ffc916e7d3",
     "semantic_hash": ""
   },
   "tools/world/pegada.py": {
@@ -14616,9 +14616,9 @@
     "semantic_hash": ""
   },
   "data/world/especies.json": {
-    "mtime": 1798457073.6607141,
-    "seen": 1798467784.024115,
-    "ast_hash": "5c3ea273ba88cfef836a7a4969fe4cc1",
+    "mtime": 1798469595.2918146,
+    "seen": 1798475849.8535447,
+    "ast_hash": "7d848c69d43f0ba6f669d165962ff084",
     "semantic_hash": ""
   },
   "assets_src/muralha/tharion_reserva.png": {
@@ -28884,15 +28884,15 @@
     "semantic_hash": ""
   },
   "data/world/efeitos.json": {
-    "mtime": 1798457073.6597142,
-    "seen": 1798467784.02411,
-    "ast_hash": "632aa5d7c14dda6b70617510e2458541",
+    "mtime": 1798470439.5688658,
+    "seen": 1798475849.8535087,
+    "ast_hash": "d84497f3a33112bc616512c5bc53688f",
     "semantic_hash": ""
   },
   "tests/efeitos_prova.py": {
-    "mtime": 1798457074.472263,
-    "seen": 1798467784.029403,
-    "ast_hash": "a0cd020ae7911aebef8f2addf1ff2614",
+    "mtime": 1798470439.5697112,
+    "seen": 1798475849.9354613,
+    "ast_hash": "65cdcc6c4d8fbdf46ad20cbb381a839a",
     "semantic_hash": ""
   },
   "tools/sprites/linha_nova.py": {
@@ -28950,9 +28950,9 @@
     "semantic_hash": ""
   },
   "data/world/criaturas.json": {
-    "mtime": 1798457073.6597142,
-    "seen": 1798467784.024102,
-    "ast_hash": "369b2470cbd67751d7c5be7fb16c0987",
+    "mtime": 1798469595.2918146,
+    "seen": 1798475849.8534706,
+    "ast_hash": "b26de53a416e98acdf0642acba71db95",
     "semantic_hash": ""
   },
   "images/sprites/equip/asas_fairy_1_natureza_borboleta.json": {
@@ -29190,9 +29190,9 @@
     "semantic_hash": ""
   },
   "docs/systems/CRIATURAS.md": {
-    "mtime": 1798457073.6677144,
-    "seen": 1798467784.0297735,
-    "ast_hash": "6c5235615737f630e0778d9d98204724",
+    "mtime": 1798468552.4293888,
+    "seen": 1798475849.9443164,
+    "ast_hash": "5111f252745bfe7410829187fbf27054",
     "semantic_hash": ""
   },
   "images/items/icons/especial_ambaro.png": {
@@ -39738,9 +39738,9 @@
     "semantic_hash": ""
   },
   "tests/partes.json": {
-    "mtime": 1798467757.1071465,
-    "seen": 1798467784.0294049,
-    "ast_hash": "5125418c153a05afc93d3c014c7716c6",
+    "mtime": 1798470574.6611583,
+    "seen": 1798475849.9354641,
+    "ast_hash": "a3876c10a1597ab1face79463bc73ff1",
     "semantic_hash": ""
   },
   "tools/indice_codigo.py": {
@@ -39792,9 +39792,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/MEMORY.md": {
-    "mtime": 1798460960.8054087,
-    "seen": 1798467784.0296724,
-    "ast_hash": "cba0d706f37d6a37110719b6af85bde9",
+    "mtime": 1798475834.3212876,
+    "seen": 1798475849.941574,
+    "ast_hash": "d59b163d9f76a0aea8ff43cd9506dbdb",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/agent-models-by-task.md": {
@@ -40110,9 +40110,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/coordenador.md": {
-    "mtime": 1798466084.5448909,
-    "seen": 1798467784.0297403,
-    "ast_hash": "624f228eecae5985722d9cc8831d602a",
+    "mtime": 1798471847.8446205,
+    "seen": 1798475849.9434884,
+    "ast_hash": "f7854a00ee098caa304bfb1206faa37f",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/desempenho.md": {
@@ -40134,15 +40134,111 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/missoes.md": {
-    "mtime": 1798467756.9078617,
-    "seen": 1798467784.0297446,
-    "ast_hash": "e5a5580337f623e6a105ad5cbf5a6c7c",
+    "mtime": 1798470574.6393588,
+    "seen": 1798475849.9436154,
+    "ast_hash": "95da04bf0dc85e7daf7f8b7d4c64b662",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/testes.md": {
     "mtime": 1798467756.9138927,
     "seen": 1798467784.0297456,
     "ast_hash": "0d4e3975518ef757603595863f40e0ed",
+    "semantic_hash": ""
+  },
+  "data/quests/pedra_em_branco.json": {
+    "mtime": 1798470574.6392128,
+    "seen": 1798475849.8530593,
+    "ast_hash": "e7518f240567eb32db106cb244882ce8",
+    "semantic_hash": ""
+  },
+  "data/world/cenario.json": {
+    "mtime": 1798470574.6392128,
+    "seen": 1798475849.853468,
+    "ast_hash": "6fbddba28719e7f5755786081402cd8d",
+    "semantic_hash": ""
+  },
+  "images/pack/cova_ravendell.json": {
+    "mtime": 1798470574.6393588,
+    "seen": 1798475849.8547242,
+    "ast_hash": "0554d8ec9b1c918d8dea69834f523c83",
+    "semantic_hash": ""
+  },
+  "tools/world/pecas_ravendell.py": {
+    "mtime": 1798470574.639887,
+    "seen": 1798475849.9387915,
+    "ast_hash": "894936c7a4a3d87fb5a18c039aefe381",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_ETER.md": {
+    "mtime": 1798470440.1500437,
+    "seen": 1798475849.9408917,
+    "ast_hash": "3131ed84e0a4e9ea11040ac3eda1164c",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_NIVEIS.md": {
+    "mtime": 1798471847.840808,
+    "seen": 1798475849.9412587,
+    "ast_hash": "6818cc9d1de636becfa7445be1d31f7b",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_QUALIDADE_E_FORJA.md": {
+    "mtime": 1798470440.1501546,
+    "seen": 1798475849.941327,
+    "ast_hash": "17665ee8198ef516e383213ecc66c095",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/eter-and-caos.md": {
+    "mtime": 1798470440.1543162,
+    "seen": 1798475849.9419866,
+    "ast_hash": "f1db5aa853eab0b09a62c4279bfbb210",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/grinding-item-quality.md": {
+    "mtime": 1798469195.4494562,
+    "seen": 1798475849.9420981,
+    "ast_hash": "c42bbffbd11129b05d2372ff6372b030",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/standby-without-approval.md": {
+    "mtime": 1798470500.270483,
+    "seen": 1798475849.9429343,
+    "ast_hash": "43abc227cd4d5c43cf760bc6e539784d",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/world-levels.md": {
+    "mtime": 1798468866.6777835,
+    "seen": 1798475849.9432256,
+    "ast_hash": "0ace56e0712b8b863285dd1c53258b2b",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/borrao.md": {
+    "mtime": 1798470439.5688658,
+    "seen": 1798475849.9434838,
+    "ast_hash": "5f4526738a1a48df7febf85754a56cc5",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/combate.md": {
+    "mtime": 1798469595.2918146,
+    "seen": 1798475849.9434862,
+    "ast_hash": "fbd6e90a6943ddab9c55dca9eb8ce15d",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/missao_ravendell.md": {
+    "mtime": 1798470574.6392999,
+    "seen": 1798475849.9436133,
+    "ast_hash": "dadbc39dbfb5a336cc271b24eede21b1",
+    "semantic_hash": ""
+  },
+  "images/pack/cova_ravendell.png": {
+    "mtime": 1798470574.63946,
+    "seen": 1798475849.965096,
+    "ast_hash": "ca550651a364d950e504c3c071f58f48",
+    "semantic_hash": ""
+  },
+  "images/pack/cova_ravendell_night.png": {
+    "mtime": 1798470574.639519,
+    "seen": 1798475849.9650984,
+    "ast_hash": "8542494455f68547c588f297fd53a185",
     "semantic_hash": ""
   }
 }

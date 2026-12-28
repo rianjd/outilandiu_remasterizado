@@ -563,7 +563,7 @@ func _attack() -> void:
 	if not is_dead and not estados.parado() and _target_ok(t) \
 			and global_position.distance_to(t.global_position) < attack_range * 1.2:
 		if t == player:
-			player.take_damage(attack_damage, self)
+			player.take_damage(attack_damage * peso_no_jogador(), self)
 		else:
 			t.call("take_hit", attack_damage, self)
 
@@ -572,12 +572,42 @@ func _attack() -> void:
 	is_attacking = false
 	_rest_left = cfg.get("attack_rest", 0.0)
 
+# A luta com o jogador é por tabela (criaturas.json: combate): o golpe de um vale no outro a parte
+# que dá os golpes do tipo, no nível dele. Sem tipo (bicho de caça) e entre os outros, o número é o mesmo.
+func _luta() -> Dictionary:
+	var tipo := "chefe" if has_meta("quest_boss") else str(cfg.get("luta", ""))
+	return EnemyConfig.dados().combate.tipos.get(tipo, {})
+
+# Quanto vale em vida deste bicho 1 de dano do jogador
+func vale_o_golpe() -> float:
+	var t := _luta()
+	if t.is_empty():
+		return 1.0
+	var vida: float = max_health if has_meta("quest_boss") else float(cfg.get("max_health", 25.0))
+	return vida / (float(t.golpes) * float(cfg.get("vida", 1.0)) * float(EnemyConfig.dados().combate.vida)
+		* EnemyConfig.referencia("dano", GameData.player_level))
+
+# Quanto vale no jogador 1 de dano deste bicho
+func peso_no_jogador() -> float:
+	var t := _luta()
+	if t.is_empty():
+		return 1.0
+	var ataque: float = attack_damage if has_meta("quest_boss") else float(cfg.get("attack_damage", 10.0))
+	return EnemyConfig.referencia("vida", GameData.player_level) / float(t.aguenta) \
+		* float(cfg.get("dano", 1.0)) * float(EnemyConfig.dados().combate.dano) / ataque
+
+# Força do golpe comum dele: a do tipo de luta, ou a `empurra` da criatura
+func forca() -> float:
+	return float(cfg.get("empurra", _luta().get("empurra", EnemyConfig.dados().combate.tranco.golpe)))
+
 # Perde vida sem o tranco do golpe (sangrando)
 func sofre(damage: float, de: Node, elemento := "") -> void:
 	if is_dead:
 		return
 	golpe = elemento
 	killed_by_player = de == player
+	if killed_by_player:
+		damage *= vale_o_golpe()
 	health -= damage
 	health_bar.value = health
 	if health <= 0.0:
@@ -587,7 +617,7 @@ func sofre(damage: float, de: Node, elemento := "") -> void:
 func can_be_hit() -> bool:
 	return not is_dead
 
-func take_hit(damage: float, de: Node, empurra := 0.0) -> void:
+func take_hit(damage: float, de: Node, empurra := -1.0) -> void:
 	take_damage(damage, de, empurra)
 
 # Só enxerga quem o provocou, por s segundos
@@ -595,7 +625,7 @@ func provocado(de: Node2D, s: float) -> void:
 	target = de
 	_scan_left = s
 
-func take_damage(damage: float, from: Node = null, empurra := 10.0, elemento := "") -> void:
+func take_damage(damage: float, from: Node = null, empurra := -1.0, elemento := "") -> void:
 	if is_dead:
 		return
 	golpe = elemento
@@ -609,6 +639,8 @@ func take_damage(damage: float, from: Node = null, empurra := 10.0, elemento := 
 		target = from
 
 	damage = estados.apanha(damage)
+	if from == null or from == player:
+		damage *= vale_o_golpe()
 	health -= damage
 	health_bar.value = health
 	health_bar.visible = true
@@ -633,12 +665,9 @@ func take_damage(damage: float, from: Node = null, empurra := 10.0, elemento := 
 		_bark("hurt")
 
 	is_noc = true
-	# Empurrãozinho para trás, como o knockback do original
 	if is_instance_valid(src):
-		var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tw.tween_interval(pausa)      # parado no impacto; depois é jogado para trás
-		tw.tween_property(self, "global_position",
-			NavService.empurrao(self, _nav_service(), src.global_position.direction_to(global_position) * empurra, _foot_off, nav_agent), 0.15)
+		NavService.tranco(self, _nav_service(), src.global_position.direction_to(global_position),
+			empurra if empurra >= 0.0 else EnemyConfig.forca(src), float(cfg.get("peso", 1.0)), _foot_off, nav_agent, pausa)
 	_play(_anim("hurt"), true)
 	sprite.modulate = Color(1.8, 0.5, 0.5)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.25)

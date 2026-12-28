@@ -553,10 +553,30 @@ static func empurrao(n: Node2D, nav: NavService, v: Vector2, pe: Vector2, a: Nav
 	var de := n.global_position + pe
 	if nav == null or not nav.covers(de):
 		return n.global_position + v.limit_length(10.0)
-	for k in [1.0, 0.75, 0.5, 0.25]:
-		if nav.clear_line(de, de + v * k, a.large, a.meio):
-			return n.global_position + v * k
+	for i in range(8, 0, -1):
+		if nav.clear_line(de, de + v * (i / 8.0), a.large, a.meio):
+			return n.global_position + v * (i / 8.0)
 	return n.global_position
+
+# O tranco de um golpe, igual para todos: a força dele contra o peso de quem recebe
+# (criaturas.json: combate.tranco). Golpe seguido dentro da janela vale menos.
+static func tranco(n: Node2D, nav: NavService, dir: Vector2, forca: float, peso: float, pe: Vector2, a: NavAgent, antes := 0.0) -> void:
+	if forca <= 0.0 or dir == Vector2.ZERO:
+		return
+	var c: Dictionary = EnemyConfig.dados().combate
+	var t: Dictionary = c.tranco
+	var janela: SceneTreeTimer = n.get_meta("tranco_janela") if n.has_meta("tranco_janela") else null
+	var seguidos: int = int(n.get_meta("tranco_n")) + 1 if janela and janela.time_left > 0.0 else 0
+	n.set_meta("tranco_n", seguidos)
+	n.set_meta("tranco_janela", n.get_tree().create_timer(float(t.janela), false))
+	var px := minf(forca / peso * float(c.empurrao) * pow(float(t.repete), seguidos), float(t.max))
+	var velho: Tween = n.get_meta("tranco_tween") if n.has_meta("tranco_tween") else null
+	if velho:
+		velho.kill()      # dois ao mesmo tempo tremem
+	var tw := n.create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	n.set_meta("tranco_tween", tw)
+	tw.tween_interval(antes)      # parado no impacto; depois é jogado para trás
+	tw.tween_property(n, "global_position", empurrao(n, nav, dir * px, pe, a), float(t.tempo))
 
 func clear_line(a: Vector2, b: Vector2, large := false, meio := Vector2.ZERO) -> bool:
 	if _grid == null:

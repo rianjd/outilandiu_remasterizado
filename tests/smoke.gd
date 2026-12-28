@@ -682,7 +682,12 @@ func _run() -> void:
 		_check("bola de fogo causa dano ou mata", not is_instance_valid(e) or e.is_dead or e.health < hp2, "morto" if not is_instance_valid(e) else e.health)
 
 		if _quer("combate"):
+			e.global_position += Vector2(900, 0)          # o das provas de cima sai da luta: só os dois
+			e.process_mode = Node.PROCESS_MODE_DISABLED
 			await _test_golpes(player, spawner)
+			if is_instance_valid(e):
+				e.process_mode = Node.PROCESS_MODE_INHERIT
+				e.global_position = player.global_position + Vector2(60, 0)
 		# Cajado: feitiço nível 2 saindo da ponta
 		player.collect_item(ItemConfig.ID.OAK_STAFF)
 		player.equip_item(ItemConfig.ID.OAK_STAFF)

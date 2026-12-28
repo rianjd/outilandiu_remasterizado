@@ -24,6 +24,7 @@
  "trocados": {"azulado": "vivo", "amarronzado": "acinzentado"},
  "especies": {
   "dude": {
+   "peso": 1.0,
    "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": ["leve", "pesada"], "helmet": ["leve", "pesada"], "shield": ["leve", "pesada"]},
    "porque": "",
    "cabelo": {
@@ -68,6 +69,7 @@
    }
   },
   "anao": {
+   "peso": 1.5,
    "usa": {"weapon": ["sword", "axe", "dagger"], "armor": ["leve", "pesada"], "helmet": ["pesada"], "shield": ["leve", "pesada"]},
    "porque": "Braço curto: arco e cajado não servem a um anão.",
    "cabelo": {"m": ["padrao", "careca"], "f": ["padrao"]},
@@ -96,6 +98,7 @@
    }
   },
   "mage": {
+   "peso": 0.9,
    "usa": {"weapon": ["staff", "dagger"], "armor": ["leve"], "helmet": ["leve"], "shield": []},
    "porque": "Metal atrapalha o Fluxo: o mago usa cajado ou adaga e só veste o que é leve.",
    "cabelo": {
@@ -127,6 +130,7 @@
    }
   },
   "fairy": {
+   "peso": 0.6,
    "usa": {},
    "golpe": "magic",
    "porque": "Seres místicos não usam equipamento: a fada só tem a magia do seu elemento.",
@@ -138,6 +142,7 @@
    }
   },
   "dragon": {
+   "peso": 1.6,
    "usa": {},
    "golpe": "claw",
    "porque": "Garras e escamas não cabem em arma nem em armadura.",
@@ -149,6 +154,7 @@
    }
   },
   "ribeirino": {
+   "peso": 1.0,
    "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
    "porque": "As brânquias não cabem em elmo, e ferro afunda quem vive na água.",
    "corpo_f": true,
@@ -160,6 +166,7 @@
    }
   },
   "salino": {
+   "peso": 1.0,
    "usa": {"weapon": ["sword", "dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
    "porque": "A crista não cabe em elmo, e o sal come armadura de ferro.",
    "corpo_f": true,
@@ -171,6 +178,7 @@
    }
   },
   "cauri": {
+   "peso": 1.0,
    "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": [], "helmet": [], "shield": ["leve", "pesada"]},
    "porque": "A carapaça já é a armadura, e os chifres não deixam pôr elmo.",
    "corpo_f": true,
@@ -181,6 +189,7 @@
    }
   },
   "verdanos": {
+   "peso": 0.9,
    "usa": {"weapon": ["sword", "dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
    "porque": "A galhada não cabe em elmo, ferro queima a seiva, e verdano nenhum luta com machado.",
    "corpo_f": true,
@@ -192,6 +201,7 @@
    }
   },
   "ambaro": {
+   "peso": 1.1,
    "usa": {"weapon": ["sword", "axe", "dagger", "staff"], "armor": [], "helmet": [], "shield": ["leve"]},
    "porque": "A resina gruda em tudo que se veste por cima, e corda de arco também.",
    "corpo_f": true,
@@ -203,6 +213,7 @@
    }
   },
   "cinzento": {
+   "peso": 1.0,
    "usa": {"weapon": ["sword", "dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
    "porque": "As orelhas guiam no escuro e não cabem em elmo; ferro e escudo fazem barulho demais.",
    "corpo_f": true,
@@ -213,6 +224,7 @@
    }
   },
   "glaciani": {
+   "peso": 1.2,
    "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": ["leve", "pesada"], "helmet": [], "shield": ["leve", "pesada"]},
    "porque": "A crista de gelo racha dentro de um elmo.",
    "corpo_f": true,
@@ -224,6 +236,7 @@
    }
   },
   "ferano": {
+   "peso": 1.2,
    "usa": {"weapon": [], "armor": ["leve"], "helmet": [], "shield": []},
    "porque": "Ferano luta com garras e dentes: arma na mão só atrapalha, e elmo tapa o faro e as orelhas.",
    "corpo_f": true,
@@ -236,6 +249,7 @@
    }
   },
   "lunari": {
+   "peso": 0.8,
    "usa": {"weapon": ["dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
    "porque": "A lua que flutua sobre a cabeça não aceita elmo, e o corpo leve não carrega ferro.",
    "corpo_f": true,
@@ -247,6 +261,7 @@
    }
   },
   "vultari": {
+   "peso": 0.8,
    "usa": {"weapon": ["dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
    "porque": "O braço é asa: ferro e escudo não deixam planar, e o penacho e o bico não cabem em elmo.",
    "corpo_f": true,
@@ -258,6 +273,7 @@
    }
   },
   "sibilantes": {
+   "peso": 0.9,
    "usa": {"weapon": ["dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
    "porque": "O capuz de naja não cabe em elmo, e o corpo de serpente não arrasta ferro.",
    "corpo_f": true,
@@ -268,6 +284,7 @@
    }
   },
   "musgari": {
+   "peso": 1.1,
    "usa": {"weapon": ["axe", "staff"], "armor": [], "helmet": [], "shield": ["leve"]},
    "porque": "Musgo precisa de ar e chuva: armadura sufoca, e os cogumelos não cabem em elmo.",
    "corpo_f": true,
@@ -280,6 +297,7 @@
    }
   },
   "pedrino": {
+   "peso": 2.0,
    "usa": {"weapon": ["sword", "axe"], "armor": [], "helmet": [], "shield": ["pesada"]},
    "porque": "A pele de pedra já é a armadura, e a mão grossa quebra adaga, arco e cajado.",
    "corpo_f": true,
@@ -291,6 +309,7 @@
    }
   },
   "ignari": {
+   "peso": 1.1,
    "usa": {"weapon": ["sword", "axe", "dagger"], "armor": ["pesada"], "helmet": [], "shield": ["pesada"]},
    "porque": "A chama da cabeça não aceita elmo, e o calor queima couro, madeira e corda de arco.",
    "corpo_f": true,
@@ -302,6 +321,7 @@
    }
   },
   "ferrugem": {
+   "peso": 1.4,
    "usa": {"weapon": ["sword", "axe"], "armor": [], "helmet": [], "shield": ["pesada"]},
    "porque": "O corpo de metal já é a armadura, e os canos da cabeça não deixam pôr elmo.",
    "corpo_f": true,
@@ -313,6 +333,7 @@
    }
   },
   "umbrali": {
+   "peso": 0.8,
    "usa": {"weapon": ["sword", "dagger", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
    "porque": "Os cacos que flutuam em volta dele não aceitam elmo, escudo nem ferro pesado.",
    "corpo_f": true,
@@ -324,6 +345,7 @@
    }
   },
   "velados": {
+   "peso": 0.9,
    "usa": {"weapon": ["dagger", "staff"], "armor": ["leve"], "helmet": [], "shield": []},
    "porque": "O véu cobre o rosto e não aceita elmo; ferro faz barulho, e velado não quer ser notado.",
    "corpo_f": true,
@@ -335,6 +357,7 @@
    }
   },
   "brennan": {
+   "peso": 1.1,
    "usa": {"weapon": ["sword", "axe", "dagger", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
    "porque": "Brennan viaja a pé, com o fardo nas costas: nada de ferro, e o chapéu de couro não sai da cabeça.",
    "corpo_f": true,
@@ -346,6 +369,7 @@
    }
   },
   "marechal": {
+   "peso": 1.2,
    "usa": {"weapon": ["sword", "axe"], "armor": [], "helmet": [], "shield": ["pesada"]},
    "porque": "Não há armadura nem elmo do tamanho dele, e adaga, arco e cajado somem na mão.",
    "corpo_f": true,
@@ -357,6 +381,7 @@
    }
   },
   "aurino": {
+   "peso": 1.0,
    "usa": {"weapon": ["sword", "bow", "staff"], "armor": ["leve"], "helmet": [], "shield": ["leve"]},
    "porque": "O aro de luz não aceita elmo, e o ferro pesado apaga o Fluxo dele.",
    "corpo_f": true,

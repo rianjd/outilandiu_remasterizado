@@ -1,0 +1,9 @@
+{
+  "_": "Peças paradas no mapa (scripts/world/Cenario.gd): folha em images/pack, lugar em at+off, o 1º estado cujo when passa (world_flags). chao = abaixo de quem anda; solido = barra o passo no foot da peça.",
+  "pecas": [
+    {"folha": "cova_ravendell", "at": "ravendell", "off": [-900, -240], "chao": true, "estados": [{"when": {"not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}}, "peca": "cova_aberta", "solido": true}, {"peca": "cova_fechada"}]},
+    {"folha": "cova_ravendell", "at": "ravendell", "off": [-900, -278], "estados": [{"when": {"world_flag": {"pedra_nome_verdadeiro": true}}, "peca": "pedra_branco_riscada", "solido": true}, {"when": {"world_flag": {"pedra_nome_inventado": true}}, "peca": "pedra_branco_riscada", "solido": true}, {"peca": "pedra_branco", "solido": true}]},
+    {"folha": "cova_ravendell", "at": "ravendell", "off": [-930, -236], "estados": [{"when": {"not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}}, "peca": "trouxa_morto"}]},
+    {"folha": "cova_ravendell", "at": "ravendell", "off": [-878, -270], "estados": [{"when": {"not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}}, "peca": "pa"}]}
+  ]
+}

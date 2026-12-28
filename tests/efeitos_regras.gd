@@ -48,6 +48,7 @@ func _run() -> void:
 	await _pausa()
 	await _camera()
 	await _segue()
+	await _borrao()
 	await _opcoes()
 	await _dash()
 	await _nos()
@@ -203,12 +204,43 @@ func _segue() -> void:
 	_check("teletransporte: a câmera não atravessa o mapa correndo", _meio().distance_to(player.global_position) < 0.5, _meio().distance_to(player.global_position))
 	await _espera(0.3)
 
+# O borrão da borda: nada parado nem andando, pouco na corrida, claro no dash, sem salto
+func _borrao() -> void:
+	var ef := Efeitos.em(player)
+	var tam := func() -> float: return (ef._borrao.material.get_shader_parameter("rastro") as Vector2).length() / ef._px_tela() if ef._borrao.visible else 0.0
+	_check("parado: o borrão está desligado", not ef._borrao.visible)
+	var pico := {}
+	var salto := 0.0
+	for como in ["anda", "corre", "dash"]:
+		pico[como] = 0.0
+		if como == "dash":
+			player.stamina_percentage = 100.0
+			player.can_dodge = true
+			player._dodge(Vector2.LEFT)
+		else:
+			Input.action_press("move_right")
+		var antes: float = tam.call()
+		for i in 45:
+			player.run_toggled = como == "corre"
+			await get_tree().physics_frame
+			await get_tree().process_frame
+			var t: float = tam.call()
+			pico[como] = maxf(pico[como], t)
+			salto = maxf(salto, absf(t - antes))
+			antes = t
+		Input.action_release("move_right")
+		await _espera(0.8)
+	_check("borrão: nada andando, pouco na corrida, claro no dash", pico.anda == 0.0 and pico.corre > 0.0 and pico.corre < pico.dash * 0.35, pico)
+	_check("borrão: entra e sai sem salto", salto < pico.dash * 0.5, "%.2f px de um quadro ao outro" % salto)
+	_check("parou: o borrão desliga", not ef._borrao.visible)
+
 func _opcoes() -> void:
 	Settings.tremida = 0.0
 	Settings.claroes = 0.0
 	var ef := Efeitos.em(player)
 	var maior := 0.0
 	var tela := false
+	var borrou := false
 	var branco := 0.0
 	await _espera(0.5)
 	player.can_dodge = true
@@ -218,10 +250,12 @@ func _opcoes() -> void:
 		Efeitos.toca(player, "dano", {"dir": Vector2.RIGHT})
 		await get_tree().process_frame
 		maior = maxf(maior, _cam().offset.length())
-		tela = tela or ef._tela.visible or ef._vento.fios.any(func(f): return f.a > 0.0)
+		tela = tela or ef._tela.visible
+		borrou = borrou or ef._borrao.visible
 		branco = maxf(branco, player.sprite.material.get_shader_parameter("clarao"))
 	_check("tremida em 0%: a câmera não sai do lugar", maior == 0.0, maior)
-	_check("clarões em 0%: nem tela, nem riscos, nem corpo branco", not tela and branco == 0.0, [tela, branco])
+	_check("tremida em 0%: a borda da tela não borra", not borrou)
+	_check("clarões em 0%: nem tela, nem corpo branco", not tela and branco == 0.0, [tela, branco])
 	var painel: Control = load("res://scenes/ui/OptionsPanel.tscn").instantiate()
 	add_child(painel)
 	painel.get_node("%TremidaSlider").value = 0.5
@@ -267,11 +301,15 @@ func _nos() -> void:
 	var ef := Efeitos.em(player)
 	for i in 400:
 		Efeitos.toca(player, ["morte", "dash_sai", "dash_vulto", "arvore_cai", "explosao"][i % 5], {"dir": Vector2.from_angle(i), "em": player.global_position + Vector2(i % 90, i % 37)})
-	var teto := Efeitos.MAX_RAJADAS + Efeitos.MAX_SILHUETAS + Efeitos.MAX_NUVENS + Efeitos.MAX_VOZES + 2      # a camada da tela e o vento
+	var teto := Efeitos.MAX_RAJADAS + Efeitos.MAX_SILHUETAS + Efeitos.MAX_NUVENS + Efeitos.MAX_VOZES + 1      # a camada da tela
 	_check("400 efeitos de uma vez: nós dentro do teto", ef.get_child_count() <= teto, "%d de %d" % [ef.get_child_count(), teto])
 	_check("nenhuma nuvem passa do teto de tufos", ef._nuvens.all(func(n): return n.tufos.size() <= Efeitos.MAX_TUFOS + 30))
 	var n := ef.get_child_count()
-	await _espera(2.5)
+	await _espera(2.0)
+	for i in 180:                      # bicho solto por perto também cisca: espera a hora em que nada toca
+		if ef.vivos() == 0:
+			break
+		await get_tree().physics_frame
 	_check("todos terminam e ficam livres", ef.vivos() == 0, ef.vivos())
 	for i in 30:
 		Efeitos.toca(player, "dash_sai", {"dir": Vector2.RIGHT})

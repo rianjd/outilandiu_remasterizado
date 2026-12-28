@@ -17,14 +17,13 @@ static func pessoas(de: Node, onde: Vector2, raio: float) -> Array:
 static func atinge(alvo: Node2D, ataque: float, e: Dictionary, de: Node2D, dir := Vector2.ZERO) -> bool:
 	if alvo is Player and alvo.is_dodging:
 		return false
+	if alvo is Player and is_instance_valid(de) and de is Enemy:      # vale para o dano e para o estado
+		ataque *= de.peso_no_jogador()
 	var dano := ataque * float(e.get("mult", 1.0))
 	var empurra := float(e.get("empurra", 0.0))
 	if alvo is Player:
-		alvo.take_damage(dano, de)
-		if empurra > 0.0:
-			var v := (dir if dir != Vector2.ZERO else de.global_position.direction_to(alvo.global_position)) * empurra
-			alvo.create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).tween_property(alvo, "global_position",
-				NavService.empurrao(alvo, alvo.nav_body.nav, v, Vector2.ZERO, alvo.nav_body), 0.15)
+		alvo.take_damage(dano, de, 0.0)
+		alvo.tranco(de, empurra, dir)      # joga mesmo com o dano barrado
 	else:
 		alvo.take_hit(dano, de, empurra)
 	if e.has("estado") and alvo.get("estados"):      # a isca é só um pano: não fica presa nem tonta
