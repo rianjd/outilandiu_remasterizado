@@ -9,4 +9,4 @@ Dito pelo usuário em 2026-12-28: "é basicamente um jogo de grinding". Os itens
 
 **Why:** o prazer do jogo é caçar, juntar, trocar e forjar aos poucos; progresso rápido estraga isso.
 
-**How to apply:** drops, preços, experiência e recompensas devem servir a esse ritmo lento; não dar atalho. Desenho aprovado em 2026-12-28: `docs/systems/ITENS_E_FORJA.md` (5 tipos: comum, trabalhada, do Éter, perfeita, do Caos; peça especial nunca se perde na forja; preço do Caos fixo e sem aviso; ajuda escondida contra azar). Ligado a [[world-levels]] e [[mechanics-log-matrix-first]].
+**How to apply:** drops, preços, experiência e recompensas devem servir a esse ritmo lento; não dar atalho. Desenho aprovado em 2026-12-28: `docs/systems/ITENS_E_FORJA.md` (5 tipos: comum, trabalhada, do Éter, perfeita, do Caos; peça especial nunca se perde na forja; preço do Caos fixo e sem aviso; ajuda escondida contra azar). Aprovado em 2026-12-28: o jogo nunca gasta item especial sem perguntar; missão, presente e pedido de morador abrem uma telinha para escolher quais entregar. Ligado a [[world-levels]] e [[mechanics-log-matrix-first]].

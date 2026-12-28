@@ -3402,9 +3402,9 @@
     "semantic_hash": ""
   },
   "data/quests/sombras_mina.json": {
-    "mtime": 1798482372.3014874,
-    "seen": 1798482398.702742,
-    "ast_hash": "f36c61bb3457668b4a5728d627dd58d0",
+    "mtime": 1798483588.3141465,
+    "seen": 1798483676.9291098,
+    "ast_hash": "2a811d9dd37fe1ab10df1385469129e4",
     "semantic_hash": ""
   },
   "tools/tiles/biome_textures.py": {
@@ -7224,9 +7224,9 @@
     "semantic_hash": ""
   },
   "data/quests/main_fenda_fluxo.json": {
-    "mtime": 1798476717.783097,
-    "seen": 1798476902.4919097,
-    "ast_hash": "98fa43aec434d3f46b13013afe1a3e97",
+    "mtime": 1798483588.3140833,
+    "seen": 1798483676.9289322,
+    "ast_hash": "13ad23fb4f8e66fcedf8515a408dfd2c",
     "semantic_hash": ""
   },
   "tools/sprites/deoutline.py": {
@@ -14298,9 +14298,9 @@
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
-    "mtime": 1798482357.029773,
-    "seen": 1798482398.7838254,
-    "ast_hash": "79be61cce52df5fdb086e0e09c6ab078",
+    "mtime": 1798483588.3279507,
+    "seen": 1798483677.0154076,
+    "ast_hash": "72eb67f0be0cb9697e204eae77603d9c",
     "semantic_hash": ""
   },
   "tools/migra_npcs.py": {
@@ -14466,9 +14466,9 @@
     "semantic_hash": ""
   },
   "images/pack/pegadas.json": {
-    "mtime": 1798482357.0288906,
-    "seen": 1798482398.705574,
-    "ast_hash": "0fc3e0d3154a08b425812dbc3d881b63",
+    "mtime": 1798482542.6500447,
+    "seen": 1798483676.9324627,
+    "ast_hash": "05026eb1aeeacd45f02a7c8bfa157771",
     "semantic_hash": ""
   },
   "tools/world/pegada.py": {
@@ -39726,9 +39726,9 @@
     "semantic_hash": ""
   },
   "data/quests/agua_acesa.json": {
-    "mtime": 1798467756.8638613,
-    "seen": 1798467784.0240593,
-    "ast_hash": "2009337bee2e2b4abcba036310582175",
+    "mtime": 1798483588.3131845,
+    "seen": 1798483676.9288943,
+    "ast_hash": "29096a801c6d294b8db91bd4e8dfe130",
     "semantic_hash": ""
   },
   "docs/indice/sinonimos.json": {
@@ -40110,9 +40110,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/coordenador.md": {
-    "mtime": 1798482382.108816,
-    "seen": 1798482398.7921762,
-    "ast_hash": "3219e516798437f6c4ecb080506c3363",
+    "mtime": 1798482634.8687608,
+    "seen": 1798483677.025328,
+    "ast_hash": "f90ead58405a47a669ee330fb474f440",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/desempenho.md": {
@@ -40410,9 +40410,9 @@
     "semantic_hash": ""
   },
   "data/quests/pedra_em_branco_nova.json": {
-    "mtime": 1798482357.028221,
-    "seen": 1798482398.7026381,
-    "ast_hash": "92286b1d2c12be7cf3395147f53f0184",
+    "mtime": 1798483588.3141177,
+    "seen": 1798483676.9290063,
+    "ast_hash": "5cfe20416ed6d55fd48f8708a4cdc97d",
     "semantic_hash": ""
   },
   "data/quests/visita_come_primeiro.json": {
@@ -40605,6 +40605,972 @@
     "mtime": 1798481853.0462844,
     "seen": 1798482398.899546,
     "ast_hash": "bff722651577b9c3b2e3f5a75136203f",
+    "semantic_hash": ""
+  },
+  "tools/world/objetos_chao.py": {
+    "mtime": 1798483588.3279507,
+    "seen": 1798483677.0187697,
+    "ast_hash": "a87c15e7a02e5e0cde3a027a1f33c7db",
+    "semantic_hash": ""
+  },
+  "tools/world/objetos_chao_previa.py": {
+    "mtime": 1798483588.3282557,
+    "seen": 1798483677.018772,
+    "ast_hash": "0b417e215d67978102b6f097650fa11a",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/arte_objetos_chao.md": {
+    "mtime": 1798483588.3151844,
+    "seen": 1798483677.0251763,
+    "ast_hash": "79cbdc5d0be0a060918f52ffe81e135a",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/codigo_objetos_chao.md": {
+    "mtime": 1798483588.3151844,
+    "seen": 1798483677.0252533,
+    "ast_hash": "17ddf1fb55611bff0b5a1bd298c90bf8",
+    "semantic_hash": ""
+  },
+  "images/world/chao/brilho.png": {
+    "mtime": 1798483588.3161845,
+    "seen": 1798483677.1797137,
+    "ast_hash": "bef4d249180f05988487166de1f4d511",
+    "semantic_hash": ""
+  },
+  "images/world/chao/caderno.png": {
+    "mtime": 1798483588.3170981,
+    "seen": 1798483677.1797166,
+    "ast_hash": "61d49c8f47c949efa3385df815a35882",
+    "semantic_hash": ""
+  },
+  "images/world/chao/caderno_aberto.png": {
+    "mtime": 1798483588.3171425,
+    "seen": 1798483677.1797185,
+    "ast_hash": "3fb897992cebb75e6ad3f2dce9fb36a1",
+    "semantic_hash": ""
+  },
+  "images/world/chao/caderno_coberto.png": {
+    "mtime": 1798483588.3171856,
+    "seen": 1798483677.1797206,
+    "ast_hash": "d262ff2d0dc1e6f9944a3b6e879fa4c7",
+    "semantic_hash": ""
+  },
+  "images/world/chao/caneca.png": {
+    "mtime": 1798483588.3172293,
+    "seen": 1798483677.1797233,
+    "ast_hash": "7c739a434a101742650fb1b57cdd8261",
+    "semantic_hash": ""
+  },
+  "images/world/chao/carta.png": {
+    "mtime": 1798483588.3172827,
+    "seen": 1798483677.1797254,
+    "ast_hash": "9fe8cc6f15aed55e078a6d960d358d7a",
+    "semantic_hash": ""
+  },
+  "images/world/chao/folha.png": {
+    "mtime": 1798483588.317339,
+    "seen": 1798483677.1797278,
+    "ast_hash": "4a9a1cb7fa996305b86304378c92e97a",
+    "semantic_hash": ""
+  },
+  "images/world/chao/folha_amassada.png": {
+    "mtime": 1798483588.3174021,
+    "seen": 1798483677.1797295,
+    "ast_hash": "003c1f25ec6eaa8d4d17fe0c6912c6ea",
+    "semantic_hash": ""
+  },
+  "images/world/chao/folha_coberta.png": {
+    "mtime": 1798483588.3174756,
+    "seen": 1798483677.179731,
+    "ast_hash": "32a6b70e370f463aee5120b64d6abe3e",
+    "semantic_hash": ""
+  },
+  "images/world/chao/folha_dobrada.png": {
+    "mtime": 1798483588.3175364,
+    "seen": 1798483677.1797328,
+    "ast_hash": "67bd9b8f7cd84664f69670ba12175e24",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/adaga_ferro.png": {
+    "mtime": 1798483588.3176138,
+    "seen": 1798483677.1797342,
+    "ast_hash": "a8b28e3f3eb007f83b09254839c32e80",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/adaga_veneno.png": {
+    "mtime": 1798483588.3176856,
+    "seen": 1798483677.1797361,
+    "ast_hash": "7825ac9d6ee97cd0224e0e2f2847d79d",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/algibeira.png": {
+    "mtime": 1798483588.3177452,
+    "seen": 1798483677.1797385,
+    "ast_hash": "1eab873a0c28c9bc2288eb73c3685fcc",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/ambar.png": {
+    "mtime": 1798483588.3178127,
+    "seen": 1798483677.17974,
+    "ast_hash": "27bf767cccacd0ad4a37aeb95d3be3d4",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/arco_curto.png": {
+    "mtime": 1798483588.3178675,
+    "seen": 1798483677.1797414,
+    "ast_hash": "a55eddbe1285223c8390655f1443ed03",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/arco_elfico.png": {
+    "mtime": 1798483588.3179376,
+    "seen": 1798483677.1797428,
+    "ast_hash": "2c1e6ffd2a3de133bec65824c1aa36f5",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/armadura_ferro.png": {
+    "mtime": 1798483588.3179886,
+    "seen": 1798483677.1797445,
+    "ast_hash": "671c544f344f9dfa151c179ecda9e8ea",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/bife_assado.png": {
+    "mtime": 1798483588.3180537,
+    "seen": 1798483677.179747,
+    "ast_hash": "6eaa2a1d12152fc2f77dbd58eee74ff5",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/bife_cru.png": {
+    "mtime": 1798483588.3181052,
+    "seen": 1798483677.179749,
+    "ast_hash": "6efa54f4a4eb4bffc1f70ce8ce907844",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/bolota.png": {
+    "mtime": 1798483588.3181787,
+    "seen": 1798483677.1797512,
+    "ast_hash": "41b4043f750efea8f494ce41d31138f5",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/bolsa.png": {
+    "mtime": 1798483588.318249,
+    "seen": 1798483677.1797526,
+    "ast_hash": "c1880c9ebdf704c6239c715a1df0bbe0",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/bomba.png": {
+    "mtime": 1798483588.3183098,
+    "seen": 1798483677.1797543,
+    "ast_hash": "0ffaef90082898fa1a4a3015027221cd",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/cajado_carvalho.png": {
+    "mtime": 1798483588.3183706,
+    "seen": 1798483677.1797557,
+    "ast_hash": "f5d311efdefcdb352e4a3de531ede333",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/cajado_cristal.png": {
+    "mtime": 1798483588.3184338,
+    "seen": 1798483677.1797576,
+    "ast_hash": "4507fda2a43df6c26576685d8c84c026",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/caneca_cerveja.png": {
+    "mtime": 1798483588.318478,
+    "seen": 1798483677.1797595,
+    "ast_hash": "0eba662747ab7934dca3ff93f6aa15f7",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/caneca_madeira.png": {
+    "mtime": 1798483588.3185213,
+    "seen": 1798483677.179762,
+    "ast_hash": "fe78464e7191f35ec8e9cf6f06967e47",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/carne_assada.png": {
+    "mtime": 1798483588.3185656,
+    "seen": 1798483677.179764,
+    "ast_hash": "66e53017d5afea4b0b9ec5a1fb3eb994",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/carne_crua.png": {
+    "mtime": 1798483588.3186111,
+    "seen": 1798483677.1797657,
+    "ast_hash": "d75c5f42bbc148c6bc45ecdd2c33397f",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/carta.png": {
+    "mtime": 1798483588.3186538,
+    "seen": 1798483677.1797674,
+    "ast_hash": "f67299ed7765575dc217e1c97545fc04",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/carvao.png": {
+    "mtime": 1798483588.3186955,
+    "seen": 1798483677.1797695,
+    "ast_hash": "3370db4b9bf583da71c564b8475f1974",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/chapeu_mago.png": {
+    "mtime": 1798483588.3187401,
+    "seen": 1798483677.1797712,
+    "ast_hash": "d926a8689cd5339fe82883800d55949a",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/chave_cobre.png": {
+    "mtime": 1798483588.3187828,
+    "seen": 1798483677.1797726,
+    "ast_hash": "53fec3ddcdb32251055edb260c5cfdf5",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/chave_ferro.png": {
+    "mtime": 1798483588.318825,
+    "seen": 1798483677.179774,
+    "ast_hash": "57944ca7d05b91fc650b237939b1fe9e",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/chave_ouro.png": {
+    "mtime": 1798483588.3188684,
+    "seen": 1798483677.1797752,
+    "ast_hash": "61aafa7198b0bed52381ffdda0bad881",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/chave_prata.png": {
+    "mtime": 1798483588.318912,
+    "seen": 1798483677.1797764,
+    "ast_hash": "2ee70d3c50aac3b4470127a92ffb2ad2",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/chifres.png": {
+    "mtime": 1798483588.3189554,
+    "seen": 1798483677.179778,
+    "ast_hash": "01474e65c7b082bf4146df102f8b4dfb",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/cogumelo_azul.png": {
+    "mtime": 1798483588.318999,
+    "seen": 1798483677.1797795,
+    "ast_hash": "84cfa6b3a0b190a8bb41e6a50aa42f66",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/cogumelo_branco.png": {
+    "mtime": 1798483588.3190427,
+    "seen": 1798483677.1797822,
+    "ast_hash": "9da12af39122b7a40d08c7a483377535",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/cogumelo_laranja.png": {
+    "mtime": 1798483588.3190866,
+    "seen": 1798483677.1797848,
+    "ast_hash": "e8dfa4ced21bce3acd31ead9428c17ea",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/cogumelo_marrom.png": {
+    "mtime": 1798483588.3191311,
+    "seen": 1798483677.179786,
+    "ast_hash": "6996afaad3430e7d8d177873075bb252",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/cogumelo_vermelho.png": {
+    "mtime": 1798483588.3191755,
+    "seen": 1798483677.1797872,
+    "ast_hash": "f9b4100a4b4f1c491291bd8e0c1d86a9",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/coracao.png": {
+    "mtime": 1798483588.3192205,
+    "seen": 1798483677.179789,
+    "ast_hash": "0f7a351bb142584439967bc14a6c1125",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/corda.png": {
+    "mtime": 1798483588.3192685,
+    "seen": 1798483677.1797903,
+    "ast_hash": "facc135742a15f8b445d5ea73a98232d",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/couro.png": {
+    "mtime": 1798483588.3193166,
+    "seen": 1798483677.1797922,
+    "ast_hash": "feb84beb3ea69d53ef619c3cdbaa8251",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/coxa_assada.png": {
+    "mtime": 1798483588.3193715,
+    "seen": 1798483677.1797938,
+    "ast_hash": "594791a0339f739543e4d621052bc763",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/coxa_crua.png": {
+    "mtime": 1798483588.319435,
+    "seen": 1798483677.1797957,
+    "ast_hash": "2ccd8b07a3176f387b78d8a96d9cbe14",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/cranio.png": {
+    "mtime": 1798483588.3195043,
+    "seen": 1798483677.1797967,
+    "ast_hash": "114270e76a8fc1c2e6dcf846ed97f7f9",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/cristal.png": {
+    "mtime": 1798483588.3195744,
+    "seen": 1798483677.1797984,
+    "ast_hash": "7d4533f909ef8f808c411f70c5553a76",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/dado.png": {
+    "mtime": 1798483588.3196473,
+    "seen": 1798483677.1797998,
+    "ast_hash": "893c980fa9631c8e6fb5c0a8951e79f3",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/diamante.png": {
+    "mtime": 1798483588.3197198,
+    "seen": 1798483677.1798007,
+    "ast_hash": "58375317bc170e64ac99d023ae0092f7",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/elmo_cavaleiro.png": {
+    "mtime": 1798483588.3197944,
+    "seen": 1798483677.1798027,
+    "ast_hash": "38a295f6755ce1382396860b1fab5633",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/elmo_chifres.png": {
+    "mtime": 1798483588.319868,
+    "seen": 1798483677.1798038,
+    "ast_hash": "e217f5d10f4c8acee16e1b5e87dcf47c",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/elmo_ferro.png": {
+    "mtime": 1798483588.3199456,
+    "seen": 1798483677.1798058,
+    "ast_hash": "7540376e1249e00a498c70b241a48db5",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/elmo_osso.png": {
+    "mtime": 1798483588.3200228,
+    "seen": 1798483677.179807,
+    "ast_hash": "4718beae2eb7b71f9e50e4fb9f95a119",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/erva.png": {
+    "mtime": 1798483588.3200996,
+    "seen": 1798483677.1798081,
+    "ast_hash": "832fb0f4c080acd5b637e7ab208d24bb",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/escudo_ferro.png": {
+    "mtime": 1798483588.3201764,
+    "seen": 1798483677.1798098,
+    "ast_hash": "ddcb785338907a6382cfd88bd119f754",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/escudo_madeira.png": {
+    "mtime": 1798483588.320254,
+    "seen": 1798483677.1798112,
+    "ast_hash": "77b2069898e025628125bc51bc6cf705",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/esmeralda.png": {
+    "mtime": 1798483588.320331,
+    "seen": 1798483677.1798134,
+    "ast_hash": "14e3fc0a7906c7760e2083452cf5066a",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/espada_brasa.png": {
+    "mtime": 1798483588.3204262,
+    "seen": 1798483677.1798148,
+    "ast_hash": "d09095be72c286c44e506aa308a8edac",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/espada_ferro.png": {
+    "mtime": 1798483588.3205092,
+    "seen": 1798483677.1798162,
+    "ast_hash": "6a2b0bc37a488060265cceccbcde32e1",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_ambaro.png": {
+    "mtime": 1798483588.3205853,
+    "seen": 1798483677.179818,
+    "ast_hash": "5aa356872f2e63ae1016f6c7646792db",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_anao.png": {
+    "mtime": 1798483588.3206644,
+    "seen": 1798483677.1798193,
+    "ast_hash": "8b3d2b8976ff3a48a5bd0e43501b4107",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_aurino.png": {
+    "mtime": 1798483588.3207424,
+    "seen": 1798483677.179821,
+    "ast_hash": "fac32b2e3425da5b9fb9fe69a686eb43",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_brennan.png": {
+    "mtime": 1798483588.3208168,
+    "seen": 1798483677.1798227,
+    "ast_hash": "b7a4a4c194a04a4871386a3c2925f4dd",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_cauri.png": {
+    "mtime": 1798483588.3208928,
+    "seen": 1798483677.1798248,
+    "ast_hash": "ea8d22d8f221ba3c4a5ee98fe6f32547",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_cinzento.png": {
+    "mtime": 1798483588.3209703,
+    "seen": 1798483677.1798265,
+    "ast_hash": "a1042770ed2c265752823d59a4567cb6",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_dragon.png": {
+    "mtime": 1798483588.3210506,
+    "seen": 1798483677.1798277,
+    "ast_hash": "7fdecabf2e54a3d4c6324ce87bad2d42",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_dude.png": {
+    "mtime": 1798483588.3211224,
+    "seen": 1798483677.179829,
+    "ast_hash": "d24f160a5ab3472fd8a8ce3bfd139ab9",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_fairy.png": {
+    "mtime": 1798483588.3211973,
+    "seen": 1798483677.1798308,
+    "ast_hash": "4776c43aa3fb54cbc6702d2ec8b1e2ae",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_ferano.png": {
+    "mtime": 1798483588.3212662,
+    "seen": 1798483677.1798322,
+    "ast_hash": "976401e80df71bcec9e0a56790b4b96e",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_ferrugem.png": {
+    "mtime": 1798483588.3213446,
+    "seen": 1798483677.1798337,
+    "ast_hash": "1d8509dc8913e4482fd3ae2ecccdaadf",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_glaciani.png": {
+    "mtime": 1798483588.3214293,
+    "seen": 1798483677.179835,
+    "ast_hash": "39ca65b3e581ab43548b66126c4dec86",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_ignari.png": {
+    "mtime": 1798483588.3215082,
+    "seen": 1798483677.1798368,
+    "ast_hash": "d9bfa1207746628b02c4e96d8ea9a553",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_lunari.png": {
+    "mtime": 1798483588.3216014,
+    "seen": 1798483677.179838,
+    "ast_hash": "b8a08102e049f51ca1467fdbbe4ce52b",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_mage.png": {
+    "mtime": 1798483588.321688,
+    "seen": 1798483677.1798394,
+    "ast_hash": "e4e0df240c37804925cb7f218096fecc",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_marechal.png": {
+    "mtime": 1798483588.321768,
+    "seen": 1798483677.1798408,
+    "ast_hash": "9c91c3c64eee75f03d772c53231cb494",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_musgari.png": {
+    "mtime": 1798483588.321841,
+    "seen": 1798483677.179842,
+    "ast_hash": "7413a3077c2a17dad32dd0eed9aa52b1",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_pedrino.png": {
+    "mtime": 1798483588.3219166,
+    "seen": 1798483677.1798437,
+    "ast_hash": "35064b40dff02ea6057c3fd70cd822ca",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_ribeirino.png": {
+    "mtime": 1798483588.3219914,
+    "seen": 1798483677.179845,
+    "ast_hash": "dd4408542b81f05d3be17c8832aa1c54",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_salino.png": {
+    "mtime": 1798483588.3220663,
+    "seen": 1798483677.179847,
+    "ast_hash": "7c58f40562c41350fcb33c9748e91b74",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_sibilantes.png": {
+    "mtime": 1798483588.3221433,
+    "seen": 1798483677.1798484,
+    "ast_hash": "a485bbbbd045ca9b0592a437f0d3abe9",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_umbrali.png": {
+    "mtime": 1798483588.3222787,
+    "seen": 1798483677.17985,
+    "ast_hash": "f310ef600158eaeaa69061de81eca1f4",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_velados.png": {
+    "mtime": 1798483588.3223567,
+    "seen": 1798483677.1798515,
+    "ast_hash": "c03b5ddf81da6cfbbb66bf46b64d1441",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_verdanos.png": {
+    "mtime": 1798483588.3224337,
+    "seen": 1798483677.1798525,
+    "ast_hash": "5a5f118136c551ca80a76730941406e2",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/especial_vultari.png": {
+    "mtime": 1798483588.322499,
+    "seen": 1798483677.179854,
+    "ast_hash": "c4c40172d8872f43512bd2643be5a209",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/fatia_queijo.png": {
+    "mtime": 1798483588.322546,
+    "seen": 1798483677.1798553,
+    "ast_hash": "cef50863fd0a9a46b4e05a061e7bf787",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/flor_brasa.png": {
+    "mtime": 1798483588.3225925,
+    "seen": 1798483677.1798568,
+    "ast_hash": "c33ee845aebbbfa947c3f87b04043654",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/folha_seca.png": {
+    "mtime": 1798483588.3226402,
+    "seen": 1798483677.1798582,
+    "ast_hash": "7612b9cb1bfd4f05971131f5e207c9fd",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/frango_assado.png": {
+    "mtime": 1798483588.3226998,
+    "seen": 1798483677.1798594,
+    "ast_hash": "9b4d0acb4c8a68773fd85415648b8f13",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/frango_cru.png": {
+    "mtime": 1798483588.3227715,
+    "seen": 1798483677.1798608,
+    "ast_hash": "13116a746f04793659cb57480d5324ad",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/fungo.png": {
+    "mtime": 1798483588.3228471,
+    "seen": 1798483677.179862,
+    "ast_hash": "1a56febe0a5c2a36a1ecd724ec6172ff",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/gibao_couro.png": {
+    "mtime": 1798483588.3229277,
+    "seen": 1798483677.1798632,
+    "ast_hash": "2d87e5396ec10c50ec40c404bdaf3c46",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/gosma.png": {
+    "mtime": 1798483588.3230038,
+    "seen": 1798483677.179865,
+    "ast_hash": "6aa581b1d36cfd9c6a8df002f6e400d2",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/graveto.png": {
+    "mtime": 1798483588.3230789,
+    "seen": 1798483677.179866,
+    "ast_hash": "7e7c98c3870604069b47f4b5ffadf632",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/grimorio_agua.png": {
+    "mtime": 1798483588.3231528,
+    "seen": 1798483677.1798675,
+    "ast_hash": "606005d6b2849d8f8dc9b55d35f64100",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/grimorio_agua_vinhas.png": {
+    "mtime": 1798483588.3232281,
+    "seen": 1798483677.179869,
+    "ast_hash": "70fd46346e69f498c0288f0a20bdc6a4",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/grimorio_ar.png": {
+    "mtime": 1798483588.3233006,
+    "seen": 1798483677.1798701,
+    "ast_hash": "19cb724ad08e87ea60db9f9f164f6d90",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/grimorio_ar_vinhas.png": {
+    "mtime": 1798483588.3233585,
+    "seen": 1798483677.1798723,
+    "ast_hash": "f0c291d20cd7cfbc4a42f38113fbf338",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/grimorio_fogo.png": {
+    "mtime": 1798483588.3234324,
+    "seen": 1798483677.1798747,
+    "ast_hash": "372104a8c6fdd7a5c24574d815a3af8d",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/grimorio_fogo_vinhas.png": {
+    "mtime": 1798483588.323492,
+    "seen": 1798483677.1798759,
+    "ast_hash": "219d6747f9dfccd316d4c75a5c451655",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/grimorio_sombra.png": {
+    "mtime": 1798483588.3235373,
+    "seen": 1798483677.1798773,
+    "ast_hash": "be76b57a3fce48d00fe164e3d0c47e4b",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/grimorio_sombra_vinhas.png": {
+    "mtime": 1798483588.3235948,
+    "seen": 1798483677.1798797,
+    "ast_hash": "05c769ad2a96138694c8c12023cfd157",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/grimorio_terra.png": {
+    "mtime": 1798483588.32366,
+    "seen": 1798483677.1798809,
+    "ast_hash": "cd9202e0d15b598dc9d6c9637c292748",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/grimorio_terra_vinhas.png": {
+    "mtime": 1798483588.3237221,
+    "seen": 1798483677.1798825,
+    "ast_hash": "6b97047db9d21786f7d217c1ddb7fc8d",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/la.png": {
+    "mtime": 1798483588.3237908,
+    "seen": 1798483677.179884,
+    "ast_hash": "abb92377cc245e21dc5a1109784c3a11",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/life_potion.png": {
+    "mtime": 1798483588.3238513,
+    "seen": 1798483677.1798866,
+    "ast_hash": "c4bad347ea5cf3366d90b95d34b272a1",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/lingote_cobre.png": {
+    "mtime": 1798483588.323915,
+    "seen": 1798483677.1798885,
+    "ast_hash": "c97a239d346a52de1eacd9782aca3d1e",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/lingote_ferro.png": {
+    "mtime": 1798483588.3239746,
+    "seen": 1798483677.17989,
+    "ast_hash": "ff43106aee85eff2443ff82c771cb723",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/lingote_ouro.png": {
+    "mtime": 1798483588.3240383,
+    "seen": 1798483677.179891,
+    "ast_hash": "c87d00237c49db5618f971767e252749",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/lingote_prata.png": {
+    "mtime": 1798483588.324102,
+    "seen": 1798483677.1798925,
+    "ast_hash": "081aee6e4b13093544670c837a0adb67",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/livro.png": {
+    "mtime": 1798483588.3241663,
+    "seen": 1798483677.1798947,
+    "ast_hash": "2620122f977edb70685e680d2e661bf2",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/maca.png": {
+    "mtime": 1798483588.3242307,
+    "seen": 1798483677.179896,
+    "ast_hash": "31e4f8f01199b0947b4d9d679b338b24",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/machado.png": {
+    "mtime": 1798483588.3242939,
+    "seen": 1798483677.1798973,
+    "ast_hash": "4017c9800def5991902e15fd98b9abae",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/machado_lenhador.png": {
+    "mtime": 1798483588.3243644,
+    "seen": 1798483677.1798997,
+    "ast_hash": "ea9f572fff186f77ad5ca2fbd7001aeb",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/mandragora.png": {
+    "mtime": 1798483588.32446,
+    "seen": 1798483677.1799011,
+    "ast_hash": "ae3ddbe8330f917e0c841e6dfd5e3423",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/mapa.png": {
+    "mtime": 1798483588.3245373,
+    "seen": 1798483677.179903,
+    "ast_hash": "43f138bf430b58e198fe701cb4d619c1",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/minerio_cobre.png": {
+    "mtime": 1798483588.3246124,
+    "seen": 1798483677.1799042,
+    "ast_hash": "cd3f37a6ad1fb150f8274eaa8cc5bc4a",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/minerio_ferro.png": {
+    "mtime": 1798483588.3246863,
+    "seen": 1798483677.1799064,
+    "ast_hash": "7799ad04c7d082331fedccb411154791",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/minerio_ouro.png": {
+    "mtime": 1798483588.3247585,
+    "seen": 1798483677.1799085,
+    "ast_hash": "8e87b5fe78a54125e07774e746f5cdb2",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/minerio_pedra.png": {
+    "mtime": 1798483588.3248491,
+    "seen": 1798483677.179911,
+    "ast_hash": "e6c53ba4f9f26dec84cf50bf4443d92b",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/mochila.png": {
+    "mtime": 1798483588.3249536,
+    "seen": 1798483677.1799126,
+    "ast_hash": "55d40df8e28f1e69e2fc00057dfc7d8d",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/moeda_cobre.png": {
+    "mtime": 1798483588.3250408,
+    "seen": 1798483677.179914,
+    "ast_hash": "c833f1592b6eeecae76c1e08bda70586",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/moeda_ferro.png": {
+    "mtime": 1798483588.3251245,
+    "seen": 1798483677.1799152,
+    "ast_hash": "46f717950d45d28dbb77cf895775566f",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/moeda_ouro.png": {
+    "mtime": 1798483588.3252068,
+    "seen": 1798483677.1799166,
+    "ast_hash": "ef7ea8deedae8ff997a90de45b8c5d9c",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/moeda_prata.png": {
+    "mtime": 1798483588.3252716,
+    "seen": 1798483677.179918,
+    "ast_hash": "32862a081a4d6de0bc561a3916cf04f0",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/nabo.png": {
+    "mtime": 1798483588.3253417,
+    "seen": 1798483677.1799192,
+    "ast_hash": "304dc2e6b0cc4fe7e7d99152fbdfec8b",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/osso.png": {
+    "mtime": 1798483588.3254292,
+    "seen": 1798483677.1799207,
+    "ast_hash": "4c6f8bc793e306cdcde9dd7b1553566d",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/ovo.png": {
+    "mtime": 1798483588.3255067,
+    "seen": 1798483677.1799226,
+    "ast_hash": "4bde72a78c878444186780435b31de63",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/ovo_branco.png": {
+    "mtime": 1798483588.32558,
+    "seen": 1798483677.1799242,
+    "ast_hash": "964cae05fa595e5746a4967bdb840729",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/pao.png": {
+    "mtime": 1798483588.325654,
+    "seen": 1798483677.1799254,
+    "ast_hash": "2eed786dd17ee6358720a602ab9ece9e",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/papel.png": {
+    "mtime": 1798483588.3257394,
+    "seen": 1798483677.1799269,
+    "ast_hash": "d31a101649f856a3f9ded6cab9b35273",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/pedra.png": {
+    "mtime": 1798483588.3258278,
+    "seen": 1798483677.1799283,
+    "ast_hash": "2d74d9f5efa9d0be171ccba19e991cb3",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/peixe.png": {
+    "mtime": 1798483588.3259115,
+    "seen": 1798483677.1799302,
+    "ast_hash": "08780f781dff8fd0a6fe9610f4724b71",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/peixe_assado.png": {
+    "mtime": 1798483588.325992,
+    "seen": 1798483677.1799324,
+    "ast_hash": "e735820df5f8d73fb6baf6c45410e3bc",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/pena.png": {
+    "mtime": 1798483588.326081,
+    "seen": 1798483677.179934,
+    "ast_hash": "b25519dad61565c4abafacb51dcf3a2c",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/pergaminho.png": {
+    "mtime": 1798483588.3261766,
+    "seen": 1798483677.1799357,
+    "ast_hash": "00a96b81041f550081e6cba426674bdb",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/pergaminho_azul.png": {
+    "mtime": 1798483588.3262565,
+    "seen": 1798483677.1799378,
+    "ast_hash": "540b48ee68cec8ec111b8944b676db26",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/pergaminho_selado.png": {
+    "mtime": 1798483588.3263357,
+    "seen": 1798483677.1799395,
+    "ast_hash": "e191deb82fd6d69ec2ea45a227c919d5",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/pilao.png": {
+    "mtime": 1798483588.3264246,
+    "seen": 1798483677.1799414,
+    "ast_hash": "e51e3b994d3652db7e7990260ee51376",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/pinha.png": {
+    "mtime": 1798483588.326507,
+    "seen": 1798483677.1799428,
+    "ast_hash": "eb9a26c72f838f2ad1a19995667ca7f3",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/pocao_azul.png": {
+    "mtime": 1798483588.326589,
+    "seen": 1798483677.1799445,
+    "ast_hash": "5ece8b3f87dc473d0781fee08ca960f1",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/punho.png": {
+    "mtime": 1798483588.3266678,
+    "seen": 1798483677.1799462,
+    "ast_hash": "c3453eefbeba3b0a88fb680d88ae2d63",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/queijo.png": {
+    "mtime": 1798483588.326747,
+    "seen": 1798483677.1799483,
+    "ast_hash": "c838519f7a35ad2c56184d55e8034803",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/rubi.png": {
+    "mtime": 1798483588.3268282,
+    "seen": 1798483677.17995,
+    "ast_hash": "a71b3ff3723371bb7b2827bb4c1458a8",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/saco_farinha.png": {
+    "mtime": 1798483588.3269114,
+    "seen": 1798483677.1799514,
+    "ast_hash": "777ce44065c33c5929530879814b8574",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/tabua.png": {
+    "mtime": 1798483588.3269928,
+    "seen": 1798483677.1799526,
+    "ast_hash": "a7d3eaad3a7151e1d201d41b0d6f3b01",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/tecido.png": {
+    "mtime": 1798483588.3270736,
+    "seen": 1798483677.1799548,
+    "ast_hash": "40fa2f5f27fcc8b0b43f9cb332786598",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/tecido_vermelho.png": {
+    "mtime": 1798483588.327155,
+    "seen": 1798483677.1799567,
+    "ast_hash": "8b9a935c4433fdc48787208778a564b9",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/tenaz.png": {
+    "mtime": 1798483588.327247,
+    "seen": 1798483677.179958,
+    "ast_hash": "78c4c8b8d30d850e7538ebbc5ca1bf89",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/tocha.png": {
+    "mtime": 1798483588.327338,
+    "seen": 1798483677.1799593,
+    "ast_hash": "2fb039b4b3c14d94664c4042f699f8d4",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/tora.png": {
+    "mtime": 1798483588.3274374,
+    "seen": 1798483677.1799607,
+    "ast_hash": "8574b552714d17c80333b0f8d4fc6043",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/trigo.png": {
+    "mtime": 1798483588.3275192,
+    "seen": 1798483677.1799624,
+    "ast_hash": "2b76767dff3e7e03e315918db84797a3",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/trouxa.png": {
+    "mtime": 1798483588.3275964,
+    "seen": 1798483677.17997,
+    "ast_hash": "abac879e1b71d6292e96860f428f080c",
+    "semantic_hash": ""
+  },
+  "images/world/chao/itens/velas.png": {
+    "mtime": 1798483588.3276956,
+    "seen": 1798483677.179972,
+    "ast_hash": "d7fd56c4dd74a89983b17005d95522b0",
+    "semantic_hash": ""
+  },
+  "images/world/chao/tabua_baixada_ravendell.png": {
+    "mtime": 1798483588.327737,
+    "seen": 1798483677.1799734,
+    "ast_hash": "77a5d6a09fa65657f1ccd062dbf71d7a",
+    "semantic_hash": ""
+  },
+  "images/world/chao/tabua_solta_ravendell.png": {
+    "mtime": 1798483588.3278456,
+    "seen": 1798483677.1799746,
+    "ast_hash": "a8b6e1c086d2f868e878c10b04a242a8",
+    "semantic_hash": ""
+  },
+  "images/world/chao/trouxa.png": {
+    "mtime": 1798483588.3279164,
+    "seen": 1798483677.1799762,
+    "ast_hash": "e2a5f8a85a800f109851a151e56bf42b",
     "semantic_hash": ""
   }
 }

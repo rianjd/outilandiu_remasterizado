@@ -45,6 +45,7 @@ func _ready() -> void:
 	await _ferido()
 	await _dinheiro()
 	await _prazos()
+	await _chao()
 	await _save_antigo()
 	print("COVA ", ok, " OK ", fail, " FAIL")
 	get_tree().quit(1 if fail else 0)
@@ -303,8 +304,15 @@ func _quarto() -> void:
 	player.global_position = p.global_position + Vector2(0, 14)
 	await _pausa(0.6)
 	_check("dá para alcançar a tábua", p.can_interact(player) and player.global_position.distance_to(p.global_position) <= 40.0, player.global_position.distance_to(p.global_position))
+	_check("por ler, a carta é a tábua solta", _peca(p) == "tabua_solta_ravendell" and p._spr.scale == Vector2.ONE, _peca(p))
+	_check("a peça fica por baixo de quem pisa", p.y_sort_enabled and p._spr.global_position.y <= p.global_position.y - p._spr.texture.get_height(), p._spr.position)
+	_check("o brilho pisca com o jogador perto", p.pisca(), player.global_position.distance_to(p.global_position))
+	player.global_position = p.global_position + Vector2(0, 130)
+	_check("e não pisca de longe", not p.pisca())
+	player.global_position = p.global_position + Vector2(0, 14)
 	p.interact(player)
 	await _pausa(0.6)
+	_check("lida, a tábua abaixa e não brilha mais", _peca(p) == "tabua_baixada_ravendell" and p._brilho == null and not p.pisca(), _peca(p))
 	_check("a carta ensina e dá as 30 moedas", GameData.knows.has("ivo_carta") and player.money == dinheiro + 30, [player.money, dinheiro])
 	get_tree().paused = false
 	for n in get_tree().root.find_children("*", "NoteView", true, false):
@@ -312,6 +320,41 @@ func _quarto() -> void:
 	await _pausa(0.5)
 	await world.exit_building()
 	await _pausa(1.0)
+	SaveManager.save_game(player)
+	await _recarrega()
+	await world.enter_building(bid)
+	await _pausa(1.5)
+	p = _ponto("carta_ivo")
+	_check("salvo e carregado, a tábua continua baixada", p != null and _peca(p) == "tabua_baixada_ravendell" and p._brilho == null, _peca(p) if p else null)
+	await world.exit_building()
+	await _pausa(1.0)
+
+func _peca(p: QuestInteract) -> String:
+	return p._spr.texture.resource_path.get_file().get_basename() if p._spr.texture else ""
+
+# peças de chão: nota que não é papel fica sem desenho; item caído parado, 1 px de arte = 1 px do mundo
+func _chao() -> void:
+	await _comeca()
+	var vistas := {}
+	for caso in [{"id": "corredor", "kind": "note", "icon": ""}, {"id": "sem_desenho", "kind": "note"}]:
+		var n := QuestInteract.new()
+		n.spec = caso
+		world.add_child(n)
+		vistas[caso.id] = _peca(n)
+		n.queue_free()
+	_check("nota que não é papel não mostra papel; a sem desenho mostra a folha", vistas == {"corredor": "", "sem_desenho": "folha"}, vistas)
+	var onde := campo() + Vector2(200, 0)
+	Drops.no_chao(world, onde, [[ItemConfig.ID.WOOD, 1], [ItemConfig.ID.IRON_SWORD, 1], [ItemConfig.ID.FLOR_BRASA, 1]])
+	await _pausa(0.3)
+	var caidos := world.get_children().filter(func(c): return "item_id" in c and "qtd" in c)
+	var desenhos := func(): return caidos.map(func(d):
+		var sp: Sprite2D = d.find_children("*", "Sprite2D", false, false)[0]
+		return [sp.texture.resource_path.get_base_dir().get_file(), sp.position, sp.offset, sp.scale])
+	var antes: Array = desenhos.call()
+	await _pausa(0.9)
+	_check("item caído usa a peça de chão, parado e em escala 1", caidos.size() == 3 and antes == desenhos.call() and antes.all(func(x): return x[0] == "itens" and x[3] == Vector2.ONE), antes)
+	for d in caidos:
+		d.queue_free()
 
 func _dias(horas: float) -> void:
 	var dn = world.day_night       # o relógio anda dali, sem pulo: o prazo é em horas

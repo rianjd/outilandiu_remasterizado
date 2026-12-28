@@ -94,6 +94,7 @@ const SLOTS := ["weapon", "armor", "helmet", "shield"]
 const SLOT_NAMES := {"weapon": "Arma", "armor": "Armadura", "helmet": "Capacete", "shield": "Escudo"}
 # Ícones de itens comuns: images/items/icons/ (tools/ui/pack_icons.py) — 84 prontos para usar
 const EQUIP_ICONS := "res://images/items/equip/"
+const CHAO := "res://images/world/chao/"      # peças soltas no chão (tools/world/objetos_chao.py)
 
 # Tipos de arma: cada um tem a sua animação de ataque no corpo e, se o braço muda
 # para segurar, a sua pose ("hold", ver hold_pose)
@@ -226,6 +227,10 @@ static func get_icon(id: int) -> String:
 		return EQUIP_ICONS + it.art + ".png"
 	var path := str(it.get("icon", ""))
 	return path if path == "" or ResourceLoader.exists(path) else MISSING_ICON
+
+# A peça de chão de um ícone: uma por item, com o mesmo nome do ícone
+static func chao_do_item(icone: String) -> String:
+	return CHAO + "itens/" + icone.get_file()
 
 # Quanto a comida enche a barra de fome (0 = não se come) e o que vira assada (0 = não assa)
 static func fome(id: int) -> float:

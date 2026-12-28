@@ -12,10 +12,13 @@ const REACH := 40.0
 var qs: Node
 var qid := ""
 var spec: Dictionary = {}
-const NOTE_ICON := "papel"
+const NOTE_ICON := "folha"    # nota sem desenho; "icon" no JSON escolhe outra peça, "" é o que não é papel
 const LISTEN := 120.0   # quem se afasta mais que isso deixa de ouvir: a legenda para
+const BRILHO_PERTO := 120.0
+const BRILHO_QUADROS := 5
 var _spr: Sprite2D
 var _body: StaticBody2D
+var _brilho: Sprite2D      # o "olhe aqui" raro de peça de chão ainda não usada
 
 func _ready() -> void:
 	add_to_group("interactables")
@@ -38,17 +41,20 @@ func _refresh() -> void:
 		return
 	# depois de usado: "after" se houver, senão continua como estava
 	var path := str(spec.get("after", spec.get("sprite", "")) if done() else spec.get("sprite", ""))
-	var icon := path == ""
-	if icon:
-		# sem desenho próprio: bilhete/caderno usa o ícone do inventário (como item
-		# no chão, 16 px); "icon" no JSON escolhe outro, "" deixa invisível
+	if path == "":
+		# sem desenho próprio: peça de chão, pelo nome; se não houver, a do item com esse ícone
 		var name := str(spec.get("icon", NOTE_ICON if is_note() else ""))
-		path = "res://images/items/icons/%s.png" % name if name != "" else ""
+		if name != "":
+			path = ItemConfig.CHAO + name + ".png"
+			if not ResourceLoader.exists(path):
+				path = ItemConfig.chao_do_item(name + ".png")
 	_spr.texture = load(path) if path != "" and ResourceLoader.exists(path) else null
-	_spr.scale = Vector2.ONE * (16.0 / _spr.texture.get_width()) if icon and _spr.texture else Vector2.ONE
-	if _spr.texture:
-		_spr.offset = Vector2(0, 4.0 - _spr.texture.get_height() / 2.0)   # base do desenho no ponto
+	if _spr.texture:     # base do desenho no ponto, em pixel inteiro
+		_spr.centered = false
+		_spr.offset = Vector2(-int(_spr.texture.get_width() / 2.0), 4 - _spr.texture.get_height())
+		Drops.deita(self, _spr, path.begins_with(ItemConfig.CHAO))
 	_spr.visible = done() or _vale()
+	_liga_brilho(not done() and path.begins_with(ItemConfig.CHAO) and _spr.texture != null)
 	var solid := bool(spec.get("solid_after", spec.get("solid", false)) if done() else spec.get("solid", false))
 	if solid and _body == null:
 		_body = StaticBody2D.new()
@@ -62,15 +68,59 @@ func _refresh() -> void:
 		_body.queue_free()
 		_body = null
 
+# Brilho: só um Timer até a hora de piscar; longe do jogador nada roda por quadro
+func _liga_brilho(on: bool) -> void:
+	if not on:
+		if _brilho:
+			_brilho.queue_free()
+			_brilho = null
+		return
+	if _brilho == null:
+		_brilho = Sprite2D.new()
+		_brilho.texture = load(ItemConfig.CHAO + "brilho.png")
+		_brilho.hframes = BRILHO_QUADROS
+		_brilho.visible = false
+		var hora := Timer.new()
+		hora.one_shot = true
+		hora.autostart = true
+		hora.wait_time = _espera()
+		hora.timeout.connect(func():
+			pisca()
+			hora.start(_espera()))
+		_brilho.add_child(hora)
+		add_child(_brilho)
+	# no canto de cima da peça
+	_brilho.position = _spr.position + _spr.offset + Vector2(_spr.texture.get_width() - 4, 1)
+
+func _espera() -> float:
+	return randf_range(6.0, 9.0)
+
+# uma piscada, se o jogador está perto e o ponto ainda serve; devolve se piscou
+func pisca() -> bool:
+	var p := get_tree().get_first_node_in_group("player") as Node2D
+	if _brilho == null or p == null or not _serve() or p.global_position.distance_to(global_position) >= BRILHO_PERTO:
+		return false
+	var tw := _brilho.create_tween()
+	_brilho.frame = 0
+	_brilho.show()
+	for f in range(1, BRILHO_QUADROS):
+		tw.tween_callback(_brilho.set_frame.bind(f)).set_delay(0.08)
+	tw.tween_callback(_brilho.hide).set_delay(0.08)
+	return true
+
+# está ali e a missão dele aceita mexer nele agora
+func _serve() -> bool:
+	if not _vale():
+		return false
+	return not (qs and str(spec.get("while", "active")) == "active" and qs.status(qid) != "active")
+
 func interact_label() -> String:
 	return str(spec.get("label", "Interagir"))
 
 func can_interact(player: Node2D) -> bool:
 	if done() and bool(spec.get("once", not is_note())):
 		return false
-	if not _vale():
-		return false
-	if qs and str(spec.get("while", "active")) == "active" and qs.status(qid) != "active":
+	if not _serve():
 		return false
 	return player.global_position.distance_to(global_position) <= float(spec.get("reach", REACH))
 
@@ -130,6 +180,7 @@ func _read(player: Node2D) -> void:
 	if done():
 		return
 	spec["done"] = true
+	_refresh()     # "after" e o fim do brilho valem para nota também
 	if spec.has("fact") and qs and qs.npcs:
 		qs.npcs.learn(str(spec.fact))
 	if spec.has("think") and player.has_method("think"):

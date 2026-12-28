@@ -46,6 +46,14 @@ static func cai(desenho: String, queimado := false, veste: Array = []) -> Array:
 	var teto := int(dados()["max_gente" if dono(desenho).get("gente", false) else "max"])
 	return sorteia(desenho, queimado, veste).slice(0, teto)
 
+# Peça deitada no chão fica por baixo de quem pisa: na ordem por y ela vale pela
+# borda de cima, não pela base. O desenho não sai do lugar.
+static func deita(no: Node2D, sprite: Sprite2D, deitada := true) -> void:
+	var fundo := sprite.texture.get_height() + 4.0 if deitada else 0.0
+	no.y_sort_enabled = deitada
+	sprite.position.y = -fundo
+	sprite.offset.y += fundo
+
 # de = id do morador que deixou (pegar é roubo se alguém vê)
 static func no_chao(world: Node, pos: Vector2, coisas: Array, de := "") -> void:
 	for i in coisas.size():

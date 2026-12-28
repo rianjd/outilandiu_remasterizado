@@ -38,7 +38,7 @@ func _ready() -> void:
 	var tw2 := create_tween().set_loops()
 	tw2.tween_property(glow, "modulate:a", 0.4, 1.0)
 	tw2.tween_property(glow, "modulate:a", 1.0, 1.0)
-	body_entered.connect(_on_body_entered)
+	body_entered.connect(_on_body_entered, CONNECT_DEFERRED)     # pegar troca o corpo do jogador: fora do passo da física
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player and not body.is_dead:

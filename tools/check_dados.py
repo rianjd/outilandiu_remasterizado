@@ -493,6 +493,26 @@ def drops():
             acha("dono que não existe" if x not in jogo else "dono marcado como falta já está no jogo", "drops", x)
 
 
+def chao():
+    """todo item caído e todo ponto de missão com "icon" tem peça de chão (tools/world/objetos_chao.py)"""
+    def tem(*p):
+        return os.path.exists(os.path.join(ROOT, "images/world/chao", *p))
+    src = fonte("configs/ItemConfig.gd")
+    icones = [os.path.basename(p) for p in re.findall(r'"icon": "res://([^"]+)"', src)] + [a + ".png" for a in re.findall(r'"art": "(\w+)"', src)]
+    for n in sorted(set(icones)):
+        if not tem("itens", n):
+            acha("item sem peça de chão", "ItemConfig", n)
+    def anda(o, onde):
+        if isinstance(o, dict):
+            n = o.get("icon")
+            if n and not tem(n + ".png") and not tem("itens", n + ".png"):
+                acha("ponto de missão sem peça de chão", onde, n)
+        for v in (o.values() if isinstance(o, dict) else o if isinstance(o, list) else []):
+            anda(v, onde)
+    for i, q in MISSOES.items():
+        anda(q, i)
+
+
 def mapa():
     if "--mapa" in sys.argv:
         import check_places
@@ -500,7 +520,7 @@ def mapa():
 
 
 def main():
-    for parte in (ids, campos, gente, casas, condicoes, missoes, mundo, povos, cores, falas, drops, mapa):
+    for parte in (ids, campos, gente, casas, condicoes, missoes, mundo, povos, cores, falas, drops, chao, mapa):
         try:
             parte()
         except (KeyError, TypeError, ValueError, AttributeError) as e:      # o dado está tão errado que a conferência não anda

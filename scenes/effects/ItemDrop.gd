@@ -11,17 +11,17 @@ var de := ""                  # morador morto que largou isto (NpcManager.saque)
 
 func _ready() -> void:
 	var icon_path := ItemConfig.get_icon(item_id)
-	if icon_path != "" and ResourceLoader.exists(icon_path):
+	var path := ItemConfig.chao_do_item(icon_path)
+	if icon_path != "" and ResourceLoader.exists(path):     # parado, 1 px de arte = 1 px do mundo
 		var sprite := Sprite2D.new()
-		sprite.texture = load(icon_path)
-		sprite.scale = Vector2.ONE * (16.0 / sprite.texture.get_width())   # ícones de tamanhos variados
+		sprite.texture = load(path)
+		sprite.centered = false
+		sprite.offset = -(sprite.texture.get_size() / 2.0).floor()
 		add_child(sprite)
-		var tw := create_tween().set_loops()
-		tw.tween_property(sprite, "position:y", -3.0, 0.6).set_trans(Tween.TRANS_SINE)
-		tw.tween_property(sprite, "position:y", 0.0, 0.6).set_trans(Tween.TRANS_SINE)
+		Drops.deita(self, sprite)
 
 	if de == "":
-		body_entered.connect(_on_body_entered)
+		body_entered.connect(_on_body_entered, CONNECT_DEFERRED)     # pegar troca o corpo do jogador: fora do passo da física
 	else:
 		add_to_group("interactables")
 	get_tree().create_timer(LIFETIME).timeout.connect(queue_free)

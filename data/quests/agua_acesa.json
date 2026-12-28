@@ -46,7 +46,7 @@
      {
       "id": "pote_margem",
       "label": "Olhar o pote",
-      "icon": "caneca_madeira",
+      "icon": "caneca",
       "think": "Cheio até a boca, e tampado com folha. Quem tampa água de rio?",
       "at": "azhara",
       "off": [

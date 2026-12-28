@@ -176,6 +176,7 @@
         "interact": [
           {
             "id": "diario_mira",
+            "icon": "caderno_aberto",
             "kind": "note",
             "label": "Ler",
             "building": "home:estudiosa",
@@ -610,6 +611,7 @@
         "interact": [
           {
             "id": "placa_fenda",
+            "icon": "",
             "kind": "note",
             "label": "Ler inscrição",
             "place": "camara",

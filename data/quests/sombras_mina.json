@@ -317,6 +317,7 @@
           },
           {
             "id": "bilhete_mina",
+            "icon": "folha_coberta",
             "kind": "note",
             "label": "Ler",
             "at": "mina_velha",
@@ -348,7 +349,7 @@
                 "suspeita": 2
               }
             },
-            "icon": "livro"
+            "icon": "caderno"
           }
         ]
       },
@@ -725,6 +726,7 @@
         "interact": [
           {
             "id": "corredor",
+            "icon": "",
             "kind": "note",
             "label": "Seguir o corredor",
             "title": "O corredor antigo",
