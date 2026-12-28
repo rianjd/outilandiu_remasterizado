@@ -14,6 +14,15 @@ CHAO = Image.open(os.path.join(ROOT, "images/TilesetGrass/biomes_world.png")).co
 BIOMAS = ["grass", "forest", "meadow", "darkwood", "cursed", "hills", "redland", "desert", "ash", "lava", "rock", "snow", "swamp", "peak"]
 
 
+def fonte(tam):
+    """Arial na casa (Windows); no Linux, a que tiver no lugar dela."""
+    for n in ("arialbd.ttf", "LiberationSans-Bold.ttf", "DejaVuSans-Bold.ttf"):
+        try:
+            return ImageFont.truetype(n, tam)
+        except OSError:
+            pass
+
+
 def chao(bioma, w, h):
     i = BIOMAS.index(bioma)
     c = CHAO.crop((i % 4 * 512, i // 4 * 512, i % 4 * 512 + 512, i // 4 * 512 + 512))
@@ -55,7 +64,7 @@ def cola(fundo, s, x, y, sombra=True, voa=0):
 
 
 def letreiro(im, x, y, texto, tam=26, cor=(250, 244, 226)):
-    d, f = ImageDraw.Draw(im), ImageFont.truetype("arialbd.ttf", tam)
+    d, f = ImageDraw.Draw(im), fonte(tam)
     d.text((x + 2, y + 2), texto, (36, 40, 30), f, anchor="ma")
     d.text((x, y), texto, cor, f, anchor="ma")
 

@@ -217,7 +217,8 @@ func _expulso() -> void:
 	r.n = int(r.n) - 1      # voltou hoje: um aviso só
 	if not escolta.is_empty():
 		_diz(escolta[0], "fora")
-	mgr.record_event("expulso", {"village": vila}, mgr.player.global_position, escolta.map(func(n): return n.def.id))
+	mgr.record_event("expulso", {"village": vila, "papeis": mgr.papeis_de(escolta, "escolta")}, mgr.player.global_position,
+		escolta.map(func(n): return n.def.id))
 	_espera = float(Relacoes.dados().regras.aviso_espera)
 	_fim()
 

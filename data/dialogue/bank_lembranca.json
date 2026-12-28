@@ -1,6 +1,6 @@
 {
  "intent": "lembranca",
- "count": 91,
+ "count": 119,
  "entries": [
   {
    "id": "lemb_01",
@@ -1237,6 +1237,13 @@
    },
    "weight": 1,
    "tipo": "agradece"
-  }
- ]
+  },
+  {"id": "lemb_escolta_01", "intent": "lembranca", "text": "Fui eu que te levei {mem_when}. Você veio sem dar trabalho, reconheço.", "tags": {"mem": "self", "deed": "surrender", "papel": "escolta"}, "weight": 1, "tipo": "acusacao"},
+  {"id": "lemb_juiz_01", "intent": "lembranca", "text": "Quem julgou você {mem_when} fui eu. O que ficou decidido, está decidido.", "tags": {"mem": "self", "deed": "judged", "papel": "juiz"}, "weight": 1, "tipo": "acusacao"},
+  {"id": "lemb_fuga_01", "intent": "lembranca", "text": "Você correu de mim {mem_when}. Eu estava do seu lado, não esqueci.", "tags": {"mem": "self", "deed": "escort_fled", "papel": "escolta"}, "weight": 1, "tipo": "acusacao"},
+  {"id": "lemb_expulso_01", "intent": "lembranca", "text": "Levei você até a saída {mem_when}. E olha você aqui de novo.", "tags": {"mem": "self", "deed": "expulso", "papel": "escolta"}, "weight": 1, "tipo": "acusacao"},
+  {"id": "lemb_pago_01", "intent": "lembranca", "text": "Você me bateu {mem_when}. Já respondeu por isso, mas eu não esqueço.", "tags": {"mem": "self", "deed": "hit", "acerto": true}, "weight": 1, "tipo": "acusacao"},
+  {"id": "lemb_pago_02", "intent": "lembranca", "text": "Você me bateu, e ainda fui eu que te levei. Pagou? Então fica nisso.", "tags": {"mem": "self", "deed": "hit", "acerto": true, "escoltei": true}, "weight": 1, "tipo": "acusacao"},
+  {"id": "lemb_pago_03", "intent": "lembranca", "text": "Você meteu a mão no meu bolso {mem_when}. Pagou ao líder; a mim, não.", "tags": {"mem": "self", "deed": "theft", "acerto": true}, "weight": 1, "tipo": "acusacao"}
+  ]
 }

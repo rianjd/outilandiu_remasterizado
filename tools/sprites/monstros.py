@@ -42,7 +42,10 @@ RAIZ = ((156, 118, 82), (116, 84, 64), (82, 58, 52), (56, 40, 44))
 # cab = o mesmo para a cabeça, na ordem (r, z, h, pitch, yaw, roll). luz: a magia acesa (preparo do especial); apaga: morrendo.
 BASE = dict(pes=(), cab=(0, 0, 0), sobe=0.0, boca=0.0, cauda=0.0, asa=0.0, papo=0.0, lingua=0.0, fogo=1.0, onda=0.0, tronco=(0,) * 6, mundo=(0,) * 6, luz=0.0, apaga=0.0, fase=0.0, amassa=(1, 1, 1), salto=0.0,
             dobra=0.0, ponta=0.0, varre=0.0, ouvido=0.0, fumo=0.0, chato=0.0, garra=(0,) * 4, pinca=(0,) * 4, olhos=(0, 0), fecha=0.0, racha=0.0, ruina=0.0,
-            cauda_h=0.0, crava=0.0, mato=0.0, vento=0.0, morto=0.0)
+            cauda_h=0.0, crava=0.0, mato=0.0, vento=0.0, morto=0.0,
+            abre=1.0, reto=0.0, bote=0.0, recua=0.0, buraco=1.0, rasto=0.0, voo=0.0, bate=0.0, dedo=0.0, isca=(0, 0, 0))
+PEDRA_FRIA = ((168, 164, 158), (130, 126, 126), (96, 92, 100), (68, 64, 76))     # troll que voltou a ser pedra
+SECO = ((150, 124, 84), (112, 88, 66), (80, 60, 54), (54, 40, 44))              # planta murcha
 MORTO = ((150, 142, 146), (110, 102, 110), (78, 70, 82), (54, 46, 60))          # a magia que se apagou
 L_ESPINHO = Luz(((255, 240, 200), (240, 150, 104), (190, 78, 66)))
 
@@ -842,35 +845,157 @@ def besouro(b, p, c):
 
 # ─── Lote 3 ──────────────────────────────────────────────────────────────────
 
+# Verme: a espinha em cada extremo do movimento = 5 pontos (r, z, h) da raiz ao pescoço, a boca (r, z, h) e para onde ela vira (pitch, yaw).
+ESPINHAS = {
+    "recua": (((0, -3, -6), (0, -7, 9), (0, -13, 21), (0, -15, 32), (0, -10.5, 40)), (0, -4.5, 43), (0.30, 0)),      # armado, para trás
+    "bote": (((0, -3, -6), (0, -2, 10), (0, 5, 21), (0, 16, 23), (0, 24, 16)), (0, 28.5, 11.5), (-0.62, 0)),        # despenca na frente
+    "reto": (((0, -3, -6), (0, -3, 10), (0, -3, 22), (0, -3, 31), (0, -3, 37)), (0, -3, 41), (1.18, 0)),            # sai do chão de boca para o céu
+    "morto": (((0, -3, -6), (2, -1, 4), (8, 4, 6.5), (16, 9, 6), (23, 13, 5.5)), (28.5, 16, 6.5), (-0.02, 1.02)),    # largado na areia
+}
+
+
 def verme(b, p, c):
-    couro, s, q = c["couro"], p["sobe"], p["cauda"]
+    couro, s, q = tons(c["couro"], MORTO, 0.45 * p["apaga"]), p["sobe"], p["cauda"]
     b.solo = 0.0
+    if p["rasto"]:
+        return verme_enterrado(b, p, c)
     anel = lambda u, v: ((u * 8.5) % 1.0) < 0.24
     dobra = lambda u, v: (((u * 8.5) % 1.0) > 0.24) & (((u * 8.5) % 1.0) < 0.46)
-    X = lambda k: q * k
-    b.cadeia([(0, -3, -6, 9.6), (X(.3), -5, 8 + s, 9.4), (X(.8), -6.5, 20 + s, 9.0), (X(1), -4, 30 + s, 8.6), (X(1), 0.5, 36 + s, 7.4)], couro,
-             marcas=[(anel, None, 3), (dobra, None, 0 if c.get("brilho") else 1)])
-    b.move(X(1) + p["cab"][0], 6 + p["cab"][1], 37 + s + p["cab"][2])         # boca redonda, virada para a frente e um pouco para baixo
-    a = -0.22
+    esp = np.array(((0, -3, -6), (q * .3, -5, 8 + s), (q * .8, -6.5, 20 + s), (q, -4, 30 + s), (q, 0.5, 36 + s)), float)
+    boca, vira = np.array((q, 6, 37 + s), float), np.array((-0.22, 0.0))
+    base = esp.copy(), boca.copy(), vira.copy()
+    for nome, (e, m, v) in ESPINHAS.items():
+        k, e, m, v = p[nome], np.array(e, float), np.array(m, float), np.array(v, float)
+        if b.vista == "up_left":                                             # indo para o fundo, tomba para o lado que se vê
+            e[:, 0], m[0], v[1] = -e[:, 0], -m[0], -v[1]
+        esp, boca, vira = esp + k * (e - base[0]), boca + k * (m - base[1]), vira + k * (v - base[2])
+    cab = np.array(p["cab"][:3], float)
+    onda = lambda i: p["onda"] * math.sin(math.tau * (p["fase"] - 0.16 * i)) * (0, 0.45, 0.9, 1.0, 0.8, 0.7)[i]      # o corpo ondula da raiz para a boca
+    esp = [q_ + cab * w + (onda(i), 0, 0) for i, (q_, w) in enumerate(zip(esp, (0, 0.10, 0.42, 0.80, 1.0)))]
+    boca = boca + cab + (onda(5), 0, 0)
+    b.cadeia([tuple(q_) + (r,) for q_, r in zip(esp, (9.6, 9.4, 9.0, 8.6, 7.4))], couro, marcas=[(anel, None, 3), (dobra, None, 0 if c.get("brilho") else 1)])
+    b.move(*boca, yaw=vira[1] + (p["cab"][4] if len(p["cab"]) > 4 else 0), roll=p["cab"][5] if len(p["cab"]) > 5 else 0)         # boca redonda, virada para a frente e um pouco para baixo
+    a, ab, fe = vira[0] + (p["cab"][3] if len(p["cab"]) > 3 else 0), max(p["boca"], 0), max(-p["boca"], 0)
     Q = lambda r, y, k: (r, y * math.cos(a) - k * math.sin(a), y * math.sin(a) + k * math.cos(a))
-    b.massa(Q(0, 0, 0), (10.0, 4.0, 10.0), couro, "beico", pitch=a, dt=-1)
-    b.massa(Q(0, 2.6, 0), (7.8, 2.4, 7.8), BOCA, "goela", pitch=a, dt=1)
-    b.massa(Q(0, 4.6, 0), (4.4, 0.9, 4.4), BOCA, "fundo", pitch=a, dt=2)
-    b.massa(Q(0, 5.4, -0.6), (1.8, 0.6, 1.3), CHAMA, "brilho", pitch=a, b=0.5)
+    g = 1 + 0.10 * ab - 0.10 * fe
+    b.massa(Q(0, 0, 0), (10.0 * g, 4.0, 10.0 * g), couro, "beico", pitch=a, dt=-1)
+    b.massa(Q(0, 2.6, 0), (7.8 * g, 2.4, 7.8 * g), BOCA, "goela", pitch=a, dt=1)
+    b.massa(Q(0, 4.6, 0), (4.4 * g, 0.9, 4.4 * g), BOCA, "fundo", pitch=a, dt=2)
+    if fe < 0.6:
+        l = 1 + 0.6 * p["luz"]
+        b.massa(Q(0, 5.4, -0.6), (1.8 * l, 0.6, 1.3 * l), CHAMA if p["apaga"] < 0.6 else MORTO, "brilho", pitch=a, b=0.5)
     for k in range(10):
         t = (k + 0.5) / 10 * math.tau
-        b.osso(Q(math.sin(t) * 7.2, 3.6, math.cos(t) * 7.2), Q(math.sin(t) * 3.9, 5.6, math.cos(t) * 3.9), 1.35, 0.45, OSSO, f"dente{k}")
+        d = 3.9 * (1 + 0.45 * ab - 0.85 * fe)
+        b.osso(Q(math.sin(t) * 7.2 * g, 3.6, math.cos(t) * 7.2 * g), Q(math.sin(t) * d, 5.6 + 1.2 * ab, math.cos(t) * d), 1.35, 0.45, OSSO, f"dente{k}")
     for t in (1.95, -1.95):                                                  # um par de presas curvas, dos lados da boca
-        ab = 1 + p["boca"] * 0.3
-        l = math.copysign(1, t)
-        b.cadeia([Q(8.6 * l, 0, -3) + (2.8,), Q(13.6 * l * ab, 5, -4.5) + (2.3,), Q(13.2 * l * ab, 10, -9.5) + (1.4,), Q(9.4 * l * ab, 13, -12.5) + (0.4,)], c["gancho"], f"gancho{t}")
-    b.move()
-    for k in range(11):                                                      # terra levantada em volta
+        l, k = math.copysign(1, t), 1 + 0.34 * ab - 0.45 * fe
+        b.cadeia([Q(8.6 * l, 0, -3) + (2.8,), Q(13.6 * l * (1 + 0.3 * (k - 1)), 5, -4.5) + (2.3,), Q(13.2 * l * k, 10, -9.5 + 3 * ab) + (1.4,), Q(9.4 * l * (2 * k - 1 if k > 1 else k ** 2), 13, -12.5 + 6 * ab) + (0.4,)], c["gancho"], f"gancho{t}")
+    verme_terra(b, p, c)
+
+
+def verme_terra(b, p, c):
+    """Terra levantada em volta do buraco; `buraco` 0 = fechado, só um montinho; `mato` = quanto ela treme e salta."""
+    b.solta()
+    bu, tr = p["buraco"], p["mato"]
+    for k in range(11):
         t = k / 11 * math.tau
         e = 1 + 0.35 * math.sin(k * 2.4)
-        b.massa((math.sin(t) * 13.5, -3 + math.cos(t) * 11.5, 0), (5.4 * e, 5.0 * e, 3.6 * e), c["terra"], "terra")
-    for r, z, e in ((-19, 4, 1.7), (18.5, 7, 1.4), (20, -7, 1.8), (-17.5, -11, 1.4), (8, 14, 1.5)):
-        b.massa((r, z, 0.6), (e, e, e), c["terra"], "torrao", dt=1)
+        d = 0.42 + 0.58 * bu
+        salta = tr * 2.2 * abs(math.sin(math.tau * p["fase"] + k * 2.1))
+        b.massa((math.sin(t) * 13.5 * d, -3 + math.cos(t) * 11.5 * d, salta * 0.5), (5.4 * e, 5.0 * e, 3.6 * e + salta * 0.6), c["terra"], "terra")
+    if bu < 0.6:
+        b.massa((0, -3, 0), (9, 8, 5.5 * (1 - bu)), c["terra"], "terra")
+    for i, (r, z, e) in enumerate(((-19, 4, 1.7), (18.5, 7, 1.4), (20, -7, 1.8), (-17.5, -11, 1.4), (8, 14, 1.5))):
+        b.massa((r, z, 0.6 + tr * 4 * abs(math.sin(math.tau * p["fase"] + i * 1.7))), (e, e, e), c["terra"], "torrao", dt=1)
+    b.move()
+
+
+def verme_enterrado(b, p, c):
+    """Debaixo da areia. rasto 1: a crista de terra que corre, com o lombo aflorando; 2 (correndo): o corpo mergulha e volta
+    como serpente no mar: os arcos ficam parados no chão enquanto ele passa por dentro. `onda` = altura, `vento` = px entre um arco e outro."""
+    t, L, forte = p["fase"], p["vento"], p["rasto"] - 1
+    b.solta()
+    alto = lambda z: math.sin(math.tau * (z / L + t))
+    claro = 0 if c.get("brilho") else 1
+
+    def aneis(pts):
+        """Os anéis são do corpo: contados em px a partir da frente, não dançam quando a curva muda."""
+        n = sum(math.dist(x, y) for x, y in zip(pts[:-1], pts[1:])) / 5.4
+        return [(lambda u, v: ((u * n) % 1.0) < 0.20, None, 3), (lambda u, v: (((u * n) % 1.0) > 0.20) & (((u * n) % 1.0) < 0.44), None, claro)]
+    if forte > 0.5:
+        env = lambda z: max(0.0, min(1.0, (24 - z) / 12)) * max(0.0, min(1.0, (z + 40) / 22))
+        zs = np.arange(24, -41, -1.5)
+        h = [-8 + (4 + p["onda"] * (0.5 + 0.5 * alto(z))) * env(z) for z in zs]
+        r = [4.0 + 3.6 * max(0.0, min(1.0, (z + 40) / 34)) for z in zs]
+        b.cadeia([(0, z, k, e) for z, k, e in zip(zs, h, r)], c["couro"], marcas=aneis([(z, k) for z, k in zip(zs, h)]), liso=False)
+        for z in np.arange(-34, 24, 2.0):                                    # areia empurrada onde o corpo entra e sai
+            k = alto(z)
+            if abs(k) < 0.42 and env(z) > 0.25:
+                for l in LADOS:
+                    e = 0.75 + 0.35 * math.sin(z * 1.9 + l)
+                    b.massa((7.6 * l, z, 0), (4.2 * e, 3.6 * e, 3.4 * e * env(z)), c["terra"], "terra")
+    # a proa: a terra que ele empurra na frente
+    pr = 1 + 0.10 * math.sin(math.tau * t)
+    z0 = 20 if forte > 0.5 else 9
+    b.macio["terra"] = 0.8
+    for i, (r, z, e, alt) in enumerate(((0, 0, 7.5, 7.0), (-6.5, -1, 5.0, 5.2), (6.0, 0.5, 5.2, 5.6), (-3.5, 5, 4.8, 4.6), (3.8, 6, 4.4, 4.0), (0.5, 9, 3.6, 2.8), (-9.5, -5, 3.6, 3.2), (9.5, -4, 3.8, 3.4))):      # torrões que se empurram, cada um no seu tempo
+        k = 1 + 0.13 * math.sin(math.tau * (t * (1 + i % 2) + i * 0.29))
+        b.massa((r, z0 + z, 0), (e * pr, e * 0.95, (alt + 1.6 * forte) * k), c["terra"], f"terra{i % 3}")
+    if forte < 0.5:
+        passo, fundo = L / 2, tuple(c["terra"][1:]) + (tons(c["terra"][3:], ((60, 40, 48),), 0.35)[0],)          # terra revirada, um tom abaixo da de cima
+        for i in range(8):                                                   # as leivas ficam no chão: recuam na velocidade dele e vão assentando
+            z = 12 - (i + (t * 2) % 1) * passo
+            k = max(0.0, min(1.0, (z + 38) / 34)) * max(0.0, min(1.0, (13 - z) / 5))
+            if k > 0.10:
+                n = (i - math.floor(t * 2)) % 2                              # cada leiva tem a sua cara e a leva até o fim
+                for l in LADOS:
+                    e = 1 + 0.22 * math.sin(n * 2.1 + l)
+                    b.massa((8.6 * l * (1.12 - 0.25 * k), z, 0), (5.0 * k ** 0.6 * e, 4.8 * k ** 0.6, 5.2 * k * e), c["terra"] if n else fundo, f"leiva{n}")
+                b.massa((0, z - 3, 0), (7.0 * k ** 0.5, 5.0, 2.6 * k), fundo, "sulco", dt=1)
+        lombo = lambda z: 1.0 + p["onda"] * 1.1 * math.sin(math.tau * (z / 30 + t))          # o lombo aflora e a onda corre para trás
+        esp = [(0, 10, -4, 6.0), (0, 4, 1.5 + lombo(4), 7.2), (0, -3, 2.0 + lombo(-3), 7.2), (0, -10, 0.5 + lombo(-10), 6.2), (0, -17, -4, 5)]
+        b.cadeia(esp, c["couro"], "corpo", marcas=aneis([(z, h) for _, z, h, _ in esp]))
+    for i in range(9):                                                       # torrões que saltam da proa e caem atrás
+        u = (t + i * 0.37) % 1
+        a = (i / 8 - 0.5) * 2.6
+        d = 9 + 9 * u
+        e = (1.8, 1.3, 1.5)[i % 3] * (1 - 0.35 * u)
+        b.massa((math.sin(a) * d * 1.15, z0 - 2 + math.cos(a) * d * 0.55 - 8 * u, 1 + (17 + 9 * forte) * u * (1 - u) * (0.6 + 0.4 * (i % 2))), (e, e, e), c["terra"], "torrao", dt=1)
+    b.move()
+
+
+def asa_grifo(b, p, l, s):
+    """(ombro, punho, raiz e ponta de cada pena longa) de uma asa: a de repouso, a caminho da aberta em voo (`voo` 1) ou da fechada no flanco (-1),
+    depois girada no ombro (`bate`: 1 para cima, -1 para baixo), com a ponta atrasada (`ponta`) e recolhida na subida (`dobra`)."""
+    A, v, f = p["asa"], max(p["voo"], 0), max(-p["voo"], 0)
+    S = np.array((5.5 * l, 1, 24 + s))
+    W = np.array(((13 + A * 4) * l, -3, 38 + s - max(0, -A) * 10))
+    Wv, Wf = np.array((17.5 * l, 3.5, 27 + s)), np.array((8.6 * l, 3.5, 27.5 + s))
+    W = W + (Wv - W) * v + (Wf - W) * f
+    penas = []
+    for k in range(8):
+        u = k / 7
+        o = S + (W - S) * (0.15 + 0.85 * u)
+        ang, comp = -0.62 + u * 1.25, 13 + 9 * u
+        d = o + ((0.18 + 0.44 * u) * comp * l, -math.cos(ang) * comp * 0.78, math.sin(ang) * comp * 0.72)
+        if b.frente():                                                       # de frente o leque abre para fora
+            t = 0.10 + 1.95 * u
+            d = o + (math.sin(t) * comp * 0.8 * l, -5, -math.cos(t) * comp * 0.8)
+        t = 0.12 + 1.22 * u * (1 - 0.75 * p["dobra"])
+        fr = b.frente()
+        dv = o + (math.sin(t) * comp * l, -math.cos(t) * comp * (0.25 if fr else 1), -math.cos(t) * comp * (0.95 if fr else 0.10))          # de frente a asa mostra a face de baixo, senão vira um risco
+        df = np.array(((7.0 + 1.4 * u) * l, -5 - 17 * u, 15.5 + 6.0 * u + s))
+        penas.append([o, d + (dv - d) * v + (df - d) * f])
+
+    def gira(q):
+        e = q - S
+        a = p["bate"] + p["ponta"] * min(1.2, np.linalg.norm(e) / 30)
+        e = e * (1 - 0.30 * p["dobra"] * v, 1, 1)
+        return S + (e[0] * math.cos(a) - e[2] * math.sin(a) * l, e[1] + p["varre"] * 0.45 * abs(e[0]), e[0] * l * math.sin(a) + e[2] * math.cos(a))
+    if p["bate"] or p["ponta"] or p["dobra"] or p["varre"]:
+        W, penas = gira(W), [[gira(o), gira(d)] for o, d in penas]
+    return S, W, penas
 
 
 def grifo(b, p, c):
@@ -880,49 +1005,41 @@ def grifo(b, p, c):
         for l in LADOS:
             frente = z > 0
             f = soma((r * l * 1.1, z + (2 if frente else 0), 2.4), pe(p, i))
-            t = perna(b, (r * l * 0.9, z, h + s), f, h * 0.52, h * 0.52, dobra, (3.6, 1.9, 1.5) if frente else (4.6, 2.9, 2.0), ouro if frente else leao, f"perna{i}")
+            b.solta()                                                        # o pé é do chão; o quadril vai com o tronco
+            t = perna(b, b.no_tronco((r * l * 0.9, z, h + s)), f, h * 0.52, h * 0.52, dobra, (3.6, 1.9, 1.5) if frente else (4.6, 2.9, 2.0), ouro if frente else leao, f"perna{i}")
             if frente:                                                       # garra de águia na frente, pata de leão atrás
-                b.osso((r * l * 0.9, z, h + 1 + s), (r * l * 1.0, z - 0.6, h - 5 + s), 4.0, 2.4, pena, f"calca{i}")
+                b.osso(b.no_tronco((r * l * 0.9, z, h + 1 + s)), soma(b.no_tronco((r * l * 1.0, z - 0.6, h - 5 + s)), tuple(v * 0.35 for v in pe(p, i))), 4.0, 2.4, pena, f"calca{i}")
+                g = p["dedo"]                                                # garras à frente e abertas (0 = pousadas no chão)
                 for k in (-0.75, 0, 0.75):
-                    d = (t[0] + math.sin(k) * 4.2, t[1] + math.cos(k) * 4.2, 0.9)
-                    b.osso((t[0], t[1], 1.6), d, 1.4, 1.0, ouro, f"garra{i}")
-                    b.px((d[0], d[1] + 0.8, 0.4), PRETO, 2, folga=4)
+                    d = (t[0] + math.sin(k) * 4.2 * (1 + 0.3 * g), t[1] + math.cos(k) * 4.2, t[2] - 1.5 + 0.0 + 2.2 * g * (1 - abs(k)))
+                    b.osso((t[0], t[1], t[2] - 0.8), d, 1.4, 1.0, ouro, f"garra{i}")
+                    b.px((d[0], d[1] + 0.8, d[2] - 0.5 - g), PRETO, 2, folga=4)
             else:
-                b.massa((t[0], t[1] + 1.4, 1.8), (2.9, 3.7, 2.0), leao, f"perna{i}")
+                b.massa((t[0], t[1] + 1.4, t[2] - 0.6), (2.9, 3.7, 2.0), leao, f"perna{i}")
+            b.move()
             i += 1
     b.massa((0, -7.5, 16.5 + s), (6.6, 11.5, 6.6), leao)
-    q = p["cauda"]
+    q, qh = p["cauda"], p["cauda_h"]
     k, h = (15, -8) if b.frente() else (5, 0)                                # de frente a ponta sai ao lado da coxa
-    b.cadeia([(0, -18, 17 + s, 1.6), (k * 0.4 + q, -23, 13 + s, 1.3), (k * 0.8 + q * 2, -28, 15 + h * 0.6 + s, 1.2), (k + q * 3, -30, 21 + h + s, 1.2)], leao, "rabo")
+    k, h = k * (1 - 0.6 * p["voo"] * (p["voo"] > 0)), h + qh
+    b.cadeia([(0, -18, 17 + s, 1.6), (k * 0.4 + q, -23, 13 + qh * 0.3 + s, 1.3), (k * 0.8 + q * 2, -28, 15 + h * 0.6 + s, 1.2), (k + q * 3, -30, 21 + h + s, 1.2)], leao, "rabo")
     b.massa((k + q * 3, -30, 23.5 + h + s), (2.4, 2.4, 3.4), pena, "tufo", dt=1)
     b.massa((0, 4, 18.5 + s), (8.0, 8.0, 9.0), pena, "peito")
+    faisca = int(p["fase"] * 8 + 0.5) % 8
     for l in LADOS:                                                          # asa: braço e leque de penas longas
-        A = p["asa"]                                                         # 0 meio erguida; -1 fechada; 1 aberta
-        S, W = (5.5 * l, 1, 24 + s), ((13 + A * 4) * l, -3, 38 + s - max(0, -A) * 10)
-        o0, pontas = [], []
-        for k in range(8):
-            u = k / 7
-            o = tuple(S[j] + (W[j] - S[j]) * (0.15 + 0.85 * u) for j in range(3))
-            ang = -0.62 + u * 1.25
-            comp = 13 + 9 * u
-            d = (o[0] + (0.18 + 0.44 * u) * comp * l, o[1] - math.cos(ang) * comp * 0.78, o[2] + math.sin(ang) * comp * 0.72)
-            if b.frente():                                                   # de frente o leque abre para fora
-                t = 0.10 + 1.95 * u
-                d = (o[0] + math.sin(t) * comp * 0.8 * l, o[1] - 5, o[2] - math.cos(t) * comp * 0.8)
-            m = tuple((o[j] + d[j]) / 2 + (0, 0, 0.8)[j] for j in range(3))
-            o0.append(o)
-            pontas.append(d)
-            b.cadeia([o + (1.9,), m + (2.1,), d + (0.7,)], c["remige"], f"pena{l}{k % 2}", dt=k % 2)
-        for k, d in enumerate(pontas):                                       # faísca que salta das pontas das penas
-            if k in (3, 7):
-                v = [d[j] - o0[k][j] for j in range(3)]
-                n = math.sqrt(sum(x * x for x in v))
-                v = [x / n for x in v]
-                g = 0.95 + 0.25 * (k == 7)
-                z1, z2, z3 = [tuple(d[j] + v[j] * t * g + (0, 0, u)[j] for j in range(3)) for t, u in ((2.4, 1.3), (3.4, -1.3), (6.4, 0.6))]
-                b.linha([d, z1, z2, z3], L_RAIO, 0, folga=30)
-        b.cadeia([S + (3.2,), tuple((S[j] + W[j]) / 2 + (0, 0, 1.0)[j] for j in range(3)) + (3.1,), W + (2.3,)], pena, f"asa{l}")
-    b.move(*p["cab"])
+        S, W, penas = asa_grifo(b, p, l, s)
+        for k, (o, d) in enumerate(penas):
+            b.cadeia([tuple(o) + (1.9,), tuple((o + d) / 2 + (0, 0, 0.8)) + (2.1,), tuple(d) + (0.7,)], c["remige"], f"pena{l}{k % 2}", dt=k % 2)
+        for k, (o, d) in enumerate(penas):                                   # faísca que salta das pontas das penas: muda de forma e de pena, nunca some de todas
+            acesa = k in (3, 7) or (p["luz"] > 0.3 and k in (1, 5)) or (p["luz"] > 0.8 and k % 2 == 0 and (k + faisca) % 4 < 2)
+            if acesa and p["apaga"] < 0.3 and (p["luz"] > 0.3 or (faisca + k * (1 if l > 0 else 3)) % 8 not in (2, 4)):
+                v = (d - o) / np.linalg.norm(d - o)
+                g, z = (0.95 + 0.25 * (k == 7)) * (1 + 0.45 * p["luz"]) * (1, 0.8, 1.15, 0.9)[faisca % 4], 1.3 * (-1 if faisca % 2 else 1)
+                z1, z2, z3 = [tuple(d + v * t * g + (0, 0, u)) for t, u in ((2.4, z), (3.4, -z), (6.4, 0.6))]
+                b.linha([tuple(d), z1, z2, z3], L_RAIO, 0, folga=30)
+        b.cadeia([tuple(S) + (3.2,), tuple((S + W) / 2 + (0, 0, 1.0)) + (3.1,), tuple(W) + (2.3,)], pena, f"asa{l}")
+    olho = c["olho"] if p["apaga"] < 0.5 else (cab[3], cab[3])                # morto, o olho fecha
+    b.move(*p["cab"], eixo=(0, 6, 25))
     b.cadeia([(0, 5, 23 + s, 6.8), (0, 9, 28 + s, 5.8), (0, 11.5, 32.5 + s, 5.2)], cab, "pescoco", dt=1)
     b.massa((0, 13.5, 34.5 + s), (5.5, 6.2, 5.2), cab, "cabeca")
     for l in LADOS:
@@ -934,60 +1051,93 @@ def grifo(b, p, c):
     b.osso((0, 18, 31.8 + s - p["boca"]), (0, 20.8, 31.2 + s - p["boca"]), 1.7, 0.8, ouro, "bico", dt=1)
     if b.frente():
         for l in LADOS:
-            b.px((3.5 * l, 18.0, 36.4 + s), c["olho"], 1, folga=9)
+            b.px((3.5 * l, 18.0, 36.4 + s), olho, 1, folga=9)
             b.px((2.5 * l, 18.0, 36.4 + s), PRETO, 2, folga=9)
             b.px((3.5 * l, 18.0, 37.4 + s), cab, 3, folga=9)
             b.px((2.5 * l, 18.0, 37.4 + s), cab, 3, folga=9)
             b.px((4.5 * l, 18.0, 38.4 + s), cab, 3, folga=9)
     else:
-        b.desenho((-4.8, 17.0, 36.6 + s), ("ss..", ".ps.", ".o.."), {"s": (cab, 3), "p": (PRETO, 2), "o": (c["olho"], 1)}, folga=9)
+        b.desenho((-4.8, 17.0, 36.6 + s), ("ss..", ".ps.", ".o.."), {"s": (cab, 3), "p": (PRETO, 2), "o": (olho, 1)}, folga=9)
     b.move()
 
 
 def troll(b, p, c):
-    pele, musgo, pedra, s = c["pele"], c["musgo"], c["pedra"], p["sobe"]
+    pedra, s = c["pedra"], p["sobe"]
+    pele, musgo = tons(c["pele"], PEDRA_FRIA, p["apaga"]), tons(c["musgo"], SECO, 0.7 * p["apaga"])          # morrendo, vira pedra
     for i, l in ((2, 1), (3, -1)):
         f = soma((7.5 * l, 1, 3.2), pe(p, i))
-        t = perna(b, (6.0 * l, -2, 14.5 + s), f, 7.0, 6.6, (0.5 * l, 1, 0), (5.4, 4.6, 4.0), pele, f"perna{i}")
-        b.massa((t[0], t[1] + 2.4, 2.2), (4.6, 5.8, 2.4), pele, f"perna{i}")
+        b.solta()                                                            # pé e punho são do chão; quadril e ombro vão com o tronco
+        t = perna(b, b.no_tronco((6.0 * l, -2, 14.5 + s)), f, 7.0, 6.6, (0.5 * l, 1, 0), (5.4, 4.6, 4.0), pele, f"perna{i}")
+        sola = 2.2 if t[2] < 4.4 else t[2] - 1.0
+        b.massa((t[0], t[1] + 2.4, sola), (4.6, 5.8, 2.4), pele, f"perna{i}", pitch=-0.05 * (sola - 2.2))
         for k in (-2.5, -0.5, 1.5):
-            b.px((t[0] + k + 0.5, t[1] + 8.0, 1.4), OSSO, 1, folga=4)
+            b.px((t[0] + k + 0.5, t[1] + 8.0, sola - 0.8), OSSO, 1, folga=4)
+        b.move()
     lado = 0 if b.frente() else 1                                            # de lado o tronco escurece, para o braço de cá se destacar
     b.massa((0, -2, 16.5 + s), (9.0, 7.4, 6.0), pele, "tronco", dt=lado)
     b.massa((0, 1, 24 + s), (10.4, 8.6, 9.0), pele, "tronco", dt=lado)
     b.massa((0, -1, 33 + s), (13.4, 9.4, 8.6), pele, "tronco", dt=lado)
     for k in range(9):                                                       # saiote de musgo
         t = (k + 0.5) / 9 * math.tau
-        b.osso((math.sin(t) * 8.4, -1.5 + math.cos(t) * 7.4, 17 + s), (math.sin(t) * 9.6, -1.5 + math.cos(t) * 8.4, 9.5 + (k % 3) * 1.2 + s), 3.0, 0.8, musgo, f"saia{k % 2}", dt=k % 2)
+        v = p["vento"] * (1 + 0.3 * math.sin(k * 2.3))                       # atrasa em relação ao corpo
+        b.osso((math.sin(t) * 8.4, -1.5 + math.cos(t) * 7.4, 17 + s), (math.sin(t) * 9.6 + p["varre"], -1.5 + math.cos(t) * 8.4 - v, 9.5 + (k % 3) * 1.2 + abs(v) * 0.25 + s), 3.0, 0.8, musgo, f"saia{k % 2}", dt=k % 2)
+    bracos = {}
     for i, l in ((0, 1), (1, -1)):                                           # braços até o chão
-        o = (13.0 * l, 0.5, 34 + s)
         m = soma((17.5 * l, 6.5, 7.0), pe(p, i))
-        cot, pun = ik3(o, m, 15.0, 14.6, (0.8 * l, -0.8, 0))
+        b.solta()
+        o = b.no_tronco((13.0 * l, 0.5, 34 + s))
+        cot, pun = bracos[l] = ik3(o, m, 15.0, 14.6, (0.8 * l, -0.8, 0))
         b.osso(o, cot, 5.2, 3.7, pele, f"braco{l}")
         b.osso(cot, pun, 3.8, 4.6, pele, f"braco{l}")
-        b.massa(soma(pun, (0, 1, -2)), (5.0, 4.6, 4.6), pele, f"mao{l}")
+        d = (np.array(pun) - cot) / max(np.linalg.norm(np.array(pun) - cot), 1e-3)          # o punho segue o antebraço
+        ergue = max(0.0, min(1.0, (m[2] - 13) / 8))
+        mao = np.array(pun) + np.array((0, 1, -2)) * (1 - ergue) + d * 2.2 * ergue
+        b.massa(tuple(mao), (5.0, 4.6, 4.6), pele, f"mao{l}")
         for k in (-3, -1, 1):
-            b.px(soma(pun, (k + 0.5, 5.6, -5.0)), pele, 3, folga=5)
-            b.px(soma(pun, (k + 0.5, 5.6, -4.0)), pele, 3, folga=5)
+            if ergue < 0.5:
+                b.px(soma(pun, (k + 0.5, 5.6, -5.0)), pele, 3, folga=5)
+                b.px(soma(pun, (k + 0.5, 5.6, -4.0)), pele, 3, folga=5)
+        b.move()
         for r, z, h, e in ((13.5, -1.0, 39.5, 4.6), (9.0, -6, 41.0, 4.0), (17.0, -1.5, 35.5, 3.4)):    # pedra ou gelo nos ombros
             if c.get("gelo"):
                 b.osso((r * l, z, h - 2 + s), ((r + 2.5) * l, z - 3, h + e * 1.9 + s), e * 0.62, 0.5, pedra, f"pedra{r}{l}")
             else:
                 b.massa((r * l, z, h + s), (e, e * 0.9, e * 0.72), pedra, f"pedra{r}{l}", roll=0.5 * l, pitch=0.3)
     if c.get("runa"):
-        R = c["runa"]
-        for l, r, z, t, giro in ((1, 11.5, -4, 8.5, 0.22), (-1, 12.5, -3, 10.5, 0.30), (-1, 5.0, -7, 8.0, 0.08)):                # marcos de pedra fincados nos ombros
-            P = b.bloco((r * l, z, 40 + t * 0.6 + s), (3.3, 2.4, t), pedra, f"marco{r}{l}", roll=giro * l, b=2)
+        R = c["runa"] if p["apaga"] < 0.45 or (p["apaga"] < 0.7 and int(p["fase"] * 8) % 2) else MORTO          # pisca antes de apagar
+        cheia = p["luz"] > 0.5
+        for j, (l, r, z, t, giro_, cai) in enumerate(((1, 11.5, -4, 8.5, 0.22, (25, 3, 1.5)), (-1, 12.5, -3, 10.5, 0.30, (-26, -2, 1.45)), (-1, 5.0, -7, 8.0, 0.08, None))):      # marcos de pedra fincados nos ombros
+            k = max(0.0, min(1.0, p["ruina"] * 1.7 - 0.5 * j)) if cai else 0
+            q, roll = (r * l, z, 40 + t * 0.6 + s), giro_ * l
+            if k:                                                            # solta-se do ombro, cai e fica deitado ao lado
+                b.solta()
+                q0 = b.no_tronco(q)
+                q = (q0[0] + (cai[0] - q0[0]) * k ** 0.7, q0[1] + (cai[1] - q0[1]) * k, q0[2] + (2.6 - q0[2]) * k * k)
+                roll += (cai[2] * l - roll) * k
+            P = b.bloco(q, (3.3, 2.4, t), pedra, f"marco{r}{l}", roll=roll, b=2)
             for q in ([P(0, 1, 0.75), P(0, 1, -0.05)], [P(0.0, 1, 0.42), P(0.55, 1, 0.62)], [P(0, 1, 0.2), P(-0.55, 1, 0.4)]) if b.frente() else ([P(-1, 0, 0.75), P(-1, 0, -0.05)],):
                 b.linha(q, R, 0, folga=6)
+            if cheia and not b.frente():
+                b.linha([P(-1, 0, 0.75), P(-1, 0, -0.55)], R, 0, folga=6)
+            b.move()
         if b.frente():
             b.linha([(-6.5, 9, 24.5 + s), (-3, 10, 22 + s), (0, 10, 24 + s), (3, 10, 21.5 + s), (6.5, 9, 23.5 + s)], R, 0, folga=9)
+        b.solta()
         for l in LADOS:                                                      # e o traço aceso desce pelo braço
-            cot, pun = ik3((13.0 * l, 0.5, 34 + s), soma((17.5 * l, 6.5, 7.0), pe(p, 0 if l > 0 else 1)), 15.0, 14.6, (0.8 * l, -0.8, 0))
-            b.linha([b.face([cot[j] + (pun[j] - cot[j]) * u for j in range(3)], 4.2, x) for u, x in ((-0.05, 0.5), (0.25, -1.2), (0.42, 1.2), (0.8, 0.0))], R, 0, folga=6)
-    b.move(*p["cab"])
+            cot, pun = bracos[l]
+            for u in ((-0.05, 0.5), (0.25, -1.2), (0.42, 1.2), (0.8, 0.0)),:
+                b.linha([b.face([cot[j] + (pun[j] - cot[j]) * v for j in range(3)], 4.2, x) for v, x in u], R, 0, folga=6)
+            if cheia:                                                        # aceso, sobe até o ombro e abre um galho no punho
+                o = b.no_tronco((13.0 * l, 0.5, 34 + s))
+                b.linha([b.face([cot[j] + (o[j] - cot[j]) * v for j in range(3)], 4.6, x) for v, x in ((0.05, 0.5), (0.35, -1.4), (0.6, 1.2))], R, 0, folga=6)
+                b.linha([b.face([cot[j] + (pun[j] - cot[j]) * v for j in range(3)], 4.4, x) for v, x in ((0.42, 1.2), (0.75, 3.0))], R, 0, folga=6)
+        b.move()
+    b.move(*p["cab"], eixo=(0, 4, 34))
+    olho = c["olho"] if p["apaga"] < 0.5 else (pele[3], pele[3])
     b.massa((0, 9, 35.5 + s), (6.6, 6.6, 6.6), pele, "cabeca")
-    b.massa((0, 11.5, 31.6 + s), (6.6, 5.6, 4.2), pele, "cabeca")
+    if p["boca"] > 0.15:                                                     # urro: a goela escura entre o focinho e o queixo que desce
+        b.massa((0, 12.6, 30.0 + s - p["boca"]), (5.2, 5.0, 1.2 + 2.0 * p["boca"]), BOCA, "goela", dt=2)
+    b.massa((0, 11.5 - 0.6 * p["boca"], 31.6 + s - 3.0 * p["boca"]), (6.6, 5.6, 4.2 - 1.5 * min(1, p["boca"])), pele, "cabeca")
     for l in LADOS:
         b.cadeia([(5.6 * l, 8, 35.5 + s, 2.3), (10.0 * l, 7, 35.0 + s, 1.8), (13.6 * l, 5.5, 32.0 + s, 0.6)], pele, f"orelha{l}", dt=-1)
     for k in range(7):                                                       # cabelo de musgo caindo dos lados
@@ -997,16 +1147,18 @@ def troll(b, p, c):
     b.cadeia([(0, 14.5, 36.2 + s, 2.0), (0, 18.6, 34.4 + s, 2.6), (0, 20.6, 30.8 + s, 2.3)], pele, "nariz", dt=-1)
     if b.frente():
         for l in LADOS:
-            b.px((3.5 * l, 15.4, 36.0 + s), c["olho"], 0, folga=9)
-            b.px((4.5 * l, 15.4, 36.0 + s), c["olho"], 1, folga=9)
+            b.px((3.5 * l, 15.4, 36.0 + s), olho, 0, folga=9)
+            b.px((4.5 * l, 15.4, 36.0 + s), olho, 1, folga=9)
             b.px((3.5 * l, 15.4, 37.0 + s), pele, 3, folga=9)
             b.px((4.5 * l, 15.4, 37.0 + s), pele, 3, folga=9)
             b.px((3.5 * l, 17.2, 30.8 + s), OSSO, 0, folga=9)
             b.px((3.5 * l, 17.2, 31.8 + s), OSSO, 0, folga=9)
-        b.linha([(-4.5, 17.2, 29.8 + s), (4.5, 17.2, 29.8 + s)], BOCA, 2, folga=9)
+        if p["boca"] < 0.3:
+            b.linha([(-4.5, 17.2, 29.8 + s), (4.5, 17.2, 29.8 + s)], BOCA, 2, folga=9)
     else:
-        b.desenho((-5.6, 13.6, 36.0 + s), ("sss", "oE."), {"s": (pele, 3), "o": (c["olho"], 0), "E": (c["olho"], 1)}, folga=9)
-        b.linha([(-1.5, 17.4, 29.6 + s), (-6.4, 13.0, 29.8 + s)], BOCA, 2, folga=9)
+        b.desenho((-5.6, 13.6, 36.0 + s), ("sss", "oE."), {"s": (pele, 3), "o": (olho, 0), "E": (olho, 1)}, folga=9)
+        if p["boca"] < 0.3:
+            b.linha([(-1.5, 17.4, 29.6 + s), (-6.4, 13.0, 29.8 + s)], BOCA, 2, folga=9)
         b.px((-4.0, 16.0, 30.8 + s), OSSO, 0, folga=9)
         b.px((-4.0, 16.0, 31.8 + s), OSSO, 0, folga=9)
     b.move()
@@ -1014,56 +1166,80 @@ def troll(b, p, c):
 
 def espectro(b, p, c):
     veu, s, q = c["veu"], 4 + p["sobe"], p["cauda"]
-    b.some = (1.5, 15.0)
+    k0, vt, on, mo = p["mundo"][5] - 0.75 * max(0, -p["tronco"][0]) * 14, p["vento"], p["onda"], p["morto"]
+    b.some = (1.5 + k0 - 24 * mo, 15.0 + k0 - 24 * mo)                         # a barra some no ar; o pano caído é inteiro
+    b.veu = 1 - 0.62 * p["fumo"]
+    vivo = p["apaga"] < 0.5
+    mu = 1 - 0.48 * mo                                                       # o pano vazio não tem volume
+    olho = Luz(tuple(c["olho"][:2]) + (tons((c["olho"][1],), ((40, 40, 60),), 0.35)[0],)) if p["luz"] > 0.4 and vivo else c["olho"]
     for k in range(12):                                                      # barra rasgada: tiras de comprimento diferente
         t = (k + 0.5) / 12 * math.tau
         r, z = math.sin(t), math.cos(t)
         fim = (0.0, 4.5, 1.5, 6.5, 2.5, 5.5, 0.5, 4.0, 2.0, 6.0, 1.0, 5.0)[k] + s - 4
-        b.cadeia([(r * 5.6, z * 4.6 - 1, 21 + s, 3.4), (r * 7.0, z * 5.8 - 2, 12 + s, 2.9), (r * 8.2 + q * 2, z * 6.6 - 5, fim, 0.6)], veu, f"tira{k % 2}", dt=k % 2)
-    b.cadeia([(0, -1, 11 + s, 6.4), (0, -0.5, 18 + s, 6.6), (0, 0, 24 + s, 6.4)], veu)
+        o1, o2 = (on * math.sin(math.tau * (p["fase"] - f + k * 0.21)) for f in (0.12, 0.32))          # cada tira ondula no seu tempo, a ponta atrasada
+        b.cadeia([(r * 5.6, z * 4.6 - 1, 21 + s, 3.4), (r * (7.0 + 0.3 * o1) + 0.5 * o1, z * 5.8 - 2 - 3.5 * vt, 12 + s + 1.0 * vt, 2.9),
+                  (r * 8.2 * (1 - 0.25 * min(1, vt)) + q * 2 + 1.5 * o2, z * 6.6 * (1 - 0.3 * min(1, vt)) - 5 - 10 * vt + 0.6 * o1, fim + 0.8 * o2 + (3.0 + (k % 3) * 1.5) * vt, 0.6)], veu, f"tira{k % 2}", dt=k % 2)
+    b.cadeia([(0, -1, 11 + s, 6.4 * mu), (0, -0.5, 18 + s, 6.6 * mu), (0, 0, 24 + s, 6.4 * mu)], veu)
     b.massa((0, 0, 23.5 + s), (9.0, 5.4, 4.6), veu)
     for i, l in ((0, 1), (1, -1)):                                           # mangas compridas e dedos de osso
         m = soma((12.0 * l, 9, 19 + s), pe(p, i))
-        cot = (12.0 * l, 1.5, 19.5 + s)
-        b.cadeia([(8.0 * l, 0, 25 + s, 3.2), cot + (2.9,), m + (3.2,)], veu, f"manga{l}")
+        g, d0 = p["garra"][0], p["dedo"]                                     # garra: dedos mais longos; dedo: de caídos (0) a apontados para a frente (1) e para cima (2)
+        cot = soma((12.0 * l, 1.5, 19.5 + s), tuple(v * 0.45 for v in pe(p, i)))
+        b.cadeia([(8.0 * l, 0, 25 + s, 3.2 * mu), cot + (2.9 * mu,), m + (3.2 * mu,)], veu, f"manga{l}")
         b.cadeia([soma(m, (0, -3, 0)) + (2.8,), soma(m, (0.6 * l, -3.5, -5)) + (2.0,), soma(m, (1.2 * l, -5, -10)) + (0.5,)], veu, f"trapo{l}")
         for k in (-1, 0, 1):
-            d = soma(m, (k * 2.0 - 0.4 * l, 4.6 - abs(k) * 0.6, -1.0))
-            b.cadeia([soma(m, (k * 1.0, 1.6, 0)) + (0.9,), d + (0.8,), soma(d, (0, 0.8, -4.0)) + (0.4,)], OSSO, f"dedo{l}{k}")
-    b.move(*p["cab"])
-    b.cadeia([(0, -1, 25 + s, 6.2), (0, 0, 30 + s, 6.6), (0, -1.5, 35 + s, 5.0), (0, -6.5, 38.5 + s, 1.6)], veu, "capuz")
-    b.massa((0, 3.6, 29.8 + s), (4.7, 4.2, 5.4), c["vazio"], "rosto", dt=1)
+            ang, c1 = d0 * 1.35, 1 + g
+            v1, v2 = (4.6 - abs(k) * 0.6, -1.0), (0.8, -4.0)
+            v1, v2 = [(v[0] * math.cos(ang) - v[1] * math.sin(ang), v[0] * math.sin(ang) + v[1] * math.cos(ang)) for v in (v1, v2)]
+            d = soma(m, ((k * 2.0 - 0.4 * l) * (1 + 0.5 * g), v1[0] * c1, v1[1] * c1))
+            b.cadeia([soma(m, (k * 1.0, 1.6, 0)) + (0.9,), d + (0.8,), soma(d, (k * 0.8 * g, v2[0] * c1, v2[1] * c1)) + (0.4,)], OSSO, f"dedo{l}{k}")
+    b.move(*p["cab"], eixo=(0, -1, 26))
+    b.cadeia([(0, -1, 25 + s, 6.2 * mu), (0, 0, 30 + s, 6.6 * mu), (0, -1.5, 35 + s, 5.0 * mu), (0, -6.5, 38.5 + s, 1.6)], veu, "capuz")
+    b.massa((0, 3.6, 29.8 + s - 0.8 * p["boca"]), (4.7, 4.2, 5.4 + 1.2 * p["boca"]), c["vazio"], "rosto", dt=1)
     for l in LADOS:
         if c.get("galhada"):
             b.cadeia([(3.8 * l, 0, 35 + s, 1.5), (7.5 * l, -1, 39 + s, 1.2), (7.0 * l, -2, 45 + s, 0.5)], OSSO, f"galho{l}", dt=1)
             b.osso((7.2 * l, -1, 39.5 + s), (11.0 * l, -1, 42.5 + s), 1.0, 0.5, OSSO, f"galho{l}", dt=1)
-    if b.frente():
-        b.desenho((0, 7.8, 30.4 + s), ("oO..Oo", ".o..o.", "......", "..mm..", "..mm.."), {"o": (c["olho"], 1), "O": (c["olho"], 0), "m": (c["olho"], 2)}, folga=9)
+    grita = int(round(2 * p["boca"]))                                        # a boca é um traço que se rasga para baixo
+    boca_f, boca_l = ("..mm..",) * (2 + grita), ("..m..",) * (2 + grita)
+    if not vivo:
+        pass
+    elif b.frente():
+        b.desenho((0, 7.8, 30.4 + s - (grita + 1) // 2 * 1.0), ("oO..Oo", ".o..o.", "......") + boca_f, {"o": (olho, 1), "O": (olho, 0), "m": (c["olho"], 2)}, folga=9)
     else:
-        b.desenho((-1.6, 7.4, 30.4 + s), (".O.oO", ".o..o", ".....", "..m..", "..m.."), {"o": (c["olho"], 1), "O": (c["olho"], 0), "m": (c["olho"], 2)}, folga=9)
+        b.desenho((-1.6, 7.4, 30.4 + s - (grita + 1) // 2 * 1.0), (".O.oO", ".o..o", ".....") + boca_l, {"o": (olho, 1), "O": (olho, 0), "m": (c["olho"], 2)}, folga=9)
     b.move()
 
 
 def planta(b, p, c):
-    verde, carne, s = c["verde"], c["carne"], p["sobe"]
+    ap, s = p["apaga"], p["sobe"]
+    verde, carne = tons(c["verde"], SECO, 0.85 * ap), tons(c["carne"], SECO, 0.6 * ap)
+    cr, cz, ch = p["cab"][:3]
+    ch += 11 * p["bote"] * (b.vista == "up")                                 # indo para o fundo, o bote sobe na tela: senão some atrás das folhas
+    gira = tuple(p["cab"][3:]) + (0,) * (6 - len(p["cab"]))                  # a cabeça: pitch, yaw, roll em volta do pescoço
     for k in range(9):                                                       # roseta de folhas no chão
         t = k / 9 * math.tau + 0.35
         comp = 15 + 2.5 * math.sin(k * 2.1)
-        S = lambda d, w, h: (math.sin(t) * d * comp + math.cos(t) * w, -2 + math.cos(t) * d * comp - math.sin(t) * w, h)
+        ma = p["mato"] * (0.8 + 0.4 * math.sin(k * 1.7))                      # as folhas se levantam (armando) ou murcham no chão (< 0)
+        S = lambda d, w, h: (math.sin(t) * d * comp * (1 - 0.22 * max(0, ma)) + math.cos(t) * w, -2 + math.cos(t) * d * comp * (1 - 0.22 * max(0, ma)) - math.sin(t) * w, max(0.4, h * (1 + 0.7 * min(0, ma)) + 9 * max(0, ma) * d * d))
         b.plano([S(0.1, 0, 3), S(0.42, 3.4, 5.5), S(0.75, 2.8, 4), S(1.0, 0, 1), S(0.75, -0.2, 4.6), S(0.42, 0, 6.2)], verde, 1 if math.sin(t) < 0.2 else 2, f"folha{k}")
         b.plano([S(0.1, 0, 3), S(0.42, -3.4, 5.5), S(0.75, -2.8, 4), S(1.0, 0, 1), S(0.75, 0.2, 4.6), S(0.42, 0, 6.2)], verde, 2 if math.sin(t) < 0.2 else 3, f"folha{k}")
-    b.cadeia([(0, -3, 0, 3.2), (3.0, -5, 9, 2.8), (1.0, -5, 17 + s, 2.5), (0, -2.5, 25 + s, 3.0)], verde, "caule",
+    on = p["onda"] * math.sin(math.tau * p["fase"])
+    b.cadeia([(0, -3, 0, 3.2), (3.0 + cr * 0.12, -5 + cz * 0.10, max(3, 9 + ch * 0.22), 2.8), (1.0 + cr * 0.5 + on * 0.6, -5 + cz * 0.48 - p["recua"] * 5, max(3, 17 + s + ch * 0.62 + p["bote"] * 5), 2.5), (cr + on, -2.5 + cz, max(3, 25 + s + ch), 3.0)], verde, "caule",
              marcas=[(lambda u, v: ((u * 6) % 1.0) < 0.16, None, 3)])
     for l, z, h in ((1, 2, 13), (-1, 0, 11)):                                # gavinhas enroladas
-        b.cadeia([(1.5 * l, -4, 7, 1.3), (9 * l, z, h + 1, 1.0), (13.5 * l, z + 2, h + 5, 0.8), (11.5 * l, z + 2, h + 8, 0.7), (10.0 * l, z + 2, h + 5.6, 0.6)], verde, f"gavinha{l}")
+        g, mu = p["cauda"] * l, 1 - 0.75 * p["morto"]
+        z += 6 * p["vento"]
+        b.cadeia([(1.5 * l, -4, 7 * mu, 1.3), (9 * l + g * 0.4, z, (h + 1) * mu, 1.0), (13.5 * l + g, z + 2, (h + 5) * mu, 0.8), (11.5 * l + g * 1.2, z + 2, (h + 8) * mu, 0.7), (10.0 * l + g * 1.1, z + 2, (h + 5.6) * mu, 0.6)], verde, f"gavinha{l}")
     ab = 0.45 + p["boca"] * 0.3
-    gz, gh = -1.5 + p["cab"][1], 29 + s + p["cab"][2]
+    gz, gh = -1.5 + cz, 29 + s + ch
+    antes = b.junta((cr + on, gz, gh), gira[0], gira[1], gira[2])
     lobos = [(ab + 0.18, 9.4, 1), (-ab + 0.05, 9.0, -1)]
-    b.massa((p["cab"][0], gz + 3.6, gh), (6.4, 4.4, 4.6), carne, "goela", dt=2)
-    b.massa((p["cab"][0], gz + 0.4, gh), (6.6, 4.6, 5.0), verde, "caule")
+    b.massa((cr + on, gz + 3.6, gh), (6.4, 4.4, 4.6), carne, "goela", dt=2)
+    b.massa((cr + on, gz + 0.4, gh), (6.6, 4.6, 5.0), verde, "caule")
     pinta = lambda r, z, h: (((r * 3.1 + z * 1.3) % 1.0) < 0.34) & (((z * 3.3 - r * 0.7) % 1.0) < 0.36)
     for a, comp, cima in lobos:
-        G = lambda r, y, k: (r + p["cab"][0], gz + y * math.cos(a) - k * math.sin(a), gh + y * math.sin(a) + k * math.cos(a))
+        G = lambda r, y, k: (r + cr + on, gz + y * math.cos(a) - k * math.sin(a), gh + y * math.sin(a) + k * math.cos(a))
         dentro = lambda r, z, h: (h * cima < -0.05) & (r * r + z * z < 0.80)                # beira de folha em volta da carne
         fora = [(lambda r, z, h: (h * cima > 0.15) & pinta(r, z, h), c["pinta"], 1)] if c.get("pinta") else []
         b.massa(G(0, comp * 0.92, 0), (comp * 1.04, comp, 3.6), verde, f"lobo{cima}", pitch=a, marcas=[(dentro, carne, None)] + fora)
@@ -1073,18 +1249,26 @@ def planta(b, p, c):
             if longe(b, r - 2):                                              # de lado, os de lá embolam com os de cá
                 continue
             b.osso(G(r, y, 0), G(r * 1.10, y + 1.8, -cima * 5.4), 1.15, 0.4, OSSO, f"dente{cima}{k}")
-    # a isca: uma pessoinha de luz pendurada num fio de caule
-    k = gh + 26
-    b.cadeia([(0, -4, 24 + s, 1.5), (-4, -8, 40 + s, 1.3), (-3.0, -1, k + 5, 1.1), (-0.5, 10, k + 5.5, 0.9), (0, 15, k + 1.0, 0.7)], verde, "vara")
-    isca = (".LLL.", ".LLL.", "..L..", "LLLLL", "L.L.L", "L.L.L", ".L.L.", ".L.L.", ".L.L.")
-    b.desenho((0, 15, k - 3.5), isca, {"L": (L_LANTERNA, -1)}, folga=99)
+    b.G, b.g = antes
+    # a isca: uma pessoinha de luz pendurada num fio de caule; balança solta, atrasada em relação ao pescoço
+    ir, iz, ih = p["isca"][:3]
+    k, fz = 29 + s + 26 + ch * 0.30 + ih, -4 + cz * 0.40
+    b.cadeia([(cr * 0.9 + on, -4 + cz * 0.92, max(2, 24 + s + ch * 0.95), 1.5), (-4 + ir * 0.25 + cr * 0.6, fz - 4 + iz * 0.2, max(2, 40 + s + ch * 0.6 + ih * 0.5), 1.3), (-3.0 + ir * 0.5 + cr * 0.3, fz + 3 + iz * 0.5, max(1.5, k + 5), 1.1), (-0.5 + ir * 0.8, fz + 14 + iz * 0.8, max(1.2, k + 5.5), 0.9), (ir, fz + 19 + iz, max(1, k + 1.0), 0.7)], verde, "vara")
+    gesto = int(p["pinca"][0])                                               # a pessoinha: 0 parada, 1 e 2 acenando
+    isca = ((".LLL.", ".LLL.", "..L..", "LLLLL", "L.L.L", "L.L.L", ".L.L.", ".L.L.", ".L.L."),
+            (".LLL.", ".LLL.", "..L.L", "LLLLL", "L.L..", "L.L..", ".L.L.", ".L.L.", ".L.L."),
+            (".LLL.", ".LLL.", "L.L..", "LLLLL", "..L.L", "..L.L", ".L.L.", ".L.L.", "L...L"))[gesto % 3]
+    luz = (tons(MORTO[:3], SECO[:3], 0.5),) if ap > 0.45 or p["pinca"][1] > 0.5 else (L_LANTERNA,)          # pinca[1]: apagada (pisca)
+    if p["morto"] < 0.6:
+        b.desenho((ir, fz + 19 + iz, k - 3.5), isca, {"L": (luz[0], 1 if luz[0] is not L_LANTERNA else -1)}, folga=99)
+        if p["luz"] > 0.5 and luz[0] is L_LANTERNA:                          # clarão: raios curtos em volta dela
+            for dx, dy in ((-6, -2), (6, -2), (-5, 5), (5, 5), (0, -9), (-7, 1), (7, 1)):
+                b.px((ir, fz + 19 + iz, k - 3.5), L_LANTERNA, 1, dx, dy, folga=99)
     if c.get("broto"):
         b.cadeia([(-1, -4, 6, 1.8), (-9, 2, 12, 1.6), (-12, 5, 17, 1.6)], verde, "broto")
         b.massa((-12.5, 7, 19.5), (3.8, 4.4, 3.4), verde, "botao", pitch=0.4)
         b.linha([(-15.5, 9.6, 19.0), (-12.5, 11.4, 19.4), (-9.5, 9.6, 19.0)], carne, 1, folga=6)
 
-
-# ─── Animais comuns, sem magia ───────────────────────────────────────────────
 
 def vaca(b, p, c):
     pelo, s = c["pelo"], p["sobe"]
@@ -1405,29 +1589,29 @@ ESPECIES = {
                          sulco=(None, 3), fenda=(None, 3), olho=OLHO_AMAR),
         "de brasa": dict(ferro=((130, 112, 118), (84, 70, 80), (60, 48, 60), (44, 34, 46)), filete=((240, 160, 96), (206, 100, 62), (150, 62, 54), (96, 42, 50)),
                          sulco=(((250, 200, 110), (236, 140, 66)), 1), fenda=(((252, 222, 140), (246, 178, 84)), 0), olho=((252, 222, 140), (240, 150, 70)))}),
-    "verme": dict(nome="Verme da areia", lugar="deserto", bioma="desert", fn=verme, prof=0.42, altura=46, subs={
+    "verme": dict(nome="Verme da areia", lugar="deserto", bioma="desert", fn=verme, prof=0.42, garupa=(0, -3, 0), altura=46, subs={
         "da areia": dict(couro=((214, 160, 118), (178, 116, 88), (134, 78, 70), (90, 50, 56)), gancho=((150, 96, 78), (112, 66, 62), (80, 46, 52), (54, 32, 44)),
                          terra=((236, 200, 138), (214, 166, 108), (178, 130, 88), (134, 94, 72))),
         "das cinzas": dict(couro=((150, 140, 146), (108, 98, 108), (76, 66, 80), (212, 104, 52)), gancho=((236, 160, 90), (200, 98, 60), (140, 60, 52), (90, 42, 48)),
                            terra=((112, 102, 104), (82, 74, 78), (62, 54, 60), (46, 40, 46)), brilho=0)}),
-    "grifo": dict(nome="Grifo", lugar="montanha, colinas", bioma="hills", fn=grifo, prof=0.42, altura=42, lado=dict(pes=((0, 0, 0), (0, 0, 0), (0, 4, 0), (0, -2, 0))), subs={
+    "grifo": dict(nome="Grifo", lugar="montanha, colinas", bioma="hills", fn=grifo, prof=0.42, altura=42, soma=1, garupa=(0, -12, 15), tomba=(0, -4, 14), lado=dict(pes=((0, 0, 0), (0, 0, 0), (0, 4, 0), (0, -2, 0))), subs={
         "dourado": dict(leao=((226, 180, 112), (194, 142, 82), (150, 102, 68), (104, 68, 58)), pena=((134, 138, 162), (94, 98, 128), (66, 70, 100), (46, 48, 74)),
                         remige=((98, 106, 142), (68, 74, 108), (50, 54, 82), (38, 40, 62)), cabeca=((244, 236, 214), (222, 206, 178), (180, 158, 138), (130, 108, 104)),
                         ouro=((244, 200, 104), (220, 158, 66), (166, 108, 56), (112, 70, 52)), olho=L_RAIO),
         "da neve": dict(leao=((226, 228, 232), (192, 196, 208), (146, 152, 174), (102, 106, 134)), pena=((176, 186, 206), (134, 146, 174), (98, 108, 140), (70, 76, 106)),
                         remige=((142, 154, 184), (102, 114, 148), (74, 82, 116), (54, 58, 88)), cabeca=((248, 248, 240), (226, 228, 228), (180, 188, 202), (130, 138, 162)),
                         ouro=((214, 190, 146), (178, 146, 106), (132, 102, 84), (92, 70, 68)), olho=((180, 232, 240), (110, 184, 214)), orelha=1.7)}),
-    "troll": dict(nome="Troll", lugar="montanha, neve", bioma="rock", fn=troll, prof=0.32, altura=46, lado=dict(pes=((0, 6, 0), (3, -13, 5), (0, 5, 0), (0, -3, 0))), subs={
+    "troll": dict(nome="Troll", lugar="montanha, neve", bioma="rock", fn=troll, prof=0.32, altura=46, soma=1, garupa=(0, -2, 15), tomba=(0, 0, 0), lado=dict(pes=((0, 6, 0), (3, -13, 5), (0, 5, 0), (0, -3, 0))), subs={
         "de pedra": dict(pele=((164, 172, 176), (124, 134, 146), (88, 96, 116), (58, 62, 84)), musgo=((142, 152, 84), (104, 118, 62), (72, 86, 54), (50, 62, 50)),
                          pedra=((178, 168, 156), (138, 128, 124), (100, 92, 98), (70, 62, 74)), olho=L_FRIO, runa=L_FRIO),
         "de gelo": dict(pele=((186, 206, 222), (138, 164, 194), (98, 120, 158), (66, 80, 118)), musgo=((240, 242, 240), (208, 216, 222), (160, 174, 194), (114, 126, 156)),
                         pedra=((236, 250, 248), (176, 222, 232), (120, 172, 202), (84, 124, 164)), olho=((252, 222, 140), (232, 150, 84)), gelo=1)}),
-    "espectro": dict(nome="Espectro", lugar="terras amaldiçoadas, à noite", bioma="cursed", fn=espectro, prof=0.36, altura=42, voa=1, subs={
+    "espectro": dict(nome="Espectro", lugar="terras amaldiçoadas, à noite", bioma="cursed", fn=espectro, prof=0.36, altura=42, voa=1, garupa=(0, -1, 20), tomba=(0, 0, 20), subs={
         "pálido": dict(veu=((222, 230, 218), (178, 194, 190), (130, 148, 156), (90, 104, 122)), vazio=((64, 58, 78), (48, 42, 62), (36, 30, 48)),
                        olho=((236, 250, 214), (170, 214, 176), (28, 22, 38))),
         "sombrio": dict(veu=((112, 100, 134), (78, 68, 100), (56, 46, 76), (40, 32, 56)), vazio=((40, 30, 48), (30, 22, 40), (24, 18, 34)),
                         olho=((252, 170, 130), (220, 84, 70), (20, 14, 28)), galhada=1)}),
-    "planta": dict(nome="Planta carnívora", lugar="floresta, pântano", bioma="forest", fn=planta, prof=0.45, altura=38, subs={
+    "planta": dict(nome="Planta carnívora", lugar="floresta, pântano", bioma="forest", fn=planta, prof=0.45, altura=38, garupa=(0, -3, 0), subs={
         "verde": dict(verde=((168, 184, 92), (120, 148, 70), (80, 108, 60), (54, 76, 54)), carne=((226, 122, 106), (190, 74, 74), (134, 48, 60), (82, 34, 50))),
         "roxa": dict(verde=((164, 124, 168), (120, 84, 134), (84, 58, 102), (58, 42, 76)), carne=((240, 190, 110), (222, 144, 74), (164, 90, 60), (106, 54, 54)),
                      pinta=((226, 186, 200), (196, 144, 174), (150, 100, 140)), broto=1)}),
@@ -1482,6 +1666,9 @@ def monta(especie, vista, sub=None, comum=False, tela=None, **pose):
     if comum and lado:
         lado = COMUNS[especie].get("lado", lado)
     p = {**BASE, **e.get("pose", {}), **lado, **pose}
+    if e.get("soma") and lado:                                               # a perna aberta de lado vale em toda pose (abre = quanto dela)
+        q, a = pose.get("pes") or (), p["abre"]
+        p["pes"] = tuple(tuple(x * a + y for x, y in zip(u, q[i] if i < len(q) else (0, 0, 0))) for i, u in enumerate(lado["pes"]))
     pr, rl, yw, *m = p["mundo"]
     tp, tr, ty, *t = p["tronco"]
     b.pose(giro(pr, yw, rl, e.get("tomba", (0, 0, 0)), m), giro(tp, ty, tr, e.get("garupa", (0, 0, 0)), t), p["amassa"][:3])

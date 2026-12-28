@@ -162,6 +162,9 @@ static func describe(e: Dictionary) -> String:
 		"viu_bicho": s = "Viu pela primeira vez: %s" % EnemyConfig.display_name(str(d.get("id", "")))
 		"plant": s = "Plantou trigo"
 		"harvest": s = "Colheu trigo"
+		"pensamento": s = "Parou para pensar"
+		"aviso_tecla": s = "Reparou num comando"
+		"ensinou": s = "Pegou o jeito de um comando"
 		"sleep": s = "Dormiu %d h" % roundi(float(d.get("hours", 0.0)))
 		"found_point": s = "Achou um lugar: %s" % str(d.get("kind", ""))
 		"map_open": s = "Abriu o mapa"

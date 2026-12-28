@@ -5,6 +5,8 @@ class_name QuestJournal
 #    atual com caixinha marcada/desmarcada e progresso (2/3)
 #  - diário (tecla J, pausa o jogo), num caderno aberto (Folha): à esquerda a lista,
 #    à direita o texto do nó atual, objetivos, o caminho já percorrido e o final
+#  - pensamento do personagem: "+" ao lado da anotação que tem um, fechado por
+#    padrão; no diário abre com o clique, nos dois com a tecla "pensamento"
 
 const KEY := KEY_J
 const TRACK_W := 230.0
@@ -20,6 +22,11 @@ var _selected := ""
 var _dirty := true
 var _mode := "quests"          # "quests" ou "log" (registro do jogador)
 var _t := 0.0
+var _abertos := {}             # chave -> pensamento aberto (mudou o texto: fecha)
+var _no_canto: Array = []      # pensamentos com "+" no rastreador
+var _no_diario: Array = []     # idem, na página do diário
+var _mostrar := ""             # pensamento recém-aberto: a página rola até ele
+var _rodape: Label
 
 # Caixinha marcada/desmarcada (desenhada; sem foco nem clique)
 static func _box(checked: bool, optional := false) -> Control:
@@ -88,6 +95,7 @@ func _process(delta: float) -> void:
 # ─── Rastreador ──────────────────────────────────────────────────────────────
 
 func _refresh_tracker() -> void:
+	_no_canto.clear()
 	for c in _tracker_box.get_children():
 		c.queue_free()
 	var qid := quests.tracked() if quests else ""
@@ -96,10 +104,12 @@ func _refresh_tracker() -> void:
 		return
 	var q := QuestDB.get_quest(qid)
 	var heading := quests.display_title(qid)
-	_tracker_box.add_child(_label(heading, 13, Color(1, 0.85, 0.45)))
 	var n := quests.current_node(qid)
+	var nota := _label(heading, 13, Color(1, 0.85, 0.45))
 	if n.has("title") and quests.fill(qid, str(n.title)) != heading:
-		_tracker_box.add_child(_label(quests.fill(qid, str(n.title)), 11, Color(0.9, 0.9, 0.9, 0.85)))
+		_tracker_box.add_child(nota)
+		nota = _label(quests.fill(qid, str(n.title)), 11, Color(0.9, 0.9, 0.9, 0.85))
+	_canto(_tracker_box, nota, _pensa_no(qid))
 	_objectives(_tracker_box, qid, n, 11)
 	_tracker_box.add_child(_label("J: diário", 9, Color(1, 1, 1, 0.4)))
 
@@ -120,7 +130,10 @@ func _objective_rows(qid: String, n: Dictionary) -> Array:
 			txt += " (opcional)"
 		if opt and done:
 			txt = txt.replace(" (opcional)", "")
-		rows.append({"done": done, "optional": opt, "text": txt})
+		var nid := QuestRules.node(qid)
+		var oid := str(o.get("id", ""))
+		var p := {} if done else _pensa("%s/%s/%s" % [qid, nid, oid], qid, o, {"quest": qid, "node": nid, "obj": oid})
+		rows.append({"done": done, "optional": opt, "text": txt, "pensa": p})
 	return rows
 
 func _objectives(box: VBoxContainer, qid: String, n: Dictionary, fs: int) -> void:
@@ -133,7 +146,82 @@ func _objectives(box: VBoxContainer, qid: String, n: Dictionary, fs: int) -> voi
 		l.custom_minimum_size.x = TRACK_W - 30
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(l)
-		box.add_child(row)
+		_canto(box, row, e.pensa)
+
+# ─── Pensamentos ─────────────────────────────────────────────────────────────
+
+const ACAO := "pensamento"
+
+# {} = nada a pensar sobre isto (sem "+")
+func _pensa(chave: String, qid: String, fonte: Dictionary, log: Dictionary) -> Dictionary:
+	var t := quests.pensamento(qid, fonte)
+	return {} if t == "" else {"chave": chave, "texto": t, "log": log}
+
+func _pensa_no(qid: String) -> Dictionary:
+	var nid := QuestRules.node(qid)
+	return _pensa(qid + "/" + nid, qid, quests.current_node(qid), {"quest": qid, "node": nid})
+
+func _aberto(p: Dictionary) -> bool:
+	return _abertos.get(p.chave) == p.texto
+
+# abre ou fecha; só abrir vai para o PlayerLog (não é notícia)
+func _abre(lista: Array, abrir: bool) -> void:
+	for p in lista:
+		if abrir and not _aberto(p):
+			_abertos[p.chave] = p.texto
+			_mostrar = p.chave
+			PlayerLog.add(ACAO, p.log)
+		elif not abrir:
+			_abertos.erase(p.chave)
+
+static func _tecla() -> String:
+	return (InputMap.action_get_events(ACAO)[0] as InputEventKey).as_text_physical_keycode()
+
+# linha do rastreador com "+ H" ao lado; aberto, o pensamento embaixo
+func _canto(box: VBoxContainer, linha: Control, p: Dictionary) -> void:
+	if p.is_empty():
+		box.add_child(linha)
+		return
+	_no_canto.append(p)
+	var row := HBoxContainer.new()
+	linha.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(linha)
+	var mais := _label("%s %s" % ["-" if _aberto(p) else "+", _tecla()], 11, Color(0.75, 0.85, 1.0))
+	mais.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(mais)
+	box.add_child(row)
+	if _aberto(p):
+		var l := _label(p.texto, 11, Color(0.75, 0.85, 1.0))
+		l.add_theme_font_override("font", Folha.italico())
+		l.add_theme_font_size_override("font_size", 12)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = TRACK_W - 16
+		box.add_child(l)
+
+# texto do diário com "+" à direita da primeira linha; aberto, o pensamento embaixo
+func _anotado(pagina: Control, texto: String, x: float, y: float, w: float, cor: Color, p: Dictionary) -> float:
+	if p.is_empty():
+		return Folha.escreve(pagina, texto, x, y, w, cor)
+	_no_diario.append(p)
+	var aberto := _aberto(p)
+	Folha.link(pagina, "-" if aberto else "+", x + w - 14.0, y, 14.0, Folha.cor("destaque"),
+		func(): _abre([p], not aberto); _refresh_journal())
+	var fim := Folha.escreve(pagina, texto, x, y, w - 20.0, cor)
+	if aberto:
+		fim = Folha.escreve(pagina, p.texto, x + 12.0, fim, w - 12.0, Folha.cor("pensamento"))
+		(pagina.get_child(-1) as Label).add_theme_font_override("font", Folha.italico())
+		if p.chave == _mostrar:
+			_rola_ate(pagina, fim)
+	return fim
+
+# rola de fileira em fileira até o pensamento caber na página
+func _rola_ate(pagina: Control, fim: float) -> void:
+	var sc := pagina.get_parent() as ScrollContainer
+	for i in 2:
+		await get_tree().process_frame     # a página ainda vai medir a altura nova
+	var falta := fim - sc.scroll_vertical - sc.size.y
+	if falta > 0.0:
+		sc.scroll_vertical += int(ceilf(falta / Folha.PAUTA) * Folha.PAUTA)
 
 # ─── Diário ──────────────────────────────────────────────────────────────────
 
@@ -172,8 +260,9 @@ func _build_journal() -> void:
 	book.add_child(Folha.nova(true, Folha.CADERNO))
 	_list = _page(book, 0)
 	_detail = _page(book, 1)
-	Folha.escreve(book, "J ou Esc: fechar", 0, Folha.CADERNO.y + 8.0, Folha.CADERNO.x,
+	Folha.escreve(book, "", 0, Folha.CADERNO.y + 8.0, Folha.CADERNO.x,
 		Color(1, 1, 1, 0.75), 14, HORIZONTAL_ALIGNMENT_CENTER)
+	_rodape = book.get_child(-1)
 
 # página com rolagem de fileira em fileira: o texto nunca sai de cima das linhas
 func _page(book: Control, i: int) -> Control:
@@ -233,16 +322,33 @@ func _input(event: InputEvent) -> void:
 	if event.physical_keycode == KEY:
 		toggle()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(ACAO) and (_journal.visible or (_tracker.visible and not get_tree().paused)):
+		# a tecla abre todos os que estão na tela; com todos abertos, fecha
+		var lista := _no_diario if _journal.visible else _no_canto
+		if lista.is_empty():
+			return
+		_abre(lista.duplicate(), not lista.all(_aberto))
+		if _journal.visible:
+			_refresh_journal()
+		else:
+			_refresh_tracker()
+		get_viewport().set_input_as_handled()
 	elif _journal.visible and event.is_action_pressed("pause"):
 		close()
 		get_viewport().set_input_as_handled()
 
 func _refresh_journal(to_top := false) -> void:
+	_desenha_diario(to_top)
+	_mostrar = ""
+	_rodape.text = "J ou Esc: fechar" + ("" if _no_diario.is_empty() else "   ·   %s: pensamento" % _tecla())
+
+func _desenha_diario(to_top: bool) -> void:
 	for i in _tabs.size():
 		_tabs[i].visible = TABS[i][0] != "achados" or not GameData.discoveries.descoberta.is_empty() or not GameData.discoveries.curiosidade.is_empty() or not _versoes().is_empty()
 		_tabs[i].position.y = -30.0 if TABS[i][0] == _mode else -24.0
 	_clear(_list, to_top)
 	_clear(_detail, to_top)
+	_no_diario.clear()
 	if _mode == "log":
 		_show_log()
 		return
@@ -300,15 +406,16 @@ func _show_detail(qid: String) -> float:
 		y = Folha.escreve(_detail, quests.fill(qid, str(q.summary)), 0, y, w, ink) + gap
 	if status == "active":
 		var n := quests.current_node(qid)
+		var p := _pensa_no(qid)
 		if n.has("title") and quests.fill(qid, str(n.title)) != quests.display_title(qid):
-			y = Folha.escreve(_detail, quests.fill(qid, str(n.title)), 0, y, w, red)
-		if n.has("text"):
-			y = Folha.escreve(_detail, quests.fill(qid, str(n.text)), 0, y, w, ink)
+			y = _anotado(_detail, quests.fill(qid, str(n.title)), 0, y, w, red, p)
+			p = {}
+		y = _anotado(_detail, quests.fill(qid, str(n.get("text", ""))), 0, y, w, ink, p)
 		if quests.hint_for(qid) != "":
 			y = Folha.escreve(_detail, quests.fill(qid, quests.hint_for(qid)), 0, y, w, faint)
 		y += gap
 		for e in _objective_rows(qid, n):
-			y = _tick(e.done, e.text, y)
+			y = _tick(e.done, e.text, y, e.pensa)
 	else:
 		var end_node: Dictionary = q.get("nodes", {}).get(str(st.get("ending", "")), {})
 		y = Folha.escreve(_detail, ("Concluída" if status == "done" else "Falhou")
@@ -332,13 +439,13 @@ func _show_detail(qid: String) -> float:
 	return y
 
 # caixinha a tinta com o texto ao lado
-func _tick(done: bool, text: String, y: float) -> float:
+func _tick(done: bool, text: String, y: float, p := {}) -> float:
 	var box := TextureRect.new()
 	box.texture = _INK_ON if done else _INK_OFF
 	box.position = Vector2(0, y + 4.0)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_detail.add_child(box)
-	return Folha.escreve(_detail, text, 22, y, Folha.PAGINA_W - 22.0, Folha.cor("fraca" if done else "tinta"))
+	return _anotado(_detail, text, 22, y, Folha.PAGINA_W - 22.0, Folha.cor("fraca" if done else "tinta"), p)
 
 func _label(text: String, fs: int, col: Color) -> Label:
 	var l := Label.new()
@@ -390,7 +497,9 @@ func _anotacoes(pagina: Control, titulo: String, registro: String, y: float) -> 
 		return y
 	y = Folha.escreve(pagina, titulo, 0, y, Folha.PAGINA_W, Folha.cor("destaque"), Folha.TITULO)
 	for id in ids:
-		y = Folha.escreve(pagina, str(Discovery.dados()[registro][id].texto), 0, y + Folha.PAUTA, Folha.PAGINA_W, Folha.cor("tinta"))
+		var d: Dictionary = Discovery.dados()[registro][id]
+		y = _anotado(pagina, str(d.texto), 0, y + Folha.PAUTA, Folha.PAGINA_W, Folha.cor("tinta"),
+			_pensa("%s/%s" % [registro, id], "", d, {"ref": id}))
 	return y + Folha.PAUTA
 
 func _show_log() -> void:

@@ -1,6 +1,10 @@
 {
   "_": "Partes dos testes. cena = tests/<cena>.tscn; arg = argumento depois do --; pico_mb = pico de memória medido (tools/testes.py atualiza). Smoke: soma das partes = o inteiro (sem --parte). Fora da lista por não serem teste sem janela: Gente (exportador, pede ARQ), DayNight e Ambient (fotos, pedem janela), SaveAntigo (pede uma pasta com saves antigos).",
   "partes": {
+    "teclas": {
+      "cena": "TeclasRegras",
+      "pico_mb": 3500
+    },
     "smoke-corpos": {
       "cena": "Smoke",
       "arg": "--parte=corpos",
@@ -77,7 +81,7 @@
     "smoke-curiosidade": {
       "cena": "Smoke",
       "arg": "--parte=regras-curiosidade_regras",
-      "pico_mb": 4000
+      "pico_mb": 4900
     }
   },
   "outras": {
@@ -172,6 +176,12 @@
       "smoke-reencarnacao"
     ],
     "docs/": [],
+    "scenes/ui/AvisoTeclas.gd": [
+      "teclas"
+    ],
+    "tests/teclas_regras.gd": [
+      "teclas"
+    ],
     "graphify-out/": [],
     "assets_src/": [],
     "tools/": [],

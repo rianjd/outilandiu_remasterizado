@@ -75,7 +75,7 @@ func _dados() -> void:
 		for a in SpriteLibrary.load_character(EnemyConfig.ENEMIES[c].get("sprites", [c])[0]).extra.eventos.values():
 			for v in a.values():
 				# o que não é efeito é o próprio especial: um desenho de Perigo, ou a forma dele (o fio)
-				if not SpriteLibrary.load_character(Perigo.FOLHA).frames.has_animation(v[0]) and EnemyConfig.ENEMIES[c].get("especial", {}).get("forma") != v[0]:
+				if Perigo.folha_de(v[0]) == "" and EnemyConfig.ENEMIES[c].get("especial", {}).get("forma") != v[0]:
 					chamados[v[0]] = c
 	for id in SpriteLibrary.all_ids().filter(func(i): return i.begins_with(Queda.PASTA)):      # o que se solta de quem cai
 		for a in SpriteLibrary.load_character(id).extra.eventos.values():

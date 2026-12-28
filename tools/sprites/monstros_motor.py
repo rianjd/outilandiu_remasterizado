@@ -73,6 +73,7 @@ class Bicho:
         self.fixo = np.full((h, w), -1)
         self.mats, self.nomes, self.macio = [None], [None], {}
         self.solo = self.some = None                       # corta abaixo desta altura; (altura some, altura cheia)
+        self.veu = 1.0                                     # quanto o bicho inteiro tapa (espectro que atravessa)
         self.amassado = False
         self.mundo = self.tronco = giro()                                      # queda (tudo); inclinação do tronco
         self.G, self.g = giro()                                                # o movimento em vigor: self.G @ q + self.g
@@ -352,6 +353,8 @@ class Bicho:
         if self.some:                                                  # some para baixo em três degraus
             k = np.clip((self.T * self.prof - self.Y - self.some[0]) / (self.some[1] - self.some[0]), 0, 1)
             a[..., 3] = np.where(cheio, np.choose(np.minimum((k * 4).astype(int), 3), [90, 150, 205, 255]), 0)
+        if self.veu < 1:
+            a[..., 3] = (a[..., 3] * self.veu).astype(np.uint8)
         return a
 
     def sombra(self):

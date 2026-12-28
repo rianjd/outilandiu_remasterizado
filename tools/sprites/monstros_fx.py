@@ -21,8 +21,11 @@ sen, cos = math.sin, math.cos
 BRASEIRO = ((96, 62, 60), (68, 44, 50), (48, 32, 42), (36, 26, 36))
 
 
-def tela():
-    b = Bicho("down", 0.6, W, H, OX, OY)
+CELULA = {"lote1": (W, H, OX, OY), "lote3": (96, 122, 48, 98)}                 # cada grupo na sua folha: o raio precisa de altura
+
+
+def tela(grupo="lote1"):
+    b = Bicho("down", 0.6, *CELULA[grupo])
     b.macio = {}
     return b
 
@@ -256,6 +259,109 @@ def raiz_curta():
     return out, None, 14
 
 
+def marca_raio():
+    """Onde o raio do grifo vai cair: um anel que se fecha no ponto, com estalos correndo em volta (volta); no fim ele aperta e acende."""
+    out = []
+    for k in range(9):
+        b = tela("lote3")
+        r = (4.0, 9.5, 14.0)[k] if k < 3 else 13.0 + 0.5 * (k % 2) if k < 7 else (9.0, 5.0)[k - 7]
+        n = 28
+        for i in range(n):
+            a, a2 = math.tau * i / n, math.tau * (i + 1) / n
+            if (i + k * 2) % 7 < (3 if k < 7 else 1):                          # tracejado que gira
+                continue
+            z = 0.7 * (-1) ** (i + k)
+            b.linha([(cos(a) * (r + z), sen(a) * (r + z), 0.4), (cos(a2) * (r - z), sen(a2) * (r - z), 0.4)], M.L_RAIO, 0 if (i + k) % 3 else 1, folga=30)
+        for i in range(3):                                                   # estalos que sobem do anel
+            a = math.tau * (i / 3 + k * 0.13)
+            q, h = np.array((cos(a) * r, sen(a) * r, 0.5)), 5 + (k + i) % 3 * 2
+            b.linha([tuple(q), tuple(q + (1.5, 0, h * 0.4)), tuple(q + (-1.2, 0, h * 0.6)), tuple(q + (0.5, 0, h))], M.L_RAIO, 0, folga=30)
+        out.append((1, b))
+    return out, (3, 6), 12
+
+
+def raio():
+    """O raio cai num quadro só, muda de desenho no segundo, afina e se parte; no chão fica a terra queimada com estalos que vão morrendo."""
+    rng, out = random.Random(5), []
+    risco = []
+    for _ in range(3):
+        x, pts, h = 0.0, [(0, 0, 0.5)], 0.5
+        while h < 92:
+            h += rng.uniform(7, 13)
+            x += rng.uniform(-6.5, 6.5) - x * 0.25
+            pts.append((x, 0, min(h, 94)))
+        risco.append(pts)
+    galho = [[(3, 7, 9), (4, -9, 8)], [(2, -8, 10), (5, 8, 7)], [(4, 7, 8), (6, -8, 6)]]
+    for k in range(9):
+        b = tela("lote3")
+        poca = (0.6, 1.0, 1.0, 1.0, 0.95, 0.9, 0.8, 0.65, 0.45)[k]
+        b.massa((0, 0, 0.1), (11 * poca, 9 * poca, 0.7), M.L_RAIO if k < 2 else BRASEIRO, "poca")
+        if 2 <= k < 5:
+            b.massa((0, 0, 0.3), (6.5 - (k - 2) * 1.8, 5.2 - (k - 2) * 1.5, 0.8), M.L_RAIO, "miolo")
+        if k < 5:                                                            # o tronco do raio
+            pts, e = risco[(0, 0, 1, 1, 2)[k]], (1.3, 2.2, 1.4, 0.8, 0.0)[k]
+            for i, (p, q) in enumerate(zip(pts[:-1], pts[1:])):
+                if k == 4 and i % 3 != 1:                                    # partido, sobram pedaços
+                    continue
+                if e:
+                    b.osso(p, q, e, e * 0.9, M.L_RAIO, "raio")
+                else:
+                    b.linha([p, q], M.L_RAIO, 0, folga=40)
+            for i, dx, dh in galho[(0, 0, 1, 1, 2)[k]] if k < 4 else ():
+                p = np.array(pts[min(i, len(pts) - 1)], float)
+                b.linha([tuple(p), tuple(p + (dx * 0.5, 0, -dh * 0.2)), tuple(p + (dx * 0.6, 0, -dh * 0.7)), tuple(p + (dx * 1.3, 0, -dh))], M.L_RAIO, 0, folga=40)
+        if k in (1, 2):                                                      # a estrela do impacto
+            for i in range(9):
+                a = math.tau * i / 9 + 0.2 * k
+                r = (15, 10)[i % 2] * (1 if k == 1 else 1.15)
+                b.osso((cos(a) * 3, sen(a) * 3, 1), (cos(a) * r, sen(a) * r * 0.9, 2 + 4 * (i % 3) * (k - 0.5)), 1.7 / k, 0.35, M.L_RAIO, f"e{i}")
+        if k >= 2:                                                           # estalos rasteiros, cada vez menos
+            for i in range(max(0, 6 - (k - 2))):
+                a = math.tau * (i * 0.29 + k * 0.17)
+                r = 7 + (i * 5 + k * 3) % 7
+                q = np.array((cos(a) * r, sen(a) * r * 0.85, 0.6))
+                b.linha([tuple(q), tuple(q + (cos(a) * 2 - 1, 1, 1.5)), tuple(q + (cos(a) * 3.5 + 1, 0, 0.2)), tuple(q + (cos(a) * 6, 0.5, 1.0))], M.L_RAIO, 0 if k < 6 else 1, folga=30)
+        out.append(((0.6, 1, 0.8, 0.8, 0.8, 1.1, 1.2, 1.4, 1.6)[k], b))
+    return out, None, 14
+
+
+def runa_chao():
+    """O soco do troll: o chão racha em volta e a luz das runas corre pelas rachaduras até a beira, segura, apaga da ponta para o meio."""
+    rng, out = random.Random(12), []
+    raios_ = []
+    for i in range(9):
+        a, r, pts = math.tau * i / 9 + rng.uniform(-0.18, 0.18), 5.0, []
+        fim = rng.uniform(30, 41)
+        while r < fim:
+            pts.append((cos(a) * r, sen(a) * r * 0.92, 0.4))
+            r += rng.uniform(5.5, 8.5)
+            a += rng.uniform(-0.24, 0.24)
+        raios_.append((pts, rng.choice((2, 3)), rng.choice((-1, 1))))
+    for k in range(11):
+        b = tela("lote3")
+        chega = (0.45, 0.80, 1.0)[k] if k < 3 else 1.0 if k < 7 else (0.8, 0.6, 0.38, 0.2)[k - 7]
+        acesa = 1 if k < 6 else 0.55 if k == 6 else 0
+        escuro = tuple(BRASEIRO[2:]) * 2
+        for i, (pts, g, lado) in enumerate(raios_):
+            n = max(2, int(round(len(pts) * chega)))
+            luz = acesa == 1 or (acesa and i % 2)
+            b.linha([(x, z - 1.2, h) for x, z, h in pts[:n]], escuro, 0, folga=30, inteira=True)
+            b.linha(pts[:n], M.L_FRIO if luz else escuro, (0 if k < 5 else 1) if luz else 0, folga=30, inteira=True)
+            if n > g and luz:                                                # galho em ângulo, como traço de runa
+                x, z, h = pts[g]
+                d = np.array((x, z)) / math.hypot(x, z)
+                b.linha([(x, z, h), (x + d[0] * 3 - d[1] * 5 * lado, z + d[1] * 3 + d[0] * 5 * lado, h), (x + d[0] * 7 - d[1] * 5 * lado, z + d[1] * 7 + d[0] * 5 * lado, h)], M.L_FRIO, 0 if k < 5 else 1, folga=30, inteira=True)
+        for i in range(12):                                                  # lascas de chão que pulam na passagem da onda e assentam
+            a, r = math.tau * i / 12 + 0.2, 13 + (i * 7) % 17
+            u = (k + 1) / 5 - r / 60
+            h = 34 * u * (0.75 - u) if 0 < u < 0.75 else 0
+            e = (2.6, 1.8, 2.2)[i % 3] * (1 if k < 8 else 0.8 - 0.2 * (k - 8))
+            if u > 0 and e > 0.5:
+                b.massa((cos(a) * r, sen(a) * r * 0.9, 0.4 + h), (e, e, e * 0.7), M.RUINA if i % 2 else BRASEIRO, f"p{i % 3}")
+        out.append(((0.6, 0.7, 1, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.4)[k], b))
+    return out, None, 14
+
+
 def fio(im, a, c, t, folga=0.0):
     """O fio esticado de a (fiandeira) até c (alvo), 1 px com halo; `folga` = px de barriga; contas de luz correm para a aranha. O jogo desenha igual."""
     (xa, ya), (xc, yc) = a, c
@@ -275,10 +381,24 @@ def fio(im, a, c, t, folga=0.0):
 
 # Partículas que faltam em data/world/efeitos.json (mesmo formato): a sombra_some nas cores da fumaça do morcego.
 PARTICULAS = {
+    "estalo_raio": {"particulas": [{"tipo": "risco", "n": 9, "cor": ["#f6f6ff", "#b0b8f6", "#7678c8"], "tam": [3, 8], "vel": [50, 130], "leque": 360, "freio": 4, "vida": [0.14, 0.28], "larg": [4, 2], "frente": True, "alt": 1.0},
+                                   {"tipo": "nuvem", "cor": "chao", "n": 7, "tam": [2, 4], "vel": [20, 70], "leque": 360, "vida": [0.35, 0.6], "sobe": [4, 12], "freio": 5, "achata": 0.5, "alt": 0.0}]},
+    "penas_raio": {"particulas": [{"tipo": "lasca", "n": 9, "cor": ["#444a6c", "#5e6280", "#deceb2"], "tam": [1, 2], "vel": [10, 40], "leque": 360, "sobe": [10, 34], "grav": 46, "freio": 2.2, "vida": [0.7, 1.3], "larg": [10, 6], "alt": 1.0},
+                                  {"tipo": "risco", "n": 6, "cor": ["#f6f6ff", "#b0b8f6"], "tam": [2, 5], "vel": [40, 90], "leque": 360, "freio": 4, "vida": [0.12, 0.24], "larg": [8, 5], "frente": True, "alt": 1.0}]},
+    "veu_frio": {"particulas": [{"tipo": "nuvem", "cor": ["#b2c2be", "#6a7c8c"], "n": 5, "tam": [2, 5], "vel": [6, 26], "leque": 360, "vida": [0.35, 0.65], "sobe": [2, 9], "freio": 4, "larg": [7, 5], "alt": 0.8}]},
+    "areia_jorra": {"particulas": [{"tipo": "nuvem", "cor": "chao", "n": 16, "tam": [3, 7], "vel": [40, 130], "leque": 360, "vida": [0.45, 0.85], "sobe": [8, 26], "freio": 4, "achata": 0.5, "alt": 0.0, "larg": [8, 3]},
+                                   {"tipo": "lasca", "cor": "chao", "n": 26, "tam": [1, 3], "vel": [20, 90], "leque": 360, "vida": [0.5, 0.9], "sobe": [70, 190], "grav": 420, "alt": 0.0, "larg": [8, 3]}]},
     "fumo_some": {"particulas": [{"tipo": "nuvem", "cor": ["#56485c", "#352b3e"], "n": 14, "tam": [4, 8], "vel": [10, 50], "leque": 360, "vida": [0.35, 0.65], "sobe": [6, 18], "freio": 4, "larg": [7, 9], "alt": 0.7}]},
     "fumo_chamine": {"particulas": [{"tipo": "nuvem", "cor": ["#8c8288", "#5e565e"], "n": 3, "tam": [1.5, 3], "vel": [2, 10], "leque": 360, "vida": [0.5, 0.9], "sobe": [14, 26], "freio": 3, "larg": [6, 1], "alt": 1.0}]},
 }
 FX = dict(brasa=brasa, fatuo=fatuo, fatuo_estoura=fatuo_estoura, cristal=cristal, cristal_b=lambda: cristal(1), ferroada=ferroada, casulo=casulo, amarra=amarra, runa_estoura=runa_estoura, raizes=lambda: raizes(True), raizes_tras=lambda: raizes(False), raiz_curta=raiz_curta)
+FX3 = dict(marca_raio=marca_raio, raio=raio, runa_chao=runa_chao)
+FX.update(FX3)
+
+
+def pe(nome):
+    """Onde fica o chão na célula do efeito."""
+    return CELULA["lote3" if nome in FX3 else "lote1"][2:]
 
 
 def pronto(nome):
@@ -289,12 +409,13 @@ def pronto(nome):
 if __name__ == "__main__":
     pasta = sys.argv[1]
     os.makedirs(pasta, exist_ok=True)
-    todos = {n: pronto(n) for n in FX}
-    col = max(len(q) for q, _, _ in todos.values())
-    im, anims = Image.new("RGBA", (W * col, H * len(todos))), {}
-    for r, (n, (q, volta, fps)) in enumerate(todos.items()):
-        for k, (_, i) in enumerate(q):
-            im.paste(i, (W * k, H * r))
-        anims[n] = dict(row=r, frames=len(q), fps=fps, loop=volta == (0, len(q) - 1), times=[d for d, _ in q], **({"volta": volta} if volta else {}))
-    im.save(os.path.join(pasta, "fx_lote1.png"), optimize=True)
-    json.dump(dict(id="fx_lote1", cell=[W, H], anchor=[OX, OY], anims=anims, generated_by="tools/sprites/monstros_fx.py"), open(os.path.join(pasta, "fx_lote1.json"), "w"))
+    for grupo, (W, H, OX, OY) in CELULA.items():
+        todos = {n: pronto(n) for n in FX if (n in FX3) == (grupo == "lote3")}
+        col = max(len(q) for q, _, _ in todos.values())
+        im, anims = Image.new("RGBA", (W * col, H * len(todos))), {}
+        for r, (n, (q, volta, fps)) in enumerate(todos.items()):
+            for k, (_, i) in enumerate(q):
+                im.paste(i, (W * k, H * r))
+            anims[n] = dict(row=r, frames=len(q), fps=fps, loop=volta == (0, len(q) - 1), times=[d for d, _ in q], **({"volta": volta} if volta else {}))
+        im.save(os.path.join(pasta, f"fx_{grupo}.png"), optimize=True)
+        json.dump(dict(id=f"fx_{grupo}", cell=[W, H], anchor=[OX, OY], anims=anims, generated_by="tools/sprites/monstros_fx.py"), open(os.path.join(pasta, f"fx_{grupo}.json"), "w"))

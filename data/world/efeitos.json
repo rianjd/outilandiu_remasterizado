@@ -415,6 +415,7 @@
 		"estado_exposto": {"particulas": [{"tipo": "lasca", "cor": ["#ffd8a8", "#f08c5c"], "n": 2, "tam": [1, 2], "vel": [4, 14], "leque": 360, "vida": [0.35, 0.55], "sobe": [2, 8], "grav": 120, "larg": [6, 5], "alt": 0.6, "frente": true}]},
 		"estado_tonto": {"particulas": [{"tipo": "lasca", "n": 2, "cor": ["#ffe7ae", "#fff8e2"], "tam": [1, 2], "vel": [8, 22], "leque": 360, "sobe": [6, 14], "grav": 20, "vida": [0.35, 0.55], "larg": [8, 2], "frente": true}]},
 		"estado_sangra": {"particulas": [{"tipo": "lasca", "n": 2, "cor": "materia", "tam": [1, 2], "vel": [4, 18], "leque": 360, "sobe": [4, 16], "grav": 220, "vida": [0.35, 0.55], "larg": [4, 3], "alt": 0.5}]},
+		"veu_frio": {"particulas": [{"tipo": "nuvem", "cor": ["#b2c2be", "#6a7c8c"], "n": 5, "tam": [2, 5], "vel": [6, 26], "leque": 360, "vida": [0.35, 0.65], "sobe": [2, 9], "freio": 4, "larg": [7, 5], "alt": 0.8}]},
 		"estado_raiva": {"particulas": [{"tipo": "risco", "n": 3, "cor": ["#e8604a", "#f3a274"], "tam": [3, 6], "vel": [25, 50], "leque": 60, "rumo": 0, "freio": 3, "vida": [0.2, 0.32], "larg": [6, 1], "frente": true}]}
 	}
 }

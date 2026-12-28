@@ -94,6 +94,10 @@ func _setup() -> void:
 	logger.name = "ActivityLogger"
 	add_child(logger)
 	logger.setup(self, player, npc_manager, quests)
+	var teclas := preload("res://scenes/ui/AvisoTeclas.gd").new()
+	teclas.name = "AvisoTeclas"
+	add_child(teclas)             # depois das telas: ouve a tecla antes delas
+	teclas.setup(self, player)
 	_luzes_das_duvidas()
 	if npc_manager.ready_for_game:
 		_finish_loading()

@@ -47,6 +47,10 @@ var golpe := ""                  # elemento do último dano ("fogo" assa a carne
 var body_height := 0.0            # do pé ao alto, parado
 var cacador: Enemy                # o bicho que deu o último golpe
 var killed_by_player := true     # guarda que mata não dá XP nem vira "feito" do jogador
+var sem_apanhar := 0.0           # s desde o último golpe levado (cura)
+var escondido := false           # quem `some`: não bate nem apanha
+var _some_t := 0.0
+var _susto := 0.0                # quem teme a luz: quanto ainda foge
 var _scan_left := 0.0
 const NPC_SIGHT := 0.75          # vê NPC a 75% do alcance com que vê o jogador
 
@@ -188,6 +192,7 @@ static func from_hurtbox(area: Area2D) -> Enemy:
 func _physics_process(delta: float) -> void:
 	if is_dead or not is_instance_valid(player):
 		return
+	_cura(delta)
 	if estados.passa(delta) or is_noc or is_dead:
 		return
 	if bando:
@@ -212,9 +217,12 @@ func _physics_process(delta: float) -> void:
 		target = _pick_target()
 
 	nav_agent.solid = bando == null or target != null      # bicho pastando não tranca o caminho de ninguém
+	_vai_e_volta(delta)
 
 	if is_attacking:
 		velocity = embalo
+	elif _foge_da_luz(delta):
+		pass
 	elif target:
 		if not has_roared:
 			_roar()
@@ -230,6 +238,85 @@ func _physics_process(delta: float) -> void:
 	if estados.passo() < 1.0 and get_slide_collision_count() == 0:
 		velocity = solto                  # o passeio guarda a velocidade: não encolhe a cada quadro
 	_play_move_anim()
+
+# ─── Jeito de cada um (criaturas.json: cura, some, luz) ──────────────────────
+
+# Sem apanhar por um tempo, a vida volta aos poucos
+func _cura(delta: float) -> void:
+	sem_apanhar += delta
+	var c: Dictionary = cfg.get("cura", {})
+	if c.is_empty() or sem_apanhar < float(c.apos) or health >= max_health:
+		return
+	health = minf(max_health, health + max_health * float(c.por) * delta)
+	health_bar.value = health
+
+# Brigando, some de tempo em tempo e volta
+func _vai_e_volta(delta: float) -> void:
+	var s: Dictionary = cfg.get("some", {})
+	if s.is_empty():
+		return
+	if target == null:
+		_esconde(false)
+		return
+	_some_t += delta      # o tempo de briga conta mesmo no meio do golpe; some depois dele
+	if is_attacking:
+		return
+	if _some_t >= float(s.por if escondido else s.cada):
+		_esconde(not escondido)
+
+func _esconde(sim: bool) -> void:
+	if sim == escondido:
+		return
+	escondido = sim
+	_some_t = 0.0
+	if hurtbox:
+		hurtbox.set_deferred("monitorable", not sim)
+	health_bar.visible = not sim and health < max_health
+	nivel_label.visible = not sim
+	var fumo := str(cfg.some.get("efeito", ""))
+	if fumo != "":
+		Efeitos.toca(self, fumo, {"em": global_position, "dir": direction, "forca": 1.4})
+	create_tween().tween_property(self, "modulate:a", 0.08 if sim else 1.0, 0.35)
+
+# Tocha, lampião, fogueira: foge e fica pálido. De dia desaparece, sem deixar nada
+func _foge_da_luz(delta: float) -> bool:
+	var l: Dictionary = cfg.get("luz", {})
+	if l.is_empty():
+		return false
+	if l.get("dia", false) and not Especial.noite():
+		velocity = Vector2.ZERO
+		set_physics_process(false)
+		vai_embora()
+		return true
+	var fonte := _luz_perto(float(l.alcance))
+	var antes := _susto
+	_susto = float(l.get("susto", 0.8)) if fonte != Vector2.INF else _susto - delta
+	if _susto <= 0.0:
+		if antes > 0.0:
+			modulate.a = 1.0
+		return false
+	_esconde(false)
+	modulate.a = 0.5
+	velocity = fonte.direction_to(global_position) * chase_speed if fonte != Vector2.INF else Vector2.ZERO
+	if velocity != Vector2.ZERO:
+		direction = velocity.normalized()
+	return true
+
+# De onde vem a luz que o alcança (INF = no escuro); parte = do raio dela
+func _luz_perto(parte: float) -> Vector2:
+	if player.has_light() and global_position.distance_to(player.global_position) < float(NightLights.PLAYER_LIGHT.radius) * parte:
+		return player.global_position
+	var luzes := get_tree().get_first_node_in_group("night_lights") as NightLights
+	return luzes.fonte(global_position, parte) if luzes else Vector2.INF
+
+# Vai embora sem morrer: nem item, nem XP, nem registro
+func vai_embora() -> void:
+	is_dead = true
+	health_bar.visible = false
+	nivel_label.visible = false
+	var tw := create_tween()
+	tw.tween_property(self, "modulate:a", 0.0, 1.2)
+	tw.tween_callback(queue_free)
 
 # ─── Movimento ────────────────────────────────────────────────────────────────
 
@@ -295,13 +382,13 @@ func _chase(dist: float) -> void:
 	if _no_ar():
 		_anda(_salto)
 		return
-	if EspecialBicho.pronto(self, target) and _rest_left <= 0.0:
+	if not escondido and EspecialBicho.pronto(self, target) and _rest_left <= 0.0:
 		EspecialBicho.usa(self, target)
 		return
 	if dist < attack_range:
 		direction = global_position.direction_to(target.global_position)
 		_anda(Vector2.ZERO)
-		if _rest_left <= 0.0:
+		if _rest_left <= 0.0 and not escondido:
 			_attack()
 		return
 	# desvia de casa, árvore, pedra e água pelo NavService (alvo à vista: vai reto)
@@ -649,7 +736,7 @@ func _anota_algoz(de: Variant) -> void:
 
 # O que quem morde espera de um alvo (gente tem os seus)
 func can_be_hit() -> bool:
-	return not is_dead
+	return not is_dead and not escondido
 
 func take_hit(damage: float, de: Node, empurra := -1.0) -> void:
 	take_damage(damage, de, empurra)
@@ -660,8 +747,9 @@ func provocado(de: Node2D, s: float) -> void:
 	_scan_left = s
 
 func take_damage(damage: float, from: Node = null, empurra := -1.0, elemento := "") -> void:
-	if is_dead:
+	if is_dead or escondido:
 		return
+	sem_apanhar = 0.0
 	golpe = elemento
 	killed_by_player = from == null or from == player
 	cacador = from as Enemy

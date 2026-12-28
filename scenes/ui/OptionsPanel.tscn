@@ -119,6 +119,11 @@ layout_mode = 2
 tooltip_text = "Água e plantas balançando ao vento. Desligue se o jogo ficar lento."
 text = "Animar água e vento"
 
+[node name="AvisosCheck" type="CheckBox" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Avisos de tecla"
+
 [node name="TremidaRow" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
 theme_override_constants/separation = 12

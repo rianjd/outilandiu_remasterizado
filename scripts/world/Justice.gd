@@ -120,7 +120,8 @@ func surrender() -> bool:
 	_far_t = 0.0
 	_leader_prompted = false
 	_door_prompted = false
-	mgr.record_event("surrender", {"village": _vid, "leader": ld.id if ld else ""}, player.global_position)
+	mgr.record_event("surrender", {"village": _vid, "leader": ld.id if ld else "", "papeis": mgr.papeis_de(_escorts, "escolta")},
+		player.global_position, _escorts.map(func(g): return g.def.id))
 	get_tree().call_group("hud", "show_message", "Você se rendeu. Siga os guardas%s." % \
 		(" até o quartel" if _hq != "" else ""), 3.0)
 	return true
@@ -298,9 +299,14 @@ func _set_rep(v: int) -> void:
 		mgr.reputation_changed.emit(_vid, v, v - old, "judged")
 
 func _record(outcome: String) -> void:
+	var escolta := _escorts.filter(func(g): return is_instance_valid(g))
+	var papeis := mgr.papeis_de(escolta, "escolta")
+	var w: Array = papeis.keys()
+	if _leader:
+		papeis[_leader.def.id] = "juiz"
+		w.append(_leader.def.id)
 	mgr.record_event("judged", {"village": _vid, "outcome": outcome, "fine": fine_amount() if outcome == "fine" else 0,
-		"leader": _leader.def.id if _leader else ""}, player.global_position,
-		[_leader.def.id] if _leader else [])
+		"leader": _leader.def.id if _leader else "", "papeis": papeis}, player.global_position, w)
 
 func _finish(outcome: String) -> void:
 	_panel.visible = false

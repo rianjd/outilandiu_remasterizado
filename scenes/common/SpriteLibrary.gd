@@ -522,6 +522,8 @@ static func portrait(id: String, layers: Array = [], cores: Array = []) -> Textu
 static func _frame_image(data: CharacterData, anim: String, local: Rect2i) -> Image:
 	var frame: AtlasTexture = data.frames.get_frame_texture(anim, 0)
 	var sheet := frame.atlas.get_image()
+	if sheet == null:               # sem janela (testes) a folha montada na hora não tem imagem
+		return Image.create_empty(maxi(1, local.size.x), maxi(1, local.size.y), false, Image.FORMAT_RGBA8)
 	if sheet.is_compressed():
 		sheet.decompress()
 	sheet.convert(Image.FORMAT_RGBA8)

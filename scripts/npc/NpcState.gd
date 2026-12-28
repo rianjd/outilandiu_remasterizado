@@ -74,11 +74,14 @@ func remember(event: Dictionary, max_items: int = 20) -> void:
 static func mem_weight(m: Dictionary) -> float:
 	return float(WorldMemory.rule({"type": m.get("type", ""), "data": m}).peso)
 
-# A lembrança que pesa mais entre as que ainda não retomou (de outro dia)
-func unspoken(today: int) -> Dictionary:
+# A lembrança que pesa mais entre as que ainda não retomou. A de hoje só se for
+# grave e já tiver acabado (ele não está lutando nem escoltando)
+func unspoken(today: int, acabou := true) -> Dictionary:
 	var best := {}
+	var grave := float(WorldMemory.rules().mesmo_dia)
 	for m in memory:
-		if not m.has("said") and m.has("day") and int(m.day) < today and (best.is_empty() or mem_weight(m) >= mem_weight(best)):
+		if not m.has("said") and m.has("day") and (int(m.day) < today or acabou and int(m.day) == today and mem_weight(m) >= grave) \
+				and (best.is_empty() or mem_weight(m) >= mem_weight(best)):
 			best = m
 	return best
 

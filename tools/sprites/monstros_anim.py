@@ -494,7 +494,225 @@ def lobo():
         death=(9, False, [(d, dict(q, ouvido=min(1, 0.3 * k), cauda=-0.05 * min(k, 3))) for k, (d, q) in enumerate(morre4(5, 15))]))
 
 
-# O que o jogo toca de data/world/efeitos.json (ou fx_lote1) em cada quadro: {ação: {quadro: (efeito, força, px adiante[, altura do corpo])}}.
+# ─── Lote 3 ──────────────────────────────────────────────────────────────────
+def verme():
+    """Parado, metade para fora, farejando; anda e corre por baixo da areia. `some` e `sai` ligam uma coisa à outra: some do parado antes de andar, sai antes de bater."""
+    vida = lambda l, on=1.0: [(d, dict(dict(onda=on, fase=k / len(l)), **q)) for k, (d, q) in enumerate(l)]
+    # parado: enche de baixo para cima, a cabeça procura de um lado para o outro e as presas abrem e fecham devagar
+    paira = [(1.2, dict(sobe=0.9 * k, onda=1.3, boca=b_, cab=(0, 0.5 * k, 0, 0.05 * k, y, 0))) for k, b_, y in ((0, 0, 0), (0.45, 0.1, 0.10), (0.85, 0.35, 0.16), (1.0, 0.5, 0.10), (0.85, 0.3, 0), (0.5, 0.05, -0.10), (0.2, 0, -0.16), (0.05, 0, -0.08))]
+    funda = lambda k, **m: dict(dict(tronco=(0, 0, 0, 0, 0, -52 * k)), **m)      # escorrega para dentro do buraco
+    toca = dict(rasto=1.0, vento=20.0, onda=1.0)
+    baixo = funda(1.05, buraco=0.0, reto=0.6, boca=-0.8)
+    # golpe: enrosca-se para trás com a boca escancarada, segura; despenca na frente e crava as presas
+    arma = dict(recua=1.0, boca=1.0, luz=0.6)
+    arma2 = dict(recua=1.12, boca=1.25, luz=1.0, cab=(0, 0, 0, 0.06, 0, 0))
+    meio = dict(recua=0.20, bote=0.42, boca=1.35, luz=1.0, cab=(0, 2, 6, 0.10, 0, 0))
+    crava = dict(bote=1.0, boca=-0.55, mato=0.6)
+    puxa = dict(bote=0.72, recua=0.10, boca=-0.65, cab=(0, 0, 0, 0.05, 0.22, 0.2), mato=0.3)
+    # especial: sente o chão, some; corre fundo; a areia incha embaixo do alvo e ele estoura para cima de boca aberta
+    jorra = lambda h, b_, r=1.0, **m: dict(dict(reto=r, tronco=(0, 0, 0, 0, 0, h), boca=b_, luz=1.0), **m)
+    # morte: retesa e grita para o céu, o corpo amolece como mangueira e cai de lado; a brasa da goela apaga
+    larga = lambda k, a, b_, dh=0.0, **m: dict(dict(morto=k, apaga=a, boca=b_, tronco=(0, 0, 0, 0, 0, dh)), **m)
+    return dict(
+        idle=(7, True, vida(paira, 1.3)),
+        walk=(10, True, ciclo(8, lambda t: dict(toca, fase=t)), 25.0),
+        run=(24, True, ciclo(10, lambda t: dict(rasto=2.0, vento=38.0, onda=19.0, fase=t)), 91.0),
+        some=(12, False, vida([(1.2, dict(recua=0.35, boca=0.4)), (1.4, dict(reto=0.35, sobe=2.5, boca=-0.5, mato=0.3)), (0.9, funda(0.22, reto=0.45, boca=-0.8, mato=0.7)), (0.8, funda(0.50, reto=0.55, boca=-0.8, mato=1.0)), (0.8, funda(0.80, reto=0.6, boca=-0.8, mato=1.0, buraco=0.8)),
+                               (1, dict(baixo, buraco=0.5, mato=1.0)), (1.2, dict(baixo, buraco=0.15, mato=0.5)), (1.2, dict(baixo, mato=0.1))])),
+        sai=(12, False, vida([(1, dict(baixo, mato=0.4)), (1, dict(baixo, buraco=0.35, mato=1.0)), (0.9, dict(baixo, buraco=0.8, mato=1.6)), (0.7, funda(0.55, reto=1.0, boca=0.5, mato=1.8)), (0.9, funda(-0.04, reto=0.95, boca=0.9, mato=1.2)), (1.2, funda(-0.08, reto=0.75, boca=0.7, mato=0.6)),
+                              (1.2, dict(reto=0.35, boca=0.4, sobe=-2.0, mato=0.3)), (1.2, dict(bote=0.10, sobe=-2.5, boca=0.1)), (1, dict(sobe=-0.8))])),
+        attack=(12, False, vida([(1, vai({}, arma, 0.45)), (1, vai({}, arma, 0.85)), (1.6, arma), (2.0, arma2), (0.7, meio), (2, crava), (1.2, dict(crava, cab=(0, -1, -0.6, 0.03, -0.18, -0.15), mato=0.2)), (1.3, puxa), (1.3, vai(puxa, {}, 0.45)), (1.1, dict(vai(puxa, {}, 0.8), boca=0))], 0.6), 0, 5),
+        special=(12, False, vida([(1.2, dict(recua=0.55, boca=0.6, luz=0.6)), (2.0, dict(recua=0.7, boca=1.2, luz=1.0)), (1.2, dict(reto=0.35, sobe=3.0, boca=-0.5, mato=0.4)), (0.7, funda(0.30, reto=0.5, boca=-0.8, mato=1.0)), (0.7, funda(0.75, reto=0.6, boca=-0.8, mato=1.4)), (1, dict(baixo, buraco=0.5, mato=1.2)), (1, dict(baixo, buraco=0.1, mato=0.6))])),
+        special_vai=(20, True, ciclo(8, lambda t: dict(toca, fase=t, vento=44.0, onda=0.6)), 110.0),
+        special_fim=(12, False, vida([(1.2, dict(baixo, mato=0.6)), (1.2, dict(baixo, buraco=0.3, mato=1.3)), (1.2, dict(baixo, buraco=0.6, mato=1.9)), (1.2, dict(baixo, buraco=0.95, mato=2.6)), (0.6, jorra(-26, 1.4, mato=2.6)), (1.8, jorra(9, 1.5, mato=2.0)), (1.2, jorra(6, -0.4, luz=0.4, mato=0.8)), (1.4, jorra(2, -0.6, 0.85, luz=0.2, mato=0.3)),
+                                      (1.2, dict(reto=0.45, boca=-0.3, sobe=-2.0)), (1.4, dict(bote=0.14, sobe=-3.0, boca=0.1)), (1.2, dict(sobe=-1.0))]), 0, 5),
+        hurt=(10, False, vida([(1, dict(recua=0.75, cab=(2.5, -1, 0, 0.2, -0.35, 0.3), boca=1.0, mato=0.6)), (1.3, dict(recua=0.35, cab=(-1.5, 0, 0, 0.05, 0.2, -0.1), boca=0.4)), (1.2, dict(bote=0.06, sobe=-0.8))])),
+        death=(10, False, vida([(1.2, dict(recua=0.7, boca=1.3, luz=1.0, mato=0.6, cab=(3, 0, 0, 0.2, -0.35, 0.3))), (1.8, dict(reto=1.0, boca=1.5, luz=1.0, tronco=(0, 0, 0, 0, 0, 4), mato=0.8, cab=(-2, 0, 0, 0, 0, 0))), (1.2, dict(reto=0.75, boca=1.0, cab=(2, 0, 0, 0, 0.3, 0.2), apaga=0.2)), (0.9, dict(larga(0.30, 0.3, 0.8), reto=0.35)),
+                                (0.7, larga(0.72, 0.4, 0.8, cab=(0, 0, 8, 0.1, 0, 0))), (1.4, larga(1.04, 0.5, 1.0, -1.0, mato=1.2)), (0.9, larga(0.95, 0.62, 0.8, cab=(0, 0, 3.0, 0.12, 0, 0), mato=0.5)), (1.2, larga(1.0, 0.75, 0.6, cab=(0, 0, -0.5, -0.05, 0, 0.12))), (1.4, larga(1.0, 0.9, 0.45, cab=(0, 0, -0.8, -0.05, 0, 0.2))), (4, larga(1.0, 1.0, 0.4, cab=(0, 0, -1.0, -0.05, 0, 0.22)))], 0.3)))
+
+
+def grifo():
+    """No chão anda de asa recolhida; correr é voar (batida funda, planada curta). `decola`, `freia` (pousa) e `mergulho` ligam o chão ao ar."""
+    ALTO, ei = 18.0, M.ESPECIES["grifo"]["garupa"]
+    vida = lambda l: [(d, dict(dict(fase=k / len(l)), **q)) for k, (d, q) in enumerate(l)]
+    garras = dict(pes=[(-0.5, -3, 6), (0.5, -3, 6), (-1, -11, 8), (1, -11, 8)], abre=0.0)          # voando: garras recolhidas no peito, patas para trás
+    ar = lambda h, z=0.0, **m: dict(dict(garras, voo=1.0, cauda_h=-3.0, mundo=(0, 0, 0, 0, z, h)), **m)
+
+    def bate(t, topo=0.80, fundo=-0.62, desce=0.52, sobe=2.6, alto=ALTO, **m):
+        """A asa desce aberta, com a ponta atrasada, e o corpo sobe; volta recolhida e o corpo cai um pouco."""
+        t %= 1
+        ab = t < desce
+        u = t / desce if ab else (t - desce) / (1 - desce)
+        a = (topo + fundo) / 2 + (topo - fundo) / 2 * cos(math.pi * u) * (1 if ab else -1)
+        return ar(alto - sobe * cos(PI2 * (t - 0.14)), **dict(dict(bate=a, ponta=(0.42 if ab else -0.50) * sen(math.pi * u), dobra=0.0 if ab else 0.9 * sen(math.pi * u), varre=(0.25 if ab else -0.45) * sen(math.pi * u)), **m))
+
+    def voa(t):
+        base = dict(tronco=(0.04, 0, 0, 0, 0, 0), cab=(0, 3.0, -3.0, -0.42 + 0.05 * sen(PI2 * t), 0, 0), cauda=0.8 * sen(PI2 * (t - 0.25)))
+        if t < 0.66:
+            return dict(bate(t / 0.66, **base), fase=t)
+        u = sen(math.pi * (t - 0.66) / 0.34)
+        return dict(ar(ALTO + 1.6 - 1.5 * u, **base), bate=0.80 - 0.62 * u, ponta=0.16 * u, varre=-0.15 * u, fase=t)
+
+    f = (0.75, 0.25, 0.5, 0.0)
+    passo = lambda t: dict(pes=[pousa(t, k, 0.64, 6.0, 4.0) for k in f], abre=0.0, voo=-0.92, sobe=0.7 * cos(2 * PI2 * t + 0.6), tronco=(0.025 * sen(2 * PI2 * t), 0.03 * sen(PI2 * t), 0.03 * sen(PI2 * t), 0, 0, 0),
+                           cab=(0, 1.2 * sen(2 * PI2 * (t - 0.1)), 0, 0.05 * cos(2 * PI2 * t), 0, 0), cauda=1.3 * sen(PI2 * t), fase=t, bate=0.04 * sen(2 * PI2 * t))
+
+    def ergue(ang, extra, h=0.0, z=0.0, **m):
+        """Empina em cima das patas de trás; as garras da frente vão com o tronco (extra = (r para fora, z, h) de cada uma)."""
+        R, t = giro(ang, 0, 0, ei, (0, z, h))
+        pf = [np.array((5.5 * l, 8.5, 2.4)) for l in (1, -1)]
+        return dict(dict(tronco=(ang, 0, 0, 0, z, h), pes=[tuple(R @ q + t - q + np.array((e[0] * l, e[1], e[2]))) for q, l, e in zip(pf, (1, -1), extra)] + [(1.0, 1, 0), (-1.0, 1, 0)]), **m)
+    # golpe: empina de asa aberta com a garra armada no alto; cai rasgando com ela e com o bico
+    arma = ergue(0.62, ((0, 1, 5), (3, 3, 13)), 0.5, -3, voo=0.45, bate=0.42, cab=(0, 0, 0, -0.25, 0, 0), boca=1.6, dedo=1.0, cauda=2.0, cauda_h=5)
+    arma2 = dict(arma, bate=0.56, cab=(0, 0, 0, -0.18, 0, 0), boca=2.0)
+    meio = ergue(0.28, ((0, 3, 1), (0, 10, 7)), 0.5, 3, voo=0.7, bate=-0.10, ponta=0.3, cab=(0, 1.5, -1, -0.45, 0, 0), boca=1.6, dedo=1.0)
+    rasga = dict(tronco=(-0.16, 0, -0.14, 0, 6.0, -1.0), pes=[(0.5, 5, 0), (6.5, 12, 1.5), (0, -1, 0), (0, 0, 0)], voo=0.7, bate=-0.42, ponta=-0.15, varre=0.4, cab=(0, 3.5, -1.5, -0.46, 0.06, 0), boca=0.6, dedo=0.8, cauda=-2.0, cauda_h=3)
+    volta = dict(tronco=(-0.06, 0, -0.05, 0, 3.0, -0.6), pes=[(0, 4, 0), (1, 6, 0), (0, 0, 0), (0, 0, 0)], voo=0.25, bate=-0.10, cab=(0, 1, -1.0, -0.25, 0, 0))
+    # especial: finca, abre as asas ao céu e a tempestade corre pelas penas; bate as duas de uma vez e os raios caem
+    chama = lambda k, luz, b_, **m: ergue(0.42 * k, ((1, 1, 3 * k), (1, 1, 3 * k)), 0.5 * k, -2.5 * k, **dict(dict(voo=0.55 * k, bate=b_, luz=luz, cab=(0, -0.5 * k, 1.0 * k, 0.22 * k, 0, 0), boca=2.0 * k, dedo=0.6 * k, cauda_h=6 * k), **m))
+    desaba = dict(tronco=(-0.10, 0, 0, 0, 4.0, -2.2), pes=[(1.5, 6, 0), (-1.5, 6, 0), (1, 1, 0), (-1, 1, 0)], voo=0.95, bate=-0.58, ponta=-0.20, varre=0.45, luz=1.0, cab=(0, 2, -1.5, -0.30, 0, 0), boca=2.0, cauda_h=2)
+    # mergulho: para no ar batendo alto (a sombra fica embaixo), fecha as asas e despenca de garras na frente
+    paira = lambda h, b_, **m: ar(h, -3, **dict(dict(bate=b_, tronco=(0.32, 0, 0, 0, 0, 0), cab=(0, 0, 0, -0.55, 0, 0), dedo=1.0, pes=[(1, 5, 5), (-1, 5, 5), (0, -3, 3), (0, -3, 3)]), **m))
+    cai = ar(14, 0, voo=-0.35, bate=0.50, varre=-0.6, tronco=(-0.62, 0, 0, 0, 0, 0), cab=(0, 1, 0, 0.10, 0, 0), dedo=1.0, pes=[(0, 2, -1), (0, 4, 0), (0, -9, 13), (0, -9, 13)], cauda_h=6, boca=1.0)
+    pega = dict(abre=0.0, mundo=(0, 0, 0, 0, 0, 1.0), tronco=(0.26, 0, 0, 0, 0, 1.5), pes=[(1.5, 9, 4), (-1.5, 11, 3), (0, 1, 0), (0, 2, 0)], voo=1.0, bate=0.55, ponta=-0.25, varre=0.5, dedo=1.2, cab=(0, 1, 0, -0.62, 0, 0), boca=2.0, cauda_h=4)
+    assenta = dict(tronco=(-0.08, 0, 0, 0, 2, -3.0), pes=[(1.5, 6, 0), (-1.5, 6, 0), (0.5, 3, 0), (-0.5, 3, 0)], voo=0.6, bate=0.10, ponta=0.2, cab=(0, 0.5, -1.5, -0.25, 0, 0), cauda_h=2)
+    # morte: um último bater de asas para o céu; as faíscas se apagam, as pernas cedem e ele desaba de asas abertas no chão, a cabeça por último
+    larga = lambda k, a, dh=0.0, cb=1.0, b_=-0.46, **m: dict(dict(tronco=(-0.04 * k, 0.07 * k, 0, 0, 1 * k, -9.6 * k + dh), pes=[(3.5 * k, 7 * k, -0.6 * k), (-3.5 * k, 3 * k, -0.6 * k), (4 * k, 5 * k, -0.4 * k), (-4 * k, 3 * k, -0.4 * k)], voo=1.0 * k, bate=b_, ponta=0.10, varre=-0.15 * k,
+                                                                    cab=(0, 0.5 * cb, -4.0 * cb, -1.28 * cb, 0.35 * cb, 0.35 * cb), apaga=a, cauda_h=-9 * k, boca=1.0 * cb), **m)
+    return dict(
+        idle=(6, True, vida([(d, dict(sobe=0.9 * k, bate=0.07 * k, cauda=c_, cab=(0, 0, 0.3 * k, 0.02 * k, y, 0))) for d, k, c_, y in ((1.4, 0, 0, 0), (1, 0.45, 0.6, 0), (1, 0.85, 1.0, 0.05), (1.3, 1.0, 0.8, 0.16), (1, 0.8, 0.2, 0.20), (1, 0.45, -0.5, 0.16), (1, 0.15, -0.6, 0.06), (1, 0, -0.3, 0))])),
+        walk=(11, True, ciclo(8, passo), (6.0, 0.64)),
+        run=(15, True, ciclo(12, voa), 125),
+        decola=(12, False, vida([(1, dict(tronco=(-0.04, 0, 0, 0, -1, -2.0), voo=0.3, bate=0.3)), (1.8, dict(tronco=(0.05, 0, 0, 0, -2, -4.5), voo=0.7, bate=0.85, varre=-0.2, cab=(0, 0, 0, 0.10, 0, 0), cauda_h=2)),
+                                 (0.7, dict(tronco=(0.35, 0, 0, 0, 2, 2.5), pes=[(0, 3, 8), (0, 1, 7), (0, -2, 0), (0, -2, 0)], abre=0, voo=1.0, bate=0.10, ponta=0.45, cab=(0, 1, 0, -0.1, 0, 0))), (1, ar(7, 0, bate=-0.62, ponta=0.1, tronco=(0.30, 0, 0, 0, 0, 0), pes=[(0, -1, 5), (0, -2, 5), (0, -7, 0), (0, -9, 1)])),
+                                 (1, ar(12, 0, bate=0.15, dobra=0.9, varre=-0.4, tronco=(0.22, 0, 0, 0, 0, 0))), (0.9, ar(14, 0, bate=0.85, tronco=(0.16, 0, 0, 0, 0, 0), cab=(0, 1, -1, -0.15, 0, 0))), (1, ar(15.5, 0, bate=-0.55, ponta=0.3, tronco=(0.10, 0, 0, 0, 0, 0), cab=(0, 2, -2, -0.3, 0, 0))), (1, ar(17.5, 0, bate=0.2, dobra=0.9, varre=-0.4, tronco=(0.06, 0, 0, 0, 0, 0), cab=(0, 3, -3, -0.4, 0, 0)))])),
+        freia=(12, False, vida([(1, ar(15, 0, bate=0.55, tronco=(0.22, 0, 0, 0, 0, 0), cab=(0, 1, -1, -0.3, 0, 0))), (1.2, ar(10, 0, bate=0.10, varre=0.6, ponta=0.4, tronco=(0.48, 0, 0, 0, 0, 0), pes=[(1, 4, 5), (-1, 4, 5), (0, 0, 2), (0, 0, 2)], cab=(0, 0, 0, -0.45, 0, 0), dedo=0.8)),
+                                (0.9, ar(4, 0, bate=0.65, varre=0.3, tronco=(0.36, 0, 0, 0, 0, 0), pes=[(1, 5, 4), (-1, 5, 4), (0, 1, 0), (0, 1, 0)], cab=(0, 0, 0, -0.35, 0, 0), dedo=0.8)), (1.5, assenta), (1.2, vai(assenta, {}, 0.45)), (1.1, vai(assenta, {}, 0.8))])),
+        mergulho=(12, False, vida([(1.1, paira(19, 0.10, dobra=0.7)), (1, paira(21.5, 0.85)), (1.2, paira(23, -0.35, ponta=0.35)), (2.6, paira(24, 0.92, boca=2.0, luz=0.6)), (0.8, cai), (0.7, dict(cai, mundo=(0, 0, 0, 0, 0, 6))), (1.8, pega), (1.6, assenta), (1.2, vai(assenta, {}, 0.45)), (1.1, vai(assenta, {}, 0.8))]), 0, 6, [0, 0, 0, 0, 20, 26, 6, 0, 0, 0]),
+        attack=(12, False, vida([(1, vai({}, arma, 0.45)), (1, vai({}, arma, 0.85)), (1.4, arma), (2.0, arma2), (0.7, meio), (2, rasga), (1.4, volta), (1.2, vai(volta, {}, 0.45)), (1.1, vai(volta, {}, 0.8))]), 0, 5),
+        special=(11, False, vida([(1, dict(tronco=(-0.03, 0, 0, 0, -1, -2.0), voo=0.2, bate=-0.10, luz=0.3)), (1, chama(0.6, 0.4, 0.35)), (1.1, chama(1.0, 0.7, 0.62)), (1, chama(1.0, 0.85, 0.50)), (1, chama(1.05, 1.0, 0.68)), (1, chama(1.05, 1.0, 0.60)), (1.6, chama(1.12, 1.0, 0.78)), (0.6, dict(vai(chama(1.0, 1.0, 0.2), desaba, 0.5), ponta=0.45)),
+                                  (2.4, desaba), (1.4, dict(desaba, bate=-0.50, luz=0.4, ponta=0.0, boca=0.6)), (1.4, vai(desaba, {}, 0.45)), (1.2, vai(desaba, {}, 0.8))]), 0, 8),
+        hurt=(10, False, vida([(1, dict(tronco=(0.16, 0.10, 0.12, 0, -4.0, 0), pes=[(0, -1, 3), (0, 1, 0), (0, -2, 0), (0, -1, 0)], voo=0.35, bate=0.45, cab=(0, -1, 0, 0.30, 0.30, 0.1), boca=2.0, cauda=-2, cauda_h=4)), (1.3, dict(tronco=(0.06, 0.05, 0.05, 0, -2.4, 0), voo=0.15, bate=0.15, cab=(0, 0, 0, 0.05, 0.12, 0), boca=0.6)), (1.2, dict(tronco=(0, 0, 0, 0, -0.8, 0), bate=-0.06))])),
+        death=(9, False, vida([(1.3, dict(ergue(0.40, ((0, 0, 6), (0, 3, 9)), 0.5, -3), voo=0.6, bate=0.75, cab=(0, 0, 0, 0.30, 0.2, 0), boca=2.2, luz=1.0)), (1, dict(tronco=(0.10, 0.05, 0, 0, -1, -1.5), voo=0.8, bate=0.30, ponta=0.4, cab=(0, 0, 0, -0.10, 0.1, 0), boca=1.4, apaga=0.35)),
+                               (0.8, larga(0.55, 0.45, 0.0, 0.45, 0.10, ponta=0.4)), (1.4, larga(1.08, 0.55, 0.0, 0.55, -0.40, mundo=(0, 0, 0, 0, 0, 0))), (0.9, larga(0.94, 0.65, 0.4, 0.60, -0.28)), (1, larga(1.0, 0.75, 0.0, 0.85)), (1.2, larga(1.0, 0.85, 0.0, 1.03)), (1, larga(1.0, 0.95, 0.0, 0.97)), (4, larga(1.02, 1.0))])))
+
+
+def troll():
+    """Pesado: cada passo cai em cima da perna e o corpo inteiro acompanha. Andando, os punhos roçam o chão; correndo, galopa com eles como um gorila."""
+    vida = lambda l: [(d, dict(dict(fase=k / len(l)), **q)) for k, (d, q) in enumerate(l)]
+
+    def passo(t):
+        pd, pe_ = pousa(t, 0.0, 0.64, 5.4, 4.0), pousa(t, 0.5, 0.64, 5.4, 4.0)
+        cai = 1.5 * cos(2 * PI2 * (t - 0.10))                                 # afunda quando o pé assenta (quadros 0 e n/2)
+        gira = sen(PI2 * (t - 0.02))
+        bal = lambda s: (0, 8.5 * s, 1.0 + 3.0 * max(0, s) ** 2 + 1.2 * max(0, -s))
+        return dict(abre=0.15, pes=[bal(-cos(PI2 * t)), bal(cos(PI2 * t)), pd, pe_], sobe=-0.8 - cai, tronco=(-0.10 + 0.03 * cos(2 * PI2 * t), 0.075 * gira, 0.10 * cos(PI2 * t), 1.3 * gira, 0, 0),
+                    cab=(0, 0.6, -0.8 - 0.5 * cai, -0.04 + 0.05 * sen(2 * PI2 * (t - 0.2)), -0.10 * cos(PI2 * t), 0), vento=1.4 * sen(2 * PI2 * (t - 0.15)), varre=-1.2 * gira, fase=t)
+
+    def corre(t):
+        """Os dois punhos fincam na frente, o corpo passa por cima deles, as pernas entram por dentro e empurram."""
+        ar = 3.2 * monte(t, 0.92, 0.15) + 1.4 * monte(t, 0.42, 0.12)
+        g = -0.42 + 0.20 * sen(PI2 * (t - 0.10))
+        mao, pe_ = [pousa(t, k, 0.36, 11.0, 7.0) for k in (0.05, 0.0)], [pousa(t, k, 0.36, 9.5, 5.5) for k in (0.52, 0.45)]
+        return dict(abre=0.0, pes=[(-1.5, mao[0][1] + 9, mao[0][2] - 1), (1.5, mao[1][1] + 9, mao[1][2] - 1), (1.0, pe_[0][1] - 1, pe_[0][2]), (-1.0, pe_[1][1] - 1, pe_[1][2])], mundo=(0, 0, 0, 0, 0, ar), tronco=(g, 0, 0, 0, 0, -1.5),
+                    cab=(0, 1.0, 0.5, 0.36 - 0.5 * (g + 0.42), 0, 0), vento=2.5 + 2.0 * sen(PI2 * (t - 0.3)), boca=0.5, fase=t)
+    finca = dict(abre=0, tronco=(-0.12, 0, 0, 0, -4.0, -2.5), pes=[(3, 11, 0), (-3, 9, 0), (1, 6, 0), (-1, 4, 0)], vento=-3.0, cab=(0, 0, 0, 0.16, 0, 0), boca=0.6)
+    senta = dict(abre=0.4, tronco=(0.05, 0, 0, 0, 0.5, -1.0), pes=[(1, 4, 0), (-1, 4, 0), (0, 2, 0), (0, 2, 0)], vento=1.0, cab=(0, 0, -0.6, -0.10, 0, 0))
+    # golpe: torce o corpo para trás com um punho no alto e segura; desce ele de cima para a frente com o peso todo
+    arma = dict(abre=0, tronco=(0.16, 0.12, 0.42, 0, -4.0, 0.5), pes=[(1, 5, 0), (3, -6, 51), (0.5, 2, 0), (-0.5, -3, 0)], cab=(0, 0, 0, -0.10, -0.30, 0), boca=0.7, vento=-1.5, varre=1.0)
+    arma2 = dict(arma, tronco=(0.20, 0.14, 0.48, 0, -4.8, 0.8), pes=[(1, 5, 0), (4, -8, 53), (0.5, 2, 0), (-0.5, -3, 0)], boca=1.0)
+    meio = dict(abre=0, tronco=(-0.08, 0, 0.0, 0, 3.0, 0.0), pes=[(0, 1, 1), (8, 11, 30), (0, 1, 0), (0, 4, 3)], cab=(0, 0, 0, -0.05, 0, 0), boca=1.0, vento=2.5)
+    bate_ = dict(abre=0, tronco=(-0.50, -0.08, -0.34, 0, 10.0, -3.0), pes=[(1, -4, 3), (9, 25, -2.5), (0, 0, 0), (0, 10, 0)], cab=(0, 1.0, 0.5, 0.24, 0.20, 0), boca=0.5, vento=-2.0)
+    pesa = dict(bate_, tronco=(-0.46, -0.06, -0.30, 0, 9.0, -3.8), vento=1.0, boca=0.2)
+    # especial: junta os dois punhos no alto, as runas correm dos marcos aos braços; soca o chão com os dois
+    junta_ = dict(abre=0, tronco=(-0.14, 0, 0, 0, -2, -3.0), pes=[(-3, 2, 2), (3, 2, 2), (1.5, 0, 0), (-1.5, 0, 0)], cab=(0, 0, 0, -0.15, 0, 0), luz=0.3, vento=0.5)
+    alto = lambda k, h=0.0: dict(abre=0, tronco=(0.24 * k, 0, 0, 0, -3.0 * k, 1.5 * k), pes=[(-9 * k, -11 * k, (49 + h) * k), (9 * k, -11 * k, (49 + h) * k), (2, 1, 0), (-2, 1, 0)], cab=(0, 0, 0.5, 0.10 * k, 0, 0), luz=k, boca=1.4 * k, vento=-1.0)
+    desce = dict(abre=0, mundo=(0, 0, 0, 0, 2, 2.0), tronco=(-0.10, 0, 0, 0, 3.0, 0.5), pes=[(-9, 13, 30), (9, 13, 30), (1.5, -1, 0), (-1.5, -1, 0)], cab=(0, 0, 0, 0.05, 0, 0), luz=1.0, boca=1.4, vento=3.0)
+    soca = dict(abre=0, tronco=(-0.56, 0, 0, 0, 7.0, -4.5), pes=[(-7.5, 17, -2.5), (7.5, 17, -2.5), (2.5, 0, 0), (-2.5, 0, 0)], cab=(0, 1.5, 1.0, 0.36, 0, 0), luz=1.0, boca=0.8, vento=-3.0)
+    # morte: os joelhos batem no chão, as runas piscam e apagam, e ele volta a ser a pedra de onde saiu; os marcos se soltam dos ombros
+    cede = lambda k, a, r=0.0, **m: dict(dict(abre=0.3 * (1 - k), tronco=(-0.46 * k, 0.09 * k, 0.05 * k, 0, 4.0 * k, -8.5 * k), pes=[(4 * k, 7 * k, -3.0 * k), (-2 * k, 10 * k, -3.0 * k), (3.5 * k, 3 * k, -0.8 * k), (-3.5 * k, 1 * k, -0.8 * k)], cab=(0, 1.0 * k, -2.0 * k, -0.42 * k, 0.12 * k, 0.12 * k),
+                                                  apaga=a, ruina=r, boca=0.5 * k * (1 - a)), **m)
+    return dict(
+        idle=(6, True, vida([(d, dict(sobe=1.1 * k, cab=(0, 0, -0.5 * k, -0.04 * k, y, 0), pes=[(0.5 * k, 0, 0.6 * k), (-0.5 * k, 0, 0.6 * k)], vento=0.5 * v)) for d, k, y, v in ((1.8, 0, 0, 0), (1.1, 0.4, 0, 0.6), (1.1, 0.8, 0, 1), (1.8, 1.0, 0, 0.4), (1.2, 0.8, 0.10, -0.4), (1.2, 0.45, 0.14, -0.8), (1.2, 0.12, 0.08, -0.5))])),
+        walk=(9, True, ciclo(10, passo), (5.4, 0.64)),
+        run=(15, True, ciclo(10, corre), (9.5, 0.36)),
+        freia=(10, False, vida([(1, vai(corre(0), finca, 0.7)), (1.8, finca), (1.2, vai(finca, senta, 0.6)), (1.3, senta), (1, vai(senta, {}, 0.6))])),
+        attack=(12, False, vida([(1.1, vai({}, arma, 0.4)), (1.1, vai({}, arma, 0.8)), (1.6, arma), (2.6, arma2), (0.8, meio), (2.4, bate_), (1.6, pesa), (1.4, vai(pesa, {}, 0.35)), (1.3, vai(pesa, {}, 0.7)), (1.1, vai(pesa, {}, 0.92))]), 0, 5),
+        special=(10, False, vida([(1.2, junta_), (1, vai(junta_, alto(0.9), 0.55)), (1.2, alto(0.95)), (1.6, alto(1.0, 1)), (2.2, alto(1.04, 1)), (0.7, desce), (2.6, soca), (1.8, dict(soca, tronco=(-0.46, 0, 0, 0, 4.5, -5.2), luz=0.7, boca=0.3, vento=1.0)), (1.6, dict(vai(soca, {}, 0.35), luz=0.3)), (1.4, dict(vai(soca, {}, 0.72), luz=0)), (1.1, dict(vai(soca, {}, 0.93), luz=0))]), 0, 6),
+        hurt=(10, False, vida([(1, dict(abre=0.4, tronco=(0.12, 0.10, 0.16, 0, -3.5, 0), pes=[(2, 2, 6), (-1, 0, 4), (0, 0, 0), (0, -2, 0)], cab=(0, -0.5, 0, 0.18, 0.35, 0.1), boca=1.0, vento=2)), (1.4, dict(abre=0.7, tronco=(0.05, 0.05, 0.07, 0, -2.2, -0.6), cab=(0, 0, 0, 0.05, 0.14, 0), boca=0.4, vento=-1.5)), (1.2, dict(tronco=(0, 0, 0, 0, -0.8, -0.3)))])),
+        death=(9, False, vida([(1.4, dict(abre=0.2, tronco=(0.20, 0.08, 0.12, 0, -3.5, 0.5), pes=[(5, 0, 14), (-5, 2, 10), (0, 0, 0), (0, -2, 0)], cab=(0, -0.5, 0.5, 0.26, 0.15, 0), boca=1.5, luz=1.0)), (1, cede(0.35, 0.10, luz=0.6)), (0.8, cede(0.85, 0.20)), (1.8, cede(1.10, 0.30)), (1.1, cede(0.97, 0.48)),
+                               (1.1, cede(1.0, 0.62, 0.0)), (1, cede(1.0, 0.75, 0.35)), (0.8, cede(1.0, 0.86, 0.62)), (1.2, cede(1.02, 0.95, 0.9)), (4, cede(1.0, 1.0, 1.0))])))
+
+
+def espectro():
+    """Não toca o chão: boia, e a barra rasgada vem sempre atrasada. Correndo, deita no ar com as garras na frente."""
+    vivo = lambda l, on=1.0: [(d, dict(dict(onda=on, fase=k / len(l)), **q)) for k, (d, q) in enumerate(l)]
+    paira = lambda t: dict(onda=1.1, fase=t, mundo=(0, 0, 0, 0, 0, 1.6 * sen(PI2 * t)), sobe=0.5 * sen(PI2 * (t - 0.12)), tronco=(0.02 * sen(PI2 * t), 0.045 * sen(PI2 * (t - 0.2)), 0, 0, 0, 0), cab=(0, 0, 0, -0.06 * sen(PI2 * (t - 0.15)), 0.12 * sen(PI2 * (t + 0.1)), 0.05 * sen(PI2 * t)),
+                           pes=[(0.8 * sen(PI2 * (t - 0.2)), 0, 1.6 * sen(PI2 * (t - 0.25))), (-0.8 * sen(PI2 * (t - 0.2)), 0, 1.6 * sen(PI2 * (t - 0.4)))])
+    desliza = lambda t: dict(onda=1.5, fase=t, vento=0.55 + 0.12 * sen(PI2 * (t - 0.3)), mundo=(0, 0, 0, 0, 0, 1.5 + 1.2 * sen(PI2 * t)), tronco=(-0.20, 0.05 * sen(PI2 * (t - 0.1)), 0, 0, 1.0, 0), cab=(0, 0.6, 0, 0.10 - 0.05 * sen(PI2 * (t - 0.15)), 0, 0),
+                             pes=[(-3, 5.0 + 1.2 * sen(PI2 * (t - 0.2)), 3.5 + 1.0 * sen(PI2 * (t - 0.3))), (0, -3.0, -1.5 + 1.0 * sen(PI2 * (t - 0.5)))], dedo=0.35)
+    voa = lambda t: dict(onda=2.1, fase=t, vento=1.55 + 0.25 * sen(PI2 * (t - 0.25)), mundo=(0, 0, 0, 0, 0, 4.0 + 1.6 * sen(PI2 * t)), tronco=(-0.72 + 0.05 * sen(PI2 * (t - 0.1)), 0.07 * sen(PI2 * t), 0, 0, 1.0, 0), cab=(0, 1.5, 0.5, 0.52, 0, 0), boca=0.4 + 0.3 * sen(PI2 * t), luz=0.5,
+                         pes=[(-3 - 1.5 * sen(PI2 * t), 10.0 + 2.5 * sen(PI2 * t), 12.0 + 1.5 * sen(PI2 * t)), (3 - 1.5 * sen(PI2 * t), 10.0 - 2.5 * sen(PI2 * t), 11.0 - 1.5 * sen(PI2 * t))], dedo=1.15, garra=(0.35, 0, 0, 0))
+    # golpe: cresce e abre os braços no alto, garras compridas; desce as duas em cruz
+    arma = dict(mundo=(0, 0, 0, 0, -3, 4.5), tronco=(0.16, 0, 0, 0, 0, 0), pes=[(6, -4, 20), (-6, -4, 20)], dedo=1.25, garra=(0.75, 0, 0, 0), cab=(0, 0, 0.5, -0.12, 0, 0), luz=1.0, boca=0.8, vento=-0.25)
+    arma2 = dict(arma, mundo=(0, 0, 0, 0, -4, 6.0), tronco=(0.21, 0, 0, 0, 0, 0), pes=[(7, -5, 22), (-7, -5, 22)], garra=(0.95, 0, 0, 0), boca=1.0)
+    meio = dict(mundo=(0, 0, 0, 0, 4, 3.5), tronco=(-0.14, 0, 0, 0, 0, 0), pes=[(1, 9, 12), (-1, 9, 12)], dedo=1.0, garra=(0.95, 0, 0, 0), cab=(0, 0.5, 0, 0.05, 0, 0), luz=1.0, boca=1.0, vento=0.5)
+    rasga = dict(mundo=(0, 0, 0, 0, 9, 0.5), tronco=(-0.40, 0, 0, 0, 0, 0), pes=[(-14, 8, -6), (14, 8, -4)], dedo=0.55, garra=(0.85, 0, 0, 0), cab=(0, 1, 0, 0.22, 0, 0), luz=1.0, boca=1.0, vento=1.1)
+    solta_ = dict(mundo=(0, 0, 0, 0, 5, 0.5), tronco=(-0.18, 0, 0, 0, 0, 0), pes=[(-9, 3, -7), (9, 3, -6)], garra=(0.35, 0, 0, 0), dedo=0.2, vento=-0.3)
+    # especial: encolhe em volta do próprio vazio e fica transparente; passa esticado por dentro do alvo; do outro lado se refaz, virado para ele
+    some = lambda k: dict(mundo=(0, 0, 0, 0, -2 * k, 1.0 * k), pes=[(-10 * k, 0, 4 * k), (10 * k, 0, 4 * k)], cab=(0, 0, -1.5 * k, -0.30 * k, 0, 0), luz=k, fumo=0.55 * k, tronco=(0.06 * k, 0, 0, 0, 0, 0), vento=-0.2 * k)
+    passa_ = lambda t: dict(onda=2.4, fase=t, vento=2.3 + 0.3 * sen(PI2 * t), fumo=0.62, luz=1.0, boca=1.5, mundo=(0, 0, 0, 0, 0, 5.0), tronco=(-0.76, 0.10 * sen(PI2 * t), 0, 0, 3, 0), amassa=(0.90, 1.0, 1.14), cab=(0, 2, 0, 0.55, 0, 0), pes=[(-4, 11, 15), (4, 11, 14)], dedo=1.2, garra=(0.8, 0, 0, 0))
+    abre = dict(mundo=(0, 0, 0, 0, 0, 5.0), tronco=(0.18, 0, 0, 0, 0, 0), pes=[(9, -2, 10), (-9, -2, 10)], dedo=1.1, garra=(0.8, 0, 0, 0), luz=1.0, boca=1.5, cab=(0, 0, 0.5, 0.10, 0, 0), vento=-0.4)
+    # morte: um grito, os olhos se apagam e o que segurava o pano some: ele cai vazio e fica só o trapo e os dedos no chão
+    vazio = lambda k, h, a, larg=1.0, fundo=1.0, **m: dict(dict(morto=k, apaga=a, amassa=(larg, larg * 0.95, fundo), mundo=(0, 0, 0, 0, 0, h), pes=[(3 * k, -3 * k, -5 * k), (-1 * k, 2 * k, -5 * k)], onda=0.8 * (1 - k), cab=(0, 3 * k, -3 * k, -0.5 * k, 0.3 * k, 0.2 * k)), **m)
+    return dict(
+        idle=(7, True, ciclo(8, paira)),
+        walk=(9, True, ciclo(8, desliza), 28),
+        run=(13, True, ciclo(8, voa), 96),
+        attack=(12, False, vivo([(1, vai({}, arma, 0.45)), (1, vai({}, arma, 0.85)), (1.4, arma), (2.2, arma2), (0.7, meio), (2.2, rasga), (1.4, solta_), (1.3, vai(solta_, {}, 0.5)), (1.1, vai(solta_, {}, 0.85))], 1.4), 0, 5),
+        special=(11, False, vivo([(1.1, some(0.4)), (1.2, some(0.8)), (1.2, some(1.0)), (1.4, dict(some(1.05), fumo=0.75)), (2.0, dict(some(1.1), fumo=0.45)), (1.0, dict(vai(some(0.8), passa_(0), 0.45), fumo=0.7))], 1.6)),
+        special_vai=(16, True, ciclo(6, passa_), 240),
+        special_fim=(11, False, vivo([(1, dict(vai(passa_(0), abre, 0.4), fumo=0.75)), (1.1, dict(abre, fumo=0.45)), (2.0, abre), (1.3, vai(abre, {}, 0.4)), (1.2, vai(abre, {}, 0.75)), (1.1, vai(abre, {}, 0.95))], 1.6)),
+        hurt=(10, False, vivo([(1, dict(tronco=(0.26, 0.12, 0.10, 0, 0, 0), mundo=(0, 0, 0, 0, -5, 2.5), pes=[(3, 6, 6), (-2, 7, 3)], dedo=0.8, cab=(0, -0.5, 0, 0.25, 0.3, 0.1), boca=1.5, vento=-1.0, fumo=0.45)), (1.3, dict(tronco=(0.12, 0.05, 0.05, 0, 0, 0), mundo=(0, 0, 0, 0, -3, 1.5), pes=[(1, 3, 3), (-1, 3, 1)], vento=-0.3, fumo=0.2, boca=0.5)), (1.2, dict(mundo=(0, 0, 0, 0, -1, 0.5), vento=0.3))], 2.2)),
+        death=(9, False, vivo([(1.6, dict(tronco=(0.22, 0.05, 0, 0, 0, 0), mundo=(0, 0, 0, 0, -2, 5), pes=[(7, -2, 14), (-7, -2, 14)], dedo=1.2, garra=(0.5, 0, 0, 0), cab=(0, 0, 0.5, 0.32, 0, 0), boca=1.5, luz=1.0, vento=-0.4)), (1.1, dict(mundo=(0, 0, 0, 0, -1, 4), pes=[(2, 2, 2), (-2, 2, 2)], cab=(0, 0.5, -0.5, -0.2, 0.1, 0), fumo=0.4, luz=0.0, boca=0.6)),
+                                  (1.2, vazio(0.15, 2.5, 0.6)), (1, vazio(0.40, -1.0, 0.7, 1.05, 0.88)), (0.9, vazio(0.70, -3.0, 0.8, 1.15, 0.62)), (0.9, vazio(0.95, -2.5, 0.9, 1.30, 0.34)), (1.3, vazio(1.0, -1.5, 1.0, 1.42, 0.16)), (1.2, vazio(1.0, -1.5, 1.0, 1.38, 0.21)), (4, vazio(1.0, -1.5, 1.0, 1.42, 0.15))], 1.6)))
+
+
+def planta():
+    """Não sai do lugar. Em repouso balança a isca; `arma` encolhe o caule para trás com a boca aberta rente ao chão e a isca na frente dela, `armada` espera, `desarma` volta. O golpe sai do parado; o especial, mais longe."""
+    vivo = lambda l, on=0.7: [(d, dict(dict(onda=on, fase=k / len(l)), **q)) for k, (d, q) in enumerate(l)]
+    # a isca é uma pessoinha pendurada: balança atrasada do caule e, de vez em quando, acena
+    pende = lambda t, k=1.0: (2.4 * k * sen(PI2 * (t - 0.22)), 0.8 * k * sen(2 * PI2 * (t - 0.1)), -0.5 * k * abs(sen(PI2 * (t - 0.22))))
+    paira = lambda t: dict(onda=0.9, fase=t, sobe=0.8 * (0.5 - 0.5 * cos(PI2 * t)), boca=0.18 * sen(PI2 * (t - 0.1)), cab=(0, 0, 0, 0.04 * sen(PI2 * (t - 0.15)), 0.05 * sen(PI2 * (t - 0.3)), 0), isca=pende(t), cauda=0.9 * sen(PI2 * (t - 0.3)), mato=0.04 * sen(PI2 * t), pinca=((0, 0, 0, 0, 1, 2, 1, 2)[int(t * 8 + 0.5) % 8], 0))
+    baixa = dict(cab=(0, -6.0, -14.0, 0.26, 0, 0), boca=0.85, recua=1.0, mato=0.42, isca=(0, 6.0, -12.0), cauda=0, vento=-0.4)
+    baixa2 = dict(baixa, cab=(0, -7.5, -15.0, 0.30, 0, 0), boca=0.6, mato=0.55)
+    espera = lambda t: dict(vai(baixa, dict(cab=(0, -6.4, -14.6, 0.29, 0.03 * sen(PI2 * t), 0), boca=0.95, mato=0.46), 0.5 - 0.5 * cos(PI2 * t)), onda=0.3, fase=t, isca=(3.4 * sen(PI2 * t), 6.0, -12.0 + 0.8 * abs(sen(PI2 * t))), pinca=((1, 0, 2, 0, 1, 2, 0, 2)[int(t * 8 + 0.5) % 8], 0))
+    # golpe: o pescoço recua em arco e a boca se escancara; estica e fecha num estalo; mastiga e recolhe
+    arma = dict(cab=(0, -9.0, 1.5, 0.34, 0, 0), boca=0.9, recua=1.2, mato=0.25, isca=(0, -7, 1), vento=-0.6)
+    arma2 = dict(arma, cab=(0, -10.5, 2.0, 0.42, 0, 0), boca=1.15, mato=0.32)
+    vai_ = dict(cab=(0, 9, -5, -0.04, 0, 0), boca=1.3, bote=0.5, mato=-0.1, isca=(0, -14, 3), vento=0.6)
+    fecha = lambda y=0.0, z=22.0, h=-15.0, **m: dict(dict(cab=(0, z, h, -0.24, y, 0.5 * y), boca=-1.25, bote=1.0, mato=-0.2, isca=(-6 * y, -12, 4), vento=1.0, cauda=4 * y), **m)
+    mastiga = lambda b_, z, h: dict(cab=(0, z, h, -0.05, 0, 0), boca=b_, bote=0.3, isca=(0, -5, 1))
+    # especial: a isca pisca enquanto a boca some entre as folhas; o caule inteiro se desenrola, longe, e a boca segura
+    pisca = lambda ap, k=1.0, **m: dict(dict(baixa2, cab=(0, -6 - 3.0 * k, -14.5 - 1.5 * k, 0.32, 0, 0), boca=0.45 + 0.55 * k, mato=0.55 + 0.35 * k, pinca=(0, ap), luz=1.0 - ap, isca=(0, 6 + 2 * k, -12 - 1.0 * k), recua=1.0 + 0.5 * k), **m)
+    longe_ = dict(cab=(0, 24, -12, -0.05, 0, 0), boca=1.35, bote=1.4, mato=-0.2, luz=1.0, isca=(0, -14, 0), vento=1.2)
+    prende = lambda y=0.0, z=40.0, **m: dict(dict(cab=(0, z, -18.5, -0.20, y, 0.6 * y), boca=-1.3, bote=1.6, mato=-0.3, luz=0.0, isca=(-8 * y, -12, 2), vento=1.4, cauda=6 * y), **m)
+    # morte: a isca apaga, o pescoço perde a força e a cabeça pende, bate no chão e murcha com as folhas
+    mole = lambda k, a, h=0.0, **m: dict(dict(morto=min(1, k), apaga=a, cab=(11 * k, 12 * k, -22.5 * k + h, -0.55 * k, 0.55 * k, 0.45 * k), boca=-0.5 * k, mato=-0.9 * k, isca=(16 * k, 1 * k, -46 * k + h), bote=0.4 * k, cauda=5 * k), **m)
+    return dict(
+        idle=(7, True, ciclo(8, paira)),
+        arma=(11, False, vivo([(1, vai({}, baixa, 0.12)), (1, vai({}, baixa, 0.45)), (1, vai({}, baixa, 0.85)), (1.3, baixa2), (1.2, vai(baixa2, baixa, 0.7))])),
+        armada=(6, True, ciclo(8, espera)),
+        desarma=(10, False, vivo([(1.2, vai(baixa, {}, 0.18)), (1.1, vai(baixa, {}, 0.5)), (1.1, vai(baixa, {}, 0.85)), (1.2, dict(sobe=1.4, boca=-0.2, isca=(0, -1.5, 1.5))), (1.1, dict(sobe=0.5, isca=(0, 1.0, -0.5)))])),
+        attack=(12, False, vivo([(1, vai({}, arma, 0.4)), (1, vai({}, arma, 0.8)), (1.4, arma), (2.0, arma2), (0.7, vai_), (2.0, fecha()), (1.0, fecha(-0.22, 19.0, -13.5)), (1.0, fecha(0.18, 15.0, -10.5)), (1.2, mastiga(-0.5, 6, -3)), (1.1, mastiga(-1.1, 2, 0)), (1.1, dict(boca=-0.3, sobe=0.6, isca=(0, 2, 0)))]), 0, 5),
+        special=(11, False, vivo([(1.2, vai({}, baixa2, 0.5)), (1.1, pisca(1, 0.0)), (1.1, pisca(0, 0.3)), (0.9, pisca(1, 0.5)), (0.9, pisca(0, 0.7)), (0.8, pisca(1, 0.9)), (2.2, pisca(0, 1.0)), (0.7, longe_), (2.2, prende()), (1, prende(0.16, 38)), (1, prende(-0.16, 36)), (1, prende(0.12, 37)), (1.4, prende(0, 35)),
+                                  (1.2, vai(prende(0, 30), {}, 0.45)), (1.2, vai(mastiga(-0.9, 4, -2), {}, 0.0)), (1.1, dict(boca=-0.3, sobe=0.5))]), 0, 8),
+        hurt=(10, False, vivo([(1, dict(cab=(3, -6, 2.5, 0.40, 0.35, 0.25), boca=-0.9, isca=(-6, 4, 3), recua=0.6, mato=0.35, cauda=-3, vento=-0.6)), (1.3, dict(cab=(-1.5, -3, 0.5, 0.12, -0.15, -0.1), boca=-0.4, isca=(5, -2, 1), mato=0.15, cauda=2)), (1.2, dict(cab=(0.5, -1, 0, 0, 0.05, 0), boca=0.1, isca=(-2.5, 0, 0)))])),
+        death=(9, False, vivo([(1.4, dict(cab=(-2, -7, 4, 0.55, -0.15, 0), boca=1.2, isca=(5, -4, 5), mato=0.7, luz=1.0, recua=0.4)), (1, dict(cab=(-1, -3, 2.5, 0.25, 0, 0), boca=1.0, isca=(-4, 0, 0), mato=0.4, pinca=(0, 1))), (1, dict(cab=(2, 2, 0, -0.05, 0.1, 0.1), boca=0.4, isca=(2, 0, -5), mato=0.1, luz=0.3, apaga=0.15)),
+                              (1, mole(0.35, 0.3)), (0.8, mole(0.75, 0.42)), (1.4, mole(1.04, 0.55, -0.5)), (1, mole(0.95, 0.65, 0.5)), (1.2, mole(1.0, 0.78)), (1.3, mole(1.0, 0.9, boca=-0.3)), (4, mole(1.0, 1.0, boca=-0.25))], 0.4)))
+
+
+# O que o jogo toca de data/world/efeitos.json (ou fx_lote1, fx_lote3) em cada quadro: {ação: {quadro: (efeito, força, px adiante[, altura do corpo])}}.
 # Passo pesado cai nos quadros 0 e n/2, como Efeitos.passos espera.
 EVENTOS = {
     "caranguejo": dict(walk={0: ("passo_pesado", 0.5, 0), 4: ("passo_pesado", 0.5, 4)}, run={0: ("passo_pesado", 1.0, -6), 4: ("passo_pesado", 1.0, 4)}, freia={0: ("dash_para", 1.2, 8), 1: ("freia_trilha", 1.6, 6)}, attack={4: ("pancada", 1.0, 30)},
@@ -517,8 +735,20 @@ EVENTOS = {
     "aranha": dict(attack={4: ("passo_pesado", 0.5, 14)}, special={4: ("fio", 1.0, 0)}, death={4: ("passo_pesado", 0.6, 0)}),
     "lobo": dict(run={0: ("passo_pesado", 0.4, 0), 4: ("passo_pesado", 0.4, 8)}, freia={0: ("dash_para", 0.8, 6), 1: ("freia_trilha", 1.0, 4)}, attack={4: ("corre", 0.8, 10)}, death={5: ("passo_pesado", 1.0, 0)}),
     "salamandra": dict(special={5: ("brasa_sai", 1.0, 0)}, special_fim={0: ("dash_para", 0.7, 6)}),
+    # verme: jorro = areia_jorra + pancada; no special_fim a areia ferve (quadros 0 a 3) antes de ele estourar
+    "verme": dict(walk={0: ("poeirinha", 1.0, 4), 4: ("poeirinha", 1.0, 4)}, run={0: ("passo_pesado", 1.0, 20), 5: ("passo_pesado", 1.0, 20)}, some={2: ("passo_pesado", 0.8, 0), 4: ("passo_pesado", 1.2, 0)}, sai={2: ("passo_pesado", 0.8, 0), 3: ("jorro", 0.7, 0)},
+                  attack={5: ("pancada", 1.4, 28)}, special={3: ("passo_pesado", 1.0, 0), 5: ("passo_pesado", 1.2, 0)}, special_vai={0: ("passo_pesado", 0.8, 10), 4: ("passo_pesado", 0.8, 10)},
+                  special_fim={1: ("passo_pesado", 0.7, 0), 3: ("passo_pesado", 1.2, 0), 4: ("jorro", 1.5, 0)}, death={5: ("pancada", 1.6, 18), 7: ("passo_pesado", 0.5, 18)}),
+    # grifo: marca = três marca_raio no chão; raios = um raio em cada marca, com 0,09 s entre eles
+    "grifo": dict(decola={2: ("dash_para", 1.0, 0), 3: ("corre", 1.4, 0)}, freia={2: ("corre", 1.4, 0), 3: ("passo_pesado", 1.0, 0)}, mergulho={6: ("pancada", 1.4, 8), 7: ("freia_trilha", 1.4, 6)}, attack={5: ("passo_pesado", 0.8, 14)},
+                  special={2: ("marca", 1.0, 0), 8: ("raios", 1.0, 0)}, hurt={0: ("penas_raio", 0.6, 0, 22)}, death={0: ("penas_raio", 1.0, 0, 26), 3: ("pancada", 1.3, 0)}),
+    # troll: runa_chao = o desenho das rachaduras acesas + esp_rocha
+    "troll": dict(walk={0: ("passo_pesado", 0.8, 3), 5: ("passo_pesado", 0.8, 3)}, run={1: ("passo_pesado", 1.1, 16), 5: ("passo_pesado", 1.1, 0)}, freia={0: ("dash_para", 1.4, 10), 1: ("freia_trilha", 1.8, 8)}, attack={5: ("pancada", 1.6, 28)},
+                  special={6: ("runa_chao", 1.0, 16)}, death={2: ("passo_pesado", 1.0, 0), 3: ("pancada", 1.5, 6), 7: ("rocha_solta", 0.6, -14), 8: ("passo_pesado", 0.9, 0)}),
+    "espectro": dict(run={0: ("veu_frio", 0.6, -14, 14), 4: ("veu_frio", 0.6, -14, 14)}, special={3: ("veu_frio", 1.6, 0, 16)}, special_vai={0: ("veu_frio", 1.0, -12, 18), 3: ("veu_frio", 1.0, -12, 18)}, special_fim={0: ("veu_frio", 1.6, 0, 18)}, death={4: ("veu_frio", 1.0, 0, 10), 6: ("veu_frio", 1.8, 0, 3)}),
+    "planta": dict(attack={5: ("corre", 1.0, 28)}, special={7: ("corre", 1.0, 10), 8: ("passo_pesado", 1.0, 44)}, death={5: ("passo_pesado", 0.8, 12)}),
 }
-ACOES = dict(javali=javali, urso=urso, escorpiao=escorpiao, sapo=sapo, salamandra=salamandra, aranha=aranha, morcego=morcego, caranguejo=caranguejo, jacare=jacare, besouro=besouro, lobo=lobo)
+ACOES = dict(javali=javali, urso=urso, escorpiao=escorpiao, sapo=sapo, salamandra=salamandra, aranha=aranha, morcego=morcego, caranguejo=caranguejo, jacare=jacare, besouro=besouro, lobo=lobo, verme=verme, grifo=grifo, troll=troll, espectro=espectro, planta=planta)
 
 
 def eventos(chave):
@@ -548,7 +778,7 @@ def acoes(chave):
 
 
 # ─── Render ──────────────────────────────────────────────────────────────────
-W, H, OX, OY = 190, 150, 95, 104
+W, H, OX, OY = 190, 176, 95, 126
 
 
 CAMINHO = {"left": "down", "right": "down", "down": "left", "up": "left", "down_left": "down_right", "up_right": "down_right", "up_left": "down_left", "down_right": "down_left"}

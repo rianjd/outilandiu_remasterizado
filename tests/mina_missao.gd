@@ -25,6 +25,8 @@ func _ready() -> void:
 	await _saves()
 	_save_antigo()
 	await _criaturas()
+	await _pensamentos()
+	await _nivel_la_dentro()
 	print("MINA ", ok, " OK ", fail, " FAIL")
 	get_tree().quit(1 if fail else 0)
 
@@ -199,6 +201,105 @@ func _save_antigo() -> void:
 	_check("save antigo sem a missão: entra calado, sem aviso", not duvidas().is_empty() and log._avisos.is_empty(), [duvidas(), log._avisos])
 	zera()
 
+# O "+" do diário: o pensamento segue o progresso, fechado por padrão, sem vazar opcional
+func _tecla_h() -> void:
+	var e := InputEventKey.new()
+	e.physical_keycode = KEY_H
+	e.pressed = true
+	Input.parse_input_event(e)
+	await _pausa(0.2)
+
+func _textos(n: Node) -> Array:
+	var r: Array = []
+	for c in n.get_children():
+		if c.is_queued_for_deletion():
+			continue
+		if c is Label:
+			r.append(c.text)
+		r.append_array(_textos(c))
+	return r
+
+func _aberturas() -> int:
+	return int(PlayerLog.count("pensamento"))
+
+func _pensamentos() -> void:
+	zera()
+	await _vai(mina() + Vector2(0, 600))
+	var qs: QuestSystem = world.quests
+	var j: QuestJournal = world.find_children("*", "QuestJournal", true, false)[0]
+	qs.start(Q)
+	await _pausa(0.6)
+	var n := qs.current_node(Q)
+	var ela := "Ela falou do Osvaldo"
+	var tome := "Quem viu a luz foi o Tomé"
+	_check("pensamento antes de falar com Osvaldo", qs.pensamento(Q, n).begins_with(ela), qs.pensamento(Q, n))
+	_check("canto: '+ H', fechado", "+ H" in _textos(j._tracker) and not _textos(j._tracker).any(func(t): return t.begins_with(ela)), _textos(j._tracker))
+	var antes := _aberturas()
+	await _tecla_h()
+	_check("H abre no canto e vira '-'", "- H" in _textos(j._tracker) and _textos(j._tracker).any(func(t): return t.begins_with(ela)), _textos(j._tracker))
+	var log: Dictionary = GameData.player_log[-1]
+	_check("abrir grava no PlayerLog (missão, nó)", _aberturas() == antes + 1 and log.t == "pensamento" and log.d == {"quest": Q, "node": "ouvir_brida"}, log)
+	await _tecla_h()
+	_check("H fecha sem gravar de novo", "+ H" in _textos(j._tracker) and _aberturas() == antes + 1, _aberturas())
+	await _tecla_h()
+	GameData.quests[Q].obj["osvaldo"] = true
+	await _pausa(0.8)
+	_check("falou com Osvaldo: muda para o Tomé", qs.pensamento(Q, n).begins_with(tome), qs.pensamento(Q, n))
+	_check("o passo mudou: começa fechado", "+ H" in _textos(j._tracker) and not _textos(j._tracker).any(func(t): return t.begins_with(tome)), _textos(j._tracker))
+	GameData.quests[Q].obj["tome"] = true
+	await _pausa(0.8)
+	_check("falou com os dois: sem '+'", qs.pensamento(Q, n) == "" and not "+ H" in _textos(j._tracker), _textos(j._tracker))
+	# opcional escondido com pensamento não aparece; o mostrado (show) ganha o "+"
+	GameData.quests[Q].obj.clear()
+	var objs: Array = n.objectives
+	var de := func(id): return objs.filter(func(o): return o.id == id)[0]
+	de.call("tome")["pensamentos"] = [{"text": "SEGREDO"}]
+	j.open()
+	await _tecla_h()
+	_check("opcional escondido não vaza no diário", not "SEGREDO" in _textos(j._journal), _textos(j._journal))
+	j.close()
+	await _pausa(0.8)
+	await _tecla_h()
+	_check("opcional escondido não vaza no canto", not "SEGREDO" in _textos(j._tracker), _textos(j._tracker))
+	de.call("tome").erase("pensamentos")
+	de.call("mina")["pensamentos"] = [{"text": "PASSO"}]
+	j._abertos.clear()
+	j.open()
+	var mais := _textos(j._journal).count("+")
+	_check("diário: '+' no nó e no objetivo visível, fechados", mais == 2 and not "PASSO" in _textos(j._journal), mais)
+	var botoes := j._detail.get_children().filter(func(c): return c is Button and c.get_index() > 0 and j._detail.get_child(c.get_index() - 1).text == "+")
+	botoes[0].pressed.emit()
+	_check("diário: clique abre e vira '-'", "-" in _textos(j._journal) and _textos(j._journal).any(func(t): return t.begins_with(ela)), _textos(j._journal))
+	await _tecla_h()
+	var sc := j._detail.get_parent() as ScrollContainer
+	var frase: Label = j._detail.get_children().filter(func(c): return c is Label and c.text == "PASSO")[0]
+	_check("diário: a página rola até o pensamento aberto", frase.position.y + frase.size.y <= sc.scroll_vertical + sc.size.y + 1.0, [frase.position.y, sc.scroll_vertical, sc.size.y])
+	_check("diário: o rodapé mostra a tecla", "H: pensamento" in j._rodape.text, j._rodape.text)
+	_check("diário: H abre os que faltam", "PASSO" in _textos(j._journal) and not "+" in _textos(j._journal), _textos(j._journal))
+	j.close()
+	de.call("mina").erase("pensamentos")
+	GameData.quests.clear()
+	qs.start(Q, null, "investigar_mina")
+	await _pausa(0.6)
+	_check("investigar_mina tem o seu", qs.pensamento(Q, qs.current_node(Q)).begins_with("As marcas são de ontem"))
+	GameData.quests.clear()
+	qs.start(Q, null, "mina_encontrada")
+	await _pausa(0.6)
+	_check("sem texto (mina_encontrada): sem '+'", not "+ H" in _textos(j._tracker), _textos(j._tracker))
+	# anotação em dúvida usa a mesma função
+	zera()
+	world.npc_manager.learn("luz_mina_velha")
+	var d: Dictionary = Discovery.dados().curiosidade.luz_morro
+	d["pensamentos"] = [{"text": "DUVIDA"}]
+	j._mode = "achados"
+	j.open()
+	await _tecla_h()
+	_check("anotação em dúvida: abre e grava", "DUVIDA" in _textos(j._journal) and GameData.player_log[-1].d == {"ref": "luz_morro"}, GameData.player_log[-1])
+	j.close()
+	j._mode = "quests"
+	d.erase("pensamentos")
+	zera()
+
 # As 14 descobertas de bicho: o dado de cada uma
 var _lista: Array = []
 
@@ -240,3 +341,13 @@ func _criaturas() -> void:
 
 func _hora_certa() -> void:
 	PlayerLog.hour = 12.0
+
+# Bicho de missão lá dentro tem o nível da porta da mina, não o do canto do mapa do interior
+func _nivel_la_dentro() -> void:
+	await world.enter_building("mina_velha")
+	await _pausa(0.5)
+	var g: Enemy = world.enemy_spawner.spawn_at("goblin", player.global_position + Vector2(60, 0), {"tag": "teste_nivel"})
+	var fora := EnemyConfig.nivel_em(world.outside_position(), 0.5)
+	_check("dentro da mina o goblin tem o nível da porta", world.is_in_interior() and g.nivel == fora and fora <= 5, [g.nivel, fora])
+	g.free()
+	await world.exit_building()

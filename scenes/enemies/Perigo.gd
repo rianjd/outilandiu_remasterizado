@@ -7,7 +7,7 @@ extends Node2D
 # espalha = px de desvio do ponto, para uma trilha não sair em fila.
 # Sem `raio` é só desenho (casulo, raízes); segue = quem ele acompanha.
 
-const FOLHA := "fx/bichos"
+const FOLHAS := ["fx/bichos", "fx/bichos_lote3"]   # cada uma com a sua célula
 const ARMA := 0.12               # s até machucar: dá para ver nascer
 
 var o: Dictionary
@@ -17,6 +17,7 @@ var vel := Vector2.ZERO
 var segue: Node2D
 var _fora := Vector2.ZERO        # onde fica em relação a quem segue
 var pegos := {}                  # id de quem já apanhou -> quando (os da mesma fila ou trilha dividem este)
+var _folha: String = FOLHAS[0]
 var _t := 0.0
 var _andou := 0.0
 var _acabou := false
@@ -27,7 +28,8 @@ static func nasce(quem: Enemy, onde: Vector2, dados: Dictionary, desenho: String
 	p.o = dados
 	p.de = quem
 	p.ataque = quem.attack_damage
-	p.position = onde
+	p.position = onde - Vector2(0, float(dados.get("rente", 0.0)))
+	p._folha = folha_de(desenho)
 	for k in mais:
 		p.set(k, mais[k])
 	quem.get_parent().add_child(p)
@@ -36,10 +38,17 @@ static func nasce(quem: Enemy, onde: Vector2, dados: Dictionary, desenho: String
 	p._toca(desenho)
 	return p
 
+# A folha que tem este desenho ("" = nenhuma)
+static func folha_de(desenho: String) -> String:
+	for f in FOLHAS:
+		if SpriteLibrary.load_character(f).frames.has_animation(desenho):
+			return f
+	return ""
+
 func _ready() -> void:
-	var chr := SpriteLibrary.load_character(FOLHA)
+	var chr := SpriteLibrary.load_character(_folha)
 	_s.sprite_frames = chr.frames
-	_s.offset = chr.offset
+	_s.offset = chr.offset + Vector2(0, float(o.get("rente", 0.0)))
 	_s.animation_finished.connect(queue_free)
 	_s.frame_changed.connect(_laco)
 	add_child(_s)
@@ -61,7 +70,7 @@ static func _agora() -> float:
 
 # Desenho com `volta`: repete o trecho do meio enquanto dura
 func _laco() -> void:
-	var v: Array = SpriteLibrary.load_character(FOLHA).extra.volta.get(String(_s.animation), [])
+	var v: Array = SpriteLibrary.load_character(_folha).extra.volta.get(String(_s.animation), [])
 	if not v.is_empty() and _t < float(o.get("dura", 0.0)) and _s.frame > int(v[1]):
 		_s.frame = int(v[0])
 
@@ -79,7 +88,7 @@ func _physics_process(delta: float) -> void:
 	if vel == Vector2.ZERO and _t > aceso:
 		_acabou = true
 		return
-	for alvo in EspecialBicho.pessoas(self, global_position, float(o.raio)):
+	for alvo in EspecialBicho.pessoas(self, global_position + Vector2(0, float(o.get("rente", 0.0))), float(o.raio)):
 		var id: int = alvo.get_instance_id()
 		if pegos.has(id) and (not o.has("tique") or _agora() - float(pegos[id]) < float(o.tique)):
 			continue

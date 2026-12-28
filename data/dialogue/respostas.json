@@ -568,7 +568,7 @@
    }
   ],
   "acusacao": [
-   {
+   {"guarda": true, 
     "fala": "Eu errei. Quero consertar isso.",
     "r": [
      {
@@ -586,7 +586,7 @@
      "trust": 2
     }
    },
-   {
+   {"guarda": true, 
     "fala": [
      "Não foi do jeito que contam.",
      "A história chegou torta aqui."
@@ -617,7 +617,7 @@
      "relation": -1
     }
    },
-   {
+   {"guarda": true, 
     "fala": "Me desculpa. Não devia ter feito aquilo.",
     "r": [
      "Não devia. Eu ouvi. Agora me deixa um tempo para acreditar."
@@ -655,7 +655,7 @@
      "npc_dead"
     ]
    },
-   {
+   {"guarda": true, 
     "fala": "Paguei o que devia.",
     "r": [
      "Então está pago. Para o líder, pelo menos. O povo demora mais."

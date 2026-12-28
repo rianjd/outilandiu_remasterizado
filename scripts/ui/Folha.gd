@@ -50,6 +50,13 @@ static func centrar(c: Control, tamanho: Vector2) -> void:
 	c.offset_top = -tamanho.y / 2.0
 	c.offset_bottom = tamanho.y / 2.0
 
+# a letra do jogo, inclinada (o pensamento do personagem)
+static func italico() -> Font:
+	var v := FontVariation.new()
+	v.base_font = ThemeDB.get_project_theme().default_font
+	v.variation_transform = Transform2D(Vector2(1, 0.2), Vector2(0, 1), Vector2.ZERO)
+	return v
+
 # topo da fileira n (0 = título) dentro do caderno
 static func fileira(n: int) -> float:
 	return LINHA_1 - PAUTA + 1.0 + PAUTA * n

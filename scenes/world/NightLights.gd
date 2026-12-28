@@ -88,6 +88,7 @@ var _add_mat: CanvasItemMaterial
 var _flame_frames := {}    # textura -> SpriteFrames
 
 func _ready() -> void:
+	add_to_group("night_lights")
 	_light_tex = make_light_texture(64)
 	_glow_tex = make_light_texture(32)
 	_add_mat = CanvasItemMaterial.new()
@@ -248,6 +249,16 @@ func source_count() -> int:
 	for id in _layers:
 		n += _layers[id].sources.size()
 	return n
+
+# A fonte acesa que alcança este ponto (parte do raio dela); INF = nenhuma
+func fonte(pos: Vector2, parte: float) -> Vector2:
+	var b := Vector2i(floori(pos.x / BUCKET), floori(pos.y / BUCKET))
+	for by in range(b.y - 1, b.y + 2):
+		for bx in range(b.x - 1, b.x + 2):
+			for src in _buckets.get(Vector2i(bx, by), []):
+				if pos.distance_to(src.pos) < float(KINDS[src.kind].radius) * parte and not _occluded(src):
+					return src.pos
+	return Vector2.INF
 
 func active_count() -> int:
 	return _active.size()

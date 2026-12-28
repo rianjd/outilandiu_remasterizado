@@ -1,5 +1,5 @@
 extends Node
-# Autoload "Settings": volumes, tela cheia e efeitos de ambiente, salvos em user://settings.cfg
+# Autoload "Settings": volumes, tela cheia, efeitos de ambiente e avisos de tecla, salvos em user://settings.cfg
 
 const PATH := "user://settings.cfg"
 const BUSES := {"master": "Master", "music": "Music", "sfx": "SFX"}
@@ -9,6 +9,7 @@ var fullscreen := false
 var tremida := 1.0        # 0..1: tremida e movimento extra da câmera (Efeitos.gd)
 var claroes := 1.0        # 0..1: clarões, vinheta de dano e riscos de velocidade
 var ambient_fx := true    # água/vento animados (AmbientFx); desligar em PCs fracos
+var avisos_tecla := true  # avisos de tecla no rodapé (AvisoTeclas)
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -46,6 +47,7 @@ func save() -> void:
 	cfg.set_value("video", "ambient_fx", ambient_fx)
 	cfg.set_value("video", "tremida", tremida)
 	cfg.set_value("video", "claroes", claroes)
+	cfg.set_value("jogo", "avisos_tecla", avisos_tecla)
 	cfg.save(PATH)
 
 func _load() -> void:
@@ -58,6 +60,7 @@ func _load() -> void:
 	ambient_fx = cfg.get_value("video", "ambient_fx", true)
 	tremida = cfg.get_value("video", "tremida", 1.0)
 	claroes = cfg.get_value("video", "claroes", 1.0)
+	avisos_tecla = cfg.get_value("jogo", "avisos_tecla", true)
 
 func _apply_volume(key: String) -> void:
 	var idx := AudioServer.get_bus_index(BUSES[key])

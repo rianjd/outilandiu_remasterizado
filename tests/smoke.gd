@@ -95,7 +95,7 @@ func _check_lados() -> void:
 
 # Todo inimigo: o golpe dura o que a animação dura, o dano sai no quadro do acerto, e o
 # corpo fica até a morte acabar
-func _test_golpes(player: Player, spawner: Node) -> void:
+func _test_golpes(player: Player, spawner: Node, day_night: Node) -> void:
 	_check_lados()
 	var mgr = spawner.world.npc_manager       # só os dois na luta: guarda de passagem vira alvo da criatura
 	mgr.process_mode = Node.PROCESS_MODE_DISABLED
@@ -104,6 +104,9 @@ func _test_golpes(player: Player, spawner: Node) -> void:
 	for t in EnemyConfig.ENEMIES:
 		player.health = player.max_health
 		player.is_noc = false
+		day_night.freeze_hour = 23.0 if EnemyConfig.ENEMIES[t].get("luz", {}).get("dia", false) else 12.0    # quem some de dia, à noite
+		day_night.set_hour(day_night.freeze_hour)
+		PlayerLog.hour = day_night.freeze_hour       # o registro só acerta a hora de tempo em tempo
 		await get_tree().process_frame       # fora da física: ele se ajeita no chão livre antes de atacar
 		var e: Enemy = spawner.spawn_at(t, player.global_position + Vector2(14, 0), {"tag": "teste_golpe"})
 		e.attack_damage = 5.0 + player.stat_total("defense")
@@ -142,6 +145,7 @@ func _test_golpes(player: Player, spawner: Node) -> void:
 		_check("morte de %s: o corpo fica até a animação acabar" % t, is_instance_valid(e) and e.modulate.a == 1.0 and String(e.sprite.animation).begins_with("death"), "%.2f s" % morte)
 		if is_instance_valid(e):
 			e.queue_free()
+	day_night.freeze_hour = -1.0
 	player.global_position = onde
 	player.health = player.max_health
 	player.is_noc = false
@@ -684,7 +688,7 @@ func _run() -> void:
 		if _quer("combate"):
 			e.global_position += Vector2(900, 0)          # o das provas de cima sai da luta: só os dois
 			e.process_mode = Node.PROCESS_MODE_DISABLED
-			await _test_golpes(player, spawner)
+			await _test_golpes(player, spawner, world.day_night)
 			if is_instance_valid(e):
 				e.process_mode = Node.PROCESS_MODE_INHERIT
 				e.global_position = player.global_position + Vector2(60, 0)

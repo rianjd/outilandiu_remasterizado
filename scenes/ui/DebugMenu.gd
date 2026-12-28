@@ -46,9 +46,6 @@ func setup(w: Node2D, p: Player) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().debug_collisions_hint = false     # padrão: colisões escondidas
 	_show_collisions.call_deferred(false)
-	var day: Node = w.get_node_or_null("DayNightCycle")
-	if day and "freeze_hour" in day:            # padrão: sempre dia
-		day.freeze_hour = 12.0
 	_build()
 	panel.visible = false
 	player.take_damage_filter = func(_dmg): return not god_mode

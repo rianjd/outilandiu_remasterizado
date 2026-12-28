@@ -1851,8 +1851,10 @@ func commit_crime(victim: VillagerNpc, reason: String, pos: Vector2, seen: Array
 		if c.village == vid:
 			crime = c
 	if crime.is_empty():
-		crime = {"village": vid, "reasons": [], "witnesses": [], "until": Time.get_ticks_msec() + REPORT_MS, "pos": pos}
+		crime = {"village": vid, "reasons": [], "witnesses": [], "papeis": {}, "until": Time.get_ticks_msec() + REPORT_MS, "pos": pos}
 		crimes.append(crime)
+	if victim:
+		crime.papeis[victim.def.id] = "vitima"
 	if not reason in crime.reasons:
 		crime.reasons.append(reason)
 	for w in ws:
@@ -1942,7 +1944,7 @@ func _report(c: Dictionary, guard: VillagerNpc) -> void:
 	for r in c.reasons:
 		add_rep(vid, str(r))
 	var worst := "kill_npc" if "kill_npc" in c.reasons else str(c.reasons[0])
-	record_event("crime_reported", {"reason": worst, "witnesses": c.witnesses, "village": vid}, c.pos,
+	record_event("crime_reported", {"reason": worst, "witnesses": c.witnesses, "village": vid, "papeis": c.papeis}, c.pos,
 		c.witnesses + ([guard.def.id] if guard else []), true)
 	_hostile_village = vid
 	_hostile_until = maxi(_hostile_until, Time.get_ticks_msec() + (HOSTILE_KILL_MS if worst == "kill_npc" else HOSTILE_MS))
@@ -1969,7 +1971,8 @@ func resume_hostility(vid: String, ms := HOSTILE_MS) -> void:
 func escort_fled(vid: String, guardas: Array) -> void:
 	for g in guardas:
 		g.say(_line_or(g, "guard_escort_fled", ["Fugiu! Peguem!", "Volte aqui!"]), 2.5)
-	record_event("escort_fled", {"village": vid}, player.global_position)
+	record_event("escort_fled", {"village": vid, "papeis": papeis_de(guardas, "escolta")}, player.global_position,
+		guardas.map(func(g): return g.def.id))
 	add_rep(vid, "fled_escort")
 	resume_hostility(vid, HOSTILE_KILL_MS)
 	get_tree().call_group("hud", "show_message", "Você fugiu da escolta! Os guardas estão atrás de você.", 3.0)
@@ -2828,6 +2831,13 @@ var _last_place := ""
 
 # Registra um evento na matriz; testemunhas = quem estava perto, na rua, acordado
 # e com visão livre. quiet = passou despercebido: só sabe quem está na lista.
+# {id: papel} para o "papeis" de um fato
+static func papeis_de(quem: Array, papel: String) -> Dictionary:
+	var out := {}
+	for n in quem:
+		out[n.def.id] = papel
+	return out
+
 func record_event(type: String, data: Dictionary, pos: Vector2, extra_witness: Array = [], quiet := false) -> Dictionary:
 	if not WorldMemory.is_significant(type, data):
 		return {}
@@ -2848,6 +2858,15 @@ func record_event(type: String, data: Dictionary, pos: Vector2, extra_witness: A
 		var s := state(who)
 		s.remember({"type": type, "day": day_number()}.merged(data))
 		commit(s)
+	# quem tomou parte guarda o que viveu, não a notícia
+	var lembra: Array = WorldMemory.rule(ev).get("lembra", [])
+	for id in data.get("papeis", {}):
+		if data.papeis[id] in lembra:
+			var s := state(id)
+			var m := data.duplicate()
+			m.erase("papeis")
+			s.remember({"type": type, "day": day_number(), "papel": data.papeis[id]}.merged(m, true))
+			commit(s)
 	return ev
 
 # ─── Ofensas e conquistas (reacoes e chaves em data/world/relacoes.json) ─────
@@ -3006,7 +3025,7 @@ func _deeds(npc: VillagerNpc, skip_remarked := false, with := "") -> Array:
 	var out: Array = []
 	for ev in WorldMemory.known(npc.def, abs_hour()):
 		var t := str(ev.type)
-		if t == "introduced" or str(ev.data.get("npc", "")) == npc.def.id:
+		if t == "introduced" or str(ev.data.get("npc", "")) == npc.def.id or WorldMemory.papel(ev, npc.def.id) != "":
 			continue
 		if not WorldMemory.about_player(ev) or with != "" and not ev.data.has(with):
 			continue
@@ -3063,6 +3082,10 @@ func memory_remark(npc: VillagerNpc) -> String:
 		text = str(e2.get("text", "")) if not e2.is_empty() else "Você é {player}, não é? Já falaram de você por aqui."
 	return fill(npc, text)
 
+# Crime de outra vila só se comenta com fala que diz de onde veio (tag deed_fora)
+func _deed_must(ctx: Dictionary, must: Array) -> Array:
+	return must + ["!deed_fora"] if ctx.deed_fora else must
+
 # Como este NPC diz um feito ("" = não tem fala para ele)
 func _deed_text(npc: VillagerNpc, ctx: Dictionary, ev: Dictionary) -> String:
 	var t := str(ev.type)
@@ -3070,6 +3093,7 @@ func _deed_text(npc: VillagerNpc, ctx: Dictionary, ev: Dictionary) -> String:
 	ctx["deed"] = t
 	ctx["deed_seen"] = saw
 	ctx["deed_meu_povo"] = str(ev.data.get("povo", "")) == ctx.do_povo
+	ctx["deed_fora"] = WorldMemory.foreign_crime(npc.def, ev)
 	ctx["mem"] = "other"
 	var reps := _mem_reps(npc, ev)
 	var whole := func(x: Dictionary) -> bool:      # nada de fala com buraco no lugar do nome
@@ -3077,9 +3101,9 @@ func _deed_text(npc: VillagerNpc, ctx: Dictionary, ev: Dictionary) -> String:
 	var e: Dictionary = flow.lacos.feito(npc, ev, saw, reps)      # foi com a gente dele, ou ela que contou
 	dito = e
 	if e.is_empty():
-		e = pick_line("deed_remark", ctx, ["!deed"], npc, whole)
+		e = pick_line("deed_remark", ctx, _deed_must(ctx, ["!deed"]), npc, whole)
 	if e.is_empty():
-		e = pick_line("lembranca", ctx, ["!mem", "!deed"], npc, whole)
+		e = pick_line("lembranca", ctx, _deed_must(ctx, ["!mem", "!deed"]), npc, whole)
 	if e.is_empty() and t in ["kill", "boss_kill"] and saw and not bool(ctx.seer):
 		e = pick_line("react_player_combat", ctx, [], npc)
 	var text := str(e.get("text", ""))
@@ -3111,17 +3135,49 @@ func personal_remark(npc: VillagerNpc) -> String:
 			dito = perda
 			return fill(npc, perda.text)
 		return fill(npc, str(pick_line("lembranca", context(npc).merged({"mem": "loss"}, true), ["!mem"], npc).get("text", "")), lost)
-	var m := npc.state.unspoken(day_number())
+	var m := lembranca_de(npc)
 	if m.is_empty():
 		return ""
 	var ctx := context(npc)
 	ctx["mem"] = "self"
 	ctx["deed"] = str(m.type)
-	var e := pick_line("lembranca", ctx, ["!mem", "!deed"], npc, func(x): return m.has("item") or not str(x.text).contains("{mem_item}"))
+	ctx["papel"] = str(m.get("papel", ""))
+	# o que mudou desde então; a fala mais precisa primeiro
+	var mais: Array = []
+	if _quitou(npc, m):
+		ctx["acerto"] = true
+		mais.append("!acerto")
+		if npc.state.memory.any(func(x): return x.type == "surrender" and int(x.day) == int(m.day)) and str(m.type) != "surrender":
+			ctx["escoltei"] = true
+			mais.append("!escoltei")
+	var e := {}
+	while e.is_empty():
+		e = pick_line("lembranca", ctx, ["!mem", "!deed"] + mais, npc, func(x): return m.has("item") or not str(x.text).contains("{mem_item}"))
+		if mais.is_empty():
+			break
+		mais.pop_back()
+	lembrada = [str(m.type)] + (["judged"] if ctx.has("acerto") else [])
 	m["said"] = day_number()
+	# o resto do mesmo episódio fica dito junto
+	var caso := str(WorldMemory.rule({"type": m.type, "data": m}).get("caso", ""))
+	for x in npc.state.memory:
+		if caso != "" and int(x.day) == int(m.day) and str(WorldMemory.rule({"type": x.type, "data": x}).get("caso", "")) == caso:
+			x["said"] = day_number()
 	commit(npc.state)
 	return fill(npc, str(e.get("text", "")).replace("{mem_when}", WorldMemory.when_text(int(m.day), day_number()))
 		.replace("{mem_said}", str(m.get("text", ""))).replace("{mem_item}", ItemConfig.item_name(int(m.get("item", 0))) if m.has("item") else ""))
+
+var lembrada: Array = []         # do que foi a última lembrança dita (as respostas olham)
+
+# O que ele tem para retomar agora (no meio da briga ou da escolta, só o de antes)
+func lembranca_de(npc: VillagerNpc) -> Dictionary:
+	return npc.state.unspoken(day_number(), npc.fight_target != player and npc.escort_to == Vector2.INF)
+
+# O jogador já respondeu por isto: julgado na vila dele, desde aquele dia
+func _quitou(npc: VillagerNpc, m: Dictionary) -> bool:
+	var desfechos: Array = WorldMemory.rule({"type": "judged", "data": {}}).quita
+	return GameData.world_log.any(func(ev): return ev.type == "judged" and ev.data.get("village", "") == npc.def.village \
+		and int(ev.day) >= int(m.day) and ev.data.get("outcome", "") in desfechos)
 
 # ─── Falas de situação (bancos ligados pelo código) ──────────────────────────
 # combat_bark/boss_line: monstros; panic_flee, suspicious_sound, confront,
@@ -3233,13 +3289,14 @@ func deed_line(npc: VillagerNpc) -> String:
 	var ctx := context(npc)
 	ctx["mem"] = "street"
 	ctx["deed"] = str(ev.type)
+	ctx["deed_fora"] = WorldMemory.foreign_crime(npc.def, ev)
 	var e: Dictionary = flow.lacos.feito(npc, ev, npc.def.id in ev.get("w", []), _mem_reps(npc, ev))
 	if e.is_empty():
-		e = pick_line("lembranca", ctx, ["!mem", "!deed"], npc)
+		e = pick_line("lembranca", ctx, _deed_must(ctx, ["!mem", "!deed"]), npc)
 	var text := str(e.get("text", "")) if not e.is_empty() else _deed_text(npc, ctx, ev)
 	if text == "":
 		return ""
-	if not WorldMemory.town_of(ev) in ["", npc.def.village]:
+	if not ctx.deed_fora and not WorldMemory.town_of(ev) in ["", npc.def.village]:
 		text = "Até aqui chegou a notícia. " + text
 	_remarked(npc)[str(int(ev.n))] = day_number()
 	npc.state.flags["deed_day"] = day_number()
@@ -3283,7 +3340,8 @@ func _village_event(npc: VillagerNpc) -> Dictionary:
 			return {"tag": "npc_died", "about": dead}
 		if t == "kill" and at.distance_to(center) < 1600.0:
 			return {"tag": "monster_attack", "about": ""}
-		if t in ["crime_unseen", "crime_reported", "saved_npc"] and at.distance_to(center) < 1600.0:
+		if t in ["crime_unseen", "crime_reported", "saved_npc"] and at.distance_to(center) < 1600.0 \
+				and WorldMemory.papel(ev, npc.def.id) == "":
 			return {"tag": t, "about": ev.data.get("npc", "")}
 	return {}
 

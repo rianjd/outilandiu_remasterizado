@@ -121,6 +121,7 @@ static func _travessia(b: Enemy, alvo: Node2D, e: Dictionary, resto: float) -> v
 	var longe := b.global_position.distance_to(meta)
 	var andou := 0.0
 	var preso := 0
+	var pegos := []
 	if corpo:
 		b.add_collision_exception_with(corpo)
 	while not _cortado(b) and andou < longe and preso <= 8:
@@ -133,6 +134,10 @@ static func _travessia(b: Enemy, alvo: Node2D, e: Dictionary, resto: float) -> v
 			return
 		var passo := b.global_position.distance_to(antes)
 		andou += passo
+		if e.get("cruza", false):
+			for p in pessoas(b, b.global_position, float(e.raio)):
+				if not pegos.has(p) and atinge(p, b.attack_damage, e, b, dir):
+					pegos.append(p)
 		preso = preso + 1 if passo < 0.5 else 0
 	b.embalo = Vector2.ZERO
 	if is_instance_valid(corpo):
@@ -143,6 +148,9 @@ static func _travessia(b: Enemy, alvo: Node2D, e: Dictionary, resto: float) -> v
 	b._play(b._anim("special_fim"), true)
 	var fr := b.sprite.sprite_frames
 	var anim := b.sprite.animation
+	if e.get("cruza", false):      # já feriu na passagem: só assenta
+		await _espera(b, SpriteLibrary.duration(fr, anim))
+		return
 	var acerta := SpriteLibrary.hit_time(fr, anim)
 	await _espera(b, acerta)
 	if _cortado(b):

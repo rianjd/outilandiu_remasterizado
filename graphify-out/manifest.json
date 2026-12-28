@@ -3402,9 +3402,9 @@
     "semantic_hash": ""
   },
   "data/quests/sombras_mina.json": {
-    "mtime": 1798476717.7831724,
-    "seen": 1798476902.4920824,
-    "ast_hash": "c6d3c1806dc449acb8bfc9fcf1671f34",
+    "mtime": 1798480286.378532,
+    "seen": 1798480525.0651948,
+    "ast_hash": "4176923d2ee90235bbce655df074f3b2",
     "semantic_hash": ""
   },
   "tools/tiles/biome_textures.py": {
@@ -3450,9 +3450,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_deed_remark.json": {
-    "mtime": 1798015327.2256236,
-    "seen": 1798467784.023826,
-    "ast_hash": "1875dd4d82bf8acdbae9d9c1afee24a9",
+    "mtime": 1798480286.377697,
+    "seen": 1798480525.061759,
+    "ast_hash": "c0d0a65bb7d24140c37f77de2785b9e7",
     "semantic_hash": ""
   },
   "data/dialogue/bank_heard_of_player.json": {
@@ -9774,9 +9774,9 @@
     "semantic_hash": ""
   },
   "images/sprites/breath/index.json": {
-    "mtime": 1798457073.9057162,
-    "seen": 1798467784.0249465,
-    "ast_hash": "b1877eaec15f463dca846d0da364df59",
+    "mtime": 1798480286.3793914,
+    "seen": 1798480525.0783527,
+    "ast_hash": "35913d15d11fe9813b4c85fb4e6161ff",
     "semantic_hash": ""
   },
   "images/sprites/breath/anao.png": {
@@ -11454,9 +11454,9 @@
     "semantic_hash": ""
   },
   "data/ui/folhas.json": {
-    "mtime": 1797987542.873795,
-    "seen": 1798467784.0240803,
-    "ast_hash": "83936383c7935945c69b113b10d9baa0",
+    "mtime": 1798480286.378532,
+    "seen": 1798480525.0652003,
+    "ast_hash": "1a7a9c100e41db3f818ca3f9a3285674",
     "semantic_hash": ""
   },
   "data/ui/mapa.json": {
@@ -14208,15 +14208,15 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_lembranca.json": {
-    "mtime": 1798457073.6577141,
-    "seen": 1798467784.0238676,
-    "ast_hash": "0665f2e57c474e87cb84bea832521df2",
+    "mtime": 1798480286.3785062,
+    "seen": 1798480525.0623174,
+    "ast_hash": "337d2ff680054b3c1616a75e34a30324",
     "semantic_hash": ""
   },
   "data/world/boatos.json": {
-    "mtime": 1798467756.883309,
-    "seen": 1798467784.0240934,
-    "ast_hash": "a42e6aa470be8f6ae6f66e5e1f7478b6",
+    "mtime": 1798480286.3786256,
+    "seen": 1798480525.065421,
+    "ast_hash": "c7b49cd414abd19d59ac31e41d7adbae",
     "semantic_hash": ""
   },
   "docs/MEMORIA_ANALISE.md": {
@@ -14244,9 +14244,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/respostas.json": {
-    "mtime": 1798457073.6587143,
-    "seen": 1798467784.0239387,
-    "ast_hash": "c2b5025756e7f3900f55e9c84886bbc4",
+    "mtime": 1798480286.378532,
+    "seen": 1798480525.0632873,
+    "ast_hash": "815aaf01ca44fbe0213b0e31dba9bb78",
     "semantic_hash": ""
   },
   "tools/check_dialogos.py": {
@@ -28884,9 +28884,9 @@
     "semantic_hash": ""
   },
   "data/world/efeitos.json": {
-    "mtime": 1798470439.5688658,
-    "seen": 1798475849.8535087,
-    "ast_hash": "d84497f3a33112bc616512c5bc53688f",
+    "mtime": 1798480286.3787076,
+    "seen": 1798480525.0656443,
+    "ast_hash": "9d1520d5c7505de9c46c5d19adaa3398",
     "semantic_hash": ""
   },
   "tests/efeitos_prova.py": {
@@ -28950,9 +28950,9 @@
     "semantic_hash": ""
   },
   "data/world/criaturas.json": {
-    "mtime": 1798476717.7831724,
-    "seen": 1798476902.4923978,
-    "ast_hash": "0e7546a4a4ebeee84cb828767096cf60",
+    "mtime": 1798480286.378665,
+    "seen": 1798480525.0655766,
+    "ast_hash": "6c79814c7f7a643a5d5cdd69cdfeffae",
     "semantic_hash": ""
   },
   "images/sprites/equip/asas_fairy_1_natureza_borboleta.json": {
@@ -29100,39 +29100,39 @@
     "semantic_hash": ""
   },
   "tools/sprites/monstros.py": {
-    "mtime": 1798457074.4818323,
-    "seen": 1798467784.0294647,
-    "ast_hash": "b643e02d83083d28a6276df7b53a5727",
+    "mtime": 1798480286.3833363,
+    "seen": 1798480525.1524425,
+    "ast_hash": "5984e35a54d90f30237ab1fb235623c5",
     "semantic_hash": ""
   },
   "tools/sprites/monstros_anim.py": {
-    "mtime": 1798457074.482061,
-    "seen": 1798467784.0294662,
-    "ast_hash": "fa43b2f5b712be033842aef169f07fca",
+    "mtime": 1798480286.3834107,
+    "seen": 1798480525.152445,
+    "ast_hash": "e6bc016fd8ad9c6bdc3455049896d7c5",
     "semantic_hash": ""
   },
   "tools/sprites/monstros_fx.py": {
-    "mtime": 1798457074.4821534,
-    "seen": 1798467784.0294673,
-    "ast_hash": "08bc47e55cb1793d3f72e265624fc899",
+    "mtime": 1798480286.3834636,
+    "seen": 1798480525.1524475,
+    "ast_hash": "459d615a6e5ae05699959bec9ab0b39b",
     "semantic_hash": ""
   },
   "tools/sprites/monstros_gif.py": {
-    "mtime": 1798457074.482279,
-    "seen": 1798467784.029469,
-    "ast_hash": "959a694d23c22cb5d1189afd6d91ef8b",
+    "mtime": 1798480286.3834887,
+    "seen": 1798480525.1524503,
+    "ast_hash": "962c52190c0cd889d5d1710ba2dd3caa",
     "semantic_hash": ""
   },
   "tools/sprites/monstros_motor.py": {
-    "mtime": 1798457074.482383,
-    "seen": 1798467784.0294707,
-    "ast_hash": "4d7b1846b6b7bff6e49833d3b608a35f",
+    "mtime": 1798480286.3835316,
+    "seen": 1798480525.1524565,
+    "ast_hash": "831773f91a7eefd668fb140f717fc0d2",
     "semantic_hash": ""
   },
   "tools/sprites/monstros_prancha.py": {
-    "mtime": 1798457074.4824612,
-    "seen": 1798467784.029472,
-    "ast_hash": "85e1217ce09ceba371e67c2a18a7404e",
+    "mtime": 1798480286.3835557,
+    "seen": 1798480525.1524584,
+    "ast_hash": "0b4ae7b62ddaf7c6e0717b0b71040606",
     "semantic_hash": ""
   },
   ".claude/agents/apoio.md": {
@@ -29190,9 +29190,9 @@
     "semantic_hash": ""
   },
   "docs/systems/CRIATURAS.md": {
-    "mtime": 1798468552.4293888,
-    "seen": 1798475849.9443164,
-    "ast_hash": "5111f252745bfe7410829187fbf27054",
+    "mtime": 1798480286.3793914,
+    "seen": 1798480525.161392,
+    "ast_hash": "4356c4c12e267eef97280dd32042715a",
     "semantic_hash": ""
   },
   "images/items/icons/especial_ambaro.png": {
@@ -29574,9 +29574,9 @@
     "semantic_hash": ""
   },
   "data/world/drops.json": {
-    "mtime": 1798457073.6597142,
-    "seen": 1798467784.0241072,
-    "ast_hash": "da3db66735c405839f05af965e382ca1",
+    "mtime": 1798480286.3786886,
+    "seen": 1798480525.065639,
+    "ast_hash": "b4683b1700c3cdca8d36fa01f15cecea",
     "semantic_hash": ""
   },
   "tests/drops_prova.py": {
@@ -39738,9 +39738,9 @@
     "semantic_hash": ""
   },
   "tests/partes.json": {
-    "mtime": 1798470574.6611583,
-    "seen": 1798475849.9354641,
-    "ast_hash": "a3876c10a1597ab1face79463bc73ff1",
+    "mtime": 1798480286.3832676,
+    "seen": 1798480525.1511428,
+    "ast_hash": "4cb6cbdc839dbd97232fedbd6ee5ec42",
     "semantic_hash": ""
   },
   "tools/indice_codigo.py": {
@@ -39756,9 +39756,9 @@
     "semantic_hash": ""
   },
   "tools/testes.py": {
-    "mtime": 1798467757.1447775,
-    "seen": 1798467784.029493,
-    "ast_hash": "c46b1fb5edeeb6f33c11455feca9c23d",
+    "mtime": 1798480286.3835557,
+    "seen": 1798480525.1530607,
+    "ast_hash": "d0e44b80425c1e827164230face463d3",
     "semantic_hash": ""
   },
   "docs/agentes/TAREFA_BORRAO.md": {
@@ -39792,9 +39792,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/MEMORY.md": {
-    "mtime": 1798476860.340491,
-    "seen": 1798476902.576518,
-    "ast_hash": "d87793692d861a69512c9546f45f3a32",
+    "mtime": 1798479740.9809299,
+    "seen": 1798480525.1581678,
+    "ast_hash": "cf746ba21335a5722e8d132281e0db54",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/agent-models-by-task.md": {
@@ -40110,9 +40110,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/coordenador.md": {
-    "mtime": 1798476860.3401005,
-    "seen": 1798476902.5784962,
-    "ast_hash": "43b986a60a116421233b139b97c94733",
+    "mtime": 1798480278.0928767,
+    "seen": 1798480525.1604552,
+    "ast_hash": "443916eed5b30717cda37e8ea396258f",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/desempenho.md": {
@@ -40269,6 +40269,132 @@
     "mtime": 1798476850.25008,
     "seen": 1798476902.579315,
     "ast_hash": "f7d59a8d6143485cf9c1f7e64067a599",
+    "semantic_hash": ""
+  },
+  "data/ui/teclas.json": {
+    "mtime": 1798480286.3786256,
+    "seen": 1798480525.0653067,
+    "ast_hash": "8e7bbcd96989f345b3de886ae4da6ee9",
+    "semantic_hash": ""
+  },
+  "images/sprites/espectro.json": {
+    "mtime": 1798480286.3793914,
+    "seen": 1798480525.1072853,
+    "ast_hash": "7d08e987a1a4601a605792529de136b7",
+    "semantic_hash": ""
+  },
+  "images/sprites/espectro_sombrio.json": {
+    "mtime": 1798480286.3804057,
+    "seen": 1798480525.107288,
+    "ast_hash": "aeaa129729ff56f2ab9d1b717518088d",
+    "semantic_hash": ""
+  },
+  "images/sprites/fx/bichos_lote3.json": {
+    "mtime": 1798480286.380697,
+    "seen": 1798480525.109294,
+    "ast_hash": "529d3d660cd33e66ba26f7d1c09b5ec4",
+    "semantic_hash": ""
+  },
+  "images/sprites/troll.json": {
+    "mtime": 1798480286.382104,
+    "seen": 1798480525.1494105,
+    "ast_hash": "69341ab907888855ccc0362e95670008",
+    "semantic_hash": ""
+  },
+  "images/sprites/troll_gelo.json": {
+    "mtime": 1798480286.3823144,
+    "seen": 1798480525.14942,
+    "ast_hash": "a31d9a354fe08783d1444ae92482a0a9",
+    "semantic_hash": ""
+  },
+  "tools/sprites/monstros_lote3.py": {
+    "mtime": 1798480286.3835142,
+    "seen": 1798480525.1524532,
+    "ast_hash": "35c431645acb2cab72f720853ea1648e",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_DIRECAO_LEVE.md": {
+    "mtime": 1798478128.2201185,
+    "seen": 1798480525.157246,
+    "ast_hash": "b1ee935938bdde0e2dc1dd1b4cbdc119",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_GUARDA_LEMBRA.md": {
+    "mtime": 1798477176.110858,
+    "seen": 1798480525.1575255,
+    "ast_hash": "01e858b9ce62aa6bd4dc14fe75cd43e4",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/light-direction.md": {
+    "mtime": 1798478128.2188966,
+    "seen": 1798480525.1590297,
+    "ast_hash": "b6fb8a3337c6f0117443ac39777d2d88",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/magic-only-by-grimoire.md": {
+    "mtime": 1798479740.9810278,
+    "seen": 1798480525.1590319,
+    "ast_hash": "9ed412589036be99bd74fa36d863b94c",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/mina-is-the-bar.md": {
+    "mtime": 1798478775.8777335,
+    "seen": 1798480525.159073,
+    "ast_hash": "26c871808e3db10e1c86b0a619dd660b",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/direcao_leve.md": {
+    "mtime": 1798480286.3787076,
+    "seen": 1798480525.1604939,
+    "ast_hash": "8f53a181b73aaf6afc507992c6e1d626",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/fama.md": {
+    "mtime": 1798480286.379342,
+    "seen": 1798480525.1605344,
+    "ast_hash": "7d63bd745bc1f6c80b72d921edb15a85",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/lembranca_de_quem_participou.md": {
+    "mtime": 1798480286.3793702,
+    "seen": 1798480525.1606112,
+    "ast_hash": "c4b550633365eb4bdf381e8199174a15",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/lote3_jogo.md": {
+    "mtime": 1798480286.3793914,
+    "seen": 1798480525.160649,
+    "ast_hash": "9eef17d6fee2a77189a54314f347bf08",
+    "semantic_hash": ""
+  },
+  "images/sprites/espectro.png": {
+    "mtime": 1798480286.380308,
+    "seen": 1798480525.2651234,
+    "ast_hash": "e93d09657a669e9280e37bed2244e2f8",
+    "semantic_hash": ""
+  },
+  "images/sprites/espectro_sombrio.png": {
+    "mtime": 1798480286.3804433,
+    "seen": 1798480525.265126,
+    "ast_hash": "bcc315362ab1e075681ee9e1086cefbd",
+    "semantic_hash": ""
+  },
+  "images/sprites/fx/bichos_lote3.png": {
+    "mtime": 1798480286.380697,
+    "seen": 1798480525.2674463,
+    "ast_hash": "a03c18005c1a8dc20bb7e0bfd70843ac",
+    "semantic_hash": ""
+  },
+  "images/sprites/troll.png": {
+    "mtime": 1798480286.3821561,
+    "seen": 1798480525.3076487,
+    "ast_hash": "2fc53acafff79dda21005e6cd1556e03",
+    "semantic_hash": ""
+  },
+  "images/sprites/troll_gelo.png": {
+    "mtime": 1798480286.382343,
+    "seen": 1798480525.3076515,
+    "ast_hash": "053f62285288789bc01b896abd1ea959",
     "semantic_hash": ""
   }
 }

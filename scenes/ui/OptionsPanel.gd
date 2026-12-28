@@ -21,6 +21,8 @@ func _ready() -> void:
 	fullscreen_check.toggled.connect(Settings.set_fullscreen)
 	%AmbientCheck.button_pressed = Settings.ambient_fx
 	%AmbientCheck.toggled.connect(Settings.set_ambient_fx)
+	%AvisosCheck.button_pressed = Settings.avisos_tecla
+	%AvisosCheck.toggled.connect(func(on): Settings.avisos_tecla = on)
 	back_button.pressed.connect(close)
 	visibility_changed.connect(func(): if visible: master_slider.grab_focus.call_deferred())
 

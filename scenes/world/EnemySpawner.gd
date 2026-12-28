@@ -260,6 +260,8 @@ func spawn_at(kind: String, pos: Vector2, opts: Dictionary = {}) -> Enemy:
 	var enemy := EnemyConfig.nova(kind)
 	if opts.has("nivel"):           # o dado da missão; sem ele, o do lugar
 		enemy.nivel = clampi(int(opts.nivel), 1, int(EnemyConfig.regra_nivel().max))
+	elif world.is_in_interior():    # lá dentro vale o lugar da porta, não o canto do mapa onde o interior é montado
+		enemy.nivel = EnemyConfig.nivel_em(world.outside_position(), 0.5)
 	if opts.has("tag"):
 		enemy.set_meta("quest_tag", str(opts.tag))
 	if bool(opts.get("boss", false)):

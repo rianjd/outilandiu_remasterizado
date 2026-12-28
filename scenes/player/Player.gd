@@ -1218,7 +1218,7 @@ func _sword_attack(aim: Vector2 = Vector2.ZERO) -> void:
 
 # Espaço = interagir (registrado aqui para não mexer no project.godot)
 # Teclas do jogo (definidas aqui; o project.godot fica como está):
-# correr = Ctrl (toggle), dash = Shift, golpe = clique / Z / Q, magia = X, cura = C, comer = F, especial = E
+# correr = Ctrl (toggle), dash = Shift, golpe = clique / Z / Q, magia = X, cura = C, comer = F, especial = E, pensamento = H
 static func _set_keys(action: String, keys: Array) -> void:
 	if not InputMap.has_action(action):
 		InputMap.add_action(action)
@@ -1233,10 +1233,11 @@ static func _set_keys(action: String, keys: Array) -> void:
 static func _ensure_interact_action() -> void:
 	_set_keys("run", [KEY_CTRL])
 	_set_keys("dodge", [KEY_SHIFT])
-	_set_keys("sword_attack", [KEY_Z, KEY_Q])
+	_set_keys("sword_attack", [KEY_Q, KEY_Z])
 	_set_keys("use_potion", [KEY_C])
 	_set_keys("comer", [KEY_F])
 	_set_keys(ESPECIAL_ACTION, [KEY_E])
+	_set_keys("pensamento", [KEY_H])
 	# clique esquerdo = ataque comum (mira do mouse)
 	if InputMap.has_action("sword_attack"):
 		var has_click := InputMap.action_get_events("sword_attack").any(

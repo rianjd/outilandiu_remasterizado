@@ -48,3 +48,6 @@
 - [Éter e Caos](eter-and-caos.md) — a magia é o Éter (não Fluxo), usar é canalizar; Caos = arte das trevas dentro do Éter, corrompe animal despreparado; o povo diz energia mágica, magia, bruxaria
 - [Sem resposta = espera](standby-without-approval.md) — sem OK logo na sequência, pôr em espera e seguir para a próxima tarefa que não precisa de aprovação
 - [Crime fica na vila](crime-stays-in-village.md) — crime pesa só onde foi cometido; fora é só notícia que o líder e alguns guardas sabem
+- [Direção leve](light-direction.md) — missão indireta, mas com pensamento que se abre no diário, mapa cedo e teclas ensinadas na hora; mina de Brasa = primeira missão e introdução ao Éter
+- [A mina é a régua](mina-is-the-bar.md) — as outras 11 missões iniciais têm de ser do tamanho da mina de Brasa ou melhores, sem pegar leve
+- [Magia só com grimório](magic-only-by-grimoire.md) — só os nascidos do Éter (magos) sabem as básicas sem grimório; missão não ensina feitiço direto

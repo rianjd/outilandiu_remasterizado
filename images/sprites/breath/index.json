@@ -1071,6 +1071,18 @@
 
   }
  },
+ "espectro": {
+  "md5": "e93d09657a669e9280e37bed2244e2f8",
+  "low": {
+
+  }
+ },
+ "espectro_sombrio": {
+  "md5": "bcc315362ab1e075681ee9e1086cefbd",
+  "low": {
+
+  }
+ },
  "fairy_1_agua": {
   "md5": "40f05b63359b16841307872307f5217a",
   "low": {
@@ -3333,6 +3345,18 @@
    "idle_left": 35.0,
    "idle_right": 37.0,
    "idle_up": 37.0
+  }
+ },
+ "troll": {
+  "md5": "2fc53acafff79dda21005e6cd1556e03",
+  "low": {
+
+  }
+ },
+ "troll_gelo": {
+  "md5": "053f62285288789bc01b896abd1ea959",
+  "low": {
+
   }
  },
  "umbrali": {
@@ -12658,6 +12682,12 @@
  },
  "fx/bichos": {
   "md5": "a612fb0ef5e35683c7e1dfcdd25a11b9",
+  "low": {
+
+  }
+ },
+ "fx/bichos_lote3": {
+  "md5": "a03c18005c1a8dc20bb7e0bfd70843ac",
   "low": {
 
   }

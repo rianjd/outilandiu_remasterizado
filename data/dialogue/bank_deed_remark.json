@@ -1,6 +1,6 @@
 {
  "intent": "deed_remark",
- "count": 91,
+ "count": 95,
  "entries": [
   {
    "id": "deed_01",
@@ -1563,6 +1563,46 @@
    "weight": 1,
    "actions": [],
    "effects": {}
+  },
+  {
+   "id": "deed_fora_01",
+   "intent": "deed_remark",
+   "text": "Chegou recado de {mem_place}. Citaram o seu nome.",
+   "tags": {"deed": ["theft", "crime_unseen", "crime_reported", "npc_dead", "escort_fled", "judged", "hated", "expulso"], "deed_fora": true},
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "tipo": "acusacao"
+  },
+  {
+   "id": "deed_fora_02",
+   "intent": "deed_remark",
+   "text": "Ouvi o que contam de você em {mem_place}.",
+   "tags": {"deed": ["theft", "crime_unseen", "crime_reported", "npc_dead", "escort_fled", "judged", "hated", "expulso"], "deed_fora": true},
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "tipo": "acusacao"
+  },
+  {
+   "id": "deed_fora_03",
+   "intent": "deed_remark",
+   "text": "Veio aviso de {mem_place} sobre você. Por ora, só observo.",
+   "tags": {"deed": ["theft", "crime_unseen", "crime_reported", "npc_dead", "escort_fled", "judged", "hated", "expulso"], "deed_fora": true, "role": ["guard"]},
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "tipo": "acusacao"
+  },
+  {
+   "id": "deed_fora_04",
+   "intent": "deed_remark",
+   "text": "Um mensageiro de {mem_place} me falou de você.",
+   "tags": {"deed": ["theft", "crime_unseen", "crime_reported", "npc_dead", "escort_fled", "judged", "hated", "expulso"], "deed_fora": true, "role": ["leader"]},
+   "weight": 1,
+   "actions": [],
+   "effects": {},
+   "tipo": "acusacao"
   }
  ]
 }

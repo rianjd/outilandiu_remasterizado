@@ -138,6 +138,8 @@ static func noticia(mgr: NpcManager, d: NpcDef) -> float:
 		var valor := float(ev.data.get("valor", 0))
 		if valor == 0.0 and WorldMemory.town_of(ev) != d.village:
 			valor = float(WorldMemory.rule(ev).get("fama", 0)) * p.fama
+		if WorldMemory.foreign_crime(d, ev):
+			valor *= float(WorldMemory.rules().crime_fora.afeicao)
 		if valor != 0.0:
 			soma += valor * _parentesco(canon(d.species), _de_quem(mgr, ev)) * WorldMemory.freshness(ev, mgr.abs_hour())
 	return clampf(soma, -p.noticia_max, p.noticia_max)

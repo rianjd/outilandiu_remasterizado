@@ -12,6 +12,10 @@ Monstros do Fluxo e animais comuns saem da mesma tabela. Nenhum `if` por espéci
 - `de_lado` (caranguejo): a folha já mostra o corpo virado; `Enemy.gd` passa pela diagonal ao sair e ao parar.
 - Desenho: `tools/sprites/monstros*.py`. Folha em `images/sprites/<id>`, com `passada`, `sombra` e `eventos` no json.
 
+## Jeitos por dado
+- `cura`: sem apanhar por um tempo, a vida volta (troll). `some`: brigando, some e volta; sumido não bate nem apanha. `luz`: foge de tocha, lampião, janela e fogueira (`NightLights.fonte`); com `dia`, desaparece ao amanhecer sem item nem XP (espectro).
+- Nenhum grava nada em `PlayerLog`/`WorldMemory`: matar registra como qualquer criatura.
+
 ## Espécie nova
 Folha importada, `BakeBreath.tscn`, uma entrada em `criaturas`, linhas em `biomas`, uma linha em `data/world/drops.json` (ver `DROPS.md`). Subespécie: `base` e só o que muda.
 

@@ -14,7 +14,7 @@ func _init(check: Callable, m: NpcManager) -> void:
 	mgr = m
 
 func regras() -> Array:
-	return [boca_certa, boato, lembranca, promessa, esquecer, mortos]
+	return [boca_certa, boato, lembranca, promessa, esquecer, mortos, crime_de_fora, participou]
 
 func roda() -> void:
 	for f in regras():
@@ -365,3 +365,167 @@ func mortos() -> void:
 	l[0].def.bonds = b0
 	# o jogador só pergunta "o que aconteceu" se souber que morreu
 	ck.call("mortos: a pergunta não entrega a morte", mgr._make_ask_topic(l[1].def).label.begins_with("Sabe onde"), mgr._make_ask_topic(l[1].def).label)
+
+# 7. crime é da vila onde foi: fora dela é só notícia de quem manda, parte da guarda e da gente do morto
+func crime_de_fora() -> void:
+	dia(10)
+	var vid := ""
+	var longe := ""
+	for v in mgr.villages:
+		if v == "brasa":
+			continue
+		if vid == "" and WorldMemory.allied("brasa", v) and mgr.living(v).any(func(d): return d.role == "guard" and d.id in um_em_tres(v) and not WorldMemory.is_seer(d)):
+			vid = v
+		elif longe == "" and not WorldMemory.allied("brasa", v):
+			longe = v
+	var vitima: NpcDef = mgr.living("brasa").filter(func(d): return d.role == "villager")[0]
+	var gente_de := mgr.living(vid).filter(func(d): return not WorldMemory.is_seer(d))
+	var parente: NpcDef = gente_de.filter(func(d): return d.role not in ["leader", "guard"])[0]
+	var lider: NpcDef = mgr.leader_of(vid)
+	var guardas: Array = gente_de.filter(func(d): return d.role == "guard")
+	var lacos := {}
+	for d in [vitima, parente]:
+		lacos[d] = d.bonds
+	var povo := parente.species
+	parente.species = vitima.species      # a notícia só pesa no povo do morto
+	parente.bonds = {vitima.id: {"kind": "irmão"}}
+	vitima.bonds = {parente.id: {"kind": "irmão"}}
+	mgr.link_people()
+	var antes := {}
+	for d in gente_de:
+		antes[d.id] = [Relacoes.afeicao(mgr, d), mgr.rua.jeito(d)]
+	var w: Array = [mgr.living("brasa").filter(func(d): return d != vitima and d.role == "villager" and not WorldMemory.is_seer(d))[0].id]
+	var morte := WorldMemory.record("npc_dead", {"npc": vitima.id, "by": "player"}, centro(), 10, 9.0, w)
+	var queixa := WorldMemory.record("crime_reported", {"reason": "kill_npc", "village": "brasa"}, centro(), 10, 9.0, w)
+	WorldMemory.person_died(vitima.id, WorldMemory.hour_of(morte))
+	dia(30)
+	var at := mgr.abs_hour()
+	ck.call("crime de fora: na vila do crime, todos sabem", sabem(queixa, 400) > 0.9, sabem(queixa, 400))
+	var terco := um_em_tres(vid)
+	var devem := func(d: NpcDef) -> bool: return d.role == "leader" or d.id in terco
+	var sabe := func(d: NpcDef) -> bool: return WorldMemory.knows(d, queixa, at)
+	ck.call("crime de fora: na vila ligada só o líder e 1 em cada 3 guardas", sabe.call(lider)
+		and gente_de.all(func(d): return sabe.call(d) == devem.call(d)), [vid, gente_de.filter(sabe).size(), gente_de.size(), guardas.filter(sabe).size(), guardas.size()])
+	ck.call("crime de fora: vila sem ligação não sabe", sabem(queixa, 24 * 60, longe) == 0.0, longe)
+	ck.call("crime de fora: quem tem laço com o morto sabe e não espalha", WorldMemory.knows(parente, morte, at)
+		and gente_de.all(func(d): return d == parente or WorldMemory.knows(d, morte, at) == devem.call(d)), parente.id)
+	var outros := gente_de.filter(func(d): return d != parente)
+	var mudou := outros.filter(func(d): return Relacoes.noticia(mgr, d) != 0.0 or Relacoes.afeicao(mgr, d) != antes[d.id][0] or mgr.rua.jeito(d) != antes[d.id][1])
+	ck.call("crime de fora: a notícia não muda afeição nem o que a guarda faz", mudou.is_empty(), mudou.map(func(d): return d.id))
+	ck.call("crime de fora: a gente do morto continua sentindo", Relacoes.noticia(mgr, parente) < 0.0, Relacoes.noticia(mgr, parente))
+	var fora: Array = falas_de_fora()
+	var falou := []
+	for d in [lider] + guardas.filter(sabe):
+		var n: VillagerNpc = mgr.force_spawn(d, mgr.villages[vid].center)
+		for t in [mgr.memory_remark(n), mgr.deed_line(n)]:
+			falou.append(t)
+	ck.call("crime de fora: a fala diz de onde veio a notícia", fora.size() == 4 and falou.all(func(t): return t in fora), falou)
+	var em_casa: VillagerNpc = gente(2)[1]
+	var daqui := []
+	for i in 30:
+		em_casa.state.flags.erase("remarked")
+		daqui.append(mgr.memory_remark(em_casa))
+	ck.call("crime de fora: na vila do crime ninguém fala como de fora", daqui.any(func(t): return t != "")
+		and daqui.all(func(t): return not t in fora), daqui.slice(0, 3))
+	var bom := WorldMemory.record("quest_done", {"quest": "x"}, centro(), 30, 9.0, w)
+	ck.call("crime de fora: boa fama continua viajando", sabem(bom, 24 * 20, vid) > 0.9, sabem(bom, 24 * 20, vid))
+	parente.species = povo
+	for d in lacos:
+		d.bonds = lacos[d]
+	mgr.link_people()
+
+# Os guardas da vila que recebem crime de fora: 1 em cada 3, para cima, pela ordem do id
+func um_em_tres(vid: String) -> Array:
+	var ids: Array = mgr.living(vid).filter(func(d): return d.role == "guard").map(func(d): return d.id)
+	ids.sort_custom(func(a, b): return a.hash() < b.hash())
+	return ids.slice(0, ceili(ids.size() / 3.0))
+
+# 8. quem participou fala do que viveu; quem viu, do que viu; os outros, do que ouviram
+func participou() -> void:
+	dia(0)
+	var banco: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/bank_lembranca.json"))
+	var fala := func(id: String, quando := "hoje") -> String:
+		return str(banco.entries.filter(func(e): return e.id == id)[0].text).replace("{mem_when}", quando)
+	var pl = mgr.player
+	var antes := [pl.global_position, int(pl.money)]
+	pl.global_position = centro()
+	pl.money = 1000
+	var guardas: Array = mgr.living("brasa").filter(func(d): return d.role == "guard")
+	var g: VillagerNpc = mgr.force_spawn(guardas[0], centro() + Vector2(30, 0))
+	g.global_position = centro() + Vector2(30, 0)
+	var viu: VillagerNpc = gente(1)[0]
+	# o recado de missão vem antes de tudo: este guarda já deu o dele
+	var cx: Dictionary = mgr.context(g)
+	for t in mgr.topics().openers(cx) + mgr.flow.missoes(g, cx):
+		g.state.mark_asked(str(t.id), 0)
+	mgr.on_npc_hit_by_player(g)
+	for c in mgr.crimes.duplicate():
+		mgr._report(c, g)
+	g.fight_target = pl
+	var jus = mgr.justice
+	var rendeu: bool = jus.surrender()
+	ck.call("participou: rendeu e o guarda que apanhou escolta", rendeu and g.escort_to != Vector2.INF, rendeu)
+	ck.call("participou: no meio da escolta não retoma o de hoje", mgr.lembranca_de(g).is_empty())
+	var lider: VillagerNpc = mgr.force_spawn(mgr.leader_of("brasa"), centro() + Vector2(10, 0))
+	jus._leader = lider
+	jus._court_open = true
+	jus._choose("fine")
+	jus._finish("fine")
+	var fatos := {}
+	for ev in GameData.world_log:
+		fatos[ev.type] = ev
+	ck.call("participou: os fatos dizem quem foi vítima, escolta e juiz",
+		WorldMemory.papel(fatos.crime_reported, g.def.id) == "vitima" and WorldMemory.papel(fatos.surrender, g.def.id) == "escolta"
+		and WorldMemory.papel(fatos.judged, g.def.id) == "escolta" and WorldMemory.papel(fatos.judged, lider.def.id) == "juiz",
+		[fatos.keys()])
+	var guardado: Array = g.state.memory.duplicate(true)
+	var a: Dictionary = mgr.flow.abre(g)
+	ck.call("participou: no mesmo dia, o guarda que apanhou e escoltou diz as duas coisas", a.text.ends_with(fala.call("lemb_pago_02")), a.text)
+	ck.call("participou: e não cumprimenta como amigo", not a.text.begins_with("Oi,") and not a.text.contains("Bom te ver"), a.text)
+	var opc: Array = mgr.flow.respostas.de(a, g, mgr.context(g), {})
+	var paguei: Array = opc.filter(func(t): return mgr.topic_label(g, t).contains("Paguei o que devia"))
+	ck.call("participou: dá para responder que já pagou", paguei.size() == 1, opc.map(func(t): return mgr.topic_label(g, t)))
+	if not paguei.is_empty():
+		mgr.topic_say(g, paguei[0])
+		ck.call("participou: a resposta fica na lembrança dele", g.state.memory.any(func(m): return m.type == "answer"))
+	var repete := [mgr.personal_remark(g), mgr.memory_remark(g), mgr.deed_line(g)]
+	ck.call("participou: o mesmo fato não sai de novo, nem como notícia", repete == ["", "", ""], repete)
+	var t := mgr.personal_remark(lider)
+	ck.call("participou: o líder que julgou fala como juiz", t == fala.call("lemb_juiz_01"), t)
+	var noticia := mgr.memory_remark(viu)
+	ck.call("participou: quem só viu conta o que viu, não o que viveu", mgr.personal_remark(viu) == "" and noticia != ""
+		and viu.def.id in fatos.surrender.w, [noticia, fatos.surrender.w])
+	dia(1)
+	var depois := [mgr.personal_remark(g), mgr.memory_remark(g)]
+	ck.call("participou: no dia seguinte, o fato não volta; ele lembra o que ouviu de resposta",
+		depois[0].contains("Paguei o que devia.") and depois[1] == "", depois)
+	g.state.memory = guardado
+	a = mgr.flow.abre(g)
+	ck.call("participou: conversando só no dia seguinte, a mesma fala", a.text.ends_with(fala.call("lemb_pago_02")), a.text)
+	dia(3)
+	var fora_dali: Array = fatos.judged.w + fatos.surrender.w + [viu.def.id]
+	var ouviu: VillagerNpc = mgr.force_spawn(mgr.living("brasa").filter(func(d): return d.role == "villager" and not d.id in fora_dali)[0], centro())
+	noticia = mgr.memory_remark(ouviu)
+	ck.call("participou: quem só ouviu fala do que ouviu", mgr.personal_remark(ouviu) == "" and noticia != "", noticia)
+	# cada papel tem a sua fala
+	for caso in [["lemb_escolta_01", "surrender", "escolta"], ["lemb_fuga_01", "escort_fled", "escolta"],
+			["lemb_expulso_01", "expulso", "escolta"], ["lemb_pago_01", "hit", ""], ["lemb_pago_03", "theft", ""]]:
+		g.state.memory = [{"type": caso[1], "day": 3, "papel": caso[2], "village": "brasa"}]
+		if caso[0] in ["lemb_pago_01", "lemb_pago_03"]:
+			WorldMemory.record("judged", {"village": "brasa", "outcome": "cell"}, centro(), 3, 9.0, [])
+		t = mgr.personal_remark(g)
+		ck.call("participou: " + caso[0], t == fala.call(caso[0]), t)
+	# save antigo: fato sem papéis e lembrança sem papel
+	GameData.world_log.clear()
+	WorldMemory.forget_views()
+	WorldMemory.record("surrender", {"village": "brasa"}, centro(), 3, 9.0, [g.def.id])
+	g.state.memory = [{"type": "surrender", "day": 2}]
+	g.state.flags.erase("remarked")
+	ck.call("participou: save antigo conversa sem erro", mgr.personal_remark(g) == "" and mgr.memory_remark(g) != "")
+	pl.global_position = antes[0]
+	pl.money = antes[1]
+
+# As falas de crime de outra vila, como saem na tela ({mem_place} = Brasa)
+func falas_de_fora() -> Array:
+	var banco: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/bank_deed_remark.json"))
+	return banco.entries.filter(func(e): return e.tags.get("deed_fora", false)).map(func(e): return str(e.text).replace("{mem_place}", WorldMemory.place_name("brasa")))

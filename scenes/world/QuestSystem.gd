@@ -139,6 +139,15 @@ func set_hint(qid: String, text: String) -> void:
 		GameData.quest_hints[qid] = text
 	changed.emit(qid)
 
+# ─── Pensamentos ─────────────────────────────────────────────────────────────
+# "pensamentos": [{"when", "text"}] num nó, objetivo ou anotação do Discovery
+# (qid ""): vale o primeiro que passa; nenhum = "" (o diário não mostra o "+")
+func pensamento(qid: String, fonte: Dictionary) -> String:
+	for p in fonte.get("pensamentos", []):
+		if DialogueRules.check(p.get("when", {}), env_for(qid)):
+			return fill(qid, str(p.text))
+	return ""
+
 # Título mostrado: enquanto a missão é só uma descoberta sem explicação,
 # usa o título do nó atual em vez do título da missão.
 func display_title(qid: String) -> String:

@@ -114,6 +114,10 @@
       "title": "A luz azul",
       "text": "Brida comentou que Tomé viu uma luz azul na mina velha, ao norte da vila, subindo o morro. E que Osvaldo anda fechando a loja cedo demais.",
       "done_text": "Fui ver a mina velha com meus próprios olhos.",
+      "pensamentos": [
+        {"when": {"quest_not_obj": {"sombras_mina": ["osvaldo"]}}, "text": "Ela falou do Osvaldo e da loja que fecha cedo. Eu devia passar lá antes de escurecer."},
+        {"when": {"quest_not_obj": {"sombras_mina": ["tome"]}}, "text": "Quem viu a luz foi o Tomé. Ele deve estar na roça a essa hora."}
+      ],
       "objectives": [
         {
           "id": "mina",
@@ -159,6 +163,9 @@
       "title": "Quem usa a mina?",
       "text": "As marcas no chão da mina são de ontem. Alguém vem aqui. Se for de noite, talvez eu consiga ver quem é. E se o Osvaldo some de noite, a casa dele fica vazia...",
       "done_text": "Já sei que a mina não está abandonada, e sei quem anda por lá.",
+      "pensamentos": [
+        {"text": "As marcas são de ontem. Quem vem aqui não vem de dia."}
+      ],
       "objectives": [
         {
           "id": "entender",

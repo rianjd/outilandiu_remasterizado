@@ -9,6 +9,7 @@ class_name WorldMemory
 #   - dela passa para a casa, o trabalho e os laços (bonds do NPC, valem nos
 #     dois sentidos), depois para a praça da vila e para as vilas ligadas;
 #   - quem morre antes de contar não conta;
+#   - crime fora da vila dele é só notícia: poucos sabem e não espalham ("crime_fora");
 #   - vidente (mago, oráculo... ou knowledge "all_seeing"): sabe tudo do jogador.
 # Tempos, alcance e quanto cada fato dura: data/world/boatos.json.
 # O log fica em GameData.world_log (vai no save); a hora em que cada pessoa
@@ -68,7 +69,7 @@ static func record(type: String, data: Dictionary, pos: Vector2, day: int, hour:
 		"n": int(GameData.world_log_seq),
 		"type": type,
 		"day": day,
-		"hour": snappedf(hour, 0.1),
+		"hour": floorf(hour * 10.0) / 10.0,      # para baixo: ninguém sabe do que ainda não aconteceu
 		"place": place.id,
 		"place_kind": place.kind,
 		"pos": [roundi(pos.x), roundi(pos.y)],
@@ -85,7 +86,7 @@ static func record(type: String, data: Dictionary, pos: Vector2, day: int, hour:
 	return ev
 
 # ─── Rede de pessoas: por onde a notícia anda ────────────────────────────────
-static var _people := {}     # id -> {v: vila, g: [[grupo, horas]], l: {id: horas}, conta, ouve}
+static var _people := {}     # id -> {d: NpcDef, v: vila, g: [[grupo, horas]], l: {id: horas}, conta, ouve}
 static var _groups := {}     # casa, trabalho ou vila -> [ids]
 static var _died := {}       # id -> hora (absoluta) em que morreu
 static var _heard := {}      # n do fato -> {"t": {id: hora}, "last": última hora}
@@ -104,7 +105,7 @@ static func reset() -> void:
 static func add_person(d: NpcDef) -> void:
 	var r: Dictionary = rules().rede
 	var soc := clampf(float(d.personality.get("sociability", 0.5)), 0.0, 1.0)
-	var p := {"v": d.village, "g": [], "l": _people.get(d.id, {}).get("l", {}),
+	var p := {"d": d, "v": d.village, "g": [], "l": _people.get(d.id, {}).get("l", {}),
 		"conta": lerpf(r.praca_conta[1], r.praca_conta[0], soc), "ouve": lerpf(r.praca_ouve[1], r.praca_ouve[0], soc)}
 	# mora junto; trabalha no mesmo lugar ou tem o mesmo ofício na vila
 	var work := d.work_building if d.work_building != "" else ("%s:%s" % [d.village, d.role] if d.role != "villager" else "")
@@ -164,6 +165,33 @@ static func who_died(ev: Dictionary) -> String:
 static func town_of(ev: Dictionary) -> String:
 	return str(ev.data.get("village", "" if str(ev.get("place_kind", "")) in ["region", "wild"] else ev.get("place", "")))
 
+# Vila do crime do jogador ("" = não é crime, ou não há vila): a do fato; no mato, a da vítima
+static func crime_town(ev: Dictionary) -> String:
+	if not bool(rule(ev).get("crime", false)) or not str(ev.data.get("by", "")) in ["", "player"]:
+		return ""
+	var town := town_of(ev)
+	return town if _groups.has("vila:" + town) else str(_people.get(str(ev.data.get("npc", "")), {}).get("v", ""))
+
+# Para este NPC é crime de outro lugar, e o morto não era da gente dele
+static func foreign_crime(def: NpcDef, ev: Dictionary) -> bool:
+	var home := crime_town(ev)
+	return home != "" and def.village != home and not bound(def.id, who_died(ev))
+
+# Ofício que recebe notícia de crime de outra vila: 1 em cada N do ofício na vila
+# (para cima), sempre os mesmos
+static func _official(id: String) -> bool:
+	var d: NpcDef = _people.get(id, {}).get("d")
+	var n := int(rules().crime_fora.oficios.get(d.role if d else "", 0))
+	if n <= 0:
+		return false
+	var colegas: Array = _groups.get("vila:" + d.village, []).filter(func(x): return _people[x].d.role == d.role)
+	colegas.sort_custom(func(a, b): return str(a).hash() < str(b).hash())
+	return colegas.find(id) < (colegas.size() + n - 1) / n
+
+# Papel deste NPC no fato ("" = não participou; save antigo não tem papéis)
+static func papel(ev: Dictionary, id: String) -> String:
+	return str(ev.data.get("papeis", {}).get(id, ""))
+
 # Hora em que cada pessoa (e cada praça, "vila:x") soube do fato. É um caminho
 # mais curto pela rede a partir das testemunhas; ~1 ms por fato, uma vez só.
 static func heard(ev: Dictionary) -> Dictionary:
@@ -176,6 +204,13 @@ static func heard(ev: Dictionary) -> Dictionary:
 	var limit := INF if int(ru.dias) == 0 else t0 + float(ru.dias) * 24.0
 	var reach := ["perto", "vila", "ligadas", "mundo"].find(str(ru.alcance))
 	var kin: Dictionary = _people.get(who_died(ev), {}).get("l", {})      # quem precisa saber desta morte
+	var home := crime_town(ev)
+	var w: Array = ev.get("w", [])
+	# gente de fora da vila do crime (a praça de lá também): sabe pouca e não passa adiante
+	var away := func(who: String) -> bool:
+		if home == "":
+			return false
+		return who.substr(5) != home if who.begins_with("vila:") else _people.get(who, {}).get("v", home) != home
 	var t := {}
 	var done := {}
 	var line := {}          # hora -> [quem soube]
@@ -183,13 +218,15 @@ static func heard(ev: Dictionary) -> Dictionary:
 	var tell := func(who: String, at: float) -> void:
 		if at > limit or float(t.get(who, INF)) <= at or float(_died.get(who, INF)) <= at:
 			return
+		if away.call(who) and (who.begins_with("vila:") or not (who in w or kin.has(who) or _official(who))):
+			return
 		t[who] = at
 		var h := int(at)
 		if not line.has(h):
 			line[h] = []
 		line[h].append(who)
-	for w in ev.get("w", []):
-		tell.call(str(w), t0)
+	for id in w:
+		tell.call(str(id), t0)
 	if bool(ru.get("publico", false)):
 		var actor := str(ev.data.get("actor", ""))
 		if actor != "":
@@ -218,11 +255,20 @@ static func heard(ev: Dictionary) -> Dictionary:
 							var linked := allied(vid, str(g).substr(5))
 							if linked or reach == 3:
 								tell.call(g, at + float(r.ligada if linked else r.mundo))
+					if vid == home:      # às outras vilas só chega a quem manda e a parte da guarda
+						for id in _people:
+							var v := str(_people[id].v)
+							if v != "" and v != home and _official(id) and (reach == 3 or allied(home, v)):
+								tell.call(id, at + float(r.ligada if allied(home, v) else r.mundo))
 				continue
 			var p: Dictionary = _people.get(who, {})
 			if p.is_empty():
 				continue
 			var dies := float(_died.get(who, INF))
+			if away.call(who):      # só quem viu leva de volta à praça do crime
+				if who in w and reach >= 1 and at + p.conta < dies:
+					tell.call("vila:" + home, at + p.conta)
+				continue
 			for g in p.g:
 				if not done.has(g[0]) and at + g[1] < dies:
 					done[g[0]] = true

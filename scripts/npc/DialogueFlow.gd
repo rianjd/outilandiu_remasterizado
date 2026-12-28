@@ -228,7 +228,14 @@ func abre(npc: VillagerNpc) -> Dictionary:
 	var mudo := povos.gesto(npc, ctx, "oi") if m.text == "" else ""
 	if mudo != "":              # não fala com quem é de fora: um gesto, na legenda
 		return m.merged({"gesto": mudo})
-	var oi := escolhe(textos.cumprimentos.filter(func(v): return m.text == "" or v.tipo == "cumprimento"), ctx, npc)
+	var lista: Array = textos.cumprimentos.filter(func(v): return m.text == "" or v.tipo == "cumprimento")
+	# apanhou ou foi roubado hoje: nada de cumprimento de amigo, seja qual for a relação
+	if str(ctx.relation) != "rival" and npc.state.memory.any(func(x): return int(x.get("day", -1)) == int(ctx.today) \
+			and bool(WorldMemory.rule({"type": x.type, "data": x}).get("magoa", false))):
+		if ctx.cumprimento != "hostil":
+			ctx["cumprimento"] = "frio"
+		lista = lista.filter(func(v): return v.get("when", {}).has("cumprimento"))
+	var oi := escolhe(lista, ctx, npc)
 	if m.text == "":
 		m = {"text": "", "next": m.next, "tipo": oi.v.tipo, "sobre": oi.v.get("sobre", [])}
 	npc.state.flags.erase("largou")
@@ -240,8 +247,11 @@ func abre(npc: VillagerNpc) -> Dictionary:
 # gente dele e a vida dele (um dia cada), o que a vila comenta.
 func _materia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	var m := _m_missao(npc, ctx)
-	if not m.is_empty() or str(ctx.relation) == "rival":
+	if m.is_empty() and str(ctx.relation) == "rival":
+		m = _m_proprio(npc, ctx)
 		return NADA if m.is_empty() else m
+	if not m.is_empty():
+		return m
 	for f in [["socorro", povos.sede], ["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["aviso", heranca.materia], ["aviso", _m_vila], ["aviso", povos.data], ["aviso", povos.cena],
 			["oficio", recados.pede], ["lugar", fluxo.lenda], ["lugar", _m_retoma], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]:
 		m = f[1].call(npc, ctx) if Relacoes.pode(ctx, f[0]) else {}
@@ -320,10 +330,10 @@ func pedido(req: Dictionary) -> Dictionary:
 # O que os dois viveram, depois o que ele soube do jogador: a memória escolhe o
 # fato e a frase
 func _m_feito(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
-	var meu: Dictionary = npc.state.unspoken(int(ctx.today))
-	var t := mgr.personal_remark(npc)
-	if t != "":
-		return do_banco(t, [str(meu.get("type", ""))])
+	var m := _m_proprio(npc, ctx)
+	if not m.is_empty():
+		return m
+	var t := ""
 	var feitos := mgr._deeds(npc, true)
 	t = mgr.memory_remark(npc)
 	if t != "":
@@ -331,6 +341,12 @@ func _m_feito(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	if ctx.rep != "neutral" and _hoje(npc, "rep_said_day", ctx):
 		return do_banco(str(mgr.pick_line("rep_remark", ctx, ["!rep"], npc).get("text", "")), [npc.def.village])
 	return {}
+
+# O que os dois viveram: dito até por quem é rival
+func _m_proprio(npc: VillagerNpc, _ctx: Dictionary) -> Dictionary:
+	mgr.lembrada = []
+	var t := mgr.personal_remark(npc)
+	return {} if t == "" else do_banco(t, mgr.lembrada)
 
 func _hoje(npc: VillagerNpc, chave: String, ctx: Dictionary) -> bool:
 	if int(npc.state.flags.get(chave, -1)) == int(ctx.today):

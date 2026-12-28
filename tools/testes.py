@@ -139,7 +139,7 @@ def roda(nome, cfg, godot, res):
     shutil.rmtree(saves, ignore_errors=True)
     linhas = saida.splitlines()
     ok = sum(1 for l in linhas if l.startswith("[OK]"))
-    falhas = [l for l in linhas if l.startswith("[FAIL]") or "FALHA" in l[:12]]
+    falhas = [l for l in linhas if l.startswith(("[FAIL]", "SCRIPT ERROR")) or "FALHA" in l[:12]]      # erro de script para o teste no meio
     res[nome] = dict(ok=ok, falhas=falhas, tempo=time.time() - t0, pico=pico[0], cod=cod,
                      fim=any(("FIM" in l or "TOTAL" in l) for l in linhas[-6:]) or cod == 0)
     if cod != 0 and not falhas:

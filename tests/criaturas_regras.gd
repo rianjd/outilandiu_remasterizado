@@ -60,7 +60,7 @@ func _dados() -> void:
 			var desenhos := [x.get("acaba"), x.get("caminho"), x.get("segura"), x.get("amarra")]
 			desenhos.append_array(x.get("desenho") if x.get("desenho") is Array else [x.get("desenho")])
 			for a in desenhos:
-				if a and not SpriteLibrary.load_character(Perigo.FOLHA).frames.has_animation(a):
+				if a and Perigo.folha_de(a) == "":
 					ruins.append([t, a])
 	_check("toda criatura nasce em algum bioma, com temperamento, estado e desenho que existem", ruins.is_empty(), ruins)
 	_check("hora que vira a noite", EnemyConfig.do_bioma("grass", 23.0, true).is_empty() and EnemyConfig.do_bioma("grass", 12.0, true).size() == 1)
@@ -175,6 +175,7 @@ func _golpes() -> void:
 	await _espada_alcanca()
 	for t in _novas().filter(func(x): return not EnemyConfig.animal(x)):
 		_limpa()
+		_hora_de(t)
 		player.global_position = CLAREIRA
 		await _espera(0.2)
 		var e := _solta(t, Vector2(130, 10))
@@ -210,6 +211,71 @@ func _golpes() -> void:
 		_morreu(t, e, caiu[0])
 	player.take_damage_filter = func(_d): return false
 	_limpa()
+	_hora_de("")
+	await _jeitos()
+
+# Quem teme o dia só aparece de noite
+func _hora_de(t: String) -> void:
+	var h := 22.0 if t != "" and EnemyConfig.for_type(t).get("luz", {}).get("dia", false) else 12.0
+	world.day_night.freeze_hour = h
+	world.day_night.set_hour(h)
+	PlayerLog.hour = h
+
+# cura, some e luz (criaturas.json)
+func _jeitos() -> void:
+	_limpa()
+	player.global_position = CLAREIRA
+	await _espera(0.2)
+	var tr := _solta("troll", Vector2(150, 0))
+	tr.set_physics_process(false)
+	tr.health = tr.max_health * 0.5
+	tr.sem_apanhar = 0.0
+	for k in 60:
+		tr._cura(0.05)
+	_check("troll: apanhou há pouco, não se cura", is_equal_approx(tr.health, tr.max_health * 0.5), tr.health)
+	for k in 100:
+		tr._cura(0.05)
+	var curou := tr.health - tr.max_health * 0.5
+	_check("troll: sem apanhar, a vida volta", curou > 0.0 and tr.health <= tr.max_health, curou)
+	tr.take_damage(1.0, player)
+	var vida := tr.health
+	tr._cura(1.0)
+	_check("troll: um golpe corta a cura", is_equal_approx(tr.health, vida), [vida, tr.health])
+
+	_limpa()
+	_hora_de("espectro")
+	player.take_damage_filter = func(_d): return false
+	var es := _solta("espectro", Vector2(90, 0))
+	es.target = player
+	var sumiu := 0.0
+	var voltou := false
+	for k in 60 * 12:
+		await get_tree().physics_frame
+		if es.escondido:
+			sumiu += 1.0 / 60.0
+			if es.can_be_hit():
+				sumiu = -100.0
+		elif sumiu > 0.0:
+			voltou = true
+			break
+	_check("espectro: some, não apanha sumido e volta", sumiu > 1.0 and voltou and es.can_be_hit(), [sumiu, voltou])
+	var tocha: int = ItemConfig.ID.TORCH
+	var antes := player.equip.duplicate()
+	player.equip["shield"] = tocha
+	es.global_position = player.global_position + Vector2(50, 0)
+	var d0 := es.global_position.distance_to(player.global_position)
+	for k in 180:      # termina o golpe que já tinha começado e foge
+		await get_tree().physics_frame
+		if es.global_position.distance_to(player.global_position) > d0 + 20.0:
+			break
+	_check("espectro: foge de quem leva luz", player.has_light() and es.global_position.distance_to(player.global_position) > d0 + 20.0 and not es.is_attacking,
+		[player.has_light(), d0, es.global_position.distance_to(player.global_position)])
+	player.equip = antes
+	var chao := _no_chao()
+	_hora_de("")
+	await _espera(2.0)
+	_check("espectro: de dia desaparece sem deixar nada", not is_instance_valid(es) and _no_chao() == chao)
+	_limpa()
 
 # Caiu o que é certo (100% e com ícone) e nada que não seja dele
 func _morreu(t: String, e: Enemy, coisas: Array) -> void:
@@ -227,6 +293,7 @@ func _especiais() -> void:
 		if e.is_empty():
 			continue
 		_limpa()
+		_hora_de(t)
 		player.global_position = CLAREIRA
 		await _espera(0.2)
 		var longe := clampf(70.0, float(e.de), float(e.ate) - 14.0)
