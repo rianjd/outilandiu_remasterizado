@@ -15,7 +15,7 @@ Depende de `TAREFA_REENCARNACAO.md` (é a vida nova que cai nessas missões). Le
 **Todas são MISSÕES DÚVIDA** (usuário, 25/12): formato, fichas e ordem em `TAREFA_MISSOES_DUVIDA.md`. A mina de Brasa é ajustada primeiro e vira o modelo.
 
 ## APROVADO em 25/12: as 11 sinopses e o primeiro lote
-Sinopses em `C:/Users/rianj/.cache/outilandiu-agentes/previas/missoes/sinopses.md`. Primeiro lote: **Ravendell, Areal, Brisa e Forte Rubro**.
+Sinopses em `docs/agentes/missoes/sinopses.md`. Primeiro lote: **Ravendell, Areal, Brisa e Forte Rubro**.
 "missões aprovadas, começam simples e evoluem para algo do fluxo em algum momento, mesmo que secundário":
 - Cada missão começa pequena e humana e, em algum ponto, encosta no Fluxo: um sinal, uma marca, um bicho, um efeito que ninguém explica. Pode ser só um fio ao lado da história, nunca o que resolve o problema dela. O fio tem de ser diferente em cada cidade e deixar uma dúvida anotada.
 - Antes de escrever os dados do lote, uma linha por cidade dizendo qual é o fio do Fluxo e onde aparece. O coordenador revisa.

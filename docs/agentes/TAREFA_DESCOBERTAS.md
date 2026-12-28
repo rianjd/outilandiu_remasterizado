@@ -37,7 +37,7 @@ Plano: `docs/agentes/PLANO_DESCOBERTAS.md`. Valem as quatro recomendações dele
 Ordem: `historia` (dados do sapo e a missão curta) → `codigo` (etapa 2) → `arte` (luz na água) → vídeo para o usuário.
 
 ## História do sapo pronta em 25/12 (cópia `efeitos`, sem commit), revisada pelo coordenador
-Ficha: `previas/descobertas/ficha_sapo.md`. Dados: `data/quests/agua_acesa.json`, `assuntos.json`, `facts.json`, `descobertas.json` (bloco `curiosidade`). Para o `codigo`, na etapa 2:
+Ficha: `docs/agentes/missoes/ficha_sapo.md`. Dados: `data/quests/agua_acesa.json`, `assuntos.json`, `facts.json`, `descobertas.json` (bloco `curiosidade`). Para o `codigo`, na etapa 2:
 - Criar `curiosidade`, `ctx.intriga` e o olhar (`ver`, `hora`, `luz`); `depois_nao` não anota o que foi pulado; `aviso` vazio não avisa.
 - `parte`: resposta com `when` e `leigo: true` não conta como quem sabe. `retoma`: falas de `reage` no formato das do assunto.
 - `check_dados.py` tem de aceitar `hour_min`/`hour_max`, `intriga` e assunto sem `vila` (hoje 13 achados, 1 deles `KeyError`). Ajustar em `tests/conversa_regras.gd` o teste "descobrir o fato abre a pergunta com alguém", que supõe que `base` = saber o fato (hoje 2 falhas no Smoke por isso).
