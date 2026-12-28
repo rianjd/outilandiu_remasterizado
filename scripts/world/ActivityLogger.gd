@@ -3,8 +3,13 @@ class_name ActivityLogger
 # Alimenta o PlayerLog: liga nos sinais do jogador, NPCs, missões e save, e
 # compara o estado do GameData a cada POLL segundos para pegar o resto
 # (itens, dinheiro, equipamento, feitiços, lugar, construção, dia, caminhada).
+# É também o olhar (o que ele vê de perto vira "viu" no PlayerLog) e quem guarda
+# os avisos de descoberta até não haver luta.
 
 const POLL := 0.5
+const VER_RAIO := 140.0     # px: perto o bastante para reparar
+const OLHADAS := 2          # olhadas seguidas até reparar ("por um instante")
+const APANHOU := 6.0        # s depois de um golpe em que ainda é luta
 
 var world: Node
 var player: Node
@@ -25,12 +30,16 @@ var _inside := false
 var _day := -1
 var _last_pos := Vector2.INF
 var _walked := 0.0
+var _olhou := {}             # dúvida -> olhadas seguidas em que estava à vista
+var _avisos: Array = []      # avisos que esperam a vez
+var _apanhou := -APANHOU
 
 func setup(w: Node, p: Node, mgr: Node, qs: Node) -> void:
 	world = w
 	player = p
 	npcs = mgr
 	quests = qs
+	add_to_group("avisos")
 	_update_ctx()
 	_snapshot()
 	_day = PlayerLog.day
@@ -101,6 +110,57 @@ func _process(delta: float) -> void:
 	_poll_equip()
 	_poll_spells()
 	_poll_health()
+	_olha()
+	_poll_avisos()
+
+func avisa(texto: String) -> void:
+	_avisos.append(texto)
+
+func em_luta() -> bool:
+	return GameData.playtime - _apanhou < APANHOU \
+		or get_tree().get_nodes_in_group("enemies").any(func(e): return not e.is_dead and e.target == player) \
+		or get_tree().get_nodes_in_group("npcs").any(func(n): return n is VillagerNpc and n.fight_target == player)
+
+# Um por vez: o próximo só sai com a legenda livre
+func _poll_avisos() -> void:
+	var legenda := get_tree().get_first_node_in_group(Caption.GROUP) as Caption
+	if not _avisos.is_empty() and not em_luta() and (legenda == null or not legenda.showing()):
+		Caption.say(_avisos.pop_front())
+
+# Ver é descobrir: bicho ou lugar de uma dúvida, perto, na tela, sem parede no meio, com luz
+# onde é escuro. Só olha o que ainda não foi visto nesta vida.
+func _olha() -> void:
+	if not SpeechBubble.focus.is_empty():
+		return
+	var agora := {}
+	for id in Discovery.por_olhar():
+		if _a_vista(Discovery.dados().curiosidade[id].ver):
+			agora[id] = int(_olhou.get(id, 0)) + 1
+			if agora[id] == OLHADAS:
+				PlayerLog.add("viu", {"ref": id})
+	_olhou = agora
+
+func _a_vista(ver: Dictionary) -> bool:
+	if ver.has("hora"):
+		var h := PlayerLog.hour
+		var de := float(ver.hora[0])
+		var ate := float(ver.hora[1])
+		if not (h >= de and h < ate if de <= ate else h >= de or h < ate):
+			return false
+	var sala = world.get("interior")
+	if sala and sala.ambient.a > 0.0 and not player.has_light():
+		return false
+	var olho: Vector2 = player.global_position
+	var alvos: Array = []
+	if ver.has("bicho"):
+		alvos = get_tree().get_nodes_in_group("enemies").filter(func(e): return e.enemy_type == ver.bicho and not e.is_dead) \
+			.map(func(e): return e.global_position)
+	elif not sala:
+		alvos = [Vector2(ver.x, ver.y)]
+	var tela := get_viewport().get_canvas_transform()
+	var quadro := get_viewport().get_visible_rect()
+	return alvos.any(func(p): return olho.distance_to(p) <= float(ver.get("raio", VER_RAIO)) and quadro.has_point(tela * p) \
+		and npcs.line_clear(olho + NpcManager.EYE, p + NpcManager.EYE))
 
 func _poll_day() -> void:
 	if PlayerLog.day != _day:
@@ -200,6 +260,7 @@ func _poll_health() -> void:
 	var hp := float(h)
 	if _hp >= 0.0 and absf(hp - _hp) >= 0.5:
 		if hp < _hp:
+			_apanhou = GameData.playtime
 			PlayerLog.add("hurt", {}, roundf(_hp - hp))
 		else:
 			PlayerLog.add("healed", {}, roundf(hp - _hp))

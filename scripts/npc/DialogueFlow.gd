@@ -11,7 +11,9 @@ class_name DialogueFlow
 #   historias.json  a vida de cada um, em capítulos: um por dia, na ordem, e o
 #                   de hoje depende do que o jogador respondeu nos anteriores
 #   assuntos.json   o que se pode perguntar a partir do que o jogador sabe:
-#                   quem conta, quem opina, em camadas
+#                   quem conta, quem opina, em camadas. Dúvida anotada (`base` com
+#                   `intriga`): quem sabe sempre oferece a pergunta; leigo, só `parte`
+#                   da gente. `retoma` = o NPC puxa o assunto por conta própria
 # Memória (NpcState, vai para o save): `asked` guarda toda escolha feita, pelo id
 # do tópico; flags.historia {id: {cap, dia}}; flags.request = promessa em aberto;
 # flags.cumpriu_<h> / faltou_<h> = como a promessa terminou.
@@ -21,6 +23,7 @@ const HISTORIAS := "res://data/dialogue/historias.json"
 const ASSUNTOS := "res://data/dialogue/assuntos.json"
 const MENU_MAX := 3               # opções do menu, fora serviço e despedida
 const PERGUNTAS_MAX := 2          # perguntas sobre o que ele sabe, de cada vez
+const RETOMA_DIAS := 2             # entre um assunto puxado por acaso e outro
 const OPCOES_MAX := 4              # respostas + assuntos, fora serviço e despedida
 const NADA := {"text": "", "next": [], "tipo": "", "sobre": []}
 
@@ -35,6 +38,7 @@ var povos: DialoguePovos           # a relação entre os povos (presente, verda
 var recados: DialogueRecados     # levar notícia de um a outro
 var heranca: DialogueHeranca     # quem o jogador foi, e as coisas dele
 var de_missao := {}                # fatos de que alguma missão precisa: nunca bloqueados
+var _sabidas: Array = []           # perguntas de dúvida do menu de agora que este NPC sabe responder
 
 func _init(manager: NpcManager, topicos: DialogueTopics) -> void:
 	mgr = manager
@@ -104,7 +108,8 @@ func _respostas(r, seguinte: Array, fx: Dictionary, prefixo: String, extra: Dict
 		var efeitos := fx.duplicate()
 		efeitos.merge(d.get("fx", {}), true)
 		out.append({"when": _cond(d.get("when", {}), extra), "text": d.text, "tipo": d.get("tipo", "fecha"), "effects": efeitos,
-			"next": _opcoes(d.next, prefixo, extra, topicos, "%s.r%d" % [passo, out.size()]) if d.has("next") else seguinte})
+			"next": _opcoes(d.next, prefixo, extra, topicos, "%s.r%d" % [passo, out.size()]) if d.has("next") else seguinte,
+			"leigo": bool(d.get("leigo", false))})
 	return out
 
 # Atalhos das histórias: disse/nao_disse (escolha já feita nesta história) e
@@ -153,12 +158,19 @@ func _carrega_assunto(a: Dictionary, topicos: DialogueTopics) -> Dictionary:
 	a.puxa = _variantes(a.get("puxa", []))
 	var extra := {"sobre": a.sobre}
 	a.reage = _opcoes(a.get("reage", []), id + ":p", extra, topicos)
+	if a.has("retoma"):
+		a.retoma.puxa = _variantes(a.retoma.puxa)
+		a.retoma.reage = _opcoes(a.retoma.reage, "retoma:" + str(a.id), extra, topicos)
 	for i in a.camadas.size():
 		var c: Dictionary = a.camadas[i]
 		c.id = "%s:%d" % [id, i]
 		var rotulos = _variantes(c.pergunta) if c.pergunta is Array else c.pergunta
+		var falas := _respostas(c.r, _opcoes(c.get("next", []), c.id, extra, topicos), {"trust": 1}.merged(a.get("fx", {})), c.id, extra, topicos, "")
+		if a.base.has("intriga"):     # perguntar de uma dúvida fica na matriz (NpcManager.apply_effects)
+			for f in falas:
+				f.effects["perguntou"] = [str(a.id), _sabe(f)]
 		topicos.add({"id": c.id, "label": rotulos, "base": a.base, "follow_only": true, "requires": c.get("requer", {}), "sobre": a.sobre,
-			"replies": _respostas(c.r, _opcoes(c.get("next", []), c.id, extra, topicos), {"trust": 1}.merged(a.get("fx", {})), c.id, extra, topicos, "")})
+			"replies": falas})
 	return a
 
 # ─── Escolha de texto ────────────────────────────────────────────────────────
@@ -231,7 +243,7 @@ func _materia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	if not m.is_empty() or str(ctx.relation) == "rival":
 		return NADA if m.is_empty() else m
 	for f in [["socorro", povos.sede], ["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["aviso", heranca.materia], ["aviso", _m_vila], ["aviso", povos.data], ["aviso", povos.cena],
-			["oficio", recados.pede], ["lugar", fluxo.lenda], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]:
+			["oficio", recados.pede], ["lugar", fluxo.lenda], ["lugar", _m_retoma], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]:
 		m = f[1].call(npc, ctx) if Relacoes.pode(ctx, f[0]) else {}
 		if str(m.get("text", "")) != "":
 			return m
@@ -355,6 +367,21 @@ func _conta_fato(npc: VillagerNpc, ctx: Dictionary, a: Dictionary) -> Dictionary
 	var texto := _texto(a.puxa, ctx, npc)
 	mgr.learn(str(a.id), npc)
 	return {"text": texto, "next": a.reage, "tipo": a.tipo, "sobre": a.sobre}
+
+# Alguém puxa por acaso o que o jogador anotou: cada assunto uma vez por vida, com dias entre
+# um e outro, e nunca na primeira conversa com a pessoa
+func _m_retoma(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
+	var ditas: Dictionary = GameData.world_flags.get("retomas", {})
+	var desta: Array = ditas.values().filter(func(v): return int(v.vida) == GameData.life).map(func(v): return int(v.day))
+	if bool(ctx.talked_today) or npc.state.talk_days == 0 or (not desta.is_empty() and int(ctx.today) - int(desta.max()) < RETOMA_DIAS):
+		return {}
+	for a in assuntos:
+		if a.has("retoma") and int(ditas.get(a.id, {}).get("vida", 0)) != GameData.life and _cabe(a, npc, ctx) and _conta_isso(a, ctx) \
+				and DialogueRules.check(a.base, ctx) and DialogueRules.check(a.retoma.quem, ctx):
+			ditas[a.id] = {"day": int(ctx.today), "vida": GameData.life}
+			GameData.world_flags["retomas"] = ditas
+			return {"text": _texto(a.retoma.puxa, ctx, npc), "next": a.retoma.reage, "tipo": a.tipo, "sobre": a.sobre}
+	return {}
 
 # ─── A vida dele ─────────────────────────────────────────────────────────────
 
@@ -482,6 +509,8 @@ func menu(npc: VillagerNpc, conversa := {}) -> Array:
 	var n := int(conversa.get("assuntos", 0))
 	var raiz: Array = mgr.topics().roots(ctx).filter(func(t): return not t.has("quest_id"))
 	var out := missoes(npc, ctx)
+	var de_missoes := out.size()
+	_sabidas.clear()
 	if bool(ctx.request_ready):
 		out.append(mgr.topics().get_topic("entregar"))
 	out.append_array(recados.menu(npc))
@@ -510,6 +539,12 @@ func menu(npc: VillagerNpc, conversa := {}) -> Array:
 	# sobrou lugar: o que ele acha dos outros povos, e o que o dele não conta
 	if out.size() < MENU_MAX and n < aguenta and str(ctx.relation) != "rival":
 		out.append_array(povos.opina(npc, ctx).filter(func(t): return not usados.has(str(t.id))))
+	# quem sabe responder uma dúvida sempre a mostra: tem vaga guardada antes do corte, logo
+	# depois das missões (na segunda posição ela cabe também no meio da conversa)
+	var sabida := out.filter(func(t): return str(t.id) in _sabidas)
+	if not sabida.is_empty() and de_missoes < MENU_MAX:
+		out.erase(sabida[0])
+		out.insert(mini(maxi(de_missoes, 1), out.size()), sabida[0])
 	return out.slice(0, MENU_MAX) \
 		+ raiz.filter(func(t): return bool(t.get("service", false)))
 
@@ -534,21 +569,53 @@ func _convite(npc: VillagerNpc, ctx: Dictionary) -> Array:
 	var fala: String = x.c.get("pergunta", textos.convites["casa" if casa else npc.def.role])
 	return [mgr.topics().add({"id": "c:%s:%d" % [x.h.id, x.n], "label": fala, "sobre": x.h.sobre, "fio": "capitulo"})]
 
-# Perguntas sobre o que o jogador sabe, da descoberta mais nova para a mais velha
+# Perguntas sobre o que o jogador sabe: primeiro as dúvidas que ele sabe responder, depois da
+# descoberta mais nova para a mais velha (fato aprendido ou dúvida anotada)
 func _perguntas(npc: VillagerNpc, ctx: Dictionary) -> Array:
-	var sabe: Array = GameData.knows.keys()
 	var out: Array = []
+	_sabidas.clear()
 	for a in assuntos:
 		if _cabe(a, npc, ctx) and _conta_isso(a, ctx) and DialogueRules.check(a.base, ctx):
 			var t := _camada(npc, ctx, a)
-			if not t.is_empty():
-				out.append([sabe.find(a.id), t])
+			if t.is_empty():
+				continue
+			var falas := mgr.topics().replies(t, ctx)
+			var sabe: bool = a.base.has("intriga") and _sabe(falas[0])
+			if not sabe and not _leigo_pergunta(npc, ctx, a):
+				continue
+			if sabe:
+				_sabidas.append(str(t.id))
+			out.append([[int(sabe)] + _quando(str(a.id)), t])
 	out.sort_custom(func(x, y): return x[0] > y[0])
 	return out.slice(0, PERGUNTAS_MAX).map(func(x): return x[1])
 
+static func _sabe(fala: Dictionary) -> bool:
+	return not fala.when.is_empty() and not fala.leigo
+
+# Quem não sabe: sempre as mesmas pessoas (`parte` da gente), e depois que um leigo respondeu
+# o assunto, os outros não oferecem no mesmo dia. Sem `parte`, todos.
+func _leigo_pergunta(npc: VillagerNpc, ctx: Dictionary, a: Dictionary) -> bool:
+	return not a.has("parte") or (absi(hash(npc.def.id + str(a.id))) % 100 < float(a.parte) * 100.0 \
+		and int(GameData.world_flags.get("leigos", {}).get(a.id, -1)) != int(ctx.today))
+
+# [dia, ordem] em que ele anotou ou aprendeu
+func _quando(id: String) -> Array:
+	var curio: Dictionary = GameData.discoveries.curiosidade
+	if curio.has(id):
+		return [int(curio[id].day), 100000 + int(curio[id].get("n", 0))]
+	return [int(GameData.knows.get(id, {}).get("day", -1)), GameData.knows.keys().find(id)]
+
+# A pergunta sobre uma dúvida foi feita: a pessoa (e quem ouviu) lembra
+func perguntou(npc: VillagerNpc, p: Array) -> void:
+	mgr.record_event("perguntou", {"npc": npc.def.id, "about": p[0]}, npc.global_position, [npc.def.id])
+	if not p[1]:
+		var leigos: Dictionary = GameData.world_flags.get("leigos", {})
+		leigos[p[0]] = mgr.day_number()
+		GameData.world_flags["leigos"] = leigos
+
 # A próxima camada que ele responderia; o que ele mesmo contou não se pergunta de volta
 func _camada(npc: VillagerNpc, ctx: Dictionary, a: Dictionary) -> Dictionary:
-	var dele: bool = str(GameData.knows.get(a.id, {}).get("from", "")) == npc.def.id and not Discovery.de_outra_vida(str(a.id))
+	var dele: bool = str(GameData.knows.get(a.id, GameData.discoveries.curiosidade.get(a.id, {})).get("from", "")) == npc.def.id and not Discovery.de_outra_vida(str(a.id))
 	for i in a.camadas.size():
 		var id: String = a.camadas[i].id
 		if npc.state.asked.has(id) or (i == 0 and dele):

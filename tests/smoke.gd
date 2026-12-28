@@ -777,6 +777,7 @@ func _run() -> void:
 	preload("res://tests/memoria_regras.gd").new(_check, world.npc_manager).roda()
 	preload("res://tests/conversa_regras.gd").new(_check, world.npc_manager).roda()
 	preload("res://tests/fluxo_regras.gd").new(_check, world.npc_manager).roda()
+	preload("res://tests/curiosidade_regras.gd").new(_check, world.npc_manager).roda()
 	preload("res://tests/lacos_regras.gd").new(_check, world.npc_manager).roda()
 	preload("res://tests/povos_regras.gd").new(_check, world.npc_manager).roda()
 	preload("res://tests/povos_vida.gd").new(_check, world.npc_manager).roda()

@@ -5,19 +5,23 @@ class_name Discovery
 #   descoberta    achou uma referência (tocou numa pedra, ouviu falar de uma)
 #   conhecimento  entendeu um fato (alguém explicou); "versoes": quem conta como
 #   conexao       relacionou duas ou mais descobertas
+# E um quarto, de fora do Fluxo (não conta nos marcos):
+#   curiosidade   dúvida que ele anotou (missões dúvida): `ver` = o olhar do
+#                 ActivityLogger; `depois_nao` = pulou a etapa, não anota
 # Os marcos (fluxo_descoberto, fluxo_investigacao...) saem da conta dos registros:
 # ninguém os liga à mão. Dados: data/world/descobertas.json.
 # Cada entrada nova vai para o PlayerLog com o nome do registro, então missão pode
 # esperar por ela como por qualquer outra ação.
 
 const ARQUIVO := "res://data/world/descobertas.json"
-const VAZIO := {"descoberta": {}, "conhecimento": {}, "conexao": {}}
+const VAZIO := {"descoberta": {}, "conhecimento": {}, "conexao": {}, "curiosidade": {}}
 
 static var _dados := {}
 
 static func dados() -> Dictionary:
 	if _dados.is_empty():
 		_dados = DialogueTopics._read(ARQUIVO)
+		WorldPlaces.resolve(_dados)
 	return _dados
 
 static func tem(registro: String, id: String) -> bool:
@@ -29,12 +33,13 @@ static func anota(registro: String, id: String, de := "") -> Dictionary:
 	var antes: Dictionary = r.get(id, {})
 	if int(antes.get("vida", 0)) == GameData.life:
 		return {}
-	r[id] = antes.merged({"day": PlayerLog.day, "place": PlayerLog.place, "from": de, "vida": GameData.life}, true)
+	r[id] = antes.merged({"day": PlayerLog.day, "place": PlayerLog.place, "from": de, "vida": GameData.life, "n": antes.get("n", r.size())}, true)
 	if not antes.is_empty():
 		return {}                # reencontrou o que já lembrava: não é novidade
 	PlayerLog.add(registro, {"ref": id} if de == "" else {"ref": id, "npc": de})
-	var d: Dictionary = dados()[registro][id]
-	Engine.get_main_loop().call_group("hud", "show_toast", str(d.aviso))
+	var aviso := str(dados()[registro][id].aviso)
+	if aviso != "":          # um por vez e nunca no meio da luta: o ActivityLogger guarda
+		Engine.get_main_loop().call_group("avisos", "avisa", aviso)
 	return r[id]
 
 # O que ele viu ou ouviu (tag do PlayerLog, fato aprendido) é uma referência? Só
@@ -47,6 +52,30 @@ static func confere() -> void:
 			if bool(d.get("primeira", false)) == primeira and (primeira or not GameData.discoveries.descoberta.is_empty()) \
 					and _vista(d.vem):
 				anota("descoberta", id)
+	for id in dados().curiosidade:
+		if _cabe_anotar(id):
+			anota("curiosidade", id, _de_quem(id))
+
+static func _cabe_anotar(id: String) -> bool:
+	var c: Dictionary = dados().curiosidade[id]
+	return _vista(c.vem) and not c.get("depois_nao", []).any(func(x): return tem("curiosidade", x))
+
+# Quem contou o fato que gerou a dúvida (não se pergunta de volta a ele)
+static func _de_quem(id: String) -> String:
+	for f in dados().curiosidade[id].vem.get("knows", []):
+		return str(GameData.knows.get(f, {}).get("from", ""))
+	return ""
+
+# Save de antes das dúvidas: o que ele já sabia entra anotado, sem aviso nenhum
+static func calado() -> void:
+	for id in dados().curiosidade:
+		if not tem("curiosidade", id) and _cabe_anotar(id):
+			GameData.discoveries.curiosidade[id] = {"day": PlayerLog.day, "place": "", "from": _de_quem(id), "vida": GameData.life, "n": GameData.discoveries.curiosidade.size()}
+
+# As dúvidas que ainda se resolvem olhando, nesta vida
+static func por_olhar() -> Array:
+	var c: Dictionary = dados().curiosidade
+	return c.keys().filter(func(id): return c[id].has("ver") and not _desta_vida(GameData.discoveries.curiosidade, id))
 
 # Teve nesta vida tudo o que a entrada pede
 static func _vista(vem: Dictionary) -> bool:
@@ -58,7 +87,10 @@ static func _desta_vida(onde: Dictionary, id: String) -> bool:
 
 # Ele só sabe disto (fato ou descoberta) porque lembra de outra vida
 static func de_outra_vida(id: String) -> bool:
-	var onde: Dictionary = GameData.discoveries.descoberta if GameData.discoveries.descoberta.has(id) else GameData.knows
+	var onde := GameData.knows
+	for registro in ["descoberta", "curiosidade"]:
+		if tem(registro, id):
+			onde = GameData.discoveries[registro]
 	return onde.has(id) and not _desta_vida(onde, id)
 
 # Uma versão a mais do mesmo fato: cada povo conta a sua
@@ -88,10 +120,18 @@ static func progresso() -> Array:
 		and lugares().size() >= int(p.get("lugares", 0)) \
 		and p.get("entende", []).all(func(k): return r.conhecimento.has(k))).map(func(p): return str(p.id))
 
+# Os ids de um registro na ordem em que anotou (o save devolve as chaves em ordem alfabética)
+static func em_ordem(registro: String) -> Array:
+	var r: Dictionary = GameData.discoveries[registro]
+	var ids := r.keys()
+	ids.sort_custom(func(a, b): return int(r[a].get("n", 0)) < int(r[b].get("n", 0)))
+	return ids
+
 # Para o DialogueRules: o que ele já tem, em listas
 static func contexto(ctx: Dictionary) -> void:
 	var r: Dictionary = GameData.discoveries
 	ctx["descobriu"] = r.descoberta
 	ctx["entende"] = r.conhecimento
 	ctx["ligou"] = r.conexao
+	ctx["intriga"] = r.curiosidade
 	ctx["fluxo"] = progresso()

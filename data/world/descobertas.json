@@ -5,6 +5,7 @@
 		"as outras só contam depois dela. `lugar` = vila ou região onde fica (sem ele: não fica em lugar nenhum). `texto` é o que ele escreve no diário; `aviso`, o que aparece na hora.",
 		"conhecimento: só nasce de conversa (efeito `entende` ou `versao` em data/dialogue/fluxo.json).",
 		"conexao: `de` = as descobertas que ela junta; só nasce quando o jogador diz isso a alguém que reconhece (efeito `liga`).",
+		"curiosidade: dúvida que o jogador anota (docs/agentes/TAREFA_MISSOES_DUVIDA.md); fora dos marcos do Fluxo. `ver` = o olhar; `depois_nao` = não anota se já tem aquelas.",
 		"progresso: contas sobre os registros. Nenhuma missão liga um marco à mão."
 	],
 	"descoberta": {
@@ -77,6 +78,37 @@
 		"mina_cisterna": {
 			"nome": "A água que muda", "de": ["pedra_mina", "cisterna_areal"], "aviso": "Onde ele sobe, a água muda.",
 			"texto": "Em Brasa a água escureceu perto da pedra. No Areal, a cisterna secou de um dia para o outro. Onde o Fluxo se mexe, a água sente primeiro."
+		}
+	},
+	"curiosidade": {
+		"sapo_brejo": {
+			"nome": "Sapo do brejo",
+			"ver": {"bicho": "sapo"},
+			"vem": {"tag": ["viu:sapo_brejo"]},
+			"aviso": "Descobriu: Sapo do brejo",
+			"texto": "Um sapo grande demais, com um fogo pálido na boca. Fogo, num bicho que vive molhado. De onde ele tira aquilo?"
+		},
+		"rio_ouvido": {
+			"nome": "O rio que brilha",
+			"vem": {"knows": ["rio_que_brilha"]},
+			"depois_nao": ["rio_visto"],
+			"aviso": "",
+			"texto": "Falam de um rio no brejo que acende de noite, e que sapo bebe dele. Conversa de mãe para menino não sair no escuro. Só que o sapo eu vi."
+		},
+		"rio_onde": {
+			"nome": "Onde o rio faz a volta",
+			"vem": {"knows": ["rio_onde"]},
+			"depois_nao": ["rio_visto"],
+			"aviso": "",
+			"texto": "Sudeste de Azhara, onde o rio faz a volta, e só depois de escurecer. Quem fala daquela água abaixa a voz. O que ela fez com quem chegou perto?"
+		},
+		"rio_visto": {
+			"nome": "A água acesa",
+			"vem": {"tag": ["viu:rio_visto"]},
+			"ver": {"at": "azhara", "off": [2544, 2496], "raio": 140, "hora": [19, 5]},
+			"luz": "agua",
+			"aviso": "Descobriu: a água que brilha",
+			"texto": "O rio estava aceso. Não era a lua: a luz vinha de baixo. Quem mais já viu isso e não contou?"
 		}
 	},
 	"progresso": [

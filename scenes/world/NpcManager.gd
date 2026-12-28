@@ -2592,6 +2592,8 @@ func apply_effects(npc: VillagerNpc, fx: Dictionary, entry: Dictionary = {}) -> 
 	for k in [["entende", "conhecimento"], ["liga", "conexao"]]:
 		if fx.has(k[0]):
 			Discovery.anota(k[1], str(fx[k[0]]), npc.def.id)
+	if fx.has("perguntou"):     # [dúvida, ele sabe]
+		flow.perguntou(npc, fx.perguntou)
 	if fx.has("vale_por"):      # esta resposta já cobre outra pergunta
 		s.mark_asked(str(fx.vale_por), day_number())
 	if fx.has("evento"):

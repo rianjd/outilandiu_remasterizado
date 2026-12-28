@@ -167,6 +167,9 @@ static func describe(e: Dictionary) -> String:
 		"npc_dead": s = "Matou %s" % _npc(d.get("npc", ""))
 		"npc_said": s = "%s disse: \"%s\"" % [_npc(d.get("npc", "")), str(d.get("text", ""))]
 		"descoberta", "conhecimento", "conexao": s = Discovery.dados()[str(e.t)][str(d.ref)].nome
+		"viu": s = "Viu: %s" % Discovery.dados().curiosidade[str(d.ref)].nome
+		"curiosidade": s = "Anotou uma dúvida: %s" % Discovery.dados().curiosidade[str(d.ref)].nome
+		"perguntou": s = "Perguntou a %s sobre: %s" % [_npc(d.get("npc", "")), Discovery.dados().curiosidade.get(str(d.about), {}).get("nome", d.about)]
 		"asked_flux": s = "Perguntou do Fluxo a %s" % _npc(d.get("npc", ""))
 		"estranhou": s = "%s estranhou uma pergunta sua" % _npc(d.get("npc", ""))
 		"laco": s = "Soube que %s e %s são ligados (%s)" % [_npc(d.get("npc", "")), _npc(d.get("other", "")), str(d.get("kind", ""))]

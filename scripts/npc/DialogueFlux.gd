@@ -75,7 +75,7 @@ func estranha(npc: VillagerNpc, ctx: Dictionary, t: Dictionary) -> Dictionary:
 		conds.append(fio.fixo(t.label, ctx, npc).when)
 	var ja: Array = npc.state.flags.get("estranhou", [])
 	for c in conds:
-		for id in c.get("knows", []) + c.get("descobriu", []):
+		for id in c.get("knows", []) + c.get("descobriu", []) + c.get("intriga", []):
 			if not id in ja and Discovery.de_outra_vida(id) and _lugar(id) == npc.def.village:
 				npc.state.flags["estranhou"] = ja + [id]
 				npc.state.trust = maxi(npc.state.trust - 3, 0)
@@ -85,4 +85,5 @@ func estranha(npc: VillagerNpc, ctx: Dictionary, t: Dictionary) -> Dictionary:
 	return {}
 
 func _lugar(id: String) -> String:
-	return str(Discovery.dados().descoberta.get(id, {}).get("lugar", fio.mgr.topics().facts.get(id, {}).get("village", "")))
+	var duvida: Dictionary = Discovery.dados().curiosidade.get(id, {}).get("ver", {})
+	return str(Discovery.dados().descoberta.get(id, {}).get("lugar", fio.mgr.topics().facts.get(id, {}).get("village", duvida.get("at", ""))))

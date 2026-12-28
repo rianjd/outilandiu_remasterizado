@@ -1,0 +1,443 @@
+{
+ "id": "agua_acesa",
+ "title": "A água acesa",
+ "kind": "side",
+ "summary": "Um pote amarrado numa raiz, na beira do rio, a sudeste de Azhara. Alguém vem buscar daquela água.",
+ "sobre": [
+  "agua"
+ ],
+ "actors": {
+  "curandeiro": {
+   "role": "healer",
+   "label": "quem cuida de febre"
+  }
+ },
+ "start_node": "margem",
+ "triggers": [
+  {
+   "reach": {
+    "at": "azhara",
+    "off": [
+     2544,
+     2496
+    ],
+    "radius": 64
+   },
+   "silent": true
+  }
+ ],
+ "places": {},
+ "nodes": {
+  "margem": {
+   "title": "O pote na margem",
+   "text": "Tem um pote na margem, amarrado numa raiz. A corda é nova. Alguém vem buscar desta água.",
+   "done_text": "Achei um pote amarrado na beira do rio.",
+   "places": {
+    "margem": {
+     "at": "azhara",
+     "off": [
+      2544,
+      2496
+     ]
+    }
+   },
+   "on_enter": {
+    "interact": [
+     {
+      "id": "pote_margem",
+      "label": "Olhar o pote",
+      "icon": "caneca_madeira",
+      "think": "Cheio até a boca, e tampado com folha. Quem tampa água de rio?",
+      "at": "azhara",
+      "off": [
+       2544,
+       2466
+      ]
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "perto",
+     "type": "reach",
+     "place": "margem",
+     "radius": 170,
+     "can_undo": true,
+     "hidden": true,
+     "text": "Na margem"
+    }
+   ],
+   "next": [
+    {
+     "when": {
+      "hour_min": 19
+     },
+     "to": "acesa"
+    },
+    {
+     "when": {
+      "hour_max": 5
+     },
+     "to": "acesa"
+    }
+   ]
+  },
+  "acesa": {
+   "title": "A água acesa",
+   "text": "O rio acendeu. A luz vem de baixo, devagar, e o pote acende junto, por dentro.",
+   "done_text": "Vi o rio aceso.",
+   "on_enter": {
+    "toast": "A água acendeu.",
+    "interact": [
+     {
+      "id": "beber_agua",
+      "label": "Beber a água",
+      "time": 1.4,
+      "think": "Gelada. Não tem gosto de nada. Nem de rio.",
+      "at": "azhara",
+      "off": [
+       2560,
+       2496
+      ]
+     },
+     {
+      "id": "encher_agua",
+      "label": "Encher o cantil",
+      "anim": "plant",
+      "think": "Fechei bem. Continua clareando pela costura.",
+      "at": "azhara",
+      "off": [
+       2588,
+       2464
+      ]
+     },
+     {
+      "id": "esperar_pote",
+      "label": "Sentar e esperar",
+      "time": 2.0,
+      "think": "Sentei um pouco. A corda range, a água acende e apaga devagar. Ninguém veio ainda.",
+      "at": "azhara",
+      "off": [
+       2514,
+       2456
+      ]
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "beber",
+     "type": "interact",
+     "target": "beber_agua",
+     "optional": true,
+     "text": "Bebi a água"
+    },
+    {
+     "id": "encher",
+     "type": "interact",
+     "target": "encher_agua",
+     "optional": true,
+     "text": "Levei um pouco comigo"
+    },
+    {
+     "id": "esperar",
+     "type": "interact",
+     "target": "esperar_pote",
+     "optional": true,
+     "text": "Fiquei ao lado do pote"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "agua_acesa": [
+        "beber"
+       ]
+      }
+     },
+     "to": "bebeu"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "agua_acesa": [
+        "encher"
+       ]
+      }
+     },
+     "to": "com_agua"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "agua_acesa": [
+        "esperar"
+       ]
+      }
+     },
+     "to": "vigia"
+    }
+   ]
+  },
+  "vigia": {
+   "title": "À espera",
+   "text": "Fiquei de olho no pote. Quem amarrou isto volta, cedo ou tarde.",
+   "done_text": "Passei um tempo vigiando o pote.",
+   "places": {
+    "margem": {
+     "at": "azhara",
+     "off": [
+      2544,
+      2496
+     ]
+    }
+   },
+   "objectives": [
+    {
+     "id": "perto",
+     "type": "reach",
+     "place": "margem",
+     "radius": 170,
+     "can_undo": true,
+     "hidden": true,
+     "text": "Na margem",
+     "optional": true
+    },
+    {
+     "id": "beber",
+     "type": "interact",
+     "target": "beber_agua",
+     "optional": true,
+     "text": "Bebi a água"
+    },
+    {
+     "id": "encher",
+     "type": "interact",
+     "target": "encher_agua",
+     "optional": true,
+     "text": "Levei um pouco comigo"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "agua_acesa": [
+        "beber"
+       ]
+      }
+     },
+     "to": "bebeu"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "agua_acesa": [
+        "encher"
+       ]
+      }
+     },
+     "to": "com_agua"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "agua_acesa": [
+        "perto"
+       ]
+      },
+      "node_hours_min": 3,
+      "hour_min": 6,
+      "hour_max": 9
+     },
+     "to": "amanheceu"
+    }
+   ]
+  },
+  "com_agua": {
+   "title": "Água no cantil",
+   "text": "Tenho água do rio comigo. Fechada no cantil, e a luz aparece pela costura. O que se faz com isto?",
+   "done_text": "Levei água do rio aceso comigo.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "devolver_agua",
+      "label": "Derramar de volta",
+      "anim": "plant",
+      "think": "Pronto. É dela.",
+      "at": "azhara",
+      "off": [
+       2536,
+       2526
+      ]
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "beber",
+     "type": "interact",
+     "target": "beber_agua",
+     "optional": true,
+     "text": "Bebi a água"
+    },
+    {
+     "id": "devolver",
+     "type": "interact",
+     "target": "devolver_agua",
+     "optional": true,
+     "text": "Devolvi a água ao rio"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "agua_acesa": [
+        "devolver"
+       ]
+      }
+     },
+     "to": "devolveu"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "agua_acesa": [
+        "beber"
+       ]
+      }
+     },
+     "to": "bebeu"
+    }
+   ]
+  },
+  "bebeu": {
+   "end": "success",
+   "title": "Água por dentro",
+   "text": "Bebi. Depois, por um bom tempo, ouvi água correndo debaixo do chão, onde não tem rio nenhum.",
+   "rewards": {
+    "world_flag": {
+     "agua_acesa_bebida": true
+    },
+    "xp": 40
+   }
+  },
+  "amanheceu": {
+   "end": "success",
+   "title": "O pote seco",
+   "text": "De manhã o rio era só rio. O pote, que passou a noite tampado, estava seco por dentro, sem uma rachadura.",
+   "rewards": {
+    "world_flag": {
+     "agua_acesa_vigiada": true
+    },
+    "xp": 40
+   }
+  },
+  "devolveu": {
+   "end": "success",
+   "title": "De volta ao fundo",
+   "text": "Derramei a água no rio. A luz não se espalhou: desceu reta, como quem conhece o caminho.",
+   "rewards": {
+    "world_flag": {
+     "agua_acesa_devolvida": true
+    },
+    "xp": 40
+   }
+  },
+  "entregou_vesha": {
+   "end": "success",
+   "title": "Três gotas",
+   "text": "Vesha ficou com a água e guardou longe da cama. Disse que três gotas acordavam gente, e que alguns acordavam falando de um escuro.",
+   "rewards": {
+    "give": {
+     "HEALTH_POTION": 2
+    },
+    "trust": {
+     "curandeiro": 5
+    },
+    "relation": {
+     "curandeiro": 5
+    },
+    "world_flag": {
+     "agua_acesa_entregue": true
+    },
+    "xp": 40
+   }
+  },
+  "entregou_outro": {
+   "end": "success",
+   "title": "Guardada",
+   "text": "{actor:curandeiro} disse que aquilo não se dá a doente nenhum. Guardou mesmo assim, e me pagou para eu não perguntar.",
+   "rewards": {
+    "money": 25,
+    "trust": {
+     "curandeiro": 3
+    },
+    "world_flag": {
+     "agua_acesa_entregue": true
+    },
+    "xp": 40
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_agua_vesha",
+   "label": "Trouxe água do rio aceso.",
+   "requires": {
+    "quest_node": {
+     "agua_acesa": [
+      "com_agua"
+     ]
+    },
+    "npc_id": [
+     "azhara_healer_03_vesha"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Fecha a porta. Minha avó pingava três gotas na boca de quem não acordava. Alguns voltavam falando de um escuro, e de alguém lá dentro. Deixa aqui comigo.",
+     "effects": {
+      "quest": {
+       "bind": "curandeiro",
+       "goto": "entregou_vesha"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_agua_curandeiro",
+   "label": "Olha esta água. Ela acende.",
+   "requires": {
+    "quest_node": {
+     "agua_acesa": [
+      "com_agua"
+     ]
+    },
+    "role": [
+     "healer"
+    ],
+    "not_npc_id": [
+     "azhara_healer_03_vesha"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Está fria, e faz luz. Não vou dar a doente nenhum. Também não vou deixar você andar com isso. Toma, pelo cantil e pelo silêncio.",
+     "effects": {
+      "quest": {
+       "bind": "curandeiro",
+       "goto": "entregou_outro"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

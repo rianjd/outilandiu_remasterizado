@@ -54,7 +54,7 @@ static func _one(key: String, want, env: Dictionary) -> bool:
 		"not_knows":
 			var kn: Dictionary = env.get("knows", {})
 			return _all(want, func(f): return not _ouviu(kn.get(str(f))))
-		"descobriu", "entende", "ligou":      # registros do Discovery: tem todos
+		"descobriu", "entende", "ligou", "intriga":      # registros do Discovery: tem todos
 			var rg: Dictionary = env.get(key, {})
 			return _all(want, func(x): return rg.has(str(x)))
 		"flag":

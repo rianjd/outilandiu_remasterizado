@@ -98,7 +98,7 @@ MAPAS = {"nodes", "actors", "vars", "places", "convos", "quest", "quest_node", "
          "quest_not_obj", "quest_var_min", "quest_var_max", "give", "take", "world_flag", "not_world_flag", "flag", "not_flag", "relation", "trust",
          "match", "player_has", "knows_event_min", "knows_event_max", "var_min", "var_max", "add_var", "set_var", "set", "add",
          "fatos", "volta", "rede", "lacos", "routines", "biomas", "tipos", "dentro", "simples", "lembrancas", "geral", "notas", "pontes", "convites", "padrao", "pedido", "equip",
-         "descoberta", "conhecimento", "conexao", "donos",
+         "descoberta", "conhecimento", "conexao", "curiosidade", "donos",
          "especies", "nomes", "varia", "pessoas", "criaturas", "limites", "peso", "passo", "pancada",
          "efeitos", "quando", "chaves", "temperamentos", "povos", "tons", "acontecimentos", "lados", "aliases"}
 TIPOS = {  # nome do campo -> tipos aceitos, em qualquer arquivo
@@ -114,6 +114,7 @@ NPC = {  # campo do NPC -> (tipos, obrigatório)
 
 
 def lido(k):
+    k = re.sub(r"^(hour)_(min|max)$", r"\1", k)      # DialogueRules: <valor>_min/_max de um número do contexto
     return re.search(r'["\'.]%s\b' % re.escape(k), GD) or re.search(r"\b%s\b" % re.escape(k), FERRAMENTAS)
 
 
@@ -228,6 +229,7 @@ FLUXO = ARQ["data/world/descobertas.json"]
 POVOS = set(ARQ["data/world/relacoes.json"]["povos"])
 VALE = {"do_povo": (POVOS, "povo"), "ouve": (POVOS, "povo"), "role": (OFICIOS, "papel"), "species": (RACAS, "espécie"), "village": (VILAS, "vila"), "npc_id": (set(GENTE) | LIDERES, "NPC"),
         "knows": (FATOS, "fato"), "location": (LUGARES | {"quest", "away"}, "lugar"),
+        "intriga": (FLUXO["curiosidade"], "curiosidade"),
         "descobriu": (FLUXO["descoberta"], "descoberta"), "entende": (FLUXO["conhecimento"], "conhecimento"), "ligou": (FLUXO["conexao"], "conexão")}
 SO_MISSAO = {"quest", "quest_node", "quest_not_node", "quest_ending", "quest_visited", "quest_not_visited", "quest_obj", "quest_not_obj", "quest_actor", "quest_node_hours_min", "quest_node_hours_max"}
 
@@ -241,7 +243,7 @@ def condicoes():
     def cond(c, onde):
         for k, v in c.items():
             vale = k.removeprefix("not_")          # not_<condição>: o contrário dela
-            if k not in COND and vale not in COND:
+            if k not in COND and vale not in COND and not (k in ("hour_min", "hour_max") and "hour" in COND):
                 acha("condição que não existe", onde, "%s = %s" % (k, v))
             elif vale in VALE:
                 um_de([x for x in (v if isinstance(v, list) else [v]) if not str(x).startswith("$")], VALE[vale][0], "%s que não existe" % VALE[vale][1], onde + " " + k)
