@@ -73,6 +73,8 @@ func perguntas() -> void:
 			continue
 		var id: String = a.camadas[0].id
 		var achou := false
+		var pede: Dictionary = a.get("requer", {}).get("world_flag", {})      # o que tem de estar valendo na vila
+		GameData.world_flags.merge(pede, true)
 		for d in mgr.living(str(a.get("vila", "brasa"))):
 			var n := npc_de(d.id)
 			n.state.trust = 20
@@ -95,6 +97,8 @@ func perguntas() -> void:
 			if id in ids(fl._perguntas(n, mgr.context(n))):
 				voltou.append([a.id, d.id])
 			break
+		for f in pede:
+			GameData.world_flags.erase(f)
 		if not achou:
 			sem_porta.append(a.id)
 	ck.call("perguntas: nenhuma sem o fato que lhe dá origem", soltas.is_empty(), soltas)

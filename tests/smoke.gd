@@ -2433,7 +2433,7 @@ func _check_villages(world: Node) -> void:
 	var stuck := []
 	for vid in built:
 		for d in mgr.villages[vid].npcs:
-			if not mgr.buildings.has(d.building) or (NpcManager.WORK_USE.has(d.role) and not d.stall and d.work_building == ""):
+			if not GameData.world_actors.has(d.id) and (not mgr.buildings.has(d.building) or (NpcManager.WORK_USE.has(d.role) and not d.stall and d.work_building == "")):      # visita não mora aqui
 				homeless.append(d.id)
 			for h in range(0, 24, 3):
 				var p = mgr.virtual_pos(d, h)

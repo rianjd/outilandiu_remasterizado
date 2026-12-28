@@ -19,6 +19,7 @@ const DIR := "res://images/world/mina/"
 const SEALED_FLAG := "mina_velha_selada"
 const OPEN_FLAG := "mina_portao_aberto"
 const FADE_TIME := 8.0
+const DOOR_TIME := 2.0       # a porta descendo, sob o Éter
 
 static var _meta: Dictionary
 
@@ -75,6 +76,55 @@ func setup(work_spots: Node2D, ground_mat: ShaderMaterial, quests: QuestSystem, 
 		_quests.changed.connect(_on_quest_changed)
 	_amount = 0.0 if is_sealed() else 1.0
 	_apply()
+	add_to_group("eter_porta")
+
+func eter_ponto() -> Vector2:
+	var m := meta()
+	return Vector2(m.hole[0], m.hole[1])
+
+# A porta desce: não há desenho do meio. O que a mina selada tem de diferente da aberta
+# (cada peça contra a sua) escorrega de cima para o lugar, visível só dentro do próprio vão.
+func eter_fecha() -> void:
+	if _state == "selada":
+		return
+	var list: Array = JSON.parse_string(FileAccess.get_file_as_string(DIR + "pecas_selada.json"))
+	var tw := create_tween().set_parallel()
+	for i in mini(list.size(), _pieces.get_child_count()):
+		var porta := _diferenca(_pieces.get_child(i).texture, load(DIR + "pecas_selada/%s" % list[i].file))
+		if porta.is_empty():
+			continue
+		var tex := ImageTexture.create_from_image(porta.img)
+		var vao := Sprite2D.new()
+		vao.texture = tex
+		vao.centered = false
+		vao.position = _pieces.get_child(i).offset + Vector2(porta.pos)
+		vao.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+		_pieces.get_child(i).add_child(vao)
+		var folha := Sprite2D.new()
+		folha.name = "Porta"
+		folha.texture = tex
+		folha.centered = false
+		folha.position.y = -tex.get_height()
+		vao.add_child(folha)
+		tw.tween_property(folha, "position:y", 0.0, DOOR_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.chain().tween_callback(_build_pieces.bind("selada"))
+
+# {"img": os pixels de b que mudam em relação a a, recortados; "pos": o canto deles}
+static func _diferenca(a: Texture2D, b: Texture2D) -> Dictionary:
+	var x := a.get_image()
+	var y := b.get_image()
+	if x.get_size() != y.get_size():
+		return {}
+	x.convert(Image.FORMAT_RGBA8)
+	y.convert(Image.FORMAT_RGBA8)
+	if x.get_data() == y.get_data():
+		return {}
+	for py in y.get_height():
+		for px in y.get_width():
+			if x.get_pixel(px, py) == y.get_pixel(px, py):
+				y.set_pixel(px, py, Color.TRANSPARENT)
+	var r := y.get_used_rect()
+	return {"img": y.get_region(r), "pos": r.position}
 
 func _on_quest_changed(_qid: String) -> void:
 	if not is_sealed() or _amount <= 0.0:

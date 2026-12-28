@@ -2,7 +2,7 @@ class_name Cenario
 extends Node
 # Peças do pack postas no mapa por dado (data/world/cenario.json). O desenho de cada uma sai do que
 # já está salvo (world_flags): vale o 1º "estado" cujo "when" passa; nenhum = não há nada ali.
-# "at"+"off": lugar (WorldPlaces). "chao": deitada no chão, sempre abaixo de quem anda.
+# "at"+"off": lugar (WorldPlaces). "folha" no estado troca a da peça. "chao": deitada no chão, sempre abaixo de quem anda.
 # "solido" (no estado): barra o passo no "foot" da peça.
 
 const PATH := "res://data/world/cenario.json"
@@ -47,7 +47,7 @@ func no(id: String) -> PackSprite:
 
 func _poe(p: Dictionary, e: Dictionary) -> PackSprite:
 	var s := PackSprite.new()
-	s.sheet_id = str(p.folha)
+	s.sheet_id = str(e.get("folha", p.folha))
 	s.variant = str(e.peca)
 	s.position = Vector2(float(p.x), float(p.y))
 	if bool(p.get("chao", false)):

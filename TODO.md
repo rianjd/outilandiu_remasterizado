@@ -150,6 +150,7 @@ Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_S
   - Falta: definir como cada feitiço sobe de nível (uso, nível do personagem,
     aprendizado), o nível 3+ e se o cajado soma +1 a qualquer nível.
 
+- [ ] **Grimório ensina de verdade (28/12).** Hoje só o menu de testes chama `learn_spell`; quem não nasceu do Éter não tem como aprender.
 - [ ] **Grimório de feitiços (2026-12-17).** Cada elemento tem seu básico
       (`SpellConfig`): fogo/água/pedra = bola (projétil), ar = sopro (cone que
       empurra), raio = descarga elétrica, luz e sombra = feixe. Botões X e C,

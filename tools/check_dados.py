@@ -331,8 +331,9 @@ def missoes():
                     if isinstance(nx, dict):
                         topico(nx)
 
+        visitas = {v.get("id") for v in ARQ["data/world/events.json"].get("visitantes", [])}     # chegam com a missão
         for a, m in atores.items():
-            for k, validos, tipo in (("npc", set(GENTE) | LIDERES, "NPC"), ("role", OFICIOS, "papel"), ("village", VILAS, "vila"), ("species", RACAS, "espécie")):
+            for k, validos, tipo in (("npc", set(GENTE) | LIDERES | visitas, "NPC"), ("role", OFICIOS, "papel"), ("village", VILAS, "vila"), ("species", RACAS, "espécie")):
                 if k in m:
                     um_de(m[k], validos, tipo + " que não existe", "%s ator %s" % (qid, a))
         no(q.get("start_node"), "start_node")

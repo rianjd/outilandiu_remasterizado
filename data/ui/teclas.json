@@ -1,5 +1,5 @@
 {
-  "_": "Avisos de tecla (scenes/ui/AvisoTeclas.gd). gatilho: quando mostrar. acoes (InputMap) ou tecla (diario, mapa: a constante da tela): o que desenhar e o que conta como usar. so_mostra: apertar a tecla não basta. ja_fez: contagens do PlayerLog que já valem como ensinado. luta: aparece no meio da briga. ordem: quem sai primeiro.",
+  "_": "Avisos de tecla (scenes/ui/AvisoTeclas.gd). gatilho: quando mostrar. acoes (InputMap) ou tecla (diario, mapa, mochila: a constante da tela): o que desenhar e o que conta como usar. so_mostra: apertar a tecla não basta. ja_fez: contagens do PlayerLog que já valem como ensinado. luta: aparece no meio da briga. ordem: quem sai primeiro.",
   "dura": 12,
   "vezes": 2,
   "nivel_veterano": 4,
@@ -16,7 +16,7 @@
     {"id": "pensamento","ordem": 13, "gatilho": "pensamento",  "acoes": ["pensamento"], "texto": "Pensar", "ja_fez": ["pensamento"]},
     {"id": "comer",     "ordem": 14, "gatilho": "ferida_comida", "acoes": ["comer"], "texto": "Comer", "ja_fez": ["comeu"]},
     {"id": "mapa",      "ordem": 15, "gatilho": "mapa",        "tecla": "mapa", "texto": "Mapa", "ja_fez": ["map_open"]},
-    {"id": "equipar",   "ordem": 16, "gatilho": "equipavel",   "acoes": ["pause"], "so_mostra": true, "texto": "Equipamento", "ja_fez": ["equip"]},
+    {"id": "equipar",   "ordem": 16, "gatilho": "equipavel",   "tecla": "mochila", "so_mostra": true, "texto": "Mochila", "ja_fez": ["equip"]},
     {"id": "correr",    "ordem": 17, "gatilho": "andando",     "acoes": ["run"], "texto": "Correr", "ja_fez": []}
   ]
 }

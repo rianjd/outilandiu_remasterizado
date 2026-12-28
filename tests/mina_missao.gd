@@ -24,6 +24,11 @@ func _ready() -> void:
 	await _brida_morta()
 	await _saves()
 	_save_antigo()
+	await _mapa()
+	await _manchas()
+	await _final_doran(false)
+	await _final_doran(true)
+	await _porta_desce()
 	await _criaturas()
 	await _pensamentos()
 	await _nivel_la_dentro()
@@ -232,6 +237,11 @@ func _pensamentos() -> void:
 	var n := qs.current_node(Q)
 	var ela := "Ela falou do Osvaldo"
 	var tome := "Quem viu a luz foi o Tomé"
+	# o "+" do passo da mina fica de fora aqui: primeiro só o do nó
+	var passo_mina: Dictionary = n.objectives.filter(func(o): return o.id == "mina")[0]
+	var da_mina: Array = passo_mina.pensamentos
+	passo_mina.erase("pensamentos")
+	await _pausa(0.6)
 	_check("pensamento antes de falar com Osvaldo", qs.pensamento(Q, n).begins_with(ela), qs.pensamento(Q, n))
 	_check("canto: '+ H', fechado", "+ H" in _textos(j._tracker) and not _textos(j._tracker).any(func(t): return t.begins_with(ela)), _textos(j._tracker))
 	var antes := _aberturas()
@@ -248,7 +258,7 @@ func _pensamentos() -> void:
 	_check("o passo mudou: começa fechado", "+ H" in _textos(j._tracker) and not _textos(j._tracker).any(func(t): return t.begins_with(tome)), _textos(j._tracker))
 	GameData.quests[Q].obj["tome"] = true
 	await _pausa(0.8)
-	_check("falou com os dois: sem '+'", qs.pensamento(Q, n) == "" and not "+ H" in _textos(j._tracker), _textos(j._tracker))
+	_check("falou com os dois: aponta a mina", qs.pensamento(Q, n).begins_with("Já ouvi os dois") and "+ H" in _textos(j._tracker), _textos(j._tracker))
 	# opcional escondido com pensamento não aparece; o mostrado (show) ganha o "+"
 	GameData.quests[Q].obj.clear()
 	var objs: Array = n.objectives
@@ -277,7 +287,7 @@ func _pensamentos() -> void:
 	_check("diário: o rodapé mostra a tecla", "H: pensamento" in j._rodape.text, j._rodape.text)
 	_check("diário: H abre os que faltam", "PASSO" in _textos(j._journal) and not "+" in _textos(j._journal), _textos(j._journal))
 	j.close()
-	de.call("mina").erase("pensamentos")
+	passo_mina["pensamentos"] = da_mina
 	GameData.quests.clear()
 	qs.start(Q, null, "investigar_mina")
 	await _pausa(0.6)
@@ -285,7 +295,13 @@ func _pensamentos() -> void:
 	GameData.quests.clear()
 	qs.start(Q, null, "mina_encontrada")
 	await _pausa(0.6)
-	_check("sem texto (mina_encontrada): sem '+'", not "+ H" in _textos(j._tracker), _textos(j._tracker))
+	_check("mina_encontrada: porta ou Brida", qs.pensamento(Q, qs.current_node(Q)).contains("Brida") and "+ H" in _textos(j._tracker), _textos(j._tracker))
+	var achada := qs.current_node(Q)
+	var dela: Array = achada.pensamentos
+	achada.erase("pensamentos")
+	await _pausa(0.8)
+	_check("nó sem texto: sem '+'", not "+ H" in _textos(j._tracker), _textos(j._tracker))
+	achada["pensamentos"] = dela
 	# anotação em dúvida usa a mesma função
 	zera()
 	world.npc_manager.learn("luz_mina_velha")
@@ -299,6 +315,131 @@ func _pensamentos() -> void:
 	j._mode = "quests"
 	d.erase("pensamentos")
 	zera()
+
+# Tomé e Brida entregam o mapa a quem não tem; quem já tem não ganha outro
+func _mapa() -> void:
+	for caso in [["brasa_tome", "q_mina_rumor", ""], ["brasa_brida", "q_mina_brida_mapa", "ouvir_brida"]]:
+		for tem in [0, 1]:
+			zera()
+			player._set_inventory_count(ItemConfig.ID.MAPA, tem)
+			if caso[2] != "":
+				world.quests.start(Q, null, caso[2])
+			world.npc_manager.run_topic(_morador(caso[0]), caso[1])
+			await _pausa(0.3)
+			_check("mapa: %s, tinha %d, fica com 1" % [caso[0], tem], player.item_count(ItemConfig.ID.MAPA) == 1, player.item_count(ItemConfig.ID.MAPA))
+	zera()
+
+func _manchas() -> void:
+	for node in ["ouvir_brida", "investigar_mina", "selar_mina", "fechar_doran"]:
+		zera()
+		world.quests.start(Q, null, node)
+		await _pausa(0.3)
+		var areas: Array = world.quests.search_areas(Q)
+		_check("mancha no mapa em %s cobre a mina" % node, areas.any(func(a): return a.world.distance_to(mina()) <= float(a.r)), areas)
+	zera()
+
+func _acha(id: String) -> QuestInteract:
+	for n in get_tree().get_nodes_in_group("interactables"):
+		if n is QuestInteract and str(n.spec.get("id", "")) == id:
+			return n
+	return null
+
+func _bichos_vivos() -> int:
+	return get_tree().get_nodes_in_group("enemies").size()
+
+func _laje() -> MineLaje:
+	return get_tree().get_first_node_in_group("eter_laje")
+
+func _limpa_mina() -> void:
+	for f in ["mina_velha_selada", "mina_portao_aberto", "mina_laje_fechada", "verdade_mina_revelada", "prova_entregue_lider"]:
+		GameData.world_flags.erase(f)
+
+# Prefeito manda fechar (com ou sem a Brida viva): morcego, clarão, laje fechada e save
+func _final_doran(sem_brida: bool) -> void:
+	var tag := "Doran sem a Brida: " if sem_brida else "Doran: "
+	zera()
+	_limpa_mina()
+	var mgr: NpcManager = world.npc_manager
+	if sem_brida:
+		mgr.die("brasa_brida", "teste")
+	await _vai(mina() + Vector2(0, 600))
+	world.quests.start(Q, null, "decidir_mina")
+	world.quests.apply({"id": Q, "add": {"prova": 1}})
+	var doran := _morador("brasa_lider")
+	for t in ["q_mina_entregar_lider", "q_mina_doran_livro", "q_mina_doran_rio"]:
+		mgr.run_topic(doran, t)
+		await _pausa(0.2)
+	_check(tag + "a conversa leva a fechar_doran", no() == "fechar_doran" and estado() == "active", [estado(), no()])
+	GameData.world_flags["mina_portao_aberto"] = true
+	player._set_inventory_count(ItemConfig.ID.TORCH, 1)
+	player.equip_item(ItemConfig.ID.TORCH)
+	await world.enter_building("mina_velha")
+	await _pausa(0.5)
+	var laje := _laje()
+	_check(tag + "laje aberta, com luz", laje != null and not laje.fechada and laje._luz.energy > 0.0)
+	var ponto: Vector2 = world.interior.spot_pos("laje")
+	_check(tag + "ponto da laje em (2127, 1211)", ponto.distance_to(world.interior.position + Vector2(2127, 1211)) < 1.0, ponto - world.interior.position)
+	var antes := _bichos_vivos()
+	if not sem_brida:
+		_check("morcego: longe da laje não há cena", laje.morcego == null and not PlayerLog.has_tag("viu:mina_morcego"))
+	player.global_position = ponto + Vector2(-30, 14)
+	await _pausa(0.3)
+	_check(tag + "chegar perto toca o morcego e grava", laje.morcego != null and PlayerLog.has_tag("viu:mina_morcego"))
+	await _pausa(9.0)
+	_check(tag + "o morcego some e não vira inimigo", laje.morcego == null and _bichos_vivos() == antes, [laje.morcego, _bichos_vivos(), antes])
+	player.global_position = ponto + Vector2(-400, 0)
+	await _pausa(0.3)
+	player.global_position = ponto
+	await _pausa(0.3)
+	_check(tag + "voltar não repete a cena", laje.morcego == null)
+	var sabia: Array = GameData.player_spells.duplicate()
+	var it := _acha("fechar_laje")
+	_check(tag + "a mão na laje está no ponto novo", it != null and it.global_position.distance_to(ponto) < 1.0 and it.can_interact(player))
+	it.interact(player)
+	await _pausa(0.4)
+	_check(tag + "antes do quadro 'sai' a laje não mexe", not laje.fechada and player.sprite.find_children("*", "EterMao", false, false).size() == 1)
+	_check(tag + "olha para a laje", player.direction == "up_right", player.direction)
+	await _pausa(0.7)
+	_check(tag + "no quadro 'sai' a laje começa a fechar", laje.fechada and laje._anim == "fecha", laje._anim)
+	await _pausa(4.0)
+	_check(tag + "laje fechada, luz apagada", laje._anim == "fechada" and not laje._luz.visible and bool(GameData.world_flags.get("mina_laje_fechada", false)), [laje._anim, laje._luz.visible, laje._luz.energy, GameData.world_flags.get("mina_laje_fechada"), it.done() if is_instance_valid(it) else "livre"])
+	_check(tag + "a missão termina em mina_provada", no() == "mina_provada" and estado() == "done", [estado(), no()])
+	_check(tag + "PlayerLog: canalizou na mina", GameData.player_log.any(func(e): return e.t == "canalizou" and e.d == {"ref": "fechar_laje", "quest": Q, "place": "mina_velha"}))
+	_check(tag + "não ensina feitiço", GameData.player_spells == sabia, [sabia, GameData.player_spells])
+	await world.exit_building()
+	if not sem_brida:
+		await _recarrega()
+		_check("save: laje continua fechada e a cena vista", MineLaje.esta_fechada(MineLaje.dados()) and PlayerLog.has_tag("viu:mina_morcego") and MineSite.is_sealed())
+		GameData.world_flags.erase("mina_laje_fechada")       # save de antes da flag da laje
+		_check("save antigo com a mina resolvida: laje fechada", MineLaje.esta_fechada(MineLaje.dados()))
+	_limpa_mina()
+
+func _porta_desce() -> void:
+	zera()
+	_limpa_mina()
+	GameData.world_flags["mina_portao_aberto"] = true
+	var site: MineSite = world.get_node("MineSite")
+	site._amount = 1.0
+	site._apply()
+	await _vai(mina() + Vector2(0, 600))
+	world.quests.start(Q, null, "selar_mina")
+	await _vai(mina())
+	var it := _acha("selar_portao")
+	_check("porta: o ponto existe", it != null, [no(), estado(), GameData.quests.get(Q, {}).get("interacts")])
+	player.global_position = it.global_position + Vector2(0, 6)
+	await _pausa(0.4)
+	it.interact(player)
+	await _pausa(0.4)
+	_check("porta: antes do quadro 'sai' não mexe", site._pieces.find_children("Porta", "Sprite2D", true, false).is_empty() and site._state == "aberta")
+	await _pausa(0.9)
+	var folha: Array = site._pieces.find_children("Porta", "Sprite2D", true, false)
+	_check("porta: descendo por trás do vão", folha.size() >= 1 and folha[0].position.y < 0.0 and folha[0].position.y > -folha[0].texture.get_height(), folha.map(func(f): return f.position.y))
+	await _pausa(3.0)
+	_check("porta: fechada e a mina selada", site._state == "selada" and MineSite.is_sealed() and no() == "mina_selada", [site._state, no()])
+	_check("porta: PlayerLog canalizou", GameData.player_log.any(func(e): return e.t == "canalizou" and e.d.ref == "selar_portao" and e.d.place == "mina"))
+	await _recarrega()
+	_check("save: porta continua selada", world.get_node("MineSite")._state == "selada" and not MineSite.can_enter())
+	_limpa_mina()
 
 # As 14 descobertas de bicho: o dado de cada uma
 var _lista: Array = []

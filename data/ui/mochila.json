@@ -1,0 +1,20 @@
+{
+  "_": "Textos da mochila (scenes/ui/EquipmentPanel.gd). Aprovados em 28/12/2026.",
+  "titulo": "Mochila",
+  "vazia": "Nada na mochila.",
+  "moedas": "%d moedas",
+  "rodape": "%s ou Esc: fechar",
+  "mais": "role para ver o resto",
+  "uso": {"weapon": "na mão", "shield": "na mão", "armor": "vestido", "helmet": "vestido"},
+  "vestir": "Clique: vestir",
+  "tirar": "Clique: tirar",
+  "comer": "Clique: comer",
+  "beber": "Clique: beber",
+  "sem_fome": "Sem fome agora",
+  "vida_cheia": "Vida cheia",
+  "nao_serve": "%s não usa isto",
+  "enche": "Enche %d de fome",
+  "cura": "Recupera a vida toda",
+  "guarda": "Guarda: %s",
+  "tipos": {"Consumable": "Poção"}
+}

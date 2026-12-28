@@ -18,6 +18,7 @@ const STONE := {"energy": Vector2(0.55, 0.95), "radius": Vector2(190, 260)}   # 
 
 var _meta: Dictionary
 var _lamp: PointLight2D
+var _chao: Node2D
 var _stone: PointLight2D
 var _asleep: Array[Sprite2D] = []
 var _awake: Array[Sprite2D] = []
@@ -45,6 +46,13 @@ func _ready() -> void:
 	for r in _meta.solid:
 		_box(body, Rect2(r[0], r[1], r[2], r[3]))
 		_solids.append(Rect2(position + Vector2(r[0], r[1]), Vector2(r[2], r[3])))
+	# a laje rachada do corredor (peça própria: fecha sob o Éter)
+	var laje := MineLaje.new()
+	laje.setup(_chao, manager.player if manager else null, _light(Vector2.ZERO, LIGHTS.fluxo, MineLaje.dados().luz.raio, 0.0))
+	add_child(laje)
+	var ls: Array = laje.meta.solid
+	_box(body, Rect2(ls[0], ls[1], ls[2], ls[3]))
+	_solids.append(Rect2(position + Vector2(ls[0], ls[1]), Vector2(ls[2], ls[3])))
 	# boca: pisar na última linha de baixo sai
 	var mx := float(_meta.mouth[0]) * cell
 	var mw := cell * 3.0                      # boca: 3 células de largura
@@ -81,7 +89,8 @@ func _ready() -> void:
 		_add_quest_interacts()
 
 func _build_floor() -> void:
-	var ground := Node2D.new()                # fora da ordenação: sempre embaixo de quem anda
+	_chao = Node2D.new()                    # fora da ordenação: sempre embaixo de quem anda
+	var ground := _chao
 	ground.z_index = -2
 	add_child(ground)
 	var tex: Texture2D = load(DIR + "mina_interior.png")

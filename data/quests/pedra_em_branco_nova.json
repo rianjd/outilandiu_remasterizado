@@ -1,0 +1,1570 @@
+{
+ "id": "pedra_em_branco_nova",
+ "title": "Pedra em branco",
+ "kind": "side",
+ "substitui": "pedra_em_branco",
+ "summary": "Uma cova aberta na beira de Ravendell e uma pedra sem nada escrito. Os cinzentos não deitam ninguém debaixo dela. Quem era?",
+ "sobre": [
+  "familia"
+ ],
+ "start_node": "cova",
+ "actors": {
+  "coveiro": {
+   "npc": "ravendell_villager_03_gris",
+   "label": "o coveiro",
+   "essential": false
+  },
+  "curandeira": {
+   "npc": "ravendell_healer_07_ashel",
+   "label": "a curandeira",
+   "essential": false
+  },
+  "estalajadeiro": {
+   "npc": "ravendell_innkeeper_05_murk",
+   "label": "o estalajadeiro",
+   "essential": false
+  },
+  "tadeu": {
+   "npc": "visit_tadeu",
+   "label": "o homem do fogo",
+   "essential": true
+  },
+  "tadeu_cova": {
+   "npc": "visit_tadeu_cova",
+   "label": "o homem do fogo",
+   "essential": true
+  }
+ },
+ "triggers": [
+  {
+   "reach": {
+    "at": "ravendell",
+    "off": [
+     -900,
+     -240
+    ],
+    "radius": 56
+   },
+   "silent": true
+  }
+ ],
+ "facts": [
+  {
+   "id": "ivo_nome",
+   "title": "Ivo Sarmento",
+   "text": "O nome costurado por dentro da gola do morto."
+  },
+  {
+   "id": "ivo_passagem",
+   "title": "Até o fim da linha",
+   "text": "A passagem estava paga até o fim da linha. Ele desceu antes, e quem o esperava adiante deve estar na estrada."
+  },
+  {
+   "id": "ivo_palmas",
+   "title": "Mãos de corda",
+   "text": "As palmas do morto estavam queimadas de corda."
+  },
+  {
+   "id": "ivo_carta",
+   "title": "A carta para Rosa",
+   "text": "Ivo era balseiro. Avisou uma vez que a água estava alta, aceitou o dobro e perdeu o menino na travessia."
+  },
+  {
+   "id": "tadeu_menino",
+   "title": "O homem do fogo",
+   "text": "Tadeu Farias procura o balseiro que levava o filho dele, Nico."
+  }
+ ],
+ "nodes": {
+  "cova": {
+   "title": "A cova e a trouxa",
+   "text": "Cova aberta, pá encostada, pedra lisa. Ao lado, a trouxa de alguém, amarrada com um cuidado que não era o dele.",
+   "done_text": "Mexi nas coisas de um morto que não conheci.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "pertences_morto",
+      "label": "Abrir a trouxa",
+      "think": "Um casaco, meio pão, uma passagem de carroça paga até o fim da linha. Ele desceu antes. Na gola, costurado miúdo: Ivo Sarmento.",
+      "at": "ravendell",
+      "off": [
+       -930,
+       -234
+      ],
+      "time": 1.6,
+      "anim": "plant",
+      "effects": {
+       "learn": [
+        "ivo_nome",
+        "ivo_passagem"
+       ]
+      }
+     },
+     {
+      "id": "pedra_lisa",
+      "label": "Passar a mão na pedra",
+      "think": "Lisa. Nem um risco de ensaio.",
+      "at": "ravendell",
+      "off": [
+       -900,
+       -284
+      ],
+      "when": {
+       "not_world_flag": {
+        "pedra_nome_verdadeiro": true,
+        "pedra_nome_inventado": true
+       }
+      }
+     },
+     {
+      "id": "corpo_ivo",
+      "label": "Olhar o corpo",
+      "think": "As duas palmas em carne, num risco só, atravessado. Não é de andar. Isso é corda correndo pela mão.",
+      "building": "work:curandeira",
+      "time": 1.4,
+      "effects": {
+       "learn": "ivo_palmas"
+      }
+     },
+     {
+      "id": "carta_ivo",
+      "kind": "note",
+      "building": "work:estalajadeiro",
+      "label": "Levantar a tábua solta",
+      "title": "Carta que não foi",
+      "text": "Rosa,\n\nnão procure a balsa, não sou mais de lá.\n\nO homem pagou em dobro para o menino passar na cheia. Eu disse que a água estava alta. Disse uma vez só, porque o dobro era o teu ano na costureira. Devia ter dito duas.\n\nO cabo prendeu. Cortei a corda para a balsa não virar. Virou igual.\n\nO dinheiro é dele. Se eu não tiver coragem, leva você.\n\nIvo",
+      "think": "Junto da carta, um pedaço de corda cortado a faca e um saquinho. Trinta moedas, nunca abertas.",
+      "effects": {
+       "learn": "ivo_carta",
+       "money": 30,
+       "set": {
+        "moedas": 1
+       }
+      },
+      "spot": "tabua"
+     },
+     {
+      "id": "deixar_lisa",
+      "label": "Cobrir a cova e deixar a pedra lisa",
+      "think": "Cobri. Não risquei nada. Se vierem perguntar, vão perguntar a mim.",
+      "at": "ravendell",
+      "off": [
+       -900,
+       -232
+      ],
+      "time": 2.4,
+      "anim": "plant",
+      "effects": {
+       "world_flag": {
+        "pedra_em_branco": true
+       }
+      },
+      "when": {
+       "not_world_flag": {
+        "pedra_nome_verdadeiro": true,
+        "pedra_nome_inventado": true,
+        "pedra_em_branco": true
+       }
+      }
+     },
+     {
+      "id": "gravar_outro",
+      "label": "Riscar um nome inventado",
+      "think": "Amaro da Estrada. Nunca existiu. Agora tem pedra.",
+      "at": "ravendell",
+      "off": [
+       -882,
+       -280
+      ],
+      "time": 2.0,
+      "anim": "plant",
+      "effects": {
+       "world_flag": {
+        "pedra_nome_inventado": true
+       }
+      },
+      "when": {
+       "not_world_flag": {
+        "pedra_nome_verdadeiro": true,
+        "pedra_nome_inventado": true,
+        "pedra_em_branco": true
+       }
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "pertences",
+     "type": "interact",
+     "target": "pertences_morto",
+     "text": "Abri a trouxa",
+     "optional": true
+    },
+    {
+     "id": "inventado",
+     "type": "interact",
+     "target": "gravar_outro",
+     "text": "Risquei um nome que inventei",
+     "optional": true
+    },
+    {
+     "id": "lisa",
+     "type": "interact",
+     "target": "deixar_lisa",
+     "text": "Fechei a cova sem riscar nada",
+     "optional": true
+    },
+    {
+     "id": "bateu",
+     "type": "event",
+     "event": "hit_npc",
+     "match": {
+      "npc": "visit_tadeu"
+     },
+     "optional": true,
+     "text": "Levantei a mão contra o homem do fogo",
+     "on_done": {
+      "world_flag": {
+       "tadeu_ferido": true
+      }
+     }
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "obj_done": [
+       "pertences"
+      ]
+     },
+     "to": "nome"
+    },
+    {
+     "when": {
+      "obj_done": [
+       "inventado"
+      ]
+     },
+     "to": "espera_inventado"
+    },
+    {
+     "when": {
+      "obj_done": [
+       "lisa"
+      ]
+     },
+     "to": "espera_lisa"
+    }
+   ]
+  },
+  "nome": {
+   "title": "O nome no forro",
+   "text": "Ivo Sarmento, costurado onde ninguém olha. Pagou até o fim da linha e desceu antes. A pedra continua lisa.",
+   "done_text": "Sabia um nome que não estava na pedra.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "gravar_nome",
+      "label": "Riscar o nome do forro",
+      "think": "Ivo Sarmento. Risquei fundo, para a chuva não levar.",
+      "at": "ravendell",
+      "off": [
+       -918,
+       -280
+      ],
+      "time": 2.0,
+      "anim": "plant",
+      "effects": {
+       "world_flag": {
+        "pedra_nome_verdadeiro": true
+       }
+      },
+      "when": {
+       "not_world_flag": {
+        "pedra_nome_verdadeiro": true,
+        "pedra_nome_inventado": true,
+        "pedra_em_branco": true
+       },
+       "knows": [
+        "ivo_nome"
+       ]
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "verdadeiro",
+     "type": "interact",
+     "target": "gravar_nome",
+     "text": "Risquei o nome do forro",
+     "optional": true
+    },
+    {
+     "id": "inventado",
+     "type": "interact",
+     "target": "gravar_outro",
+     "text": "Risquei um nome que inventei",
+     "optional": true
+    },
+    {
+     "id": "lisa",
+     "type": "interact",
+     "target": "deixar_lisa",
+     "text": "Fechei a cova sem riscar nada",
+     "optional": true
+    },
+    {
+     "id": "bateu",
+     "type": "event",
+     "event": "hit_npc",
+     "match": {
+      "npc": "visit_tadeu"
+     },
+     "optional": true,
+     "text": "Levantei a mão contra o homem do fogo",
+     "on_done": {
+      "world_flag": {
+       "tadeu_ferido": true
+      }
+     }
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "obj_done": [
+       "verdadeiro"
+      ]
+     },
+     "to": "espera_nome"
+    },
+    {
+     "when": {
+      "obj_done": [
+       "inventado"
+      ]
+     },
+     "to": "espera_inventado"
+    },
+    {
+     "when": {
+      "obj_done": [
+       "lisa"
+      ]
+     },
+     "to": "espera_lisa"
+    }
+   ]
+  },
+  "espera_nome": {
+   "title": "Dá para ler da estrada",
+   "text": "A pedra diz Ivo Sarmento. Desceram o moço antes de escurecer. Dá para ler sem sair da estrada.",
+   "done_text": "A pedra ficou com o nome dele.",
+   "objectives": [
+    {
+     "id": "bateu",
+     "type": "event",
+     "event": "hit_npc",
+     "match": {
+      "npc": "visit_tadeu"
+     },
+     "optional": true,
+     "text": "Levantei a mão contra o homem do fogo",
+     "on_done": {
+      "world_flag": {
+       "tadeu_ferido": true
+      }
+     }
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 72,
+      "world_flag": {
+       "tadeu_sabe": true
+      }
+     },
+     "to": "fim_paz"
+    },
+    {
+     "when": {
+      "node_hours_min": 72,
+      "world_flag": {
+       "tadeu_ferido": true
+      }
+     },
+     "to": "fim_quebrada"
+    },
+    {
+     "when": {
+      "node_hours_min": 72,
+      "world_flag": {
+       "tadeu_enganado": true
+      }
+     },
+     "to": "fim_longe"
+    },
+    {
+     "when": {
+      "node_hours_min": 72
+     },
+     "to": "chega_nome"
+    }
+   ]
+  },
+  "chega_nome": {
+   "title": "Alguém leu a pedra",
+   "text": "Tem um homem sentado na beira da cova do Ivo. O coveiro está segurando o próprio braço.",
+   "done_text": "O homem do fogo leu a pedra e veio cobrar de quem deitou o moço.",
+   "on_enter": {
+    "world_flag": {
+     "gris_ferido": true
+    },
+    "wound": {
+     "coveiro": {
+      "health": 0.35,
+      "hours": 96
+     }
+    }
+   },
+   "objectives": [
+    {
+     "id": "bateu_cova",
+     "type": "event",
+     "event": "hit_npc",
+     "match": {
+      "npc": "visit_tadeu_cova"
+     },
+     "optional": true,
+     "text": "Bati num homem em cima de um túmulo",
+     "on_done": {
+      "world_flag": {
+       "tadeu_ferido": true
+      }
+     }
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "world_flag": {
+       "tadeu_ferido": true
+      }
+     },
+     "to": "fim_corrido"
+    },
+    {
+     "when": {
+      "node_hours_min": 48
+     },
+     "to": "fim_quebrada"
+    }
+   ]
+  },
+  "espera_inventado": {
+   "title": "Amaro da Estrada",
+   "text": "A pedra diz Amaro da Estrada. Já tem gente dizendo o nome devagar, para decorar.",
+   "done_text": "Dei ao moço um nome que não era dele.",
+   "objectives": [
+    {
+     "id": "bateu",
+     "type": "event",
+     "event": "hit_npc",
+     "match": {
+      "npc": "visit_tadeu"
+     },
+     "optional": true,
+     "text": "Levantei a mão contra o homem do fogo",
+     "on_done": {
+      "world_flag": {
+       "tadeu_ferido": true
+      }
+     }
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 72
+     },
+     "to": "chega_inventado"
+    }
+   ]
+  },
+  "chega_inventado": {
+   "title": "A moça da estrada",
+   "text": "Uma moça de fora anda lendo as pedras de Ravendell, uma por uma, mexendo a boca.",
+   "done_text": "Chegou uma moça procurando um Ivo que nenhuma pedra diz.",
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 72
+     },
+     "to": "fim_irma_segue"
+    }
+   ]
+  },
+  "espera_lisa": {
+   "title": "Só desta vez",
+   "text": "A cova está fechada e a pedra, lisa. Em Ravendell, ninguém lembra de ter visto isso.",
+   "done_text": "Deixei um morto sem nome em Ravendell.",
+   "objectives": [
+    {
+     "id": "bateu",
+     "type": "event",
+     "event": "hit_npc",
+     "match": {
+      "npc": "visit_tadeu"
+     },
+     "optional": true,
+     "text": "Levantei a mão contra o homem do fogo",
+     "on_done": {
+      "world_flag": {
+       "tadeu_ferido": true
+      }
+     }
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 72
+     },
+     "to": "chega_lisa"
+    }
+   ]
+  },
+  "chega_lisa": {
+   "title": "Perguntaram por ele",
+   "text": "Perguntam na estalagem quem fechou a cova sem nome. O Murk olha para a porta. Depois para mim.",
+   "done_text": "Vieram perguntar pelo morto, e a pergunta era para mim.",
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 72
+     },
+     "to": "fim_lisa_ninguem"
+    }
+   ],
+   "objectives": [
+    {
+     "id": "bateu_cova",
+     "type": "event",
+     "event": "hit_npc",
+     "match": {
+      "npc": "visit_tadeu_cova"
+     },
+     "optional": true,
+     "text": "Bati num homem em cima de um túmulo",
+     "on_done": {
+      "world_flag": {
+       "tadeu_ferido": true
+      }
+     }
+    }
+   ]
+  },
+  "fim_paz": {
+   "end": "success",
+   "title": "Uma vez bastava",
+   "text": "Tadeu passou uma noite sentado junto da pedra. De manhã seguiu para casa e deixou um nó de corda em cima dela.",
+   "done_text": "O pai soube que o rapaz avisou. Foi embora sem cobrar ninguém.",
+   "rewards": {
+    "xp": 60,
+    "world_flag": {
+     "tadeu_paz": true,
+     "pedra_no_de_corda": true
+    }
+   }
+  },
+  "fim_corrido": {
+   "end": "success",
+   "title": "Em cima do túmulo",
+   "text": "O homem foi embora segurando as costelas, sem ouvir nada. Em Ravendell já contam que bateram num pai em cima de um túmulo.",
+   "done_text": "Espantei o homem na pancada. Ele ainda acha o que achava.",
+   "rewards": {
+    "xp": 40,
+    "world_flag": {
+     "tadeu_corrido": true,
+     "ravendell_pancada_tumulo": true
+    },
+    "crime": {
+     "reason": "hit_npc",
+     "witness": "coveiro",
+     "victim": "tadeu_cova"
+    }
+   }
+  },
+  "fim_quebrada": {
+   "end": "success",
+   "title": "A pedra partida",
+   "text": "De manhã a pedra do Ivo estava em dois pedaços. Ninguém viu. O coveiro anda escolhendo outra.",
+   "done_text": "Quebraram a pedra dele de noite.",
+   "rewards": {
+    "xp": 30,
+    "world_flag": {
+     "pedra_ivo_quebrada": true
+    }
+   }
+  },
+  "fim_longe": {
+   "end": "success",
+   "title": "No porto errado",
+   "text": "Ninguém apareceu pela pedra. Um carroceiro diz que um homem pergunta por um balseiro em cada banco do porto.",
+   "done_text": "Mandei o homem para longe. Ele continua procurando um vivo.",
+   "rewards": {
+    "xp": 40,
+    "world_flag": {
+     "tadeu_no_porto": true
+    }
+   }
+  },
+  "fim_irma_sabe": {
+   "end": "success",
+   "title": "Os dois nomes",
+   "text": "O coveiro riscou Ivo Sarmento embaixo de Amaro da Estrada. Ela me deu o vidro de remédio que trazia para ele.",
+   "done_text": "Contei a ela. A pedra agora diz os dois nomes.",
+   "rewards": {
+    "xp": 60,
+    "world_flag": {
+     "pedra_dois_nomes": true,
+     "rosa_ficou": true
+    },
+    "give": {
+     "HEALTH_POTION": 1
+    }
+   }
+  },
+  "fim_irma_segue": {
+   "end": "success",
+   "title": "Próxima parada",
+   "text": "A moça leu a última pedra, pediu água e seguiu pela estrada, perguntando por um balseiro.",
+   "done_text": "Ela foi embora procurando. O irmão estava a vinte passos.",
+   "rewards": {
+    "xp": 30,
+    "world_flag": {
+     "rosa_segue": true
+    }
+   }
+  },
+  "fim_lisa_dois": {
+   "end": "success",
+   "title": "Na frente dos dois",
+   "text": "Ele ouviu a carta de pé. Ela não olhou para ele. No fim, foi ele quem pediu o ponteiro ao coveiro.",
+   "done_text": "Contei aos dois de uma vez. Quem riscou o nome foi o pai do menino.",
+   "rewards": {
+    "xp": 70,
+    "world_flag": {
+     "pedra_nome_verdadeiro": true,
+     "tadeu_paz": true,
+     "pedra_no_de_corda": true,
+     "rosa_ficou": true
+    }
+   }
+  },
+  "fim_lisa_irma": {
+   "end": "success",
+   "title": "Só para ela",
+   "text": "Ela riscou uma letra só na pedra, um I pequeno, atrás. O homem pegou a estrada sem saber.",
+   "done_text": "Contei à irmã. O pai continua procurando.",
+   "rewards": {
+    "xp": 50,
+    "world_flag": {
+     "pedra_letra": true,
+     "rosa_ficou": true
+    }
+   }
+  },
+  "fim_lisa_pai": {
+   "end": "success",
+   "title": "Só para ele",
+   "text": "O homem tirou o chapéu diante da pedra lisa e ficou assim até escurecer. A moça seguiu viagem.",
+   "done_text": "Contei ao pai. A irmã ainda procura.",
+   "rewards": {
+    "xp": 50,
+    "world_flag": {
+     "tadeu_paz": true,
+     "pedra_no_de_corda": true,
+     "rosa_segue": true
+    }
+   }
+  },
+  "fim_lisa_ninguem": {
+   "end": "success",
+   "title": "Pedra sem resposta",
+   "text": "Os dois foram embora por lados diferentes. A pedra continua lisa, e o coveiro varre em volta.",
+   "done_text": "Não contei a ninguém quem está ali.",
+   "rewards": {
+    "xp": 30,
+    "world_flag": {
+     "ivo_sem_nome": true
+    }
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_pnova_gris",
+   "label": "Quem era ele?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Desceu da carroça, pagou uma noite no Murk e não acordou. A trouxa eu deixei junto da cova. Não é minha para abrir."
+    }
+   ],
+   "puxa": [
+    "Chão mole. A cova está pronta faz dias. Cova pronta e vazia me tira o sono."
+   ]
+  },
+  {
+   "id": "q_pnova_gris_nome",
+   "label": "Grava Ivo Sarmento.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ivo Sarmento. Bom nome, cabe na pedra e sobra margem. Vou buscar o ponteiro.",
+     "effects": {
+      "quest": {
+       "goto": "espera_nome"
+      },
+      "world_flag": {
+       "pedra_nome_verdadeiro": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_gris_outro",
+   "label": "Grava Amaro da Estrada. Inventei.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Inventou. Bem, soa como gente. Eu gravo, e você não me conta isso de novo.",
+     "effects": {
+      "quest": {
+       "goto": "espera_inventado"
+      },
+      "world_flag": {
+       "pedra_nome_inventado": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_gris_lisa",
+   "label": "Deixa a pedra lisa, só desta vez.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Só desta vez. Vão falar disso até o meu enterro. Segura a outra pá.",
+     "effects": {
+      "quest": {
+       "goto": "espera_lisa"
+      },
+      "world_flag": {
+       "pedra_em_branco": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_ashel",
+   "label": "Posso ver o que você viu no corpo?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome",
+      "espera_nome",
+      "espera_inventado",
+      "espera_lisa"
+     ]
+    },
+    "npc_id": [
+     "ravendell_healer_07_ashel"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Nenhum golpe, pés abertos, cansaço. E as palmas! Queimadas de corda, as duas, de um puxão só. Ele fechava a mão para eu não ver, já sem saber de nada.",
+     "effects": {
+      "learn": "ivo_palmas"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_murk",
+   "label": "O moço da cova dormiu aqui?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome",
+      "espera_nome",
+      "espera_inventado",
+      "espera_lisa"
+     ]
+    },
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Quarto do fundo. Pagou adiantado e sentou virado para a porta a noite inteira. Vela é à parte, ele pagou também.",
+     "next": [
+      {
+       "label": "Deixou alguma coisa lá?",
+       "replies": [
+        {
+         "text": "Hóspede meu não deixa nada. Deixa esquecido. A terceira tábua, perto da janela, está fazendo um barulho novo. Eu não ouvi."
+        }
+       ]
+      },
+      {
+       "label": "Achei um nome no forro do casaco.",
+       "replies": [
+        {
+         "text": "Então não grave esse. Quem foge troca de nome, se dá tempo. Pedra se lê da estrada, e quem procura sabe ler.",
+         "effects": {
+          "learn": "morto_fugia"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_velia",
+   "label": "Não dá para enterrar sem nome?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Quem chega sem história ganha uma pedra com o nome, é o mínimo. Você também chegou sem nenhuma. Acho justo que seja você a olhar as coisas dele."
+    }
+   ],
+   "puxa": [
+    "Os corvos estão todos na árvore e nenhum desce. Há uma cova esperando."
+   ]
+  },
+  {
+   "id": "q_pnova_tadeu_quem",
+   "label": "Está esperando alguém?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome",
+      "espera_nome",
+      "espera_inventado",
+      "espera_lisa"
+     ]
+    },
+    "flag": {
+     "perseguidor_ivo": true
+    },
+    "not_world_flag": {
+     "tadeu_ferido": true,
+     "tadeu_enganado": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Um balseiro. Novo, magro, mãos estragadas. A carroça passa por aqui na volta e ele não veio nela. Você viu?",
+     "effects": {
+      "learn": "tadeu_menino"
+     },
+     "next": [
+      {
+       "label": "O que ele fez?",
+       "replies": [
+        {
+         "text": "Meu filho entrou na balsa dele e não saiu do outro lado. Acharam a corda cortada. Quero que ele me diga, olhando para mim, que cortou."
+        }
+       ]
+      },
+      {
+       "label": "Não vi ninguém.",
+       "replies": [
+        {
+         "text": "Viu a cara de quem não viu. Pode ir. Eu tenho fogo e tempo."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "puxa": [
+    "Café eu tenho um só. Caneca, duas. Trouxe duas sem pensar."
+   ]
+  },
+  {
+   "id": "q_pnova_tadeu_carta",
+   "label": "Ele deixou uma carta. Escute.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome",
+      "espera_nome",
+      "espera_inventado",
+      "espera_lisa"
+     ]
+    },
+    "flag": {
+     "perseguidor_ivo": true
+    },
+    "knows": [
+     "ivo_carta"
+    ],
+    "not_world_flag": {
+     "tadeu_ferido": true,
+     "tadeu_enganado": true
+    }
+   },
+   "replies": [
+    {
+     "text": "... Disse que a água estava alta. Disse. Eu ouvi e botei mais moeda na mão dele. A mulher ardia em febre e eu mandei o menino. Fui eu que mandei.",
+     "effects": {
+      "world_flag": {
+       "tadeu_sabe": true
+      }
+     },
+     "next": [
+      {
+       "label": "Este dinheiro é seu.",
+       "replies": [
+        {
+         "text": "Não. É o preço de um ano de costura, está escrito aí. Se a moça aparecer, é dela."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_tadeu_porto",
+   "label": "Passou um balseiro. Seguiu para o porto.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome",
+      "espera_nome",
+      "espera_inventado",
+      "espera_lisa"
+     ]
+    },
+    "flag": {
+     "perseguidor_ivo": true
+    },
+    "not_world_flag": {
+     "tadeu_ferido": true,
+     "tadeu_enganado": true,
+     "tadeu_sabe": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Para o porto. Ele enjoa em barco grande... Tanto faz. Obrigado. Faz um mês que ninguém me responde.",
+     "effects": {
+      "world_flag": {
+       "tadeu_enganado": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_tadeu_morto",
+   "label": "Ele morreu. Está em Ravendell.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome",
+      "espera_nome",
+      "espera_inventado",
+      "espera_lisa"
+     ]
+    },
+    "flag": {
+     "perseguidor_ivo": true
+    },
+    "not_world_flag": {
+     "tadeu_ferido": true,
+     "tadeu_enganado": true,
+     "tadeu_sabe": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Morreu de quê? De cansaço. Não. Isso é o que dizem de quem não quer responder. Eu vou ler a pedra, quando tiver pedra.",
+     "effects": {
+      "learn": "tadeu_menino"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_cova_tadeu_carta",
+   "label": "Ele avisou você. Está escrito.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_nome"
+     ]
+    },
+    "flag": {
+     "perseguidor_ivo": true
+    },
+    "knows": [
+     "ivo_carta"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Uma vez. Ele disse uma vez. E eu botei mais moeda por cima, para ele não dizer a segunda... Diz ao coveiro que o braço, eu pago.",
+     "effects": {
+      "quest": {
+       "goto": "fim_paz"
+      },
+      "world_flag": {
+       "tadeu_sabe": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_cova_tadeu_sem",
+   "label": "Larga o coveiro. Acabou.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_nome"
+     ]
+    },
+    "flag": {
+     "perseguidor_ivo": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Acabou para ele. Deitaram com nome e tudo. O meu, a água não devolveu. Cadê a pedra do meu?"
+    }
+   ],
+   "puxa": [
+    "Ivo Sarmento. Riscaram fundo. Capricharam."
+   ]
+  },
+  {
+   "id": "q_pnova_cova_gris",
+   "label": "O que ele fez com você?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Perguntou quem riscou. Eu disse que fui eu, para não dizer outro. Torceu o braço até o fim da resposta. Ainda não dei o fim.",
+     "effects": {
+      "bind": "coveiro"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_rosa_quem",
+   "label": "Procurando alguém?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_inventado",
+      "chega_lisa"
+     ]
+    },
+    "flag": {
+     "irma_ivo": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Meu irmão. Ivo. Um carroceiro diz que ele desceu por aqui. Costurei o nome na gola dele, ele disse que era coisa de criança, e usou.",
+     "effects": {
+      "learn": "ivo_nome"
+     }
+    }
+   ],
+   "puxa": [
+    "Amaro. Teodora. Um sem sobrenome. Nenhum é o meu."
+   ]
+  },
+  {
+   "id": "q_pnova_rosa_sabe",
+   "label": "Seu irmão está debaixo da pedra do Amaro.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_inventado"
+     ]
+    },
+    "flag": {
+     "irma_ivo": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Amaro. Quem pôs isso? ... Não. Deixa. Alguém pôs flor. Pode pedir para o coveiro fazer caber o outro?",
+     "effects": {
+      "quest": {
+       "goto": "fim_irma_sabe"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_rosa_carta",
+   "label": "Ele escreveu para você.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_inventado"
+     ]
+    },
+    "flag": {
+     "irma_ivo": true
+    },
+    "knows": [
+     "ivo_carta"
+    ]
+   },
+   "replies": [
+    {
+     "text": "A letra piora no fim, sempre piorava. O ano na costureira... Burro. Eu já sei costurar. Fiz a gola.",
+     "effects": {
+      "quest": {
+       "goto": "fim_irma_sabe"
+      },
+      "money": -30
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_rosa_nao",
+   "label": "Não conheço nenhum Ivo.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_inventado"
+     ]
+    },
+    "flag": {
+     "irma_ivo": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Tudo bem. É o que dizem em toda parte. Vocês pelo menos olham para baixo quando dizem.",
+     "effects": {
+      "quest": {
+       "goto": "fim_irma_segue"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_rosa_braco",
+   "label": "Encontrou alguém no caminho?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_inventado",
+      "chega_lisa"
+     ]
+    },
+    "flag": {
+     "irma_ivo": true
+    },
+    "world_flag": {
+     "tadeu_ferido": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Um homem deitado numa carroça, sem poder virar de lado. Disse que apanhou perto daqui, por perguntar pelo meu irmão. Foi você?"
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_rosa_pai",
+   "label": "Encontrou alguém no caminho?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_inventado",
+      "chega_lisa"
+     ]
+    },
+    "flag": {
+     "irma_ivo": true
+    },
+    "world_flag": {
+     "tadeu_sabe": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Um homem na estrada. Disse que meu irmão avisou, e que eu viesse sem pressa. Demorei a entender o sem pressa."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_lisa_dois",
+   "label": "Venham os dois. Tem uma carta.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_lisa"
+     ]
+    },
+    "flag": {
+     "irma_ivo": true
+    },
+    "knows": [
+     "ivo_carta"
+    ],
+    "not_world_flag": {
+     "tadeu_ferido": true,
+     "tadeu_enganado": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Lê. Se ele estiver nela, eu aguento o outro ouvindo.",
+     "effects": {
+      "quest": {
+       "goto": "fim_lisa_dois"
+      },
+      "money": -30
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_lisa_irma",
+   "label": "É ali, a pedra lisa. Só você precisa saber.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_lisa"
+     ]
+    },
+    "flag": {
+     "irma_ivo": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Então não grave nada grande. Se o homem lê, vem atrás da família. Uma letra eu risco, atrás.",
+     "effects": {
+      "quest": {
+       "goto": "fim_lisa_irma"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_lisa_pai",
+   "label": "É ali. O homem que você procura.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_lisa"
+     ]
+    },
+    "flag": {
+     "perseguidor_ivo": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Sem nome. Melhor. Eu ia querer quebrar um nome. Uma pedra sem nada... não dá nem para ter raiva dela.",
+     "effects": {
+      "quest": {
+       "goto": "fim_lisa_pai"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_lisa_ninguem",
+   "label": "Não sei quem está ali.",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_lisa"
+     ]
+    },
+    "flag": {
+     "irma_ivo": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Você fechou a cova. Fechou sem saber? Está bem. Não vou insistir com quem cobriu.",
+     "effects": {
+      "quest": {
+       "goto": "fim_lisa_ninguem"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_lisa_murk",
+   "label": "Quem perguntou pela cova?",
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_lisa"
+     ]
+    },
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Uma moça de gola bem cosida. E um homem com duas canecas na mochila. Não se viram ainda. Meu quarto do fundo é um só."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_mem_paz",
+   "label": "E o nó em cima da pedra?",
+   "requires": {
+    "world_flag": {
+     "tadeu_paz": true
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Deixo ali. Já apodreceu uma ponta. Não troco, não é meu."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_mem_corrido",
+   "label": "Ainda falam da pancada?",
+   "requires": {
+    "world_flag": {
+     "ravendell_pancada_tumulo": true
+    },
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Falam. Em cima de um túmulo. Eu digo que ele torceu um braço primeiro, e me respondem que o braço não era um túmulo."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_mem_quebrada",
+   "label": "A pedra quebrada?",
+   "requires": {
+    "world_flag": {
+     "pedra_ivo_quebrada": true
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Fiz outra. Mais baixa. Da estrada não se lê, tem de chegar perto e querer."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_mem_porto",
+   "label": "Alguém voltou a perguntar?",
+   "requires": {
+    "world_flag": {
+     "tadeu_no_porto": true
+    },
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Carroceiro diz que tem um homem no porto perguntando a cada barco. Leva duas canecas. Eu não perguntei por quê."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_mem_ficou",
+   "label": "A moça ainda está aqui?",
+   "requires": {
+    "world_flag": {
+     "rosa_ficou": true
+    },
+    "npc_id": [
+     "ravendell_healer_07_ashel"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Está! Cerze as minhas ataduras melhor que eu. Já falei para comer antes de costurar."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_mem_segue",
+   "label": "E a moça das pedras?",
+   "requires": {
+    "world_flag": {
+     "rosa_segue": true
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Foi. Perguntou se eu tinha certeza das outras pedras. Das outras eu tenho."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_mem_sem",
+   "label": "Quem está na pedra lisa?",
+   "requires": {
+    "world_flag": {
+     "ivo_sem_nome": true
+    },
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ninguém sabe, e é o que me estraga a contagem. São todos os de Ravendell e mais um."
+    }
+   ]
+  }
+ ],
+ "convos": {
+  "fogo_tadeu": {
+   "actor": "tadeu",
+   "nodes": [
+    "cova",
+    "nome",
+    "espera_nome",
+    "espera_inventado",
+    "espera_lisa"
+   ],
+   "when": {
+    "not_world_flag": {
+     "tadeu_sabe": true
+    }
+   },
+   "radius": 140,
+   "visto": 56,
+   "fact": "tadeu_menino",
+   "think": "Um homem sozinho, ensaiando. 'Você cortou. Diz que cortou.' Depois baixinho, 'fui eu que mandei, Nico'. Do lado do fogo, um boné de criança.",
+   "lines": [
+    {
+     "who": "tadeu",
+     "text": "Café eu tenho um só. Caneca, duas. Trouxe duas sem pensar."
+    },
+    {
+     "who": "tadeu",
+     "text": "Você cortou. Diz que cortou."
+    },
+    {
+     "who": "tadeu",
+     "text": "Fui eu que mandei, Nico."
+    }
+   ]
+  }
+ }
+}

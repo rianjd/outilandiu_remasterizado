@@ -1,6 +1,10 @@
 {
   "_": "Partes dos testes. cena = tests/<cena>.tscn; arg = argumento depois do --; pico_mb = pico de memória medido (tools/testes.py atualiza). Smoke: soma das partes = o inteiro (sem --parte). Fora da lista por não serem teste sem janela: Gente (exportador, pede ARQ), DayNight e Ambient (fotos, pedem janela), SaveAntigo (pede uma pasta com saves antigos).",
   "partes": {
+    "mochila": {
+      "cena": "MochilaRegras",
+      "pico_mb": 3500
+    },
     "teclas": {
       "cena": "TeclasRegras",
       "pico_mb": 3500
@@ -100,9 +104,17 @@
     "regras": "Regras",
     "mina": "MinaProva",
     "pedra": "PedraMissao",
+    "rubro": "RubroMissao",
+    "cova": "CovaMissao",
     "curiosidade": "CuriosidadeProva"
   },
   "ligacoes": {
+    "scenes/effects/EterMao.gd": [
+      "mina"
+    ],
+    "scenes/interior/MineLaje.gd": [
+      "mina"
+    ],
     "tests/combate_regras.gd": [
       "combate"
     ],
@@ -179,6 +191,18 @@
     "scenes/ui/AvisoTeclas.gd": [
       "teclas"
     ],
+    "tests/mochila_regras.gd": [
+      "mochila"
+    ],
+    "scenes/ui/EquipmentPanel.gd": [
+      "mochila"
+    ],
+    "scenes/ui/PauseMenu.gd": [
+      "mochila"
+    ],
+    "data/ui/mochila.json": [
+      "mochila"
+    ],
     "tests/teclas_regras.gd": [
       "teclas"
     ],
@@ -206,14 +230,32 @@
     "tests/curiosidade_prova.gd": [
       "curiosidade"
     ],
+    "tests/rubro_missao.gd": [
+      "rubro"
+    ],
+    "tests/cova_missao.gd": [
+      "cova"
+    ],
+    "data/quests/pedra_em_branco_nova.json": [
+      "cova",
+      "dados"
+    ],
+    "data/quests/visita_come_primeiro.json": [
+      "dados",
+      "rubro"
+    ],
     "tests/pedra_missao.gd": [
       "pedra"
     ],
     "scripts/world/Cenario.gd": [
+      "cova",
+      "rubro",
       "pedra"
     ],
     "data/world/cenario.json": [
+      "cova",
       "dados",
+      "rubro",
       "pedra"
     ],
     "data/quests/pedra_em_branco.json": [

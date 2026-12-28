@@ -51,3 +51,4 @@
 - [Direção leve](light-direction.md) — missão indireta, mas com pensamento que se abre no diário, mapa cedo e teclas ensinadas na hora; mina de Brasa = primeira missão e introdução ao Éter
 - [A mina é a régua](mina-is-the-bar.md) — as outras 11 missões iniciais têm de ser do tamanho da mina de Brasa ou melhores, sem pegar leve
 - [Magia só com grimório](magic-only-by-grimoire.md) — só os nascidos do Éter (magos) sabem as básicas sem grimório; missão não ensina feitiço direto
+- [Objetos no chão mesclados](ground-objects-blend.md) — nunca o ícone da mochila no mundo; peça própria deitada, com sombra e tom do lugar

@@ -162,6 +162,30 @@ def fluxo():
             acha("Fluxo: quem ouve não tem resposta", v, "")
 
 
+def chave_repetida():
+    """Junção de versões às vezes deixa o mesmo campo duas vezes: só o último vale, sem aviso"""
+    for raiz, _, arqs in os.walk(ROOT + "/data"):
+        for n in arqs:
+            if n.endswith(".json"):
+                def par(l, onde=os.path.relpath(os.path.join(raiz, n), ROOT)):
+                    for k in {k for k, _ in l if [x for x, _ in l].count(k) > 1}:
+                        acha("campo repetido no mesmo lugar", onde, "%s (%s)" % (k, dict(l).get("id", dict(l).get("title", ""))))
+                    return dict(l)
+                json.load(open(os.path.join(raiz, n), encoding="utf-8"), object_pairs_hook=par)
+
+
+def sem_texto():
+    """Pergunta com várias versões: uma delas tem de servir sempre que o assunto aparece"""
+    def cobre(tem, pede):
+        return all(k in tem and set(v if isinstance(v, list) else [v]) <= set(tem[k] if isinstance(tem[k], list) else [tem[k]]) for k, v in pede.items())
+    for arq in ("assuntos", "fluxo"):
+        for a in le(DLG + "/%s.json" % arq)["assuntos"]:
+            for c in a["camadas"]:
+                tem = {**a.get("base", {"knows": [a["id"]]}), **c.get("requer", {})}
+                if isinstance(c["pergunta"], list) and not any(isinstance(v, str) or cobre(tem, v.get("when", {})) for v in c["pergunta"]):
+                    acha("pergunta pode aparecer sem texto", a["id"], str(tem))
+
+
 def nome_antigo():
     """A magia se chama Éter: "Fluxo" só sobra em id, chave, flag e nota (chaves com _)."""
     def vale(s):
@@ -192,6 +216,8 @@ def nome_antigo():
 def dados():
     lacos()
     fluxo()
+    sem_texto()
+    chave_repetida()
     nome_antigo()
     # a resposta do NPC cabe em todos os jeitos de dizer aquela opção?
     for t, i, o in GERAIS:

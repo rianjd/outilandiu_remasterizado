@@ -9,11 +9,13 @@ Leia só isto e as regras (`MEMORY.md`, `agentes-curtos`, `chat-stays-free`). O 
 ## Estado (28/12, tarde)
 - Commits locais: f8d2f99 e **47f386f** (combate, empurrão, borrão, Ravendell). Envio: o usuário clica em Sync Changes.
 - **Aprovado por ele em 28/12:** 12 frases de Éter e Caos; história, nomes e falas de Forte Rubro; conserto das ruínas e da muralha (sentir na placa dele; se pesar, desfazer); nível do mundo.
-- Commit **ea37411** (níveis, éter, mapa, desenho dos itens). Sem commit no projeto: "Sempre dia" desligado por padrão (`DebugMenu.gd`), `TAREFA_GUARDA_LEMBRA.md`.
-- **Junção `colisoes`/`juntar`** = projeto + troll/espectro + crime por vila + quem participou lembra + relógio andando; bateria final rodando. Passou: `git diff --binary da6981f juntar` no projeto.
-- **Aprovado (15h):** textos da mina (`ficha_mina_eter.md`, branch `mina_eter` da cópia `combate`, com as falas da Sera), avisos de tecla (já em `juntar`), e a **mochila na tecla I**: itens de um lado, equipamento do outro, estilo do diário, com prévia antes do código final. É a etapa 1 de `ITENS_E_FORJA.md` (variações na mochila e no save).
-- Rodando: `codigo` da cova, parte 1 (cópia `forte_rubro`, `cova_jogo`) e `arte` da mina (cópia `combate`). Magia só com grimório (memória `magic-only-by-grimoire`).
-- **Próximo:** `codigo` da cova: cópia `forte_rubro`, branch `cova_jogo` (história, visitantes e arte aprovadas; listas em `ficha_pedra_em_branco.md` e `arte_cova.md`). Dividir em dois agentes: (1) visitantes, interação com `when`, peças no mapa; (2) quarto, feridos, dinheiro, finais no tempo e teste. A branch também tem Forte Rubro ligada: desligar em `_ativas.json` ao levar para o projeto.
+- Commit **2839954** (28/12, 15h): crime por vila, participante lembra, troll e espectro, "+" no diário, avisos de tecla, nível dentro da mina. 5 commits sem envio.
+- **Último commit (28/12, noite):** mochila na tecla I; mina com o Éter; cova de Ravendell nova ligada (`pedra_em_branco_nova`; save que começou a antiga segue nela); consertos (texto "Pressione F" que sobrava, pergunta do Éter sem texto na segunda vida, visitante que ia embora e nascia de novo, grito por guardas só dentro de vila, `na_vila` no contexto).
+- **Igual ao projeto:** cópia `colisoes`, branch `juntar3`. Usar como base das próximas.
+- **Rodando:** (1) `codigo` liga os objetos do chão (aprovados), cópia `forte_rubro`, branch `objetos_chao`. (2) `codigo` itens etapa 1, cópia `ravendell`, branch `itens_1`.
+- **Fila, sem precisar de OK:** `historia`: falas de Éter pedidas por ele (perguntar da "voz no escuro" na segunda vida, moradores comentando que você canalizou: `PlayerLog` `canalizou`), com OK das falas antes de entrar; `arte`: refazer `trouxa` e `caderno_coberto` (mesmos nomes de arquivo).
+- **Espera o OK dele:** história do Forte Rubro (`ficha_rubro_fundo.md`, cópia `combate`, branch `rubro_fundo`, 19 nós e 10 finais). Depois: `arte` (Ossel sentado, tigela com colher) e `codigo` (refazer `tests/rubro_missao.gd`).
+- Junção por `git merge` repete campos no JSON da mina: `check_dialogos.py` agora acusa.
 - **Aprovado (28/12, 14h20):** falas de notícia do crime, falas de `lembranca_de_quem_participou.md`, Brida entrega o mapa, mina ensina o Éter (ver, sentir, usar), `TAREFA_DIRECAO_LEVE.md`, e a história da cova (`ficha_pedra_em_branco.md`, cópia `combate`, branch `cova`, 55682eb). Depois: arte das peças (com prévia) e código (lista no fim da ficha).
 - Save dele `slot_1` (dia 67) sumiu da pasta; cópia em `~/.cache/outilandiu-backup/saves_2812/`.
 - **Cova de Ravendell (`pedra_em_branco`) refeita:** corpo com Ashel e algo escondido no quarto do Murk; a passagem leva a um acampamento na estrada onde está quem perseguia o morto (lutar, conversar ou espiar); a pedra pode ser gravada cedo, com consequência; dias depois chega alguém: nome verdadeiro = perseguidor aperta quem ajudou; inventado = a irmã não o acha e o jogador decide se conta; lisa = os dois perguntam. Texto completo passa por ele antes do código.
@@ -24,6 +26,7 @@ Leia só isto e as regras (`MEMORY.md`, `agentes-curtos`, `chat-stays-free`). O 
 0. **Régua: a mina** (memória `mina-is-the-bar`; mina 11 nós, 4 finais; cova nova 18 e 10). Ordem: (a) `historia`: mina ensina o Éter, mapa da Brida e pensamentos; (b) `arte` e depois `codigo` da cova; (c) `historia`: **aprofundar Forte Rubro**, que tem 6 nós e 2 finais, abaixo da régua (não ligar no projeto antes disso, sem dizer a ele); (d) `codigo`: teclas na hora do uso.
 1. Lote 3 (acima) e Forte Rubro. 2. Missões de Areal e Brisa; fichas de Nerath, Velmora, Maré, Porto do Sal, Limoeiro, Pedrafria e Vale da Lua.
 3. **Itens e forja:** aprovado; seguir as etapas da seção 10 de `docs/systems/ITENS_E_FORJA.md`, uma por agente, a partir da 1 (variação na mochila, no equipado e no save).
+   **Falta grave:** achar ou equipar grimório ainda não ensina feitiço (`GameData.learn_spell` só é chamado pelo menu de testes). Fazer junto da etapa 1 ou 2.
 4. Experiência das missões no ritmo novo (45 de recompensa ficou pouco): propor números. Boato de região perigosa (falas e fato).
 5. Documentos técnicos ainda dizem "Fluxo" (`apoio`); notas internas nos dados também.
 - Gasto medido (mil tokens): 72 a 158 por agente; textos perto de 115, código perto de 150.
@@ -34,4 +37,4 @@ Leia só isto e as regras (`MEMORY.md`, `agentes-curtos`, `chat-stays-free`). O 
 - `conversas` e `memoria` terminam sem erro, mas não contam OK.
 
 ## Cuidados
-Cópias em uso: `combate` (era `testes`), `forte_rubro`, `colisoes`, `conferir` (igual ao projeto), `lote3` (arte já levada para `combate`) e `ravendell` (era `missoes`); o que havia nas duas últimas está no `git stash` delas. Disco com uns 8 GB livres. Rodar Godot sempre por `tools/testes.py`, um por vez. Missão do sapo (`agua_acesa`) fica desligada em `data/quests/_ativas.json`.
+Cópias em uso: `combate` (era `testes`), `forte_rubro`, `colisoes`, `conferir` (igual ao projeto), `lote3` (arte já levada para `combate`) e `ravendell` (era `missoes`); o que havia nas duas últimas está no `git stash` delas. Disco com uns 8 GB livres. Rodar Godot sempre por `tools/testes.py`, um por vez (sem `--help`: roda tudo). Missão do sapo (`agua_acesa`) fica desligada em `data/quests/_ativas.json`.

@@ -216,7 +216,7 @@ offset_bottom = -80.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_type_variation = &"HudLabel"
-text = "Pressione F para interagir"
+text = ""
 horizontal_alignment = 1
 
 [node name="ItemLog" type="VBoxContainer" parent="."]

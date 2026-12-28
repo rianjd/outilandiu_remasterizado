@@ -2724,9 +2724,9 @@
     "semantic_hash": ""
   },
   "TODO.md": {
-    "mtime": 1798466084.5611959,
-    "seen": 1798467784.0295987,
-    "ast_hash": "35c3b85198db66e7a4b1808b12db47f0",
+    "mtime": 1798481113.3999152,
+    "seen": 1798481130.1371486,
+    "ast_hash": "6ddfe471c2e45a146f2e551538e3313a",
     "semantic_hash": ""
   },
   "images/sprites/spells/agua_2.png": {
@@ -2964,9 +2964,9 @@
     "semantic_hash": ""
   },
   "data/world/events.json": {
-    "mtime": 1798470574.6392999,
-    "seen": 1798475849.8535805,
-    "ast_hash": "a8ba2932b97cceaaeb6bf1a499be85bf",
+    "mtime": 1798482357.0284178,
+    "seen": 1798482398.7032902,
+    "ast_hash": "d51ce657bc4746e357152415a9aa0731",
     "semantic_hash": ""
   },
   "data/world/routines.json": {
@@ -3336,9 +3336,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/facts.json": {
-    "mtime": 1798470574.639152,
-    "seen": 1798475849.8511941,
-    "ast_hash": "0af1cd29439554ea9bad189b277d55b7",
+    "mtime": 1798482357.0281448,
+    "seen": 1798482398.7005801,
+    "ast_hash": "7fd97c0d3bb3a6a5bf20b49086f46020",
     "semantic_hash": ""
   },
   "data/dialogue/topics.json": {
@@ -3402,9 +3402,9 @@
     "semantic_hash": ""
   },
   "data/quests/sombras_mina.json": {
-    "mtime": 1798480286.378532,
-    "seen": 1798480525.0651948,
-    "ast_hash": "4176923d2ee90235bbce655df074f3b2",
+    "mtime": 1798482372.3014874,
+    "seen": 1798482398.702742,
+    "ast_hash": "f36c61bb3457668b4a5728d627dd58d0",
     "semantic_hash": ""
   },
   "tools/tiles/biome_textures.py": {
@@ -3480,9 +3480,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_npc_hurt.json": {
-    "mtime": 1797981132.680573,
-    "seen": 1798467784.0238779,
-    "ast_hash": "c9ace217c2fbd2b5d8e1f8a7034e9493",
+    "mtime": 1798482357.0280797,
+    "seen": 1798482398.7000203,
+    "ast_hash": "f5d93aaee556b4211308ed4696903842",
     "semantic_hash": ""
   },
   "data/dialogue/bank_rep_bark.json": {
@@ -3522,9 +3522,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_witness_flee.json": {
-    "mtime": 1797981132.681573,
-    "seen": 1798467784.023915,
-    "ast_hash": "a1edfc8446de7288e00d005141ca0574",
+    "mtime": 1798482357.0281136,
+    "seen": 1798482398.7004774,
+    "ast_hash": "06734174e7c02eb5085529488a5a5a56",
     "semantic_hash": ""
   },
   "docs/prompts/ia_reduzir_npcs.md": {
@@ -7350,15 +7350,15 @@
     "semantic_hash": ""
   },
   "data/quests/_ativas.json": {
-    "mtime": 1798470574.639152,
-    "seen": 1798475849.8529227,
-    "ast_hash": "9b18bc2fe041d8a0820a7d2f77f4239a",
+    "mtime": 1798482357.0281448,
+    "seen": 1798482398.7024612,
+    "ast_hash": "bf98e930f426657f4f63bc31d5ef1744",
     "semantic_hash": ""
   },
   "images/interior/mina_interior.json": {
-    "mtime": 1797972161.5431697,
-    "seen": 1798467784.0241644,
-    "ast_hash": "9180b29494c4bdea50a0fd44d5a604d8",
+    "mtime": 1798481853.044962,
+    "seen": 1798482398.703838,
+    "ast_hash": "3660f248bb0d19adf8e2a7de51a84f7a",
     "semantic_hash": ""
   },
   "docs/GUIA_MISSOES.md": {
@@ -9774,9 +9774,9 @@
     "semantic_hash": ""
   },
   "images/sprites/breath/index.json": {
-    "mtime": 1798480286.3793914,
-    "seen": 1798480525.0783527,
-    "ast_hash": "35913d15d11fe9813b4c85fb4e6161ff",
+    "mtime": 1798482218.136055,
+    "seen": 1798482398.714927,
+    "ast_hash": "9f97944d715a08cb2ae62b86e5e0c7ac",
     "semantic_hash": ""
   },
   "images/sprites/breath/anao.png": {
@@ -12474,9 +12474,9 @@
     "semantic_hash": ""
   },
   "tools/world/mina_dentro.py": {
-    "mtime": 1797972062.1489637,
-    "seen": 1798467784.0295372,
-    "ast_hash": "520eb9d6809bb9e6da97265e636cb8c7",
+    "mtime": 1798481853.0466053,
+    "seen": 1798482398.786506,
+    "ast_hash": "c6393fe211a28a8d1d95a9d9dcf552ca",
     "semantic_hash": ""
   },
   "tools/world/mina_fora.py": {
@@ -14226,9 +14226,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/assuntos.json": {
-    "mtime": 1798470574.6380868,
-    "seen": 1798475849.849793,
-    "ast_hash": "4faad1c84a54409074a2aa54a560651e",
+    "mtime": 1798482357.0264993,
+    "seen": 1798482398.6992323,
+    "ast_hash": "4d06c0991c09edb460d6734081219e9c",
     "semantic_hash": ""
   },
   "data/dialogue/conversa.json": {
@@ -14250,9 +14250,9 @@
     "semantic_hash": ""
   },
   "tools/check_dialogos.py": {
-    "mtime": 1798476717.792803,
-    "seen": 1798476902.5703268,
-    "ast_hash": "635fbffa23849f9e5e901b9b53ab466d",
+    "mtime": 1798482370.9518416,
+    "seen": 1798482398.7838273,
+    "ast_hash": "138a45ead0e4c8c2270d9f66c42a937a",
     "semantic_hash": ""
   },
   "tools/npc_gente.py": {
@@ -14286,21 +14286,21 @@
     "semantic_hash": ""
   },
   "data/dialogue/fluxo.json": {
-    "mtime": 1798476717.7830486,
-    "seen": 1798476902.4898953,
-    "ast_hash": "bc9f4cec9f340491b3a14eba6dc1487e",
+    "mtime": 1798481580.7037034,
+    "seen": 1798482398.7005825,
+    "ast_hash": "8e9913304ea85fe265bb8dafdf0442b8",
     "semantic_hash": ""
   },
   "data/world/descobertas.json": {
-    "mtime": 1798476717.783246,
-    "seen": 1798476902.4924002,
-    "ast_hash": "46cfbe659d0591f15eac57d8466eb936",
+    "mtime": 1798482357.0283785,
+    "seen": 1798482398.7031174,
+    "ast_hash": "a2c759e9257092a3ea9e01a7946f91fb",
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
-    "mtime": 1798467757.1288636,
-    "seen": 1798467784.0294085,
-    "ast_hash": "c8878b2f5e65b60361e8eda623f95d83",
+    "mtime": 1798482357.029773,
+    "seen": 1798482398.7838254,
+    "ast_hash": "79be61cce52df5fdb086e0e09c6ab078",
     "semantic_hash": ""
   },
   "tools/migra_npcs.py": {
@@ -14466,9 +14466,9 @@
     "semantic_hash": ""
   },
   "images/pack/pegadas.json": {
-    "mtime": 1798475069.7746427,
-    "seen": 1798475849.8560178,
-    "ast_hash": "bc82ee5b5402617fb3ad97ffc916e7d3",
+    "mtime": 1798482357.0288906,
+    "seen": 1798482398.705574,
+    "ast_hash": "0fc3e0d3154a08b425812dbc3d881b63",
     "semantic_hash": ""
   },
   "tools/world/pegada.py": {
@@ -14556,15 +14556,15 @@
     "semantic_hash": ""
   },
   "images/interior/room_inn.json": {
-    "mtime": 1798030258.514744,
-    "seen": 1798467784.0241954,
-    "ast_hash": "1747cf7370e7981c2fc5c961651f3407",
+    "mtime": 1798482357.028608,
+    "seen": 1798482398.7042325,
+    "ast_hash": "376571af5829ca03b4b61059ad75344e",
     "semantic_hash": ""
   },
   "images/interior/room_inn_cottage.json": {
-    "mtime": 1798030258.514744,
-    "seen": 1798467784.0241976,
-    "ast_hash": "3e9b9692bc307ec286a55df72eba1705",
+    "mtime": 1798482357.0286763,
+    "seen": 1798482398.7042346,
+    "ast_hash": "7c02a496431afba96380f18b7ce60258",
     "semantic_hash": ""
   },
   "images/interior/room_shop.json": {
@@ -39738,9 +39738,9 @@
     "semantic_hash": ""
   },
   "tests/partes.json": {
-    "mtime": 1798480286.3832676,
-    "seen": 1798480525.1511428,
-    "ast_hash": "4cb6cbdc839dbd97232fedbd6ee5ec42",
+    "mtime": 1798482357.0296528,
+    "seen": 1798482398.7837892,
+    "ast_hash": "d0f8a9e18731e68294fb970948cb4994",
     "semantic_hash": ""
   },
   "tools/indice_codigo.py": {
@@ -39792,9 +39792,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/MEMORY.md": {
-    "mtime": 1798479740.9809299,
-    "seen": 1798480525.1581678,
-    "ast_hash": "cf746ba21335a5722e8d132281e0db54",
+    "mtime": 1798482040.6354935,
+    "seen": 1798482398.7898786,
+    "ast_hash": "2ffb8d310740fc5a5b9901858d7bd0a8",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/agent-models-by-task.md": {
@@ -40110,9 +40110,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/coordenador.md": {
-    "mtime": 1798480278.0928767,
-    "seen": 1798480525.1604552,
-    "ast_hash": "443916eed5b30717cda37e8ea396258f",
+    "mtime": 1798482382.108816,
+    "seen": 1798482398.7921762,
+    "ast_hash": "3219e516798437f6c4ecb080506c3363",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/desempenho.md": {
@@ -40152,9 +40152,9 @@
     "semantic_hash": ""
   },
   "data/world/cenario.json": {
-    "mtime": 1798470574.6392128,
-    "seen": 1798475849.853468,
-    "ast_hash": "6fbddba28719e7f5755786081402cd8d",
+    "mtime": 1798482357.0283124,
+    "seen": 1798482398.7030814,
+    "ast_hash": "c1dd37f85d4fc7f992ce1d275c33e140",
     "semantic_hash": ""
   },
   "images/pack/cova_ravendell.json": {
@@ -40272,9 +40272,9 @@
     "semantic_hash": ""
   },
   "data/ui/teclas.json": {
-    "mtime": 1798480286.3786256,
-    "seen": 1798480525.0653067,
-    "ast_hash": "8e7bbcd96989f345b3de886ae4da6ee9",
+    "mtime": 1798481103.7062247,
+    "seen": 1798481130.0371845,
+    "ast_hash": "4349728b38205ce3f7f05a3c871a4107",
     "semantic_hash": ""
   },
   "images/sprites/espectro.json": {
@@ -40395,6 +40395,216 @@
     "mtime": 1798480286.382343,
     "seen": 1798480525.3076515,
     "ast_hash": "053f62285288789bc01b896abd1ea959",
+    "semantic_hash": ""
+  },
+  "data/ui/mochila.json": {
+    "mtime": 1798481103.706189,
+    "seen": 1798481130.037181,
+    "ast_hash": "5c2de13fda67375dfa63ea16070cd400",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/mochila.md": {
+    "mtime": 1798481103.7062247,
+    "seen": 1798481130.142261,
+    "ast_hash": "76cb4257a1ff0d21ef6b77bbf4bd2420",
+    "semantic_hash": ""
+  },
+  "data/quests/pedra_em_branco_nova.json": {
+    "mtime": 1798482357.028221,
+    "seen": 1798482398.7026381,
+    "ast_hash": "92286b1d2c12be7cf3395147f53f0184",
+    "semantic_hash": ""
+  },
+  "data/quests/visita_come_primeiro.json": {
+    "mtime": 1798482357.0283124,
+    "seen": 1798482398.7027438,
+    "ast_hash": "4783cb077976453f8fb038e72b3066bf",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_laje.json": {
+    "mtime": 1798481853.0449982,
+    "seen": 1798482398.7038403,
+    "ast_hash": "34220085d064dd534c35d9ad89384c89",
+    "semantic_hash": ""
+  },
+  "images/pack/cova_acampamento.json": {
+    "mtime": 1798482357.0286763,
+    "seen": 1798482398.7043023,
+    "ast_hash": "04bf0a8c4e09116d7fb173d8ecf03856",
+    "semantic_hash": ""
+  },
+  "images/pack/roda_rubro.json": {
+    "mtime": 1798482357.0289629,
+    "seen": 1798482398.7093868,
+    "ast_hash": "1bfe6377cbea35098832412db9e05231",
+    "semantic_hash": ""
+  },
+  "images/sprites/fx/eter_mao.json": {
+    "mtime": 1798481853.045153,
+    "seen": 1798482398.7507303,
+    "ast_hash": "56496cf22269533057309b496e85a104",
+    "semantic_hash": ""
+  },
+  "images/sprites/fx/mina_morcego.json": {
+    "mtime": 1798481853.0462058,
+    "seen": 1798482398.750733,
+    "ast_hash": "66c7c75df77df3e8ad6d2c8cc48086a5",
+    "semantic_hash": ""
+  },
+  "tools/sprites/eter_fx.py": {
+    "mtime": 1798481853.0466053,
+    "seen": 1798482398.7844856,
+    "ast_hash": "51a7dc9c275550f7f4d4a9503b06667b",
+    "semantic_hash": ""
+  },
+  "tools/world/mina_eter_previa.py": {
+    "mtime": 1798481853.0466983,
+    "seen": 1798482398.786508,
+    "ast_hash": "b50354e178ec35316f3273e314c178e5",
+    "semantic_hash": ""
+  },
+  "tools/world/mina_laje.py": {
+    "mtime": 1798481853.0467236,
+    "seen": 1798482398.7865434,
+    "ast_hash": "8a192df9c86ff1e1b1251b43f5b27fc0",
+    "semantic_hash": ""
+  },
+  "tools/world/pecas_cova.py": {
+    "mtime": 1798482357.029773,
+    "seen": 1798482398.7869937,
+    "ast_hash": "255245f7eb2358ae430158e4eab42d20",
+    "semantic_hash": ""
+  },
+  "tools/world/pecas_forte_rubro.py": {
+    "mtime": 1798482357.0299258,
+    "seen": 1798482398.7869954,
+    "ast_hash": "6cbe55d16f4dbff32bf22c5e450a1b86",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_MINA_ETER.md": {
+    "mtime": 1798481853.0431528,
+    "seen": 1798482398.7894106,
+    "ast_hash": "a601f326be0b3d9d58ec7acd2d3edba6",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/ground-objects-blend.md": {
+    "mtime": 1798482037.3855605,
+    "seen": 1798482398.790506,
+    "ast_hash": "35fb634a66a13b66deca21f0e2d42aca",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/arte_cova.md": {
+    "mtime": 1798482357.0284178,
+    "seen": 1798482398.7920556,
+    "ast_hash": "fcfb30ec86d333bb233e2d578688c540",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/arte_forte_rubro.md": {
+    "mtime": 1798482357.0285027,
+    "seen": 1798482398.7920582,
+    "ast_hash": "fe43c8587a1adfc4903f2d6194e5e468",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/arte_mina_eter.md": {
+    "mtime": 1798481853.0431528,
+    "seen": 1798482398.7920604,
+    "ast_hash": "40d797faa0944122e98ebcadddf88fdb",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/codigo_mina_eter.md": {
+    "mtime": 1798481853.0442863,
+    "seen": 1798482398.7921004,
+    "ast_hash": "3f49b8310a1a3df714a584f9c374405b",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/ficha_mina_eter.md": {
+    "mtime": 1798481853.0443084,
+    "seen": 1798482398.7923236,
+    "ast_hash": "01eb3302c3f0f6eeea92a5b6d4423422",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/ficha_pedra_em_branco.md": {
+    "mtime": 1798482357.0285327,
+    "seen": 1798482398.7923253,
+    "ast_hash": "75c54fff8cfa20899583a6cc35d0ba32",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/missao_cova.md": {
+    "mtime": 1798482357.0285783,
+    "seen": 1798482398.7925153,
+    "ast_hash": "0afc93ac94ba686e61698ded2308d8bf",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/missao_forte_rubro.md": {
+    "mtime": 1798482357.028608,
+    "seen": 1798482398.7925177,
+    "ast_hash": "5c4b1934f9d811f94d522daae78ae275",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_fio.png": {
+    "mtime": 1798481853.0443084,
+    "seen": 1798482398.8046725,
+    "ast_hash": "5f1dc22ef9d67716e8aae55c63986c09",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_fio_brilho.png": {
+    "mtime": 1798481853.044906,
+    "seen": 1798482398.804675,
+    "ast_hash": "3244ce1842190c6964bac9e2c94095a1",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_laje.png": {
+    "mtime": 1798481853.0450273,
+    "seen": 1798482398.8047118,
+    "ast_hash": "5b5ba25b51f58f5ab7ea9fad0fccc8df",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_laje_brilho.png": {
+    "mtime": 1798481853.0450861,
+    "seen": 1798482398.8047168,
+    "ast_hash": "77949ac0606a1e9b0543cfedc1cb3e07",
+    "semantic_hash": ""
+  },
+  "images/pack/cova_acampamento.png": {
+    "mtime": 1798482357.0287452,
+    "seen": 1798482398.81344,
+    "ast_hash": "61123971d197b47217bdf8a1251f00d6",
+    "semantic_hash": ""
+  },
+  "images/pack/cova_acampamento_night.png": {
+    "mtime": 1798482357.0288286,
+    "seen": 1798482398.8134422,
+    "ast_hash": "63080d42659f66aff1fe8f8f044abc89",
+    "semantic_hash": ""
+  },
+  "images/pack/roda_rubro.png": {
+    "mtime": 1798482357.028995,
+    "seen": 1798482398.8210762,
+    "ast_hash": "73d23366934f4c67889a7ba414467506",
+    "semantic_hash": ""
+  },
+  "images/pack/roda_rubro_night.png": {
+    "mtime": 1798482357.0290608,
+    "seen": 1798482398.8210795,
+    "ast_hash": "5f6664fc0ebc7a67125ee2f5809ef0d5",
+    "semantic_hash": ""
+  },
+  "images/sprites/fx/eter_mao.png": {
+    "mtime": 1798481853.045153,
+    "seen": 1798482398.8995397,
+    "ast_hash": "5d89f16ddaa5594b5153ce7c8dcc567d",
+    "semantic_hash": ""
+  },
+  "images/sprites/fx/mina_morcego.png": {
+    "mtime": 1798481853.0462315,
+    "seen": 1798482398.8995435,
+    "ast_hash": "52fe15a9d0ff7d2ee26e17ed4985a96c",
+    "semantic_hash": ""
+  },
+  "images/sprites/fx/mina_morcego_brilho.png": {
+    "mtime": 1798481853.0462844,
+    "seen": 1798482398.899546,
+    "ast_hash": "bff722651577b9c3b2e3f5a75136203f",
     "semantic_hash": ""
   }
 }

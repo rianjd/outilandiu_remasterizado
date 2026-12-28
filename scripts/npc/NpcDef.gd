@@ -48,6 +48,7 @@ var building: String = ""        # casa onde mora (world.json villages.<v>.build
 var work_building: String = ""   # loja/forja/estalagem/clínica onde trabalha (entra pela porta)
 var shop: String = ""            # tipo da loja (ShopConfig.SHOPS); "" = a do papel
 var stall: bool = false          # atende numa barraca na rua: trabalha no ponto exato
+var assento := Vector2.INF         # lugar certo no chão, sem rotina (visita de missão)
 var work_loc: String = ""        # location da rotina que acontece dentro dela (ex. "market")
 
 static func from_dict(d: Dictionary) -> NpcDef:

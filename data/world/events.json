@@ -22,7 +22,11 @@
     {"id":"hero_helped","weight":5,"biomes":["grass","snow","desert","swamp"],"roles":["villager"],"place":"village","tags":{"event":"npc_helped","tone":"positive"}}
   ],
   "visitantes": [
-    {"vila":"ravendell","species":"brennan","flags":["carroceiro_ravendell"],"when":{"not_knows":["passageiro_sumido"]}}
+    {"vila":"ravendell","species":"brennan","flags":["carroceiro_ravendell"],"when":{"not_knows":["passageiro_sumido"]}},
+    {"id":"sangue_visita_ossel","vila":"sangue","missao":"visita_come_primeiro","nome":"Ossel","species":"vultari","sex":"m","age":72,"role":"visitante","role_label":"Forasteiro","flags":["velho_da_roda"],"liga":["velho_na_roda"],"at":"sangue","off":[50,134]},
+    {"vila":"ravendell","species":"human","missao":"pedra_em_branco_nova","id":"visit_tadeu","nome":"Tadeu Farias","sex":"m","age":44,"look":{"hair":[0.4,0.4,0.42],"hair_style":"curto","outfit":""},"at":"ravendell","off":[-1388,600],"flags":["perseguidor_ivo"],"cai":{"world_flag":{"tadeu_ferido":true}},"when":{"quest_node":{"pedra_em_branco_nova":["cova","nome","espera_nome","espera_inventado","espera_lisa"]},"not_world_flag":{"tadeu_ferido":true,"tadeu_enganado":true}}},
+    {"vila":"ravendell","species":"human","missao":"pedra_em_branco_nova","id":"visit_tadeu_cova","nome":"Tadeu Farias","sex":"m","age":44,"look":{"hair":[0.4,0.4,0.42],"hair_style":"curto","outfit":""},"at":"ravendell","off":[-870,-240],"flags":["perseguidor_ivo"],"cai":{"world_flag":{"tadeu_ferido":true}},"when":{"quest_node":{"pedra_em_branco_nova":["chega_nome","chega_lisa"]},"not_world_flag":{"tadeu_ferido":true,"tadeu_enganado":true}}},
+    {"vila":"ravendell","species":"human","missao":"pedra_em_branco_nova","id":"visit_rosa","nome":"Rosa Sarmento","sex":"f","age":19,"look":{"hair":[0.45,0.38,0.22],"hair_style":"longo","outfit":"tunica"},"at":"ravendell","off":[-840,-200],"flags":["irma_ivo"],"when":{"quest_node":{"pedra_em_branco_nova":["chega_inventado","chega_lisa"]}}}
   ],
   "offline_sim": {
     "max_events_per_day": 2,

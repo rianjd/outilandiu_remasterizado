@@ -50,6 +50,7 @@ func setup(w: Node, mgr: Node, p: Node) -> void:
 	if d is Dictionary:
 		events = d.get("events", [])
 		visitantes = d.get("visitantes", [])
+		WorldPlaces.resolve(visitantes)     # quem tem "at"+"off" ganha x e y
 		var o = d.get("offline_sim", {})
 		if o is Dictionary:
 			cfg.merge(o, true)
@@ -59,6 +60,7 @@ func _process(delta: float) -> void:
 	if _t < POLL or events.is_empty() or npcs == null or not npcs.loaded:
 		return
 	_t = 0.0
+	_garantidos()
 	var inside: bool = world.has_method("is_in_interior") and world.is_in_interior()
 	var vid := _here if inside else str(npcs.village_at(player.global_position))
 	var arrived := vid != _here
@@ -213,7 +215,8 @@ func _injured_recently(id: String, day: int) -> bool:
 
 func _protected(d: NpcDef) -> bool:
 	var prot: Array = cfg.get("protected_roles", [])
-	return d.role == "leader" or d.role in prot or npcs.is_quest_essential(d.id)
+	return d.role == "leader" or d.role in prot or npcs.is_quest_essential(d.id) \
+		or GameData.world_actors.get(d.id, {}).has("missao")      # visita de missão: evento não mata
 
 func _add_visitor(vid: String, day: int, rng: RandomNumberGenerator) -> Dictionary:
 	var v: Dictionary = npcs.villages[vid]
@@ -230,19 +233,82 @@ func _add_visitor(vid: String, day: int, rng: RandomNumberGenerator) -> Dictiona
 		"def": {"display_name": nm, "species": str(certo.get("species", tpl.species)), "sex": sex, "age": rng.randi_range(20, 55),
 			"role": "villager", "role_label": "Forasteira" if sex == "f" else "Forasteiro",
 			"values": ["a estrada"], "knowledge": ["travel_news"]}}
+	_entra(id, e, certo.get("flags", []))
+	return {"visitor": id, "visitor_name": nm}
+
+func _entra(id: String, e: Dictionary, flags: Array) -> void:
 	GameData.world_actors[id] = e
 	npcs.add_world_actor(id, e)
-	if certo.has("flags"):
+	if not flags.is_empty():
 		var st: NpcState = npcs.state(id)
-		for f in certo.flags:
+		for f in flags:
 			st.flags[str(f)] = true
 		npcs.commit(st)
-	return {"visitor": id, "visitor_name": nm}
+
+# Visita de missão ("missao" em events.json "visitantes"): sem sorteio e várias ao mesmo tempo.
+# Está na vila, sentada em at+off, enquanto a missão pode acontecer e o "when" passa; "liga" são as
+# world_flags que valem com ela ali, viva. Acabada a missão (ou morta), fica até o dia virar.
+# "cai": condição em que ela vai embora caindo (apanhou).
+func _garantidos() -> void:
+	for c in visitantes:
+		if not c.has("missao") or not npcs.villages.has(str(c.vila)):
+			continue
+		var id := str(c.id)
+		var qid := str(c.missao)
+		var today: int = npcs.day_number()
+		var vivo := bool(GameData.npc_states.get(id, {}).get("alive", true))
+		var quer := QuestDB.all().has(qid) and QuestRules.status(qid) in ["none", "active"] \
+			and DialogueRules.check(c.get("when", {}), {"world_flags": GameData.world_flags, "knows": GameData.knows})
+		var e: Dictionary = GameData.world_actors.get(id, {})
+		if quer and vivo:
+			if e.is_empty():
+				_chega(id, c, today)
+			else:
+				e.until = today
+		elif not e.is_empty() and (today > int(e.until) or not DialogueRules.check(c.get("when", {}), {"world_flags": GameData.world_flags, "knows": GameData.knows})):
+			var n = npcs.npcs.get(id)
+			if is_instance_valid(n):
+				if n.talking:
+					continue      # acaba de falar antes de ir
+				# "cai": quem sai por isto apanhou; fica caído onde estava até o corpo sumir
+				if n.visible and c.has("cai") and DialogueRules.check(c.cai, {"world_flags": GameData.world_flags}):
+					Queda.cai(n, n.body_id, n.direction, true)
+			GameData.world_actors.erase(id)
+			npcs.remove_world_actor(id)
+		_liga(qid, c.get("liga", []), vivo and GameData.world_actors.has(id))
+
+func _chega(id: String, c: Dictionary, day: int) -> void:
+	var tpls: Array = npcs.villages[str(c.vila)].npcs.filter(func(d): return d.role == "villager" and not GameData.world_actors.has(d.id))
+	if tpls.is_empty():
+		return
+	var sex := str(c.get("sex", "m"))
+	_entra(id, {"kind": "visitor", "missao": str(c.missao), "village": str(c.vila), "day": day, "until": day,
+		"template": tpls[0].id, "x": float(c.x), "y": float(c.y),
+		"def": {"display_name": str(c.nome), "species": str(c.species), "sex": sex, "age": int(c.age),
+			"role": str(c.get("role", "villager")), "role_label": str(c.get("role_label", "Forasteira" if sex == "f" else "Forasteiro")),
+			"values": ["a estrada"], "knowledge": ["travel_news"], "look": c.get("look", {})}}, c.get("flags", []))
+	WorldMemory.record("world_event", {"event": "stranger_arrived", "tag": "stranger_arrived", "visitor": id, "visitor_name": str(c.nome)},
+		npcs.villages[str(c.vila)].center, day, npcs.hour())
+
+func _liga(qid: String, flags: Array, on: bool) -> void:
+	var mudou := false
+	for f in flags:
+		if GameData.world_flags.has(str(f)) == on:
+			continue
+		mudou = true
+		if on:
+			GameData.world_flags[str(f)] = true
+		else:
+			GameData.world_flags.erase(str(f))
+	if mudou and npcs.quests:
+		npcs.quests.changed.emit(qid)
 
 # A entrada de "visitantes" desta vila cujo "when" passa; {} = forasteiro qualquer.
 # Um de cada vez: com ele ainda na vila, o próximo é qualquer um.
 func _quem_vem(vid: String) -> Dictionary:
 	for c in visitantes:
+		if c.has("missao"):
+			continue
 		var aqui := GameData.world_actors.values().any(func(a): return str(a.get("village", "")) == vid and a.get("def", {}).get("species") == c.species)
 		if c.vila == vid and not aqui and DialogueRules.check(c.get("when", {}), {"knows": GameData.knows}):
 			return c
@@ -260,7 +326,7 @@ func _add_baby(vid: String, day: int, rng: RandomNumberGenerator, parent: NpcDef
 func _prune_actors(vid: String, day: int) -> void:
 	for id in GameData.world_actors.keys():
 		var e: Dictionary = GameData.world_actors[id]
-		if str(e.get("village", "")) == vid and str(e.get("kind", "")) == "visitor" and int(e.get("until", 0)) < day:
+		if str(e.get("village", "")) == vid and str(e.get("kind", "")) == "visitor" and int(e.get("until", 0)) < day and not e.has("missao"):
 			GameData.world_actors.erase(id)
 			npcs.remove_world_actor(str(id))
 

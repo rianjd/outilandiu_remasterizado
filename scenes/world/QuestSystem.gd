@@ -74,10 +74,14 @@ func active_ids() -> Array:
 
 # Missões que ainda podem acontecer: ativas ou por começar
 func pending_ids() -> Array:
-	return QuestDB.all().keys().filter(func(q): return status(q) in ["active", "none"])
+	return QuestDB.all().keys().filter(func(q): return status(q) == "active" or status(q) == "none" and not substituida(q))
 
 # Missões oferecidas pelo mesmo líder formam uma sequência. A ordem das
 # definições em QuestDB é a ordem narrativa usada pelas conversas.
+# "substitui": id antigo. Quem já começou a antiga (o save guarda) não recomeça na nova
+func substituida(qid: String) -> bool:
+	return GameData.quests.has(str(QuestDB.get_quest(qid).get("substitui", "")))
+
 func can_start_in_order(qid: String) -> bool:
 	var target := QuestDB.get_quest(qid)
 	var target_leader := str(target.get("actors", {}).get("leader", {}).get("npc", ""))
@@ -171,7 +175,7 @@ func check_triggers() -> void:
 		var trigs = q.get("triggers", [])
 		if not (trigs is Array) or trigs.is_empty():
 			continue
-		if status(str(qid)) != "none":
+		if status(str(qid)) != "none" or substituida(str(qid)):
 			continue
 		for tr in trigs:
 			if not tr is Dictionary:
@@ -195,7 +199,7 @@ func _in_reach(spec) -> bool:
 
 func start(qid: String, npc: VillagerNpc = null, node := "", opts: Dictionary = {}) -> bool:
 	var q := QuestDB.get_quest(qid)
-	if q.is_empty() or status(qid) == "active":
+	if q.is_empty() or status(qid) == "active" or substituida(qid):
 		return false
 	if npc != null and not can_start_in_order(qid):
 		return false
@@ -526,9 +530,10 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 		if one.has("money") and player:
 			# número ou "var:preco" (valor combinado na conversa)
 			var m := int(st.get("vars", {}).get(str(one.money).substr(4), 0)) if str(one.money).begins_with("var:") else int(one.money)
+			m = maxi(m, -player.money)      # quem paga sem ter, paga o que tem: nunca fica devendo
 			if m != 0:
 				player.money += m
-				_toast("+%d moedas" % m)
+				_toast("%+d moedas" % m)
 		if one.has("xp") and player and player.has_method("gain_xp"):
 			player.gain_xp(int(one.xp))
 		if one.has("learn") and npcs:
@@ -540,6 +545,15 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 			if one.get(key) is Dictionary and npcs and not st.is_empty():
 				for actor in one[key]:
 					_actor_delta(qid, str(actor), key, int(one[key][actor]))
+		# "wound": {ator: {"health": 0..1, "hours": h}}: fica ferido de verdade
+		if one.get("wound") is Dictionary and npcs and not st.is_empty():
+			for actor in one.wound:
+				var w: Dictionary = one.wound[actor]
+				npcs.wound(actor_id(qid, str(actor)), float(w.get("health", 0.5)), float(w.get("hours", 24)))
+		# "crime": {"reason", "witness": ator, "victim": ator}: o que o jogador fez chega à vila da testemunha
+		if one.get("crime") is Dictionary and npcs and not st.is_empty():
+			var cr: Dictionary = one.crime
+			npcs.denuncia(str(cr.get("reason", "hit_npc")), actor_id(qid, str(cr.get("witness", ""))), actor_id(qid, str(cr.get("victim", ""))))
 		if one.get("spawn") is Array and not st.is_empty():
 			_spawn(qid, one.spawn)
 		if one.get("spawn_enemy") is Array and not st.is_empty():
@@ -1082,16 +1096,28 @@ func _update_convos(dt: float) -> void:
 			if cid == "" or not q.get("convos", {}).has(cid) or not _sched_live(qid, e, h):
 				continue
 			_run_convo(qid, cid, q.convos[cid], e, dt)
+		# conversa sem agenda (tem "actor"): onde ele já está; sem "with", fala sozinho
+		var all: Dictionary = q.get("convos", {})
+		for cid in all:
+			var c: Dictionary = all[cid]
+			if c.has("actor") and _sched_live(qid, c, h) and DialogueRules.check(c.get("when", {}), env_for(qid)):
+				_run_convo(qid, str(cid), c, c, dt)
 
 func _run_convo(qid: String, cid: String, c: Dictionary, e: Dictionary, dt: float) -> void:
 	var key := qid + ":" + cid
 	var a: VillagerNpc = npcs.npcs.get(actor_id(qid, str(e.get("actor", ""))))
-	var b: VillagerNpc = npcs.npcs.get(actor_id(qid, str(e.get("with", ""))))
+	var b: VillagerNpc = npcs.npcs.get(actor_id(qid, str(e.get("with", e.get("actor", "")))))
 	var r: Dictionary = _convo_run.get(key, {"i": 0, "t": 0.0, "heard": 0, "pause": 0.0})
 	_convo_run[key] = r
 	if not is_instance_valid(a) or not is_instance_valid(b) or a.inside or b.inside \
 			or a.talking or b.talking or not a._path.is_empty() or not b._path.is_empty() \
 			or a.global_position.distance_to(b.global_position) > 90.0 or npcs.spotted_in_block(a) or npcs.spotted_in_block(b):
+		return
+	# chegou perto demais: ele percebe, para de falar e a rodada não conta
+	if player.global_position.distance_to(a.global_position) < float(c.get("visto", 0.0)):
+		r.i = 0
+		r.heard = 0
+		r.t = 0.0
 		return
 	if r.pause > 0.0:
 		r.pause -= dt
@@ -1112,8 +1138,9 @@ func _run_convo(qid: String, cid: String, c: Dictionary, e: Dictionary, dt: floa
 	var who: VillagerNpc = a if actor_id(qid, str(ln.get("who", ""))) == a.def.id else b
 	var other: VillagerNpc = b if who == a else a
 	var text := fill(qid, str(ln.get("text", "")))
-	who.face_at(other.global_position)
-	other.face_at(who.global_position)
+	if other != who:
+		who.face_at(other.global_position)
+		other.face_at(who.global_position)
 	who.say(text, SpeechBubble.read_time(text))
 	if player.global_position.distance_to(who.global_position) <= float(c.get("radius", 150)):
 		r.heard += 1
@@ -1129,6 +1156,8 @@ func _overheard(qid: String, cid: String, c: Dictionary) -> void:
 	if c.has("fact") and npcs:
 		npcs.learn(str(c.fact))
 	PlayerLog.add("overheard", {"ref": cid, "quest": qid})
+	if c.has("think") and player.has_method("think"):
+		Caption.after(player.think.bind(fill(qid, str(c.think))))
 	if c.has("effects"):
 		apply(c.effects, null, qid)
 

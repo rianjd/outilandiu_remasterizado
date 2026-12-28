@@ -11,7 +11,8 @@ const TITLE_SCENE := "res://scenes/ui/TitleScreen.tscn"
 @onready var save_button: Button       = %SaveButton
 
 var player: Player
-var equipment: EquipmentPanel
+var equipment: EquipmentPanel   # a mochila
+var _direta := false             # aberta pela tecla I: fechar volta ao jogo
 
 func _ready() -> void:
 	visible = false
@@ -23,14 +24,25 @@ func _ready() -> void:
 	equipment = EquipmentPanel.new()
 	equipment.visible = false
 	options.get_parent().add_child(equipment)
-	equipment.closed.connect(_show_menu)
+	equipment.closed.connect(_fecha_mochila)
 	%EquipButton.pressed.connect(_show_equipment)
 
 func setup(p: Player) -> void:
 	player = p
 	equipment.player = p
+	p.health_changed.connect(func(_v, _m):   # a poção cura um instante depois do clique
+		if equipment.visible:
+			equipment.refresh())
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == EquipmentPanel.KEY:
+		if equipment.visible:
+			get_viewport().set_input_as_handled()
+			_fecha_mochila()
+		elif _pode_abrir_mochila():
+			get_viewport().set_input_as_handled()
+			abre_mochila()
+		return
 	if not event.is_action_pressed("pause"):
 		return
 	if Transition._busy:
@@ -38,7 +50,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if not visible:
 		open()
-	elif options.visible or equipment.visible:
+	elif equipment.visible:
+		_fecha_mochila()
+	elif options.visible:
 		_show_menu()
 	else:
 		close()
@@ -54,7 +68,27 @@ func open() -> void:
 	info_label.text = "%s  ·  %s de jogo" % [GameData.player_name, SaveManager.format_playtime(GameData.playtime)]
 	_show_menu()
 
+# outro menu (diário, mapa, loja, pausa) pausa a árvore; a conversa não
+func _pode_abrir_mochila() -> bool:
+	return player != null and not player.is_dead and not get_tree().paused and not Transition._busy \
+		and SpeechBubble.focus.is_empty() \
+		and not get_tree().get_nodes_in_group("dialogue_box").any(func(d): return d.is_open())
+
+func abre_mochila() -> void:
+	_direta = true
+	get_tree().paused = true
+	visible = true
+	_show_equipment()
+
+func _fecha_mochila() -> void:
+	if _direta:
+		close()
+	else:
+		_show_menu()
+
 func close() -> void:
+	_direta = false
+	equipment.visible = false
 	visible = false
 	get_tree().paused = false
 

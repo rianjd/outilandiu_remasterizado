@@ -55,7 +55,7 @@ func _init(manager: NpcManager, topicos: DialogueTopics) -> void:
 	povos = DialoguePovos.new(self, topicos)
 	recados = DialogueRecados.new(self)
 	heranca = DialogueHeranca.new(self)
-	_fatos_de(QuestDB.all().values())
+	_fatos_de(QuestDB.todas())
 
 # Junta os fatos citados em condições e efeitos das missões
 func _fatos_de(o) -> void:

@@ -40,7 +40,10 @@
     {
       "reach": {
         "at": "mina_velha",
-        "off": [0, 48],
+        "off": [
+          0,
+          48
+        ],
         "radius": 200
       },
       "node": "mina_encontrada",
@@ -50,7 +53,10 @@
   "places": {
     "mina": {
       "at": "mina_velha",
-      "off": [0, 38]
+      "off": [
+        0,
+        38
+      ]
     }
   },
   "facts": [
@@ -60,7 +66,10 @@
       "text": "A mina velha era parte de uma rota antiga entre o rio e o porto. Osvaldo reabriu a passagem para levar carga longe das estradas vigiadas, e o que ele carrega está sujando o rio.",
       "map": {
         "at": "mina_velha",
-        "off": [0, 38]
+        "off": [
+          0,
+          38
+        ]
       }
     }
   ],
@@ -108,16 +117,18 @@
           },
           "to": "investigar_mina"
         }
+      ],
+      "pensamentos": [
+        {
+          "when": {},
+          "text": "Marca nova numa mina que dizem largada. Posso olhar a porta de perto, ou perguntar pra Brida, da guarda."
+        }
       ]
     },
     "ouvir_brida": {
       "title": "A luz azul",
       "text": "Brida comentou que Tomé viu uma luz azul na mina velha, ao norte da vila, subindo o morro. E que Osvaldo anda fechando a loja cedo demais.",
       "done_text": "Fui ver a mina velha com meus próprios olhos.",
-      "pensamentos": [
-        {"when": {"quest_not_obj": {"sombras_mina": ["osvaldo"]}}, "text": "Ela falou do Osvaldo e da loja que fecha cedo. Eu devia passar lá antes de escurecer."},
-        {"when": {"quest_not_obj": {"sombras_mina": ["tome"]}}, "text": "Quem viu a luz foi o Tomé. Ele deve estar na roça a essa hora."}
-      ],
       "objectives": [
         {
           "id": "mina",
@@ -126,7 +137,13 @@
           "radius": 170,
           "optional": true,
           "show": true,
-          "text": "Ver a mina velha {dir:mina}"
+          "text": "Ver a mina velha {dir:mina}",
+          "pensamentos": [
+            {
+              "when": {},
+              "text": "Ao norte da vila, morro acima. Pra olhar o chão, nem preciso esperar a noite."
+            }
+          ]
         },
         {
           "id": "tome",
@@ -157,22 +174,54 @@
           },
           "to": "investigar_mina"
         }
+      ],
+      "pensamentos": [
+        {
+          "when": {
+            "obj_not_done": [
+              "osvaldo"
+            ],
+            "not_knows": [
+              "osvaldo_desconversou"
+            ]
+          },
+          "text": "Ela falou do Osvaldo e da loja que fecha cedo. Eu devia passar lá antes de escurecer."
+        },
+        {
+          "when": {
+            "obj_not_done": [
+              "tome"
+            ],
+            "not_knows": [
+              "passagem_mina_rio"
+            ]
+          },
+          "text": "Quem viu a luz foi o Tomé. De dia ele vive na roça."
+        },
+        {
+          "when": {},
+          "text": "Já ouvi os dois. Falta ver a mina com meus olhos, subindo o morro ao norte."
+        }
       ]
     },
     "investigar_mina": {
       "title": "Quem usa a mina?",
       "text": "As marcas no chão da mina são de ontem. Alguém vem aqui. Se for de noite, talvez eu consiga ver quem é. E se o Osvaldo some de noite, a casa dele fica vazia...",
       "done_text": "Já sei que a mina não está abandonada, e sei quem anda por lá.",
-      "pensamentos": [
-        {"text": "As marcas são de ontem. Quem vem aqui não vem de dia."}
-      ],
       "objectives": [
         {
           "id": "entender",
           "type": "var",
           "var": "suspeita",
           "min": 4,
-          "text": "Descobrir quem usa a mina"
+          "text": "Descobrir quem usa a mina",
+          "pensamentos": [
+            {
+              "when": {},
+              "text": "Ainda não sei quem é. De noite, lá em cima e sem barulho, eu descubro."
+            }
+          ],
+          "place": "mina"
         },
         {
           "id": "tome",
@@ -271,7 +320,10 @@
             "kind": "note",
             "label": "Ler",
             "at": "mina_velha",
-            "off": [-46, 46],
+            "off": [
+              -46,
+              46
+            ],
             "title": "Bilhete entre as pedras",
             "text": "NÃO ENTRAR.\n\nA guarda não sabe da passagem. Se a luz voltar, é porque alguém mexeu no selo.\n\nO., deixe a carga do lado de dentro. L. busca depois das nove.",
             "fact": "leu_bilhete_mina",
@@ -299,7 +351,53 @@
             "icon": "livro"
           }
         ]
-      }
+      },
+      "pensamentos": [
+        {
+          "when": {
+            "obj_done": [
+              "flagrante"
+            ]
+          },
+          "text": "O Osvaldo me viu. Se ele tem o que esconder, vai se apressar."
+        },
+        {
+          "when": {
+            "obj_done": [
+              "ler_bilhete"
+            ]
+          },
+          "text": "O bilhete fala em depois das nove. É a essa hora que eu tenho que estar lá em cima, quieto."
+        },
+        {
+          "when": {
+            "obj_done": [
+              "notar_luz"
+            ]
+          },
+          "text": "A luz eu já vi. Falta ver quem anda perto dela."
+        },
+        {
+          "when": {
+            "obj_done": [
+              "portao"
+            ]
+          },
+          "text": "Corrente presa por dentro. Quem usa a mina vem escondido, então eu volto depois que escurecer."
+        },
+        {
+          "when": {
+            "knows": [
+              "osvaldo_desconversou"
+            ]
+          },
+          "text": "O Osvaldo desconversou. Se de noite a casa dele fica vazia, ele está em algum lugar, e eu quero ver onde."
+        },
+        {
+          "when": {},
+          "text": "As marcas são de ontem. Quem vem aqui não vem de dia."
+        }
+      ]
     },
     "combate_mina": {
       "title": "Os guardiões da passagem",
@@ -546,7 +644,8 @@
             "tags": [
               "monolito",
               "fluxo"
-            ]
+            ],
+            "think": "Entrou pela palma e subiu o braço, quente e depois gelado. Tirei a mão, e um pouco ficou."
           }
         ]
       },
@@ -581,7 +680,13 @@
           "type": "event",
           "event": "read_note",
           "ref": "livro_caixa",
-          "text": "Descobrir o que a mina esconde"
+          "text": "Descobrir o que a mina esconde",
+          "pensamentos": [
+            {
+              "when": {},
+              "text": "Goblin não guarda caixa à toa. Onde eles estiverem em bando, é ali."
+            }
+          ]
         }
       ],
       "watch": [
@@ -596,6 +701,20 @@
         {
           "to": "passagem_mina"
         }
+      ],
+      "pensamentos": [
+        {
+          "when": {
+            "obj_not_done": [
+              "abrir_portao"
+            ]
+          },
+          "text": "Pra ver lá dentro tenho que passar da porta. A corrente é nova, mas com força ela cede."
+        },
+        {
+          "when": {},
+          "text": "O que escondem deve estar bem no fundo. Caixa não anda sozinha."
+        }
       ]
     },
     "passagem_mina": {
@@ -609,9 +728,9 @@
             "kind": "note",
             "label": "Seguir o corredor",
             "title": "O corredor antigo",
-            "text": "O corredor é estreito e baixo. Nas paredes, marcas de picareta antigas e trilhos enferrujados. Isto nunca foi só uma mina: era uma rota de carga, do rio até o porto, de antes da estrada nova.\n\nNo fundo, uma laje de pedra entalhada, rachada ao meio. É dela que sai a luz azul. Alguém alargou a rachadura para passar carroça.\n\nPor baixo da laje corre um fio de água escura. Ela segue pelo corredor e sai lá fora, direto no rio.\n\nO selo do bilhete. A luz. O rio sujo. É tudo a mesma coisa.",
+            "text": "O corredor é estreito e baixo. Nas paredes, marcas de picareta antigas e trilhos enferrujados. Isto nunca foi só uma mina: era uma rota de carga, do rio até o porto, de antes da estrada nova.\n\nNo fundo, uma laje de pedra entalhada, rachada ao meio. É dela que sai a luz azul. Alguém alargou a rachadura para passar carroça.\n\nPor baixo da laje corre um fio de água escura. Ela segue pelo corredor e sai lá fora, direto no rio.\n\nO selo do bilhete. A luz. O rio sujo. É tudo a mesma coisa.\n\nUm morcego, de asa molhada, se arrasta até o fio d'água e bebe. A luz sobe pela rachadura e passa por ele. O bicho incha, solta fumaça preta pelo couro e abre os olhos, azuis. Sai voando torto, batendo na parede, como se não soubesse mais o que é.",
             "fact": "mina_sombra",
-            "think": "Agora entendi. Preciso contar isso pra Brida.",
+            "think": "Ele bebeu, a luz passou, e virou outra coisa. É isso que vai pro rio... a Brida precisa saber.",
             "building": "mina_velha",
             "spot": "corredor"
           }
@@ -623,7 +742,13 @@
           "type": "event",
           "event": "read_note",
           "ref": "corredor",
-          "text": "Ver de onde vem a luz azul"
+          "text": "Ver de onde vem a luz azul",
+          "pensamentos": [
+            {
+              "when": {},
+              "text": "Passo a ponte, sigo pro leste e desço com os trilhos."
+            }
+          ]
         }
       ],
       "watch": [
@@ -638,6 +763,12 @@
         {
           "to": "decidir_mina"
         }
+      ],
+      "pensamentos": [
+        {
+          "when": {},
+          "text": "Se a carga sai por outro lado, é de lá que a luz vem."
+        }
       ]
     },
     "decidir_mina": {
@@ -648,7 +779,14 @@
         {
           "id": "decidir",
           "type": "manual",
-          "text": "Decidir o que fazer com o que sei"
+          "text": "Decidir o que fazer com o que sei",
+          "pensamentos": [
+            {
+              "when": {},
+              "text": "Dá pra fechar sem alarde ou contar tudo pro prefeito. Quero ouvir a Brida antes."
+            }
+          ],
+          "actor": "guarda"
         }
       ],
       "watch": [
@@ -657,6 +795,12 @@
             "node_hours_min": 240
           },
           "to": "mina_abandonada"
+        }
+      ],
+      "pensamentos": [
+        {
+          "when": {},
+          "text": "A Brida tem que ouvir isso primeiro. O Doran é quem manda na vila, e a prova está comigo."
         }
       ]
     },
@@ -670,10 +814,10 @@
             "id": "selar_portao",
             "place": "mina",
             "label": "Fechar a porta de pedra",
-            "anim": "chop",
+            "eter": "porta",
             "time": 3.0,
-            "toast": "A porta de pedra desce e trava a passagem.",
-            "think": "Pronto. A luz azul ficou do lado de dentro, pra sempre.",
+            "toast": "A porta de pedra emperra no meio. Um clarão azul sai da sua mão, e ela desce.",
+            "think": "Empurrei sem força nenhuma sobrando. Alguma coisa subiu do chão, passou pelo braço e saiu pela mão.",
             "effects": {
               "world_flag": {
                 "mina_portao_aberto": false
@@ -693,6 +837,12 @@
       "next": [
         {
           "to": "mina_selada"
+        }
+      ],
+      "pensamentos": [
+        {
+          "when": {},
+          "text": "Os guardas esperam na entrada da mina. A porta quem desce sou eu."
         }
       ]
     },
@@ -722,10 +872,54 @@
         }
       }
     },
+    "fechar_doran": {
+      "title": "A laje rachada",
+      "text": "Doran mandou a guarda fechar a passagem e tirar o Osvaldo dos negócios da vila. As cunhas não pegam na laje rachada, no fim do corredor: a luz empurra de volta. Disseram que quem sabe o caminho sou eu.",
+      "done_text": "Fechei a laje rachada no fundo da mina.",
+      "on_enter": {
+        "interact": [
+          {
+            "id": "fechar_laje",
+            "building": "mina_velha",
+            "spot": "laje",
+            "label": "Pôr a mão na laje",
+            "eter": "laje",
+            "time": 3.0,
+            "toast": "A luz puxa de volta. Depois corre pelo seu braço, e a rachadura se fecha.",
+            "think": "Não fiz força. Deixei passar, do jeito que a água passa, e apontei pra fenda."
+          }
+        ]
+      },
+      "objectives": [
+        {
+          "id": "fechar",
+          "type": "interact",
+          "target": "fechar_laje",
+          "text": "Fechar a laje rachada no fundo da mina",
+          "pensamentos": [
+            {
+              "when": {},
+              "text": "As cunhas não seguram. Talvez a minha mão segure."
+            }
+          ]
+        }
+      ],
+      "next": [
+        {
+          "to": "mina_provada"
+        }
+      ],
+      "pensamentos": [
+        {
+          "when": {},
+          "text": "A laje fica no fim do corredor, passando a ponte. Os guardas não vão dar conta sozinhos."
+        }
+      ]
+    },
     "mina_provada": {
       "end": "success",
       "title": "A verdade entregue ao prefeito",
-      "text": "Entreguei o livro-caixa a Doran. A guarda fechou a passagem, Osvaldo foi afastado dos negócios da vila e Lia sumiu antes que alguém a achasse.",
+      "text": "Entreguei o livro-caixa a Doran. Osvaldo foi afastado dos negócios da vila e Lia sumiu antes que alguém a achasse. As cunhas da guarda não seguraram a laje; ela só fechou debaixo da minha mão.",
       "rewards": {
         "xp": 130,
         "money": 30,
@@ -737,6 +931,7 @@
           "verdade_mina_revelada": true,
           "prova_entregue_lider": true,
           "mina_vendida_contrabandista": false,
+          "mina_laje_fechada": true,
           "lia_fugiu": true
         },
         "relation": {
@@ -819,10 +1014,30 @@
           "effects": {
             "learn": "luz_mina_velha",
             "trust": 1
+          },
+          "when": {
+            "player_has": {
+              "MAPA": 1
+            }
+          }
+        },
+        {
+          "text": "A luz voltou na mina velha, aquela ao norte da vila. Azul, forte... parecia sair das pedras. Contei para a Brida, mas acho que ela não acreditou. Se for olhar, leva esse papel. Risquei com carvão: a roça aqui, o morro lá em cima.",
+          "effects": {
+            "learn": "luz_mina_velha",
+            "trust": 1,
+            "quest": {
+              "give": {
+                "MAPA": 1
+              }
+            }
           }
         }
       ],
-      "puxa": ["Dormi mal. Fiquei até tarde olhando para o morro.", "Mais uma noite sem dormir direito. Aquele morro..."]
+      "puxa": [
+        "Dormi mal. Fiquei até tarde olhando para o morro.",
+        "Mais uma noite sem dormir direito. Aquele morro..."
+      ]
     },
     {
       "id": "q_mina_ouvi",
@@ -849,6 +1064,22 @@
           "text": "Já virou conversa de estalagem, é? Vi, sim. Azul, forte, parecia sair das pedras. Contei para a Brida, mas acho que ela não acreditou. Se você também perguntar, talvez ela pare para ouvir.",
           "effects": {
             "trust": 1
+          },
+          "when": {
+            "player_has": {
+              "MAPA": 1
+            }
+          }
+        },
+        {
+          "text": "Já virou conversa de estalagem, é? Vi, sim. Azul, forte, parecia sair das pedras. Contei para a Brida, mas acho que ela não acreditou. Se você também perguntar, talvez ela pare para ouvir. Se for olhar, leva esse papel. Risquei com carvão: a roça aqui, o morro lá em cima.",
+          "effects": {
+            "trust": 1,
+            "quest": {
+              "give": {
+                "MAPA": 1
+              }
+            }
           }
         }
       ],
@@ -875,6 +1106,22 @@
           "text": "Tomé jura que viu luz na mina velha. Azul, de noite. E o Osvaldo anda fechando a loja cedo demais. Deve ser nada. Deve.",
           "effects": {
             "learn": "luz_mina_velha"
+          },
+          "when": {
+            "player_has": {
+              "MAPA": 1
+            }
+          }
+        },
+        {
+          "text": "Tomé jura que viu luz na mina velha. Azul, de noite. E o Osvaldo anda fechando a loja cedo demais. Deve ser nada. Deve. Toma o risco que eu fiz do morro. Guarda gosta de papel.",
+          "effects": {
+            "learn": "luz_mina_velha",
+            "quest": {
+              "give": {
+                "MAPA": 1
+              }
+            }
           }
         }
       ],
@@ -901,7 +1148,22 @@
       },
       "replies": [
         {
-          "text": "Então já chegou em você. Azul, de noite, jura o Tomé. E o Osvaldo anda fechando a loja cedo demais. Deve ser nada. Deve."
+          "text": "Então já chegou em você. Azul, de noite, jura o Tomé. E o Osvaldo anda fechando a loja cedo demais. Deve ser nada. Deve.",
+          "when": {
+            "player_has": {
+              "MAPA": 1
+            }
+          }
+        },
+        {
+          "text": "Então já chegou em você. Azul, de noite, jura o Tomé. E o Osvaldo anda fechando a loja cedo demais. Deve ser nada. Deve. Toma o risco que eu fiz do morro. Guarda gosta de papel.",
+          "effects": {
+            "quest": {
+              "give": {
+                "MAPA": 1
+              }
+            }
+          }
         }
       ]
     },
@@ -962,6 +1224,44 @@
       ]
     },
     {
+      "id": "q_mina_brida_mapa",
+      "label": "Me mostra onde fica a mina?",
+      "requires": {
+        "quest_node": {
+          "sombras_mina": [
+            "ouvir_brida",
+            "investigar_mina"
+          ]
+        },
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        },
+        "not_asked": [
+          "q_mina_brida_mapa"
+        ]
+      },
+      "replies": [
+        {
+          "when": {
+            "player_has": {
+              "MAPA": 1
+            }
+          },
+          "text": "Você já tem mapa. É subir pro norte, o resto é perna."
+        },
+        {
+          "text": "Dá aqui. A vila, o rio, o morro... Bonito não ficou, mas serve.",
+          "effects": {
+            "quest": {
+              "give": {
+                "MAPA": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "q_mina_encontrada",
       "label": "Encontrei uma mina velha.",
       "requires": {
@@ -983,6 +1283,29 @@
               "bind": "guarda",
               "reveal": true,
               "goto": "ouvir_brida"
+            }
+          },
+          "next": [
+            "q_mina_brida_luz",
+            "q_mina_brida_por_osvaldo"
+          ],
+          "when": {
+            "player_has": {
+              "MAPA": 1
+            }
+          }
+        },
+        {
+          "text": "Você foi até lá? Tomé diz que viu uma luz azul saindo daquelas pedras. Ninguém pisa naquela mina há anos... E o Osvaldo anda fechando a loja cedo e saindo pro norte. Junte as duas coisas e me diga se eu tô ficando velha. E leva isto: risquei o caminho, pra você não subir no chute.",
+          "effects": {
+            "learn": "luz_mina_velha",
+            "quest": {
+              "bind": "guarda",
+              "reveal": true,
+              "goto": "ouvir_brida",
+              "give": {
+                "MAPA": 1
+              }
             }
           },
           "next": [
@@ -1331,6 +1654,7 @@
           "next": [
             "q_mina_relato_osvaldo",
             "q_mina_relato_rio",
+            "q_mina_relato_luz",
             "q_mina_relato_fazer"
           ]
         }
@@ -1380,6 +1704,25 @@
       "replies": [
         {
           "text": "O rio... O Tomé bebe daquela água. Todo mundo bebe. Então temos mais motivo pra agir. Mas não confunda justiça com vingança.",
+          "next": [
+            "q_mina_relato_osvaldo",
+            "q_mina_relato_fazer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_mina_relato_luz",
+      "label": "E aquela luz, o que era?",
+      "follow_only": true,
+      "requires": {
+        "quest_actor": {
+          "sombras_mina": "guarda"
+        }
+      },
+      "replies": [
+        {
+          "text": "Sei lá. O povo diz energia mágica, minha mãe dizia bruxaria. Bicho que bebe daquilo não volta a ser bicho; gente, eu nunca quis ver.",
           "next": [
             "q_mina_relato_osvaldo",
             "q_mina_relato_fazer"
@@ -1527,7 +1870,7 @@
       },
       "replies": [
         {
-          "text": "Brasa já perdeu muito com problema que dava pra evitar. Não vou deixar ninguém pôr esta vila em perigo pra encher o bolso. Reúna a guarda: quero a passagem fechada e o Osvaldo longe dos negócios da vila até tudo se esclarecer.",
+          "text": "Brasa já perdeu muito com problema que dava pra evitar. Não vou deixar ninguém pôr esta vila em perigo pra encher o bolso. Reúna a guarda: quero a passagem fechada e o Osvaldo longe dos negócios da vila até tudo se esclarecer. E você vai junto: é quem sabe o caminho.",
           "effects": {
             "quest": {
               "id": "sombras_mina",
@@ -1536,7 +1879,7 @@
                 "prova": 0
               },
               "complete_obj": "decidir",
-              "goto": "mina_provada"
+              "goto": "fechar_doran"
             },
             "trust": 2,
             "end": true
@@ -1851,6 +2194,27 @@
         }
       ],
       "puxa": "Fui ver o rio hoje cedo."
+    },
+    {
+      "id": "q_mina_sera_mao",
+      "label": "A minha mão fechou a pedra da mina.",
+      "requires": {
+        "quest_ending": {
+          "sombras_mina": [
+            "mina_selada",
+            "mina_provada"
+          ]
+        },
+        "npc_id": [
+          "brasa_seer_sera"
+        ]
+      },
+      "replies": [
+        {
+          "text": "Foi o lugar. Ali o Éter sobe e passa por quem encosta. Longe da mina a sua mão é só mão. Quem quer levar isso consigo aprende em grimório, ou já nasceu dele, como os magos."
+        }
+      ],
+      "puxa": "Você voltou da mina com cheiro de chuva na mão. Já passou, não foi? Passa mesmo."
     },
     {
       "id": "q_mina_depois_doran",

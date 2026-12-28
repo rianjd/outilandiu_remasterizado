@@ -4,7 +4,7 @@ extends "res://tests/memoria_regras.gd"
 # Chamado pelo smoke.
 
 func regras() -> Array:
-	return [antes, toque, qualquer_um, npc_puxa, trilha, diario, outra_vida]
+	return [antes, so_a_voz, toque, qualquer_um, npc_puxa, trilha, diario, outra_vida]
 
 var _gente: Array = []      # NPCs criados pelo teste: soltos no próximo do_zero (senão a memória só cresce)
 
@@ -66,6 +66,21 @@ func antes() -> void:
 			respostas += mgr.options_for(n, l.next, {"usados": {}, "assuntos": 1, "fala": l}).filter(func(t): return str(t.id).begins_with("lenda:") and JSON.stringify([t.label, t.replies]).contains("Éter"))
 	ck.call("fluxo: antes de tocar na pedra ninguém pode ser perguntado", perguntas.is_empty(), perguntas)
 	ck.call("fluxo: antes, o NPC pode citar uma luz, mas ninguém pergunta nem responde sobre o Fluxo", falou > 10 and respostas.is_empty(), [falou, respostas.size()])
+
+# Morreu e ouviu a voz antes de ver a pedra: ninguém ganha pergunta sem texto
+func so_a_voz() -> void:
+	do_zero()
+	GameData.life = 2
+	PlayerLog.add("voz", {"ref": "voz_escuro"})
+	ck.call("voz: abre o Éter no diário", Discovery.progresso() == ["fluxo_descoberto"], Discovery.progresso())
+	var ruins := []
+	for v in ["magia", "sente", "pedra", "nada"]:
+		var n := quem(v)
+		for t in mgr.flow.fluxo.pergunta(n, mgr.context(n)):
+			ruins.append([n.def.id, t.id, mgr.flow.rotulo(n, t)])
+		ruins += mgr.flow.menu(n).filter(func(t): return mgr.flow.rotulo(n, t) == "").map(func(t): return [n.def.id, t.id])
+	ck.call("voz: sem ter visto a pedra, ninguém é perguntado sobre ela", ruins.is_empty(), ruins)
+	GameData.life = 1
 
 func toque() -> void:
 	do_zero()

@@ -138,7 +138,9 @@
    },
    "weight": 1,
    "actions": [],
-   "conditions": {},
+   "conditions": {
+    "na_vila": true
+   },
    "effects": {}
   },
   {

@@ -549,8 +549,13 @@ func add_world_actor(id: String, e: Dictionary) -> NpcDef:
 	dd["id"] = id
 	dd["village"] = vid
 	var def := NpcDef.from_dict(dd)
-	def.look = {"body": str(tpl.look.get("body", "dude"))}
+	if def.species == tpl.species:      # outra raça fica com o corpo dela (NpcDef.from_dict)
+		def.look = def.look.merged({"body": str(tpl.look.get("body", "dude"))}, true)     # cabelo e roupa vêm do "look" dele
 	def.places = tpl.places.duplicate(true)
+	if e.has("x"):      # veio para um lugar certo: é nele que fica, não na rotina do molde
+		def.assento = Vector2(float(e.x), float(e.y))
+		for loc in def.places:
+			def.places[loc] = [def.assento]
 	var v := _village(vid)
 	v.npcs.append(def)
 	_index_def(v, def)
@@ -741,6 +746,8 @@ func _block_now(d: NpcDef, h: float, blocks := {}) -> Dictionary:
 	var qb := _quest_block(d, h)
 	if not qb.is_empty():
 		return qb
+	if d.assento != Vector2.INF:
+		return {"id": "assento", "from": 0.0, "location": "village", "points": [d.assento], "actions": ["sit_down"], "parado": true}
 	var b: Dictionary = blocks[d.role] if blocks.has(d.role) else NpcRoutine.block_at(d.role, h)
 	return _nao_compensa(d).get(str(b.get("id", "")), b)
 
@@ -952,7 +959,7 @@ func _tick() -> void:
 		ensure_essential_state(d.id)
 		if not st.alive or int(st.flags.get("down_day", -999)) == day_number():
 			continue
-		if not _look_ready(d):
+		if not _look_ready(d) or def_of(d.id) != d:      # foi embora com a lista já pronta
 			continue
 		tried += 1
 		# saiu há pouco de casa/loja: nasce na porta, já andando o que andou
@@ -968,7 +975,8 @@ func _tick() -> void:
 		# confere o lugar ANTES de criar o nó (criar e descartar custa ~1 ms cada)
 		var target := spawn_target(d, h)
 		var moved := false
-		if anchored and target != Vector2.INF and taken.any(func(tk): return tk.distance_to(target) < MIN_SPACING):
+		var fixo := d.assento != Vector2.INF     # já está sentado ali: aparece no lugar, sem entrar andando
+		if anchored and not fixo and target != Vector2.INF and taken.any(func(tk): return tk.distance_to(target) < MIN_SPACING):
 			# posto ocupado: fica ao lado em vez de não aparecer
 			for k in 8:
 				var alt := target + Vector2.from_angle(k * TAU / 8.0) * MIN_SPACING
@@ -977,12 +985,12 @@ func _tick() -> void:
 					target = nav2.nearest_free(alt) if nav2 else alt
 					moved = true
 					break
-		if target == Vector2.INF or taken.any(func(tk): return tk.distance_to(target) < MIN_SPACING * (0.75 if anchored else 1.0)):
+		if target == Vector2.INF or not fixo and taken.any(func(tk): return tk.distance_to(target) < MIN_SPACING * (0.75 if anchored else 1.0)):
 			_skip_until[d.id] = now + 2000
 			continue
 		# se a rotina quer o NPC na tela, ele nasce fora dela e entra andando
 		var from := Vector2.INF
-		if vis.grow(SCREEN_SPAWN_PAD).has_point(target):
+		if not fixo and vis.grow(SCREEN_SPAWN_PAD).has_point(target):
 			from = _approach_start(d, vis, target, taken)
 			if from == Vector2.INF:
 				_skip_until[d.id] = now + 6000
@@ -1241,7 +1249,8 @@ func _make_spawn(d: NpcDef) -> VillagerNpc:
 	n.state = state(d.id)
 	ensure_essential_state(d.id)
 	n.state = state(d.id)
-	if n.state.health < 1.0 and int(n.state.flags.get("down_day", -999)) != day_number():
+	if n.state.health < 1.0 and int(n.state.flags.get("down_day", -999)) != day_number() \
+			and abs_hour() >= float(n.state.flags.get("ferido_ate", 0.0)):
 		n.state.health = 1.0   # dormiu, sarou
 	n.manager = self
 	n.nav = _nav_for(d.village)
@@ -1306,6 +1315,7 @@ func context(npc: VillagerNpc) -> Dictionary:
 		"role": d.role,
 		"village": d.village,
 		"npc_id": d.id,
+		"na_vila": village_at(npc.global_position) != "",
 		"biome": biome,
 		"phase": phase_tag(h),
 		"weather": "snow" if biome == "snow" else "clear",
@@ -1616,6 +1626,7 @@ func on_npc_hit_by_player(npc: VillagerNpc) -> void:
 	s.trust = maxi(0, s.trust - 10)
 	s.remember({"type": "hit", "day": day_number()})
 	commit(s)
+	PlayerLog.add("hit_npc", {"npc": npc.def.id})     # cumpre objetivo de missão, com ou sem testemunha
 	if not bool(s.flags.get("hit_said", false)) or randf() < 0.4:
 		s.flags["hit_said"] = true
 		npc.say(_line_or(npc, "npc_hurt", HURT_FALLBACK), 2.5)
@@ -1642,6 +1653,15 @@ func on_npc_down(npc: VillagerNpc, by_player: bool) -> void:
 		record_event("npc_hurt", {"npc": npc.def.id, "by": "monster"}, npc.global_position)
 	commit(npc.state)
 
+# Ferido por outro que não o jogador: fica assim `horas` de jogo (dormir não sara)
+func wound(id: String, health: float, horas: float) -> void:
+	var s := state(id)
+	if def_of(id) == null or not s.alive:
+		return
+	s.health = minf(s.health, health)
+	s.flags["ferido_ate"] = abs_hour() + horas
+	commit(s)
+
 # ─── Crime e denúncia (estilo GTA) ───────────────────────────────────────────
 # Crime sem testemunha não existe para a vila. Quem viu corre até um guarda
 # (ou denuncia depois de REPORT_MS, se não houver guarda por perto). Só na
@@ -1653,6 +1673,7 @@ const WITNESS_SIGHT_NIGHT := 80.0
 const REPORT_MS := 25000           # sem guarda ativo: denuncia depois disto
 const REPORT_REACH := 40.0         # chegou perto do guarda: denunciou
 var crimes: Array = []             # pendentes: {village, reasons, witnesses, until, pos}
+var _denunciado := {}             # vila -> hora de jogo da última denúncia
 
 # Quem vê o ponto agora: perto, com linha de visão livre (casa/árvore/muro
 # bloqueiam; gente e monstro não). Pelas costas vê só metade da distância.
@@ -1920,7 +1941,7 @@ func _update_crimes() -> void:
 		var alive: Array = []
 		for wid in c.witnesses:
 			var st := state(wid)
-			if st.alive and st.health > 0.0:
+			if st.alive and st.health > 0.0 and def_of(wid) != null:     # quem foi embora levou o que viu
 				alive.append(wid)
 		c.witnesses = alive
 		if alive.is_empty():
@@ -1941,6 +1962,7 @@ func _update_crimes() -> void:
 func _report(c: Dictionary, guard: VillagerNpc) -> void:
 	crimes.erase(c)
 	var vid := str(c.village)
+	_denunciado[vid] = abs_hour()
 	for r in c.reasons:
 		add_rep(vid, str(r))
 	var worst := "kill_npc" if "kill_npc" in c.reasons else str(c.reasons[0])
@@ -1951,6 +1973,24 @@ func _report(c: Dictionary, guard: VillagerNpc) -> void:
 	if guard:
 		guard.say(_line_or(guard, "guard_arrest", GUARD_FALLBACK), 2.5)
 	_call_guards(null)
+
+# O morador `witness` leva à vila dele o que o jogador fez, tendo visto ou não. Se a
+# pancada já está para ser denunciada, ele entra nela; se acabou de ser, não conta duas vezes.
+func denuncia(reason: String, witness: String, victim := "") -> void:
+	var d := def_of(witness)
+	if d == null or not state(witness).alive or abs_hour() - float(_denunciado.get(d.village, -INF)) < 1.0:
+		return
+	var crime: Dictionary = {"village": d.village, "reasons": [], "witnesses": [], "papeis": {}, "pos": player.global_position}
+	for c in crimes:
+		if c.village == d.village:
+			crime = c
+	if victim != "":
+		crime.papeis[victim] = "vitima"
+	if not reason in crime.reasons:
+		crime.reasons.append(reason)
+	if not witness in crime.witnesses:
+		crime.witnesses.append(witness)
+	_report(crime, null)
 
 # ─── Para a Justiça (rendição/escolta) ───────────────────────────────────────
 var justice: Justice
@@ -2624,6 +2664,9 @@ func apply_effects(npc: VillagerNpc, fx: Dictionary, entry: Dictionary = {}) -> 
 		s.flags.merge(fx.flag, true)
 	if fx.get("world_flag") is Dictionary:
 		GameData.world_flags.merge(fx.world_flag, true)
+	# moedas que a resposta dá ou leva (negativo), pela mesma regra das missões
+	if fx.has("money") and quests:
+		quests.apply({"money": fx.money}, npc, str(fx.get("_quest", "")))
 	# acordos / paz / perdão (líder): pagar, mudar a reputação da vila dele
 	if fx.has("pay") and int(player.money) >= int(fx.pay):
 		player.money -= int(fx.pay)

@@ -1201,6 +1201,9 @@
 			"base": {
 				"fluxo": [
 					"fluxo_descoberto"
+				],
+				"descobriu": [
+					"pedra_mina"
 				]
 			},
 			"sobre": [

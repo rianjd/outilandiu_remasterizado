@@ -4,7 +4,7 @@ extends CanvasLayer
 # Grava no PlayerLog "aviso_tecla" (mostrou) e "ensinou" (usou). Não é notícia.
 
 const DADOS := "res://data/ui/teclas.json"
-const CONSTANTES := {"diario": QuestJournal.KEY, "mapa": WorldMap.KEY}
+const CONSTANTES := {"diario": QuestJournal.KEY, "mapa": WorldMap.KEY, "mochila": EquipmentPanel.KEY}
 
 var dados: Dictionary
 var atual: Dictionary = {}     # aviso na fila da tela ({} = nenhum)

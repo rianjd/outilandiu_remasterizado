@@ -398,7 +398,7 @@ func _next_point() -> void:
 	if pts.size() > 1:
 		_point_i = (_point_i + 1) % pts.size()
 	var target: Vector2 = pts[_point_i] if pts.size() > 0 else position
-	if pts.size() <= 1 and not def.stall:      # na barraca, fica atrás do balcão
+	if pts.size() <= 1 and not def.stall and not bool(block.get("parado", false)):      # na barraca, fica atrás do balcão
 		# um ponto só: dá uma volta curta em volta dele
 		target += Vector2(randf_range(-20, 20), randf_range(-12, 12))
 	_go_to(target)

@@ -9,16 +9,35 @@ const DIR := "res://data/quests/"
 
 static var _quests := {}
 static var _loaded := false
-# data/quests/_ativas.json {"only": ["id", ...]}: liga só essas missões no jogo.
-# Os testes ligam todas (include_all = true).
+# data/quests/_ativas.json {"only": ["id", ...]}: liga só essas missões no jogo;
+# a desligada que o save já tem continua existindo até o fim. Os testes ligam todas (include_all = true).
 static var include_all := false
+static var _fora := {}        # desligadas pelo _ativas
+static var _do_save := []     # desligadas que voltaram porque o save tem
 
 static func all() -> Dictionary:
 	_load()
+	_segue_o_save()
 	return _quests
+
+# com as desligadas: para quem só lê o texto delas
+static func todas() -> Array:
+	_load()
+	return _quests.values() + _fora.values().filter(func(q): return not _quests.has(q.id))
+
+static func _segue_o_save() -> void:
+	for i in range(_do_save.size() - 1, -1, -1):
+		if not GameData.quests.has(_do_save[i]):
+			_quests.erase(_do_save[i])
+			_do_save.remove_at(i)
+	for id in GameData.quests:
+		if not _quests.has(id) and _fora.has(id):
+			_quests[id] = _fora[id]
+			_do_save.append(id)
 
 static func get_quest(id: String) -> Dictionary:
 	_load()
+	_segue_o_save()
 	return _quests.get(id, {})
 
 static func reload_all(on: bool) -> void:
@@ -28,6 +47,8 @@ static func reload_all(on: bool) -> void:
 static func reload() -> void:
 	_loaded = false
 	_quests.clear()
+	_fora.clear()
+	_do_save.clear()
 	_load()
 
 static func _load() -> void:
@@ -54,10 +75,8 @@ static func _load() -> void:
 		var list: Array = data.get("quests", [data]) if data is Dictionary else []
 		for q in list:
 			if q is Dictionary and q.has("id") and q.get("nodes") is Dictionary:
-				if not only.is_empty() and not str(q.id) in only:
-					continue
 				_prepare(q)
-				_quests[str(q.id)] = q
+				(_quests if only.is_empty() or str(q.id) in only else _fora)[str(q.id)] = q
 
 # Marca os tópicos (e as continuações escritas dentro deles) com o id da missão:
 # assim um efeito {"quest": {"goto": ...}} sem "id" sabe de qual missão é

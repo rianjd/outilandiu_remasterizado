@@ -754,8 +754,8 @@ func comida() -> int:
 			melhor = id
 	return melhor
 
-func come() -> void:
-	var id := comida()
+func come(escolhida := 0) -> void:   # 0 = a melhor; na mochila se escolhe qual
+	var id := escolhida if escolhida != 0 else comida()
 	if id == 0 or hungry_percentage >= 100.0 or is_dead:
 		$ErrorSound.play()
 		return
@@ -770,7 +770,7 @@ func come() -> void:
 # ─── Ataques ──────────────────────────────────────────────────────────────────
 
 # Magia: anão não usa; dragão e fada só o feitiço básico do elemento (botão X);
-# os outros usam o feitiço escolhido no Equipamento, do grimório
+# os outros usam o feitiço escolhido na Mochila, do grimório
 func can_cast() -> bool:
 	return active_spell() != ""
 
@@ -784,7 +784,7 @@ func _try_cast() -> void:
 	if not can_cast():
 		$ErrorSound.play()
 		var msg := "%s não usa magia" % SpeciesConfig.display_name(species) if SpeciesConfig.magic(species) == "" \
-			else "Nenhum feitiço escolhido (escolha no Equipamento)"
+			else "Nenhum feitiço escolhido (escolha na Mochila)"
 		get_tree().call_group("hud", "show_toast", msg)
 		return
 	if stamina_percentage >= custo_magia():
@@ -1352,6 +1352,26 @@ func perform(target: Node2D, anim: String, secs: float = 0.8) -> void:
 		target.work_done(self)
 	is_attacking = false
 
+# Canalizar o Éter numa coisa (interação com "eter": nome): quem responde é o nó do grupo
+# "eter_<nome>" (eter_ponto: para onde olhar; eter_fecha: o que acontece quando a luz sai)
+func canaliza(target: Node2D, alvo: String, secs: float) -> void:
+	if is_attacking or is_dead:
+		return
+	is_attacking = true
+	var n := get_tree().get_first_node_in_group("eter_" + alvo)
+	_face_now((n.eter_ponto() if n else target.global_position) - global_position)
+	var luz := EterMao.new()
+	if n:
+		luz.sai.connect(n.eter_fecha)
+	var espera := get_tree().create_timer(maxf(secs, 0.1))
+	luz.comeca(sprite, _anim("cast"))
+	await luz.fim
+	if espera.time_left > 0.0:
+		await espera.timeout
+	if is_instance_valid(target):
+		target.work_done(self)
+	is_attacking = false
+
 func _play_sfx(key: String, path: String, pitch: float = 1.0) -> void:
 	if not _sfx.has(key):
 		if not ResourceLoader.exists(path):
@@ -1425,7 +1445,7 @@ func collect_item(item_id: int, quantity: int = 1) -> void:
 	# equipamento novo vai direto para o corpo se o espaço estiver livre
 	if ItemConfig.can_equip(item_id, species) and equipped(ItemConfig.slot_of(item_id)) == 0:
 		equip_item(item_id)
-		get_tree().call_group("hud", "show_toast", "%s equipado (Esc › Equipamento)" % ItemConfig.item_name(item_id))
+		get_tree().call_group("hud", "show_toast", "%s equipado (I: mochila)" % ItemConfig.item_name(item_id))
 
 # O inventário vem do servidor em JSON, então as chaves podem ser texto
 func _inventory_count(item_id: int) -> int:

@@ -22,6 +22,8 @@ func _ready() -> void:
 		push_error("Rode com -- --saves-dir=<pasta>")
 		get_tree().quit(1)
 		return
+	QuestDB.reload_all(true)
+	QuestDB.all().erase("pedra_em_branco_nova")     # a refeita usa a mesma cova: aqui só a antiga (saves que a começaram)
 	GameData.current_slot = 0
 	await _mundo()
 	await _cemiterio()

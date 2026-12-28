@@ -234,6 +234,8 @@
     {"id": "cova_sem_nome", "title": "A pedra lisa", "text": "Em Ravendell há uma cova aberta para um viajante, e a pedra ainda está sem nome.", "village": "ravendell"},
     {"id": "xicara_do_viajante", "title": "A xícara do viajante", "text": "A xícara posta ao viajante morto amanhece morna e vazia.", "village": "ravendell"},
     {"id": "passageiro_sumido", "title": "O passageiro que desceu", "text": "Um passageiro desceu da carroça perto de Ravendell, com a passagem paga até o fim, e sumiu.", "village": "ravendell"},
-    {"id": "morto_fugia", "title": "Ele olhava a porta", "text": "Murk diz que o morto fugia de alguém, e que quem procura lê pedra.", "village": "ravendell"}
+    {"id": "morto_fugia", "title": "Ele olhava a porta", "text": "Murk diz que o morto fugia de alguém, e que quem procura lê pedra.", "village": "ravendell"},
+    {"id": "velho_de_pena", "title": "Um de pena na roda", "text": "Um velho vultari comeu primeiro na roda de Forte Rubro, repetiu, e ninguém perguntou a que veio.", "village": "sangue"},
+    {"id": "no_de_recado", "title": "O cordão de nós", "text": "O cordão de nós no peito do velho vultari é de quem levou recado na guerra.", "village": "sangue"}
   ]
 }
