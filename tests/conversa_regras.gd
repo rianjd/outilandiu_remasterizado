@@ -78,9 +78,15 @@ func perguntas() -> void:
 			n.state.trust = 20
 			n.state.relation_to_player = 40      # do que é da terra só se fala com quem é aceito (Relacoes)
 			GameData.knows.clear()
+			GameData.discoveries.curiosidade.clear()
 			if id in ids(fl._perguntas(n, mgr.context(n))):
 				soltas.append([a.id, d.id])
-			GameData.knows[a.id] = {"day": 1, "from": "outro"}
+			# o que dá origem: o fato, ou a dúvida anotada
+			if a.base.has("intriga"):
+				for i in a.base.intriga:
+					GameData.discoveries.curiosidade[i] = {"day": 1, "from": "outro", "vida": GameData.life}
+			else:
+				GameData.knows[a.id] = {"day": 1, "from": "outro"}
 			if not id in ids(fl._perguntas(n, mgr.context(n))):
 				continue
 			achou = true
@@ -221,7 +227,7 @@ func missao_mina() -> void:
 	var conta := diz(lavrador, "q_mina_ouvi")
 	ck.call("mina: Tomé confirma, aponta a Brida e não repete", str(conta.text).contains("Brida") and not "q_mina_ouvi" in ids(mgr.options_for(lavrador)), conta)
 	chega("brasa_brida")
-	ck.call("mina: e a Brida aceita a conversa sobre a luz", "q_mina_chamada" in _na_tela, _na_tela)
+	ck.call("mina: a Brida não repete a luz que ele já ouviu (q_mina_chamada só ensina)", not "q_mina_chamada" in _na_tela, _na_tela)
 	GameData.knows = sabia
 	qs.start(q, null, "mina_encontrada")
 	chega("brasa_brida")

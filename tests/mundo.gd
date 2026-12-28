@@ -295,7 +295,7 @@ func _mina() -> void:
 	_check("mina: lugar da missão na boca da mina", mina.distance_to(mouth) < 120.0, [mina, mouth])
 	await _go(mgr.villages.brasa.center)
 	await _talk("brasa_brida", ["q_mina_chamada", "q_mina_brida_nada"])
-	_check("mina 1: Brida começa a missão", _node() == "ouvir_brida", _node())
+	_check("mina 1: Brida ensina a luz e NÃO começa a missão", GameData.knows.has("luz_mina_velha") and qs.status(Q) == "none", [qs.status(Q), _node()])
 	# a pé de Brasa até lá: pedaço a pedaço, pela grade em volta do jogador
 	await _go(nav.nearest_free(mgr.villages.brasa.center))
 	var got := false
@@ -313,7 +313,8 @@ func _mina() -> void:
 		await _go(player.global_position)
 	_check("mina: dá para ir a pé de Brasa", got, player.global_position.distance_to(mina))
 	await _go(nav.nearest_free(mina + Vector2(0, 40)))
-	_check("mina 2: chegar vira investigação", await _wait(func(): return _node() == "investigar_mina"), _node())
+	_check("mina 2: chegar começa a missão em mina_encontrada", await _wait(func(): return _node() == "mina_encontrada"), _node())
+	_check("mina 2b: examinar a porta leva a investigar_mina", await _use("porta_entrada") and await _wait(func(): return _node() == "investigar_mina"), _node())
 	_check("mina 3: portão e bilhete", await _use("portao_trancado") and await _use("bilhete_mina"), QuestRules.state(Q).vars)
 	await _go(mgr.villages.brasa.center)
 	await _talk("brasa_tome", ["q_mina_tome", "q_mina_tome_ninguem", "q_mina_tome_passagem"])

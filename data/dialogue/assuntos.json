@@ -2867,6 +2867,690 @@
   {"id": "cinzas_chama", "vila": "cinzas", "boato": {}, "puxa": ["Tem alguém ali perto da chama a noite inteira, sempre. Se passar tarde, leva um pão. É o costume."], "reage": [{"fala": "Vocês se revezam?", "r": [{"text": "Uma noite por ano, cada um. Rico, pobre, criança com a mãe. Ninguém compra a vez de ninguém.", "tipo": "conta"}]}, {"fala": "Por que tanto cuidado?", "r": [{"text": "Tudo aqui o fogo já levou. Este é o único que a gente escolheu.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que se faz a noite inteira ao lado da chama?", "r": [{"when": {"role": ["guard"]}, "text": "Eu achava que ia ficar com sono. Passei a noite falando com gente que já morreu. Não vi, só falei. Fez bem.", "tipo": "conta"}, {"when": {"role": ["blacksmith"]}, "text": "Se aquece a mão e se pensa bobagem. Na minha vez resolvi casar. De manhã ainda parecia boa ideia.", "tipo": "conta"}, {"when": {"role": ["leader"]}, "text": "Alimenta-se o fogo e não se dorme. O resto é da pessoa. Eu nunca perguntei a ninguém, e já me contaram tudo.", "tipo": "conta"}, {"text": "No começo nada. Depois da meia-noite começa a aparecer gente com pão, e ninguém vai embora.", "tipo": "conta"}], "next": [{"fala": "Alguém de fora pode ter uma vez?", "r": [{"text": "Quem passa um ano aqui recebe a sua. É assim que a gente diz que você é daqui.", "tipo": "fecha"}]}]}], "sobre": ["fogo", "noite"], "tipo": "conta"},
   {"id": "eterna_lanternas", "vila": "eterna", "boato": {}, "puxa": ["Não assopra as lanternas da árvore. Ninguém morre, mas a pessoa espirra e fica sem jeito."], "reage": [{"fala": "Cada uma é de alguém?", "r": [{"text": "Cada uma. Tem velha, tem nova, tem uma que pisca e a gente faz de conta que não vê.", "tipo": "conta"}]}, {"fala": "E quem não nasceu aqui?", "r": [{"text": "Se ficar um ano, acorda um dia e tem uma lanterna a mais. Ninguém admite quem pôs.", "tipo": "conta"}]}], "camadas": [{"pergunta": "O que acontece com a lanterna de quem se foi?", "r": [{"when": {"role": ["leader"]}, "text": "Fica. A gente deixa apagar sozinha. Algumas levam anos. Uma está acesa há mais tempo do que a pessoa viveu.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Olho para elas antes de visitar alguém. Luz baixa eu visito primeiro.", "tipo": "conta"}, {"when": {"role": ["innkeeper"]}, "text": "Os hóspedes contam e nunca dá o mesmo número. Eu digo que é o vinho. Não é o vinho.", "tipo": "conta"}, {"text": "Dá sombra diferente. Quem é da família sabe qual é, mesmo de longe, mesmo de olho fechado.", "tipo": "conta"}], "next": [{"fala": "Alguém já tirou a sua?", "r": [{"text": "Um rapaz, para levar na viagem. Voltou por causa dela. Dizia que puxava para cá.", "tipo": "fecha"}]}]}], "sobre": ["familia"], "tipo": "alegria"},
   {"id": "eterna_bolota", "vila": "eterna", "boato": {}, "puxa": ["Se te derem uma bolota, sacode antes de jogar fora. Pode ser o seu aluguel."], "reage": [{"fala": "Carta em bolota?", "r": [{"text": "Bem enrolada. Ensina a escrever pouco. Amor cabe em três palavras, dívida em duas.", "tipo": "conta"}]}, {"fala": "E os esquilos?", "r": [{"text": "Metade ajuda. A outra metade está rica e não sabe ler.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Muita carta se perde?", "r": [{"when": {"role": ["merchant"]}, "text": "Eu compro as perdidas. Um botão cada. Leio e devolvo, com a letra corrigida. Quase ninguém reclama.", "tipo": "conta"}, {"when": {"role": ["guard"]}, "text": "Achei um buraco com sessenta. Entreguei todas. Duas brigas acabaram e uma começou, de trinta anos atrás.", "tipo": "conta"}, {"when": {"role": ["farmer"]}, "text": "Uma nasceu no meio do meu canteiro. Uma convocação para reunião. Está com dois metros e ninguém compareceu.", "tipo": "conta"}, {"text": "Algumas brotam. A gente rega. Vai que era importante.", "tipo": "conta"}], "next": [{"fala": "Como sabem de quem é?", "r": [{"text": "Pela tampinha. Cada família risca a sua. Quem risca parecido casa ou briga.", "tipo": "fecha"}]}]}], "sobre": ["estrada", "bicho"], "tipo": "piada"},
-  {"id": "eterna_pequeno", "vila": "eterna", "boato": {}, "puxa": ["Bate de leve nas portinhas da praça. Com um dedo. Com dois você muda a casa de lugar."], "reage": [{"fala": "Mora gente ali dentro?", "r": [{"text": "Mora. Paga menos vento e tem jardim em volta e em cima.", "tipo": "conta"}]}, {"fala": "Eu caibo?", "r": [{"text": "Cabe um braço. Já fizeram festa em que o convidado era só um braço. Foi muito elogiado.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Nunca cortam uma árvore?", "r": [{"when": {"role": ["guard"]}, "text": "Em pé, não. Quem corta planta dez e conta história a elas até a noite cair. Já vi lenhador grande chorar na sétima.", "tipo": "conta"}, {"when": {"role": ["blacksmith"]}, "text": "Cobre no lugar de ferro, casca no lugar de tábua. Dá o dobro do trabalho. Dormir com a mata quieta paga.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Quando uma cai, eu vou antes de todo mundo. Fico com ela até esfriar. Depois pode vir o carpinteiro.", "tipo": "conta"}, {"text": "Ela cai quando está pronta. Tem tronco com fila de espera há vinte anos, e ninguém olha feio para a árvore.", "tipo": "conta"}], "next": [{"fala": "E no inverno, o fogo?", "r": [{"text": "Galho seco, pinha, balde do lado. E todo mundo na mesma sala, que sai mais barato.", "tipo": "fecha"}]}]}], "sobre": ["casa"], "tipo": "alegria"}
- ]
+  {"id": "eterna_pequeno", "vila": "eterna", "boato": {}, "puxa": ["Bate de leve nas portinhas da praça. Com um dedo. Com dois você muda a casa de lugar."], "reage": [{"fala": "Mora gente ali dentro?", "r": [{"text": "Mora. Paga menos vento e tem jardim em volta e em cima.", "tipo": "conta"}]}, {"fala": "Eu caibo?", "r": [{"text": "Cabe um braço. Já fizeram festa em que o convidado era só um braço. Foi muito elogiado.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Nunca cortam uma árvore?", "r": [{"when": {"role": ["guard"]}, "text": "Em pé, não. Quem corta planta dez e conta história a elas até a noite cair. Já vi lenhador grande chorar na sétima.", "tipo": "conta"}, {"when": {"role": ["blacksmith"]}, "text": "Cobre no lugar de ferro, casca no lugar de tábua. Dá o dobro do trabalho. Dormir com a mata quieta paga.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Quando uma cai, eu vou antes de todo mundo. Fico com ela até esfriar. Depois pode vir o carpinteiro.", "tipo": "conta"}, {"text": "Ela cai quando está pronta. Tem tronco com fila de espera há vinte anos, e ninguém olha feio para a árvore.", "tipo": "conta"}], "next": [{"fala": "E no inverno, o fogo?", "r": [{"text": "Galho seco, pinha, balde do lado. E todo mundo na mesma sala, que sai mais barato.", "tipo": "fecha"}]}]}], "sobre": ["casa"], "tipo": "alegria"},
+  {
+   "id": "sapo_brejo",
+   "base": {
+    "intriga": [
+     "sapo_brejo"
+    ]
+   },
+   "parte": 0.25,
+   "sobre": [
+    "bicho"
+   ],
+   "tipo": "conta",
+   "puxa": [],
+   "retoma": {
+    "quem": {
+     "village": [
+      "azhara",
+      "mare"
+     ],
+     "role": [
+      "villager",
+      "farmer",
+      "fisher",
+      "innkeeper"
+     ]
+    },
+    "puxa": [
+     "Passou pelo brejo de noite? Tem sapo que não coaxa. Acende.",
+     "Se ouvir um estouro na lama, não é pedra caindo. É sapo. Sai de lado."
+    ],
+    "reage": [
+     {
+      "fala": "Acende como?",
+      "r": [
+       {
+        "when": {
+         "age_group": [
+          "old"
+         ]
+        },
+        "text": "Na boca. Minha mãe falava que era a água que ele bebe. A de um rio que acende.",
+        "tipo": "misterio",
+        "fx": {
+         "learn": "rio_que_brilha"
+        }
+       },
+       {
+        "text": "Na boca, uma bola clara. Os velhos põem a culpa num rio que brilha. Os velhos põem a culpa em muita coisa.",
+        "tipo": "conta",
+        "fx": {
+         "learn": "rio_que_brilha"
+        }
+       }
+      ]
+     },
+     {
+      "fala": "Vi um desses.",
+      "r": [
+       {
+        "text": "E está andando direito? Então ele errou.",
+        "tipo": "piada"
+       }
+      ]
+     }
+    ]
+   },
+   "camadas": [
+    {
+     "pergunta": "Já viu um sapo com fogo na boca?",
+     "r": [
+      {
+       "when": {
+        "village": [
+         "azhara",
+         "mare"
+        ],
+        "age_group": [
+         "old"
+        ]
+       },
+       "text": "Minha mãe dizia que sapo assim bebeu do rio que brilha. Eu ria. Ela não.",
+       "tipo": "misterio",
+       "fx": {
+        "learn": "rio_que_brilha"
+       },
+       "next": [
+        {
+         "fala": "Que rio é esse?",
+         "r": [
+          {
+           "text": "Um daqui do brejo. Qual braço, ela nunca disse. Dizia que a gente reconhece.",
+           "tipo": "misterio"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "village": [
+         "azhara",
+         "mare"
+        ],
+        "role": [
+         "innkeeper"
+        ]
+       },
+       "text": "Quem chega enlameado fala desse sapo e de um rio que acende. O rio só aparece depois do terceiro copo.",
+       "tipo": "conta",
+       "fx": {
+        "learn": "rio_que_brilha"
+       }
+      },
+      {
+       "when": {
+        "role": [
+         "seer"
+        ]
+       },
+       "text": "Vejo nas cartas, vejo na lama. Ele engole de um rio aceso e devolve aos pedaços. Onde, não me foi dado.",
+       "tipo": "misterio",
+       "fx": {
+        "learn": "rio_que_brilha"
+       }
+      },
+      {
+       "when": {
+        "role": [
+         "healer"
+        ],
+        "species": [
+         "sibilantes"
+        ]
+       },
+       "text": "O fogo não queima, pesa. Já tratei perna que não obedecia até a tarde. De onde ele tira, pergunta para gente mais velha que eu.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "role": [
+         "healer"
+        ]
+       },
+       "text": "Trataram um aqui com a perna dormente. Sem bolha, sem queimadura. Fogo que não queima eu não sei que nome dar.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "species": [
+         "sibilantes"
+        ],
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "No brejo a gente aprende: viu luz baixa, levanta o pé e vai para o outro lado.",
+       "tipo": "aviso",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "sibilantes"
+        ],
+        "role": [
+         "villager"
+        ]
+       },
+       "text": "Meu sobrinho quis criar um. Durou até o primeiro espirro. O sobrinho passa bem, o telhado não.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "sibilantes"
+        ],
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Ele come a praga do arroz, então eu não reclamo. Só não planto de costas para ele.",
+       "tipo": "conta",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "sibilantes"
+        ],
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Couro de sapo desses não vende. Já tentei. Acende dentro do fardo e o freguês devolve.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "sibilantes"
+        ]
+       },
+       "text": "Sei que existe. Também sei que não é da minha conta, e é assim que se chega à minha idade no brejo.",
+       "tipo": "conta",
+       "leigo": true
+      },
+      {
+       "when": {
+        "role": [
+         "fisher"
+        ],
+        "species": [
+         "ribeirino"
+        ]
+       },
+       "text": "Pescando, já puxei um na rede. Soltei a rede. Ainda está lá com ele.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "ribeirino"
+        ]
+       },
+       "text": "Aqui no mangue a gente tem caranguejo, que belisca e não solta faísca. Prefiro.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "dwarf"
+        ]
+       },
+       "text": "Fogo em boca de sapo? Na forja daqui ele não servia nem para acender carvão.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "glaciani"
+        ]
+       },
+       "text": "No gelo não dá sapo. Se desse com fogo na boca, a gente criava dentro de casa.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "cauri"
+        ]
+       },
+       "text": "Bicho que carrega fogo sem precisar de lenha. Na minha terra isso tinha preço, e alto.",
+       "tipo": "conta",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "fairy"
+        ]
+       },
+       "text": "Nas árvores daqui, luz pequena é lanterna de alguém. A gente não chega perto sem saber de quem.",
+       "tipo": "misterio",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "ferano"
+        ]
+       },
+       "text": "Se cabe na panela, eu provo. Se cospe de volta, eu respeito.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "lunari"
+        ]
+       },
+       "text": "Luz no chão, de noite, eu não olho muito. Quem olha acaba indo atrás.",
+       "tipo": "misterio",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "dragon"
+        ]
+       },
+       "text": "Aqui sopro de fogo é coisa de gente. Sapo que sopra está se metendo.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "mage"
+        ],
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Trouxe um no pote? Não? Então você viu o que quis, e eu durmo em paz.",
+       "tipo": "conta",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "mage"
+        ]
+       },
+       "text": "Se trouxer a língua dele, eu anoto. Se trouxer ele inteiro, eu saio.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Vi. Corri. Recomendo.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "role": [
+         "farmer"
+        ]
+       },
+       "text": "Sapo na roça é sinal de chuva. Sapo aceso eu não sei do que é sinal, e não quero.",
+       "tipo": "conta",
+       "leigo": true
+      },
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Já me ofereceram a baba num vidro. Não comprei. O vidro estava derretendo de preguiça.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "when": {
+        "role": [
+         "blacksmith"
+        ]
+       },
+       "text": "Eu entendo de ferro. Bicho que acende por conta própria, deixo para quem cura.",
+       "tipo": "conta",
+       "leigo": true
+      },
+      {
+       "text": "Sapo é sapo. O seu devia estar com azia.",
+       "tipo": "piada"
+      },
+      {
+       "text": "Com fogo? Você dormiu onde essa noite?",
+       "tipo": "piada"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rio_ouvido",
+   "base": {
+    "intriga": [
+     "rio_ouvido"
+    ],
+    "not_intriga": [
+     "rio_visto"
+    ]
+   },
+   "parte": 0.2,
+   "sobre": [
+    "agua",
+    "passado"
+   ],
+   "tipo": "conta",
+   "puxa": [],
+   "retoma": {
+    "quem": {
+     "species": [
+      "sibilantes"
+     ]
+    },
+    "puxa": [
+     "Minha mãe não deixava a gente descer para sudeste depois de escurecer. Cresci e continuo não descendo."
+    ],
+    "reage": [
+     {
+      "fala": "Por causa de quê?",
+      "r": [
+       {
+        "text": "Da água, onde o rio faz a volta. Ela dizia que acendia. Nunca fui conferir.",
+        "tipo": "misterio",
+        "fx": {
+         "learn": "rio_onde"
+        }
+       }
+      ]
+     },
+     {
+      "fala": "Ainda obedece?",
+      "r": [
+       {
+        "text": "Ela está viva e ouve bem. Obedeço.",
+        "tipo": "piada"
+       }
+      ]
+     }
+    ]
+   },
+   "camadas": [
+    {
+     "pergunta": "Esse rio que brilha existe?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "healer"
+        ],
+        "species": [
+         "sibilantes"
+        ]
+       },
+       "text": "Existe. Sudeste daqui, onde o rio faz a volta. Só de noite. Vá olhar, não vá beber.",
+       "tipo": "conta",
+       "fx": {
+        "learn": "rio_onde"
+       },
+       "next": [
+        {
+         "fala": "Por que não beber?",
+         "r": [
+          {
+           "text": "Porque eu mandei. E porque minha avó contava as gotas, e ela não contava nem o troco.",
+           "tipo": "misterio"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "species": [
+         "sibilantes"
+        ],
+        "age_group": [
+         "old"
+        ]
+       },
+       "text": "Desce para sudeste até o rio virar. De noite. Eu fui com as pernas de antes, com estas não vou.",
+       "tipo": "conta",
+       "fx": {
+        "learn": "rio_onde"
+       }
+      },
+      {
+       "when": {
+        "role": [
+         "healer"
+        ]
+       },
+       "text": "Água que dá luz eu já vi em cuia de benzedeira, não em rio. Quem cuida de febre no brejo deve saber.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "species": [
+         "sibilantes"
+        ],
+        "role": [
+         "guard"
+        ]
+       },
+       "text": "Na ronda eu não desço tanto. O capitão não manda, e eu agradeço ao capitão.",
+       "tipo": "conta",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "sibilantes"
+        ]
+       },
+       "text": "Quem cuida de febre conhece essas águas. Eu só conheço onde não pisar.",
+       "tipo": "conta",
+       "leigo": true
+      },
+      {
+       "when": {
+        "role": [
+         "fisher"
+        ]
+       },
+       "text": "Peixe que brilha eu já vendi. Rio, não. Vai ver no brejo quem bebe dele.",
+       "tipo": "conta",
+       "leigo": true
+      },
+      {
+       "when": {
+        "role": [
+         "merchant"
+        ]
+       },
+       "text": "Se existisse, alguém engarrafava e me vendia. Ninguém me ofereceu.",
+       "tipo": "conta",
+       "leigo": true
+      },
+      {
+       "when": {
+        "role": [
+         "innkeeper"
+        ]
+       },
+       "text": "Já ouvi de três hóspedes. Dois pagaram adiantado, então acredito em dois.",
+       "tipo": "piada",
+       "leigo": true
+      },
+      {
+       "text": "Rio que brilha? Brilha todo rio, com sol.",
+       "tipo": "piada"
+      },
+      {
+       "text": "Se existe, fica longe da minha porta, e está bem assim.",
+       "tipo": "conta"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rio_visto",
+   "base": {
+    "intriga": [
+     "rio_visto"
+    ]
+   },
+   "parte": 0.2,
+   "sobre": [
+    "agua",
+    "passado"
+   ],
+   "tipo": "conta",
+   "puxa": [],
+   "retoma": {
+    "quem": {
+     "village": [
+      "azhara"
+     ]
+    },
+    "puxa": [
+     "Tem gente que volta do sudeste de manhã, com a barra da roupa molhada, e não conta onde foi."
+    ],
+    "reage": [
+     {
+      "fala": "Buscar o quê?",
+      "r": [
+       {
+        "text": "Se eu soubesse, ia junto. Ou não ia nunca. Depende do que fosse.",
+        "tipo": "misterio"
+       }
+      ]
+     },
+     {
+      "fala": "Eu vi o rio aceso.",
+      "r": [
+       {
+        "text": "Fala baixo. Aqui já basta acharem que a gente envenena.",
+        "tipo": "aviso"
+       }
+      ]
+     }
+    ]
+   },
+   "camadas": [
+    {
+     "pergunta": "A água do brejo acendeu. O que é aquilo?",
+     "r": [
+      {
+       "when": {
+        "role": [
+         "healer"
+        ],
+        "species": [
+         "sibilantes"
+        ]
+       },
+       "text": "Você viu. Minha avó tirava dali para quem dormia e não acordava. Três gotas. Nunca quatro.",
+       "tipo": "misterio",
+       "next": [
+        {
+         "fala": "E acordavam?",
+         "r": [
+          {
+           "text": "Alguns. Um acordou perguntando quem era que falava no escuro.",
+           "tipo": "misterio"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "when": {
+        "species": [
+         "sibilantes"
+        ],
+        "age_group": [
+         "old"
+        ]
+       },
+       "text": "Acendia mais quando eu era criança. Ou eu é que via melhor. Deixa ela quieta.",
+       "tipo": "misterio"
+      },
+      {
+       "when": {
+        "role": [
+         "healer"
+        ]
+       },
+       "text": "Luz que sai da água não é peixe nem lua. Eu trataria como febre: de longe primeiro.",
+       "tipo": "conta"
+      },
+      {
+       "when": {
+        "species": [
+         "sibilantes"
+        ]
+       },
+       "text": "Aquilo? Não vi, não sei, e a minha família nunca morou para aquele lado.",
+       "tipo": "aviso",
+       "leigo": true
+      },
+      {
+       "when": {
+        "species": [
+         "ribeirino"
+        ]
+       },
+       "text": "No mar também acende, quando o remo bate. Sem remo, nunca vi. Sem remo me preocupa.",
+       "tipo": "misterio",
+       "leigo": true
+      },
+      {
+       "text": "Acendeu? Vai dormir.",
+       "tipo": "piada"
+      },
+      {
+       "text": "Se acendeu sozinha, apaga sozinha. Não mete a mão.",
+       "tipo": "aviso"
+      }
+     ]
+    }
+   ]
+  },
+  {"id": "escorpiao_vidro", "base": {"intriga": ["escorpiao_vidro"]}, "parte": 0.25, "sobre": ["bicho", "deserto"], "tipo": "conta", "puxa": [], "camadas": [{"pergunta": "O escorpião que a gente enxerga através: o que é aquilo?", "r": [{"when": {"village": ["areal"], "species": ["cauri"]}, "text": "Raio que cai na areia vira vidro. Os velhos dizem que alguns saem andando. Eu só sei que a ferroada queima.", "tipo": "misterio"}, {"when": {"village": ["areal"], "role": ["guard"]}, "text": "Não pisa onde a areia brilha demais. Brilho em chão seco é ele deitado.", "tipo": "aviso"}, {"when": {"role": ["merchant"]}, "text": "Rabo de vidro eu vendo, se alguém trouxer inteiro. Ninguém trouxe. Alguns trouxeram o dedo.", "tipo": "piada", "leigo": true}, {"when": {"species": ["ribeirino"]}, "text": "Em terra de sal a gente tem caranguejo. Vidro, só na janela.", "tipo": "piada", "leigo": true}, {"text": "Vi de longe e fui para o outro lado. Descreve melhor que eu.", "tipo": "conta"}]}]},
+  {"id": "besouro_fornalha", "base": {"intriga": ["besouro_fornalha"]}, "parte": 0.25, "sobre": ["bicho"], "tipo": "conta", "puxa": [], "camadas": [{"pergunta": "Tem besouro que esquenta o chão por onde passa?", "r": [{"when": {"village": ["sangue"]}, "text": "Fornalha, a gente chama. Come cinza e carvão frio. Se acender na sua frente, abre espaço.", "tipo": "aviso"}, {"when": {"village": ["sangue"], "role": ["farmer"]}, "text": "Besouro quente é bom sinal na terra vermelha: nada pega fogo perto dele. Só o que ele toca.", "tipo": "conta"}, {"when": {"species": ["ferano"]}, "text": "Já pus um na panela de ferro. A panela esfriou primeiro.", "tipo": "piada", "leigo": true}, {"when": {"role": ["blacksmith"]}, "text": "Esquenta o chão? Na forja eu não precisava de carvão. Penso nisso toda semana.", "tipo": "piada", "leigo": true}, {"text": "Não sei. Besouro, para mim, é o que come a horta. O seu come o quê, o chão?", "tipo": "piada"}]}]},
+  {"id": "salamandra_brasa", "base": {"intriga": ["salamandra_brasa"]}, "parte": 0.25, "sobre": ["bicho", "fogo"], "tipo": "misterio", "puxa": [], "camadas": [{"pergunta": "A trilha de brasa que ela deixa: apaga sozinha?", "r": [{"when": {"village": ["sangue"]}, "text": "Apaga logo. A mancha preta fica uns dias. Dizem que onde ela dorme a terra aprende a ficar quente.", "tipo": "misterio"}, {"when": {"role": ["blacksmith"]}, "text": "Ela não foge do fogo, foge da água. Tenho balde na porta por isso.", "tipo": "aviso"}, {"when": {"role": ["merchant"]}, "text": "Soube de uma que apareceu numa forja e ficou. O ferreiro reclamou do calor extra.", "tipo": "piada", "leigo": true}, {"when": {"species": ["mage"]}, "text": "Na cidade onde eu nasci, bicho de fogo é história para criança não passar do portão.", "tipo": "conta", "leigo": true}, {"text": "Se corre sozinha, pega sozinha. E se pega, seu problema não é mais a salamandra.", "tipo": "aviso"}]}]},
+  {"id": "aranha_luz", "base": {"intriga": ["aranha_luz"]}, "parte": 0.2, "sobre": ["bicho", "escuro"], "tipo": "conta", "puxa": [], "camadas": [{"pergunta": "Aranha com luz na barriga. Para que ela serve?", "r": [{"when": {"village": ["brasa"], "role": ["farmer"]}, "text": "Para chamar mosca, dizem. Mosca vai na luz. Gente também, e é aí que a teia pega.", "tipo": "aviso"}, {"when": {"village": ["brisa"], "species": ["verdanos"]}, "text": "Tem na mata e dentro de lugar escuro. Se vir uma luzinha parada no meio do nada, não é vaga-lume.", "tipo": "aviso"}, {"when": {"role": ["merchant"]}, "text": "Uma amiga fez tipoia com fio de aranha. Não aguentou o peso de nada. Era bonita.", "tipo": "piada", "leigo": true}, {"text": "Luz? Não vi. Vi uma teia do tamanho de uma porta, e ninguém me convence a ver o dono.", "tipo": "conta"}]}]},
+  {"id": "morcego_fumaca", "base": {"intriga": ["morcego_fumaca"]}, "parte": 0.25, "sobre": ["bicho", "noite"], "tipo": "misterio", "puxa": [], "camadas": [{"pergunta": "O que é aquele morcego que se desfaz no ar?", "r": [{"when": {"village": ["ravendell"], "species": ["cinzento"]}, "text": "Chamamos de sombra de cova. Aparece onde há muito osso. Quem tropeça com ele diz que foi vento. Vento não faz o que ele faz.", "tipo": "misterio"}, {"when": {"village": ["ravendell"], "role": ["guard"]}, "text": "Voa na altura do rosto e some. Quem vê de noite fecha a janela e conta no outro dia. Eu conto antes.", "tipo": "conta"}, {"when": {"role": ["healer"]}, "text": "Cego a gente fica quando ele passa. Pouco tempo. É como pedir desculpa depois.", "tipo": "piada", "leigo": true}, {"text": "Fumaça com asas. Você viu certo, só não conta a ninguém que bebe.", "tipo": "piada"}]}]},
+  {"id": "esqueleto_andante", "base": {"intriga": ["esqueleto_andante"]}, "parte": 0.3, "sobre": ["bicho", "morto"], "tipo": "misterio", "puxa": [], "camadas": [{"pergunta": "Quem era aquele que levantou da terra?", "r": [{"when": {"village": ["ravendell"], "species": ["cinzento"]}, "text": "Todo osso foi de alguém. Alguns de nós dizem o nome baixinho quando passam. Eu digo. Não sei se adianta, mas não perdi nada.", "tipo": "misterio"}, {"when": {"village": ["ravendell"], "role": ["guard"]}, "text": "Ninguém levanta sem motivo, e ninguém me contou o motivo. O que eu faço é voltar para casa antes de escurecer.", "tipo": "conta"}, {"when": {"village": ["ravendell"]}, "text": "Dizem que quem fica sem túmulo acaba andando. A cidade vive de enterrar bem.", "tipo": "conta", "leigo": true}, {"text": "Isso é história de velho para criança comer tudo. E você viu. Então já não é só história.", "tipo": "conta"}, {"text": "Se levantou, tinha para onde ir. Pior é quem fica deitado e acha que ninguém ouviu.", "tipo": "misterio"}]}]},
+  {"id": "caranguejo_ruina", "base": {"intriga": ["caranguejo_ruina"]}, "parte": 0.2, "sobre": ["bicho", "ruina"], "tipo": "misterio", "puxa": [], "camadas": [{"pergunta": "Aquele caranguejo de casco riscado, de onde vem?", "r": [{"when": {"village": ["mare"], "species": ["ribeirino"]}, "text": "Vive entre pedra velha. Dizem que o casco cresce igual à pedra. Eu acho que a pedra cresce igual ao casco.", "tipo": "misterio"}, {"when": {"role": ["fisher"]}, "text": "Caranguejo come lixo e cala. Esse come pedra e conversa com ela.", "tipo": "piada", "leigo": true}, {"when": {"role": ["merchant"]}, "text": "Casco riscado vendo por bom preço, desde que ninguém pergunte a origem.", "tipo": "piada", "leigo": true}, {"text": "Aqui só tem os de sempre, que beliscam. Esse aí eu nem sei de que cor era.", "tipo": "conta"}]}]},
+  {"id": "javali_espinhos", "base": {"intriga": ["javali_espinhos"]}, "parte": 0.25, "sobre": ["bicho", "mata"], "tipo": "conta", "puxa": [], "camadas": [{"pergunta": "Esse javali de espinhos veio de onde?", "r": [{"when": {"village": ["brisa"], "role": ["guard"]}, "text": "A gente conhece o rastro: a terra rasgada em linha reta. Quando dá, sai do caminho. Depois ele passa.", "tipo": "aviso"}, {"when": {"village": ["brisa"], "species": ["verdanos"]}, "text": "Mata dá espinho em quem vive nela há muito, dizia meu avô. Eu só sei que as moitas ficam mais fundas no ano em que eles aparecem.", "tipo": "conta"}, {"when": {"role": ["innkeeper"]}, "text": "Javali eu conheço, de panela. De espinho, só de ouvir. Quem foi buscar não voltou para contar o gosto.", "tipo": "piada", "leigo": true}, {"text": "Cuida do que está atrás. Ele vem de lado quando você acha que está longe.", "tipo": "aviso"}, {"text": "Espinho e raiva num só bicho, e ainda corre. A natureza exagera.", "tipo": "piada"}]}]},
+  {"id": "jacare_brejo", "base": {"intriga": ["jacare_brejo"]}, "parte": 0.2, "sobre": ["bicho", "brejo"], "tipo": "conta", "puxa": [], "camadas": [{"pergunta": "O mato nas costas do jacaré: cresce ali ou ele carrega?", "r": [{"when": {"village": ["azhara"], "species": ["sibilantes"]}, "text": "O brejo dá o que o bicho precisa. O bicho dá o corpo. É assim que o pântano escolhe quem vive.", "tipo": "conta"}, {"when": {"village": ["azhara"], "role": ["fisher"]}, "text": "Se a água está parada e vem raiz, é ele. Entra devagar, sai antes do estalo.", "tipo": "aviso"}, {"when": {"role": ["merchant"]}, "text": "Pedi uma pele dele num curtume. Mandaram de volta uma folha.", "tipo": "piada", "leigo": true}, {"text": "Jacaré com mato? Já vi jacaré com gente, e essa é a pior das duas.", "tipo": "piada"}]}]},
+  {"id": "ogro_caminho", "base": {"intriga": ["ogro_caminho"]}, "parte": 0.25, "sobre": ["bicho", "estrada"], "tipo": "aviso", "puxa": [], "camadas": [{"pergunta": "Aquele ogro grande: mora por aqui?", "r": [{"when": {"village": ["brasa"], "role": ["guard"]}, "text": "Ogro não tem casa. Tem caminho. Sai de manhã e volta onde estava, ou não volta. Fique fora do caminho dele.", "tipo": "aviso"}, {"when": {"village": ["brasa"], "role": ["farmer"]}, "text": "Já perdi um carneiro e uma porteira para o mesmo. A porteira foi o susto, o carneiro foi a fome.", "tipo": "conta"}, {"when": {"role": ["merchant"]}, "text": "Dizem que fala. Eu nunca ouvi. Também nunca esperei para ouvir.", "tipo": "piada", "leigo": true}, {"text": "Se parecia à toa, era porque não estava. Ogro nunca tem pressa e sempre chega.", "tipo": "aviso"}, {"text": "Do tamanho de casa? Casa dá para fechar a porta.", "tipo": "piada"}]}]},
+  {"id": "lobo_noite", "base": {"intriga": ["lobo_noite"]}, "parte": 0.25, "sobre": ["bicho", "noite"], "tipo": "conta", "puxa": [], "camadas": [{"pergunta": "Os lobos só chegam de noite. Por quê?", "r": [{"when": {"village": ["brisa"], "role": ["guard"]}, "text": "De dia o bicho dorme e a gente anda. De noite é o contrário. A gente só esquece disso na hora errada.", "tipo": "aviso"}, {"when": {"village": ["brasa"], "role": ["guard"]}, "text": "Eles rodeiam para cansar. Não corra: ele aprende que você corre.", "tipo": "aviso"}, {"when": {"role": ["farmer"]}, "text": "Nunca vi um lobo andando só. Quando vir, é sinal de que os outros estão atrás de você.", "tipo": "conta", "leigo": true}, {"when": {"role": ["innkeeper"]}, "text": "Uivam para a lua, dizem. Eu uivo para o preço da lenha e ninguém aparece.", "tipo": "piada", "leigo": true}, {"text": "De noite o lobo, de dia o ladrão. Os dois se acham muito espertos.", "tipo": "piada"}]}]},
+  {"id": "goblin_bando", "base": {"intriga": ["goblin_bando"]}, "parte": 0.3, "sobre": ["bicho", "estrada"], "tipo": "misterio", "puxa": [], "camadas": [{"pergunta": "Esses goblins andam em bando e armados. O que eles querem?", "r": [{"when": {"village": ["brasa"], "role": ["farmer"]}, "text": "Comida e ferro, o que sobra de roça e de carroça. Se sobra bastante, ficam. Se não, aparecem.", "tipo": "conta"}, {"when": {"village": ["brasa"], "role": ["guard"]}, "text": "Eles vigiam antes de agir. Quando um olha o mato, os outros já sabem o que fazer. Quem se mexe depressa os assusta e depois os irrita.", "tipo": "aviso"}, {"when": {"role": ["merchant"]}, "text": "Nunca fiz negócio com goblin. Já vi quem fez, e estava de bom humor.", "tipo": "piada", "leigo": true}, {"text": "Fecho a porta e eles vão ver outra. É o que eu faço.", "tipo": "conta"}, {"text": "Trabalho de goblin é feio, mas pontual. Dá inveja.", "tipo": "piada"}]}]},
+  {"id": "goblin_chefe", "base": {"intriga": ["goblin_chefe"]}, "parte": 0.2, "sobre": ["bicho"], "tipo": "conta", "puxa": [], "camadas": [{"pergunta": "Como um goblin vira chefe de bando?", "r": [{"when": {"village": ["brasa"], "role": ["guard"]}, "text": "Pelo tamanho primeiro, pela cabeça depois. Se não tem as duas, o bando acha outro.", "tipo": "conta"}, {"when": {"village": ["brasa"], "role": ["farmer"]}, "text": "Tem chefe que come primeiro e tem chefe que apanha primeiro. O segundo dura mais.", "tipo": "conta"}, {"when": {"role": ["leader"]}, "text": "Gente também escolhe chefe pelo tamanho. A gente só diz que é pela cabeça.", "tipo": "piada", "leigo": true}, {"text": "Quando um cai, é a hora em que o resto se olha. Aproveita, se puder.", "tipo": "aviso"}]}]},
+  {"id": "urso_cristal", "base": {"intriga": ["urso_cristal"]}, "parte": 0.25, "sobre": ["bicho", "neve"], "tipo": "conta", "puxa": [], "camadas": [{"pergunta": "O urso com cristal no corpo: dá para vender o que cai dele?", "r": [{"when": {"village": ["pedrafria"], "species": ["glaciani"]}, "text": "O cristal cai e cresce de novo. Quem pega demais volta com a mão cortada e sem conta.", "tipo": "aviso"}, {"when": {"village": ["pedrafria"], "role": ["guard"]}, "text": "Dá para ouvir antes de ver. Se tilintar, não cantarole junto.", "tipo": "conta"}, {"when": {"role": ["merchant"]}, "text": "Cristal de urso eu vendo, se aparece. Mas ele nunca aparece quando eu estou olhando.", "tipo": "piada", "leigo": true}, {"text": "Tilinta? Achei que era mercador de copo.", "tipo": "piada"}]}]},
+  {"id": "marcas_carroca", "vila": "brasa", "fonte": {"role": ["farmer"]}, "boato": {"jeito": ["falante"]}, "puxa": [{"when": {"role": ["farmer"]}, "text": "Achei marca de roda na lama do rio. Funda, de carga. Ali não passa estrada."}, "Soube que o Tomé achou marca de roda lá no rio. Roda funda, onde não passa carroça."], "retoma": {"quem": {"village": ["azhara", "mare", "areal"], "role": ["merchant", "villager"]}, "puxa": ["Passei por Brasa e ouvi de uma carroça pesada que some de noite. Ninguém vê o carroceiro."], "reage": [{"fala": "Sumia para onde?", "r": [{"text": "Se eu soubesse, vendia o mapa. Dizem que morro acima.", "tipo": "misterio"}]}, {"fala": "Eu vi a marca.", "r": [{"text": "Então não foi conversa de taberna. Eu preferia que fosse.", "tipo": "aviso"}]}]}, "reage": [{"fala": "Pode ser carroça de feira.", "r": [{"text": "Feira vai pela estrada. Essa roda foi por dentro do mato.", "tipo": "misterio"}]}, {"fala": "Faz quanto tempo?", "r": [{"text": "A lama ainda estava mole. Três noites, no máximo.", "tipo": "conta"}]}], "camadas": [{"pergunta": "Marca de roda funda na lama do rio. Carroça de quem?", "r": [{"when": {"role": ["farmer"]}, "text": "Minha não é. Boi meu não anda de noite, e aquela roda era larga demais.", "tipo": "misterio"}, {"when": {"role": ["guard"]}, "text": "Eu anotei. Roda larga, carga pesada, rumo ao morro. Quem sobe ao morro com carga, me diga.", "tipo": "misterio"}, {"when": {"village": ["brasa"], "role": ["merchant"]}, "text": "Roda? Tem roda em tudo que anda. Pergunta ao carroceiro, que eu tenho loja para abrir.", "tipo": "aviso", "leigo": true}, {"when": {"role": ["merchant"]}, "text": "Carroça pesada de noite? Eu viajo de dia. Ladrão também dorme.", "tipo": "piada", "leigo": true}, {"text": "Roda eu não sei. Lama eu vi, e isso já me bastou.", "tipo": "conta", "leigo": true}], "next": [{"fala": "Para onde ela ia?", "r": [{"when": {"role": ["farmer"]}, "text": "Morro acima. A marca sobe e não volta pela mesma trilha.", "tipo": "misterio"}, {"text": "Dizem que para o morro. Quem diz não foi ver.", "tipo": "misterio"}]}]}], "sobre": ["rio", "mina", "noite"], "tipo": "misterio"}
+  ]
 }

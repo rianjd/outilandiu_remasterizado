@@ -17,4 +17,4 @@ As regras e preferências que o usuário deu ao Claude estão em `docs/agentes/m
 - Regra nova ou mudada: grave na memória e atualize a cópia aqui no próximo commit. Se as duas divergirem, vale a mais recente.
 - O repositório é público: nada de senha, e-mail ou dado pessoal na cópia.
 - O grafo do graphify não tem o código do jogo (não lê `.gd`): para GDScript, use `python tools/indice_codigo.py busca <palavras>`; `graphify` só para Python e documentos.
-- Regras dos agentes: `docs/agentes/REGRAS.md`. O que cada um deixou para o próximo: `docs/agentes/resumos/`. Onde o trabalho parou: `TODO.md` (PAROU AQUI) e `docs/agentes/PASSAGEM.md`.
+- Regras dos agentes: `docs/agentes/REGRAS.md`. O que cada um deixou para o próximo: `docs/agentes/resumos/`. Onde o trabalho parou: `docs/agentes/resumos/coordenador.md` (chat novo começa por ele), depois `TODO.md`.

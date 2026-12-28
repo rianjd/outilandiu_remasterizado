@@ -63,6 +63,7 @@ const KINDS := {
 	"lamp":        {"color": Color(1.0, 0.80, 0.50), "radius": 68.0, "energy": 0.8, "flicker": 0.05, "speed": 4.0, "glow": 7.0},
 	"window":      {"color": Color(1.0, 0.74, 0.40), "radius": 46.0, "energy": 0.6, "flicker": 0.04, "speed": 1.5, "glow": 10.0},
 	"door":        {"color": Color(1.0, 0.74, 0.42), "radius": 58.0, "energy": 0.45, "flicker": 0.04, "speed": 1.5, "glow": 0.0},
+	"agua":        {"color": Color(0.45, 0.85, 1.0), "radius": 72.0, "energy": 0.85, "flicker": 0.12, "speed": 1.6, "glow": 16.0},
 	"window_wide": {"color": Color(1.0, 0.74, 0.40), "radius": 54.0, "energy": 0.6, "flicker": 0.04, "speed": 1.5, "glow": 14.0},
 }
 

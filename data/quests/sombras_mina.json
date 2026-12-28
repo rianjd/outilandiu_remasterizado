@@ -2,7 +2,7 @@
   "id": "sombras_mina",
   "title": "Sombras na mina velha",
   "kind": "main",
-  "summary": "Uma luz azul voltou a aparecer na mina velha, ao norte de Brasa. Ninguém pisa lá há anos.",
+  "summary": "Uma luz azul no morro ao norte de Brasa, só de noite, e ninguém sobe lá faz anos. A porta da mina está emperrada e há marca de roda nova no chão. Quem acende essa luz, e o que passa por ali?",
   "actors": {
     "guarda": {
       "npc": "brasa_brida",
@@ -67,13 +67,46 @@
   "nodes": {
     "mina_encontrada": {
       "title": "A mina velha",
-      "text": "Achei a entrada de uma mina abandonada. A porta de pedra está emperrada, mas tem pegadas e marcas de roda novas no chão. Alguém em Brasa deve saber o que é isso.",
+      "text": "Achei a entrada de uma mina que dizem abandonada. A porta de pedra está emperrada, mas tem pegadas e marcas de roda novas no chão. Abandonada, com marca de ontem? Posso olhar a porta de perto, ou perguntar na vila.",
       "done_text": "Achei uma mina velha com marcas recentes.",
+      "on_enter": {
+        "interact": [
+          {
+            "id": "porta_entrada",
+            "place": "mina",
+            "label": "Examinar a porta e as marcas",
+            "anim": "plant",
+            "time": 0.8,
+            "think": "Pegada de bota, roda de carga. Isto não está esquecido por ninguém."
+          }
+        ]
+      },
       "objectives": [
         {
           "id": "descobrir",
           "type": "manual",
+          "optional": true,
           "text": "Perguntar na vila sobre esta mina"
+        },
+        {
+          "id": "porta",
+          "type": "interact",
+          "target": "porta_entrada",
+          "optional": true,
+          "text": "Examinar a porta e as marcas"
+        }
+      ],
+      "complete": "any",
+      "next": [
+        {
+          "when": {
+            "quest_obj": {
+              "sombras_mina": [
+                "porta"
+              ]
+            }
+          },
+          "to": "investigar_mina"
         }
       ]
     },
@@ -818,34 +851,52 @@
       "id": "q_mina_chamada",
       "label": "Que história de luz é essa?",
       "requires": {
+        "npc_id": [
+          "brasa_brida"
+        ],
         "quest": {
           "sombras_mina": [
             "none"
           ]
         },
-        "quest_actor": {
-          "sombras_mina": "guarda"
-        }
+        "not_knows": [
+          "luz_mina_velha"
+        ]
       },
       "replies": [
         {
-          "text": "Tomé jura que viu luz na mina velha. E o Osvaldo anda fechando a loja cedo demais. Deve ser nada. Deve.",
+          "text": "Tomé jura que viu luz na mina velha. Azul, de noite. E o Osvaldo anda fechando a loja cedo demais. Deve ser nada. Deve.",
           "effects": {
-            "learn": "luz_mina_velha",
-            "quest": {
-              "id": "sombras_mina",
-              "start": true,
-              "bind": "guarda"
-            }
-          },
-          "next": [
-            "q_mina_brida_luz",
-            "q_mina_brida_por_osvaldo",
-            "q_mina_brida_nada"
-          ]
+            "learn": "luz_mina_velha"
+          }
         }
       ],
       "puxa": "Se você veio me contar de luz no morro, entra na fila."
+    },
+    {
+      "id": "q_mina_ja_ouviu",
+      "label": "Ouvi falar da luz na mina velha.",
+      "requires": {
+        "npc_id": [
+          "brasa_brida"
+        ],
+        "quest": {
+          "sombras_mina": [
+            "none"
+          ]
+        },
+        "knows": [
+          "luz_mina_velha"
+        ],
+        "not_asked": [
+          "q_mina_chamada"
+        ]
+      },
+      "replies": [
+        {
+          "text": "Então já chegou em você. Azul, de noite, jura o Tomé. E o Osvaldo anda fechando a loja cedo demais. Deve ser nada. Deve."
+        }
+      ]
     },
     {
       "id": "q_mina_brida_luz",

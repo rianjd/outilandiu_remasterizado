@@ -7,6 +7,7 @@ import collections
 import glob
 import json
 import os
+import functools
 import re
 import sys
 
@@ -41,8 +42,13 @@ def acha(tipo, onde, texto):
     achados[tipo].append("%s: %s" % (onde, texto[:150]))
 
 
+@functools.lru_cache(maxsize=None)      # o cache do re guarda só 512 padrões: um por nome estourava
+def _cita_re(nome):
+    return re.compile(r"(?<![^\W\d_])%s(?![^\W\d_])(?! d[oa] [A-ZÀ-Ú])" % re.escape(nome))
+
+
 def cita(texto, nome):
-    return re.search(r"(?<![^\W\d_])%s(?![^\W\d_])(?! d[oa] [A-ZÀ-Ú])" % re.escape(nome), texto)
+    return _cita_re(nome).search(texto)
 
 
 # ─── Dados ───────────────────────────────────────────────────────────────────
@@ -210,11 +216,12 @@ def dados():
                     if isinstance(o, int) and o >= len(c["next"]):
                         acha("opção que não existe no capítulo", "%s %d" % (h["id"], i + 1), str(o))
     for a in le(DLG + "/assuntos.json")["assuntos"]:
+        daqui = VILA[a["vila"]] if "vila" in a else list(GENTE.values())      # sem vila: vale em qualquer uma
         for t, _, _ in textos(a):
             for w in re.findall(r"(?:\b[oOaA]|\b[dDnN][oa]|\bcom|\bpel[oa]) ([A-ZÀ-Ú][a-zà-ú]+)", t):
-                if w not in ("Ruptura", "Raiz", "Maré") and not any(n["display_name"] == w for n in VILA[a["vila"]]):
+                if w not in ("Ruptura", "Raiz", "Maré") and not any(n["display_name"] == w for n in daqui):
                     acha("pessoa que não existe na vila", a["id"], t)
-            for n in VILA[a["vila"]]:
+            for n in daqui:
                 if cita(t, n["display_name"]) and not n["id"].startswith("brasa_"):
                     acha("nome que caiu numa fala por acaso", a["id"], n["display_name"] + " em " + t)
 

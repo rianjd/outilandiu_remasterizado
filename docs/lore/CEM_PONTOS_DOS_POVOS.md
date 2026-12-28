@@ -151,6 +151,11 @@ Para cada um: o que ofende, o que conquista e o que ele não conta a qualquer um
 89. **Conquista:** beber sem perguntar o que é.
 90. **Não conta:** os onze da febre foram voluntários. Um deles ainda estava vivo quando o remédio saiu com o nome de outro.
 
+**A água acesa** (fatos aprovados em 25/12; missão `agua_acesa`):
+- A avó de Vesha pingava três gotas da água do rio aceso em quem não acordava. Quem acordava falava de um escuro, e de alguém lá dentro.
+- Alguém de Azhara ainda busca essa água em segredo (o pote amarrado na margem). Quem é fica para outra missão.
+- Lenda do brejo: os sapos bebem do rio aceso. Ninguém confirma.
+
 ## Quando eles se encontram
 
 91. **Na capital, todos se cumprimentam.** O que cada um pensa aparece no tom, na distância e em quem responde primeiro.

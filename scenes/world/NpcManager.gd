@@ -29,6 +29,8 @@ const MAX_TRIES_PER_TICK := 24    # candidatos examinados por verificação
 var _cands: Array = []
 var _cand_key := ""
 var _cand_until := 0
+var _job := {}                   # lista de candidatos em andamento (_gather_begin)
+const GATHER_BUDGET_MS := 1.5     # por quadro
 var _skip_until := {}            # id -> msec: candidato que não coube, tenta depois
 const ANCHOR_RANGE := 380.0       # quem a rotina põe a esta distância sempre aparece
 const ROLE_CAP := 4               # máximo de cada profissão ativa ao mesmo tempo
@@ -134,6 +136,7 @@ func _load_all() -> void:
 	_assign_places(todos)
 	for id in GameData.world_actors:
 		add_world_actor(str(id), GameData.world_actors[id])
+	_bank()      # os bancos de fala são lidos aqui, na thread: a primeira fala do jogo não o para
 
 # ─── Líder da vila (prefeito / chefe / rei) ─────────────────────────────────
 # Cada vila tem um NPC de papel "leader". Se a IA de falas ainda não escreveu
@@ -805,6 +808,9 @@ func _process(delta: float) -> void:
 		_check_ready()
 	_bark_gate -= delta
 	_update_focus()
+	if not _job.is_empty() and _gather_step(int(GATHER_BUDGET_MS * 1000.0)):
+		_cands = _mix_roles(_job.cands)
+		_job = {}
 	_check_left -= delta
 	if _check_left > 0.0:
 		return
@@ -913,7 +919,7 @@ func _tick() -> void:
 	if key != _cand_key or now > _cand_until:
 		_cand_key = key
 		_cand_until = now + 3000
-		_cands = _mix_roles(_gather(p, h))
+		_gather_begin(p, h)
 	var cands := _cands
 	if cands.is_empty():
 		return
@@ -1012,34 +1018,58 @@ func _evict_far(p: Vector2) -> bool:
 	return true
 
 func _gather(p: Vector2, h: float) -> Array:
+	_gather_begin(p, h)
+	_gather_step(1 << 62)
+	var out: Array = _job.cands
+	_job = {}
+	return out
+
+# A lista de candidatos é feita aos poucos (GATHER_BUDGET_MS por quadro): numa vila cheia
+# são centenas de rotinas a conferir, e de uma vez só ela parava o jogo.
+func _gather_begin(p: Vector2, h: float) -> void:
 	var blocks := {}
 	for r in ["farmer", "guard", "merchant", "innkeeper", "healer", "blacksmith", "fisher", "villager", "leader"]:
 		blocks[r] = NpcRoutine.block_at(r, h)
-	var cands := []
+	var defs := []
 	for vid in villages:
 		var v: Dictionary = villages[vid]
-		if not (v.bbox as Rect2).grow(SPAWN_RANGE).has_point(p):
+		if (v.bbox as Rect2).grow(SPAWN_RANGE).has_point(p):
+			defs.append_array(_nearby_defs(v, p))
+	_job = {"p": p, "h": h, "blocks": blocks, "defs": defs, "i": 0, "cands": [], "sched": false}
+
+# Trabalha até o orçamento (usec); true = a lista ficou pronta em _job.cands
+func _gather_step(budget: int) -> bool:
+	var t0 := Time.get_ticks_usec()
+	var p: Vector2 = _job.p
+	var h: float = _job.h
+	var cands: Array = _job.cands
+	var defs: Array = _job.defs
+	while _job.i < defs.size():
+		if Time.get_ticks_usec() - t0 >= budget:
+			return false
+		var d: NpcDef = defs[_job.i]
+		_job.i += 1
+		var vp = virtual_pos(d, h, _job.blocks)
+		if vp == null:
 			continue
-		for d in _nearby_defs(v, p):
-			var vp = virtual_pos(d, h, blocks)
-			if vp == null:
+		# acabou de sair de uma construção: conta a porta, que é onde ele está
+		var ex := recent_exit(d, h)
+		if not ex.is_empty() and p.distance_to(ex.door) < p.distance_to(vp):
+			vp = ex.door
+		var dist := p.distance_to(vp)
+		if dist < SPAWN_RANGE:
+			cands.append([dist, d, vp])
+	if not _job.sched:
+		_job.sched = true
+		# agenda de missão ou viagem leva o NPC para fora da vila (mina, estrada...)
+		for id in (quests.scheduled_ids(h) if quests else []) + estrada.na_rua():
+			var d := def_of(str(id))
+			if d == null or cands.any(func(c): return c[1] == d):
 				continue
-			# acabou de sair de uma construção: conta a porta, que é onde ele está
-			var ex := recent_exit(d, h)
-			if not ex.is_empty() and p.distance_to(ex.door) < p.distance_to(vp):
-				vp = ex.door
-			var dist := p.distance_to(vp)
-			if dist < SPAWN_RANGE:
-				cands.append([dist, d, vp])
-	# agenda de missão ou viagem leva o NPC para fora da vila (mina, estrada...)
-	for id in (quests.scheduled_ids(h) if quests else []) + estrada.na_rua():
-		var d := def_of(str(id))
-		if d == null or cands.any(func(c): return c[1] == d):
-			continue
-		var vp = virtual_pos(d, h, blocks)
-		if vp != null and p.distance_to(vp) < SPAWN_RANGE:
-			cands.append([p.distance_to(vp), d, vp])
-	return cands
+			var vp = virtual_pos(d, h, _job.blocks)
+			if vp != null and p.distance_to(vp) < SPAWN_RANGE:
+				cands.append([p.distance_to(vp), d, vp])
+	return true
 
 # Ordem de criação: intercala as profissões (a mais perto de cada uma primeiro),
 # senão quem tem o posto na praça (guardas) enche a tela
@@ -2615,6 +2645,8 @@ func apply_effects(npc: VillagerNpc, fx: Dictionary, entry: Dictionary = {}) -> 
 	for k in [["entende", "conhecimento"], ["liga", "conexao"]]:
 		if fx.has(k[0]):
 			Discovery.anota(k[1], str(fx[k[0]]), npc.def.id)
+	if fx.has("perguntou"):     # [dúvida, ele sabe]
+		flow.perguntou(npc, fx.perguntou)
 	if fx.has("vale_por"):      # esta resposta já cobre outra pergunta
 		s.mark_asked(str(fx.vale_por), day_number())
 	if fx.has("evento"):

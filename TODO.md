@@ -1,6 +1,8 @@
 # TODO
 
-## >>> PAROU AQUI (23/12/2026, fim do expediente)
+## >>> PAROU AQUI (28/12/2026): ler `docs/agentes/resumos/coordenador.md`
+
+### Estado em 23/12 e fila completa
 **No jogo e testado (640 OK, save antigo abre):** 25 espécies com corpo próprio, uma espécie por cidade (só a capital mistura), machado novo, desenho novo dos goblins, queda da morte corrigida, conversa de longe com quem atende em balcão, bancada ou barraca.
 
 **Juntado em 23/12 à noite (casa):**
@@ -50,7 +52,7 @@ Teaser: aprovado em 23/12 (`docs/TEASER_PASSOS.md`); regravar só quando o usuá
 
 **Agentes curtos (usuário, 28/12):** uma tarefa pequena por agente, resumo em `docs/agentes/resumos/` e fim perto de 100 mil tokens. Regra em `docs/agentes/REGRAS.md`.
 
-**Próximos agentes, já divididos:** 1) mina de Brasa no formato dúvida (`historia`, rodando em 28/12); 2) **combate**: empurrão, vida e dano (`codigo`, `TAREFA_COMBATE.md`, pedido de 28/12), depois que a otimização entrar; 3) ligar o lote 3, **aprovado em 28/12** (`codigo`, `TAREFA_LOTE3_NO_JOGO.md`); 4) borrão de movimento (`arte`, `TAREFA_BORRAO.md`); 5) uma cidade por agente (`historia`), e o que cada ficha pede ao `codigo`.
+**Próximos agentes, já divididos:** 0) testes rápidos (`codigo`, `TAREFA_TESTES_RAPIDOS.md`, rodando em 28/12); 1) mina de Brasa (dados prontos, `codigo` testando em 28/12); 2) **combate**: empurrão, vida e dano (`codigo`, `TAREFA_COMBATE.md`, pedido de 28/12), depois que a otimização entrar; 3) ligar o lote 3, **aprovado em 28/12** (`codigo`, `TAREFA_LOTE3_NO_JOGO.md`); 4) borrão de movimento (`arte`, `TAREFA_BORRAO.md`); 5) uma cidade por agente (`historia`), e o que cada ficha pede ao `codigo`.
 
 
 Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_SISTEMA.md`; foi juntado aqui.)

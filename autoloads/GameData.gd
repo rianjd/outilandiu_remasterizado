@@ -335,6 +335,8 @@ func apply_dict(d: Dictionary) -> void:
 	player_counts     = pc.duplicate(true) if pc is Dictionary else {}
 	var ptg = d.get("player_tags", {})
 	player_tags       = ptg.duplicate(true) if ptg is Dictionary else {}
+	if not d.get("discoveries", {}).has("curiosidade"):
+		Discovery.calado()      # depois de knows e tags: o que já sabia não dispara aviso
 	clock_offset      = float(d.get("clock_offset", 0.0))
 	var vs = d.get("village_sim", {})
 	village_sim       = vs.duplicate(true) if vs is Dictionary else {}

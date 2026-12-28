@@ -30,6 +30,7 @@ const T := 16.0
 const WINDOW_R := 4               # janela de 9x9 chunks (288x288 tiles)
 const RECENTER := 2               # chunks do centro até montar a grade nova
 const BUILD_BUDGET_MS := 2.0
+const LABEL_STEP := 2048          # tiles percorridos entre duas conferências do relógio
 const QUERY_BUDGET_MS := 2.0
 const WALL_COST := 3.0
 const CACHE_MAX := 400            # chunks de info guardados (1 KB cada)
@@ -129,6 +130,8 @@ class Grid:
 	var _lab_n := 0
 	var _lab_sizes := PackedInt32Array()
 	var _lab_q := PackedInt32Array()
+	var _lab_head := 0                # próximo da fila de _lab_q
+	var _lab_busy := false            # no meio de uma área
 
 	func in_main(x: int, y: int) -> bool:
 		if area.is_empty():
@@ -145,29 +148,43 @@ class Grid:
 			_lab_i = 0
 			_lab_n = 0
 			_lab_sizes = PackedInt32Array([0])
-		while _lab_i < w * h:
+		var total := w * h
+		while _lab_i < total or _lab_busy:
 			if Time.get_ticks_usec() > deadline:
 				return false
-			var i := _lab_i
-			_lab_i += 1
-			if _lab[i] != 0 or solid[i] != 0:
-				continue
-			_lab_n += 1
-			var n := 0
-			_lab_q.resize(0)
-			_lab_q.append(i)
-			_lab[i] = _lab_n
-			var head := 0
-			while head < _lab_q.size():
-				var k := _lab_q[head]
-				head += 1
-				n += 1
+			if not _lab_busy:
+				var i := _lab_i
+				_lab_i += 1
+				if _lab[i] != 0 or solid[i] != 0:
+					continue
+				_lab_n += 1
+				_lab_q.resize(0)
+				_lab_q.append(i)
+				_lab[i] = _lab_n
+				_lab_head = 0
+				_lab_busy = true
+			# a área é percorrida em passos, para um oceano de tiles livres não parar o quadro
+			var steps := 0
+			while _lab_head < _lab_q.size() and steps < LABEL_STEP:
+				var k := _lab_q[_lab_head]
+				_lab_head += 1
+				steps += 1
 				var x := k % w
-				for j in [k - 1 if x > 0 else -1, k + 1 if x < w - 1 else -1, k - w, k + w]:
-					if j >= 0 and j < w * h and _lab[j] == 0 and solid[j] == 0:
-						_lab[j] = _lab_n
-						_lab_q.append(j)
-			_lab_sizes.append(n)
+				if x > 0 and _lab[k - 1] == 0 and solid[k - 1] == 0:
+					_lab[k - 1] = _lab_n
+					_lab_q.append(k - 1)
+				if x < w - 1 and _lab[k + 1] == 0 and solid[k + 1] == 0:
+					_lab[k + 1] = _lab_n
+					_lab_q.append(k + 1)
+				if k >= w and _lab[k - w] == 0 and solid[k - w] == 0:
+					_lab[k - w] = _lab_n
+					_lab_q.append(k - w)
+				if k + w < total and _lab[k + w] == 0 and solid[k + w] == 0:
+					_lab[k + w] = _lab_n
+					_lab_q.append(k + w)
+			if _lab_head >= _lab_q.size():
+				_lab_sizes.append(_lab_q.size())
+				_lab_busy = false
 		main = 0
 		var best := 0
 		for l in range(1, _lab_sizes.size()):
@@ -411,6 +428,7 @@ func set_obstacle(cell: Vector2i, on: bool) -> void:
 func _apply_rect(g: Grid, r: Rect2i) -> void:
 	g.areas_dirty = true              # tile mudou: as áreas conectadas são refeitas aos poucos
 	g._lab = PackedInt32Array()
+	g._lab_busy = false
 	var w := g.w
 	var h := g.h
 	var s := g.solid

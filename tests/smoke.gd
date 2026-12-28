@@ -5,7 +5,27 @@ extends Node
 func _enter_tree() -> void:
 	QuestDB.reload_all(true)
 
+# --parte=a,b roda só essas partes (vazio = tudo). Partes: corpos, mundo, combate, npcs,
+# missoes, regras, hold. Cada uma monta o próprio estado; ver tools/testes.py
+var _partes: PackedStringArray = []
+var _mudo := false      # roda só para montar o estado de que a parte seguinte precisa: não conta
+
+# relógio do jogo (não o da parede): com --fixed-fps os quadros rodam mais rápido que o relógio
+var _reloj := 0.0
+
+func _process(delta: float) -> void:
+	_reloj += delta
+
+func _agora_ms() -> float:
+	return _reloj * 1000.0
+
+func _quer(parte: String) -> bool:
+	return _partes.is_empty() or parte in _partes
+
 func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--parte="):
+			_partes = a.substr(8).split(",", false)
 	# O World tem autosave: nunca rodar contra os saves reais
 	if SaveManager.SAVE_DIR == SaveManager.DEFAULT_SAVE_DIR:
 		push_error("Rode com -- --saves-dir=<pasta>")
@@ -20,6 +40,8 @@ func _caption_has(world: Node, voice: String) -> bool:
 	return ([cap._now] + cap._queue).any(func(e): return e.get("voice") == Caption._cfg.vozes[voice])
 
 func _check(label: String, ok, extra = "") -> void:
+	if _mudo:
+		return
 	print(("[OK]   " if bool(ok) else "[FAIL] ") + label + ("  " + str(extra) if str(extra) != "" else ""))
 
 # Todo corpo (espécie × estágio × elemento) existe e resolve todas as ações
@@ -98,18 +120,18 @@ func _test_golpes(player: Player, spawner: Node) -> void:
 			var anim := String(e.sprite.animation)
 			var dura := SpriteLibrary.duration(fr, anim)
 			var acerto := SpriteLibrary.hit_time(fr, anim)
-			var t0 := Time.get_ticks_msec()
+			var t0 := _agora_ms()
 			var hp := player.health
 			var visto := -1.0
 			var quem := ""
 			var de := [e.global_position, player.global_position]
-			while e.is_attacking and Time.get_ticks_msec() - t0 < 4000:
+			while e.is_attacking and _agora_ms() - t0 < 4000:
 				await get_tree().process_frame
-				if quem == "" and Time.get_ticks_msec() - t0 >= acerto * 1000.0:
+				if quem == "" and _agora_ms() - t0 >= acerto * 1000.0:
 					quem = "a %.0f px (%.0f no começo; ele andou %.0f, eu %.0f)" % [e.global_position.distance_to(player.global_position), de[0].distance_to(de[1]), e.global_position.distance_to(de[0]), player.global_position.distance_to(de[1])]
 				if visto < 0.0 and player.health < hp:
-					visto = (Time.get_ticks_msec() - t0) / 1000.0
-			var real := (Time.get_ticks_msec() - t0) / 1000.0
+					visto = (_agora_ms() - t0) / 1000.0
+			var real := (_agora_ms() - t0) / 1000.0
 			_check("golpe de %s dura o que a animação dura" % t, anim.begins_with("attack") and absf(real - dura) < 0.12, "%s: %.2f s de %.2f s" % [anim, real, dura])
 			_check("golpe de %s tira vida no quadro do acerto" % t, absf(visto - acerto) < 0.12, "%.2f s de %.2f s, %s" % [visto, acerto, quem])
 			_check("golpe de %s sem virar a folha" % t, not e.sprite.flip_h)
@@ -552,9 +574,11 @@ func _run() -> void:
 		await get_tree().process_frame
 
 	var player: Player = world.get_node("Player")
-	_check_nascimentos()
-	_check_sprites()
-	_check_gear(player)
+	if _quer("corpos"):
+		_check_nascimentos()
+		_check_sprites()
+		_check_gear(player)
+	_mudo = not _quer("mundo")
 	# Mundo em chunks (ChunkStreamer): só a vizinhança do player fica carregada
 	var streamer: ChunkStreamer = world.streamer
 	var st := streamer.stats()
@@ -595,6 +619,7 @@ func _run() -> void:
 	_check("objetos do Tiled nos chunks carregados", objs > 0, objs)
 	_check_nav(world, player)
 	_check_actions(player)
+	_mudo = not _quer("combate")
 
 	# Força um spawn e testa o combate
 	var spawner = world.get_node("EnemySpawner")
@@ -656,7 +681,8 @@ func _run() -> void:
 			await get_tree().physics_frame
 		_check("bola de fogo causa dano ou mata", not is_instance_valid(e) or e.is_dead or e.health < hp2, "morto" if not is_instance_valid(e) else e.health)
 
-		await _test_golpes(player, spawner)
+		if _quer("combate"):
+			await _test_golpes(player, spawner)
 		# Cajado: feitiço nível 2 saindo da ponta
 		player.collect_item(ItemConfig.ID.OAK_STAFF)
 		player.equip_item(ItemConfig.ID.OAK_STAFF)
@@ -670,11 +696,16 @@ func _run() -> void:
 		await get_tree().create_timer(0.8).timeout
 
 		# Arco: o golpe vira uma flecha
+		player.collect_item(ItemConfig.ID.SHORT_BOW)      # a parte "corpos" é quem o pegava antes
 		player.equip_item(ItemConfig.ID.SHORT_BOW)
 		player.is_attacking = false
 		player._sword_attack()
-		await get_tree().create_timer(0.3).timeout
-		var arrows := world.find_children("*", "Fireball", false, false).filter(func(f): return f.art == "flecha")
+		var arrows := []
+		for i in 40:      # a flecha sai no quadro de soltar: espera por ela em quadros, não em segundos
+			await get_tree().process_frame
+			arrows = world.find_children("*", "Fireball", false, false).filter(func(f): return f.art == "flecha")
+			if not arrows.is_empty():
+				break
 		_check("arco atira flecha", arrows.size() > 0, arrows.size())
 		await get_tree().create_timer(0.3).timeout
 
@@ -685,150 +716,152 @@ func _run() -> void:
 		var drops := world.find_children("*", "Area2D", false, false).filter(func(n): return n.has_method("_on_body_entered") and "item_id" in n)
 		_check("drop criado ao morrer", drops.size() > 0 or drops_seen[0] > 0, "%d (vistos %d)" % [drops.size(), drops_seen[0]])
 
-	# Água: profundidade (water.bin), níveis, nado só de humanoides, alto mar fechado
-	var lm: Dictionary = streamer.data.manifest.get("landmarks", {})   # lago mais perto do spawn
-	var shore_land := Vector2(lm.shore[0], lm.shore[1])
-	var shore_deep := Vector2(lm.deep_water[0], lm.deep_water[1])
-	_check("água: terra perto da costa", streamer.water_depth(shore_land) > 0.0, streamer.water_depth(shore_land))
-	_check("água: ponto fundo", Water.level(streamer.water_depth(shore_deep)) == Water.DEEP_WATER, streamer.water_depth(shore_deep))
-	_check("água não é andável para inimigos", not world.is_walkable(shore_deep))
-	var dude_frames := SpriteLibrary.load_character("dude").frames
-	_check("animação de nadar (humanoide)", dude_frames.has_animation("swim_down") and dude_frames.has_animation("swim_idle_left"))
-	_check("draco não nada", not SpriteLibrary.load_character(SpeciesConfig.body_id("dragon", 1, "fogo")).frames.has_animation("swim_down"))
-	_check("linha d'água sobe com a profundidade",
-		Water.water_line(-0.2, 30, false) < Water.water_line(-1.5, 30, false) and Water.water_line(-1.5, 30, false) < Water.water_line(-3.0, 30, true))
-	var pos_before: Vector2 = player.global_position
-	player.global_position = shore_deep
-	for i in 3:
-		await get_tree().physics_frame
-	_check("player nada no fundo", player.swimming, player.water_depth)
-	_check("nada: só cabeça e ombros (linha alta)", player._water_mat.get_shader_parameter("water_line") > player.body_height * 0.35)
-	_check("alto mar bloqueado", not player._water_allowed(Water.SEA - 0.5) and player._water_allowed(Water.DEEP - 0.5))
-	player.global_position = pos_before
-	for i in 3:
-		await get_tree().physics_frame
-	_check("fora d'água sem corte", not player.swimming and float(player._water_mat.get_shader_parameter("water_line")) == 0.0)
+	_mudo = false
+	if _quer("mundo"):
+		# Água: profundidade (water.bin), níveis, nado só de humanoides, alto mar fechado
+		var lm: Dictionary = streamer.data.manifest.get("landmarks", {})   # lago mais perto do spawn
+		var shore_land := Vector2(lm.shore[0], lm.shore[1])
+		var shore_deep := Vector2(lm.deep_water[0], lm.deep_water[1])
+		_check("água: terra perto da costa", streamer.water_depth(shore_land) > 0.0, streamer.water_depth(shore_land))
+		_check("água: ponto fundo", Water.level(streamer.water_depth(shore_deep)) == Water.DEEP_WATER, streamer.water_depth(shore_deep))
+		_check("água não é andável para inimigos", not world.is_walkable(shore_deep))
+		var dude_frames := SpriteLibrary.load_character("dude").frames
+		_check("animação de nadar (humanoide)", dude_frames.has_animation("swim_down") and dude_frames.has_animation("swim_idle_left"))
+		_check("draco não nada", not SpriteLibrary.load_character(SpeciesConfig.body_id("dragon", 1, "fogo")).frames.has_animation("swim_down"))
+		_check("linha d'água sobe com a profundidade",
+			Water.water_line(-0.2, 30, false) < Water.water_line(-1.5, 30, false) and Water.water_line(-1.5, 30, false) < Water.water_line(-3.0, 30, true))
+		var pos_before: Vector2 = player.global_position
+		player.global_position = shore_deep
+		for i in 3:
+			await get_tree().physics_frame
+		_check("player nada no fundo", player.swimming, player.water_depth)
+		_check("nada: só cabeça e ombros (linha alta)", player._water_mat.get_shader_parameter("water_line") > player.body_height * 0.35)
+		_check("alto mar bloqueado", not player._water_allowed(Water.SEA - 0.5) and player._water_allowed(Water.DEEP - 0.5))
+		player.global_position = pos_before
+		for i in 3:
+			await get_tree().physics_frame
+		_check("fora d'água sem corte", not player.swimming and float(player._water_mat.get_shader_parameter("water_line")) == 0.0)
 
-	# Trabalho: árvores e canteiros do mapa
-	# só os dos chunks carregados existem como nós: espera os de volta ao ponto de partida
-	for i in 600:
-		if get_tree().get_nodes_in_group("trees").size() > 0 and get_tree().get_nodes_in_group("farm_tiles").size() > 0:
-			break
-		await get_tree().process_frame
-	var trees := get_tree().get_nodes_in_group("trees")
-	_check("árvores cortáveis no mapa", streamer.data.totals.tree > 1000 and trees.size() > 0,
-		"%d no mapa, %d carregadas" % [streamer.data.totals.tree, trees.size()])
-	var plots := get_tree().get_nodes_in_group("farm_tiles")
-	_check("canteiros no mapa", streamer.data.totals.farm >= 12 and plots.size() > 0,
-		"%d no mapa, %d carregados" % [streamer.data.totals.farm, plots.size()])
-	for sp in ["dude", "anao", "mage"]:
-		var f := SpriteLibrary.load_character(sp).frames
-		_check("animações de trabalho: " + sp, f.has_animation("chop_down") and f.has_animation("plant_up_left"))
-	_check("camada do machado de lenhador", "equip/machado_lenhador_dude" in SpriteLibrary.layer_ids_of(player.sprite))
-	if trees.size() > 0:
-		# a mais perto ganha: uma árvore sem outra coisa de interagir ao lado
-		var others := get_tree().get_nodes_in_group("interactables")
-		var tree: ChoppableTree = trees[trees.find_custom(func(t):
-			return others.all(func(o): return o == t or o.global_position.distance_to(t.global_position + Vector2(0, 14)) > 60.0))]
-		player.global_position = tree.global_position + Vector2(0, 14)
-		player.is_attacking = false
-		for i in 3:
-			await get_tree().physics_frame
-		_check("árvore vira alvo de interação", player.interact_target == tree, player.interact_target)
-		for i in ChoppableTree.HITS:
+		# Trabalho: árvores e canteiros do mapa
+		# só os dos chunks carregados existem como nós: espera os de volta ao ponto de partida
+		for i in 600:
+			if get_tree().get_nodes_in_group("trees").size() > 0 and get_tree().get_nodes_in_group("farm_tiles").size() > 0:
+				break
+			await get_tree().process_frame
+		var trees := get_tree().get_nodes_in_group("trees")
+		_check("árvores cortáveis no mapa", streamer.data.totals.tree > 1000 and trees.size() > 0,
+			"%d no mapa, %d carregadas" % [streamer.data.totals.tree, trees.size()])
+		var plots := get_tree().get_nodes_in_group("farm_tiles")
+		_check("canteiros no mapa", streamer.data.totals.farm >= 12 and plots.size() > 0,
+			"%d no mapa, %d carregados" % [streamer.data.totals.farm, plots.size()])
+		for sp in ["dude", "anao", "mage"]:
+			var f := SpriteLibrary.load_character(sp).frames
+			_check("animações de trabalho: " + sp, f.has_animation("chop_down") and f.has_animation("plant_up_left"))
+		_check("camada do machado de lenhador", "equip/machado_lenhador_dude" in SpriteLibrary.layer_ids_of(player.sprite))
+		if trees.size() > 0:
+			# a mais perto ganha: uma árvore sem outra coisa de interagir ao lado
+			var others := get_tree().get_nodes_in_group("interactables")
+			var tree: ChoppableTree = trees[trees.find_custom(func(t):
+				return others.all(func(o): return o == t or o.global_position.distance_to(t.global_position + Vector2(0, 14)) > 60.0))]
+			player.global_position = tree.global_position + Vector2(0, 14)
 			player.is_attacking = false
-			player.chop(tree)
+			for i in 3:
+				await get_tree().physics_frame
+			_check("árvore vira alvo de interação", player.interact_target == tree, player.interact_target)
+			for i in ChoppableTree.HITS:
+				player.is_attacking = false
+				player.chop(tree)
+				await get_tree().process_frame
+				if i == 0:
+					_check("anima cortando", str(player.sprite.animation).begins_with("chop"), player.sprite.animation)
+					var axe_on := false
+					for c in player.sprite.get_children():
+						if c.has_meta(SpriteLibrary.LAYER_META) and c.visible and "machado_lenhador" in str(c.get_meta(SpriteLibrary.LAYER_META)):
+							axe_on = true
+					_check("machado aparece ao cortar", axe_on)
+				await get_tree().create_timer(0.5).timeout
+			_check("árvore derrubada", not tree.is_standing())
+			while not tree._madeira.is_empty():      # a madeira cai quando ela, já no chão, se desfaz
+				await get_tree().process_frame
+			for i in 3:
+				await get_tree().physics_frame
+			# a madeira cai no chão (ou já foi pega, se caiu em cima do jogador)
+			var wood := world.find_children("*", "Area2D", false, false).filter(func(n): return "item_id" in n and n.item_id == ItemConfig.ID.WOOD)
+			_check("árvore solta madeira", wood.size() + player._inventory_count(ItemConfig.ID.WOOD) > 0, "%d no chão, %d na mochila" % [wood.size(), player._inventory_count(ItemConfig.ID.WOOD)])
+		# a roça pode estar num chunk que já descarregou (o teste andou até a árvore)
+		var fplot: Array = GameData.world_manifest().villages.brasa.farm.plots[0]
+		player.global_position = Vector2(float(fplot[0]), float(fplot[1]) + 8.0)
+		streamer.update_now()
+		await get_tree().physics_frame
+		plots = get_tree().get_nodes_in_group("farm_tiles")
+		if plots.size() > 0:
+			var plot: FarmPlot = plots[0]
+			player.global_position = plot.global_position + Vector2(0, 8)
+			player.is_attacking = false
+			player.collect_item(ItemConfig.ID.SEED_TRIGO, 1)
+			player.plant(plot)
 			await get_tree().process_frame
-			if i == 0:
-				_check("anima cortando", str(player.sprite.animation).begins_with("chop"), player.sprite.animation)
-				var axe_on := false
-				for c in player.sprite.get_children():
-					if c.has_meta(SpriteLibrary.LAYER_META) and c.visible and "machado_lenhador" in str(c.get_meta(SpriteLibrary.LAYER_META)):
-						axe_on = true
-				_check("machado aparece ao cortar", axe_on)
-			await get_tree().create_timer(0.5).timeout
-		_check("árvore derrubada", not tree.is_standing())
-		while not tree._madeira.is_empty():      # a madeira cai quando ela, já no chão, se desfaz
-			await get_tree().process_frame
-		for i in 3:
-			await get_tree().physics_frame
-		# a madeira cai no chão (ou já foi pega, se caiu em cima do jogador)
-		var wood := world.find_children("*", "Area2D", false, false).filter(func(n): return "item_id" in n and n.item_id == ItemConfig.ID.WOOD)
-		_check("árvore solta madeira", wood.size() + player._inventory_count(ItemConfig.ID.WOOD) > 0, "%d no chão, %d na mochila" % [wood.size(), player._inventory_count(ItemConfig.ID.WOOD)])
-	# a roça pode estar num chunk que já descarregou (o teste andou até a árvore)
-	var fplot: Array = GameData.world_manifest().villages.brasa.farm.plots[0]
-	player.global_position = Vector2(float(fplot[0]), float(fplot[1]) + 8.0)
-	streamer.update_now()
-	await get_tree().physics_frame
-	plots = get_tree().get_nodes_in_group("farm_tiles")
-	if plots.size() > 0:
-		var plot: FarmPlot = plots[0]
-		player.global_position = plot.global_position + Vector2(0, 8)
-		player.is_attacking = false
-		player.collect_item(ItemConfig.ID.SEED_TRIGO, 1)
-		player.plant(plot)
-		await get_tree().process_frame
-		_check("anima plantando", str(player.sprite.animation).begins_with("plant"), player.sprite.animation)
-		await get_tree().create_timer(0.8).timeout
-		_check("canteiro plantado", plot.grow == 1, plot.grow)
-		plot.grow = 2
-		var wheat := player._inventory_count(ItemConfig.ID.WHEAT)
-		player.plant(plot)
-		await get_tree().create_timer(0.8).timeout
-		_check("colheita dá trigo", player._inventory_count(ItemConfig.ID.WHEAT) > wheat and plot.grow == 0)
+			_check("anima plantando", str(player.sprite.animation).begins_with("plant"), player.sprite.animation)
+			await get_tree().create_timer(0.8).timeout
+			_check("canteiro plantado", plot.grow == 1, plot.grow)
+			plot.grow = 2
+			var wheat := player._inventory_count(ItemConfig.ID.WHEAT)
+			player.plant(plot)
+			await get_tree().create_timer(0.8).timeout
+			_check("colheita dá trigo", player._inventory_count(ItemConfig.ID.WHEAT) > wheat and plot.grow == 0)
 
 	# NPCs da vila (sistema vivo): identidades lidas numa thread, nós só perto do jogador
-	await _check_npcs(world, player)
-	_check_villages(world)
-	preload("res://tests/memoria_regras.gd").new(_check, world.npc_manager).roda()
-	preload("res://tests/conversa_regras.gd").new(_check, world.npc_manager).roda()
-	preload("res://tests/fluxo_regras.gd").new(_check, world.npc_manager).roda()
-	preload("res://tests/lacos_regras.gd").new(_check, world.npc_manager).roda()
-	preload("res://tests/povos_regras.gd").new(_check, world.npc_manager).roda()
-	preload("res://tests/povos_vida.gd").new(_check, world.npc_manager).roda()
-	preload("res://tests/reencarnacao_regras.gd").new(_check, world.npc_manager).roda()
-	await _check_hold(world, player)
+	if _quer("npcs") or _quer("missoes"):
+		await _check_npcs(world, player)
+	if _quer("npcs"):
+		_check_villages(world)
+	for r in ["memoria_regras", "conversa_regras", "fluxo_regras", "curiosidade_regras", "lacos_regras", "povos_regras", "povos_vida", "reencarnacao_regras"]:
+		if _quer("regras") or _quer("regras-" + r):
+			load("res://tests/%s.gd" % r).new(_check, world.npc_manager).roda()
+	if _quer("hold"):
+		await _check_hold(world, player)
 
-	# Streaming: vai para o outro lado do mapa e volta; a árvore derrubada continua toco
-	var home := player.global_position
-	var felled_pos := Vector2.INF
-	for t in get_tree().get_nodes_in_group("trees"):
-		if not t.is_standing():
-			felled_pos = t.global_position
-			t.felled_msec = Time.get_ticks_msec()   # conta de agora: com a máquina carregada, os testes acima passam dos 90 s do rebrote
-	player.global_position = Vector2(7700, 1800)
-	for i in 3:
-		await get_tree().process_frame
-	# (o chão ali não tem "type" no Tiled, então o bioma é "" — basta a grade estar carregada)
-	_check("teleporte carrega o chunk de destino", world.is_area_loaded(player.global_position) and streamer.cell_info(player.global_position) >= 0, streamer.cell_info(player.global_position))
-	_check("chunks antigos descarregados", not world.is_area_loaded(home) and streamer.stats().chunks <= 49, streamer.stats())
-	player.global_position = felled_pos if felled_pos != Vector2.INF else home   # volta para perto do toco
-	for i in 3:
-		await get_tree().process_frame
-	if felled_pos != Vector2.INF:
-		var back := get_tree().get_nodes_in_group("trees").filter(func(t): return t.global_position == felled_pos and not t.is_queued_for_deletion())
-		_check("árvore derrubada continua toco ao voltar", back.size() == 1 and not back[0].is_standing(), back.size())
-	player.global_position = home
-	for i in 3:
-		await get_tree().process_frame
+	if _quer("mundo"):
+		# Streaming: vai para o outro lado do mapa e volta; a árvore derrubada continua toco
+		var home := player.global_position
+		var felled_pos := Vector2.INF
+		for t in get_tree().get_nodes_in_group("trees"):
+			if not t.is_standing():
+				felled_pos = t.global_position
+				t.felled_msec = Time.get_ticks_msec()   # conta de agora: com a máquina carregada, os testes acima passam dos 90 s do rebrote
+		player.global_position = Vector2(7700, 1800)
+		for i in 3:
+			await get_tree().process_frame
+		# (o chão ali não tem "type" no Tiled, então o bioma é "" — basta a grade estar carregada)
+		_check("teleporte carrega o chunk de destino", world.is_area_loaded(player.global_position) and streamer.cell_info(player.global_position) >= 0, streamer.cell_info(player.global_position))
+		_check("chunks antigos descarregados", not world.is_area_loaded(home) and streamer.stats().chunks <= 49, streamer.stats())
+		player.global_position = felled_pos if felled_pos != Vector2.INF else home   # volta para perto do toco
+		for i in 3:
+			await get_tree().process_frame
+		if felled_pos != Vector2.INF:
+			var back := get_tree().get_nodes_in_group("trees").filter(func(t): return t.global_position == felled_pos and not t.is_queued_for_deletion())
+			_check("árvore derrubada continua toco ao voltar", back.size() == 1 and not back[0].is_standing(), back.size())
+		player.global_position = home
+		for i in 3:
+			await get_tree().process_frame
 
-	# Dano e morte do player
-	player.take_damage(5, null)
-	_check("player toma dano", player.health < player.max_health, player.health)
-	var filtro: Callable = player.take_damage_filter
-	player.take_damage_filter = func(_d): return false      # os guardas do teste de combate ainda perseguem o jogador
-	player.cure("max")
-	var cheio := false                     # monstro perto pode bater logo depois da cura
-	var ate := Time.get_ticks_msec() + 1500
-	while not cheio and Time.get_ticks_msec() < ate:
-		await get_tree().process_frame
-		cheio = player.health == player.max_health
-	player.take_damage_filter = filtro
-	_check("poção cura", cheio, "%s, poções=%d" % [player.health, player.health_potions])
+		# Dano e morte do player
+		player.take_damage(5, null)
+		_check("player toma dano", player.health < player.max_health, player.health)
+		var filtro: Callable = player.take_damage_filter
+		player.take_damage_filter = func(_d): return false      # os guardas do teste de combate ainda perseguem o jogador
+		player.cure("max")
+		var cheio := false                     # monstro perto pode bater logo depois da cura
+		var ate := _agora_ms() + 1500
+		while not cheio and _agora_ms() < ate:
+			await get_tree().process_frame
+			cheio = player.health == player.max_health
+		player.take_damage_filter = filtro
+		_check("poção cura", cheio, "%s, poções=%d" % [player.health, player.health_potions])
 
-	_check_colisao(world, player)
-	await _check_map(world, player)
-	await _check_sleep(world, player)
+		_check_colisao(world, player)
+		await _check_map(world, player)
+		await _check_sleep(world, player)
 	print("FIM DO TESTE")
 	get_tree().quit()
 
@@ -927,6 +960,7 @@ func _check_hold(world: Node, player: Player) -> void:
 
 func _check_npcs(world: Node, player: Player) -> void:
 	var mgr: NpcManager = world.npc_manager
+	_mudo = not _quer("npcs")      # sem a parte "npcs", esta metade só monta o estado da "missoes"
 	for i in 600:
 		if mgr.loaded:
 			break
@@ -1502,6 +1536,10 @@ func _check_npcs(world: Node, player: Player) -> void:
 		bubble_rect.size)
 	npc.bubble.hide_now()
 	npc.global_position = npc_pos
+	_mudo = not _quer("missoes")
+	if _mudo:
+		_mudo = false
+		return
 	# Estado limpo para exercitar as regras sem depender de conteúdo de um save.
 	npc.state.relation_to_player = 0
 	npc.state.trust = 0
@@ -1511,7 +1549,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 	GameData.knows.clear()
 	GameData.world_flags.clear()
 	# ─── missões: árvore do curandeiro do começo ao fim ───
-	_dados()
+	# dados: tools/check_dados.py é a parte própria "dados" de tools/testes.py (levava 3 min dentro do Smoke)
 	var qs: QuestSystem = world.quests
 	var report_leader_def: NpcDef = mgr.leader_of("brasa")
 	if report_leader_def:
@@ -2573,17 +2611,6 @@ func _open_lane(nav, around: Vector2, npcs: Dictionary, skip: Array) -> Vector2:
 		if free:
 			return c
 	return around
-
-# Todos os JSON de data/ (tools/check_dados.py): ids, referências, campos, vagas, missões e falas
-func _dados() -> void:
-	for py in ["python3", "python"]:
-		var saida := []
-		# o verificador sempre termina no TOTAL: sem ele, não há Python aqui (no Windows, "python3" pode ser só o atalho da loja)
-		var c := OS.execute(py, [ProjectSettings.globalize_path("res://tools/check_dados.py")], saida)
-		if saida.any(func(s): return "TOTAL" in s):
-			_check("dados: check_dados.py sem erro", c == 0, saida)
-			return
-	print("[AVISO] dados: sem Python nesta máquina, check_dados.py não rodou")
 
 # Dentro da loja, de dia e à noite: cada vendedor no seu posto, venda por cima
 # do balcão, quem chega vai para o posto, fim do expediente, luz e folhas

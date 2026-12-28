@@ -18,7 +18,8 @@ Quem faz o quê: `.claude/agents/`. `arte` (Opus), `codigo` e `historia` (Sonnet
 ## Rodar
 - Godot na casa: `C:/Users/rianj/Godot/Godot_v4.6.3-stable_win64_console.exe --headless --path . res://tests/Smoke.tscn -- --saves-dir=<pasta nova>`. **Sempre `--saves-dir`**, uma pasta por processo. Antes, se há arquivo novo: `--import`.
 - `export PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf8`. Em Python, caminhos `C:/...`, não `/c/...`.
-- Partes independentes de um teste lento vão ao mesmo tempo, até 3 processos do Godot por agente. Não pule teste nem diminua cobertura para ganhar tempo.
+- **Testes sempre por `python3 tools/testes.py`**: sem nada, só as partes ligadas ao que mudou; `<parte>` (nomes em `lista`), só essa; `tudo`, uma vez, antes do commit grande. O Smoke inteiro não cabe no PC do trabalho. O script já separa os saves e controla quantos Godot rodam juntos. Não pule teste nem diminua cobertura para ganhar tempo.
+- Parte nova (`tests/partes.json`) monta o próprio estado, sem depender de outra ter rodado antes. Tempo em teste é o do jogo, nunca `Time.get_ticks_*`: PC lento não pode mudar o resultado.
 - Base em 25/12 (commit 412a4ff): Smoke 1046 OK, 0 falhas. Teste cortado pelo tempo não é teste que passou.
 
 ## Código

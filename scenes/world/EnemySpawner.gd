@@ -122,7 +122,7 @@ func serve(c: Dictionary, p: Vector2) -> bool:
 	if fundo < float(agua[0]) or fundo > float(agua[1]) or fundo >= 0.0 and not world.is_walkable(p) or na_estrada(p):
 		return false
 	var mata := float(c.get("lugar", {}).get("mata", 0.0))
-	return mata == 0.0 or get_tree().get_nodes_in_group("trees").any(func(t): return absf(t.global_position.x - p.x) < mata and t.global_position.distance_to(p) < mata)
+	return mata == 0.0 or world.streamer.tree_near(p, mata)
 
 # Perto do meio de uma estrada do mapa (world.json roads)
 const ESTRADA := 40.0

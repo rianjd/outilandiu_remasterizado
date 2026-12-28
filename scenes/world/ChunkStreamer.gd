@@ -210,6 +210,17 @@ func chunk_objects(c: Vector2i) -> Array:
 	var ch = _chunks.get(c)
 	return ch.objects if ch else []
 
+# Há árvore (de pé ou caída) a menos de r px de p? Só olha os chunks em volta, não o mundo todo
+func tree_near(p: Vector2, r: float) -> bool:
+	var lo := chunk_of(p - Vector2(r, r))
+	var hi := chunk_of(p + Vector2(r, r))
+	for cy in range(lo.y, hi.y + 1):
+		for cx in range(lo.x, hi.x + 1):
+			for o in chunk_objects(Vector2i(cx, cy)):
+				if o.kind == "tree" and absf(o.position.x - p.x) < r and o.position.distance_to(p) < r:
+					return true
+	return false
+
 func world_size_px() -> Vector2i:
 	return data.size_px()
 

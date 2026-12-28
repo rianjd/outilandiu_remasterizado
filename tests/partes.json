@@ -1,0 +1,205 @@
+{
+  "_": "Partes dos testes. cena = tests/<cena>.tscn; arg = argumento depois do --; pico_mb = pico de memória medido (tools/testes.py atualiza). Smoke: soma das partes = o inteiro (sem --parte). Fora da lista por não serem teste sem janela: Gente (exportador, pede ARQ), DayNight e Ambient (fotos, pedem janela), SaveAntigo (pede uma pasta com saves antigos).",
+  "partes": {
+    "smoke-corpos": {
+      "cena": "Smoke",
+      "arg": "--parte=corpos",
+      "pico_mb": 3000
+    },
+    "smoke-mundo": {
+      "cena": "Smoke",
+      "arg": "--parte=mundo",
+      "pico_mb": 3500
+    },
+    "smoke-combate": {
+      "cena": "Smoke",
+      "arg": "--parte=combate",
+      "pico_mb": 3500
+    },
+    "smoke-npcs": {
+      "cena": "Smoke",
+      "arg": "--parte=npcs",
+      "pico_mb": 4000
+    },
+    "smoke-missoes": {
+      "cena": "Smoke",
+      "arg": "--parte=missoes",
+      "pico_mb": 4000
+    },
+    "smoke-hold": {
+      "cena": "Smoke",
+      "arg": "--parte=hold",
+      "pico_mb": 3000
+    },
+    "smoke-memoria": {
+      "cena": "Smoke",
+      "arg": "--parte=regras-memoria_regras",
+      "pico_mb": 3500
+    },
+    "smoke-conversa": {
+      "cena": "Smoke",
+      "arg": "--parte=regras-conversa_regras",
+      "pico_mb": 3500
+    },
+    "smoke-fluxo": {
+      "cena": "Smoke",
+      "arg": "--parte=regras-fluxo_regras",
+      "pico_mb": 3500
+    },
+    "smoke-lacos": {
+      "cena": "Smoke",
+      "arg": "--parte=regras-lacos_regras",
+      "pico_mb": 3500
+    },
+    "smoke-povos": {
+      "cena": "Smoke",
+      "arg": "--parte=regras-povos_regras",
+      "pico_mb": 3500
+    },
+    "smoke-povos-vida": {
+      "cena": "Smoke",
+      "arg": "--parte=regras-povos_vida",
+      "pico_mb": 3500
+    },
+    "smoke-reencarnacao": {
+      "cena": "Smoke",
+      "arg": "--parte=regras-reencarnacao_regras",
+      "pico_mb": 3500
+    },
+    "dados": {
+      "script": "tools/check_dados.py",
+      "pico_mb": 300
+    },
+    "smoke-curiosidade": {
+      "cena": "Smoke",
+      "arg": "--parte=regras-curiosidade_regras",
+      "pico_mb": 4000
+    }
+  },
+  "outras": {
+    "capital": "Capital",
+    "colisoes": "Colisoes",
+    "conversas": "Conversas",
+    "criaturas": "CriaturasRegras",
+    "drops": "DropsRegras",
+    "efeitos": "EfeitosRegras",
+    "especial": "EspecialRegras",
+    "memoria": "Memoria",
+    "mundo": "Mundo",
+    "portoes": "Portoes",
+    "quedas": "QuedasRegras",
+    "reencarnar": "Reencarnar",
+    "regras": "Regras",
+    "mina": "MinaProva",
+    "curiosidade": "CuriosidadeProva"
+  },
+  "ligacoes": {
+    "scripts/npc/": [
+      "smoke-npcs",
+      "smoke-missoes",
+      "conversas",
+      "memoria",
+      "smoke-memoria",
+      "smoke-conversa",
+      "smoke-fluxo",
+      "smoke-lacos",
+      "smoke-povos",
+      "smoke-povos-vida",
+      "smoke-reencarnacao"
+    ],
+    "scripts/quest/": [
+      "smoke-missoes",
+      "reencarnar"
+    ],
+    "data/quests/": [
+      "smoke-missoes",
+      "dados"
+    ],
+    "data/dialogue/": [
+      "smoke-npcs",
+      "smoke-missoes",
+      "conversas",
+      "dados"
+    ],
+    "data/npcs/": [
+      "smoke-npcs",
+      "smoke-missoes",
+      "smoke-memoria",
+      "smoke-conversa",
+      "smoke-fluxo",
+      "smoke-lacos",
+      "smoke-povos",
+      "smoke-povos-vida",
+      "smoke-reencarnacao",
+      "dados"
+    ],
+    "tests/smoke.gd": [
+      "smoke-corpos",
+      "smoke-mundo",
+      "smoke-combate",
+      "smoke-npcs",
+      "smoke-missoes",
+      "smoke-hold",
+      "smoke-memoria",
+      "smoke-conversa",
+      "smoke-fluxo",
+      "smoke-lacos",
+      "smoke-povos",
+      "smoke-povos-vida",
+      "smoke-reencarnacao"
+    ],
+    "tests/conversa_regras.gd": [
+      "smoke-conversa"
+    ],
+    "tests/fluxo_regras.gd": [
+      "smoke-fluxo"
+    ],
+    "tests/lacos_regras.gd": [
+      "smoke-lacos"
+    ],
+    "tests/reencarnacao_regras.gd": [
+      "smoke-reencarnacao"
+    ],
+    "docs/": [],
+    "graphify-out/": [],
+    "assets_src/": [],
+    "tools/": [],
+    "tests/povos_regras.gd": [
+      "smoke-povos"
+    ],
+    "tests/povos_vida.gd": [
+      "smoke-povos-vida"
+    ],
+    "tests/memoria_regras.gd": [
+      "smoke-memoria"
+    ],
+    "data/": [
+      "dados"
+    ],
+    "tools/check_dados.py": [
+      "dados"
+    ],
+    "tests/curiosidade_regras.gd": [
+      "smoke-curiosidade"
+    ],
+    "tests/curiosidade_prova.gd": [
+      "curiosidade"
+    ],
+    "tests/mina_missao.gd": [
+      "mina"
+    ],
+    "scripts/world/Discovery.gd": [
+      "curiosidade",
+      "mina",
+      "smoke-conversa",
+      "smoke-curiosidade",
+      "smoke-missoes"
+    ],
+    "data/world/descobertas.json": [
+      "curiosidade",
+      "dados",
+      "mina",
+      "smoke-curiosidade"
+    ]
+  }
+}

@@ -239,7 +239,7 @@ func _input(event: InputEvent) -> void:
 
 func _refresh_journal(to_top := false) -> void:
 	for i in _tabs.size():
-		_tabs[i].visible = TABS[i][0] != "achados" or not GameData.discoveries.descoberta.is_empty() or not _versoes().is_empty()
+		_tabs[i].visible = TABS[i][0] != "achados" or not GameData.discoveries.descoberta.is_empty() or not GameData.discoveries.curiosidade.is_empty() or not _versoes().is_empty()
 		_tabs[i].position.y = -30.0 if TABS[i][0] == _mode else -24.0
 	_clear(_list, to_top)
 	_clear(_detail, to_top)
@@ -363,7 +363,8 @@ const COUNT_PT := {"kill": "Inimigos mortos", "talk": "Conversas", "ask": "Pergu
 # entendeu, o que combina com o quê. Sem tarefa nem contagem. A aba só existe
 # depois da primeira descoberta.
 func _show_achados() -> void:
-	var y := _anotacoes(_list, "O que eu vi", "descoberta", PAGE_TOP)
+	var y := _anotacoes(_list, "O que me intriga", "curiosidade", PAGE_TOP)
+	y = _anotacoes(_list, "O que eu vi", "descoberta", y)
 	var tinta := Folha.cor("tinta")
 	for e in _versoes():
 		var ev: Dictionary = Relacoes.dados().acontecimentos[e]
@@ -384,7 +385,7 @@ func _versoes() -> Dictionary:
 	return l
 
 func _anotacoes(pagina: Control, titulo: String, registro: String, y: float) -> float:
-	var ids: Array = GameData.discoveries[registro].keys()
+	var ids := Discovery.em_ordem(registro)
 	if ids.is_empty():
 		return y
 	y = Folha.escreve(pagina, titulo, 0, y, Folha.PAGINA_W, Folha.cor("destaque"), Folha.TITULO)

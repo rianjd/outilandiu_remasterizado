@@ -13,6 +13,7 @@ const ATTEND_RANGE := 72.0        # idem, com quem está atendendo: o balcão fi
 const NAME_RANGE := 80.0          # mostra o nome
 const BARK_RANGE := 60.0          # fala solta ao passar
 const BARK_COOLDOWN := 75.0
+const BLOCK_CHECK := 0.2          # de quanto em quanto tempo (s) confere o bloco da rotina
 const STOP_RANGE := 26.0          # jogador colado: para e olha
 const AVOID_HOME_RANGE := 560.0   # tela lotada: até esta distância de casa, volta
 const AVOID_FLEE_STEP := 160.0    # tela lotada: passo para longe da tela
@@ -51,6 +52,7 @@ var direction := "down"
 var facing_h := "right"
 var block: Dictionary = {}
 var _block_id := ""
+var _block_left := 0.0            # até conferir de novo se a rotina mudou de bloco
 # Como anda: o NavAgent (mesma regra de todos os corpos: caminho pela grade
 # global, trechos que não se cruzam, passo que não entra em ninguém)
 var mover := NavAgent.new()
@@ -321,11 +323,13 @@ func _process(delta: float) -> void:
 	if room:
 		_room_process(delta)
 		return
-	var hour: float = manager.hour()
-	var b: Dictionary = manager.block_for(def, hour)
 	var escoltando := escort_to != Vector2.INF and not inside and state.alive
-	if _block_key(b) != _block_id and not escoltando:      # a rotina espera: trocaria o caminho da escolta
-		_change_block(b)
+	_block_left -= delta
+	if _block_left <= 0.0 and not escoltando:      # a rotina espera: trocaria o caminho da escolta
+		_block_left = BLOCK_CHECK + float(def.id.hash() % 8) * 0.0125      # cada um num quadro: block_for é cara
+		var b: Dictionary = manager.block_for(def, manager.hour())
+		if _block_key(b) != _block_id:
+			_change_block(b)
 	_update_player_proximity(delta)
 	if escoltando:
 		_escort_step(delta)
@@ -951,6 +955,7 @@ func stop_escort() -> void:
 	_escort_wait = 0.0
 	_escort_repath_left = 0.0
 	_block_id = ""        # volta para a rotina no próximo quadro
+	_block_left = 0.0
 
 func escort_arrived() -> bool:
 	return escort_to != Vector2.INF and position.distance_to(escort_to) < 28.0

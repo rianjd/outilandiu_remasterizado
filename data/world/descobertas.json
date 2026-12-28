@@ -5,6 +5,7 @@
 		"as outras só contam depois dela. `lugar` = vila ou região onde fica (sem ele: não fica em lugar nenhum). `texto` é o que ele escreve no diário; `aviso`, o que aparece na hora.",
 		"conhecimento: só nasce de conversa (efeito `entende` ou `versao` em data/dialogue/fluxo.json).",
 		"conexao: `de` = as descobertas que ela junta; só nasce quando o jogador diz isso a alguém que reconhece (efeito `liga`).",
+		"curiosidade: dúvida que o jogador anota (docs/agentes/TAREFA_MISSOES_DUVIDA.md); fora dos marcos do Fluxo. `ver` = o olhar; `depois_nao` = não anota se já tem aquelas (ou `missao:<id>` se a missão já começou).",
 		"progresso: contas sobre os registros. Nenhuma missão liga um marco à mão."
 	],
 	"descoberta": {
@@ -77,6 +78,156 @@
 		"mina_cisterna": {
 			"nome": "A água que muda", "de": ["pedra_mina", "cisterna_areal"], "aviso": "Onde ele sobe, a água muda.",
 			"texto": "Em Brasa a água escureceu perto da pedra. No Areal, a cisterna secou de um dia para o outro. Onde o Fluxo se mexe, a água sente primeiro."
+		}
+	},
+	"curiosidade": {
+		"sapo_brejo": {
+			"nome": "Sapo do brejo",
+			"ver": {"bicho": "sapo"},
+			"vem": {"tag": ["viu:sapo_brejo"]},
+			"aviso": "Descobriu: Sapo do brejo",
+			"texto": "Um sapo grande demais, com um fogo pálido na boca. Fogo, num bicho que vive molhado. De onde ele tira aquilo?"
+		},
+		"rio_ouvido": {
+			"nome": "O rio que brilha",
+			"vem": {"knows": ["rio_que_brilha"]},
+			"depois_nao": ["rio_visto"],
+			"aviso": "",
+			"texto": "Falam de um rio no brejo que acende de noite, e que sapo bebe dele. Conversa de mãe para menino não sair no escuro. Só que o sapo eu vi."
+		},
+		"rio_onde": {
+			"nome": "Onde o rio faz a volta",
+			"vem": {"knows": ["rio_onde"]},
+			"depois_nao": ["rio_visto"],
+			"aviso": "",
+			"texto": "Sudeste de Azhara, onde o rio faz a volta, e só depois de escurecer. Quem fala daquela água abaixa a voz. O que ela fez com quem chegou perto?"
+		},
+		"rio_visto": {
+			"nome": "A água acesa",
+			"vem": {"tag": ["viu:rio_visto"]},
+			"ver": {"at": "azhara", "off": [2544, 2496], "raio": 140, "hora": [19, 5]},
+			"luz": "agua",
+			"aviso": "Descobriu: a água que brilha",
+			"texto": "O rio estava aceso. Não era a lua: a luz vinha de baixo. Quem mais já viu isso e não contou?"
+		},
+		"escorpiao_vidro": {
+			"nome": "Escorpião de vidro",
+			"ver": {"bicho": "escorpiao"},
+			"vem": {"tag": ["viu:escorpiao_vidro"]},
+			"aviso": "Descobriu: Escorpião de vidro",
+			"texto": "Dava para ver a areia através do rabo dele. Um bicho de vidro, e vivo. Vidro não anda. Quem ensinou?"
+		},
+		"besouro_fornalha": {
+			"nome": "Besouro fornalha",
+			"ver": {"bicho": "besouro"},
+			"vem": {"tag": ["viu:besouro_fornalha"]},
+			"aviso": "Descobriu: Besouro fornalha",
+			"texto": "Um besouro do tamanho de um cachorro, de casco vermelho como ferro no fogo. Passou e o chão ficou quente por um momento. Besouro não esquenta o que pisa."
+		},
+		"salamandra_brasa": {
+			"nome": "Salamandra",
+			"ver": {"bicho": "salamandra"},
+			"vem": {"tag": ["viu:salamandra_brasa"]},
+			"aviso": "Descobriu: Salamandra",
+			"texto": "A salamandra correu em linha reta e deixou brasa no caminho, uma atrás da outra, como pegadas acesas. Quando apagaram, a terra ficou preta e lisa."
+		},
+		"aranha_luz": {
+			"nome": "Aranha de luz",
+			"ver": {"bicho": "aranha"},
+			"vem": {"tag": ["viu:aranha_luz"]},
+			"aviso": "Descobriu: Aranha de luz",
+			"texto": "Uma aranha com um ponto de luz fraca na barriga. No escuro da mata parecia uma estrela baixa. A teia bateu e enrolou na minha perna."
+		},
+		"morcego_fumaca": {
+			"nome": "Morcego de fumaça",
+			"ver": {"bicho": "morcego"},
+			"vem": {"tag": ["viu:morcego_fumaca"]},
+			"aviso": "Descobriu: Morcego de fumaça",
+			"texto": "Passou um bicho sem forma firme. Era um morcego, mas as bordas dele se soltavam em fumaça, e a fumaça ficou depois que ele sumiu. Tentei acertar e ele já estava atrás."
+		},
+		"esqueleto_andante": {
+			"nome": "O osso que anda",
+			"ver": {"bicho": "skeleton"},
+			"vem": {"tag": ["viu:esqueleto_andante"]},
+			"aviso": "Descobriu: O osso que anda",
+			"texto": "Um esqueleto levantou da terra e veio andando, sem pressa, sem olhos. Não gritava, só vinha. Quando caiu, desmontou como casa velha."
+		},
+		"caranguejo_ruina": {
+			"nome": "Caranguejo de ruína",
+			"ver": {"bicho": "caranguejo"},
+			"vem": {"tag": ["viu:caranguejo_ruina"]},
+			"aviso": "Descobriu: Caranguejo de ruína",
+			"texto": "Um caranguejo grande como um escudo, de casco cinza e riscado. Bateu uma pata no chão e o chão estourou ao redor. A pedra das ruínas tinha uns riscos parecidos."
+		},
+		"javali_espinhos": {
+			"nome": "Javali de espinhos",
+			"ver": {"bicho": "javali"},
+			"vem": {"tag": ["viu:javali_espinhos"]},
+			"aviso": "Descobriu: Javali de espinhos",
+			"texto": "O javali tinha espinhos que não eram de pelo. Duros como galho, e ele arrancou meio arbusto na corrida. Não parecia um bicho que virou assim. Parecia um bicho que veio assim."
+		},
+		"jacare_brejo": {
+			"nome": "Jacaré de brejo vivo",
+			"ver": {"bicho": "jacare"},
+			"vem": {"tag": ["viu:jacare_brejo"]},
+			"aviso": "Descobriu: Jacaré de brejo vivo",
+			"texto": "Tinha mato crescendo nas costas do jacaré, e o mato se mexeu quando ele se mexeu. Bateu o rabo e raízes subiram do chão e me prenderam."
+		},
+		"ogro_caminho": {
+			"nome": "Ogro",
+			"ver": {"bicho": "ogre"},
+			"vem": {"tag": ["viu:ogro_caminho"]},
+			"aviso": "Descobriu: Ogro",
+			"texto": "Um ogro, mais alto que a porta de uma casa. Andava devagar, mas cada passo ia longe, e olhava para mim como quem olha o que vai comer mais tarde."
+		},
+		"lobo_noite": {
+			"nome": "Lobo",
+			"ver": {"bicho": "wolf"},
+			"vem": {"tag": ["viu:lobo_noite"]},
+			"aviso": "Descobriu: Lobo",
+			"texto": "O lobo só apareceu quando escureceu, e veio com outros. Não corria, rodeava. Ficava sempre numa distância que eu não sabia se era longe ou perto."
+		},
+		"goblin_bando": {
+			"nome": "Goblins",
+			"ver": {"bicho": "goblin"},
+			"vem": {"tag": ["viu:goblin_bando"]},
+			"aviso": "Descobriu: Goblins",
+			"texto": "Goblins em grupo, armados, e um sempre de olho no mato enquanto os outros mexiam no chão. Não parecia assalto. Parecia trabalho."
+		},
+		"goblin_chefe": {
+			"nome": "Chefe goblin",
+			"ver": {"bicho": "goblin_chief"},
+			"vem": {"tag": ["viu:goblin_chefe"]},
+			"aviso": "Descobriu: Chefe goblin",
+			"texto": "Um goblin maior que os outros, e os outros esperavam por ele antes de qualquer coisa. Ninguém gritou ordem. Bastou ele olhar."
+		},
+		"urso_cristal": {
+			"nome": "Urso de cristal",
+			"ver": {"bicho": "urso"},
+			"vem": {"tag": ["viu:urso_cristal"]},
+			"aviso": "Descobriu: Urso de cristal",
+			"texto": "Um urso com cristais crescendo no pelo, que tilintavam como copo quando ele se mexia. Atirou uma fila de cristais na minha direção. A neve em volta ficou cheia de brilho."
+		},
+		"luz_morro": {
+			"nome": "A luz do morro",
+			"vem": {"knows": ["luz_mina_velha"]},
+			"depois_nao": ["rio_escuro", "roda_na_lama", "missao:sombras_mina"],
+			"aviso": "Descobriu: a luz do morro",
+			"texto": "Uma luz azul no morro, ao norte de Brasa, só de noite. Não pisca como lanterna. Dizem que ninguém sobe lá faz anos. Então quem acende?"
+		},
+		"rio_escuro": {
+			"nome": "O rio escuro",
+			"vem": {"knows": ["rio_brasa_estranho"]},
+			"depois_nao": ["roda_na_lama", "missao:sombras_mina"],
+			"aviso": "",
+			"texto": "Vem lodo na rede e peixe não vem. A água de Brasa anda escura, com cheiro de ferro. Rio não escurece sozinho. O que desce por ele?"
+		},
+		"roda_na_lama": {
+			"nome": "Roda na lama",
+			"vem": {"knows": ["marcas_carroca"]},
+			"depois_nao": ["missao:sombras_mina"],
+			"aviso": "",
+			"texto": "Marca nova de roda pesada na lama junto ao rio, onde não passa estrada. Carroça carregada de quê, e para onde?"
 		}
 	},
 	"progresso": [

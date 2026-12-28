@@ -227,10 +227,8 @@ func _pick_target() -> Node2D:
 	var best: Node2D = null
 	var best_d := detection_range * NPC_SIGHT
 	for n in get_tree().get_nodes_in_group("npcs"):
-		if not _target_ok(n):
-			continue
 		var d := global_position.distance_to(n.global_position)
-		if d < best_d:
+		if d < best_d and _target_ok(n):      # a distância primeiro: a conta do instinto é cara
 			best_d = d
 			best = n
 	if best == null and bando and _target_ok(bando.presa):

@@ -6,7 +6,16 @@ extends "res://tests/memoria_regras.gd"
 func regras() -> Array:
 	return [antes, toque, qualquer_um, npc_puxa, trilha, diario, outra_vida]
 
+var _gente: Array = []      # NPCs criados pelo teste: soltos no próximo do_zero (senão a memória só cresce)
+
+func solta() -> void:
+	for n in _gente:
+		if is_instance_valid(n):
+			n.free()
+	_gente.clear()
+
 func do_zero(tocou := false) -> void:
+	solta()
 	GameData.discoveries = Discovery.VAZIO.duplicate(true)
 	GameData.life = 1
 	dia(5)
@@ -22,7 +31,9 @@ func todos() -> Array:
 # Alguém com esta visão (e nesta vila, se importa)
 func quem(visao: String, vila := "") -> VillagerNpc:
 	var d: NpcDef = todos().filter(func(x): return mgr.flow.fluxo.visao(x) == visao and vila in ["", x.village] and not mgr.npcs.has(x.id))[0]
-	return mgr.force_spawn(d, centro(d.village))
+	var n := mgr.force_spawn(d, centro(d.village))
+	_gente.append(n)
+	return n
 
 func puxa(n: VillagerNpc) -> String:
 	var t: Array = mgr.flow.fluxo.pergunta(n, mgr.context(n))
@@ -43,7 +54,9 @@ func antes() -> void:
 	var falou := 0
 	for i in range(0, gente_toda.size(), 6):
 		var d: NpcDef = gente_toda[i]
+		solta()
 		var n := mgr.force_spawn(d, centro(d.village))
+		_gente.append(n)
 		if puxa(n) != "":
 			perguntas.append(d.id)
 		GameData.world_flags.erase("lendas")
@@ -76,7 +89,9 @@ func qualquer_um() -> void:
 	var gente_toda := todos()
 	for i in range(0, gente_toda.size(), 4):
 		var d: NpcDef = gente_toda[i]
+		solta()
 		var n := mgr.force_spawn(d, centro(d.village))
+		_gente.append(n)
 		GameData.discoveries = Discovery.VAZIO.duplicate(true)
 		GameData.world_log = []
 		Discovery.anota("descoberta", "pedra_mina")

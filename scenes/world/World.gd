@@ -90,6 +90,7 @@ func _setup() -> void:
 	logger.name = "ActivityLogger"
 	add_child(logger)
 	logger.setup(self, player, npc_manager, quests)
+	_luzes_das_duvidas()
 	if npc_manager.ready_for_game:
 		_finish_loading()
 	else:
@@ -220,6 +221,16 @@ func sleep(wake := SLEEP_WAKE_HOUR, msg := "Você dormiu até o amanhecer.", why
 	get_tree().call_group("hud", "show_message", msg, 3.0)
 	_sleeping = false
 	return true
+
+# Coisas vistas que brilham por si (data/world/descobertas.json: `luz` = tipo do NightLights,
+# no ponto do `ver`). Só de noite, como toda luz do mapa.
+func _luzes_das_duvidas() -> void:
+	for c in Discovery.dados().curiosidade.values():
+		if c.has("luz"):
+			var n := Node2D.new()
+			n.position = Vector2(c.ver.x, c.ver.y)
+			add_child(n)
+			day_night.lights.register_node(n, [[str(c.luz), Vector2.ZERO]])
 
 func is_in_interior() -> bool:
 	return interior != null

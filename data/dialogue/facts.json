@@ -228,6 +228,8 @@
     {"id": "cinzas_chama", "title": "A vez da chama", "text": "A chama da praça da Cidade das Cinzas é vigiada toda noite, e cada morador tem a sua vez.", "village": "cinzas"},
     {"id": "eterna_lanternas", "title": "Uma lanterna para cada um", "text": "No Coração da Floresta cada morador tem uma lanterna na árvore da praça, acesa no dia em que nasceu.", "village": "eterna"},
     {"id": "eterna_bolota", "title": "Correio em bolota", "text": "No Coração da Floresta as cartas vão dentro de bolotas, e às vezes um esquilo entrega antes ou nunca.", "village": "eterna"},
-    {"id": "eterna_pequeno", "title": "Casas pequenas", "text": "As casinhas do Coração da Floresta são feitas em cogumelo e madeira caída, porque ali não se corta árvore em pé.", "village": "eterna"}
+    {"id": "eterna_pequeno", "title": "Casas pequenas", "text": "As casinhas do Coração da Floresta são feitas em cogumelo e madeira caída, porque ali não se corta árvore em pé.", "village": "eterna"},
+    {"id": "rio_que_brilha", "title": "O rio que brilha", "text": "Uma lenda do brejo fala de um rio que acende de noite, e de sapos que bebem dele.", "village": "azhara"},
+    {"id": "rio_onde", "title": "Onde a água acende", "text": "Dizem que é a sudeste de Azhara, onde o rio faz a volta, depois de escurecer.", "village": "azhara"}
   ]
 }
