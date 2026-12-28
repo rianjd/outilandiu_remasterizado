@@ -1,0 +1,44 @@
+- [NÃO GASTAR COTA](nao-gastar-cota.md) — prioridade: aprovado e testado vai direto para o jogo; não reler código, não repetir teste, sem prévia extra, respostas curtas
+- [Always open Godot editor](always-open-godot-editor.md) — user wants the editor GUI open to watch; launch command per machine
+- [Map memory blowup](outilandiu-map-memory.md) — 500x500 map crashes editor; load at runtime, YATI props are tile metadata
+- [Isolate test saves](test-saves-isolation.md) — tests must pass --saves-dir; a test once overwrote the user's save
+- [Godot import memory peak](godot-import-memory-peak.md) — peaks 4.4G; cap/repeat only on the work Linux machine
+- [Species design](outilandiu-species-design.md) — species/element/reincarnation rules + lego layer sprites (implemented); my unconfirmed assumptions listed
+- [Character scale](outilandiu-character-scale.md) — sprites reverted to 2026-12-15 look (except draco); user hand-adjusts pixel art, don't regenerate
+- [No web export for now](no-web-export-for-now.md) — skip routine Web export; user will ask later
+- [Pack art direction](pack-art-direction.md) — world remade in Resurrected RPG 32px style; ground may change; characters untouched; all trees choppable
+- [Sistema de NPCs](npc-system-split.md) — outra IA faz falas/NPCs (dados); eu só o código; NPCs todos scriptados
+- [Continente procedural](continent-world.md) — mundo = gen_continent.py 2048x1600; vilas só marcadas; textura por bioma; pedra só em vila
+- [Regras de cidade](town-buildings-rules.md) — casa nunca sobre rua/caminho (regra fundamental); casas com porta e moradores
+- [Regra estrita de arte](pack-art-no-outlines.md) — toda arte nova: top-down 3/4, sem contorno, paleta do pack (docs/ARTE.md)
+- [Characters from user refs](characters-from-user-refs.md) — use reference pixels literally; 3/4 side view; hand-drawn maps were ugly
+- [Humanoid global mold](humanoid-global-mold.md) — user-drawn 19x33 silhouette, base for all humanoids (assets_src/humano_ref/molde_humanoide.png)
+- [Human restyle steps](human-restyle-steps.md) — approved dude recipe + molde global v2 (seção 9) in docs/PERSONAGENS_PASSOS.md
+- [TODO 2026-12-17](todo-2026-12-17.md) — evoluções, armaduras/ferramentas, nado, fada andando voando, anão bugado no jogo
+- [Roupas soltas](cloth-system.md) — capuz/gorro/capa aberta/túnica no jogo; quem usa o quê; docs/ROUPAS_PASSOS.md
+- [Morte permanente](permadeath-reincarnation.md) — morrer é definitivo, reencarna aleatório, vila fala do morto, itens com moradores (alguns somem)
+- [Log e matriz primeiro](mechanics-log-matrix-first.md) — toda mecânica nova: definir antes o que grava em WorldMemory e PlayerLog e como NPCs reagem
+- [Sem simulação offline](no-offline-simulation.md) — mundo não avança com o jogo fechado (decidido 2026-12-18)
+- [Arte a partir do existente](art-from-existing-assets.md) — nunca desenhar do zero; compor com texturas/tiles do projeto
+- [Estilo do pack = regra](pack-style-global-reference.md) — casas/árvores/ruínas/muros do pack são referência obrigatória p/ objetos do mapa
+- [Missões implícitas](implicit-quests.md) — NPC comenta de passagem; diário sem tarefas; opcionais escondidos
+- [Sem a skill codixel](pixel-art-always-codixel.md) — desde 2026-12-25 animação segue docs/agentes/ANIMACAO.md; aranha aprovada sem ela; prévia antes sempre
+- [Rastrear mãos](hand-tracking-method.md) — âncoras main/off por quadro (hand_anchors.py) + corpo derivado com pose (hold_arm.py, que faz tocha e cajado); reutilizar para itens na mão
+- [Git em duas máquinas](git-two-machines.md) — casa (Windows, forte) + trabalho (Linux, fraca); pull antes, commit só se pedir; branches de agente ficam no trabalho
+- [Estilos de cidade](town-styles.md) — style por lugar no continent.json, town_styles.py, centro nobre/periferia, gosto de cores
+- [Pedras do EPIC RPG](epic-rpg-stones.md) — lajotas/pedras/fonte do EPIC RPG = tileset oficial; pack_epic.py → images/pack/epic*
+- [Sprites não oficiais](unofficial-enemy-sprites.md) — esqueletos aprovados (morte desmontando); goblins do pack reprovados, recriar do zero narigudos e orelhudos
+- [Piso das ruas](street-ground-style.md) — Areal é a referência: pedra miúda, irregular, enterrada, sem contorno; nada de placa grande, trilho ou metal
+- [Modos de jogo e Fluxo](game-modes-and-flux.md) — ??? x Arcade, 12 nascimentos com chance, descoberta progressiva; detalhes no TODO.md
+- [Dois agentes por vez](one-agent-at-a-time.md) — principal segue a fila; o segundo só tarefa independente e fácil; leitura limitada; juntar agentes do mesmo assunto (2026-12-23)
+- [Um modelo para cada trabalho](agent-models-by-task.md) — arte Opus, codigo e historia Sonnet, apoio Haiku; revisão curta, ver nao-gastar-cota
+- [Chat livre](chat-stays-free.md) — eu não executo no chat; todo trabalho vai para agente (até 2), aqui só conversa, status e juntar o aprovado
+- [Legenda x balão](captions-vs-bubbles.md) — objeto e narração em legenda no rodapé; balão só para NPC, criatura e jogador
+- [Mapa desenhado a pena](hand-drawn-map-style.md) — papel velho, só tinta e hachura, ícones simples; não explorado em branco; mancha de busca por missão
+- [Povos com corpo próprio](species-own-body-tones.md) — nunca humano pintado nem cabelo humano; indivíduo varia no tom da cor da espécie
+- [Ogro anima como humano](monster-anim-human-reference.md) — referência de animação do ogro é a humana aprovada, nunca a dos monstros
+- [Sem saída de agente no chat](no-agent-output-relay.md) — só 1-3 linhas: o que entrou no jogo ou a imagem para aprovar; relatório fica comigo
+- [Teaser aprovado](teaser-approved.md) — 29,6 s, receita em docs/TEASER_PASSOS.md; próxima vez só ajustar; tudo na batida, cinema, textos de trailer
+- [Cara do draco](draco-look.md) — sombrio mas sem cara de mau; sem presas, chifre escuro inteiriço; aprovado com todos os chifres como estilos
+- [Fumaça tipo nuvem](smoke-like-cloud.md) — mesclada, some encolhendo e não só clareando; vale para dash, corrida e impacto
+- [Status geral ao terminar](status-geral-ao-terminar.md) — toda vez que algo acaba, dar o quadro geral: pronto, rodando, esperando por ele, próximo

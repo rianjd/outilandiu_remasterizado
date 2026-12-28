@@ -46,3 +46,10 @@ Ficha: `previas/descobertas/ficha_sapo.md`. Dados: `data/quests/agua_acesa.json`
 - Para o `arte`: pote de barro amarrado numa raiz (hoje o ícone da caneca de madeira quebra o galho) e a água acesa.
 - Faltam as falas de depois, para os `world_flag` dos finais (`historia`, sem pressa).
 - **Fatos novos aprovados pelo usuário em 25/12** ("gostei de todos"): a avó de Vesha e as três gotas, com quem acordava falando de um escuro e de alguém lá dentro; alguém de Azhara ainda busca essa água em segredo; a lenda de que os sapos bebem do rio. Registrar na lore de Azhara.
+
+## Código da etapa 2 pronto em 25/12 (branch `descobertas` no GitHub, cópia `efeitos`, sobre a `main` e11ebe3)
+Testes do agente: Smoke 1126/0, `CuriosidadeProva` 24/0, `check_dados` 0, `check_dialogos` 0. Antes de juntar: trazer a `main` (câmera e vento) e repetir.
+Falta:
+- `historia`: `rio_ouvido` diz "Só que o sapo eu vi", mas dá para ouvir a lenda sem ter visto o sapo. Falas de depois dos finais.
+- `arte`: pote de barro amarrado na raiz, 16x16 a 24x24, base 4 px abaixo de (25512, 53402); em `data/quests/agua_acesa.json`, interação `pote_margem`, trocar `"icon": "caneca_madeira"` por `"sprite"`. Água acesa: centro (25512, 53432), `rio_visto` em `descobertas.json`; hoje só a luz `agua` (raio 72, `NightLights.gd`); folha animada pede um pouco de código.
+- Conferir vendo: cor da luz, água e árvore no ponto, tela do diário, aviso na tela, caminho a pé até a margem. Vídeo para o usuário depois da arte.

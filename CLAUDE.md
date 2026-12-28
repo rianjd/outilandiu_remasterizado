@@ -8,3 +8,12 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Regras do usuário
+
+As regras e preferências que o usuário deu ao Claude estão em `docs/agentes/memoria/` (índice: `docs/agentes/memoria/MEMORY.md`). É uma cópia da memória do Claude, que não viaja com o git.
+
+- No começo da sessão, leia o índice; abra a regra inteira quando o assunto aparecer.
+- Regra nova ou mudada: grave na memória e atualize a cópia aqui no próximo commit. Se as duas divergirem, vale a mais recente.
+- O repositório é público: nada de senha, e-mail ou dado pessoal na cópia.
+- Regras dos agentes: `docs/agentes/REGRAS.md`. Onde o trabalho parou: `TODO.md` (PAROU AQUI) e `docs/agentes/PASSAGEM.md`.

@@ -428,3 +428,7 @@ Liga as missões locais à grande trama sem campanha linear: primeiro o jogador 
 
 ## Teaser (usuário, 2026-12-22): por último, quando o resto estiver pronto
 - [ ] 30 a 40 s de jogo de verdade. Abertura: jogador centralizado andando enquanto lugar, espécie e arma trocam a cada batida; depois clipes com zoom, câmera em movimento e textos curtos. Script começado em `tests/teaser.gd` (cópia do agente, fora do jogo).
+
+## Anotado pelo usuário jogando (25/12/2026), ainda não consertado
+- **Memória entre vilas embaralhada:** numa vila lunari onde ele nunca foi julgado, a moradora disse "A vila viu você sair do julgamento", e o menu ofereceu "Eu errei. Quero consertar isso." e "Paguei o que devia.". O julgamento deve valer só na vila onde aconteceu (ou chegar como boato, com outra fala).
+- **Pergunta da mina fora do lugar:** falando com outra espécie, em outro lugar, apareceu a pergunta sobre a mina. Ver quem pode receber essa pergunta (vila, distância, quem teria como saber).

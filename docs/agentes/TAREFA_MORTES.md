@@ -64,3 +64,7 @@ Lobo em três cores, morte do humano e do ogro, queda das árvores e a tabela do
 - Acerto combinado: desmaio do **velado** e do **pedrino** visto de costas ainda parece quase em pé; tem de ler como caído.
 - Falta: Etapa 3 (demais povos e criaturas antigas) e Etapa 4 (ligar tudo no jogo: mortes, queda das árvores, lobo em bando de 3 a 5, ogro raro). Nada disso está no jogo ainda.
 - Tempos e quadros para o `codigo` (s por quadro; quadros morte/desmaio; impacto da morte): humano 0,1; 11/12; 7. Pedrino 0,1; 10/10; 4-5. Ignari 0,125; 11/11; 7 (escurecer depois da troca de cor). Velado 0,11; 10/11; sem poeira. Fada 0,1; 10/11; 6, sem poeira. Draco 0,125; 13/12; peito 7, cauda 10. Sibilante 0,115; 11/11; 7. Ogro 0,11; 12; 8. Os 4 últimos quadros do desmaio repetem. Lobo: tudo no .json.
+
+## Pedido do usuário no fim de 25/12: "coloque as mortes e a árvore no jogo também, depois para"
+Agora: acerto do desmaio, mortes que faltam, ligar no jogo morte de gente, jogador, ogro e criaturas antigas, e a queda da árvore; vídeo e PARE. O lobo novo (corpo, bando) e o ogro raro ficam para depois, porque usam o bando da tarefa dos animais.
+- **Prévia 3 aprovada** (17 povos, anão, goblins, rei goblin, minotauro, desmaios corrigidos), com um acerto: âmbaro tomba mais, porque de costas parece em pé.
