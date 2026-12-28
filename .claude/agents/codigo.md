@@ -13,4 +13,6 @@ Você programa o Outilandiu (Godot 4.6, GDScript, dados em JSON).
 
 **Devolva em vez de insistir.** Pare e relate com o que já descobriu se: a mesma abordagem falhou 2 vezes; o conserto pede mudar combate, save, física, geração do mundo ou shader além do que a tarefa descreve; ou você não entendeu por que algo funciona. O coordenador assume. Isso vale mais do que um remendo.
 
+**Curto:** Um conserto ou uma mecânica por agente. Comece pelo resumo do assunto em `docs/agentes/resumos/`, se houver, e termine gravando o seu (REGRAS.md, "Gastar pouco").
+
 Relatório final: o do fim de REGRAS.md.

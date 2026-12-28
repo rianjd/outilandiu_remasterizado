@@ -1,4 +1,5 @@
 - [NÃO GASTAR COTA](nao-gastar-cota.md) — prioridade: aprovado e testado vai direto para o jogo; não reler código, não repetir teste, sem prévia extra, respostas curtas
+- [Agentes curtos](agentes-curtos.md) — uma tarefa pequena por agente, resumo em docs/agentes/resumos/ e fim perto de 100 mil tokens; menos passos e imagens; chat novo por assunto
 - [Always open Godot editor](always-open-godot-editor.md) — user wants the editor GUI open to watch; launch command per machine
 - [Map memory blowup](outilandiu-map-memory.md) — 500x500 map crashes editor; load at runtime, YATI props are tile metadata
 - [Isolate test saves](test-saves-isolation.md) — tests must pass --saves-dir; a test once overwrote the user's save
@@ -30,7 +31,7 @@
 - [Sprites não oficiais](unofficial-enemy-sprites.md) — esqueletos aprovados (morte desmontando); goblins do pack reprovados, recriar do zero narigudos e orelhudos
 - [Piso das ruas](street-ground-style.md) — Areal é a referência: pedra miúda, irregular, enterrada, sem contorno; nada de placa grande, trilho ou metal
 - [Modos de jogo e Fluxo](game-modes-and-flux.md) — ??? x Arcade, 12 nascimentos com chance, descoberta progressiva; detalhes no TODO.md
-- [Dois agentes por vez](one-agent-at-a-time.md) — principal segue a fila; o segundo só tarefa independente e fácil; leitura limitada; juntar agentes do mesmo assunto (2026-12-23)
+- [Dois agentes por vez](one-agent-at-a-time.md) — principal segue a fila; o segundo só tarefa independente e fácil; leitura limitada; tarefas pequenas, ver agentes-curtos
 - [Um modelo para cada trabalho](agent-models-by-task.md) — arte Opus, codigo e historia Sonnet, apoio Haiku; revisão curta, ver nao-gastar-cota
 - [Chat livre](chat-stays-free.md) — eu não executo no chat; todo trabalho vai para agente (até 2), aqui só conversa, status e juntar o aprovado
 - [Legenda x balão](captions-vs-bubbles.md) — objeto e narração em legenda no rodapé; balão só para NPC, criatura e jogador

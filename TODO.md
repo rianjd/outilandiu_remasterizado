@@ -6,22 +6,23 @@
 **Juntado em 23/12 à noite (casa):**
 - `criaturas`: ogro, minotauro, morte dos esqueletos e goblins na mina, com o dano no quadro do acerto.
 - `relacoes`, parte 1: lore e tabela dos 25 povos. **Grade aprovada pelo usuário.** Ele achou pouco só 5 pontos e pediu uns 100: estão em `docs/lore/CEM_PONTOS_DOS_POVOS.md`, **aprovados em 24/12**.
-- **Relações entre povos: os 100 pontos estão no jogo desde 24/12** (`docs/systems/RELACOES_NO_JOGO.md`): as 8 mecânicas e as falas dos 25 povos (`data/dialogue/especies.json`). Som de bater no metal aprovado. A ler pelo usuário: os 29 apelidos entre povos (invenção nossa). Sem teste: save de mapa antigo.
+- **Relações entre povos: os 100 pontos estão no jogo desde 24/12** (`docs/systems/RELACOES_NO_JOGO.md`): as 8 mecânicas e as falas dos 25 povos (`data/dialogue/especies.json`). Som de bater no metal aprovado. Os 29 apelidos entre povos: **aprovados em 28/12**. Sem teste: save de mapa antigo.
 
 Tudo sobre os agentes (regras, tarefas, estado): `docs/agentes/PASSAGEM.md`.
 
 **Fila, nesta ordem (até 2 agentes por vez, sempre com prévia antes de arte):**
+0. ~~Índice do código do jogo~~: feito em 28/12 (`tools/indice_codigo.py`, resumo em `docs/agentes/resumos/indice.md`).
 1. ~~Arco~~: feito em 23/12, no jogo.
 2. Estilos dos 25 povos: no jogo desde 23/12 (feranos = seis animais: urso, felino, lobo, raposa, javali, cervo).
-   - **Draco novo no jogo desde 24/12**: 3 estágios, chifres Curvo, Carneiro, Lança e Coroa, magia saindo da boca. Sem gênero (a fêmea está pronta na receita, `tools/sprites/draco_novo.py`; o usuário não respondeu). Cone de fogo fica para o especial (E), em `TAREFA_ESPECIAIS.md`. A ver: a ficha ainda diz "descendente mutado de elfos escuros"; no retrato do HUD o pleno fica pequeno por causa da asa.
-   - **Efeitos e sensação das ações** (usuário, 24/12): "falta efeitos especiais, mais fumaça no dash, tremidas se encaixar, efeitos de tela, efeito de velocidade, hoje tá tudo meio estático"; satisfatório e suave. **Na `main` desde 25/12**, com a fumaça e a freada do dash aprovadas (freada em todos os povos). Sem resposta: corpo branco no golpe; riscos na borda também na corrida. A conferir depois: sons (ninguém ouviu), neve, deserto, noite, dentro de casa.
+   - **Draco novo no jogo desde 24/12**: 3 estágios, chifres Curvo, Carneiro, Lança e Coroa, magia saindo da boca. Sem gênero, decidido em 28/12: draco não precisa de fêmea. Cone de fogo fica para o especial (E), em `TAREFA_ESPECIAIS.md`. A ver: a ficha ainda diz "descendente mutado de elfos escuros"; no retrato do HUD o pleno fica pequeno por causa da asa.
+   - **Efeitos e sensação das ações** (usuário, 24/12): "falta efeitos especiais, mais fumaça no dash, tremidas se encaixar, efeitos de tela, efeito de velocidade, hoje tá tudo meio estático"; satisfatório e suave. **Na `main` desde 25/12**, com a fumaça e a freada do dash aprovadas (freada em todos os povos). Corpo branco no golpe: **aprovado em 28/12**. Riscos na borda da tela: **saem**, e entra um borrão de movimento (usuário, 28/12), leve o bastante para a placa fraca do trabalho; `arte`, depois do lote 3, com prévia. A conferir depois: sons (ninguém ouviu), neve, deserto, noite, dentro de casa.
 3. **Teclas (X magia, C cura, E especial) e o especial de cada povo**: `docs/agentes/TAREFA_ESPECIAIS.md`, `docs/systems/ESPECIAIS.md`. **5 primeiros aprovados e na `main` em 25/12** (humano, anão, mago, salino, cauri). **Os outros 20 aprovados e na `main` em 25/12.** Junto entrou a regra dos elementos: só mago, fada, draco e humano escolhem elemento (Arcade); dez povos têm elemento fixo e os outros onze nenhum (`elementos` em `nascimentos.json`). **Guarda usando o golpe do povo dele e elementos novos (luz do aurino, natureza dos povos da floresta) aprovados e na `main` em 25/12.** Fada pode ser de natureza (usuário, 25/12): cor B aprovada em 25/12 (cabelo de flor com folhas); **folhas na `main`**; a escolha na criação abre com o feitiço básico (`TAREFA_MAGIAS.md`). Falta vê-la no jogo. **Ícones da tecla E na `main` em 25/12.** Falta: som de cada golpe e morador comentando. Elementos novos (natureza, trevas proibida, raio, tempo, tóxico): na `TAREFA_MAGIAS.md`.
-4. **Reencarnar no modo ???**: `docs/agentes/TAREFA_REENCARNACAO.md`, `docs/systems/REENCARNACAO.md`. **Aprovado e na `main` em 25/12**, com a voz do mundo. Falta: morrer dentro de casa e na mina, save antigo de verdade, som, e escolher as consequências de cada reencarnação.
+4. **Reencarnar no modo ???**: `docs/agentes/TAREFA_REENCARNACAO.md`, `docs/systems/REENCARNACAO.md`. **Aprovado e na `main` em 25/12**, com a voz do mundo. Falta: morrer dentro de casa e na mina, save antigo de verdade e som. Consequências por reencarnação: **não terá lista** (usuário, 28/12: "só aleatório mesmo"); fica só o sorteio.
    - **Câmera e vento da corrida travados** (usuário, 25/12): `docs/agentes/TAREFA_CAMERA_E_VENTO.md`, na primeira vaga.
    - **PRÓXIMO DA FILA (usuário, 25/12): animais comuns**, desenho, lugar, bandos e quem foge de quem, um agente só: `docs/agentes/TAREFA_ANIMAIS.md`. Vem antes da trilha da curiosidade.
 5. **Mortes, árvore, ogro e lobo** (usuário, 25/12): `docs/agentes/TAREFA_MORTES.md`. Morte própria para todos os seres, queda da árvore refeita, ogro raro (só ganha a morte, o visual já está refeito) e lobo em bando, com visual novo.
    **Monstros, 20 espécies**: `docs/agentes/TAREFA_MONSTROS_20.md`. **Lote 1 aprovado e na `main` em 25/12.** **Lote 2 na `main` em 25/12;** depois os 8 animais comuns, junto com o lugar em que nascem, os bandos e quem foge de quem, num agente só (`docs/agentes/TAREFA_ANIMAIS.md`), e o lote 3.
-6. **Trilha da curiosidade** (usuário, 25/12): `docs/agentes/TAREFA_DESCOBERTAS.md`. Ver já é descobrir; descoberta vira dúvida, conversa, lenda, lugar, e a missão começa no lugar. Base das missões.
+6. **Trilha da curiosidade** (usuário, 25/12): `docs/agentes/TAREFA_DESCOBERTAS.md`. **28/12:** a missão do sapo era só exemplo e fica desligada; a mecânica do branch `descobertas` serve às missões iniciais, começando pela mina de Brasa. Ver já é descobrir; descoberta vira dúvida, conversa, lenda, lugar, e a missão começa no lugar. Base das missões.
    - **Missões dúvida** (usuário, 25/12): `docs/agentes/TAREFA_MISSOES_DUVIDA.md`. Começam por 1 a 3 anotações. Ordem: sapo e rio (piloto), mina de Brasa ajustada (modelo), lote 1, secundárias aprovadas (urso, terra morna, chave, boato, túmulo, salamandra).
    - **Missões iniciais**, todas no formato dúvida: `docs/agentes/TAREFA_MISSOES_INICIAIS.md`. **11 sinopses aprovadas em 25/12**, cada uma com um fio do Fluxo. Lote 1: Ravendell, Areal, Brisa, Forte Rubro, logo depois da trilha.
 7. **Drops lógicos em tudo** (usuário, 25/12): `docs/agentes/TAREFA_DROPS.md`. Cai o que a coisa tinha; entram carne, comer, assar e saquear morto. **Na `main` em 25/12**; faltam os 15 ícones e as falas.
@@ -47,7 +48,9 @@ Duas vagas: uma de `arte` (segue 5, 9, 10, 11, 12) e uma de `codigo` ou `histori
 
 Teaser: aprovado em 23/12 (`docs/TEASER_PASSOS.md`); regravar só quando o usuário pedir.
 
-Fora da fila: propor as consequências de cada reencarnação (vai junto do item 4).
+**Agentes curtos (usuário, 28/12):** uma tarefa pequena por agente, resumo em `docs/agentes/resumos/` e fim perto de 100 mil tokens. Regra em `docs/agentes/REGRAS.md`.
+
+**Próximos agentes, já divididos:** 1) mina de Brasa no formato dúvida (`historia`, rodando em 28/12); 2) **combate**: empurrão, vida e dano (`codigo`, `TAREFA_COMBATE.md`, pedido de 28/12), depois que a otimização entrar; 3) ligar o lote 3, **aprovado em 28/12** (`codigo`, `TAREFA_LOTE3_NO_JOGO.md`); 4) borrão de movimento (`arte`, `TAREFA_BORRAO.md`); 5) uma cidade por agente (`historia`), e o que cada ficha pede ao `codigo`.
 
 
 Lista única de pendências do projeto. (Antes também havia `.claude/TODO_NPC_SISTEMA.md`; foi juntado aqui.)

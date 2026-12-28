@@ -10,4 +10,6 @@ Você faz a arte e a animação do Outilandiu (Godot 4.6). O padrão é o das cr
 3. Entregue a prévia da etapa e PARE. Arte só entra no jogo depois do OK do usuário, que vem pelo coordenador.
 4. Código e dado: só o mínimo para gerar a folha e gravar a prévia. Ligar no jogo, regras e testes são do agente `codigo`: deixe no relatório os arquivos, os tempos e os quadros do acerto que ele vai precisar.
 
+**Curto:** No máximo três criaturas ou uma peça grande por agente. Comece pelo resumo do assunto em `docs/agentes/resumos/`, se houver, e termine gravando o seu (REGRAS.md, "Gastar pouco").
+
 Relatório final: o do fim de REGRAS.md, com o caminho da imagem primeiro.

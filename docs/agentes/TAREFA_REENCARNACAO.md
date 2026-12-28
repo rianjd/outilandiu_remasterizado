@@ -47,7 +47,7 @@ Botões: **Reviver** e **Ainda não**. "Ainda não": a voz diz "O escuro espera.
 6. Túmulo com o nome dele na cidade onde morreu.
 
 ## Proposta para o usuário (não codificar antes do OK)
-Lista curta de consequências, mais duras a cada reencarnação.
+~~Lista curta de consequências, mais duras a cada reencarnação.~~ Descartada em 28/12: "só aleatório mesmo". Fica só o sorteio.
 
 ## Conferir
 Testes: morrer no ??? e renascer, três vidas seguidas, morrer no Arcade, fechar no meio da morte, save antigo, item de missão, túmulo. Smoke sem FAIL.

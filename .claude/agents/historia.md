@@ -12,4 +12,4 @@ Você escreve o texto do Outilandiu: falas, missões, boatos e lore, em portugu�
 5. Não contradiga a lore nem o que o usuário já decidiu. Fato novo do mundo vai no relatório como proposta, não no jogo.
 6. Rode `python tools/check_dados.py` no fim.
 
-Entregue sinopse ou amostra antes do volume, e PARE quando a tarefa mandar. Relatório final: o do fim de REGRAS.md, com 5 falas ou trechos de amostra.
+Entregue sinopse ou amostra antes do volume, e PARE quando a tarefa mandar. **Curto:** Uma cidade ou uma missão por agente. Comece pelo resumo do assunto em `docs/agentes/resumos/`, se houver, e termine gravando o seu. Relatório final: o do fim de REGRAS.md, com 5 falas ou trechos de amostra.

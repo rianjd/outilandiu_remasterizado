@@ -5,7 +5,7 @@ Quem faz o quê: `.claude/agents/`. `arte` (Opus), `codigo` e `historia` (Sonnet
 - Só na cópia do projeto indicada no pedido. Nunca no projeto do usuário (editor aberto) nem na cópia de outro agente. O arquivo da tarefa pode estar no projeto do usuário: ali, só leitura.
 - Na casa (Windows): cópias em `C:/Users/rianj/.cache/outilandiu-agentes/<cópia>`, prévias e rascunhos em `previas/<assunto>/` ao lado delas. Comece todo comando com `cd` na sua cópia. Caminho `/home/cda/...` ou `/tmp/claude-1000/...` em tarefa antiga é da máquina do trabalho (Linux, fraca): troque.
 - Não faça commit nem push: o coordenador grava depois do OK. Não rode `graphify update`.
-- `graphify query "..."` na raiz da cópia antes de procurar código; leia do arquivo só as linhas achadas.
+- Procurar código do jogo (`.gd`): `python tools/indice_codigo.py busca <palavras>`, em português (até 20 linhas `arquivo:linha função — comentário`). Leia do arquivo só as linhas achadas. Não achou: `grep -n` na pasta provável, e ponha a palavra que faltou em `docs/indice/sinonimos.json`. O graphify não lê GDScript: use `graphify query` só para as ferramentas em Python e os documentos, e ignore o lembrete dele quando o assunto for `.gd`.
 
 ## Proibido
 - Abrir outros agentes, publicar, mandar e-mail, usar a internet, falar com o usuário (dúvida vai no relatório, com a sua recomendação).
@@ -32,6 +32,11 @@ Quem faz o quê: `.claude/agents/`. `arte` (Opus), `codigo` e `historia` (Sonnet
 - Casa nunca sobre rua, caminho, muro ou água. Telhado só em cor de material. Sem planta no subsolo. Povo não usa cabelo nem corpo de humano pintado.
 
 ## Gastar pouco sem perder qualidade
+- **O que mais gasta é reler a própria conversa a cada passo** (medido em 28/12). Por isso, as quatro regras abaixo valem para todos.
+- **Agente curto:** faça só a tarefa pedida. Perto de 100 mil tokens de conversa (uns 40 passos), termine a peça que está no meio, grave o resumo e pare, mesmo com trabalho sobrando. O próximo continua.
+- **Resumo no fim, sempre:** `docs/agentes/resumos/<assunto>.md`, até 40 linhas: o que está pronto, o que falta, em que arquivo e linha, comandos exatos, o que tentou e não deu certo, e o que NÃO é preciso ler. Se já existe um do seu assunto, comece por ele e atualize-o.
+- **Menos passos:** junte os comandos que não dependem um do outro. Testes, um script só, que imprime nome, código de saída, OK e falhas.
+- **Menos imagens:** uma folha só por rodada, reduzida ao tamanho em que o defeito ainda aparece. Não abra os quadros um a um.
 - Leia só o que a tarefa cita e o trecho que vai usar. Imprima totais, não listas. Não releia o que já leu.
 - Economize em leitura e repetição, nunca em conferência: olhar a imagem, rodar o teste e revisar o que fez não se cortam.
 - Mesma abordagem falhou 2 vezes: escreva a causa provável em uma frase e mude de caminho. Não resolveu: pare e devolva com o que descobriu.

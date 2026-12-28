@@ -29,6 +29,9 @@ Sinopses em `docs/agentes/missoes/sinopses.md`. Primeiro lote: **Ravendell, Area
 - **Falta 3:** o acaso. De vez em quando, a pessoa certa puxa um assunto que o jogador já descobriu em outro lugar, e isso aponta para uma missão que ele ainda não viu. Sem aviso e sem virar tarefa no diário.
 - Usar as peças que existem; sistema novo não.
 
+## Um agente por cidade (usuário, 28/12)
+Cada missão é um agente `historia` novo, que lê só: `REGRAS.md`, `resumos/missoes.md`, `missoes/ficha_<cidade>.md` e a sinopse daquela cidade em `missoes/sinopses.md`. Não relê este arquivo inteiro, nem o plano, nem as outras fichas. Depois, um `codigo` recebe a ficha e a lista do que falta programar. Ordem: mina de Brasa, Ravendell, Forte Rubro, Areal, Brisa.
+
 ## O que fazer
 1. **Sinopses primeiro:** as 11, com três linhas cada (o que está errado na cidade, a virada, os finais), cada uma nascida da história daquele povo e com uma ação principal diferente das outras. Diga também o que aproveitar das desligadas e o que descartar. **PARE para o usuário escolher.**
 2. Depois do OK, em lotes de 3 ou 4 cidades, uns 15 minutos de jogo cada, com pelo menos dois finais que mudem algo na cidade e que ela lembre.
