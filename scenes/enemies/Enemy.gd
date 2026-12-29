@@ -52,6 +52,11 @@ var escondido := false           # quem `some`: não bate nem apanha
 var _some_t := 0.0
 var _susto := 0.0                # quem teme a luz: quanto ainda foge
 var _scan_left := 0.0
+var areas: Node                  # quem diz onde é área segura (EnemySpawner); null = entra em qualquer lugar (missão, fazenda)
+var _fora := Vector2.INF         # o último lugar em que esteve fora delas
+var _recua := 0.0                # quanto ainda foge da beira
+var _giro := 0.0                 # recuando e deu numa parede: vai virando
+const RECUA := 3.0
 const NPC_SIGHT := 0.75          # vê NPC a 75% do alcance com que vê o jogador
 
 # Caminhos (NavService): corpo mais largo que um tile não passa em fresta de 1 tile
@@ -193,6 +198,7 @@ func _physics_process(delta: float) -> void:
 	if is_dead or not is_instance_valid(player):
 		return
 	_cura(delta)
+	_barra()
 	if estados.passa(delta) or is_noc or is_dead:
 		return
 	if bando:
@@ -212,6 +218,9 @@ func _physics_process(delta: float) -> void:
 	especial_left -= delta
 	if not is_instance_valid(target):
 		target = null
+	elif _abrigado(target):
+		_recua = RECUA                # o alvo entrou na área: desiste na beira e volta
+		target = null
 	if _scan_left <= 0.0 or not _target_ok(target):
 		_scan_left = 0.4
 		target = _pick_target()
@@ -221,7 +230,7 @@ func _physics_process(delta: float) -> void:
 
 	if is_attacking:
 		velocity = embalo
-	elif _foge_da_luz(delta):
+	elif _foge_da_luz(delta) or _afasta(delta):
 		pass
 	elif target:
 		if not has_roared:
@@ -318,6 +327,42 @@ func vai_embora() -> void:
 	tw.tween_property(self, "modulate:a", 0.0, 1.2)
 	tw.tween_callback(queue_free)
 
+# ─── Área segura ──────────────────────────────────────────────────────────────
+
+func _abrigado(t: Node2D) -> bool:
+	return areas != null and areas.is_safe(t.global_position)
+
+# Atravessou a beira (andando, no golpe em corrida, jogado por um tranco): volta para onde estava.
+# Se o lugar de antes também já é área, foi ela que veio: não puxa, sai andando (_afasta)
+func _barra() -> void:
+	if areas == null:
+		return
+	if not areas.is_safe(global_position):
+		_fora = global_position
+	elif _fora != Vector2.INF and not areas.is_safe(_fora):
+		global_position = _fora
+		velocity = Vector2.ZERO
+		embalo = Vector2.ZERO
+		nav_agent.reset()
+		_recua = RECUA
+
+# true = cuidou deste quadro: está dentro de uma área, ou ainda indo embora da beira
+func _afasta(delta: float) -> bool:
+	if areas == null:
+		return false
+	_recua = maxf(0.0, _recua - delta)
+	var dentro: bool = areas.is_safe(global_position)
+	if not dentro and _recua <= 0.0:
+		_giro = 0.0
+		return false
+	if parede():
+		_giro += delta * 3.0
+	direction = areas.centro_seguro(global_position).direction_to(global_position).rotated(_giro)
+	if direction == Vector2.ZERO:
+		direction = Vector2.DOWN
+	_anda(direction * (chase_speed if _recua > 0.0 else move_speed))
+	return true
+
 # ─── Movimento ────────────────────────────────────────────────────────────────
 
 func _on_land(d: float) -> bool:
@@ -351,7 +396,7 @@ func _pick_target() -> Node2D:
 	return best
 
 func _target_ok(t) -> bool:
-	if t == null or not is_instance_valid(t) or estados.marca("cego") or estados.marca("vaga"):
+	if t == null or not is_instance_valid(t) or estados.marca("cego") or estados.marca("vaga") or _abrigado(t):
 		return false
 	if Instinto.reacao(self, t) != "ataca":
 		return false
@@ -613,7 +658,7 @@ func _play_move_anim() -> void:
 		_parado()
 		return
 	# perseguindo ou fugindo: corre (folha sem "run" cai no "walk")
-	_mostra("idle" if parou else ("run" if target or _corre else "walk"))
+	_mostra("idle" if parou else ("run" if target or _corre or _recua > 0.0 else "walk"))
 
 # Quem anda de lado (`de_lado`): indo para um lado, o corpo olha para outro (tools/sprites/
 # monstros_anim.py: CAMINHO). Entre parado e andando ele vira passando pela diagonal.
@@ -753,6 +798,8 @@ func take_damage(damage: float, from: Node = null, empurra := -1.0, elemento := 
 	golpe = elemento
 	killed_by_player = from == null or from == player
 	cacador = from as Enemy
+	# de dentro da área batem nela: foge, em vez de ficar na beira apanhando
+	_recua = RECUA if _abrigado(from if from is Node2D else player) else 0.0
 	Instinto.irrita(self, from if from else player)
 	if bando:
 		bando.apanhou(self, from if from else player)

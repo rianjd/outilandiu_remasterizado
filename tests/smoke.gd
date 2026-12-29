@@ -1403,10 +1403,13 @@ func _check_npcs(world: Node, player: Player) -> void:
 			var en: Enemy = ens[0]
 			var ep := en.global_position
 			var pp := player.global_position
+			var zonas := en.areas
+			en.areas = null      # o NPC está na vila, área segura: aqui só se olha o instinto
 			player.global_position = a.global_position + Vector2(5000, 0)
 			en.global_position = a.global_position + Vector2(30, 0)
 			var tg = en._pick_target()
 			_check("combate: monstro mira NPC perto", tg is VillagerNpc and tg.global_position.distance_to(en.global_position) <= 31.0, tg)
+			en.areas = zonas
 			en.global_position = ep
 			player.global_position = pp
 		g.state.npc_id = "test_guard"

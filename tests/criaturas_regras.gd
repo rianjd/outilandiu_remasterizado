@@ -2,7 +2,7 @@ extends "res://tests/efeitos_regras.gd"
 # Criaturas de data/world/criaturas.json: onde nascem, como agem, especial, caça e animais.
 # Rodar: res://tests/CriaturasRegras.tscn -- --saves-dir=<pasta nova>. env QUAL: uma parte só (nome da função).
 
-const PARTES := ["dados", "nascem", "golpes", "especiais", "somem", "animais", "bandos", "medos", "fugas", "cacadas", "fazendas", "caca", "jogador", "tempo"]
+const PARTES := ["dados", "nascem", "golpes", "especiais", "somem", "animais", "bandos", "medos", "fugas", "cacadas", "fazendas", "caca", "jogador", "tempo", "area"]
 const CLAREIRA := Vector2(48690, 17422)
 const LOTE2 := ["aranha", "morcego", "caranguejo", "jacare", "besouro", "jacare_comum", "caranguejo_comum"]
 
@@ -1140,3 +1140,110 @@ func _conta() -> float:
 
 func _media(a: Array) -> float:
 	return a.reduce(func(s, x): return s + x, 0.0) / a.size()
+
+# ─── Área segura: vilas e lugares de missão com NPC essencial ────────────────
+
+const COVA := "pedra_em_branco_nova"
+
+# Um goblin nascido solto do mundo (`solto`) ou posto por missão
+func _lobo(p: Vector2, solto := true) -> Enemy:
+	var e: Enemy = world.enemy_spawner.spawn_at("goblin", p, {"nivel": player.level})
+	e.especial_left = 999.0
+	if solto:
+		e.areas = world.enemy_spawner
+	return e
+
+# Os quadros de s segundos, com o menor valor de `dist` visto neles
+func _mais_perto(e: Enemy, c: Vector2, s: float) -> float:
+	var menor := e.global_position.distance_to(c)
+	for i in int(s * 60):
+		await get_tree().physics_frame
+		menor = minf(menor, e.global_position.distance_to(c))
+	return menor
+
+func _area() -> void:
+	_limpa()
+	var sp: Node = world.enemy_spawner
+	var mgr: NpcManager = world.npc_manager
+	var R: float = sp.RAIO_MISSAO
+	world.day_night.freeze_hour = 12.0
+	GameData.quests.clear()
+	GameData.world_flags.clear()
+	world.quests.start(COVA)
+	world.quests.changed.emit(COVA)
+	await _espera(1.5)
+	var d: NpcDef = mgr.def_of("visit_tadeu")
+	_check("o homem da fogueira chegou", d != null)
+	if d == null:
+		return
+	var c := d.assento
+	player.global_position = c + Vector2(0, R + 200)
+	world.streamer.update_now()
+	await _espera(1.5)
+	sp.refaz_zonas()
+	_check("em volta dele é seguro, fora da vila", sp.is_safe(c) and sp.is_safe(c + Vector2(R - 10, 0)) and not sp._em(c, sp._vilas()))
+	_check("não nasce bando ali", sp.nasce_bando("wolf", c, 3) == null)
+
+	# um lado de chão livre em que a beira é a do círculo dele (o do lugar da missão não passa dela)
+	var rumo := Vector2.ZERO
+	for i in 16:
+		var v := Vector2.from_angle(i * TAU / 16.0)
+		if range(2, 28).all(func(k): return world.is_walkable(c + v * k * 16.0)) and not sp.is_safe(c + v * (R + 8)):
+			rumo = v
+			break
+	_check("há um lado livre para o teste", rumo != Vector2.ZERO)
+
+	_limpa()
+	player.global_position = c + rumo * (R + 20)
+	var e := _lobo(c + rumo * (R + 90))
+	await _espera(0.4)
+	_check("fora da área, ele persegue", e.target == player, e.target)
+	player.global_position = c + rumo * (R - 80)
+	var menor := await _mais_perto(e, c, 2.0)
+	_check("perseguindo, não entra", menor >= R - 1.0, menor)
+	_check("desiste na beira e volta", e.target == null and e.global_position.distance_to(c) > R + 30, e.global_position.distance_to(c))
+
+	_limpa()
+	player.global_position = c + rumo * (R - 20)
+	e = _lobo(c + rumo * (R + 12))
+	e.health = 9999.0
+	e.max_health = 9999.0
+	await _espera(0.1)
+	var antes := e.global_position.distance_to(c)
+	e.take_damage(1.0, player)
+	menor = await _mais_perto(e, c, 2.0)
+	_check("apanhou de dentro: afasta-se", menor >= R - 1.0 and e.global_position.distance_to(c) > antes + 30, [menor, antes, e.global_position.distance_to(c)])
+
+	_limpa()
+	player.global_position = c + Vector2(0, R + 400)
+	e = _lobo(c + rumo * (R + 6))
+	await _espera(0.1)
+	e.global_position = c + rumo * (R - 40)      # golpe em corrida ou tranco que atravessa
+	await _espera(0.1)
+	_check("jogado para dentro, volta para fora", e.global_position.distance_to(c) >= R - 1.0, e.global_position.distance_to(c))
+
+	_limpa()
+	e = _lobo(c + rumo * (R - 60))              # a área nasceu em volta dele
+	await get_tree().physics_frame
+	var ali := e.global_position
+	await _espera(0.2)
+	_check("quem já estava dentro não some nem salta", is_instance_valid(e) and e.global_position.distance_to(ali) < 40.0, e.global_position.distance_to(ali))
+	await _espera(4.0)
+	_check("e sai andando", e.global_position.distance_to(c) >= R, e.global_position.distance_to(c))
+
+	_limpa()
+	player.global_position = c + rumo * (R - 70)
+	e = _lobo(c + rumo * (R + 20), false)
+	menor = await _mais_perto(e, c, 2.0)
+	_check("inimigo de missão entra", menor < R - 30, menor)
+
+	_limpa()
+	GameData.world_flags["tadeu_enganado"] = true
+	world.quests.changed.emit(COVA)
+	await _espera(1.5)
+	sp.refaz_zonas()
+	_check("ele foi embora: a área some", mgr.def_of("visit_tadeu") == null and not sp.is_safe(c))
+	GameData.quests.clear()
+	GameData.world_flags.clear()
+	world.quests.changed.emit(COVA)
+	_limpa()

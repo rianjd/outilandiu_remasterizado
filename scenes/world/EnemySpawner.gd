@@ -9,11 +9,15 @@ const VIEW_MARGIN := 96.0            # px além da borda da tela: nada nasce à 
 const SPAWN_MAX_DISTANCE := 1200.0
 const SPAWN_INTERVAL := 5.0
 const SAFE_MARGIN := 200.0           # px além do raio de cada vila/cidade do mapa
+const RAIO_MISSAO := 200.0           # px em volta do NPC essencial fora da vila, e do lugar da missão onde ele está
+const REVE_ZONAS := 1.0              # s entre duas conferências de onde eles estão
 
-# vilas e cidades do mundo (world.json "villages"): sem monstros dentro
+# Áreas seguras: nada solto do mundo nasce nem entra (Enemy.areas). Vilas e cidades (world.json
+# "villages") e, por cima, os lugares de missão onde há NPC essencial agora.
 var _safe: Array = []     # [[centro, raio x, raio y]]
+var _missao: Array = []   # o mesmo, refeito por refaz_zonas
 
-func _safe_zones() -> Array:
+func _vilas() -> Array:
 	if _safe.is_empty():
 		var vs = GameData.world_manifest().get("villages", {})
 		for id in vs:
@@ -23,12 +27,69 @@ func _safe_zones() -> Array:
 			_safe.append([GameData.start_position(), 800.0, 700.0])
 	return _safe
 
-func is_safe(p: Vector2) -> bool:
-	for z in _safe_zones():
-		var d: Vector2 = (p - z[0]) / Vector2(z[1], z[2])
-		if d.length_squared() < 1.0:
+# Quanto p está dentro da área: menos de 1 = dentro
+static func _quanto(p: Vector2, z: Array) -> float:
+	return ((p - z[0]) / Vector2(z[1], z[2])).length_squared()
+
+static func _em(p: Vector2, zonas: Array) -> bool:
+	for z in zonas:
+		if _quanto(p, z) < 1.0:
 			return true
 	return false
+
+func is_safe(p: Vector2) -> bool:
+	return _em(p, _missao) or _em(p, _vilas())
+
+# px (aproximado) da beira da área até p; negativo = dentro
+static func _ate_beira(p: Vector2, z: Array) -> float:
+	return (sqrt(_quanto(p, z)) - 1.0) * minf(z[1], z[2])
+
+# O meio da área de beira mais perto (ou em que p está mais fundo): é dali que a criatura se afasta
+func centro_seguro(p: Vector2) -> Vector2:
+	var zonas := _vilas() + _missao
+	var melhor: Array = zonas[0]
+	for z in zonas:
+		if _ate_beira(p, z) < _ate_beira(p, melhor):
+			melhor = z
+	return melhor[0]
+
+# Sai tudo do dado das missões ligadas e de onde o NPC está de fato: chegou, mudou ou foi embora.
+# Um ator por quadro (achar 800 moradores custa): a lista velha vale até a nova ficar pronta
+var _fila: Array = []     # [[missão, ator]] por olhar
+var _nova: Array = []
+
+func _pede_zonas() -> void:
+	_fila = []
+	_nova = []
+	if world.quests != null and world.npc_manager.loaded:
+		for qid in world.quests.pending_ids():
+			for actor in QuestDB.get_quest(qid).get("actors", {}):
+				_fila.append([qid, actor])
+	if _fila.is_empty():
+		_missao = []
+
+func _olha_um() -> void:
+	var um: Array = _fila.pop_back()
+	var qs: QuestSystem = world.quests
+	var onde: Vector2 = world.npc_manager.onde_essencial(qs.actor_id(um[0], um[1]))
+	if onde != Vector2.INF and not _em(onde, _vilas()):
+		_nova.append([onde, RAIO_MISSAO, RAIO_MISSAO])
+		var lugares: Array = QuestDB.get_quest(um[0]).get("places", {}).keys() + GameData.quests.get(um[0], {}).get("places", {}).keys()
+		for nome in lugares:
+			var p := qs.place_pos(um[0], {"place": nome})
+			if p != Vector2.INF and p.distance_to(onde) < RAIO_MISSAO:
+				_nova.append([p, RAIO_MISSAO, RAIO_MISSAO])
+	if _fila.is_empty():
+		_missao = _nova
+
+func refaz_zonas() -> void:      # tudo de uma vez
+	_pede_zonas()
+	while not _fila.is_empty():
+		_olha_um()
+
+func _process(_delta: float) -> void:
+	if not _fila.is_empty():
+		_olha_um()
 
 var player: Player
 var world: Node2D
@@ -43,6 +104,13 @@ func setup(p: Player, _ground: TileMapLayer) -> void:
 	spawn_timer.timeout.connect(_check_and_spawn)
 	add_child(spawn_timer)
 	spawn_timer.start()
+	var reve := Timer.new()
+	reve.wait_time = REVE_ZONAS
+	reve.timeout.connect(func():      # com muitas missões a volta passa de 1 s: não recomeça no meio
+		if _fila.is_empty():
+			_pede_zonas())
+	add_child(reve)
+	reve.start()
 	world.streamer.chunk_loaded.connect(func(_c, _l): _fazendas.call_deferred())
 	world.streamer.chunk_unloaded.connect(func(_c, _l): _some_bandos.call_deferred())
 	_fazendas.call_deferred()
@@ -114,6 +182,7 @@ func _spawn_enemy(animal := false, cabe := 1) -> void:
 			if world.is_walkable(onde) and not view.has_point(onde) and not is_safe(onde):
 				var um := EnemyConfig.nova(l.tipo)
 				um.nivel = EnemyConfig.nivel_junto(base, world_pos)
+				um.areas = self
 				_poe(um, onde)
 			onde = _no_tile(world_pos + Vector2.from_angle(randf() * TAU) * randf_range(28.0, 60.0))
 		return
@@ -164,6 +233,7 @@ func nasce_bando(tipo: String, p: Vector2, n: int, view := Rect2(), minimo := 1,
 	for q in postos:
 		var e := EnemyConfig.nova(tipo)
 		e.nivel = EnemyConfig.nivel_junto(base, p)
+		e.areas = self if casa.is_empty() else null      # o de fazenda mora na vila
 		b.entra(e)
 		_poe(e, q)
 	return b

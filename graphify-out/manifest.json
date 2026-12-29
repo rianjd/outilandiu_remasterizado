@@ -14208,9 +14208,9 @@
     "semantic_hash": ""
   },
   "tools/check_dialogos.py": {
-    "mtime": 1798548867.0766997,
-    "seen": 1798548885.3787367,
-    "ast_hash": "615903297d0679c14e8f4105c1060afb",
+    "mtime": 1798552353.0240197,
+    "seen": 1798552370.2336202,
+    "ast_hash": "060667695cc92d2fd913c365f21f37ca",
     "semantic_hash": ""
   },
   "tools/npc_gente.py": {
@@ -39750,9 +39750,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/MEMORY.md": {
-    "mtime": 1798545277.1785836,
-    "seen": 1798545302.8415616,
-    "ast_hash": "fa9baa859cf335c2bc6b280235a4120d",
+    "mtime": 1798562025.160026,
+    "seen": 1798562811.0721457,
+    "ast_hash": "ce46705f5961bcbdc13c2e346c09c5cc",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/agent-models-by-task.md": {
@@ -40362,9 +40362,9 @@
     "semantic_hash": ""
   },
   "data/quests/pedra_em_branco_nova.json": {
-    "mtime": 1798551288.7411697,
-    "seen": 1798551308.2727382,
-    "ast_hash": "e3a1bf7099a5be2a7095605c9dd9dd68",
+    "mtime": 1798552353.0238996,
+    "seen": 1798552370.1482358,
+    "ast_hash": "1c36b36e6ed5f1e6c6c22c198ebac0f5",
     "semantic_hash": ""
   },
   "images/interior/mina_laje.json": {
@@ -42270,9 +42270,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/MISSOES.md": {
-    "mtime": 1798551288.747997,
-    "seen": 1798551308.3728938,
-    "ast_hash": "dd0fa0f80cca9648d006f0442b31666f",
+    "mtime": 1798560456.760962,
+    "seen": 1798562811.0698676,
+    "ast_hash": "575f7e6ecba4ff8ee9fe52cdf8759591",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/mission-types.md": {
@@ -42387,6 +42387,18 @@
     "mtime": 1798551288.7434127,
     "seen": 1798551308.535955,
     "ast_hash": "b2e0d8e5bd26a4c4403864321088b454",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/area_segura.md": {
+    "mtime": 1798561226.7292473,
+    "seen": 1798562811.0747683,
+    "ast_hash": "7250ddd8edfaac1efedceea034f54376",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/tail-like-whip.md": {
+    "mtime": 1798562025.1643739,
+    "seen": 1798562811.074153,
+    "ast_hash": "8f541ff1d597cae0fe8ed08742e3a165",
     "semantic_hash": ""
   }
 }

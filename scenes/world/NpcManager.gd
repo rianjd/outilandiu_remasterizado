@@ -659,6 +659,16 @@ static func _actor_matches_def(spec: Dictionary, d: NpcDef) -> bool:
 			return false
 	return true
 
+# Onde está agora o NPC essencial; INF = não é essencial, morreu, não está no mundo ou está recolhido
+func onde_essencial(id: String) -> Vector2:
+	var d := def_of(id)
+	if d == null or not is_alive(id) or not is_quest_essential(id):
+		return Vector2.INF
+	var n: VillagerNpc = npcs.get(id)
+	if is_instance_valid(n):
+		return Vector2.INF if n.inside else n.global_position
+	return Vector2.INF if NpcRoutine.inside_for(d, block_for(d, hour())) else spawn_target(d, hour())
+
 func ensure_essential_state(id: String) -> void:
 	var s := state(id)
 	var essential := s.alive and is_quest_essential(id)      # morto não volta

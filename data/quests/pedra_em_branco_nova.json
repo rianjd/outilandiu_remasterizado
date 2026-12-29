@@ -190,6 +190,14 @@
        "target": "pertences_morto"
       }
      ]
+    },
+    {
+     "text": "A cova está aberta e a pedra continua lisa. Quem risca sou eu.",
+     "onde": [
+      {
+       "place": "cova"
+      }
+     ]
     }
    ],
    "on_enter": {
@@ -446,6 +454,101 @@
       "knows": [
        "tadeu_menino"
       ],
+      "not_knows": [
+       "ivo_palmas",
+       "ivo_carta"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta ouvir a curandeira, que viu o corpo, e olhar o quarto onde ele dormiu, na estalagem.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_knows": [
+       "ivo_palmas"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta ouvir a curandeira, que viu o corpo.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_knows": [
+       "ivo_carta"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta olhar o quarto onde ele dormiu, na estalagem.",
+     "onde": [
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "ivo_palmas",
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "A curandeira deve ter visto o corpo. E quem vinha atrás dele ainda deve estar na estrada, ao sul da cova.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "place": "estrada",
+       "radius": 320
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "ivo_palmas",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Falta ouvir a curandeira, que viu o corpo.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
       "not_world_flag": {
        "tadeu_ferido": true,
        "tadeu_enganado": true,
@@ -529,6 +632,14 @@
       },
       {
        "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "text": "Já ouvi quem tinha o que dizer. A pedra continua lisa, e quem risca sou eu.",
+     "onde": [
+      {
+       "place": "cova"
       }
      ]
     }
@@ -640,6 +751,101 @@
       "knows": [
        "tadeu_menino"
       ],
+      "not_knows": [
+       "ivo_palmas",
+       "ivo_carta"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta ouvir a curandeira, que viu o corpo, e olhar o quarto onde ele dormiu, na estalagem.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_knows": [
+       "ivo_palmas"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta ouvir a curandeira, que viu o corpo.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_knows": [
+       "ivo_carta"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta olhar o quarto onde ele dormiu, na estalagem.",
+     "onde": [
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "ivo_palmas",
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "A curandeira deve ter visto o corpo. E quem vinha atrás dele ainda deve estar na estrada, ao sul da cova.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "place": "estrada",
+       "radius": 320
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "ivo_palmas",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Falta ouvir a curandeira, que viu o corpo.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
       "not_world_flag": {
        "tadeu_ferido": true,
        "tadeu_enganado": true,
@@ -736,6 +942,14 @@
      "onde": [
       {
        "target": "xicara_ivo"
+      }
+     ]
+    },
+    {
+     "text": "A pedra diz quem ele é. Daqui a uns dias a estrada traz alguém que saiba ler.",
+     "onde": [
+      {
+       "place": "cova"
       }
      ]
     }
@@ -965,6 +1179,101 @@
       "knows": [
        "tadeu_menino"
       ],
+      "not_knows": [
+       "ivo_palmas",
+       "ivo_carta"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta ouvir a curandeira, que viu o corpo, e olhar o quarto onde ele dormiu, na estalagem.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_knows": [
+       "ivo_palmas"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta ouvir a curandeira, que viu o corpo.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_knows": [
+       "ivo_carta"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta olhar o quarto onde ele dormiu, na estalagem.",
+     "onde": [
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "ivo_palmas",
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "A curandeira deve ter visto o corpo. E quem vinha atrás dele ainda deve estar na estrada, ao sul da cova.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "place": "estrada",
+       "radius": 320
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "ivo_palmas",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Falta ouvir a curandeira, que viu o corpo.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
       "not_world_flag": {
        "tadeu_ferido": true,
        "tadeu_enganado": true,
@@ -1061,6 +1370,14 @@
      "onde": [
       {
        "target": "xicara_ivo"
+      }
+     ]
+    },
+    {
+     "text": "O nome na pedra não é o dele. Daqui a uns dias alguém passa e lê.",
+     "onde": [
+      {
+       "place": "cova"
       }
      ]
     }
@@ -1173,6 +1490,101 @@
       "knows": [
        "tadeu_menino"
       ],
+      "not_knows": [
+       "ivo_palmas",
+       "ivo_carta"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta ouvir a curandeira, que viu o corpo, e olhar o quarto onde ele dormiu, na estalagem.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_knows": [
+       "ivo_palmas"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta ouvir a curandeira, que viu o corpo.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_knows": [
+       "ivo_carta"
+      ]
+     },
+     "text": "Já sei quem procura por ele. Falta olhar o quarto onde ele dormiu, na estalagem.",
+     "onde": [
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "ivo_palmas",
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "A curandeira deve ter visto o corpo. E quem vinha atrás dele ainda deve estar na estrada, ao sul da cova.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "place": "estrada",
+       "radius": 320
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "ivo_palmas",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Falta ouvir a curandeira, que viu o corpo.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
       "not_world_flag": {
        "tadeu_ferido": true,
        "tadeu_enganado": true,
@@ -1269,6 +1681,14 @@
      "onde": [
       {
        "target": "xicara_ivo"
+      }
+     ]
+    },
+    {
+     "text": "A pedra ficou lisa. Daqui a uns dias alguém passa e pergunta.",
+     "onde": [
+      {
+       "place": "cova"
       }
      ]
     }

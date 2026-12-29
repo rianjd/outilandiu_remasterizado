@@ -926,7 +926,19 @@ func _dicas() -> void:
 		if escolha != "nome":
 			_check("dica %s: sobra a da xícara" % escolha, _dica().begins_with("Puseram uma cadeira"), _dica())
 			world.npc_manager.learn("xicara_ivo_vista")
-		_check("dica %s: some quando não há mais o que achar" % escolha, _dica() == "", _dica())
+		_check("dica %s: sem mais o que achar, sobra a cova" % escolha, _dica() != "" and world.quests.search_areas(Q).size() == 1, _dica())
+		# em qualquer ordem: enquanto falta a curandeira ou o quarto, a dica e o mapa levam até lá
+		for ordem in [["ivo_carta", "tadeu_menino"], ["tadeu_menino"], ["ivo_palmas", "tadeu_menino"], ["ivo_carta"]]:
+			for resposta in ["", "tadeu_sabe", "tadeu_enganado", "tadeu_ferido"]:
+				await _comeca()
+				await _goto(escolha)
+				for fato in ["ivo_nome"] + ordem:
+					world.npc_manager.learn(fato)
+				if resposta != "":
+					_flag(resposta)
+				var falta := (["curandeira"] if not "ivo_palmas" in ordem else []) + (["quarto"] if not "ivo_carta" in ordem else [])
+				_check("dica %s, %s, %s: aponta %s" % [escolha, ordem, resposta, falta], falta.all(func(x): return x in _dica()) \
+					and world.quests.search_areas(Q).size() >= falta.size(), [_dica(), world.quests.search_areas(Q).size()])
 	for n in ["chega_nome", "chega_inventado", "chega_lisa"]:
 		await _comeca()
 		await _goto(n)

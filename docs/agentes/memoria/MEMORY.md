@@ -54,3 +54,4 @@
 - [Objetos no chão mesclados](ground-objects-blend.md) — nunca o ícone da mochila no mundo; peça própria deitada, com sombra e tom do lugar
 - [Profundidade da história](story-depth.md) — diálogos, descobertas e reação dos NPCs valem tanto quanto o enredo; missão sem as três não está pronta
 - [Tipos de missão](mission-types.md) — favor, checklist, capítulo e descoberta; as 12 iniciais entram no jogo sem aprovação, análise no fim; antigas excluídas
+- [Cauda viva e leve](tail-like-whip.md) — cauda sempre animada, onda pequena e lenta da base à ponta; estalo forte de chicote foi reprovado; nenhuma parte surge do nada

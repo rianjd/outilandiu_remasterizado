@@ -192,6 +192,8 @@ def sem_dica():
         for k, n in le(ROOT + "/data/quests/%s.json" % q)["nodes"].items():
             if not n.get("end") and not n.get("pensamentos"):
                 acha("etapa de missão sem dica no diário", q, k)
+            elif not n.get("end") and n["pensamentos"][-1].get("when"):
+                acha("etapa que pode ficar sem dica: a última tem de valer sempre, sem condição", q, k)
             lugar = [o for o in n.get("objectives", []) if (o.get("show") or not o.get("optional")) and any(c in o for c in ("place", "x", "actor", "target", "ref", "tag"))]
             if not n.get("end") and not lugar and not all(p.get("onde") for p in n.get("pensamentos", [])):
                 acha("etapa de missão sem lugar no mapa", q, k)

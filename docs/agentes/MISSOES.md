@@ -58,6 +58,15 @@ Roteiro do usuário. Ele deu o rumo e pediu para desenvolver as lacunas; o que e
 8. **Final épico** soltando o dragão. No canto da sala, escondido, **um ovo**: dá para pegar, e some depois da missão se ficar lá.
 9. O dragão volta para Amanda. Ela recompensa com **muitos itens fortes** e deixa o jogador **ficar com o ovo** (futura mecânica de bicho de estimação: o ovo só fica guardado, sem promessa na tela).
 
-**História aprovada pelo usuário em 29/12** (`missoes/ficha_amanda.md`, cópia `colisoes`, branch `amanda`). O dragão é menina e se chama **Margot**: sempre "ela". É **preta**, de olho âmbar, desenho chapado.
+**História aprovada pelo usuário em 29/12** (`missoes/ficha_amanda.md`, cópia `colisoes`, branch `amanda`). O dragão é menina e se chama **Margot**: sempre "ela". É **preta**, de olho verde, desenho chapado; **desenho aprovado em 29/12 (prova 8)**; dormindo, acordando e sentada animadas e aprovadas (`margot_anima2`), falta triste, fogo e voo.
 
 Cuidados: o motivo dos Glacianis tem de ser bom o bastante para dar vontade de concordar; combinar com o que já existe deles (os doze presentes, os doze dias de neve, os que não levantaram) e com `docs/lore/RELACOES_ENTRE_POVOS.md`. Dragão verdadeiro não é draco. Quem joga de glaciani, draco ou mago é tratado de outro jeito. Vale a lista "só está pronta quando tem".
+
+## Área segura das missões (pedido dele, 29/12)
+Criatura não nasce nem entra, nem perseguindo, no lugar de missão onde há NPC essencial; na vila também não. Quem persegue para na beira e volta. Fora da regra: o que a própria missão põe ali (goblins da mina, emboscada, defesa) e bicho de fazenda. Vale para toda missão nova sem lista à mão.
+
+## Dica nunca some (defeito que ele achou jogando, 29/12)
+Quem lia a carta e falava com o homem da fogueira antes da curandeira ficava sem dica e sem mapa. Regra: enquanto falta alguém para ouvir, a dica e a mancha levam até lá, em qualquer ordem; e a última dica de cada etapa vale sempre, com lugar no mapa. `check_dialogos.py` acusa a etapa sem ela.
+
+## Cara da Margot (29/12)
+Chapada, no estilo das criaturas do jogo, asas enormes, imponente. Só preto e cinza, chifres mais claros, **olho verde**. Nada de laranja, vermelho nem dourado. O humor aparece no olho e na fumaça.
