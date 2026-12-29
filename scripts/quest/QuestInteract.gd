@@ -16,9 +16,13 @@ const NOTE_ICON := "folha"    # nota sem desenho; "icon" no JSON escolhe outra p
 const LISTEN := 120.0   # quem se afasta mais que isso deixa de ouvir: a legenda para
 const BRILHO_PERTO := 120.0
 const BRILHO_QUADROS := 5
+const QUADRO := 0.18         # tempo de cada quadro da peça que se mexe
 var _spr: Sprite2D
 var _body: StaticBody2D
 var _brilho: Sprite2D      # o "olhe aqui" raro de peça de chão ainda não usada
+
+const PE_DO_MOVEL := 8.0   # o ponto fica 9 px à frente do móvel; a peça em cima dele se ordena 1 px à frente
+var _em_cima := Vector2.INF   # do ponto até onde a peça pousa; INF = no chão, no próprio ponto
 
 func _ready() -> void:
 	add_to_group("interactables")
@@ -27,6 +31,8 @@ func _ready() -> void:
 	_spr.offset = Vector2(0, -8)
 	add_child(_spr)
 	_refresh()
+	if spec.has("quadros"):
+		_anima()
 	if qs and spec.has("when"):
 		qs.changed.connect(func(_q): _refresh())
 
@@ -59,8 +65,14 @@ func _refresh() -> void:
 	_spr.texture = load(path) if path != "" and ResourceLoader.exists(path) else null
 	if _spr.texture:     # base do desenho no ponto, em pixel inteiro
 		_spr.centered = false
-		_spr.offset = Vector2(-int(_spr.texture.get_width() / 2.0), 4 - _spr.texture.get_height())
-		Drops.deita(self, _spr, path.begins_with(ItemConfig.CHAO))
+		_spr.hframes = int(spec.get("quadros", 1))
+		_spr.offset = Vector2(-int(_largura() / 2.0), 4 - _spr.texture.get_height())
+		if _em_cima.is_finite():
+			y_sort_enabled = true
+			_spr.position.y = -PE_DO_MOVEL
+			_spr.offset += _em_cima + Vector2(0, PE_DO_MOVEL)
+		else:
+			Drops.deita(self, _spr, path.begins_with(ItemConfig.CHAO))
 	ve()
 	_liga_brilho(not done() and path.begins_with(ItemConfig.CHAO) and _spr.texture != null)
 	var solid := bool(spec.get("solid_after", spec.get("solid", false)) if done() else spec.get("solid", false))
@@ -98,7 +110,23 @@ func _liga_brilho(on: bool) -> void:
 		_brilho.add_child(hora)
 		add_child(_brilho)
 	# no canto de cima da peça
-	_brilho.position = _spr.position + _spr.offset + Vector2(_spr.texture.get_width() - 4, 1)
+	_brilho.position = _spr.position + _spr.offset + Vector2(_largura() - 4, 1)
+
+# "quadros": a peça é uma tira que se repete (o vapor)
+func _largura() -> int:
+	return _spr.texture.get_width() / _spr.hframes
+
+func _anima() -> void:
+	var t := Timer.new()
+	t.autostart = true
+	t.wait_time = QUADRO
+	t.timeout.connect(func(): _spr.frame = (_spr.frame + 1) % _spr.hframes)
+	add_child(t)
+
+# a sala diz onde a peça pousa (Interior, "lie" do ponto)
+func pousa(onde: Vector2) -> void:
+	_em_cima = onde
+	_refresh()
 
 func _espera() -> float:
 	return randf_range(6.0, 9.0)

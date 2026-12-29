@@ -19,7 +19,7 @@ Junto saem as falas, assuntos, fatos e testes que só existem por causa delas. T
 | # | Cidade | Estado |
 |---|---|---|
 | 1 | Brasa, Sombras na mina | no jogo; falta a camada de profundidade |
-| 2 | Ravendell, Pedra em branco | **no jogo com a profundidade (29/12)**; falta desenho da mesa com xícara, riscos e vela (lista em `resumos/cova_codigo.md`) |
+| 2 | Ravendell, Pedra em branco | **no jogo com a profundidade (29/12)**; mesa da xícara, riscos e vela desenhados |
 | 3 | Forte Rubro, Visita come primeiro | história e arte prontas (cópia `combate`, `rubro_arte`); falta profundidade e código |
 | 4 | Areal, Água para quem chega | sinopse e ficha |
 | 5 | Brisa, Pegadas curtas | sinopse e ficha |
@@ -58,6 +58,6 @@ Roteiro do usuário. Ele deu o rumo e pediu para desenvolver as lacunas; o que e
 8. **Final épico** soltando o dragão. No canto da sala, escondido, **um ovo**: dá para pegar, e some depois da missão se ficar lá.
 9. O dragão volta para Amanda. Ela recompensa com **muitos itens fortes** e deixa o jogador **ficar com o ovo** (futura mecânica de bicho de estimação: o ovo só fica guardado, sem promessa na tela).
 
-**História aprovada pelo usuário em 29/12** (`missoes/ficha_amanda.md`, cópia `colisoes`, branch `amanda`). O dragão é menina e se chama **Margot**: sempre "ela".
+**História aprovada pelo usuário em 29/12** (`missoes/ficha_amanda.md`, cópia `colisoes`, branch `amanda`). O dragão é menina e se chama **Margot**: sempre "ela". É **preta**, de olho âmbar, desenho chapado.
 
 Cuidados: o motivo dos Glacianis tem de ser bom o bastante para dar vontade de concordar; combinar com o que já existe deles (os doze presentes, os doze dias de neve, os que não levantaram) e com `docs/lore/RELACOES_ENTRE_POVOS.md`. Dragão verdadeiro não é draco. Quem joga de glaciani, draco ou mago é tratado de outro jeito. Vale a lista "só está pronta quando tem".

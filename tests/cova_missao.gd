@@ -2,7 +2,7 @@ extends Node
 # "Pedra em branco" refeita (cova de Ravendell), primeira parte: visitas por fase, o acampamento e a
 # pedra pelo que está salvo, as três pedras exclusivas, o nome só depois de conhecido, espiar o fogo e
 # Tadeu que apanha e não morre. A missão só é ligada aqui dentro. Sai 1 se algo falhar.
-#   godot --headless --path . res://tests/CovaMissao.tscn -- --saves-dir=<pasta nova> [--foto=<png>]
+#   godot --headless --path . res://tests/CovaMissao.tscn -- --saves-dir=<pasta nova> [--foto=<pasta> [--mesa]]
 
 const Q := "pedra_em_branco_nova"
 const TADEU := "visit_tadeu"
@@ -32,7 +32,10 @@ func _ready() -> void:
 	GameData.current_slot = 0
 	await _mundo()
 	if foto != "":
-		await _foto()
+		if "--mesa" in args:
+			await _foto_mesa()
+		else:
+			await _foto()
 		get_tree().quit()
 		return
 	if "--freq" in args:
@@ -581,6 +584,38 @@ func _foto() -> void:
 	await _pausa(2.0)
 	await _clique("quarto")
 
+# a mesa do morto em cada estado, nas duas estalagens (-- --foto=<pasta> --mesa)
+func _foto_mesa() -> void:
+	DirAccess.make_dir_recursive_absolute(foto)
+	for tipo in ["", "cottage"]:
+		for caso in [["sem", "espera_inventado", 15.0], ["noite", "espera_inventado", 21.0], ["vazia", "espera_nome", 9.0],
+				["cheia", "espera_inventado", 9.0], ["porta", "espera_lisa", 9.0], ["paz", "espera_nome", 9.0]]:
+			await _comeca()
+			await _goto(caso[1])
+			if caso[1] == "espera_nome":
+				GameData.world_flags["pedra_nome_verdadeiro"] = true
+			await _relogio(caso[2])
+			if caso[0] == "paz":
+				QuestRules.marca({"tadeu_paz": true})
+				await _dorme_um_dia()
+			world.npc_manager.buildings[_estalagem()]["kind"] = tipo
+			await world.enter_building(_estalagem())
+			player.global_position = world.interior.spot_pos("xicara") + Vector2(-26, 4)
+			await _pausa(2.0)
+			await _clique("mesa_%s%s" % [caso[0], tipo])
+			if caso[0] == "sem":
+				player.global_position = world.interior.spot_pos("vela") + Vector2(-2, 12)
+				await _pausa(2.0)
+				await _clique("mesa_quarto" + tipo)
+			await world.exit_building()
+			await _pausa(1.0)
+
+func _cadeira() -> String:
+	for m in world.interior._moveis:
+		if m.id == "cadeira_mesa":
+			return m.no.variant
+	return ""
+
 # ─── O que a cova deixa no mundo ─────────────────────────────────────────────
 const GRIS := "ravendell_villager_03_gris"
 const XICARAS := ["xicara_ivo_noite", "xicara_ivo", "xicara_ivo_pedra", "xicara_ivo_paz"]
@@ -682,8 +717,25 @@ func _hora_vira() -> void:
 	var tabua := _ponto("carta_ivo")
 	_check("a xícara tem lugar próprio, o mesmo de noite e de manhã", sala.spots.has("xicara") and p.global_position == sala.spot_pos("xicara")
 		and _ponto("xicara_ivo_noite").global_position == p.global_position and p.global_position.distance_to(tabua.global_position) > 24.0, [p.global_position, sala.spot_pos("xicara")])
+	var mesa: Dictionary = sala._moveis.filter(func(m): return m.id == "mesinha")[0]
+	var pe: float = p._spr.global_position.y + p._spr.offset.y + p._spr.texture.get_height()
+	_check("a xícara está em cima da mesa, à frente dela", pe < mesa.no.global_position.y - 10.0 and pe > mesa.no.global_position.y - 32.0
+		and p._spr.global_position.y > mesa.no.global_position.y, [pe, mesa.no.global_position.y])
+	_check("a mesa e a cadeira barram o passo", not sala.is_walkable(mesa.no.global_position + Vector2(0, -10)) and not sala.is_walkable(mesa.no.global_position + Vector2(27, -6)))
+	_check("a cadeira está virada para a mesa", _cadeira() == "cadeira_mesa", _cadeira())
 	_check("o lugar é chão livre, longe da porta", sala.is_walkable(p.global_position) and p.global_position.distance_to(sala.entry) > 40.0, p.global_position)
 	await _alcanca(p, "Olhar a xícara do morto")
+	await world.exit_building()
+	await _pausa(1.0)
+	await _comeca()
+	await _goto("espera_lisa")
+	await world.enter_building(_estalagem())
+	await _relogio(21.0)
+	_check("pedra lisa: de noite a cadeira ainda olha a mesa", _cadeira() == "cadeira_mesa", _cadeira())
+	await _dorme_um_dia()
+	_check("pedra lisa: amanhece virada para a porta", _cadeira() == "cadeira_porta", _cadeira())
+	await _relogio(15.0)
+	_check("à tarde volta ao lugar", _cadeira() == "cadeira_mesa", _cadeira())
 	await world.exit_building()
 	await _pausa(1.0)
 

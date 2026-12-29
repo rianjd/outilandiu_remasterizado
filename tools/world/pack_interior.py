@@ -324,6 +324,28 @@ def banco():
     return rampa(solido(corta("maga", 226, 33, 250, 56)), MADEIRA[0:5], (52, 72, 92, 108))
 
 
+def cadeira(lado):
+    """o banco estreitado, com encosto da mesma tábua: "mesa" = de lado, virada para a esquerda; "porta" = de frente"""
+    b = estica(banco(), 8, 16, 16)
+    b = np.concatenate([b[:10], b[12:]])
+    im = novo(16, b.shape[0] + 11)
+    poe(im, b, 0, 11)
+    claro, meio, escuro, fundo = (MADEIRA[i] + (255,) for i in (5, 3, 1, 0))
+    if lado == "porta":                                              # duas ripas entre dois montantes, atrás do assento
+        for y in (1, 6):
+            poe(im, banco()[1:5, 4:18], 1, y)
+            im[y, 1:15], im[y + 3, 1:15] = claro, escuro
+        for x in (1, 13):
+            im[0:12, x], im[0:12, x + 1] = claro, meio
+        im[11, 3:13] = fundo
+    else:                                                            # o encosto de quina: o topo corre para o fundo, a ponta desce até o pé
+        im[1:11, 13], im[1:11, 14:16] = claro, meio
+        im[11:21, 13], im[11:21, 14], im[11:21, 15] = meio, escuro, escuro
+        im[1, 13:16], im[10, 13:16] = claro, claro
+        im[12:21, 12] = fundo
+    return im
+
+
 def tecido(w, h, cores, dobra=True):
     """pano da sala comum com a beira clara e a dobra escura"""
     im = pano(w, h, cores)
@@ -545,7 +567,11 @@ def moveis():
     movel("balcao_bar", em_cima(np.concatenate([novo(96, 14), balcao(96)]), [(P("caneca_cerveja", 11), 8, 24), (P("caneca_cerveja", 11), 22, 22), (P("frango_assado"), 60, 23), (P("pao"), 76, 24)]),
           solid=[(-48, -14, 96, 13)], spots={"counter": [[x, -17, "down"] for x in (0, -26, 26)]})
     m = em_cima(mesa(), [(P("caneca_cerveja", 11), 8, 15), (P("caneca_cerveja", 11), 39, 14), (P("frango_assado", 13), 23, 20), (P("caneca_cerveja", 11), 40, 27)])
-    movel("mesa_bar", m, (29, 44), [(-28, -33, 56, 32)])
+    movel("mesa_bar", m, (29, 44), [(-28, -33, 56, 32)], {"riscos": [[0, 9, "up", -5, -18]]})
+    m = mesa(30, 20)                                                 # a do morto (cova de Ravendell): a xícara fica em cima
+    movel("mesinha", m, (15, m.shape[0] - 1), [(-14, -20, 28, 19)], {"xicara": [[0, 9, "up", 0, -18]]})
+    for lado in ("mesa", "porta"):
+        movel("cadeira_" + lado, cadeira(lado), solid=[(-7, -12, 14, 11)])
     movel("tonel", barril(), solid=[(-10, -11, 20, 10)])
 
     # tabique: meia-parede de tábua entre os quartos e o salão, vista de topo e de frente
@@ -751,8 +777,8 @@ SALAS = {
                                   ["lampiao", 100, 34], ["lampiao", 252, 34]]),
     "inn": lambda: sala(24, 13, [["lareira", 208, 80], ["balcao_bar", 88, 144], ["estante_p", 48, 80], ["tonel", 80, 80], ["tonel", 104, 80], ["tonel", 128, 80], ["janela", 160, 42], ["janela", 256, 42],
                                  ["catre", 308, 112], ["catre", 348, 112], ["catre", 384, 112], ["tabique", 280, 128], ["tapete", 208, 96], ["mesa_bar", 80, 224], ["mesa_bar", 192, 192], ["mesa_bar", 336, 224], ["ervas", 92, 24]]
-                        + bancos(80, 224) + bancos(192, 192) + bancos(336, 224) + [["barril", 32, 272], ["lampiao", 284, 34], ["caixotes", 372, 272]],
-                        spots={"tabua": [[304, 152, "up"]], "xicara": [[264, 220, "up"]]}),
+                        + bancos(80, 224) + bancos(192, 192) + bancos(336, 224) + [["barril", 32, 272], ["lampiao", 284, 34], ["caixotes", 372, 272], ["mesinha", 256, 216], ["cadeira_mesa", 283, 218]],
+                        spots={"tabua": [[304, 152, "up"]], "vela": [[328, 121, "up", 328, 104]]}),
     "forge": lambda: sala(17, 10, [["fornalha", 72, 80], ["carvao", 128, 80], ["painel_forja", 200, 48], ["bigorna", 80, 144], ["tina", 128, 176],
                                    ["balcao_forja", 240, 144], ["caixotes", 40, 224], ["barril", 272, 80], ["lenha", 252, 224]]),
     "barracks": lambda: sala(22, 11, [["painel_a", 60, 50], ["estandarte", 118, 52], ["painel_b", 176, 50], ["escrivaninha", 112, 128], ["catre", 32, 208], ["catre", 72, 208], ["catre", 112, 208],
@@ -781,8 +807,8 @@ SALAS = {
                            + [["coluna_igreja", x, y] for y in (160, 256) for x in (32, 384)] + [["banco_nave", x, y] for y in (192, 224, 256, 288) for x in (112, 304)], casca="igreja"),
     "shop_cottage": lambda: sala(14, 9, [["estante_a", 56, 80], ["estante_b", 200, 80], ["janela", 128, 44], ["balcao_loja", 128, 144], ["mostra", 56, 192], ["sacos", 200, 208], ["lampiao", 100, 34], ["lampiao", 156, 34]]),
     "inn_cottage": lambda: sala(16, 10, [["balcao_bar", 80, 144], ["estante_p", 40, 80], ["tonel", 72, 80], ["tonel", 96, 80], ["lareira", 152, 80], ["tabique", 196, 128], ["catre", 220, 112], ["catre", 256, 112],
-                                         ["mesa_bar", 64, 208], ["mesa_bar", 216, 192], ["ervas", 82, 24], ["barril", 260, 224], ["lampiao", 236, 34]] + bancos(64, 208) + bancos(216, 192),
-                                 spots={"tabua": [[238, 148, "up"]], "xicara": [[160, 136, "up"]]}),
+                                         ["mesa_bar", 64, 208], ["mesa_bar", 216, 192], ["ervas", 82, 24], ["barril", 260, 224], ["lampiao", 236, 34], ["mesinha", 144, 144], ["cadeira_mesa", 171, 146]] + bancos(64, 208) + bancos(216, 192),
+                                 spots={"tabua": [[238, 148, "up"]], "vela": [[238, 121, "up", 238, 104]]}),
     "forge_cottage": lambda: sala(13, 9, [["fornalha", 56, 80], ["carvao", 112, 80], ["bigorna", 56, 144], ["balcao_forja", 176, 144], ["painel_forja", 180, 48], ["tina", 56, 192], ["caixotes", 196, 208]]),
     "barracks_cottage": lambda: sala(15, 9, [["painel_a", 60, 50], ["estandarte", 122, 52], ["escrivaninha", 80, 128], ["catre", 32, 192], ["catre", 72, 192], ["cela", 208, 144], ["cela_lado", 164, 144], ["catre", 240, 112],
                                              ["barril", 240, 208], ["lampiao", 148, 34]], spots={"cell": [[200, 104, "down"]]}),

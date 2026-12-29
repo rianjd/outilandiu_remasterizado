@@ -346,10 +346,11 @@
      },
      {
       "id": "riscos_murk",
-      "label": "Passar o dedo sob a mesa",
-      "think": "Riscos de unha por baixo da borda, onde a mão descansa. Grupos de cinco, gastos. Depois um grupo novo, sem fechar.",
+      "label": "Passar o dedo na beira da mesa",
+      "think": "Riscos de unha na beira da mesa, onde a mão descansa. Grupos de cinco, gastos. Depois um grupo novo, sem fechar.",
       "building": "work:estalajadeiro",
-      "spot": "seat",
+      "spot": "riscos",
+      "icon": "riscos_mesa",
       "time": 1.2,
       "effects": {
        "learn": "ivo_riscos"
@@ -360,7 +361,8 @@
       "label": "Olhar o pires da vela",
       "think": "Queimou até o fim. A cera correu toda para o lado da porta: ele dormiu com uma fresta. Ou não dormiu.",
       "building": "work:estalajadeiro",
-      "spot": "bed",
+      "spot": "vela",
+      "icon": "pires_vela",
       "time": 1.2,
       "effects": {
        "learn": "ivo_vela"
@@ -798,7 +800,8 @@
       "think": "Uma cadeira puxada e um chá servido. O vapor sobe reto. Ninguém na mesa olha para aquele lado.",
       "building": "work:estalajadeiro",
       "spot": "xicara",
-      "icon": "caneca",
+      "icon": "xicara_vapor",
+      "quadros": 6,
       "once": false,
       "time": 1.2,
       "when": {
@@ -811,7 +814,7 @@
       "think": "Vazia. Peguei: morna na mão. Chá servido de noite não amanhece morno.",
       "building": "work:estalajadeiro",
       "spot": "xicara",
-      "icon": "caneca",
+      "icon": "xicara_vazia",
       "once": false,
       "time": 1.2,
       "when": {
@@ -833,7 +836,7 @@
       "think": "Vazia e morna. Conheço esse morno. É o da pedra no fundo da mina, em Brasa: entra pela palma do mesmo jeito.",
       "building": "work:estalajadeiro",
       "spot": "xicara",
-      "icon": "caneca",
+      "icon": "xicara_vazia",
       "once": false,
       "time": 1.2,
       "when": {
@@ -858,7 +861,7 @@
       "think": "Cheia, fria, com uma pele em cima. É um chá de ontem. Só isso.",
       "building": "work:estalajadeiro",
       "spot": "xicara",
-      "icon": "caneca",
+      "icon": "xicara_pele",
       "once": false,
       "time": 1.2,
       "when": {
@@ -1095,7 +1098,8 @@
       "think": "Uma cadeira puxada e um chá servido. O vapor sobe reto. Ninguém na mesa olha para aquele lado.",
       "building": "work:estalajadeiro",
       "spot": "xicara",
-      "icon": "caneca",
+      "icon": "xicara_vapor",
+      "quadros": 6,
       "once": false,
       "time": 1.2,
       "when": {
@@ -1108,7 +1112,7 @@
       "think": "Cheia até a borda. Peguei e larguei: gelada de doer os dedos, num canto abafado.",
       "building": "work:estalajadeiro",
       "spot": "xicara",
-      "icon": "caneca",
+      "icon": "xicara_cheia",
       "once": false,
       "time": 1.2,
       "when": {
@@ -1302,7 +1306,8 @@
       "think": "Uma cadeira puxada e um chá servido. O vapor sobe reto. Ninguém na mesa olha para aquele lado.",
       "building": "work:estalajadeiro",
       "spot": "xicara",
-      "icon": "caneca",
+      "icon": "xicara_vapor",
+      "quadros": 6,
       "once": false,
       "time": 1.2,
       "when": {
@@ -1315,7 +1320,10 @@
       "think": "Vazia e morna. A cadeira amanheceu virada para a porta. Era assim que ele sentava.",
       "building": "work:estalajadeiro",
       "spot": "xicara",
-      "icon": "caneca",
+      "icon": "xicara_vazia",
+      "moveis": {
+       "cadeira_mesa": "cadeira_porta"
+      },
       "once": false,
       "time": 1.2,
       "when": {
@@ -1337,7 +1345,10 @@
       "think": "Vazia e morna, e a cadeira virada para a porta. O morno eu conheço: é o da pedra no fundo da mina, em Brasa.",
       "building": "work:estalajadeiro",
       "spot": "xicara",
-      "icon": "caneca",
+      "icon": "xicara_vazia",
+      "moveis": {
+       "cadeira_mesa": "cadeira_porta"
+      },
       "once": false,
       "time": 1.2,
       "when": {
@@ -1362,7 +1373,7 @@
       "think": "Cheia, fria, com uma pele em cima. É um chá de ontem. Só isso.",
       "building": "work:estalajadeiro",
       "spot": "xicara",
-      "icon": "caneca",
+      "icon": "xicara_pele",
       "once": false,
       "time": 1.2,
       "when": {

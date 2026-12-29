@@ -233,13 +233,20 @@ func _add_piece(id: String, at: Vector2, donos := []) -> void:
 			var s: Array = info.spots[spot][i]
 			add_spot(spot, at + Vector2(s[0], s[1]), str(s[2]), at + Vector2(s[3], s[4]) if s.size() > 4 else Vector2.INF,
 				donos[i] if i < donos.size() else "")
+	var p := _desenha(id, at)
+	_moveis.append({"id": id, "no": p})
+	if manager and not p.lights().is_empty():
+		manager.world.day_night.lights.register_node(p, p.lights())   # velas e fogo
+
+var _moveis := []     # [{id, no}] cada móvel posto na sala
+
+func _desenha(id: String, at: Vector2) -> PackSprite:
 	var p := PackSprite.new()
 	p.sheet_id = FURNITURE
 	p.variant = id
 	p.position = at
 	add_child(p)
-	if manager and not p.lights().is_empty():
-		manager.world.day_night.lights.register_node(p, p.lights())   # velas e fogo
+	return p
 
 # Grade da sala; o corpo do jogador entra nela
 func _build_nav() -> void:
@@ -267,6 +274,7 @@ func _add_quest_interacts() -> void:
 		return
 	var used := {}
 	var ficam := {}
+	var trocas := {}
 	for item in qs.interacts_in(str(building.get("id", ""))):
 		var spec: Dictionary = qs.state(item[0]).interacts[item[1]]
 		var spot := str(spec.get("spot", ""))
@@ -280,15 +288,27 @@ func _add_quest_interacts() -> void:
 			n.spec = spec
 			add_child(n)
 			_qi[key] = n
+			n.pousa(spots.get(spot, spots[""])[0].lie - spot_pos(spot))
 		var k: int = used.get(spot, 0)
 		n.global_position = spot_pos(spot) + Vector2(28.0 * k, 0)   # só depois de estar na árvore
 		if n.aparece():
 			used[spot] = k + 1
+			trocas.merge(spec.get("moveis", {}))
 	for key in _qi.keys():
 		if not ficam.has(key):
 			if is_instance_valid(_qi[key]):
 				_qi[key].queue_free()
 			_qi.erase(key)
+	_troca_moveis(trocas)
+
+# "moveis": {peça: outra} no ponto de missão: enquanto ele aparece, o móvel da sala é
+# desenhado com a outra peça (a cadeira que amanhece virada). A colisão é a do móvel.
+func _troca_moveis(trocas: Dictionary) -> void:
+	for m in _moveis:
+		var id: String = trocas.get(m.id, m.id)
+		if m.no.variant != id:
+			m.no.queue_free()
+			m.no = _desenha(id, m.no.position)
 
 func _process(delta: float) -> void:
 	if manager == null:
@@ -335,7 +355,7 @@ func door_point() -> Vector2:
 
 # ─── Pontos nomeados ─────────────────────────────────────────────────────────
 # Usados pelos NPCs (claim) e por tudo que a missão põe dentro de uma
-# construção ("building" + "spot").
+# construção ("building" + "spot"): com "lie", a peça fica ali (em cima do móvel) e quem mexe, em pos.
 var spots := {}     # nome -> [{pos, dir, lie, dono, by}] (mundo); o 1º de "" é o padrão
 
 func add_spot(id: String, at: Vector2, dir := "down", lie := Vector2.INF, dono := "") -> void:

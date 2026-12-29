@@ -228,6 +228,71 @@ def icones():
     return [por_nome[n] for n in sorted(por_nome)]
 
 
+# louça da estalagem, no tamanho das canecas da mesa; i, o, u = o que se vê pela boca, do fundo para a frente
+XICARA = ["..LLLLLLL.....", ".LiiiiiiiL....", ".LoooooooL....", ".LuuuuuuuLMM..", ".MLLLLLLLS.M..", ".LMMMMMMSS.M..", "..LMMMMMSMS...", "LLLMMMMSSLLM..", ".MMMSSSSMMMS..", "...SSSSSSS....", ".............."]
+LOUCA = {"L": (206, 194, 156), "M": (189, 177, 138), "S": (138, 118, 94)}
+CHA, CHA_LUZ, PELE, RUGA = (99, 58, 44), (150, 96, 62), (157, 128, 104), (120, 86, 70)
+GELO = (198, 208, 212)
+DENTRO, FUNDO = (99, 80, 66), (138, 118, 94)
+BOCAS = {                                                                 # 7 px de cada fileira e a cor da borda
+    "vapor": ([CHA] * 7, [CHA, CHA_LUZ, CHA_LUZ, CHA, CHA, CHA, CHA], [CHA] * 7, None),
+    "vazia": ([DENTRO] * 7, [DENTRO] + [FUNDO] * 5 + [DENTRO], [FUNDO, FUNDO, CHA_LUZ, CHA_LUZ, FUNDO, FUNDO, FUNDO], None),
+    "cheia": ([CHA] * 7, [CHA, GELO, GELO, CHA, CHA, CHA, CHA], [CHA, CHA, CHA, CHA, CHA, GELO, CHA], GELO),
+    "pele": ([CHA] + [PELE] * 5 + [CHA], [CHA, PELE, RUGA, PELE, PELE, PELE, CHA], [CHA, PELE, PELE, RUGA, RUGA, PELE, CHA], None),
+}
+VAPOR = (12, 6)                                                           # altura e quadros: sobe reto, 1 px por quadro, e emenda
+
+
+def xicara(estado):
+    *boca, borda = BOCAS[estado]
+    q = V.novo(14, len(XICARA))
+    for y, linha in enumerate(XICARA):
+        for x, l in enumerate(linha):
+            if l != ".":
+                c = boca["iou".index(l)][x - 2] if l in "iou" else borda if borda and l == "L" and y < 5 else LOUCA[l]
+                q[y, x] = (*c, 255)
+    pe = np.zeros(q.shape[:2], bool)                                      # sombra encostada no tampo
+    pe[-3:, 1:] = q[-4:-1, :-1, 3] == 255
+    q[pe & (q[..., 3] == 0)] = (44, 33, 51, 125)
+    if estado != "vapor":
+        return q
+    alto, n = VAPOR
+    tira = V.novo(14 * n, len(XICARA) + alto)
+    for f in range(n):
+        V.poe(tira, q, 14 * f, alto)
+        for y in range(alto + 1):
+            onda = (y + f) % n                                            # dois fios desencontrados, mais ralos em cima
+            for x, fase in ((4, 0), (6, 3)):
+                if (onda + fase) % n < 4:
+                    tira[y, 14 * f + x + ((y + f + fase) // 3 % 2)] = (*LOUCA["L"], int(20 + 120 * y / alto))
+    return tira
+
+
+def riscos():
+    """unha na tábua: dois grupos de cinco gastos e um novo, de madeira clara, sem fechar"""
+    q = V.novo(29, 4)
+    for x0, n, cor in ((0, 5, (77, 52, 46, 190)), (12, 5, (77, 52, 46, 190)), (24, 3, (232, 200, 150, 255))):
+        for i in range(n):
+            q[i % 2 == 1:3 + (i % 3 > 0), x0 + 2 * i] = cor
+    return q
+
+
+def pires_vela():
+    """o pires da xícara com o toco da vela; a cera correu para o lado da porta (para baixo)"""
+    q = V.novo(13, 10)
+    aba, meio, fundo = (157, 135, 112, 255), (133, 110, 88, 255), (104, 82, 70, 255)
+    for y, (a, b) in enumerate([(3, 10), (1, 12), (0, 13), (0, 13), (1, 12), (3, 10)], 3):
+        q[y, a:b] = fundo if y == 8 else meio
+        q[y, a], q[y, b - 1] = aba, meio
+    q[3, 3:10] = aba
+    q[4, 3:10] = fundo
+    cera, sombra = (218, 200, 152, 255), (176, 150, 108, 255)
+    q[2:6, 4:7], q[3:6, 7] = cera, sombra                                 # o toco
+    q[1:3, 5] = (47, 31, 27, 255)
+    q[6, 4:9], q[7, 5:8], q[8, 6:8], q[9, 6] = cera, cera, sombra, sombra  # a cera passa da aba
+    return q
+
+
 def main(previas=None):
     os.makedirs(SAIDA + "/itens", exist_ok=True)
 
@@ -244,6 +309,10 @@ def main(previas=None):
     grava("caneca", np.array(Image.open(os.path.join(K.R.PACK, "cova_acampamento.png")).convert("RGBA").crop((r[0], r[1], r[0] + r[2], r[1] + r[3]))))
     grava("tabua_solta_ravendell", tabua(True))
     grava("tabua_baixada_ravendell", tabua(False))
+    for e in BOCAS:
+        grava("xicara_" + e, xicara(e))
+    grava("riscos_mesa", riscos())
+    grava("pires_vela", com_sombra(pires_vela()))
     # brilho de "olhe aqui": 5 quadros de 5x5, uma vez a cada 6 a 9 s
     b = V.novo(25, 5)
     claro, meio = (*COR["pedra_nobre"][5], 230), (*COR["ouro"][4], 150)

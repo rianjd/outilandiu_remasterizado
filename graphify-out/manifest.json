@@ -3618,9 +3618,9 @@
     "semantic_hash": ""
   },
   "tools/world/pack_interior.py": {
-    "mtime": 1798545794.7764254,
-    "seen": 1798545811.7333019,
-    "ast_hash": "0d30340de3cdcd9959b06520ca999b02",
+    "mtime": 1798551288.7435856,
+    "seen": 1798551308.3710148,
+    "ast_hash": "d005188ea5a5dfd44ab96fad8bd151e5",
     "semantic_hash": ""
   },
   "images/interior/room_common.png": {
@@ -14514,15 +14514,15 @@
     "semantic_hash": ""
   },
   "images/interior/room_inn.json": {
-    "mtime": 1798545794.776153,
-    "seen": 1798545811.6446574,
-    "ast_hash": "aaa2c361a5cc4944bcb4210735fb1af7",
+    "mtime": 1798551288.7421696,
+    "seen": 1798551308.2772844,
+    "ast_hash": "11e39a9f87794b59b3ec37337d7af439",
     "semantic_hash": ""
   },
   "images/interior/room_inn_cottage.json": {
-    "mtime": 1798545794.7762039,
-    "seen": 1798545811.6446593,
-    "ast_hash": "d0bd4afab7af28c5b43a902e241b8b08",
+    "mtime": 1798551288.7430806,
+    "seen": 1798551308.277291,
+    "ast_hash": "568497654e775f604ea6ff22e938f790",
     "semantic_hash": ""
   },
   "images/interior/room_shop.json": {
@@ -14538,9 +14538,9 @@
     "semantic_hash": ""
   },
   "images/pack/furniture.json": {
-    "mtime": 1798030258.514744,
-    "seen": 1798467784.0242152,
-    "ast_hash": "cc91fd501ab50aa1e3b1a043483c3a1c",
+    "mtime": 1798551288.7430806,
+    "seen": 1798551308.27802,
+    "ast_hash": "7c2bd9ef8062dd9e5e2455374d8885bd",
     "semantic_hash": ""
   },
   "tools/sprites/eye_anchors.py": {
@@ -14556,9 +14556,9 @@
     "semantic_hash": ""
   },
   "images/pack/furniture.png": {
-    "mtime": 1798030258.515744,
-    "seen": 1798467784.0305753,
-    "ast_hash": "d03152218aa69a4d295bb2d62eb62a2c",
+    "mtime": 1798551288.7431402,
+    "seen": 1798551308.4000494,
+    "ast_hash": "ad7c36a21b6391b36273ad505521acdb",
     "semantic_hash": ""
   },
   "tools/sprites/reframe.py": {
@@ -40362,9 +40362,9 @@
     "semantic_hash": ""
   },
   "data/quests/pedra_em_branco_nova.json": {
-    "mtime": 1798550162.0156918,
-    "seen": 1798550184.6760821,
-    "ast_hash": "6026c94257188fc90dd1247bb834f9b2",
+    "mtime": 1798551288.7411697,
+    "seen": 1798551308.2727382,
+    "ast_hash": "e3a1bf7099a5be2a7095605c9dd9dd68",
     "semantic_hash": ""
   },
   "images/interior/mina_laje.json": {
@@ -40554,9 +40554,9 @@
     "semantic_hash": ""
   },
   "tools/world/objetos_chao.py": {
-    "mtime": 1798483588.3279507,
-    "seen": 1798483677.0187697,
-    "ast_hash": "a87c15e7a02e5e0cde3a027a1f33c7db",
+    "mtime": 1798551288.7434468,
+    "seen": 1798551308.3707767,
+    "ast_hash": "afd72039ec05df9436a2c5a375fc7b06",
     "semantic_hash": ""
   },
   "tools/world/objetos_chao_previa.py": {
@@ -42270,9 +42270,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/MISSOES.md": {
-    "mtime": 1798550162.0314627,
-    "seen": 1798550184.7934713,
-    "ast_hash": "73ea5e625adbedb5b3b41629489cf84e",
+    "mtime": 1798551288.747997,
+    "seen": 1798551308.3728938,
+    "ast_hash": "dd0fa0f80cca9648d006f0442b31666f",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/mission-types.md": {
@@ -42345,6 +42345,48 @@
     "mtime": 1798550162.017656,
     "seen": 1798550184.800315,
     "ast_hash": "0b986289ca3b1801329e55aae91016d2",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/xicara_mesa.md": {
+    "mtime": 1798551288.7421696,
+    "seen": 1798551308.378017,
+    "ast_hash": "7f1d9bb0aa05ee2c544d015e0079f70c",
+    "semantic_hash": ""
+  },
+  "images/world/chao/pires_vela.png": {
+    "mtime": 1798551288.7431402,
+    "seen": 1798551308.535817,
+    "ast_hash": "3d7c302ea56462a630c63cb5f08e36b6",
+    "semantic_hash": ""
+  },
+  "images/world/chao/riscos_mesa.png": {
+    "mtime": 1798551288.7432477,
+    "seen": 1798551308.5358207,
+    "ast_hash": "1e90fcb5a1dfe330f489512d63238912",
+    "semantic_hash": ""
+  },
+  "images/world/chao/xicara_cheia.png": {
+    "mtime": 1798551288.7432928,
+    "seen": 1798551308.5359473,
+    "ast_hash": "7a5d990eb2ffc5d1c11765d377a227d7",
+    "semantic_hash": ""
+  },
+  "images/world/chao/xicara_pele.png": {
+    "mtime": 1798551288.7433386,
+    "seen": 1798551308.5359495,
+    "ast_hash": "722f756b9d024954598c916f0c5502ca",
+    "semantic_hash": ""
+  },
+  "images/world/chao/xicara_vapor.png": {
+    "mtime": 1798551288.7433755,
+    "seen": 1798551308.5359519,
+    "ast_hash": "85c22b522cb3eec8a8b9832dab331b33",
+    "semantic_hash": ""
+  },
+  "images/world/chao/xicara_vazia.png": {
+    "mtime": 1798551288.7434127,
+    "seen": 1798551308.535955,
+    "ast_hash": "b2e0d8e5bd26a4c4403864321088b454",
     "semantic_hash": ""
   }
 }
