@@ -5,7 +5,8 @@ class_name ShopConfig
 # world.json (tools/world/shops.py KINDS: placa e quem atende). Regra única:
 #  - "sells": item → estoque cheio do dia (o NPC repõe a cada novo dia de jogo)
 #  - "buys":  itens que o NPC aceita comprar do jogador
-#  - o preço vem só de VALUE: o NPC vende pelo valor e compra pela metade
+#  - o preço vem só de base() (VALUE da comum x a variação): o NPC vende pelo valor e compra pela metade
+#  - que variação cada banca leva e conhece: "bancas" de data/world/variacoes.json (como_ve)
 #  - comida (FOOD) vale o dobro na fome da vila e metade na fartura
 #  - roubo na vila (WorldDirector.no_stock) zera a banca até repor
 # Registro: PlayerLog "buy"/"sell" {village, npc, item} com qty; cada dia com
@@ -103,14 +104,37 @@ const SHOPS := {
 }
 
 # Banca do NPC: a do tipo dele, ou a do papel
+static func banca(def: NpcDef) -> String:
+	return def.shop if def.shop != "" else def.role
+
 static func of(def: NpcDef) -> Dictionary:
-	return SHOPS.get(def.shop if def.shop != "" else def.role, {})
+	return SHOPS.get(banca(def), {})
 
 static func has_shop(role: String) -> bool:
 	return SHOPS.has(role)
 
-static func value(item: int, vid: String) -> int:
-	var v := int(VALUE.get(item, 0))
+# O valor de uma chave (4 ou "4:eter"), sem a vila: todo preço sai daqui
+static func base(chave: Variant, sem_preco := 0) -> int:
+	return int(VALUE.get(ItemConfig.tipo(chave), sem_preco)) * ItemConfig.vezes_o_preco(chave)
+
+# Como a banca deste tipo vê o que lhe oferecem: a própria chave (conhece), o número
+# da comum (paga mal) ou null (não leva)
+static func como_ve(banca: String, chave: Variant) -> Variant:
+	var item := ItemConfig.tipo(chave)
+	var v := ItemConfig.variacao_de(chave)
+	var na_lista: bool = item in SHOPS.get(banca, {}).get("buys", [])
+	if v == "":
+		return chave if na_lista else null
+	var bancas: Dictionary = ItemConfig.dados_variacoes().bancas
+	var regra: Dictionary = bancas.padrao.merged(bancas.get(banca, {}), true)
+	var nome := str(ItemConfig.ID.find_key(item))
+	if regra.get("procura", []).any(func(p): return p in [v, nome + ":" + v]) or (na_lista and v in regra.conhece):
+		return chave
+	return item if bool(regra.get("paga_mal", false)) else null
+
+static func value(chave: Variant, vid: String) -> int:
+	var item := ItemConfig.tipo(chave)
+	var v := base(chave)
 	if item in FOOD:
 		match WorldDirector.food_state(vid):
 			"hunger": v *= 2
@@ -118,9 +142,9 @@ static func value(item: int, vid: String) -> int:
 	return v
 
 # preço que o jogador paga
-static func buy_price(item: int, vid: String) -> int:
-	return value(item, vid)
+static func buy_price(chave: Variant, vid: String) -> int:
+	return value(chave, vid)
 
 # preço que o NPC paga
-static func sell_price(item: int, vid: String) -> int:
-	return maxi(1, value(item, vid) / 2)
+static func sell_price(chave: Variant, vid: String) -> int:
+	return maxi(1, value(chave, vid) / 2)

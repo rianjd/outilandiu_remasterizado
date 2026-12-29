@@ -96,10 +96,7 @@ func mostra() -> void:
 # ─── Ler e deixar ────────────────────────────────────────────────────────────
 
 func _na_bolsa(player: Node2D) -> int:
-	for it in dados().ofertas:
-		if player.item_count(it) > 0:
-			return it
-	return 0
+	return player.primeiro_que_tem(dados().ofertas)
 
 func _pode_deixar(player: Node2D) -> bool:
 	return _lido == mgr.day_number() and oferta() == 0 and _na_bolsa(player) != 0
@@ -117,7 +114,10 @@ func work_done(player: Node2D) -> void:
 	var t: Dictionary = dados().textos
 	if _pode_deixar(player):
 		var it := _na_bolsa(player)
-		player.remove_item(it, 1)
+		var plano = await EscolhaItens.escolhe(player, {it: 1})
+		if plano == null:
+			return
+		player.entrega(plano, player.remove_item.bind(it, 1))
 		_muda(it)
 		Caption.say(t.deixou.format({"item": ItemConfig.item_name(it).to_lower()}))
 		feito("deixou")

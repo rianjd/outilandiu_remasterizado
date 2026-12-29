@@ -26,7 +26,10 @@ func interact(player: Node2D) -> void:
 
 func work_done(player: Node2D) -> void:
 	var it := mgr.flow.povos.aceita(povo)
-	player.remove_item(it, 1)
+	var plano = await EscolhaItens.escolhe(player, {it: 1})
+	if plano == null:
+		return
+	player.entrega(plano, player.remove_item.bind(it, 1))
 	Caption.say("Você deixa %s e dá um passo para trás." % ItemConfig.item_name(it).to_lower())
 	mgr.da_presente({"reason": "lugar", "lugar": true, "item": it, "povo": povo, "village": vila,
 		"valor": int(Relacoes.dados().chaves.presente.valor)}, global_position)

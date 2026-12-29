@@ -1427,28 +1427,46 @@ func evolve(new_stage: int) -> void:
 
 # ─── Inventário ───────────────────────────────────────────────────────────────
 
-# Só aquela chave: o número sozinho é a comum. É o que usam vender, presentear,
-# comer e pedidos: variação especial só sai se o jogador a escolher
+# Só aquela chave: o número sozinho é a comum. É o que usam vender, comer e gastar
+# sem pergunta: variação especial só sai se o jogador a escolher
 func item_count(item_id: Variant) -> int:
 	return _inventory_count(item_id)
 
-# Qualquer variação do item (missão)
+# Qualquer variação do item (há o bastante para entregar?)
 func item_total(item_id: Variant) -> int:
 	return ItemConfig.chaves(item_id).reduce(func(n, k): return n + _inventory_count(k), 0)
 
+# Destes, o primeiro que ele tem na comum; senão, o primeiro que tem em especial (0 = nenhum)
+func primeiro_que_tem(ids: Array) -> int:
+	for conta in [item_count, item_total]:
+		for id in ids:
+			if conta.call(int(id)) > 0:
+				return int(id)
+	return 0
+
+var _escolhido := {}   # tipo -> {chave: quantos}: o marcado na telinha (EscolhaItens)
+
+# Faz a entrega com o que o jogador escolheu: remove_item gasta essas chaves
+func entrega(plano: Dictionary, faz: Callable) -> Variant:
+	_escolhido = plano.duplicate()
+	var res = faz.call()
+	_escolhido = {}
+	return res
+
 # Entrega/consome itens da mochila (ex.: pedido de um NPC). false = não tem o bastante.
-# `missao`: aceita qualquer variação e gasta a mais comum primeiro
-func remove_item(item_id: Variant, quantity: int = 1, missao := false) -> bool:
-	var de: Array = ItemConfig.chaves(item_id) if missao else [item_id]
-	if (item_total(item_id) if missao else _inventory_count(item_id)) < quantity:
-		return false
+# Gasta a própria chave; especial no lugar da comum, só a marcada em entrega()
+func remove_item(item_id: Variant, quantity: int = 1) -> bool:
+	var escolhas: Dictionary = _escolhido.get(item_id, {})
+	var de: Dictionary = escolhas if not escolhas.is_empty() else {item_id: quantity}
 	for k in de:
-		var n := mini(quantity, _inventory_count(k))
-		if n <= 0:
-			continue
-		_set_inventory_count(k, _inventory_count(k) - n)
-		quantity -= n
+		if _inventory_count(k) < int(de[k]):
+			return false
+	_escolhido.erase(item_id)
+	for k in de:
+		_set_inventory_count(k, _inventory_count(k) - int(de[k]))
 		_conta_pocoes(k)
+		if not escolhas.is_empty():
+			PlayerLog.add("entregou", ItemConfig.registro(k), int(de[k]))
 	return true
 
 func collect_item(item_id: Variant, quantity: int = 1) -> void:

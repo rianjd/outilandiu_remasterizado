@@ -101,15 +101,25 @@ func _conheceu(npc: VillagerNpc, e: Dictionary) -> Dictionary:
 	return npc.state.flags.get("conheceu", {}).get(str(int(e.vida)), {})
 
 func _preco(npc: VillagerNpc, e: Dictionary) -> int:
-	return maxi(1, roundi(Heranca.valor(int(e.item)) * int(e.qtd) * float(Relacoes.faixa(Relacoes.afeicao(mgr, npc.def)).preco)))
+	return maxi(1, roundi(Heranca.valor(ItemConfig.chave(e.item)) * int(e.qtd) * float(Relacoes.faixa(Relacoes.afeicao(mgr, npc.def)).preco)))
 
-# O mais barato da bolsa que valha o mesmo (0 = nada)
+# O mais barato da bolsa que valha o mesmo, o que há na comum antes (0 = nada).
+# É o tipo: se só há especial, a telinha pergunta qual
 func _oferta(e: Dictionary) -> int:
 	var preso := Heranca.de_missao()
-	var l: Array = Heranca.bolsa(mgr.player).keys().filter(func(id): return ItemConfig.variacao_de(id) == "" and not is_same(id, ItemConfig.chave(e.item)) and mgr.player.item_count(id) > 0 and not preso.has(id) \
-		and not id in mgr.player.equip.values() and Heranca.valor(id) >= Heranca.valor(int(e.item)) * int(e.qtd))
-	l.sort_custom(func(a, b): return Heranca.valor(a) < Heranca.valor(b))
+	var vestido: Array = mgr.player.equip.values().map(ItemConfig.tipo)
+	var vale := Heranca.valor(ItemConfig.chave(e.item)) * int(e.qtd)
+	var l: Array = Heranca.bolsa(mgr.player).keys().map(ItemConfig.tipo).filter(func(t): return not is_same(t, ItemConfig.chave(e.item)) \
+		and mgr.player.item_total(t) > 0 and not preso.has(t) and not t in vestido and Heranca.valor(t) >= vale)
+	l.sort_custom(func(a, b):
+		var falta_a: bool = mgr.player.item_count(a) == 0
+		var falta_b: bool = mgr.player.item_count(b) == 0
+		return Heranca.valor(a) < Heranca.valor(b) if falta_a == falta_b else falta_b)
 	return 0 if l.is_empty() else l[0]
+
+func vai_levar(fio: String) -> Dictionary:
+	var p := fio.split(":")
+	return {int(p[4]): 1} if p[1] == "trocar" else {}
 
 func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 	var p := fio.split(":")

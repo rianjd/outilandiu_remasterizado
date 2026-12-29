@@ -219,12 +219,23 @@ const FIST_ICON := EQUIP_ICONS + "punho.png"
 # Comum = o número (4); variação = "4:eter". Só aqui se monta e se lê a chave.
 
 const VARIACOES := "res://data/world/variacoes.json"
-static var _var := []
+static var _var := {}
 
-static func variacoes() -> Array:
+static func dados_variacoes() -> Dictionary:
 	if _var.is_empty():
-		_var = JSON.parse_string(FileAccess.get_file_as_string(VARIACOES)).variacoes
+		_var = JSON.parse_string(FileAccess.get_file_as_string(VARIACOES))
 	return _var
+
+# Os tipos de variação, do mais comum ao mais especial
+static func variacoes() -> Array:
+	return dados_variacoes().tipos
+
+# Quantas vezes o valor da comum vale esta chave
+static func vezes_o_preco(k) -> int:
+	for v in variacoes():
+		if v.id == variacao_de(k):
+			return int(v.preco)
+	return 1
 
 # Aceita o que vier do save ou de um id de tela (4, 4.0, "4", "4:eter", "4/eter")
 static func chave(raw, v := "") -> Variant:
@@ -266,12 +277,8 @@ static func bolsa_de(raw: Dictionary) -> Dictionary:
 static func item_name(k) -> String:
 	var t := tipo(k)
 	var nome: String = ITEMS.get(t, {}).get("name", "Desconhecido")
-	for v in variacoes():
-		if v.id == variacao_de(k):
-			for item in v.nomes:
-				if ID[item] == t:
-					return v.nomes[item]
-	return nome
+	var familia: Dictionary = dados_variacoes().familias.get(str(ID.find_key(t)), {})
+	return str(familia.get(variacao_de(k), nome))
 
 # Item cuja arte ainda não entrou no jogo usa a trouxa genérica (nunca quebra o load)
 const MISSING_ICON := "res://images/items/icons/trouxa.png"

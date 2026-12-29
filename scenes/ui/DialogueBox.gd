@@ -87,10 +87,16 @@ func choose(i: int) -> void:
 	if npc == null or i < 0 or i >= _choices.size() or not _box.visible:
 		return
 	var c = _choices[i]
+	var seq := _seq
+	# antes de tudo: gastar especial se pergunta; desistiu, a conversa fica como está
+	var plano: Variant = {}
+	if c is Dictionary:
+		plano = await EscolhaItens.escolhe(manager.player, manager.vai_levar(npc, str(c.id)))
+	if plano == null or seq != _seq or not _alive():
+		return
 	var said := _choice_label(c)
 	_hide_options()
 	_idle = 0.0
-	var seq := _seq
 	PlayerLog.add("ask", {"npc": npc.def.id, "topic": said})
 	if c is String:
 		_player_says(said)
@@ -109,7 +115,7 @@ func choose(i: int) -> void:
 	await _wait(_spoken(said))
 	if seq != _seq or not _alive():
 		return
-	var r := manager.run_topic(npc, str(t.id))
+	var r: Dictionary = manager.player.entrega(plano, manager.run_topic.bind(npc, str(t.id)))
 	manager.flow.segue(npc, _conversa, r)
 	_responde(r)
 	if r.end:

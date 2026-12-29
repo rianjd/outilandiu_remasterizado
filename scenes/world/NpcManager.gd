@@ -1350,8 +1350,8 @@ func context(npc: VillagerNpc) -> Dictionary:
 	ctx["jeito"] = d.jeito()
 	ctx["world_flags"] = GameData.world_flags
 	ctx["has_request"] = req is Dictionary
-	ctx["request_ready"] = req is Dictionary and player.has_method("item_count") \
-		and int(player.call("item_count", int(req.item))) >= int(req.qty)
+	ctx["request_ready"] = req is Dictionary and player.has_method("item_total") \
+		and int(player.call("item_total", int(req.item))) >= int(req.qty)
 	ctx["request_done_today"] = int(s.flags.get("request_done_day", -1)) == today
 	ctx["helped_today"] = int(s.flags.get("helped_day", -1)) == today
 	# quem é o NPC (história dele, dos dados)
@@ -2553,6 +2553,18 @@ func topic_say(npc: VillagerNpc, t: Dictionary) -> String:
 		npc.state.remember({"type": "answer", "day": day_number(), "to": str(t.id), "text": said})
 	return (str(t.get("ponte", {}).get("text", "")) + " " + said).strip_edges()
 
+# O que este tópico vai tirar da mochila ({tipo: quantos}), antes de rodar
+func vai_levar(npc: VillagerNpc, topic_id: String) -> Dictionary:
+	var t: Dictionary = topics().get_topic(topic_id)
+	if t.is_empty():
+		return {}
+	var out: Dictionary = flow.vai_levar(npc, t.fio) if t.has("fio") else {}
+	for r in topics().replies(t, context(npc)):
+		var fx: Dictionary = r.get("effects", {})
+		if fx.has("quest") and quests:
+			quests.vai_levar(fx.quest, str(t.get("quest_id", "")), out)
+	return out
+
 # Roda um tópico: a 1ª resposta com fala; aplica efeitos e devolve
 # {text, next, end, tipo, sobre}. apply=false só escolhe a fala (balão solto).
 func run_topic(npc: VillagerNpc, topic_id: String, apply := true) -> Dictionary:
@@ -3446,10 +3458,12 @@ func shop_stock(npc: VillagerNpc) -> Dictionary:
 # o que da mochila o NPC compra
 func shop_wants(npc: VillagerNpc) -> Dictionary:
 	var out := {}
-	for id in ShopConfig.of(npc.def).get("buys", []):
+	var lista: Array = ShopConfig.of(npc.def).get("buys", [])
+	var banca := ShopConfig.banca(npc.def)
+	for id in lista + ItemConfig.ITEMS.keys().filter(func(i): return not i in lista):
 		for k in ItemConfig.chaves(id):     # cada variação é uma linha: vender é escolher qual
 			var n := int(player.call("item_count", k))
-			if n > 0:
+			if n > 0 and ShopConfig.como_ve(banca, k) != null:
 				out[k] = n
 	return out
 
@@ -3469,9 +3483,9 @@ func shop_buy(npc: VillagerNpc, id: int) -> bool:
 func shop_sell(npc: VillagerNpc, chave: Variant) -> bool:
 	var vid: String = npc.def.village
 	var id := ItemConfig.tipo(chave)
-	if not id in ShopConfig.of(npc.def).get("buys", []) or not player.remove_item(chave, 1):
+	if ShopConfig.como_ve(ShopConfig.banca(npc.def), chave) == null or not player.remove_item(chave, 1):
 		return false
-	player.money += Relacoes.preco(self, npc.def, id, false)    # preço por variação: próxima etapa
+	player.money += Relacoes.preco(self, npc.def, chave, false)
 	PlayerLog.add("sell", ItemConfig.registro(chave).merged({"village": vid, "npc": npc.def.id}), 1)
 	# comida vendida enche a despensa da vila (3 = +1); na fome conta como ajuda
 	if id in ShopConfig.FOOD and GameData.village_sim.has(vid):

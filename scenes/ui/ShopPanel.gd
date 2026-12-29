@@ -101,7 +101,7 @@ func _fill(list: VBoxContainer, items: Dictionary, buying: bool) -> void:
 		c.queue_free()
 	for id in items:
 		var n := int(items[id])
-		var price := Relacoes.preco(mgr, npc.def, ItemConfig.tipo(id), buying)
+		var price := Relacoes.preco(mgr, npc.def, id, buying)
 		var b := Button.new()
 		b.flat = true
 		b.focus_mode = Control.FOCUS_NONE

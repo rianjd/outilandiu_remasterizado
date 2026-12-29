@@ -1,9 +1,25 @@
 {
-  "_doc": "Variações de item (docs/systems/ITENS_E_FORJA.md). A lista vai da mais comum para a mais especial (a comum é o número sozinho); 'nomes': nome de ItemConfig.ID -> como se chama. Só Couro e Chifres por ora; a tabela inteira é a etapa 2.",
-  "variacoes": [
-    {"id": "trabalhada", "nomes": {"LEATHER": "Couro curtido", "CHIFRES": "Chifre refinado"}},
-    {"id": "eter", "nomes": {"LEATHER": "Couro de orvalho", "CHIFRES": "Chifre do Éter"}},
-    {"id": "perfeita", "nomes": {"LEATHER": "Couro sem furo", "CHIFRES": "Chifre perfeito"}},
-    {"id": "caos", "nomes": {"LEATHER": "Couro encruado", "CHIFRES": "Chifre retorcido"}}
-  ]
+  "_doc": "Variações de item (docs/systems/ITENS_E_FORJA.md, seções 2 e 7). 'tipos' vai do mais comum ao mais especial (a comum é o número sozinho); 'preco' multiplica o valor da comum. 'familias': nome de ItemConfig.ID -> como cada tipo se chama. 'bancas' (tipo de loja de ShopConfig; 'padrao' para as outras): 'conhece' = tipos que paga direito, do que já compra; 'procura' = leva de qualquer família e paga direito ('eter' ou 'GOSMA:trabalhada'); 'paga_mal' = leva o resto pelo preço da comum.",
+  "tipos": [
+    {"id": "trabalhada", "preco": 6},
+    {"id": "eter", "preco": 10},
+    {"id": "perfeita", "preco": 25},
+    {"id": "caos", "preco": 8}
+  ],
+  "familias": {
+    "LEATHER": {"trabalhada": "Couro curtido", "eter": "Couro de orvalho", "perfeita": "Couro sem furo", "caos": "Couro encruado"},
+    "CHIFRES": {"trabalhada": "Chifre refinado", "eter": "Chifre do Éter", "perfeita": "Chifre perfeito", "caos": "Chifre retorcido"},
+    "BONE": {"trabalhada": "Osso alvejado", "eter": "Osso que canta", "perfeita": "Osso maciço", "caos": "Osso preto"},
+    "MINERIO_FERRO": {"trabalhada": "Ferro batido", "eter": "Ferro sereno", "perfeita": "Veio puro", "caos": "Ferro azedo"},
+    "WOOD": {"trabalhada": "Madeira curada", "eter": "Madeira que brota", "perfeita": "Cerne", "caos": "Lenha-breu"},
+    "LA": {"trabalhada": "Fio fiado", "eter": "Lã de névoa", "perfeita": "Velo inteiro"},
+    "PENA": {"trabalhada": "Pena aparada", "eter": "Pena que não assenta", "perfeita": "Pena-mestra"},
+    "GOSMA": {"trabalhada": "Peçonha coada", "eter": "Gosma clara", "perfeita": "Bolsa inteira", "caos": "Fel"}
+  },
+  "bancas": {
+    "padrao": {"conhece": ["trabalhada", "eter", "perfeita"]},
+    "merchant": {"conhece": [], "paga_mal": true},
+    "healer": {"procura": ["GOSMA:trabalhada"]},
+    "magia": {"procura": ["eter", "caos"]}
+  }
 }

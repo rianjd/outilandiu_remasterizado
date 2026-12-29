@@ -14298,9 +14298,9 @@
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
-    "mtime": 1798483588.3279507,
-    "seen": 1798483677.0154076,
-    "ast_hash": "72eb67f0be0cb9697e204eae77603d9c",
+    "mtime": 1798543574.9670532,
+    "seen": 1798543590.8500383,
+    "ast_hash": "77d55b5e1510be8092a2c237da99374e",
     "semantic_hash": ""
   },
   "tools/migra_npcs.py": {
@@ -39738,9 +39738,9 @@
     "semantic_hash": ""
   },
   "tests/partes.json": {
-    "mtime": 1798484174.8692884,
-    "seen": 1798486120.7597477,
-    "ast_hash": "c8f90eb0170af2fd46b9bbc8a5e83255",
+    "mtime": 1798543574.9670532,
+    "seen": 1798543590.8500051,
+    "ast_hash": "3f9185cbbd664ad0c32c734cc6767fa1",
     "semantic_hash": ""
   },
   "tools/indice_codigo.py": {
@@ -39792,9 +39792,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/MEMORY.md": {
-    "mtime": 1798542967.2847815,
-    "seen": 1798542993.1757946,
-    "ast_hash": "3d8fbd6ef3de191204fb0ede87bb5499",
+    "mtime": 1798545277.1785836,
+    "seen": 1798545302.8415616,
+    "ast_hash": "fa9baa859cf335c2bc6b280235a4120d",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/agent-models-by-task.md": {
@@ -41574,9 +41574,9 @@
     "semantic_hash": ""
   },
   "data/world/variacoes.json": {
-    "mtime": 1798484174.8685954,
-    "seen": 1798486120.6762962,
-    "ast_hash": "a31f6aa32a6394b77f92cb637c2421a3",
+    "mtime": 1798543574.9665353,
+    "seen": 1798543590.7666874,
+    "ast_hash": "9080e23151b6725d0296929ad2c78334",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/itens_1.md": {
@@ -42303,6 +42303,36 @@
     "mtime": 1798542967.2847815,
     "seen": 1798542993.1775053,
     "ast_hash": "c6a3e575a3df57c193d07a095431d969",
+    "semantic_hash": ""
+  },
+  "data/ui/escolha.json": {
+    "mtime": 1798543574.9665353,
+    "seen": 1798543590.7656248,
+    "ast_hash": "849d901c2dd5ff689e903fd40dd6e393",
+    "semantic_hash": ""
+  },
+  "tools/ui/fonte_numeros.py": {
+    "mtime": 1798543574.9670532,
+    "seen": 1798543590.8523922,
+    "ast_hash": "86613b022a753e4fb9f18fcf89a94ae4",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/itens_2.md": {
+    "mtime": 1798543574.9665353,
+    "seen": 1798543590.8597775,
+    "ast_hash": "06d8a37728b3b29bad8c5d707a0e09d7",
+    "semantic_hash": ""
+  },
+  "docs/agentes/MISSOES.md": {
+    "mtime": 1798545277.1798916,
+    "seen": 1798545302.8402414,
+    "ast_hash": "cdeb4cfb9b312c97ce7da2bce3307a86",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/mission-types.md": {
+    "mtime": 1798545277.1785836,
+    "seen": 1798545302.8425283,
+    "ast_hash": "9d4332a4e6b2636d153cbd40fefee333",
     "semantic_hash": ""
   }
 }

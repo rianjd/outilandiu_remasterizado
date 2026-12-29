@@ -145,11 +145,18 @@ func interact(player: Node2D) -> void:
 # Chamado pelo jogador ao fim da animação. "say": falas do próprio objeto (pedra
 # antiga, estátua...), na legenda, uma depois da outra ("voice": a cor da voz).
 func work_done(_player: Node2D) -> void:
-	spec["done"] = true
+	var leva := {}
+	var need: Dictionary = spec.get("needs", {})
 	if bool(spec.get("consume", false)):
-		var need: Dictionary = spec.get("needs", {})
 		for k in need:
-			_player.remove_item(QuestDB.item_id(k), int(need[k]), true)
+			leva[QuestDB.item_id(k)] = int(need[k])
+	var plano = await EscolhaItens.escolhe(_player, leva)
+	if plano == null:
+		return
+	_player.entrega(plano, func():
+		for id in leva:
+			_player.remove_item(id, leva[id]))
+	spec["done"] = true
 	_refresh()
 	var lines: Array = spec.get("say", [])
 	PlayerLog.add("interact", {"id": str(spec.get("id", "")), "quest": qid, "label": interact_label(),

@@ -1,0 +1,10 @@
+{
+  "_": "Telinha de escolha (scenes/ui/EscolhaItens.gd): aparece quando as comuns não bastam.",
+  "titulo": "O que entregar",
+  "tem": "Na mochila",
+  "vai": "Vai entregar",
+  "conta": "%s: %d de %d",
+  "entregar": "Entregar",
+  "desistir": "Desistir",
+  "rodape": "Clique num item para pôr ou tirar   ·   Esc: desistir"
+}

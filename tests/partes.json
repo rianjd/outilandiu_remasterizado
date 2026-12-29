@@ -211,6 +211,12 @@
     "scenes/ui/PauseMenu.gd": [
       "mochila"
     ],
+    "scenes/ui/EscolhaItens.gd": [
+      "itens"
+    ],
+    "data/ui/escolha.json": [
+      "itens"
+    ],
     "data/ui/mochila.json": [
       "mochila"
     ],

@@ -292,6 +292,32 @@ OBJETIVOS = set(re.findall(r'"(\w+)":', re.search(r"const LOG_TYPES := \{(.*?)\}
     | {"collect", "talk", "reach", "know", "flag", "var", "kill", "wait", "cond", "manual", "boss", "enter", "event"}
 
 
+def variacoes():
+    """data/world/variacoes.json: item que não existe, nome repetido e tipo desconhecido"""
+    onde = "data/world/variacoes.json"
+    d = ARQ[onde]
+    tipos = [t["id"] for t in d["tipos"]]
+    itens = set(re.findall(r"^\t(\w+)\s*=\s*\d+", fonte("configs/ItemConfig.gd"), re.M))
+    nomes = collections.Counter(re.findall(r'^\tID\.\w+:\s*\{"name": "([^"]+)"', fonte("configs/ItemConfig.gd"), re.M))
+    for familia, por_tipo in d["familias"].items():
+        if familia not in itens:
+            acha("item que não existe", onde, familia)
+        for t, nome in por_tipo.items():
+            nomes[nome] += 1
+            if t not in tipos:
+                acha("tipo de variação desconhecido", onde, "%s: %s" % (familia, t))
+    for nome, n in nomes.items():
+        if n > 1:
+            acha("nome de item repetido", onde, nome)
+    for banca, regra in d["bancas"].items():
+        for p in regra.get("conhece", []) + regra.get("procura", []):
+            item_de, _, t = p.rpartition(":")
+            if t not in tipos:
+                acha("tipo de variação desconhecido", onde, "%s: %s" % (banca, p))
+            if item_de and item_de not in itens:
+                acha("item que não existe", onde, "%s: %s" % (banca, p))
+
+
 def missoes():
     for qid, q in MISSOES.items():
         nos, atores = q["nodes"], q.get("actors", {})
@@ -520,7 +546,7 @@ def mapa():
 
 
 def main():
-    for parte in (ids, campos, gente, casas, condicoes, missoes, mundo, povos, cores, falas, drops, chao, mapa):
+    for parte in (ids, campos, gente, casas, condicoes, variacoes, missoes, mundo, povos, cores, falas, drops, chao, mapa):
         try:
             parte()
         except (KeyError, TypeError, ValueError, AttributeError) as e:      # o dado está tão errado que a conferência não anda

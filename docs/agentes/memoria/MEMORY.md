@@ -53,3 +53,4 @@
 - [Magia só com grimório](magic-only-by-grimoire.md) — só os nascidos do Éter (magos) sabem as básicas sem grimório; missão não ensina feitiço direto
 - [Objetos no chão mesclados](ground-objects-blend.md) — nunca o ícone da mochila no mundo; peça própria deitada, com sombra e tom do lugar
 - [Profundidade da história](story-depth.md) — diálogos, descobertas e reação dos NPCs valem tanto quanto o enredo; missão sem as três não está pronta
+- [Tipos de missão](mission-types.md) — favor, checklist, capítulo e descoberta; as 12 iniciais entram no jogo sem aprovação, análise no fim; antigas excluídas

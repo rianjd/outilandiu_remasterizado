@@ -542,7 +542,7 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 		if one.get("take") is Dictionary and player:
 			for k in one.take:
 				var id := QuestDB.item_id(k)
-				if player.remove_item(id, int(one.take[k]), true):
+				if player.remove_item(id, int(one.take[k])):
 					extra += " (-%d %s)" % [int(one.take[k]), ItemConfig.item_name(id)]
 		if one.get("give") is Dictionary and player:
 			for k in one.give:
@@ -596,6 +596,22 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 		elif not st.is_empty():
 			changed.emit(qid)
 	return extra.strip_edges()
+
+# O que estes efeitos vão tirar da mochila ({tipo: quantos}), com o nó a que levam:
+# é o que a telinha precisa saber antes de a conversa andar
+func vai_levar(fx: Variant, default_qid := "", out := {}) -> Dictionary:
+	for one in (fx if fx is Array else [fx]):
+		if not one is Dictionary:
+			continue
+		var take: Dictionary = one.get("take", {})
+		for k in take:
+			var id := QuestDB.item_id(k)
+			out[id] = maxi(int(out.get(id, 0)), int(take[k]))
+		if one.has("goto"):
+			var qid := str(one.get("id", default_qid))
+			var no: Dictionary = QuestDB.get_quest(qid).get("nodes", {}).get(str(one.goto), {})
+			vai_levar([no.get("on_enter", {}), no.get("rewards", {})], qid, out)
+	return out
 
 func _actor_delta(qid: String, actor: String, key: String, d: int) -> void:
 	var id = state(qid).actors.get(actor)

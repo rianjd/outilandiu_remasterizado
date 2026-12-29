@@ -19,7 +19,7 @@ static func todas() -> Array:
 	return GameData.world_flags.heranca
 
 static func valor(item: Variant) -> int:
-	return int(ShopConfig.VALUE.get(ItemConfig.tipo(item), dados().valor_sem_preco))
+	return ShopConfig.base(item, int(dados().valor_sem_preco))
 
 static func _tipo(chave: Variant) -> String:
 	var item := ItemConfig.tipo(chave)

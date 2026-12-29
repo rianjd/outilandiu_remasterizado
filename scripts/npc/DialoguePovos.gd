@@ -98,12 +98,14 @@ func _presente(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 	var it := aceita(npc.def.species)
 	return {} if it < 0 else _topico("presente", textos.presente.fala.format({"item": ItemConfig.item_name(it)}))
 
-# O que o jogador tem na mochila que este povo aceita (-1 = nada)
+# O que o jogador tem na mochila que este povo aceita, a comum antes (-1 = nada)
 func aceita(especie: String) -> int:
-	for it in Relacoes.povo(especie).get("presente", []):
-		if mgr.player.item_count(int(it)) > 0:
-			return int(it)
-	return -1
+	var it: int = mgr.player.primeiro_que_tem(Relacoes.povo(especie).get("presente", []))
+	return it if it != 0 else -1
+
+func vai_levar(npc: VillagerNpc, fio: String) -> Dictionary:
+	var it := aceita(npc.def.species)
+	return {it: 1} if fio.begins_with("povo:presente") and it > 0 else {}
 
 func _bolsa(npc: VillagerNpc, _ctx: Dictionary) -> Dictionary:
 	return _topico("mostrou", textos.mostrou.fala) if mgr.rua.seguindo() == npc else {}

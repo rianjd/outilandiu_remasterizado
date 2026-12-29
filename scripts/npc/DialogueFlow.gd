@@ -641,6 +641,17 @@ func _camada(npc: VillagerNpc, ctx: Dictionary, a: Dictionary) -> Dictionary:
 		return t if serve else {}
 	return {}
 
+# O que o fio vai tirar da mochila ({tipo: quantos}); sem prefixo próprio, é o pedido
+func vai_levar(npc: VillagerNpc, fio: String) -> Dictionary:
+	if fio.begins_with("povo:"):
+		return povos.vai_levar(npc, fio)
+	if fio.begins_with("heranca:"):
+		return heranca.vai_levar(fio)
+	var req = npc.state.flags.get("request")
+	if fio in ["capitulo", "novidade"] or fio.begins_with("laco:") or fio.begins_with("recado:") or not req is Dictionary:
+		return {}
+	return {int(req.item): int(req.qty)}
+
 # Tópicos cuja resposta é o próprio fio ("fio": capítulo de hoje, novidade da
 # vila, entrega do que foi prometido)
 func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:

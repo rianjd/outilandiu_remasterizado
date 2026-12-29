@@ -204,15 +204,16 @@ static func _interprete(mgr: NpcManager, npc: VillagerNpc) -> VillagerNpc:
 	return null
 
 # Preço na banca deste NPC: quem é benquisto paga menos e recebe mais
-static func preco(mgr: NpcManager, d: NpcDef, item: int, comprando: bool) -> int:
+# `item` é a chave: na venda, vale como a banca a vê (ShopConfig.como_ve)
+static func preco(mgr: NpcManager, d: NpcDef, item: Variant, comprando: bool) -> int:
 	var dito := pechinchado(mgr, d, item) if comprando else {}
 	if not dito.is_empty():      # preço combinado não muda no mesmo dia
 		return int(dito.preco)
 	var k := float(faixa(afeicao(mgr, d)).preco)
-	return maxi(1, roundi(ShopConfig.buy_price(item, d.village) * k if comprando else ShopConfig.sell_price(item, d.village) / k))
+	return maxi(1, roundi(ShopConfig.buy_price(item, d.village) * k if comprando else ShopConfig.sell_price(ShopConfig.como_ve(ShopConfig.banca(d), item), d.village) / k))
 
 # O que ele já respondeu hoje a quem pediu desconto neste item: {como, preco} ({} = ninguém pediu)
-static func pechinchado(mgr: NpcManager, d: NpcDef, item: int) -> Dictionary:
+static func pechinchado(mgr: NpcManager, d: NpcDef, item: Variant) -> Dictionary:
 	var p: Dictionary = _estado(mgr, d.id).pechincha
 	return p.itens.get(str(item), {}) if int(p.get("dia", -1)) == mgr.day_number() else {}
 
