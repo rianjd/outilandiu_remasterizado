@@ -81,6 +81,9 @@
 		}
 	},
 	"curiosidade": {
+		"ivo_dois_esperam": {"nome": "Os dois que esperam", "vem": {"knows": ["ivo_marcas", "ivo_riscos"]}, "aviso": "Um conta, outro anda.", "texto": "Um vai de noite, descalço, olhar uma cova. Outro risca a mesa a cada dia. Nenhum dos dois conheceu o moço."},
+		"ivo_trinta_moedas": {"nome": "Meio pão", "vem": {"knows": ["ivo_pao", "ivo_carta"]}, "aviso": "Trinta moedas, meio pão.", "texto": "Trinta moedas debaixo da tábua, sem abrir. E ele guardou metade do pão para o dia seguinte."},
+		"ivo_parente": {"nome": "Parente", "vem": {"knows": ["ivo_marcas", "ivo_flor"]}, "aviso": "Sei quem é o parente.", "texto": "Os pés descalços paravam bem onde agora tem uma muda. Foi parente, ele disse."},
 		"sapo_brejo": {
 			"nome": "Sapo do brejo",
 			"ver": {"bicho": "sapo"},
@@ -251,6 +254,7 @@
 			"aviso": "Descobriu: a cova aberta",
 			"texto": "Uma cova aberta e a pedra sem nome. Cavaram para alguém que ninguém sabe dizer quem era."
 		},
+		"xicara_e_pedra": {"nome": "O mesmo morno", "vem": {"tag": ["interact:xicara_ivo_pedra"]}, "aviso": "O mesmo morno na mão.", "texto": "A xícara do morto tinha o morno da pedra da mina de Brasa. Uma está no fundo da terra, a outra numa mesa de estalagem. Na mão é igual."},
 		"xicara_morna": {
 			"nome": "A xícara morna",
 			"vem": {

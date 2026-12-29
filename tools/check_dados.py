@@ -95,7 +95,7 @@ def um_de(v, validos, tipo, onde):
 NOTA = {"version", "description", "count", "schema"}         # explicam o arquivo; nada depende delas
 # campos cujos filhos são ids (npc, missão, vila...) e não nomes de campo
 MAPAS = {"nodes", "actors", "vars", "places", "convos", "quest", "quest_node", "quest_not_node", "quest_actor", "quest_ending", "quest_visited", "quest_obj",
-         "quest_not_obj", "quest_var_min", "quest_var_max", "give", "take", "world_flag", "not_world_flag", "flag", "not_flag", "relation", "trust",
+         "quest_not_obj", "quest_var_min", "quest_var_max", "give", "take", "world_flag", "not_world_flag", "flag_dias_min", "not_flag_dias_min", "flag", "not_flag", "relation", "trust",
          "match", "player_has", "knows_event_min", "knows_event_max", "var_min", "var_max", "add_var", "set_var", "set", "add",
          "fatos", "volta", "rede", "lacos", "routines", "biomas", "tipos", "dentro", "simples", "lembrancas", "geral", "notas", "pontes", "convites", "padrao", "pedido", "equip",
          "descoberta", "conhecimento", "conexao", "curiosidade", "donos",
@@ -115,6 +115,7 @@ NPC = {  # campo do NPC -> (tipos, obrigatório)
 
 def lido(k):
     k = re.sub(r"^(hour)_(min|max)$", r"\1", k)      # DialogueRules: <valor>_min/_max de um número do contexto
+    k = k.removeprefix("not_")                       # DialogueRules: not_<condição> é o contrário dela
     return re.search(r'["\'.]%s\b' % re.escape(k), GD) or re.search(r"\b%s\b" % re.escape(k), FERRAMENTAS)
 
 

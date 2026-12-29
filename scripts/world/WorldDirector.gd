@@ -297,7 +297,7 @@ func _liga(qid: String, flags: Array, on: bool) -> void:
 			continue
 		mudou = true
 		if on:
-			GameData.world_flags[str(f)] = true
+			QuestRules.marca({str(f): true})
 		else:
 			GameData.world_flags.erase(str(f))
 	if mudou and npcs.quests:

@@ -68,3 +68,38 @@ A xícara morna continua solta (descoberta à parte), sem mudança.
 - Quarto: tábua solta; carta, pedaço de corda cortada e saquinho (16x16).
 - Cemitério: pedra com nó de corda; pedra partida; pedra com dois nomes; pedra com "I" atrás (variações de `pecas_ravendell.py`, com linhas em `cenario.json` para `pedra_no_de_corda`, `pedra_ivo_quebrada`, `pedra_dois_nomes`, `pedra_letra`).
 - Tadeu (humano ~44) e Rosa (~19): corpo humano do jogo; braço do Gris em tipoia, opcional.
+
+---
+## Conversas e a xícara (branch `dicas_cova`, 29/12; texto corrido em `cova_falas.md`)
+Feito, só dados: conversas em árvore (Gris, Ashel, Murk, Tadeu, Rosa, líder), comentário da escolha (tópicos `opens`), `cova_aberta` e
+`xicara_do_viajante` por pedra, xícara como objeto na estalagem (`xicara_ivo*`, nas três esperas), dica nova, dúvida `xicara_e_pedra`.
+`sobre` da missão agora é morto/enterro. `python3 -B tools/check_dialogos.py` e `check_dados.py` em 0.
+`tools/testes.py cova`: 134 OK, 3 FAIL de propósito (`_dicas`, "some quando não há mais o que achar"): agora sobra a dica da xícara.
+Não jogado: ver a xícara dentro da estalagem, as horas, a dúvida no diário.
+
+### Para `codigo`
+1. Objeto de missão dentro de casa some quando a missão acaba (`QuestSystem.interacts_in` só olha as ativas): a xícara precisa continuar
+   depois do fim (o dado `"while": "sempre"` já está no `xicara_ivo_paz`).
+2. `fim_paz`: a xícara cheia e fria é do **dia seguinte**; hoje vale assim que `tadeu_paz` liga.
+3. Horas: noite é `hour_min 19`, manhã é `hour_max 12` (entre 12 h e 19 h não há xícara). O desenho não se atualiza se a hora vira com o jogador dentro.
+4. Cadeira (puxada; virada para a porta na pedra lisa) e mesa: não há objeto. A xícara usa o ícone `caneca` no lugar padrão da casa; falta um `spot` próprio.
+5. Atualizar as 3 checagens de `tests/cova_missao.gd` `_dicas` (depois de `tadeu_enganado`, esperar a dica da xícara, ou ensinar `xicara_ivo_vista` antes).
+6. Depois de `fim_irma_sabe` a pedra tem os dois nomes, mas a xícara segue a regra do nome inventado (decisão a confirmar).
+
+---
+## Profundidade (29/12; texto corrido em `cova_profundidade.md`)
+Só dados: 5 pontos para olhar (`marcas_cova`, `pao_ivo`, `riscos_murk`, `vela_ivo`, `flor_cova`), 3 anotações que juntam duas,
+9 perguntas novas, conversas de gente parada (2 com a cova aberta, 3 por pedra), agendas, falas soltas por fase, boato em Brasa.
+
+### Para `codigo` / `arte` (e o que se vê sem isso)
+1. Pontos sem desenho: só aparece o rótulo ao chegar perto. Falta peça de pegadas, pão no pano, riscos, pires com cera, muda (`arte`).
+2. Riscos e vela usam os lugares "seat" e "bed" da estalagem: conferir na tela se não caem sobre a xícara ou um móvel.
+3. Agendas só valem com a missão ativa: depois do fim o Gris volta à rotina comum; a mudança fica só nas falas.
+4. Não há dormir na estalagem: o "quarto do morto" é só pergunta ao Murk.
+5. Não há criança no jogo: Tio Liso só é citado por adulto. A família não desvia o caminho na tela, só fala.
+6. A guarda não vê quando se mexe na trouxa; a Bruma repara no nó quando o jogador passa, das 9 às 17.
+7. Falas soltas usam `chance` e saem também como cumprimento na conversa; conferir a frequência jogando.
+
+### Inventado (decidir)
+Gris vai descalço (é ele também que planta a muda, segredo que já estava na ficha dele); Murk conta dias numa mesa que trouxe;
+crianças do lenhador ("Tio Liso"); Brasa como vila do boato; o meio pão ficou na trouxa (o quarto já não tinha como guardá-lo).

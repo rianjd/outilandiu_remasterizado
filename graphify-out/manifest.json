@@ -2862,9 +2862,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_time_flavor.json": {
-    "mtime": 1797981132.681573,
-    "seen": 1798467784.0239124,
-    "ast_hash": "a1335a65088aa3afb82b72cb3990242b",
+    "mtime": 1798545794.7759607,
+    "seen": 1798545811.6406748,
+    "ast_hash": "de9bfeb1cd852727ace21ba911ce0bb9",
     "semantic_hash": ""
   },
   "data/dialogue/bank_world_reaction.json": {
@@ -3318,9 +3318,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_greeting.json": {
-    "mtime": 1798476717.7829874,
-    "seen": 1798476902.4886293,
-    "ast_hash": "d1d40a230f3ced23e5696939aabef68d",
+    "mtime": 1798545794.775834,
+    "seen": 1798545811.6395593,
+    "ast_hash": "4513edb417e0a830c6bb90440c0de182",
     "semantic_hash": ""
   },
   "data/dialogue/bank_mood_line.json": {
@@ -3648,9 +3648,9 @@
     "semantic_hash": ""
   },
   "tools/world/pack_interior.py": {
-    "mtime": 1798030258.5287442,
-    "seen": 1798467784.0295513,
-    "ast_hash": "f822051b0e551e8a085c7da3a73260b9",
+    "mtime": 1798545794.7764254,
+    "seen": 1798545811.7333019,
+    "ast_hash": "0d30340de3cdcd9959b06520ca999b02",
     "semantic_hash": ""
   },
   "images/interior/room_common.png": {
@@ -7338,9 +7338,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_npc_chat.json": {
-    "mtime": 1797987542.872795,
-    "seen": 1798467784.0238752,
-    "ast_hash": "ca05aef6e3fd6cbaac8cb851cb4d1360",
+    "mtime": 1798545794.7759218,
+    "seen": 1798545811.6401796,
+    "ast_hash": "64fc3bd3bee50052ca30182055dbe9a3",
     "semantic_hash": ""
   },
   "docs/prompts/ia_missao_implicita.md": {
@@ -14226,9 +14226,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/assuntos.json": {
-    "mtime": 1798482357.0264993,
-    "seen": 1798482398.6992323,
-    "ast_hash": "4d06c0991c09edb460d6734081219e9c",
+    "mtime": 1798545794.775834,
+    "seen": 1798545811.639267,
+    "ast_hash": "cf02419c3368439ef238abd7e5681150",
     "semantic_hash": ""
   },
   "data/dialogue/conversa.json": {
@@ -14292,15 +14292,15 @@
     "semantic_hash": ""
   },
   "data/world/descobertas.json": {
-    "mtime": 1798482357.0283785,
-    "seen": 1798482398.7031174,
-    "ast_hash": "a2c759e9257092a3ea9e01a7946f91fb",
+    "mtime": 1798545794.7759607,
+    "seen": 1798545811.6434333,
+    "ast_hash": "1320e7cb52f886a1b363cecd12f495dc",
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
-    "mtime": 1798543574.9670532,
-    "seen": 1798543590.8500383,
-    "ast_hash": "77d55b5e1510be8092a2c237da99374e",
+    "mtime": 1798545794.7764254,
+    "seen": 1798545811.7292247,
+    "ast_hash": "3be0467fc5bd84da485eecda6c3b88a5",
     "semantic_hash": ""
   },
   "tools/migra_npcs.py": {
@@ -14556,15 +14556,15 @@
     "semantic_hash": ""
   },
   "images/interior/room_inn.json": {
-    "mtime": 1798482357.028608,
-    "seen": 1798482398.7042325,
-    "ast_hash": "376571af5829ca03b4b61059ad75344e",
+    "mtime": 1798545794.776153,
+    "seen": 1798545811.6446574,
+    "ast_hash": "aaa2c361a5cc4944bcb4210735fb1af7",
     "semantic_hash": ""
   },
   "images/interior/room_inn_cottage.json": {
-    "mtime": 1798482357.0286763,
-    "seen": 1798482398.7042346,
-    "ast_hash": "7c02a496431afba96380f18b7ce60258",
+    "mtime": 1798545794.7762039,
+    "seen": 1798545811.6446593,
+    "ast_hash": "d0bd4afab7af28c5b43a902e241b8b08",
     "semantic_hash": ""
   },
   "images/interior/room_shop.json": {
@@ -40410,9 +40410,9 @@
     "semantic_hash": ""
   },
   "data/quests/pedra_em_branco_nova.json": {
-    "mtime": 1798485630.6160803,
-    "seen": 1798486120.675179,
-    "ast_hash": "a0f10bfccae9082c8dc6552320094410",
+    "mtime": 1798545794.7759607,
+    "seen": 1798545811.6428287,
+    "ast_hash": "c70a98c4c7e71d73946ccd756772ba42",
     "semantic_hash": ""
   },
   "data/quests/visita_come_primeiro.json": {
@@ -40524,9 +40524,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/ficha_pedra_em_branco.md": {
-    "mtime": 1798482357.0285327,
-    "seen": 1798482398.7923253,
-    "ast_hash": "75c54fff8cfa20899583a6cc35d0ba32",
+    "mtime": 1798545794.776153,
+    "seen": 1798545811.739438,
+    "ast_hash": "ef5562e6a137a1a959ad0712dae27a39",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/missao_cova.md": {
@@ -42324,15 +42324,33 @@
     "semantic_hash": ""
   },
   "docs/agentes/MISSOES.md": {
-    "mtime": 1798545277.1798916,
-    "seen": 1798545302.8402414,
-    "ast_hash": "cdeb4cfb9b312c97ce7da2bce3307a86",
+    "mtime": 1798545794.785879,
+    "seen": 1798545811.7352297,
+    "ast_hash": "b0a690e3d230d30681756b2ea8a404db",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/mission-types.md": {
-    "mtime": 1798545277.1785836,
-    "seen": 1798545302.8425283,
-    "ast_hash": "9d4332a4e6b2636d153cbd40fefee333",
+    "mtime": 1798545463.0865657,
+    "seen": 1798545811.737594,
+    "ast_hash": "812dcd11be527d05dd9c4980a40a250c",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/cova_codigo.md": {
+    "mtime": 1798545794.7759607,
+    "seen": 1798545811.7392313,
+    "ast_hash": "1089e1160479271ec1b9d2c4ea59a5d9",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/cova_falas.md": {
+    "mtime": 1798545794.7761037,
+    "seen": 1798545811.7392333,
+    "ast_hash": "5e62f9e2ee1a71adafe68ec32be9a69f",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/cova_profundidade.md": {
+    "mtime": 1798545794.7761335,
+    "seen": 1798545811.7392352,
+    "ast_hash": "80655add1e872218a0eebc71903357eb",
     "semantic_hash": ""
   }
 }

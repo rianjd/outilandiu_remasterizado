@@ -36,6 +36,10 @@ func _ready() -> void:
 		await _foto()
 		get_tree().quit()
 		return
+	if "--freq" in args:
+		await _frequencia()
+		get_tree().quit()
+		return
 	await _visitas()
 	await _espiar()
 	await _pedras()
@@ -48,6 +52,11 @@ func _ready() -> void:
 	await _chao()
 	await _save_antigo()
 	await _dicas()
+	await _depois_do_fim()
+	await _dia_seguinte()
+	await _hora_vira()
+	await _conversas()
+	await _descobertas()
 	print("COVA ", ok, " OK ", fail, " FAIL")
 	get_tree().quit(1 if fail else 0)
 
@@ -104,6 +113,10 @@ func pecas(quais: Array) -> Array:
 	var out := quais.filter(_aqui)
 	out.sort()
 	return out
+
+func _ordena(a: Array) -> Array:
+	a.sort()
+	return a
 
 func igual(a: Array, b: Array) -> bool:
 	var x := b.duplicate()
@@ -292,7 +305,7 @@ func _quarto() -> void:
 	var murk: NpcDef = world.npc_manager.def_of("ravendell_innkeeper_05_murk")
 	var bid := murk.work_building
 	var carta: Array = world.quests.interacts_in(bid)
-	_check("a carta está dentro da estalagem do Murk", bid != "" and carta.size() == 1 and _ponto("carta_ivo") == null, [bid, carta])
+	_check("a carta está dentro da estalagem do Murk", bid != "" and carta.any(func(c): return world.quests.state(c[0]).interacts[c[1]].id == "carta_ivo") and _ponto("carta_ivo") == null, [bid, carta])
 	await world.enter_building(bid)
 	await _pausa(1.5)
 	var p := _ponto("carta_ivo")
@@ -310,6 +323,15 @@ func _quarto() -> void:
 	_check("o brilho pisca com o jogador perto", p.pisca(), player.global_position.distance_to(p.global_position))
 	player.global_position = p.global_position + Vector2(0, 130)
 	_check("e não pisca de longe", not p.pisca())
+	var soltos := [p, _ponto("riscos_murk"), _ponto("vela_ivo")]
+	_check("mesa e vela têm lugar próprio no quarto", not null in soltos and soltos[1].global_position.distance_to(soltos[2].global_position) > 24.0
+		and soltos[1].global_position.distance_to(p.global_position) > 24.0 and soltos[2].global_position.distance_to(p.global_position) > 24.0,
+		soltos.map(func(n): return n.global_position if n else null))
+	for n in [soltos[1], soltos[2]]:
+		n.work_done(player)
+	_check("olhar a mesa e a vela ensina o que se viu", GameData.knows.has("ivo_riscos") and GameData.knows.has("ivo_vela"), GameData.knows.keys())
+	world.npc_manager.learn("ivo_marcas")
+	_check("terra e riscos juntos viram anotação sozinhos", Discovery.tem("curiosidade", "ivo_dois_esperam"))
 	player.global_position = p.global_position + Vector2(0, 14)
 	p.interact(player)
 	await _pausa(0.6)
@@ -518,6 +540,271 @@ func _foto() -> void:
 	await _pausa(2.0)
 	await _clique("quarto")
 
+# ─── O que a cova deixa no mundo ─────────────────────────────────────────────
+const GRIS := "ravendell_villager_03_gris"
+const XICARAS := ["xicara_ivo_noite", "xicara_ivo", "xicara_ivo_pedra", "xicara_ivo_paz"]
+
+func _estalagem() -> String:
+	return world.npc_manager.def_of("ravendell_innkeeper_05_murk").work_building
+
+func _relogio(h: float) -> void:
+	world.day_night.freeze_hour = h
+	world.day_night.set_hour(h)
+	await _pausa(1.2)
+
+func _dorme_um_dia(h := 8.0) -> void:
+	GameData.clock_offset += 24.0
+	await _relogio(h)
+
+# os pontos da estalagem que estão desenhados, pelo id
+func _na_sala() -> Array:
+	var out: Array = []
+	for n in get_tree().get_nodes_in_group("interactables"):
+		if n is QuestInteract and n.qid == Q and world.interior != null and n.get_parent() == world.interior \
+				and not n.is_queued_for_deletion() and n._spr.visible:
+			out.append(str(n.spec.id))
+	out.sort()
+	return out
+
+func _xicara() -> Array:
+	return _na_sala().filter(func(id): return id in XICARAS)
+
+func _guardados(bid: String) -> Array:
+	return world.quests.interacts_in(bid).map(func(c): return str(world.quests.state(c[0]).interacts[c[1]].id))
+
+# [perto da cova às 2 h, dentro de casa às 7 h]
+func _gris() -> Array:
+	var de_noite: Dictionary = world.quests.schedule_block(GRIS, 2.0)
+	var de_manha: Dictionary = world.quests.schedule_block(GRIS, 7.0)
+	var casa: Vector2 = world.npc_manager.door_of(world.npc_manager.def_of(GRIS).building) + Vector2(0, 22)
+	return [not de_noite.is_empty() and de_noite.points[0].distance_to(ravendell(-864, -246)) < 2.0,
+		not de_manha.is_empty() and de_manha.points[0].distance_to(casa) < 2.0]
+
+func _depois_do_fim() -> void:
+	for caso in [["espera_nome", "gravar_nome", "fim_paz"], ["espera_lisa", "deixar_lisa", "fim_lisa_ninguem"]]:
+		await _comeca()
+		GameData.world_flags["pedra_nome_verdadeiro" if caso[1] == "gravar_nome" else "pedra_em_branco"] = true
+		await _goto(caso[0])
+		if caso[2] == "fim_paz":
+			QuestRules.marca({"tadeu_paz": true})
+		await _goto(caso[2])
+		var bid := _estalagem()
+		var fica := _guardados(bid)
+		var dorme: bool = caso[2] == "fim_paz"
+		_check(caso[2] + ": a missão terminou", world.quests.status(Q) == "done", world.quests.status(Q))
+		_check(caso[2] + ": na estalagem só fica o que é para sempre", fica == ["xicara_ivo_paz"] if dorme else fica.all(func(id): return id == "xicara_ivo_paz"), fica)
+		_check(caso[2] + ": a flor continua e a pedra lisa some", _pode("flor_cova") and not _pode("pedra_lisa") and not _pode("pertences_morto"), [_pode("flor_cova"), _pode("pedra_lisa")])
+		_check(caso[2] + ": o coveiro " + ("dorme de manhã" if dorme else "não dorme"), _gris() == [not dorme, dorme], _gris())
+		_check(caso[2] + ": a agenda sem a marca acaba", world.quests.schedule_block("ravendell_villager_04_bruma", 10.0).is_empty())
+		SaveManager.save_game(player)
+		await _recarrega()
+		_check(caso[2] + ": salvo e carregado, o coveiro continua igual", _gris() == [not dorme, dorme], _gris())
+		_check(caso[2] + ": salvo e carregado, o que era para sempre está lá", _guardados(bid) == fica and _pode("flor_cova"), [_guardados(bid), _pode("flor_cova")])
+		if dorme:
+			await _dorme_um_dia()
+			await world.enter_building(bid)
+			await _pausa(1.5)
+			_check("fim_paz: no dia seguinte, a xícara fria continua na mesa", _na_sala() == ["xicara_ivo_paz"], _na_sala())
+			_check("fim_paz: dá para olhar", _pode("xicara_ivo_paz"))
+			await world.exit_building()
+			await _pausa(1.0)
+
+func _dia_seguinte() -> void:
+	_check("marca sem dia anotado (save antigo) já vale", DialogueRules.check({"flag_dias_min": {"x": 1}}, {"world_flags": {"x": true}, "today": 3}))
+	_check("marca que não ligou não vale", not DialogueRules.check({"flag_dias_min": {"x": 1}}, {"world_flags": {}, "today": 3}))
+	await _comeca()
+	GameData.world_flags["pedra_nome_verdadeiro"] = true
+	await _goto("espera_nome")
+	await world.enter_building(_estalagem())
+	await _relogio(9.0)
+	QuestRules.marca({"tadeu_paz": true})
+	await _pausa(1.2)
+	_check("no dia da paz a xícara é a de sempre", _xicara() == ["xicara_ivo"], _xicara())
+	QuestRules.marca({"tadeu_paz": true})
+	await _dorme_um_dia()
+	_check("no dia seguinte é o chá frio de ontem", _xicara() == ["xicara_ivo_paz"], _xicara())
+	await world.exit_building()
+	await _pausa(1.0)
+
+func _hora_vira() -> void:
+	await _comeca()
+	await _goto("espera_inventado")
+	await world.enter_building(_estalagem())
+	await _relogio(15.0)
+	var sala = world.interior
+	_check("à tarde não há xícara", _xicara() == [], _xicara())
+	await _relogio(20.0)
+	_check("vira a noite com o jogador dentro: a mesa posta aparece", world.interior == sala and _xicara() == ["xicara_ivo_noite"], _xicara())
+	await _dorme_um_dia()
+	_check("amanhece com ele dentro: troca pela da manhã", world.interior == sala and _xicara() == ["xicara_ivo"], _xicara())
+	var p := _ponto("xicara_ivo")
+	var tabua := _ponto("carta_ivo")
+	_check("a xícara tem lugar próprio, o mesmo de noite e de manhã", sala.spots.has("xicara") and p.global_position == sala.spot_pos("xicara")
+		and _ponto("xicara_ivo_noite").global_position == p.global_position and p.global_position.distance_to(tabua.global_position) > 24.0, [p.global_position, sala.spot_pos("xicara")])
+	_check("o lugar é chão livre, longe da porta", sala.is_walkable(p.global_position) and p.global_position.distance_to(sala.entry) > 40.0, p.global_position)
+	await _alcanca(p, "Olhar a xícara do morto")
+	await world.exit_building()
+	await _pausa(1.0)
+
+# o jogador chega perto e o rótulo aparece
+func _alcanca(p: QuestInteract, rotulo: String) -> void:
+	player.global_position = p.global_position + Vector2(0, 14)
+	await _pausa(0.6)
+	_check("%s: o rótulo aparece" % p.spec.id, player.interact_target == p and p.interact_label() == rotulo,
+		[player.global_position.distance_to(p.global_position), player.interact_target.interact_label() if player.interact_target else ""])
+
+# ─── Conversas entre moradores ───────────────────────────────────────────────
+# id: [nó, hora, quem fala, saber que ela exige]
+const CONVERSAS := {
+	"cova_na_mesa": ["cova", 10.0, ["villager_02_noct", "villager_04_bruma"], ""],
+	"trouxa_mexida": ["nome", 10.0, ["villager_04_bruma"], "ivo_passagem"],
+	"nome_portao": ["espera_nome", 9.0, ["guard_10_morna", "guard_11_riven"], ""],
+	"nome_tabua": ["espera_nome", 13.0, ["healer_07_ashel", "villager_02_noct"], ""],
+	"nome_nariz": ["espera_nome", 17.0, ["villager_04_bruma", "villager_12_nula"], ""],
+	"amaro_mae": ["espera_inventado", 9.0, ["guard_10_morna", "guard_11_riven"], ""],
+	"amaro_burro": ["espera_inventado", 13.0, ["villager_15_eron", "villager_02_noct"], ""],
+	"amaro_choro": ["espera_inventado", 17.0, ["villager_04_bruma", "healer_07_ashel"], ""],
+	"lisa_caminho": ["espera_lisa", 9.0, ["farmer_26_torvin", "farmer_27_ilda"], ""],
+	"lisa_preguica": ["espera_lisa", 13.0, ["villager_02_noct", "healer_07_ashel"], ""],
+	"lisa_fim": ["espera_lisa", 17.0, ["villager_15_eron", "villager_12_nula"], ""],
+}
+
+# cada um no ponto da agenda dele; devolve quem falou em uma passada das conversas
+func _roda(cid: String, ids: Array, h: float, pontos: Array) -> Array:
+	var qs: QuestSystem = world.quests
+	for i in ids.size():
+		var n := _npc(ids[i])
+		n.inside = false
+		n.talking = false
+		n._path.clear()
+		n.global_position = pontos[i]
+		n.state.flags.erase("spotted_block")
+	player.global_position = pontos[0] + Vector2(0, 60)
+	qs.now_hours = floorf(qs.now_hours / 24.0) * 24.0 + h
+	qs._convo_run.clear()
+	var antes := GameData.player_log.size()
+	for i in 20:
+		qs._update_convos(30.0)
+		if qs._convo_run.get(Q + ":" + cid, {}).get("i", 0) >= 3:
+			break
+	var quem: Array = []
+	var falas: Array = QuestDB.get_quest(Q).convos[cid].lines.map(func(l): return qs.fill(Q, str(l.text)))
+	for e in GameData.player_log.slice(antes):
+		if e.t == "npc_said" and str(e.d.get("text", "")) in falas and not e.d.npc in quem:
+			quem.append(e.d.npc)
+	return quem
+
+func _conversas() -> void:
+	var todas: Array = QuestDB.get_quest(Q).convos.keys()
+	todas.erase("fogo_tadeu")
+	_check("as 11 conversas entre moradores estão no teste", igual(_ordena(todas), CONVERSAS.keys()), todas)
+	for cid in CONVERSAS:
+		var c: Array = CONVERSAS[cid]
+		await _comeca()
+		await _goto(c[0])
+		await _relogio(c[1])
+		var ids: Array = c[2].map(func(x): return "ravendell_" + x)
+		if c[3] != "":
+			world.npc_manager.learn(c[3])
+		# onde a agenda põe cada um nessa hora (sem agenda, junto do primeiro)
+		var pontos: Array = []
+		for id in ids:
+			var b: Dictionary = world.quests.schedule_block(id, c[1])
+			pontos.append(b.points[0] if not b.is_empty() else Vector2.INF)
+		_check(cid + ": a agenda leva quem fala, e ficam juntos", not Vector2.INF in pontos and pontos[0].distance_to(pontos[-1]) <= 90.0, pontos)
+		if Vector2.INF in pontos:
+			continue
+		GameData.world_flags.erase("ouviu_" + cid)
+		var quem := _roda(cid, ids, c[1], pontos)
+		_check(cid + ": abre com as pessoas certas", igual(_ordena(quem), ids), quem)
+		_check(cid + ": fora da hora não abre", _roda(cid, ids, fposmod(c[1] + 12.0, 24.0), pontos) == [])
+		GameData.world_flags["ouviu_" + cid] = true
+		_check(cid + ": já ouvida não repete", _roda(cid, ids, c[1], pontos) == [])
+		GameData.world_flags.erase("ouviu_" + cid)
+		if cid == "cova_na_mesa":
+			world.npc_manager.learn("ivo_passagem")
+			_check(cid + ": sabendo da passagem, não abre", _roda(cid, ids, c[1], pontos) == [])
+			GameData.knows.erase("ivo_passagem")
+		if c[3] != "":
+			GameData.knows.erase(c[3])
+			_check(cid + ": sem saber " + c[3] + ", não abre", _roda(cid, ids, c[1], pontos) == [])
+		var outro: String = "espera_lisa" if c[0] != "espera_lisa" else "espera_nome"
+		world.quests.state(Q)["node"] = outro
+		_check(cid + ": em outra fase não abre", _roda(cid, ids, c[1], pontos) == [])
+
+# ─── As cinco descobertas ────────────────────────────────────────────────────
+func _descobertas() -> void:
+	await _comeca()
+	await _faz("pertences_morto")
+	for id in ["marcas_cova", "pao_ivo", "flor_cova"]:
+		if id == "flor_cova":
+			await _faz("gravar_nome")
+		var p := _ponto(id)
+		_check(id + ": existe", p != null)
+		if p == null:
+			continue
+		var onde := p.global_position
+		await _vai(onde + Vector2(0, 14), 0.8)
+		_check(id + ": fora de parede, casa e água", world.is_walkable(onde) and world.streamer.water_depth(onde) > 0.0, [onde, world.streamer.water_depth(onde)])
+		_check(id + ": dá para chegar a pé", await _chega_a_pe(onde), onde)
+		await _alcanca(p, str(p.spec.label))
+	await world.enter_building(_estalagem())
+	await _pausa(1.5)
+	for id in ["riscos_murk", "vela_ivo"]:
+		var p := _ponto(id)
+		_check(id + ": existe lá dentro", p != null and world.interior != null)
+		if p == null:
+			continue
+		await _alcanca(p, str(p.spec.label))
+	await world.exit_building()
+	await _pausa(1.0)
+
+# ─── Medida: falas soltas da cova em cumprimentos (-- --freq) ────────────────
+func _frequencia() -> void:
+	var textos := {}
+	for banco in ["greeting", "time_flavor"]:
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogue/bank_%s.json" % banco))
+		for e in d.entries:
+			if str(e.id).begins_with("cova"):
+				textos[str(e.text)] = str(e.id)
+	for pedra in ["pedra_nome_verdadeiro", "pedra_nome_inventado", "pedra_em_branco"]:
+		var no_: String = {"pedra_nome_verdadeiro": "espera_nome", "pedra_nome_inventado": "espera_inventado", "pedra_em_branco": "espera_lisa"}[pedra]
+		for caso in ["logo depois", "dias depois", "costume"]:
+			await _comeca()
+			GameData.world_flags[pedra] = true
+			await _goto(no_)
+			if caso == "costume":
+				await _goto("fim_lisa_ninguem" if no_ == "espera_lisa" else "fim_paz")
+			world.quests.state(Q)["node_since"] = QuestSystem.now_hours - (2.0 if caso == "logo depois" else 60.0)
+			var mgr: NpcManager = world.npc_manager
+			var gente: Array = mgr.living("ravendell").map(func(d): return _npc(d.id))
+			var total := 0
+			var da_cova := 0
+			var seguidas := 0
+			var mesma := 0
+			var ultima := ""
+			var do_npc := {}
+			seed(7)
+			mgr._bank()._rng.seed = 7
+			for rodada in 20:
+				gente.shuffle()
+				for i in 100:
+					var n: VillagerNpc = gente[i % gente.size()]
+					var t: String = mgr.bark_line(n)
+					total += 1
+					var achou := ""
+					for x in textos:
+						if x in t:
+							achou = x
+					if achou != "":
+						da_cova += 1
+						seguidas += int(ultima != "")
+						mesma += int(do_npc.get(n.def.id, "") == achou)
+					ultima = achou
+					do_npc[n.def.id] = achou
+			print("FREQ %s | %s | moradores %d | cova em 100: %.1f | cova logo após cova: %.1f | mesmo morador repete: %.1f" \
+				% [pedra, caso, gente.size(), da_cova * 100.0 / total, seguidas * 100.0 / total, mesma * 100.0 / total])
+
 # a dica do diário acompanha o que ele já descobriu, também depois de fechar a cova
 func _dica() -> String:
 	return world.quests.pensamento(Q, world.quests.current_node(Q))
@@ -543,6 +830,9 @@ func _dicas() -> void:
 			_check("dica %s: %s" % [escolha, passo[0]], _dica().begins_with(passo[1]), _dica())
 			_check("mapa %s: %s tem %d mancha(s)" % [escolha, passo[0], passo[2]], world.quests.search_areas(Q).size() == passo[2], world.quests.search_areas(Q))
 		_flag("tadeu_enganado")
+		if escolha != "nome":
+			_check("dica %s: sobra a da xícara" % escolha, _dica().begins_with("Puseram uma cadeira"), _dica())
+			world.npc_manager.learn("xicara_ivo_vista")
 		_check("dica %s: some quando não há mais o que achar" % escolha, _dica() == "", _dica())
 	for n in ["chega_nome", "chega_inventado", "chega_lisa"]:
 		await _comeca()

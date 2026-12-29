@@ -62,6 +62,10 @@ func _process(delta: float) -> void:
 	_sched_cache.clear()
 	_update_convos(TICK)
 	_update_notices()
+	# a hora vira e a flag muda sem aviso: quem está à vista se confere sozinho
+	get_tree().call_group("pontos_de_missao", "ve")
+	if world and is_instance_valid(world.interior):
+		world.interior._add_quest_interacts()
 
 func _update_clock() -> void:
 	var dn = world.get("day_night") if world else null
@@ -560,7 +564,7 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 			for f in (one.learn if one.learn is Array else [one.learn]):
 				npcs.learn(str(f), npc)
 		if one.get("world_flag") is Dictionary:
-			GameData.world_flags.merge(one.world_flag, true)
+			QuestRules.marca(one.world_flag)
 		for key in ["relation", "trust"]:
 			if one.get(key) is Dictionary and npcs and not st.is_empty():
 				for actor in one[key]:
@@ -1063,7 +1067,18 @@ static func _in_hours(e: Dictionary, h: float) -> bool:
 	var z := float(e.get("to", 24))
 	return (a <= z and h >= a and h < z) or (a > z and (h >= a or h < z))
 
+# O que a missão deixa no mundo (objeto, agenda, conversa, aviso): só com ela
+# ativa; com "while": "sempre", também depois do fim
+func _dura(qid: String, e: Dictionary) -> bool:
+	return status(qid) == "active" or status(qid) != "none" and str(e.get("while", "active")) == "sempre"
+
+# Todas as começadas, as ativas na frente: a agenda delas vale antes
+func _comecadas() -> Array:
+	return active_ids() + GameData.quests.keys().filter(func(q): return status(q) != "active")
+
 func _sched_live(qid: String, e: Dictionary, h: float) -> bool:
+	if not _dura(qid, e):
+		return false
 	if e.has("nodes") and not str(state(qid).get("node", "")) in e.nodes:
 		return false
 	return _in_hours(e, h)
@@ -1074,7 +1089,7 @@ func schedule_block(npc_id: String, h: float) -> Dictionary:
 	if _sched_cache.has(key):
 		return _sched_cache[key]
 	var out := {}
-	for qid in active_ids():
+	for qid in _comecadas():
 		for i in QuestDB.get_quest(qid).get("schedules", []).size():
 			var e: Dictionary = QuestDB.get_quest(qid).schedules[i]
 			if actor_id(qid, str(e.get("actor", ""))) != npc_id or not _sched_live(qid, e, h):
@@ -1111,7 +1126,7 @@ func _make_block(qid: String, i: int, e: Dictionary, npc_id: String) -> Dictiona
 
 func scheduled_ids(h: float) -> Array:
 	var out: Array = []
-	for qid in active_ids():
+	for qid in _comecadas():
 		for e in QuestDB.get_quest(qid).get("schedules", []):
 			if bool(e.get("away", false)) or not _sched_live(qid, e, h):
 				continue
@@ -1126,7 +1141,7 @@ func _update_convos(dt: float) -> void:
 	if npcs == null or player == null:
 		return
 	var h := fmod(now_hours, 24.0)
-	for qid in active_ids():
+	for qid in _comecadas():
 		var q := QuestDB.get_quest(qid)
 		for e in q.get("schedules", []):
 			var cid := str(e.get("convo", ""))
@@ -1203,7 +1218,7 @@ func _update_notices() -> void:
 	if player == null:
 		return
 	var h := fmod(now_hours, 24.0)
-	for qid in active_ids():
+	for qid in _comecadas():
 		var st := state(qid)
 		var list: Array = QuestDB.get_quest(qid).get("notices", [])
 		for i in list.size():
@@ -1238,9 +1253,9 @@ func building_of_spec(qid: String, spec: Dictionary) -> String:
 
 func interacts_in(bid: String) -> Array:
 	var out: Array = []
-	for qid in active_ids():
+	for qid in GameData.quests:
 		var list: Array = state(qid).get("interacts", [])
 		for i in list.size():
-			if str(list[i].get("bid", "")) == bid:
+			if str(list[i].get("bid", "")) == bid and _dura(qid, list[i]):
 				out.append([qid, i])
 	return out

@@ -1,6 +1,6 @@
 {
  "intent": "npc_chat",
- "count": 132,
+ "count": 156,
  "entries": [
   {
    "id": "chat_0001",
@@ -4942,6 +4942,492 @@
     }
    ],
    "weight": 1
+  },
+  {
+   "id": "cova_npc__001",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell"
+   },
+   "weight": 1,
+   "with": {
+    "village": "ravendell"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "A cova do Gris continua aberta."
+    },
+    {
+     "who": "b",
+     "text": "Aberta e varrida. Nunca vi buraco tão limpo."
+    }
+   ],
+   "conditions": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cova_npc__002",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell"
+   },
+   "weight": 1,
+   "with": {
+    "village": "ravendell"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "A Ashel ainda está com o moço na mesa?"
+    },
+    {
+     "who": "b",
+     "text": "Está. Jantou de pé, na porta."
+    }
+   ],
+   "conditions": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cova_npc__003",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell"
+   },
+   "weight": 1,
+   "with": {
+    "village": "ravendell"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Passou pela cova hoje?"
+    },
+    {
+     "who": "b",
+     "text": "Passei olhando os corvos. Eles olham para ela."
+    }
+   ],
+   "conditions": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cova_npc__004",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell",
+    "npc_id": "ravendell_villager_06_lumira"
+   },
+   "weight": 1,
+   "with": {
+    "npc_id": "ravendell_villager_21_umbra"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Cova pronta e ninguém desce. Azeda o caldo."
+    },
+    {
+     "who": "b",
+     "text": "O leite não azedou ainda. Estou de olho."
+    }
+   ],
+   "conditions": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cova_npc__005",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell",
+    "npc_id": "ravendell_villager_16_vesna"
+   },
+   "weight": 1,
+   "with": {
+    "npc_id": "ravendell_villager_13_soot"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Meu corvo foi lá e não sentou."
+    },
+    {
+     "who": "b",
+     "text": "Nem eu sentava. E eu nem voo."
+    }
+   ],
+   "conditions": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cova_npc__006",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell",
+    "chance": 0.5,
+    "phase": [
+     "day",
+     "dusk"
+    ]
+   },
+   "weight": 1,
+   "with": {
+    "village": "ravendell"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Você acha que ele queria o nome ali?"
+    },
+    {
+     "who": "b",
+     "text": "Se não queria, tirasse da gola."
+    }
+   ],
+   "conditions": {
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    }
+   }
+  },
+  {
+   "id": "cova_npc__007",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell",
+    "chance": 0.5,
+    "phase": [
+     "day",
+     "dusk"
+    ]
+   },
+   "weight": 1,
+   "with": {
+    "village": "ravendell"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Aquele de fora deu nome ao morto."
+    },
+    {
+     "who": "b",
+     "text": "Deu. Podia ter perguntado se a gente gostava."
+    }
+   ],
+   "conditions": {
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "not_world_flag": {
+     "pedra_dois_nomes": true
+    }
+   }
+  },
+  {
+   "id": "cova_npc__008",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell",
+    "chance": 0.5,
+    "phase": [
+     "day",
+     "dusk"
+    ]
+   },
+   "weight": 1,
+   "with": {
+    "village": "ravendell"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Cobriu e não riscou. Que gente."
+    },
+    {
+     "who": "b",
+     "text": "Vai ver sabia menos que nós. Ou mais."
+    }
+   ],
+   "conditions": {
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    }
+   }
+  },
+  {
+   "id": "cova_npc__009",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell",
+    "npc_id": "ravendell_villager_19_kerrin"
+   },
+   "weight": 1,
+   "with": {
+    "npc_id": "ravendell_villager_14_cinzia"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Ponho o nome na gola de quem está vivo?"
+    },
+    {
+     "who": "b",
+     "text": "Põe. Só não mostra para a pessoa."
+    }
+   ],
+   "conditions": {
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    }
+   }
+  },
+  {
+   "id": "cova_npc__010",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell",
+    "npc_id": "ravendell_villager_02_noct"
+   },
+   "weight": 1,
+   "with": {
+    "npc_id": "ravendell_villager_15_eron"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Seu Amaro já tem três ofícios."
+    },
+    {
+     "who": "b",
+     "text": "Homem trabalhador. Morreu disso."
+    }
+   ],
+   "conditions": {
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "not_world_flag": {
+     "pedra_dois_nomes": true
+    }
+   }
+  },
+  {
+   "id": "cova_npc__011",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "ravendell",
+    "npc_id": "ravendell_farmer_26_torvin"
+   },
+   "weight": 1,
+   "with": {
+    "npc_id": "ravendell_farmer_27_ilda"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "O poço fica longe, mulher."
+    },
+    {
+     "who": "b",
+     "text": "Longe e com nome. Vamos."
+    }
+   ],
+   "conditions": {
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    }
+   }
+  },
+  {
+   "id": "cova_npc__012",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "brasa",
+    "chance": 0.5
+   },
+   "weight": 1,
+   "with": {
+    "village": "brasa"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Em Ravendell enterraram um balseiro."
+    },
+    {
+     "who": "b",
+     "text": "Balseiro? Lá nem tem rio."
+    },
+    {
+     "who": "a",
+     "text": "Por isso mesmo. Veio a pé, ainda molhado."
+    }
+   ],
+   "conditions": {
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 48
+    }
+   }
+  },
+  {
+   "id": "cova_npc__013",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "brasa",
+    "chance": 0.5
+   },
+   "weight": 1,
+   "with": {
+    "village": "brasa"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Morreu um tal Amaro em Ravendell. Rico."
+    },
+    {
+     "who": "b",
+     "text": "Rico como?"
+    },
+    {
+     "who": "a",
+     "text": "Pedra com sobrenome, homem. Já tem primo arrumando a mala."
+    }
+   ],
+   "conditions": {
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 48
+    },
+    "not_world_flag": {
+     "pedra_dois_nomes": true
+    }
+   }
+  },
+  {
+   "id": "cova_npc__014",
+   "intent": "npc_chat",
+   "tags": {
+    "village": "brasa",
+    "chance": 0.5
+   },
+   "weight": 1,
+   "with": {
+    "village": "brasa"
+   },
+   "lines": [
+    {
+     "who": "a",
+     "text": "Os cinzentos puseram uma pedra sem nada."
+    },
+    {
+     "who": "b",
+     "text": "De quem é?"
+    },
+    {
+     "who": "a",
+     "text": "De quem ainda não morreu. Estão guardando lugar."
+    }
+   ],
+   "conditions": {
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 48
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    }
+   }
   }
  ]
 }

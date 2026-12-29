@@ -70,6 +70,15 @@ static func status(qid: String) -> String:
 static func node(qid: String) -> String:
 	return str(state(qid).get("node", ""))
 
+# Marca do mundo com o dia em que ligou (world_flags "dias"), para "flag_dias_min"
+static func marca(flags: Dictionary) -> void:
+	var dias: Dictionary = GameData.world_flags.get("dias", {})
+	for f in flags:      # só a primeira vez que liga conta
+		if not GameData.world_flags.has(f):
+			dias[f] = int(QuestSystem.now_hours / 24.0)
+	GameData.world_flags.merge(flags, true)
+	GameData.world_flags["dias"] = dias
+
 static func node_hours(qid: String) -> float:
 	var st := state(qid)
 	return QuestSystem.now_hours - float(st.get("node_since", QuestSystem.now_hours)) if not st.is_empty() else 0.0

@@ -71,6 +71,12 @@ static func _one(key: String, want, env: Dictionary) -> bool:
 			return _flags_match(want, env.get("world_flags", {}))
 		"not_world_flag":
 			return not want is Dictionary or (want as Dictionary).is_empty() or not _flags_any(want, env.get("world_flags", {}))
+		"flag_dias_min":   # {"marca": n}: ligada há n dias de jogo ou mais (sem dia anotado, é antiga)
+			var wf: Dictionary = env.get("world_flags", {})
+			for f in want:
+				if not wf.has(f) or int(env.get("today", 0)) - int(wf.get("dias", {}).get(f, -9999)) < int(want[f]):
+					return false
+			return true
 		"chance":
 			return randf() < float(want)
 		"player_hp_below":

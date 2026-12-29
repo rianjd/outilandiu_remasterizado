@@ -1,6 +1,6 @@
 {
  "intent": "time_flavor",
- "count": 8,
+ "count": 67,
  "entries": [
   {
    "id": "time_63ae4aa97f",
@@ -101,6 +101,1210 @@
     "shrug",
     "look_around"
    ]
+  },
+  {
+   "id": "cova_time_001",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_21_umbra",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Ivo, está na pedra. Li duas vezes. Minha vista não é de graça."
+  },
+  {
+   "id": "cova_time_002",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_13_soot",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Do telhado não se lê. Não subo tanto. Mas me disseram: Ivo."
+  },
+  {
+   "id": "cova_time_003",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_19_kerrin",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Tinha nome na gola. Vou olhar as golas que eu costurei."
+  },
+  {
+   "id": "cova_time_004",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_merchant_09_sable",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Trouxa com dono escrito eu não compro. Pena, o casaco era bom."
+  },
+  {
+   "id": "cova_time_005",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_guard_20_hollis",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Cheguei para uma semana. Se eu morrer aqui, a minha gola está em branco."
+  },
+  {
+   "id": "cova_time_006",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_14_cinzia",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Agora costuro o nome por dentro. Antes de a pessoa precisar. Fica feio? Fica."
+  },
+  {
+   "id": "cova_time_007",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_16_vesna",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Um corvo aprendeu. Fica na árvore repetindo 'Ivo'. Ensinado não foi."
+  },
+  {
+   "id": "cova_time_008",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_blacksmith_08_varn",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Me pediram plaquinha com nome para chaveiro. Três! Antes queriam só tranca."
+  },
+  {
+   "id": "cova_time_009",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_guard_22_moren",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "De noite passo a lanterna na pedra. Não sei quando comecei."
+  },
+  {
+   "id": "cova_time_010",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_farmer_28_aldo",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Deixo a carroça no Ivo e sigo a pé. 'No Ivo.' Todo mundo já sabe onde é."
+  },
+  {
+   "id": "cova_time_011",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_21_umbra",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Depois da pedra do Ivo, vire. Ensino caminho assim agora."
+  },
+  {
+   "id": "cova_time_012",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_17_dusko",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "O menino perguntou quem é Ivo. Falei que é de fora. Ele disse que de fora sou eu também."
+  },
+  {
+   "id": "cova_time_013",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_21_umbra",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Amaro. Tive um primo Amaro. Não era esse, que o meu devia dinheiro."
+  },
+  {
+   "id": "cova_time_014",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_merchant_09_sable",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Amaro da Estrada... De que estrada? Todas dão aqui."
+  },
+  {
+   "id": "cova_time_015",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_13_soot",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Falei 'Amaro' alto na chaminé para decorar. Voltou Amaro."
+  },
+  {
+   "id": "cova_time_016",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_19_kerrin",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Perguntei que altura tinha o Amaro. A altura sei. O Amaro, não."
+  },
+  {
+   "id": "cova_time_017",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_guard_24_gloomis",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "A coruja não responde quando digo Amaro. Ela não responde a nada, mas enfim."
+  },
+  {
+   "id": "cova_time_018",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_06_lumira",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Fiz um caldo e chamei de Amaro. Caldo sem nome ninguém pede."
+  },
+  {
+   "id": "cova_time_019",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_guard_20_hollis",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Um carroceiro perguntou quem era Amaro. Contei a do Eron, a do burro."
+  },
+  {
+   "id": "cova_time_020",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_23_selena",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Acendi uma para o Amaro. Queimou torta. Deve ser o pavio."
+  },
+  {
+   "id": "cova_time_021",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_farmer_28_aldo",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "not_world_flag": {
+     "pedra_dois_nomes": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Amaro já é lugar. 'Te espero no Amaro.'"
+  },
+  {
+   "id": "cova_time_022",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_14_cinzia",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "not_world_flag": {
+     "pedra_dois_nomes": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Encomendaram uma mortalha 'igual à do Amaro'. Era um lençol velho."
+  },
+  {
+   "id": "cova_time_023",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_blacksmith_08_varn",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "not_world_flag": {
+     "pedra_dois_nomes": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "O Eron diz que o Amaro foi ferrador. Aqui ferrador sou eu. Não gostei."
+  },
+  {
+   "id": "cova_time_024",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_13_soot",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Lisa. Vou dar a volta. Não é medo, é caminho comprido que eu gosto."
+  },
+  {
+   "id": "cova_time_025",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_merchant_09_sable",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Pedra sem letra, sem dono. Se não tem dono, quanto vale? Perguntei por perguntar."
+  },
+  {
+   "id": "cova_time_026",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_blacksmith_08_varn",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Três portas pedindo tranca desde cedo. Por causa de uma pedra!"
+  },
+  {
+   "id": "cova_time_027",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_19_kerrin",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Sonhei com altura e largura, sem nome em cima. Acordei contando."
+  },
+  {
+   "id": "cova_time_028",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_18_morena",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Meu menino deu nome a ele: Tio Liso. Mandei parar. Ele disse: então qual é?"
+  },
+  {
+   "id": "cova_time_029",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_21_umbra",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "O menor do lenhador deixou mel na pedra. Chama de Tio Liso. Cobrei o mel da mãe."
+  },
+  {
+   "id": "cova_time_030",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_farmer_27_ilda",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "A gente vai pelo poço. O Aldo reclama das beterrabas, que pesam."
+  },
+  {
+   "id": "cova_time_031",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_guard_24_gloomis",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Fechei o portão e contei quem ficou dentro. Deu um a mais. Contei errado. Contei?"
+  },
+  {
+   "id": "cova_time_032",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_farmer_28_aldo",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Pela Lisa é mais curto. Vou escondido da minha gente."
+  },
+  {
+   "id": "cova_time_033",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_18_morena",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Tio Liso, Tio Liso. Já digo eu também. Que vergonha."
+  },
+  {
+   "id": "cova_time_034",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_farmer_26_torvin",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Beterraba. E o caminho do poço. Acostumei."
+  },
+  {
+   "id": "cova_time_035",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_guard_20_hollis",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Perguntam onde é Tio Liso e eu aponto. Oito anos aqui e aprendo com criança."
+  },
+  {
+   "id": "cova_time_036",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_03_gris",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Você! Dormi até o sino. Há quanto tempo não tocava sino na minha orelha."
+  },
+  {
+   "id": "cova_time_037",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_03_gris",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Senta, tem banco. Dormi bem. Quem me deu o sono foi você, pronto."
+  },
+  {
+   "id": "cova_time_038",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_03_gris",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Cavo de dia e largo a pá de noite. Novidade para mim."
+  },
+  {
+   "id": "cova_time_039",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_03_gris",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Compadre do Amaro! Dormi. Sonhei que ele reclamava da letra."
+  },
+  {
+   "id": "cova_time_040",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_03_gris",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "not_world_flag": {
+     "pedra_dois_nomes": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Se for dar nome a mais alguém, avise antes. Quero escolher a pedra."
+  },
+  {
+   "id": "cova_time_041",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_03_gris",
+    "chance": 0.5,
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "quest_node_hours_max": {
+     "pedra_em_branco_nova": 24
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Cuidado onde pisa. Varri agora."
+  },
+  {
+   "id": "cova_time_042",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_03_gris",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Você passa e não olha. Eu olho por dois, não se incomode."
+  },
+  {
+   "id": "cova_time_043",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_03_gris",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Bocejo? Não bocejei. É a boca que abre."
+  },
+  {
+   "id": "cova_time_044",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_innkeeper_05_murk",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Nome. Antes do preço, agora é o nome. Anoto no livro, não na mesa."
+  },
+  {
+   "id": "cova_time_045",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_innkeeper_05_murk",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "not_world_flag": {
+     "pedra_dois_nomes": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Nome. Pode inventar, só diga o mesmo de manhã."
+  },
+  {
+   "id": "cova_time_046",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_innkeeper_05_murk",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Nome eu não pergunto. Antes era descuido. Agora é de propósito."
+  },
+  {
+   "id": "cova_time_047",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_healer_07_ashel",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Primeiro o nome, depois onde dói. Demora mais. Que demore!"
+  },
+  {
+   "id": "cova_time_048",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_farmer_28_aldo",
+    "chance": 0.5,
+    "quest_ending": {
+     "pedra_em_branco_nova": [
+      "fim_paz"
+     ]
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Tem um nó de corda na pedra do Ivo. Ninguém mexe. Nem o bezerro."
+  },
+  {
+   "id": "cova_time_049",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_12_nula",
+    "chance": 0.5,
+    "quest_ending": {
+     "pedra_em_branco_nova": [
+      "fim_paz"
+     ]
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "O homem do nó me olhou pintar. Pediu um menino. Não soube descrever até o fim."
+  },
+  {
+   "id": "cova_time_050",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_21_umbra",
+    "chance": 0.5,
+    "quest_ending": {
+     "pedra_em_branco_nova": [
+      "fim_corrido"
+     ]
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Bater num homem em cima de cova. O leite desse dia eu joguei fora."
+  },
+  {
+   "id": "cova_time_051",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_02_noct",
+    "chance": 0.5,
+    "quest_ending": {
+     "pedra_em_branco_nova": [
+      "fim_corrido"
+     ]
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Costela se mede igual a tábua. Aquele homem saiu torto daqui."
+  },
+  {
+   "id": "cova_time_052",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_blacksmith_08_varn",
+    "chance": 0.5,
+    "quest_ending": {
+     "pedra_em_branco_nova": [
+      "fim_quebrada"
+     ]
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Partiram pedra de noite. Cadeado em pedra ninguém me ensinou."
+  },
+  {
+   "id": "cova_time_053",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_guard_10_morna",
+    "chance": 0.5,
+    "quest_ending": {
+     "pedra_em_branco_nova": [
+      "fim_quebrada"
+     ]
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Ouvi a pedra partir. Achei que era sonho, que eu nunca tenho."
+  },
+  {
+   "id": "cova_time_054",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_guard_20_hollis",
+    "chance": 0.5,
+    "quest_ending": {
+     "pedra_em_branco_nova": [
+      "fim_longe"
+     ]
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Carroceiro diz que um homem chama um balseiro no porto. Aqui o balseiro não responde também."
+  },
+  {
+   "id": "cova_time_055",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_14_cinzia",
+    "chance": 0.5,
+    "quest_ending": {
+     "pedra_em_branco_nova": [
+      "fim_irma_sabe"
+     ]
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "A moça cose melhor que eu. A gola dela não desmancha nem puxando."
+  },
+  {
+   "id": "cova_time_056",
+   "intent": "time_flavor",
+   "tags": {
+    "npc_id": "ravendell_villager_21_umbra",
+    "chance": 0.5,
+    "quest_ending": {
+     "pedra_em_branco_nova": [
+      "fim_irma_segue"
+     ]
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "A moça pediu água e perguntou. Dei a água."
+  },
+  {
+   "id": "cova_time_057",
+   "intent": "time_flavor",
+   "tags": {
+    "village": "brasa",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 48
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Carroceiro diz que um afogado andou até Ravendell e disse o nome."
+  },
+  {
+   "id": "cova_time_058",
+   "intent": "time_flavor",
+   "tags": {
+    "village": "brasa",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_nome_inventado": true
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 48
+    },
+    "not_world_flag": {
+     "pedra_dois_nomes": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Sabe o Amaro da Estrada? Nem eu. Dizem que deixou mula."
+  },
+  {
+   "id": "cova_time_059",
+   "intent": "time_flavor",
+   "tags": {
+    "village": "brasa",
+    "chance": 0.5,
+    "quest": {
+     "pedra_em_branco_nova": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "pedra_em_branco": true
+    },
+    "quest_node_hours_min": {
+     "pedra_em_branco_nova": 48
+    },
+    "not_world_flag": {
+     "pedra_nome_verdadeiro": true
+    },
+    "relation": "stranger"
+   },
+   "weight": 1,
+   "actions": [],
+   "text": "Dizem que em Ravendell tem cova ocupada e pedra vaga. Eu não passo lá."
   }
  ]
 }

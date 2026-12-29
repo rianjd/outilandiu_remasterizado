@@ -22,6 +22,7 @@ var _brilho: Sprite2D      # o "olhe aqui" raro de peça de chão ainda não usa
 
 func _ready() -> void:
 	add_to_group("interactables")
+	add_to_group("pontos_de_missao")
 	_spr = Sprite2D.new()
 	_spr.offset = Vector2(0, -8)
 	add_child(_spr)
@@ -32,6 +33,13 @@ func _ready() -> void:
 # "when" no ponto: as condições das falas; enquanto não passa, ele não está ali
 func _vale() -> bool:
 	return qs == null or DialogueRules.check(spec.get("when", {}), qs.env_for(qid))
+
+# desenhado agora: já usado, ou a condição dele passa
+func aparece() -> bool:
+	return done() or _vale()
+
+func ve() -> void:
+	_spr.visible = aparece()
 
 func done() -> bool:
 	return bool(spec.get("done", false))
@@ -53,7 +61,7 @@ func _refresh() -> void:
 		_spr.centered = false
 		_spr.offset = Vector2(-int(_spr.texture.get_width() / 2.0), 4 - _spr.texture.get_height())
 		Drops.deita(self, _spr, path.begins_with(ItemConfig.CHAO))
-	_spr.visible = done() or _vale()
+	ve()
 	_liga_brilho(not done() and path.begins_with(ItemConfig.CHAO) and _spr.texture != null)
 	var solid := bool(spec.get("solid_after", spec.get("solid", false)) if done() else spec.get("solid", false))
 	if solid and _body == null:

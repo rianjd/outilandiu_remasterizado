@@ -256,9 +256,9 @@ func _exit_tree() -> void:
 		manager.world.nav.register(manager.player.nav_body)
 
 # Objetos de missão desta construção: cada um no seu "spot" (sem spot, o
-# ponto padrão ""); vários no mesmo ponto ficam lado a lado. Roda ao entrar e
-# sempre que a missão põe/tira objetos (QuestSystem._keep_interacts), então o
-# que aparece com o jogador já aqui dentro surge na hora.
+# ponto padrão ""); os que aparecem juntos no mesmo ponto ficam lado a lado.
+# Roda ao entrar, quando a missão põe objetos e a cada tique dela
+# (QuestSystem._process): o que entra, sai ou troca com a hora muda na hora.
 var _qi := {}     # "qid:índice" -> QuestInteract
 
 func _add_quest_interacts() -> void:
@@ -266,21 +266,29 @@ func _add_quest_interacts() -> void:
 	if qs == null:
 		return
 	var used := {}
+	var ficam := {}
 	for item in qs.interacts_in(str(building.get("id", ""))):
 		var spec: Dictionary = qs.state(item[0]).interacts[item[1]]
 		var spot := str(spec.get("spot", ""))
-		var k: int = used.get(spot, 0)
-		used[spot] = k + 1
 		var key := "%s:%d" % [item[0], item[1]]
-		if _qi.has(key) and is_instance_valid(_qi[key]):
-			continue
-		var n := QuestInteract.new()
-		n.qs = qs
-		n.qid = item[0]
-		n.spec = spec
-		add_child(n)
+		ficam[key] = true
+		var n = _qi.get(key)
+		if not is_instance_valid(n):
+			n = QuestInteract.new()
+			n.qs = qs
+			n.qid = item[0]
+			n.spec = spec
+			add_child(n)
+			_qi[key] = n
+		var k: int = used.get(spot, 0)
 		n.global_position = spot_pos(spot) + Vector2(28.0 * k, 0)   # só depois de estar na árvore
-		_qi[key] = n
+		if n.aparece():
+			used[spot] = k + 1
+	for key in _qi.keys():
+		if not ficam.has(key):
+			if is_instance_valid(_qi[key]):
+				_qi[key].queue_free()
+			_qi.erase(key)
 
 func _process(delta: float) -> void:
 	if manager == null:

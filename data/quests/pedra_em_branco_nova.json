@@ -5,10 +5,26 @@
  "substitui": "pedra_em_branco",
  "summary": "Uma cova aberta na beira de Ravendell e uma pedra sem nada escrito. Os cinzentos não deitam ninguém debaixo dela. Quem era?",
  "sobre": [
-  "familia"
+  "morto",
+  "enterro"
  ],
  "start_node": "cova",
- "places": {"cova": {"at": "ravendell", "off": [-900, -240]}, "estrada": {"at": "ravendell", "off": [-1330, 520]}},
+ "places": {
+  "cova": {
+   "at": "ravendell",
+   "off": [
+    -900,
+    -240
+   ]
+  },
+  "estrada": {
+   "at": "ravendell",
+   "off": [
+    -1330,
+    520
+   ]
+  }
+ },
  "actors": {
   "coveiro": {
    "npc": "ravendell_villager_03_gris",
@@ -34,6 +50,46 @@
    "npc": "visit_tadeu_cova",
    "label": "o homem do fogo",
    "essential": true
+  },
+  "bruma": {
+   "npc": "ravendell_villager_04_bruma",
+   "label": "a carpideira",
+   "essential": false
+  },
+  "noct": {
+   "npc": "ravendell_villager_02_noct",
+   "label": "o marceneiro",
+   "essential": false
+  },
+  "morna": {
+   "npc": "ravendell_guard_10_morna",
+   "label": "a guarda",
+   "essential": false
+  },
+  "riven": {
+   "npc": "ravendell_guard_11_riven",
+   "label": "o guarda",
+   "essential": false
+  },
+  "nula": {
+   "npc": "ravendell_villager_12_nula",
+   "label": "a pintora",
+   "essential": false
+  },
+  "eron": {
+   "npc": "ravendell_villager_15_eron",
+   "label": "o contador",
+   "essential": false
+  },
+  "torvin": {
+   "npc": "ravendell_farmer_26_torvin",
+   "label": "o lavrador",
+   "essential": false
+  },
+  "ilda": {
+   "npc": "ravendell_farmer_27_ilda",
+   "label": "a lavradora",
+   "essential": false
   }
  },
  "triggers": [
@@ -74,6 +130,36 @@
    "id": "tadeu_menino",
    "title": "O homem do fogo",
    "text": "Tadeu Farias procura o balseiro que levava o filho dele, Nico."
+  },
+  {
+   "id": "xicara_ivo_vista",
+   "title": "A xícara do morto",
+   "text": "Puseram uma cadeira e um chá para o morto na estalagem, e de manhã a xícara não estava como um chá de ontem."
+  },
+  {
+   "id": "ivo_marcas",
+   "title": "Pés na terra",
+   "text": "Pés descalços iam da rua até a beira da cova, muitas vezes, e paravam no mesmo lugar."
+  },
+  {
+   "id": "ivo_pao",
+   "title": "O meio pão",
+   "text": "O meio pão do morto estava num pano limpo, por cima de tudo."
+  },
+  {
+   "id": "ivo_riscos",
+   "title": "A beira da mesa",
+   "text": "Riscos em grupos de cinco por baixo da mesa da estalagem. Os últimos são novos."
+  },
+  {
+   "id": "ivo_vela",
+   "title": "A cera",
+   "text": "No quarto do fundo, a vela queimou até o pires, e a cera correu toda para o lado da porta."
+  },
+  {
+   "id": "ivo_flor",
+   "title": "Uma muda",
+   "text": "Ao pé da pedra apareceu uma muda com raiz, a terra apertada com o dedo."
   }
  ],
  "nodes": {
@@ -82,7 +168,19 @@
    "text": "Cova aberta, pá encostada, pedra lisa. Ao lado, a trouxa de alguém, amarrada com um cuidado que não era o dele.",
    "done_text": "Mexi nas coisas de um morto que não conheci.",
    "pensamentos": [
-    {"when": {"not_knows": ["ivo_nome"]}, "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.", "onde": [{"target": "pertences_morto"}]}
+    {
+     "when": {
+      "not_knows": [
+       "ivo_nome"
+      ]
+     },
+     "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.",
+     "onde": [
+      {
+       "target": "pertences_morto"
+      }
+     ]
+    }
    ],
    "on_enter": {
     "interact": [
@@ -203,6 +301,60 @@
         "pedra_em_branco": true
        }
       }
+     },
+     {
+      "id": "marcas_cova",
+      "label": "Olhar o chão em volta",
+      "think": "Pé descalço na terra solta. Ida por cima de ida, da rua até a beira. Todas param no mesmo lugar.",
+      "at": "ravendell",
+      "off": [
+       -854,
+       -236
+      ],
+      "while": "sempre",
+      "effects": {
+       "learn": "ivo_marcas"
+      }
+     },
+     {
+      "id": "pao_ivo",
+      "label": "Olhar o meio pão",
+      "think": "Num pano limpo, por cima de tudo, as pontas dobradas. A outra metade se comeu sem pano.",
+      "at": "ravendell",
+      "off": [
+       -962,
+       -230
+      ],
+      "when": {
+       "knows": [
+        "ivo_nome"
+       ]
+      },
+      "effects": {
+       "learn": "ivo_pao"
+      }
+     },
+     {
+      "id": "riscos_murk",
+      "label": "Passar o dedo sob a mesa",
+      "think": "Riscos de unha por baixo da borda, onde a mão descansa. Grupos de cinco, gastos. Depois um grupo novo, sem fechar.",
+      "building": "work:estalajadeiro",
+      "spot": "seat",
+      "time": 1.2,
+      "effects": {
+       "learn": "ivo_riscos"
+      }
+     },
+     {
+      "id": "vela_ivo",
+      "label": "Olhar o pires da vela",
+      "think": "Queimou até o fim. A cera correu toda para o lado da porta: ele dormiu com uma fresta. Ou não dormiu.",
+      "building": "work:estalajadeiro",
+      "spot": "bed",
+      "time": 1.2,
+      "effects": {
+       "learn": "ivo_vela"
+      }
      }
     ]
    },
@@ -277,11 +429,97 @@
    "text": "Ivo Sarmento, costurado onde ninguém olha. Pagou até o fim da linha e desceu antes. A pedra continua lisa.",
    "done_text": "Sabia um nome que não estava na pedra.",
    "pensamentos": [
-    {"when": {"knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.", "onde": [{"place": "cova"}]},
-    {"when": {"knows": ["ivo_carta"], "not_knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.", "onde": [{"place": "estrada", "radius": 320}]},
-    {"when": {"knows": ["ivo_palmas"], "not_knows": ["ivo_carta", "tadeu_menino"]}, "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.", "onde": [{"target": "carta_ivo"}]},
-    {"when": {"not_knows": ["ivo_nome", "ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.", "onde": [{"target": "pertences_morto"}]},
-    {"when": {"not_knows": ["ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.", "onde": [{"target": "corpo_ivo"}, {"target": "carta_ivo"}]}
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.",
+     "onde": [
+      {
+       "place": "cova"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.",
+     "onde": [
+      {
+       "place": "estrada",
+       "radius": 320
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_palmas"
+      ],
+      "not_knows": [
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.",
+     "onde": [
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "ivo_nome",
+       "ivo_palmas",
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.",
+     "onde": [
+      {
+       "target": "pertences_morto"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "ivo_palmas",
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    }
    ],
    "on_enter": {
     "interact": [
@@ -385,11 +623,110 @@
    "text": "A pedra diz Ivo Sarmento. Desceram o moço antes de escurecer. Dá para ler sem sair da estrada.",
    "done_text": "A pedra ficou com o nome dele.",
    "pensamentos": [
-    {"when": {"knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.", "onde": [{"place": "cova"}]},
-    {"when": {"knows": ["ivo_carta"], "not_knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.", "onde": [{"place": "estrada", "radius": 320}]},
-    {"when": {"knows": ["ivo_palmas"], "not_knows": ["ivo_carta", "tadeu_menino"]}, "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.", "onde": [{"target": "carta_ivo"}]},
-    {"when": {"not_knows": ["ivo_nome", "ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.", "onde": [{"target": "pertences_morto"}]},
-    {"when": {"not_knows": ["ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.", "onde": [{"target": "corpo_ivo"}, {"target": "carta_ivo"}]}
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.",
+     "onde": [
+      {
+       "place": "cova"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.",
+     "onde": [
+      {
+       "place": "estrada",
+       "radius": 320
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_palmas"
+      ],
+      "not_knows": [
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.",
+     "onde": [
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "ivo_nome",
+       "ivo_palmas",
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.",
+     "onde": [
+      {
+       "target": "pertences_morto"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "ivo_palmas",
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "xicara_ivo_vista"
+      ]
+     },
+     "text": "Puseram uma cadeira e um chá para o morto na estalagem. De manhã quero ver como a xícara amanheceu.",
+     "onde": [
+      {
+       "target": "xicara_ivo"
+      }
+     ]
+    }
    ],
    "objectives": [
     {
@@ -442,14 +779,123 @@
      },
      "to": "chega_nome"
     }
-   ]
+   ],
+   "on_enter": {
+    "interact": [
+     {
+      "id": "xicara_ivo_noite",
+      "label": "Olhar a mesa posta",
+      "think": "Uma cadeira puxada e um chá servido. O vapor sobe reto. Ninguém na mesa olha para aquele lado.",
+      "building": "work:estalajadeiro",
+      "spot": "xicara",
+      "icon": "caneca",
+      "once": false,
+      "time": 1.2,
+      "when": {
+       "hour_min": 19
+      }
+     },
+     {
+      "id": "xicara_ivo",
+      "label": "Olhar a xícara do morto",
+      "think": "Vazia. Peguei: morna na mão. Chá servido de noite não amanhece morno.",
+      "building": "work:estalajadeiro",
+      "spot": "xicara",
+      "icon": "caneca",
+      "once": false,
+      "time": 1.2,
+      "when": {
+       "hour_max": 12,
+       "not_tag": [
+        "interact:monolito_fluxo"
+       ],
+       "not_flag_dias_min": {
+        "tadeu_paz": 1
+       }
+      },
+      "effects": {
+       "learn": "xicara_ivo_vista"
+      }
+     },
+     {
+      "id": "xicara_ivo_pedra",
+      "label": "Segurar a xícara",
+      "think": "Vazia e morna. Conheço esse morno. É o da pedra no fundo da mina, em Brasa: entra pela palma do mesmo jeito.",
+      "building": "work:estalajadeiro",
+      "spot": "xicara",
+      "icon": "caneca",
+      "once": false,
+      "time": 1.2,
+      "when": {
+       "hour_max": 12,
+       "tag": [
+        "interact:monolito_fluxo"
+       ],
+       "world_flag": {
+        "pedra_nome_verdadeiro": true
+       },
+       "not_flag_dias_min": {
+        "tadeu_paz": 1
+       }
+      },
+      "effects": {
+       "learn": "xicara_ivo_vista"
+      }
+     },
+     {
+      "id": "xicara_ivo_paz",
+      "label": "Olhar a xícara do morto",
+      "think": "Cheia, fria, com uma pele em cima. É um chá de ontem. Só isso.",
+      "building": "work:estalajadeiro",
+      "spot": "xicara",
+      "icon": "caneca",
+      "once": false,
+      "time": 1.2,
+      "when": {
+       "hour_max": 12,
+       "world_flag": {
+        "tadeu_paz": true
+       },
+       "flag_dias_min": {
+        "tadeu_paz": 1
+       }
+      },
+      "effects": {
+       "learn": "xicara_ivo_vista"
+      },
+      "while": "sempre"
+     },
+     {
+      "id": "flor_cova",
+      "label": "Olhar o pé da pedra",
+      "think": "Uma muda pequena, com raiz, a terra apertada com o dedo. Quando cobriram a cova não tinha.",
+      "at": "ravendell",
+      "off": [
+       -866,
+       -290
+      ],
+      "while": "sempre",
+      "effects": {
+       "learn": "ivo_flor"
+      }
+     }
+    ]
+   }
   },
   "chega_nome": {
    "title": "Alguém leu a pedra",
    "text": "Tem um homem sentado na beira da cova do Ivo. O coveiro está segurando o próprio braço.",
    "done_text": "O homem do fogo leu a pedra e veio cobrar de quem deitou o moço.",
    "pensamentos": [
-    {"when": {}, "text": "O coveiro está ferido e o homem não sai de cima da cova. Se eu não for lá, sobra para a pedra.", "onde": [{"place": "cova"}]}
+    {
+     "when": {},
+     "text": "O coveiro está ferido e o homem não sai de cima da cova. Se eu não for lá, sobra para a pedra.",
+     "onde": [
+      {
+       "place": "cova"
+      }
+     ]
+    }
    ],
    "on_enter": {
     "world_flag": {
@@ -501,11 +947,110 @@
    "text": "A pedra diz Amaro da Estrada. Já tem gente dizendo o nome devagar, para decorar.",
    "done_text": "Dei ao moço um nome que não era dele.",
    "pensamentos": [
-    {"when": {"knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.", "onde": [{"place": "cova"}]},
-    {"when": {"knows": ["ivo_carta"], "not_knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.", "onde": [{"place": "estrada", "radius": 320}]},
-    {"when": {"knows": ["ivo_palmas"], "not_knows": ["ivo_carta", "tadeu_menino"]}, "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.", "onde": [{"target": "carta_ivo"}]},
-    {"when": {"not_knows": ["ivo_nome", "ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.", "onde": [{"target": "pertences_morto"}]},
-    {"when": {"not_knows": ["ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.", "onde": [{"target": "corpo_ivo"}, {"target": "carta_ivo"}]}
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.",
+     "onde": [
+      {
+       "place": "cova"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.",
+     "onde": [
+      {
+       "place": "estrada",
+       "radius": 320
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_palmas"
+      ],
+      "not_knows": [
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.",
+     "onde": [
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "ivo_nome",
+       "ivo_palmas",
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.",
+     "onde": [
+      {
+       "target": "pertences_morto"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "ivo_palmas",
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "xicara_ivo_vista"
+      ]
+     },
+     "text": "Puseram uma cadeira e um chá para o morto na estalagem. De manhã quero ver como a xícara amanheceu.",
+     "onde": [
+      {
+       "target": "xicara_ivo"
+      }
+     ]
+    }
    ],
    "objectives": [
     {
@@ -531,14 +1076,69 @@
      },
      "to": "chega_inventado"
     }
-   ]
+   ],
+   "on_enter": {
+    "interact": [
+     {
+      "id": "xicara_ivo_noite",
+      "label": "Olhar a mesa posta",
+      "think": "Uma cadeira puxada e um chá servido. O vapor sobe reto. Ninguém na mesa olha para aquele lado.",
+      "building": "work:estalajadeiro",
+      "spot": "xicara",
+      "icon": "caneca",
+      "once": false,
+      "time": 1.2,
+      "when": {
+       "hour_min": 19
+      }
+     },
+     {
+      "id": "xicara_ivo",
+      "label": "Olhar a xícara do morto",
+      "think": "Cheia até a borda. Peguei e larguei: gelada de doer os dedos, num canto abafado.",
+      "building": "work:estalajadeiro",
+      "spot": "xicara",
+      "icon": "caneca",
+      "once": false,
+      "time": 1.2,
+      "when": {
+       "hour_max": 12
+      },
+      "effects": {
+       "learn": "xicara_ivo_vista"
+      }
+     },
+     {
+      "id": "flor_cova",
+      "label": "Olhar o pé da pedra",
+      "think": "Uma muda pequena, com raiz, a terra apertada com o dedo. Quando cobriram a cova não tinha.",
+      "at": "ravendell",
+      "off": [
+       -866,
+       -290
+      ],
+      "while": "sempre",
+      "effects": {
+       "learn": "ivo_flor"
+      }
+     }
+    ]
+   }
   },
   "chega_inventado": {
    "title": "A moça da estrada",
    "text": "Uma moça de fora anda lendo as pedras de Ravendell, uma por uma, mexendo a boca.",
    "done_text": "Chegou uma moça procurando um Ivo que nenhuma pedra diz.",
    "pensamentos": [
-    {"when": {}, "text": "Ela procura um nome que não está em pedra nenhuma. Só eu sei por quê.", "onde": [{"place": "cova"}]}
+    {
+     "when": {},
+     "text": "Ela procura um nome que não está em pedra nenhuma. Só eu sei por quê.",
+     "onde": [
+      {
+       "place": "cova"
+      }
+     ]
+    }
    ],
    "watch": [
     {
@@ -554,11 +1154,110 @@
    "text": "A cova está fechada e a pedra, lisa. Em Ravendell, ninguém lembra de ter visto isso.",
    "done_text": "Deixei um morto sem nome em Ravendell.",
    "pensamentos": [
-    {"when": {"knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.", "onde": [{"place": "cova"}]},
-    {"when": {"knows": ["ivo_carta"], "not_knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.", "onde": [{"place": "estrada", "radius": 320}]},
-    {"when": {"knows": ["ivo_palmas"], "not_knows": ["ivo_carta", "tadeu_menino"]}, "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.", "onde": [{"target": "carta_ivo"}]},
-    {"when": {"not_knows": ["ivo_nome", "ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.", "onde": [{"target": "pertences_morto"}]},
-    {"when": {"not_knows": ["ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.", "onde": [{"target": "corpo_ivo"}, {"target": "carta_ivo"}]}
+    {
+     "when": {
+      "knows": [
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.",
+     "onde": [
+      {
+       "place": "cova"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ],
+      "not_knows": [
+       "tadeu_menino"
+      ],
+      "not_world_flag": {
+       "tadeu_ferido": true,
+       "tadeu_enganado": true,
+       "tadeu_sabe": true
+      }
+     },
+     "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.",
+     "onde": [
+      {
+       "place": "estrada",
+       "radius": 320
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "ivo_palmas"
+      ],
+      "not_knows": [
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.",
+     "onde": [
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "ivo_nome",
+       "ivo_palmas",
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.",
+     "onde": [
+      {
+       "target": "pertences_morto"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "ivo_palmas",
+       "ivo_carta",
+       "tadeu_menino"
+      ]
+     },
+     "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.",
+     "onde": [
+      {
+       "target": "corpo_ivo"
+      },
+      {
+       "target": "carta_ivo"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "xicara_ivo_vista"
+      ]
+     },
+     "text": "Puseram uma cadeira e um chá para o morto na estalagem. De manhã quero ver como a xícara amanheceu.",
+     "onde": [
+      {
+       "target": "xicara_ivo"
+      }
+     ]
+    }
    ],
    "objectives": [
     {
@@ -584,14 +1283,124 @@
      },
      "to": "chega_lisa"
     }
-   ]
+   ],
+   "on_enter": {
+    "interact": [
+     {
+      "id": "xicara_ivo_noite",
+      "label": "Olhar a mesa posta",
+      "think": "Uma cadeira puxada e um chá servido. O vapor sobe reto. Ninguém na mesa olha para aquele lado.",
+      "building": "work:estalajadeiro",
+      "spot": "xicara",
+      "icon": "caneca",
+      "once": false,
+      "time": 1.2,
+      "when": {
+       "hour_min": 19
+      }
+     },
+     {
+      "id": "xicara_ivo",
+      "label": "Olhar a xícara do morto",
+      "think": "Vazia e morna. A cadeira amanheceu virada para a porta. Era assim que ele sentava.",
+      "building": "work:estalajadeiro",
+      "spot": "xicara",
+      "icon": "caneca",
+      "once": false,
+      "time": 1.2,
+      "when": {
+       "hour_max": 12,
+       "not_tag": [
+        "interact:monolito_fluxo"
+       ],
+       "not_world_flag": {
+        "pedra_nome_verdadeiro": true
+       }
+      },
+      "effects": {
+       "learn": "xicara_ivo_vista"
+      }
+     },
+     {
+      "id": "xicara_ivo_pedra",
+      "label": "Segurar a xícara",
+      "think": "Vazia e morna, e a cadeira virada para a porta. O morno eu conheço: é o da pedra no fundo da mina, em Brasa.",
+      "building": "work:estalajadeiro",
+      "spot": "xicara",
+      "icon": "caneca",
+      "once": false,
+      "time": 1.2,
+      "when": {
+       "hour_max": 12,
+       "tag": [
+        "interact:monolito_fluxo"
+       ],
+       "world_flag": {
+        "pedra_em_branco": true
+       },
+       "not_world_flag": {
+        "pedra_nome_verdadeiro": true
+       }
+      },
+      "effects": {
+       "learn": "xicara_ivo_vista"
+      }
+     },
+     {
+      "id": "xicara_ivo_paz",
+      "label": "Olhar a xícara do morto",
+      "think": "Cheia, fria, com uma pele em cima. É um chá de ontem. Só isso.",
+      "building": "work:estalajadeiro",
+      "spot": "xicara",
+      "icon": "caneca",
+      "once": false,
+      "time": 1.2,
+      "when": {
+       "hour_max": 12,
+       "world_flag": {
+        "tadeu_paz": true,
+        "pedra_nome_verdadeiro": true
+       },
+       "flag_dias_min": {
+        "tadeu_paz": 1
+       }
+      },
+      "effects": {
+       "learn": "xicara_ivo_vista"
+      },
+      "while": "sempre"
+     },
+     {
+      "id": "flor_cova",
+      "label": "Olhar o pé da pedra",
+      "think": "Uma muda pequena, com raiz, a terra apertada com o dedo. Quando cobriram a cova não tinha.",
+      "at": "ravendell",
+      "off": [
+       -866,
+       -290
+      ],
+      "while": "sempre",
+      "effects": {
+       "learn": "ivo_flor"
+      }
+     }
+    ]
+   }
   },
   "chega_lisa": {
    "title": "Perguntaram por ele",
    "text": "Perguntam na estalagem quem fechou a cova sem nome. O Murk olha para a porta. Depois para mim.",
    "done_text": "Vieram perguntar pelo morto, e a pergunta era para mim.",
    "pensamentos": [
-    {"when": {}, "text": "Estão perguntando na estalagem. Se eu ficar quieto, vão embora sem resposta.", "onde": [{"place": "cova"}]}
+    {
+     "when": {},
+     "text": "Tem gente de fora junto da pedra, perguntando quem cobriu. Se eu ficar quieto, vão embora sem resposta.",
+     "onde": [
+      {
+       "place": "cova"
+      }
+     ]
+    }
    ],
    "watch": [
     {
@@ -760,7 +1569,7 @@
  "topics": [
   {
    "id": "q_pnova_gris",
-   "label": "Quem era ele?",
+   "label": "Aquela cova aberta foi você que cavou?",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -774,7 +1583,115 @@
    },
    "replies": [
     {
-     "text": "Desceu da carroça, pagou uma noite no Murk e não acordou. A trouxa eu deixei junto da cova. Não é minha para abrir."
+     "text": "Cavei. Para um moço que desceu da carroça, pagou uma noite no Murk e não acordou. Está na mesa da curandeira. Cova pronta e vazia me tira o sono.",
+     "next": [
+      {
+       "label": "Posso ajudar em alguma coisa?",
+       "replies": [
+        {
+         "when": {
+          "knows": [
+           "ivo_nome"
+          ]
+         },
+         "text": "Você já abriu a trouxa. Vi que o nó é outro. Então agora falta a pedra, e a pedra é comigo."
+        },
+        {
+         "text": "Deixei a trouxa dele ali do lado. Não é minha para abrir, e alguém tem de abrir. Coisa de morto se pega com as duas mãos.",
+         "next": [
+          {
+           "label": "Por que você não abre?",
+           "replies": [
+            {
+             "text": "Porque depois eu gravo. Quem grava não escolhe. Essa regra fui eu que inventei."
+            }
+           ],
+           "requires": {
+            "not_knows": [
+             "ivo_nome"
+            ]
+           }
+          },
+          {
+           "label": "E se não tiver nome nenhum?",
+           "replies": [
+            {
+             "text": "Aí fica lisa, e sem nome ninguém desce. Já gravei nome torto por pressa. Pedra em branco, nunca."
+            }
+           ],
+           "requires": {
+            "not_knows": [
+             "ivo_nome"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Tampa logo. Morto não espera.",
+       "replies": [
+        {
+         "text": "Morto espera. É o que ele faz melhor. Quem está com pressa é você. A trouxa está ali, se quer que ande.",
+         "next": [
+          {
+           "label": "O que tem na trouxa?",
+           "replies": [
+            {
+             "text": "Não sei. Amarrada ela chegou, amarrada ficou."
+            }
+           ],
+           "requires": {
+            "not_knows": [
+             "ivo_nome"
+            ]
+           }
+          },
+          {
+           "label": "Foi mal. Pensei alto.",
+           "replies": [
+            {
+             "text": "Pense baixo perto de cova. Eco tem."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Cavou antes de saber o nome?",
+       "replies": [
+        {
+         "text": "Cavei. Terra não pergunta. Nome é para a pedra, e a pedra eu não risquei. De noite levanto para olhar.",
+         "next": [
+          {
+           "label": "Olhar o quê?",
+           "replies": [
+            {
+             "text": "Se continua vazia. Não sei o que eu faço no dia em que não continuar."
+            }
+           ]
+          },
+          {
+           "label": "Alguém sabe o nome dele?",
+           "replies": [
+            {
+             "text": "Ele sabia. A trouxa talvez."
+            }
+           ],
+           "requires": {
+            "not_knows": [
+             "ivo_nome"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "puxa": [
@@ -783,7 +1700,7 @@
   },
   {
    "id": "q_pnova_gris_nome",
-   "label": "Grava Ivo Sarmento.",
+   "label": "Achei o nome na gola dele. Grava Ivo Sarmento.",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -810,7 +1727,7 @@
   },
   {
    "id": "q_pnova_gris_outro",
-   "label": "Grava Amaro da Estrada. Inventei.",
+   "label": "Se eu der um nome, você grava? Amaro da Estrada.",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -824,7 +1741,7 @@
    },
    "replies": [
     {
-     "text": "Inventou. Bem, soa como gente. Eu gravo, e você não me conta isso de novo.",
+     "text": "De onde saiu? ... Inventou. Bem, soa como gente. Eu gravo, e você não me conta isso de novo.",
      "effects": {
       "quest": {
        "goto": "espera_inventado"
@@ -838,7 +1755,7 @@
   },
   {
    "id": "q_pnova_gris_lisa",
-   "label": "Deixa a pedra lisa, só desta vez.",
+   "label": "Desce o moço e deixa a pedra lisa, só desta vez.",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -866,7 +1783,7 @@
   },
   {
    "id": "q_pnova_ashel",
-   "label": "Posso ver o que você viu no corpo?",
+   "label": "O morto daquela cova passou pelas suas mãos?",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -883,16 +1800,156 @@
    },
    "replies": [
     {
-     "text": "Nenhum golpe, pés abertos, cansaço. E as palmas! Queimadas de corda, as duas, de um puxão só. Ele fechava a mão para eu não ver, já sem saber de nada.",
-     "effects": {
-      "learn": "ivo_palmas"
-     }
+     "text": "Passou. Me chamaram quando já estava frio! O que eu faço com um frio? Lavei os pés, fechei a boca, cruzei as mãos. É o que sobra para mim.",
+     "next": [
+      {
+       "label": "Isso deve pesar.",
+       "replies": [
+        {
+         "text": "Pesa. Com vivo a gente briga e ele responde. Fiquei falando com o moço até clarear. Não conta para o Gris.",
+         "next": [
+          {
+           "label": "Lavou as mãos dele também? Estavam bem?",
+           "replies": [
+            {
+             "text": "Nenhum golpe, pés abertos, cansaço. E as palmas! Queimadas de corda, as duas, de um puxão só. Ele fechava a mão para eu não ver, já sem saber de nada.",
+             "next": [
+              {
+               "label": "Por que esconder a mão?",
+               "replies": [
+                {
+                 "text": "A gente esconde o que dói. Ou o que iam perguntar. A última noite dele quem viu foi o quarto do Murk."
+                }
+               ]
+              },
+              {
+               "label": "Ainda bem que você olhou.",
+               "replies": [
+                {
+                 "text": "Contei porque perguntou. Ninguém pergunta. Vêm, olham o lençol e perguntam se pega!"
+                }
+               ]
+              }
+             ],
+             "effects": {
+              "learn": "ivo_palmas"
+             }
+            }
+           ]
+          },
+          {
+           "label": "O que você disse a ele?",
+           "replies": [
+            {
+             "text": "Que devia ter batido na minha porta. Ela fica aberta. Ficava tão perto!"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Só preciso saber do que ele morreu.",
+       "replies": [
+        {
+         "text": "Só! De cansaço. Pronto, já sabe. Se quer mais, pergunte como gente.",
+         "next": [
+          {
+           "label": "Desculpa. O que mais você viu nele?",
+           "replies": [
+            {
+             "text": "Nenhum golpe, pés abertos, cansaço. E as palmas! Queimadas de corda, as duas, de um puxão só. Ele fechava a mão para eu não ver, já sem saber de nada.",
+             "next": [
+              {
+               "label": "Por que esconder a mão?",
+               "replies": [
+                {
+                 "text": "A gente esconde o que dói. Ou o que iam perguntar. A última noite dele quem viu foi o quarto do Murk."
+                }
+               ]
+              },
+              {
+               "label": "Ainda bem que você olhou.",
+               "replies": [
+                {
+                 "text": "Contei porque perguntou. Ninguém pergunta. Vêm, olham o lençol e perguntam se pega!"
+                }
+               ]
+              }
+             ],
+             "effects": {
+              "learn": "ivo_palmas"
+             }
+            }
+           ]
+          },
+          {
+           "label": "Deixa para lá.",
+           "replies": [
+            {
+             "text": "Deixo. Deixo todo dia."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Tem certeza de que ninguém bateu nele?",
+       "replies": [
+        {
+         "text": "Olhei osso por osso. Ninguém bateu. O que machucou aquele moço, ele segurou.",
+         "next": [
+          {
+           "label": "Segurou o quê?",
+           "replies": [
+            {
+             "text": "Nenhum golpe, pés abertos, cansaço. E as palmas! Queimadas de corda, as duas, de um puxão só. Ele fechava a mão para eu não ver, já sem saber de nada.",
+             "next": [
+              {
+               "label": "Por que esconder a mão?",
+               "replies": [
+                {
+                 "text": "A gente esconde o que dói. Ou o que iam perguntar. A última noite dele quem viu foi o quarto do Murk."
+                }
+               ]
+              },
+              {
+               "label": "Ainda bem que você olhou.",
+               "replies": [
+                {
+                 "text": "Contei porque perguntou. Ninguém pergunta. Vêm, olham o lençol e perguntam se pega!"
+                }
+               ]
+              }
+             ],
+             "effects": {
+              "learn": "ivo_palmas"
+             }
+            }
+           ]
+          },
+          {
+           "label": "Ele pode ter caído.",
+           "replies": [
+            {
+             "text": "Quem cai machuca joelho. O joelho dele estava bom."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
   {
    "id": "q_pnova_murk",
-   "label": "O moço da cova dormiu aqui?",
+   "label": "O morto daquela cova dormiu na sua estalagem?",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -912,21 +1969,174 @@
      "text": "Quarto do fundo. Pagou adiantado e sentou virado para a porta a noite inteira. Vela é à parte, ele pagou também.",
      "next": [
       {
-       "label": "Deixou alguma coisa lá?",
+       "label": "Virado para a porta por quê?",
        "replies": [
         {
-         "text": "Hóspede meu não deixa nada. Deixa esquecido. A terceira tábua, perto da janela, está fazendo um barulho novo. Eu não ouvi."
+         "text": "Quem vai dormir, deita. Quem senta de frente está contando passo no corredor. Eu conheço o jeito.",
+         "next": [
+          {
+           "label": "Conhece de onde?",
+           "replies": [
+            {
+             "text": "De um lugar onde eu também sentava assim. Conversa é à parte, e essa eu não vendo."
+            }
+           ]
+          },
+          {
+           "label": "Deixou alguma coisa no quarto?",
+           "replies": [
+            {
+             "text": "Hóspede meu não deixa nada. Deixa esquecido. A terceira tábua, perto da janela, está fazendo um barulho novo. Eu não ouvi.",
+             "next": [
+              {
+               "label": "Que barulho?",
+               "replies": [
+                {
+                 "text": "De coisa guardada com pressa. Se for ver, não me conte. O que eu não sei ninguém me arranca."
+                }
+               ]
+              },
+              {
+               "label": "Por que está me contando?",
+               "replies": [
+                {
+                 "text": "Não contei nada. Falei de madeira."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Achei um nome no forro do casaco.",
+           "replies": [
+            {
+             "text": "Então não grave esse. Quem foge troca de nome, se dá tempo. Pedra se lê da estrada, e quem procura sabe ler.",
+             "effects": {
+              "learn": "morto_fugia"
+             }
+            }
+           ],
+           "requires": {
+            "knows": [
+             "ivo_nome"
+            ]
+           }
+          }
+         ]
         }
        ]
       },
       {
-       "label": "Achei um nome no forro do casaco.",
+       "label": "Ele comeu, pelo menos?",
        "replies": [
         {
-         "text": "Então não grave esse. Quem foge troca de nome, se dá tempo. Pedra se lê da estrada, e quem procura sabe ler.",
-         "effects": {
-          "learn": "morto_fugia"
-         }
+         "text": "Meio pão, e guardou o outro meio. Quem guarda meio pão pensa em andar amanhã. Por isso não chamei a Ashel. Devia.",
+         "next": [
+          {
+           "label": "A culpa não foi sua.",
+           "replies": [
+            {
+             "text": "Culpa não se cobra por noite. Se cobrasse, eu estava rico."
+            }
+           ]
+          },
+          {
+           "label": "Deixou alguma coisa no quarto?",
+           "replies": [
+            {
+             "text": "Hóspede meu não deixa nada. Deixa esquecido. A terceira tábua, perto da janela, está fazendo um barulho novo. Eu não ouvi.",
+             "next": [
+              {
+               "label": "Que barulho?",
+               "replies": [
+                {
+                 "text": "De coisa guardada com pressa. Se for ver, não me conte. O que eu não sei ninguém me arranca."
+                }
+               ]
+              },
+              {
+               "label": "Por que está me contando?",
+               "replies": [
+                {
+                 "text": "Não contei nada. Falei de madeira."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Achei um nome no forro do casaco.",
+           "replies": [
+            {
+             "text": "Então não grave esse. Quem foge troca de nome, se dá tempo. Pedra se lê da estrada, e quem procura sabe ler.",
+             "effects": {
+              "learn": "morto_fugia"
+             }
+            }
+           ],
+           "requires": {
+            "knows": [
+             "ivo_nome"
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Me mostra o quarto dele. Depressa.",
+       "replies": [
+        {
+         "text": "Quarto não foge. É o do fundo, está aberto. Quebrou, eu anoto.",
+         "next": [
+          {
+           "label": "Deixou alguma coisa no quarto?",
+           "replies": [
+            {
+             "text": "Hóspede meu não deixa nada. Deixa esquecido. A terceira tábua, perto da janela, está fazendo um barulho novo. Eu não ouvi.",
+             "next": [
+              {
+               "label": "Que barulho?",
+               "replies": [
+                {
+                 "text": "De coisa guardada com pressa. Se for ver, não me conte. O que eu não sei ninguém me arranca."
+                }
+               ]
+              },
+              {
+               "label": "Por que está me contando?",
+               "replies": [
+                {
+                 "text": "Não contei nada. Falei de madeira."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "Achei um nome no forro do casaco.",
+           "replies": [
+            {
+             "text": "Então não grave esse. Quem foge troca de nome, se dá tempo. Pedra se lê da estrada, e quem procura sabe ler.",
+             "effects": {
+              "learn": "morto_fugia"
+             }
+            }
+           ],
+           "requires": {
+            "knows": [
+             "ivo_nome"
+            ]
+           }
+          }
+         ]
         }
        ]
       }
@@ -936,7 +2146,7 @@
   },
   {
    "id": "q_pnova_velia",
-   "label": "Não dá para enterrar sem nome?",
+   "label": "Aquele moço não pode descer sem nome?",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -950,7 +2160,25 @@
    },
    "replies": [
     {
-     "text": "Quem chega sem história ganha uma pedra com o nome, é o mínimo. Você também chegou sem nenhuma. Acho justo que seja você a olhar as coisas dele."
+     "text": "Quem chega sem história ganha uma pedra com o nome, é o mínimo. Você também chegou sem nenhuma. Acho justo que seja você a olhar as coisas dele.",
+     "next": [
+      {
+       "label": "Por que eu?",
+       "replies": [
+        {
+         "text": "Porque você ainda estranha as coisas. Quem nasceu aqui olha uma trouxa e vê uma trouxa."
+        }
+       ]
+      },
+      {
+       "label": "E se eu não achar nada?",
+       "replies": [
+        {
+         "text": "Fica a cova aberta e a minha contagem errada. Ache alguma coisa."
+        }
+       ]
+      }
+     ]
     }
    ],
    "puxa": [
@@ -989,7 +2217,113 @@
        "label": "O que ele fez?",
        "replies": [
         {
-         "text": "Meu filho entrou na balsa dele e não saiu do outro lado. Acharam a corda cortada. Quero que ele me diga, olhando para mim, que cortou."
+         "text": "Meu filho entrou na balsa dele e não saiu do outro lado. Acharam a corda cortada. Quero que ele me diga, olhando para mim, que cortou.",
+         "next": [
+          {
+           "label": "Sinto muito.",
+           "replies": [
+            {
+             "text": "Não sinta ainda. Primeiro ele fala."
+            }
+           ]
+          },
+          {
+           "label": "E se não foi assim?",
+           "replies": [
+            {
+             "text": "Então que me conte como foi. Olhando para mim. Eu já ensaiei as duas respostas."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Posso sentar um pouco?",
+       "replies": [
+        {
+         "text": "Senta. Pega a caneca. Essa não. A outra.",
+         "next": [
+          {
+           "label": "De quem é essa?",
+           "replies": [
+            {
+             "text": "De quem tomava leite nela."
+            }
+           ]
+          },
+          {
+           "label": "Que foi que o balseiro fez?",
+           "replies": [
+            {
+             "text": "Meu filho entrou na balsa dele e não saiu do outro lado. Acharam a corda cortada. Quero que ele me diga, olhando para mim, que cortou.",
+             "next": [
+              {
+               "label": "Sinto muito.",
+               "replies": [
+                {
+                 "text": "Não sinta ainda. Primeiro ele fala."
+                }
+               ]
+              },
+              {
+               "label": "E se não foi assim?",
+               "replies": [
+                {
+                 "text": "Então que me conte como foi. Olhando para mim. Eu já ensaiei as duas respostas."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Você está com cara de quem vai bater.",
+       "replies": [
+        {
+         "text": "Cara de um mês de estrada. Quem vai bater não faz café. Eu quero ouvir.",
+         "next": [
+          {
+           "label": "Ouvir o quê?",
+           "replies": [
+            {
+             "text": "Meu filho entrou na balsa dele e não saiu do outro lado. Acharam a corda cortada. Quero que ele me diga, olhando para mim, que cortou.",
+             "next": [
+              {
+               "label": "Sinto muito.",
+               "replies": [
+                {
+                 "text": "Não sinta ainda. Primeiro ele fala."
+                }
+               ]
+              },
+              {
+               "label": "E se não foi assim?",
+               "replies": [
+                {
+                 "text": "Então que me conte como foi. Olhando para mim. Eu já ensaiei as duas respostas."
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "E depois de ouvir?",
+           "replies": [
+            {
+             "text": "Depois não pensei. Cheguei só até aí."
+            }
+           ]
+          }
+         ]
         }
        ]
       },
@@ -1010,7 +2344,7 @@
   },
   {
    "id": "q_pnova_tadeu_carta",
-   "label": "Ele deixou uma carta. Escute.",
+   "label": "O balseiro deixou uma carta. Escute.",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -1073,7 +2407,10 @@
      "tadeu_ferido": true,
      "tadeu_enganado": true,
      "tadeu_sabe": true
-    }
+    },
+    "knows": [
+     "tadeu_menino"
+    ]
    },
    "replies": [
     {
@@ -1088,7 +2425,7 @@
   },
   {
    "id": "q_pnova_tadeu_morto",
-   "label": "Ele morreu. Está em Ravendell.",
+   "label": "O balseiro morreu. Está em Ravendell.",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -1106,7 +2443,10 @@
      "tadeu_ferido": true,
      "tadeu_enganado": true,
      "tadeu_sabe": true
-    }
+    },
+    "knows": [
+     "tadeu_menino"
+    ]
    },
    "replies": [
     {
@@ -1171,7 +2511,7 @@
   },
   {
    "id": "q_pnova_cova_gris",
-   "label": "O que ele fez com você?",
+   "label": "O que aquele homem fez no seu braço?",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -1187,7 +2527,25 @@
      "text": "Perguntou quem riscou. Eu disse que fui eu, para não dizer outro. Torceu o braço até o fim da resposta. Ainda não dei o fim.",
      "effects": {
       "bind": "coveiro"
-     }
+     },
+     "next": [
+      {
+       "label": "Deixa eu ver.",
+       "replies": [
+        {
+         "text": "Ver é com a Ashel. Se eu gritar com ele por perto, ele acha que é a resposta."
+        }
+       ]
+      },
+      {
+       "label": "Vou falar com ele.",
+       "replies": [
+        {
+         "text": "Vai de mão vazia. Já tem pedra demais perto dele."
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1210,7 +2568,87 @@
      "text": "Meu irmão. Ivo. Um carroceiro diz que ele desceu por aqui. Costurei o nome na gola dele, ele disse que era coisa de criança, e usou.",
      "effects": {
       "learn": "ivo_nome"
-     }
+     },
+     "next": [
+      {
+       "label": "Faz tempo que está na estrada?",
+       "replies": [
+        {
+         "text": "Desde a cheia. Depois de cheia ele sempre manda recado. Dessa vez a água baixou e não veio nada.",
+         "next": [
+          {
+           "label": "Que recado ele mandava?",
+           "replies": [
+            {
+             "text": "'Estou seco.' Só isso. Gastava moeda para me mandar duas palavras."
+            }
+           ]
+          },
+          {
+           "label": "Quer água? Comer?",
+           "replies": [
+            {
+             "text": "Depois. Se eu sentar, não levanto."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Passa muita gente por aqui.",
+       "replies": [
+        {
+         "text": "Passa. Ele não é muita gente. Anda olhando o chão e assobia sem som.",
+         "next": [
+          {
+           "label": "Assobia sem som?",
+           "replies": [
+            {
+             "text": "Desde pequeno. Faz o bico e acha que sai."
+            }
+           ]
+          },
+          {
+           "label": "Não reparei em ninguém assim.",
+           "replies": [
+            {
+             "text": "Quem repara é quem espera."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "Ele fugiu de você?",
+       "replies": [
+        {
+         "text": "De mim, não. Para mim ele deixa bilhete, mesmo quando briga.",
+         "next": [
+          {
+           "label": "E desta vez não deixou.",
+           "replies": [
+            {
+             "text": "Não. Por isso eu vim com os pés."
+            }
+           ]
+          },
+          {
+           "label": "Desculpa a pergunta.",
+           "replies": [
+            {
+             "text": "É a pergunta certa. Eu fiz ela a viagem toda."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
     }
    ],
    "puxa": [
@@ -1243,7 +2681,7 @@
   },
   {
    "id": "q_pnova_rosa_carta",
-   "label": "Ele escreveu para você.",
+   "label": "Seu irmão deixou uma carta para você.",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -1373,7 +2811,7 @@
   },
   {
    "id": "q_pnova_lisa_irma",
-   "label": "É ali, a pedra lisa. Só você precisa saber.",
+   "label": "Seu irmão está ali, na pedra lisa. Só você precisa saber.",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -1397,7 +2835,7 @@
   },
   {
    "id": "q_pnova_lisa_pai",
-   "label": "É ali. O homem que você procura.",
+   "label": "O balseiro que você procura está ali.",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -1421,7 +2859,7 @@
   },
   {
    "id": "q_pnova_lisa_ninguem",
-   "label": "Não sei quem está ali.",
+   "label": "Não sei quem está debaixo daquela pedra.",
    "requires": {
     "quest_node": {
      "pedra_em_branco_nova": [
@@ -1580,6 +3018,879 @@
      "text": "Ninguém sabe, e é o que me estraga a contagem. São todos os de Ravendell e mais um."
     }
    ]
+  },
+  {
+   "id": "q_pnova_fez_gris_nome",
+   "opens": true,
+   "priority": 5,
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "say": "Ivo Sarmento. Passei o dedo nas letras. Assentou bem. Hoje eu durmo.",
+   "next": [
+    {
+     "label": "Fez diferença, o nome?",
+     "replies": [
+      {
+       "text": "Para ele não sei. Para a pá fez. Desceu leve."
+      }
+     ]
+    },
+    {
+     "label": "Vai pôr flor para ele?",
+     "replies": [
+      {
+       "text": "Flor é coisa de parente. Se aparecer flor aí, foi parente."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_fez_gris_inventado",
+   "opens": true,
+   "priority": 5,
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "say": "Amaro da Estrada, está lá. Já dei bom-dia duas vezes. Não responde, mas nenhum responde.",
+   "next": [
+    {
+     "label": "Você sabe que não é o nome dele.",
+     "replies": [
+      {
+       "text": "Sei? Ninguém me contou nada. Pedra com nome deixa a gente dormir."
+      }
+     ]
+    },
+    {
+     "label": "E se vierem procurar outro nome?",
+     "replies": [
+      {
+       "text": "Eu mostro os que tenho. Só tenho os que estão riscados."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_fez_gris_lisa",
+   "opens": true,
+   "priority": 5,
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ]
+   },
+   "say": "Lisa. Passo por ela e a mão procura o ponteiro sozinha.",
+   "next": [
+    {
+     "label": "Deixa assim.",
+     "replies": [
+      {
+       "text": "Deixo. Disse que deixava. Mas varro em volta, para não parecer esquecida."
+      }
+     ]
+    },
+    {
+     "label": "Vai conseguir dormir?",
+     "replies": [
+      {
+       "text": "Durmo. Acordo para ver se continua lisa. Continua."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_fez_ashel_nome",
+   "opens": true,
+   "priority": 5,
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_healer_07_ashel"
+    ]
+   },
+   "say": "Ivo. Passei a noite chamando de moço. Se eu soubesse, chamava pelo nome. Mesmo frio!",
+   "next": [
+    {
+     "label": "Ele teria gostado.",
+     "replies": [
+      {
+       "text": "Não sei. Eu gostei."
+      }
+     ]
+    },
+    {
+     "label": "Nome não esquenta ninguém.",
+     "replies": [
+      {
+       "text": "Não! Mas saiu da minha mesa com um. É mais do que trouxe."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_fez_ashel_inventado",
+   "opens": true,
+   "priority": 5,
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "npc_id": [
+     "ravendell_healer_07_ashel"
+    ]
+   },
+   "say": "Amaro, me disseram. Olha, aquele moço não tinha cara de Amaro.",
+   "next": [
+    {
+     "label": "Que cara tem um Amaro?",
+     "replies": [
+      {
+       "text": "De quem dorme depois do almoço. O meu não dormia."
+      }
+     ]
+    },
+    {
+     "label": "Melhor um nome que nenhum.",
+     "replies": [
+      {
+       "text": "Para o coveiro, sim. Para quem vier atrás dele, não sei."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_fez_ashel_lisa",
+   "opens": true,
+   "priority": 5,
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "npc_id": [
+     "ravendell_healer_07_ashel"
+    ]
+   },
+   "say": "Cobriram sem nome, me contaram. Nunca saiu ninguém da minha mesa para um lugar sem letra.",
+   "next": [
+    {
+     "label": "Achei que era o certo.",
+     "replies": [
+      {
+       "text": "Se achou, segura. Só não finge que não pesa."
+      }
+     ]
+    },
+    {
+     "label": "Você não concorda?",
+     "replies": [
+      {
+       "text": "Não concordo, e ponho o chá dele assim mesmo. As duas coisas."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_fez_murk_nome",
+   "opens": true,
+   "priority": 5,
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_nome"
+     ]
+    },
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ]
+   },
+   "say": "Ivo, é? Nunca perguntei. Pus uma cadeira para ele, com chá. É o costume. Chá de morto eu não cobro.",
+   "next": [
+    {
+     "label": "De graça, Murk?",
+     "replies": [
+      {
+       "text": "Uma vez. Morto não pede a segunda."
+      }
+     ]
+    },
+    {
+     "label": "Posso olhar de manhã?",
+     "replies": [
+      {
+       "text": "Olhar é de graça. Beber eu cobro."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_fez_murk_inventado",
+   "opens": true,
+   "priority": 5,
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_inventado"
+     ]
+    },
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ]
+   },
+   "say": "Pus a cadeira e o chá para o tal Amaro. Cadeira é para o morto ou para o nome? Nunca me perguntei.",
+   "next": [
+    {
+     "label": "É só um chá.",
+     "replies": [
+      {
+       "text": "É. Aqui tudo é só um chá."
+      }
+     ]
+    },
+    {
+     "label": "E se não for o nome dele?",
+     "replies": [
+      {
+       "text": "Então tem um chá sobrando na minha casa. Olhe de manhã. Não gosto de olhar sozinho."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_fez_murk_lisa",
+   "opens": true,
+   "priority": 5,
+   "requires": {
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "espera_lisa"
+     ]
+    },
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ]
+   },
+   "say": "Sem nome. Está bem. Pus a cadeira assim mesmo, que cadeira não lê. A xícara fica até de manhã.",
+   "next": [
+    {
+     "label": "Você acha que fiz mal?",
+     "replies": [
+      {
+       "text": "Quem foge agradece pedra lisa. Eu já agradeci por menos."
+      }
+     ]
+    },
+    {
+     "label": "Posso olhar de manhã?",
+     "replies": [
+      {
+       "text": "Olhe. Se estiver como eu penso, não me chame."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_xic_murk",
+   "label": "A xícara do morto. Você viu como ficou?",
+   "requires": {
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ],
+    "knows": [
+     "xicara_ivo_vista"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "world_flag": {
+       "tadeu_paz": true,
+       "pedra_nome_verdadeiro": true
+      }
+     },
+     "text": "Cheia e fria, hoje. Joguei nas plantas, como qualquer chá. Cobrei das plantas."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_nome_verdadeiro": true
+      }
+     },
+     "text": "Vi. Vazia e morna. Lavei duas vezes, que a primeira não esfriou."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_nome_inventado": true
+      }
+     },
+     "text": "Cheia. Passei o dedo e doeu de frio. Sirvo quente toda noite. Não devia doer."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_em_branco": true
+      }
+     },
+     "text": "Vazia, morna, e a cadeira virada. Desvirei. Não mexo mais, quem quiser que desvire."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_xic_gris",
+   "label": "O Murk pôs chá para o morto. Soube?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ],
+    "knows": [
+     "xicara_ivo_vista"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "world_flag": {
+       "tadeu_paz": true,
+       "pedra_nome_verdadeiro": true
+      }
+     },
+     "text": "Soube que hoje sobrou. Chá que sobra é bom sinal, na minha conta."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_nome_verdadeiro": true
+      }
+     },
+     "text": "Vazia, me disseram. Fui ver a terra. Está assentada. Fiquei sem saber onde olhar."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_nome_inventado": true
+      }
+     },
+     "text": "Cheia e gelada. A pedra diz Amaro e ele não tocou no chá. Vai ver Amaro não toma."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_em_branco": true
+      }
+     },
+     "text": "Sei. A cadeira virada para a porta. Varri em volta da pedra mais uma vez, por garantia."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_xic_ashel",
+   "label": "A xícara que o Murk deixou para o morto. O que você acha?",
+   "requires": {
+    "npc_id": [
+     "ravendell_healer_07_ashel"
+    ],
+    "knows": [
+     "xicara_ivo_vista"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "world_flag": {
+       "tadeu_paz": true,
+       "pedra_nome_verdadeiro": true
+      }
+     },
+     "text": "Amanheceu fria. Graças! Frio eu entendo."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_nome_verdadeiro": true
+      }
+     },
+     "text": "Morna! Encostei as costas da mão, como em testa de criança. Morna."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_nome_inventado": true
+      }
+     },
+     "text": "Gelada no canto mais quente da casa. Febre ao contrário eu nunca vi."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_em_branco": true
+      }
+     },
+     "text": "Morna. E a cadeira olhando a porta. Não fiquei para ver mais, tinha um doente. Mentira, não tinha."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_xic_tadeu",
+   "label": "Viu a cadeira que puseram na estalagem?",
+   "requires": {
+    "flag": {
+     "perseguidor_ivo": true
+    },
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "chega_nome",
+      "chega_lisa"
+     ]
+    },
+    "knows": [
+     "xicara_ivo_vista"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "world_flag": {
+       "pedra_nome_verdadeiro": true
+      }
+     },
+     "text": "Vi a xícara. Vazia. Lá em casa a do Nico eu encho e fica cheia."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_em_branco": true
+      }
+     },
+     "text": "Cadeira virada para a porta... Ele esperava quem? ... Não precisa responder."
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_xic_rosa",
+   "label": "Viu a cadeira que puseram na estalagem?",
+   "requires": {
+    "flag": {
+     "irma_ivo": true
+    },
+    "knows": [
+     "xicara_ivo_vista"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "world_flag": {
+       "pedra_nome_inventado": true
+      }
+     },
+     "text": "Vi. Gelada e cheia. Meu irmão largava o chá assim quando chamavam ele pelo apelido. Por que fui lembrar disso?"
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_em_branco": true
+      }
+     },
+     "text": "Virada para a porta? Ele sentava assim na cozinha, para me ver chegar... Quem sentou ali?"
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_marcas_morna",
+   "label": "Alguém anda descalço até a cova de noite?",
+   "requires": {
+    "npc_id": [
+     "ravendell_guard_10_morna"
+    ],
+    "knows": [
+     "ivo_marcas"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Toda noite. Sai depois do sino, para, volta. Ouço daqui do portão.",
+     "next": [
+      {
+       "label": "Daqui você ouve pé descalço?",
+       "replies": [
+        {
+         "text": "Ouço. Deito e a cidade inteira anda dentro da minha cabeça. A Selena tosse às quatro."
+        }
+       ]
+      },
+      {
+       "label": "E não vai ver quem é?",
+       "replies": [
+        {
+         "text": "Passo que vai e volta não é da guarda. Já basta eu saber que ele não dorme."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_marcas_gris",
+   "label": "São seus os pés em volta da cova?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ],
+    "knows": [
+     "ivo_marcas"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "world_flag": {
+       "pedra_nome_verdadeiro": true
+      }
+     },
+     "text": "Eram. Ia sem bota para não acordar a casa. Desde o nome, a bota amanhece onde deixei."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_nome_inventado": true
+      }
+     },
+     "text": "Eram. Agora tem letra lá. Levanto, lembro da letra e deito de novo."
+    },
+    {
+     "when": {
+      "world_flag": {
+       "pedra_em_branco": true
+      }
+     },
+     "text": "São. Fechei, está lisa, e eu vou assim mesmo. Pé não sabe que acabou."
+    },
+    {
+     "text": "São. Vou sem bota para não acordar a casa. Chego, vejo que está vazia, volto.",
+     "next": [
+      {
+       "label": "O que você espera ver?",
+       "replies": [
+        {
+         "text": "Nada. Um dia vai ter alguém dentro. Quero ter visto ela antes."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_marcas_bruma",
+   "label": "O Gris sai de noite?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_04_bruma"
+    ],
+    "knows": [
+     "ivo_marcas"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Sai. Eu finjo que durmo. Finjo bem, é o meu ofício.",
+     "next": [
+      {
+       "label": "Você não vai atrás?",
+       "replies": [
+        {
+         "text": "Fui uma vez. Ele falava baixo com o buraco. Voltei e não cobrei nada de ninguém."
+        }
+       ]
+      },
+      {
+       "label": "Ele volta como?",
+       "replies": [
+        {
+         "text": "Gelado, com terra entre os dedos. Lava na bacia boa. A minha!"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_pao_lumira",
+   "label": "O meio pão do moço saiu da sua cozinha?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_06_lumira"
+    ],
+    "knows": [
+     "ivo_pao"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Saiu. Ele perguntou se durava até amanhã. Falei dois dias, no pano, e dei o pano.",
+     "next": [
+      {
+       "label": "Que pergunta, para um pão.",
+       "replies": [
+        {
+         "text": "Quem pergunta se o pão dura está longe de casa. Eu perguntava. Um dia parei."
+        }
+       ]
+      },
+      {
+       "label": "Ele disse para onde ia?",
+       "replies": [
+        {
+         "text": "Não. Comia em pé, olhando a porta. Comecei a cantar baixo e ele sentou. Nem sei por que sentou."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_riscos_murk",
+   "label": "O que você conta por baixo da mesa?",
+   "requires": {
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ],
+    "knows": [
+     "ivo_riscos"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Nada que se cobre.",
+     "next": [
+      {
+       "label": "O grupo novo começou com o moço.",
+       "replies": [
+        {
+         "text": "Começou. Quem vem atrás de um que foge chega antes de encher duas mãos. É o que a mesa velha ensinou.",
+         "next": [
+          {
+           "label": "E se encher?",
+           "replies": [
+            {
+             "text": "Aí ninguém vinha. Também é ruim."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "label": "E os grupos gastos?",
+       "replies": [
+        {
+         "text": "De um quarto longe daqui. Trouxe a mesa. Não me pergunte como se sai de noite com uma mesa."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_vela_selena",
+   "label": "A vela do quarto do fundo era sua?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_23_selena"
+    ],
+    "knows": [
+     "ivo_vela"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Minha, de uma noite. Tenho uma de três que ninguém quer... Se eu soubesse que era a última dele, dava a grande.",
+     "next": [
+      {
+       "label": "Ele dormiu com a porta aberta.",
+       "replies": [
+        {
+         "text": "Num dedo. Vela em fresta corre para um lado e acaba cedo. Deve ter ficado no escuro antes de clarear."
+        }
+       ]
+      },
+      {
+       "label": "Essa tosse é da cera?",
+       "replies": [
+        {
+         "text": "É da cera. Se perguntarem lá em casa, é da cera."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_flor_nevoa",
+   "label": "A muda na cova saiu da sua banca?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_25_nevoa"
+    ],
+    "knows": [
+     "ivo_flor"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Vendo flor seca. Essa tem raiz. Raiz pega, e aí não sai mais do lugar. Não vendo isso a ninguém.",
+     "next": [
+      {
+       "label": "Você fala como quem quer sair.",
+       "replies": [
+        {
+         "text": "Falo? ... Não repita perto do meu marido. Ele tem medo até da estrada."
+        }
+       ]
+      },
+      {
+       "label": "Quem planta, então?",
+       "replies": [
+        {
+         "text": "Quem cava bem. Olha a beiradinha, reta. Quem cava assim não me conta nada."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_flor_gris",
+   "label": "Apareceu uma muda ao pé da pedra.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_03_gris"
+    ],
+    "knows": [
+     "ivo_flor"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Então foi parente. Flor é coisa de parente.",
+     "next": [
+      {
+       "label": "Ele não tinha parente aqui.",
+       "replies": [
+        {
+         "text": "Veio de longe e foi embora antes de clarear. Parente é assim."
+        }
+       ]
+      },
+      {
+       "label": "Tem terra na sua unha.",
+       "replies": [
+        {
+         "text": "Coveiro sem terra na unha não come. Vai cuidar da sua."
+        }
+       ],
+       "requires": {
+        "knows": [
+         "ivo_marcas"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_pnova_quarto_murk",
+   "label": "Posso dormir no quarto do morto?",
+   "requires": {
+    "npc_id": [
+     "ravendell_innkeeper_05_murk"
+    ],
+    "quest_node": {
+     "pedra_em_branco_nova": [
+      "cova",
+      "nome",
+      "espera_nome",
+      "espera_inventado",
+      "espera_lisa"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "when": {
+      "knows": [
+       "ivo_carta"
+      ]
+     },
+     "text": "Em cima da tábua que faz barulho? ... Cada um sonha com o que quer. O preço é o mesmo."
+    },
+    {
+     "text": "Pode. Só que ninguém pede. Três pessoas passaram na porta dele hoje sem encostar.",
+     "next": [
+      {
+       "label": "É só uma cama.",
+       "replies": [
+        {
+         "text": "É. Diga isso a ela de madrugada, quando estalar."
+        }
+       ]
+      },
+      {
+       "label": "Morto ocupa vaga?",
+       "replies": [
+        {
+         "text": "Ocupa a cadeira. A cama ele nem usou."
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "convos": {
@@ -1615,6 +3926,885 @@
      "text": "Fui eu que mandei, Nico."
     }
    ]
+  },
+  "cova_na_mesa": {
+   "actor": "noct",
+   "with": "bruma",
+   "nodes": [
+    "cova",
+    "nome"
+   ],
+   "from": 9,
+   "to": 12,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_cova_na_mesa": true
+    }
+   },
+   "when": {
+    "not_knows": [
+     "ivo_passagem"
+    ],
+    "not_world_flag": {
+     "ouviu_cova_na_mesa": true
+    }
+   },
+   "lines": [
+    {
+     "who": "noct",
+     "text": "Medi o moço na mesa da Ashel. Comprido. Gasta a tábua boa."
+    },
+    {
+     "who": "bruma",
+     "text": "Alguém encomendou choro?"
+    },
+    {
+     "who": "noct",
+     "text": "Ninguém encomendou nada."
+    },
+    {
+     "who": "bruma",
+     "text": "Então faço o baixinho, que é de graça."
+    },
+    {
+     "who": "noct",
+     "text": "Sentada na beira esperando o quê?"
+    },
+    {
+     "who": "bruma",
+     "text": "Um nome. Chorar 'o moço' rende mal."
+    }
+   ]
+  },
+  "trouxa_mexida": {
+   "actor": "bruma",
+   "nodes": [
+    "cova",
+    "nome"
+   ],
+   "from": 9,
+   "to": 17,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_trouxa_mexida": true
+    }
+   },
+   "when": {
+    "knows": [
+     "ivo_passagem"
+    ],
+    "not_world_flag": {
+     "ouviu_trouxa_mexida": true
+    }
+   },
+   "lines": [
+    {
+     "who": "bruma",
+     "text": "Este nó não é o que estava aí."
+    },
+    {
+     "who": "bruma",
+     "text": "Casaco dobrado do outro lado... Mão de vivo."
+    },
+    {
+     "who": "bruma",
+     "text": "Pediu licença? Tomara que tenha pedido."
+    }
+   ]
+  },
+  "nome_portao": {
+   "actor": "morna",
+   "with": "riven",
+   "nodes": [
+    "espera_nome"
+   ],
+   "from": 8,
+   "to": 10,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_nome_portao": true
+    }
+   },
+   "when": {
+    "not_world_flag": {
+     "ouviu_nome_portao": true
+    }
+   },
+   "lines": [
+    {
+     "who": "morna",
+     "text": "Dá para ler o nome da estrada."
+    },
+    {
+     "who": "riven",
+     "text": "Pedra é para isso."
+    },
+    {
+     "who": "morna",
+     "text": "Ele sentou a noite toda de frente para a porta."
+    },
+    {
+     "who": "riven",
+     "text": "Morto não precisa mais vigiar."
+    },
+    {
+     "who": "morna",
+     "text": "Quem vinha atrás dele ainda anda."
+    },
+    {
+     "who": "riven",
+     "text": "Então fecha o portão."
+    },
+    {
+     "who": "morna",
+     "text": "A pedra ficou do lado de fora."
+    }
+   ]
+  },
+  "nome_tabua": {
+   "actor": "curandeira",
+   "with": "noct",
+   "nodes": [
+    "espera_nome"
+   ],
+   "from": 12,
+   "to": 14,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_nome_tabua": true
+    }
+   },
+   "when": {
+    "not_world_flag": {
+     "ouviu_nome_tabua": true
+    }
+   },
+   "lines": [
+    {
+     "who": "curandeira",
+     "text": "Ivo! Ficou bonito, riscado."
+    },
+    {
+     "who": "noct",
+     "text": "Nome de fora. Ninguém aqui sabe dizer direito."
+    },
+    {
+     "who": "curandeira",
+     "text": "Sabe sim. São três letras!"
+    },
+    {
+     "who": "noct",
+     "text": "Eu escolhi a minha tábua. Ele não escolheu a letra."
+    },
+    {
+     "who": "curandeira",
+     "text": "Você escolhe é a dos outros."
+    }
+   ]
+  },
+  "nome_nariz": {
+   "actor": "bruma",
+   "with": "nula",
+   "nodes": [
+    "espera_nome"
+   ],
+   "from": 16,
+   "to": 18,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_nome_nariz": true
+    }
+   },
+   "when": {
+    "not_world_flag": {
+     "ouviu_nome_nariz": true
+    }
+   },
+   "lines": [
+    {
+     "who": "bruma",
+     "text": "Quem riscou nem conhecia o moço."
+    },
+    {
+     "who": "nula",
+     "text": "E a gente conhecia?"
+    },
+    {
+     "who": "bruma",
+     "text": "Riscou e foi andando. Eu fico."
+    },
+    {
+     "who": "nula",
+     "text": "Agora tem nome. Nome pede nariz. Não vi o dele."
+    },
+    {
+     "who": "bruma",
+     "text": "Pinta de chapéu."
+    },
+    {
+     "who": "nula",
+     "text": "Meu marido eu pinto de chapéu. Sai outro homem."
+    }
+   ]
+  },
+  "amaro_mae": {
+   "actor": "morna",
+   "with": "riven",
+   "nodes": [
+    "espera_inventado"
+   ],
+   "from": 8,
+   "to": 10,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_amaro_mae": true
+    }
+   },
+   "when": {
+    "not_world_flag": {
+     "ouviu_amaro_mae": true
+    }
+   },
+   "lines": [
+    {
+     "who": "morna",
+     "text": "Amaro. Nunca abri o portão para Amaro nenhum."
+    },
+    {
+     "who": "riven",
+     "text": "Abriu para um moço. Deram um nome."
+    },
+    {
+     "who": "morna",
+     "text": "Se vier a mãe dele, lê e passa reto."
+    },
+    {
+     "who": "riven",
+     "text": "Ou para e chora um pouco pelo Amaro."
+    },
+    {
+     "who": "morna",
+     "text": "E volta para a estrada procurando o filho."
+    },
+    {
+     "who": "riven",
+     "text": "... Vou render você no portão. Vai comer."
+    }
+   ]
+  },
+  "amaro_burro": {
+   "actor": "eron",
+   "with": "noct",
+   "nodes": [
+    "espera_inventado"
+   ],
+   "from": 12,
+   "to": 14,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_amaro_burro": true
+    }
+   },
+   "when": {
+    "not_world_flag": {
+     "ouviu_amaro_burro": true
+    }
+   },
+   "lines": [
+    {
+     "who": "eron",
+     "text": "Já tenho a história do Amaro. Vendia sombra na estrada."
+    },
+    {
+     "who": "noct",
+     "text": "Não vendia nada. Inventaram o homem anteontem."
+    },
+    {
+     "who": "eron",
+     "text": "Então chegou a minha vez. A minha tem burro."
+    },
+    {
+     "who": "noct",
+     "text": "E como acaba?"
+    },
+    {
+     "who": "eron",
+     "text": "Acaba... no burro."
+    }
+   ]
+  },
+  "amaro_choro": {
+   "actor": "bruma",
+   "with": "curandeira",
+   "nodes": [
+    "espera_inventado"
+   ],
+   "from": 16,
+   "to": 18,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_amaro_choro": true
+    }
+   },
+   "when": {
+    "not_world_flag": {
+     "ouviu_amaro_choro": true
+    }
+   },
+   "lines": [
+    {
+     "who": "bruma",
+     "text": "Chorei 'Amaro' direitinho. Saiu redondo."
+    },
+    {
+     "who": "curandeira",
+     "text": "E se não for o nome dele?"
+    },
+    {
+     "who": "bruma",
+     "text": "Choro não leva endereço."
+    },
+    {
+     "who": "curandeira",
+     "text": "Lavei os pés dele! Ou o nome certo, ou nenhum."
+    },
+    {
+     "who": "bruma",
+     "text": "Nenhum não se chora."
+    }
+   ]
+  },
+  "lisa_caminho": {
+   "actor": "torvin",
+   "with": "ilda",
+   "nodes": [
+    "espera_lisa"
+   ],
+   "from": 8,
+   "to": 10,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_lisa_caminho": true
+    }
+   },
+   "when": {
+    "not_world_flag": {
+     "ouviu_lisa_caminho": true
+    }
+   },
+   "lines": [
+    {
+     "who": "ilda",
+     "text": "Hoje a gente vai pelo lado do poço, não pelo cemitério."
+    },
+    {
+     "who": "torvin",
+     "text": "É o dobro do caminho, Ilda."
+    },
+    {
+     "who": "ilda",
+     "text": "Pedra sem nome pega o nome de quem passa."
+    },
+    {
+     "who": "torvin",
+     "text": "Quem disse?"
+    },
+    {
+     "who": "ilda",
+     "text": "Minha mãe. E o bezerro não quis passar."
+    },
+    {
+     "who": "torvin",
+     "text": "O bezerro dorme dentro de casa."
+    }
+   ]
+  },
+  "lisa_preguica": {
+   "actor": "noct",
+   "with": "curandeira",
+   "nodes": [
+    "espera_lisa"
+   ],
+   "from": 12,
+   "to": 14,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_lisa_preguica": true
+    }
+   },
+   "when": {
+    "not_world_flag": {
+     "ouviu_lisa_preguica": true
+    }
+   },
+   "lines": [
+    {
+     "who": "noct",
+     "text": "Caixão liso eu faço. Pedra lisa nunca vi."
+    },
+    {
+     "who": "curandeira",
+     "text": "Quem cobriu teve um motivo."
+    },
+    {
+     "who": "noct",
+     "text": "Preguiça é motivo."
+    },
+    {
+     "who": "curandeira",
+     "text": "Preguiçoso não enche cova até a borda!"
+    },
+    {
+     "who": "noct",
+     "text": "Então sabia o nome e sentou em cima dele."
+    }
+   ]
+  },
+  "lisa_fim": {
+   "actor": "eron",
+   "with": "nula",
+   "nodes": [
+    "espera_lisa"
+   ],
+   "from": 16,
+   "to": 18,
+   "radius": 150,
+   "effects": {
+    "world_flag": {
+     "ouviu_lisa_fim": true
+    }
+   },
+   "when": {
+    "not_world_flag": {
+     "ouviu_lisa_fim": true
+    }
+   },
+   "lines": [
+    {
+     "who": "eron",
+     "text": "Melhor pedra que já vi. Cabe qualquer fim."
+    },
+    {
+     "who": "nula",
+     "text": "Não cabe nariz nenhum."
+    },
+    {
+     "who": "eron",
+     "text": "Cabe o de quem olha."
+    },
+    {
+     "who": "nula",
+     "text": "É o que me dá medo. Hoje vi meu marido lá."
+    },
+    {
+     "who": "eron",
+     "text": "Com qual cara?"
+    },
+    {
+     "who": "nula",
+     "text": "Não sei. Por isso voltei."
+    }
+   ]
   }
- }
+ },
+ "schedules": [
+  {
+   "actor": "bruma",
+   "nodes": [
+    "cova",
+    "nome"
+   ],
+   "from": 9,
+   "to": 17,
+   "place": "cova",
+   "offset": [
+    44,
+    30
+   ],
+   "actions": [
+    "sigh",
+    "look_around"
+   ]
+  },
+  {
+   "actor": "noct",
+   "nodes": [
+    "cova",
+    "nome"
+   ],
+   "from": 9,
+   "to": 12,
+   "place": "cova",
+   "offset": [
+    74,
+    30
+   ]
+  },
+  {
+   "actor": "coveiro",
+   "nodes": [
+    "cova",
+    "nome",
+    "espera_lisa",
+    "chega_lisa",
+    "fim_lisa_dois",
+    "fim_lisa_irma",
+    "fim_lisa_pai",
+    "fim_lisa_ninguem"
+   ],
+   "from": 1,
+   "to": 4,
+   "place": "cova",
+   "offset": [
+    36,
+    -6
+   ],
+   "actions": [
+    "look_around",
+    "sigh"
+   ],
+   "while": "sempre"
+  },
+  {
+   "actor": "coveiro",
+   "nodes": [
+    "espera_lisa",
+    "chega_lisa",
+    "fim_lisa_dois",
+    "fim_lisa_irma",
+    "fim_lisa_pai",
+    "fim_lisa_ninguem"
+   ],
+   "from": 6,
+   "to": 8,
+   "place": "cova",
+   "offset": [
+    -30,
+    -40
+   ],
+   "actions": [
+    "sweep"
+   ],
+   "while": "sempre"
+  },
+  {
+   "actor": "coveiro",
+   "nodes": [
+    "espera_nome",
+    "espera_inventado",
+    "fim_paz",
+    "fim_corrido",
+    "fim_quebrada",
+    "fim_longe",
+    "fim_irma_sabe",
+    "fim_irma_segue"
+   ],
+   "from": 6,
+   "to": 10,
+   "building": "home",
+   "actions": [
+    "yawn",
+    "stretch"
+   ],
+   "while": "sempre"
+  },
+  {
+   "actor": "morna",
+   "nodes": [
+    "espera_nome"
+   ],
+   "from": 8,
+   "to": 10,
+   "place": "cova",
+   "offset": [
+    40,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "riven",
+   "nodes": [
+    "espera_nome"
+   ],
+   "from": 8,
+   "to": 10,
+   "place": "cova",
+   "offset": [
+    74,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "curandeira",
+   "nodes": [
+    "espera_nome"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "cova",
+   "offset": [
+    40,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "noct",
+   "nodes": [
+    "espera_nome"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "cova",
+   "offset": [
+    74,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "bruma",
+   "nodes": [
+    "espera_nome"
+   ],
+   "from": 16,
+   "to": 18,
+   "place": "cova",
+   "offset": [
+    40,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "nula",
+   "nodes": [
+    "espera_nome"
+   ],
+   "from": 16,
+   "to": 18,
+   "place": "cova",
+   "offset": [
+    74,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "morna",
+   "nodes": [
+    "espera_inventado"
+   ],
+   "from": 8,
+   "to": 10,
+   "place": "cova",
+   "offset": [
+    40,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "riven",
+   "nodes": [
+    "espera_inventado"
+   ],
+   "from": 8,
+   "to": 10,
+   "place": "cova",
+   "offset": [
+    74,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "eron",
+   "nodes": [
+    "espera_inventado"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "cova",
+   "offset": [
+    40,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "noct",
+   "nodes": [
+    "espera_inventado"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "cova",
+   "offset": [
+    74,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "bruma",
+   "nodes": [
+    "espera_inventado"
+   ],
+   "from": 16,
+   "to": 18,
+   "place": "cova",
+   "offset": [
+    40,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "curandeira",
+   "nodes": [
+    "espera_inventado"
+   ],
+   "from": 16,
+   "to": 18,
+   "place": "cova",
+   "offset": [
+    74,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "torvin",
+   "nodes": [
+    "espera_lisa"
+   ],
+   "from": 8,
+   "to": 10,
+   "place": "cova",
+   "offset": [
+    40,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "ilda",
+   "nodes": [
+    "espera_lisa"
+   ],
+   "from": 8,
+   "to": 10,
+   "place": "cova",
+   "offset": [
+    74,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "noct",
+   "nodes": [
+    "espera_lisa"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "cova",
+   "offset": [
+    40,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "curandeira",
+   "nodes": [
+    "espera_lisa"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "cova",
+   "offset": [
+    74,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "eron",
+   "nodes": [
+    "espera_lisa"
+   ],
+   "from": 16,
+   "to": 18,
+   "place": "cova",
+   "offset": [
+    40,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "nula",
+   "nodes": [
+    "espera_lisa"
+   ],
+   "from": 16,
+   "to": 18,
+   "place": "cova",
+   "offset": [
+    74,
+    36
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  }
+ ]
 }

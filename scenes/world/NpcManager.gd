@@ -2677,7 +2677,7 @@ func apply_effects(npc: VillagerNpc, fx: Dictionary, entry: Dictionary = {}) -> 
 			record_event("introduced", {"npc": npc.def.id}, player.global_position, [npc.def.id])
 		s.flags.merge(fx.flag, true)
 	if fx.get("world_flag") is Dictionary:
-		GameData.world_flags.merge(fx.world_flag, true)
+		QuestRules.marca(fx.world_flag)
 	# moedas que a resposta dá ou leva (negativo), pela mesma regra das missões
 	if fx.has("money") and quests:
 		quests.apply({"money": fx.money}, npc, str(fx.get("_quest", "")))

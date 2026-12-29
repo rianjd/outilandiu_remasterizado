@@ -19,7 +19,7 @@ Junto saem as falas, assuntos, fatos e testes que só existem por causa delas. T
 | # | Cidade | Estado |
 |---|---|---|
 | 1 | Brasa, Sombras na mina | no jogo; falta a camada de profundidade |
-| 2 | Ravendell, Pedra em branco | textos prontos; código rodando (`cova_codigo`) |
+| 2 | Ravendell, Pedra em branco | **no jogo com a profundidade (29/12)**; falta desenho da mesa com xícara, riscos e vela (lista em `resumos/cova_codigo.md`) |
 | 3 | Forte Rubro, Visita come primeiro | história e arte prontas (cópia `combate`, `rubro_arte`); falta profundidade e código |
 | 4 | Areal, Água para quem chega | sinopse e ficha |
 | 5 | Brisa, Pegadas curtas | sinopse e ficha |
