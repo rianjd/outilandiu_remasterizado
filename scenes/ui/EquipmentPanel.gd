@@ -129,38 +129,39 @@ func _botao(onde: Control, chave: String, x: float, y: float, w: float, acao: Ca
 
 # ─── O que há ────────────────────────────────────────────────────────
 
-# Itens na mochila, na ordem do ItemConfig
+# Itens na mochila (chaves), na ordem do ItemConfig; as variações juntas, a mais comum primeiro
 func itens() -> Array:
-	return ItemConfig.ITEMS.keys().filter(func(id): return player.item_count(id) > 0)
+	var out := []
+	for id in ItemConfig.ITEMS:
+		out.append_array(ItemConfig.chaves(id).filter(func(k): return player.item_count(k) > 0))
+	return out
 
-# Lugar da variação (chifre refinado, do Éter...): ainda não existe (ITENS_E_FORJA.md)
-func variacao(_id: int) -> String:
-	return ""
-
-func _vestido(id: int) -> bool:
-	return ItemConfig.is_equipment(id) and player.equipped(ItemConfig.slot_of(id)) == id
+func _vestido(k: Variant) -> bool:
+	var id := ItemConfig.tipo(k)
+	return ItemConfig.is_equipment(id) and is_same(player.equipped_key(ItemConfig.slot_of(id)), k)
 
 # O que o clique faz com o item: {texto, faz}; sem "faz" é só o motivo (ou nada)
-func _uso(id: int) -> Dictionary:
+func _uso(k: Variant) -> Dictionary:
+	var id := ItemConfig.tipo(k)
 	if ItemConfig.is_equipment(id):
 		var slot := ItemConfig.slot_of(id)
-		if _vestido(id):
+		if _vestido(k):
 			return {"texto": textos.tirar, "faz": player.unequip.bind(slot)}
 		if ItemConfig.can_equip(id, player.species):
-			return {"texto": textos.vestir, "faz": player.equip_item.bind(id)}
+			return {"texto": textos.vestir, "faz": player.equip_item.bind(k)}
 		return {"texto": str(textos.nao_serve) % SpeciesConfig.display_name(player.species)}
 	if ItemConfig.fome(id) > 0.0:
 		if player.hungry_percentage >= 100.0:
 			return {"texto": textos.sem_fome}
-		return {"texto": textos.comer, "faz": player.come.bind(id)}
+		return {"texto": textos.comer, "faz": player.come.bind(k)}
 	if str(ItemConfig.ITEMS[id].get("type", "")) == "Consumable":
 		if player.health >= player.max_health:
 			return {"texto": textos.vida_cheia}
 		return {"texto": textos.beber, "faz": player.cure.bind("max")}
 	return {"texto": ""}
 
-func _usa(id: int) -> void:
-	var uso := _uso(id)
+func _usa(k: Variant) -> void:
+	var uso := _uso(k)
 	if uso.has("faz"):
 		uso.faz.call()
 
@@ -195,18 +196,14 @@ func _desenha_itens() -> void:
 	var todos := itens()
 	var y := 0.0
 	for id in todos:
+		var tipo := ItemConfig.tipo(id)
 		var cor := Folha.cor("destaque" if _vestido(id) else "tinta")
-		_botao(_itens, "item:%d" % id, 0, y, w, _usa.bind(id))
+		_botao(_itens, "item:%s" % id, 0, y, w, _usa.bind(id))
 		_icone(_itens, ItemConfig.get_icon(id), 0, y)
-		var uso: String = textos.uso.get(ItemConfig.slot_of(id), "") if _vestido(id) else ""
+		var uso: String = textos.uso.get(ItemConfig.slot_of(tipo), "") if _vestido(id) else ""
 		var resto := 36.0 + (60.0 if uso != "" else 0.0)
 		var nome := ItemConfig.item_name(id)
 		_texto(_itens, nome, ICONE + 6.0, y, w - ICONE - 6.0 - resto, cor)
-		var v := variacao(id)
-		if v != "":
-			var fim := ICONE + 12.0 + ThemeDB.get_project_theme().default_font.get_string_size(
-				nome, HORIZONTAL_ALIGNMENT_LEFT, -1, Folha.FONTE).x
-			_texto(_itens, v, fim, y, maxf(0.0, w - resto - fim), Folha.cor("fraca"), PEQUENA)
 		if uso != "":
 			_texto(_itens, uso, w - 96.0, y, 60.0, Folha.cor("fraca"), PEQUENA, HORIZONTAL_ALIGNMENT_RIGHT)
 		_texto(_itens, "x%d" % player.item_count(id), w - 36.0, y, 36.0, cor, PEQUENA, HORIZONTAL_ALIGNMENT_RIGHT)
@@ -243,9 +240,8 @@ func _desenha_espacos() -> void:
 		y += Folha.PAUTA
 
 func _nome_no_espaco(slot: String) -> String:
-	var id := player.equipped(slot)
-	if id != 0:
-		return ItemConfig.item_name(id)
+	if player.equipped(slot) != 0:
+		return ItemConfig.item_name(player.equipped_key(slot))
 	if Aparencia.usa(player.species, slot).is_empty():
 		return "—"
 	return "Punhos" if slot == "weapon" else "Nada"
@@ -302,11 +298,10 @@ func _aponta(chave: String) -> void:
 	var partes := chave.split(":")
 	match partes[0]:
 		"item":
-			_detalha_item(int(partes[1]))
+			_detalha_item(ItemConfig.chave(chave.trim_prefix("item:")))
 		"slot":
-			var id := player.equipped(partes[1])
-			if id != 0:
-				_detalha_item(id)
+			if player.equipped(partes[1]) != 0:
+				_detalha_item(player.equipped_key(partes[1]))
 			else:
 				_escreve_detalhe([[ItemConfig.SLOT_NAMES[partes[1]] + ": " + _nome_no_espaco(partes[1]), "destaque"],
 					[Aparencia.porque(player.species) if Aparencia.usa(player.species, partes[1]).is_empty()
@@ -322,33 +317,35 @@ func _aponta(chave: String) -> void:
 				["Clique: trocar" if _troca_feitico() else "", "pensamento"]])
 
 # Nome, para que serve, o que muda e o que o clique faz
-func _detalha_item(id: int) -> void:
-	var linhas := [[(ItemConfig.item_name(id) + " " + variacao(id)).strip_edges(), "destaque"]]
+func _detalha_item(k: Variant) -> void:
+	var id := ItemConfig.tipo(k)
+	var linhas := [[ItemConfig.item_name(k), "destaque"]]
 	var slot := ItemConfig.slot_of(id)
 	var tipo := str(ItemConfig.ITEMS[id].get("type", ""))
 	if slot != "":
 		var bonus := ItemConfig.describe_bonus(id)
 		linhas.append([ItemConfig.SLOT_NAMES[slot] + ("" if bonus == "" else ": " + bonus), "tinta"])
-		var muda := _mudanca(id)
+		var muda := _mudanca(k)
 		if muda != "":
 			linhas.append([muda, "tinta"])
-		if not _vestido(id) and ItemConfig.can_equip(id, player.species):
+		if not _vestido(k) and ItemConfig.can_equip(id, player.species):
 			for outro in ItemConfig.conflict(id, player.equip):
-				linhas.append([str(textos.guarda) % ItemConfig.item_name(player.equipped(outro)), "fraca"])
+				linhas.append([str(textos.guarda) % ItemConfig.item_name(player.equipped_key(outro)), "fraca"])
 	else:
 		linhas.append([textos.tipos.get(tipo, tipo), "tinta"])
 		if ItemConfig.fome(id) > 0.0:
 			linhas.append([str(textos.enche) % int(ItemConfig.fome(id)), "tinta"])
 		elif tipo == "Consumable":
 			linhas.append([textos.cura, "tinta"])
-	linhas.append([_uso(id).texto, "pensamento"])
+	linhas.append([_uso(k).texto, "pensamento"])
 	_escreve_detalhe(linhas)
 
 # "Ataque 10 para 14": os atributos se vestir (ou tirar) este item
-func _mudanca(id: int) -> String:
+func _mudanca(k: Variant) -> String:
+	var id := ItemConfig.tipo(k)
 	var saem := []
 	var entra := {}
-	if _vestido(id):
+	if _vestido(k):
 		saem = [id]
 	elif ItemConfig.can_equip(id, player.species):
 		entra = ItemConfig.bonus(id)

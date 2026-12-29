@@ -24,8 +24,8 @@ var _gatilhos := {
 	"pensamento": func(): return _world.get_children().any(func(n): return n is QuestJournal and not n._no_canto.is_empty()),
 	"mapa": func(): return _world.get_node("WorldMap").has_map(),
 	"equipavel": func(): return SpeciesConfig.can_equip(_player.species) and _player.inventory.keys().any(
-		func(i): return ItemConfig.slot_of(int(i)) != "" and ItemConfig.can_equip(int(i), _player.species) \
-			and _player.item_count(int(i)) > 0 and not int(i) in _player.equip.values()),
+		func(i): return ItemConfig.slot_of(ItemConfig.tipo(i)) != "" and ItemConfig.can_equip(ItemConfig.tipo(i), _player.species) \
+			and _player.item_count(ItemConfig.chave(i)) > 0 and not ItemConfig.chave(i) in _player.equip.values()),
 	"inimigo": func(): return _inimigo(),
 	"ferida_pocao": func(): return _player.health < _player.max_health and _player.health_potions > 0,
 	"ferida_comida": func(): return _player.health < _player.max_health and _player.comida() != 0 and _player.hungry_percentage < 100.0,

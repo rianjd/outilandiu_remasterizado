@@ -186,6 +186,17 @@ def sem_texto():
                     acha("pergunta pode aparecer sem texto", a["id"], str(tem))
 
 
+def sem_dica():
+    """Missão ligada: toda etapa em andamento tem a dica que se abre no diário ("pensamentos")"""
+    for q in le(ROOT + "/data/quests/_ativas.json")["only"]:
+        for k, n in le(ROOT + "/data/quests/%s.json" % q)["nodes"].items():
+            if not n.get("end") and not n.get("pensamentos"):
+                acha("etapa de missão sem dica no diário", q, k)
+            lugar = [o for o in n.get("objectives", []) if (o.get("show") or not o.get("optional")) and any(c in o for c in ("place", "x", "actor", "target", "ref", "tag"))]
+            if not n.get("end") and not lugar and not all(p.get("onde") for p in n.get("pensamentos", [])):
+                acha("etapa de missão sem lugar no mapa", q, k)
+
+
 def nome_antigo():
     """A magia se chama Éter: "Fluxo" só sobra em id, chave, flag e nota (chaves com _)."""
     def vale(s):
@@ -218,6 +229,7 @@ def dados():
     fluxo()
     sem_texto()
     chave_repetida()
+    sem_dica()
     nome_antigo()
     # a resposta do NPC cabe em todos os jeitos de dizer aquela opção?
     for t, i, o in GERAIS:

@@ -215,7 +215,7 @@ func _on_action_used(action: String) -> void:
 
 # ─── Itens coletados ─────────────────────────────────────────────────────────
 
-func _on_item_collected(item_id: int, quantity: int) -> void:
+func _on_item_collected(item_id: Variant, quantity: int) -> void:
 	if item_id in _item_rows:
 		var entry: Dictionary = _item_rows[item_id]
 		entry.quantity += quantity
@@ -258,7 +258,7 @@ func _on_item_collected(item_id: int, quantity: int) -> void:
 	timer.start(ITEM_LOG_TIME)
 	_item_rows[item_id] = {row = panel, label = lbl, quantity = quantity, timer = timer}
 
-func _remove_item_row(item_id: int, panel: Control) -> void:
+func _remove_item_row(item_id: Variant, panel: Control) -> void:
 	_item_rows.erase(item_id)
 	var tw := create_tween()
 	tw.tween_property(panel, "modulate:a", 0.0, 0.4)

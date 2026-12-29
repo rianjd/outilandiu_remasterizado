@@ -16,6 +16,7 @@ extends RefCounted
 #   chao       pisa numa peça de chão e ela o cobre
 #   caminho    a grade dos NPCs passa por dentro da peça
 #   preso      encostou e não sai mais para lado nenhum
+#   some       (só com SOME=1; ruínas e muralha ainda falham) está na frente do pé, da soleira ou da saia da peça e ela cobre os pés dele
 
 const PASSO := 4
 const CHEIO := 200
@@ -27,8 +28,10 @@ const FINO := 6.0          # profundidade mínima
 const GRADE := 4           # px entre os pontos testados
 const LONGE := 6.0         # folga até o desenho antes de virar parede invisível
 const CORPO := Vector2(12, 6)
+const SOLEIRA := 16.0       # do pé da parte para cima: é soleira ou pé; acima, arco e beiral, que podem cobrir
+const PES := Vector2i(12, 8)  # caixa dos pés do jogador no desenho
 const MINIMO := 2          # pontos com o mesmo erro para valer
-const ERROS := ["atravessa", "parede", "coberto", "por_cima", "chao", "caminho", "preso"]
+const ERROS := ["atravessa", "parede", "coberto", "por_cima", "chao", "caminho", "preso", "some"]
 # faixa: [x, largura, topo do contato, fundo do contato, y-sort, topo do desenho, chão?]
 enum { X, W, TOPO, FUNDO, LINHA, ALTO, CHAO }
 
@@ -212,6 +215,7 @@ static func confere(world: Node2D, no: Node2D, pontos := []) -> Dictionary:
 				livre[k] = 2
 				fila.append(k)
 	var erros := {}
+	var desenho := desenhos(no)
 	for j in gh:
 		for i in gw:
 			var p := r.position + Vector2(i, j) * GRADE
@@ -220,8 +224,12 @@ static func confere(world: Node2D, no: Node2D, pontos := []) -> Dictionary:
 				if not _toca(viz, p) and _de_peca(world, p):
 					_anota(erros, "parede", p)
 					pontos.append(p)
-			elif livre[j * gw + i] == 2 and _olha(erros, viz, p):
-				pontos.append(p)
+			elif livre[j * gw + i] == 2:
+				if _olha(erros, viz, p):
+					pontos.append(p)
+				if OS.get_environment("SOME") != "" and some(space, desenho, p):
+					_anota(erros, "some", p)
+					pontos.append(p)
 	# NPC anda pela grade de tiles, sem física: tile livre em que o corpo não cabe = passa por dentro
 	for ty in range(floori(a.y / 16.0) - 1, floori(z.y / 16.0) + 2):
 		for tx in range(floori(a.x / 16.0) - 1, floori(z.x / 16.0) + 2):
@@ -233,6 +241,52 @@ static func confere(world: Node2D, no: Node2D, pontos := []) -> Dictionary:
 		if erros[e][1] < MINIMO:
 			erros.erase(e)
 	return erros
+
+# Os desenhos de um nó, para `some`: [imagem, canto no mundo, linha do y-sort]
+static func desenhos(no: Node) -> Array:
+	var out := []
+	for s: Sprite2D in no.find_children("*", "Sprite2D", true, false):
+		if s.texture == null or not s.is_visible_in_tree() or s.scale != Vector2.ONE:
+			continue
+		var key := "t%d" % s.texture.get_instance_id()
+		if not _imgs.has(key):
+			var im := s.texture.get_image()
+			if im.is_compressed():
+				im.decompress()
+			_imgs[key] = im
+		out.append([_imgs[key], s.global_position + s.offset, (s.get_parent() as Node2D).global_position.y if s.position == Vector2.ZERO else s.global_position.y])
+	return out
+
+# Pés em p cobertos por pé, soleira ou saia que passa na frente dele sem nada sólido entre os dois
+static func some(space: PhysicsDirectSpaceState2D, desenho: Array, p: Vector2) -> bool:
+	var cobre := {}
+	var canto := Vector2i(p.round()) - Vector2i(PES.x / 2, PES.y - 1)
+	for d in desenho:
+		var im: Image = d[0]
+		var o := Vector2i((d[1] as Vector2).round())
+		var linha: float = d[2]
+		if linha <= p.y:
+			continue
+		var r := Rect2i(canto, PES).intersection(Rect2i(o, im.get_size()))
+		for x in range(r.position.x, r.end.x):
+			var livre := -1                       # -1: ainda não se olhou a coluna
+			for y in range(maxi(r.position.y, int(linha - SOLEIRA)), r.end.y):
+				if im.get_pixel(x - o.x, y - o.y).a8 < CHEIO:
+					continue
+				if livre < 0:
+					livre = int(not _solido_entre(space, x + 0.5, p.y, linha))
+				if livre == 1:
+					cobre[Vector2i(x, y)] = true
+	return cobre.size() * 5 >= PES.x * PES.y * 2
+
+static func _solido_entre(space: PhysicsDirectSpaceState2D, x: float, de: float, ate: float) -> bool:
+	var q := PhysicsPointQueryParameters2D.new()
+	q.collision_mask = 1
+	for y in range(int(de), int(ate) + 1, 3):
+		q.position = Vector2(x, y)
+		if space.intersect_point(q, 4).any(func(h): return h.collider.has_meta("chunk_collision")):
+			return true
+	return false
 
 static func _anota(erros: Dictionary, e: String, p: Vector2) -> void:
 	erros[e] = [erros[e][0] if erros.has(e) else p, (erros[e][1] if erros.has(e) else 0) + 1]

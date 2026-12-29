@@ -210,9 +210,9 @@ func _poll_inventory() -> void:
 	for k in ids:
 		var diff := int(inv.get(k, 0)) - int(_inv.get(k, 0))
 		if diff > 0:
-			PlayerLog.add("got_item", {"item": int(k)}, float(diff))
+			PlayerLog.add("got_item", ItemConfig.registro(k), float(diff))
 		elif diff < 0:
-			PlayerLog.add("lost_item", {"item": int(k)}, float(-diff))
+			PlayerLog.add("lost_item", ItemConfig.registro(k), float(-diff))
 	_inv = inv.duplicate()
 
 func _poll_money() -> void:
@@ -229,14 +229,14 @@ func _poll_equip() -> void:
 	for k in eq: slots[k] = true
 	for k in _equip: slots[k] = true
 	for s in slots:
-		var a := int(_equip.get(s, 0))
-		var b := int(eq.get(s, 0))
-		if a == b:
+		var a = _equip.get(s, 0)
+		var b = eq.get(s, 0)
+		if is_same(a, b):
 			continue
-		if a > 0:
-			PlayerLog.add("unequip", {"item": a, "slot": str(s)})
-		if b > 0:
-			PlayerLog.add("equip", {"item": b, "slot": str(s)})
+		if ItemConfig.tipo(a) > 0:
+			PlayerLog.add("unequip", ItemConfig.registro(a).merged({"slot": str(s)}))
+		if ItemConfig.tipo(b) > 0:
+			PlayerLog.add("equip", ItemConfig.registro(b).merged({"slot": str(s)}))
 	_equip = eq.duplicate()
 
 func _poll_spells() -> void:

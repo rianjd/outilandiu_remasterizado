@@ -59,7 +59,7 @@ static func no_chao(world: Node, pos: Vector2, coisas: Array, de := "") -> void:
 	for i in coisas.size():
 		var drop: Node2D = (load(CENA) as PackedScene).instantiate()
 		drop.position = pos + (Vector2.ZERO if i == 0 else Vector2(14.0 if i == 1 else -14.0, 5))
-		drop.item_id = int(coisas[i][0])
+		drop.item_id = ItemConfig.chave(coisas[i][0])
 		drop.qtd = int(coisas[i][1])
 		drop.de = de
 		world.add_child.call_deferred(drop)

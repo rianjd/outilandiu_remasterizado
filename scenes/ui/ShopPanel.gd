@@ -101,7 +101,7 @@ func _fill(list: VBoxContainer, items: Dictionary, buying: bool) -> void:
 		c.queue_free()
 	for id in items:
 		var n := int(items[id])
-		var price := Relacoes.preco(mgr, npc.def, id, buying)
+		var price := Relacoes.preco(mgr, npc.def, ItemConfig.tipo(id), buying)
 		var b := Button.new()
 		b.flat = true
 		b.focus_mode = Control.FOCUS_NONE
@@ -113,8 +113,8 @@ func _fill(list: VBoxContainer, items: Dictionary, buying: bool) -> void:
 		b.expand_icon = false
 		b.add_theme_constant_override("icon_max_width", 16)
 		b.text = "%s ×%d   %d$" % [ItemConfig.item_name(id), n, price]
-		if Relacoes.rotulo(id) != "":        # o que está escrito no frasco
-			b.text += "\n" + Relacoes.rotulo(id)
+		if Relacoes.rotulo(ItemConfig.tipo(id)) != "":        # o que está escrito no frasco
+			b.text += "\n" + Relacoes.rotulo(ItemConfig.tipo(id))
 		b.disabled = buying and mgr.player.money < price
 		b.pressed.connect(_trade.bind(id, buying))
 		if not buying:
@@ -147,7 +147,7 @@ func _fala(texto: String) -> void:
 	_diz.text = texto
 	_diz.visible = texto != ""
 
-func _trade(id: int, buying: bool) -> void:
+func _trade(id: Variant, buying: bool) -> void:
 	var all := Input.is_key_pressed(KEY_SHIFT)
 	var done := true
 	while done:

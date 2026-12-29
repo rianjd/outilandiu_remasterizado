@@ -133,7 +133,7 @@ static func describe(e: Dictionary) -> String:
 	var d: Dictionary = e.get("d", {})
 	var q := float(e.get("q", 1.0))
 	var x := int(e.get("x", 1))
-	var item := ItemConfig.item_name(int(d.get("item", 0))) if d.has("item") else ""
+	var item := ItemConfig.item_name(ItemConfig.chave(d.get("item", 0), str(d.get("variacao", "")))) if d.has("item") else ""
 	var s := ""
 	match str(e.get("t", "")):
 		"enter_place": s = "Chegou em %s" % WorldMemory.place_name(str(d.get("place", "")))

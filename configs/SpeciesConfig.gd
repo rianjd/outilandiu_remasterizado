@@ -210,7 +210,7 @@ static func npc_appearance(species: String, sex: String, look: Dictionary, seed_
 # Pose de quem segura o que está equipado (ItemConfig.hold_pose); "" = braços soltos
 static func hold_pose(equip: Dictionary) -> String:
 	for slot in ItemConfig.SLOTS:
-		var pose := ItemConfig.hold_pose(int(equip.get(slot, 0)))
+		var pose := ItemConfig.hold_pose(ItemConfig.tipo(equip.get(slot, 0)))
 		if pose != "":
 			return pose
 	return ""
@@ -240,7 +240,7 @@ static func layer_ids(species: String, stage: int, element: String, equip: Dicti
 	var want: Array[String] = []
 	var hair_style := str(look.get("estilo", ""))
 	want.append_array(Aparencia.pecas(species, body_id(species, stage, element, outfit), look).map(func(p): return posed(p, equip)))
-	var helmet := int(equip.get("helmet", 0))
+	var helmet := ItemConfig.tipo(equip.get("helmet", 0))
 	var hair := "equip/hair_" + body_id(species, stage, element, outfit)
 	if hair_style != "":      # estilo escolhido: hair_<corpo>_<estilo> (rabo/coque de mulher: _f)
 		for cand in ([hair + "_" + hair_style + "_f"] if look.get("sexo") == "f" else []) + [hair + "_" + hair_style]:
@@ -252,12 +252,12 @@ static func layer_ids(species: String, stage: int, element: String, equip: Dicti
 	for slot in ["armor", "helmet", "shield", "weapon"]:
 		if slot == "helmet" and outfit == "gorro":
 			continue          # o gorro já cobre a cabeça
-		want.append(posed("equip/%s_%s" % [ItemConfig.art(int(equip.get(slot, 0))), species], equip))
+		want.append(posed("equip/%s_%s" % [ItemConfig.art(ItemConfig.tipo(equip.get(slot, 0))), species], equip))
 	# ferramenta de trabalho: só aparece na animação de cortar
 	want.append("equip/machado_lenhador_" + species)
 	want.append(posed("fx/cast_%s_%s" % [ElementConfig.valid(element), species], equip))
 	for slot in ItemConfig.SLOTS:
-		var id := int(equip.get(slot, 0))
+		var id := ItemConfig.tipo(equip.get(slot, 0))
 		if ItemConfig.is_held(id):
 			want.append(ItemConfig.held_sheet(id))
 			want.append(body_id(species, stage, element, outfit, equip) + "_mao")

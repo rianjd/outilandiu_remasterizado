@@ -32,6 +32,8 @@ func _ready() -> void:
 	await _criaturas()
 	await _pensamentos()
 	await _nivel_la_dentro()
+	await _outra_vida()
+	await _pes_descobertos()
 	print("MINA ", ok, " OK ", fail, " FAIL")
 	get_tree().quit(1 if fail else 0)
 
@@ -440,6 +442,60 @@ func _porta_desce() -> void:
 	await _recarrega()
 	_check("save: porta continua selada", world.get_node("MineSite")._state == "selada" and not MineSite.can_enter())
 	_limpa_mina()
+
+# O que a missão marcou no meio do caminho não passa para a vida seguinte
+func _outra_vida() -> void:
+	const MARCAS := ["mina_portao_aberto", "mina_tocha_pega"]
+	var marca := func():
+		for f in MARCAS:
+			GameData.world_flags[f] = true
+	var ficou := func() -> Array: return MARCAS.filter(func(f): return GameData.world_flags.has(f))
+	zera()
+	_limpa_mina()
+	await _vai(mina() + Vector2(0, 600))
+	marca.call()
+	world.quests.start(Q, null, "investigar_mina")
+	_check("outra vida: recomeçar fecha a porta e devolve a tocha", ficou.call().is_empty() and not MineSite.can_enter(), ficou.call())
+	marca.call()
+	await _recarrega()
+	_check("outra vida: save antigo aberto antes da hora se conserta ao carregar", ficou.call().is_empty(), ficou.call())
+	world.quests.goto(Q, "combate_mina")
+	marca.call()
+	await _recarrega()
+	_check("outra vida: quem passou pelo nó nesta tentativa fica com a porta aberta", ficou.call() == MARCAS, ficou.call())
+	Rebirth._missoes()
+	_check("outra vida: renascer apaga a missão e o que ela marcou", estado() == "none" and ficou.call().is_empty(), [estado(), ficou.call()])
+	for fim in ["mina_selada", "mina_provada", "mina_vendida"]:
+		zera()
+		GameData.quests[Q] = {"status": "done", "node": fim, "ending": fim, "path": [fim]}
+		marca.call()
+		Rebirth._missoes()
+		QuestRules.confere_passos()
+		_check("outra vida: terminada em %s, nada muda" % fim, ficou.call() == MARCAS, ficou.call())
+	zera()
+	_limpa_mina()
+
+# Soleira, saia do monte e pé de pedra: de onde se pisa, nada passa na frente dos pés
+func _pes_descobertos() -> void:
+	const Regras := preload("res://tests/colisao_regras.gd")
+	var site: MineSite = world.get_node("MineSite")
+	var o := Vector2(MineSite.meta().origin[0], MineSite.meta().origin[1])
+	await _vai(o + Vector2(430, 340))
+	await get_tree().physics_frame
+	var desenho := Regras.desenhos(site._pieces)
+	var space: PhysicsDirectSpaceState2D = player.get_world_2d().direct_space_state
+	var q := PhysicsShapeQueryParameters2D.new()
+	var forma := RectangleShape2D.new()
+	forma.size = Regras.CORPO - Vector2(0.4, 0.4)
+	q.shape = forma
+	q.collision_mask = 1
+	var cobertos := []
+	for y in range(286, 450, 2):          # da boca para baixo: a frente do morro
+		for x in range(60, 580, 4):
+			player.global_position = o + Vector2(x, y)
+			if not Regras._barra(space, q, player.global_position) and Regras.some(space, desenho, player.global_position):
+				cobertos.append(Vector2i(x, y))
+	_check("de onde se pisa, a mina não cobre os pés", desenho.size() > 73 and cobertos.is_empty(), [desenho.size(), cobertos.size(), cobertos.slice(0, 12)])
 
 # As 14 descobertas de bicho: o dado de cada uma
 var _lista: Array = []

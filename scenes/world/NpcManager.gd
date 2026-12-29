@@ -473,6 +473,8 @@ func _finish_load() -> void:
 	if ready_for_game:
 		return
 	loaded = true
+	if quests:
+		quests._retoma()
 	link_people()
 	_assign_fishing_spots()
 	_first = _gather(player.global_position, hour()).map(func(c): return c[1])
@@ -2974,7 +2976,7 @@ func _ato(d: NpcDef, s: NpcState, data: Dictionary) -> Dictionary:
 	var freg: Dictionary = s.flags.get("fregues", {})
 	return {"talk_days": s.talk_days, "role": d.role, "phase": phase_tag(hour()), "threat_nearby": _threat_near(p),
 		"em_vila": village_at(p) == d.village, "afeicao": Relacoes.afeicao(self, d), "perto": n.global_position.distance_to(p) if is_instance_valid(n) else 0.0,
-		"comida": int(data.get("item", 0)) in ShopConfig.FOOD, "fregues": int(freg.get("dias", 0)), "compras_hoje": int(freg.get("hoje", 0))}
+		"comida": ItemConfig.tipo(data.get("item", 0)) in ShopConfig.FOOD, "fregues": int(freg.get("dias", 0)), "compras_hoje": int(freg.get("hoje", 0))}
 
 # Uma notícia por dia de cada coisa, em cada vila
 func _noticia_do_povo(r: Dictionary, sentiu: Array) -> void:
@@ -3208,7 +3210,7 @@ func personal_remark(npc: VillagerNpc) -> String:
 			x["said"] = day_number()
 	commit(npc.state)
 	return fill(npc, str(e.get("text", "")).replace("{mem_when}", WorldMemory.when_text(int(m.day), day_number()))
-		.replace("{mem_said}", str(m.get("text", ""))).replace("{mem_item}", ItemConfig.item_name(int(m.get("item", 0))) if m.has("item") else ""))
+		.replace("{mem_said}", str(m.get("text", ""))).replace("{mem_item}", ItemConfig.item_name(ItemConfig.chave(m.get("item", 0), str(m.get("variacao", "")))) if m.has("item") else ""))
 
 var lembrada: Array = []         # do que foi a última lembrança dita (as respostas olham)
 
@@ -3445,9 +3447,10 @@ func shop_stock(npc: VillagerNpc) -> Dictionary:
 func shop_wants(npc: VillagerNpc) -> Dictionary:
 	var out := {}
 	for id in ShopConfig.of(npc.def).get("buys", []):
-		var n := int(player.call("item_count", id))
-		if n > 0:
-			out[id] = n
+		for k in ItemConfig.chaves(id):     # cada variação é uma linha: vender é escolher qual
+			var n := int(player.call("item_count", k))
+			if n > 0:
+				out[k] = n
 	return out
 
 func shop_buy(npc: VillagerNpc, id: int) -> bool:
@@ -3463,12 +3466,13 @@ func shop_buy(npc: VillagerNpc, id: int) -> bool:
 	PlayerLog.add("buy", {"village": vid, "npc": npc.def.id, "item": id}, 1)
 	return true
 
-func shop_sell(npc: VillagerNpc, id: int) -> bool:
+func shop_sell(npc: VillagerNpc, chave: Variant) -> bool:
 	var vid: String = npc.def.village
-	if not id in ShopConfig.of(npc.def).get("buys", []) or not player.remove_item(id, 1):
+	var id := ItemConfig.tipo(chave)
+	if not id in ShopConfig.of(npc.def).get("buys", []) or not player.remove_item(chave, 1):
 		return false
-	player.money += Relacoes.preco(self, npc.def, id, false)
-	PlayerLog.add("sell", {"village": vid, "npc": npc.def.id, "item": id}, 1)
+	player.money += Relacoes.preco(self, npc.def, id, false)    # preço por variação: próxima etapa
+	PlayerLog.add("sell", ItemConfig.registro(chave).merged({"village": vid, "npc": npc.def.id}), 1)
 	# comida vendida enche a despensa da vila (3 = +1); na fome conta como ajuda
 	if id in ShopConfig.FOOD and GameData.village_sim.has(vid):
 		var vs: Dictionary = GameData.village_sim[vid]

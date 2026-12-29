@@ -5,6 +5,10 @@
       "cena": "MochilaRegras",
       "pico_mb": 3500
     },
+    "itens": {
+      "cena": "ItensRegras",
+      "pico_mb": 3500
+    },
     "teclas": {
       "cena": "TeclasRegras",
       "pico_mb": 3500
@@ -194,8 +198,15 @@
     "tests/mochila_regras.gd": [
       "mochila"
     ],
+    "tests/itens_regras.gd": [
+      "itens"
+    ],
+    "data/world/variacoes.json": [
+      "itens"
+    ],
     "scenes/ui/EquipmentPanel.gd": [
-      "mochila"
+      "mochila",
+      "itens"
     ],
     "scenes/ui/PauseMenu.gd": [
       "mochila"

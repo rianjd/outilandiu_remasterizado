@@ -92,7 +92,7 @@ var hunger_decay_rate: float = 1.0
 var health_potions: int = 0
 var money: int = 0
 var inventory: Dictionary = {}
-var equip: Dictionary = {}       # espaço -> id do item (ver ItemConfig.SLOTS)
+var equip: Dictionary = {}       # espaço -> chave do item (ver ItemConfig.SLOTS e ItemConfig.chave)
 var species: String = "dude"
 var stage: int = 1
 var element: String = "fogo"
@@ -105,7 +105,7 @@ var xp: int = 0
 signal health_changed(current: float, maximum: float)
 signal hunger_changed(value: float)
 signal stamina_changed(value: float)
-signal item_collected(item_id: int, quantity: int)
+signal item_collected(item_id: Variant, quantity: int)   # chave do item (ItemConfig)
 signal potions_changed(count: int)
 signal died
 signal action_used(action: String)   # para a HUD animar a barra de ações
@@ -197,12 +197,16 @@ func _setup_sprite() -> void:
 # ─── Equipamento ──────────────────────────────────────────────────────────────
 
 func equipped(slot: String) -> int:
-	return int(equip.get(slot, 0))
+	return ItemConfig.tipo(equip.get(slot, 0))
+
+# Com a variação (0 = nada)
+func equipped_key(slot: String) -> Variant:
+	return equip.get(slot, 0)
 
 # Carrega algo que ilumina (tocha...): NightLights só acende a luz do jogador assim
 func has_light() -> bool:
 	for slot in equip:
-		if ItemConfig.gives_light(int(equip[slot])):
+		if ItemConfig.gives_light(ItemConfig.tipo(equip[slot])):
 			return true
 	# quem não equipa nada (espécies místicas) acende só por carregar
 	if not SpeciesConfig.can_equip(species) and _inventory_count(ItemConfig.ID.TORCH) > 0:
@@ -212,14 +216,15 @@ func has_light() -> bool:
 func has_weapon() -> bool:
 	return equipped("weapon") != 0
 
-func equip_item(item_id: int) -> bool:
-	if not ItemConfig.can_equip(item_id, species) or _inventory_count(item_id) <= 0 or estados.parado():
+func equip_item(item_id: Variant) -> bool:
+	var tipo := ItemConfig.tipo(item_id)
+	if not ItemConfig.can_equip(tipo, species) or _inventory_count(item_id) <= 0 or estados.parado():
 		return false
-	for clash in ItemConfig.conflict(item_id, equip):
-		var off := int(equip[clash])
+	for clash in ItemConfig.conflict(tipo, equip):
+		var off = equip[clash]
 		equip.erase(clash)
 		get_tree().call_group("hud", "show_toast", "Mão ocupada: guardei %s" % ItemConfig.item_name(off))
-	equip[ItemConfig.slot_of(item_id)] = item_id
+	equip[ItemConfig.slot_of(tipo)] = item_id
 	_on_equipment_changed()
 	return true
 
@@ -237,7 +242,7 @@ func stat_total(stat: String) -> float:
 	var base: float = {"attack": attack, "defense": defense, "power": power}.get(stat, 0.0)
 	base += float(SpeciesConfig.STAGE_BONUS.get(stat, 0.0)) * (stage - 1)
 	for slot in equip:
-		base += float(ItemConfig.bonus(int(equip[slot])).get(stat, 0.0))
+		base += float(ItemConfig.bonus(ItemConfig.tipo(equip[slot])).get(stat, 0.0))
 	if stat == "attack":          # arma nenhuma sustenta até o 50: o braço cresce um pouco por nível
 		base *= 1.0 + float(EnemyConfig.regra_nivel().ataque_por_nivel) * (level - 1)
 	return base
@@ -754,16 +759,16 @@ func comida() -> int:
 			melhor = id
 	return melhor
 
-func come(escolhida := 0) -> void:   # 0 = a melhor; na mochila se escolhe qual
-	var id := escolhida if escolhida != 0 else comida()
-	if id == 0 or hungry_percentage >= 100.0 or is_dead:
+func come(escolhida: Variant = 0) -> void:   # 0 = a melhor comum; na mochila se escolhe qual
+	var id: Variant = escolhida if ItemConfig.tipo(escolhida) != 0 else comida()
+	if ItemConfig.tipo(id) == 0 or hungry_percentage >= 100.0 or is_dead:
 		$ErrorSound.play()
 		return
 	remove_item(id, 1)
-	hungry_percentage = minf(100.0, hungry_percentage + ItemConfig.fome(id))
+	hungry_percentage = minf(100.0, hungry_percentage + ItemConfig.fome(ItemConfig.tipo(id)))
 	hunger_changed.emit(hungry_percentage)
 	action_used.emit("food")
-	PlayerLog.add("comeu", {"item": id})
+	PlayerLog.add("comeu", ItemConfig.registro(id))
 	_play_sfx("collect", "res://audio/world/collectable_item.wav")
 	get_tree().call_group("hud", "show_toast", "Comeu %s" % ItemConfig.item_name(id))
 
@@ -1422,36 +1427,50 @@ func evolve(new_stage: int) -> void:
 
 # ─── Inventário ───────────────────────────────────────────────────────────────
 
-func item_count(item_id: int) -> int:
+# Só aquela chave: o número sozinho é a comum. É o que usam vender, presentear,
+# comer e pedidos: variação especial só sai se o jogador a escolher
+func item_count(item_id: Variant) -> int:
 	return _inventory_count(item_id)
 
-# Entrega/consome itens da mochila (ex.: pedido de um NPC). false = não tem o bastante
-func remove_item(item_id: int, quantity: int = 1) -> bool:
-	var have := _inventory_count(item_id)
-	if have < quantity:
+# Qualquer variação do item (missão)
+func item_total(item_id: Variant) -> int:
+	return ItemConfig.chaves(item_id).reduce(func(n, k): return n + _inventory_count(k), 0)
+
+# Entrega/consome itens da mochila (ex.: pedido de um NPC). false = não tem o bastante.
+# `missao`: aceita qualquer variação e gasta a mais comum primeiro
+func remove_item(item_id: Variant, quantity: int = 1, missao := false) -> bool:
+	var de: Array = ItemConfig.chaves(item_id) if missao else [item_id]
+	if (item_total(item_id) if missao else _inventory_count(item_id)) < quantity:
 		return false
-	_set_inventory_count(item_id, have - quantity)
-	if item_id == ItemConfig.ID.HEALTH_POTION:
-		health_potions = _inventory_count(item_id)
-		potions_changed.emit(health_potions)
+	for k in de:
+		var n := mini(quantity, _inventory_count(k))
+		if n <= 0:
+			continue
+		_set_inventory_count(k, _inventory_count(k) - n)
+		quantity -= n
+		_conta_pocoes(k)
 	return true
 
-func collect_item(item_id: int, quantity: int = 1) -> void:
+func collect_item(item_id: Variant, quantity: int = 1) -> void:
 	_set_inventory_count(item_id, _inventory_count(item_id) + quantity)
-	if item_id == ItemConfig.ID.HEALTH_POTION:
-		health_potions = _inventory_count(item_id)
-		potions_changed.emit(health_potions)
+	_conta_pocoes(item_id)
 	item_collected.emit(item_id, quantity)
 	# equipamento novo vai direto para o corpo se o espaço estiver livre
-	if ItemConfig.can_equip(item_id, species) and equipped(ItemConfig.slot_of(item_id)) == 0:
+	var tipo := ItemConfig.tipo(item_id)
+	if ItemConfig.can_equip(tipo, species) and equipped(ItemConfig.slot_of(tipo)) == 0:
 		equip_item(item_id)
 		get_tree().call_group("hud", "show_toast", "%s equipado (I: mochila)" % ItemConfig.item_name(item_id))
 
+func _conta_pocoes(item_id: Variant) -> void:
+	if is_same(item_id, int(ItemConfig.ID.HEALTH_POTION)):
+		health_potions = _inventory_count(item_id)
+		potions_changed.emit(health_potions)
+
 # O inventário vem do servidor em JSON, então as chaves podem ser texto
-func _inventory_count(item_id: int) -> int:
+func _inventory_count(item_id: Variant) -> int:
 	return int(inventory.get(item_id, inventory.get(str(item_id), 0)))
 
-func _set_inventory_count(item_id: int, count: int) -> void:
+func _set_inventory_count(item_id: Variant, count: int) -> void:
 	inventory.erase(str(item_id))
 	inventory[item_id] = count
 

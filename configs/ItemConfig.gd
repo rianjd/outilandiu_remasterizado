@@ -215,14 +215,69 @@ const ITEMS: Dictionary = {
 
 const FIST_ICON := EQUIP_ICONS + "punho.png"
 
-static func item_name(id: int) -> String:
-	return ITEMS.get(id, {}).get("name", "Desconhecido")
+# ─── Chave do item (mochila, equipado, chão, herança e save) ─────────
+# Comum = o número (4); variação = "4:eter". Só aqui se monta e se lê a chave.
+
+const VARIACOES := "res://data/world/variacoes.json"
+static var _var := []
+
+static func variacoes() -> Array:
+	if _var.is_empty():
+		_var = JSON.parse_string(FileAccess.get_file_as_string(VARIACOES)).variacoes
+	return _var
+
+# Aceita o que vier do save ou de um id de tela (4, 4.0, "4", "4:eter", "4/eter")
+static func chave(raw, v := "") -> Variant:
+	var p := str(raw).replace("/", ":").split(":")
+	var t := int(p[0].to_float())
+	if v == "" and p.size() > 1:
+		v = p[1]
+	return t if v in ["", "comum"] else "%d:%s" % [t, v]
+
+static func tipo(k) -> int:
+	return int(str(k).get_slice(":", 0).to_float())
+
+static func variacao_de(k) -> String:
+	var s := str(k)
+	return s.get_slice(":", 1) if ":" in s else ""
+
+# Todas as chaves de um item, a mais comum primeiro
+static func chaves(k) -> Array:
+	var t := tipo(k)
+	return [t] + variacoes().map(func(v): return chave(t, v.id))
+
+# A chave dentro de um id de conversa, que já usa ":" para separar
+static func no_id(k) -> String:
+	return str(k).replace(":", "/")
+
+# O que vai para o registro e os acontecimentos: "item" é sempre o número
+static func registro(k) -> Dictionary:
+	var v := variacao_de(k)
+	return {"item": tipo(k)} if v == "" else {"item": tipo(k), "variacao": v}
+
+# Mochila lida de um save: chaves na forma certa e quantidades inteiras
+static func bolsa_de(raw: Dictionary) -> Dictionary:
+	var out := {}
+	for k in raw:
+		var c = chave(k)
+		out[c] = int(out.get(c, 0)) + int(raw[k])
+	return out
+
+static func item_name(k) -> String:
+	var t := tipo(k)
+	var nome: String = ITEMS.get(t, {}).get("name", "Desconhecido")
+	for v in variacoes():
+		if v.id == variacao_de(k):
+			for item in v.nomes:
+				if ID[item] == t:
+					return v.nomes[item]
+	return nome
 
 # Item cuja arte ainda não entrou no jogo usa a trouxa genérica (nunca quebra o load)
 const MISSING_ICON := "res://images/items/icons/trouxa.png"
 
-static func get_icon(id: int) -> String:
-	var it: Dictionary = ITEMS.get(id, {})
+static func get_icon(k) -> String:
+	var it: Dictionary = ITEMS.get(tipo(k), {})
 	if it.has("art"):
 		return EQUIP_ICONS + it.art + ".png"
 	var path := str(it.get("icon", ""))
@@ -307,9 +362,9 @@ static func can_equip(id: int, species: String) -> bool:
 static func cabe(equip: Dictionary, species: String) -> Dictionary:
 	var out := {}
 	for slot in equip:
-		var opcoes := [int(equip[slot])] + ITEMS.keys().filter(func(i): return slot_of(i) == slot and not is_held(i))
+		var opcoes := [equip[slot]] + ITEMS.keys().filter(func(i): return slot_of(i) == slot and not is_held(i))
 		for id in opcoes:
-			if can_equip(id, species):
+			if can_equip(tipo(id), species):
 				out[slot] = id
 				break
 	return out
@@ -333,7 +388,7 @@ static func conflict(id: int, equip: Dictionary) -> Array:
 	var out := []
 	var mine := hands_of(id)
 	for slot in equip:
-		var other := int(equip[slot])
+		var other := tipo(equip[slot])
 		if slot == slot_of(id) or other == 0:
 			continue
 		for h in hands_of(other):

@@ -326,10 +326,12 @@ func _player_door_anim(move: Vector2, appear: bool) -> void:
 	if player.has_method("_play_anim") and player.has_method("_anim"):
 		player._play_anim(player._anim("walk"))
 	player.modulate.a = 0.0 if appear else 1.0
+	player.z_index = 1     # entrando ou saindo, fica na frente da fachada, da moldura e da soleira
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(player, "global_position", player.global_position + move, DOOR_ANIM)
 	tw.tween_property(player, "modulate:a", 1.0 if appear else 0.0, DOOR_ANIM)
 	await tw.finished
+	player.z_index = 0
 	if appear:
 		player.set_physics_process(true)
 
@@ -481,5 +483,5 @@ func is_area_loaded(world_pos: Vector2) -> bool:
 func _on_enemy_died(drop_position: Vector2, coisas: Array) -> void:
 	Drops.no_chao(self, drop_position, coisas)
 
-func spawn_drop(pos: Vector2, item_id: int, qtd := 1) -> void:
+func spawn_drop(pos: Vector2, item_id: Variant, qtd := 1) -> void:
 	Drops.no_chao(self, pos, [[item_id, qtd]])

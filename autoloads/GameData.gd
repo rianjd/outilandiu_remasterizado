@@ -59,7 +59,7 @@ var player_level: int = 1
 var player_xp: int = 0
 var player_stage: int = 1       # o estágio já alcançado: mudar a regra não o tira
 var player_inventory: Dictionary = {15: 3}   # 15 = poção de vida
-var player_equip: Dictionary = {}           # espaço ("weapon", "armor"...) -> id do item
+var player_equip: Dictionary = {}           # espaço ("weapon", "armor"...) -> chave do item (ItemConfig.chave)
 var player_village: String = "brasa"        # onde nasceu (define o elemento)
 var player_element: String = "fogo"
 var player_spells: Array = ["bola_fogo"]    # feitiços conhecidos (grimório): ids de SpellConfig
@@ -296,7 +296,7 @@ func apply_dict(d: Dictionary) -> void:
 	player_xp         = int(d.get("xp", 0))
 	# save antigo não traz o estágio: vale o que a regra de antes já tinha dado
 	player_stage      = int(d.get("stage", SpeciesConfig.stage_for_level(str(d.get("species", "dude")), int(d.get("level", 1)), "antes")))
-	player_inventory  = d.get("inventory", {})
+	player_inventory  = ItemConfig.bolsa_de(d.get("inventory", {}))
 	player_equip      = read_equip(d.get("equip"), player_species)
 	player_village    = str(d.get("village", "brasa"))
 	game_mode         = str(d.get("mode", VillageConfig.MODO_PADRAO))
@@ -370,7 +370,7 @@ func apply_dict(d: Dictionary) -> void:
 	map_seen          = str(d.get("map_seen", ""))
 	# saves antigos não tinham a arma no inventário
 	for slot in player_equip:
-		var id := int(player_equip[slot])
+		var id = player_equip[slot]
 		if int(player_inventory.get(id, player_inventory.get(str(id), 0))) <= 0:
 			player_inventory[id] = 1
 	# Um save de quem morreu não deve começar morto
@@ -392,8 +392,8 @@ func read_equip(raw, species: String) -> Dictionary:
 		return SpeciesConfig.starter_equip(species)
 	var out := {}
 	for slot in raw:
-		var id := int(raw[slot])
-		if id != 0 and ItemConfig.can_equip(id, species):
+		var id = ItemConfig.chave(raw[slot])
+		if ItemConfig.tipo(id) != 0 and ItemConfig.can_equip(ItemConfig.tipo(id), species):
 			out[str(slot)] = id
 	return out
 

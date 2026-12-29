@@ -133,7 +133,7 @@ func interact(player: Node2D) -> void:
 		return
 	var need: Dictionary = spec.get("needs", {})
 	for k in need:
-		if player.item_count(QuestDB.item_id(k)) < int(need[k]):
+		if player.item_total(QuestDB.item_id(k)) < int(need[k]):
 			get_tree().call_group("hud", "show_toast", str(spec.get("needs_msg", "Falta %s." % ItemConfig.item_name(QuestDB.item_id(k)))))
 			return
 	var secs := float(spec.get("time", 0.8))
@@ -149,7 +149,7 @@ func work_done(_player: Node2D) -> void:
 	if bool(spec.get("consume", false)):
 		var need: Dictionary = spec.get("needs", {})
 		for k in need:
-			_player.remove_item(QuestDB.item_id(k), int(need[k]))
+			_player.remove_item(QuestDB.item_id(k), int(need[k]), true)
 	_refresh()
 	var lines: Array = spec.get("say", [])
 	PlayerLog.add("interact", {"id": str(spec.get("id", "")), "quest": qid, "label": interact_label(),

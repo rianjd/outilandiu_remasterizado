@@ -36,6 +36,7 @@
   "start_node": "ouvir_brida",
   "fail_node": "mina_abandonada",
   "can_abandon": false,
+  "passos": {"mina_portao_aberto": "combate_mina", "mina_tocha_pega": "combate_mina"},
   "triggers": [
     {
       "reach": {
@@ -121,7 +122,8 @@
       "pensamentos": [
         {
           "when": {},
-          "text": "Marca nova numa mina que dizem largada. Posso olhar a porta de perto, ou perguntar pra Brida, da guarda."
+          "text": "Marca nova numa mina que dizem largada. Posso olhar a porta de perto, ou perguntar pra Brida, da guarda.",
+          "onde": [{"place": "mina"}, {"actor": "guarda"}]
         }
       ]
     },

@@ -18,10 +18,11 @@ static func todas() -> Array:
 		GameData.world_flags["heranca"] = []
 	return GameData.world_flags.heranca
 
-static func valor(item: int) -> int:
-	return int(ShopConfig.VALUE.get(item, dados().valor_sem_preco))
+static func valor(item: Variant) -> int:
+	return int(ShopConfig.VALUE.get(ItemConfig.tipo(item), dados().valor_sem_preco))
 
-static func _tipo(item: int) -> String:
+static func _tipo(chave: Variant) -> String:
+	var item := ItemConfig.tipo(chave)
 	return "equipamento" if ItemConfig.is_equipment(item) else ("grimorio" if ItemConfig.is_grimoire(item) else "comum")
 
 # Itens de que alguma missão ainda aberta (por fazer ou em andamento) precisa
@@ -50,10 +51,10 @@ static func bolsa(player: Node) -> Dictionary:
 	var out := {}
 	for id in player.inventory:
 		if int(player.inventory[id]) > 0:
-			out[int(id)] = int(player.inventory[id])
+			out[ItemConfig.chave(id)] = int(player.inventory[id])
 	for id in player.equip.values() + GameData.player_runes + [GameData.player_grimoire]:
-		if int(id) > 0 and not out.has(int(id)):
-			out[int(id)] = 1
+		if ItemConfig.tipo(id) > 0 and not out.has(ItemConfig.chave(id)):
+			out[ItemConfig.chave(id)] = 1
 	return out
 
 # Quem fica com as coisas: quem viu, depois os da vila mais perto de onde ele caiu, e o resto do mundo se
@@ -80,16 +81,17 @@ static func reparte(mgr: NpcManager, vila: String, onde: Vector2, viu: Array) ->
 	var missao := de_missao()
 	var coisas := bolsa(mgr.player)
 	var ids := coisas.keys()
-	ids.sort_custom(func(a, b): return [missao.has(a), valor(a), a] > [missao.has(b), valor(b), b])
+	var peso := func(k) -> Array: return [missao.has(ItemConfig.tipo(k)), valor(k), ItemConfig.tipo(k), ItemConfig.variacao_de(k)]
+	ids.sort_custom(func(a, b): return peso.call(a) > peso.call(b))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([GameData.player_name, GameData.life, mgr.abs_hour()])
 	var out := {"donos": {}, "faltou": []}
 	var i := 0
 	for id in ids:
-		var some: bool = not missao.has(id) and rng.randf() < float(dados().some[_tipo(id)]) or gente.is_empty()
+		var some: bool = not missao.has(ItemConfig.tipo(id)) and rng.randf() < float(dados().some[_tipo(id)]) or gente.is_empty()
 		var dono := "" if some else str(gente[i % gente.size()].id)
 		todas().append({"item": id, "qtd": coisas[id], "vida": GameData.life, "nome": GameData.player_name, "vila": vila,
-			"dono": dono, "missao": missao.has(id), "sei": ""})
+			"dono": dono, "missao": missao.has(ItemConfig.tipo(id)), "sei": ""})
 		if some:
 			out.faltou.append(id)
 			continue
@@ -115,7 +117,7 @@ static func confere(mgr: NpcManager) -> void:
 			passou[antes] = {"d": gente[0], "itens": [], "vida": int(e.vida)}
 		e.dono = passou[antes].d.id
 		e.sei = ""
-		passou[antes].itens.append(int(e.item))
+		passou[antes].itens.append(ItemConfig.chave(e.item))
 	for p in passou.values():
 		anuncia(mgr, p.d, p.itens, p.vida, [])
 
@@ -127,6 +129,6 @@ static func anuncia(mgr: NpcManager, d: NpcDef, itens: Array, vida: int, viu: Ar
 # O jogador tem de volta
 static func devolve(mgr: NpcManager, e: Dictionary, npc: VillagerNpc, como: String) -> void:
 	todas().erase(e)
-	mgr.player.collect_item(int(e.item), int(e.qtd))
-	var dado := {"item": int(e.item), "npc": npc.def.id, "como": como}
+	mgr.player.collect_item(ItemConfig.chave(e.item), int(e.qtd))
+	var dado := ItemConfig.registro(e.item).merged({"npc": npc.def.id, "como": como})
 	mgr.record_event("recuperou", dado, npc.global_position, [npc.def.id])

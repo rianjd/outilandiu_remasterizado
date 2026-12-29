@@ -54,18 +54,18 @@ func materia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 
 # ─── Perguntar pelas coisas dele ─────────────────────────────────────────────
 
-func _acha(vida: int, item: int) -> Dictionary:
+func _acha(vida: int, item: Variant) -> Dictionary:
 	for e in Heranca.todas():
-		if int(e.vida) == vida and int(e.item) == item:
+		if int(e.vida) == vida and is_same(ItemConfig.chave(e.item), item):
 			return e
 	return {}
 
 func _campos(e: Dictionary) -> Dictionary:
-	var item := ItemConfig.item_name(int(e.item))
+	var item := ItemConfig.item_name(e.item)
 	return {"nome": e.nome, "item": item.to_lower(), "Item": item}
 
 func _topico(npc: VillagerNpc, e: Dictionary, q: String, fala, mais := {}, fim := "") -> Dictionary:
-	var id := "heranca:%s:%d:%d%s" % [q, int(e.vida), int(e.item), fim]
+	var id := "heranca:%s:%d:%s%s" % [q, int(e.vida), ItemConfig.no_id(ItemConfig.chave(e.item)), fim]
 	var rotulo := str((fala[absi(hash(id + npc.def.id)) % fala.size()]) if fala is Array else fala)
 	return mgr.topics().add({"id": id, "fio": id, "label": rotulo.format(_campos(e).merged(mais)), "repeatable": true, "sobre": ["vida:%d" % int(e.vida)]})
 
@@ -73,7 +73,7 @@ func _topico(npc: VillagerNpc, e: Dictionary, q: String, fala, mais := {}, fim :
 # missão se pergunta sempre
 func menu(npc: VillagerNpc, ctx: Dictionary, usados: Dictionary, livre: bool) -> Array:
 	var cabe := func(e: Dictionary) -> bool:
-		var id := "heranca:onde:%d:%d" % [int(e.vida), int(e.item)]
+		var id := "heranca:onde:%d:%s" % [int(e.vida), ItemConfig.no_id(ItemConfig.chave(e.item))]
 		if not (livre or bool(e.missao)) or usados.has(id):
 			return false
 		if str(e.sei) != "":            # já sabe onde está: só interessa quem está com ele
@@ -106,14 +106,14 @@ func _preco(npc: VillagerNpc, e: Dictionary) -> int:
 # O mais barato da bolsa que valha o mesmo (0 = nada)
 func _oferta(e: Dictionary) -> int:
 	var preso := Heranca.de_missao()
-	var l: Array = Heranca.bolsa(mgr.player).keys().filter(func(id): return id != int(e.item) and mgr.player.item_count(id) > 0 and not preso.has(id) \
+	var l: Array = Heranca.bolsa(mgr.player).keys().filter(func(id): return ItemConfig.variacao_de(id) == "" and not is_same(id, ItemConfig.chave(e.item)) and mgr.player.item_count(id) > 0 and not preso.has(id) \
 		and not id in mgr.player.equip.values() and Heranca.valor(id) >= Heranca.valor(int(e.item)) * int(e.qtd))
 	l.sort_custom(func(a, b): return Heranca.valor(a) < Heranca.valor(b))
 	return 0 if l.is_empty() else l[0]
 
 func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 	var p := fio.split(":")
-	var e := _acha(int(p[2]), int(p[3]))
+	var e := _acha(int(p[2]), ItemConfig.chave(p[3]))
 	var voz := _voz(npc)
 	var out := {"text": "", "next": [], "tipo": "fecha", "sobre": ["vida:" + p[2]]}
 	if e.is_empty():      # já voltou para o jogador
@@ -143,7 +143,7 @@ func responde(npc: VillagerNpc, ctx: Dictionary, fio: String) -> Dictionary:
 	return out
 
 func _onde(npc: VillagerNpc, ctx: Dictionary, e: Dictionary, voz: Dictionary, c: Dictionary, out: Dictionary) -> void:
-	var tem := func(l: Array) -> bool: return l.any(func(i): return int(i) == int(e.item))
+	var tem := func(l: Array) -> bool: return l.any(func(i): return is_same(ItemConfig.chave(i), ItemConfig.chave(e.item)))
 	var dono := mgr.def_of(str(e.dono)) if str(e.dono) != "" else null
 	if dono == npc.def:
 		out.text = _diz(npc, voz.tem, c)
@@ -164,7 +164,7 @@ func _onde(npc: VillagerNpc, ctx: Dictionary, e: Dictionary, voz: Dictionary, c:
 func _soube(npc: VillagerNpc, e: Dictionary, de_quem: String) -> void:
 	if str(e.sei) != de_quem:
 		e.sei = de_quem
-		PlayerLog.add("paradeiro", {"item": int(e.item), "npc": npc.def.id, "dono": de_quem})
+		PlayerLog.add("paradeiro", ItemConfig.registro(e.item).merged({"npc": npc.def.id, "dono": de_quem}))
 
 func _fecha(npc: VillagerNpc, ctx: Dictionary, e: Dictionary, como: String, deu: bool, fala, sem: Array, c: Dictionary, out: Dictionary) -> void:
 	out.text = _diz(npc, fala if deu else _voz(npc).nao, c)

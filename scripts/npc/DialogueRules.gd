@@ -82,7 +82,7 @@ static func _one(key: String, want, env: Dictionary) -> bool:
 				return false
 			for k in want:
 				var id := int(k) if str(k).is_valid_int() else int(ItemConfig.ID.get(str(k).to_upper(), -1))
-				if id < 0 or int(pl.call("item_count", id)) < int(want[k]):
+				if id < 0 or int(pl.call("item_total", id)) < int(want[k]):
 					return false
 			return true
 		"village_rep_min":

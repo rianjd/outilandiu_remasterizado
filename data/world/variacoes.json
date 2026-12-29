@@ -1,0 +1,9 @@
+{
+  "_doc": "Variações de item (docs/systems/ITENS_E_FORJA.md). A lista vai da mais comum para a mais especial (a comum é o número sozinho); 'nomes': nome de ItemConfig.ID -> como se chama. Só Couro e Chifres por ora; a tabela inteira é a etapa 2.",
+  "variacoes": [
+    {"id": "trabalhada", "nomes": {"LEATHER": "Couro curtido", "CHIFRES": "Chifre refinado"}},
+    {"id": "eter", "nomes": {"LEATHER": "Couro de orvalho", "CHIFRES": "Chifre do Éter"}},
+    {"id": "perfeita", "nomes": {"LEATHER": "Couro sem furo", "CHIFRES": "Chifre perfeito"}},
+    {"id": "caos", "nomes": {"LEATHER": "Couro encruado", "CHIFRES": "Chifre retorcido"}}
+  ]
+}

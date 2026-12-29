@@ -5,7 +5,7 @@ extends Area2D
 const LIFETIME := 60.0
 const ALCANCE := 24.0
 
-var item_id: int = 0
+var item_id: Variant = 0     # chave do item (ItemConfig.chave)
 var qtd := 1
 var de := ""                  # morador morto que largou isto (NpcManager.saque)
 

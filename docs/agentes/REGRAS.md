@@ -27,6 +27,9 @@ Quem faz o quê: `.claude/agents/`. `arte` (Opus), `codigo` e `historia` (Sonnet
 - Imite o estilo em volta: comentário curto em português, sem arquivo novo se um existente serve.
 - Mecânica nova: antes, decida o que grava em `WorldMemory` e `PlayerLog` e como os NPCs reagem. O mundo não anda com o jogo fechado. Save antigo tem de abrir.
 
+## História
+- **Profundidade são os diálogos, as descobertas e a reação dos NPCs** (regra do usuário, 29/12), não só o enredo. Missão só está pronta com as três: conversa com escolha que muda a resposta e gente que quer ou esconde algo; coisas para achar olhando e ligando pistas, também as que não são precisas para terminar; a vila que percebe e comenta o que o jogador fez, durante e depois, conforme a escolha. A ficha já nasce com elas. Ver `docs/agentes/memoria/story-depth.md`.
+
 ## Arte
 - **Prévia, OK do usuário, e só então o jogo.** Regras em `docs/ARTE.md`; o que se mexe, também `docs/agentes/ANIMACAO.md`. Não use a skill codixel.
 - Nunca do zero: recorte, componha ou recolora o que existe; diga a origem de cada parte e o que inventou.

@@ -14,7 +14,9 @@ só a boca muda.
   python3 mina_fora.py prancha.png [selada]   só mostra
 
 O lugar no mundo (origin, hole, clear, stain_rect, filete e mancha do rio) é de mina_site.py e
-fica como está. Depois de gravar: gen_continent.py, que transforma a colisão em tiles sólidos.
+fica como está.   python3 mina_fora.py ordem           só reordena os pedaços gravados (ordena)
+
+Depois de gravar: gen_continent.py, que transforma a colisão em tiles sólidos.
 """
 import json
 import math
@@ -32,6 +34,9 @@ import ruinas as R
 import terra_gasta as G
 
 TELA = (600, 462)
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "images", "world", "mina")      # o mesmo de mina_site.py
+CORPO = (6, 6)                           # colisão do jogador, nos pés: meia largura e altura (SpeciesConfig.footprint)
+PE = 6                                   # meia largura dos pés
 REJEITO = ["56474a", "6b5b5a", "82716b", "998a80"]          # terra e pedra moída, da cor da rocha
 BOCA = (430, 291)                        # meio da soleira
 # altura do morro por x: [x, altura no meio, onde a rocha encosta no chão ao sul, ao norte]
@@ -343,8 +348,52 @@ def pedacos(camadas):
             yield {"x": x, "y": y, "base": pe if pe > base - R.T else base + 1}, q[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 
 
+def linha_pisada(solido, base):
+    """por coluna: até onde a colisão atrás de `base` deixa o jogador chegar (y dos pés); base = livre"""
+    topo = np.where(solido.any(0), solido.argmax(0), solido.shape[0])
+    ate = np.where(np.arange(solido.shape[0])[:, None] < base, solido, False)
+    fundo = np.where((topo < base) & ate.any(0), solido.shape[0] - ate[::-1].argmax(0), -999)
+    fundo = nd.minimum_filter1d(nd.maximum_filter1d(fundo, 2 * CORPO[0] + 1), 2 * PE + 1)      # corpo e pé do jogador
+    return np.where(fundo < 0, base, np.minimum(base, fundo + CORPO[1]))
+
+
+def ordena():
+    """Só a ordem, o desenho não muda: coluna de pedaço não passa à frente de onde o jogador pisa
+    (soleira, saia do monte, pé de pedra). Corta o pedaço em faixas, igual nas duas versões."""
+    meta = json.load(open(os.path.join(OUT, "mina.json")))
+    solido = np.zeros(TELA[::-1], bool)
+    for x, y, w, h in meta["solid"] + meta["rocks"]:
+        solido[y:y + h, x:x + w] = True
+    pasta = {n: os.path.join(OUT, "pecas_" + n) for n in ("aberta", "selada")}
+    listas = {n: json.load(open(pasta[n] + ".json")) for n in pasta}
+    novas = {n: [] for n in pasta}
+    imgs = {n: [] for n in pasta}
+    for i, p in enumerate(listas["aberta"]):
+        im = {n: np.array(Image.open(os.path.join(pasta[n], listas[n][i]["file"])).convert("RGBA")) for n in pasta}
+        cheio = np.any([v[..., 3] > 0 for v in im.values()], 0)
+        linha = linha_pisada(solido, p["base"])[p["x"]:p["x"] + cheio.shape[1]]
+        for base in sorted(set(linha.tolist())):
+            m = cheio & (linha == base)
+            if not m.any():
+                continue
+            ys, xs = np.nonzero(m)
+            corte = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            for n in pasta:
+                q = dict(listas[n][i], x=p["x"] + int(xs.min()), y=p["y"] + int(ys.min()), base=int(base), file="%03d.png" % len(novas[n]))
+                q["lights"] = [l for l in q["lights"] if q["x"] <= int(l[1]) < p["x"] + int(xs.max()) + 1]
+                novas[n].append(q)
+                imgs[n].append(np.where(m[..., None], im[n], 0)[corte].astype(np.uint8))
+    for n in pasta:
+        for q, im in zip(novas[n], imgs[n]):
+            Image.fromarray(im).save(os.path.join(pasta[n], q["file"]), optimize=True)
+        for velho in set(os.listdir(pasta[n])) - {q["file"] + f for q in novas[n] for f in ("", ".import")}:
+            os.remove(os.path.join(pasta[n], velho))
+        json.dump(novas[n], open(pasta[n] + ".json", "w"))
+        print(n, len(listas[n]), "->", len(novas[n]), "pedaços; luzes:", sum(len(q["lights"]) for q in novas[n]))
+
+
 def exporta():
-    from mina_site import OUT, collision_rects
+    from mina_site import collision_rects
     estado = {"aberta": pinta(), "selada": pinta(True)}
     lx, ly = np.mean(estado["aberta"]["vidro"], 0)
     for nome, e in estado.items():
@@ -380,14 +429,15 @@ def exporta():
     meta = json.load(open(arq))
     meta.update(size=list(TELA), base_y=302, solid=collision_rects(monte), rocks=collision_rects(np.isin(lab, soltas)), rock_feet=pes)
     json.dump(meta, open(arq, "w"), indent=1)
+    ordena()
     print("colisão:", len(meta["solid"]), "faixas do morro,", len(pes), "peças soltas; igual fechada:", bool((estado["selada"]["barra"] == e["barra"]).all()))
 
 
 
 if __name__ == "__main__":
     import sys
-    if len(sys.argv) < 2:
-        exporta()
+    if len(sys.argv) < 2 or sys.argv[1] == "ordem":
+        (ordena if sys.argv[1:] else exporta)()
         sys.exit()
     s = pinta("selada" in sys.argv)
     print("acima do recorte:", s["sobra"], "px")

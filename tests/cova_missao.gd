@@ -47,6 +47,7 @@ func _ready() -> void:
 	await _prazos()
 	await _chao()
 	await _save_antigo()
+	await _dicas()
 	print("COVA ", ok, " OK ", fail, " FAIL")
 	get_tree().quit(1 if fail else 0)
 
@@ -322,6 +323,9 @@ func _quarto() -> void:
 	await _pausa(1.0)
 	SaveManager.save_game(player)
 	await _recarrega()
+	for c in [["carta_ivo", bid], ["corpo_ivo", world.quests.building_of_spec(Q, {"building": "work:curandeira"})]]:
+		_check("carregado, %s continua dentro da casa, não na rua" % c[0], c[1] != "" and _ponto(c[0]) == null
+			and world.quests.interacts_in(c[1]).any(func(i): return str(world.quests.state(i[0]).interacts[i[1]].id) == c[0]), c)
 	await world.enter_building(bid)
 	await _pausa(1.5)
 	p = _ponto("carta_ivo")
@@ -513,6 +517,39 @@ func _foto() -> void:
 	player.global_position = _ponto("carta_ivo").global_position + Vector2(0, 26)
 	await _pausa(2.0)
 	await _clique("quarto")
+
+# a dica do diário acompanha o que ele já descobriu, também depois de fechar a cova
+func _dica() -> String:
+	return world.quests.pensamento(Q, world.quests.current_node(Q))
+
+func _corpo_vale() -> bool:
+	for e in world.quests.state(Q).get("interacts", []):
+		if e.id == "corpo_ivo":
+			return DialogueRules.check(e.get("when", {}), world.quests.env_for(Q))
+	return false
+
+func _dicas() -> void:
+	for escolha in ["nome", "espera_nome", "espera_inventado", "espera_lisa"]:
+		await _comeca()
+		if escolha == "nome":
+			_check("dica: trouxa fechada", _dica().begins_with("A trouxa"), _dica())
+			_check("mapa: trouxa fechada", world.quests.search_areas(Q).size() == 1, world.quests.search_areas(Q))
+			_check("corpo na curandeira com a cova aberta", _corpo_vale())
+			_flag("pedra_em_branco")
+			_check("cova fechada: o corpo não está mais na mesa", not _corpo_vale())
+		await _goto(escolha)
+		for passo in [["ivo_nome", "Tenho o nome", 2], ["ivo_palmas", "Mãos queimadas", 1], ["ivo_carta", "Ele olhava", 1], ["tadeu_menino", "Já sei quem", 1]]:
+			world.npc_manager.learn(passo[0])
+			_check("dica %s: %s" % [escolha, passo[0]], _dica().begins_with(passo[1]), _dica())
+			_check("mapa %s: %s tem %d mancha(s)" % [escolha, passo[0], passo[2]], world.quests.search_areas(Q).size() == passo[2], world.quests.search_areas(Q))
+		_flag("tadeu_enganado")
+		_check("dica %s: some quando não há mais o que achar" % escolha, _dica() == "", _dica())
+	for n in ["chega_nome", "chega_inventado", "chega_lisa"]:
+		await _comeca()
+		await _goto(n)
+		_check("dica: " + n, _dica() != "")
+		var m: Array = world.quests.search_areas(Q)
+		_check("mapa: %s aponta a cova" % n, m.size() == 1 and m[0].world.distance_to(ravendell(-900, -240)) <= m[0].r, m)
 
 func _clique(nome: String) -> void:
 	await RenderingServer.frame_post_draw

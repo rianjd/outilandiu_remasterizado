@@ -49,6 +49,17 @@ static func check_key(key: String, want, env: Dictionary):
 			return node_hours(str(env.get("_qid", ""))) <= float(want)
 	return null
 
+# "passos" da missão: {"flag": "nó"}. O que ela marca no mundo no meio do caminho só vale se esta
+# tentativa passou pelo nó, ou se a missão terminou: o de outra vida se apaga.
+static func confere_passos() -> void:
+	for qid in QuestDB.all():
+		if not status(str(qid)) in ["none", "active"]:
+			continue
+		var passos: Dictionary = QuestDB.get_quest(str(qid)).get("passos", {})
+		for flag in passos:
+			if not passos[flag] in state(str(qid)).get("path", []):
+				GameData.world_flags.erase(flag)
+
 static func state(qid: String) -> Dictionary:
 	var s = GameData.quests.get(qid, {})
 	return s if s is Dictionary else {}

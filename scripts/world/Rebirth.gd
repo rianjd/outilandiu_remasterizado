@@ -146,6 +146,7 @@ static func _missoes() -> void:
 			GameData.quests[qid].merge({"status": "failed", "ending": "morte", "spawns": [], "enemies": []}, true)
 		else:
 			GameData.quests.erase(qid)
+	QuestRules.confere_passos()     # o que ficou marcado no meio de uma missão recomeçada
 	GameData.quest_tracked = ""
 
 # ─── A cova ──────────────────────────────────────────────────────────────────

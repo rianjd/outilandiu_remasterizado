@@ -3402,9 +3402,9 @@
     "semantic_hash": ""
   },
   "data/quests/sombras_mina.json": {
-    "mtime": 1798483588.3141465,
-    "seen": 1798483676.9291098,
-    "ast_hash": "2a811d9dd37fe1ab10df1385469129e4",
+    "mtime": 1798486101.7877812,
+    "seen": 1798486120.675282,
+    "ast_hash": "c00ea8cccccbf6d27cad61929a8c5a16",
     "semantic_hash": ""
   },
   "tools/tiles/biome_textures.py": {
@@ -7392,15 +7392,15 @@
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta.json": {
-    "mtime": 1797969106.5029461,
-    "seen": 1798467784.0293958,
-    "ast_hash": "5ba655745f6d0cfaa7bcf1af148a40bc",
+    "mtime": 1798486101.7892385,
+    "seen": 1798486120.7596147,
+    "ast_hash": "184611d38915594481f67757f8b51d6c",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada.json": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.029397,
-    "ast_hash": "235c80eaf6675e5896a2edc5a3e8b91d",
+    "mtime": 1798486101.7949715,
+    "seen": 1798486120.7596166,
+    "ast_hash": "6bd475d3eb20bea6e3a10e4bf4c8277e",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/000.png": {
@@ -7548,201 +7548,201 @@
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/024.png": {
-    "mtime": 1797969106.5029461,
-    "seen": 1798467784.0357196,
-    "ast_hash": "99a4fbb8298a8804bf4863a58d5f7505",
+    "mtime": 1798486101.7892385,
+    "seen": 1798486120.9250765,
+    "ast_hash": "79f9feaf7ab34d15df75554b30f67d16",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/025.png": {
-    "mtime": 1797969106.5029461,
-    "seen": 1798467784.035721,
-    "ast_hash": "0fbd6d1100aa8b89b665d4f0a323d256",
+    "mtime": 1798486101.7897406,
+    "seen": 1798486120.9250789,
+    "ast_hash": "75c1cc78c175c9c9007facfd196a54d1",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/026.png": {
-    "mtime": 1797969106.5029461,
-    "seen": 1798467784.0357223,
-    "ast_hash": "d1e1991ec90ebb8f918c0367047a8d21",
+    "mtime": 1798486101.7897708,
+    "seen": 1798486120.9250803,
+    "ast_hash": "0fbd6d1100aa8b89b665d4f0a323d256",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/027.png": {
-    "mtime": 1797969106.5029461,
-    "seen": 1798467784.0357234,
-    "ast_hash": "2bac55f696d00acea035c3640d010981",
+    "mtime": 1798486101.7897947,
+    "seen": 1798486120.925082,
+    "ast_hash": "d1e1991ec90ebb8f918c0367047a8d21",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/028.png": {
-    "mtime": 1797969106.5029461,
-    "seen": 1798467784.0357249,
-    "ast_hash": "6c8773de5368fda0ec55cbaddc76f409",
+    "mtime": 1798486101.7898183,
+    "seen": 1798486120.9250834,
+    "ast_hash": "2bac55f696d00acea035c3640d010981",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/029.png": {
-    "mtime": 1797969106.5029461,
-    "seen": 1798467784.0357263,
-    "ast_hash": "4429a3752d39bcc2c71eb94876ea9c8c",
+    "mtime": 1798486101.789838,
+    "seen": 1798486120.9250848,
+    "ast_hash": "6c8773de5368fda0ec55cbaddc76f409",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/030.png": {
-    "mtime": 1797969106.5029461,
-    "seen": 1798467784.0357275,
-    "ast_hash": "8093fd15d00ed6d771ece2eff491239b",
+    "mtime": 1798486101.7898583,
+    "seen": 1798486120.9250867,
+    "ast_hash": "4429a3752d39bcc2c71eb94876ea9c8c",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/031.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357287,
-    "ast_hash": "ec8ae78c9f37225dc2f8bbf0a7a57347",
+    "mtime": 1798486101.7898805,
+    "seen": 1798486120.9250882,
+    "ast_hash": "8093fd15d00ed6d771ece2eff491239b",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/032.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.03573,
-    "ast_hash": "5be7eba1ebd56da7636d4575af8b8553",
+    "mtime": 1798486101.7899048,
+    "seen": 1798486120.9250896,
+    "ast_hash": "4bde2233ace1fb772bfb751cf7a111af",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/033.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357313,
-    "ast_hash": "a3d9207d4e42ecfd27b1354fba08297e",
+    "mtime": 1798486101.7899284,
+    "seen": 1798486120.9250913,
+    "ast_hash": "e1dd2a2220639560b46a87b6c959c467",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/034.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357327,
-    "ast_hash": "6e6a2c5617f14fa4998198e680c5ea82",
+    "mtime": 1798486101.7899535,
+    "seen": 1798486120.925093,
+    "ast_hash": "5dc8d5f651970b2a0b8f4ee6a502e4bd",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/035.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357337,
-    "ast_hash": "9008bf725eecf81b1ee641d5684e006a",
+    "mtime": 1798486101.7899735,
+    "seen": 1798486120.9250946,
+    "ast_hash": "5be7eba1ebd56da7636d4575af8b8553",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/036.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357351,
-    "ast_hash": "e0bd2f0295870266d57d2344ac5a1c4e",
+    "mtime": 1798486101.7899942,
+    "seen": 1798486120.925096,
+    "ast_hash": "a3d9207d4e42ecfd27b1354fba08297e",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/037.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357366,
-    "ast_hash": "8b8ff3d66ad9b7881d8409b4dcb15360",
+    "mtime": 1798486101.7900214,
+    "seen": 1798486120.9250975,
+    "ast_hash": "6e6a2c5617f14fa4998198e680c5ea82",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/038.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357375,
-    "ast_hash": "fa1baba7911ffef5e5010dfc2153e3b6",
+    "mtime": 1798486101.7900476,
+    "seen": 1798486120.9250987,
+    "ast_hash": "9008bf725eecf81b1ee641d5684e006a",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/039.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.035739,
-    "ast_hash": "290554c3cd20069b91302484a6610f04",
+    "mtime": 1798486101.7900705,
+    "seen": 1798486120.9251006,
+    "ast_hash": "e0bd2f0295870266d57d2344ac5a1c4e",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/040.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357401,
-    "ast_hash": "6d563bde60bf6ec7db5a07c9dbfa2218",
+    "mtime": 1798486101.7900968,
+    "seen": 1798486120.9251027,
+    "ast_hash": "f04c61ee468e831ee9b708d519242703",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/041.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357418,
-    "ast_hash": "0c9a0353b22a35f5223009dbee4e0293",
+    "mtime": 1798486101.7901168,
+    "seen": 1798486120.9251044,
+    "ast_hash": "04ba59d223e01d6621221bbdbc24a140",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/042.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357432,
-    "ast_hash": "7ab8a75e83073caae3127d228d4630f7",
+    "mtime": 1798486101.790138,
+    "seen": 1798486120.9251063,
+    "ast_hash": "2ffedd727013e5e8620ef0d251e88b10",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/043.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357444,
-    "ast_hash": "4ac0b2f9ef38637c775807d36a8f56e5",
+    "mtime": 1798486101.790161,
+    "seen": 1798486120.925108,
+    "ast_hash": "4bf829a25024f3c8d56129a1fc109408",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/044.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357459,
-    "ast_hash": "63b64e0ee43b79e1cbc4e2179e82515a",
+    "mtime": 1798486101.790185,
+    "seen": 1798486120.9251099,
+    "ast_hash": "6bda319454c57bfe46d61110b05c9641",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/045.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.035747,
-    "ast_hash": "aa18715546c35ff604c9d447ad520d5a",
+    "mtime": 1798486101.7902184,
+    "seen": 1798486120.925111,
+    "ast_hash": "f111b791e0a577ec39a031f63cd7d9c0",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/046.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357482,
-    "ast_hash": "eb5c456c594ff4f0fffaae1ecc43bccb",
+    "mtime": 1798486101.790242,
+    "seen": 1798486120.9251132,
+    "ast_hash": "d3603eb83c9d47ac2788c54f28c65809",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/047.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.03575,
-    "ast_hash": "7312fe4fe5f64001a6d84370ff222ff7",
+    "mtime": 1798486101.7902634,
+    "seen": 1798486120.925115,
+    "ast_hash": "68954bfc4fa4919ff2c6ccbe530b0a24",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/048.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357509,
-    "ast_hash": "e308819a53bfada1520e8c9ae7ecd590",
+    "mtime": 1798486101.7902834,
+    "seen": 1798486120.9251168,
+    "ast_hash": "e494a6cfd4bb8990775245f74814812f",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/049.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357523,
-    "ast_hash": "34ba7e42e9b84a3db012ae10b45247f5",
+    "mtime": 1798486101.790307,
+    "seen": 1798486120.9251184,
+    "ast_hash": "eb5de48bacd342a4cf7de505f260ceff",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/050.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357537,
-    "ast_hash": "577b2051edcc7397a553b899afba7454",
+    "mtime": 1798486101.7903302,
+    "seen": 1798486120.92512,
+    "ast_hash": "ded24fdf6bdfb547c109225d8a8085b5",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/051.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.035755,
-    "ast_hash": "4dd46f9e47fda69b8d08334c046d8059",
+    "mtime": 1798486101.7903564,
+    "seen": 1798486120.9251215,
+    "ast_hash": "dbe06bb6724a45a1fe907cf06e443f97",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/052.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357563,
-    "ast_hash": "44d96136150c78c0cdeabeae60fdd8f1",
+    "mtime": 1798486101.79038,
+    "seen": 1798486120.925123,
+    "ast_hash": "5e6616e476080c3371304b6d39f4329a",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/053.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357575,
-    "ast_hash": "11a2b1af2678974699da7abd306a24d9",
+    "mtime": 1798486101.7904005,
+    "seen": 1798486120.9251244,
+    "ast_hash": "001c6f11cfeed237809eed19ef38737a",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/054.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357594,
-    "ast_hash": "bc90a7a69f499d408ae20443737d1564",
+    "mtime": 1798486101.7904267,
+    "seen": 1798486120.925127,
+    "ast_hash": "79f32a6564f45a5be3bdb0546cf3fbd0",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/055.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357606,
-    "ast_hash": "2c2f3800810728c3defff2dc61ac03a7",
+    "mtime": 1798486101.790452,
+    "seen": 1798486120.9251287,
+    "ast_hash": "8e6201177837b5a91dbdafafedd1ad3f",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/056.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357618,
-    "ast_hash": "d5fecbf5d04c4fd9b3fa33b58c5e1f5b",
+    "mtime": 1798486101.7904754,
+    "seen": 1798486120.9251301,
+    "ast_hash": "a727a9b513f738d35c692442da9c7087",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/000.png": {
@@ -7890,201 +7890,201 @@
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/024.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.035817,
-    "ast_hash": "99a4fbb8298a8804bf4863a58d5f7505",
+    "mtime": 1798486101.7949715,
+    "seen": 1798486120.9261825,
+    "ast_hash": "79f9feaf7ab34d15df75554b30f67d16",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/025.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.035818,
-    "ast_hash": "0fbd6d1100aa8b89b665d4f0a323d256",
+    "mtime": 1798486101.7950418,
+    "seen": 1798486120.9261842,
+    "ast_hash": "75c1cc78c175c9c9007facfd196a54d1",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/026.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358198,
-    "ast_hash": "d1e1991ec90ebb8f918c0367047a8d21",
+    "mtime": 1798486101.7950628,
+    "seen": 1798486120.9261866,
+    "ast_hash": "0fbd6d1100aa8b89b665d4f0a323d256",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/027.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.035821,
-    "ast_hash": "2bac55f696d00acea035c3640d010981",
+    "mtime": 1798486101.795082,
+    "seen": 1798486120.926188,
+    "ast_hash": "d1e1991ec90ebb8f918c0367047a8d21",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/028.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358226,
-    "ast_hash": "6c8773de5368fda0ec55cbaddc76f409",
+    "mtime": 1798486101.7951035,
+    "seen": 1798486120.92619,
+    "ast_hash": "2bac55f696d00acea035c3640d010981",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/029.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358238,
-    "ast_hash": "4429a3752d39bcc2c71eb94876ea9c8c",
+    "mtime": 1798486101.7951236,
+    "seen": 1798486120.926191,
+    "ast_hash": "6c8773de5368fda0ec55cbaddc76f409",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/030.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358253,
-    "ast_hash": "8093fd15d00ed6d771ece2eff491239b",
+    "mtime": 1798486101.7951431,
+    "seen": 1798486120.9261925,
+    "ast_hash": "4429a3752d39bcc2c71eb94876ea9c8c",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/031.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358267,
-    "ast_hash": "ec8ae78c9f37225dc2f8bbf0a7a57347",
+    "mtime": 1798486101.7951624,
+    "seen": 1798486120.9261942,
+    "ast_hash": "8093fd15d00ed6d771ece2eff491239b",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/032.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.035828,
-    "ast_hash": "5be7eba1ebd56da7636d4575af8b8553",
+    "mtime": 1798486101.795182,
+    "seen": 1798486120.9261956,
+    "ast_hash": "4bde2233ace1fb772bfb751cf7a111af",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/033.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358295,
-    "ast_hash": "a3d9207d4e42ecfd27b1354fba08297e",
+    "mtime": 1798486101.795201,
+    "seen": 1798486120.9261973,
+    "ast_hash": "e1dd2a2220639560b46a87b6c959c467",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/034.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358307,
-    "ast_hash": "6e6a2c5617f14fa4998198e680c5ea82",
+    "mtime": 1798486101.7952209,
+    "seen": 1798486120.9261987,
+    "ast_hash": "5dc8d5f651970b2a0b8f4ee6a502e4bd",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/035.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358317,
-    "ast_hash": "9008bf725eecf81b1ee641d5684e006a",
+    "mtime": 1798486101.7952402,
+    "seen": 1798486120.9262002,
+    "ast_hash": "5be7eba1ebd56da7636d4575af8b8553",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/036.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358334,
-    "ast_hash": "e0bd2f0295870266d57d2344ac5a1c4e",
+    "mtime": 1798486101.7952597,
+    "seen": 1798486120.9262018,
+    "ast_hash": "a3d9207d4e42ecfd27b1354fba08297e",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/037.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358348,
-    "ast_hash": "8b8ff3d66ad9b7881d8409b4dcb15360",
+    "mtime": 1798486101.795279,
+    "seen": 1798486120.9262033,
+    "ast_hash": "6e6a2c5617f14fa4998198e680c5ea82",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/038.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358365,
-    "ast_hash": "fa1baba7911ffef5e5010dfc2153e3b6",
+    "mtime": 1798486101.7953112,
+    "seen": 1798486120.9262047,
+    "ast_hash": "9008bf725eecf81b1ee641d5684e006a",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/039.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358377,
-    "ast_hash": "bd8eb2863b09d5adba33d51b531da7fb",
+    "mtime": 1798486101.7953308,
+    "seen": 1798486120.926206,
+    "ast_hash": "e0bd2f0295870266d57d2344ac5a1c4e",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/040.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358393,
-    "ast_hash": "6d563bde60bf6ec7db5a07c9dbfa2218",
+    "mtime": 1798486101.7953525,
+    "seen": 1798486120.9262078,
+    "ast_hash": "f04c61ee468e831ee9b708d519242703",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/041.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358405,
-    "ast_hash": "0c9a0353b22a35f5223009dbee4e0293",
+    "mtime": 1798486101.7953718,
+    "seen": 1798486120.9262092,
+    "ast_hash": "04ba59d223e01d6621221bbdbc24a140",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/042.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358417,
-    "ast_hash": "7ab8a75e83073caae3127d228d4630f7",
+    "mtime": 1798486101.7953928,
+    "seen": 1798486120.926211,
+    "ast_hash": "2ffedd727013e5e8620ef0d251e88b10",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/043.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358436,
-    "ast_hash": "4ac0b2f9ef38637c775807d36a8f56e5",
+    "mtime": 1798486101.7954125,
+    "seen": 1798486120.9262125,
+    "ast_hash": "4bf829a25024f3c8d56129a1fc109408",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/044.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358448,
-    "ast_hash": "63b64e0ee43b79e1cbc4e2179e82515a",
+    "mtime": 1798486101.7954426,
+    "seen": 1798486120.9262142,
+    "ast_hash": "6bda319454c57bfe46d61110b05c9641",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/045.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358462,
-    "ast_hash": "c91581a48aac84aac0d3bb086ab648a0",
+    "mtime": 1798486101.795463,
+    "seen": 1798486120.9262156,
+    "ast_hash": "f111b791e0a577ec39a031f63cd7d9c0",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/046.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358474,
-    "ast_hash": "eb5c456c594ff4f0fffaae1ecc43bccb",
+    "mtime": 1798486101.7954836,
+    "seen": 1798486120.9262173,
+    "ast_hash": "d3603eb83c9d47ac2788c54f28c65809",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/047.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358486,
-    "ast_hash": "7312fe4fe5f64001a6d84370ff222ff7",
+    "mtime": 1798486101.795503,
+    "seen": 1798486120.9262187,
+    "ast_hash": "68954bfc4fa4919ff2c6ccbe530b0a24",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/048.png": {
-    "mtime": 1797969106.5059462,
-    "seen": 1798467784.0358503,
-    "ast_hash": "e308819a53bfada1520e8c9ae7ecd590",
+    "mtime": 1798486101.7955222,
+    "seen": 1798486120.9262202,
+    "ast_hash": "e494a6cfd4bb8990775245f74814812f",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/049.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358515,
-    "ast_hash": "34ba7e42e9b84a3db012ae10b45247f5",
+    "mtime": 1798486101.795544,
+    "seen": 1798486120.9262218,
+    "ast_hash": "f2e10d307de032004acf08e24b5f3a8e",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/050.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358531,
-    "ast_hash": "577b2051edcc7397a553b899afba7454",
+    "mtime": 1798486101.7955642,
+    "seen": 1798486120.9262235,
+    "ast_hash": "f80b220488a0e1f402475158a8d8253b",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/051.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358543,
-    "ast_hash": "4dd46f9e47fda69b8d08334c046d8059",
+    "mtime": 1798486101.7955837,
+    "seen": 1798486120.926225,
+    "ast_hash": "dbe06bb6724a45a1fe907cf06e443f97",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/052.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358553,
-    "ast_hash": "44d96136150c78c0cdeabeae60fdd8f1",
+    "mtime": 1798486101.7956035,
+    "seen": 1798486120.9262264,
+    "ast_hash": "5e6616e476080c3371304b6d39f4329a",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/053.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.035857,
-    "ast_hash": "11a2b1af2678974699da7abd306a24d9",
+    "mtime": 1798486101.7956235,
+    "seen": 1798486120.926228,
+    "ast_hash": "001c6f11cfeed237809eed19ef38737a",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/054.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358584,
-    "ast_hash": "bc90a7a69f499d408ae20443737d1564",
+    "mtime": 1798486101.795643,
+    "seen": 1798486120.9262295,
+    "ast_hash": "79f32a6564f45a5be3bdb0546cf3fbd0",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/055.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358598,
-    "ast_hash": "2c2f3800810728c3defff2dc61ac03a7",
+    "mtime": 1798486101.7956629,
+    "seen": 1798486120.9262307,
+    "ast_hash": "8e6201177837b5a91dbdafafedd1ad3f",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/056.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.035861,
-    "ast_hash": "d5fecbf5d04c4fd9b3fa33b58c5e1f5b",
+    "mtime": 1798486101.7956827,
+    "seen": 1798486120.926232,
+    "ast_hash": "a727a9b513f738d35c692442da9c7087",
     "semantic_hash": ""
   },
   "tools/sprites/hand_anchors.py": {
@@ -8406,195 +8406,195 @@
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/057.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357635,
-    "ast_hash": "e347c762dd88147c174e0d516f116ba5",
+    "mtime": 1798486101.7905006,
+    "seen": 1798486120.925132,
+    "ast_hash": "4fe2cafa6e8cab8ef89d7bd31b167c0a",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/058.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357652,
-    "ast_hash": "4769440c92988457d54cd203e1586bc0",
+    "mtime": 1798486101.790525,
+    "seen": 1798486120.9251335,
+    "ast_hash": "06ecec3064a407e48c4375437c53ccfe",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/059.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357664,
-    "ast_hash": "f357acc1c51e9a894b0aa9aabd6c92a0",
+    "mtime": 1798486101.7905464,
+    "seen": 1798486120.9251354,
+    "ast_hash": "55bb9be6e73d0a28e82de6240efc4f59",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/060.png": {
-    "mtime": 1797969106.503946,
-    "seen": 1798467784.0357676,
-    "ast_hash": "f1db52a9f8bcc25704bdce23eabbdd77",
+    "mtime": 1798486101.7905679,
+    "seen": 1798486120.9251366,
+    "ast_hash": "7ab8a75e83073caae3127d228d4630f7",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/061.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.0357687,
-    "ast_hash": "7a7c60f4249c2f0234ca5bb25afa413d",
+    "mtime": 1798486101.7905924,
+    "seen": 1798486120.9251382,
+    "ast_hash": "4ac0b2f9ef38637c775807d36a8f56e5",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/062.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.0357704,
-    "ast_hash": "3ddf52e3fe6f5e51bb82d39b4ba2aebb",
+    "mtime": 1798486101.7906175,
+    "seen": 1798486120.9251404,
+    "ast_hash": "182c731126b6f3487eb60ee0f3c6c6e3",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/063.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.0357716,
-    "ast_hash": "bf5fc27d465b5ffa4f42f6079bd75f0d",
+    "mtime": 1798486101.790642,
+    "seen": 1798486120.925142,
+    "ast_hash": "14e2b8d4a1a6a82cb7df1ec191c99a15",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/064.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.035773,
-    "ast_hash": "8b52caa74d76dc139c8bc944bd6ea0a5",
+    "mtime": 1798486101.7906668,
+    "seen": 1798486120.9251435,
+    "ast_hash": "75dd5def3e9275ad89723f6e122cde90",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/065.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.0357742,
-    "ast_hash": "7a5c596b1b5334da33458120e4e6e1b7",
+    "mtime": 1798486101.7906885,
+    "seen": 1798486120.9251451,
+    "ast_hash": "86792da6c8728a7f8920543ec4d66c09",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/066.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.0357754,
-    "ast_hash": "359ac9e0fedc96457de34ac93da605b9",
+    "mtime": 1798486101.7907097,
+    "seen": 1798486120.9251466,
+    "ast_hash": "0b1a6d35144b449bc20071e9fd989393",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/067.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.0357769,
-    "ast_hash": "e3bf5e3cf66c8751b1eb629b822f3291",
+    "mtime": 1798486101.7907355,
+    "seen": 1798486120.925148,
+    "ast_hash": "b320e737e9e5d1d534edc717d40cf75a",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/068.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.035778,
-    "ast_hash": "0a3087e086f4ab7d379244b7a5b9f901",
+    "mtime": 1798486101.7907605,
+    "seen": 1798486120.9251494,
+    "ast_hash": "f57286b370de4d6d85bd7006b8bcf9e9",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/069.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.0357792,
-    "ast_hash": "431b0896b14375928287f129dd72f129",
+    "mtime": 1798486101.7907856,
+    "seen": 1798486120.9251509,
+    "ast_hash": "1b419d2fea746089bf30c88087f617b7",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/070.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.0357807,
-    "ast_hash": "28c8dd6548e0e7a4f8e60ab9d5aa6884",
+    "mtime": 1798486101.790811,
+    "seen": 1798486120.9251523,
+    "ast_hash": "0416e5c6c5d1cc921682a2d9ef9bd0de",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/071.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.035782,
-    "ast_hash": "3e445953d69317348c84fd184fa96642",
+    "mtime": 1798486101.7908328,
+    "seen": 1798486120.9251535,
+    "ast_hash": "d51588277d2ca902b61e9448ba765983",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_aberta/072.png": {
-    "mtime": 1797969106.5049462,
-    "seen": 1798467784.0357835,
-    "ast_hash": "645136ce13a786b0b80ce4ac3a584c48",
+    "mtime": 1798486101.790854,
+    "seen": 1798486120.9251552,
+    "ast_hash": "0eb8d04aa134a6c28cfa6f0dced76bca",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/057.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358622,
-    "ast_hash": "e347c762dd88147c174e0d516f116ba5",
+    "mtime": 1798486101.7957115,
+    "seen": 1798486120.9262335,
+    "ast_hash": "4fe2cafa6e8cab8ef89d7bd31b167c0a",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/058.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358636,
-    "ast_hash": "4769440c92988457d54cd203e1586bc0",
+    "mtime": 1798486101.7957442,
+    "seen": 1798486120.9262352,
+    "ast_hash": "06ecec3064a407e48c4375437c53ccfe",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/059.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358648,
-    "ast_hash": "f357acc1c51e9a894b0aa9aabd6c92a0",
+    "mtime": 1798486101.7957695,
+    "seen": 1798486120.9262364,
+    "ast_hash": "55bb9be6e73d0a28e82de6240efc4f59",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/060.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358667,
-    "ast_hash": "f1db52a9f8bcc25704bdce23eabbdd77",
+    "mtime": 1798486101.7957935,
+    "seen": 1798486120.926238,
+    "ast_hash": "7ab8a75e83073caae3127d228d4630f7",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/061.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358684,
-    "ast_hash": "7a7c60f4249c2f0234ca5bb25afa413d",
+    "mtime": 1798486101.7958152,
+    "seen": 1798486120.9262397,
+    "ast_hash": "4ac0b2f9ef38637c775807d36a8f56e5",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/062.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358698,
-    "ast_hash": "3ddf52e3fe6f5e51bb82d39b4ba2aebb",
+    "mtime": 1798486101.795836,
+    "seen": 1798486120.9262414,
+    "ast_hash": "182c731126b6f3487eb60ee0f3c6c6e3",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/063.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.035871,
-    "ast_hash": "bf5fc27d465b5ffa4f42f6079bd75f0d",
+    "mtime": 1798486101.795857,
+    "seen": 1798486120.9262426,
+    "ast_hash": "14e2b8d4a1a6a82cb7df1ec191c99a15",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/064.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358722,
-    "ast_hash": "8b52caa74d76dc139c8bc944bd6ea0a5",
+    "mtime": 1798486101.795884,
+    "seen": 1798486120.926244,
+    "ast_hash": "75dd5def3e9275ad89723f6e122cde90",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/065.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358737,
-    "ast_hash": "7a5c596b1b5334da33458120e4e6e1b7",
+    "mtime": 1798486101.7959132,
+    "seen": 1798486120.9262455,
+    "ast_hash": "86792da6c8728a7f8920543ec4d66c09",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/066.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.035875,
-    "ast_hash": "359ac9e0fedc96457de34ac93da605b9",
+    "mtime": 1798486101.7959354,
+    "seen": 1798486120.9262466,
+    "ast_hash": "0b1a6d35144b449bc20071e9fd989393",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/067.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358763,
-    "ast_hash": "e3bf5e3cf66c8751b1eb629b822f3291",
+    "mtime": 1798486101.7959573,
+    "seen": 1798486120.9262478,
+    "ast_hash": "b320e737e9e5d1d534edc717d40cf75a",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/068.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358777,
-    "ast_hash": "0a3087e086f4ab7d379244b7a5b9f901",
+    "mtime": 1798486101.7959788,
+    "seen": 1798486120.9262495,
+    "ast_hash": "7de7e3f2585b6807990c62ce952acfaf",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/069.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.035879,
-    "ast_hash": "431b0896b14375928287f129dd72f129",
+    "mtime": 1798486101.796,
+    "seen": 1798486120.9262505,
+    "ast_hash": "1b419d2fea746089bf30c88087f617b7",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/070.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358806,
-    "ast_hash": "28c8dd6548e0e7a4f8e60ab9d5aa6884",
+    "mtime": 1798486101.7960227,
+    "seen": 1798486120.9262524,
+    "ast_hash": "0416e5c6c5d1cc921682a2d9ef9bd0de",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/071.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.035882,
-    "ast_hash": "3e445953d69317348c84fd184fa96642",
+    "mtime": 1798486101.7960448,
+    "seen": 1798486120.9262538,
+    "ast_hash": "d51588277d2ca902b61e9448ba765983",
     "semantic_hash": ""
   },
   "images/world/mina/pecas_selada/072.png": {
-    "mtime": 1797969106.5069463,
-    "seen": 1798467784.0358832,
-    "ast_hash": "645136ce13a786b0b80ce4ac3a584c48",
+    "mtime": 1798486101.7960663,
+    "seen": 1798486120.926255,
+    "ast_hash": "0eb8d04aa134a6c28cfa6f0dced76bca",
     "semantic_hash": ""
   },
   "images/world/mina/objetos/bau.png": {
@@ -12480,9 +12480,9 @@
     "semantic_hash": ""
   },
   "tools/world/mina_fora.py": {
-    "mtime": 1797969106.5129464,
-    "seen": 1798467784.0295386,
-    "ast_hash": "ad7c4effd2ae5436aa7e7a2edf71000e",
+    "mtime": 1798486101.7991576,
+    "seen": 1798486120.7627828,
+    "ast_hash": "79a7e572e314449f64d8713949887d15",
     "semantic_hash": ""
   },
   "tools/world/modelos.json": {
@@ -14250,9 +14250,9 @@
     "semantic_hash": ""
   },
   "tools/check_dialogos.py": {
-    "mtime": 1798482370.9518416,
-    "seen": 1798482398.7838273,
-    "ast_hash": "138a45ead0e4c8c2270d9f66c42a937a",
+    "mtime": 1798485630.616135,
+    "seen": 1798486120.759816,
+    "ast_hash": "71d1b5b516bbb292115bfe359fa81396",
     "semantic_hash": ""
   },
   "tools/npc_gente.py": {
@@ -22638,9 +22638,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/REGRAS.md": {
-    "mtime": 1798466308.6967103,
-    "seen": 1798467784.0296278,
-    "ast_hash": "428a25042c9b63ba9c0269c1cbd98f08",
+    "mtime": 1798542975.5489159,
+    "seen": 1798542993.1743171,
+    "ast_hash": "f93e297bbd5cbd40fafbf58bd2dc10e4",
     "semantic_hash": ""
   },
   "docs/agentes/TAREFA_ARCO.md": {
@@ -39738,9 +39738,9 @@
     "semantic_hash": ""
   },
   "tests/partes.json": {
-    "mtime": 1798482357.0296528,
-    "seen": 1798482398.7837892,
-    "ast_hash": "d0f8a9e18731e68294fb970948cb4994",
+    "mtime": 1798484174.8692884,
+    "seen": 1798486120.7597477,
+    "ast_hash": "c8f90eb0170af2fd46b9bbc8a5e83255",
     "semantic_hash": ""
   },
   "tools/indice_codigo.py": {
@@ -39792,9 +39792,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/MEMORY.md": {
-    "mtime": 1798482040.6354935,
-    "seen": 1798482398.7898786,
-    "ast_hash": "2ffb8d310740fc5a5b9901858d7bd0a8",
+    "mtime": 1798542967.2847815,
+    "seen": 1798542993.1757946,
+    "ast_hash": "3d8fbd6ef3de191204fb0ede87bb5499",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/agent-models-by-task.md": {
@@ -40110,9 +40110,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/coordenador.md": {
-    "mtime": 1798482634.8687608,
-    "seen": 1798483677.025328,
-    "ast_hash": "f90ead58405a47a669ee330fb474f440",
+    "mtime": 1798486122.0416126,
+    "seen": 1798542993.178425,
+    "ast_hash": "a542b9d975623f0648e6bdb2e30681ab",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/desempenho.md": {
@@ -40194,9 +40194,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/grinding-item-quality.md": {
-    "mtime": 1798476860.340292,
-    "seen": 1798476902.5770504,
-    "ast_hash": "825c69b6c67307b5ae7664ab1c761664",
+    "mtime": 1798483686.4518423,
+    "seen": 1798486120.7669756,
+    "ast_hash": "ec8b2b4be68e90f15cd411ec31443593",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/standby-without-approval.md": {
@@ -40338,9 +40338,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/mina-is-the-bar.md": {
-    "mtime": 1798478775.8777335,
-    "seen": 1798480525.159073,
-    "ast_hash": "26c871808e3db10e1c86b0a619dd660b",
+    "mtime": 1798484830.520284,
+    "seen": 1798486120.7673047,
+    "ast_hash": "ce38c4b33035d21b11527b189345949c",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/direcao_leve.md": {
@@ -40410,9 +40410,9 @@
     "semantic_hash": ""
   },
   "data/quests/pedra_em_branco_nova.json": {
-    "mtime": 1798483588.3141177,
-    "seen": 1798483676.9290063,
-    "ast_hash": "5cfe20416ed6d55fd48f8708a4cdc97d",
+    "mtime": 1798485630.6160803,
+    "seen": 1798486120.675179,
+    "ast_hash": "a0f10bfccae9082c8dc6552320094410",
     "semantic_hash": ""
   },
   "data/quests/visita_come_primeiro.json": {
@@ -41571,6 +41571,738 @@
     "mtime": 1798483588.3279164,
     "seen": 1798483677.1799762,
     "ast_hash": "e2a5f8a85a800f109851a151e56bf42b",
+    "semantic_hash": ""
+  },
+  "data/world/variacoes.json": {
+    "mtime": 1798484174.8685954,
+    "seen": 1798486120.6762962,
+    "ast_hash": "a31f6aa32a6394b77f92cb637c2421a3",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/itens_1.md": {
+    "mtime": 1798484174.8685954,
+    "seen": 1798486120.7691612,
+    "ast_hash": "df565dc51dbc974d57e69bbfe948ae0f",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/portas.md": {
+    "mtime": 1798486101.7892385,
+    "seen": 1798486120.769681,
+    "ast_hash": "f2e8eb9c58a24cda0b19ed0eb2f8f370",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/073.png": {
+    "mtime": 1798486101.7908792,
+    "seen": 1798486120.9251568,
+    "ast_hash": "7312fe4fe5f64001a6d84370ff222ff7",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/074.png": {
+    "mtime": 1798486101.7909307,
+    "seen": 1798486120.9251587,
+    "ast_hash": "e308819a53bfada1520e8c9ae7ecd590",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/075.png": {
+    "mtime": 1798486101.7909799,
+    "seen": 1798486120.9251597,
+    "ast_hash": "34ba7e42e9b84a3db012ae10b45247f5",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/076.png": {
+    "mtime": 1798486101.7910273,
+    "seen": 1798486120.925161,
+    "ast_hash": "577b2051edcc7397a553b899afba7454",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/077.png": {
+    "mtime": 1798486101.7910786,
+    "seen": 1798486120.9251623,
+    "ast_hash": "adb08b13688f72b178a511af00372cc9",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/078.png": {
+    "mtime": 1798486101.7911303,
+    "seen": 1798486120.925164,
+    "ast_hash": "58e7e111eecafed1a5a99897ba54d535",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/079.png": {
+    "mtime": 1798486101.7911801,
+    "seen": 1798486120.925166,
+    "ast_hash": "44d96136150c78c0cdeabeae60fdd8f1",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/080.png": {
+    "mtime": 1798486101.7912314,
+    "seen": 1798486120.9251668,
+    "ast_hash": "578cb65a277d3cdf696659d033e83469",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/081.png": {
+    "mtime": 1798486101.7912796,
+    "seen": 1798486120.925168,
+    "ast_hash": "1830b565e5cec5153b20e3ddba3fe3e1",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/082.png": {
+    "mtime": 1798486101.791327,
+    "seen": 1798486120.9251692,
+    "ast_hash": "0264b5ea8e146e4cb64715e126280347",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/083.png": {
+    "mtime": 1798486101.7921145,
+    "seen": 1798486120.9251704,
+    "ast_hash": "7dcb10db034b08433962f51c6da81289",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/084.png": {
+    "mtime": 1798486101.7921689,
+    "seen": 1798486120.9251716,
+    "ast_hash": "e7d1f83b3d520f0d13b59408098b4e97",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/085.png": {
+    "mtime": 1798486101.7922184,
+    "seen": 1798486120.9251745,
+    "ast_hash": "a0406afff7817f66616b8705723a0c36",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/086.png": {
+    "mtime": 1798486101.7922714,
+    "seen": 1798486120.9251764,
+    "ast_hash": "bc90a7a69f499d408ae20443737d1564",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/087.png": {
+    "mtime": 1798486101.7923205,
+    "seen": 1798486120.9251776,
+    "ast_hash": "2c2f3800810728c3defff2dc61ac03a7",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/088.png": {
+    "mtime": 1798486101.7923687,
+    "seen": 1798486120.9251788,
+    "ast_hash": "e7fb22e7b8c53a2cd4aa4e0144c6cf63",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/089.png": {
+    "mtime": 1798486101.7924275,
+    "seen": 1798486120.925181,
+    "ast_hash": "95b61a64808465dafaf0a2326ea6bc70",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/090.png": {
+    "mtime": 1798486101.7924805,
+    "seen": 1798486120.9251826,
+    "ast_hash": "161e03b41af06ffe052d4d10daabbf92",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/091.png": {
+    "mtime": 1798486101.792541,
+    "seen": 1798486120.9251845,
+    "ast_hash": "286988f371767539abc1baf5da85fe90",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/092.png": {
+    "mtime": 1798486101.7926018,
+    "seen": 1798486120.9251857,
+    "ast_hash": "5abd632608658aa2a6a16f955915ab20",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/093.png": {
+    "mtime": 1798486101.7926495,
+    "seen": 1798486120.9251873,
+    "ast_hash": "c6064beca34db6718a2dadcb815b0fc3",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/094.png": {
+    "mtime": 1798486101.792716,
+    "seen": 1798486120.9251885,
+    "ast_hash": "90f9ab5ca2bbf83ddc31bb827e595707",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/095.png": {
+    "mtime": 1798486101.7927675,
+    "seen": 1798486120.9251897,
+    "ast_hash": "e347c762dd88147c174e0d516f116ba5",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/096.png": {
+    "mtime": 1798486101.7928169,
+    "seen": 1798486120.925191,
+    "ast_hash": "abc916b2b5985cfb0725c1453e052125",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/097.png": {
+    "mtime": 1798486101.7928858,
+    "seen": 1798486120.9251926,
+    "ast_hash": "d7573dd207aa328e4f7b41ddd8d78b9a",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/098.png": {
+    "mtime": 1798486101.7929373,
+    "seen": 1798486120.925194,
+    "ast_hash": "106fcb2ce51131b75c812edb8d8a10a2",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/099.png": {
+    "mtime": 1798486101.7931917,
+    "seen": 1798486120.9251952,
+    "ast_hash": "38cc34559bdc9c27ba055fd73792f3f1",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/100.png": {
+    "mtime": 1798486101.7932491,
+    "seen": 1798486120.9251966,
+    "ast_hash": "ef99d70e7a0ff6557d6bfa785a650dad",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/101.png": {
+    "mtime": 1798486101.7932966,
+    "seen": 1798486120.9251976,
+    "ast_hash": "f1db52a9f8bcc25704bdce23eabbdd77",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/102.png": {
+    "mtime": 1798486101.7933447,
+    "seen": 1798486120.9251993,
+    "ast_hash": "b07ed8208f51b9e417d7286a5597807f",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/103.png": {
+    "mtime": 1798486101.7934039,
+    "seen": 1798486120.9252007,
+    "ast_hash": "1388f2bb097a519ab4f8691fdacbd97b",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/104.png": {
+    "mtime": 1798486101.7934742,
+    "seen": 1798486120.925202,
+    "ast_hash": "cbdf77c28dbe9f2f6d33c84b114b2ff6",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/105.png": {
+    "mtime": 1798486101.7935205,
+    "seen": 1798486120.9252038,
+    "ast_hash": "fefab7ab333f8e61929e6c00cce3106f",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/106.png": {
+    "mtime": 1798486101.7935698,
+    "seen": 1798486120.9252052,
+    "ast_hash": "a11ca3f3be5517169d5ee9cdc1dadca0",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/107.png": {
+    "mtime": 1798486101.793617,
+    "seen": 1798486120.9252062,
+    "ast_hash": "55c73c03f348e2435aa57b9e6b9a5a60",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/108.png": {
+    "mtime": 1798486101.793668,
+    "seen": 1798486120.9252079,
+    "ast_hash": "50c3145d4216eb3471bdb1bd19e36ee3",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/109.png": {
+    "mtime": 1798486101.793718,
+    "seen": 1798486120.9252095,
+    "ast_hash": "46bdd68016359c4cb3d967427e72bc93",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/110.png": {
+    "mtime": 1798486101.7937708,
+    "seen": 1798486120.925211,
+    "ast_hash": "263f3aab187c72697b27081b41122258",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/111.png": {
+    "mtime": 1798486101.7938201,
+    "seen": 1798486120.9252124,
+    "ast_hash": "4041a1fc0ac960e2f3a4c13ab61efc3c",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/112.png": {
+    "mtime": 1798486101.7938702,
+    "seen": 1798486120.9252143,
+    "ast_hash": "776e201e92fe6a58bb7d61e3e6e74874",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/113.png": {
+    "mtime": 1798486101.793919,
+    "seen": 1798486120.9252157,
+    "ast_hash": "a8d6615854d6d419f3f374d1c2034bbe",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/114.png": {
+    "mtime": 1798486101.7939653,
+    "seen": 1798486120.925217,
+    "ast_hash": "bf5fc27d465b5ffa4f42f6079bd75f0d",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/115.png": {
+    "mtime": 1798486101.7940156,
+    "seen": 1798486120.9252183,
+    "ast_hash": "8b52caa74d76dc139c8bc944bd6ea0a5",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/116.png": {
+    "mtime": 1798486101.794069,
+    "seen": 1798486120.9252203,
+    "ast_hash": "7a5c596b1b5334da33458120e4e6e1b7",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/117.png": {
+    "mtime": 1798486101.7941172,
+    "seen": 1798486120.925222,
+    "ast_hash": "74593c957be788f03f4e225bb168bcad",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/118.png": {
+    "mtime": 1798486101.7941794,
+    "seen": 1798486120.9252234,
+    "ast_hash": "6139a9f93838cfd6b4f5e27a37392bc3",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/119.png": {
+    "mtime": 1798486101.7942495,
+    "seen": 1798486120.9252248,
+    "ast_hash": "6391276973b586eae04cac04aa3ec675",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/120.png": {
+    "mtime": 1798486101.7943163,
+    "seen": 1798486120.925226,
+    "ast_hash": "5f2e8189ae915b945d2da082fcc76260",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/121.png": {
+    "mtime": 1798486101.7943807,
+    "seen": 1798486120.9252274,
+    "ast_hash": "cdfce9dbd64a08ec4ef9337f8c1b3ecc",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/122.png": {
+    "mtime": 1798486101.7944496,
+    "seen": 1798486120.925229,
+    "ast_hash": "e3bf5e3cf66c8751b1eb629b822f3291",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/123.png": {
+    "mtime": 1798486101.7945163,
+    "seen": 1798486120.9252305,
+    "ast_hash": "0a3087e086f4ab7d379244b7a5b9f901",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/124.png": {
+    "mtime": 1798486101.7945957,
+    "seen": 1798486120.925232,
+    "ast_hash": "46bc9c9889f82f42e3e23f5d6cbe9b6e",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/125.png": {
+    "mtime": 1798486101.7946436,
+    "seen": 1798486120.9252336,
+    "ast_hash": "9c80f69a7da33d9ff980e133fb4566cb",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/126.png": {
+    "mtime": 1798486101.794688,
+    "seen": 1798486120.925235,
+    "ast_hash": "1b1e31f9948f96ef7f00f7042024a013",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/127.png": {
+    "mtime": 1798486101.7947435,
+    "seen": 1798486120.9252362,
+    "ast_hash": "f876d5aad64c848f1178c30f8eb90829",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/128.png": {
+    "mtime": 1798486101.7948072,
+    "seen": 1798486120.9252377,
+    "ast_hash": "1cc2028d34c98650473d628b4befae98",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/129.png": {
+    "mtime": 1798486101.79486,
+    "seen": 1798486120.925239,
+    "ast_hash": "263f3aab187c72697b27081b41122258",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/130.png": {
+    "mtime": 1798486101.7949045,
+    "seen": 1798486120.9252403,
+    "ast_hash": "3e445953d69317348c84fd184fa96642",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_aberta/131.png": {
+    "mtime": 1798486101.794949,
+    "seen": 1798486120.9252417,
+    "ast_hash": "645136ce13a786b0b80ce4ac3a584c48",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/073.png": {
+    "mtime": 1798486101.7960877,
+    "seen": 1798486120.9262567,
+    "ast_hash": "7312fe4fe5f64001a6d84370ff222ff7",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/074.png": {
+    "mtime": 1798486101.7961314,
+    "seen": 1798486120.9262578,
+    "ast_hash": "e308819a53bfada1520e8c9ae7ecd590",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/075.png": {
+    "mtime": 1798486101.7961783,
+    "seen": 1798486120.9262595,
+    "ast_hash": "34ba7e42e9b84a3db012ae10b45247f5",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/076.png": {
+    "mtime": 1798486101.796225,
+    "seen": 1798486120.9262605,
+    "ast_hash": "577b2051edcc7397a553b899afba7454",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/077.png": {
+    "mtime": 1798486101.7962687,
+    "seen": 1798486120.9262624,
+    "ast_hash": "adb08b13688f72b178a511af00372cc9",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/078.png": {
+    "mtime": 1798486101.7963119,
+    "seen": 1798486120.9262638,
+    "ast_hash": "58e7e111eecafed1a5a99897ba54d535",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/079.png": {
+    "mtime": 1798486101.7963727,
+    "seen": 1798486120.9262652,
+    "ast_hash": "44d96136150c78c0cdeabeae60fdd8f1",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/080.png": {
+    "mtime": 1798486101.7964222,
+    "seen": 1798486120.9262671,
+    "ast_hash": "578cb65a277d3cdf696659d033e83469",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/081.png": {
+    "mtime": 1798486101.7964704,
+    "seen": 1798486120.926268,
+    "ast_hash": "1830b565e5cec5153b20e3ddba3fe3e1",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/082.png": {
+    "mtime": 1798486101.7965214,
+    "seen": 1798486120.92627,
+    "ast_hash": "0264b5ea8e146e4cb64715e126280347",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/083.png": {
+    "mtime": 1798486101.7965689,
+    "seen": 1798486120.9262714,
+    "ast_hash": "7dcb10db034b08433962f51c6da81289",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/084.png": {
+    "mtime": 1798486101.7966206,
+    "seen": 1798486120.926273,
+    "ast_hash": "e7d1f83b3d520f0d13b59408098b4e97",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/085.png": {
+    "mtime": 1798486101.7966728,
+    "seen": 1798486120.926275,
+    "ast_hash": "a0406afff7817f66616b8705723a0c36",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/086.png": {
+    "mtime": 1798486101.7967172,
+    "seen": 1798486120.9262764,
+    "ast_hash": "bc90a7a69f499d408ae20443737d1564",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/087.png": {
+    "mtime": 1798486101.7967608,
+    "seen": 1798486120.9262776,
+    "ast_hash": "2c2f3800810728c3defff2dc61ac03a7",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/088.png": {
+    "mtime": 1798486101.7968118,
+    "seen": 1798486120.9262788,
+    "ast_hash": "e7fb22e7b8c53a2cd4aa4e0144c6cf63",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/089.png": {
+    "mtime": 1798486101.796857,
+    "seen": 1798486120.92628,
+    "ast_hash": "95b61a64808465dafaf0a2326ea6bc70",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/090.png": {
+    "mtime": 1798486101.7969015,
+    "seen": 1798486120.9262817,
+    "ast_hash": "161e03b41af06ffe052d4d10daabbf92",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/091.png": {
+    "mtime": 1798486101.7969637,
+    "seen": 1798486120.9262834,
+    "ast_hash": "286988f371767539abc1baf5da85fe90",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/092.png": {
+    "mtime": 1798486101.7970178,
+    "seen": 1798486120.9262846,
+    "ast_hash": "5abd632608658aa2a6a16f955915ab20",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/093.png": {
+    "mtime": 1798486101.7970643,
+    "seen": 1798486120.9262857,
+    "ast_hash": "c6064beca34db6718a2dadcb815b0fc3",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/094.png": {
+    "mtime": 1798486101.7971163,
+    "seen": 1798486120.9262874,
+    "ast_hash": "90f9ab5ca2bbf83ddc31bb827e595707",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/095.png": {
+    "mtime": 1798486101.7971616,
+    "seen": 1798486120.926289,
+    "ast_hash": "e347c762dd88147c174e0d516f116ba5",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/096.png": {
+    "mtime": 1798486101.797207,
+    "seen": 1798486120.9262905,
+    "ast_hash": "abc916b2b5985cfb0725c1453e052125",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/097.png": {
+    "mtime": 1798486101.7972598,
+    "seen": 1798486120.9262917,
+    "ast_hash": "d7573dd207aa328e4f7b41ddd8d78b9a",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/098.png": {
+    "mtime": 1798486101.7973056,
+    "seen": 1798486120.926293,
+    "ast_hash": "106fcb2ce51131b75c812edb8d8a10a2",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/099.png": {
+    "mtime": 1798486101.7973905,
+    "seen": 1798486120.9262946,
+    "ast_hash": "38cc34559bdc9c27ba055fd73792f3f1",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/100.png": {
+    "mtime": 1798486101.7974565,
+    "seen": 1798486120.9262958,
+    "ast_hash": "ef99d70e7a0ff6557d6bfa785a650dad",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/101.png": {
+    "mtime": 1798486101.7975054,
+    "seen": 1798486120.9262974,
+    "ast_hash": "f1db52a9f8bcc25704bdce23eabbdd77",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/102.png": {
+    "mtime": 1798486101.7975492,
+    "seen": 1798486120.9262986,
+    "ast_hash": "b07ed8208f51b9e417d7286a5597807f",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/103.png": {
+    "mtime": 1798486101.797599,
+    "seen": 1798486120.9263,
+    "ast_hash": "1388f2bb097a519ab4f8691fdacbd97b",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/104.png": {
+    "mtime": 1798486101.7976453,
+    "seen": 1798486120.9263015,
+    "ast_hash": "cbdf77c28dbe9f2f6d33c84b114b2ff6",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/105.png": {
+    "mtime": 1798486101.7976918,
+    "seen": 1798486120.9263027,
+    "ast_hash": "fefab7ab333f8e61929e6c00cce3106f",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/106.png": {
+    "mtime": 1798486101.7977421,
+    "seen": 1798486120.9263036,
+    "ast_hash": "a11ca3f3be5517169d5ee9cdc1dadca0",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/107.png": {
+    "mtime": 1798486101.797785,
+    "seen": 1798486120.926305,
+    "ast_hash": "55c73c03f348e2435aa57b9e6b9a5a60",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/108.png": {
+    "mtime": 1798486101.7978277,
+    "seen": 1798486120.9263067,
+    "ast_hash": "50c3145d4216eb3471bdb1bd19e36ee3",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/109.png": {
+    "mtime": 1798486101.7978783,
+    "seen": 1798486120.9263084,
+    "ast_hash": "46bdd68016359c4cb3d967427e72bc93",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/110.png": {
+    "mtime": 1798486101.7979214,
+    "seen": 1798486120.9263096,
+    "ast_hash": "263f3aab187c72697b27081b41122258",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/111.png": {
+    "mtime": 1798486101.7979653,
+    "seen": 1798486120.9263113,
+    "ast_hash": "4041a1fc0ac960e2f3a4c13ab61efc3c",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/112.png": {
+    "mtime": 1798486101.7980247,
+    "seen": 1798486120.9263127,
+    "ast_hash": "776e201e92fe6a58bb7d61e3e6e74874",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/113.png": {
+    "mtime": 1798486101.7980714,
+    "seen": 1798486120.9263148,
+    "ast_hash": "a8d6615854d6d419f3f374d1c2034bbe",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/114.png": {
+    "mtime": 1798486101.7981327,
+    "seen": 1798486120.926316,
+    "ast_hash": "bf5fc27d465b5ffa4f42f6079bd75f0d",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/115.png": {
+    "mtime": 1798486101.7981908,
+    "seen": 1798486120.9263172,
+    "ast_hash": "8b52caa74d76dc139c8bc944bd6ea0a5",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/116.png": {
+    "mtime": 1798486101.7982345,
+    "seen": 1798486120.926319,
+    "ast_hash": "7a5c596b1b5334da33458120e4e6e1b7",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/117.png": {
+    "mtime": 1798486101.7982774,
+    "seen": 1798486120.9263206,
+    "ast_hash": "74593c957be788f03f4e225bb168bcad",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/118.png": {
+    "mtime": 1798486101.7983274,
+    "seen": 1798486120.9263222,
+    "ast_hash": "6139a9f93838cfd6b4f5e27a37392bc3",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/119.png": {
+    "mtime": 1798486101.7983704,
+    "seen": 1798486120.9263234,
+    "ast_hash": "6391276973b586eae04cac04aa3ec675",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/120.png": {
+    "mtime": 1798486101.7984252,
+    "seen": 1798486120.9263248,
+    "ast_hash": "5f2e8189ae915b945d2da082fcc76260",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/121.png": {
+    "mtime": 1798486101.7984784,
+    "seen": 1798486120.926326,
+    "ast_hash": "cdfce9dbd64a08ec4ef9337f8c1b3ecc",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/122.png": {
+    "mtime": 1798486101.798523,
+    "seen": 1798486120.9263275,
+    "ast_hash": "e3bf5e3cf66c8751b1eb629b822f3291",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/123.png": {
+    "mtime": 1798486101.7985692,
+    "seen": 1798486120.9263291,
+    "ast_hash": "0a3087e086f4ab7d379244b7a5b9f901",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/124.png": {
+    "mtime": 1798486101.7986195,
+    "seen": 1798486120.9263303,
+    "ast_hash": "46bc9c9889f82f42e3e23f5d6cbe9b6e",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/125.png": {
+    "mtime": 1798486101.7986636,
+    "seen": 1798486120.9263318,
+    "ast_hash": "9c80f69a7da33d9ff980e133fb4566cb",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/126.png": {
+    "mtime": 1798486101.7987094,
+    "seen": 1798486120.926333,
+    "ast_hash": "1b1e31f9948f96ef7f00f7042024a013",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/127.png": {
+    "mtime": 1798486101.798767,
+    "seen": 1798486120.9263344,
+    "ast_hash": "f876d5aad64c848f1178c30f8eb90829",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/128.png": {
+    "mtime": 1798486101.798816,
+    "seen": 1798486120.9263358,
+    "ast_hash": "1cc2028d34c98650473d628b4befae98",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/129.png": {
+    "mtime": 1798486101.7988594,
+    "seen": 1798486120.926337,
+    "ast_hash": "263f3aab187c72697b27081b41122258",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/130.png": {
+    "mtime": 1798486101.7989104,
+    "seen": 1798486120.9263387,
+    "ast_hash": "3e445953d69317348c84fd184fa96642",
+    "semantic_hash": ""
+  },
+  "images/world/mina/pecas_selada/131.png": {
+    "mtime": 1798486101.7989542,
+    "seen": 1798486120.9263399,
+    "ast_hash": "645136ce13a786b0b80ce4ac3a584c48",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/story-depth.md": {
+    "mtime": 1798542967.2847815,
+    "seen": 1798542993.1775053,
+    "ast_hash": "c6a3e575a3df57c193d07a095431d969",
     "semantic_hash": ""
   }
 }

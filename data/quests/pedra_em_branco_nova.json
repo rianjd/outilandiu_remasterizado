@@ -8,6 +8,7 @@
   "familia"
  ],
  "start_node": "cova",
+ "places": {"cova": {"at": "ravendell", "off": [-900, -240]}, "estrada": {"at": "ravendell", "off": [-1330, 520]}},
  "actors": {
   "coveiro": {
    "npc": "ravendell_villager_03_gris",
@@ -80,6 +81,9 @@
    "title": "A cova e a trouxa",
    "text": "Cova aberta, pá encostada, pedra lisa. Ao lado, a trouxa de alguém, amarrada com um cuidado que não era o dele.",
    "done_text": "Mexi nas coisas de um morto que não conheci.",
+   "pensamentos": [
+    {"when": {"not_knows": ["ivo_nome"]}, "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.", "onde": [{"target": "pertences_morto"}]}
+   ],
    "on_enter": {
     "interact": [
      {
@@ -122,6 +126,13 @@
       "think": "As duas palmas em carne, num risco só, atravessado. Não é de andar. Isso é corda correndo pela mão.",
       "building": "work:curandeira",
       "time": 1.4,
+      "when": {
+       "not_world_flag": {
+        "pedra_nome_verdadeiro": true,
+        "pedra_nome_inventado": true,
+        "pedra_em_branco": true
+       }
+      },
       "effects": {
        "learn": "ivo_palmas"
       }
@@ -265,6 +276,13 @@
    "title": "O nome no forro",
    "text": "Ivo Sarmento, costurado onde ninguém olha. Pagou até o fim da linha e desceu antes. A pedra continua lisa.",
    "done_text": "Sabia um nome que não estava na pedra.",
+   "pensamentos": [
+    {"when": {"knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.", "onde": [{"place": "cova"}]},
+    {"when": {"knows": ["ivo_carta"], "not_knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.", "onde": [{"place": "estrada", "radius": 320}]},
+    {"when": {"knows": ["ivo_palmas"], "not_knows": ["ivo_carta", "tadeu_menino"]}, "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.", "onde": [{"target": "carta_ivo"}]},
+    {"when": {"not_knows": ["ivo_nome", "ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.", "onde": [{"target": "pertences_morto"}]},
+    {"when": {"not_knows": ["ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.", "onde": [{"target": "corpo_ivo"}, {"target": "carta_ivo"}]}
+   ],
    "on_enter": {
     "interact": [
      {
@@ -366,6 +384,13 @@
    "title": "Dá para ler da estrada",
    "text": "A pedra diz Ivo Sarmento. Desceram o moço antes de escurecer. Dá para ler sem sair da estrada.",
    "done_text": "A pedra ficou com o nome dele.",
+   "pensamentos": [
+    {"when": {"knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.", "onde": [{"place": "cova"}]},
+    {"when": {"knows": ["ivo_carta"], "not_knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.", "onde": [{"place": "estrada", "radius": 320}]},
+    {"when": {"knows": ["ivo_palmas"], "not_knows": ["ivo_carta", "tadeu_menino"]}, "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.", "onde": [{"target": "carta_ivo"}]},
+    {"when": {"not_knows": ["ivo_nome", "ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.", "onde": [{"target": "pertences_morto"}]},
+    {"when": {"not_knows": ["ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.", "onde": [{"target": "corpo_ivo"}, {"target": "carta_ivo"}]}
+   ],
    "objectives": [
     {
      "id": "bateu",
@@ -423,6 +448,9 @@
    "title": "Alguém leu a pedra",
    "text": "Tem um homem sentado na beira da cova do Ivo. O coveiro está segurando o próprio braço.",
    "done_text": "O homem do fogo leu a pedra e veio cobrar de quem deitou o moço.",
+   "pensamentos": [
+    {"when": {}, "text": "O coveiro está ferido e o homem não sai de cima da cova. Se eu não for lá, sobra para a pedra.", "onde": [{"place": "cova"}]}
+   ],
    "on_enter": {
     "world_flag": {
      "gris_ferido": true
@@ -472,6 +500,13 @@
    "title": "Amaro da Estrada",
    "text": "A pedra diz Amaro da Estrada. Já tem gente dizendo o nome devagar, para decorar.",
    "done_text": "Dei ao moço um nome que não era dele.",
+   "pensamentos": [
+    {"when": {"knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.", "onde": [{"place": "cova"}]},
+    {"when": {"knows": ["ivo_carta"], "not_knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.", "onde": [{"place": "estrada", "radius": 320}]},
+    {"when": {"knows": ["ivo_palmas"], "not_knows": ["ivo_carta", "tadeu_menino"]}, "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.", "onde": [{"target": "carta_ivo"}]},
+    {"when": {"not_knows": ["ivo_nome", "ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.", "onde": [{"target": "pertences_morto"}]},
+    {"when": {"not_knows": ["ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.", "onde": [{"target": "corpo_ivo"}, {"target": "carta_ivo"}]}
+   ],
    "objectives": [
     {
      "id": "bateu",
@@ -502,6 +537,9 @@
    "title": "A moça da estrada",
    "text": "Uma moça de fora anda lendo as pedras de Ravendell, uma por uma, mexendo a boca.",
    "done_text": "Chegou uma moça procurando um Ivo que nenhuma pedra diz.",
+   "pensamentos": [
+    {"when": {}, "text": "Ela procura um nome que não está em pedra nenhuma. Só eu sei por quê.", "onde": [{"place": "cova"}]}
+   ],
    "watch": [
     {
      "when": {
@@ -515,6 +553,13 @@
    "title": "Só desta vez",
    "text": "A cova está fechada e a pedra, lisa. Em Ravendell, ninguém lembra de ter visto isso.",
    "done_text": "Deixei um morto sem nome em Ravendell.",
+   "pensamentos": [
+    {"when": {"knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Já sei quem procura por ele. Uma hora esse homem chega na cova.", "onde": [{"place": "cova"}]},
+    {"when": {"knows": ["ivo_carta"], "not_knows": ["tadeu_menino"], "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true, "tadeu_sabe": true}}, "text": "Ele olhava para a porta a noite inteira. Quem vinha atrás ainda deve estar na estrada, ao sul da cova.", "onde": [{"place": "estrada", "radius": 320}]},
+    {"when": {"knows": ["ivo_palmas"], "not_knows": ["ivo_carta", "tadeu_menino"]}, "text": "Mãos queimadas de corda, e nenhum golpe. Falta ver o quarto onde ele dormiu.", "onde": [{"target": "carta_ivo"}]},
+    {"when": {"not_knows": ["ivo_nome", "ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "A trouxa ainda está amarrada. Se ele tinha nome, deve estar ali dentro.", "onde": [{"target": "pertences_morto"}]},
+    {"when": {"not_knows": ["ivo_palmas", "ivo_carta", "tadeu_menino"]}, "text": "Tenho o nome, não o homem. A curandeira deve ter visto o corpo. E quem chega de carroça dorme na estalagem.", "onde": [{"target": "corpo_ivo"}, {"target": "carta_ivo"}]}
+   ],
    "objectives": [
     {
      "id": "bateu",
@@ -545,6 +590,9 @@
    "title": "Perguntaram por ele",
    "text": "Perguntam na estalagem quem fechou a cova sem nome. O Murk olha para a porta. Depois para mim.",
    "done_text": "Vieram perguntar pelo morto, e a pergunta era para mim.",
+   "pensamentos": [
+    {"when": {}, "text": "Estão perguntando na estalagem. Se eu ficar quieto, vão embora sem resposta.", "onde": [{"place": "cova"}]}
+   ],
    "watch": [
     {
      "when": {

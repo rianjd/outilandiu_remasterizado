@@ -32,6 +32,16 @@ func setup(w: Node, p: Player, m: NpcManager) -> void:
 	npcs = m
 	add_to_group("quest_system")
 	_update_clock()
+	QuestRules.confere_passos()
+	if npcs == null or npcs.loaded:
+		_retoma()
+
+# As missões do save voltam ao mundo. Só depois de os moradores serem lidos (numa
+# thread, ver NpcManager._finish_load): "work:curandeira" precisa saber quem é ela.
+var _retomou := false
+
+func _retoma() -> void:
+	_retomou = true
 	for qid in GameData.quests:
 		if status(str(qid)) == "active":
 			_sync_with_data(str(qid))
@@ -41,7 +51,7 @@ func setup(w: Node, p: Player, m: NpcManager) -> void:
 func _process(delta: float) -> void:
 	_update_clock()
 	_t += delta
-	if _t < TICK:
+	if _t < TICK or not _retomou:
 		return
 	_t = 0.0
 	for qid in GameData.quests.keys():
@@ -146,11 +156,16 @@ func set_hint(qid: String, text: String) -> void:
 # ─── Pensamentos ─────────────────────────────────────────────────────────────
 # "pensamentos": [{"when", "text"}] num nó, objetivo ou anotação do Discovery
 # (qid ""): vale o primeiro que passa; nenhum = "" (o diário não mostra o "+")
+# "onde" (nó): de que lugar o pensamento fala, no formato do objetivo (target, place, actor); vira mancha no mapa
 func pensamento(qid: String, fonte: Dictionary) -> String:
+	var p := _pensa(qid, fonte)
+	return fill(qid, str(p.text)) if not p.is_empty() else ""
+
+func _pensa(qid: String, fonte: Dictionary) -> Dictionary:
 	for p in fonte.get("pensamentos", []):
 		if DialogueRules.check(p.get("when", {}), env_for(qid)):
-			return fill(qid, str(p.text))
-	return ""
+			return p
+	return {}
 
 # Título mostrado: enquanto a missão é só uma descoberta sem explicação,
 # usa o título do nó atual em vez do título da missão.
@@ -210,6 +225,7 @@ func start(qid: String, npc: VillagerNpc = null, node := "", opts: Dictionary = 
 	GameData.quests[qid] = {"status": "active", "node": "", "vars": (q.get("vars", {}) as Dictionary).duplicate(true),
 		"actors": {}, "started": now_hours, "path": [], "obj": {}, "count": {}, "spawns": [], "places": {},
 		"unknown": bool(opts.get("unknown", false)), "enemies": [], "giver": npc.def.id if npc else ""}
+	QuestRules.confere_passos()
 	GameData.quest_tracked = qid
 	if not bool(opts.get("silent", false)):
 		var title := str(q.get("title", qid))
@@ -348,7 +364,7 @@ func objective_done(qid: String, o: Dictionary, env: Dictionary) -> bool:
 	var oid := str(o.get("id", ""))
 	match str(o.get("type", "")):
 		"collect":
-			return player != null and player.item_count(QuestDB.item_id(o.item)) >= int(o.get("qty", 1))
+			return player != null and player.item_total(QuestDB.item_id(o.item)) >= int(o.get("qty", 1))
 		"know":
 			return _all(o.get("fact", []), func(f): return GameData.knows.has(str(f)))
 		"flag":
@@ -395,6 +411,10 @@ func search_areas(qid: String) -> Array:
 			for a in _areas_of(qid, o):
 				if not out.any(func(b): return b.world == a.world and b.what == a.what):
 					out.append(a)
+	for o in _pensa(qid, current_node(qid)).get("onde", []):
+		for a in _areas_of(qid, o):
+			if not out.any(func(b): return b.world.distance_to(a.world) < 1.0):
+				out.append(a)
 	if out.is_empty():
 		for name in st.get("places", {}):
 			out.append_array(_areas_of(qid, {"place": name}))
@@ -446,7 +466,7 @@ func objective_progress(qid: String, o: Dictionary) -> Array:
 	match str(o.get("type", "")):
 		"collect":
 			var need := int(o.get("qty", 1))
-			return [mini(player.item_count(QuestDB.item_id(o.item)) if player else 0, need), need]
+			return [mini(player.item_total(QuestDB.item_id(o.item)) if player else 0, need), need]
 		"kill", "boss", "pick", "steal", "kill_npc", "event", "enter", "use_item", "equip", "spell", "learn_spell", "level", "surrender", "judged", "deal", "save_npc", "help", "say", "interact":
 			var need := int(o.get("qty", 1))
 			if need <= 1 and str(o.get("type", "")) != "kill":
@@ -522,7 +542,7 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 		if one.get("take") is Dictionary and player:
 			for k in one.take:
 				var id := QuestDB.item_id(k)
-				if player.remove_item(id, int(one.take[k])):
+				if player.remove_item(id, int(one.take[k]), true):
 					extra += " (-%d %s)" % [int(one.take[k]), ItemConfig.item_name(id)]
 		if one.get("give") is Dictionary and player:
 			for k in one.give:
@@ -994,7 +1014,8 @@ func _keep_interacts(qid: String) -> void:
 	var list: Array = state(qid).get("interacts", [])
 	for i in list.size():
 		var key := "%s:%d" % [qid, i]
-		if (_interacts.has(key) and is_instance_valid(_interacts[key])) or str(list[i].get("bid", "")) != "":
+		# o que é de dentro de uma construção nunca aparece na rua, mesmo sem achar a casa
+		if (_interacts.has(key) and is_instance_valid(_interacts[key])) or list[i].has("building"):
 			continue
 		var n := QuestInteract.new()
 		n.qs = self
