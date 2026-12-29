@@ -405,6 +405,24 @@ func _cited(qid: String, actor: String) -> bool:
 		var text := str(nodes.get(str(nid), {}).get("text", ""))
 		return ("{actor:%s}" % actor) in text or d.display_name.get_slice(" ", 0) in text)
 
+# Missões que ainda se comentam: não começaram e o lugar não foi achado ("chamada.quando")
+func chamadas() -> Array:
+	return QuestDB.all().keys().filter(func(qid):
+		var c: Dictionary = QuestDB.get_quest(qid).get("chamada", {})
+		return not c.is_empty() and status(qid) == "none" and not substituida(qid) and DialogueRules.check(c.get("quando", {}), env_for(qid)))
+
+# A mancha do que ele ouviu falar e ainda não achou (mapa): [{world, r, what}], what = o nome do fato
+func manchas_de_chamada() -> Array:
+	var out: Array = []
+	for qid in chamadas():
+		var c: Dictionary = QuestDB.get_quest(qid).chamada
+		if Discovery.sabe_nesta_vida(str(c.fato)):
+			for o in c.onde:
+				for a in _areas_of(qid, o):
+					a.what = npcs.topics().fact_title(str(c.fato))
+					out.append(a)
+	return out
+
 # Onde procurar agora (mapa): [{world, r, what}], uma mancha por lugar possível.
 # Vale para o que o diário mostra e para quem a missão já citou.
 func search_areas(qid: String) -> Array:

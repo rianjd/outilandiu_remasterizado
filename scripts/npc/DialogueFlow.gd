@@ -246,18 +246,56 @@ func abre(npc: VillagerNpc) -> Dictionary:
 # que o jogador fez, o que ele viu com os próprios olhos, o que houve na vila, a
 # gente dele e a vida dele (um dia cada), o que a vila comenta.
 func _materia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
-	var m := _m_missao(npc, ctx)
+	var m := _m_chamada(npc, ctx)
+	if m.is_empty():
+		m = _m_missao(npc, ctx)
 	if m.is_empty() and str(ctx.relation) == "rival":
 		m = _m_proprio(npc, ctx)
 		return NADA if m.is_empty() else m
 	if not m.is_empty():
 		return m
-	for f in [["socorro", povos.sede], ["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["aviso", heranca.materia], ["aviso", _m_vila], ["aviso", povos.data], ["aviso", povos.cena],
+	for f in [["socorro", povos.sede], ["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["missao", _m_chamada.bind(true)], ["aviso", heranca.materia], ["aviso", _m_vila], ["aviso", povos.data], ["aviso", povos.cena],
 			["oficio", recados.pede], ["lugar", fluxo.lenda], ["lugar", _m_retoma], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]:
 		m = f[1].call(npc, ctx) if Relacoes.pode(ctx, f[0]) else {}
 		if str(m.get("text", "")) != "":
 			return m
 	return NADA
+
+# A chamada da missão que não começou ("chamada" na missão: quem a comenta, a primeira fala que
+# serve). Quem nasceu na cidade ouve até a 2ª conversa que tiver ali: quem tem "quem" diz logo, o
+# morador qualquer (e quem só conta perguntado, "topico") a partir da 2ª. Depois de ouvida, e para
+# quem é de fora, é acaso: metade de quem tem "quem", uma vez cada.
+func _m_chamada(npc: VillagerNpc, ctx: Dictionary, acaso := false) -> Dictionary:
+	for qid in mgr.quests.chamadas() if mgr.quests else []:
+		var c: Dictionary = QuestDB.get_quest(qid).chamada
+		var devida := GameData.player_village == str(c.vila) and not Discovery.sabe_nesta_vida(str(c.fato))
+		if str(c.vila) != npc.def.village or devida == acaso:
+			continue
+		var falas: Array = c.falas.filter(func(f): return DialogueRules.check(f.get("quem", {}), ctx))
+		if falas.is_empty():
+			continue
+		var f: Dictionary = falas[0]
+		var so_depois: bool = not f.has("quem") or f.has("topico")
+		var ditas: Array = npc.state.flags.get("chamou", [])
+		if devida:
+			var conta: Dictionary = GameData.world_flags.get("chamada", {})
+			var antes: Dictionary = conta.get(qid, {})
+			var n := 1 + (int(antes.n) if int(antes.get("vida", 0)) == GameData.life else 0)
+			conta[qid] = {"vida": GameData.life, "n": n}
+			GameData.world_flags["chamada"] = conta
+			if n < 2 and so_depois:
+				continue
+		elif so_depois or qid in ditas or hash(npc.def.id + str(qid)) % 2 != 0:
+			continue
+		npc.state.flags["chamou"] = ditas + [qid]
+		var sobre: Array = c.get("sobre", [])
+		# "topico": ele responde sem esperar a pergunta, com o que a resposta ensina e dá
+		if f.has("topico"):
+			return {"text": str(mgr.run_topic(npc, str(f.topico)).text), "next": [], "tipo": c.tipo, "sobre": sobre}
+		var texto := _texto(_variantes([f.puxa]), ctx, npc)
+		mgr.learn(str(c.fato), npc)
+		return {"text": texto, "next": [], "tipo": c.tipo, "sobre": sobre}
+	return {}
 
 # "puxa" do tópico de missão: o que ele deixa escapar antes de o jogador perguntar
 func _m_missao(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:

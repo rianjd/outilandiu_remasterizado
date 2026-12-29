@@ -425,6 +425,8 @@ func features() -> Array:
 			for a in quests.search_areas(qid):
 				out.append({"kind": "quest", "world": a.world, "r": a.r, "main": qid == quests.tracked(), "what": a.what,
 					"name": title + (" · " + a.what if a.what != "" else "")})
+		for a in quests.manchas_de_chamada():       # ouviu falar: a mancha, sem missão
+			out.append({"kind": "quest", "world": a.world, "r": a.r, "main": quests.tracked() == "", "what": a.what, "name": a.what})
 	for i in GameData.map_marks.size():
 		var mk = GameData.map_marks[i]
 		out.append({"kind": "mark", "world": Vector2(float(mk[0]), float(mk[1])), "name": "Sua marca", "index": i})

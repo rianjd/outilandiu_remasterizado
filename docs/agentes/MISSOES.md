@@ -41,7 +41,8 @@ Sinopses: `docs/agentes/missoes/sinopses.md`. Formato dos dados: `docs/agentes/r
 5. **Fio do Éter**, diferente em cada cidade, que ninguém explica e que não resolve a missão. Feitiço só com grimório.
 6. **Direção leve:** dica no diário e lugar no mapa em cada etapa, sem ordem nem lista de tarefas.
 7. **Não trava** com NPC morto, espécie do jogador, ordem trocada, hora do dia, save no meio ou reencarnação.
-8. Teste próprio: cada final do começo ao fim, um caminho pulando etapas e um com o NPC principal morto. `check_dados` e `check_dialogos` em 0.
+8. **Chamada** (pedido do usuário jogando, 29/12): quem nasce na cidade ouve alguém comentar o caso até a 2ª conversa, sem aviso nem ordem; fica no diário e no mapa. Missão que só começa se o jogador tropeçar no lugar não serve. E nenhuma fala conta o que ainda não aconteceu.
+9. Teste próprio: cada final do começo ao fim, um caminho pulando etapas e um com o NPC principal morto. `check_dados` e `check_dialogos` em 0.
 
 Um agente por peça: `historia` escreve e entrega dados; `arte` só o que não existe no pack; `codigo` liga e testa. Uma cidade por vez.
 
@@ -56,5 +57,7 @@ Roteiro do usuário. Ele deu o rumo e pediu para desenvolver as lacunas; o que e
 7. **Entre os Glacianis:** muito sobre eles, o ódio aos dragões, as guerras. Ganhar confiança, investigar, lutar. O jogador pode **concordar com eles** ou **salvar o dragão**.
 8. **Final épico** soltando o dragão. No canto da sala, escondido, **um ovo**: dá para pegar, e some depois da missão se ficar lá.
 9. O dragão volta para Amanda. Ela recompensa com **muitos itens fortes** e deixa o jogador **ficar com o ovo** (futura mecânica de bicho de estimação: o ovo só fica guardado, sem promessa na tela).
+
+**História aprovada pelo usuário em 29/12** (`missoes/ficha_amanda.md`, cópia `colisoes`, branch `amanda`). O dragão é menina e se chama **Margot**: sempre "ela".
 
 Cuidados: o motivo dos Glacianis tem de ser bom o bastante para dar vontade de concordar; combinar com o que já existe deles (os doze presentes, os doze dias de neve, os que não levantaram) e com `docs/lore/RELACOES_ENTRE_POVOS.md`. Dragão verdadeiro não é draco. Quem joga de glaciani, draco ou mago é tratado de outro jeito. Vale a lista "só está pronta quando tem".

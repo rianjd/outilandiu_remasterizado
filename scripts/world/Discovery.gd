@@ -92,6 +92,10 @@ static func _vista(vem: Dictionary) -> bool:
 static func _desta_vida(onde: Dictionary, id: String) -> bool:
 	return onde.has(id) and int(onde[id].get("vida", 1)) == GameData.life
 
+# Aprendeu este fato na vida de agora
+static func sabe_nesta_vida(id: String) -> bool:
+	return _desta_vida(GameData.knows, id)
+
 # Ele só sabe disto (fato ou descoberta) porque lembra de outra vida
 static func de_outra_vida(id: String) -> bool:
 	var onde := GameData.knows

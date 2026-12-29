@@ -8,6 +8,17 @@
   "morto",
   "enterro"
  ],
+ "chamada": {
+  "fato": "cova_sem_nome", "vila": "ravendell", "tipo": "misterio", "sobre": ["morto"], "onde": [{"place": "cova"}], "quando": {"not_tag": ["viu:cova_aberta"]},
+  "falas": [
+   {"quem": {"npc_id": ["ravendell_villager_15_eron"]}, "puxa": "Hoje não tenho história. Tem uma cova aberta a oeste, e ninguém sabe de quem é. Não consigo inventar por cima disso."},
+   {"quem": {"npc_id": ["ravendell_villager_17_dusko"]}, "puxa": "Cavaram perto das minhas árvores. A pedra já está em pé, lisa. Nunca vi pedra lisa."},
+   {"quem": {"npc_id": ["ravendell_innkeeper_05_murk"]}, "puxa": "Um hóspede meu não desceu para o café. Está na mesa da Ashel. Cova já tem. Nome, não."},
+   {"quem": {"npc_id": ["ravendell_lider"]}, "puxa": "Os corvos não descem. Há uma cova aberta a oeste e ninguém para dizer quem vai nela."},
+   {"quem": {"role": ["guard"]}, "puxa": "Três noites passando pela cova aberta, do lado oeste. Continua vazia. Aqui isso não é normal."},
+   {"puxa": "Viu a cova aberta, no lado oeste? Estão esperando um nome. Eu não passo por lá."}
+  ]
+ },
  "start_node": "cova",
  "places": {
   "cova": {

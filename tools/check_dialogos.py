@@ -197,6 +197,28 @@ def sem_dica():
                 acha("etapa de missão sem lugar no mapa", q, k)
 
 
+def sem_chamada():
+    """Missão ligada: tem quem a comente antes de começar, e a chamada leva ao lugar e ao diário"""
+    fatos = {f["id"] for f in le(DLG + "/facts.json")["facts"]}
+    anotado = {f for d in le(ROOT + "/data/world/descobertas.json")["curiosidade"].values() for f in d.get("vem", {}).get("knows", [])}
+    for q in le(ROOT + "/data/quests/_ativas.json")["only"]:
+        m = le(ROOT + "/data/quests/%s.json" % q)
+        c = m.get("chamada", {})
+        falas = c.get("falas", [])
+        if len(falas) < 4 or not any("quem" not in f for f in falas):
+            acha("missão sem chamada (4 falas e a de um morador qualquer)", q, str(len(falas)))
+            continue
+        if c.get("fato") not in fatos or c.get("fato") not in anotado:
+            acha("chamada sem fato ou sem anotação no diário", q, str(c.get("fato")))
+        lugares = set(m.get("places", {})) | {p for n in m["nodes"].values() for p in n.get("places", {})}
+        if not c.get("onde") or not all(o.get("place") in lugares for o in c["onde"]):
+            acha("chamada que não leva ao lugar", q, str(c.get("onde")))
+        topicos = {t["id"] for t in m["topics"]}
+        for f in falas:
+            if f.get("puxa", "") == "" and f.get("topico") not in topicos:
+                acha("chamada sem fala", q, str(f))
+
+
 def nome_antigo():
     """A magia se chama Éter: "Fluxo" só sobra em id, chave, flag e nota (chaves com _)."""
     def vale(s):
@@ -230,6 +252,7 @@ def dados():
     sem_texto()
     chave_repetida()
     sem_dica()
+    sem_chamada()
     nome_antigo()
     # a resposta do NPC cabe em todos os jeitos de dizer aquela opção?
     for t, i, o in GERAIS:

@@ -110,6 +110,7 @@
     "pedra": "PedraMissao",
     "rubro": "RubroMissao",
     "cova": "CovaMissao",
+    "chamada": "ChamadaRegras",
     "curiosidade": "CuriosidadeProva"
   },
   "ligacoes": {
@@ -126,6 +127,7 @@
       "combate"
     ],
     "scripts/npc/": [
+      "chamada",
       "smoke-npcs",
       "smoke-missoes",
       "conversas",
@@ -143,10 +145,12 @@
       "reencarnar"
     ],
     "data/quests/": [
+      "chamada",
       "smoke-missoes",
       "dados"
     ],
     "data/dialogue/": [
+      "chamada",
       "smoke-npcs",
       "smoke-missoes",
       "conversas",
@@ -254,6 +258,7 @@
       "cova"
     ],
     "data/quests/pedra_em_branco_nova.json": [
+      "chamada",
       "cova",
       "dados"
     ],

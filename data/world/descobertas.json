@@ -214,7 +214,7 @@
 		"luz_morro": {
 			"nome": "A luz do morro",
 			"vem": {"knows": ["luz_mina_velha"]},
-			"depois_nao": ["rio_escuro", "roda_na_lama", "missao:sombras_mina"],
+			"depois_nao": ["missao:sombras_mina"],
 			"aviso": "Descobriu: a luz do morro",
 			"texto": "Uma luz azul no morro, ao norte de Brasa, só de noite. Não pisca como lanterna. Dizem que ninguém sobe lá faz anos. Então quem acende?"
 		},
@@ -238,6 +238,13 @@
 			"depois_nao": ["missao:visita_come_primeiro"],
 			"aviso": "",
 			"texto": "Um velho de penas comeu primeiro, repetiu, e ninguém lhe perguntou nada. Aqui a visita come antes de explicar. Mas o que ele veio explicar?"
+		},
+		"cova_falada": {
+			"nome": "A cova sem dono",
+			"vem": {"knows": ["cova_sem_nome"]},
+			"depois_nao": ["cova_aberta", "missao:pedra_em_branco", "missao:pedra_em_branco_nova"],
+			"aviso": "",
+			"texto": "Há uma cova aberta a oeste da cidade, e ninguém sabe de quem é. Quem cava antes de saber?"
 		},
 		"cova_aberta": {
 			"nome": "A cova aberta",

@@ -3402,9 +3402,9 @@
     "semantic_hash": ""
   },
   "data/quests/sombras_mina.json": {
-    "mtime": 1798486101.7877812,
-    "seen": 1798486120.675282,
-    "ast_hash": "c00ea8cccccbf6d27cad61929a8c5a16",
+    "mtime": 1798548867.0747225,
+    "seen": 1798548885.2894323,
+    "ast_hash": "dc32cbff740b3c9d140d7ca6cd9295e4",
     "semantic_hash": ""
   },
   "tools/tiles/biome_textures.py": {
@@ -14226,9 +14226,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/assuntos.json": {
-    "mtime": 1798545794.775834,
-    "seen": 1798545811.639267,
-    "ast_hash": "cf02419c3368439ef238abd7e5681150",
+    "mtime": 1798548867.0745947,
+    "seen": 1798548885.285796,
+    "ast_hash": "1dcda396239855f24ee93186d7169b3f",
     "semantic_hash": ""
   },
   "data/dialogue/conversa.json": {
@@ -14250,9 +14250,9 @@
     "semantic_hash": ""
   },
   "tools/check_dialogos.py": {
-    "mtime": 1798485630.616135,
-    "seen": 1798486120.759816,
-    "ast_hash": "71d1b5b516bbb292115bfe359fa81396",
+    "mtime": 1798548867.0766997,
+    "seen": 1798548885.3787367,
+    "ast_hash": "615903297d0679c14e8f4105c1060afb",
     "semantic_hash": ""
   },
   "tools/npc_gente.py": {
@@ -14292,9 +14292,9 @@
     "semantic_hash": ""
   },
   "data/world/descobertas.json": {
-    "mtime": 1798545794.7759607,
-    "seen": 1798545811.6434333,
-    "ast_hash": "1320e7cb52f886a1b363cecd12f495dc",
+    "mtime": 1798548867.0747225,
+    "seen": 1798548885.2899268,
+    "ast_hash": "49118911a15bf5b3188dcd511fcdf058",
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
@@ -39738,9 +39738,9 @@
     "semantic_hash": ""
   },
   "tests/partes.json": {
-    "mtime": 1798543574.9670532,
-    "seen": 1798543590.8500051,
-    "ast_hash": "3f9185cbbd664ad0c32c734cc6767fa1",
+    "mtime": 1798548867.0766997,
+    "seen": 1798548885.3786676,
+    "ast_hash": "2c066452c023aad3a6b98cb41e650dfa",
     "semantic_hash": ""
   },
   "tools/indice_codigo.py": {
@@ -40326,9 +40326,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/light-direction.md": {
-    "mtime": 1798478128.2188966,
-    "seen": 1798480525.1590297,
-    "ast_hash": "b6fb8a3337c6f0117443ac39777d2d88",
+    "mtime": 1798547192.0318458,
+    "seen": 1798548885.3861282,
+    "ast_hash": "13b8b107004ded0f48c229ec918b048a",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/magic-only-by-grimoire.md": {
@@ -40410,9 +40410,9 @@
     "semantic_hash": ""
   },
   "data/quests/pedra_em_branco_nova.json": {
-    "mtime": 1798545794.7759607,
-    "seen": 1798545811.6428287,
-    "ast_hash": "c70a98c4c7e71d73946ccd756772ba42",
+    "mtime": 1798548867.0745947,
+    "seen": 1798548885.2893233,
+    "ast_hash": "52dea80b977939ca5eff969cccf3fd13",
     "semantic_hash": ""
   },
   "data/quests/visita_come_primeiro.json": {
@@ -42324,9 +42324,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/MISSOES.md": {
-    "mtime": 1798545794.785879,
-    "seen": 1798545811.7352297,
-    "ast_hash": "b0a690e3d230d30681756b2ea8a404db",
+    "mtime": 1798547192.001005,
+    "seen": 1798548885.383938,
+    "ast_hash": "cc2e1e9210a2750686733c9cccf7f51b",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/mission-types.md": {
@@ -42351,6 +42351,18 @@
     "mtime": 1798545794.7761335,
     "seen": 1798545811.7392352,
     "ast_hash": "80655add1e872218a0eebc71903357eb",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_CHAMADA.md": {
+    "mtime": 1798548867.0747225,
+    "seen": 1798548885.3841798,
+    "ast_hash": "f045b54fb8f104fa6cb5267169739c28",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/chamada.md": {
+    "mtime": 1798548867.0747225,
+    "seen": 1798548885.387683,
+    "ast_hash": "86a6979a9942fd6f1bf5385bb8e5c6b9",
     "semantic_hash": ""
   }
 }

@@ -33,6 +33,15 @@
     "suspeita": 0,
     "prova": 0
   },
+  "chamada": {
+   "fato": "luz_mina_velha", "vila": "brasa", "tipo": "misterio", "sobre": ["mina"], "onde": [{"place": "mina"}],
+   "falas": [
+    {"quem": {"npc_id": ["brasa_tome"]}, "topico": "q_mina_rumor"},
+    {"quem": {"npc_id": ["brasa_brida"]}, "topico": "q_mina_chamada"},
+    {"quem": {"role": ["guard"]}, "puxa": "Pediram para vigiar o rio, não o morro. Mas luz azul se vê de longe, e eu não sou ceg{o}."},
+    {"puxa": "Minha mãe fecha a janela do lado do morro. Diz que é o vento. Vento não é azul."}
+   ]
+  },
   "start_node": "ouvir_brida",
   "fail_node": "mina_abandonada",
   "can_abandon": false,
