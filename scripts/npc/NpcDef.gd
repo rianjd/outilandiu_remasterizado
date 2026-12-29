@@ -49,6 +49,7 @@ var work_building: String = ""   # loja/forja/estalagem/clínica onde trabalha (
 var shop: String = ""            # tipo da loja (ShopConfig.SHOPS); "" = a do papel
 var stall: bool = false          # atende numa barraca na rua: trabalha no ponto exato
 var assento := Vector2.INF         # lugar certo no chão, sem rotina (visita de missão)
+var folha_assento := ""           # folha do sentado no chão (images/sprites): já traz cor e roupa
 var work_loc: String = ""        # location da rotina que acontece dentro dela (ex. "market")
 
 static func from_dict(d: Dictionary) -> NpcDef:
@@ -60,6 +61,7 @@ static func from_dict(d: Dictionary) -> NpcDef:
 	n.age = int(d.get("age", 30))
 	n.role = str(d.get("role", "villager"))
 	n.role_label = str(d.get("role_label", n.role))
+	n.folha_assento = str(d.get("folha_assento", ""))
 	n.village = str(d.get("village", "brasa"))
 	var p: Dictionary = d.get("personality", {})
 	for k in p:

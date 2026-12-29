@@ -1,0 +1,5588 @@
+{
+ "id": "visita_come_primeiro",
+ "title": "Visita come primeiro",
+ "tipo": "descoberta",
+ "kind": "side",
+ "summary": "Um velho de pena na roda de Forte Rubro. Comeu primeiro, como manda o costume. O que ele tem para dizer depois, e quem paga por isso?",
+ "sobre": [
+  "comida",
+  "passado"
+ ],
+ "chamada": {
+  "fato": "velho_de_pena",
+  "vila": "sangue",
+  "tipo": "misterio",
+  "sobre": ["comida"],
+  "onde": [{"place": "roda"}],
+  "quando": {"world_flag": {"velho_na_roda": true}},
+  "falas": [
+   {"quem": {"npc_id": ["sangue_lider"]}, "puxa": "Hoje minha roda cheira a estrada velha. Chegou um de pena. Come antes, depois a gente vê o que ele é."},
+   {"quem": {"npc_id": ["sangue_innkeeper_07_ashen"]}, "puxa": "Ferve mais água. Chegou um velho de pena com um cordão cheio de nó, e ele já olhou a panela duas vezes."},
+   {"quem": {"npc_id": ["sangue_villager_08_mika"]}, "puxa": "A panela está baixando que é uma beleza. Tem um velho de pena na roda, e ele não larga a tigela."},
+   {"quem": {"npc_id": ["sangue_villager_21_miu"]}, "puxa": "Chegou um de pena! Velho! Não é primo de ninguém, já conferi. Está na roda."},
+   {"quem": {"npc_id": ["sangue_blacksmith_09_brak"]}, "puxa": "Visita na roda. Pena. Velha. Olhou a lança na parede e sentou de costas. Estranho."},
+   {"quem": {"npc_id": ["sangue_villager_25_uivo"]}, "puxa": "Cantei para a visita. O de pena parou de comer no meio. Acho que gostou."},
+   {"quem": {"npc_id": ["sangue_villager_04_safa"]}, "puxa": "Vai lá ver a visita, vai. Eu não. O vento está ruim para o couro."},
+   {"quem": {"npc_id": ["sangue_guard_12_dente"]}, "puxa": "Tem um de pena na roda. Sorri para ele. Ele nem piscou, e eu sorrio bem."},
+   {"quem": {"role": ["guard"]}, "puxa": "Entrou um de pena pelo portão, a pé. A pé! Está comendo na roda. Cheirei e não entendi nada."},
+   {"quem": {"role": ["farmer"]}, "puxa": "Tem um velho na nossa roda que não é nosso. Já repetiu. Meu avô levantava quando via pena."},
+   {"quem": {"role": ["merchant"]}, "puxa": "Visita velha na roda, de pena. Veio de mãos vazias. Não vende nem compra, só come."},
+   {"quem": {"role": ["healer"]}, "puxa": "Vou levar unguento à roda. O velho de pena está com o pé que é uma ferida só."},
+   {"puxa": "Ouvi que tem um de pena comendo na roda da praça. Logo de pena. Vou lá só olhar o tamanho do bico."}
+  ]
+ },
+ "start_node": "panela",
+ "actors": {
+  "velho": {
+   "npc": "sangue_visita_ossel",
+   "village": "sangue",
+   "species": "vultari",
+   "label": "o velho de pena",
+   "essential": false
+  },
+  "safa": {
+   "npc": "sangue_villager_04_safa",
+   "label": "Safa",
+   "essential": false
+  },
+  "lobato": {
+   "npc": "sangue_guard_16_lobato",
+   "label": "Lobato",
+   "essential": false
+  },
+  "torak": {
+   "npc": "sangue_lider",
+   "label": "Torak",
+   "essential": false
+  },
+  "mika": {
+   "npc": "sangue_villager_08_mika",
+   "label": "Mika",
+   "essential": false
+  },
+  "ashen": {
+   "npc": "sangue_innkeeper_07_ashen",
+   "label": "Ashen",
+   "essential": false
+  },
+  "brak": {
+   "npc": "sangue_blacksmith_09_brak",
+   "label": "Brak",
+   "essential": false
+  },
+  "rasga": {
+   "npc": "sangue_guard_11_rasga",
+   "label": "Rasga",
+   "essential": false
+  },
+  "miu": {
+   "npc": "sangue_villager_21_miu",
+   "label": "Miu",
+   "essential": false
+  },
+  "uivo": {
+   "npc": "sangue_villager_25_uivo",
+   "label": "Uivo",
+   "essential": false
+  },
+  "dente": {
+   "npc": "sangue_guard_12_dente",
+   "label": "Dente",
+   "essential": false
+  }
+ },
+ "triggers": [
+  {
+   "reach": {
+    "at": "sangue",
+    "off": [
+     -24,
+     104
+    ],
+    "radius": 90
+   },
+   "when": {
+    "world_flag": {
+     "velho_na_roda": true
+    }
+   },
+   "silent": true
+  }
+ ],
+ "places": {
+  "roda": {
+   "at": "sangue",
+   "off": [
+    -24,
+    104
+   ]
+  },
+  "canto": {
+   "at": "sangue",
+   "off": [
+    -112,
+    150
+   ]
+  }
+ },
+ "nodes": {
+  "panela": {
+   "title": "A panela no fogo",
+   "text": "A roda está sentada e há um velho de penas nela. Sou {o} mais nov{o}. Ninguém precisa me dizer quem leva o prato.",
+   "done_text": "Levei o prato a quem chegou antes de mim.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "servir_prato",
+      "label": "Pôr o prato na frente dele",
+      "think": "Ele segurou a tigela com as duas mãos. Não olhou para mim. Olhou para quem não estava olhando para ele.",
+      "at": "sangue",
+      "off": [
+       32,
+       134
+      ],
+      "time": 1.6,
+      "anim": "plant"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "servir",
+     "type": "interact",
+     "target": "servir_prato",
+     "text": "Servi a visita",
+     "hidden": true
+    }
+   ],
+   "next": [
+    {
+     "to": "fome"
+    }
+   ],
+   "pensamentos": [
+    {
+     "text": "O prato é meu. A panela está na roda, no meio da praça, e o velho está sentado esperando.",
+     "onde": [{"target": "servir_prato"}]
+    }
+   ]
+  },
+  "fome": {
+   "title": "Ele repete",
+   "text": "Comeu, pediu mais, e a panela baixou. A roda inteira finge que não conta as colheradas. Enquanto ele come, ninguém pergunta.",
+   "done_text": "A visita não saiu da roda com fome.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "por_carne",
+      "label": "Pôr carne assada na tigela",
+      "think": "Ele comeu a carne devagar, até o fim. Depois virou a tigela de boca para baixo, em cima de um papel.",
+      "at": "sangue",
+      "off": [
+       32,
+       134
+      ],
+      "time": 1.8,
+      "anim": "plant",
+      "needs": {
+       "CARNE_ASSADA": 1
+      },
+      "consume": true,
+      "needs_msg": "Não tenho carne assada para pôr na tigela dele."
+     },
+     {
+      "id": "olhar_lanca",
+      "label": "Olhar a lança guardada",
+      "think": "Um talho fundo no cabo, e nas beiradas a madeira nova, fechando. Lança cortada não brota. Brota?",
+      "at": "sangue",
+      "off": [
+       64,
+       86
+      ],
+      "time": 1.4
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "carne",
+     "type": "interact",
+     "target": "por_carne",
+     "text": "Dei de comer outra vez",
+     "hidden": true
+    },
+    {
+     "id": "morto",
+     "type": "kill_npc",
+     "actor": "velho",
+     "text": "Matei a visita",
+     "hidden": true
+    },
+    {
+     "id": "lanca",
+     "type": "interact",
+     "target": "olhar_lanca",
+     "text": "Vi o cabo da lança",
+     "optional": true
+    },
+    {
+     "id": "enxotado",
+     "type": "event",
+     "event": "hit_npc",
+     "match": {
+      "npc": "sangue_visita_ossel"
+     },
+     "text": "Bati na visita",
+     "hidden": true,
+     "on_done": {
+      "world_flag": {
+       "rubro_velho_apanhou": true
+      }
+     }
+    }
+   ],
+   "next": [
+    {
+     "to": "tigela"
+    }
+   ],
+   "complete": "any",
+   "pensamentos": [
+    {
+     "when": {
+      "not_knows": [
+       "rubro_nos_do_velho"
+      ]
+     },
+     "text": "Ele ainda está com fome, e na roda se enche a tigela da visita. Carne assada ele não recusa. A Mika sabe o que sobrou na panela.",
+     "onde": [{"target": "por_carne"}]
+    },
+    {
+     "text": "Primeiro a tigela dele, ali na roda. Depois a conversa.",
+     "onde": [{"target": "por_carne"}]
+    }
+   ]
+  },
+  "tigela": {
+   "title": "A tigela virada",
+   "text": "Ficou a tigela de boca para baixo no lugar dele. Na roda, ninguém toca na tigela dos outros.",
+   "done_text": "Levantei a tigela que ninguém levantava.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "abrir_recado",
+      "label": "Levantar a tigela",
+      "think": "Um papel, escrito grosso: 'Quem disse onde o acampamento dormia foi Hurko.' Hurko. A lança guardada é dele.",
+      "at": "sangue",
+      "off": [
+       18,
+       126
+      ],
+      "time": 1.6,
+      "anim": "plant"
+     },
+     {
+      "id": "olhar_lanca",
+      "label": "Olhar a lança guardada",
+      "think": "Um talho fundo no cabo, e nas beiradas a madeira nova, fechando. Lança cortada não brota. Brota?",
+      "at": "sangue",
+      "off": [
+       64,
+       86
+      ],
+      "time": 1.4
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "recado",
+     "type": "interact",
+     "target": "abrir_recado",
+     "text": "Li o recado",
+     "hidden": true
+    },
+    {
+     "id": "lanca",
+     "type": "interact",
+     "target": "olhar_lanca",
+     "text": "Vi o cabo da lança",
+     "optional": true
+    },
+    {
+     "id": "enxotado",
+     "type": "event",
+     "event": "hit_npc",
+     "match": {
+      "npc": "sangue_visita_ossel"
+     },
+     "text": "Bati na visita",
+     "hidden": true,
+     "on_done": {
+      "world_flag": {
+       "rubro_velho_apanhou": true
+      }
+     },
+     "optional": true
+    }
+   ],
+   "next": [
+    {
+     "to": "nome"
+    }
+   ],
+   "pensamentos": [
+    {
+     "text": "Ele virou a tigela em cima de alguma coisa e olhou para mim. Se ninguém toca na tigela dos outros, foi para mim que ele deixou.",
+     "onde": [{"target": "abrir_recado"}]
+    }
+   ]
+  },
+  "nome": {
+   "title": "O nome de Hurko",
+   "text": "Hurko. Aqui se tira o chapéu para a lança dele. O papel está na minha mão e o fogo da panela está ali. Quem ouve isto de barriga cheia?",
+   "done_text": "Carreguei um nome que ninguém queria ouvir.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "dizer_na_roda",
+      "label": "Dizer o nome na roda",
+      "think": "Disse Hurko. As colheres pararam. Uma mulher levantou sem terminar de comer.",
+      "at": "sangue",
+      "off": [
+       -48,
+       136
+      ],
+      "time": 2.0,
+      "when": {
+       "quest_node": {
+        "visita_come_primeiro": [
+         "nome"
+        ]
+       }
+      }
+     },
+     {
+      "id": "queimar_recado",
+      "label": "Pôr o papel no fogo da panela",
+      "think": "Pegou depressa. A sopa ficou com um cheiro de papel, e ninguém reclamou.",
+      "at": "sangue",
+      "off": [
+       -24,
+       110
+      ],
+      "time": 2.0,
+      "anim": "plant",
+      "when": {
+       "quest_node": {
+        "visita_come_primeiro": [
+         "nome"
+        ]
+       }
+      }
+     },
+     {
+      "id": "olhar_lanca",
+      "label": "Olhar a lança guardada",
+      "think": "Um talho fundo no cabo, e nas beiradas a madeira nova, fechando. Lança cortada não brota. Brota?",
+      "at": "sangue",
+      "off": [
+       64,
+       86
+      ],
+      "time": 1.4
+     },
+     {
+      "id": "abrir_couro",
+      "label": "Passar o dedo na costura do cabo",
+      "think": "A costura cede um pouco. Lá dentro, uma tira de couro pequena, de pulso de criança, roída. A madeira nova já passou por cima de uma ponta dela.",
+      "at": "sangue",
+      "off": [
+       92,
+       92
+      ],
+      "time": 1.6,
+      "effects": {
+       "learn": "rubro_tira_no_punho"
+      },
+      "when": {
+       "quest_node": {
+        "visita_come_primeiro": [
+         "nome"
+        ]
+       }
+      }
+     },
+     {
+      "id": "contar_nos",
+      "label": "Contar os nós do cordão",
+      "think": "Ele tirou o cordão para comer. Nó desfeito, nó desfeito, nó desfeito. No fim, um apertado, preto de dedo.",
+      "at": "sangue",
+      "off": [
+       72,
+       142
+      ],
+      "time": 1.6,
+      "when": {
+       "world_flag": {
+        "velho_na_roda": true
+       },
+       "quest_node": {
+        "visita_come_primeiro": [
+         "nome"
+        ]
+       }
+      },
+      "effects": {
+       "learn": "rubro_nos_do_velho"
+      }
+     },
+     {
+      "id": "dizer_porque",
+      "label": "Pôr o nome na roda, e o porquê",
+      "think": "Disse Hurko, e disse o menino. Ninguém levantou. O Lobato ficou segurando a colher no ar até o caldo esfriar.",
+      "at": "sangue",
+      "off": [
+       -70,
+       112
+      ],
+      "time": 2.4,
+      "when": {
+       "knows": [
+        "rubro_preco_do_menino"
+       ],
+       "not_knows": [
+        "rubro_ceia_do_recado"
+       ],
+       "quest_node": {
+        "visita_come_primeiro": [
+         "nome"
+        ]
+       }
+      }
+     },
+     {
+      "id": "dizer_tudo",
+      "label": "Contar na roda tudo, até o nó",
+      "think": "Disse o menino, disse o aviso, disse as duas tigelas. O velho não corrigiu nada. Torak olhou para a panela como se fosse um bicho.",
+      "at": "sangue",
+      "off": [
+       -70,
+       112
+      ],
+      "time": 2.8,
+      "when": {
+       "knows": [
+        "rubro_preco_do_menino",
+        "rubro_ceia_do_recado"
+       ],
+       "quest_node": {
+        "visita_come_primeiro": [
+         "nome"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "dito",
+     "type": "interact",
+     "target": "dizer_na_roda",
+     "text": "Disse o nome",
+     "optional": true
+    },
+    {
+     "id": "queimado",
+     "type": "interact",
+     "target": "queimar_recado",
+     "text": "Queimei o recado",
+     "optional": true
+    },
+    {
+     "id": "porque",
+     "type": "interact",
+     "target": "dizer_porque",
+     "text": "Disse o nome e o porquê",
+     "optional": true
+    },
+    {
+     "id": "tudo",
+     "type": "interact",
+     "target": "dizer_tudo",
+     "text": "Contei tudo na roda",
+     "optional": true
+    },
+    {
+     "id": "lanca",
+     "type": "interact",
+     "target": "olhar_lanca",
+     "text": "Vi o cabo da lança",
+     "optional": true
+    },
+    {
+     "id": "ceia",
+     "type": "know",
+     "fact": [
+      "rubro_ceia_do_recado"
+     ],
+     "optional": true,
+     "silent": true,
+     "text": "Sei do recado sentado"
+    },
+    {
+     "id": "enxotado",
+     "type": "event",
+     "event": "hit_npc",
+     "match": {
+      "npc": "sangue_visita_ossel"
+     },
+     "text": "Bati na visita",
+     "hidden": true,
+     "on_done": {
+      "world_flag": {
+       "rubro_velho_apanhou": true
+      }
+     },
+     "optional": true
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "visita_come_primeiro": [
+        "dito"
+       ]
+      }
+     },
+     "to": "nome_dito"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "visita_come_primeiro": [
+        "queimado"
+       ]
+      }
+     },
+     "to": "queimado"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "visita_come_primeiro": [
+        "porque"
+       ]
+      }
+     },
+     "to": "preco_dito"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "visita_come_primeiro": [
+        "tudo"
+       ]
+      }
+     },
+     "to": "tudo_dito"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "rubro_preco_do_menino",
+       "rubro_ceia_do_recado"
+      ]
+     },
+     "text": "Agora sei o que aconteceu dos dois lados da panela. Falta decidir o que vai à mesa, e na frente de quem.",
+     "onde": [{"place": "roda"}]
+    },
+    {
+     "when": {
+      "knows": [
+       "rubro_preco_do_menino"
+      ],
+      "world_flag": {
+       "velho_na_roda": true
+      }
+     },
+     "text": "Sei por que Hurko disse. O que não sei é por que o velho demorou vinte anos. Aquele cordão dele tem nós.",
+     "onde": [{"place": "roda"}]
+    },
+    {
+     "when": {
+      "knows": [
+       "rubro_preco_do_menino"
+      ]
+     },
+     "text": "Sei por que Hurko disse. Falta decidir o que vai à mesa, e na frente de quem.",
+     "onde": [{"place": "roda"}]
+    },
+    {
+     "when": {
+      "knows": [
+       "rubro_tira_no_punho"
+      ]
+     },
+     "text": "Uma tira de pulso de criança dentro do cabo. Quem costura couro aqui é a Safa.",
+     "onde": [{"actor": "safa"}]
+    },
+    {
+     "text": "Hurko. Antes de abrir a boca, eu queria saber quem é dele. A Miu sabe cada parentesco, e a lança no suporte tem couro que alguém cuida.",
+     "onde": [{"target": "olhar_lanca"}, {"target": "abrir_couro"}]
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 120,
+      "world_flag": {
+       "velho_na_roda": true
+      }
+     },
+     "effects": {
+      "toast": "Depois de tantas tigelas o velho largou a colher e disse o nome ele mesmo."
+     },
+     "to": "nome_dito"
+    }
+   ]
+  },
+  "nome_dito": {
+   "title": "A roda partida",
+   "text": "A lança de Hurko saiu do lugar. Metade do clã come de um lado do fogo, metade do outro. O velho comeu a última tigela entre os dois.",
+   "done_text": "A roda soube o nome.",
+   "on_enter": {
+    "world_flag": {
+     "rubro_nome_dito": true
+    },
+    "interact": [
+     {
+      "id": "prato_lobato",
+      "label": "Pôr um prato na frente do Lobato",
+      "think": "Ele não olhou para o prato por um bom tempo. Depois comeu, de costas para as duas rodas.",
+      "at": "sangue",
+      "off": [
+       -112,
+       150
+      ],
+      "time": 1.8,
+      "anim": "plant",
+      "when": {
+       "quest_node": {
+        "visita_come_primeiro": [
+         "nome_dito"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "rubro_preco_do_menino"
+      ]
+     },
+     "text": "O Lobato está comendo sozinho, fora das duas rodas. Ele só sabe metade, e eu sei a outra.",
+     "onde": [{"target": "prato_lobato"}]
+    },
+    {
+     "text": "O filho de Hurko largou as duas rodas e foi comer no canto. Aqui ninguém come sozinho por gosto.",
+     "onde": [{"target": "prato_lobato"}]
+    }
+   ],
+   "objectives": [
+    {
+     "id": "prato",
+     "type": "interact",
+     "target": "prato_lobato",
+     "text": "Levei um prato ao filho",
+     "optional": true
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "visita_come_primeiro": [
+        "prato"
+       ]
+      }
+     },
+     "to": "prato_do_filho"
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 72
+     },
+     "to": "duas_rodas"
+    }
+   ]
+  },
+  "queimado": {
+   "title": "Culpa de pena",
+   "text": "O papel virou cinza e a lança continua no lugar. Forte Rubro tem certeza de que foi gente de pena. O velho ouviu isso e terminou de comer.",
+   "done_text": "Pus o nome no fogo.",
+   "on_enter": {
+    "world_flag": {
+     "rubro_recado_queimado": true
+    },
+    "interact": [
+     {
+      "id": "prato_noivo",
+      "label": "Levar ao noivo o primeiro prato",
+      "think": "O Lobato comeu, levantou e jurou na lança do pai que nunca ia sentar com gente de pena.",
+      "at": "sangue",
+      "off": [
+       52,
+       104
+      ],
+      "time": 1.8,
+      "anim": "plant",
+      "when": {
+       "quest_node_hours_min": {
+        "visita_come_primeiro": 16
+       },
+       "quest_node": {
+        "visita_come_primeiro": [
+         "queimado"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "rubro_preco_do_menino"
+      ]
+     },
+     "text": "O papel acabou, mas o que eu sei não queimou. Tem uma pessoa aqui que dorme com isso há vinte anos.",
+     "onde": [{"actor": "safa"}]
+    },
+    {
+     "when": {
+      "quest_node_hours_min": {
+       "visita_come_primeiro": 16
+      }
+     },
+     "text": "É o noivado do filho de Hurko. O primeiro prato do noivo alguém tem de levar.",
+     "onde": [{"target": "prato_noivo"}]
+    },
+    {
+     "text": "O papel acabou. O filho de Hurko guarda o portão e noiva por estes dias, debaixo da lança do pai.",
+     "onde": [{"actor": "lobato"}]
+    }
+   ],
+   "objectives": [
+    {
+     "id": "noivo",
+     "type": "interact",
+     "target": "prato_noivo",
+     "text": "Servi o noivo",
+     "optional": true
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "visita_come_primeiro": [
+        "noivo"
+       ]
+      }
+     },
+     "to": "culpa_de_pena"
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 96
+     },
+     "to": "culpa_de_pena"
+    }
+   ]
+  },
+  "preco_dito": {
+   "title": "A roda calada",
+   "text": "Ninguém partiu a roda. Ninguém falou também. Come-se depressa, e o lugar de um lado do Lobato fica vazio, e do outro também.",
+   "done_text": "Disse o nome e o que ele custou.",
+   "on_enter": {
+    "world_flag": {
+     "rubro_preco_dito": true
+    },
+    "interact": [
+     {
+      "id": "tigela_hurko",
+      "label": "Pôr uma tigela cheia para o Hurko",
+      "think": "Pus no chão, no lugar que ninguém ocupava. A Safa olhou, levantou, e botou uma colher dentro.",
+      "at": "sangue",
+      "off": [
+       -24,
+       148
+      ],
+      "time": 1.8,
+      "anim": "plant",
+      "when": {
+       "quest_node": {
+        "visita_come_primeiro": [
+         "preco_dito"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "pensamentos": [
+    {
+     "text": "Ninguém sabe onde pôr o Hurko agora. Nem com honra, nem sem. Visita come primeiro. E morto?",
+     "onde": [{"target": "tigela_hurko"}]
+    }
+   ],
+   "objectives": [
+    {
+     "id": "tigela",
+     "type": "interact",
+     "target": "tigela_hurko",
+     "text": "Pus a tigela dele",
+     "optional": true
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "visita_come_primeiro": [
+        "tigela"
+       ]
+      }
+     },
+     "to": "tigela_de_hurko"
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 72
+     },
+     "to": "o_preco"
+    }
+   ]
+  },
+  "tudo_dito": {
+   "title": "A panela parada",
+   "text": "A roda ouviu até o fim. A panela ferveu, secou e grudou, e ninguém levantou para mexer.",
+   "done_text": "Contei na roda o que aconteceu dos dois lados da panela.",
+   "on_enter": {
+    "world_flag": {
+     "rubro_preco_dito": true
+    }
+   },
+   "pensamentos": [
+    {
+     "text": "Contei que o costume deles sentou o aviso para comer. O Torak ainda não disse nada. Melhor deixar a noite passar.",
+     "onde": [{"place": "roda"}]
+    }
+   ],
+   "objectives": [
+    {
+     "id": "noite",
+     "type": "wait",
+     "hours": 24,
+     "text": "A noite passou",
+     "silent": true
+    }
+   ],
+   "next": [
+    {
+     "to": "visita_fala_antes"
+    }
+   ]
+  },
+  "com_o_filho": {
+   "title": "O papel com o filho",
+   "text": "O Lobato leu duas vezes, dobrou e pôs por dentro do colete. Voltou para o portão sem dizer nada.",
+   "done_text": "Dei o papel a quem tinha o nome.",
+   "on_enter": {
+    "world_flag": {
+     "rubro_papel_com_lobato": true
+    }
+   },
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "rubro_preco_do_menino"
+      ]
+     },
+     "text": "Ele tem o nome e não tem o porquê. Eu tenho. Ou a Safa conta.",
+     "onde": [{"actor": "safa"}]
+    },
+    {
+     "text": "Ele está com o nome na roupa e não sabe o que fazer. Alguém da família devia saber mais que o papel. A Safa é tia dele.",
+     "onde": [{"actor": "safa"}]
+    }
+   ],
+   "objectives": [
+    {
+     "id": "esperar",
+     "type": "manual",
+     "optional": true,
+     "text": "O que ele vai fazer"
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 48
+     },
+     "to": "filho_so"
+    }
+   ]
+  },
+  "duas_rodas": {
+   "end": "success",
+   "title": "Duas rodas",
+   "text": "A lança de Hurko saiu do lugar e não voltou. Metade do clã come de um lado do fogo, metade do outro. O Lobato come fora da muralha.",
+   "rewards": {
+    "world_flag": {
+     "rubro_duas_rodas": true
+    },
+    "xp": 60
+   }
+  },
+  "prato_do_filho": {
+   "end": "success",
+   "title": "O prato do filho",
+   "text": "O Lobato comeu o que eu pus. No dia seguinte sentou numa das rodas, a menor, e a tia sentou junto. As rodas continuam duas.",
+   "rewards": {
+    "world_flag": {
+     "rubro_prato_do_filho": true
+    },
+    "xp": 70,
+    "trust": {
+     "lobato": 10
+    }
+   }
+  },
+  "roda_emendada": {
+   "end": "success",
+   "title": "Roda emendada",
+   "text": "O Lobato foi buscar os troncos um por um e emendou a roda. Pegou a lança na forja e não pediu a ninguém.",
+   "rewards": {
+    "world_flag": {
+     "rubro_roda_junta": true
+    },
+    "xp": 100,
+    "trust": {
+     "lobato": 10
+    },
+    "relation": {
+     "lobato": 10
+    }
+   }
+  },
+  "culpa_de_pena": {
+   "end": "success",
+   "title": "Culpa de pena",
+   "text": "O papel virou cinza e a lança continua no lugar. Forte Rubro tem certeza de que foi gente de pena. O velho ouviu isso e terminou de comer.",
+   "rewards": {
+    "world_flag": {
+     "rubro_noivado_feito": true
+    },
+    "xp": 60
+   }
+  },
+  "segredo_guardado": {
+   "end": "success",
+   "title": "Guardado no couro",
+   "text": "A Safa costurou o punho de novo, com a tira dentro. O sobrinho noivou debaixo da lança do pai. Só nós dois sabemos o que ela pesa.",
+   "rewards": {
+    "world_flag": {
+     "rubro_segredo_guardado": true
+    },
+    "xp": 80,
+    "trust": {
+     "safa": 15
+    },
+    "relation": {
+     "safa": 10
+    }
+   }
+  },
+  "o_preco": {
+   "end": "success",
+   "title": "O preço",
+   "text": "O Lobato tirou a lança do suporte e levou para casa. Ninguém pediu de volta, ninguém disse para levar.",
+   "rewards": {
+    "world_flag": {
+     "rubro_lanca_lobato": true
+    },
+    "xp": 80
+   }
+  },
+  "tigela_de_hurko": {
+   "end": "success",
+   "title": "Uma tigela a mais",
+   "text": "Agora enchem uma tigela a mais e ela esfria no chão. O Lobato come ao lado. Quem não gosta come depressa e sai.",
+   "rewards": {
+    "world_flag": {
+     "rubro_tigela_hurko": true
+    },
+    "xp": 100,
+    "trust": {
+     "safa": 10,
+     "lobato": 10
+    }
+   }
+  },
+  "visita_fala_antes": {
+   "end": "success",
+   "title": "Fala antes",
+   "text": "O Torak subiu no tronco e disse uma vez só: visita com recado fala de barriga vazia. Depois come o que quiser. O velho desamarrou o último nó.",
+   "rewards": {
+    "world_flag": {
+     "rubro_fala_antes": true
+    },
+    "xp": 120,
+    "relation": {
+     "torak": 10
+    }
+   }
+  },
+  "filho_sabe": {
+   "end": "success",
+   "title": "Na voz do filho",
+   "text": "O próprio Lobato disse na roda o nome do pai e o que pagaram por ele. Sentou e comeu. Levantaram poucos.",
+   "rewards": {
+    "world_flag": {
+     "rubro_filho_sabe": true,
+     "rubro_preco_dito": true
+    },
+    "xp": 100,
+    "trust": {
+     "lobato": 15,
+     "safa": 10
+    }
+   }
+  },
+  "filho_so": {
+   "end": "success",
+   "title": "Sem o porquê",
+   "text": "O Lobato disse o nome do pai na roda, sozinho, sem saber o resto. Metade levantou. Ele foi comer fora da muralha.",
+   "rewards": {
+    "world_flag": {
+     "rubro_filho_so": true,
+     "rubro_nome_dito": true
+    },
+    "xp": 60
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_rubro_ossel_fome",
+   "label": "Está bom?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Bom. Na minha terra não há javali. Assado, como fazem aqui, comi uma vez, antes de tudo."
+    }
+   ],
+   "puxa": [
+    "A panela é boa. Panela é sempre mais caldo que bicho."
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_morde",
+   "label": "Veio falar de quê?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Falo de barriga cheia. De barriga vazia a gente diz pior."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mika",
+   "label": "Ainda tem sopa?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_08_mika"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Caldo tem. Carne acabou na terceira dele. E carne crua eu não ponho em tigela de visita."
+    }
+   ],
+   "puxa": [
+    "Se ele repetir de novo eu ponho pedra no fundo para fazer volume."
+   ]
+  },
+  {
+   "id": "q_rubro_ashen",
+   "label": "Ele vai ficar muito?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome"
+     ]
+    },
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Fica enquanto a tigela ficar de pé. Quando virar, acabou de comer. Aí é que começa."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_brak_lanca",
+   "label": "De quem é essa lança?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Do Hurko. Todo dia eu passo óleo. Aquele talho no cabo, eu lembro maior. Ou estou ficando velho."
+    }
+   ],
+   "puxa": [
+    "Lança que não voltou na mão de ninguém eu guardo. Uma delas me dá trabalho."
+   ]
+  },
+  {
+   "id": "q_rubro_brak_nome",
+   "label": "E se a lança saísse dali?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Saía pela minha mão, e por nenhuma outra. Me diz primeiro por quê. Não, não diz. Diz na roda ou não diz."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_miu",
+   "label": "Hurko deixou família?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Deixou! Mãe, duas irmãs, um filho. Primos, meio forte. Mexeu no Hurko, mexeu em quem?"
+    }
+   ],
+   "puxa": [
+    "Meio clã é Hurko pelo lado de mãe. Eu avisei na hora dos casamentos!"
+   ]
+  },
+  {
+   "id": "q_rubro_rasga",
+   "label": "O que você faz se a roda brigar?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Fico no portão. Lá fora eu sei quem morder. Aqui dentro é tudo tio."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_torak_dizer",
+   "label": "Torak, quem falou foi Hurko.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Senti cheiro desse papel desde que ele sentou. Fala alto. Se sai, sai para todo mundo de uma vez.",
+     "effects": {
+      "quest": {
+       "goto": "nome_dito"
+      }
+     }
+    }
+   ],
+   "puxa": [
+    "Aquele velho não arrota e não dorme. Está esperando alguém perguntar."
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_queimar",
+   "label": "Vou queimar isso.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Queime. Vão dizer que fui eu, que foi um dos meus. Já dizem. Eu vim de longe e não faz diferença voltar.",
+     "effects": {
+      "quest": {
+       "goto": "queimado"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ashen_queimar",
+   "label": "Me empresta o fogo?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Fogo não se empresta, se usa. Não vi papel nenhum. Mexe a panela depois, para não grudar.",
+     "effects": {
+      "quest": {
+       "goto": "queimado"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_torak_nome",
+   "label": "Como está a roda?",
+   "requires": {
+    "world_flag": {
+     "rubro_nome_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "not_world_flag": {
+     "rubro_roda_junta": true
+    }
+   },
+   "replies": [
+    {
+     "text": "São duas. Como um pouco em cada. Engordei e ninguém ficou contente."
+    }
+   ],
+   "puxa": [
+    "Mandei fazer uma roda grande. Sentaram duas pequenas dentro."
+   ]
+  },
+  {
+   "id": "q_rubro_mem_torak_fogo",
+   "label": "Alguém perguntou pelo recado?",
+   "requires": {
+    "world_flag": {
+     "rubro_recado_queimado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Que recado? Meu nariz não presta para papel queimado."
+    }
+   ],
+   "puxa": [
+    "Está todo mundo unido contra gente de pena. Nunca mandei tão fácil. Não gosto."
+   ]
+  },
+  {
+   "id": "q_rubro_mem_brak_nome",
+   "label": "Onde pôs a lança?",
+   "requires": {
+    "world_flag": {
+     "rubro_nome_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ],
+    "not_world_flag": {
+     "rubro_roda_junta": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Na forja, embrulhada. Não derreto. O talho quase sumiu e eu não sei o que fazer com ela."
+    }
+   ],
+   "puxa": [
+    "Tem gente que passa e cospe. Tem gente que passa e chora. Cuspir no meu chão, não."
+   ]
+  },
+  {
+   "id": "q_rubro_mem_brak_fogo",
+   "label": "A lança continua ali?",
+   "requires": {
+    "world_flag": {
+     "rubro_recado_queimado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Continua. O talho fechou mais. Passo o óleo e não passo o dedo."
+    }
+   ],
+   "puxa": [
+    "Lança guardada com honra. Repete comigo, que ajuda."
+   ]
+  },
+  {
+   "id": "q_rubro_mem_ashen_nome",
+   "label": "Ainda serve todo mundo?",
+   "requires": {
+    "world_flag": {
+     "rubro_nome_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ],
+    "not_world_flag": {
+     "rubro_roda_junta": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Sirvo. Duas panelas, mesmo tempero. Cada lado jura que a do outro está pior."
+    }
+   ],
+   "puxa": [
+    "Comprei outra panela. Falta de prato a gente resolvia, falta de panela junta não."
+   ]
+  },
+  {
+   "id": "q_rubro_mem_ashen_fogo",
+   "label": "A sopa daquele dia ficou boa?",
+   "requires": {
+    "world_flag": {
+     "rubro_recado_queimado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ficou com gosto de papel. Tomaram tudo."
+    }
+   ],
+   "puxa": [
+    "Visita de pena, se vier outra, come primeiro. Depois sai pelos fundos."
+   ]
+  },
+  {
+   "id": "q_rubro_mem_rasga_nome",
+   "label": "O velho passou pelo portão?",
+   "requires": {
+    "world_flag": {
+     "rubro_nome_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ],
+    "not_world_flag": {
+     "rubro_roda_junta": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Passou a pé. Levei um pedaço atrás, sem correr. Dois dos nossos queriam correr."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_rasga_fogo",
+   "label": "O velho passou pelo portão?",
+   "requires": {
+    "world_flag": {
+     "rubro_recado_queimado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Passou a pé. Uns rosnaram. Ele comeu aqui, então rosnaram baixo."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_dente_nome",
+   "label": "Você ainda sorri para visita?",
+   "requires": {
+    "world_flag": {
+     "rubro_nome_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_12_dente"
+    ],
+    "not_world_flag": {
+     "rubro_roda_junta": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Sorrio para os dois lados da roda. Os dois acham que é deboche."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_dente_fogo",
+   "label": "Se vier outro de pena?",
+   "requires": {
+    "world_flag": {
+     "rubro_recado_queimado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_12_dente"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Come primeiro. Depois eu sorrio bem de perto."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_mika_nome",
+   "label": "Como está a panela?",
+   "requires": {
+    "world_flag": {
+     "rubro_nome_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_08_mika"
+    ],
+    "not_world_flag": {
+     "rubro_roda_junta": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Parti o fundo em duas. Doze anos de sopa, e tive de escolher para que lado ia."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_mika_fogo",
+   "label": "Como está a panela?",
+   "requires": {
+    "world_flag": {
+     "rubro_recado_queimado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_08_mika"
+    ]
+   },
+   "replies": [
+    {
+     "text": "No fogo. Tem uma cinza que não sai. Só vou pondo por cima."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_miu_nome",
+   "label": "Como vão as famílias?",
+   "requires": {
+    "world_flag": {
+     "rubro_nome_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ],
+    "not_world_flag": {
+     "rubro_roda_junta": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Refiz tudo! Quem é primo de um lado não é mais primo do outro. Não funciona assim, eu sei!"
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_miu_fogo",
+   "label": "O filho do Hurko vai bem?",
+   "requires": {
+    "world_flag": {
+     "rubro_recado_queimado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ],
+    "not_world_flag": {
+     "rubro_segredo_guardado": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Vai noivar. Carrega o nome do pai de peito estufado. Eu fiz a linhagem sem tremer."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_ossel_nome",
+   "label": "Vai embora?",
+   "requires": {
+    "world_flag": {
+     "rubro_nome_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "flag": {
+     "velho_da_roda": true
+    },
+    "not_world_flag": {
+     "rubro_roda_junta": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Vou. Comi nas duas rodas. Uma é mais salgada. Não digo qual."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_ossel_fogo",
+   "label": "Vai embora?",
+   "requires": {
+    "world_flag": {
+     "rubro_recado_queimado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "flag": {
+     "velho_da_roda": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Vou. Deram pão para o caminho. Não olharam enquanto davam."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_nome",
+   "label": "E a roda?",
+   "requires": {
+    "world_flag": {
+     "rubro_nome_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "role": [
+     "villager",
+     "farmer",
+     "guard"
+    ],
+    "not_world_flag": {
+     "rubro_roda_junta": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Agora eu escolho onde sento. Antes eu só sentava."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_fogo",
+   "label": "E o velho de pena?",
+   "requires": {
+    "world_flag": {
+     "rubro_recado_queimado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "role": [
+     "villager",
+     "farmer",
+     "guard"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Comeu e foi. Gente de pena entrega acampamento e ainda repete."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_miu_filho",
+   "label": "Quem é o filho dele?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ]
+   },
+   "replies": [
+    {
+     "text": "O Lobato, do portão! Noiva por estes dias e pega a lança. Irmã aqui só a Safa, que criou ele junto, do couro dela."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_uivo",
+   "label": "Você canta o Hurko?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_25_uivo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Canto. Tem um verso que diz que ele não abriu a boca. Rimava bem, deixei."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_antes",
+   "label": "Hurko era seu irmão?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "not_knows": [
+     "rubro_preco_do_menino",
+     "rubro_tira_no_punho"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Era. Quer elogiar, elogia para o filho. Eu tenho couro de molho."
+    }
+   ],
+   "puxa": [
+    "Mandaram eu levar comida para o velho. Ninguém mandou. Eu levo."
+   ]
+  },
+  {
+   "id": "q_rubro_safa_tira",
+   "label": "Tem uma tira de criança no cabo.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "knows": [
+     "rubro_tira_no_punho"
+    ],
+    "not_knows": [
+     "rubro_preco_do_menino"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Meteu o dedo na minha costura... Era do Lobato. Amarraram ele com isso. Meu irmão disse o lugar para ter o menino de volta, e correu atrás do que disse. Não voltou.",
+     "effects": {
+      "learn": "rubro_preco_do_menino",
+      "quest": {
+       "bind": "safa"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_preco",
+   "label": "E se o Lobato perguntar?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "knows": [
+     "rubro_preco_do_menino"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ele não pergunta. Passei vinte anos ensinando ele a não perguntar."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_no",
+   "label": "De quem é o nó que sobrou?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "knows": [
+     "rubro_nos_do_velho"
+    ],
+    "not_knows": [
+     "rubro_ceia_do_recado"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Do Hurko. 'Saiam daí.' Cheguei com o sol ainda alto. Sentaram-me, encheram a tigela. Eu vinha com fome. Comi duas.",
+     "effects": {
+      "learn": "rubro_ceia_do_recado"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_porque",
+   "label": "Por que só o nome no papel?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "knows": [
+     "rubro_ceia_do_recado"
+    ]
+   },
+   "replies": [
+    {
+     "text": "O porquê é de um menino. As duas tigelas são minhas. O nome era o que faltava aos meus."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_lanca",
+   "label": "De quem é a lança no suporte?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Do meu pai. Pegaram ele e não soltou uma palavra. No meu noivado eu ponho a mão nela."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_papel",
+   "label": "Tome. O nome é do seu pai.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ]
+   },
+   "replies": [
+    {
+     "text": "...Quem escreveu? Não. Deixa. Deixa o papel comigo.",
+     "effects": {
+      "quest": {
+       "bind": "lobato",
+       "goto": "com_o_filho"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_motivo",
+   "label": "Seu pai disse para te ter de volta.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ],
+    "knows": [
+     "rubro_preco_do_menino"
+    ]
+   },
+   "replies": [
+    {
+     "text": "De volta de onde? Eu me perdi no mato. A tia disse que eu me perdi no mato... Então a culpa é do tamanho de mim.",
+     "effects": {
+      "quest": {
+       "bind": "lobato",
+       "goto": "roda_emendada"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_fora",
+   "label": "Você vai comer aí sozinho?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Numa roda cospem no meu pai, na outra têm dó. Aqui só venta."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_sem_papel",
+   "label": "O nome no papel era o do seu pai.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "queimado"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Cadê o papel? Não tem papel. Então não tem nome, e você não senta perto de mim hoje.",
+     "effects": {
+      "trust": -10
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_queimei",
+   "label": "Queimei o papel, Safa.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "queimado"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "knows": [
+     "rubro_preco_do_menino"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Vi a fumaça. Senta. Não vou agradecer, vou te dar de comer, e você come até eu mandar parar.",
+     "effects": {
+      "quest": {
+       "bind": "safa",
+       "goto": "segredo_guardado"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_dito",
+   "label": "Ele está comendo sozinho.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "knows": [
+     "rubro_preco_do_menino"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Vinte anos eu seguro isso e você solta pela metade. Agora solta o resto para ele. Eu não tenho cara."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_filho",
+   "label": "O Lobato está com o papel.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "com_o_filho"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Deu a ele? Pela metade, deu. Espera aqui. Se ele vai dizer, diz inteiro, e quem conta sou eu.",
+     "effects": {
+      "learn": "rubro_preco_do_menino",
+      "quest": {
+       "bind": "safa",
+       "goto": "filho_sabe"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_com_papel",
+   "label": "Seu pai disse para te ter de volta.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "com_o_filho"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ],
+    "knows": [
+     "rubro_preco_do_menino"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Eu lembro de uma corda. Sempre achei que era sonho... Vem. Vou falar, e você come do meu lado.",
+     "effects": {
+      "quest": {
+       "bind": "lobato",
+       "goto": "filho_sabe"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_prato_lobato",
+   "label": "E o prato?",
+   "requires": {
+    "world_flag": {
+     "rubro_prato_do_filho": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Comi. Não quer dizer nada. Amanhã, se sobrar, pode trazer."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_prato_safa",
+   "label": "Ele sentou?",
+   "requires": {
+    "world_flag": {
+     "rubro_prato_do_filho": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Na roda pequena. Sentei junto para a pequena não ficar só com quem tem dó."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_junta_torak",
+   "label": "A roda voltou?",
+   "requires": {
+    "world_flag": {
+     "rubro_roda_junta": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Voltou torta. Tem tronco que não encaixa mais. Sentam assim mesmo, joelho com joelho."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_junta_lobato",
+   "label": "E a lança?",
+   "requires": {
+    "world_flag": {
+     "rubro_roda_junta": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Está comigo. Meu pai correu atrás do que disse. Isso dá para carregar."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_junta_brak",
+   "label": "Deu a lança ao Lobato?",
+   "requires": {
+    "world_flag": {
+     "rubro_roda_junta": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Não dei, ele pegou. Deixei. Desembrulhou e o talho era um risco, quase nada."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_guardado_safa",
+   "label": "O noivado foi bom?",
+   "requires": {
+    "world_flag": {
+     "rubro_segredo_guardado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ele bateu na lança e chorou de orgulho. Comi três pratos para não abrir a boca."
+    }
+   ],
+   "puxa": [
+    "Costurei um couro duas vezes na vida. Os dois no mesmo lugar."
+   ]
+  },
+  {
+   "id": "q_rubro_mem_guardado_lobato",
+   "label": "Parabéns pelo noivado.",
+   "requires": {
+    "world_flag": {
+     "rubro_segredo_guardado": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Valeu. A tia cismou de gostar de você. Ela não gosta de ninguém."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_noivado_lobato",
+   "label": "Como foi o noivado?",
+   "requires": {
+    "world_flag": {
+     "rubro_noivado_feito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Jurei na lança. Pena não passa do meu portão sem eu cheirar até a alma."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_preco_torak",
+   "label": "Alguém falou do Hurko?",
+   "requires": {
+    "world_flag": {
+     "rubro_preco_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ninguém. Meu pai dizia que briga na roda passa. Silêncio eu não sei mandar embora."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_preco_safa",
+   "label": "Como está o Lobato?",
+   "requires": {
+    "world_flag": {
+     "rubro_preco_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Me perguntou como era a corda. Respondi. Faz tempo que não me chama de tia tão baixo."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_preco_brak",
+   "label": "E aquele cabo?",
+   "requires": {
+    "world_flag": {
+     "rubro_preco_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Lisinho quase. Tira de couro comida pela madeira. Não conto a ninguém que eu não entendo."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_preco_ashen",
+   "label": "Ainda se come calado?",
+   "requires": {
+    "world_flag": {
+     "rubro_preco_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Come e sai. Nunca lavei tanta tigela tão cedo."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_preco_povo",
+   "label": "E o Hurko?",
+   "requires": {
+    "world_flag": {
+     "rubro_preco_dito": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "role": [
+     "villager",
+     "farmer",
+     "guard"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Eu também tenho um filho. Não me pergunta o que eu dizia."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_tigela_mika",
+   "label": "Essa tigela é de quem?",
+   "requires": {
+    "world_flag": {
+     "rubro_tigela_hurko": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_08_mika"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Do Hurko. Encho por último, com o fundo da panela, que é o mais grosso."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_tigela_miu",
+   "label": "Onde ele fica na sua conta?",
+   "requires": {
+    "world_flag": {
+     "rubro_tigela_hurko": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ]
+   },
+   "replies": [
+    {
+     "text": "No mesmo lugar! Pai do Lobato, irmão da Safa. Parente não muda de galho porque falou!"
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_fala_torak",
+   "label": "O costume mudou?",
+   "requires": {
+    "world_flag": {
+     "rubro_fala_antes": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Um pedaço. Visita come primeiro. Visita com recado fala primeiro. Já sentou um só de recado falso para fugir da pergunta."
+    }
+   ],
+   "puxa": [
+    "Agora pergunto na porta. Acho uma falta de modos, e pergunto."
+   ]
+  },
+  {
+   "id": "q_rubro_mem_fala_ashen",
+   "label": "E quem chega com pressa?",
+   "requires": {
+    "world_flag": {
+     "rubro_fala_antes": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Pergunto da boca do fogão: traz recado? Se traz, nem puxo o banco."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_fala_rasga",
+   "label": "O portão mudou?",
+   "requires": {
+    "world_flag": {
+     "rubro_fala_antes": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Mudou. Quem chega eu cheiro e pergunto. Pena, casco ou chifre."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_fala_ossel",
+   "label": "Desamarrou?",
+   "requires": {
+    "world_flag": {
+     "rubro_fala_antes": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "flag": {
+     "velho_da_roda": true
+    }
+   },
+   "replies": [
+    {
+     "text": "Desamarrei. O cordão ficou liso. Não sei o que se faz com um cordão liso."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_sabe_lobato",
+   "label": "Foi pesado falar?",
+   "requires": {
+    "world_flag": {
+     "rubro_filho_sabe": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Falei com a boca seca. A tia falou o resto. Comi depois, foi a melhor parte."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_sabe_safa",
+   "label": "Você está bem?",
+   "requires": {
+    "world_flag": {
+     "rubro_filho_sabe": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Dormi. Não pergunta mais que isso, que eu durmo mal de novo."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_so_lobato",
+   "label": "Vai voltar para a roda?",
+   "requires": {
+    "world_flag": {
+     "rubro_filho_so": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Que roda? Falei o nome do meu pai e não soube dizer mais nada."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_so_safa",
+   "label": "Você não vai falar com ele?",
+   "requires": {
+    "world_flag": {
+     "rubro_filho_so": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ele falou sem mim. Deixo o prato do lado de fora e ele finge que não viu quem foi."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_apanhou_torak",
+   "label": "E o velho de pena?",
+   "requires": {
+    "world_flag": {
+     "rubro_velho_apanhou": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_lider"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Saiu mancando da minha roda. Comeu aqui, era meu. Você bateu no que era meu."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_apanhou_ashen",
+   "label": "Sobrou sopa?",
+   "requires": {
+    "world_flag": {
+     "rubro_velho_apanhou": true
+    },
+    "village": [
+     "sangue"
+    ],
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Para você, no balcão. Na roda você espera me passar a raiva."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_longe",
+   "label": "Veio de longe?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "asked": [
+     "q_rubro_ossel_fome"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "player_species": [
+       "vultari"
+      ]
+     },
+     "text": "Você tem asa. Sabe quanto é longe voando. Ponha o dobro, que eu vim no chão."
+    },
+    {
+     "text": "Onze noites. A pé. Quem vai pedir porta não chega por cima."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_ape",
+   "label": "Com essa idade, a pé?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "asked": [
+     "q_rubro_ossel_longe"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "A pé. Da outra vez vim voando, cheguei depressa e não adiantou."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_antes",
+   "label": "Já tinha comido nesta roda?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "asked": [
+     "q_rubro_ossel_fome"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Nesta, não. Numa menor, no mato. O caldo era ralo. Deram o que tinha."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_quem",
+   "label": "Conhece alguém aqui?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "asked": [
+     "q_rubro_ossel_morde"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Conheci gente magra. Engordaram, envelheceram. Procuro nas mãos, que mudam menos."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mika_come",
+   "label": "Ele come muito?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_08_mika"
+    ],
+    "asked": [
+     "q_rubro_mika"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Come devagar. Quem tem fome não olha para o fundo da tigela. Ele olha."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mika_alianca",
+   "label": "Você está revirando a panela?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_08_mika"
+    ],
+    "asked": [
+     "q_rubro_mika_come"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Procurando uma coisa minha. Não. Procurando nada. Mexe para lá."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ashen_cordao",
+   "label": "Que cordão é aquele?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ],
+    "asked": [
+     "q_rubro_ashen"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "De recadeiro, do tempo da guerra. Cada nó, uma entrega. Conta você, que eu não conto nó de visita."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ashen_carne",
+   "label": "Você não vai comer?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ],
+    "asked": [
+     "q_rubro_ashen"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Caldo eu tomo. Carne faz três anos que não. Numa roda, quem pergunta isso é cunhado."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_rasga_porta",
+   "label": "Como ele entrou?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Pela frente, que nem você. Perguntou se a curtidora ainda morava aqui. Pena perguntando de couro.",
+     "effects": {
+      "learn": "rubro_procurou_a_safa"
+     }
+    }
+   ],
+   "puxa": [
+    "Aquele velho chegou pedindo por nome de ofício. Nome de gente não disse."
+   ]
+  },
+  {
+   "id": "q_rubro_rasga_trouxa",
+   "label": "O que ele trouxe?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ],
+    "asked": [
+     "q_rubro_rasga_porta"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Trouxa murcha, cordão no peito, pé em petição. Arma nenhuma. Cheirei duas vezes."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_rasga_pena",
+   "label": "Por que todo mundo olha torto para ele?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ],
+    "asked": [
+     "q_rubro_rasga_porta"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "player_species": [
+       "vultari"
+      ]
+     },
+     "text": "Você tem pena, não me faz dizer. ...Dizem que foi de vocês que saiu o nosso acampamento."
+    },
+    {
+     "text": "Pena. Dizem que foi gente de pena que entregou o acampamento. Dizem desde que eu mamava."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_rasga_quemdiz",
+   "label": "Quem disse que foi gente de pena?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ],
+    "asked": [
+     "q_rubro_rasga_pena"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Todo mundo. ...Um primeiro? Não sei. Quando eu cheguei já estava dito."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_velho",
+   "label": "Você não senta na roda hoje?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Couro de molho não espera. E o vento está ruim."
+    }
+   ],
+   "puxa": [
+    "Ele ainda está lá? ...Perguntei por perguntar."
+   ]
+  },
+  {
+   "id": "q_rubro_brak_oleo",
+   "label": "O talho sempre foi desse tamanho?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "fome",
+      "tigela",
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ],
+    "asked": [
+     "q_rubro_brak_lanca"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Fundo. Entrava o dedo. Agora entra a unha. Óleo não faz isso. Não pergunta."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_brak_costura",
+   "label": "Quem fez a costura do cabo?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ],
+    "asked": [
+     "q_rubro_brak_lanca"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Não é minha. Ponto miúdo, de curtidor. Só tem um aqui que aperta assim."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_mao",
+   "label": "Suas mãos estão bem?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "asked": [
+     "q_rubro_brak_costura"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Curtume come a ponta do dedo. Aquela costura eu fiz quando ainda sentia a agulha."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_luto",
+   "label": "Como seu irmão era?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "asked": [
+     "q_rubro_safa_antes"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "player_species": [
+       "ferano"
+      ]
+     },
+     "text": "Igual a todo tio seu: falava alto e perdia no jogo. Tinha medo de uma coisa só, e era pequena."
+    },
+    {
+     "text": "Falava alto e perdia no jogo. Tinha medo de uma coisa só, e era pequena."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_pequena",
+   "label": "Que coisa pequena?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "asked": [
+     "q_rubro_safa_luto"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Você puxa ponto como quem quer estragar. Sai do varal."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_menino",
+   "label": "Quem achou o menino?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "knows": [
+     "rubro_menino_de_manha"
+    ],
+    "not_knows": [
+     "rubro_preco_do_menino"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Quem te contou de menino achado? A Miu. A Miu não tem fundo. Fui eu. Acabou a pergunta."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_velho_conhece",
+   "label": "O velho perguntou por você no portão.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "knows": [
+     "rubro_procurou_a_safa"
+    ],
+    "not_knows": [
+     "rubro_preco_do_menino"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "A curtidora. Tem curtidora em todo canto. ...Ele disse mais alguma coisa? Não. Deixa."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_reconheceu",
+   "label": "Você reconheceu o velho?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "knows": [
+     "rubro_preco_do_menino"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "De longe. Pelo jeito de segurar a tigela, com as duas mãos. Perdi o chão e fui mexer no couro."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_quer",
+   "label": "O que você quer que eu faça?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "knows": [
+     "rubro_preco_do_menino"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Quero que ele noive sem pensar em corda. Você quer outra coisa? Então não me pede licença."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_velho_pena",
+   "label": "E o velho, que carrega a culpa?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "asked": [
+     "q_rubro_safa_quer"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Eu levo comida. É o que eu tenho coragem de levar."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_miu_manha",
+   "label": "O Lobato cresceu com a Safa desde quando?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ],
+    "asked": [
+     "q_rubro_miu_filho"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Desde a manhã do acampamento! Ela achou ele na boca do mato, enrolado num couro. Anota: de manhãzinha.",
+     "effects": {
+      "learn": "rubro_menino_de_manha"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_miu_perdido",
+   "label": "O que um menino fazia sozinho no mato?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ],
+    "asked": [
+     "q_rubro_miu_manha"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Se perdeu! É o que a Safa diz. Sem sapato. Perdeu muito bem perdido."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_uivo_verso",
+   "label": "Quem te contou que ele não abriu a boca?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_25_uivo"
+    ],
+    "asked": [
+     "q_rubro_uivo"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Hein? Quem contou? Ninguém. O verso acabava em 'roca', precisava de 'boca'. Ficou bonito.",
+     "effects": {
+      "learn": "rubro_verso_do_uivo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_uivo_muda",
+   "label": "Você mudaria o verso?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_25_uivo"
+    ],
+    "asked": [
+     "q_rubro_uivo_verso"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Mudar? A muralha inteira canta. Tem velho que chora nesse pedaço. Você muda o choro dele?"
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_pai",
+   "label": "Você lembra do seu pai?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ],
+    "asked": [
+     "q_rubro_lobato_lanca"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Do cheiro de fumaça no pelo. E da cantiga, que ensinam para a gente antes de falar."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_pulso",
+   "label": "Não vai usar a fita de noivo no pulso?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ],
+    "asked": [
+     "q_rubro_lobato_lanca"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "No pulso, nada. Coça. A tia diz que é pelo. Ela amarra no braço.",
+     "effects": {
+      "learn": "rubro_pulso_do_lobato"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_corrida",
+   "label": "Está nervoso com o noivado?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ],
+    "asked": [
+     "q_rubro_lobato_lanca"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Eu? Ganhei a corrida do clã. Por um focinho. ...Estou. Se a lança cair da minha mão, caiu o homem junto."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_torak_velho",
+   "label": "Você sabe quem ele é?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "player_species": [
+       "vultari"
+      ]
+     },
+     "text": "Um de pena na minha roda perguntando de outro. Sei o cheiro. Come e não me faz saber em voz alta."
+    },
+    {
+     "text": "Sei o cheiro. Cheiro velho de fuga. Enquanto ninguém diz, eu não sei."
+    }
+   ],
+   "puxa": [
+    "Esse velho tem cheiro que eu já senti correndo."
+   ]
+  },
+  {
+   "id": "q_rubro_torak_hurko",
+   "label": "Como era o Hurko?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "asked": [
+     "q_rubro_torak_velho"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Meu primeiro de ponta. Corria na frente e voltava por último. Por isso a lança fica onde eu passo."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_torak_roda",
+   "label": "O que acontece se a roda ouvir coisa ruim?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "asked": [
+     "q_rubro_torak_velho"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Briga. Briga na roda eu sei cortar em três. O que eu não sei cortar é gente levantando."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_duas",
+   "label": "Por que não disse logo?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "not_knows": [
+     "rubro_ceia_do_recado"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Aprendi a não interromper a comida de ninguém. Aprendi tarde, ou cedo demais."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_menino",
+   "label": "Você viu o menino?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "knows": [
+     "rubro_preco_do_menino"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Vi uma moça magra correndo com um couro nos braços. Do couro saía um pé."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_quer",
+   "label": "O que o senhor quer daqui?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "knows": [
+     "rubro_ceia_do_recado"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Dormir sem contar. O resto é com quem come aqui todo dia."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_conta",
+   "label": "Vinte anos. Por que agora?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "knows": [
+     "rubro_ceia_do_recado"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Nó que se leva para a cova fica amarrado em quem? Nos meus. E eu já estou perto dela."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_vultari",
+   "label": "Eu também tenho pena. Isso cai em mim?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "player_species": [
+     "vultari"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Já caiu. Você só não tinha perguntado de onde vinha."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_torak_fonte_sim",
+   "label": "O nome saiu de debaixo da tigela dele.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "not_world_flag": {
+     "rubro_calou_a_fonte": true,
+     "rubro_disse_a_fonte": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Dele, então. Comeu meu e deixou pago. Fica sob o meu nariz até a roda decidir.",
+     "effects": {
+      "world_flag": {
+       "rubro_disse_a_fonte": true
+      },
+      "trust": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_torak_fonte_nao",
+   "label": "De onde saiu o nome, eu não digo.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "not_world_flag": {
+     "rubro_calou_a_fonte": true,
+     "rubro_disse_a_fonte": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Não diz. Eu tenho nariz. Fica por sua conta, e a conta é grande.",
+     "effects": {
+      "world_flag": {
+       "rubro_calou_a_fonte": true
+      },
+      "trust": -3
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_entregue",
+   "label": "Contei que foi o senhor.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome_dito"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "world_flag": {
+     "rubro_disse_a_fonte": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Fez bem. Eu trouxe para isso. Só não esperava que doesse no moço antes de doer em mim."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_guardado",
+   "label": "Não contei que foi o senhor.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome_dito"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "world_flag": {
+     "rubro_calou_a_fonte": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Guardou visita. É bom costume. Desse eu já tive a minha parte."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_quem",
+   "label": "Quer falar do que eu disse?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ],
+    "not_knows": [
+     "rubro_preco_do_menino"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "player_species": [
+       "ferano"
+      ]
+     },
+     "text": "Você é daqui. Sabia o que era dizer aquilo na roda. Sabia e disse."
+    },
+    {
+     "text": "Você veio de fora, comeu, e levou meu pai embora. Quer falar de quê?"
+    }
+   ],
+   "puxa": [
+    "Sai da minha frente. Não. Fica, que venta menos."
+   ]
+  },
+  {
+   "id": "q_rubro_safa_rodas",
+   "label": "Você sentou em qual roda?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Em nenhuma. Comi em pé, no varal. De lá eu vejo o canto."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ashen_rodas",
+   "label": "Como se serve duas rodas?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "nome_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Uma concha para cada lado, na mesma ordem. Errei uma vez e quase apanhei."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_torak_queimei",
+   "label": "Queimei um papel que o velho deixou.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "queimado"
+     ]
+    },
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "not_world_flag": {
+     "rubro_contou_queima": true,
+     "rubro_negou_queima": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Disse na minha cara. Bom. O que tinha nele eu não perguntei, repara.",
+     "effects": {
+      "world_flag": {
+       "rubro_contou_queima": true
+      },
+      "trust": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_torak_neguei",
+   "label": "Não sei de fumaça nenhuma.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "queimado"
+     ]
+    },
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "not_world_flag": {
+     "rubro_contou_queima": true,
+     "rubro_negou_queima": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Sua mão cheira a fumaça e tinta. Mas está bem. Ninguém sabe de nada, que é como a gente se entende.",
+     "effects": {
+      "world_flag": {
+       "rubro_negou_queima": true
+      },
+      "trust": -4
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_cinza",
+   "label": "Desculpe pelo papel.",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "queimado"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Papel eu arranjo. Comi a sua comida, você queimou a minha letra. Estamos quites, e eu continuo cheio."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_rasga_queimado",
+   "label": "Alguma novidade no portão?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "queimado"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "player_species": [
+       "vultari"
+      ]
+     },
+     "text": "Três vieram perguntar se o de pena sai hoje. Depois olharam para você. Não gostei."
+    },
+    {
+     "text": "Três vieram perguntar se o de pena sai hoje. Com os dentes de fora."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_noivado",
+   "label": "O noivado continua de pé?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "queimado"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "De pé. Jurar na lança, comer do primeiro prato. Quem leva o prato eu não escolho, chega e põe."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_calado",
+   "label": "Está conseguindo comer?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "preco_dito",
+      "tudo_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "A colher sobe. Chegando aqui, para. Já tentei com a outra mão."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_safa_calada",
+   "label": "Está brava comigo?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "preco_dito",
+      "tudo_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Estou sem lugar para a cara. Brava é mais fácil."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_torak_calado",
+   "label": "Vai dizer alguma coisa à roda?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "preco_dito",
+      "tudo_dito"
+     ]
+    },
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Meu pai diria alguma coisa. Meu pai falava demais. Come."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_ossel_calado",
+   "label": "Por que o senhor não levanta?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "preco_dito",
+      "tudo_dito"
+     ]
+    },
+    "flag": {
+     "velho_da_roda": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ninguém levantou. Visita não sai antes da casa."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_lobato_papel_le",
+   "label": "Você leu?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "com_o_filho"
+     ]
+    },
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Duas vezes. A letra é de gente que aprendeu tarde. Quem escreve torto assim não inventa."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_torak_papel",
+   "label": "Viu o Lobato no portão?",
+   "requires": {
+    "quest_node": {
+     "visita_come_primeiro": [
+      "com_o_filho"
+     ]
+    },
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "De costas para dentro. Guarda de costas para a roda está guardando o quê?"
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_roda_torak_fonte",
+   "label": "E o velho ser a fonte?",
+   "requires": {
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "world_flag": {
+     "rubro_disse_a_fonte": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Guardei isso no nariz. Se a roda cobrar dele, cobra depois de ele comer."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_fonte_safa",
+   "label": "Perguntaram de onde veio o nome?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "world_flag": {
+     "rubro_calou_a_fonte": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "A mim. Disse que veio do vento. Você não entregou o velho, eu não entrego você."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_contou_torak",
+   "label": "Ainda pensa naquele papel?",
+   "requires": {
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "world_flag": {
+     "rubro_contou_queima": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Penso que você disse que queimou. Isso vale. Quando quiser dizer o que tinha, vem de barriga cheia."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_negou_torak",
+   "label": "Acharam quem queimou?",
+   "requires": {
+    "npc_id": [
+     "sangue_lider"
+    ],
+    "world_flag": {
+     "rubro_negou_queima": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Não procurei. Quem me mente na roda eu não mordo. Só sirvo por último."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_junta_safa",
+   "label": "Como é sentar com ele agora?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "world_flag": {
+     "rubro_roda_junta": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ele senta do lado, pega a colher da minha mão quando eu não sinto. Não falamos."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_junta_miu",
+   "label": "Sentaram todos de novo?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ],
+    "world_flag": {
+     "rubro_roda_junta": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Sentaram! Trocados! Primo do lado de quem não é primo. Vai dar casamento, escreve."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_junta_ashen",
+   "label": "Voltou a ser uma panela?",
+   "requires": {
+    "npc_id": [
+     "sangue_innkeeper_07_ashen"
+    ],
+    "world_flag": {
+     "rubro_roda_junta": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Uma. A segunda eu uso para ferver pano."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_prato_miu",
+   "label": "Quem senta na roda pequena?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ],
+    "world_flag": {
+     "rubro_prato_do_filho": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "A Safa, o Lobato, dois primos com vergonha e um que errou de roda e ficou."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_duas_miu",
+   "label": "Quem senta onde agora?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ],
+    "world_flag": {
+     "rubro_duas_rodas": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Os que dizem que ele entregou, de um lado. Os que têm filho, do outro. Eu rodo."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_duas_rasga",
+   "label": "O Lobato ainda come lá fora?",
+   "requires": {
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ],
+    "world_flag": {
+     "rubro_duas_rodas": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Come. Levo a tigela até o portão e finjo que é troca de turno."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_duas_uivo",
+   "label": "Ainda cantam o Hurko?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_25_uivo"
+    ],
+    "world_flag": {
+     "rubro_duas_rodas": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Um lado canta. O outro bate colher para atrapalhar. Canto no meio e apanho dos dois."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_noivado_uivo",
+   "label": "Cantou no noivado?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_25_uivo"
+    ],
+    "world_flag": {
+     "rubro_noivado_feito": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Cantei o Hurko inteiro. No pedaço da boca, o velho de pena parou de mastigar. Errei o tom."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_noivado_rasga",
+   "label": "Passa gente de pena no portão?",
+   "requires": {
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ],
+    "world_flag": {
+     "rubro_noivado_feito": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "player_species": [
+       "vultari"
+      ]
+     },
+     "text": "Passa você, e eu olho. O Lobato jurou. Não passa do lado dele sem companhia."
+    },
+    {
+     "text": "Tentou passar um mercador de pena. O Lobato rosnou antes de ver a mercadoria."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_guardado_miu",
+   "label": "O noivo vai bem?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ],
+    "world_flag": {
+     "rubro_segredo_guardado": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ótimo! Só a tia anda esquisita, comendo por dois. Parente que come assim está guardando conversa."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_guardado_brak",
+   "label": "A costura do cabo foi refeita?",
+   "requires": {
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ],
+    "world_flag": {
+     "rubro_segredo_guardado": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Foi. Ponto torto. Mão que não sente. Não conserto."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_preco_uivo",
+   "label": "E o verso da boca?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_25_uivo"
+    ],
+    "world_flag": {
+     "rubro_preco_dito": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Parei nele. Fica um buraco na cantiga e a muralha espera. Ninguém pede para pular."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_preco_mika",
+   "label": "A panela voltou a secar?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_08_mika"
+    ],
+    "world_flag": {
+     "rubro_preco_dito": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Ponho menos. Quem come depressa não repete."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_tigela_lobato",
+   "label": "Você enche a tigela dele?",
+   "requires": {
+    "npc_id": [
+     "sangue_guard_16_lobato"
+    ],
+    "world_flag": {
+     "rubro_tigela_hurko": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "A Mika enche. Eu ponho a colher. Virada para o lado que ele pegava, a tia me ensinou."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_tigela_brak",
+   "label": "Alguém reclama da tigela no chão?",
+   "requires": {
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ],
+    "world_flag": {
+     "rubro_tigela_hurko": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Um chutou. Levantei. Não chuta mais."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_fala_mika",
+   "label": "Visita reclama do costume novo?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_08_mika"
+    ],
+    "world_flag": {
+     "rubro_fala_antes": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Um casco veio dizer que só tinha fome. Jurou três vezes. Comeu frio de tanto jurar."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_sabe_miu",
+   "label": "Como ficou a família?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_21_miu"
+    ],
+    "world_flag": {
+     "rubro_filho_sabe": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Na conta, igual. Na roda, teve tio que passou a sentar de lado. De lado ainda é sentado."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_so_brak",
+   "label": "E a lança?",
+   "requires": {
+    "npc_id": [
+     "sangue_blacksmith_09_brak"
+    ],
+    "world_flag": {
+     "rubro_filho_so": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "No lugar. Ele passa e não olha. Ela também não fecha mais depressa."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_so_uivo",
+   "label": "Vai cantar diferente?",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_25_uivo"
+    ],
+    "world_flag": {
+     "rubro_filho_so": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "O filho disse que ele falou. O porquê ninguém deu. Verso sem porquê não fecha."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_mem_apanhou_safa",
+   "label": "O velho foi embora mancando.",
+   "requires": {
+    "npc_id": [
+     "sangue_villager_04_safa"
+    ],
+    "world_flag": {
+     "rubro_velho_apanhou": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Comeu meia tigela e foi. Você bate em velho e vem puxar conversa."
+    }
+   ]
+  },
+  {
+   "id": "q_rubro_rasga_recado_ossel",
+   "label": "O velho de pena disse alguma coisa antes de ir?",
+   "requires": {
+    "npc_id": [
+     "sangue_guard_11_rasga"
+    ],
+    "quest_ending": {
+     "visita_come_primeiro": [
+      "duas_rodas",
+      "prato_do_filho",
+      "roda_emendada",
+      "culpa_de_pena",
+      "segredo_guardado",
+      "o_preco",
+      "tigela_de_hurko",
+      "visita_fala_antes",
+      "filho_sabe",
+      "filho_so"
+     ]
+    },
+    "not_world_flag": {
+     "velho_na_roda": true,
+     "rubro_velho_apanhou": true
+    },
+    "village": [
+     "sangue"
+    ]
+   },
+   "replies": [
+    {
+     "when": {
+      "quest_ending": {
+       "visita_come_primeiro": [
+        "duas_rodas"
+       ]
+      }
+     },
+     "text": "Disse que comeu nas duas rodas e que uma era mais salgada. Qual, não disse."
+    },
+    {
+     "when": {
+      "quest_ending": {
+       "visita_come_primeiro": [
+        "prato_do_filho"
+       ]
+      }
+     },
+     "text": "Perguntou se o moço tinha comido o prato. Eu disse que sim. Aí pôs a trouxa nas costas."
+    },
+    {
+     "when": {
+      "quest_ending": {
+       "visita_come_primeiro": [
+        "roda_emendada"
+       ]
+      }
+     },
+     "text": "Olhou a lança saindo na mão do moço. Disse que já podia ir a pé, sem pressa."
+    },
+    {
+     "when": {
+      "quest_ending": {
+       "visita_come_primeiro": [
+        "culpa_de_pena"
+       ]
+      }
+     },
+     "text": "Disse: 'guarde o pão que me deram, que eu não peguei o bastante para voltar'. Foi devagar."
+    },
+    {
+     "when": {
+      "quest_ending": {
+       "visita_come_primeiro": [
+        "segredo_guardado"
+       ]
+      }
+     },
+     "text": "Disse para a curtidora dormir. Só isso. Que curtidora não dorme? Todas dormem."
+    },
+    {
+     "when": {
+      "quest_ending": {
+       "visita_come_primeiro": [
+        "o_preco"
+       ]
+      }
+     },
+     "text": "Disse que nunca ouviu uma roda tão quieta. Pediu licença para sair. Ninguém deu, e ele foi."
+    },
+    {
+     "when": {
+      "quest_ending": {
+       "visita_come_primeiro": [
+        "tigela_de_hurko"
+       ]
+      }
+     },
+     "text": "Lavou a própria tigela e botou do lado da outra, no chão. Disse que uma bastava."
+    },
+    {
+     "when": {
+      "quest_ending": {
+       "visita_come_primeiro": [
+        "visita_fala_antes"
+       ]
+      }
+     },
+     "text": "Mostrou o cordão liso. Disse: 'agora quem chegar aqui fala com fome'. Pareceu achar graça."
+    },
+    {
+     "when": {
+      "quest_ending": {
+       "visita_come_primeiro": [
+        "filho_sabe"
+       ]
+      }
+     },
+     "text": "Disse que o moço fala igual ao pai, comendo as pontas. E saiu antes de alguém ouvir."
+    },
+    {
+     "when": {
+      "quest_ending": {
+       "visita_come_primeiro": [
+        "filho_so"
+       ]
+      }
+     },
+     "text": "Parou no canto, abriu o bico, fechou. Disse que o resto não era recado dele."
+    }
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "id": "rubro_tira_no_punho",
+   "title": "A tira dentro do couro",
+   "text": "Por baixo da costura do cabo da lança de Hurko há uma tira de couro pequena, de pulso de criança, roída até a metade."
+  },
+  {
+   "id": "rubro_preco_do_menino",
+   "title": "O preço do nome",
+   "text": "Hurko disse onde o acampamento dormia porque estavam com o filho dele. O menino voltou de manhã. Era Lobato."
+  },
+  {
+   "id": "rubro_nos_do_velho",
+   "title": "Um nó amarrado",
+   "text": "O cordão do velho tem uma fileira de nós desfeitos e um só ainda apertado. Recado que se entrega, desamarra."
+  },
+  {
+   "id": "rubro_ceia_do_recado",
+   "title": "O recado sentado",
+   "text": "O velho chegou ao acampamento a tempo, com o aviso de Hurko. Sentaram-no para comer primeiro. Ele comeu duas tigelas, e o ataque chegou."
+  },
+  {
+   "id": "rubro_procurou_a_safa",
+   "title": "Perguntou pela curtidora",
+   "text": "No portão, o velho de pena perguntou se a curtidora ainda morava em Forte Rubro. Não perguntou por mais ninguém."
+  },
+  {
+   "id": "rubro_menino_de_manha",
+   "title": "Um menino na boca do mato",
+   "text": "Na manhã do ataque ao acampamento, Safa achou o sobrinho sozinho na boca do mato, enrolado num couro."
+  },
+  {
+   "id": "rubro_verso_do_uivo",
+   "title": "O verso que rimava",
+   "text": "Uivo canta que Hurko morreu sem abrir a boca. Ninguém contou isso a ele: o verso precisava rimar."
+  },
+  {
+   "id": "rubro_pulso_do_lobato",
+   "title": "Nada no pulso",
+   "text": "Lobato não amarra nada no pulso, nem a fita do noivado. Diz que coça."
+  }
+ ],
+ "schedules": [
+    {"actor": "lobato", "nodes": ["nome_dito"], "from": 11, "to": 22, "place": "canto", "actions": ["sit_down"]},
+  {
+   "actor": "safa",
+   "nodes": [
+    "nome"
+   ],
+   "from": 11,
+   "to": 14,
+   "place": "roda",
+   "offset": [
+    96,
+    30
+   ],
+   "actions": [
+    "look_around"
+   ],
+   "secret": true,
+   "with": "velho",
+   "convo": "safa_e_o_velho"
+  },
+  {
+   "actor": "safa",
+   "nodes": [
+    "nome"
+   ],
+   "from": 18,
+   "to": 22,
+   "place": "roda",
+   "offset": [
+    96,
+    30
+   ],
+   "actions": [
+    "look_around"
+   ],
+   "secret": true,
+   "with": "velho",
+   "convo": "safa_e_o_velho"
+  },
+  {
+   "actor": "mika",
+   "nodes": [
+    "fome",
+    "tigela"
+   ],
+   "from": 8,
+   "to": 10,
+   "place": "roda",
+   "offset": [
+    -80,
+    -30
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "ashen",
+   "nodes": [
+    "fome",
+    "tigela"
+   ],
+   "from": 8,
+   "to": 10,
+   "place": "roda",
+   "offset": [
+    -60,
+    -30
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "brak",
+   "nodes": [
+    "tigela",
+    "nome"
+   ],
+   "from": 14,
+   "to": 16,
+   "place": "roda",
+   "offset": [
+    16,
+    -52
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "rasga",
+   "nodes": [
+    "tigela",
+    "nome"
+   ],
+   "from": 14,
+   "to": 16,
+   "place": "roda",
+   "offset": [
+    36,
+    -52
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "miu",
+   "nodes": [
+    "nome"
+   ],
+   "from": 9,
+   "to": 11,
+   "place": "roda",
+   "offset": [
+    -80,
+    -30
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "uivo",
+   "nodes": [
+    "nome"
+   ],
+   "from": 9,
+   "to": 11,
+   "place": "roda",
+   "offset": [
+    -60,
+    -30
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "torak",
+   "nodes": [
+    "nome"
+   ],
+   "from": 16,
+   "to": 18,
+   "place": "roda",
+   "offset": [
+    -20,
+    -52
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "ashen",
+   "nodes": [
+    "nome"
+   ],
+   "from": 16,
+   "to": 18,
+   "place": "roda",
+   "offset": [
+    0,
+    -52
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "miu",
+   "nodes": [
+    "nome_dito"
+   ],
+   "from": 8,
+   "to": 10,
+   "place": "roda",
+   "offset": [
+    -80,
+    -30
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "mika",
+   "nodes": [
+    "nome_dito"
+   ],
+   "from": 8,
+   "to": 10,
+   "place": "roda",
+   "offset": [
+    -60,
+    -30
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "rasga",
+   "nodes": [
+    "queimado"
+   ],
+   "from": 9,
+   "to": 12,
+   "place": "roda",
+   "offset": [
+    -60,
+    -44
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "dente",
+   "nodes": [
+    "queimado"
+   ],
+   "from": 9,
+   "to": 12,
+   "place": "roda",
+   "offset": [
+    -40,
+    -44
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "ashen",
+   "nodes": [
+    "preco_dito",
+    "tudo_dito"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "roda",
+   "offset": [
+    -80,
+    -30
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "mika",
+   "nodes": [
+    "preco_dito",
+    "tudo_dito"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "roda",
+   "offset": [
+    -60,
+    -30
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "torak",
+   "nodes": [
+    "roda_emendada"
+   ],
+   "from": 9,
+   "to": 11,
+   "place": "roda",
+   "offset": [
+    -20,
+    -52
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "while": "sempre"
+  },
+  {
+   "actor": "brak",
+   "nodes": [
+    "roda_emendada"
+   ],
+   "from": 9,
+   "to": 11,
+   "place": "roda",
+   "offset": [
+    0,
+    -52
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "while": "sempre"
+  },
+  {
+   "actor": "uivo",
+   "nodes": [
+    "culpa_de_pena"
+   ],
+   "from": 16,
+   "to": 18,
+   "place": "roda",
+   "offset": [
+    -80,
+    -30
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "while": "sempre"
+  },
+  {
+   "actor": "mika",
+   "nodes": [
+    "culpa_de_pena"
+   ],
+   "from": 16,
+   "to": 18,
+   "place": "roda",
+   "offset": [
+    -60,
+    -30
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "while": "sempre"
+  }
+ ],
+ "convos": {
+  "safa_e_o_velho": {
+   "radius": 150,
+   "visto": 55,
+   "fact": "rubro_preco_do_menino",
+   "think": "Estavam com o menino. Hurko disse o lugar para terem o menino de volta. E o menino é o Lobato.",
+   "lines": [
+    {
+     "who": "safa",
+     "text": "Come. E fala baixo."
+    },
+    {
+     "who": "velho",
+     "text": "Você cresceu. Era magra, na porta, com o menino enrolado num couro."
+    },
+    {
+     "who": "safa",
+     "text": "Ele voltou roxo nos dois pulsos. Meu irmão nem viu."
+    },
+    {
+     "who": "velho",
+     "text": "Seu irmão me disse: estão com o meu filho, eu disse onde. Voa e tira os outros de lá."
+    },
+    {
+     "who": "safa",
+     "text": "O Lobato acha que o pai morreu sem abrir a boca. Vai continuar achando."
+    },
+    {
+     "who": "velho",
+     "text": "E os meus? Vinte anos apanhando por uma boca que não foi a deles."
+    },
+    {
+     "who": "safa",
+     "text": "Come, velho."
+    }
+   ]
+  },
+  "rubro_tigelas": {
+   "actor": "mika",
+   "with": "ashen",
+   "nodes": [
+    "fome",
+    "tigela"
+   ],
+   "from": 8,
+   "to": 10,
+   "radius": 150,
+   "when": {
+    "not_world_flag": {
+     "ouviu_rubro_tigelas": true
+    }
+   },
+   "effects": {
+    "world_flag": {
+     "ouviu_rubro_tigelas": true
+    }
+   },
+   "lines": [
+    {
+     "who": "mika",
+     "text": "Terceira. Onde ele põe?"
+    },
+    {
+     "who": "ashen",
+     "text": "Quem andou longe tem fundo."
+    },
+    {
+     "who": "mika",
+     "text": "Ele pede e fica olhando a tigela cheia. Depois é que come."
+    },
+    {
+     "who": "ashen",
+     "text": "Vai ver está rezando."
+    },
+    {
+     "who": "mika",
+     "text": "Com cara de quem deve?"
+    },
+    {
+     "who": "ashen",
+     "text": "Enche e não olha a cara."
+    }
+   ]
+  },
+  "rubro_cabo": {
+   "actor": "brak",
+   "with": "rasga",
+   "nodes": [
+    "tigela",
+    "nome"
+   ],
+   "from": 14,
+   "to": 16,
+   "radius": 150,
+   "when": {
+    "not_world_flag": {
+     "ouviu_rubro_cabo": true
+    }
+   },
+   "effects": {
+    "world_flag": {
+     "ouviu_rubro_cabo": true
+    }
+   },
+   "lines": [
+    {
+     "who": "brak",
+     "text": "O talho diminuiu."
+    },
+    {
+     "who": "rasga",
+     "text": "Você está velho."
+    },
+    {
+     "who": "brak",
+     "text": "Estou. E o talho diminuiu."
+    },
+    {
+     "who": "rasga",
+     "text": "Quer que eu ponha ele para fora?"
+    },
+    {
+     "who": "brak",
+     "text": "É visita."
+    },
+    {
+     "who": "rasga",
+     "text": "Então não me conta coisa que dá vontade de morder."
+    }
+   ]
+  },
+  "rubro_verso": {
+   "actor": "miu",
+   "with": "uivo",
+   "nodes": [
+    "nome"
+   ],
+   "from": 9,
+   "to": 11,
+   "radius": 150,
+   "when": {
+    "not_world_flag": {
+     "ouviu_rubro_verso": true
+    }
+   },
+   "effects": {
+    "world_flag": {
+     "ouviu_rubro_verso": true
+    }
+   },
+   "fact": "rubro_verso_do_uivo",
+   "think": "A roda inteira sabe que o Hurko morreu calado. Sabe pela cantiga. E a cantiga só precisava rimar.",
+   "lines": [
+    {
+     "who": "uivo",
+     "text": "Ele morreu e não abriu a bocaaa."
+    },
+    {
+     "who": "miu",
+     "text": "Quem te disse isso?"
+    },
+    {
+     "who": "uivo",
+     "text": "Hein?"
+    },
+    {
+     "who": "miu",
+     "text": "QUEM TE DISSE!"
+    },
+    {
+     "who": "uivo",
+     "text": "Ninguém disse. Tinha de rimar."
+    },
+    {
+     "who": "miu",
+     "text": "As crianças aprendem isso antes do nome da avó!"
+    },
+    {
+     "who": "uivo",
+     "text": "Porque é bom."
+    }
+   ]
+  },
+  "rubro_nariz": {
+   "actor": "torak",
+   "with": "ashen",
+   "nodes": [
+    "nome"
+   ],
+   "from": 16,
+   "to": 18,
+   "radius": 150,
+   "when": {
+    "not_world_flag": {
+     "ouviu_rubro_nariz": true
+    }
+   },
+   "effects": {
+    "world_flag": {
+     "ouviu_rubro_nariz": true
+    }
+   },
+   "lines": [
+    {
+     "who": "ashen",
+     "text": "Você não pergunta o nome dele. Sempre pergunta."
+    },
+    {
+     "who": "torak",
+     "text": "Não perguntei."
+    },
+    {
+     "who": "ashen",
+     "text": "Porque sabe."
+    },
+    {
+     "who": "torak",
+     "text": "Meu nariz sabe. Eu ainda não ouvi."
+    },
+    {
+     "who": "ashen",
+     "text": "E se ele disser?"
+    },
+    {
+     "who": "torak",
+     "text": "Aí eu tenho de fazer alguma coisa. Enche a tigela dele."
+    }
+   ]
+  },
+  "rubro_lugares": {
+   "actor": "miu",
+   "with": "mika",
+   "nodes": [
+    "nome_dito"
+   ],
+   "from": 8,
+   "to": 10,
+   "radius": 150,
+   "when": {
+    "not_world_flag": {
+     "ouviu_rubro_lugares": true
+    }
+   },
+   "effects": {
+    "world_flag": {
+     "ouviu_rubro_lugares": true
+    }
+   },
+   "lines": [
+    {
+     "who": "mika",
+     "text": "Para que lado vai a concha primeiro?"
+    },
+    {
+     "who": "miu",
+     "text": "Pelo parentesco, para o lado dos filhos."
+    },
+    {
+     "who": "mika",
+     "text": "Os dois lados têm filho."
+    },
+    {
+     "who": "miu",
+     "text": "Eu sei! Fui eu que contei!"
+    },
+    {
+     "who": "mika",
+     "text": "O moço no canto, quem serve?"
+    },
+    {
+     "who": "miu",
+     "text": "Ele é parente de todo mundo. Por isso ninguém vai."
+    }
+   ]
+  },
+  "rubro_dentes": {
+   "actor": "rasga",
+   "with": "dente",
+   "nodes": [
+    "queimado"
+   ],
+   "from": 9,
+   "to": 12,
+   "radius": 150,
+   "when": {
+    "not_world_flag": {
+     "ouviu_rubro_dentes": true
+    }
+   },
+   "effects": {
+    "world_flag": {
+     "ouviu_rubro_dentes": true
+    }
+   },
+   "think": "Um traidor não atravessa o mundo a pé para comer na roda de quem traiu.",
+   "lines": [
+    {
+     "who": "dente",
+     "text": "Se o velho fosse o que entregou, voltava?"
+    },
+    {
+     "who": "rasga",
+     "text": "Voltou para comer."
+    },
+    {
+     "who": "dente",
+     "text": "A pé? Onze noites por sopa?"
+    },
+    {
+     "who": "rasga",
+     "text": "Sopa boa."
+    },
+    {
+     "who": "dente",
+     "text": "Você acredita nisso?"
+    },
+    {
+     "who": "rasga",
+     "text": "Acredito no que todo mundo acredita. Cansa menos."
+    }
+   ]
+  },
+  "rubro_quieta": {
+   "actor": "ashen",
+   "with": "mika",
+   "nodes": [
+    "preco_dito",
+    "tudo_dito"
+   ],
+   "from": 12,
+   "to": 14,
+   "radius": 150,
+   "when": {
+    "not_world_flag": {
+     "ouviu_rubro_quieta": true
+    }
+   },
+   "effects": {
+    "world_flag": {
+     "ouviu_rubro_quieta": true
+    }
+   },
+   "lines": [
+    {
+     "who": "mika",
+     "text": "Ninguém repetiu."
+    },
+    {
+     "who": "ashen",
+     "text": "Nem a visita."
+    },
+    {
+     "who": "mika",
+     "text": "Enche por cima ou jogo fora?"
+    },
+    {
+     "who": "ashen",
+     "text": "Não se joga fora comida de roda."
+    },
+    {
+     "who": "mika",
+     "text": "Então quem come?"
+    },
+    {
+     "who": "ashen",
+     "text": "Deixa. Amanhã alguém chega com fome."
+    }
+   ]
+  },
+  "rubro_depois_junta": {
+   "actor": "torak",
+   "with": "brak",
+   "nodes": [
+    "roda_emendada"
+   ],
+   "from": 9,
+   "to": 11,
+   "radius": 150,
+   "while": "sempre",
+   "lines": [
+    {
+     "who": "torak",
+     "text": "A parede ficou vazia."
+    },
+    {
+     "who": "brak",
+     "text": "Ficou um prego."
+    },
+    {
+     "who": "torak",
+     "text": "Vai pôr o quê?"
+    },
+    {
+     "who": "brak",
+     "text": "Nada."
+    },
+    {
+     "who": "torak",
+     "text": "Parede vazia na minha roda?"
+    },
+    {
+     "who": "brak",
+     "text": "Põe você alguma coisa."
+    },
+    {
+     "who": "torak",
+     "text": "...Deixa o prego."
+    }
+   ]
+  },
+  "rubro_depois_pena": {
+   "actor": "uivo",
+   "with": "mika",
+   "nodes": [
+    "culpa_de_pena"
+   ],
+   "from": 16,
+   "to": 18,
+   "radius": 150,
+   "while": "sempre",
+   "lines": [
+    {
+     "who": "uivo",
+     "text": "Fiz verso novo. O de pena que entregou."
+    },
+    {
+     "who": "mika",
+     "text": "O que rimou?"
+    },
+    {
+     "who": "uivo",
+     "text": "Pena com acena."
+    },
+    {
+     "who": "mika",
+     "text": "Ele acenou?"
+    },
+    {
+     "who": "uivo",
+     "text": "Na cantiga acena."
+    },
+    {
+     "who": "mika",
+     "text": "Daqui a um ano um menino jura que viu."
+    }
+   ]
+  }
+ }
+}

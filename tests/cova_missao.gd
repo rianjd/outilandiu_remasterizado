@@ -427,6 +427,11 @@ func _dinheiro() -> void:
 	await _pausa(0.5)
 	_check("a carta para a Rosa leva as 30 e termina", player.money == 15 and str(GameData.quests[Q].get("ending", "")) == "fim_irma_sabe", [player.money, GameData.quests[Q]])
 
+# O prazo do dado: horas no nó para ir a `para`
+func _horas(de: String, para: String) -> float:
+	var w: Array = QuestDB.get_quest(Q).nodes[de].watch.filter(func(x): return x.to == para)
+	return float(w[-1].when.node_hours_min)
+
 func _prazos() -> void:
 	await _comeca()
 	await _vai(campo() + Vector2(24, 4))
@@ -437,17 +442,18 @@ func _prazos() -> void:
 
 	await _comeca()
 	await _goto("espera_lisa")
-	await _dias(70.0)
-	_check("70 h: ainda espera", no() == "espera_lisa", no())
+	var prazo := _horas("espera_lisa", "chega_lisa")
+	await _dias(prazo - 2.0)
+	_check("antes do prazo: ainda espera", no() == "espera_lisa", no())
 	await _vai(ravendell(-870, -240))
-	var antes: int = world.day_night.day_number()
+	var antes: float = world.npc_manager.abs_hour()
 	world.day_night.freeze_hour = -1.0
 	for e in get_tree().get_nodes_in_group("enemies"):
 		e.queue_free()
 	await get_tree().process_frame
 	var dormiu: bool = await world.sleep()
 	await _pausa(1.5)
-	_check("dormindo passa do prazo", dormiu and world.day_night.day_number() > antes and no() == "chega_lisa", [dormiu, no()])
+	_check("dormindo passa do prazo", dormiu and world.npc_manager.abs_hour() > antes and no() == "chega_lisa", [dormiu, no()])
 
 	# salvar no meio do prazo, fechar o mundo e carregar
 	await _dias(48.0)
@@ -458,7 +464,7 @@ func _prazos() -> void:
 	await _dias(30.0)
 	_check("e vence no tempo certo", str(GameData.quests[Q].get("ending", "")) == "fim_lisa_ninguem", GameData.quests[Q])
 
-	for caso in [["espera_inventado", 72.0, "chega_inventado"], ["chega_inventado", 72.0, "fim_irma_segue"], ["espera_nome", 72.0, "chega_nome"], ["chega_nome", 48.0, "fim_quebrada"]]:
+	for caso in [["espera_inventado", "chega_inventado"], ["chega_inventado", "fim_irma_segue"], ["espera_nome", "chega_nome"], ["chega_nome", "fim_quebrada"]].map(func(c): return [c[0], _horas(c[0], c[1]), c[1]]):
 		await _comeca()
 		await _goto(caso[0])
 		await _dias(caso[1] - 2.0)

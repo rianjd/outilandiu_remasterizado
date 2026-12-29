@@ -39,6 +39,7 @@ var nav: NavService:              # grade global de caminhos (a mesma dos inimig
 			v.register(mover)            # entra na multidão junto com a grade
 var element := "fogo"             # elemento da vila (corpo de dragão/fada/mago)
 var body_id := ""                 # folha do corpo resolvida (dude, anao, mage_1, dragon_1_fogo...)
+var _sentado := false             # visita sentada no chão (NpcDef.folha_assento)
 var outfit := ""                  # roupa opcional (sorteada pelo id do NPC)
 
 var sprite: AnimatedSprite2D
@@ -158,16 +159,19 @@ func _build_body() -> void:
 	var body: String = look.body
 	especie = body
 	outfit = look.outfit
-	body_id = look.body_id
-	var chr := SpriteLibrary.load_character(body_id)
+	body_id = look.body_id      # em pé: é o corpo que cai
+	_sentado = def.folha_assento != "" and SpriteLibrary.exists(def.folha_assento)
+	var chr := SpriteLibrary.load_character(def.folha_assento if _sentado else body_id)
 	sprite.sprite_frames = chr.frames
 	sprite.offset = chr.offset
 	sprite.scale = chr.scale
 	if body != "fairy":       # a fada já traz a sombra desenhada
 		GroundShadow.attach(self, sprite, SpeciesConfig.footprint(body).x)
-	SpriteLibrary.set_layers(sprite, look.layers)
-	Aparencia.pinta(sprite, body, look.look)
-	var cores := Aparencia.tabela(body, look.look)
+	var cores := []
+	if not _sentado:
+		SpriteLibrary.set_layers(sprite, look.layers)
+		Aparencia.pinta(sprite, body, look.look)
+		cores = Aparencia.tabela(body, look.look)
 	# olho fechado de quem dorme, por cima do corpo e por baixo do cabelo
 	_lids = Node2D.new()
 	_lids.visible = false
@@ -723,7 +727,7 @@ func face_at(target: Vector2) -> void:
 func _play(action: String) -> void:
 	if sprite == null or sprite.sprite_frames == null:
 		return
-	var anim := SpriteLibrary.resolve(sprite.sprite_frames, action, direction, facing_h)
+	var anim := SpriteLibrary.resolve(sprite.sprite_frames, "sit" if _sentado else action, direction, facing_h)
 	if sprite.animation != anim or not sprite.is_playing():
 		sprite.play(anim)
 

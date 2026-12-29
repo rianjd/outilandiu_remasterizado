@@ -58,16 +58,16 @@ func _init(manager: NpcManager, topicos: DialogueTopics) -> void:
 	_fatos_de(QuestDB.todas())
 
 # Junta os fatos citados em condições e efeitos das missões
-func _fatos_de(o) -> void:
+func _fatos_de(o, onde: Dictionary = de_missao) -> void:
 	if o is Array:
 		for x in o:
-			_fatos_de(x)
+			_fatos_de(x, onde)
 	elif o is Dictionary:
 		for k in o:
 			if k in ["knows", "not_knows", "fact"]:
 				for f in (o[k] if o[k] is Array else [o[k]]):
-					de_missao[str(f)] = true
-			_fatos_de(o[k])
+					onde[str(f)] = true
+			_fatos_de(o[k], onde)
 
 # ─── Carga: o formato curto dos dados vira tópicos comuns ────────────────────
 
@@ -221,6 +221,25 @@ func _texto(lista: Array, ctx: Dictionary, npc: VillagerNpc) -> String:
 
 # ─── Abertura ────────────────────────────────────────────────────────────────
 
+# ─── Em missão ───────────────────────────────────────────────────────────────
+
+# As missões em andamento em que ele tem papel agora (é ator, ou há o que lhe perguntar delas).
+# Com alguma, a conversa é só a missão, o que se deve entregar, apresentar-se e o serviço:
+# quem monta a abertura, o menu e a devolução pergunta aqui.
+func missoes_dele(npc: VillagerNpc, ctx: Dictionary) -> Array:
+	if mgr.quests == null:
+		return []
+	var com_fala: Array = mgr.topics().roots(ctx).map(func(t): return str(t.get("quest_id", "")))
+	return mgr.quests.active_ids().filter(func(qid): return qid in com_fala or mgr.ator_de(npc.def, qid))
+
+# O assunto é de uma dessas missões: pelo "sobre" ou por ser fato de que ela precisa
+func _da_missao(a: Dictionary, qids: Array) -> bool:
+	return qids.any(func(qid):
+		var q: Dictionary = QuestDB.get_quest(qid)
+		var fatos := {}
+		_fatos_de(q, fatos)
+		return fatos.has(str(a.id)) or not DialogueReplies.liga(a.get("sobre", []), q.get("sobre", []) + [qid]).is_empty())
+
 func abre(npc: VillagerNpc) -> Dictionary:
 	var ctx := mgr.context(npc)
 	var m := _materia(npc, ctx)
@@ -235,6 +254,10 @@ func abre(npc: VillagerNpc) -> Dictionary:
 		if ctx.cumprimento != "hostil":
 			ctx["cumprimento"] = "frio"
 		lista = lista.filter(func(v): return v.get("when", {}).has("cumprimento"))
+	# em missão o cumprimento não vira pergunta do nada
+	if not missoes_dele(npc, ctx).is_empty():
+		var so := lista.filter(func(v): return v.tipo == "cumprimento")
+		lista = lista if so.is_empty() else so
 	var oi := escolhe(lista, ctx, npc)
 	if m.text == "":
 		m = {"text": "", "next": m.next, "tipo": oi.v.tipo, "sobre": oi.v.get("sobre", [])}
@@ -254,8 +277,11 @@ func _materia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 		return NADA if m.is_empty() else m
 	if not m.is_empty():
 		return m
-	for f in [["socorro", povos.sede], ["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["missao", _m_chamada.bind(true)], ["aviso", heranca.materia], ["aviso", _m_vila], ["aviso", povos.data], ["aviso", povos.cena],
-			["oficio", recados.pede], ["lugar", fluxo.lenda], ["lugar", _m_retoma], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]:
+	var puxa := [["socorro", povos.sede], ["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", _m_largou], ["aviso", recados.cobra], ["aviso", _m_feito], ["missao", _m_testemunho], ["missao", _m_chamada.bind(true)], ["aviso", heranca.materia], ["aviso", _m_vila], ["aviso", povos.data], ["aviso", povos.cena],
+			["oficio", recados.pede], ["lugar", fluxo.lenda], ["lugar", _m_retoma], ["vida", lacos.materia], ["oficio", _m_historia], ["missao", _m_boato], ["vida", _m_depois]]
+	if not missoes_dele(npc, ctx).is_empty():    # só o socorro e o que o jogador lhe deve
+		puxa = [["socorro", _m_ferido], ["missao", _m_promessa], ["aviso", recados.cobra]]
+	for f in puxa:
 		m = f[1].call(npc, ctx) if Relacoes.pode(ctx, f[0]) else {}
 		if str(m.get("text", "")) != "":
 			return m
@@ -512,7 +538,9 @@ func opcoes(npc: VillagerNpc, escritas: Array, conversa: Dictionary) -> Array:
 	if str(fala.tipo).begins_with("pergunta") and not livre:
 		novos = []               # ele perguntou: primeiro se responde
 	var cabem := mini(MENU_MAX, OPCOES_MAX - mini(novos.size(), 2)) - out.size()
-	out += respostas.de(fala, npc, ctx, usados).slice(0, cabem)
+	# em missão, resposta de tabela só quando ele perguntou
+	if str(fala.tipo).begins_with("pergunta") or missoes_dele(npc, ctx).is_empty():
+		out += respostas.de(fala, npc, ctx, usados).slice(0, cabem)
 	if not out.is_empty():      # puxar conversa do nada é só para quando não há outra coisa a dizer
 		novos = novos.filter(func(t): return not bool(t.get("so_vazio", false)))
 	if livre:
@@ -529,8 +557,8 @@ static func sobre_de(t: Dictionary) -> Array:
 func segue(npc: VillagerNpc, conversa: Dictionary, r: Dictionary) -> void:
 	if r.sobre.is_empty():
 		r.sobre = conversa.get("fala", NADA).sobre
-	if r.next.is_empty() and not bool(r.get("end", false)) and not conversa.has("devolveu"):
-		var ctx := mgr.context(npc)
+	var ctx := mgr.context(npc)
+	if r.next.is_empty() and not bool(r.get("end", false)) and not conversa.has("devolveu") and missoes_dele(npc, ctx).is_empty():
 		var d := respostas.devolve(r, npc, ctx) if str(ctx.relation) != "rival" and not ctx.fechado else {}
 		if not d.is_empty():
 			conversa["devolveu"] = true
@@ -569,8 +597,18 @@ func menu(npc: VillagerNpc, conversa := {}) -> Array:
 		out.append(mgr.topics().get_topic("entregar"))
 	out.append_array(recados.menu(npc))
 	var aguenta := paciencia(npc) - int(ctx.fala_curta)
-	out.append_array(heranca.menu(npc, ctx, usados, n < aguenta and str(ctx.relation) != "rival" and not ctx.fechado))
-	if n < aguenta and str(ctx.relation) != "rival":
+	var dele := missoes_dele(npc, ctx)
+	var solto := dele.is_empty()
+	if solto:
+		out.append_array(heranca.menu(npc, ctx, usados, n < aguenta and str(ctx.relation) != "rival" and not ctx.fechado))
+	else:    # quem a missão procura, as dúvidas e o nome: sem gastar paciência
+		if str(ctx.relation) != "rival":
+			out.append_array(_perguntas(npc, ctx, dele))
+			if not ctx.fechado:
+				out.append_array(mgr.person_ask_options(npc).filter(func(t): return dele.any(func(qid): return mgr.ator_de(mgr.def_of(str(t.id).get_slice(":", 1)), qid))))
+		if not (bool(ctx.player_name_known) and bool(ctx.introduced)):
+			out.append(mgr.topics().get_topic("my_name"))
+	if solto and n < aguenta and str(ctx.relation) != "rival":
 		out.append_array(povos.menu(npc, ctx))
 		if Relacoes.pode(ctx, "vida"):
 			out.append_array(lacos.menu(npc, ctx))
@@ -586,12 +624,12 @@ func menu(npc: VillagerNpc, conversa := {}) -> Array:
 		and npc.state.asked_today_n(str(t.id), int(ctx.today)) == 0 and (bool(t.get("por_dia", false)) or not npc.state.asked.has(str(t.id)))))
 	out = out.filter(func(t): return not usados.has(str(t.id)))
 	# sem nada melhor para perguntar, puxa conversa sobre a vila (se ele tiver o que contar)
-	if out.is_empty() and not usados.has("novidade") and n < aguenta and str(ctx.relation) != "rival" and not _novos(npc, ctx, ["fonte", "boato"]).is_empty():
+	if solto and out.is_empty() and not usados.has("novidade") and n < aguenta and str(ctx.relation) != "rival" and not _novos(npc, ctx, ["fonte", "boato"]).is_empty():
 		out = [mgr.topics().get_topic("novidade")]
-	elif out.is_empty() and n < aguenta and str(ctx.relation) != "rival":
+	elif solto and out.is_empty() and n < aguenta and str(ctx.relation) != "rival":
 		out = povos.lado(npc, ctx)
 	# sobrou lugar: o que ele acha dos outros povos, e o que o dele não conta
-	if out.size() < MENU_MAX and n < aguenta and str(ctx.relation) != "rival":
+	if solto and out.size() < MENU_MAX and n < aguenta and str(ctx.relation) != "rival":
 		out.append_array(povos.opina(npc, ctx).filter(func(t): return not usados.has(str(t.id))))
 	# quem sabe responder uma dúvida sempre a mostra: tem vaga guardada antes do corte, logo
 	# depois das missões (na segunda posição ela cabe também no meio da conversa)
@@ -625,7 +663,8 @@ func _convite(npc: VillagerNpc, ctx: Dictionary) -> Array:
 
 # Perguntas sobre o que o jogador sabe: primeiro as dúvidas que ele sabe responder, depois da
 # descoberta mais nova para a mais velha (fato aprendido ou dúvida anotada)
-func _perguntas(npc: VillagerNpc, ctx: Dictionary) -> Array:
+# `das` = missões dele: aí só o que é delas
+func _perguntas(npc: VillagerNpc, ctx: Dictionary, das: Array = []) -> Array:
 	var out: Array = []
 	_sabidas.clear()
 	for a in assuntos:
@@ -635,7 +674,7 @@ func _perguntas(npc: VillagerNpc, ctx: Dictionary) -> Array:
 				continue
 			var falas := mgr.topics().replies(t, ctx)
 			var sabe: bool = a.base.has("intriga") and _sabe(falas[0])
-			if not sabe and not _leigo_pergunta(npc, ctx, a):
+			if not das.is_empty() and not _da_missao(a, das) or not sabe and not _leigo_pergunta(npc, ctx, a):
 				continue
 			if sabe:
 				_sabidas.append(str(t.id))

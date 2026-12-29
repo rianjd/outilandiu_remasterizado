@@ -658,10 +658,10 @@ func vai_levar(fx: Variant, default_qid := "", out := {}) -> Dictionary:
 	return out
 
 func _actor_delta(qid: String, actor: String, key: String, d: int) -> void:
-	var id = state(qid).actors.get(actor)
-	if id == null:
+	var id := actor_id(qid, actor)     # o ligado na conversa ou o fixo ("npc") da missão
+	if id == "":
 		return
-	var s: NpcState = npcs.state(str(id))
+	var s: NpcState = npcs.state(id)
 	if key == "relation":
 		s.relation_to_player += d
 	else:

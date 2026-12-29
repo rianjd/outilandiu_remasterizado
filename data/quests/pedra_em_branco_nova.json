@@ -946,7 +946,7 @@
      ]
     },
     {
-     "text": "A pedra diz quem ele é. Daqui a uns dias a estrada traz alguém que saiba ler.",
+     "text": "A pedra diz quem ele é. Daqui a pouco a estrada traz alguém que saiba ler.",
      "onde": [
       {
        "place": "cova"
@@ -974,7 +974,7 @@
    "watch": [
     {
      "when": {
-      "node_hours_min": 72,
+      "node_hours_min": 16,
       "world_flag": {
        "tadeu_sabe": true
       }
@@ -983,7 +983,7 @@
     },
     {
      "when": {
-      "node_hours_min": 72,
+      "node_hours_min": 16,
       "world_flag": {
        "tadeu_ferido": true
       }
@@ -992,7 +992,7 @@
     },
     {
      "when": {
-      "node_hours_min": 72,
+      "node_hours_min": 16,
       "world_flag": {
        "tadeu_enganado": true
       }
@@ -1001,7 +1001,7 @@
     },
     {
      "when": {
-      "node_hours_min": 72
+      "node_hours_min": 16
      },
      "to": "chega_nome"
     }
@@ -1374,7 +1374,7 @@
      ]
     },
     {
-     "text": "O nome na pedra não é o dele. Daqui a uns dias alguém passa e lê.",
+     "text": "O nome na pedra não é o dele. Daqui a pouco alguém passa e lê.",
      "onde": [
       {
        "place": "cova"
@@ -1402,7 +1402,7 @@
    "watch": [
     {
      "when": {
-      "node_hours_min": 72
+      "node_hours_min": 16
      },
      "to": "chega_inventado"
     }
@@ -1685,7 +1685,7 @@
      ]
     },
     {
-     "text": "A pedra ficou lisa. Daqui a uns dias alguém passa e pergunta.",
+     "text": "A pedra ficou lisa. Daqui a pouco alguém passa e pergunta.",
      "onde": [
       {
        "place": "cova"
@@ -1713,7 +1713,7 @@
    "watch": [
     {
      "when": {
-      "node_hours_min": 72
+      "node_hours_min": 16
      },
      "to": "chega_lisa"
     }

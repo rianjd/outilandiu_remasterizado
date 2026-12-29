@@ -2,7 +2,7 @@
 """Objetos soltos no chão, como peça de cenário: deitados, 1 px de arte = 1 px do mundo, sem contorno, com sombra de contato.
   folha, carta, caderno   mapa de pixels à mão (10 a 13 px), nos tons do pack (rampas de pack_modelos), pelos ícones papel, carta e livro
   coberta                 a mesma peça com a beirada comida: ali aparece o chão de verdade, seja qual for
-  trouxa                  ícone do inventário sem contorno, na rampa do pack; caneca: a caneca_tadeu de cova_acampamento
+  trouxa                  mapa de pixels à mão: pano amarrado em nó, na rampa de pano do pack; caneca: a caneca_tadeu de cova_acampamento
   tábua                   recorte do assoalho de Ravendell (images/interior/cascas.png)
   itens caídos            todo ícone de item (images/items/icons, equip e os que ItemConfig apontar) por um tratamento só (item()) -> images/world/chao/itens/
 A base de cada PNG (última linha do objeto, sem contar a sombra) fica SOBRA px acima do fim da imagem.
@@ -30,6 +30,8 @@ COR = {k: [tuple(int(c) for c in t[:3]) for t in v] for k, v in M.RAMPAS.items()
 TINTA = {**{str(n): COR["talo"][n] for n in range(6)},
          "t": COR["gravetos"][3], "a": COR["couro_escuro"][1], "b": COR["couro_escuro"][2], "c": COR["couro_escuro"][3], "d": COR["couro_escuro"][4],
          "e": COR["couro_escuro"][0], "v": COR["vinho"][2], "w": COR["vinho"][3], "f": COR["gravetos"][2]}
+
+PANO = {str(n): t for n, t in enumerate(COR["oxido"])}
 
 PECAS = {
     "folha": ["....44444444.",
@@ -92,25 +94,48 @@ COBERTA = {"folha": [".............",
                      "###.#....#...",
                      "#####.#.##...",
                      "#########...."],
-           "caderno": [".............",
-                       ".............",
-                       ".............",
-                       ".............",
+           "caderno": ["...........##",
                        "............#",
                        ".............",
-                       ".#..........#",
-                       ".##......#..#",
-                       ".####...###..",
-                       ".######.####."]}
+                       ".............",
+                       ".............",
+                       "..#..........",
+                       ".##..........",
+                       ".####........",
+                       ".####.#......",
+                       ".######......"]}
+TROUXA = ["......44...55...",                                                  # as pontas do nó, o nó e o pano em gomos
+          "......344.554...",
+          ".......23342....",
+          ".....44.12.33...",
+          "...4443213223...",
+          "..444432313222..",
+          ".44443324332221.",
+          ".44433233433221.",
+          ".43433233332211.",
+          ".33332332322211.",
+          "..322223222111..",
+          "....1111110....."]
 
 
-def pinta(linhas):
+def pinta(linhas, tinta=TINTA):
     q = V.novo(max(map(len, linhas)), len(linhas))
     for y, l in enumerate(linhas):
         for x, c in enumerate(l):
             if c != ".":
-                q[y, x] = (*TINTA[c], 255)
+                q[y, x] = (*tinta[c], 255)
     return q
+
+
+def enterrada(q, mapa):
+    """meio coberta: a terra fecha por cima da peça sem sombra na divisa, e os grãos soltos deixam ver o chão"""
+    f = np.array([[c == "#" for c in l] for l in mapa])
+    T, S = com_sombra(coberta(q, mapa)), com_sombra(q)
+    h, w = f.shape
+    T[:h, :w][f] = 0
+    T[(S[..., 3] > 0) & (S[..., 3] < 255) & (np.arange(S.shape[1]) < np.nonzero(f[-1])[0].max() + 2)[None]] = 0      # sem sombra onde está enterrada
+    T[(T[..., 3] > 0) & (T[..., 3] < 255) & (S[..., 3] == 255)] = 0
+    return T
 
 
 def com_sombra(q, alto=1, lado=1):
@@ -302,8 +327,8 @@ def main(previas=None):
         q = pinta(linhas)
         grava(nome, com_sombra(q))
         if nome in COBERTA:
-            grava(nome + {"folha": "_coberta"}.get(nome, "_coberto"), com_sombra(coberta(q, COBERTA[nome])))
-    grava("trouxa", item(np.array(Image.open(os.path.join(ROOT, "images/items/icons/trouxa.png")).convert("RGBA")), 16))
+            grava(*{"folha": ("folha_coberta", com_sombra(coberta(q, COBERTA[nome])))}.get(nome, (nome + "_coberto", enterrada(q, COBERTA[nome]))))
+    grava("trouxa", com_sombra(pinta(TROUXA, PANO), 2, 2))
     j = K.json.load(open(os.path.join(K.R.PACK, "cova_acampamento.json")))
     r = next(v for v in j["variants"] if v["id"] == "caneca_tadeu")["rect"]
     grava("caneca", np.array(Image.open(os.path.join(K.R.PACK, "cova_acampamento.png")).convert("RGBA").crop((r[0], r[1], r[0] + r[2], r[1] + r[3]))))

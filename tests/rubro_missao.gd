@@ -9,36 +9,54 @@ const Q := "visita_come_primeiro"
 const OSSEL := "sangue_visita_ossel"
 const TORAK := "sangue_lider"
 const ASHEN := "sangue_innkeeper_07_ashen"
-const FINAIS := {
-	"dizer_na_roda": ["nome_dito", "rubro_nome_dito"],
-	"queimar_recado": ["queimado", "rubro_recado_queimado"],
+const SAFA := "sangue_villager_04_safa"
+const LOBATO := "sangue_guard_16_lobato"
+const PORQUE := ["abrir_couro", SAFA + ":q_rubro_safa_tira"]
+const CEIA := ["contar_nos", OSSEL + ":q_rubro_ossel_no"]
+# Os dez finais, do nó "nome" em diante. passo: id = ponto no mundo; "quem:tópico" = conversa;
+# número = dias dormidos. ganha: confiança por quem; lembra: quem tem o que dizer depois
+var FINAIS := {
+	"duas_rodas": {"passos": ["dizer_na_roda", 4], "flag": "rubro_duas_rodas",
+		"lembra": {TORAK: "q_rubro_mem_torak_nome"}},      # acaba na virada do dia: o velho já saiu
+	"prato_do_filho": {"passos": ["dizer_na_roda", "prato_lobato"], "flag": "rubro_prato_do_filho",
+		"ganha": {LOBATO: 10}, "lembra": {LOBATO: "q_rubro_mem_prato_lobato", SAFA: "q_rubro_mem_prato_safa"}},
+	"roda_emendada": {"passos": PORQUE + ["dizer_na_roda", LOBATO + ":q_rubro_lobato_motivo"], "flag": "rubro_roda_junta",
+		"ganha": {LOBATO: 10}, "lembra": {TORAK: "q_rubro_mem_junta_torak", LOBATO: "q_rubro_mem_junta_lobato"}},
+	"culpa_de_pena": {"passos": ["queimar_recado", 3, "prato_noivo"], "flag": "rubro_noivado_feito",
+		"lembra": {TORAK: "q_rubro_mem_torak_fogo", LOBATO: "q_rubro_mem_noivado_lobato"}},
+	"segredo_guardado": {"passos": PORQUE + ["queimar_recado", SAFA + ":q_rubro_safa_queimei"], "flag": "rubro_segredo_guardado",
+		"ganha": {SAFA: 15}, "lembra": {SAFA: "q_rubro_mem_guardado_safa", LOBATO: "q_rubro_mem_guardado_lobato"}},
+	"o_preco": {"passos": PORQUE + ["dizer_porque", 4], "flag": "rubro_lanca_lobato",
+		"lembra": {TORAK: "q_rubro_mem_preco_torak", SAFA: "q_rubro_mem_preco_safa"}},
+	"tigela_de_hurko": {"passos": PORQUE + ["dizer_porque", "tigela_hurko"], "flag": "rubro_tigela_hurko",
+		"ganha": {SAFA: 10, LOBATO: 10}, "lembra": {"sangue_villager_08_mika": "q_rubro_mem_tigela_mika"}},
+	"visita_fala_antes": {"passos": PORQUE + CEIA + ["dizer_tudo", 2], "flag": "rubro_fala_antes",
+		"lembra": {TORAK: "q_rubro_mem_fala_torak"}},      # idem: dormindo, o velho vai no dia em que acaba
+	"filho_sabe": {"passos": [LOBATO + ":q_rubro_lobato_papel", SAFA + ":q_rubro_safa_filho"], "flag": "rubro_filho_sabe",
+		"ganha": {LOBATO: 15, SAFA: 10}, "lembra": {LOBATO: "q_rubro_mem_sabe_lobato", SAFA: "q_rubro_mem_sabe_safa"}},
+	"filho_so": {"passos": [LOBATO + ":q_rubro_lobato_papel", 3], "flag": "rubro_filho_so",
+		"lembra": {LOBATO: "q_rubro_mem_so_lobato", SAFA: "q_rubro_mem_so_safa"}},
 }
-const PECAS := ["roda_fogo", "roda_partida", "tronco_pele", "toco", "toco_tombado", "pele_chao", "tigela_virada", "lanca_hurko", "suporte_vazio"]
+const PECAS := ["roda_fogo", "roda_partida", "tronco_pele", "toco", "toco_tombado", "pele_chao", "tigela_virada", "lanca_hurko", "suporte_vazio", "lanca_aberta", "tigela_cheia", "canto_pele", "canto_toco"]
 const INTEIRA := ["lanca_hurko", "pele_chao", "roda_fogo", "toco", "tronco_pele"]
 var world: Node
 var player: Node2D
 var ok := 0
 var fail := 0
+var sem_mapa := {}      # nó (e fatos sabidos) em que o mapa ficaria vazio
 
 func _ready() -> void:
 	if not Array(OS.get_cmdline_user_args()).any(func(a): return a.begins_with("--saves-dir=")):
 		push_error("Rode com -- --saves-dir=<pasta>")
 		get_tree().quit(1)
 		return
-	QuestDB.reload_all(true, ["res://tests/missoes/"])
 	GameData.current_slot = 0
 	await _mundo()
-	await _roda_e_visita()
-	for i in FINAIS:
-		await _final(i)
-	await _conversa("q_rubro_torak_dizer", TORAK, "dizer_na_roda", {TORAK: "q_rubro_mem_torak_nome", OSSEL: "q_rubro_mem_ossel_nome"})
-	await _conversa("q_rubro_ossel_queimar", OSSEL, "queimar_recado", {TORAK: "q_rubro_mem_torak_fogo", OSSEL: "q_rubro_mem_ossel_fogo"})
-	await _conversa("q_rubro_ashen_queimar", ASHEN, "queimar_recado", {ASHEN: "q_rubro_mem_ashen_fogo"})
-	await _ossel_morto()
-	await _torak_morto()
-	await _saves()
-	await _virar_dia()
-	await _duas_visitas()
+	var qual := OS.get_environment("QUAL")      # só estas partes (nomes das funções, com vírgula)
+	for p in ["roda_e_visita", "finais", "outros_caminhos", "safa_e_o_velho", "bate_no_velho", "dicas", "ossel_morto", "torak_morto", "saves", "virar_dia", "duas_visitas"]:
+		if qual == "" or p in qual.split(","):
+			await call("_" + p)
+	_check("em todo passo o mapa mostra aonde ir", sem_mapa.is_empty(), sem_mapa.keys())
 	print("RUBRO ", ok, " OK ", fail, " FAIL")
 	get_tree().quit(1 if fail else 0)
 
@@ -115,7 +133,7 @@ func zera() -> void:
 			GameData.world_actors.erase(id)
 			world.npc_manager.remove_world_actor(id)
 	# cada caso começa com todos vivos
-	for id in [OSSEL, TORAK, ASHEN]:
+	for id in [OSSEL, TORAK, ASHEN, SAFA, LOBATO]:
 		var st: NpcState = world.npc_manager.state(id)
 		st.alive = true
 		st.health = 1.0
@@ -165,6 +183,7 @@ func _ate_nome() -> void:
 	player.collect_item(QuestDB.item_id("CARNE_ASSADA"), 1)
 	await _faz("por_carne")
 	await _faz("abrir_recado")
+	_olha_mapa()
 
 func _roda_e_visita() -> void:
 	await _vai(roda() + Vector2(0, 250))
@@ -192,6 +211,9 @@ func _roda_e_visita() -> void:
 			if str(world.biome_at(p)) != "redland" or not world.is_walkable(p):
 				presos.append([dx, dy, world.biome_at(p)])
 	_check("o chão da roda é terra, sem rua nem casa", presos.is_empty(), presos)
+	var sv: Vector2 = WorldPlaces.pontos("sangue")[0]
+	var ocupados := [Vector2(-112, 150), Vector2(-78, 158), Vector2(-112, 138), Vector2(-24, 148), Vector2(92, 92), Vector2(72, 142)].filter(func(q): return not world.is_walkable(sv + q) or str(world.biome_at(sv + q)) != "redland")
+	_check("o canto e os pontos novos são chão livre", ocupados.is_empty(), ocupados)
 	var alvo := Vector2i(((roda() + Vector2(-60, 40)) / 16.0).floor())
 	var fila := [Vector2i((WorldPlaces.pontos("sangue")[0] / 16.0).floor())]
 	var visto := {fila[0]: true}
@@ -206,43 +228,174 @@ func _roda_e_visita() -> void:
 				fila.append(b)
 	_check("dá para chegar a pé desde a praça", visto.has(alvo), visto.size())
 
-func _final(como: String) -> void:
-	var f: Array = FINAIS[como]
-	await _comeca()
-	_check(como + ": chegar começa a missão, sem ter ouvido o boato", estado() == "active" and no() == "panela", [estado(), no()])
-	_check(como + ": o prato", await _faz("servir_prato") and no() == "fome", no())
-	_check(como + ": sem carne nada anda", _ponto("por_carne") != null and no() == "fome")
-	player.collect_item(QuestDB.item_id("CARNE_ASSADA"), 1)
-	_check(como + ": a carne leva à tigela", await _faz("por_carne") and no() == "tigela", no())
-	_check(como + ": tigela virada aparece", "tigela_virada" in pecas(), pecas())
-	_check(como + ": o recado leva ao nome", await _faz("abrir_recado") and no() == "nome", no())
-	_check(como + ": o ponto termina a missão", await _faz(como) and estado() == "done" and str(GameData.quests[Q].ending) == f[0], [estado(), no()])
-	_check(como + ": world_flag " + f[1], bool(GameData.world_flags.get(f[1], false)), GameData.world_flags.keys())
-	_confere_pecas(como, como)
-	_check(como + ": no mesmo dia Ossel continua ali", presente())
+func _dias(n: int) -> void:
+	for i in n:
+		world.day_night.advance_to_hour(8.0)
+		await _pausa(1.5)
 
-func _confere_pecas(caso: String, como: String) -> void:
-	var p := pecas()
-	if como == "dizer_na_roda":
-		_check(caso + ": roda partida e suporte vazio", "roda_partida" in p and "suporte_vazio" in p and not "roda_fogo" in p and not "lanca_hurko" in p, p)
-	else:
-		_check(caso + ": roda inteira e lança no lugar", "roda_fogo" in p and "lanca_hurko" in p and not "roda_partida" in p, p)
-	_check(caso + ": a tigela fica", "tigela_virada" in p, p)
-
-# Terminar falando com alguém, e a cidade lembrar
-func _conversa(topico: String, quem: String, como: String, lembra: Dictionary) -> void:
-	var f: Array = FINAIS[como]
-	var mgr: NpcManager = world.npc_manager
-	await _ate_nome()
+# Falar como o jogador: o tópico tem de estar no menu
+func _fala(quem: String, topico: String) -> bool:
 	var n := _morador(quem)
-	_check(topico + ": o tópico aparece", topico in _menu(n), _menu(n))
-	mgr.run_topic(n, topico)
+	await _pausa(0.3)
+	if not topico in _menu(n):
+		return false
+	world.npc_manager.run_topic(n, topico)
 	await _pausa(1.0)
-	_check(topico + ": a conversa termina a missão", estado() == "done" and str(GameData.quests[Q].ending) == f[0], [estado(), no()])
-	_confere_pecas(topico, como)
-	for id in lembra:
+	return true
+
+func _passos(caso: String, lista: Array) -> void:
+	for p in lista:
+		if p is int:
+			for i in p:      # acabada a missão, mais um dia manda o velho embora
+				if estado() == "active":
+					await _dias(1)
+			continue
+		var par := str(p).split(":")
+		var foi: bool = await _faz(par[0]) if par.size() == 1 else await _fala(par[0], par[1])
+		_check("%s: %s" % [caso, p], foi, [estado(), no()])
+		_olha_mapa()
+
+func _olha_mapa() -> void:
+	if estado() == "active" and world.quests.search_areas(Q).is_empty():
+		sem_mapa[no() + " " + str(GameData.knows.keys())] = true
+
+func _final(como: String) -> void:
+	var f: Dictionary = FINAIS[como]
+	await _ate_nome()
+	var antes := {}
+	for id in f.get("ganha", {}):
+		var st: NpcState = world.npc_manager.state(id)
+		st.trust = 20
+		world.npc_manager.commit(st)
+		antes[id] = 20
+	for p in f.passos:
+		await _passos(como, [p])
+		# _morador dá confiança para a conversa acontecer: a conta começa dali
+		if p is String and ":" in p and estado() == "active":
+			for id in antes:
+				antes[id] = world.npc_manager.state(id).trust
+	_check(como + ": termina neste final", estado() == "done" and str(GameData.quests[Q].get("ending", "")) == como, [estado(), no()])
+	_check(como + ": world_flag " + f.flag, bool(GameData.world_flags.get(f.flag, false)), GameData.world_flags.keys())
+	for id in antes:
+		var t: int = world.npc_manager.state(id).trust
+		_check("%s: %s confia mais" % [como, id], t >= mini(100, int(antes[id]) + int(f.ganha[id])), [antes[id], t])
+	_confere_pecas(como)
+	for id in f.lembra:
 		var m := _menu(_morador(id))
-		_check("%s: %s lembra" % [topico, id], lembra[id] in m, m)
+		_check("%s: %s lembra" % [como, id], f.lembra[id] in m, m)
+
+func _confere_pecas(caso: String) -> void:
+	var fl: Dictionary = GameData.world_flags
+	var p := pecas()
+	var partida := fl.has("rubro_nome_dito") and not fl.has("rubro_roda_junta")
+	_check(caso + ": roda " + ("partida" if partida else "inteira"), ("roda_partida" if partida else "roda_fogo") in p and not ("roda_fogo" if partida else "roda_partida") in p, p)
+	var levou := fl.has("rubro_nome_dito") or fl.has("rubro_lanca_lobato")
+	_check(caso + ": a lança " + ("saiu" if levou else "fica"), ("suporte_vazio" in p) == levou and (levou or "lanca_hurko" in p or "lanca_aberta" in p), p)
+	var canto := partida and not fl.has("rubro_prato_do_filho")
+	_check(caso + ": o canto do Lobato", ("canto_pele" in p) == canto and ("canto_toco" in p) == canto, p)
+	_check(caso + ": a tigela a mais", ("tigela_cheia" in p) == fl.has("rubro_tigela_hurko"), p)
+	_check(caso + ": a tigela virada fica", "tigela_virada" in p, p)
+
+func _finais() -> void:
+	for i in FINAIS:
+		await _final(i)
+
+# Os outros jeitos de chegar aos mesmos finais, e a fila de quem não decide
+func _outros_caminhos() -> void:
+	await _ate_nome()
+	await _passos("queimou e esperou", ["queimar_recado", 5])
+	_check("queimou e esperou: culpa de pena", str(GameData.quests[Q].get("ending", "")) == "culpa_de_pena", [estado(), no()])
+	await _ate_nome()
+	await _passos("papel com o filho", PORQUE + [LOBATO + ":q_rubro_lobato_papel", LOBATO + ":q_rubro_lobato_com_papel"])
+	_check("papel e porquê pela sua boca: o filho diz", str(GameData.quests[Q].get("ending", "")) == "filho_sabe", [estado(), no()])
+	await _ate_nome()
+	await _passos("calou", [6])
+	_check("cinco dias com o papel: o velho diz o nome", no() == "nome_dito", [estado(), no()])
+	await _ate_nome()
+	await _passos("ashen", [ASHEN + ":q_rubro_ashen_queimar"])
+	_check("queimar no fogo da Ashen", no() == "queimado", [estado(), no()])
+	await _ate_nome()
+	await _passos("torak", [TORAK + ":q_rubro_torak_dizer"])
+	_check("dizer ao Torak", no() == "nome_dito", [estado(), no()])
+	var mv := _menu(_morador(OSSEL))
+	_check("com a roda partida o velho ainda responde", "q_rubro_mem_ossel_nome" in mv, mv)
+	# de meio-dia, o filho come no canto dele (vem andando de fora da tela: o caminho pode ficar fechado por uns segundos)
+	await _hora(12.0)
+	await _vai(roda() + Vector2(-60, 140))
+	var canto: Vector2 = WorldPlaces.pontos("sangue")[0] + Vector2(-112, 150)
+	var mgr: NpcManager = world.npc_manager
+	var chegou := func(): return is_instance_valid(mgr.npcs.get(LOBATO)) and mgr.npcs[LOBATO].global_position.distance_to(canto) < 24.0
+	for s in 45:
+		if chegou.call():
+			break
+		await _pausa(1.0)
+	_check("o Lobato come no canto", chegou.call(), [canto, mgr.npcs.size(), mgr.state(LOBATO).flags, mgr.spawn_target(mgr.def_of(LOBATO), 12.0)])
+	world.day_night.freeze_hour = -1.0
+
+func _safa_e_o_velho() -> void:
+	await _ate_nome()
+	await _hora(12.0)
+	await _vai(roda() + Vector2(240, 30))      # atrás dela, além de onde nota de costas (115)
+	var mgr: NpcManager = world.npc_manager
+	var bloco: Dictionary = world.quests.schedule_block(SAFA, 12.0)
+	_check("ao meio-dia a agenda leva a Safa ao velho", bloco.has("points") and bloco.points[0].distance_to(mgr.def_of(OSSEL).assento) <= 90.0, [bloco, mgr.def_of(OSSEL).assento])
+	var s := mgr.force_spawn(mgr.def_of(SAFA), bloco.points[0])      # já chegada
+	await _pausa(2.0)
+	var o = mgr.npcs.get(OSSEL)
+	_check("o velho está sentado no chão, na folha dele", o.sprite.animation.begins_with("sit_") and o.def.folha_assento == "ossel_sentado" and o.sprite.sprite_frames == SpriteLibrary.load_character("ossel_sentado").frames, o.sprite.animation)
+	# ela vigia (look_around, como as outras conversas escondidas): aqui o jogador não é notado
+	s.state.flags.erase("spotted_block")
+	player.global_position = s.global_position + Vector2(135, 0)
+	var baloes := {}
+	for i in 240:
+		s.notice = 0.0
+		if is_instance_valid(s) and s.bubble.visible:
+			baloes[SAFA] = true
+		if o.bubble.visible:
+			baloes[OSSEL] = true
+		if GameData.knows.has("rubro_preco_do_menino"):
+			break
+		await _pausa(0.5)
+	_check("de longe, balão nos dois", baloes.size() == 2, baloes.keys())
+	_check("a conversa ouvida ensina o porquê", GameData.knows.has("rubro_preco_do_menino") and "safa_e_o_velho" in GameData.quests[Q].get("heard", []), [GameData.knows.keys(), GameData.quests[Q].get("heard"), world.quests._convo_run, s.talking, o.talking, s._path.size(), o._path.size(), s.global_position.distance_to(o.global_position), world.npc_manager.spotted_in_block(s), world.npc_manager.spotted_in_block(o), world.day_night.hour, player.global_position.distance_to(o.global_position), s.inside])
+	_check("sentado também falando e olhando", o.sprite.animation.begins_with("sit_"), o.sprite.animation)
+	# de perto ela percebe, avisa e cala pelo resto do horário
+	player.global_position = o.global_position + Vector2(0, 20)
+	await _pausa(20.0)
+	_check("chegando perto, ela percebe", mgr.spotted_in_block(s), s.direction)
+	_check("e a conversa para", int(world.quests._convo_run.get(Q + ":safa_e_o_velho", {}).get("i", 0)) == 0)
+	world.day_night.freeze_hour = -1.0
+
+# Em qualquer etapa, saiba o que souber (a ordem das conversas não importa), o diário tem a
+# dica e o mapa tem aonde ir
+func _dicas() -> void:
+	await _ate_nome()
+	var fatos := ["rubro_tira_no_punho", "rubro_preco_do_menino", "rubro_nos_do_velho", "rubro_ceia_do_recado"]
+	var vazias := []
+	var q := QuestDB.get_quest(Q)
+	for nid in q.nodes:
+		if q.nodes[nid].has("end"):
+			continue
+		GameData.quests[Q].interacts = []      # como quem chega à etapa: nada usado ainda
+		world.quests.goto(Q, nid)
+		for mascara in 16:
+			GameData.knows.clear()
+			for i in 4:
+				if mascara & (1 << i):
+					GameData.knows[fatos[i]] = {"day": 1, "from": "", "vida": GameData.life}
+			if world.quests.pensamento(Q, q.nodes[nid]) == "" or world.quests.search_areas(Q).is_empty():
+				vazias.append([nid, mascara])
+	_check("toda etapa, em qualquer ordem, tem dica e lugar", vazias.is_empty(), vazias)
+
+func _bate_no_velho() -> void:
+	await _ate_nome()
+	var o := _morador(OSSEL)
+	o.take_hit(1.0, player)
+	await _pausa(2.5)
+	_check("bater no velho: ele sai, vivo", bool(GameData.world_flags.get("rubro_velho_apanhou", false)) and not presente() and world.npc_manager.is_alive(OSSEL) and not na_roda(), GameData.world_flags.keys())
+	var m := _menu(_morador(TORAK))
+	_check("bater no velho: o Torak cobra", "q_rubro_mem_apanhou_torak" in m, m)
+	_check("bater no velho: ainda dá para terminar", await _faz("queimar_recado") and no() == "queimado", [estado(), no()])
 
 func _ossel_morto() -> void:
 	await _comeca()
@@ -256,7 +409,9 @@ func _ossel_morto() -> void:
 	world.day_night.advance_to_hour(8.0)
 	await _pausa(2.5)
 	_check("Ossel morto: não volta no dia seguinte", not presente() and not na_roda() and not GameData.world_actors.has(OSSEL))
-	_check("Ossel morto: dá para terminar", await _faz("abrir_recado") and await _faz("queimar_recado") and estado() == "done", [estado(), no()])
+	_check("Ossel morto: dá para terminar", await _faz("abrir_recado") and await _faz("queimar_recado") and no() == "queimado", [estado(), no()])
+	await _dias(5)
+	_check("Ossel morto: acaba", estado() == "done", [estado(), no()])
 	zera()
 	world.npc_manager.die(OSSEL, "teste")
 	await _vai(roda() + Vector2(0, 30))
@@ -273,7 +428,7 @@ func _torak_morto() -> void:
 	player.collect_item(QuestDB.item_id("CARNE_ASSADA"), 1)
 	await _faz("por_carne")
 	await _faz("abrir_recado")
-	_check("Torak morto: termina dizendo na roda", await _faz("dizer_na_roda") and estado() == "done", [estado(), no()])
+	_check("Torak morto: dá para dizer na roda", await _faz("dizer_na_roda") and await _faz("prato_lobato") and estado() == "done", [estado(), no()])
 
 func _recarrega(antigo := false) -> void:
 	SaveManager.save_game(player)
@@ -286,18 +441,27 @@ func _recarrega(antigo := false) -> void:
 		GameData.world_actors.clear()
 		GameData.world_flags.clear()
 		GameData.npc_states.erase(OSSEL)
+		GameData.knows.clear()
 		GameData.quests.erase(Q)
 	await _mundo()
 
 func _saves() -> void:
 	await _ate_nome()
+	await _passos("save", ["abrir_couro"])
 	await _recarrega()
 	await _pausa(2.0)
-	_check("save no meio: nó, pontos, tigela e Ossel voltam", estado() == "active" and no() == "nome" and _ponto("dizer_na_roda") != null and "tigela_virada" in pecas() and presente() and na_roda(), [estado(), no(), pecas()])
+	_check("save no meio: nó, pontos, tigela, punho aberto e Ossel voltam", estado() == "active" and no() == "nome" and _ponto("dizer_na_roda") != null and GameData.knows.has("rubro_tira_no_punho") and "tigela_virada" in pecas() and "lanca_aberta" in pecas() and presente() and na_roda(), [estado(), no(), pecas()])
 	_check("depois de carregar há um Ossel só", world.npc_manager.villages.sangue.npcs.filter(func(x): return x.id == OSSEL).size() == 1)
-	_check("save no meio: termina depois de carregar", await _faz("dizer_na_roda") and estado() == "done", [estado(), no()])
+	await _vai(roda() + Vector2(-60, 48))
+	var o = world.npc_manager.npcs.get(OSSEL)
+	_check("depois de carregar ele continua sentado", is_instance_valid(o) and o.sprite.animation.begins_with("sit_"), o.sprite.animation if is_instance_valid(o) else null)
+	await _passos("save", [SAFA + ":q_rubro_safa_tira", "dizer_na_roda"])
 	await _recarrega()
-	_check("save depois do fim: roda partida", estado() == "done" and "roda_partida" in pecas(), [estado(), pecas()])
+	await _pausa(2.0)
+	_check("save na roda partida: nó e canto voltam", no() == "nome_dito" and _ponto("prato_lobato") != null and "canto_pele" in pecas(), [no(), pecas()])
+	await _passos("save", [LOBATO + ":q_rubro_lobato_motivo"])
+	await _recarrega()
+	_check("save depois do fim: roda emendada", estado() == "done" and "roda_fogo" in pecas() and "suporte_vazio" in pecas(), [estado(), pecas()])
 	await _recarrega(true)
 	await _vai(roda() + Vector2(0, 200))
 	_check("save antigo: Ossel chega sozinho", presente() and na_roda() and pecas() == INTEIRA, [presente(), na_roda(), pecas()])
@@ -313,8 +477,7 @@ func _virar_dia() -> void:
 	await _faz("por_carne")
 	await _faz("abrir_recado")
 	await _faz("queimar_recado")
-	world.day_night.advance_to_hour(8.0)
-	await _pausa(2.5)
+	await _dias(6)
 	_check("acabada a missão, no dia seguinte ele foi embora", not GameData.world_actors.has(OSSEL) and world.npc_manager.def_of(OSSEL) == null and not na_roda())
 
 # O mesmo mecanismo com duas pessoas e "when" (é o que outra missão vai usar)

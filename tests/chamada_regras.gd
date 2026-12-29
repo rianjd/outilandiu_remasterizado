@@ -12,6 +12,8 @@ var mgr: NpcManager
 var ok := 0
 var fail := 0
 
+var no_mundo := {}
+
 func _ready() -> void:
 	if not Array(OS.get_cmdline_user_args()).any(func(a): return a.begins_with("--saves-dir=")):
 		push_error("Rode com -- --saves-dir=<pasta>")
@@ -21,6 +23,11 @@ func _ready() -> void:
 	await _mundo()
 	await _cidade("ravendell", "pedra_em_branco_nova", "cova_falada")
 	await _cidade("brasa", "sombras_mina", "luz_morro")
+	await _em_missao("ravendell", "pedra_em_branco_nova", ["cova", "nome", "espera_lisa"])
+	await _em_missao("brasa", "sombras_mina", ["ouvir_brida", "investigar_mina"])
+	no_mundo = {"velho_na_roda": true}     # o que o WorldDirector liga sozinho com o velho na roda
+	await _cidade("sangue", "visita_come_primeiro", "visita_de_pena")
+	await _em_missao("sangue", "visita_come_primeiro", ["nome", "nome_dito"])
 	print("CHAMADA ", ok, " OK ", fail, " FAIL")
 	get_tree().quit(1 if fail else 0)
 
@@ -57,6 +64,7 @@ func _vai(p: Vector2, s := 1.5) -> void:
 func _novo(cidade: String) -> void:
 	GameData.new_game(0, "Teste", "human", cidade)
 	mgr.states.clear()
+	GameData.world_flags.merge(no_mundo)
 	for n in mgr.npcs.values().filter(is_instance_valid):
 		n.state = mgr.state(n.def.id)
 
@@ -139,7 +147,7 @@ func _cidade(cidade: String, qid: String, anotacao: String) -> void:
 	_check("%s: e as outras viram acaso (só parte da gente)" % cidade, acaso < gente.size() / 2, [acaso, gente.size()])
 
 	# visitante: não é forçado
-	_novo("brasa" if cidade == "ravendell" else "ravendell")
+	_novo("brasa" if cidade != "brasa" else "ravendell")
 	var forcados: Array = gente.filter(func(n): return not mgr.flow._m_chamada(n, mgr.context(n)).is_empty())
 	var comuns: Array = gente.filter(func(n): return not c.falas.any(func(f): return f.has("quem") and DialogueRules.check(f.quem, mgr.context(n))) \
 		and not mgr.flow._m_chamada(n, mgr.context(n), true).is_empty())
@@ -175,3 +183,90 @@ func _xicara(gente: Array, qid: String) -> void:
 			if "vazia" in t or "morna" in t:
 				erradas.append([no, n.def.id, t])
 	_check("cova aberta: nenhuma fala da xícara conta o que ainda não houve", erradas.is_empty(), erradas)
+
+# ─── Em missão a conversa fica na missão ─────────────────────────────────────
+
+# Três trocas como as do jogo, com gente já conhecida (que teria de tudo para contar).
+# Volta {"abre": tipo da 1ª fala, "ops": tudo o que apareceu, "fora": o que não é da missão}
+func _prosa(n: VillagerNpc, qid: String) -> Dictionary:
+	n.state.talk_days = 6
+	n.state.relation_to_player = 8
+	var r: Dictionary = mgr.flow.abre(n)
+	mgr.on_talked(n)
+	var conversa := {"fala": r, "usados": {}, "assuntos": 1}
+	var out := {"abre": str(r.tipo), "ops": [], "fora": []}
+	for volta in 3:
+		var ops: Array = mgr.options_for(n, r.next, conversa)
+		for t in ops:
+			out.ops.append(str(t.id))
+			if not _da_vez(n, t, qid, r, conversa.fala):
+				out.fora.append(str(t.id))
+		var novas := ops.filter(func(t): return not bool(t.get("service", false)) and not conversa.usados.has(str(t.id)))
+		if novas.is_empty():
+			break
+		conversa.usados[str(novas[0].id)] = true
+		r = mgr.run_topic(n, str(novas[0].id))
+		mgr.flow.segue(n, conversa, r)
+		if conversa.has("devolveu"):
+			out.fora.append("devolveu: " + str(r.text))
+		if bool(r.get("end", false)):
+			break
+	return out
+
+# O que a regra deixa: missão, o que se deve, o nome, o serviço, a lei da vila, o que a fala
+# pede em resposta, quem a missão procura e a dúvida que é dela
+func _da_vez(n: VillagerNpc, t: Dictionary, qid: String, r: Dictionary, fala: Dictionary) -> bool:
+	var id := str(t.id)
+	if t.has("quest_id") or bool(t.get("service", false)) or id in ["my_name", "entregar", "comprar_mapa", "rival_apology"] \
+			or id.begins_with("leader_") or id.begins_with("recado") \
+			or mgr.topics().follow(mgr.context(n), r.next).any(func(x): return x.id == id) \
+			or (id.begins_with("t:") and str(fala.tipo).begins_with("pergunta")):
+		return true
+	if id.begins_with("ask_about:"):
+		return mgr.ator_de(mgr.def_of(id.get_slice(":", 1)), qid)
+	return mgr.flow.assuntos.any(func(a): return id.begins_with("f:%s:" % a.id) \
+		and mgr.flow._da_missao(a, [qid]))
+
+func _em_missao(cidade: String, qid: String, nos: Array) -> void:
+	_novo(cidade)
+	await _vai(GameData.start_position(cidade), 3.0)
+	var gente := _moradores(cidade)
+	var atores: Array = QuestDB.get_quest(qid).actors.values().map(func(a): return str(a.get("npc", "")))
+	var deles := gente.filter(func(n): return n.def.id in atores)
+	var fora := {}
+	var fechou: Array = []
+	for no in nos:
+		for n in deles:
+			_novo(cidade)
+			mgr.quests.start(qid, null, no, {"silent": true})
+			for vez in 3:
+				var p := _prosa(n, qid)
+				if not p.fora.is_empty() or not p.abre in ["cumprimento", "pedido"]:
+					fora["%s/%s/%d" % [no, n.def.id, vez]] = [p.abre, p.fora]
+			if mgr.flow.missoes_dele(n, mgr.context(n)).is_empty():
+				fechou.append(n.def.id)
+	_check("%s: os %d atores são tidos por em missão" % [qid, deles.size()], deles.size() >= 3 and fechou.is_empty(), [deles.size(), fechou])
+	_check("%s: ator em missão só oferece o que é da vez, em várias conversas" % qid, fora.is_empty(), fora)
+
+	# morador sem papel e, acabada a missão, os próprios atores voltam a falar de tudo
+	_novo(cidade)
+	mgr.quests.start(qid, null, nos[0], {"silent": true})
+	var comuns := gente.filter(func(n): return not n.def.id in atores and mgr.flow.missoes_dele(n, mgr.context(n)).is_empty())
+	var livres: Array = comuns.filter(func(n): return not _prosa(n, qid).fora.is_empty())
+	_check("%s: morador sem papel continua com assunto livre" % qid, livres.size() > comuns.size() / 2, [livres.size(), comuns.size()])
+	mgr.quests._finish_plain(qid, "success")
+	var soltos: Array = deles.filter(func(n): return not _prosa(n, qid).fora.is_empty())
+	_check("%s: missão acabada, os atores voltam ao normal" % qid, soltos.size() > deles.size() / 2 \
+		and deles.all(func(n): return mgr.flow.missoes_dele(n, mgr.context(n)).is_empty()), [soltos.size(), deles.size()])
+
+	# antes e depois, para conferir a olho
+	for no in ["", nos[0]]:
+		_novo(cidade)
+		if no != "":
+			mgr.quests.start(qid, null, no, {"silent": true})
+		var n: VillagerNpc = deles.filter(func(x): return x.def.role != "leader")[0]
+		n.state.talk_days = 6
+		n.state.relation_to_player = 8
+		var r: Dictionary = mgr.flow.abre(n)
+		print("EXEMPLO %s %s [%s] \"%s\" -> %s" % [qid, "sem missão" if no == "" else "em " + no, n.def.id, r.text,
+			mgr.options_for(n, r.next, {"fala": r, "usados": {}, "assuntos": 1}).map(func(t): return mgr.topic_label(n, t))])

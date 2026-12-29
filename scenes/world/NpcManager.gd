@@ -647,6 +647,22 @@ func is_quest_essential(id: String) -> bool:
 					return true
 	return false
 
+# Ele é ator desta missão: pelo id (do dado ou o já escolhido); ator por molde, só enquanto
+# é com ele que o passo de agora manda falar
+func ator_de(d: NpcDef, qid: String) -> bool:
+	if d == null:
+		return false
+	var q: Dictionary = QuestDB.get_quest(qid)
+	var st: Dictionary = GameData.quests.get(qid, {})
+	var actors: Dictionary = q.get("actors", {})
+	var objetivos: Array = q.get("nodes", {}).get(str(st.get("node", "")), {}).get("objectives", [])
+	return actors.keys().any(func(a):
+		var spec: Dictionary = actors[a]
+		if str(st.get("actors", {}).get(a, "")) == d.id or str(spec.get("npc", "")) == d.id:
+			return true
+		return not spec.has("npc") and _actor_matches_def(spec, d) \
+			and objetivos.any(func(o): return str(o.get("type", "")) == "talk" and str(o.get("actor", "")) == str(a)))
+
 static func _actor_matches_def(spec: Dictionary, d: NpcDef) -> bool:
 	if spec.has("npc") and str(spec.get("npc", "")) != d.id:
 		return false

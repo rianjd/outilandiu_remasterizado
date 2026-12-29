@@ -1,4 +1,4 @@
 {
-  "only": ["sombras_mina", "pedra_em_branco_nova"],
+  "only": ["sombras_mina", "pedra_em_branco_nova", "visita_come_primeiro"],
   "_nota": "Missões ligadas no jogo. Apague este arquivo para ligar todas."
 }

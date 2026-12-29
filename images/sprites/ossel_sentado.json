@@ -1,0 +1,111 @@
+{
+ "id": "ossel_sentado",
+ "cell": [
+  48,
+  56
+ ],
+ "anchor": [
+  24,
+  44
+ ],
+ "generated_by": "tools/sprites/ossel_sentado.py",
+ "species": "vultari",
+ "anims": {
+  "sit_down": {
+   "row": 0,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "times": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  "sit_down_left": {
+   "row": 1,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "times": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  "sit_left": {
+   "row": 2,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "times": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  "sit_up_left": {
+   "row": 3,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "times": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  "sit_up": {
+   "row": 4,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "times": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  "sit_up_right": {
+   "row": 5,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "times": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  "sit_right": {
+   "row": 6,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "times": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  "sit_down_right": {
+   "row": 7,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "times": [
+    3,
+    2,
+    3,
+    2
+   ]
+  }
+ }
+}

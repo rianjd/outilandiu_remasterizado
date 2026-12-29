@@ -1,7 +1,7 @@
 class_name Cenario
 extends Node
 # Peças do pack postas no mapa por dado (data/world/cenario.json). O desenho de cada uma sai do que
-# já está salvo (world_flags): vale o 1º "estado" cujo "when" passa; nenhum = não há nada ali.
+# já está salvo (world_flags, fatos sabidos, missões): vale o 1º "estado" cujo "when" passa; nenhum = não há nada ali.
 # "at"+"off": lugar (WorldPlaces). "folha" no estado troca a da peça. "chao": deitada no chão, sempre abaixo de quem anda.
 # "solido" (no estado): barra o passo no "foot" da peça.
 
@@ -34,7 +34,7 @@ func atualiza() -> void:
 
 func _estado(p: Dictionary) -> Dictionary:
 	for e in p.estados:
-		if DialogueRules.check(e.get("when", {}), {"world_flags": GameData.world_flags}):
+		if DialogueRules.check(e.get("when", {}), {"world_flags": GameData.world_flags, "knows": GameData.knows}):
 			return e
 	return {}
 

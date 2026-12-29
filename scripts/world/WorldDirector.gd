@@ -286,7 +286,8 @@ func _chega(id: String, c: Dictionary, day: int) -> void:
 		"template": tpls[0].id, "x": float(c.x), "y": float(c.y),
 		"def": {"display_name": str(c.nome), "species": str(c.species), "sex": sex, "age": int(c.age),
 			"role": str(c.get("role", "villager")), "role_label": str(c.get("role_label", "Forasteira" if sex == "f" else "Forasteiro")),
-			"values": ["a estrada"], "knowledge": ["travel_news"], "look": c.get("look", {})}}, c.get("flags", []))
+			"values": ["a estrada"], "knowledge": ["travel_news"], "look": c.get("look", {}),
+			"folha_assento": str(c.get("folha_assento", ""))}}, c.get("flags", []))
 	WorldMemory.record("world_event", {"event": "stranger_arrived", "tag": "stranger_arrived", "visitor": id, "visitor_name": str(c.nome)},
 		npcs.villages[str(c.vila)].center, day, npcs.hour())
 

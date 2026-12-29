@@ -1,0 +1,122 @@
+{
+ "res": 1,
+ "sheet": "rubro_fundo.png",
+ "night": "rubro_fundo_night.png",
+ "variants": [
+  {
+   "id": "tigela_cheia",
+   "width": 20,
+   "rect": [
+    0,
+    0,
+    20,
+    15
+   ],
+   "base": [
+    8,
+    14
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "lanca_aberta",
+   "width": 24,
+   "rect": [
+    22,
+    0,
+    24,
+    56
+   ],
+   "base": [
+    8,
+    48
+   ],
+   "foot": [
+    16,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "punho_aberto",
+   "width": 63,
+   "rect": [
+    48,
+    0,
+    63,
+    9
+   ],
+   "base": [
+    30,
+    8
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "canto_pele",
+   "width": 28,
+   "rect": [
+    113,
+    0,
+    28,
+    17
+   ],
+   "base": [
+    14,
+    11
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "canto_toco",
+   "width": 40,
+   "rect": [
+    143,
+    0,
+    40,
+    22
+   ],
+   "base": [
+    26,
+    16
+   ],
+   "foot": [
+    18,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}
