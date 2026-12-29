@@ -17,7 +17,7 @@
 	"comenta": 0.35,
 	"comenta_dias": 12,
 	"esquece_vidas": 5,
-	"missoes_fecham": ["carga_porto"],
+	"missoes_fecham": [],
 	"resumo": 3,
 	"marcos": [
 		{"conta": ["boss_kill"], "min": 1, "texto": ["Derrubou um chefe que ninguém mais enfrentava.", "Derrubou {n} chefes que ninguém mais enfrentava."], "feito": "derrubou o que ninguém enfrentava"},

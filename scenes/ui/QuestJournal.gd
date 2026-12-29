@@ -103,13 +103,19 @@ func _refresh_tracker() -> void:
 	if qid == "":
 		return
 	var q := QuestDB.get_quest(qid)
-	var heading := quests.display_title(qid)
+	var heading := quests.display_title(qid) + _espera_de(qid)
 	var n := quests.current_node(qid)
 	var nota := _label(heading, 13, Color(1, 0.85, 0.45))
-	if n.has("title") and quests.fill(qid, str(n.title)) != heading:
+	if n.has("title") and quests.fill(qid, str(n.title)) != quests.display_title(qid):
 		_tracker_box.add_child(nota)
 		nota = _label(quests.fill(qid, str(n.title)), 11, Color(0.9, 0.9, 0.9, 0.85))
 	_canto(_tracker_box, nota, _pensa_no(qid))
+	var dica := quests.em_espera(qid)
+	if dica != "":
+		var l := _label(dica, 11, Color(0.9, 0.9, 0.9, 0.85))
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = TRACK_W - 16
+		_tracker_box.add_child(l)
 	_objectives(_tracker_box, qid, n, 11)
 	_tracker_box.add_child(_label("J: diário", 9, Color(1, 1, 1, 0.4)))
 
@@ -224,6 +230,20 @@ func _rola_ate(pagina: Control, fim: float) -> void:
 		sc.scroll_vertical += int(ceilf(falta / Folha.PAUTA) * Folha.PAUTA)
 
 # ─── Diário ──────────────────────────────────────────────────────────────────
+
+# nomes dos tipos de missão (na ordem em que aparecem) e do "Em espera"
+static var _nomes := {}
+
+static func nomes() -> Dictionary:
+	if _nomes.is_empty():
+		_nomes = JSON.parse_string(FileAccess.get_file_as_string("res://data/ui/diario.json"))
+	return _nomes
+
+static func _tipo(qid: String) -> String:
+	return str(QuestDB.get_quest(qid).get("tipo", ""))
+
+func _espera_de(qid: String) -> String:
+	return "" if quests.em_espera(qid) == "" else " · " + str(nomes().em_espera)
 
 const TABS := [["quests", "Missões"], ["log", "Registro"], ["achados", "Achados"]]
 const TAB_SIZE := Vector2(104, 50)
@@ -362,6 +382,8 @@ func _desenha_diario(to_top: bool) -> void:
 	var active: Array = []
 	var ended: Array = []
 	for qid in GameData.quests:
+		if QuestDB.get_quest(str(qid)).is_empty():
+			continue          # saiu do jogo: fica só no save
 		(active if quests.status(qid) == "active" else ended).append(str(qid))
 	var hinted: Array = []
 	for qid in GameData.quest_hints:
@@ -369,23 +391,32 @@ func _desenha_diario(to_top: bool) -> void:
 			hinted.append(str(qid))
 	if active.is_empty() and ended.is_empty() and hinted.is_empty():
 		y = Folha.escreve(_list, "Nada anotado ainda.", 0, y, w, faint)
+	if _selected != "" and QuestDB.get_quest(_selected).is_empty():
+		_selected = ""
+	var tipos := {}
+	for qid in active + hinted + ended:
+		tipos[_tipo(qid)] = true
 	if _selected == "" and not active.is_empty():
 		_selected = active[0]
 	for group in [["Em andamento", active, ink], ["Pistas", hinted, ink], ["Encerradas", ended, faint]]:
 		if group[1].is_empty():
 			continue
 		y = Folha.escreve(_list, group[0], 0, y, w, faint, 14)
-		for qid in group[1]:
-			var mark := "▸ " if qid == quests.tracked() else ""
-			y = Folha.link(_list, mark + _title_of(qid), 0, y, w, Folha.cor("destaque") if qid == _selected else group[2],
-				func(): _selected = qid; _refresh_journal(true))
+		for tipo in nomes().tipos:
+			var do_tipo: Array = group[1].filter(func(q): return _tipo(q) == tipo)
+			if tipos.size() > 1 and not do_tipo.is_empty():
+				y = Folha.escreve(_list, str(nomes().tipos[tipo]), 8, y, w - 8.0, faint, 14)
+			for qid in do_tipo:
+				var mark := "▸ " if qid == quests.tracked() else ""
+				y = Folha.link(_list, mark + _title_of(qid), 0, y, w, Folha.cor("destaque") if qid == _selected else group[2],
+					func(): _selected = qid; _refresh_journal(true))
 		y += Folha.PAUTA
 	_close_page(_list, y)
 	if _selected != "":
 		_close_page(_detail, _show_detail(_selected))
 
 func _title_of(qid: String) -> String:
-	return str(QuestDB.get_quest(qid).get("hint_title", "???")) if quests.status(qid) == "none" else quests.display_title(qid)
+	return str(QuestDB.get_quest(qid).get("hint_title", "???")) if quests.status(qid) == "none" else quests.display_title(qid) + _espera_de(qid)
 
 # escreve a missão na página direita; devolve onde parou
 func _show_detail(qid: String) -> float:
@@ -411,6 +442,8 @@ func _show_detail(qid: String) -> float:
 			y = _anotado(_detail, quests.fill(qid, str(n.title)), 0, y, w, red, p)
 			p = {}
 		y = _anotado(_detail, quests.fill(qid, str(n.get("text", ""))), 0, y, w, ink, p)
+		if quests.em_espera(qid) != "":
+			y = Folha.escreve(_detail, quests.em_espera(qid), 0, y, w, red)
 		if quests.hint_for(qid) != "":
 			y = Folha.escreve(_detail, quests.fill(qid, quests.hint_for(qid)), 0, y, w, faint)
 		y += gap

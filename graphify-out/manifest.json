@@ -3342,9 +3342,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/topics.json": {
-    "mtime": 1798015327.2296236,
-    "seen": 1798467784.0239413,
-    "ast_hash": "6cd3d65bd0f5ed7db195ff02856cf7fd",
+    "mtime": 1798550162.015497,
+    "seen": 1798550184.6741157,
+    "ast_hash": "863d45f3cbd327307687956b1e326b06",
     "semantic_hash": ""
   },
   "docs/prompts/ia_falas_conversas.md": {
@@ -3353,16 +3353,10 @@
     "ast_hash": "c6dd09d40ef9f798f793e762b4a29e2d",
     "semantic_hash": ""
   },
-  "data/quests/pocao_curandeiro.json": {
-    "mtime": 1797365749.2033064,
-    "seen": 1798467784.0240705,
-    "ast_hash": "19e74e3aff4a7380d2dad5aa2b019813",
-    "semantic_hash": ""
-  },
   "docs/prompts/ia_missoes.md": {
-    "mtime": 1798005616.169766,
-    "seen": 1798467784.0297694,
-    "ast_hash": "92afe45a10c592bbfc8ef3a9c40650bc",
+    "mtime": 1798550162.017656,
+    "seen": 1798550184.801655,
+    "ast_hash": "46e77421e5fc7ce8a36c88fdf02f252d",
     "semantic_hash": ""
   },
   "images/items/quest/cogumelo_azul.png": {
@@ -3383,28 +3377,10 @@
     "ast_hash": "3b314dacd60109d13b228a441ed32e11",
     "semantic_hash": ""
   },
-  "data/quests/carga_porto.json": {
-    "mtime": 1798005616.167766,
-    "seen": 1798467784.0240626,
-    "ast_hash": "eeef6e5a6a0b95ceca92e2011715d886",
-    "semantic_hash": ""
-  },
-  "data/quests/ponte_raiz.json": {
-    "mtime": 1798005616.168766,
-    "seen": 1798467784.024073,
-    "ast_hash": "bc14805a75c2698efa74c9b77585225f",
-    "semantic_hash": ""
-  },
-  "data/quests/rio_brasa.json": {
-    "mtime": 1797592618.9082947,
-    "seen": 1798467784.024075,
-    "ast_hash": "059cce5db186e37432d06421f44a1ec0",
-    "semantic_hash": ""
-  },
   "data/quests/sombras_mina.json": {
-    "mtime": 1798548867.0747225,
-    "seen": 1798548885.2894323,
-    "ast_hash": "dc32cbff740b3c9d140d7ca6cd9295e4",
+    "mtime": 1798550162.0157666,
+    "seen": 1798550184.6760855,
+    "ast_hash": "6010b3d908e60f2dc53ac8f3b515107a",
     "semantic_hash": ""
   },
   "tools/tiles/biome_textures.py": {
@@ -3459,12 +3435,6 @@
     "mtime": 1797981132.679573,
     "seen": 1798467784.0238423,
     "ast_hash": "45a26734e770a76c307f6482828c80b8",
-    "semantic_hash": ""
-  },
-  "data/quests/missoes_vilas.json": {
-    "mtime": 1798005616.168766,
-    "seen": 1798467784.0240676,
-    "ast_hash": "39ef8c0d706e8a92257bb08319e4fce5",
     "semantic_hash": ""
   },
   "docs/prompts/ia_falas_reputacao.md": {
@@ -7223,12 +7193,6 @@
     "ast_hash": "7631c2b3dcd45410f16cb1f096e00ee3",
     "semantic_hash": ""
   },
-  "data/quests/main_fenda_fluxo.json": {
-    "mtime": 1798483588.3140833,
-    "seen": 1798483676.9289322,
-    "ast_hash": "13ad23fb4f8e66fcedf8515a408dfd2c",
-    "semantic_hash": ""
-  },
   "tools/sprites/deoutline.py": {
     "mtime": 1798457074.4804964,
     "seen": 1798467784.0294437,
@@ -7338,9 +7302,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/bank_npc_chat.json": {
-    "mtime": 1798545794.7759218,
-    "seen": 1798545811.6401796,
-    "ast_hash": "64fc3bd3bee50052ca30182055dbe9a3",
+    "mtime": 1798550162.015497,
+    "seen": 1798550184.6732295,
+    "ast_hash": "af7c6aea43c92e85f17bc48ebe15ce45",
     "semantic_hash": ""
   },
   "docs/prompts/ia_missao_implicita.md": {
@@ -11441,12 +11405,6 @@
     "ast_hash": "cd7b55a2add3b9148994c3aa16cf9391",
     "semantic_hash": ""
   },
-  "data/quests/ideia2.md": {
-    "mtime": 1797951944.6279988,
-    "seen": 1798467784.0296087,
-    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "semantic_hash": ""
-  },
   "data/ui/legendas.json": {
     "mtime": 1797964975.0505252,
     "seen": 1798467784.0240831,
@@ -14292,15 +14250,15 @@
     "semantic_hash": ""
   },
   "data/world/descobertas.json": {
-    "mtime": 1798548867.0747225,
-    "seen": 1798548885.2899268,
-    "ast_hash": "49118911a15bf5b3188dcd511fcdf058",
+    "mtime": 1798550162.0169034,
+    "seen": 1798550184.676835,
+    "ast_hash": "ee5f21993fd2c77461f7fd30e5a19edb",
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
-    "mtime": 1798545794.7764254,
-    "seen": 1798545811.7292247,
-    "ast_hash": "3be0467fc5bd84da485eecda6c3b88a5",
+    "mtime": 1798550162.0184112,
+    "seen": 1798550184.7850175,
+    "ast_hash": "a5581a05636b40ccf396329430d41586",
     "semantic_hash": ""
   },
   "tools/migra_npcs.py": {
@@ -28914,9 +28872,9 @@
     "semantic_hash": ""
   },
   "data/world/morte.json": {
-    "mtime": 1798457073.6627142,
-    "seen": 1798467784.0241306,
-    "ast_hash": "a75561342e87702ad70575a0449d60de",
+    "mtime": 1798550162.017656,
+    "seen": 1798550184.6773489,
+    "ast_hash": "7c11a1ba833e62455264607929c12668",
     "semantic_hash": ""
   },
   "docs/agentes/TAREFA_MAGIAS.md": {
@@ -39726,9 +39684,9 @@
     "semantic_hash": ""
   },
   "data/quests/agua_acesa.json": {
-    "mtime": 1798483588.3131845,
-    "seen": 1798483676.9288943,
-    "ast_hash": "29096a801c6d294b8db91bd4e8dfe130",
+    "mtime": 1798550162.015497,
+    "seen": 1798550184.676078,
+    "ast_hash": "a42445568803e2c1d50d7b6933ca2b81",
     "semantic_hash": ""
   },
   "docs/indice/sinonimos.json": {
@@ -39738,9 +39696,9 @@
     "semantic_hash": ""
   },
   "tests/partes.json": {
-    "mtime": 1798548867.0766997,
-    "seen": 1798548885.3786676,
-    "ast_hash": "2c066452c023aad3a6b98cb41e650dfa",
+    "mtime": 1798550162.0182369,
+    "seen": 1798550184.7849805,
+    "ast_hash": "a7805ea7f5d21e592d68723ce9d35a4f",
     "semantic_hash": ""
   },
   "tools/indice_codigo.py": {
@@ -40145,12 +40103,6 @@
     "ast_hash": "0d4e3975518ef757603595863f40e0ed",
     "semantic_hash": ""
   },
-  "data/quests/pedra_em_branco.json": {
-    "mtime": 1798470574.6392128,
-    "seen": 1798475849.8530593,
-    "ast_hash": "e7518f240567eb32db106cb244882ce8",
-    "semantic_hash": ""
-  },
   "data/world/cenario.json": {
     "mtime": 1798482357.0283124,
     "seen": 1798482398.7030814,
@@ -40410,15 +40362,9 @@
     "semantic_hash": ""
   },
   "data/quests/pedra_em_branco_nova.json": {
-    "mtime": 1798548867.0745947,
-    "seen": 1798548885.2893233,
-    "ast_hash": "52dea80b977939ca5eff969cccf3fd13",
-    "semantic_hash": ""
-  },
-  "data/quests/visita_come_primeiro.json": {
-    "mtime": 1798482357.0283124,
-    "seen": 1798482398.7027438,
-    "ast_hash": "4783cb077976453f8fb038e72b3066bf",
+    "mtime": 1798550162.0156918,
+    "seen": 1798550184.6760821,
+    "ast_hash": "6026c94257188fc90dd1247bb834f9b2",
     "semantic_hash": ""
   },
   "images/interior/mina_laje.json": {
@@ -42324,9 +42270,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/MISSOES.md": {
-    "mtime": 1798547192.001005,
-    "seen": 1798548885.383938,
-    "ast_hash": "cc2e1e9210a2750686733c9cccf7f51b",
+    "mtime": 1798550162.0314627,
+    "seen": 1798550184.7934713,
+    "ast_hash": "73ea5e625adbedb5b3b41629489cf84e",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/mission-types.md": {
@@ -42363,6 +42309,42 @@
     "mtime": 1798548867.0747225,
     "seen": 1798548885.387683,
     "ast_hash": "86a6979a9942fd6f1bf5385bb8e5c6b9",
+    "semantic_hash": ""
+  },
+  "data/ui/diario.json": {
+    "mtime": 1798550162.0169034,
+    "seen": 1798550184.676089,
+    "ast_hash": "60343775b29ada28c36c73f056d5877b",
+    "semantic_hash": ""
+  },
+  "tests/missoes/t_curandeiro.json": {
+    "mtime": 1798550162.0181477,
+    "seen": 1798550184.7849731,
+    "ast_hash": "04e6d0b69c50594a773638669e43354a",
+    "semantic_hash": ""
+  },
+  "tests/missoes/t_defesa.json": {
+    "mtime": 1798550162.0182073,
+    "seen": 1798550184.7849755,
+    "ast_hash": "b7dc3e54af98307857a6ce19fc9dba2d",
+    "semantic_hash": ""
+  },
+  "tests/missoes/visita_come_primeiro.json": {
+    "mtime": 1798550162.0182369,
+    "seen": 1798550184.784978,
+    "ast_hash": "de7d81caffff20f0acb0be4c1c7281bd",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_LIMPA_MISSOES.md": {
+    "mtime": 1798550162.017656,
+    "seen": 1798550184.7948272,
+    "ast_hash": "00418edf277e77913c8c02f8deb7a7bf",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/limpa_missoes.md": {
+    "mtime": 1798550162.017656,
+    "seen": 1798550184.800315,
+    "ast_hash": "0b986289ca3b1801329e55aae91016d2",
     "semantic_hash": ""
   }
 }

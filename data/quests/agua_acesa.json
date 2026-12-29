@@ -1,7 +1,7 @@
 {
  "id": "agua_acesa",
  "title": "A água acesa",
- "kind": "side",
+ "tipo": "descoberta",
  "summary": "Um pote amarrado numa raiz, na beira do rio, a sudeste de Azhara. Alguém vem buscar daquela água.",
  "sobre": [
   "agua"

@@ -1,7 +1,7 @@
 {
  "id": "visita_come_primeiro",
  "title": "Visita come primeiro",
- "kind": "side",
+ "tipo": "descoberta",
  "summary": "Um velho de pena na roda de Forte Rubro. Comeu primeiro, como manda o costume. O que ele tem para dizer depois?",
  "sobre": [
   "comida",

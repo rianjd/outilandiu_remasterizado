@@ -25,6 +25,7 @@ func _ready() -> void:
 		push_error("Rode com -- --saves-dir=<pasta>")
 		get_tree().quit(1)
 		return
+	QuestDB.reload_all(true, ["res://tests/missoes/"])
 	GameData.current_slot = 0
 	await _mundo()
 	await _roda_e_visita()

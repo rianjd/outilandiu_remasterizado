@@ -1,7 +1,7 @@
 {
   "id": "sombras_mina",
   "title": "Sombras na mina velha",
-  "kind": "main",
+  "tipo": "descoberta",
   "summary": "Uma luz azul no morro ao norte de Brasa, só de noite, e ninguém sobe lá faz anos. A porta da mina está emperrada e há marca de roda nova no chão. Quem acende essa luz, e o que passa por ali?",
   "actors": {
     "guarda": {

@@ -11,7 +11,7 @@ Vale sobre as tarefas antigas de missão. **Nada desta fila espera aprovação d
 
 Toda missão diz o seu tipo num campo só (`tipo`), e o diário separa por ele. Favor e checklist são curtos, saem da vida do morador que pede (quem é, por que precisa, o que muda para ele) e nunca são cópia trocando o nome da vila.
 
-## Excluir
+## Excluir (feito em 29/12, ver `resumos/limpa_missoes.md`)
 "exclua todas as missões anteriores, deixe só as novas." **Ficam:** `sombras_mina`, `pedra_em_branco_nova`, `agua_acesa` (o sapo, que ele citou como exemplo). **Saem:** `carga_porto`, `main_fenda_fluxo`, `missoes_vilas` (as 20), `pedra_em_branco` (antiga), `pocao_curandeiro`, `ponte_raiz`, `rio_brasa`, `visita_come_primeiro` (a nova de Forte Rubro entra no lugar). O git guarda tudo. `ideia1.md` é rascunho de texto: não mexer.
 Junto saem as falas, assuntos, fatos e testes que só existem por causa delas. Teste que cobria o motor de missões não se perde: passa a usar uma missão nova ou uma pequena, só de teste, dentro de `tests/`. Save com missão excluída em andamento abre e ela some sem erro.
 

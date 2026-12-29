@@ -255,7 +255,6 @@
 				]
 			},
 			"depois_nao": [
-				"missao:pedra_em_branco",
 				"missao:pedra_em_branco_nova"
 			],
 			"aviso": "Descobriu: a cova aberta",
@@ -271,7 +270,6 @@
 				]
 			},
 			"depois_nao": [
-				"missao:pedra_em_branco",
 				"missao:pedra_em_branco_nova"
 			],
 			"aviso": "Descobriu: a xícara morna",

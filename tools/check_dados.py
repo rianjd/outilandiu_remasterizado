@@ -77,6 +77,9 @@ LUGARES = {b["location"] for l in ROTINAS.values() for b in l} | {"hall"}
 ACOES = {a["id"] for a in ARQ["data/dialogue/actions.json"].get("actions", [])}
 OFICIOS = set(ROTINAS) | {"leader", "seer"}         # estes dois têm rotina no código (NpcRoutine)
 _missoes = [q for f, d in ARQ.items() if f.startswith("data/quests/") and "/_" not in f for q in d.get("quests", [d]) if "id" in q]
+# as só de teste (tests/missoes/): o cenário e os visitantes de Forte Rubro ainda citam uma delas
+_missoes += [q for f in sorted(glob.glob(ROOT + "/tests/missoes/*.json")) for d in [le(f)] for q in d.get("quests", [d])]
+TIPOS_MISSAO = ARQ["data/ui/diario.json"]["tipos"]
 MISSOES = {q["id"]: q for q in _missoes}
 _gente = [n for f, d in ARQ.items() if f.startswith("data/npcs/") for n in d.get("npcs", [])]
 GENTE = {n.get("id", "?"): n for n in _gente}
@@ -322,6 +325,11 @@ def variacoes():
 def missoes():
     for qid, q in MISSOES.items():
         nos, atores = q["nodes"], q.get("actors", {})
+        if q.get("tipo") not in TIPOS_MISSAO:
+            acha("missão sem tipo ou de tipo desconhecido", qid, str(q.get("tipo")))
+        for i, n in nos.items():
+            if "espera" in n and not {"ate", "dica"} <= set(n["espera"]):
+                acha("espera sem \"ate\" ou sem \"dica\"", "%s.%s" % (qid, i), str(n["espera"]))
         lugares = {p for n in [q] + list(nos.values()) for p in n.get("places", {})}
         topicos = {t["id"] for t in q.get("topics", []) + ARQ["data/dialogue/topics.json"]["topics"]}
 

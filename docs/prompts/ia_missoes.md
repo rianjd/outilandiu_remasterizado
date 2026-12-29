@@ -5,14 +5,15 @@ Você escreve missões para o outilandiu. O código já existe: `QuestDB`, `Ques
 ## 1. Arquivos
 - Um arquivo por missão: `data/quests/<id>.json`, com um objeto da missão, ou `{"quests": [...]}` com várias.
 - Arquivos que começam com `_` são ignorados (servem para rascunho).
-- Missão principal: `"kind": "main"`. Secundária: `"kind": "side"`.
+- Toda missão diz o tipo: `"tipo"`: `favor`, `checklist`, `capitulo` ou `descoberta` (nomes no diário em data/ui/diario.json).
+- Parar a missão até uma hora ou dia: no nó, `"espera": {"ate": {"node_hours_min": 6}, "dica": "por quê"}` (ou `flag_dias_min`). Só o `watch` anda enquanto espera.
 
 ## 2. A missão é uma árvore
 ```json
 {
   "id": "pocao_curandeiro",
   "title": "Febre na vila",
-  "kind": "side",
+  "tipo": "favor",
   "summary": "Texto do diário. Aceita {actor:x}, {var:x}, {dir:lugar}.",
   "actors": {"curandeiro": {"role": "healer", "label": "o curandeiro"}},
   "vars": {"preco": 15},

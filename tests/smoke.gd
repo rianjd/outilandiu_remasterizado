@@ -3,7 +3,7 @@ extends Node
 
 # antes do World: o jogo liga só as missões de _ativas.json, o teste liga todas
 func _enter_tree() -> void:
-	QuestDB.reload_all(true)
+	QuestDB.reload_all(true, ["res://tests/missoes/"])
 
 # --parte=a,b roda só essas partes (vazio = tudo). Partes: corpos, mundo, combate, npcs,
 # missoes, regras, hold. Cada uma monta o próprio estado; ver tools/testes.py
@@ -1563,12 +1563,12 @@ func _check_npcs(world: Node, player: Player) -> void:
 	var report_leader_def: NpcDef = mgr.leader_of("brasa")
 	if report_leader_def:
 		var quests_before_report: Dictionary = GameData.quests.duplicate(true)
-		GameData.quests["brasa_defesa"] = {"status": "active", "node": "concluir",
+		GameData.quests["t_defesa"] = {"status": "active", "node": "concluir",
 			"actors": {"leader": report_leader_def.id}, "obj": {}}
 		var report_leader := mgr.force_spawn(report_leader_def, player.global_position + Vector2(24, 0))
 		var report_ids: Array = mgr.options_for(report_leader).map(func(t): return str(t.id))
 		_check("missão: fala de entrega aparece na primeira conversa",
-			not report_ids.is_empty() and report_ids[0] == "q_brasa_defesa_report", report_ids)
+			not report_ids.is_empty() and report_ids[0] == "q_t_defesa_report", report_ids)
 		GameData.quests = quests_before_report
 	var old_role: String = npc.def.role
 	var saved_npc := npc.state.to_dict()
@@ -1580,7 +1580,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 	_check("missão: curandeiro oferece conversa da missão", "q_pocao_preocupado" in qopts, qopts)
 	var q1: Dictionary = mgr.run_topic(npc, "q_pocao_preocupado")
 	var q2: Dictionary = mgr.run_topic(npc, "q_pocao_ajudar")
-	var qst := QuestRules.state("pocao_curandeiro")
+	var qst := QuestRules.state("t_curandeiro")
 	_check("missão: começa na conversa e liga o ator",
 		qst.get("status") == "active" and qst.node == "buscar" and qst.actors.get("curandeiro") == npc.def.id
 		and "q_pocao_onde" in q2.next and q1.text != "", [q1, q2, qst])
@@ -1589,20 +1589,20 @@ func _check_npcs(world: Node, player: Player) -> void:
 	_check("missão: fala usa a direção do lugar", not onde.text.contains("{"), onde.text)
 	player.collect_item(ItemConfig.ID.ERVA_LUAR, 3)
 	player.collect_item(ItemConfig.ID.COGUMELO_AZUL, 2)
-	qs.evaluate("pocao_curandeiro")
-	_check("missão: coleta incompleta não avança", QuestRules.node("pocao_curandeiro") == "buscar")
+	qs.evaluate("t_curandeiro")
+	_check("missão: coleta incompleta não avança", QuestRules.node("t_curandeiro") == "buscar")
 	player.collect_item(ItemConfig.ID.FLOR_BRASA, 1)
-	qs.evaluate("pocao_curandeiro")
-	_check("missão: coleta completa avança para entregar", QuestRules.node("pocao_curandeiro") == "entregar", qst)
+	qs.evaluate("t_curandeiro")
+	_check("missão: coleta completa avança para entregar", QuestRules.node("t_curandeiro") == "entregar", qst)
 	var ent: Dictionary = mgr.run_topic(npc, "q_pocao_entregar")
 	_check("missão: entrega tira os itens e abre escolha",
 		player.item_count(ItemConfig.ID.ERVA_LUAR) == 0 and "q_pocao_ajudo" in ent.next, ent)
 	mgr.run_topic(npc, "q_pocao_ajudo")
-	_check("missão: ramo 'ajudar a preparar'", QuestRules.node("pocao_curandeiro") == "preparar")
+	_check("missão: ramo 'ajudar a preparar'", QuestRules.node("t_curandeiro") == "preparar")
 	var early := mgr.options_for(npc).map(func(t): return str(t.id))
 	_check("missão: poção ainda não pronta", "q_pocao_ainda" in early and not "q_pocao_pronta" in early, early)
 	qst.node_since = QuestSystem.now_hours - 4.0
-	qs.evaluate("pocao_curandeiro")
+	qs.evaluate("t_curandeiro")
 	var potions := player.item_count(ItemConfig.ID.HEALTH_POTION)
 	var money := player.money
 	mgr.run_topic(npc, "q_pocao_pronta")
@@ -1613,13 +1613,13 @@ func _check_npcs(world: Node, player: Player) -> void:
 	GameData.quests.clear()
 	mgr.run_topic(npc, "q_pocao_ajudar")
 	mgr.run_topic(npc, "q_pocao_vida")
-	_check("missão: ramo poção de vida termina em 'paliativo'", QuestRules.state("pocao_curandeiro").get("ending") == "paliativo")
+	_check("missão: ramo poção de vida termina em 'paliativo'", QuestRules.state("t_curandeiro").get("ending") == "paliativo")
 	# prazo: 48 h sem voltar falha
 	GameData.quests.clear()
 	mgr.run_topic(npc, "q_pocao_ajudar")
-	QuestRules.state("pocao_curandeiro").node_since = QuestSystem.now_hours - 49.0
-	qs.evaluate("pocao_curandeiro")
-	_check("missão: prazo vencido falha", QuestRules.status("pocao_curandeiro") == "failed")
+	QuestRules.state("t_curandeiro").node_since = QuestSystem.now_hours - 49.0
+	qs.evaluate("t_curandeiro")
+	_check("missão: prazo vencido falha", QuestRules.status("t_curandeiro") == "failed")
 	var jr: QuestJournal = world.get_children().filter(func(c): return c is QuestJournal)[0]
 	GameData.quests.clear()
 	mgr.run_topic(npc, "q_pocao_ajudar")
@@ -1635,7 +1635,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 	nv.free()
 	_check("legenda: texto comprido sai em pedaços inteiros", Array(Caption.pieces("Primeira frase curta. " + "Segunda frase, bem mais longa. ".repeat(6)))
 		.all(func(x): return x.length() <= Caption.MAX_CHARS and x.ends_with(".")))
-	qs.abandon("pocao_curandeiro")
+	qs.abandon("t_curandeiro")
 	GameData.quests.clear()
 	# gatilhos de mundo: achar o lugar inicia a missão sem explicar o motivo
 	var saved_knows2 := GameData.knows.duplicate(true)
@@ -1944,7 +1944,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 	var qs2 = mgr.quests
 	if qs2:
 		QuestDB.all()
-		QuestDB._quests["_t_super"] = {"id": "_t_super", "title": "Segredo", "kind": "main", "anonymous": true,
+		QuestDB._quests["_t_super"] = {"id": "_t_super", "title": "Segredo", "tipo": "capitulo", "anonymous": true,
 			"start_node": "a", "actors": {}, "nodes": {
 				"a": {"title": "Algo estranho", "text": "x", "objectives": [
 					{"id": "pega", "type": "pick", "item": "WOOD", "qty": 2},
@@ -1990,6 +1990,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 			qi.queue_free()
 		GameData.quests.erase("_t_int")
 		QuestDB._quests.erase("_t_int")
+		_check_espera_e_tipos(world, qs2)
 		GameData.quests.erase("_t_super")
 		GameData.quest_hints.erase("_t_super")
 		QuestDB._quests.erase("_t_super")
@@ -2293,7 +2294,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 			var tracked_before := str(GameData.quest_tracked)
 			GameData.quest_tracked = "sombras_mina"
 			GameData.quests["sombras_mina"] = {"status": "active", "node": "ouvir_brida", "actors": {}}
-			GameData.quests["brasa_defesa"] = {"status": "active", "node": "concluir",
+			GameData.quests["t_defesa"] = {"status": "active", "node": "concluir",
 				"actors": {"leader": "brasa_lider"}}
 			var mission_people: Array = mgr._quest_talk_people("brasa")
 			_check("missão: alvo rastreado aponta Osvaldo sem misturar o prefeito",
@@ -2376,6 +2377,58 @@ func _check_npcs(world: Node, player: Player) -> void:
 # corpo da casa sólido e destino da rotina com chão livre ao lado (lido dos chunks)
 # Colisão e ordem de desenho medidas do desenho (regras em colisao_regras.gd). Todas as
 # peças do mundo, andando contra cada uma: tests/Colisoes.tscn
+# missão em espera (dado no nó) e o diário separado por tipo
+func _check_espera_e_tipos(world: Node, qs: QuestSystem) -> void:
+	var bak := GameData.quests.duplicate(true)
+	var agora := QuestSystem.now_hours
+	var pistas := GameData.quest_hints.duplicate()
+	GameData.quests.clear()
+	GameData.quest_hints.clear()
+	QuestDB._quests["_t_esp"] = {"id": "_t_esp", "tipo": "descoberta", "title": "Porta fechada", "start_node": "a", "actors": {}, "nodes": {
+		"a": {"title": "Depois", "text": "x", "espera": {"ate": {"node_hours_min": 6}, "dica": "Ela não quer falar."},
+			"watch": [{"when": {"world_flag": {"_t_atalho": true}}, "to": "atalho"}], "next": [{"to": "b"}]},
+		"atalho": {"end": "success", "title": "Atalho", "text": "ok"},
+		"b": {"title": "Outra hora", "text": "y", "espera": {"ate": {"flag_dias_min": {"_t_marca": 1}}, "dica": "Ainda dói."}, "next": [{"to": "fim"}]},
+		"fim": {"end": "success", "title": "Fim", "text": "ok"}}}
+	qs.start("_t_esp")
+	var jr: QuestJournal = world.get_children().filter(func(c): return c is QuestJournal)[0]
+	var le := func(pagina: Control) -> String:
+		return "\n".join(pagina.get_children().filter(func(c): return c is Label or c is Button).map(func(c): return str(c.text)))
+	jr._selected = "_t_esp"
+	jr.open()
+	_check("espera: diário mostra Em espera ao lado do título e diz por quê", "Porta fechada · Em espera" in le.call(jr._list)
+		and "Ela não quer falar." in le.call(jr._detail) and qs.state("_t_esp").node == "a", [le.call(jr._list), le.call(jr._detail)])
+	_check("tipo: um tipo só, sem título de tipo", not "Descobertas" in le.call(jr._list), le.call(jr._list))
+	jr.close()
+	GameData.quests["t_curandeiro"] = {"status": "active", "node": "buscar", "actors": {}, "path": ["buscar"]}
+	jr.open()
+	var lista: String = le.call(jr._list)
+	_check("tipo: dois tipos, um título para cada, na ordem do dado", "Favores" in lista and lista.find("Favores") < lista.find("Descobertas")
+		and lista.find("Descobertas") < lista.find("Porta fechada"), lista)
+	jr.close()
+	GameData.quests.erase("t_curandeiro")
+	qs.state("_t_esp").node_since = QuestSystem.now_hours - 7.0
+	QuestSystem.now_hours = float(int(QuestSystem.now_hours / 24.0)) * 24.0 + 12.0
+	qs.state("_t_esp").node_since = QuestSystem.now_hours - 7.0
+	QuestRules.marca({"_t_marca": true})
+	qs.evaluate("_t_esp")
+	_check("espera: passada a hora, a missão anda; a do dia segura", qs.state("_t_esp").node == "b" and qs.em_espera("_t_esp") == "Ainda dói.", qs.state("_t_esp").node)
+	QuestSystem.now_hours += 24.0
+	qs.evaluate("_t_esp")
+	_check("espera: no outro dia segue", qs.status("_t_esp") == "done" and qs.em_espera("_t_esp") == "", qs.state("_t_esp").node)
+	GameData.quests.erase("_t_esp")
+	qs.start("_t_esp")
+	GameData.world_flags["_t_atalho"] = true
+	qs.evaluate("_t_esp")
+	_check("espera: o watch vale mesmo parada", qs.state("_t_esp").node == "atalho", qs.state("_t_esp").node)
+	for f in ["_t_atalho", "_t_marca"]:
+		GameData.world_flags.erase(f)
+		GameData.world_flags.get("dias", {}).erase(f)
+	QuestDB._quests.erase("_t_esp")
+	QuestSystem.now_hours = agora
+	GameData.quests = bak
+	GameData.quest_hints = pistas
+
 func _check_colisao(world: Node, player: Player) -> void:
 	var regras := preload("res://tests/colisao_regras.gd")
 	var t0 := Time.get_ticks_msec()

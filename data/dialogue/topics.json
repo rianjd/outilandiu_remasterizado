@@ -527,20 +527,7 @@
        "distrusted"
       ]
      },
-     "next": [
-      "q_brasa_defesa_start",
-      "q_pedrafria_defesa_start",
-      "q_vale_lua_defesa_start",
-      "q_raiz_defesa_start",
-      "q_brisa_defesa_start",
-      "q_mare_defesa_start",
-      "q_limoeiro_defesa_start",
-      "q_areal_defesa_start",
-      "q_forjapreta_defesa_start",
-      "q_porto_sal_defesa_start"
-     ],
-     "text": "Palavra é pouco. Faz alguma coisa por esta vila, e depois a gente conversa.",
-     "tipo": "oferta"
+     "text": "Palavra é pouco. Faz alguma coisa por esta vila, e depois a gente conversa."
     },
     {
      "intent": "leader_peace",

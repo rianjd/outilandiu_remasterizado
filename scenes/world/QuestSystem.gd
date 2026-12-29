@@ -42,11 +42,22 @@ var _retomou := false
 
 func _retoma() -> void:
 	_retomou = true
+	_esquece_retiradas()
 	for qid in GameData.quests:
 		if status(str(qid)) == "active":
 			_sync_with_data(str(qid))
 		_restore_pickups(str(qid))
 		_keep_interacts(str(qid))
+
+# Missão que saiu do jogo: a que o save tinha em andamento some; a terminada
+# fica guardada, só como lembrança
+func _esquece_retiradas() -> void:
+	for qid in GameData.quests.keys():
+		if status(str(qid)) == "active" and QuestDB.get_quest(str(qid)).is_empty():
+			GameData.quests.erase(qid)
+	for qid in GameData.quest_hints.keys():
+		if QuestDB.get_quest(str(qid)).is_empty():
+			GameData.quest_hints.erase(qid)
 
 func _process(delta: float) -> void:
 	_update_clock()
@@ -88,14 +99,10 @@ func active_ids() -> Array:
 
 # Missões que ainda podem acontecer: ativas ou por começar
 func pending_ids() -> Array:
-	return QuestDB.all().keys().filter(func(q): return status(q) == "active" or status(q) == "none" and not substituida(q))
+	return QuestDB.all().keys().filter(func(q): return status(q) in ["active", "none"])
 
 # Missões oferecidas pelo mesmo líder formam uma sequência. A ordem das
 # definições em QuestDB é a ordem narrativa usada pelas conversas.
-# "substitui": id antigo. Quem já começou a antiga (o save guarda) não recomeça na nova
-func substituida(qid: String) -> bool:
-	return GameData.quests.has(str(QuestDB.get_quest(qid).get("substitui", "")))
-
 func can_start_in_order(qid: String) -> bool:
 	var target := QuestDB.get_quest(qid)
 	var target_leader := str(target.get("actors", {}).get("leader", {}).get("npc", ""))
@@ -141,6 +148,13 @@ func display_summary(qid: String) -> String:
 	if is_anonymous(qid) or is_unknown(qid):
 		return fill(qid, str(current_node(qid).get("text", "")))
 	return fill(qid, str(QuestDB.get_quest(qid).get("summary", "")))
+
+# ─── Em espera ───────────────────────────────────────────────────────────────
+# Nó com "espera": {"ate": condição, "dica": por quê}: enquanto "ate" não passa
+# (node_hours_min, flag_dias_min...) a missão fica parada. Devolve a dica; "" = anda.
+func em_espera(qid: String) -> String:
+	var e: Dictionary = current_node(qid).get("espera", {}) if status(qid) == "active" else {}
+	return "" if e.is_empty() or DialogueRules.check(e.get("ate", {}), env_for(qid)) else fill(qid, str(e.get("dica", "")))
 
 # ─── Pistas (GameData.quest_hints) ───────────────────────────────────────────
 # Efeito {"quest": {"id": "x", "hint": "Procure Brida no posto..."}}: guarda a
@@ -194,7 +208,7 @@ func check_triggers() -> void:
 		var trigs = q.get("triggers", [])
 		if not (trigs is Array) or trigs.is_empty():
 			continue
-		if status(str(qid)) != "none" or substituida(str(qid)):
+		if status(str(qid)) != "none":
 			continue
 		for tr in trigs:
 			if not tr is Dictionary:
@@ -218,7 +232,7 @@ func _in_reach(spec) -> bool:
 
 func start(qid: String, npc: VillagerNpc = null, node := "", opts: Dictionary = {}) -> bool:
 	var q := QuestDB.get_quest(qid)
-	if q.is_empty() or status(qid) == "active" or substituida(qid):
+	if q.is_empty() or status(qid) == "active":
 		return false
 	if npc != null and not can_start_in_order(qid):
 		return false
@@ -326,6 +340,14 @@ func evaluate(qid: String) -> void:
 				apply(b.effects, null, qid)
 			goto(qid, str(b.to))
 			return
+	# parada: só o watch acima anda até a hora ou o dia chegar
+	var parada := em_espera(qid) != ""
+	if parada != bool(st.get("esperando", false)):
+		st["esperando"] = parada
+		changed.emit(qid)
+	if parada:
+		_busy = false
+		return
 	var changed_obj := false
 	var objs: Array = n.get("objectives", [])
 	for o in objs:
@@ -409,7 +431,7 @@ func _cited(qid: String, actor: String) -> bool:
 func chamadas() -> Array:
 	return QuestDB.all().keys().filter(func(qid):
 		var c: Dictionary = QuestDB.get_quest(qid).get("chamada", {})
-		return not c.is_empty() and status(qid) == "none" and not substituida(qid) and DialogueRules.check(c.get("quando", {}), env_for(qid)))
+		return not c.is_empty() and status(qid) == "none" and DialogueRules.check(c.get("quando", {}), env_for(qid)))
 
 # A mancha do que ele ouviu falar e ainda não achou (mapa): [{world, r, what}], what = o nome do fato
 func manchas_de_chamada() -> Array:

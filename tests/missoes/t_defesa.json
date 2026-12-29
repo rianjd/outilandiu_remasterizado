@@ -1,0 +1,371 @@
+{
+ "id": "t_defesa",
+ "title": "Fogueiras perto de Brasa",
+ "tipo": "checklist",
+ "summary": "Goblins acamparam perto de Brasa.",
+ "actors": {
+  "leader": {
+   "npc": "brasa_lider",
+   "label": "o líder"
+  }
+ },
+ "vars": {
+  "recompensa": 20
+ },
+ "start_node": "inicio",
+ "fail_node": "falhou",
+ "can_abandon": true,
+ "facts": [
+  {
+   "id": "t_defesa",
+   "title": "Fogueiras perto de Brasa",
+   "text": "Goblins acamparam perto de Brasa."
+  }
+ ],
+ "nodes": {
+  "inicio": {
+   "title": "Fogueiras lá fora",
+   "done_text": "Prometi tirar os goblins de perto de Brasa.",
+   "text": "Tem goblins na fazenda, perto de Brasa. Cinco, e um grande que manda neles.",
+   "places": {
+    "local": {
+     "at": "brasa",
+     "off": [
+      -360,
+      -456
+     ]
+    }
+   },
+   "objectives": [
+    {
+     "id": "ameaça",
+     "type": "kill",
+     "enemy": "goblin",
+     "tag": "t_defesa_goblins",
+     "qty": 5,
+     "text": "Afastar os 5 goblins da fazenda"
+    },
+    {
+     "id": "chegar",
+     "type": "reach",
+     "place": "local",
+     "radius": 180,
+     "text": "Ir até a vila",
+     "optional": true,
+     "silent": true
+    },
+    {
+     "id": "chefe",
+     "type": "boss",
+     "enemy": "goblin_chief",
+     "tag": "t_defesa_chefe",
+     "qty": 1,
+     "text": "Derrotar o chefe goblin"
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 72
+     },
+     "to": "falhou"
+    }
+   ],
+   "next": [
+    {
+     "to": "concluir"
+    }
+   ],
+   "on_enter": {
+    "spawn_enemy": [
+     {
+      "enemy": "goblin",
+      "qty": 5,
+      "place": "local",
+      "spread": 95,
+      "tag": "t_defesa_goblins"
+     },
+     {
+      "enemy": "goblin_chief",
+      "qty": 1,
+      "place": "local",
+      "spread": 65,
+      "tag": "t_defesa_chefe",
+      "boss": true,
+      "hp_mult": 4,
+      "dmg_mult": 1.5,
+      "scale": 1.3
+     }
+    ],
+    "hint": "Tem goblins na fazenda."
+   }
+  },
+  "concluir": {
+   "title": "Silêncio",
+   "done_text": "Os goblins não rondam mais Brasa.",
+   "text": "Os goblins se foram. Alguém está esperando para saber.",
+   "objectives": [
+    {
+     "id": "reportar",
+     "type": "manual",
+     "text": "Reportar ao líder"
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 72
+     },
+     "to": "falhou"
+    }
+   ]
+  },
+  "success": {
+   "end": "success",
+   "title": "Por conta da casa",
+   "text": "Fiz sem cobrar. Em Brasa, isso ficou.",
+   "rewards": {
+    "xp": 45,
+    "money": 25,
+    "learn": [
+     "t_defesa"
+    ],
+    "world_flag": {
+     "t_defesa_resolvido": true
+    },
+    "relation": {
+     "leader": 5
+    },
+    "trust": {
+     "leader": 3
+    }
+   }
+  },
+  "falhou": {
+   "end": "fail",
+   "title": "Tarde demais",
+   "text": "Demorei. Quando pensei em voltar, já tinham resolvido sem mim.",
+   "rewards": {
+    "relation": {
+     "leader": -3
+    },
+    "trust": {
+     "leader": -2
+    }
+   }
+  },
+  "t_defesa_recompensa": {
+   "end": "success",
+   "title": "Contas acertadas",
+   "text": "Fizeram as contas e me pagaram. Ninguém ficou devendo a ninguém.",
+   "rewards": {
+    "xp": 45,
+    "money": 35,
+    "learn": [
+     "t_defesa"
+    ],
+    "world_flag": {
+     "t_defesa_resolvido": true,
+     "t_defesa_pago": true
+    },
+    "relation": {
+     "leader": 2
+    },
+    "trust": {
+     "leader": 1
+    }
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_t_defesa_start",
+   "label": "O que está acontecendo lá fora?",
+   "requires": {
+    "quest": {
+     "t_defesa": [
+      "none"
+     ]
+    },
+    "quest_actor": {
+     "t_defesa": "leader"
+    }
+   },
+   "puxa": "Dobrei a guarda esta noite. Não vai bastar.",
+   "replies": [
+    {
+     "text": "Goblins. Cinco, pelo que contaram, mais um grande que manda neles. Estão na fazenda, e cada noite chegam mais perto.",
+     "tipo": "pedido",
+     "next": [
+      "q_t_defesa_aceito",
+      "q_t_defesa_detalhe",
+      "q_t_defesa_agora_nao"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_t_defesa_aceito",
+   "label": "Eu cuido disso.",
+   "follow_only": true,
+   "requires": {
+    "quest": {
+     "t_defesa": [
+      "none"
+     ]
+    },
+    "quest_actor": {
+     "t_defesa": "leader"
+    }
+   },
+   "replies": [
+    {
+     "text": "Volta inteiro. É a única parte que eu faço questão.",
+     "tipo": "combinado",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "leader",
+       "hint": "Tem goblins na fazenda."
+      },
+      "trust": 2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_t_defesa_detalhe",
+   "label": "E a guarda, não dá conta?",
+   "follow_only": true,
+   "requires": {
+    "quest": {
+     "t_defesa": [
+      "none"
+     ]
+    },
+    "quest_actor": {
+     "t_defesa": "leader"
+    }
+   },
+   "replies": [
+    {
+     "text": "Dá conta do portão. Se eu mandar todo mundo para fora, quem fica com as crianças?",
+     "tipo": "pedido",
+     "next": [
+      "q_t_defesa_aceito",
+      "q_t_defesa_agora_nao"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_t_defesa_agora_nao",
+   "label": "Agora eu não posso.",
+   "follow_only": true,
+   "requires": {
+    "quest": {
+     "t_defesa": [
+      "none"
+     ]
+    },
+    "quest_actor": {
+     "t_defesa": "leader"
+    }
+   },
+   "replies": [
+    {
+     "text": "Eu entendo. Só não demora a poder. Eles não vão esperar a gente.",
+     "tipo": "fecha",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_t_defesa_report",
+   "label": "Eles não voltam mais.",
+   "requires": {
+    "quest_node": {
+     "t_defesa": [
+      "concluir"
+     ]
+    },
+    "quest_actor": {
+     "t_defesa": "leader"
+    }
+   },
+   "replies": [
+    {
+     "text": "Eu ouvi o silêncio daqui. Primeira vez em dias. O que a vila te deve por isso?",
+     "next": [
+      "q_t_defesa_fama",
+      "q_t_defesa_paga"
+     ],
+     "tipo": "pedido"
+    }
+   ]
+  },
+  {
+   "id": "q_t_defesa_fama",
+   "label": "Só não esqueçam que eu vim.",
+   "follow_only": true,
+   "requires": {
+    "quest_node": {
+     "t_defesa": [
+      "concluir"
+     ]
+    },
+    "quest_actor": {
+     "t_defesa": "leader"
+    }
+   },
+   "replies": [
+    {
+     "text": "Aqui a gente esquece dívida, mas não esquece isso.",
+     "effects": {
+      "quest": {
+       "complete_obj": "reportar",
+       "id": "t_defesa",
+       "goto": "success"
+      },
+      "trust": 2,
+      "end": true
+     },
+     "tipo": "agradece"
+    }
+   ]
+  },
+  {
+   "id": "q_t_defesa_paga",
+   "label": "Prefiro em moeda, se não for incômodo.",
+   "follow_only": true,
+   "requires": {
+    "quest_node": {
+     "t_defesa": [
+      "concluir"
+     ]
+    },
+    "quest_actor": {
+     "t_defesa": "leader"
+    }
+   },
+   "replies": [
+    {
+     "text": "Justo. Trabalho feito, trabalho pago. Conta aí.",
+     "effects": {
+      "quest": {
+       "complete_obj": "reportar",
+       "id": "t_defesa",
+       "goto": "t_defesa_recompensa"
+      },
+      "trust": -1,
+      "end": true
+     },
+     "tipo": "conta"
+    }
+   ]
+  }
+ ]
+}

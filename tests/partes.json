@@ -107,7 +107,6 @@
     "reencarnar": "Reencarnar",
     "regras": "Regras",
     "mina": "MinaProva",
-    "pedra": "PedraMissao",
     "rubro": "RubroMissao",
     "cova": "CovaMissao",
     "chamada": "ChamadaRegras",
@@ -262,27 +261,27 @@
       "cova",
       "dados"
     ],
-    "data/quests/visita_come_primeiro.json": [
+    "tests/missoes/": [
+      "smoke-missoes",
       "dados",
       "rubro"
     ],
-    "tests/pedra_missao.gd": [
-      "pedra"
+    "data/ui/diario.json": [
+      "smoke-missoes",
+      "dados"
+    ],
+    "tests/missoes/visita_come_primeiro.json": [
+      "dados",
+      "rubro"
     ],
     "scripts/world/Cenario.gd": [
       "cova",
-      "rubro",
-      "pedra"
+      "rubro"
     ],
     "data/world/cenario.json": [
       "cova",
       "dados",
-      "rubro",
-      "pedra"
-    ],
-    "data/quests/pedra_em_branco.json": [
-      "dados",
-      "pedra"
+      "rubro"
     ],
     "tests/mina_missao.gd": [
       "mina"

@@ -356,9 +356,13 @@ func _gente_de_missao() -> Array:
 	var out := {}
 	for q in QuestDB.all().values():
 		for a in q.get("actors", {}).values():
-			var d := mgr.def_of(str(a.get("npc", "")))
-			if d and mgr.is_alive(d.id):
-				out[d.id] = true
+			var quem: Array = [mgr.def_of(str(a.get("npc", "")))]
+			if not a.has("npc") and str(a.get("role", "")) == "healer":      # papel: os curandeiros de toda vila
+				for vid in mgr.villages:
+					quem.append_array(mgr.living(vid).filter(func(x): return x.role == "healer"))
+			for d in quem:
+				if d and mgr.is_alive(d.id):
+					out[d.id] = true
 	return out.keys()
 
 # 10. nenhuma relação bloqueia missão, julgamento, socorro
@@ -370,6 +374,7 @@ func missao() -> void:
 	for id in _gente_de_missao():
 		var d := mgr.def_of(id)
 		var n := mgr.force_spawn(d, centro(d.village))
+		n.state.trust = maxi(int(n.state.trust), 1)      # a missão do curandeiro pede um pouco de confiança, de qualquer povo
 		sou(Relacoes.canon(d.species), d.village)
 		var quer: Array = mgr.flow.missoes(n, mgr.context(n)).map(func(x): return x.id)
 		sou("vultari" if d.species == "human" or d.species == "dude" else "dude")
@@ -379,11 +384,12 @@ func missao() -> void:
 		falta += quer.slice(0, 3).filter(func(x): return not x in tem).map(func(x): return [id, x])
 	sou("dude", "brasa")
 	ck.call("povos: missão aparece no menu de quem é de qualquer povo", falta.is_empty() and vistos > 10, [vistos, falta.slice(0, 4)])
-	var rz: NpcDef = mgr.leader_of("raiz")
-	var lider := mgr.force_spawn(rz, centro("raiz"))
+	sou("vultari", "boreal")
+	var lider := mgr.force_spawn(mgr.leader_of("brasa"), centro("brasa"))      # missão de teste (tests/missoes/t_defesa)
 	var ctx := mgr.context(lider)
-	ck.call("povos: defesa da Vila Raiz começa com um forasteiro", mgr.flow.missoes(lider, ctx).any(func(t): return str(t.quest_id).begins_with("raiz_")),
+	ck.call("povos: defesa da vila começa com um forasteiro", mgr.flow.missoes(lider, ctx).any(func(t): return str(t.quest_id) == "t_defesa"),
 		mgr.flow.missoes(lider, ctx).map(func(t): return t.id))
+	sou("dude", "brasa")
 	var sem := []
 	for vid in mgr.villages:
 		for d in mgr.living(vid).filter(func(x): return x.role in ["leader", "healer"]):

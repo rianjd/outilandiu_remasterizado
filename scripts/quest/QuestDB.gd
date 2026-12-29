@@ -12,6 +12,7 @@ static var _loaded := false
 # data/quests/_ativas.json {"only": ["id", ...]}: liga só essas missões no jogo;
 # a desligada que o save já tem continua existindo até o fim. Os testes ligam todas (include_all = true).
 static var include_all := false
+static var extras: Array = []  # pastas de missões só de teste (tests/missoes/)
 static var _fora := {}        # desligadas pelo _ativas
 static var _do_save := []     # desligadas que voltaram porque o save tem
 
@@ -40,8 +41,9 @@ static func get_quest(id: String) -> Dictionary:
 	_segue_o_save()
 	return _quests.get(id, {})
 
-static func reload_all(on: bool) -> void:
+static func reload_all(on: bool, pastas: Array = []) -> void:
 	include_all = on
+	extras = pastas
 	reload()
 
 static func reload() -> void:
@@ -55,18 +57,22 @@ static func _load() -> void:
 	if _loaded:
 		return
 	_loaded = true
-	var dir := DirAccess.open(DIR)
-	if dir == null:
-		return
 	var only: Array = []
 	if not include_all and FileAccess.file_exists(DIR + "_ativas.json"):
 		var cfg = JSON.parse_string(FileAccess.get_file_as_string(DIR + "_ativas.json"))
 		if cfg is Dictionary and cfg.get("only") is Array:
 			only = cfg.only
+	for pasta in [DIR] + extras:
+		_le(pasta, only)
+
+static func _le(pasta: String, only: Array) -> void:
+	var dir := DirAccess.open(pasta)
+	if dir == null:
+		return
 	for f in dir.get_files():
 		if not f.ends_with(".json") or f.begins_with("_"):
 			continue
-		var txt := FileAccess.get_file_as_string(DIR + f)
+		var txt := FileAccess.get_file_as_string(pasta + f)
 		var data = JSON.parse_string(txt)
 		if data == null:
 			push_warning("QuestDB: JSON inválido em " + f)

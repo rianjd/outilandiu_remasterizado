@@ -23,7 +23,7 @@ func _ready() -> void:
 	_precos()
 	_save_de_verdade()
 	GameData.current_slot = 0
-	QuestDB.reload_all(true)      # os dados de verdade, também os das missões desligadas
+	QuestDB.reload_all(true, ["res://tests/missoes/"])      # os dados de verdade e as missões só de teste
 	GameData.new_game(0, "Teste", "dude")
 	world = load("res://scenes/world/World.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(world)
@@ -326,7 +326,7 @@ func _caminhos() -> void:
 			break
 	DialogueBox.pace = 0.0
 	var t: DialogueTopics = mgr.topics()
-	var levaram: Dictionary = mgr.vai_levar(npc, "q_rio_isolar")
+	var levaram: Dictionary = mgr.vai_levar(npc, "q_pocao_so_pagamento")
 	_check("dado de verdade: o tópico, pelo nó a que leva, diz o que vai tirar", levaram == {int(ItemConfig.ID.ERVA_LUAR): 2}, levaram)
 	QuestDB.reload_all(false)
 

@@ -152,9 +152,9 @@ func missoes() -> void:
 			if QuestRules.status(qid) != ("failed" if qid in Heranca.dados().missoes_fecham else "none"):
 				presas.append([qid, no])
 	ck.call("missão: em nenhum nó ela fica presa a quem morreu", presas.is_empty(), presas.slice(0, 4))
-	GameData.quests = {"rio_brasa": {"status": "done", "node": "x", "actors": {}}}
+	GameData.quests = {"t_velha": {"status": "done", "node": "x", "actors": {}}}
 	Rebirth._missoes()
-	ck.call("missão: concluída continua concluída", QuestRules.status("rio_brasa") == "done")
+	ck.call("missão: concluída continua concluída", QuestRules.status("t_velha") == "done")
 	GameData.quests = {}
 	# conversa que ensina: o que outra vida ouviu não a fecha
 	GameData.knows["passagem_mina_rio"] = {"day": 1, "from": "", "vida": 1}

@@ -1,15 +1,14 @@
 {
  "id": "pedra_em_branco_nova",
  "title": "Pedra em branco",
- "kind": "side",
- "substitui": "pedra_em_branco",
+ "tipo": "descoberta",
  "summary": "Uma cova aberta na beira de Ravendell e uma pedra sem nada escrito. Os cinzentos não deitam ninguém debaixo dela. Quem era?",
  "sobre": [
   "morto",
   "enterro"
  ],
  "chamada": {
-  "fato": "cova_sem_nome", "vila": "ravendell", "tipo": "misterio", "sobre": ["morto"], "onde": [{"place": "cova"}], "quando": {"not_tag": ["viu:cova_aberta"]},
+  "fato": "cova_sem_nome", "vila": "ravendell", "tipo": "misterio", "sobre": ["morto"], "onde": [{"place": "cova"}], "quando": {"not_tag": ["viu:cova_aberta"], "not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}},
   "falas": [
    {"quem": {"npc_id": ["ravendell_villager_15_eron"]}, "puxa": "Hoje não tenho história. Tem uma cova aberta a oeste, e ninguém sabe de quem é. Não consigo inventar por cima disso."},
    {"quem": {"npc_id": ["ravendell_villager_17_dusko"]}, "puxa": "Cavaram perto das minhas árvores. A pedra já está em pé, lisa. Nunca vi pedra lisa."},
@@ -104,7 +103,7 @@
   }
  },
  "triggers": [
-  {
+  {"when": {"not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}}, 
    "reach": {
     "at": "ravendell",
     "off": [
@@ -4438,10 +4437,7 @@
    "from": 9,
    "to": 17,
    "place": "cova",
-   "offset": [
-    44,
-    30
-   ],
+   "offset": [88, 6],
    "actions": [
     "sigh",
     "look_around"
@@ -4537,10 +4533,7 @@
    "from": 8,
    "to": 10,
    "place": "cova",
-   "offset": [
-    40,
-    36
-   ],
+   "offset": [80, 40],
    "actions": [
     "small_talk"
    ]
@@ -4633,10 +4626,7 @@
    "from": 8,
    "to": 10,
    "place": "cova",
-   "offset": [
-    40,
-    36
-   ],
+   "offset": [80, 40],
    "actions": [
     "small_talk"
    ]

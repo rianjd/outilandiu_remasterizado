@@ -29,7 +29,6 @@ func _ready() -> void:
 		if a.begins_with("--foto="):
 			foto = a.substr(7)
 	QuestDB.reload_all(true)
-	QuestDB.all().erase("pedra_em_branco")      # a antiga usa a mesma cova: só a nova aqui
 	GameData.current_slot = 0
 	await _mundo()
 	if foto != "":
@@ -51,6 +50,7 @@ func _ready() -> void:
 	await _prazos()
 	await _chao()
 	await _save_antigo()
+	await _carroceiro()
 	await _dicas()
 	await _depois_do_fim()
 	await _dia_seguinte()
@@ -485,31 +485,72 @@ func _recarrega() -> void:
 	SaveManager.load_game(slot)
 	await _mundo(false)
 
-# save com a missão antiga: ela segue, a nova não começa; save novo só tem a nova
+# save com uma missão que saiu do jogo (a cova antiga): a em andamento some, a terminada fica
+# guardada, e a nova só começa se a pedra ainda estiver por resolver
 func _save_antigo() -> void:
 	const VELHA := "pedra_em_branco"
 	QuestDB.reload_all(false)
-	await _comeca()
-	_check("jogo novo: só a nova está ligada", QuestDB.all().has(Q) and not QuestDB.all().has(VELHA), QuestDB.all().keys())
-	for estado in ["active", "done"]:
+	for caso in [["active", false], ["done", false], ["done", true]]:
 		await _comeca()
 		GameData.quests.clear()
 		GameData.world_flags.clear()
-		GameData.quests[VELHA] = {"status": estado, "node": "cova", "vars": {}, "actors": {}, "started": 0.0, "node_since": 0.0,
+		if caso[1]:
+			GameData.world_flags["pedra_nome_verdadeiro"] = true
+		GameData.quests[VELHA] = {"status": caso[0], "node": "cova", "vars": {}, "actors": {}, "started": 0.0, "node_since": 0.0,
 			"path": ["cova"], "obj": {}, "count": {}, "spawns": [], "places": {}, "enemies": [], "giver": ""}
+		GameData.quest_tracked = VELHA
+		GameData.quest_hints[VELHA] = "pista velha"
 		SaveManager.save_game(player)
 		await _recarrega()
+		var nome := "retirada %s%s" % [caso[0], ", pedra resolvida" if caso[1] else ""]
+		_check(nome + ": o save abre e só a terminada fica guardada", GameData.quests.has(VELHA) == (caso[0] == "done") \
+			and not VELHA in world.quests.active_ids() and world.quests.tracked() != VELHA and not GameData.quest_hints.has(VELHA), GameData.quests.keys())
+		var diario: QuestJournal = world.get_children().filter(func(c): return c is QuestJournal)[0]
+		diario.open()
+		var textos := str(diario._list.get_children().filter(func(c): return c is Label or c is Button).map(func(c): return c.text))
+		diario.close()
+		_check(nome + ": o diário não a mostra", not VELHA in textos and not "pista velha" in textos, textos)
+		await _vai(ravendell(0, 0))
 		await _vai(ravendell(-900, -240), 2.5)
-		_check("antiga %s: continua no save e a nova não começa" % estado, QuestDB.all().has(VELHA) and str(GameData.quests[VELHA].status) == estado \
-			and world.quests.status(Q) == "none" and not Q in world.quests.pending_ids() and not world.quests.start(Q), GameData.quests.keys())
-		_check("antiga %s: ninguém da nova aparece" % estado, presentes() == [], presentes())
-		if estado == "active":
-			_check("antiga em andamento: o diário e a trouxa dela valem", world.quests.display_summary(VELHA) != "" and world.quests.state(VELHA).get("status") == "active" and not world.quests.current_node(VELHA).is_empty())
-	GameData.quests.clear()
-	GameData.world_flags.clear()
-	await _vai(ravendell(0, 0))
-	await _vai(ravendell(-900, -240), 2.5)
-	_check("sem a antiga, a cova começa a nova", world.quests.status(Q) == "active" and not QuestDB.all().has(VELHA), GameData.quests.keys())
+		_check(nome + ": a nova " + ("não começa" if caso[1] else "começa na cova"), world.quests.status(Q) == ("none" if caso[1] else "active"), GameData.quests.keys())
+
+# o carroceiro de fora (events.json "visitantes"): vem uma vez, com o boato do passageiro
+func _boato_de(n: VillagerNpc) -> bool:
+	var mgr: NpcManager = world.npc_manager
+	var a: Dictionary = mgr.flow.assuntos.filter(func(x): return str(x.id) == "passageiro_sumido")[0]
+	return DialogueRules.check(a.boato, mgr.context(n))
+
+func _morador(id: String) -> VillagerNpc:
+	var mgr: NpcManager = world.npc_manager
+	var n := mgr.force_spawn(mgr.def_of(id), player.global_position + Vector2(60, 0))
+	n.state.trust = 20
+	n.state.relation_to_player = 40
+	return n
+
+func _carroceiro() -> void:
+	await _comeca()
+	GameData.knows.erase("passageiro_sumido")
+	var mgr: NpcManager = world.npc_manager
+	var dir: WorldDirector = world.get_node("WorldDirector")
+	for id in GameData.world_actors.keys():      # forasteiro que já passou por Ravendell
+		var e: Dictionary = GameData.world_actors[id]
+		if str(e.get("village", "")) == "ravendell" and not e.has("missao"):
+			GameData.world_actors.erase(id)
+			mgr.remove_world_actor(id)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var um: String = dir._add_visitor("ravendell", 1, rng).visitor
+	_check("o forasteiro de Ravendell é um brennan", mgr.def_of(um).species == "brennan", mgr.def_of(um).species)
+	_check("o boato do passageiro sai com ele", _boato_de(_morador(um)))
+	var dois: String = dir._add_visitor("ravendell", 2, rng).visitor
+	_check("com ele na vila, o próximo é qualquer um e não conta", mgr.def_of(dois).species != "brennan" and not _boato_de(_morador(dois)), mgr.def_of(dois).species)
+	_check("outro morador não conta", not _boato_de(_morador(GRIS)))
+	for id in [um, dois]:
+		GameData.world_actors.erase(id)
+		mgr.remove_world_actor(id)
+	mgr.learn("passageiro_sumido")
+	var tres: String = dir._add_visitor("ravendell", 3, rng).visitor
+	_check("já sabendo do passageiro, o carroceiro não vem", mgr.def_of(tres).species != "brennan", mgr.def_of(tres).species)
 
 # imagens do jogo na pasta `foto`: a queda do Tadeu, a Rosa, o acampamento de noite e a carta no quarto
 func _foto() -> void:
