@@ -14,6 +14,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 TABELA = RAIZ / "tests" / "partes.json"
 CACHE = Path.home() / ".cache" / "outilandiu-testes"
 LOCK = Path("/tmp/claude-1000/godot.lock")
+FOLGA_OOM_MB = 2300      # abaixo disto livre, o earlyoom começa a derrubar programas
 RESERVA_MB = 1200        # memória que fica livre para o resto da máquina
 SEM_CONTEUDO = ("images/", "audio/", "assets_src/", "graphify-out/", "docs/", ".venv", "build/")
 
@@ -129,8 +130,19 @@ def roda(nome, cfg, godot, res):
         fcntl.flock(trava, fcntl.LOCK_EX)
         t0 = time.time()
     try:
-        r = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True, timeout=600, errors="replace")
-        saida, cod = r.stdout + r.stderr, r.returncode
+        for vez in range(3):
+            r = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True, timeout=600, errors="replace")
+            saida, cod = r.stdout + r.stderr, r.returncode
+            if cod != -15 or vez == 2:
+                break
+            # o earlyoom derrubou por falta de memória: não é falha do teste. Espera sobrar e repete do zero
+            print(f"{nome}: sem memória, espero e repito", flush=True)
+            fim_espera = time.time() + 300
+            while disponivel_mb() < cfg.get("pico_mb", 3500) + FOLGA_OOM_MB and time.time() < fim_espera:
+                time.sleep(3)
+            shutil.rmtree(saves, ignore_errors=True)
+            os.makedirs(saves)
+            t0 = time.time()
     except subprocess.TimeoutExpired:
         saida, cod = "TIMEOUT", -9
     fim.set()

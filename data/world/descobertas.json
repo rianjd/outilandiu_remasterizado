@@ -274,7 +274,14 @@
 			],
 			"aviso": "Descobriu: a xícara morna",
 			"texto": "Servem chá a uma cadeira vazia e deixam a xícara até de manhã. Perguntei. Disseram que amanhece morna e vazia. Ninguém bebeu."
-		}
+		},
+		"mina_quem_fechou": {"nome": "Quem fechou a mina", "vem": {"knows": ["mina_cedeu"], "tag": ["read_note:caderno_mineiro"]}, "aviso": "Descobriu: quem fechou a mina", "texto": "O pai do Tomé dizia que a passagem cedeu. O mineiro escreveu que o capataz mandou fechar por causa da luz. Qual das duas a vila repete, e quem começou?"},
+		"mina_dias_pretos": {"nome": "Os dias pretos", "vem": {"knows": ["agua_escura_manha"], "tag": ["read_note:agenda_osvaldo"]}, "aviso": "Descobriu: os dias pretos", "texto": "O remo do Nico e o caderno do Osvaldo marcam os mesmos dias. Carga na terça, água preta na quarta. Há quantas semanas?"},
+		"mina_pao": {"nome": "Pão de forno na mina", "vem": {"knows": ["osvaldo_pao"], "tag": ["interact:fogueira_ponte"]}, "aviso": "Descobriu: pão de forno na mina", "texto": "A casca na fogueira dos goblins é de pão da vila, e o Osvaldo leva seis por noite. Quem mais come do que ele compra sem saber de onde vai?"},
+		"mina_vidro_azul": {"nome": "Ele sabe do selo", "vem": {"knows": ["osvaldo_desconversou"], "tag": ["read_note:bilhete_mina"]}, "aviso": "Descobriu: ele sabe do selo", "texto": "Ele falou em lanterna e neblina. O bilhete diz que a luz volta quando mexem no selo. Quem avisa do selo sabe que não é lanterna. O Osvaldo sabe também?"},
+		"mina_mapa_velho": {"nome": "Cerveja por um mapa", "vem": {"knows": ["osvaldo_perguntou_mina", "osvaldo_desconversou"]}, "aviso": "Descobriu: cerveja por um mapa", "texto": "Lugar sem valor nenhum, ele disse. E pagou cerveja pro Bruno pra achar o mapa. O que tem nesse mapa que vale cerveja?"},
+		"mina_olho_azul": {"nome": "Olho aceso", "vem": {"knows": ["peixe_olho_azul"], "tag": ["read_note:corredor"]}, "aviso": "Descobriu: olho aceso", "texto": "O morcego abriu olho azul depois de beber. O peixe do Nico tinha o mesmo olho. O que mais bebeu dessa água, e quem?"},
+		"mina_semente": {"nome": "Semente por sono", "vem": {"knows": ["osvaldo_semente", "marcas_carroca"]}, "aviso": "Descobriu: semente por sono", "texto": "O Tomé viu a luz e achou a roda na lama. E é pra ele que o Osvaldo dá semente fiada, pedindo que durma cedo. Coincidência de mercador?"}
 	},
 	"progresso": [
 		{"id": "fluxo_descoberto", "descobertas": 1},

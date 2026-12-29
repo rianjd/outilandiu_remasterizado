@@ -36,11 +36,20 @@
   "chamada": {
    "fato": "luz_mina_velha", "vila": "brasa", "tipo": "misterio", "sobre": ["mina"], "onde": [{"place": "mina"}],
    "falas": [
-    {"quem": {"npc_id": ["brasa_tome"]}, "topico": "q_mina_rumor"},
-    {"quem": {"npc_id": ["brasa_brida"]}, "topico": "q_mina_chamada"},
-    {"quem": {"role": ["guard"]}, "puxa": "Pediram para vigiar o rio, não o morro. Mas luz azul se vê de longe, e eu não sou ceg{o}."},
-    {"puxa": "Minha mãe fecha a janela do lado do morro. Diz que é o vento. Vento não é azul."}
-   ]
+      {"quem": {"npc_id": ["brasa_tome"]}, "topico": "q_mina_rumor"},
+      {"quem": {"npc_id": ["brasa_brida"]}, "topico": "q_mina_chamada"},
+      {"quem": {"npc_id": ["brasa_bruno"]}, "puxa": "Quem não dorme ouve pedra. Essa noite o morro rangeu, ou fui eu."},
+      {"quem": {"npc_id": ["brasa_mira"]}, "puxa": "Hoje enchi o balde no poço. Do rio, com aquele morro aceso em cima, eu não encho."},
+      {"quem": {"role": ["guard"]}, "puxa": "Pediram para vigiar o rio, não o morro. Mas luz azul se vê de longe, e eu não sou ceg{o}."},
+      {"quem": {"role": ["fisher"]}, "puxa": "Água preta de manhã e luz azul de noite. Eu pesco no meio das duas. Não recomendo."},
+      {"quem": {"role": ["innkeeper"]}, "puxa": "Senta, que hoje todo mundo senta perto da porta. Ninguém quer a janela do morro."},
+      {"quem": {"role": ["healer"]}, "puxa": "Criança com dor de barriga e adulto vendo luz. Ou é a água ou sou eu que preciso dormir."},
+      {"quem": {"role": ["merchant"]}, "puxa": "Luz no morro é bom pro comércio. Vendi três trancas esta semana."},
+      {"quem": {"role": ["blacksmith"]}, "puxa": "Me encomendaram ferrolho pra janela do lado norte. Só do lado norte."},
+      {"quem": {"role": ["seer"]}, "puxa": "O morro abriu um olho. Não me pergunte se é o esquerdo."},
+      {"quem": {"role": ["farmer"]}, "puxa": "A galinha não bota desde que o morro deu de acender. Galinha repara, gente finge."},
+      {"puxa": "Minha mãe fecha a janela do lado do morro. Diz que é o vento. Vento não é azul."}
+    ]
   },
   "start_node": "ouvir_brida",
   "fail_node": "mina_abandonada",
@@ -67,7 +76,8 @@
         0,
         38
       ]
-    }
+    },
+    "praca": {"at": "brasa", "off": [0, 56]}
   },
   "facts": [
     {
@@ -1191,6 +1201,31 @@
       },
       "replies": [
         {
+          "when": {
+            "player_species": [
+              "dwarf",
+              "anao"
+            ]
+          },
+          "text": "Azul, de noite, saindo da pedra. Ao norte, morro acima. Meu avô dizia que anão não cava onde a pedra brilha sozinha. Você deve saber o porquê melhor que eu.",
+          "next": [
+            "q_mina_brida_por_osvaldo",
+            "q_mina_brida_nada"
+          ]
+        },
+        {
+          "when": {
+            "player_species": [
+              "mage"
+            ]
+          },
+          "text": "Azul, de noite, saindo das pedras. Ao norte, subindo o morro. Você é dos que nascem sabendo, não é? Se for o que eu penso, não mexa sem me avisar.",
+          "next": [
+            "q_mina_brida_por_osvaldo",
+            "q_mina_brida_nada"
+          ]
+        },
+        {
           "text": "Azul, de noite, saindo das pedras. A mina fica ao norte da vila, subindo o morro. Está fechada desde que a passagem lá embaixo começou a ceder. Ninguém tem motivo pra ir lá.",
           "next": [
             "q_mina_brida_por_osvaldo",
@@ -1371,6 +1406,22 @@
       },
       "replies": [
         {
+          "when": {
+            "player_species": [
+              "dwarf",
+              "anao"
+            ]
+          },
+          "text": "Não com esses olhos. Mas achei pegada perto do rio faz três noites, e roda funda na lama. Bota grande, não é de gente do seu tamanho. Sem ofensa.",
+          "effects": {
+            "learn": "marcas_carroca"
+          },
+          "next": [
+            "q_mina_tome_ninguem",
+            "q_mina_tome_passagem"
+          ]
+        },
+        {
           "text": "Não com esses olhos. Mas há três noites achei pegadas perto do rio, e marca de roda na lama. Novas. Roda de carroça pesada, de mercador.",
           "next": [
             "q_mina_tome_ninguem",
@@ -1392,6 +1443,18 @@
         }
       },
       "replies": [
+        {
+          "when": {
+            "tag": [
+              "read_note:caderno_mineiro"
+            ]
+          },
+          "text": "Meu pai dizia que fecharam porque a passagem cedeu. ...Você fez uma cara. Se leu outra coisa lá dentro, me conta com calma. Era o meu pai.",
+          "next": [
+            "q_mina_tome_alguem",
+            "q_mina_tome_passagem"
+          ]
+        },
         {
           "text": "Porque aquela mina já matou gente demais. Meu pai dizia que fecharam quando uma passagem lá embaixo começou a ceder. Desde então, ninguém quer saber daquele lugar.",
           "next": [
@@ -1716,6 +1779,30 @@
       },
       "replies": [
         {
+          "when": {
+            "world_flag": {
+              "mina_tome_enganado": true
+            }
+          },
+          "text": "O rio. O Tomé me disse que você falou em chuva. Entendo não querer assustar. Mas ele deu aquela água pra cabra. Agora a gente conta certo.",
+          "next": [
+            "q_mina_relato_osvaldo",
+            "q_mina_relato_fazer"
+          ]
+        },
+        {
+          "when": {
+            "world_flag": {
+              "mina_tome_sabe": true
+            }
+          },
+          "text": "O rio. O Tomé já avisou a margem de baixo, então não é mais segredo de ninguém que tenha balde. Temos mais motivo pra agir. Sem vingança.",
+          "next": [
+            "q_mina_relato_osvaldo",
+            "q_mina_relato_fazer"
+          ]
+        },
+        {
           "text": "O rio... O Tomé bebe daquela água. Todo mundo bebe. Então temos mais motivo pra agir. Mas não confunda justiça com vingança.",
           "next": [
             "q_mina_relato_osvaldo",
@@ -1753,6 +1840,19 @@
         }
       },
       "replies": [
+        {
+          "when": {
+            "intriga": [
+              "mina_dias_pretos"
+            ]
+          },
+          "text": "Você juntou remo e caderno. Isso o Doran entende. Fechar sem alarde resolve o perigo hoje; expor o Osvaldo mexe com quem compra fiado. Foi você que entrou lá, escolha.",
+          "next": [
+            "q_mina_selar",
+            "q_mina_ir_doran",
+            "q_mina_pensar"
+          ]
+        },
         {
           "text": "Isso devia chegar ao Doran. Mas pense: fechar a passagem resolve o perigo hoje, e ninguém precisa saber. Expor o Osvaldo mexe com a vila inteira: metade de Brasa compra dele. A escolha é sua, foi você que entrou lá.",
           "next": [
@@ -1882,6 +1982,27 @@
         }
       },
       "replies": [
+        {
+          "when": {
+            "knows": [
+              "osvaldo_semente"
+            ]
+          },
+          "text": "Semente fiada pra um, silêncio de outro. Brasa estava sendo comprada aos poucos e eu assinando a colheita. Quero a passagem fechada e o Osvaldo fora dos negócios. E você vai junto: é quem sabe o caminho.",
+          "effects": {
+            "quest": {
+              "id": "sombras_mina",
+              "bind": "lider",
+              "set": {
+                "prova": 0
+              },
+              "complete_obj": "decidir",
+              "goto": "fechar_doran"
+            },
+            "trust": 2,
+            "end": true
+          }
+        },
         {
           "text": "Brasa já perdeu muito com problema que dava pra evitar. Não vou deixar ninguém pôr esta vila em perigo pra encher o bolso. Reúna a guarda: quero a passagem fechada e o Osvaldo longe dos negócios da vila até tudo se esclarecer. E você vai junto: é quem sabe o caminho.",
           "effects": {
@@ -2248,7 +2369,101 @@
         }
       ],
       "puxa": "Dormi melhor esta semana. A vila também."
-    }
+    },
+    {"id": "q_mina_g_porta", "label": "Vi a porta da mina. Tem marca de ontem.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["ouvir_brida", "investigar_mina"]}, "quest_actor": {"sombras_mina": "guarda"}, "tag": ["interact:porta_entrada"], "not_asked": ["q_mina_g_porta"]}, "replies": [{"when": {"player_species": ["dwarf", "anao"]}, "text": "Bota e roda. De anão pra guarda: a porta ainda aguenta? ...Não me responda agora. Só não derrube.", "next": ["q_mina_g_quem_fechou"]}, {"text": "De ontem. Então não é história velha. Guarda não pode sair da vila por causa de pegada. Você pode.", "next": ["q_mina_g_quem_fechou", "q_mina_g_por_que_nao"]}]},
+    {"id": "q_mina_g_quem_fechou", "label": "Quem mandou fechar aquela porta?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "guarda"}}, "replies": [{"text": "Foi antes de mim. Antes do Doran também, acho. O Tomé diz que o pai dele ajudou a carregar pedra. Pergunta pra quem tem cabelo branco."}]},
+    {"id": "q_mina_g_por_que_nao", "label": "Por que você não vai lá ver?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "guarda"}}, "replies": [{"text": "Porque se eu subo de cota, quem sobe de noite fica sabendo antes de eu chegar. Cota faz barulho. Você não usa.", "effects": {"trust": 1}}]},
+    {"id": "q_mina_g_medo", "label": "Você tem medo daquela mina?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina"]}, "quest_actor": {"sombras_mina": "guarda"}, "knows": ["luz_mina_velha"], "not_asked": ["q_mina_g_medo"]}, "replies": [{"when": {"relation_max": "acquaintance"}, "text": "Tenho medo de acusar um homem da vila e ser só neblina. De buraco, não. Muito."}, {"text": "Um pouco. Minha mãe fechava a janela daquele lado. Eu fecho também, e não conto pra ninguém.", "effects": {"trust": 1}}]},
+    {"id": "q_mina_g_noite_vi", "label": "Fui lá de noite. A luz é de verdade.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina"]}, "quest_actor": {"sombras_mina": "guarda"}, "quest_obj": {"sombras_mina": ["notar_luz"]}, "not_asked": ["q_mina_g_noite_vi"]}, "replies": [{"text": "Azul? ...Tá. Então o Tomé não bebeu. Vou dever uma desculpa a ele, e detesto dever desculpa.", "next": ["q_mina_g_luz_gente", "q_mina_g_disse_tome"]}], "puxa": "Você está com cara de quem não dormiu."},
+    {"id": "q_mina_g_luz_gente", "label": "Luz daquela cor não é lanterna.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "guarda"}}, "replies": [{"when": {"player_species": ["mage"]}, "text": "Você sente essas coisas, né? Fala baixo. Povo aqui escuta mago e já pensa em bruxaria."}, {"text": "Não. Lanterna treme com a mão. Se aquilo não treme, não tem mão. E eu não gosto do que isso quer dizer."}]},
+    {"id": "q_mina_g_disse_tome", "label": "O Tomé ia gostar de ouvir isso de você.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "guarda"}}, "replies": [{"text": "Ia. Vou falar. Quando isso acabar. Se eu falar agora ele sobe o morro de enxada."}]},
+    {"id": "q_mina_g_bilhete", "label": "Achei um bilhete. \"O., deixe a carga do lado de dentro.\"", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina"]}, "quest_actor": {"sombras_mina": "guarda"}, "tag": ["read_note:bilhete_mina"], "not_asked": ["q_mina_g_bilhete"]}, "replies": [{"text": "O. ... Vila pequena, um monte de O. Orien. Oxid. E um que fecha a loja cedo. Me traz mais que uma letra.", "next": ["q_mina_g_selo"]}]},
+    {"id": "q_mina_g_selo", "label": "O bilhete fala num selo. Se a luz voltar, mexeram nele.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "guarda"}}, "replies": [{"text": "Selo de quê? Guarda só conhece selo de saco e de carta. Esse deve ser do outro tipo. A Sera talvez saiba. Eu não pergunto pra Sera."}]},
+    {"id": "q_mina_g_carga", "label": "Vi as caixas. O que você vai fazer com ele?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["passagem_mina"]}, "quest_actor": {"sombras_mina": "guarda"}, "quest_var_min": {"sombras_mina.prova": 1}, "not_asked": ["q_mina_g_carga"]}, "replies": [{"text": "Nada, até você ver o fundo. Se eu prendo agora, a tal da L. some com o resto e eu fico com um mercador e um caixote."}]},
+    {"id": "q_mina_g_antes", "label": "Antes de decidir: o que você faria?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["decidir_mina"]}, "quest_actor": {"sombras_mina": "guarda"}, "not_asked": ["q_mina_g_antes"]}, "replies": [{"text": "Contava. Mas eu não compro prego dele fiado, e metade da vila compra. Quem não come do que é dele acha fácil.", "next": ["q_mina_g_osvaldo_bom"]}]},
+    {"id": "q_mina_g_osvaldo_bom", "label": "O Osvaldo já fez alguma coisa boa por aqui?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "guarda"}}, "replies": [{"text": "Fez. No inverno da geada adiantou semente pra meia roça e não cobrou juro. É por isso que eu demorei tanto pra anotar o nome dele."}]},
+    {"id": "q_mina_g_guardas", "label": "Os dois guardas são de confiança?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["selar_mina", "fechar_doran"]}, "quest_actor": {"sombras_mina": "guarda"}}, "replies": [{"text": "São. Um tem medo de escuro e o outro tem medo de mim. Dá no mesmo.", "next": ["q_mina_g_contar_gente"]}], "puxa": "Os dois já pegaram as cunhas. Reclamando."},
+    {"id": "q_mina_g_contar_gente", "label": "E o que eles vão contar na vila?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "guarda"}}, "replies": [{"text": "O que viram. Que você foi na frente. Guarda não sabe guardar segredo de quem foi corajoso."}]},
+    {"id": "q_mina_t_mapa_chegou", "label": "Fui até a porta. Tem pegada e roda.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["mina_encontrada", "ouvir_brida"]}, "quest_actor": {"sombras_mina": "lavrador"}, "tag": ["interact:porta_entrada"], "not_asked": ["q_mina_t_mapa_chegou"]}, "replies": [{"text": "Eu sabia. Quer dizer, eu não sabia. Eu não cheguei na porta. Voltei na metade do morro, pode rir.", "next": ["q_mina_t_voltou"]}]},
+    {"id": "q_mina_t_voltou", "label": "Por que voltou na metade?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "lavrador"}}, "replies": [{"text": "Os grilos pararam. Grilo não para por nada. Aí eu também não tinha nada pra fazer lá."}]},
+    {"id": "q_mina_t_oi", "label": "Essa história já chegou na vila inteira.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["mina_encontrada"]}, "quest_actor": {"sombras_mina": "lavrador"}}, "replies": [{"text": "Chegou torta. Na estalagem a luz já é verde e tem nove palmos. Era azul. Pergunta pra Brida, que ela anota certo."}]},
+    {"id": "q_mina_t_pai", "label": "Seu pai trabalhou lá?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["ouvir_brida", "investigar_mina"]}, "quest_actor": {"sombras_mina": "lavrador"}, "knows": ["passagem_mina_rio"], "not_asked": ["q_mina_t_pai"]}, "replies": [{"text": "Carregou pedra pra fechar. Voltava calado. Dizia que a passagem cedeu e não dizia mais nada. Pedra cedida ninguém precisa mandar fechar, né? Só agora pensei nisso.", "effects": {"learn": "mina_cedeu"}, "next": ["q_mina_t_capataz"]}]},
+    {"id": "q_mina_t_capataz", "label": "Quem mandou ele carregar a pedra?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "lavrador"}}, "replies": [{"text": "O capataz. Homem de fora, pago pelo porto. Foi embora na semana seguinte, com as ferramentas de meio mundo."}]},
+    {"id": "q_mina_t_agua", "label": "A água do rio tem gosto de alguma coisa?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina", "passagem_mina"]}, "quest_actor": {"sombras_mina": "lavrador"}, "not_asked": ["q_mina_t_agua"]}, "replies": [{"when": {"not_knows": ["mina_sombra"]}, "text": "Tem dia que sim. De ferro. Passei a tirar do poço. O poço é mais longe, e as costas reclamam.", "next": ["q_mina_t_bicho"]}, {"text": "Tem dia que sim. Você fez uma cara. Sabe de onde vem?", "next": ["q_mina_t_contar", "q_mina_t_negar", "q_mina_t_calar"]}]},
+    {"id": "q_mina_t_bicho", "label": "Os bichos beberam dessa água?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "lavrador"}}, "replies": [{"text": "A cabra bebeu. Ficou dois dias olhando pra parede. Voltou a comer, mas não me olha mais como antes."}]},
+    {"id": "q_mina_t_contar", "label": "Vem da mina. Alguém lava carga no córrego.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "lavrador"}}, "replies": [{"text": "Alguém. ...Você não vai dizer quem, e eu já sei quem tem saco pra lavar. Vou avisar os da margem de baixo.", "effects": {"world_flag": {"mina_tome_sabe": true}, "trust": 2}}]},
+    {"id": "q_mina_t_negar", "label": "Deve ser coisa da chuva.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "lavrador"}}, "replies": [{"text": "Não chove faz nove dias. Mas tá bom. Se você diz.", "effects": {"world_flag": {"mina_tome_enganado": true}, "trust": -1}}]},
+    {"id": "q_mina_t_calar", "label": "Ainda não posso dizer.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "lavrador"}}, "replies": [{"text": "Então não diz. Só me avisa quando puder beber de novo."}]},
+    {"id": "q_mina_t_goblin", "label": "Tem goblin lá dentro.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["combate_mina", "passagem_mina"]}, "quest_actor": {"sombras_mina": "lavrador"}, "not_asked": ["q_mina_t_goblin"]}, "replies": [{"text": "Goblin! Some galinha minha faz duas semanas. Se achar uma ruiva, sem um pedaço da crista, é a Dona Cota.", "next": ["q_mina_t_galinha"]}]},
+    {"id": "q_mina_t_galinha", "label": "Se eu achar, trago.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "lavrador"}}, "replies": [{"text": "Não vai achar. Mas agradeço."}]},
+    {"id": "q_mina_t_opiniao", "label": "O que você quer que aconteça com a mina?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["decidir_mina"]}, "quest_actor": {"sombras_mina": "lavrador"}, "not_asked": ["q_mina_t_opiniao"]}, "replies": [{"text": "Fechada. Não me interessa quem vai preso, me interessa o que eu bebo. A Brida vai querer justiça. Cada um com a sua sede."}]},
+    {"id": "q_mina_t_selar", "label": "Vou fechar a porta.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["selar_mina", "fechar_doran"]}, "quest_actor": {"sombras_mina": "lavrador"}, "not_asked": ["q_mina_t_selar"]}, "replies": [{"text": "Meu pai também foi, e voltou calado. Você volta falando, tá? Nem que seja bobagem.", "effects": {"trust": 1}}]},
+    {"id": "q_mina_o_lanterna", "label": "Você disse que era lanterna. Lanterna não acende azul.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina"]}, "quest_actor": {"sombras_mina": "mercador"}, "knows": ["osvaldo_desconversou"], "quest_obj": {"sombras_mina": ["notar_luz"]}, "not_asked": ["q_mina_o_lanterna"]}, "replies": [{"text": "Vidro azul. Vendo dois. Quer um? Faço preço de amigo.", "next": ["q_mina_o_vidro", "q_mina_o_medo"]}]},
+    {"id": "q_mina_o_vidro", "label": "Então me mostra o vidro azul.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "mercador"}}, "replies": [{"text": "Acabou. Que coisa. Volte na outra lua."}]},
+    {"id": "q_mina_o_medo", "label": "Aquilo não te dá medo?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "mercador"}}, "replies": [{"text": "...Quem tem conta pra pagar tem medo de outras coisas primeiro.", "effects": {"quest": {"add": {"suspeita": 1}}}}]},
+    {"id": "q_mina_o_anao", "label": "Essa poeira na sua unha é de pedra funda.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina"]}, "quest_actor": {"sombras_mina": "mercador"}, "knows": ["osvaldo_desconversou"], "player_species": ["dwarf", "anao"], "not_asked": ["q_mina_o_anao"]}, "replies": [{"text": "Anão olha unha agora? É carvão. Vendo carvão. Não vendo conversa."}]},
+    {"id": "q_mina_o_fogueira", "label": "Você compra muito pão pra quem mora sozinho.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina"]}, "quest_actor": {"sombras_mina": "mercador"}, "knows": ["osvaldo_pao"], "not_asked": ["q_mina_o_fogueira"]}, "replies": [{"text": "Fome não se discute. Nem se conta. Quem anda contando o meu pão?", "next": ["q_mina_o_contou_quem", "q_mina_o_nao_digo"]}]},
+    {"id": "q_mina_o_contou_quem", "label": "Na estalagem comentam.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "mercador"}}, "replies": [{"text": "Na estalagem comentam muita coisa. Vou passar a comentar também.", "effects": {"trust": -1}}]},
+    {"id": "q_mina_o_nao_digo", "label": "Isso eu não conto.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "mercador"}}, "replies": [{"text": "Faz bem. Guarde. É mercadoria."}]},
+    {"id": "q_mina_o_bruno", "label": "Andou perguntando pelo mapa velho da mina?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina"]}, "quest_actor": {"sombras_mina": "mercador"}, "knows": ["osvaldo_perguntou_mina"], "not_asked": ["q_mina_o_bruno"]}, "replies": [{"when": {"not_knows": ["osvaldo_desconversou"]}, "text": "Mapa velho vale dinheiro no porto. Gente lá compra papel amarelo. Perguntei por negócio."}, {"text": "Perguntei. E você pergunta por quê? Cada um com o seu comércio."}]},
+    {"id": "q_mina_o_sumiu", "label": "Loja fechada a manhã inteira?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["combate_mina", "passagem_mina"]}, "quest_actor": {"sombras_mina": "mercador"}}, "replies": [{"text": "Dor nas costas. Carreguei peso. ...Peso de estoque."}], "puxa": "Se for pra comprar, hoje não tem pressa. Aliás, hoje não tem nada."},
+    {"id": "q_mina_o_estoque", "label": "Você parece sem sono.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["passagem_mina", "decidir_mina"]}, "quest_actor": {"sombras_mina": "mercador"}, "not_asked": ["q_mina_o_estoque"]}, "replies": [{"text": "Mercador dorme quando as contas fecham. Faz um tempo que a minha não fecha.", "next": ["q_mina_o_conta"]}]},
+    {"id": "q_mina_o_conta", "label": "Que conta é essa?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "mercador"}}, "replies": [{"text": "A carroça que tombou na estrada nova, o imposto da ponte, e um fiador no porto que não sabe esperar. Pronto. Agora tem pena de mim de graça."}]},
+    {"id": "q_mina_o_selar", "label": "Vão fechar a porta da mina.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["selar_mina", "fechar_doran"]}, "quest_actor": {"sombras_mina": "mercador"}, "not_asked": ["q_mina_o_selar"]}, "replies": [{"when": {"quest_node": {"sombras_mina": ["selar_mina"]}}, "text": "Fechar é bom. Porta fechada não fala."}, {"text": "Vão fechar. E a minha loja junto, pelo jeito. Espero que o Doran saiba vender semente."}]},
+    {"id": "q_mina_d_cedo", "label": "Sabe alguma coisa da mina velha?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["mina_encontrada", "ouvir_brida", "investigar_mina"]}, "quest_actor": {"sombras_mina": "lider"}, "knows": ["luz_mina_velha"], "not_asked": ["q_mina_d_cedo"]}, "replies": [{"text": "Sei que está fechada, e que fechada ela não me dá trabalho. Se você tem coisa mais que luz, traga.", "next": ["q_mina_d_registro"]}]},
+    {"id": "q_mina_d_registro", "label": "A vila não guarda registro de quando fechou?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "lider"}}, "replies": [{"text": "Guarda uma linha. \"Mina fechada, por segurança.\" Sem dia, sem nome. Quem escreveu não quis perguntas."}]},
+    {"id": "q_mina_d_ordem", "label": "Fecharam por ordem de um capataz, não porque cedeu.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina", "passagem_mina", "decidir_mina"]}, "quest_actor": {"sombras_mina": "lider"}, "knows": ["mina_cedeu"], "tag": ["read_note:caderno_mineiro"], "not_asked": ["q_mina_d_ordem"]}, "replies": [{"text": "Então a vila repete há anos uma história que alguém pagou pra ela repetir. ...Não espalhe ainda. Me deixe pensar no que fazer com ela.", "effects": {"trust": 1}}]},
+    {"id": "q_mina_d_goblins", "label": "Tem goblin morando na mina.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["combate_mina", "passagem_mina"]}, "quest_actor": {"sombras_mina": "lider"}, "not_asked": ["q_mina_d_goblins"]}, "replies": [{"text": "A meia hora das nossas galinhas. E ninguém me disse. Me diga o que mais tem lá, quando souber."}]},
+    {"id": "q_mina_d_fechar", "label": "As cunhas não pegam na laje.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["fechar_doran"]}, "quest_actor": {"sombras_mina": "lider"}}, "replies": [{"text": "Me disseram. Disseram também que você pega. Não entendo, e não preciso entender hoje. Preciso fechado."}], "puxa": "Os guardas voltaram com a cunha torta."},
+    {"id": "q_mina_d_esperar", "label": "Os guardas já foram pra porta.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["selar_mina"]}, "quest_actor": {"sombras_mina": "lider"}}, "replies": [{"text": "Então não sou eu que decido mais. Vá com cuidado."}]},
+    {"id": "q_mina_l_quem", "label": "Você não é daqui, é?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["ouvir_brida", "investigar_mina", "combate_mina"]}, "quest_actor": {"sombras_mina": "pirata"}, "not_asked": ["q_mina_l_quem"]}, "replies": [{"text": "Sou de onde pagam. Hoje é aqui.", "next": ["q_mina_l_carga", "q_mina_l_nome"]}]},
+    {"id": "q_mina_l_carga", "label": "O que você carrega?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "pirata"}}, "replies": [{"text": "Peso. Não abro o que não é meu. É a regra, e a regra me deixa dormir.", "next": ["q_mina_l_rio"]}]},
+    {"id": "q_mina_l_nome", "label": "Como te chamam?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "pirata"}}, "replies": [{"text": "Me chamam quando tem carga."}]},
+    {"id": "q_mina_l_rio", "label": "Essa carga suja o rio.", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "pirata"}}, "replies": [{"text": "Eu levo pro porto. Quem lava saco é ele. Cobra de quem molha.", "effects": {"quest": {"add": {"suspeita": 1}}}}]},
+    {"id": "q_mina_g_dep_guarda", "label": "Ainda sobem lá de noite?", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_selada", "mina_provada"]}, "quest_actor": {"sombras_mina": "guarda"}, "not_asked": ["q_mina_g_dep_guarda"]}, "replies": [{"text": "Sobe o Tomé, de dia, pra conferir a porta. Diz que é pra pegar lenha. Não tem lenha lá."}]},
+    {"id": "q_mina_g_dep_vendida", "label": "Se eu pudesse voltar atrás...", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_vendida", "mina_abandonada"]}, "quest_actor": {"sombras_mina": "guarda"}, "not_asked": ["q_mina_g_dep_vendida"]}, "replies": [{"when": {"quest_ending": {"sombras_mina": ["mina_vendida"]}}, "text": "Não pode. O que pode é não fazer de novo. Eu anoto as duas coisas.", "effects": {"trust": 1}}, {"text": "Também demorei. Fiquei anotando quando devia estar subindo. Essa conta é metade minha.", "effects": {"trust": 1}}]},
+    {"id": "q_mina_g_dep_calado", "label": "Vai contar pra alguém o que foi?", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_selada"]}, "quest_actor": {"sombras_mina": "guarda"}, "not_asked": ["q_mina_g_dep_calado"]}, "replies": [{"text": "Não. Fechou, fechou. O Osvaldo vai continuar vendendo prego e eu vou continuar olhando a carroça dele.", "next": ["q_mina_g_dep_injusto"]}]},
+    {"id": "q_mina_g_dep_injusto", "label": "E ele fica sem pagar nada?", "priority": -1, "follow_only": true, "requires": {"quest_ending": {"sombras_mina": ["mina_selada"]}, "quest_actor": {"sombras_mina": "guarda"}}, "replies": [{"text": "Ele sabe que eu sei. Por enquanto é o que ele paga. Não dorme direito, repare."}]},
+    {"id": "q_mina_t_dep_sabe", "label": "A água clareou?", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_selada", "mina_provada"]}, "quest_actor": {"sombras_mina": "lavrador"}, "not_asked": ["q_mina_t_dep_sabe"]}, "replies": [{"when": {"world_flag": {"mina_tome_sabe": true}}, "text": "Clareou. Eu bebi, esperei um dia, e dei pra cabra. Nessa ordem. Agora você sabe quanto confio em você."}, {"when": {"world_flag": {"mina_tome_enganado": true}}, "text": "Clareou. E foi chuva, não foi? Você disse que era chuva. ...Deixa. Clareou."}, {"text": "Clareou. Não sei o que você fez e não precisa contar. Toma um caneco."}]},
+    {"id": "q_mina_t_dep_dormir", "label": "Voltou a dormir?", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_selada", "mina_provada"]}, "quest_actor": {"sombras_mina": "lavrador"}, "not_asked": ["q_mina_t_dep_dormir"]}, "replies": [{"text": "Durmo. Acordo às vezes e olho o morro. Escuro. Aí durmo de novo, que escuro é o certo."}]},
+    {"id": "q_mina_t_dep_suja", "label": "Ainda vai pegar água no rio?", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_vendida", "mina_abandonada"]}, "quest_actor": {"sombras_mina": "lavrador"}, "not_asked": ["q_mina_t_dep_suja"]}, "replies": [{"text": "Vou no poço. Ida e volta duas vezes. Quem pagou por isso não foi quem sujou."}]},
+    {"id": "q_mina_o_dep_selada", "label": "Sem passagem, como vai o comércio?", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_selada"]}, "quest_actor": {"sombras_mina": "mercador"}, "not_asked": ["q_mina_o_dep_selada"]}, "replies": [{"text": "Pela estrada, pagando imposto, como gente honesta. É horrível. Recomendo a você, que gosta.", "next": ["q_mina_o_dep_porque"]}]},
+    {"id": "q_mina_o_dep_porque", "label": "Você sabe por que não te entreguei?", "priority": -1, "follow_only": true, "requires": {"quest_ending": {"sombras_mina": ["mina_selada"]}, "quest_actor": {"sombras_mina": "mercador"}}, "replies": [{"text": "Não. E é isso que me tira o sono. Se era dinheiro, você tinha pedido."}]},
+    {"id": "q_mina_o_dep_provada", "label": "Como estão as coisas?", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_provada"]}, "quest_actor": {"sombras_mina": "mercador"}, "not_asked": ["q_mina_o_dep_provada"]}, "replies": [{"text": "Vendo botão. O Doran me deixou botão e linha. Volte quando precisar de um botão, herói."}]},
+    {"id": "q_mina_o_dep_vendida", "label": "E o nosso acordo?", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_vendida"]}, "quest_actor": {"sombras_mina": "mercador"}, "not_asked": ["q_mina_o_dep_vendida"]}, "replies": [{"text": "Cumprido dos dois lados. Se quiser vender mais silêncio, ando comprando pouco.", "next": ["q_mina_o_dep_rio"]}]},
+    {"id": "q_mina_o_dep_rio", "label": "Tem gente passando mal com a água.", "priority": -1, "follow_only": true, "requires": {"quest_ending": {"sombras_mina": ["mina_vendida"]}, "quest_actor": {"sombras_mina": "mercador"}}, "replies": [{"text": "Gente passa mal de muita coisa. ...Comprei um filtro de carvão. Pra mim."}]},
+    {"id": "q_mina_d_dep_fechada", "label": "A vila comenta que foi a guarda.", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_selada"]}, "quest_actor": {"sombras_mina": "lider"}, "not_asked": ["q_mina_d_dep_fechada"]}, "replies": [{"text": "Se a guarda fechou, deve ter tido motivo. Ninguém me contou, e eu aprendi a reparar no que não me contam."}]},
+    {"id": "q_mina_d_dep_provada", "label": "E o Osvaldo?", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_provada"]}, "quest_actor": {"sombras_mina": "lider"}, "not_asked": ["q_mina_d_dep_provada"]}, "replies": [{"text": "Fica na vila, sem a chave do armazém. Expulsar é fácil. Difícil é quem fiava com ele comprar semente agora. Essa parte é minha.", "next": ["q_mina_d_dep_lia"]}]},
+    {"id": "q_mina_d_dep_lia", "label": "E a Lia?", "priority": -1, "follow_only": true, "requires": {"quest_ending": {"sombras_mina": ["mina_provada"]}, "quest_actor": {"sombras_mina": "lider"}}, "replies": [{"text": "Sumiu pela estrada do porto. Mandei recado. Porto não responde recado de vila pequena."}]},
+    {"id": "q_mina_d_dep_tarde", "label": "Demorei demais.", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_abandonada"]}, "quest_actor": {"sombras_mina": "lider"}, "not_asked": ["q_mina_d_dep_tarde"]}, "replies": [{"text": "Demorou. Eu demorei mais: passei anos sem mandar ninguém olhar."}]},
+    {"id": "q_mina_d_dep_vendida", "label": "Sobre o que houve na mina...", "priority": -1, "requires": {"quest_ending": {"sombras_mina": ["mina_vendida"]}, "quest_actor": {"sombras_mina": "lider"}, "not_asked": ["q_mina_d_dep_vendida"]}, "replies": [{"text": "Ouvi que houve uma venda. Não sei de quê. Espero que tenha sido cara."}]},
+    {"id": "q_mina_nico_agua", "label": "Por que você não está pescando?", "priority": -1, "requires": {"npc_id": ["brasa_fisher_nico"], "quest_node": {"sombras_mina": ["mina_encontrada", "ouvir_brida", "investigar_mina", "combate_mina", "passagem_mina", "decidir_mina", "selar_mina", "fechar_doran"]}}, "replies": [{"text": "Água escura, linha seca. Tem manhã que amanhece preta, tem manhã que não. Fiz um risco no remo pra cada preta.", "effects": {"learn": "agua_escura_manha"}, "next": ["q_mina_nico_dias", "q_mina_nico_peixe"]}], "puxa": "Se veio por peixe, não tem."},
+    {"id": "q_mina_nico_dias", "label": "Tem dia certo?", "priority": -1, "follow_only": true, "requires": {"npc_id": ["brasa_fisher_nico"]}, "replies": [{"text": "Depois da quarta, quase sempre. A terça de noite faz alguma coisa que eu não vejo."}]},
+    {"id": "q_mina_nico_peixe", "label": "Pegou algum assim mesmo?", "priority": -1, "follow_only": true, "requires": {"npc_id": ["brasa_fisher_nico"]}, "replies": [{"text": "Um. Olho aceso, azul, mesmo fora d'água. Devolvi. Devolvi longe.", "effects": {"learn": "peixe_olho_azul"}}]},
+    {"id": "q_mina_mira_agua", "label": "Você sabe alguma coisa do morro?", "priority": -1, "requires": {"npc_id": ["brasa_mira"], "knows": ["luz_mina_velha"], "quest_node": {"sombras_mina": ["mina_encontrada", "ouvir_brida", "investigar_mina", "combate_mina", "passagem_mina", "decidir_mina", "selar_mina", "fechar_doran"]}, "not_asked": ["q_mina_mira_agua"]}, "replies": [{"text": "Minha avó lavava roupa acima da curva e não deixava a gente beber ali. A água lembra o que a pedra esconde, ela dizia. Eu achava que era pra eu não encher o bucho.", "next": ["q_mina_mira_avo"]}]},
+    {"id": "q_mina_mira_avo", "label": "Sua avó viu a luz?", "priority": -1, "follow_only": true, "requires": {"npc_id": ["brasa_mira"]}, "replies": [{"text": "Viu uma vez. Disse que era bonita, e que foi por isso que teve medo."}]},
+    {"id": "q_mina_bruno_mina", "label": "Você entende de mina?", "priority": -1, "requires": {"npc_id": ["brasa_bruno"], "knows": ["luz_mina_velha"], "quest_node": {"sombras_mina": ["mina_encontrada", "ouvir_brida", "investigar_mina", "combate_mina", "passagem_mina", "decidir_mina", "selar_mina", "fechar_doran"]}, "not_asked": ["q_mina_bruno_mina"]}, "replies": [{"text": "Entendo de não entrar. E de gente: o Osvaldo me pagou cerveja outro dia pra saber onde ficava o mapa velho. Eu bebi a cerveja e não disse.", "effects": {"learn": "osvaldo_perguntou_mina"}, "next": ["q_mina_bruno_range"]}]},
+    {"id": "q_mina_bruno_range", "label": "A pedra de lá é segura?", "priority": -1, "follow_only": true, "requires": {"npc_id": ["brasa_bruno"]}, "replies": [{"when": {"player_species": ["dwarf", "anao"]}, "text": "Você sabe melhor que eu, anão. Bate antes de passar."}, {"text": "Pedra range antes de cair. Se ranger, não fica olhando pra cima."}]},
+    {"id": "q_mina_pao", "label": "Quem anda comprando tanto pão?", "priority": -1, "requires": {"role": "innkeeper", "village": "brasa", "quest_node": {"sombras_mina": ["investigar_mina", "combate_mina", "passagem_mina"]}, "tag": ["interact:fogueira_ponte"], "not_asked": ["q_mina_pao"]}, "replies": [{"text": "Pão? O Osvaldo leva seis por noite, duas vezes por semana. Diz que é pra estrada. Que estrada, se a carroça volta antes do galo?", "effects": {"learn": "osvaldo_pao"}}]},
+    {"id": "q_mina_curandeiro", "label": "Alguém adoeceu por causa da água?", "priority": -1, "requires": {"role": "healer", "village": "brasa", "quest_node": {"sombras_mina": ["investigar_mina", "combate_mina", "passagem_mina", "decidir_mina"]}, "knows": ["agua_escura_manha"], "not_asked": ["q_mina_curandeiro"]}, "replies": [{"text": "Três crianças da margem de baixo, barriga e febre. Uma falava dormindo, coisa que ela não sabia falar. Passou. Por enquanto passou."}]},
+    {"id": "q_mina_sera_antes", "label": "A luz do morro quer dizer alguma coisa?", "priority": -1, "requires": {"npc_id": ["brasa_seer_sera"], "knows": ["luz_mina_velha"], "quest_node": {"sombras_mina": ["mina_encontrada", "ouvir_brida", "investigar_mina", "combate_mina", "passagem_mina", "decidir_mina", "selar_mina", "fechar_doran"]}, "not_asked": ["q_mina_sera_antes"]}, "replies": [{"when": {"player_species": ["mage"]}, "text": "Você já sabe o que é, só não tem nome pra isso. Quem nasceu do Éter sente no dente.", "next": ["q_mina_sera_fechar"]}, {"text": "Quer dizer que alguma coisa está perto demais de cima. O povo chama de bruxaria. Eu chamo de Éter e durmo do outro lado.", "next": ["q_mina_sera_fechar"]}]},
+    {"id": "q_mina_sera_fechar", "label": "E como se fecha uma coisa dessas?", "priority": -1, "follow_only": true, "requires": {"npc_id": ["brasa_seer_sera"]}, "replies": [{"text": "Quem abriu não sabe. Quem vai fechar também não, até a hora. Não me peça feitiço, feitiço mora em livro."}]},
+    {"id": "q_mina_g_agora", "label": "Alguma recomendação?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["ouvir_brida", "investigar_mina", "combate_mina", "passagem_mina", "selar_mina", "fechar_doran"]}, "quest_actor": {"sombras_mina": "guarda"}}, "replies": [{"when": {"quest_node": {"sombras_mina": ["ouvir_brida"]}}, "text": "Vá de dia primeiro. De dia o morro só quebra perna."}, {"when": {"quest_node": {"sombras_mina": ["investigar_mina"]}}, "text": "De noite, sem tocha na cara e sem pisar em cascalho. E volte."}, {"when": {"quest_node": {"sombras_mina": ["combate_mina"]}}, "text": "Onde tiver bando, tem coisa guardada. Não brigue com todos se der pra passar."}, {"when": {"quest_node": {"sombras_mina": ["passagem_mina"]}}, "text": "Vai até o fim. Meia história me obriga a prender meia pessoa."}, {"when": {"quest_node": {"sombras_mina": ["selar_mina"]}}, "text": "Os dois esperam na porta. Não demore, um deles já está com fome."}, {"when": {"quest_node": {"sombras_mina": ["fechar_doran"]}}, "text": "A laje, no fim do corredor. Se a sua mão formigar, me conta depois."}]},
+    {"id": "q_mina_t_agora", "label": "E o morro, Tomé?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["mina_encontrada", "ouvir_brida", "investigar_mina", "combate_mina", "passagem_mina", "decidir_mina", "selar_mina", "fechar_doran"]}, "quest_actor": {"sombras_mina": "lavrador"}}, "replies": [{"when": {"quest_node": {"sombras_mina": ["mina_encontrada", "ouvir_brida"]}}, "text": "Lá em cima, subindo pro norte. Eu olho daqui, que daqui ele não olha de volta."}, {"when": {"quest_node": {"sombras_mina": ["investigar_mina"]}}, "text": "De noite acende. De dia parece um morro qualquer, que é o pior."}, {"when": {"quest_node": {"sombras_mina": ["combate_mina", "passagem_mina"]}}, "text": "Você entrou? Come alguma coisa antes de voltar lá. Ninguém pensa direito de barriga vazia."}, {"when": {"quest_node": {"sombras_mina": ["decidir_mina"]}}, "text": "Tá no mesmo lugar. Quem tem que se mexer agora é gente."}, {"when": {"quest_node": {"sombras_mina": ["selar_mina", "fechar_doran"]}}, "text": "Hoje vou dormir virado pra ele. Pra ver apagar."}]},
+    {"id": "q_mina_o_agora", "label": "Como vai a loja?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["ouvir_brida", "investigar_mina", "combate_mina", "passagem_mina", "decidir_mina", "selar_mina", "fechar_doran"]}, "quest_actor": {"sombras_mina": "mercador"}}, "replies": [{"when": {"quest_node": {"sombras_mina": ["ouvir_brida", "investigar_mina"]}}, "text": "Aberta até a hora que fecha."}, {"when": {"quest_node": {"sombras_mina": ["combate_mina", "passagem_mina"]}}, "text": "Fraca. Parece que todo mundo resolveu passear em vez de comprar."}, {"when": {"quest_node": {"sombras_mina": ["decidir_mina"]}}, "text": "Depende. O que você veio vender?"}, {"when": {"quest_node": {"sombras_mina": ["selar_mina", "fechar_doran"]}}, "text": "Em liquidação, talvez. Pergunte amanhã."}]},
+    {"id": "q_mina_d_agora", "label": "Sobre a mina, Doran...", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["mina_encontrada", "ouvir_brida", "investigar_mina", "combate_mina", "passagem_mina", "decidir_mina", "selar_mina", "fechar_doran"]}, "quest_actor": {"sombras_mina": "lider"}}, "replies": [{"when": {"quest_node": {"sombras_mina": ["mina_encontrada", "ouvir_brida", "investigar_mina"]}}, "text": "Fato eu escuto. Luz e boato já escutei hoje."}, {"when": {"quest_node": {"sombras_mina": ["combate_mina", "passagem_mina"]}}, "text": "Se achar coisa com letra de alguém, traga. Palavra contra palavra eu não julgo."}, {"when": {"quest_node": {"sombras_mina": ["decidir_mina"]}}, "text": "Estou ouvindo. Mas quero ver, não só ouvir."}, {"when": {"quest_node": {"sombras_mina": ["selar_mina", "fechar_doran"]}}, "text": "Feche. Perguntas depois."}]},
+    {"id": "q_mina_l_agora", "label": "Ainda esperando carga?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["ouvir_brida", "investigar_mina", "combate_mina", "passagem_mina", "decidir_mina"]}, "quest_actor": {"sombras_mina": "pirata"}}, "replies": [{"text": "Esperando. Você não é carga. Anda."}]},
+    {"id": "q_mina_g_quem", "label": "O mineiro diz que mandaram fechar. A vila diz que cedeu.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina", "passagem_mina", "decidir_mina"]}, "quest_actor": {"sombras_mina": "guarda"}, "intriga": ["mina_quem_fechou"], "not_asked": ["q_mina_g_quem"]}, "replies": [{"text": "Então repito mentira desde menina. A minha mãe contava da pedra cedendo com barulho e tudo. Ela não ouviu barulho nenhum, ouviu quem contou."}]},
+    {"id": "q_mina_g_dias", "label": "O remo do Nico bate com o caderno do Osvaldo.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina", "passagem_mina", "decidir_mina"]}, "quest_actor": {"sombras_mina": "guarda"}, "intriga": ["mina_dias_pretos"], "not_asked": ["q_mina_g_dias"]}, "replies": [{"text": "Terça carga, quarta água preta. Pescador contando dia e eu contando hora de loja. Se alguém tivesse juntado os dois antes... Esse alguém era eu.", "effects": {"trust": 2}}]},
+    {"id": "q_mina_g_pao", "label": "Os goblins comem pão daqui.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["combate_mina", "passagem_mina"]}, "quest_actor": {"sombras_mina": "guarda"}, "intriga": ["mina_pao"], "not_asked": ["q_mina_g_pao"]}, "replies": [{"text": "Forno daqui. Então a padeira assa, o homem leva, o bicho come, e a gente chama de sorte goblin não descer. Não é sorte. É mesada."}]},
+    {"id": "q_mina_t_dias", "label": "O Nico anda riscando o remo.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina", "passagem_mina", "decidir_mina"]}, "quest_actor": {"sombras_mina": "lavrador"}, "knows": ["agua_escura_manha"], "not_asked": ["q_mina_t_dias"]}, "replies": [{"text": "Ele me mostrou. Eu rego na quarta, sempre reguei. Olha a minha couve e me diz se é impressão."}]},
+    {"id": "q_mina_o_dias", "label": "O rio amanhece preto depois de terça.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina"]}, "quest_actor": {"sombras_mina": "mercador"}, "intriga": ["mina_dias_pretos"], "not_asked": ["q_mina_o_dias"]}, "replies": [{"text": "Terça é dia de muita coisa. De feira, de balanço, de gente curiosa levar susto.", "effects": {"quest": {"add": {"suspeita": 1}}}}]},
+    {"id": "q_mina_o_mapa", "label": "Sem valor, e você paga pra achar o mapa?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina"]}, "quest_actor": {"sombras_mina": "mercador"}, "intriga": ["mina_mapa_velho"], "not_asked": ["q_mina_o_mapa"]}, "replies": [{"text": "Bruno fala demais pra quem bebe de graça. ...Todo lugar sem valor vale pra alguém. Eu só faço a ponte.", "effects": {"trust": -1}}]},
+    {"id": "q_mina_nico_peixe_morcego", "label": "Vi um morcego com o mesmo olho do seu peixe.", "priority": -1, "requires": {"npc_id": ["brasa_fisher_nico"], "intriga": ["mina_olho_azul"], "not_asked": ["q_mina_nico_peixe_morcego"]}, "replies": [{"text": "Morcego. Então não é doença de peixe. ...Vou dizer pra mulher da margem de baixo que o menino dela não bebe mais do rio. Nem banho."}]},
+    {"id": "q_mina_sera_olho", "label": "O bicho bebeu e mudou. Acontece com gente?", "priority": -1, "requires": {"npc_id": ["brasa_seer_sera"], "intriga": ["mina_olho_azul"], "not_asked": ["q_mina_sera_olho"]}, "replies": [{"text": "Com bicho é de uma vez. Com gente é devagar, e a pessoa acha que é o gênio dela. Fecha a fenda antes de me perguntar quem."}]},
+    {"id": "q_mina_t_semente", "label": "O Osvaldo te deu semente pra dormir cedo?", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina"]}, "quest_actor": {"sombras_mina": "lavrador"}, "knows": ["osvaldo_semente"], "not_asked": ["q_mina_t_semente"]}, "replies": [{"text": "Deu. Plantei metade. A outra metade tá no saco, caso eu queira devolver sem vergonha.", "next": ["q_mina_t_semente_medo"]}]},
+    {"id": "q_mina_t_semente_medo", "label": "Você ficou com medo dele?", "priority": -1, "follow_only": true, "requires": {"quest_actor": {"sombras_mina": "lavrador"}}, "replies": [{"text": "Dele não. De ficar sem semente. É um medo mais comprido."}]},
+    {"id": "q_mina_d_semente", "label": "O Osvaldo anda comprando o sono do Tomé com semente.", "priority": -1, "requires": {"quest_node": {"sombras_mina": ["investigar_mina", "combate_mina", "passagem_mina"]}, "quest_actor": {"sombras_mina": "lider"}, "knows": ["osvaldo_semente"], "not_asked": ["q_mina_d_semente"]}, "replies": [{"text": "Dar semente não é crime. Pedir que um homem não olhe pro morro, também não. As duas juntas eu quero olhar. Traga mais."}]}
   ],
   "schedules": [
     {
@@ -2300,7 +2515,35 @@
     {
       "actor": "pirata",
       "away": true
-    }
+    },
+    {"actor": "lavrador", "nodes": ["mina_encontrada", "ouvir_brida"], "from": 7, "to": 9, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "guarda", "convo": "tome_insiste"},
+    {"actor": "guarda", "nodes": ["mina_encontrada", "ouvir_brida"], "from": 7, "to": 9, "place": "praca", "offset": [16, 0], "actions": ["small_talk"]},
+    {"actor": "lavrador", "nodes": ["investigar_mina"], "from": 7, "to": 9, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "guarda", "convo": "tome_agua"},
+    {"actor": "guarda", "nodes": ["investigar_mina"], "from": 7, "to": 9, "place": "praca", "offset": [16, 0], "actions": ["small_talk"]},
+    {"actor": "mercador", "nodes": ["investigar_mina", "combate_mina"], "from": 12, "to": 14, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "lavrador", "convo": "osvaldo_semente"},
+    {"actor": "lavrador", "nodes": ["investigar_mina", "combate_mina"], "from": 12, "to": 14, "place": "praca", "offset": [16, 0], "actions": ["small_talk"]},
+    {"actor": "lider", "nodes": ["investigar_mina", "combate_mina"], "from": 17, "to": 19, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "guarda", "convo": "doran_brida"},
+    {"actor": "guarda", "nodes": ["investigar_mina", "combate_mina"], "from": 17, "to": 19, "place": "praca", "offset": [16, 0], "actions": ["small_talk"]},
+    {"actor": "guarda", "nodes": ["passagem_mina"], "from": 7, "to": 9, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "lavrador", "convo": "brida_tome_espera"},
+    {"actor": "lavrador", "nodes": ["passagem_mina"], "from": 7, "to": 9, "place": "praca", "offset": [16, 0], "actions": ["small_talk"]},
+    {"actor": "lider", "nodes": ["decidir_mina"], "from": 17, "to": 19, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "lavrador", "convo": "doran_tome"},
+    {"actor": "lavrador", "nodes": ["decidir_mina"], "from": 17, "to": 19, "place": "praca", "offset": [16, 0], "actions": ["small_talk"]},
+    {"actor": "guarda", "nodes": ["selar_mina", "fechar_doran"], "from": 7, "to": 19, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "lavrador", "convo": "vao_fechar"},
+    {"actor": "lavrador", "nodes": ["selar_mina", "fechar_doran"], "from": 7, "to": 19, "place": "praca", "offset": [16, 0], "actions": ["small_talk"]},
+    {"actor": "lavrador", "nodes": ["mina_selada"], "from": 12, "to": 14, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "mercador", "convo": "dep_selada", "while": "sempre"},
+    {"actor": "mercador", "nodes": ["mina_selada"], "from": 12, "to": 14, "place": "praca", "offset": [16, 0], "actions": ["small_talk"], "while": "sempre"},
+    {"actor": "lider", "nodes": ["mina_provada"], "from": 17, "to": 19, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "guarda", "convo": "dep_provada", "while": "sempre"},
+    {"actor": "guarda", "nodes": ["mina_provada"], "from": 17, "to": 19, "place": "praca", "offset": [16, 0], "actions": ["small_talk"], "while": "sempre"},
+    {"actor": "guarda", "nodes": ["mina_vendida"], "from": 7, "to": 9, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "lavrador", "convo": "dep_vendida", "while": "sempre"},
+    {"actor": "lavrador", "nodes": ["mina_vendida"], "from": 7, "to": 9, "place": "praca", "offset": [16, 0], "actions": ["small_talk"], "while": "sempre"},
+    {"actor": "lavrador", "nodes": ["mina_abandonada"], "from": 7, "to": 9, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "guarda", "convo": "dep_tarde", "while": "sempre"},
+    {"actor": "guarda", "nodes": ["mina_abandonada"], "from": 7, "to": 9, "place": "praca", "offset": [16, 0], "actions": ["small_talk"], "while": "sempre"},
+    {"actor": "lavrador", "nodes": ["combate_mina"], "from": 17, "to": 19, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "guarda", "convo": "tome_medo_noite"},
+    {"actor": "guarda", "nodes": ["combate_mina"], "from": 17, "to": 19, "place": "praca", "offset": [16, 0], "actions": ["small_talk"]},
+    {"actor": "mercador", "nodes": ["investigar_mina", "combate_mina"], "from": 9, "to": 11, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "guarda", "convo": "osvaldo_cobra"},
+    {"actor": "guarda", "nodes": ["investigar_mina", "combate_mina"], "from": 9, "to": 11, "place": "praca", "offset": [16, 0], "actions": ["small_talk"]},
+    {"actor": "guarda", "nodes": ["decidir_mina"], "from": 9, "to": 11, "place": "praca", "offset": [-16, 0], "actions": ["small_talk"], "with": "lider", "convo": "doran_brida_depois"},
+    {"actor": "lider", "nodes": ["decidir_mina"], "from": 9, "to": 11, "place": "praca", "offset": [16, 0], "actions": ["small_talk"]}
   ],
   "convos": {
     "acordo_mina": {
@@ -2349,7 +2592,21 @@
           "text": "Enquanto pagar, seus problemas não me interessam."
         }
       ]
-    }
+    },
+    "tome_insiste": {"radius": 150, "lines": [{"who": "lavrador", "text": "Você foi olhar?"}, {"who": "guarda", "text": "Guarda não sobe morro por causa de luz."}, {"who": "lavrador", "text": "Então sobe por causa de quê?"}, {"who": "guarda", "text": "De gente."}, {"who": "lavrador", "text": "E luz se acende sozinha?"}, {"who": "guarda", "text": "...Vai capinar, Tomé."}]},
+    "tome_agua": {"radius": 150, "think": "Três semanas. A cabra largou o rio na mesma época em que a loja passou a fechar cedo.", "lines": [{"who": "lavrador", "text": "A cabra não quer beber do rio."}, {"who": "guarda", "text": "Cabra é cheia de vontade."}, {"who": "lavrador", "text": "Essa bebe até água de balde de cal."}, {"who": "guarda", "text": "Desde quando?"}, {"who": "lavrador", "text": "Faz umas três semanas."}, {"who": "guarda", "text": "Três semanas é quando a loja começou a fechar cedo."}, {"who": "lavrador", "text": "Que loja?"}, {"who": "guarda", "text": "Nenhuma. Anda, tira água do poço."}]},
+    "osvaldo_semente": {"radius": 150, "fact": "osvaldo_semente", "think": "Semente fiada pra quem viu a luz. Ele está pagando pra alguém dormir cedo.", "lines": [{"who": "mercador", "text": "Tomé! Guardei aquela semente boa pra você."}, {"who": "lavrador", "text": "Não pedi."}, {"who": "mercador", "text": "Fiado. Paga na colheita, se lembrar."}, {"who": "lavrador", "text": "E o que você quer?"}, {"who": "mercador", "text": "Nada. Que você durma cedo. Lavrador que dorme tarde vê coisa."}, {"who": "lavrador", "text": "Vi o que vi."}, {"who": "mercador", "text": "Viu neblina. Leva a semente."}]},
+    "doran_brida": {"radius": 150, "think": "O Doran só mexe com nome na mão. Sem prova, a Brida não sai do rio.", "lines": [{"who": "lider", "text": "Pediram guarda dobrada no rio."}, {"who": "guarda", "text": "Posso dobrar no morro."}, {"who": "lider", "text": "No morro não tem ninguém pra proteger."}, {"who": "guarda", "text": "Tem alguém pra pegar."}, {"who": "lider", "text": "Nome."}, {"who": "guarda", "text": "Ainda não tenho."}, {"who": "lider", "text": "Então fica no rio."}]},
+    "brida_tome_espera": {"radius": 150, "lines": [{"who": "guarda", "text": "Teu pai ajudou a fechar a mina, não foi?"}, {"who": "lavrador", "text": "Ajudou."}, {"who": "guarda", "text": "Disse o que tinha no fundo?"}, {"who": "lavrador", "text": "Disse pra eu não perguntar."}, {"who": "guarda", "text": "E você?"}, {"who": "lavrador", "text": "Não perguntei. Olha no que deu."}]},
+    "doran_tome": {"radius": 150, "think": "O Doran já anda medindo o que a vila perde se a loja fechar.", "lines": [{"who": "lider", "text": "Tomé, você compra da loja fiado?"}, {"who": "lavrador", "text": "Metade da vila compra."}, {"who": "lider", "text": "E se a loja fechasse?"}, {"who": "lavrador", "text": "Plantava menos."}, {"who": "lider", "text": "Era o que eu temia."}, {"who": "lavrador", "text": "Temia por quê, Doran?"}, {"who": "lider", "text": "Por nada. Boa colheita."}]},
+    "vao_fechar": {"radius": 150, "lines": [{"who": "lavrador", "text": "Levaram cunha e corrente."}, {"who": "guarda", "text": "Levaram."}, {"who": "lavrador", "text": "Quem vai na frente?"}, {"who": "guarda", "text": "Quem conhece o caminho."}, {"who": "lavrador", "text": "Sozinho?"}, {"who": "guarda", "text": "Com dois atrás. Bem atrás."}]},
+    "dep_selada": {"radius": 150, "lines": [{"who": "lavrador", "text": "A água saiu clara hoje."}, {"who": "mercador", "text": "Que bom pra água."}, {"who": "lavrador", "text": "Você não vai perguntar por quê?"}, {"who": "mercador", "text": "Não."}, {"who": "lavrador", "text": "Imaginei."}, {"who": "mercador", "text": "Tomé, a semente. Era fiado mesmo. Não precisa pagar."}, {"who": "lavrador", "text": "Vou pagar. Não quero dever."}]},
+    "dep_provada": {"radius": 150, "lines": [{"who": "guarda", "text": "Três famílias querem a loja de volta."}, {"who": "lider", "text": "Três famílias querem fiado."}, {"who": "guarda", "text": "Dá no mesmo pra elas."}, {"who": "lider", "text": "Abro o armazém da vila na lua nova."}, {"who": "guarda", "text": "Com quem no balcão?"}, {"who": "lider", "text": "Você sabe contar?"}, {"who": "guarda", "text": "Não me faz isso."}]},
+    "dep_vendida": {"radius": 150, "lines": [{"who": "lavrador", "text": "Acendeu de novo ontem."}, {"who": "guarda", "text": "Eu vi."}, {"who": "lavrador", "text": "E o que se faz?"}, {"who": "guarda", "text": "Fecha a janela do lado do morro."}, {"who": "lavrador", "text": "Você falava outra coisa."}, {"who": "guarda", "text": "Eu tinha com quem contar."}]},
+    "dep_tarde": {"radius": 150, "lines": [{"who": "lavrador", "text": "Foram embora os dois."}, {"who": "guarda", "text": "Foram."}, {"who": "lavrador", "text": "E a luz?"}, {"who": "guarda", "text": "Ficou."}, {"who": "lavrador", "text": "Essa não tinha carroça."}, {"who": "guarda", "text": "Não. Essa mora."}]},
+    "tome_medo_noite": {"radius": 150, "lines": [{"who": "lavrador", "text": "Se eu ouvir grito lá em cima, faço o quê?"}, {"who": "guarda", "text": "Toca o sino."}, {"who": "lavrador", "text": "E depois?"}, {"who": "guarda", "text": "Depois nada. Depois é comigo."}, {"who": "lavrador", "text": "Você sobe?"}, {"who": "guarda", "text": "Sino tocado, eu subo. É a regra."}, {"who": "lavrador", "text": "Então deixa que eu toco cedo."}]},
+    "osvaldo_cobra": {"radius": 150, "fact": "osvaldo_desmentido", "think": "Ele diz que dorme cedo. Ela diz que a carroça não.", "lines": [{"who": "mercador", "text": "Brida! Comprou a capa que eu separei?"}, {"who": "guarda", "text": "Não."}, {"who": "mercador", "text": "Capa boa, pra noite fria. Você anda muito fora de noite."}, {"who": "guarda", "text": "E você?"}, {"who": "mercador", "text": "Eu? Cedo na cama."}, {"who": "guarda", "text": "Sua carroça não."}, {"who": "mercador", "text": "Carroça não tem cama."}]},
+    "doran_brida_depois": {"radius": 150, "lines": [{"who": "guarda", "text": "Tem gente sua comprando pão de goblin."}, {"who": "lider", "text": "Gente minha."}, {"who": "guarda", "text": "Gente da vila é sua ou não é?"}, {"who": "lider", "text": "É. Até a ruim."}, {"who": "guarda", "text": "Então ouve quem subiu lá."}, {"who": "lider", "text": "Estou esperando baterem na porta."}]}
   },
   "notices": [
     {

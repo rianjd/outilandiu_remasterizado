@@ -3336,9 +3336,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/facts.json": {
-    "mtime": 1798482357.0281448,
-    "seen": 1798482398.7005801,
-    "ast_hash": "7fd97c0d3bb3a6a5bf20b49086f46020",
+    "mtime": 1798567344.7477288,
+    "seen": 1798568403.2183084,
+    "ast_hash": "7006299f2074230f1b4bc8f5329c62ec",
     "semantic_hash": ""
   },
   "data/dialogue/topics.json": {
@@ -3378,9 +3378,9 @@
     "semantic_hash": ""
   },
   "data/quests/sombras_mina.json": {
-    "mtime": 1798550162.0157666,
-    "seen": 1798550184.6760855,
-    "ast_hash": "6010b3d908e60f2dc53ac8f3b515107a",
+    "mtime": 1798567344.7477288,
+    "seen": 1798568403.2213879,
+    "ast_hash": "1ae1fd8dc5c25c8821fe0143648ee071",
     "semantic_hash": ""
   },
   "tools/tiles/biome_textures.py": {
@@ -14250,9 +14250,9 @@
     "semantic_hash": ""
   },
   "data/world/descobertas.json": {
-    "mtime": 1798550162.0169034,
-    "seen": 1798550184.676835,
-    "ast_hash": "ee5f21993fd2c77461f7fd30e5a19edb",
+    "mtime": 1798567344.7477288,
+    "seen": 1798568403.222609,
+    "ast_hash": "32e152839ffaaeecbda618667a9977ee",
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
@@ -39714,9 +39714,9 @@
     "semantic_hash": ""
   },
   "tools/testes.py": {
-    "mtime": 1798480286.3835557,
-    "seen": 1798480525.1530607,
-    "ast_hash": "d0e44b80425c1e827164230face463d3",
+    "mtime": 1798567767.651461,
+    "seen": 1798568403.3157856,
+    "ast_hash": "6b451517c36b4445d4c382d374dbb8e2",
     "semantic_hash": ""
   },
   "docs/agentes/TAREFA_BORRAO.md": {
@@ -42270,9 +42270,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/MISSOES.md": {
-    "mtime": 1798564496.671004,
-    "seen": 1798565627.7389796,
-    "ast_hash": "df08b51e8c6df993f748a10523c6a4aa",
+    "mtime": 1798568384.2267723,
+    "seen": 1798568403.3191626,
+    "ast_hash": "af7d9995e50bdba8e1fd6a9ec1da59db",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/mission-types.md": {
@@ -42483,6 +42483,12 @@
     "mtime": 1798562867.984547,
     "seen": 1798565627.8878345,
     "ast_hash": "a2b8b020e287bbd798bd928b5fbdd510",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/mina_profundidade.md": {
+    "mtime": 1798567344.7487288,
+    "seen": 1798568403.3239908,
+    "ast_hash": "5a6b5545fb628d2db87230292015fbb6",
     "semantic_hash": ""
   }
 }

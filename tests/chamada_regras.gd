@@ -28,6 +28,7 @@ func _ready() -> void:
 	no_mundo = {"velho_na_roda": true}     # o que o WorldDirector liga sozinho com o velho na roda
 	await _cidade("sangue", "visita_come_primeiro", "visita_de_pena")
 	await _em_missao("sangue", "visita_come_primeiro", ["nome", "nome_dito"])
+	await _agendas()
 	print("CHAMADA ", ok, " OK ", fail, " FAIL")
 	get_tree().quit(1 if fail else 0)
 
@@ -270,3 +271,32 @@ func _em_missao(cidade: String, qid: String, nos: Array) -> void:
 		var r: Dictionary = mgr.flow.abre(n)
 		print("EXEMPLO %s %s [%s] \"%s\" -> %s" % [qid, "sem missão" if no == "" else "em " + no, n.def.id, r.text,
 			mgr.options_for(n, r.next, {"fala": r, "usados": {}, "assuntos": 1}).map(func(t): return mgr.topic_label(n, t))])
+
+# ─── Agenda de missão: o ponto existe ────────────────────────────────────────
+
+# Cada lugar aonde a agenda de uma missão ligada manda alguém é chão livre, e quem vai conversar
+# com outro ("with") tem hora em comum com ele e fica perto
+func _agendas() -> void:
+	var presos := {}
+	var longe := {}
+	var n := 0
+	for qid in QuestDB.todas().map(func(q): return str(q.id)):
+		var ags: Array = QuestDB.get_quest(qid).get("schedules", [])
+		var blocos: Array = range(ags.size()).map(func(i): return mgr.quests._make_block(qid, i, ags[i], mgr.quests.actor_id(qid, str(ags[i].actor))))
+		for i in ags.size():
+			var pts: Array = blocos[i].get("points", [])
+			if pts.is_empty() or ags[i].has("building"):
+				continue
+			n += 1
+			await _vai(pts[0] + Vector2(0, 200), 0.2)
+			if not world.is_area_loaded(pts[0]):
+				await _pausa(1.5)
+			if not world.is_walkable(pts[0]):
+				presos["%s:%d %s" % [qid, i, ags[i].actor]] = pts[0]
+			if ags[i].has("convo") and ags[i].has("with"):
+				var par: Array = range(ags.size()).filter(func(j): return str(ags[j].actor) == str(ags[i].with) and ags[j].get("nodes", []).any(func(x): return x in ags[i].get("nodes", [])) \
+					and maxf(ags[j].get("from", 0), ags[i].get("from", 0)) < minf(ags[j].get("to", 24), ags[i].get("to", 24)))
+				if not par.is_empty() and not par.any(func(j): return not blocos[j].get("points", []).is_empty() and blocos[j].points[0].distance_to(pts[0]) < 110.0):
+					longe["%s:%d %s" % [qid, i, ags[i].actor]] = ags[i].with
+	_check("agenda de missão: os %d pontos são chão livre" % n, n > 0 and presos.is_empty(), presos)
+	_check("agenda de missão: quem conversa fica perto do par", longe.is_empty(), longe)

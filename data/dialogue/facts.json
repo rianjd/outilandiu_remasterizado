@@ -236,6 +236,13 @@
     {"id": "passageiro_sumido", "title": "O passageiro que desceu", "text": "Um passageiro desceu da carroça perto de Ravendell, com a passagem paga até o fim, e sumiu.", "village": "ravendell"},
     {"id": "morto_fugia", "title": "Ele olhava a porta", "text": "Murk diz que o morto fugia de alguém, e que quem procura lê pedra.", "village": "ravendell"},
     {"id": "velho_de_pena", "title": "Um de pena na roda", "text": "Um velho vultari comeu primeiro na roda de Forte Rubro, repetiu, e ninguém perguntou a que veio.", "village": "sangue"},
-    {"id": "no_de_recado", "title": "O cordão de nós", "text": "O cordão de nós no peito do velho vultari é de quem levou recado na guerra.", "village": "sangue"}
+    {"id": "no_de_recado", "title": "O cordão de nós", "text": "O cordão de nós no peito do velho vultari é de quem levou recado na guerra.", "village": "sangue"},
+    {"id": "mina_cedeu", "title": "O que o pai do Tomé dizia", "text": "O pai de Tomé ajudou a fechar a mina velha e dizia que a passagem cedeu.", "village": "brasa"},
+    {"id": "agua_escura_manha", "title": "Manhãs de água preta", "text": "Nico marca no remo as manhãs em que o rio amanhece escuro, quase sempre depois de terça.", "village": "brasa"},
+    {"id": "peixe_olho_azul", "title": "O peixe de olho azul", "text": "Nico pescou um peixe de olho aceso, azul, e o devolveu longe.", "village": "brasa"},
+    {"id": "osvaldo_perguntou_mina", "title": "Cerveja por um mapa", "text": "Osvaldo pagou bebida a Bruno para saber onde estava o mapa velho da mina.", "village": "brasa"},
+    {"id": "osvaldo_pao", "title": "Pão demais", "text": "Osvaldo leva seis pães por noite, duas vezes por semana.", "village": "brasa"},
+    {"id": "osvaldo_semente", "title": "Semente fiada", "text": "Osvaldo ofereceu semente fiada a Tomé e sugeriu que ele dormisse cedo.", "village": "brasa"},
+    {"id": "osvaldo_desmentido", "title": "A carroça não dorme", "text": "Osvaldo diz que se deita cedo; Brida responde que a carroça dele não.", "village": "brasa"}
   ]
 }

@@ -18,10 +18,10 @@ Junto saem as falas, assuntos, fatos e testes que só existem por causa delas. T
 ## As 12 iniciais (todas de descoberta)
 | # | Cidade | Estado |
 |---|---|---|
-| 1 | Brasa, Sombras na mina | no jogo; falta a camada de profundidade |
+| 1 | Brasa, Sombras na mina | **no jogo com a profundidade (29/12)** |
 | 2 | Ravendell, Pedra em branco | **no jogo com a profundidade (29/12)**; mesa da xícara, riscos e vela desenhados |
 | 3 | Forte Rubro, Visita come primeiro | **no jogo com a profundidade (29/12)**; falta ver na tela |
-| 4 | Areal, Água para quem chega | sinopse e ficha |
+| 4 | Areal, Água para quem chega | escrevendo os dados (cópia `combate`, branch `areal`) |
 | 5 | Brisa, Pegadas curtas | sinopse e ficha |
 | 6 | Velmora, Ensaio geral | sinopse |
 | 7 | Limoeiro, O rótulo | sinopse |
@@ -58,7 +58,7 @@ Roteiro do usuário. Ele deu o rumo e pediu para desenvolver as lacunas; o que e
 8. **Final épico** soltando o dragão. No canto da sala, escondido, **um ovo**: dá para pegar, e some depois da missão se ficar lá.
 9. O dragão volta para Amanda. Ela recompensa com **muitos itens fortes** e deixa o jogador **ficar com o ovo** (futura mecânica de bicho de estimação: o ovo só fica guardado, sem promessa na tela).
 
-**História aprovada pelo usuário em 29/12** (`missoes/ficha_amanda.md`, cópia `colisoes`, branch `amanda`). O dragão é menina e se chama **Margot**: sempre "ela". É **preta**, de olho verde, desenho chapado; **desenho aprovado em 29/12 (prova 8)**; dormindo, acordando e sentada animadas e aprovadas (`margot_anima2`); poses triste, acorrentada, decolando e voo aprovadas (`margot_poses2`), falta animá-las; o fogo dela é o do sopro do draco (`esp_sopro`), maior e para cima (o da codixel foi reprovado).
+**História aprovada pelo usuário em 29/12** (`missoes/ficha_amanda.md`, cópia `colisoes`, branch `amanda`). O dragão é menina e se chama **Margot**: sempre "ela". É **preta**, de olho verde, desenho chapado; **desenho aprovado em 29/12 (prova 8)**; dormindo, acordando e sentada animadas e aprovadas (`margot_anima2`); triste, acorrentada, soprando, decolando e voando animadas e aprovadas (`margot_anima3`), já com as correções; o fogo dela é o do sopro do draco (`esp_sopro`), maior e para cima (o da codixel foi reprovado; o aprovado é o meio termo, `estica` 0,5, commit db1d9f67).
 
 Cuidados: o motivo dos Glacianis tem de ser bom o bastante para dar vontade de concordar; combinar com o que já existe deles (os doze presentes, os doze dias de neve, os que não levantaram) e com `docs/lore/RELACOES_ENTRE_POVOS.md`. Dragão verdadeiro não é draco. Quem joga de glaciani, draco ou mago é tratado de outro jeito. Vale a lista "só está pronta quando tem".
 
