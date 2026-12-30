@@ -46,12 +46,6 @@
     {"folha": "casa_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1430, -4554], "estados": [{"peca": "casa_torta", "solido": true}]},
     {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1692, -4540], "estados": [{"peca": "galpao_margot", "solido": true}]},
     {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1602, -4538], "estados": [{"peca": "batente_riscos", "solido": true}]},
-    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1576, -4502], "estados": [{"peca": "panela_mingau", "solido": true}]},
-    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1200, -4462], "estados": [{"peca": "canteiro_ini", "solido": true}]},
-    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1264, -4462], "estados": [{"peca": "canteiro_a", "solido": true}]},
-    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1328, -4462], "estados": [{"peca": "canteiro_fim", "solido": true}]},
-    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1444, -4450], "estados": [{"peca": "canteiro_ini", "solido": true}]},
-    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1508, -4450], "estados": [{"peca": "canteiro_b", "solido": true}]},
-    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1572, -4450], "estados": [{"peca": "canteiro_fim", "solido": true}]}
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1576, -4502], "estados": [{"peca": "panela_mingau", "solido": true}]}
   ]
 }

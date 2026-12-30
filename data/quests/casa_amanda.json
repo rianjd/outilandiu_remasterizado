@@ -16,7 +16,8 @@
  "vars": {
   "tom": 0,
   "grosso": 0,
-  "sinais": 0
+  "sinais": 0,
+  "confiou": 0
  },
  "places": {
   "casa": {
@@ -44,6 +45,13 @@
    "off": [
     -1936,
     -1000
+   ]
+  },
+  "casa_morna": {
+   "at": "pedrafria",
+   "off": [
+    -1936,
+    -822
    ]
   }
  },
@@ -155,7 +163,7 @@
   },
   {
    "id": "canteiro_intacto",
-   "title": "O canteiro inteiro",
+   "title": "As flores inteiras",
    "text": "O que amassou o chão contornou as flores."
   },
   {
@@ -356,7 +364,122 @@
   {
    "id": "flor_gelo",
    "title": "Flor no gelo",
-   "text": "Uma flor vermelha brota no gelo do porão, igual às do canteiro."
+   "text": "Uma flor vermelha brota no gelo do porão, igual às do campo."
+  },
+  {
+   "id": "pediu_mae",
+   "title": "A pedra dos frios",
+   "text": "A Kira não quer raspar o nome sozinha."
+  },
+  {
+   "id": "pediu_ingo",
+   "title": "Cobertores",
+   "text": "O curandeiro tem cobertores para sacudir, longe da porta."
+  },
+  {
+   "id": "pediu_basal",
+   "title": "Oito toras",
+   "text": "O Feld precisa de oito toras antes de escurecer."
+  },
+  {
+   "id": "pediu_gel",
+   "title": "Três peixes",
+   "text": "O Gel quer três peixes. A Casa come."
+  },
+  {
+   "id": "pediu_helena",
+   "title": "O depósito",
+   "text": "Um troll anda arranhando o depósito."
+  },
+  {
+   "id": "cobertor_batido",
+   "title": "Sem mancha",
+   "text": "Os cobertores que sacudi não tinham sangue nem tosse."
+  },
+  {
+   "id": "velou_kira",
+   "title": "Um nome no gelo",
+   "text": "Fiquei com a Kira enquanto ela raspava um nome."
+  },
+  {
+   "id": "peda_lenha",
+   "title": "Doze toras",
+   "text": "Pedrafria queima menos da metade da lenha. Uma casa não pede nenhuma."
+  },
+  {
+   "id": "peda_neve",
+   "title": "Onde a neve não pega",
+   "text": "Atrás do santuário há um palmo de chão onde a neve não fica."
+  },
+  {
+   "id": "peda_tosse",
+   "title": "Ninguém tosse",
+   "text": "Quem dorme no santuário parou de cuspir sangue no mesmo mês."
+  },
+  {
+   "id": "peda_menina",
+   "title": "A menina da Kira",
+   "text": "A Nive não passava de janeiro. Desde que dorme no santuário, vai passar."
+  },
+  {
+   "id": "casa_morna_dita",
+   "title": "A Casa Morna",
+   "text": "Os doentes e os pequenos dormem no santuário, numa sala que se aquece sozinha."
+  },
+  {
+   "id": "casa_calada",
+   "title": "A sala calada",
+   "text": "Entrei sem ninguém ter falado por mim. Calaram e deitaram em cima do alçapão."
+  },
+  {
+   "id": "confiou_mae",
+   "title": "Fiz pela gente",
+   "text": "Fiz um favor para a Kira."
+  },
+  {
+   "id": "abriu_mae",
+   "title": "Quem disse o meu nome",
+   "text": "Foi a Kira que me contou do lugar quente."
+  },
+  {
+   "id": "confiou_basal",
+   "title": "Fiz pela gente",
+   "text": "Fiz um favor para o Feld."
+  },
+  {
+   "id": "abriu_basal",
+   "title": "Quem disse o meu nome",
+   "text": "Foi o Feld que me contou do lugar quente."
+  },
+  {
+   "id": "confiou_ingo",
+   "title": "Fiz pela gente",
+   "text": "Fiz um favor para o Cindra."
+  },
+  {
+   "id": "abriu_ingo",
+   "title": "Quem disse o meu nome",
+   "text": "Foi o Cindra que me contou do lugar quente."
+  },
+  {
+   "id": "confiou_gel",
+   "title": "Fiz pela gente",
+   "text": "Fiz um favor para o Gel."
+  },
+  {
+   "id": "abriu_gel",
+   "title": "Quem disse o meu nome",
+   "text": "Foi o Gel que me contou do lugar quente."
+  },
+  {
+   "id": "confiou_helena",
+   "title": "Fiz pela gente",
+   "text": "Fiz um favor para a Helena."
+  },
+  {
+   "id": "abriu_helena",
+   "title": "Quem disse o meu nome",
+   "text": "Foi a Helena que me contou do lugar quente."
   }
  ],
  "nodes": {
@@ -432,7 +555,7 @@
      },
      {
       "id": "canteiro_vermelho",
-      "label": "Ver o canteiro",
+      "label": "Ver as flores",
       "think": "Tudo amassado em volta, e nem uma flor quebrada. Uma coisa enorme andou por tudo e contornou as flores.",
       "at": "brisa",
       "off": [
@@ -638,7 +761,11 @@
      },
      {
       "id": "chamine_gelo",
-      "vai": {"para": "porao_morno", "chega": "chamine"}, "label": "Descer pela chaminé de gelo",
+      "vai": {
+       "para": "porao_morno",
+       "chega": "chamine"
+      },
+      "label": "Descer pela chaminé de gelo",
       "think": "Um buraco no gelo, atrás do santuário. Sobe um bafo morno. Cabe um, apertado.",
       "at": "pedrafria",
       "off": [
@@ -661,6 +788,7 @@
          "volta_dois",
          "oferta",
          "recusa",
+         "confianca",
          "infiltrar",
          "descer"
         ]
@@ -791,11 +919,250 @@
     }
    ]
   },
+  "confianca": {
+   "title": "Quem diz por mim",
+   "text": "Em Pedrafria me dão sopa e não me contam nada. Ali só se entra com alguém dizendo o meu nome antes.",
+   "done_text": "Alguém me contou do lugar quente.",
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "turnos_vigia"
+      ]
+     },
+     "text": "Três turnos, e o do meio dorme. Atrás do santuário sobe um bafo morno.",
+     "onde": [
+      {
+       "place": "chamine"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "casa_calada"
+      ],
+      "var_max": {
+       "confiou": 0
+      }
+     },
+     "text": "Abri a porta e a sala calou. Tem gente sentada no alçapão. Falta alguém dizer por mim.",
+     "onde": [
+      {
+       "actor": "mae"
+      },
+      {
+       "actor": "basal"
+      },
+      {
+       "actor": "ingo"
+      },
+      {
+       "actor": "gel"
+      },
+      {
+       "actor": "helena"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "panela_teo"
+      ],
+      "var_max": {
+       "confiou": 0
+      }
+     },
+     "text": "O rapaz fala com o chão de noite. Perto do santuário dá para ouvir, se eu não for visto.",
+     "onde": [
+      {
+       "place": "santuario"
+      }
+     ]
+    },
+    {
+     "when": {
+      "var_min": {
+       "confiou": 1
+      }
+     },
+     "text": "Já tem uma pessoa falando comigo. Ainda é pouco. Outra, e talvez abram.",
+     "onde": [
+      {
+       "actor": "mae"
+      },
+      {
+       "actor": "basal"
+      },
+      {
+       "actor": "ingo"
+      },
+      {
+       "actor": "gel"
+      },
+      {
+       "actor": "helena"
+      }
+     ]
+    },
+    {
+     "text": "Inverno bom, ninguém tosse, e pergunta direta fecha a cara deles. Quem sabe carregando alguma coisa.",
+     "onde": [
+      {
+       "actor": "mae"
+      },
+      {
+       "actor": "basal"
+      },
+      {
+       "actor": "ingo"
+      },
+      {
+       "actor": "gel"
+      },
+      {
+       "actor": "helena"
+      }
+     ]
+    }
+   ],
+   "on_enter": {
+    "interact": [
+     {
+      "id": "porta_sem_convite",
+      "label": "Abrir a porta do santuário",
+      "think": "Faz calor. Todo mundo para de falar. Um velho puxa a esteira para cima do alçapão e deita. Falta alguém dizer por mim.",
+      "building": "casa_morna",
+      "spot": "porta",
+      "time": 0.8,
+      "anim": "plant",
+      "effects": {
+       "learn": [
+        "casa_calada"
+       ]
+      }
+     },
+     {
+      "id": "cesto_bater",
+      "label": "Sacudir os cobertores",
+      "think": "Onze cobertores. Cheiro de gente dormida e de fumaça nenhuma. Nem uma mancha de tosse.",
+      "at": "pedrafria",
+      "off": [
+       -220,
+       90
+      ],
+      "time": 4.0,
+      "anim": "plant",
+      "when": {
+       "knows": [
+        "pediu_ingo"
+       ],
+       "not_knows": [
+        "cobertor_batido"
+       ]
+      },
+      "effects": {
+       "learn": [
+        "cobertor_batido"
+       ]
+      }
+     },
+     {
+      "id": "velar_kira",
+      "label": "Ficar com a Kira",
+      "think": "Ela raspa o gelo de um nome com a unha. Não diz de quem. Fico até ela guardar a mão no casaco.",
+      "at": "pedrafria",
+      "off": [
+       60,
+       62
+      ],
+      "time": 6.0,
+      "anim": "plant",
+      "when": {
+       "knows": [
+        "pediu_mae"
+       ],
+       "not_knows": [
+        "velou_kira"
+       ]
+      },
+      "effects": {
+       "learn": [
+        "velou_kira"
+       ]
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "troll_deposito",
+     "type": "kill",
+     "enemy": "troll_gelo",
+     "tag": "amanda_troll",
+     "qty": 1,
+     "optional": true,
+     "text": "Espantei o troll do depósito"
+    },
+    {
+     "id": "fav_mae",
+     "type": "manual",
+     "actor": "mae",
+     "optional": true,
+     "text": "Fiquei com a Kira"
+    },
+    {
+     "id": "fav_basal",
+     "type": "manual",
+     "actor": "basal",
+     "optional": true,
+     "text": "Levei a lenha do Feld"
+    },
+    {
+     "id": "fav_ingo",
+     "type": "manual",
+     "actor": "ingo",
+     "optional": true,
+     "text": "Sacudi os cobertores"
+    },
+    {
+     "id": "fav_gel",
+     "type": "manual",
+     "actor": "gel",
+     "optional": true,
+     "text": "Levei o peixe do Gel"
+    },
+    {
+     "id": "fav_helena",
+     "type": "manual",
+     "actor": "helena",
+     "optional": true,
+     "text": "Limpei o depósito"
+    }
+   ]
+  },
   "infiltrar": {
    "title": "Entre os Glacianis",
    "text": "Vou a Pedrafria como quem não sabe de nada. Lá em cima alguma coisa responde a duas batidas.",
    "done_text": "Entrei em Pedrafria sem dizer a que vinha.",
    "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "casa_morna_dita"
+      ],
+      "not_knows": [
+       "sinal_noite"
+      ]
+     },
+     "text": "A esteira do canto é de quem chega. Se eu passar a noite nela, param de reparar.",
+     "onde": [
+      {
+       "place": "casa_morna"
+      }
+     ]
+    },
     {
      "when": {
       "knows": [
@@ -842,6 +1209,15 @@
       }
      },
      "to": "descer"
+    },
+    {
+     "when": {
+      "knows": [
+       "sinal_porta",
+       "sinal_noite"
+      ]
+     },
+     "to": "descer"
     }
    ],
    "on_enter": {
@@ -850,14 +1226,13 @@
       "id": "porta_santuario",
       "label": "Entrar e fechar a porta",
       "think": "Está quente aqui dentro. Fecho a porta antes que alguém peça, e uma mulher repara.",
-      "building": "casa_morna", "spot": "porta",
+      "building": "casa_morna",
+      "spot": "porta",
       "time": 0.8,
       "anim": "plant",
       "effects": {
-       "quest": {
-        "add": {
-         "sinais": 1
-        }
+       "add": {
+        "sinais": 1
        },
        "learn": [
         "sinal_porta"
@@ -868,17 +1243,16 @@
       "id": "esteira_noite",
       "label": "Passar a noite na esteira",
       "think": "Uma noite inteira no chão. Ninguém pergunta nada. De manhã deixam uma tigela do meu lado.",
-      "building": "casa_morna", "spot": "lenha",
+      "building": "casa_morna",
+      "spot": "lenha",
       "time": 4.0,
       "anim": "plant",
       "when": {
        "hour_min": 19
       },
       "effects": {
-       "quest": {
-        "add": {
-         "sinais": 2
-        }
+       "add": {
+        "sinais": 2
        },
        "learn": [
         "sinal_noite"
@@ -889,7 +1263,8 @@
       "id": "chao_morno",
       "label": "Bater duas vezes no chão",
       "think": "Duas batidas. Um silêncio. E de baixo, devagar, duas.",
-      "building": "casa_morna", "spot": "fogo",
+      "building": "casa_morna",
+      "spot": "fogo",
       "time": 1.0,
       "anim": "plant",
       "when": {
@@ -910,7 +1285,8 @@
       "id": "desenho_parede",
       "label": "Ver o desenho da menina",
       "think": "Um bicho preto, de olho verde, enrolado embaixo de umas esteiras. Ela nunca desceu a escada.",
-      "building": "casa_morna", "spot": "desenho",
+      "building": "casa_morna",
+      "spot": "desenho",
       "time": 1.0,
       "anim": "plant",
       "effects": {
@@ -940,7 +1316,8 @@
       "id": "lanca_salao",
       "label": "Ver a ponta de lança",
       "think": "Uma ponta de lança pendurada como se fosse prêmio. Tem uma escama presa nela, igual às minhas, só que fria.",
-      "building": "casa_morna", "spot": "lanca",
+      "building": "casa_morna",
+      "spot": "lanca",
       "time": 1.0,
       "anim": "plant",
       "effects": {
@@ -953,7 +1330,8 @@
       "id": "remo_gel",
       "label": "Ler o remo na parede",
       "think": "Riscado a faca no cabo: última fenda, onze invernos. Embaixo: ela chiava.",
-      "building": "casa_morna", "spot": "remo",
+      "building": "casa_morna",
+      "spot": "remo",
       "time": 1.4,
       "anim": "plant",
       "effects": {
@@ -966,7 +1344,8 @@
       "id": "caderno_ingo",
       "label": "Ler o caderno do curandeiro",
       "think": "Nove nomes. Do lado de cada um, quantas vezes tossiu na noite. Desde o verão os números caem.",
-      "building": "casa_morna", "spot": "prateleira",
+      "building": "casa_morna",
+      "spot": "prateleira",
       "time": 1.4,
       "anim": "plant",
       "effects": {
@@ -975,7 +1354,10 @@
        ]
       }
      }
-    ]
+    ],
+    "world_flag": {
+     "amanda_infiltra": true
+    }
    },
    "objectives": [
     {
@@ -1012,9 +1394,14 @@
     "interact": [
      {
       "id": "alcapao_porao",
-      "vai": {"para": "porao_morno", "chega": "escada"}, "label": "Descer pelo alçapão",
+      "vai": {
+       "para": "porao_morno",
+       "chega": "escada"
+      },
+      "label": "Descer pelo alçapão",
       "think": "Uma escada curta, um corredor de gelo com três curvas, e cada curva mais quente que a outra.",
-      "building": "casa_morna", "spot": "alcapao",
+      "building": "casa_morna",
+      "spot": "alcapao",
       "time": 2.0,
       "anim": "plant",
       "when": {
@@ -1100,7 +1487,8 @@
       "id": "bater_porao",
       "label": "Bater duas vezes na argola",
       "think": "Ela levanta a cabeça. O olho verde me acha primeiro. Depois a cauda bate duas vezes, e a escada inteira treme.",
-      "building": "porao_morno", "spot": "entrada_porao",
+      "building": "porao_morno",
+      "spot": "entrada_porao",
       "time": 1.0,
       "anim": "plant",
       "effects": {
@@ -1112,8 +1500,9 @@
      {
       "id": "flor_no_gelo",
       "label": "Ver a flor no gelo",
-      "think": "Uma flor vermelha saindo do gelo. Igual às do canteiro. Aqui embaixo não bate sol.",
-      "building": "porao_morno", "spot": "flor",
+      "think": "Uma flor vermelha saindo do gelo. Igual às do campo. Aqui embaixo não bate sol.",
+      "building": "porao_morno",
+      "spot": "flor",
       "time": 1.0,
       "anim": "plant",
       "effects": {
@@ -1126,7 +1515,8 @@
       "id": "barril_pedra",
       "label": "Olhar a pedra do barril",
       "think": "Uma pedra branca pesando a tampa do peixe salgado. Só um lado está sem geada: o que olha para ela.",
-      "building": "porao_morno", "spot": "barris",
+      "building": "porao_morno",
+      "spot": "barris",
       "time": 1.0,
       "anim": "plant",
       "effects": {
@@ -1139,7 +1529,8 @@
       "id": "ovo_pegar",
       "label": "Pegar a pedra",
       "think": "Morna de um lado só. Quando eu a viro, o lado morno muda devagar. Ela para de respirar um instante, depois baixa a cabeça.",
-      "building": "porao_morno", "spot": "ovo",
+      "building": "porao_morno",
+      "spot": "ovo",
       "time": 1.6,
       "anim": "plant",
       "when": {
@@ -1163,7 +1554,8 @@
       "id": "elo_olhar",
       "label": "Segurar o primeiro elo",
       "think": "O ferro está gelado e ela não puxa. Se eu quebrar este, não tem volta. Os vigias vão descer soprando.",
-      "building": "porao_morno", "spot": "elo_norte",
+      "building": "porao_morno",
+      "spot": "elo_norte",
       "time": 0.8,
       "anim": "plant",
       "when": {
@@ -1183,7 +1575,8 @@
       "id": "elo_um",
       "label": "Quebrar o primeiro elo",
       "think": "O elo estala. Lá em cima alguém grita o meu nome errado, e a escada se enche de gelo.",
-      "building": "porao_morno", "spot": "elo_norte",
+      "building": "porao_morno",
+      "spot": "elo_norte",
       "time": 2.4,
       "anim": "plant",
       "when": {
@@ -1223,7 +1616,8 @@
       "id": "elo_dois",
       "label": "Quebrar o elo do leste",
       "think": "Orla desce e fica na frente dela, de braços abertos. Ela olha para Orla muito tempo.",
-      "building": "porao_morno", "spot": "elo_leste",
+      "building": "porao_morno",
+      "spot": "elo_leste",
       "time": 2.4,
       "anim": "plant"
      },
@@ -1231,7 +1625,8 @@
       "id": "elo_tres",
       "label": "Quebrar o último elo",
       "think": "Ela enche o peito e solta o fogo para cima, longe de todo mundo. O teto abre, e a neve do telhado cai como chuva na vila inteira.",
-      "building": "porao_morno", "spot": "elo_oeste",
+      "building": "porao_morno",
+      "spot": "elo_oeste",
       "time": 2.4,
       "anim": "plant",
       "effects": {
@@ -5018,14 +5413,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ],
@@ -5043,14 +5435,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ],
@@ -5068,14 +5457,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ]
@@ -5098,14 +5484,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ],
@@ -5123,14 +5506,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ],
@@ -5148,14 +5528,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ]
@@ -5178,14 +5555,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ],
@@ -5203,14 +5577,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ],
@@ -5228,14 +5599,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ]
@@ -5253,14 +5621,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ],
@@ -5278,14 +5643,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ],
@@ -5303,14 +5665,11 @@
          "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
          "effects": {
           "quest": {
-           "goto": "infiltrar"
+           "goto": "confianca"
           },
           "learn": [
            "duas_batidas"
-          ],
-          "world_flag": {
-           "amanda_infiltra": true
-          }
+          ]
          }
         }
        ]
@@ -5338,14 +5697,11 @@
      "text": "...Bata duas vezes em qualquer coisa dura. Se ela ouvir, responde. Ela é mal-educada, responde sempre.",
      "effects": {
       "quest": {
-       "goto": "infiltrar"
+       "goto": "confianca"
       },
       "learn": [
        "duas_batidas"
-      ],
-      "world_flag": {
-       "amanda_infiltra": true
-      }
+      ]
      }
     }
    ],
@@ -5436,6 +5792,7 @@
      "casa_amanda": [
       "oferta",
       "recusa",
+      "confianca",
       "infiltrar"
      ]
     }
@@ -5472,6 +5829,7 @@
      "casa_amanda": [
       "oferta",
       "recusa",
+      "confianca",
       "infiltrar"
      ]
     }
@@ -5497,6 +5855,7 @@
      "casa_amanda": [
       "oferta",
       "recusa",
+      "confianca",
       "infiltrar"
      ]
     }
@@ -5522,6 +5881,7 @@
      "casa_amanda": [
       "oferta",
       "recusa",
+      "confianca",
       "infiltrar"
      ]
     }
@@ -5547,6 +5907,7 @@
      "casa_amanda": [
       "oferta",
       "recusa",
+      "confianca",
       "infiltrar"
      ]
     }
@@ -5569,6 +5930,7 @@
      "casa_amanda": [
       "oferta",
       "recusa",
+      "confianca",
       "infiltrar"
      ]
     }
@@ -5602,6 +5964,7 @@
      "casa_amanda": [
       "oferta",
       "recusa",
+      "confianca",
       "infiltrar"
      ]
     }
@@ -5635,6 +5998,7 @@
      "casa_amanda": [
       "oferta",
       "recusa",
+      "confianca",
       "infiltrar"
      ]
     }
@@ -5655,6 +6019,7 @@
     },
     "quest_node": {
      "casa_amanda": [
+      "confianca",
       "infiltrar"
      ]
     }
@@ -5775,6 +6140,7 @@
    "requires": {
     "quest_node": {
      "casa_amanda": [
+      "confianca",
       "infiltrar"
      ]
     },
@@ -5844,6 +6210,7 @@
    "requires": {
     "quest_node": {
      "casa_amanda": [
+      "confianca",
       "infiltrar"
      ]
     },
@@ -6715,6 +7082,7 @@
     },
     "quest_node": {
      "casa_amanda": [
+      "confianca",
       "infiltrar",
       "descer"
      ]
@@ -7146,7 +7514,8 @@
      ]
     },
     "not_knows": [
-     "sinal_lenha"
+     "sinal_lenha",
+     "confiou_basal"
     ],
     "quest": {
      "casa_amanda": [
@@ -7212,7 +7581,8 @@
      ]
     },
     "not_knows": [
-     "sinal_peixe"
+     "sinal_peixe",
+     "confiou_gel"
     ],
     "quest": {
      "casa_amanda": [
@@ -7280,7 +7650,8 @@
      ]
     },
     "not_knows": [
-     "sinal_troll"
+     "sinal_troll",
+     "confiou_helena"
     ],
     "quest": {
      "casa_amanda": [
@@ -7329,6 +7700,7 @@
     ],
     "quest_node": {
      "casa_amanda": [
+      "confianca",
       "infiltrar",
       "descer",
       "porao"
@@ -7686,6 +8058,7 @@
     },
     "quest_node": {
      "casa_amanda": [
+      "confianca",
       "infiltrar",
       "descer",
       "porao"
@@ -7719,6 +8092,7 @@
     },
     "quest_node": {
      "casa_amanda": [
+      "confianca",
       "infiltrar",
       "descer",
       "porao"
@@ -7864,6 +8238,7 @@
     },
     "quest_node": {
      "casa_amanda": [
+      "confianca",
       "infiltrar",
       "descer"
      ]
@@ -7893,6 +8268,7 @@
     },
     "quest_node": {
      "casa_amanda": [
+      "confianca",
       "infiltrar",
       "descer",
       "porao"
@@ -7946,6 +8322,7 @@
     },
     "quest_node": {
      "casa_amanda": [
+      "confianca",
       "infiltrar",
       "descer",
       "porao"
@@ -8575,6 +8952,1700 @@
     ]
    },
    "id": "q_casa_boato_azhara"
+  },
+  {
+   "id": "q_conf_mae_direto",
+   "label": "Onde vocês se aquecem?",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "mae"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    }
+   },
+   "priority": 55,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "No meu casaco. Não cabe mais um."
+    }
+   ]
+  },
+  {
+   "id": "q_conf_basal_direto",
+   "label": "Essa vila tem algum lugar quente?",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "basal"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    }
+   },
+   "priority": 55,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "A minha estalagem. Está achando fria? Que pena. Sopa?"
+    }
+   ]
+  },
+  {
+   "id": "q_conf_ingo_direto",
+   "label": "Por que ninguém aqui tosse?",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "ingo"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    }
+   },
+   "priority": 55,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Quem disse que ninguém tosse? Ponha a língua para fora. Não, pode guardar."
+    }
+   ]
+  },
+  {
+   "id": "q_conf_gel_direto",
+   "label": "Faz calor em algum canto?",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "gel"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    }
+   },
+   "priority": 55,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Faz. Longe daqui."
+    }
+   ]
+  },
+  {
+   "id": "q_conf_helena_direto",
+   "label": "Como a vila passa a noite?",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "helena"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    }
+   },
+   "priority": 55,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Deitada. Quer mais alguma coisa de mim?"
+    }
+   ]
+  },
+  {
+   "id": "q_conf_basal",
+   "label": "Precisa de lenha?",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "basal"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "not_knows": [
+     "confiou_basal"
+    ]
+   },
+   "priority": 80,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Preciso de oito toras antes de escurecer. Pago em sopa, e a sopa é rala.",
+     "effects": {
+      "learn": [
+       "pediu_basal"
+      ]
+     },
+     "next": [
+      {
+       "label": "Trouxe as oito.",
+       "repeatable": true,
+       "requires": {
+        "player_has": {
+         "WOOD": 8
+        }
+       },
+       "replies": [
+        {
+         "when": {
+          "quest_var_min": {
+           "casa_amanda.confiou": 1
+          }
+         },
+         "text": "Oito certinhas. No ano passado eu queimava trinta por noite. Hoje, doze. Tem casa aqui que não pede nenhuma. Senta. Atrás do santuário o chão é morno e os fracos dormem lá. Eu falo com eles. Fica esta noite, a esteira do canto é de quem chega.",
+         "effects": {
+          "quest": {
+           "take": {
+            "WOOD": 8
+           },
+           "add": {
+            "confiou": 1,
+            "sinais": 1
+           },
+           "goto": "infiltrar"
+          },
+          "learn": [
+           "confiou_basal",
+           "peda_lenha",
+           "casa_morna_dita",
+           "abriu_basal"
+          ]
+         }
+        },
+        {
+         "text": "Oito certinhas. No ano passado eu queimava trinta por noite. Hoje, doze. Tem casa aqui que não pede nenhuma.",
+         "effects": {
+          "quest": {
+           "take": {
+            "WOOD": 8
+           },
+           "add": {
+            "confiou": 1
+           },
+           "complete_obj": "fav_basal"
+          },
+          "learn": [
+           "confiou_basal",
+           "peda_lenha"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Vou buscar.",
+       "repeatable": true,
+       "replies": [
+        {
+         "text": "Vá. Eu seguro a porta. Mentira, fecho."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_conf_gel",
+   "label": "Quer companhia na pesca?",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "gel"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "not_knows": [
+     "confiou_gel"
+    ]
+   },
+   "priority": 80,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Companhia não. Peixe. Três.",
+     "effects": {
+      "learn": [
+       "pediu_gel"
+      ]
+     },
+     "next": [
+      {
+       "label": "Três peixes.",
+       "repeatable": true,
+       "requires": {
+        "player_has": {
+         "PEIXE": 3
+        }
+       },
+       "replies": [
+        {
+         "when": {
+          "quest_var_min": {
+           "casa_amanda.confiou": 1
+          }
+         },
+         "text": "Gordos. Um desses o rapaz leva na panela, às seis, para o santuário. Santuário não come. Quem come são os que dormem lá em cima. É quente. Eu digo que fui eu que te contei. Esteira do canto, de quem chega.",
+         "effects": {
+          "quest": {
+           "take": {
+            "PEIXE": 3
+           },
+           "add": {
+            "confiou": 1,
+            "sinais": 1
+           },
+           "goto": "infiltrar"
+          },
+          "learn": [
+           "confiou_gel",
+           "panela_teo",
+           "casa_morna_dita",
+           "abriu_gel"
+          ]
+         }
+        },
+        {
+         "text": "Gordos. Um desses o rapaz leva na panela, às seis, para o santuário. Santuário não come.",
+         "effects": {
+          "quest": {
+           "take": {
+            "PEIXE": 3
+           },
+           "add": {
+            "confiou": 1
+           },
+           "complete_obj": "fav_gel"
+          },
+          "learn": [
+           "confiou_gel",
+           "panela_teo"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Vou pescar.",
+       "repeatable": true,
+       "replies": [
+        {
+         "text": "Pesque calado."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_conf_ingo",
+   "label": "O senhor precisa de braço?",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "ingo"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "not_knows": [
+     "confiou_ingo"
+    ]
+   },
+   "priority": 80,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Tenho um cesto de cobertor. Sacuda longe da porta, que o que cai deles eu não quero de volta.",
+     "effects": {
+      "learn": [
+       "pediu_ingo"
+      ]
+     },
+     "next": [
+      {
+       "label": "Sacudi todos.",
+       "repeatable": true,
+       "requires": {
+        "knows": [
+         "cobertor_batido"
+        ]
+       },
+       "replies": [
+        {
+         "when": {
+          "quest_var_min": {
+           "casa_amanda.confiou": 1
+          }
+         },
+         "text": "Onze sacudidos. Alguma mancha? Nenhuma. Eu também não acho, faz um mês. Pararam de cuspir sangue todos na mesma semana. Eles dormem no santuário, a sala lá esquenta sozinha. Vá, diga que o Cindra mandou. Há uma esteira no canto, de quem chega.",
+         "effects": {
+          "quest": {
+           "add": {
+            "confiou": 1,
+            "sinais": 1
+           },
+           "goto": "infiltrar"
+          },
+          "learn": [
+           "confiou_ingo",
+           "peda_tosse",
+           "casa_morna_dita",
+           "abriu_ingo"
+          ]
+         }
+        },
+        {
+         "text": "Onze sacudidos. Alguma mancha? Nenhuma. Eu também não acho, faz um mês. Pararam de cuspir sangue todos na mesma semana.",
+         "effects": {
+          "quest": {
+           "add": {
+            "confiou": 1
+           },
+           "complete_obj": "fav_ingo"
+          },
+          "learn": [
+           "confiou_ingo",
+           "peda_tosse"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Já vou.",
+       "repeatable": true,
+       "replies": [
+        {
+         "text": "O cesto espera. Ele não tem pressa nem pulmão."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_conf_mae",
+   "label": "Quer alguém com você?",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "mae"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "not_knows": [
+     "confiou_mae"
+    ]
+   },
+   "priority": 80,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Vou raspar o gelo de um nome, ali adiante. Fique do lado. Não precisa falar.",
+     "effects": {
+      "learn": [
+       "pediu_mae"
+      ]
+     },
+     "next": [
+      {
+       "label": "Fiquei até o fim.",
+       "repeatable": true,
+       "requires": {
+        "knows": [
+         "velou_kira"
+        ]
+       },
+       "replies": [
+        {
+         "when": {
+          "quest_var_min": {
+           "casa_amanda.confiou": 1
+          }
+         },
+         "text": "Você não perguntou de quem era. A minha menina não passava de janeiro. Vai passar. Ela dorme no santuário. Lá é quente, não me pergunte de quê. Eu digo que você é meu. A esteira do canto é de quem chega, fica esta noite.",
+         "effects": {
+          "quest": {
+           "add": {
+            "confiou": 1,
+            "sinais": 1
+           },
+           "goto": "infiltrar"
+          },
+          "learn": [
+           "confiou_mae",
+           "peda_menina",
+           "casa_morna_dita",
+           "abriu_mae"
+          ]
+         }
+        },
+        {
+         "text": "Você não perguntou de quem era. A minha menina não passava de janeiro. Vai passar.",
+         "effects": {
+          "quest": {
+           "add": {
+            "confiou": 1
+           },
+           "complete_obj": "fav_mae"
+          },
+          "learn": [
+           "confiou_mae",
+           "peda_menina"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Daqui a pouco.",
+       "repeatable": true,
+       "replies": [
+        {
+         "text": "O nome não vai a lugar nenhum."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_conf_helena",
+   "label": "Há algum serviço para a vila?",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "helena"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "not_knows": [
+     "confiou_helena"
+    ]
+   },
+   "priority": 80,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Ouvi dizer que o depósito amanheceu quieto.",
+     "effects": {
+      "learn": [
+       "pediu_helena"
+      ]
+     },
+     "next": [
+      {
+       "label": "O troll não volta.",
+       "repeatable": true,
+       "requires": {
+        "quest_obj": {
+         "casa_amanda": [
+          "troll_deposito"
+         ]
+        }
+       },
+       "replies": [
+        {
+         "when": {
+          "quest_var_min": {
+           "casa_amanda.confiou": 1
+          }
+         },
+         "text": "Bom. Então escute uma vez: atrás do santuário há um palmo de chão onde a neve não pega. Você não ouviu de mim. Lá dentro dormem os que não aguentam. Eu não sei por que é quente. Entendeu como não sei? Vá. A esteira do canto é de quem chega.",
+         "effects": {
+          "quest": {
+           "add": {
+            "confiou": 1,
+            "sinais": 1
+           },
+           "goto": "infiltrar"
+          },
+          "learn": [
+           "confiou_helena",
+           "peda_neve",
+           "casa_morna_dita",
+           "abriu_helena"
+          ]
+         }
+        },
+        {
+         "text": "Bom. Então escute uma vez: atrás do santuário há um palmo de chão onde a neve não pega. Você não ouviu de mim.",
+         "effects": {
+          "quest": {
+           "add": {
+            "confiou": 1
+           },
+           "complete_obj": "fav_helena"
+          },
+          "learn": [
+           "confiou_helena",
+           "peda_neve"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Vou ver.",
+       "repeatable": true,
+       "replies": [
+        {
+         "text": "Ver não adianta. Ele já foi visto."
+        }
+       ]
+      }
+     ],
+     "when": {
+      "quest_obj": {
+       "casa_amanda": [
+        "troll_deposito"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Ainda arranha. Eu escuto daqui.",
+     "effects": {
+      "learn": [
+       "pediu_helena"
+      ]
+     },
+     "next": [
+      {
+       "label": "O troll não volta.",
+       "repeatable": true,
+       "requires": {
+        "quest_obj": {
+         "casa_amanda": [
+          "troll_deposito"
+         ]
+        }
+       },
+       "replies": [
+        {
+         "when": {
+          "quest_var_min": {
+           "casa_amanda.confiou": 1
+          }
+         },
+         "text": "Bom. Então escute uma vez: atrás do santuário há um palmo de chão onde a neve não pega. Você não ouviu de mim. Lá dentro dormem os que não aguentam. Eu não sei por que é quente. Entendeu como não sei? Vá. A esteira do canto é de quem chega.",
+         "effects": {
+          "quest": {
+           "add": {
+            "confiou": 1,
+            "sinais": 1
+           },
+           "goto": "infiltrar"
+          },
+          "learn": [
+           "confiou_helena",
+           "peda_neve",
+           "casa_morna_dita",
+           "abriu_helena"
+          ]
+         }
+        },
+        {
+         "text": "Bom. Então escute uma vez: atrás do santuário há um palmo de chão onde a neve não pega. Você não ouviu de mim.",
+         "effects": {
+          "quest": {
+           "add": {
+            "confiou": 1
+           },
+           "complete_obj": "fav_helena"
+          },
+          "learn": [
+           "confiou_helena",
+           "peda_neve"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Vou ver.",
+       "repeatable": true,
+       "replies": [
+        {
+         "text": "Ver não adianta. Ele já foi visto."
+        }
+       ]
+      }
+     ],
+     "when": {
+      "knows": [
+       "pediu_helena"
+      ]
+     }
+    },
+    {
+     "text": "Um troll arranha o depósito. Se ele parar, eu reparo menos em você.",
+     "effects": {
+      "learn": [
+       "pediu_helena"
+      ],
+      "quest": {
+       "spawn_enemy": [
+        {
+         "enemy": "troll_gelo",
+         "qty": 1,
+         "spread": 40,
+         "tag": "amanda_troll",
+         "at": "pedrafria",
+         "off": [
+          400,
+          -260
+         ]
+        }
+       ]
+      }
+     },
+     "next": [
+      {
+       "label": "O troll não volta.",
+       "repeatable": true,
+       "requires": {
+        "quest_obj": {
+         "casa_amanda": [
+          "troll_deposito"
+         ]
+        }
+       },
+       "replies": [
+        {
+         "when": {
+          "quest_var_min": {
+           "casa_amanda.confiou": 1
+          }
+         },
+         "text": "Bom. Então escute uma vez: atrás do santuário há um palmo de chão onde a neve não pega. Você não ouviu de mim. Lá dentro dormem os que não aguentam. Eu não sei por que é quente. Entendeu como não sei? Vá. A esteira do canto é de quem chega.",
+         "effects": {
+          "quest": {
+           "add": {
+            "confiou": 1,
+            "sinais": 1
+           },
+           "goto": "infiltrar"
+          },
+          "learn": [
+           "confiou_helena",
+           "peda_neve",
+           "casa_morna_dita",
+           "abriu_helena"
+          ]
+         }
+        },
+        {
+         "text": "Bom. Então escute uma vez: atrás do santuário há um palmo de chão onde a neve não pega. Você não ouviu de mim.",
+         "effects": {
+          "quest": {
+           "add": {
+            "confiou": 1
+           },
+           "complete_obj": "fav_helena"
+          },
+          "learn": [
+           "confiou_helena",
+           "peda_neve"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "label": "Vou ver.",
+       "repeatable": true,
+       "replies": [
+        {
+         "text": "Ver não adianta. Ele já foi visto."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_conf_casa_orla",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "orla"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "knows": [
+     "casa_calada"
+    ]
+   },
+   "priority": 72,
+   "opens": true,
+   "say": "Quem disse o seu nome?",
+   "replies": [
+    {
+     "text": "Ninguém. Então hum."
+    }
+   ]
+  },
+  {
+   "id": "q_conf_casa_velho",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "velho"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "knows": [
+     "casa_calada"
+    ]
+   },
+   "priority": 72,
+   "opens": true,
+   "say": "Este lugar está ocupado.",
+   "replies": [
+    {
+     "text": "O alçapão também."
+    }
+   ]
+  },
+  {
+   "id": "q_conf_casa_nive",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "nive"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "knows": [
+     "casa_calada"
+    ]
+   },
+   "priority": 72,
+   "opens": true,
+   "say": "Minha mãe falou para não falar.",
+   "replies": [
+    {
+     "text": "..."
+    }
+   ]
+  },
+  {
+   "id": "q_conf_casa_teo",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "teo"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "confianca"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "knows": [
+     "casa_calada"
+    ]
+   },
+   "priority": 72,
+   "opens": true,
+   "say": "Eu não estou fazendo nada com essa panela.",
+   "replies": [
+    {
+     "text": "Não olhe para ela."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_orla_recebe_mae",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "orla"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "knows": [
+     "abriu_mae"
+    ]
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "A Kira falou de você. Disse que você sabe ficar quieto.",
+   "replies": [
+    {
+     "text": "A esteira do canto é de quem chega. Fica esta noite. Feche a porta."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_orla_recebe_basal",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "orla"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "knows": [
+     "abriu_basal"
+    ]
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "O Feld falou de você. Falou muito, até da sopa.",
+   "replies": [
+    {
+     "text": "A esteira do canto é de quem chega. Fica esta noite. Feche a porta."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_orla_recebe_ingo",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "orla"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "knows": [
+     "abriu_ingo"
+    ]
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "O Cindra falou de você. Disse que sacode direito.",
+   "replies": [
+    {
+     "text": "A esteira do canto é de quem chega. Fica esta noite. Feche a porta."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_orla_recebe_gel",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "orla"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "knows": [
+     "abriu_gel"
+    ]
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "O Gel falou de você. Três palavras. Para o Gel é discurso.",
+   "replies": [
+    {
+     "text": "A esteira do canto é de quem chega. Fica esta noite. Feche a porta."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_orla_recebe_helena",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "orla"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "knows": [
+     "abriu_helena"
+    ]
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "A Helena não fala de ninguém. Falou de você.",
+   "replies": [
+    {
+     "text": "A esteira do canto é de quem chega. Fica esta noite. Feche a porta."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_nive_1",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "nive"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    }
+   },
+   "priority": 66,
+   "opens": true,
+   "say": "Estou fazendo você. Fica parado.",
+   "replies": [
+    {
+     "text": "Errei a sua orelha. Agora é assim."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_nive_2",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "nive"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "quest_node_hours_min": {
+     "casa_amanda": 8
+    }
+   },
+   "priority": 64,
+   "opens": true,
+   "say": "Embaixo de você eu pus o ronco.",
+   "replies": [
+    {
+     "text": "Ele é maior que a casa. Não coube."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_nive_3",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "nive"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "quest_node_hours_min": {
+     "casa_amanda": 20
+    }
+   },
+   "priority": 62,
+   "opens": true,
+   "say": "Hoje ele bateu duas. Eu desenhei duas.",
+   "replies": [
+    {
+     "text": "Uma a vó ouviu. Disse que foi a porta."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_velho_1",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "velho"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    }
+   },
+   "priority": 66,
+   "opens": true,
+   "say": "Contei nove. Você não é nenhum deles.",
+   "replies": [
+    {
+     "text": "Se for dormir aqui, conto dez. Não gosto de número novo."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_velho_2",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "velho"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "quest_node_hours_min": {
+     "casa_amanda": 8
+    }
+   },
+   "priority": 64,
+   "opens": true,
+   "say": "Você ronca menos que o chão.",
+   "replies": [
+    {
+     "text": "É um elogio. Não se acostume."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_velho_3",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "velho"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "quest_node_hours_min": {
+     "casa_amanda": 20
+    }
+   },
+   "priority": 62,
+   "opens": true,
+   "say": "Hoje tirei a meia. Dentro de casa. Em inverno.",
+   "replies": [
+    {
+     "text": "Sessenta anos de meia. Ninguém pergunte de onde vem."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_orla_1",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "orla"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "knows": [
+     "casa_morna_dita"
+    ]
+   },
+   "priority": 66,
+   "opens": true,
+   "say": "Fogo apagado. Não mexa.",
+   "replies": [
+    {
+     "text": "Se alguém acender, a vó morre de calor e de susto."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_orla_2",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "orla"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "quest_node_hours_min": {
+     "casa_amanda": 8
+    }
+   },
+   "priority": 64,
+   "opens": true,
+   "say": "Você anda pisando leve. Aprendeu.",
+   "replies": [
+    {
+     "text": "Quem acorda a menina vai dormir lá fora."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_orla_3",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "orla"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "quest_node_hours_min": {
+     "casa_amanda": 20
+    }
+   },
+   "priority": 62,
+   "opens": true,
+   "say": "Aren gostava desse canto.",
+   "replies": [
+    {
+     "text": "Não é nada. Deite."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_teo_1",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "teo"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    }
+   },
+   "priority": 66,
+   "opens": true,
+   "say": "A colher sumiu. Você viu uma colher grande?",
+   "replies": [
+    {
+     "text": "Deixa. Eu sei onde ela está."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_teo_2",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "teo"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "quest_node_hours_min": {
+     "casa_amanda": 8
+    }
+   },
+   "priority": 64,
+   "opens": true,
+   "say": "Se me chamarem, diga que fui ao peixe.",
+   "replies": [
+    {
+     "text": "É quase verdade."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_visita_teo_3",
+   "label": "...",
+   "requires": {
+    "quest_actor": {
+     "casa_amanda": "teo"
+    },
+    "quest_node": {
+     "casa_amanda": [
+      "infiltrar",
+      "descer"
+     ]
+    },
+    "quest": {
+     "casa_amanda": [
+      "active"
+     ]
+    },
+    "quest_node_hours_min": {
+     "casa_amanda": 20
+    }
+   },
+   "priority": 62,
+   "opens": true,
+   "say": "Minha mão cheira a mingau.",
+   "replies": [
+    {
+     "text": "Sem sal dá trabalho do mesmo jeito."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_traido_mae",
+   "label": "...",
+   "requires": {
+    "npc_id": [
+     "pedrafria_villager_0129_kira"
+    ],
+    "quest": {
+     "casa_amanda": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "margot_solto": true
+    },
+    "knows": [
+     "confiou_mae"
+    ]
+   },
+   "priority": 85,
+   "opens": true,
+   "say": "Eu disse que você era meu.",
+   "replies": [
+    {
+     "text": "Ela tossiu a noite toda. Não me responda."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_guardou_mae",
+   "label": "...",
+   "requires": {
+    "npc_id": [
+     "pedrafria_villager_0129_kira"
+    ],
+    "quest": {
+     "casa_amanda": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "margot_preso": true
+    },
+    "knows": [
+     "confiou_mae"
+    ]
+   },
+   "priority": 85,
+   "opens": true,
+   "say": "Ela dormiu. Eu disse que você era meu e não me arrependi.",
+   "replies": [
+    {
+     "text": "Não fale. Fica um pouco."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_traido_basal",
+   "label": "...",
+   "requires": {
+    "npc_id": [
+     "pedrafria_innkeeper_0103_feld"
+    ],
+    "quest": {
+     "casa_amanda": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "margot_solto": true
+    },
+    "knows": [
+     "confiou_basal"
+    ]
+   },
+   "priority": 85,
+   "opens": true,
+   "say": "Dei sopa a você.",
+   "replies": [
+    {
+     "text": "Trinta toras esta noite. Não precisa carregar nenhuma."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_guardou_basal",
+   "label": "...",
+   "requires": {
+    "npc_id": [
+     "pedrafria_innkeeper_0103_feld"
+    ],
+    "quest": {
+     "casa_amanda": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "margot_preso": true
+    },
+    "knows": [
+     "confiou_basal"
+    ]
+   },
+   "priority": 85,
+   "opens": true,
+   "say": "Minha sopa fez isso, hein?",
+   "replies": [
+    {
+     "text": "Vou dizer que sim até alguém acreditar."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_traido_ingo",
+   "label": "...",
+   "requires": {
+    "npc_id": [
+     "pedrafria_healer_0052_cindra"
+    ],
+    "quest": {
+     "casa_amanda": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "margot_solto": true
+    },
+    "knows": [
+     "confiou_ingo"
+    ]
+   },
+   "priority": 85,
+   "opens": true,
+   "say": "Voltei a contar tosse. Fui eu que mandei você entrar.",
+   "replies": [
+    {
+     "text": "Não peça desculpa. Número não aceita."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_guardou_ingo",
+   "label": "...",
+   "requires": {
+    "npc_id": [
+     "pedrafria_healer_0052_cindra"
+    ],
+    "quest": {
+     "casa_amanda": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "margot_preso": true
+    },
+    "knows": [
+     "confiou_ingo"
+    ]
+   },
+   "priority": 85,
+   "opens": true,
+   "say": "Os cobertores continuam limpos.",
+   "replies": [
+    {
+     "text": "Eu não conto a ninguém por quê. Nem sei."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_traido_gel",
+   "label": "...",
+   "requires": {
+    "npc_id": [
+     "pedrafria_fisher_0043_gel"
+    ],
+    "quest": {
+     "casa_amanda": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "margot_solto": true
+    },
+    "knows": [
+     "confiou_gel"
+    ]
+   },
+   "priority": 85,
+   "opens": true,
+   "say": "Falei três palavras. Foi demais.",
+   "replies": [
+    {
+     "text": "Leve o seu peixe."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_guardou_gel",
+   "label": "...",
+   "requires": {
+    "npc_id": [
+     "pedrafria_fisher_0043_gel"
+    ],
+    "quest": {
+     "casa_amanda": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "margot_preso": true
+    },
+    "knows": [
+     "confiou_gel"
+    ]
+   },
+   "priority": 85,
+   "opens": true,
+   "say": "Ainda bate. Ainda finjo que é o vento.",
+   "replies": [
+    {
+     "text": "Fingir com calor é mais fácil."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_traido_helena",
+   "label": "...",
+   "requires": {
+    "npc_id": [
+     "pedrafria_lider"
+    ],
+    "quest": {
+     "casa_amanda": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "margot_solto": true
+    },
+    "knows": [
+     "confiou_helena"
+    ]
+   },
+   "priority": 85,
+   "opens": true,
+   "say": "Ouvi dizer que alguém contou. Não fui eu.",
+   "replies": [
+    {
+     "text": "E não torne a me cumprimentar."
+    }
+   ]
+  },
+  {
+   "id": "q_casa_guardou_helena",
+   "label": "...",
+   "requires": {
+    "npc_id": [
+     "pedrafria_lider"
+    ],
+    "quest": {
+     "casa_amanda": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "margot_preso": true
+    },
+    "knows": [
+     "confiou_helena"
+    ]
+   },
+   "priority": 85,
+   "opens": true,
+   "say": "Continuo sem saber de nada.",
+   "replies": [
+    {
+     "text": "Você também continue."
+    }
+   ]
   }
  ],
  "convos": {
@@ -8663,6 +10734,7 @@
    "actor": "ingo",
    "with": "basal",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -8704,6 +10776,7 @@
    "actor": "orla",
    "with": "teo",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -8749,6 +10822,7 @@
    "actor": "mae",
    "with": "nive",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -8828,6 +10902,7 @@
   "gel_sozinho": {
    "actor": "gel",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -8978,12 +11053,292 @@
     }
    ],
    "while": "sempre"
+  },
+  "casa_nomes": {
+   "actor": "velho",
+   "with": "orla",
+   "nodes": [
+    "infiltrar",
+    "descer"
+   ],
+   "from": 0,
+   "to": 24,
+   "radius": 220,
+   "when": {
+    "not_knows": [
+     "vi_margot"
+    ]
+   },
+   "lines": [
+    {
+     "who": "velho",
+     "text": "Um, a do Feld. Dois, a vó. Três, eu."
+    },
+    {
+     "who": "orla",
+     "text": "Mais baixo. A menina ouve."
+    },
+    {
+     "who": "velho",
+     "text": "Gosto de chegar no três."
+    },
+    {
+     "who": "orla",
+     "text": "Conta até o fim."
+    },
+    {
+     "who": "velho",
+     "text": "Nove. Não quero o dez."
+    },
+    {
+     "who": "orla",
+     "text": "Hum."
+    }
+   ]
+  },
+  "casa_nomes_depois": {
+   "actor": "velho",
+   "with": "orla",
+   "nodes": [
+    "infiltrar",
+    "descer"
+   ],
+   "from": 0,
+   "to": 24,
+   "radius": 220,
+   "when": {
+    "knows": [
+     "vi_margot"
+    ]
+   },
+   "lines": [
+    {
+     "who": "velho",
+     "text": "O chão está inquieto."
+    },
+    {
+     "who": "orla",
+     "text": "Dorme."
+    },
+    {
+     "who": "velho",
+     "text": "O de fora desceu."
+    },
+    {
+     "who": "orla",
+     "text": "Desceu."
+    },
+    {
+     "who": "velho",
+     "text": "E voltou com a mesma cara?"
+    },
+    {
+     "who": "orla",
+     "text": "Não. Dorme."
+    }
+   ]
+  },
+  "casa_olho": {
+   "actor": "nive",
+   "with": "teo",
+   "nodes": [
+    "infiltrar",
+    "descer"
+   ],
+   "from": 0,
+   "to": 24,
+   "radius": 220,
+   "when": {
+    "not_knows": [
+     "desenho_nive"
+    ]
+   },
+   "lines": [
+    {
+     "who": "nive",
+     "text": "O olho eu pinto de que cor?"
+    },
+    {
+     "who": "teo",
+     "text": "Que olho?"
+    },
+    {
+     "who": "nive",
+     "text": "Do cano."
+    },
+    {
+     "who": "teo",
+     "text": "Cano não tem olho."
+    },
+    {
+     "who": "nive",
+     "text": "O meu tem."
+    },
+    {
+     "who": "teo",
+     "text": "...Verde."
+    }
+   ]
+  },
+  "casa_batida": {
+   "actor": "nive",
+   "with": "teo",
+   "nodes": [
+    "infiltrar",
+    "descer"
+   ],
+   "from": 0,
+   "to": 24,
+   "radius": 220,
+   "when": {
+    "knows": [
+     "desenho_nive"
+    ],
+    "not_knows": [
+     "vi_margot"
+    ]
+   },
+   "lines": [
+    {
+     "who": "nive",
+     "text": "Bati duas no chão."
+    },
+    {
+     "who": "teo",
+     "text": "Não faz isso."
+    },
+    {
+     "who": "nive",
+     "text": "Ele respondeu."
+    },
+    {
+     "who": "teo",
+     "text": "Come o teu pão."
+    },
+    {
+     "who": "nive",
+     "text": "Você sempre manda comer."
+    }
+   ]
+  },
+  "casa_mingau": {
+   "actor": "nive",
+   "with": "teo",
+   "nodes": [
+    "infiltrar",
+    "descer"
+   ],
+   "from": 0,
+   "to": 24,
+   "radius": 220,
+   "when": {
+    "knows": [
+     "vi_margot"
+    ]
+   },
+   "lines": [
+    {
+     "who": "nive",
+     "text": "Vi você com mingau na escada."
+    },
+    {
+     "who": "teo",
+     "text": "Não viu."
+    },
+    {
+     "who": "nive",
+     "text": "O cano come mingau?"
+    },
+    {
+     "who": "teo",
+     "text": "Sem sal, não."
+    },
+    {
+     "who": "nive",
+     "text": "Então põe sal."
+    },
+    {
+     "who": "teo",
+     "text": "Já pus."
+    }
+   ]
+  },
+  "chega_dormir": {
+   "actor": "mae",
+   "with": "nive",
+   "nodes": [
+    "confianca",
+    "infiltrar",
+    "descer"
+   ],
+   "from": 19,
+   "to": 20,
+   "radius": 220,
+   "when": {},
+   "lines": [
+    {
+     "who": "mae",
+     "text": "Tira a neve do pé antes de entrar."
+    },
+    {
+     "who": "nive",
+     "text": "Lá dentro derrete sozinha."
+    },
+    {
+     "who": "mae",
+     "text": "Fala baixo."
+    },
+    {
+     "who": "nive",
+     "text": "Posso levar o carvão?"
+    },
+    {
+     "who": "mae",
+     "text": "Leva. O cobertor também."
+    }
+   ]
+  },
+  "sai_manha": {
+   "actor": "ingo",
+   "with": "velho",
+   "nodes": [
+    "confianca",
+    "infiltrar",
+    "descer"
+   ],
+   "from": 6,
+   "to": 7,
+   "radius": 220,
+   "when": {},
+   "lines": [
+    {
+     "who": "ingo",
+     "text": "Quantas vezes?"
+    },
+    {
+     "who": "velho",
+     "text": "Nenhuma. Dormi feito pedra."
+    },
+    {
+     "who": "ingo",
+     "text": "Pedra não dorme."
+    },
+    {
+     "who": "velho",
+     "text": "Esta noite uma roncou."
+    },
+    {
+     "who": "ingo",
+     "text": "Vou anotar só a tosse."
+    }
+   ]
   }
  },
  "schedules": [
   {
    "actor": "ingo",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -9002,6 +11357,7 @@
   {
    "actor": "basal",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -9020,6 +11376,7 @@
   {
    "actor": "orla",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -9038,6 +11395,7 @@
   {
    "actor": "teo",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -9056,6 +11414,7 @@
   {
    "actor": "mae",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -9074,6 +11433,7 @@
   {
    "actor": "nive",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -9092,6 +11452,7 @@
   {
    "actor": "astra",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -9110,6 +11471,7 @@
   {
    "actor": "helena",
    "nodes": [
+    "confianca",
     "infiltrar",
     "descer",
     "porao"
@@ -9120,6 +11482,94 @@
    "offset": [
     -8,
     -30
+   ],
+   "actions": [
+    "sigh"
+   ]
+  },
+  {
+   "actor": "mae",
+   "nodes": [
+    "confianca",
+    "infiltrar",
+    "descer"
+   ],
+   "from": 19,
+   "to": 20,
+   "place": "casa_morna",
+   "offset": [
+    -20,
+    26
+   ],
+   "actions": [
+    "look_around"
+   ]
+  },
+  {
+   "actor": "nive",
+   "nodes": [
+    "confianca",
+    "infiltrar",
+    "descer"
+   ],
+   "from": 19,
+   "to": 20,
+   "place": "casa_morna",
+   "offset": [
+    14,
+    26
+   ],
+   "actions": [
+    "look_around"
+   ]
+  },
+  {
+   "actor": "ingo",
+   "nodes": [
+    "confianca",
+    "infiltrar",
+    "descer"
+   ],
+   "from": 6,
+   "to": 7,
+   "place": "casa_morna",
+   "offset": [
+    -20,
+    26
+   ],
+   "actions": [
+    "look_around"
+   ]
+  },
+  {
+   "actor": "velho",
+   "nodes": [
+    "confianca",
+    "infiltrar",
+    "descer"
+   ],
+   "from": 6,
+   "to": 7,
+   "place": "casa_morna",
+   "offset": [
+    14,
+    26
+   ],
+   "actions": [
+    "look_around"
+   ]
+  },
+  {
+   "actor": "mae",
+   "nodes": [
+    "confianca"
+   ],
+   "from": 10,
+   "to": 19,
+   "place": "pedrafria",
+   "offset": [
+    60,
+    30
    ],
    "actions": [
     "sigh"

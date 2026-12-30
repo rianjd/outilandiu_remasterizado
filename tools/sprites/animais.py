@@ -464,10 +464,10 @@ def folego(alto, n=6, **leva):
     return [(1, dict(sobe=alto * (0.5 - 0.5 * cos(PI2 * k / n)), **{a: f(k / n) for a, f in leva.items()})) for k in range(n)]
 
 
-def anda4(A_, alto, bob=0.4, gola=0.05, n=8, **mais):
+def anda4(A_, alto, bob=0.4, gola=0.05, n=8, duty=0.66, **mais):
     """Passo de quatro tempos: trás esquerda, frente esquerda, trás direita, frente direita. A cabeça acompanha."""
     f = (0.75, 0.25, 0.5, 0.0)
-    return ciclo(n, lambda t: dict(pes=[pousa(t, k, 0.66, A_, alto) for k in f], solto=1, sobe=bob * cos(2 * PI2 * t + 0.6), gola=gola * cos(2 * PI2 * (t - 0.06)),
+    return ciclo(n, lambda t: dict(pes=[pousa(t, k, duty, A_, alto) for k in f], solto=1, sobe=bob * cos(2 * PI2 * t + 0.6), gola=gola * cos(2 * PI2 * (t - 0.06)),
                                    tronco=(0, 0.03 * sen(PI2 * t), 0.03 * sen(PI2 * t), 0, 0, 0), rabo=(0.22 * sen(PI2 * (t - 0.15)), 0), **{a: g(t) for a, g in mais.items()}))
 
 

@@ -1,0 +1,63 @@
+{
+ "id": "t_marcas_descoberta",
+ "tipo": "descoberta",
+ "title": "teste descoberta",
+ "summary": "teste",
+ "sem_chamada": true,
+ "actors": {
+  "dono": {
+   "npc": "brasa_bruno"
+  }
+ },
+ "start_node": "a",
+ "nodes": {
+  "a": {
+   "title": "a",
+   "text": "teste",
+   "objectives": [
+    {
+     "id": "f",
+     "type": "talk",
+     "actor": "dono",
+     "text": "teste"
+    }
+   ]
+  }
+ },
+ "topics": [
+  {
+   "id": "q_t_marcas_descoberta",
+   "label": "teste: oi",
+   "requires": {
+    "quest_actor": {
+     "t_marcas_descoberta": "dono"
+    },
+    "quest": {
+     "t_marcas_descoberta": [
+      "none"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "teste: resposta",
+     "next": [
+      {
+       "label": "teste: vamos",
+       "replies": [
+        {
+         "text": "teste: já",
+         "effects": {
+          "quest": {
+           "start": true
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

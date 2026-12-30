@@ -1,0 +1,132 @@
+{
+ "sheet": "carroca_boi.png",
+ "shadow": "carroca_boi_sombra.png",
+ "cell": [
+  144,
+  120
+ ],
+ "anchor": [
+  72,
+  82
+ ],
+ "passada": 65.0,
+ "olha": 1,
+ "assento": {
+  "lado": [
+   -10,
+   -20
+  ],
+  "baixo": [
+   0,
+   -25
+  ],
+  "cima": [
+   0,
+   -13
+  ]
+ },
+ "assento_sobe": [
+  3,
+  4
+ ],
+ "ordem": {
+  "lado": 5,
+  "baixo": 28,
+  "cima": 23
+ },
+ "pe": {
+  "lado": [
+   -58,
+   -8,
+   116,
+   16
+  ],
+  "baixo": [
+   -18,
+   -24,
+   36,
+   54
+  ],
+  "cima": [
+   -18,
+   -45,
+   36,
+   69
+  ]
+ },
+ "anims": {
+  "parada_lado": {
+   "row": 0,
+   "frames": 8,
+   "fps": 5,
+   "loop": true
+  },
+  "frente_parada_lado": {
+   "row": 1,
+   "frames": 8,
+   "fps": 5,
+   "loop": true
+  },
+  "parada_baixo": {
+   "row": 2,
+   "frames": 8,
+   "fps": 5,
+   "loop": true
+  },
+  "frente_parada_baixo": {
+   "row": 3,
+   "frames": 8,
+   "fps": 5,
+   "loop": true
+  },
+  "parada_cima": {
+   "row": 4,
+   "frames": 8,
+   "fps": 5,
+   "loop": true
+  },
+  "frente_parada_cima": {
+   "row": 5,
+   "frames": 8,
+   "fps": 5,
+   "loop": true
+  },
+  "andando_lado": {
+   "row": 6,
+   "frames": 8,
+   "fps": 11.03,
+   "loop": true
+  },
+  "frente_andando_lado": {
+   "row": 7,
+   "frames": 8,
+   "fps": 11.03,
+   "loop": true
+  },
+  "andando_baixo": {
+   "row": 8,
+   "frames": 8,
+   "fps": 11.03,
+   "loop": true
+  },
+  "frente_andando_baixo": {
+   "row": 9,
+   "frames": 8,
+   "fps": 11.03,
+   "loop": true
+  },
+  "andando_cima": {
+   "row": 10,
+   "frames": 8,
+   "fps": 11.03,
+   "loop": true
+  },
+  "frente_andando_cima": {
+   "row": 11,
+   "frames": 8,
+   "fps": 11.03,
+   "loop": true
+  }
+ },
+ "generated_by": "tools/sprites/carroca_boi.py"
+}

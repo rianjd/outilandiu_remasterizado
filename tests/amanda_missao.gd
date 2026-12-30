@@ -6,6 +6,10 @@ extends Node
 
 const Q := "casa_amanda"
 const CINDRA := "pedrafria_healer_0052_cindra"
+const FELD := "pedrafria_innkeeper_0103_feld"
+const GEL := "pedrafria_fisher_0043_gel"
+const KIRA := "pedrafria_villager_0129_kira"
+const HELENA := "pedrafria_lider"
 const TODOS := ["visit_amanda", "visit_amanda_porao", "visit_amanda_chamine", "visit_orla", "visit_orla_porao",
 	"visit_orla_depois", "visit_teo", "visit_nive", "visit_velho"]
 var world: Node
@@ -33,7 +37,7 @@ func _ready() -> void:
 	GameData.current_slot = 0
 	await _mundo()
 	var qual := OS.get_environment("QUAL")      # só estas partes (nomes das funções, com vírgula)
-	for p in ["casa", "solto", "trato", "preso", "pula", "ovo"]:
+	for p in ["casa", "confianca", "antigo", "solto", "trato", "preso", "pula", "ovo"]:
 		if qual == "" or p in qual.split(","):
 			await call("_" + p)
 	QuestDB.reload_all(false)
@@ -103,7 +107,7 @@ func zera() -> void:
 			GameData.world_actors.erase(id)
 			world.npc_manager.remove_world_actor(id)
 	player.inventory.clear()
-	for id in TODOS + [CINDRA]:      # o que já se perguntou a cada um não vale para o caso seguinte
+	for id in TODOS + [CINDRA, FELD, GEL, KIRA, HELENA]:      # o que já se perguntou a cada um não vale para o caso seguinte
 		var st: NpcState = world.npc_manager.state(id)
 		st.asked.clear()
 		world.npc_manager.commit(st)
@@ -161,7 +165,7 @@ func _fala(caso: String, quem: String, topico: String, caminho := []) -> void:
 		if i >= r.next.size():
 			_check("%s: %s tem a opção %d" % [caso, topico, i], false, r)
 			return
-		var resp: Dictionary = r.next[i].replies[0]
+		var resp: Dictionary = r.next[i].replies.filter(func(x): return DialogueRules.check(x.get("when", {}), world.quests.env_for(Q)))[0]
 		var fx: Dictionary = resp.get("effects", {}).duplicate()
 		fx["_quest"] = dono
 		mgr.apply_effects(n, fx, resp)
@@ -186,14 +190,76 @@ func _ate_porao(caso: String) -> void:
 	await _ate_voltar(caso)
 	world.quests.goto(Q, "oferta")      # a conversa de ganhar a confiança dela não é o que se prova aqui
 	await _fala(caso, "visit_amanda", "q_casa_oferta", [0])
-	_check(caso + ": entra nos Glacianis", no() == "infiltrar" and flag("amanda_infiltra"), [no(), GameData.world_flags.keys()])
+	_check(caso + ": primeiro tem de ganhar confiança", no() == "confianca" and not flag("amanda_infiltra"), [no(), GameData.world_flags.keys()])
+	await _favor(caso, FELD, "q_conf_basal", {"WOOD": 8})
+	_check(caso + ": um favor não basta", no() == "confianca", [no(), GameData.quests[Q].vars])
+	await _favor(caso, GEL, "q_conf_gel", {"PEIXE": 3})
+	_check(caso + ": o segundo conta do lugar quente", no() == "infiltrar" and flag("amanda_infiltra") and "casa_morna_dita" in GameData.knows and "abriu_gel" in GameData.knows, [no(), GameData.knows])
 	await _quem(caso + ": em Pedrafria, Orla, Teo, Nive e o velho", ["visit_amanda", "visit_orla", "visit_teo", "visit_nive", "visit_velho"])
 	QuestRules.confere_passos()
 	_check(caso + ": passos guarda a marca de quem passou", flag("amanda_infiltra"))
-	world.quests.goto(Q, "descer")
+	await _passos(caso, ["porta_santuario"])
+	_check(caso + ": entrar e fechar a porta conta um sinal", float(GameData.quests[Q].vars.get("sinais", 0)) == 2.0, GameData.quests[Q].vars)
+	await _passos(caso, ["esteira_noite"])
+	await _pausa(1.5)
+	_check(caso + ": com a noite na esteira, os três sinais abrem o alçapão", no() == "descer", [no(), GameData.quests[Q].vars])
 	await _pausa(1.0)
 	await _passos(caso, ["alcapao_porao"])
 	await _quem(caso + ": no porão, Orla desce", ["visit_amanda", "visit_orla_porao", "visit_teo", "visit_nive", "visit_velho"])
+
+func _favor(caso: String, quem: String, topico: String, leva := {}) -> void:
+	if not leva.is_empty():
+		world.quests.apply({"give": leva}, null, Q)
+	await _fala(caso, quem, topico, [0])
+
+# Os outros três favores, cada um com o que se faz no mundo, e a porta sem convite
+func _confianca() -> void:
+	await _ate_voltar("confiança")
+	world.quests.goto(Q, "oferta")
+	await _fala("confiança", "visit_amanda", "q_casa_oferta", [0])
+	await _passos("confiança", ["porta_sem_convite"])
+	_check("confiança: sem convite ninguém fala", no() == "confianca" and "casa_calada" in GameData.knows, [no()])
+	await _fala("confiança", GEL, "q_conf_gel_direto")
+	player.global_position = WorldPlaces.pontos("pedrafria")[0] + Vector2(-60, 60)
+	await _pausa(2.0)
+	var chao := []
+	for id in ["cesto_bater", "velar_kira"]:
+		for e in GameData.quests[Q].interacts:
+			if str(e.id) == id and not world.nav.walkable(WorldPlaces.pontos("pedrafria")[0] + Vector2(e.off[0], e.off[1])):
+				chao.append(id)
+	_check("confiança: os pontos dos favores estão em chão livre", chao.is_empty(), chao)
+	await _fala("confiança", KIRA, "q_conf_mae")
+	await _passos("confiança", ["velar_kira"])
+	await _favor("confiança", KIRA, "q_conf_mae")
+	_check("confiança: ficar de companhia conta", float(GameData.quests[Q].vars.get("confiou", 0)) == 1.0, GameData.quests[Q].vars)
+	await _fala("confiança", CINDRA, "q_conf_ingo")
+	await _passos("confiança", ["cesto_bater"])
+	await _favor("confiança", CINDRA, "q_conf_ingo")
+	_check("confiança: os cobertores bastam como segundo", no() == "infiltrar" and "abriu_ingo" in GameData.knows, [no(), GameData.quests[Q].vars])
+	await _ate_voltar("troll")
+	world.quests.goto(Q, "confianca")
+	player.global_position = WorldPlaces.pontos("pedrafria")[0] + Vector2(360, -230)
+	await _fala("troll", HELENA, "q_conf_helena")
+	await _pausa(4.0)
+	await _pausa(1.0)
+	var troll: Node = null
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if str(e.get_meta("quest_tag", "")) == "amanda_troll":
+			troll = e
+	_check("troll: veio ao depósito", troll != null)
+	if troll:
+		troll.take_hit(100000.0, player)
+	await _pausa(2.0)
+	await _favor("troll", HELENA, "q_conf_helena")
+	_check("troll: a líder conta como um", float(GameData.quests[Q].vars.get("confiou", 0)) == 1.0, GameData.quests[Q].vars)
+
+# Save de antes do nó novo: quem já estava em "infiltrar" segue pelos três sinais
+func _antigo() -> void:
+	await _ate_voltar("antigo")
+	world.quests.goto(Q, "infiltrar")
+	await _passos("antigo", ["porta_santuario", "esteira_noite"])
+	await _pausa(1.5)
+	_check("antigo: a porta e a noite abrem o alçapão", no() == "descer", [no(), GameData.quests[Q].vars])
 
 func _soltar(caso: String) -> void:
 	await _passos(caso, ["elo_olhar", "elo_um", "elo_dois", "elo_tres"])
@@ -231,6 +297,19 @@ func _ficam(caso: String, quem: Array) -> void:
 		world.npc_manager.remove_world_actor(id)
 	await _quem(caso + ": sem o registro, o dado os traz de volta", quem.duplicate())
 	_check(caso + ": um de cada", quem.all(func(id): return world.npc_manager.villages[world.npc_manager.def_of(id).village].npcs.filter(func(x): return x.id == id).size() == 1))
+
+# A conversa toca dentro da sala: um balão de cada um dos dois
+func _ouve_dentro(cid: String, quem: Array) -> void:
+	var falou := {}
+	for i in 60:
+		for id in quem:
+			var n: VillagerNpc = world.interior.pessoa(id)
+			if n and n.bubble.showing():
+				falou[id] = true
+		if falou.size() == quem.size():
+			break
+		await _pausa(0.25)
+	_check("casa: a conversa " + cid + " toca lá dentro", falou.size() == quem.size(), [falou.keys(), world.quests._convo_run.get(Q + ":" + cid)])
 
 func conversa_viva(cid: String) -> bool:
 	var c: Dictionary = QuestDB.get_quest(Q).convos[cid]
@@ -405,6 +484,8 @@ func _casa() -> void:
 	await world.vai("casa_morna")
 	await _pausa(1.5)
 	_check("casa: Orla, Nive e Sárvio dentro", ["visit_orla", "visit_nive", "visit_velho"].all(func(id): return world.interior._people.has(id)), world.interior._people.keys())
+	await _ouve_dentro("casa_nomes", ["visit_velho", "visit_orla"])
+	await _ouve_dentro("casa_olho", ["visit_nive", "visit_teo"])
 	await _passos("casa", ["alcapao_porao"])
 	_check("casa: o alçapão desce ao corredor", onde() == "porao_morno" and player.global_position.distance_to(world.interior.spot_pos("escada")) < 30.0, [onde(), no()])
 	if onde() != "porao_morno":

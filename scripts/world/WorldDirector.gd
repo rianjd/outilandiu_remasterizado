@@ -51,6 +51,9 @@ func setup(w: Node, mgr: Node, p: Node) -> void:
 		events = d.get("events", [])
 		visitantes = d.get("visitantes", [])
 		WorldPlaces.resolve(visitantes)     # quem tem "at"+"off" ganha x e y
+		for c in visitantes:                # quem já veio, num save antigo, fica com o visual de agora
+			if c.has("missao") and GameData.world_actors.has(str(c.id)):
+				GameData.world_actors[str(c.id)].def.look = c.get("look", {})
 		var o = d.get("offline_sim", {})
 		if o is Dictionary:
 			cfg.merge(o, true)

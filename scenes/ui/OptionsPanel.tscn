@@ -124,6 +124,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Avisos de tecla"
 
+[node name="MarcasCheck" type="CheckBox" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Marcas nos moradores"
+
 [node name="TremidaRow" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
 theme_override_constants/separation = 12

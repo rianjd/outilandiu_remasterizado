@@ -364,6 +364,10 @@ func _spawn(id: String, from_door: bool) -> void:
 
 var _convidados := {}
 
+func pessoa(id: String) -> VillagerNpc:
+	var n = _people.get(id)
+	return n if is_instance_valid(n) else null
+
 func people() -> Array:
 	return _people.values().filter(func(n): return is_instance_valid(n))
 

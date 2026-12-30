@@ -2,6 +2,8 @@ extends Node
 # Fotos da casa da Amanda no jogo: PROVA=amanda_prova PRANCHA=<pasta/> … tests/_Shots.tscn
 func run(out: String) -> void:
 	await get_tree().process_frame
+	if SaveManager.has_save(0):          # save copiado para a pasta: a Amanda aparece se a missão estiver nela
+		SaveManager.load_game(0)
 	var w: Node2D = load("res://scenes/world/World.tscn").instantiate()
 	get_tree().root.add_child(w)
 	for i in 5: await get_tree().process_frame
@@ -11,6 +13,13 @@ func run(out: String) -> void:
 	var c := Vector2(26590, 20750)
 	p.global_position = c + Vector2(70, 34)
 	var cam: Camera2D = p.get_node("Camera2D")
+	if w.npc_manager.def_of("visit_amanda") != null:
+		w.day_night.set_hour(12.0)
+		p.global_position = c + Vector2(110, 176)
+		cam.corta()
+		for i in 240: await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(out + "ela.png")
 	for h in [12.0, 22.0]:
 		w.day_night.set_hour(h)
 		cam.zoom = Vector2(0.86, 0.86)

@@ -225,6 +225,23 @@ def sem_chamada():
                 acha("chamada sem fala", q, str(f))
 
 
+def ponto_com_quest():
+    """Ponto do mapa já vale na própria missão: {"quest": {...}} dentro do efeito é de conversa e ali não faz nada."""
+    def anda(o, qid):
+        if isinstance(o, dict):
+            for it in o.get("interact", []) if isinstance(o.get("interact"), list) else []:
+                fx = it.get("effects", {})
+                if any("quest" in e for e in (fx if isinstance(fx, list) else [fx])):
+                    acha("ponto com efeito que o jogo não lê (quest)", qid, it.get("id", ""))
+            for v in o.values():
+                anda(v, qid)
+        elif isinstance(o, list):
+            for v in o:
+                anda(v, qid)
+    for q in le(ROOT + "/data/quests/_ativas.json")["only"]:
+        anda(le(ROOT + "/data/quests/%s.json" % q), q)
+
+
 def nome_antigo():
     """A magia se chama Éter: "Fluxo" só sobra em id, chave, flag e nota (chaves com _)."""
     def vale(s):
@@ -259,6 +276,7 @@ def dados():
     chave_repetida()
     sem_dica()
     sem_chamada()
+    ponto_com_quest()
     nome_antigo()
     # a resposta do NPC cabe em todos os jeitos de dizer aquela opção?
     for t, i, o in GERAIS:

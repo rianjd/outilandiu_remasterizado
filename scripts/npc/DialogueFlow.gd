@@ -242,6 +242,8 @@ func _da_missao(a: Dictionary, qids: Array) -> bool:
 
 func abre(npc: VillagerNpc) -> Dictionary:
 	var ctx := mgr.context(npc)
+	if bool(ctx.carroceiro):     # de carroceiro, a conversa é só a viagem
+		return NADA.merged(mgr.carroca.abertura(npc), true)
 	var m := _materia(npc, ctx)
 	# com assunto, só um cumprimento: pergunta dele não pode ficar no ar
 	var mudo := povos.gesto(npc, ctx, "oi") if m.text == "" else ""
@@ -269,7 +271,9 @@ func abre(npc: VillagerNpc) -> Dictionary:
 # que o jogador fez, o que ele viu com os próprios olhos, o que houve na vila, a
 # gente dele e a vida dele (um dia cada), o que a vila comenta.
 func _materia(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
-	var m := _m_chamada(npc, ctx)
+	var m: Dictionary = mgr.favores.materia(npc)
+	if m.is_empty():
+		m = _m_chamada(npc, ctx)
 	if m.is_empty():
 		m = _m_missao(npc, ctx)
 	if m.is_empty() and str(ctx.relation) == "rival":
@@ -522,8 +526,8 @@ func _m_depois(npc: VillagerNpc, ctx: Dictionary) -> Dictionary:
 func opcoes(npc: VillagerNpc, escritas: Array, conversa: Dictionary) -> Array:
 	var ctx := mgr.context(npc)
 	var out: Array = mgr.topics().follow(ctx, escritas)
-	if out.size() >= 2:
-		return out
+	if out.size() >= 2 or bool(ctx.carroceiro):
+		return out if not out.is_empty() else menu(npc, conversa)
 	var fala: Dictionary = conversa.get("fala", NADA)
 	var usados: Dictionary = conversa.get("usados", {})
 	var livre: bool = out.is_empty() and (fala.tipo == "" or fala.tipo in respostas.dados.livres)
@@ -558,7 +562,7 @@ func segue(npc: VillagerNpc, conversa: Dictionary, r: Dictionary) -> void:
 	if r.sobre.is_empty():
 		r.sobre = conversa.get("fala", NADA).sobre
 	var ctx := mgr.context(npc)
-	if r.next.is_empty() and not bool(r.get("end", false)) and not conversa.has("devolveu") and missoes_dele(npc, ctx).is_empty():
+	if r.next.is_empty() and not bool(r.get("end", false)) and not conversa.has("devolveu") and not bool(ctx.carroceiro) and missoes_dele(npc, ctx).is_empty():
 		var d := respostas.devolve(r, npc, ctx) if str(ctx.relation) != "rival" and not ctx.fechado else {}
 		if not d.is_empty():
 			conversa["devolveu"] = true
@@ -580,7 +584,8 @@ func vez(npc: VillagerNpc, lista: Array) -> Array:
 
 # O NPC espera uma resposta (sair agora é largar a conversa no meio)
 func espera(npc: VillagerNpc, r: Dictionary) -> bool:
-	return str(r.tipo).begins_with("pergunta") or not mgr.topics().follow(mgr.context(npc), r.next).is_empty()
+	var ctx := mgr.context(npc)
+	return not bool(ctx.carroceiro) and (str(r.tipo).begins_with("pergunta") or not mgr.topics().follow(ctx, r.next).is_empty())
 
 # ─── Menu: o que o jogador tem motivo para puxar ─────────────────────────────
 
@@ -590,6 +595,8 @@ func menu(npc: VillagerNpc, conversa := {}) -> Array:
 	var usados: Dictionary = conversa.get("usados", {})
 	var n := int(conversa.get("assuntos", 0))
 	var raiz: Array = mgr.topics().roots(ctx).filter(func(t): return not t.has("quest_id"))
+	if bool(ctx.carroceiro):
+		return raiz.filter(func(t): return t.get("requires", {}).has("carroceiro"))
 	var out := missoes(npc, ctx)
 	var de_missoes := out.size()
 	_sabidas.clear()

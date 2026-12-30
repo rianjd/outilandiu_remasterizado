@@ -26,6 +26,7 @@ func _ready() -> void:
 	QuestDB.reload_all(true, ["res://tests/missoes/favores/"])
 	GameData.current_slot = 0
 	Favores.dados().ritmo.media_s = 1.0e12     # aqui quem chama é o teste
+	Favores.dados().ritmo.primeira_s = [1.0e12, 1.0e12]
 	Carga.dados().media_s = 1.0e12
 	world = load("res://scenes/world/World.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(world)
@@ -179,12 +180,14 @@ func _corre() -> void:
 	_check("um por vez: com um pedido aberto não vem outro", not fav.momento())
 	_check("a fala do pedido só existe enquanto ele chama", DialogueRules.check({"quest_aberto": CORRE}, mgr.context(n))
 		and not DialogueRules.check({"quest_aberto": PAPO}, mgr.context(n)))
-	player.global_position += Vector2(600, 0)
+	var quem := n.def
+	var estado := n.state
+	player.global_position += Vector2(1200, 0)
 	var sumiu: bool = await _ate(func(): return Favores.aberto == "")
-	_check("passar reto: some sozinho", sumiu and Favores.feito(CORRE).fim == "ignorou" and n.escort_to == Vector2.INF and q.status(CORRE) == "none", Favores.feito(CORRE))
+	_check("passar reto: some sozinho", sumiu and Favores.feito(CORRE).fim == "ignorou" and (not is_instance_valid(n) or n.escort_to == Vector2.INF) and q.status(CORRE) == "none", Favores.feito(CORRE))
 	_check("ignorado: fica no diário do jogador e na memória de quem pediu", _log("ignorou", CORRE)
-		and WorldMemory.known(n.def, mgr.abs_hour() + 1.0).any(func(e): return e.type == "favor" and e.data.como == "ignorou"))
-	_check("ignorar não custa nada ao jogador", n.state.relation_to_player == relacao, n.state.relation_to_player)
+		and WorldMemory.known(quem, mgr.abs_hour() + 1.0).any(func(e): return e.type == "favor" and e.data.como == "ignorou"))
+	_check("ignorar não custa nada ao jogador", estado.relation_to_player == relacao, estado.relation_to_player)
 	_check("a vila pode comentar (quest_favor)", DialogueRules.check({"quest_favor": {CORRE: ["ignorou"]}}, q.env_for(CORRE)))
 	player.global_position = centro()
 	dia(_dia + 1)

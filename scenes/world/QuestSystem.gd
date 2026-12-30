@@ -1206,14 +1206,25 @@ func _update_convos(dt: float) -> void:
 			if c.has("actor") and _sched_live(qid, c, h) and DialogueRules.check(c.get("when", {}), env_for(qid)):
 				_run_convo(qid, str(cid), c, c, dt)
 
+# O corpo de quem está onde o jogador está: na sala aberta ou na rua
+func _na_cena(id: String) -> VillagerNpc:
+	if world and is_instance_valid(world.interior):
+		return world.interior.pessoa(id)
+	var n = npcs.npcs.get(id)
+	return n if is_instance_valid(n) else null
+
+# Convidado da sala fica sempre com "talking" (parado no lugar): ali vale a conversa aberta
+func _com_jogador(n: VillagerNpc) -> bool:
+	return n.talking if n.room == null else npcs.dialogue != null and npcs.dialogue.npc == n
+
 func _run_convo(qid: String, cid: String, c: Dictionary, e: Dictionary, dt: float) -> void:
 	var key := qid + ":" + cid
-	var a: VillagerNpc = npcs.npcs.get(actor_id(qid, str(e.get("actor", ""))))
-	var b: VillagerNpc = npcs.npcs.get(actor_id(qid, str(e.get("with", e.get("actor", "")))))
+	var a := _na_cena(actor_id(qid, str(e.get("actor", ""))))
+	var b := _na_cena(actor_id(qid, str(e.get("with", e.get("actor", "")))))
 	var r: Dictionary = _convo_run.get(key, {"i": 0, "t": 0.0, "heard": 0, "pause": 0.0})
 	_convo_run[key] = r
 	if not is_instance_valid(a) or not is_instance_valid(b) or a.inside or b.inside \
-			or a.talking or b.talking or not a._path.is_empty() or not b._path.is_empty() \
+			or _com_jogador(a) or _com_jogador(b) or not a._path.is_empty() or not b._path.is_empty() \
 			or a.global_position.distance_to(b.global_position) > 90.0 or npcs.spotted_in_block(a) or npcs.spotted_in_block(b):
 		return
 	# chegou perto demais: ele percebe, para de falar e a rodada não conta

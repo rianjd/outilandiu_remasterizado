@@ -103,7 +103,7 @@ MAPAS = {"nodes", "passos", "actors", "vars", "places", "convos", "quest", "ques
          "fatos", "volta", "rede", "lacos", "routines", "biomas", "tipos", "dentro", "simples", "lembrancas", "geral", "notas", "pontes", "convites", "padrao", "pedido", "equip",
          "descoberta", "conhecimento", "conexao", "curiosidade", "donos",
          "quest_vez", "not_quest_vez", "quest_favor", "especies", "nomes", "varia", "pessoas", "criaturas", "limites", "peso", "passo", "pancada",
-         "efeitos", "quando", "chaves", "temperamentos", "povos", "tons", "acontecimentos", "lados", "aliases"}
+         "efeitos", "quando", "chaves", "temperamentos", "povos", "tons", "acontecimentos", "lados", "aliases", "marcas"}
 TIPOS = {  # nome do campo -> tipos aceitos, em qualquer arquivo
     "id": (str,), "x": (int, float), "y": (int, float), "radius": (int, float), "qty": (int,), "text": (str, list), "label": (str, list), "title": (str,),
     "place": (str,), "from": (int, float, str), "to": (int, float, str), "weight": (int, float), "kind": (str,), "desde": (int,), "mem": (list, str), "mora": (bool,),

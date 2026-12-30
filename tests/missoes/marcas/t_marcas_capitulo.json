@@ -1,0 +1,63 @@
+{
+ "id": "t_marcas_capitulo",
+ "tipo": "capitulo",
+ "title": "teste capitulo",
+ "summary": "teste",
+ "sem_chamada": true,
+ "actors": {
+  "dono": {
+   "npc": "brasa_fisher_nico"
+  }
+ },
+ "start_node": "a",
+ "nodes": {
+  "a": {
+   "title": "a",
+   "text": "teste",
+   "objectives": [
+    {
+     "id": "f",
+     "type": "talk",
+     "actor": "dono",
+     "text": "teste"
+    }
+   ]
+  }
+ },
+ "topics": [
+  {
+   "id": "q_t_marcas_capitulo",
+   "label": "teste: oi",
+   "requires": {
+    "quest_actor": {
+     "t_marcas_capitulo": "dono"
+    },
+    "quest": {
+     "t_marcas_capitulo": [
+      "none"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "teste: resposta",
+     "next": [
+      {
+       "label": "teste: vamos",
+       "replies": [
+        {
+         "text": "teste: já",
+         "effects": {
+          "quest": {
+           "start": true
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

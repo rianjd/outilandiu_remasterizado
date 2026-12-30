@@ -1,16 +1,19 @@
 {
 	"_nota": [
 		"Favores e checklists (scripts/quest/Favores.gd; docs/systems/FAVORES.md). Favor = missão com o bloco `chegada`.",
+		"jeito: o que cada jeito troca no padrão (quem corre vem de longe).",
+		"primeira_s: [de, até] segundos livres na vila até a primeira chegada da vida (depois vale media_s). Quem tem favor mostra ? e pede se falarem com ele.",
 		"ritmo: ativos = quantos podem estar aceitos ao mesmo tempo; vezes e volta_dias: quantas vezes o mesmo favor chega e quanto espera; media_s: segundos em média até um chegar, com tudo liberado; relacao_min: abaixo disso a pessoa não pede; cena_px: criatura ou ponto de outra missão a esta distância segura o favor.",
 		"chegada: padrão de cada jeito (o favor troca o que quiser). px: distância do jogador ao dono; perto: onde quem corre para; abre: de quão perto a conversa alta vira pedido; junto: distância máxima entre os dois que conversam.",
 		"noticia: o que vira notícia na matriz; valor: o que muda no dono (ignorar não custa nada ao jogador)."
 	],
 	"tipos": ["favor", "checklist"],
-	"ritmo": {"ativos": 1, "vezes": 2, "volta_dias": 3, "media_s": 90, "relacao_min": -10, "cena_px": 360},
+	"ritmo": {"ativos": 1, "vezes": 2, "volta_dias": 3, "media_s": 90, "primeira_s": [20, 40], "relacao_min": -10, "cena_px": 360},
 	"chegada": {
 		"horas": [7, 18], "px": [60, 260], "espera_s": 40, "esquece": 420,
 		"perto": 44, "vel": 1.8, "abre": 70, "junto": 220, "pausa": 1.0
 	},
+	"jeito": {"corre": {"px": [60, 700], "espera_s": 60, "esquece": 900}},
 	"noticia": ["recusou", "ignorou"],
 	"valor": {"recusou": {"relation": 0, "trust": 0}, "ignorou": {"relation": 0, "trust": 0}}
 }

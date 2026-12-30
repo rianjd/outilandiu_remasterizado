@@ -288,6 +288,9 @@ func _tab_world() -> void:
 		_btn(p, "Dormir até o amanhecer", func():
 			_close()
 			world.sleep())
+	_btn(p, "Carroça agora", func():
+		_close()
+		world.npc_manager.carroca.agora())
 	p.add_child(HSeparator.new())
 	var hb := _row(p, "Criatura")
 	var qual := OptionButton.new()

@@ -1,6 +1,11 @@
 {
   "_": "Partes dos testes. cena = tests/<cena>.tscn; arg = argumento depois do --; pico_mb = pico de memória medido (tools/testes.py atualiza). Smoke: soma das partes = o inteiro (sem --parte). Fora da lista por não serem teste sem janela: Gente (exportador, pede ARQ), DayNight e Ambient (fotos, pedem janela), SaveAntigo (pede uma pasta com saves antigos).",
   "partes": {
+    "carroca": {
+      "cena": "Carroca",
+      "pico_mb": 3500
+    },
+    "marcas": {"cena": "Marcas", "pico_mb": 3500},
     "favores": {
       "cena": "Favores",
       "pico_mb": 3500
@@ -131,6 +136,13 @@
     ],
     "tests/missoes/favores/": [
       "favores",
+      "dados"
+    ],
+    "scenes/world/Carroca.gd": [
+      "carroca"
+    ],
+    "data/world/carroca.json": [
+      "carroca",
       "dados"
     ],
     "scenes/world/Carga.gd": [

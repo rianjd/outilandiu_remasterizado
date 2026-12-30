@@ -3,6 +3,18 @@
 Missão comum (`data/quests/<id>.json`, `tipo` favor ou checklist) com o bloco `chegada`. Quem chama é
 `scripts/quest/Favores.gd`; números em `data/world/favores.json`. Formato para escrever: `docs/agentes/resumos/favores.md`.
 
+## Primeira chegada e quem vem de longe
+A primeira da vida não é sorteio: vem depois de `primeira_s` (20 a 40 s) livre na vila. Quem corre vem de até
+700 px (`jeito.corre`). O pedido também se abre pela fala: quem tem favor que serve agora (menos a distância e
+o sorteio) mostra "?"; falar com a pessoa abre na hora (na carga, a peça vai ao chão, sem telinha).
+
+## Marcas "?" e "!" (`scripts/ui/Marcas.gd`, `data/ui/marcas.json`)
+"?" = falar com ele começa a missão (favor que serve, ou missão de tipo em `abrem` sem `chegada` cujo tópico
+dá `start`). Descoberta não dá "?" a ninguém. "!" = é com ele o passo de agora de missão ativa (objetivo
+talk/manual com ator, ou tópico com pessoa marcada que leva a `goto`/`complete_obj`); vale mais que "?".
+Some em conversa, luta, sono, dentro de casa, além de 260 px e desligada em Opções. Não grava nada: o pedido
+aberto pela fala entra no `PlayerLog` "favor" como o outro, e a vila reage igual.
+
 ## Ritmo
 Um chamando por vez e um aceito por vez; um por dia de jogo. Não vem com luta, conversa, interior, legenda,
 carga na rua, criatura ou ponto de outra missão por perto. Não pedem com reputação ruim ou crime na vila, nem

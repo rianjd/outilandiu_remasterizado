@@ -149,6 +149,10 @@ static func look_of(d: NpcDef, elem: String) -> Dictionary:
 	# NPC não conjura nem corta árvore: sem brilho de magia nem machado de lenhador
 	var layers := SpeciesConfig.layer_ids(body, 1, elem, equip, app.outfit, app.look).filter(
 		func(l): return not str(l).begins_with("fx/") and not str(l).begins_with("equip/machado_lenhador"))
+	# "pecas": roupa só dele, que não é item (images/sprites/equip/<peça>_<corpo>)
+	for p in d.look.get("pecas", []):
+		if SpriteLibrary.exists("equip/%s_%s" % [p, body]):
+			layers.append("equip/%s_%s" % [p, body])
 	return {"body": body, "body_id": bid, "outfit": app.outfit, "layers": layers, "look": app.look}
 
 func _build_body() -> void:

@@ -20,6 +20,8 @@ var _fala_em := 0.0
 var _linha := 0
 var _chamou := false
 var _levando := ""                 # favor cuja carga está nas mãos
+var _livre := 0.0                  # tempo livre na vila antes da primeira chegada da vida
+var _primeira := -1.0              # quanto ele tem de juntar
 
 static func dados() -> Dictionary:
 	if _d.is_empty():
@@ -51,7 +53,8 @@ static func lista() -> Array:
 # A chegada desta vez: a da missão sobre o padrão; da segunda em diante, a variante ("volta")
 static func chegada_de(qid: String, n: int) -> Dictionary:
 	var q := QuestDB.get_quest(qid)
-	var c: Dictionary = dados().chegada.merged(q.get("chegada", {}), true)
+	var seu: Dictionary = q.get("chegada", {})
+	var c: Dictionary = dados().chegada.merged(dados().get("jeito", {}).get(str(seu.get("como", "")), {}), true).merged(seu, true)
 	return c.merged(q.get("volta", {}).get("chegada", {}), true) if n > 1 else c
 
 # Nó em que o favor começa desta vez
@@ -62,18 +65,11 @@ static func no_inicial(qid: String) -> String:
 
 # ─── Quando ──────────────────────────────────────────────────────────────────
 
-# O momento serve? Nunca com luta, conversa, interior, cena, carga ou outro favor no meio
-func momento() -> bool:
+# Há favor por vir? O que dura: um por vez e por dia, carga na rua, cena de missão por perto
+func pode() -> bool:
 	var p: Vector2 = mgr.player.global_position
 	var r: Dictionary = dados().ritmo
-	if aberto != "" or mgr.quests == null or mgr.carga.fase != "" or int(guardado().get("dia", -1)) == mgr.day_number():
-		return false
-	if mgr.player.is_dead or mgr.world.is_in_interior() or mgr.get_tree().paused or Transition._busy or not SpeechBubble.focus.is_empty():
-		return false
-	if mgr.dialogue.is_open() or mgr.world.get_node("ActivityLogger").em_luta():
-		return false
-	var legenda := mgr.get_tree().get_first_node_in_group(Caption.GROUP) as Caption
-	if legenda != null and legenda.showing():
+	if aberto != "" or mgr.quests == null or not mgr.carga.fase in ["", "fim"] or int(guardado().get("dia", -1)) == mgr.day_number():
 		return false
 	var ativos: Array = mgr.quests.active_ids()
 	if ativos.filter(func(q): return QuestDB.get_quest(q).has("chegada")).size() >= int(r.ativos):
@@ -85,6 +81,18 @@ func momento() -> bool:
 					and p.distance_to(Vector2(e.x, e.y)) < float(r.cena_px):
 				return false
 	return true
+
+# Dá para começar um pedido agora: vivo, na rua, sem luta
+func _solto() -> bool:
+	return not (mgr.player.is_dead or mgr.world.is_in_interior() or mgr.world.get_node("ActivityLogger").em_luta())
+
+# O momento de alguém vir: também sem conversa, cena, balão ou legenda no meio
+func momento() -> bool:
+	if not pode() or not _solto() or mgr.get_tree().paused or Transition._busy or not SpeechBubble.focus.is_empty() \
+			or mgr.dialogue.is_open():
+		return false
+	var legenda := mgr.get_tree().get_first_node_in_group(Caption.GROUP) as Caption
+	return legenda == null or not legenda.showing()
 
 # Quem pede pode parar o que está fazendo: acordado, na rua, sem briga, agenda nem missão
 func _gente(id: String) -> VillagerNpc:
@@ -101,7 +109,8 @@ func _ator(qid: String, ator: String) -> String:
 	return str(QuestDB.get_quest(qid).get("actors", {}).get(ator, {}).get("npc", ""))
 
 # Este favor pode chegar agora? [dono] ou [dono, outro]; [] = não
-func serve(qid: String) -> Array:
+# pela_fala: o jogador é que vai até a pessoa, então a distância não conta
+func serve(qid: String, pela_fala := false) -> Array:
 	var r: Dictionary = dados().ritmo
 	var q := QuestDB.get_quest(qid)
 	var f := feito(qid)
@@ -113,13 +122,15 @@ func serve(qid: String) -> Array:
 	if n > 0 and mgr.day_number() - int(f.dia) < int(q.volta.get("dias", r.volta_dias)):
 		return []
 	var c := chegada_de(qid, n + 1)
+	if str(c.como) == "carga" and mgr.carga.fase != "":   # a peça anterior ainda está no chão
+		return []
 	var p: Vector2 = mgr.player.global_position
 	var h := mgr.hour()
 	var vila := str(c.get("vila", ""))
 	if h < float(c.horas[0]) or h > float(c.horas[1]) or (vila != "" and mgr.village_at(p) != vila):
 		return []
 	var lugar: Dictionary = c.get("lugar", {})
-	if not lugar.is_empty() and p.distance_to(Vector2(lugar.x, lugar.y)) > float(lugar.get("radius", 200)):
+	if not pela_fala and not lugar.is_empty() and p.distance_to(Vector2(lugar.x, lugar.y)) > float(lugar.get("radius", 200)):
 		return []
 	if not DialogueRules.check(c.get("when", {}), mgr.quests.env_for(qid)):
 		return []
@@ -127,7 +138,7 @@ func serve(qid: String) -> Array:
 	if dono == null or mgr.village_mood(dono.def.village) != "" or dono.state.relation_to_player < int(r.relacao_min):
 		return []
 	var d := dono.global_position.distance_to(p)
-	if d < float(c.px[0]) or d > float(c.px[1]):
+	if not pela_fala and (d < float(c.px[0]) or d > float(c.px[1])):
 		return []
 	if str(c.como) != "conversa":
 		return [dono]
@@ -147,9 +158,39 @@ func aparece() -> bool:
 			return oferece(qid, quem)
 	return false
 
+# ─── Quem tem o que pedir (marca "?") ────────────────────────────────────────
+
+# {npc id: favor}: o pedido aberto, ou todos os que só esperam o jogador falar
+func quem_chama() -> Dictionary:
+	if aberto != "":
+		return {_dono: aberto}
+	var out := {}
+	if pode():
+		for qid in lista():
+			var quem := serve(qid, true)
+			if not quem.is_empty():
+				out.get_or_add(quem[0].def.id, qid)
+	return out
+
+# O jogador puxou conversa: quem tem favor pede na hora. false = o pedido já é a resposta (carga)
+func puxa(n: VillagerNpc) -> bool:
+	if aberto != "" or not _solto():
+		return true
+	var qid := str(quem_chama().get(n.def.id, ""))
+	if qid == "" or not oferece(qid, serve(qid, true), true):
+		return true
+	return str(_c.como) != "carga"
+
+# A fala com que ele abre a conversa enquanto o pedido está aberto
+func materia(n: VillagerNpc) -> Dictionary:
+	var l: Array = _c.get("chama", []) if aberto != "" and n.def.id == _dono else []
+	if l.is_empty():
+		return {}
+	return {"text": mgr.quests.fill(aberto, str(l.pick_random())), "next": [], "tipo": "pedido", "sobre": [aberto]}
+
 # ─── Como chega ──────────────────────────────────────────────────────────────
 
-func oferece(qid: String, quem: Array) -> bool:
+func oferece(qid: String, quem: Array, pela_fala := false) -> bool:
 	var c := chegada_de(qid, vez(qid) + 1)
 	var dono: VillagerNpc = quem[0]
 	if str(c.como) == "carga":
@@ -171,16 +212,21 @@ func oferece(qid: String, quem: Array) -> bool:
 	PlayerLog.add("favor", {"ref": qid, "npc": _dono, "village": dono.def.village, "como": "chegou"})
 	match str(c.como):
 		"corre":
-			fase = "vem"
 			_presos = [dono]
-			_corre(dono)
-			_diz(dono, "chama")
+			if pela_fala:          # ele já está ali: não corre nem grita
+				fase = "espera"
+				dono.start_escort(dono.global_position, 0, {"longe": INF})
+			else:
+				fase = "vem"
+				_corre(dono)
+				_diz(dono, "chama")
 		"conversa":
 			fase = "papo"
 			_presos = quem
 			var lado := Vector2(22, 0) if quem[1].global_position.x > dono.global_position.x else Vector2(-22, 0)
 			dono.start_escort(dono.global_position, 0, {"longe": INF})
 			quem[1].start_escort(dono.global_position + lado, 1, {"longe": INF})
+			_chamou = pela_fala
 		"carga":
 			fase = "carga"
 	return true
@@ -212,8 +258,21 @@ func tick(dt: float) -> void:
 	_confere_ativos()
 	if aberto != "":
 		_espera(dt)
+	elif not guardado().has("dia"):
+		_primeira_vez(dt)
 	elif randf() < dt / float(dados().ritmo.media_s):
 		aparece()
+
+# A primeira chegada da vida não é sorteio: vem com um pouco de tempo livre na vila
+func _primeira_vez(dt: float) -> void:
+	if _primeira < 0.0:
+		var s: Array = dados().ritmo.primeira_s
+		_primeira = randf_range(float(s[0]), float(s[1]))
+	if momento() and mgr.village_at(mgr.player.global_position) != "":
+		_livre += dt
+		if _livre >= _primeira and aparece():
+			_livre = 0.0
+			_primeira = -1.0
 
 func _espera(dt: float) -> void:
 	var qid := aberto

@@ -50,6 +50,7 @@ var quests: QuestSystem            # posto pelo World depois do setup
 var batida := Batida.new()         # o ritmo no metal
 var carga := Carga.new()           # carregar junto
 var estrada := Estrada.new(self)    # o viajante com sede entre duas vilas
+var carroca := Carroca.new()         # a das 18h (data/world/carroca.json)
 var favores := Favores.new(self)    # quem vem pedir um favor
 var rua := Forasteiros.new(self)   # guarda e forasteiro, o que se vê na rua, encontros
 var total_defs := 0
@@ -86,8 +87,11 @@ func setup(p: CharacterBody2D) -> void:
 	world.add_child.call_deferred(FireSpot.new())
 	batida.mgr = self
 	world.add_child.call_deferred(batida)
+	world.add_child.call_deferred(Marcas.new(self))
 	carga.mgr = self
 	world.add_child.call_deferred(carga)
+	carroca.mgr = self
+	world.add_child.call_deferred(carroca)
 	# ler ~7 mil identidades leva meio segundo: vai numa thread e os NPCs aparecem
 	# quando terminar (sem travar a entrada no mundo)
 	if OS.has_feature("threads"):
@@ -565,7 +569,7 @@ func add_world_actor(id: String, e: Dictionary) -> NpcDef:
 	dd["id"] = id
 	dd["village"] = vid
 	var def := NpcDef.from_dict(dd)
-	if def.species == tpl.species:      # outra raça fica com o corpo dela (NpcDef.from_dict)
+	if def.species == tpl.species and not def.look.has("body"):      # outra raça fica com o corpo dela (NpcDef.from_dict)
 		def.look = def.look.merged({"body": str(tpl.look.get("body", "dude"))}, true)     # cabelo e roupa vêm do "look" dele
 	def.places = tpl.places.duplicate(true)
 	if e.has("x"):      # veio para um lugar certo: é nele que fica, não na rotina do molde
@@ -841,7 +845,9 @@ func _quest_block(d: NpcDef, h: float) -> Dictionary:
 	if d == null:
 		return {}
 	var b: Dictionary = quests.schedule_block(d.id, h) if quests else {}
-	return b if not b.is_empty() else estrada.bloco(d.id)
+	if b.is_empty():
+		b = estrada.bloco(d.id)
+	return b if not b.is_empty() else carroca.bloco(d.id, h)
 
 # ─── Ciclo: cria os NPCs perto do jogador, remove os longe ───────────────────
 
@@ -1114,7 +1120,7 @@ func _gather_step(budget: int) -> bool:
 	if not _job.sched:
 		_job.sched = true
 		# agenda de missão ou viagem leva o NPC para fora da vila (mina, estrada...)
-		for id in (quests.scheduled_ids(h) if quests else []) + estrada.na_rua():
+		for id in (quests.scheduled_ids(h) if quests else []) + estrada.na_rua() + carroca.na_rua():
 			var d := def_of(str(id))
 			if d == null or cands.any(func(c): return c[1] == d):
 				continue
@@ -1378,6 +1384,8 @@ func context(npc: VillagerNpc) -> Dictionary:
 	Relacoes.contexto(self, npc, ctx)
 	ctx["trust"] = s.trust
 	ctx["grieving"] = lost != null
+	ctx["carroceiro"] = carroca.e_carroceiro(d.id)
+	ctx["na_capital"] = carroca.vila == str(Carroca.dados().capital)
 	ctx["talk_days"] = s.talk_days
 	ctx["asked"] = s.asked
 	ctx["today"] = today
@@ -2073,6 +2081,17 @@ func force_spawn(d: NpcDef, at: Vector2) -> VillagerNpc:
 	n.position = n.nav.landing(at, n.mover) if n.nav else at
 	return n
 
+# Saiu de cena agora (foi embora): a lista de quem criar é refeita, senão ele voltaria dela
+func tira_de_cena(id: String) -> void:
+	var n = npcs.get(id)
+	if is_instance_valid(n):
+		end_talk_if(n)
+		n.queue_free()
+	npcs.erase(id)
+	_cands = []
+	_job = {}
+	_cand_key = ""
+
 func end_talk_if(npc: VillagerNpc) -> void:
 	if dialogue and dialogue.is_open() and dialogue.get("npc") == npc:
 		dialogue.close()
@@ -2125,7 +2144,7 @@ func talk(npc: VillagerNpc) -> void:
 		var intent := "guard_arrest" if npc.def.role == "guard" else "refuse"
 		npc.say(_line_or(npc, intent, GUARD_FALLBACK if npc.def.role == "guard" else ALARM_REFUSE), 2.0)
 		return
-	if dialogue and not dialogue.is_open():
+	if dialogue and not dialogue.is_open() and (carroca.e_carroceiro(npc.def.id) or favores.puxa(npc)):
 		dialogue.open(npc)
 
 # Conversa começou: +1 de relação e +1 dia de conversa na primeira de cada dia
@@ -2779,6 +2798,8 @@ func apply_effects(npc: VillagerNpc, fx: Dictionary, entry: Dictionary = {}) -> 
 		var qx := quests.apply(fx.quest, npc, str(fx.get("_quest", "")))
 		if qx != "":
 			extra = (extra + " " + qx).strip_edges()
+	if fx.get("carroca") is Dictionary:
+		extra = (extra + " " + carroca.conversa(npc, fx.carroca)).strip_edges()
 	if fx.has("trade"):
 		_open_shop.call_deferred(npc)
 	if str(fx.get("action", "")) == "heal" and npc.def.role == "healer":
@@ -3446,10 +3467,16 @@ func _village_event(npc: VillagerNpc) -> Dictionary:
 
 # Missão concluída: o NPC da missão agradece; vira notícia que corre o mundo
 func on_task_complete(npc: VillagerNpc, qid: String) -> void:
-	record_event("quest_done", {"quest": qid, "npc": npc.def.id if npc else ""}, player.global_position,
-		[npc.def.id] if npc else [])
-	if npc:
-		add_rep(npc.def.village, "quest_done")
+	# favor fica na vila de quem pediu; o resto corre o mundo
+	var dono: NpcDef = def_of(str(Favores.feito(qid).get("npc", ""))) if QuestDB.get_quest(qid).has("chegada") else null
+	if dono:
+		record_event("quest_done", {"quest": qid, "npc": dono.id, "event": "favor"}, villages[dono.village].center, [dono.id], true)
+		add_rep(dono.village, "quest_done")
+	else:
+		record_event("quest_done", {"quest": qid, "npc": npc.def.id if npc else ""}, player.global_position,
+			[npc.def.id] if npc else [])
+		if npc:
+			add_rep(npc.def.village, "quest_done")
 	if npc == null or not is_instance_valid(npc):
 		return
 	var e := pick_line("task_complete", context(npc), [], npc)
@@ -3480,6 +3507,7 @@ func _add_code_topics(t: DialogueTopics) -> void:
 		if not t.topics.has(d.id):
 			t.topics[d.id] = d
 			t._order.append(d.id)
+	Carroca.topicos(t)
 
 # estoque do dia do NPC: repõe ao virar o dia; roubo na vila zera
 func shop_stock(npc: VillagerNpc) -> Dictionary:

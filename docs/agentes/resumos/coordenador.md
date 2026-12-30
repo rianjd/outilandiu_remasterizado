@@ -7,15 +7,17 @@ Leia só isto e as regras (`MEMORY.md`, `agentes-curtos`, `chat-stays-free`, `ne
 - Aprovado em 30/12: o pó segura o corpo e não cura, e o velho rei já usou; Baltar avisou e o príncipe mandou continuar; se demorar, a culpa cai na Ala.
 - Marcas (30/12): "?" só em quem começa a missão, "!" em missão ativa; quem só dá a dica fica sem marca.
 
-## Rodando ou pronto fora do projeto
-- `ravendell`, branch `carroca`: carroça das 18h (`TAREFA_CARROCA.md`).
-- `combate`, branch `capital`: `mina_do_lago.json` pronta e desligada (`resumos/mina_do_lago.md`); arte de pessoas e lugar em andamento, precisa do OK dele.
-- `forte_rubro`, branch `marcas`: tarefa pronta para começar (`TAREFA_MARCAS.md`), inclui os favores que não chegavam.
+## No projeto desde 30/12 (com commit)
+- Carroça das 18h com o boi aprovado (todas as direções, "Subir" na própria carroça), marcas "?" e "!", Amanda com a roupa certa, favores de confiança em Pedrafria (2 de 5) e conversas que tocam dentro da Casa Morna (`QuestSystem._na_cena`).
+
+## Rodando nas cópias
+- `colisoes`, branch `continuidade` (base d8e9f4b2): morador não surge nem some na tela. Depois, em cima dela, `TAREFA_ROTINAS.md` (praça cheia).
+- `combate`, branch `capital` (base 9fb5e549): mina do lago em código, `TAREFA_MINA_LAGO_CODIGO.md`.
 
 ## Fila
-1. Mina do lago: interior próprio (código e arte), marcas `lago_*`, testes, ligar. A de Brasa vira descoberta fechada; save antigo tem de abrir.
-2. Desenho da carroça andando (prévia). 3. Os 12 começos, por cidade, cada um terminando na carroça.
-4. Amanda, 2ª metade, depois do retorno dele: peças prontas e não ligadas em `resumos/amanda_arte.md`.
+1. Juntar a continuidade. 2. Rotinas; juntar a mina do lago; ligada a do lago, a de Brasa vira descoberta fechada e save antigo tem de abrir.
+3. Os 12 começos, por cidade, cada um terminando na carroça.
+4. Amanda: Orla em ronda, moradores dormindo na Casa Morna, arte da cesta e do nome no gelo, peças prontas e não ligadas (`resumos/amanda_arte.md`).
 5. Ruínas e muralha (`TAREFA_PES_RUINAS_2.md` na cópia `forte_rubro`); grimório que ensina de verdade; itens por nível, forja e preço do Caos; lote 3 (verme, planta, grifo); XP das missões; "Fluxo" ainda escrito em documentos.
 - `check_dados`: 2 avisos conhecidos (`ovo_morno.png` sem peça de chão; cor `b88870`).
 
