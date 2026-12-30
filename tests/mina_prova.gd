@@ -27,8 +27,8 @@ func run(out: String) -> void:
 	_p.global_position = hole + Vector2(60, 130)
 	await _walk([hole + Vector2(30, 70), hole + Vector2(0, 32)], "trilha")
 	GameData.world_flags["mina_portao_aberto"] = true
-	GameData.player_tags.erase(MineInterior.TOUCH_TAG)
-	await _w.enter_building(MineInterior.BID)
+	GameData.player_tags.erase("interact:monolito_fluxo")
+	await _w.enter_building("mina_velha")
 	var mi: MineInterior = _w.interior
 	_p.set_physics_process(true)
 	await _photo("entrada_sem_tocha", 40)
@@ -57,7 +57,7 @@ func run(out: String) -> void:
 	_p.global_position = it.global_position + Vector2(0, -16)
 	await _photo("atras_da_pedra", 5)
 	await _w.exit_building()
-	await _w.enter_building(MineInterior.BID)
+	await _w.enter_building("mina_velha")
 	print("tocado ao voltar: ", _w.interior._awake[0].modulate.a)
 
 func _cell(v: Vector2) -> Vector2i:

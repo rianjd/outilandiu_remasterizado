@@ -198,6 +198,8 @@ func _fill(list: Array) -> void:
 	for b in _buttons:
 		b.queue_free()
 	_buttons.clear()
+	var ctx := manager.context(npc)
+	var andam: Array = _choices.map(func(c): return c is Dictionary and manager.marcas.anda(npc, c, ctx))
 	for i in _choices.size():
 		var c = _choices[i]
 		var label := _choice_label(c)
@@ -206,6 +208,9 @@ func _fill(list: Array) -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.text = ("%d  %s" % [i + 1, label]) if i < MAX_KEYS else label
+		if true in andam:            # as sem sinal ganham o mesmo recuo
+			b.icon = Marcas.icone(andam[i])
+			b.expand_icon = false
 		b.add_theme_font_size_override("font_size", 13)
 		b.add_theme_color_override("font_color", Color(0.93, 0.88, 0.78, 0.92))
 		b.add_theme_color_override("font_hover_color", Color(1.0, 0.86, 0.5))

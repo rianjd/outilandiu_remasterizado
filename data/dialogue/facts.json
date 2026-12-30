@@ -1,6 +1,7 @@
 {
   "version": 1,
   "facts": [
+    {"id": "lago_luz", "title": "Luz no morro do lago", "text": "Dizem que há uma luz azul no morro a leste de Tharion, e um risco escuro na água.", "village": "tharion"},
     {
       "id": "luz_mina_velha",
       "title": "Luz na mina velha",

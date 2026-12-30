@@ -57,5 +57,5 @@
 - [Cauda viva e leve](tail-like-whip.md) — cauda sempre animada, onda pequena e lenta da base à ponta; estalo forte de chicote foi reprovado; nenhuma parte surge do nada
 - [NPC de missão focado](quest-npc-focus.md) — missão ativa: ator dela só fala da missão, se apresenta e atende; espera entre etapas de até um dia de jogo (8 min)
 - [Nova abertura](new-opening-capital.md) — 12 iniciais paradas; motivo nasce na vila, carroça às 18h, mina com príncipe perto da capital, favores opcionais que chegam até o jogador; quer opinião sincera
-- [Marcas nos moradores](npc-marks.md) — "?" só em quem começa a missão, "!" missão ativa; quem só dá a dica fica sem marca (ver tipo da missão)
+- [Marcas nos moradores](npc-marks.md) — "?" só em quem começa a missão, "!" missão ativa, também na frente das falas que levam a progresso; quem só dá a dica fica sem marca
 - [Continuidade dos moradores](npc-continuity.md) — ninguém surge nem some na tela; última posição + hora + tempo fora + acontecimentos; já pediu duas vezes

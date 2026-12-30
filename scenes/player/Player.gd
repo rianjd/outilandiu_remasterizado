@@ -1365,7 +1365,10 @@ func canaliza(target: Node2D, alvo: String, secs: float) -> void:
 	if is_attacking or is_dead:
 		return
 	is_attacking = true
-	var n := get_tree().get_first_node_in_group("eter_" + alvo)
+	var n: Node = null            # o mais perto do ponto (há mais de uma porta e de uma laje no mundo)
+	for o in get_tree().get_nodes_in_group("eter_" + alvo):
+		if n == null or o.eter_ponto().distance_squared_to(target.global_position) < n.eter_ponto().distance_squared_to(target.global_position):
+			n = o
 	_face_now((n.eter_ponto() if n else target.global_position) - global_position)
 	var luz := EterMao.new()
 	if n:

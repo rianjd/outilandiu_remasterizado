@@ -52,15 +52,16 @@ func _setup() -> void:
 	quests.setup(self, player, npc_manager)
 	npc_manager.quests = quests
 	if _world_dir().contains("continent"):
-		var mine := MineSite.new()
-		mine.name = "MineSite"
-		add_child(mine)
-		move_child(mine, work_spots.get_index())       # chão da mina abaixo de quem anda
-		mine.setup(work_spots, streamer.ground_material, quests, day_night.lights)
-		var door := mine.make_door(self)
-		if door:
-			extra_buildings[door.building_id] = {"id": door.building_id, "door": door.position, "use": "mine"}
-			add_child(door)
+		for def in MineSite.lista():
+			var mine := MineSite.new()
+			mine.name = "MineSite" if def.no == "mina" else "MineSite_%s" % def.no
+			add_child(mine)
+			move_child(mine, work_spots.get_index())       # chão da mina abaixo de quem anda
+			mine.setup(str(def.id), work_spots, streamer.ground_material, quests, day_night.lights)
+			var door := mine.make_door(self)
+			if door:
+				extra_buildings[door.building_id] = {"id": door.building_id, "door": door.position, "use": "mine"}
+				add_child(door)
 		_faz_interiores()
 	var cenario := Cenario.new()
 	cenario.name = "Cenario"

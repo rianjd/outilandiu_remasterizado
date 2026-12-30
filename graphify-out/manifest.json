@@ -2964,9 +2964,9 @@
     "semantic_hash": ""
   },
   "data/world/events.json": {
-    "mtime": 1798636666.971758,
-    "seen": 1798638024.5131948,
-    "ast_hash": "fd18056395839301d9b2add1e9278705",
+    "mtime": 1798639667.8999476,
+    "seen": 1798649775.400047,
+    "ast_hash": "569c7421373b13b4657772fed4ec229e",
     "semantic_hash": ""
   },
   "data/world/routines.json": {
@@ -3336,9 +3336,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/facts.json": {
-    "mtime": 1798567344.7477288,
-    "seen": 1798568403.2183084,
-    "ast_hash": "7006299f2074230f1b4bc8f5329c62ec",
+    "mtime": 1798639667.898707,
+    "seen": 1798649775.395078,
+    "ast_hash": "9e5570e5c85987de6a6e26a47fc0dd5a",
     "semantic_hash": ""
   },
   "data/dialogue/topics.json": {
@@ -3390,21 +3390,21 @@
     "semantic_hash": ""
   },
   "tools/world/continent.json": {
-    "mtime": 1798571616.5414426,
-    "seen": 1798631804.8016586,
-    "ast_hash": "5ae11854024a6f573049abbad2d9b058",
+    "mtime": 1798639667.9443004,
+    "seen": 1798649775.4949877,
+    "ast_hash": "134312ed322e781175c20a2a3ba88697",
     "semantic_hash": ""
   },
   "tools/world/gen_continent.py": {
-    "mtime": 1798571616.5414672,
-    "seen": 1798631804.8017588,
-    "ast_hash": "9f9f28b6ab8d5771697d0ac25ab30656",
+    "mtime": 1798639667.944399,
+    "seen": 1798649775.4950957,
+    "ast_hash": "28cb94edc2d64ac4a624acc6bee283bc",
     "semantic_hash": ""
   },
   "world_data/continent/world.json": {
-    "mtime": 1798571616.5496426,
-    "seen": 1798631804.8033793,
-    "ast_hash": "386151e22614cbb72a4f390542b7390d",
+    "mtime": 1798639667.9510763,
+    "seen": 1798649775.4969347,
+    "ast_hash": "d679d092e25b54407ee4c0af72443652",
     "semantic_hash": ""
   },
   "images/TilesetGrass/biomes_world.png": {
@@ -3414,9 +3414,9 @@
     "semantic_hash": ""
   },
   "world_data/continent/preview.png": {
-    "mtime": 1797970099.2954865,
-    "seen": 1798467784.0359137,
-    "ast_hash": "35d282567eb2ffe693cec6b0e8338d97",
+    "mtime": 1798639667.9503396,
+    "seen": 1798649775.6761398,
+    "ast_hash": "50454321d018c778ce2103343416ac91",
     "semantic_hash": ""
   },
   "docs/prompts/ia_correcao_geral.md": {
@@ -7314,9 +7314,9 @@
     "semantic_hash": ""
   },
   "data/quests/_ativas.json": {
-    "mtime": 1798572350.2619464,
-    "seen": 1798631804.7132044,
-    "ast_hash": "0660e4ffa84ad436f5c3c33ee0898cea",
+    "mtime": 1798639667.898707,
+    "seen": 1798649775.3981788,
+    "ast_hash": "d9d7d0ff7b04a71d9add3fdfcb0e34a7",
     "semantic_hash": ""
   },
   "images/interior/mina_interior.json": {
@@ -9738,9 +9738,9 @@
     "semantic_hash": ""
   },
   "images/sprites/breath/index.json": {
-    "mtime": 1798631786.908833,
-    "seen": 1798631804.7262688,
-    "ast_hash": "44965f9fc825a75351f017200d2926c0",
+    "mtime": 1798642329.2094305,
+    "seen": 1798649775.4177482,
+    "ast_hash": "8138ef35322c88e5cced5e9d310ed97f",
     "semantic_hash": ""
   },
   "images/sprites/breath/anao.png": {
@@ -12438,9 +12438,9 @@
     "semantic_hash": ""
   },
   "tools/world/mina_fora.py": {
-    "mtime": 1798486101.7991576,
-    "seen": 1798486120.7627828,
-    "ast_hash": "79a7e572e314449f64d8713949887d15",
+    "mtime": 1798639667.9444478,
+    "seen": 1798649775.4953048,
+    "ast_hash": "7ee4f0f99ff1c4ed68cff72103d28973",
     "semantic_hash": ""
   },
   "tools/world/modelos.json": {
@@ -14250,9 +14250,9 @@
     "semantic_hash": ""
   },
   "data/world/descobertas.json": {
-    "mtime": 1798633029.516561,
-    "seen": 1798638024.5130188,
-    "ast_hash": "8a197155bc45169e235d2dab2a6f4947",
+    "mtime": 1798639667.8998516,
+    "seen": 1798649775.3997405,
+    "ast_hash": "7668a683d672e8aa7e9b8e5c9f06e60c",
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
@@ -28908,9 +28908,9 @@
     "semantic_hash": ""
   },
   "data/world/criaturas.json": {
-    "mtime": 1798480286.378665,
-    "seen": 1798480525.0655766,
-    "ast_hash": "6c79814c7f7a643a5d5cdd69cdfeffae",
+    "mtime": 1798639674.9116337,
+    "seen": 1798649775.3997364,
+    "ast_hash": "b01f3a0f9adc0e97fa4dae7c73280975",
     "semantic_hash": ""
   },
   "images/sprites/equip/asas_fairy_1_natureza_borboleta.json": {
@@ -39696,9 +39696,9 @@
     "semantic_hash": ""
   },
   "tests/partes.json": {
-    "mtime": 1798637551.3290663,
-    "seen": 1798638024.600971,
-    "ast_hash": "9244d7a090dceb184a8b7b7d355aa0aa",
+    "mtime": 1798639667.9442813,
+    "seen": 1798649775.491305,
+    "ast_hash": "7e431561df7bf1804079c979883fadfb",
     "semantic_hash": ""
   },
   "tools/indice_codigo.py": {
@@ -39750,9 +39750,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/MEMORY.md": {
-    "mtime": 1798635600.9531116,
-    "seen": 1798638024.60892,
-    "ast_hash": "fc8d2bd34756eed22d3246e35ea308ad",
+    "mtime": 1798641203.3213344,
+    "seen": 1798649775.4995928,
+    "ast_hash": "a9566da027d46eeee277c33914cd8ead",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/agent-models-by-task.md": {
@@ -40068,9 +40068,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/coordenador.md": {
-    "mtime": 1798637014.4828687,
-    "seen": 1798638024.612393,
-    "ast_hash": "02a7016a1101058b83becefce81bd84a",
+    "mtime": 1798643135.7908394,
+    "seen": 1798649775.5032053,
+    "ast_hash": "0872b2f3cbee7dc6cfd4277853a6f3a1",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/desempenho.md": {
@@ -42900,9 +42900,9 @@
     "semantic_hash": ""
   },
   "docs/systems/FAVORES.md": {
-    "mtime": 1798634279.7822063,
-    "seen": 1798638024.6142209,
-    "ast_hash": "f70f0fcd252174bb4172f14d86bb905a",
+    "mtime": 1798641208.4866626,
+    "seen": 1798649775.5051706,
+    "ast_hash": "988ad587ee16a60f6bdc1fbe253c5b64",
     "semantic_hash": ""
   },
   "images/interior/amanda_ar_quente.png": {
@@ -43074,9 +43074,9 @@
     "semantic_hash": ""
   },
   "data/ui/marcas.json": {
-    "mtime": 1798634279.7812064,
-    "seen": 1798638024.5127602,
-    "ast_hash": "765561d228b1cd66384bca5635a3a8a2",
+    "mtime": 1798640424.2768412,
+    "seen": 1798649775.3991592,
+    "ast_hash": "b37c1833a5c5c923800c8fa2c534c248",
     "semantic_hash": ""
   },
   "data/world/carroca.json": {
@@ -43140,9 +43140,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/npc-marks.md": {
-    "mtime": 1798632469.7950647,
-    "seen": 1798638024.6102715,
-    "ast_hash": "2b6a6515f2a5012ec0e1958a4dc1a670",
+    "mtime": 1798641203.3169422,
+    "seen": 1798649775.5009866,
+    "ast_hash": "43329233d18534c6054427905c5443f3",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/amanda_pedrafria.md": {
@@ -43215,6 +43215,4164 @@
     "mtime": 1798631786.6465228,
     "seen": 1798638024.6839576,
     "ast_hash": "e09f2d08028a2473c26a0878b889f284",
+    "semantic_hash": ""
+  },
+  "data/quests/mina_do_lago.json": {
+    "mtime": 1798639667.8998516,
+    "seen": 1798649775.398675,
+    "ast_hash": "8f7bbd9b8e79241929d425ce3753c306",
+    "semantic_hash": ""
+  },
+  "data/world/minas.json": {
+    "mtime": 1798639667.8999715,
+    "seen": 1798649775.4003496,
+    "ast_hash": "b49602ad6470106faeb3cbedff027dd3",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_interior.json": {
+    "mtime": 1798639667.9005086,
+    "seen": 1798649775.4014003,
+    "ast_hash": "c677ed46c6ebb12dc4568b709e77f157",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_laje.json": {
+    "mtime": 1798639667.900765,
+    "seen": 1798649775.401404,
+    "ast_hash": "d2dcd2a604943dfbecb95012cf03140f",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/aro_rainha_dude.json": {
+    "mtime": 1798639667.9010103,
+    "seen": 1798649775.4231927,
+    "ast_hash": "ff590eb04088ef3a8105849da5b1e83a",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/capa_principe_dude.json": {
+    "mtime": 1798639667.901841,
+    "seen": 1798649775.429611,
+    "ast_hash": "4832a4c51ac745bce2538ca7cbc85b96",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/capa_simples_dude.json": {
+    "mtime": 1798639667.9019272,
+    "seen": 1798649775.4296136,
+    "ast_hash": "c9fb5bf067489a80b8d5c7e7a69dfd6c",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/xale_rainha_dude.json": {
+    "mtime": 1798639667.9020112,
+    "seen": 1798649775.4470184,
+    "ast_hash": "fe9d3cffdcb09a5d146eecf10fdcbd80",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/mina.json": {
+    "mtime": 1798639667.9030762,
+    "seen": 1798649775.4908557,
+    "ast_hash": "44f2002d42d225e6bb1eb94b50615a4c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta.json": {
+    "mtime": 1798639667.903135,
+    "seen": 1798649775.4908578,
+    "ast_hash": "d31c443023381571c0a2befbe56071d3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada.json": {
+    "mtime": 1798639667.9232972,
+    "seen": 1798649775.4908593,
+    "ast_hash": "4c89cd1a100a11f85c3f2fffc35fe44f",
+    "semantic_hash": ""
+  },
+  "tools/sprites/lago_gente.py": {
+    "mtime": 1798639667.9443004,
+    "seen": 1798649775.492532,
+    "ast_hash": "807445472b644d23374584e626e24c31",
+    "semantic_hash": ""
+  },
+  "tools/world/mina_lago.py": {
+    "mtime": 1798639667.944476,
+    "seen": 1798649775.4953067,
+    "ast_hash": "48d5f936039e3ac96573d7f4334dd979",
+    "semantic_hash": ""
+  },
+  "tools/world/mina_lago_dentro.py": {
+    "mtime": 1798639667.944498,
+    "seen": 1798649775.4953098,
+    "ast_hash": "9929a7ca23b6bd90be9e5ae2837adff8",
+    "semantic_hash": ""
+  },
+  "tools/world/mina_lago_sacos.py": {
+    "mtime": 1798639667.9445243,
+    "seen": 1798649775.4953113,
+    "ast_hash": "c1493a46cff7cf3d10d233a4ab28a274",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_MINA_LAGO_CODIGO.md": {
+    "mtime": 1798639667.8999715,
+    "seen": 1798649775.4990423,
+    "ast_hash": "74b5f2b1c9f5026780c6aa0ac69dfd7d",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_MINA_LAGO_DENTRO.md": {
+    "mtime": 1798639667.900241,
+    "seen": 1798649775.4990444,
+    "ast_hash": "d7c09eb35c95b3f5d9467ea0501e9b6d",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/mina_do_lago.md": {
+    "mtime": 1798639667.900241,
+    "seen": 1798649775.5039911,
+    "ast_hash": "743f832ea38ca57f427f57d10b259304",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/mina_do_lago_arte.md": {
+    "mtime": 1798639667.9002872,
+    "seen": 1798649775.503993,
+    "ast_hash": "4979165bcfb3fea6220162f151b6f952",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/mina_do_lago_codigo.md": {
+    "mtime": 1798643135.7944682,
+    "seen": 1798649775.5039947,
+    "ast_hash": "39e9c6962e908591a55de4ca10f0cd77",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_brilho.png": {
+    "mtime": 1798639667.9003112,
+    "seen": 1798649775.5175169,
+    "ast_hash": "0a03046d2932c88fc5ba1343092105c4",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_brilho_tocado.png": {
+    "mtime": 1798639667.9003804,
+    "seen": 1798649775.517519,
+    "ast_hash": "69aacdeea29647d57927f7d58987488b",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_fio.png": {
+    "mtime": 1798639667.900429,
+    "seen": 1798649775.5175211,
+    "ast_hash": "f8da0642055a08779d3143f526205d24",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_fio_brilho.png": {
+    "mtime": 1798639667.9004664,
+    "seen": 1798649775.517523,
+    "ast_hash": "44de5987d018fce5808b03bcc3482c0f",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_interior.png": {
+    "mtime": 1798639667.900534,
+    "seen": 1798649775.517525,
+    "ast_hash": "a52501ea9c8fec09b6e9af30ae010266",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_laje.png": {
+    "mtime": 1798639667.9007838,
+    "seen": 1798649775.517527,
+    "ast_hash": "11ed2a896cb7b709376bcba3607a38e8",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_laje_brilho.png": {
+    "mtime": 1798639667.9008286,
+    "seen": 1798649775.517529,
+    "ast_hash": "9cfdfadb5b4262bdd4e19a9befc97742",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_pecas.png": {
+    "mtime": 1798639667.9008691,
+    "seen": 1798649775.5175312,
+    "ast_hash": "f9fdbee50e27b682eb7f718b7e30556b",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_pecas_brilho.png": {
+    "mtime": 1798639667.9009192,
+    "seen": 1798649775.5175333,
+    "ast_hash": "4487fa8e68dcd5468762ebea9dda85fc",
+    "semantic_hash": ""
+  },
+  "images/interior/mina_lago_pecas_tocado.png": {
+    "mtime": 1798639667.900985,
+    "seen": 1798649775.5175352,
+    "ast_hash": "0ee260c9e55e133cffd6a2bf770670c4",
+    "semantic_hash": ""
+  },
+  "images/sprites/breath/equip__aro_rainha_dude.png": {
+    "mtime": 1798642329.037475,
+    "seen": 1798649775.550313,
+    "ast_hash": "0b4a9ebe5cd6e2444a3716e87dc0a9c9",
+    "semantic_hash": ""
+  },
+  "images/sprites/breath/equip__capa_principe_dude.png": {
+    "mtime": 1798642329.0770087,
+    "seen": 1798649775.557169,
+    "ast_hash": "d9e6499a5aed908f3b484b7182af359b",
+    "semantic_hash": ""
+  },
+  "images/sprites/breath/equip__capa_simples_dude.png": {
+    "mtime": 1798642329.0938256,
+    "seen": 1798649775.5571718,
+    "ast_hash": "d5251b8d4b59daf45e749f9520431c9a",
+    "semantic_hash": ""
+  },
+  "images/sprites/breath/equip__xale_rainha_dude.png": {
+    "mtime": 1798642329.1596556,
+    "seen": 1798649775.5736868,
+    "ast_hash": "e2c23accc9c307b391ad921f8f2d4e2f",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/aro_rainha_dude.png": {
+    "mtime": 1798639667.901756,
+    "seen": 1798649775.5872495,
+    "ast_hash": "e904d820eff5d28d47dd49c356221854",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/capa_principe_dude.png": {
+    "mtime": 1798639667.9018662,
+    "seen": 1798649775.5940146,
+    "ast_hash": "6c4270394f975258776986330f8d9372",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/capa_simples_dude.png": {
+    "mtime": 1798639667.901954,
+    "seen": 1798649775.5940177,
+    "ast_hash": "17deca1385a7e790ddf81ed013572ab4",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/xale_rainha_dude.png": {
+    "mtime": 1798639667.9020371,
+    "seen": 1798649775.611582,
+    "ast_hash": "6b02eb0104c5c62d842dabad5aef6be3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/mancha_lago.png": {
+    "mtime": 1798639667.9020731,
+    "seen": 1798649775.6741607,
+    "ast_hash": "4b72a78c5eb0894480771a2af79025f2",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/mina_chao.png": {
+    "mtime": 1798639667.9030936,
+    "seen": 1798649775.6741633,
+    "ast_hash": "f161b4828484ff59b74814b1658522b7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/000.png": {
+    "mtime": 1798639667.903176,
+    "seen": 1798649775.6741662,
+    "ast_hash": "cf357786732780bf786da1f80b17a95b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/001.png": {
+    "mtime": 1798639667.9032233,
+    "seen": 1798649775.6741683,
+    "ast_hash": "d7b5a41853b78d9fd8b426b0eb98679a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/002.png": {
+    "mtime": 1798639667.9032576,
+    "seen": 1798649775.6741703,
+    "ast_hash": "963b6ed173d217ac727ff565c119ccd5",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/003.png": {
+    "mtime": 1798639667.9032962,
+    "seen": 1798649775.674172,
+    "ast_hash": "e389a7f6a463446e1998c5c89721b776",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/004.png": {
+    "mtime": 1798639667.9033322,
+    "seen": 1798649775.6741734,
+    "ast_hash": "d0ae109a7b8b2c81e04c3bb817e324d4",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/005.png": {
+    "mtime": 1798639667.9033666,
+    "seen": 1798649775.6741757,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/006.png": {
+    "mtime": 1798639667.9034023,
+    "seen": 1798649775.6741772,
+    "ast_hash": "9c89aa170840f5d35b7b77e6ed37c881",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/007.png": {
+    "mtime": 1798639667.9034657,
+    "seen": 1798649775.6741786,
+    "ast_hash": "676d8323d7c46a1afef0a2449da21b45",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/008.png": {
+    "mtime": 1798639667.9035041,
+    "seen": 1798649775.6741807,
+    "ast_hash": "7bc6b0df575ca65df5808e1c7e77c3f3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/009.png": {
+    "mtime": 1798639667.9035404,
+    "seen": 1798649775.6741831,
+    "ast_hash": "2d1050e8e3317e7ab14b97b97d588e50",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/010.png": {
+    "mtime": 1798639667.9035769,
+    "seen": 1798649775.6741848,
+    "ast_hash": "d0d28367aab0bb49b188a6c9fc38579b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/011.png": {
+    "mtime": 1798639667.9036167,
+    "seen": 1798649775.674186,
+    "ast_hash": "7fccc02f63758978f0ceb4941fd803fa",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/012.png": {
+    "mtime": 1798639667.9036732,
+    "seen": 1798649775.6741874,
+    "ast_hash": "2c2a10e2cb5659986edb4c4b425a199f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/013.png": {
+    "mtime": 1798639667.903718,
+    "seen": 1798649775.6741893,
+    "ast_hash": "552d5b52c7a98cc1373694836151f018",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/014.png": {
+    "mtime": 1798639667.9037662,
+    "seen": 1798649775.674191,
+    "ast_hash": "9b2917b3fcd24f118e6851f4e8a51c8a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/015.png": {
+    "mtime": 1798639667.90383,
+    "seen": 1798649775.674193,
+    "ast_hash": "b3ecee5e1a70774daf033074459baf62",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/016.png": {
+    "mtime": 1798639667.9038887,
+    "seen": 1798649775.674194,
+    "ast_hash": "1132305b3a0510671385d24ec1eb4490",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/017.png": {
+    "mtime": 1798639667.9039388,
+    "seen": 1798649775.6741958,
+    "ast_hash": "b66ae322a7e866255c52c9940eed6dc7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/018.png": {
+    "mtime": 1798639667.903997,
+    "seen": 1798649775.674197,
+    "ast_hash": "540de42a824f8f93f01adbacada8f57c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/019.png": {
+    "mtime": 1798639667.9040453,
+    "seen": 1798649775.6741986,
+    "ast_hash": "578dbe1460ab2a85ae2b568492b9005d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/020.png": {
+    "mtime": 1798639667.90411,
+    "seen": 1798649775.6742,
+    "ast_hash": "332380777cdc445811c50b6e065b6e89",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/021.png": {
+    "mtime": 1798639667.9041753,
+    "seen": 1798649775.6742015,
+    "ast_hash": "f0c0fcaccd8869135f9fb7ff1ded156c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/022.png": {
+    "mtime": 1798639667.9042382,
+    "seen": 1798649775.6742032,
+    "ast_hash": "21800d93735ac5ad3d24cbb4b2b74c8e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/023.png": {
+    "mtime": 1798639667.9043016,
+    "seen": 1798649775.6742046,
+    "ast_hash": "80d78d48b007c523dbef22a4f5481eba",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/024.png": {
+    "mtime": 1798639667.9043543,
+    "seen": 1798649775.6742065,
+    "ast_hash": "3d6dbbdc65d90c22c8507382c0f230b6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/025.png": {
+    "mtime": 1798639667.9044242,
+    "seen": 1798649775.6742098,
+    "ast_hash": "04a863a90b01369eae2294cce16609f8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/026.png": {
+    "mtime": 1798639667.904498,
+    "seen": 1798649775.6742115,
+    "ast_hash": "b54f664860f1c3187a3837f76189e060",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/027.png": {
+    "mtime": 1798639667.9045446,
+    "seen": 1798649775.6742132,
+    "ast_hash": "c4fcdd66e3e98ea0cbe4d2d26a395d3f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/028.png": {
+    "mtime": 1798639667.904609,
+    "seen": 1798649775.6742144,
+    "ast_hash": "c0a0647796b9eb61d39d54c287353cbb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/029.png": {
+    "mtime": 1798639667.9046614,
+    "seen": 1798649775.6742163,
+    "ast_hash": "b1fb2372813b4ae7611b21d34212f996",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/030.png": {
+    "mtime": 1798639667.904728,
+    "seen": 1798649775.6742182,
+    "ast_hash": "4e5e89446abb40318078db577d086b78",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/031.png": {
+    "mtime": 1798639667.9047983,
+    "seen": 1798649775.6742208,
+    "ast_hash": "8ac921dd02e74f0ea4ac096a43718af1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/032.png": {
+    "mtime": 1798639667.9048586,
+    "seen": 1798649775.6742227,
+    "ast_hash": "22e43f2953fd402af34d8cbc2aa7bdb5",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/033.png": {
+    "mtime": 1798639667.9049182,
+    "seen": 1798649775.6742246,
+    "ast_hash": "d5026bbf7b15c2f27b3ede72226bb8a6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/034.png": {
+    "mtime": 1798639667.9049778,
+    "seen": 1798649775.6742265,
+    "ast_hash": "473db9db0487304e97af6f25f70930b1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/035.png": {
+    "mtime": 1798639667.9050536,
+    "seen": 1798649775.6742287,
+    "ast_hash": "018a13b52840bd1affa4bcf6db95c121",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/036.png": {
+    "mtime": 1798639667.9050996,
+    "seen": 1798649775.674231,
+    "ast_hash": "2420bd8dbb1ea8aeb41b997947334b2a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/037.png": {
+    "mtime": 1798639667.9051454,
+    "seen": 1798649775.6742325,
+    "ast_hash": "ce236db1a12aa0255acb4a6dd2803922",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/038.png": {
+    "mtime": 1798639667.9051917,
+    "seen": 1798649775.674234,
+    "ast_hash": "a709e0e4f3f68d9e37506a2b342a1946",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/039.png": {
+    "mtime": 1798639667.9052365,
+    "seen": 1798649775.6742353,
+    "ast_hash": "6cc2b87a3f833bea7de6455dc0177c73",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/040.png": {
+    "mtime": 1798639667.905281,
+    "seen": 1798649775.674237,
+    "ast_hash": "e47985c10b60f5f8336f2683189b723f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/041.png": {
+    "mtime": 1798639667.9053268,
+    "seen": 1798649775.6742382,
+    "ast_hash": "d4a88009455596f470647a7c79f0167b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/042.png": {
+    "mtime": 1798639667.9053726,
+    "seen": 1798649775.6742394,
+    "ast_hash": "b0f428d233acd19da2163740e549e07c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/043.png": {
+    "mtime": 1798639667.9054267,
+    "seen": 1798649775.6742415,
+    "ast_hash": "43190ff4a71467f6b61aa66fdda991b9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/044.png": {
+    "mtime": 1798639667.905476,
+    "seen": 1798649775.6742432,
+    "ast_hash": "43113b9474d7a80621c72a87e4ae3114",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/045.png": {
+    "mtime": 1798639667.9055233,
+    "seen": 1798649775.674245,
+    "ast_hash": "f37c826298ef803f4e65ec8413cb9b23",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/046.png": {
+    "mtime": 1798639667.9055707,
+    "seen": 1798649775.6742477,
+    "ast_hash": "68351a4015be8c719bbee9889eaedacd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/047.png": {
+    "mtime": 1798639667.905626,
+    "seen": 1798649775.6742492,
+    "ast_hash": "eafc45d1a098fede817ff30efb8403d6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/048.png": {
+    "mtime": 1798639667.9056811,
+    "seen": 1798649775.6742506,
+    "ast_hash": "9332f128d5c3dde00bf0154eddf20a6d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/049.png": {
+    "mtime": 1798639667.905755,
+    "seen": 1798649775.6742523,
+    "ast_hash": "e251eb9c08c33fdfb5c22536ffff9ff5",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/050.png": {
+    "mtime": 1798639667.905805,
+    "seen": 1798649775.6742535,
+    "ast_hash": "ccde0fdb00d5c26fc22ea5588822cf7f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/051.png": {
+    "mtime": 1798639667.9058528,
+    "seen": 1798649775.6742556,
+    "ast_hash": "d28e87eb813840a46e4e472463bfda3f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/052.png": {
+    "mtime": 1798639667.9059105,
+    "seen": 1798649775.6742575,
+    "ast_hash": "768e59270c3d5036c5caf2b902accbb3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/053.png": {
+    "mtime": 1798639667.9059584,
+    "seen": 1798649775.674259,
+    "ast_hash": "4d0daf46f7a065699a92e70709b9cd50",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/054.png": {
+    "mtime": 1798639667.9060063,
+    "seen": 1798649775.674261,
+    "ast_hash": "ddb93b8c784df4ec9135b37174b56298",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/055.png": {
+    "mtime": 1798639667.9060545,
+    "seen": 1798649775.6742623,
+    "ast_hash": "919bb27fcb8e5919a55483176bfebbd0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/056.png": {
+    "mtime": 1798639667.906103,
+    "seen": 1798649775.674264,
+    "ast_hash": "26535fa92575e1e35ebd8d6fc9bd0165",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/057.png": {
+    "mtime": 1798639667.9061494,
+    "seen": 1798649775.6742659,
+    "ast_hash": "248c66b2a72dc4274919ad5ff87056de",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/058.png": {
+    "mtime": 1798639667.9061975,
+    "seen": 1798649775.6742673,
+    "ast_hash": "cae2a2d7e6f00e66ee7ea1e5dd1bef32",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/059.png": {
+    "mtime": 1798639667.9062443,
+    "seen": 1798649775.6742687,
+    "ast_hash": "b7c52985edf9fba3d376d926fe08df03",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/060.png": {
+    "mtime": 1798639667.906292,
+    "seen": 1798649775.67427,
+    "ast_hash": "2682134cf5da0785afd782a2e3ddcd8e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/061.png": {
+    "mtime": 1798639667.906343,
+    "seen": 1798649775.6742718,
+    "ast_hash": "947063278903701fb0afe344336937c3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/062.png": {
+    "mtime": 1798639667.9063928,
+    "seen": 1798649775.6742733,
+    "ast_hash": "b5db14c564768e25971be8f60ae30082",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/063.png": {
+    "mtime": 1798639667.9064546,
+    "seen": 1798649775.6742752,
+    "ast_hash": "e5487a39e9de6ac163491f2a1df0f4eb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/064.png": {
+    "mtime": 1798639667.906503,
+    "seen": 1798649775.6742766,
+    "ast_hash": "6f60cd16b5d40dbbc3546a5aebcbd1fe",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/065.png": {
+    "mtime": 1798639667.9065516,
+    "seen": 1798649775.6742778,
+    "ast_hash": "4ec5dc0cb7237312ec27c8957cc272ce",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/066.png": {
+    "mtime": 1798639667.9065998,
+    "seen": 1798649775.674279,
+    "ast_hash": "8ef3c4c515b4b1a273bf435d16906a41",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/067.png": {
+    "mtime": 1798639667.906649,
+    "seen": 1798649775.6742802,
+    "ast_hash": "5d82d37cc650b19afb165425974d15d6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/068.png": {
+    "mtime": 1798639667.9066973,
+    "seen": 1798649775.674282,
+    "ast_hash": "a38af80ebb14d90fedb86dce58877d2b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/069.png": {
+    "mtime": 1798639667.9067473,
+    "seen": 1798649775.6742835,
+    "ast_hash": "a774f23ce4c0978f393ca7cef8072c77",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/070.png": {
+    "mtime": 1798639667.9067962,
+    "seen": 1798649775.6742854,
+    "ast_hash": "6d0cfde509e05fd4f0f9c8ae8c413005",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/071.png": {
+    "mtime": 1798639667.906845,
+    "seen": 1798649775.6742866,
+    "ast_hash": "211f2fdbb84b0d1eaf396c269fb959e3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/072.png": {
+    "mtime": 1798639667.9069097,
+    "seen": 1798649775.6742883,
+    "ast_hash": "5fb947f48285b97a4ec1a5554d6803a1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/073.png": {
+    "mtime": 1798639667.9069858,
+    "seen": 1798649775.6742897,
+    "ast_hash": "881724fb24b5e874f14aa589b63181cf",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/074.png": {
+    "mtime": 1798639667.9070578,
+    "seen": 1798649775.6742916,
+    "ast_hash": "fa121b103922864bb5949f32ab6fa24b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/075.png": {
+    "mtime": 1798639667.9071276,
+    "seen": 1798649775.6742933,
+    "ast_hash": "c25726a2c1dc1bc85840ee931675dcf6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/076.png": {
+    "mtime": 1798639667.9072125,
+    "seen": 1798649775.6742945,
+    "ast_hash": "817bf046c4d8455c0d72def33298b0a3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/077.png": {
+    "mtime": 1798639667.9072962,
+    "seen": 1798649775.6742964,
+    "ast_hash": "b21480e08991cf6165afdd671901d240",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/078.png": {
+    "mtime": 1798639667.907382,
+    "seen": 1798649775.6742978,
+    "ast_hash": "6b77a20eb0ff074f4e0c663e7b564576",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/079.png": {
+    "mtime": 1798639667.907477,
+    "seen": 1798649775.6742995,
+    "ast_hash": "fae4d6e01619ea895b06e578efeaf15d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/080.png": {
+    "mtime": 1798639667.9075644,
+    "seen": 1798649775.6743011,
+    "ast_hash": "a6d442ba475f4253772ed139e383006e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/081.png": {
+    "mtime": 1798639667.907633,
+    "seen": 1798649775.6743028,
+    "ast_hash": "3afe484d1850dc758eb7018c5c4d1e11",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/082.png": {
+    "mtime": 1798639667.9076846,
+    "seen": 1798649775.6743047,
+    "ast_hash": "47c6b8cf8601d907ee74617a3a2f830b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/083.png": {
+    "mtime": 1798639667.9077444,
+    "seen": 1798649775.6743064,
+    "ast_hash": "38a96ad39a6df47fb8f4ddb041006517",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/084.png": {
+    "mtime": 1798639667.9078183,
+    "seen": 1798649775.6743073,
+    "ast_hash": "06a18958f7b4584bfcbd255110c363b9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/085.png": {
+    "mtime": 1798639667.9078836,
+    "seen": 1798649775.6743095,
+    "ast_hash": "87990b8130f7f09868d78cd06570a20f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/086.png": {
+    "mtime": 1798639667.9079516,
+    "seen": 1798649775.674311,
+    "ast_hash": "eb7e109570c24d118ca08935cb968bfb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/087.png": {
+    "mtime": 1798639667.9080248,
+    "seen": 1798649775.6743124,
+    "ast_hash": "d7574828fcd2fe32dc10d3011548df18",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/088.png": {
+    "mtime": 1798639667.9081047,
+    "seen": 1798649775.6743143,
+    "ast_hash": "dd00c43ca328479630a1895a6f60d836",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/089.png": {
+    "mtime": 1798639667.9081805,
+    "seen": 1798649775.6743155,
+    "ast_hash": "503e19cd8dd7848cea39283287521673",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/090.png": {
+    "mtime": 1798639667.9082415,
+    "seen": 1798649775.6743174,
+    "ast_hash": "7d5ea89a0395b2a41f074267e9b9c9cc",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/091.png": {
+    "mtime": 1798639667.9083104,
+    "seen": 1798649775.6743188,
+    "ast_hash": "62b3ba4075c89d8fe8d7da459f594fc8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/092.png": {
+    "mtime": 1798639667.9083948,
+    "seen": 1798649775.674321,
+    "ast_hash": "d3e5c1d4083e2449c34f34b148d22ddb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/093.png": {
+    "mtime": 1798639667.9085114,
+    "seen": 1798649775.6743224,
+    "ast_hash": "576e167eb281679902862bc2ac0a9b69",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/094.png": {
+    "mtime": 1798639667.908564,
+    "seen": 1798649775.6743238,
+    "ast_hash": "79117b7090f4e0c4b853c7e2377e7dbe",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/095.png": {
+    "mtime": 1798639667.9086158,
+    "seen": 1798649775.6743252,
+    "ast_hash": "eae51356470ac6634312726a244d0298",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/096.png": {
+    "mtime": 1798639667.9086666,
+    "seen": 1798649775.6743264,
+    "ast_hash": "efad020ecf12802ee3c43f5046761b54",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/097.png": {
+    "mtime": 1798639667.908718,
+    "seen": 1798649775.6743279,
+    "ast_hash": "8d290e2baff9574a4ed5b4c7c56ee0dd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/098.png": {
+    "mtime": 1798639667.9087815,
+    "seen": 1798649775.6743293,
+    "ast_hash": "27ba196ce8a544f0f337b5799f090a1a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/099.png": {
+    "mtime": 1798639667.908856,
+    "seen": 1798649775.674331,
+    "ast_hash": "55fc30f8c620267a11b11c98da06628f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/100.png": {
+    "mtime": 1798639667.9089267,
+    "seen": 1798649775.6743329,
+    "ast_hash": "470e73c1c23c1847c2eb2a17ecce6f55",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/101.png": {
+    "mtime": 1798639667.9089978,
+    "seen": 1798649775.6743343,
+    "ast_hash": "6cf0d2799c3a41f7e4dd5cc2a239bd9b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/102.png": {
+    "mtime": 1798639667.9091172,
+    "seen": 1798649775.6743357,
+    "ast_hash": "d0c36344c6cc7a80c689107d6d82c6c6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/103.png": {
+    "mtime": 1798639667.9091861,
+    "seen": 1798649775.6743379,
+    "ast_hash": "cdbc4906f1baf14761769edf27ce1fc9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/104.png": {
+    "mtime": 1798639667.9092548,
+    "seen": 1798649775.6743395,
+    "ast_hash": "1e030946400008125fad853da55350ec",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/105.png": {
+    "mtime": 1798639667.909321,
+    "seen": 1798649775.6743412,
+    "ast_hash": "dec4e25d1144b11b7fdde10584af9869",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/106.png": {
+    "mtime": 1798639667.9093897,
+    "seen": 1798649775.6743426,
+    "ast_hash": "f90c9c9f22c20a59c2435d43713123fc",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/107.png": {
+    "mtime": 1798639667.9094641,
+    "seen": 1798649775.6743443,
+    "ast_hash": "4bf29b34cd802400add30d5ebca94f9b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/108.png": {
+    "mtime": 1798639667.9095318,
+    "seen": 1798649775.6743457,
+    "ast_hash": "e550d0b57a876264520623f6b6665fcf",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/109.png": {
+    "mtime": 1798639667.9096003,
+    "seen": 1798649775.674348,
+    "ast_hash": "aa6b5a275e4d156fea4a72e42a28d57a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/110.png": {
+    "mtime": 1798639667.9096696,
+    "seen": 1798649775.6743493,
+    "ast_hash": "365e81c1655afa24824381c8ec9ffd85",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/111.png": {
+    "mtime": 1798639667.9097373,
+    "seen": 1798649775.6743507,
+    "ast_hash": "07f32bff1a5da17cfd32a0f3d3a73e6a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/112.png": {
+    "mtime": 1798639667.909804,
+    "seen": 1798649775.6743522,
+    "ast_hash": "5b4f29c36372e88b4d3e277d07074d34",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/113.png": {
+    "mtime": 1798639667.909878,
+    "seen": 1798649775.6743538,
+    "ast_hash": "15de941b9aa90cd5e40c45ff906042c9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/114.png": {
+    "mtime": 1798639667.9099274,
+    "seen": 1798649775.674356,
+    "ast_hash": "49517adf122dcb14e3d34514de6a26a1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/115.png": {
+    "mtime": 1798639667.9099908,
+    "seen": 1798649775.6743572,
+    "ast_hash": "df75001f7df856a93aa956d016185701",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/116.png": {
+    "mtime": 1798639667.910059,
+    "seen": 1798649775.6743603,
+    "ast_hash": "a9c36e30072a17b49cef4f5c6bfe50c6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/117.png": {
+    "mtime": 1798639667.910127,
+    "seen": 1798649775.674362,
+    "ast_hash": "00e4c7f6510294ed29d072a2fb2d6336",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/118.png": {
+    "mtime": 1798639667.9101963,
+    "seen": 1798649775.6743636,
+    "ast_hash": "3cf83b01011e5e45ebda47a05bdc814c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/119.png": {
+    "mtime": 1798639667.9102645,
+    "seen": 1798649775.674365,
+    "ast_hash": "e3570d075bb2d52bc952ab8fa838ad4a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/120.png": {
+    "mtime": 1798639667.910338,
+    "seen": 1798649775.6743662,
+    "ast_hash": "116c895378f50198f8e1b9b12e9e3b52",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/121.png": {
+    "mtime": 1798639667.910387,
+    "seen": 1798649775.6743677,
+    "ast_hash": "ecfc58f8d6348a7ff16fd944c66399ac",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/122.png": {
+    "mtime": 1798639667.9104433,
+    "seen": 1798649775.674369,
+    "ast_hash": "22c78c4c8424998f8f54fc7342c7b05c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/123.png": {
+    "mtime": 1798639667.910492,
+    "seen": 1798649775.6743703,
+    "ast_hash": "279bd6bda00ea3d035ee176449e4eb0a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/124.png": {
+    "mtime": 1798639667.9105403,
+    "seen": 1798649775.674372,
+    "ast_hash": "bfab0aa0b379c55a6ef123af6d3e3932",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/125.png": {
+    "mtime": 1798639667.9105883,
+    "seen": 1798649775.6743739,
+    "ast_hash": "361488130bbb2a42ac141d2e2210b9b7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/126.png": {
+    "mtime": 1798639667.9106393,
+    "seen": 1798649775.6743755,
+    "ast_hash": "a5e04d78d3a8d8afff995c9810aa0fc7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/127.png": {
+    "mtime": 1798639667.9106927,
+    "seen": 1798649775.6743774,
+    "ast_hash": "8f949a5e4159c2007fb09d71cd24def0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/128.png": {
+    "mtime": 1798639667.910742,
+    "seen": 1798649775.674379,
+    "ast_hash": "252e6fe1cb0c95cfb06d9cc4b2b2e6ba",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/129.png": {
+    "mtime": 1798639667.9107904,
+    "seen": 1798649775.6743808,
+    "ast_hash": "61bf9ce8667cae493ac2cc2ecde4931a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/130.png": {
+    "mtime": 1798639667.9108431,
+    "seen": 1798649775.674383,
+    "ast_hash": "6e0b2a7e723288be53fc02e5f4312536",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/131.png": {
+    "mtime": 1798639667.9108958,
+    "seen": 1798649775.674384,
+    "ast_hash": "349e45b453690b2bf80884c8f6cb3057",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/132.png": {
+    "mtime": 1798639667.9109452,
+    "seen": 1798649775.6743855,
+    "ast_hash": "7b6b72484808fe08ba9ff7dee8914107",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/133.png": {
+    "mtime": 1798639667.9109976,
+    "seen": 1798649775.674387,
+    "ast_hash": "54b09ee155acf7231a8b3522947cc12f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/134.png": {
+    "mtime": 1798639667.9110525,
+    "seen": 1798649775.6743882,
+    "ast_hash": "8991fcd110bdcf7adf9a5e76136ee906",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/135.png": {
+    "mtime": 1798639667.9111047,
+    "seen": 1798649775.6743898,
+    "ast_hash": "a0a9a6bcb61ac1cc0e4f6b9bc8a2f703",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/136.png": {
+    "mtime": 1798639667.9111574,
+    "seen": 1798649775.6743915,
+    "ast_hash": "7a0739a27e3e4c9126fe6406441c05f2",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/137.png": {
+    "mtime": 1798639667.9112098,
+    "seen": 1798649775.6743934,
+    "ast_hash": "876a07e8aa8eb00f479d5bb9c24e71dd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/138.png": {
+    "mtime": 1798639667.9112587,
+    "seen": 1798649775.674395,
+    "ast_hash": "442d9865c16ce7fd46e262dc9b295203",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/139.png": {
+    "mtime": 1798639667.9113116,
+    "seen": 1798649775.674397,
+    "ast_hash": "467b106e921c5a2d386d5f4d5aa050d5",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/140.png": {
+    "mtime": 1798639667.9113657,
+    "seen": 1798649775.6743984,
+    "ast_hash": "96a429bad9002c3765ae6a2a17b6e8e1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/141.png": {
+    "mtime": 1798639667.91142,
+    "seen": 1798649775.6744,
+    "ast_hash": "bc43e18deee5db9a129fc86746ff1518",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/142.png": {
+    "mtime": 1798639667.9114838,
+    "seen": 1798649775.6744015,
+    "ast_hash": "533fc16150051612aac34e7a37228382",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/143.png": {
+    "mtime": 1798639667.9115365,
+    "seen": 1798649775.6744027,
+    "ast_hash": "c4fab07c231940f7ba15e30147a7163c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/144.png": {
+    "mtime": 1798639667.9115868,
+    "seen": 1798649775.6744041,
+    "ast_hash": "b17c16f4711127383f0570882f4ac87a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/145.png": {
+    "mtime": 1798639667.9116404,
+    "seen": 1798649775.6744056,
+    "ast_hash": "4796b30795b948527a527f9833297baf",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/146.png": {
+    "mtime": 1798639667.911695,
+    "seen": 1798649775.6744072,
+    "ast_hash": "301f56029867709b2db3325259f9952c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/147.png": {
+    "mtime": 1798639667.9117448,
+    "seen": 1798649775.6744094,
+    "ast_hash": "65048154f00a051592b46ea9e7c59cc8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/148.png": {
+    "mtime": 1798639667.9117992,
+    "seen": 1798649775.6744115,
+    "ast_hash": "1ba234f4884ab7efded315b30cfc101a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/149.png": {
+    "mtime": 1798639667.9118543,
+    "seen": 1798649775.6744127,
+    "ast_hash": "600f7df204292205dabb777c39b58562",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/150.png": {
+    "mtime": 1798639667.911909,
+    "seen": 1798649775.6744218,
+    "ast_hash": "6bf85352350c9ef333c5347e6f8e0e5f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/151.png": {
+    "mtime": 1798639667.9119668,
+    "seen": 1798649775.6744237,
+    "ast_hash": "7ae61846f5764a2aedd3fab2600a9d20",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/152.png": {
+    "mtime": 1798639667.9120226,
+    "seen": 1798649775.6744256,
+    "ast_hash": "f98fc17f4abef7056949eec763b50a0f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/153.png": {
+    "mtime": 1798639667.9120739,
+    "seen": 1798649775.674427,
+    "ast_hash": "062589d1ea2910c83647e5a168045556",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/154.png": {
+    "mtime": 1798639667.9121275,
+    "seen": 1798649775.6744287,
+    "ast_hash": "0432be79e800226736567953bb315828",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/155.png": {
+    "mtime": 1798639667.9121819,
+    "seen": 1798649775.6744301,
+    "ast_hash": "56d3af49cd883c18ef066fe27fa02159",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/156.png": {
+    "mtime": 1798639667.9122362,
+    "seen": 1798649775.6744318,
+    "ast_hash": "90ef4b002d66df043c0417923c5c26ee",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/157.png": {
+    "mtime": 1798639667.9122908,
+    "seen": 1798649775.6744332,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/158.png": {
+    "mtime": 1798639667.9123468,
+    "seen": 1798649775.6744351,
+    "ast_hash": "a2a7770ad25749db56a3bfa082011f33",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/159.png": {
+    "mtime": 1798639667.9123979,
+    "seen": 1798649775.6744368,
+    "ast_hash": "e30ca57744d5d906b857f6021db3aeca",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/160.png": {
+    "mtime": 1798639667.9124625,
+    "seen": 1798649775.6744385,
+    "ast_hash": "7896042e7d579be13a695c2652d28e57",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/161.png": {
+    "mtime": 1798639667.9125187,
+    "seen": 1798649775.6744397,
+    "ast_hash": "739ac3bcbb4595d7634692490e8f21ce",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/162.png": {
+    "mtime": 1798639667.9125695,
+    "seen": 1798649775.674441,
+    "ast_hash": "383ca20680dd0f3e7ff7e4967992d1c0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/163.png": {
+    "mtime": 1798639667.9126244,
+    "seen": 1798649775.6744432,
+    "ast_hash": "4d937546f55a1911d56c35e6bd518eea",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/164.png": {
+    "mtime": 1798639667.9126825,
+    "seen": 1798649775.6744454,
+    "ast_hash": "b20c76b1415c4fb63da082b768220869",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/165.png": {
+    "mtime": 1798639667.9127345,
+    "seen": 1798649775.6744468,
+    "ast_hash": "393e00b0c345131cc4ee84b8c290754d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/166.png": {
+    "mtime": 1798639667.9127915,
+    "seen": 1798649775.674448,
+    "ast_hash": "19c15b62e1dc7a9d6b744483a8e96c88",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/167.png": {
+    "mtime": 1798639667.9128466,
+    "seen": 1798649775.6744494,
+    "ast_hash": "d773319bb7f3da3bf5d49e0d4e44ffce",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/168.png": {
+    "mtime": 1798639667.9128976,
+    "seen": 1798649775.6744509,
+    "ast_hash": "a3338f53755337deeb3c6c099805443b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/169.png": {
+    "mtime": 1798639667.9129539,
+    "seen": 1798649775.6744523,
+    "ast_hash": "37462b58b9a33718186de2f2648fa30e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/170.png": {
+    "mtime": 1798639667.9130082,
+    "seen": 1798649775.6744537,
+    "ast_hash": "0c2e41884226351323a4dc2cd18f44cb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/171.png": {
+    "mtime": 1798639667.9130635,
+    "seen": 1798649775.6744554,
+    "ast_hash": "881d74aa119501f8fda6f289f2d2070f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/172.png": {
+    "mtime": 1798639667.9131203,
+    "seen": 1798649775.6744568,
+    "ast_hash": "6bf2f6095ce0a5fc5dbf8baa1025d5df",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/173.png": {
+    "mtime": 1798639667.913175,
+    "seen": 1798649775.674459,
+    "ast_hash": "9824c0dc5bfdcb48d3bdb276c76f9616",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/174.png": {
+    "mtime": 1798639667.9132285,
+    "seen": 1798649775.6744602,
+    "ast_hash": "a051941bb16f7891340277f9e81dd3bc",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/175.png": {
+    "mtime": 1798639667.9132843,
+    "seen": 1798649775.6744626,
+    "ast_hash": "f56a44581ac2af9b62fc5617559fb3fc",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/176.png": {
+    "mtime": 1798639667.9133394,
+    "seen": 1798649775.6744642,
+    "ast_hash": "0c855c498b01acf0ba431bcc91ae4207",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/177.png": {
+    "mtime": 1798639667.9133914,
+    "seen": 1798649775.6744654,
+    "ast_hash": "8726711c62599219c63551dc73545b70",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/178.png": {
+    "mtime": 1798639667.9134598,
+    "seen": 1798649775.6744668,
+    "ast_hash": "a4522b743feae3e266db578babdba76f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/179.png": {
+    "mtime": 1798639667.913518,
+    "seen": 1798649775.6744688,
+    "ast_hash": "b7a5d0901d6712183bda3f99cf7be6e3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/180.png": {
+    "mtime": 1798639667.9135702,
+    "seen": 1798649775.6744704,
+    "ast_hash": "09cbcd82e11eed214a5e112a63414a20",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/181.png": {
+    "mtime": 1798639667.913626,
+    "seen": 1798649775.674472,
+    "ast_hash": "59523390b539d0c48fb9516c53b3c908",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/182.png": {
+    "mtime": 1798639667.9136837,
+    "seen": 1798649775.6744742,
+    "ast_hash": "264111ed8dbafd8aafa766678e2e8447",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/183.png": {
+    "mtime": 1798639667.913737,
+    "seen": 1798649775.6744761,
+    "ast_hash": "a5c0b9a013798c53738b9d749e46fd58",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/184.png": {
+    "mtime": 1798639667.9137936,
+    "seen": 1798649775.6744776,
+    "ast_hash": "d296567a4725bc8a1804c4ae7d0bdf67",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/185.png": {
+    "mtime": 1798639667.9138536,
+    "seen": 1798649775.6744792,
+    "ast_hash": "474712ca378307a97db9d2d2586085de",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/186.png": {
+    "mtime": 1798639667.913908,
+    "seen": 1798649775.674481,
+    "ast_hash": "12a1802d0e8ab605b5b34ad7c0e28ce1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/187.png": {
+    "mtime": 1798639667.9139645,
+    "seen": 1798649775.6744823,
+    "ast_hash": "aaf4db8259390576d8d3c25acebe2867",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/188.png": {
+    "mtime": 1798639667.914021,
+    "seen": 1798649775.674484,
+    "ast_hash": "de9fda2890cc848d9a74fdc9008c29e1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/189.png": {
+    "mtime": 1798639667.914075,
+    "seen": 1798649775.674486,
+    "ast_hash": "fc8af1eef92d9b7c4f5eb6606885c5f0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/190.png": {
+    "mtime": 1798639667.914134,
+    "seen": 1798649775.6744883,
+    "ast_hash": "ec7f0b6fb99f4a957744b43839bb9b7b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/191.png": {
+    "mtime": 1798639667.9142013,
+    "seen": 1798649775.67449,
+    "ast_hash": "417991dd366969578eacfb9e696020db",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/192.png": {
+    "mtime": 1798639667.9142625,
+    "seen": 1798649775.6744914,
+    "ast_hash": "23409dd474951478e90aed3c6e233475",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/193.png": {
+    "mtime": 1798639667.9143376,
+    "seen": 1798649775.674493,
+    "ast_hash": "d2c57ff9e59064efbc087f1506b1ee19",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/194.png": {
+    "mtime": 1798639667.9144115,
+    "seen": 1798649775.674495,
+    "ast_hash": "b499ed2800d14dbd394f1fe913071af0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/195.png": {
+    "mtime": 1798639667.9144936,
+    "seen": 1798649775.6744967,
+    "ast_hash": "773fca576cc9be574c5621b0aba2431c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/196.png": {
+    "mtime": 1798639667.9145677,
+    "seen": 1798649775.6744988,
+    "ast_hash": "e717187d781ed8ccd7bcdae6babf5e4c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/197.png": {
+    "mtime": 1798639667.9146395,
+    "seen": 1798649775.6745005,
+    "ast_hash": "29559f917575f2a70d3bc241af2a44c7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/198.png": {
+    "mtime": 1798639667.9147136,
+    "seen": 1798649775.6745017,
+    "ast_hash": "095f10f0c1a3087ec4884b87a5a61f93",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/199.png": {
+    "mtime": 1798639667.9148157,
+    "seen": 1798649775.674503,
+    "ast_hash": "18e3ed144f5ae29e02f215bd7708c716",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/200.png": {
+    "mtime": 1798639667.914887,
+    "seen": 1798649775.6745052,
+    "ast_hash": "b937054a40a9b8b7774df11287e3e4b8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/201.png": {
+    "mtime": 1798639667.9149597,
+    "seen": 1798649775.674507,
+    "ast_hash": "41835ae552e126f0a164238bf3989ad7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/202.png": {
+    "mtime": 1798639667.9150252,
+    "seen": 1798649775.6745088,
+    "ast_hash": "f6dbec47d16dcb388005e3d5a538e08e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/203.png": {
+    "mtime": 1798639667.9150937,
+    "seen": 1798649775.67451,
+    "ast_hash": "ca45842960e8c2f4d9fab0fee7bc6045",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/204.png": {
+    "mtime": 1798639667.9151611,
+    "seen": 1798649775.6745124,
+    "ast_hash": "7a67fca083a43c08965be117703a2e1c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/205.png": {
+    "mtime": 1798639667.9152327,
+    "seen": 1798649775.6745136,
+    "ast_hash": "2756df0ac9cf7695db69fbe912f0cf31",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/206.png": {
+    "mtime": 1798639667.9153037,
+    "seen": 1798649775.6745152,
+    "ast_hash": "edc3f486c45517dcd14d40348305f324",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/207.png": {
+    "mtime": 1798639667.9153726,
+    "seen": 1798649775.6745167,
+    "ast_hash": "4ec438e3b671b33150f886ab6bf2746b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/208.png": {
+    "mtime": 1798639667.9154456,
+    "seen": 1798649775.6745186,
+    "ast_hash": "ca4c0e3e5b5daee52ce66e0f44cbde62",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/209.png": {
+    "mtime": 1798639667.9155145,
+    "seen": 1798649775.6745203,
+    "ast_hash": "1c53b36390d60714dd8a6520b372987c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/210.png": {
+    "mtime": 1798639667.9155827,
+    "seen": 1798649775.674522,
+    "ast_hash": "338c19763ca129de269f1a21c8f78a31",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/211.png": {
+    "mtime": 1798639667.915678,
+    "seen": 1798649775.674523,
+    "ast_hash": "4052c36c74608d38232081ed19c4de52",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/212.png": {
+    "mtime": 1798639667.915745,
+    "seen": 1798649775.6745243,
+    "ast_hash": "7e415e5a03b2eabc6a26a822fde59584",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/213.png": {
+    "mtime": 1798639667.91581,
+    "seen": 1798649775.6745265,
+    "ast_hash": "3a9f0773ab1a12aed95867a74e3013a7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/214.png": {
+    "mtime": 1798639667.9158828,
+    "seen": 1798649775.6745284,
+    "ast_hash": "575b263e342bb1f6cbfaebd5a9243478",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/215.png": {
+    "mtime": 1798639667.915949,
+    "seen": 1798649775.6745296,
+    "ast_hash": "67a8aa2d01d4340aebc1b53be08db923",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/216.png": {
+    "mtime": 1798639667.9160137,
+    "seen": 1798649775.674531,
+    "ast_hash": "46b39413d880db119581eb2abbc65972",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/217.png": {
+    "mtime": 1798639667.9160793,
+    "seen": 1798649775.6745327,
+    "ast_hash": "dcb55620676841f06dbd89e8cf6a0cfb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/218.png": {
+    "mtime": 1798639667.9161448,
+    "seen": 1798649775.6745338,
+    "ast_hash": "3dd8f98f6f82258b6dd293cf81ef9a7a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/219.png": {
+    "mtime": 1798639667.9162107,
+    "seen": 1798649775.6745358,
+    "ast_hash": "385767f361ac23ff6c6f329bfa2c8d98",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/220.png": {
+    "mtime": 1798639667.916276,
+    "seen": 1798649775.6745372,
+    "ast_hash": "141789ae06f1653198c4f1ad64be0564",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/221.png": {
+    "mtime": 1798639667.9163413,
+    "seen": 1798649775.6745389,
+    "ast_hash": "b8f119028d006661906b72c083efcfca",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/222.png": {
+    "mtime": 1798639667.9164119,
+    "seen": 1798649775.6745403,
+    "ast_hash": "64fdf2a0d9ee1d7827c73434985ad13b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/223.png": {
+    "mtime": 1798639667.9164844,
+    "seen": 1798649775.6745424,
+    "ast_hash": "360cb755999cedd718081b3e98816d5e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/224.png": {
+    "mtime": 1798639667.91655,
+    "seen": 1798649775.6745439,
+    "ast_hash": "ff961075dea73c6ca1af91e7b857d101",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/225.png": {
+    "mtime": 1798639667.9166155,
+    "seen": 1798649775.6745455,
+    "ast_hash": "44884f4fb599072018cd59646d3ac65a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/226.png": {
+    "mtime": 1798639667.9166818,
+    "seen": 1798649775.6745465,
+    "ast_hash": "b80ac5b666088d437f7b282fbddc5208",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/227.png": {
+    "mtime": 1798639667.916748,
+    "seen": 1798649775.6745484,
+    "ast_hash": "04e24e55b1bd57bca24c8ff762375620",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/228.png": {
+    "mtime": 1798639667.916813,
+    "seen": 1798649775.67455,
+    "ast_hash": "2be406b6005e762c489c7194a1f340d6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/229.png": {
+    "mtime": 1798639667.9168828,
+    "seen": 1798649775.674552,
+    "ast_hash": "86696592663359f1f66d27f7db262873",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/230.png": {
+    "mtime": 1798639667.9169526,
+    "seen": 1798649775.674554,
+    "ast_hash": "44b21d4cc84496d6423aabfacb712134",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/231.png": {
+    "mtime": 1798639667.9170208,
+    "seen": 1798649775.6745553,
+    "ast_hash": "ed1f49ebccca4c647f2e7d19c22d7421",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/232.png": {
+    "mtime": 1798639667.9170861,
+    "seen": 1798649775.674557,
+    "ast_hash": "3e7b30a459e69bf0398410dab63b2850",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/233.png": {
+    "mtime": 1798639667.9171543,
+    "seen": 1798649775.674559,
+    "ast_hash": "7be38b734f202a78b1069e59349dbcc2",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/234.png": {
+    "mtime": 1798639667.9172208,
+    "seen": 1798649775.6745613,
+    "ast_hash": "3027395b743b86efa012f64d41e18231",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/235.png": {
+    "mtime": 1798639667.9172902,
+    "seen": 1798649775.674563,
+    "ast_hash": "50c8741d8827f9a04f7741ba54c7ef84",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/236.png": {
+    "mtime": 1798639667.9173558,
+    "seen": 1798649775.6745641,
+    "ast_hash": "8f3926fe56330d3c7e4327bb45662f87",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/237.png": {
+    "mtime": 1798639667.9174323,
+    "seen": 1798649775.6745656,
+    "ast_hash": "a0d43afaa316b645f67b77d24231f601",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/238.png": {
+    "mtime": 1798639667.9175022,
+    "seen": 1798649775.6745672,
+    "ast_hash": "7cc53f20565e750092f67ac2c49f3565",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/239.png": {
+    "mtime": 1798639667.9175677,
+    "seen": 1798649775.674569,
+    "ast_hash": "6577ac1dbb978d233aeeba73a4b3cc48",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/240.png": {
+    "mtime": 1798639667.9176333,
+    "seen": 1798649775.6745706,
+    "ast_hash": "7e232d75a48e3f6630adbc5379dfd106",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/241.png": {
+    "mtime": 1798639667.9176986,
+    "seen": 1798649775.6745725,
+    "ast_hash": "67f6a2fe5169d3271cf1acb67858fafc",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/242.png": {
+    "mtime": 1798639667.9177647,
+    "seen": 1798649775.6745744,
+    "ast_hash": "e9d7d75b41da265a2b31c67a30d2fcce",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/243.png": {
+    "mtime": 1798639667.9178352,
+    "seen": 1798649775.6745758,
+    "ast_hash": "f9d8d01f2415f835b5c11e3e0c94675d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/244.png": {
+    "mtime": 1798639667.9179025,
+    "seen": 1798649775.6745777,
+    "ast_hash": "f907c661ecd66436f13c8143ebec4434",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/245.png": {
+    "mtime": 1798639667.91797,
+    "seen": 1798649775.6745791,
+    "ast_hash": "12833d6b52890bddf5e58f883b4432fd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/246.png": {
+    "mtime": 1798639667.918039,
+    "seen": 1798649775.674581,
+    "ast_hash": "2e3507c0c0361d510dfb750d37985b35",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/247.png": {
+    "mtime": 1798639667.9181058,
+    "seen": 1798649775.6745825,
+    "ast_hash": "1a2ac8d2f67e8971a9e751860b55b6e1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/248.png": {
+    "mtime": 1798639667.9181726,
+    "seen": 1798649775.6745842,
+    "ast_hash": "6e687d730462dd87bd7fa26e462537c9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/249.png": {
+    "mtime": 1798639667.9182384,
+    "seen": 1798649775.6745853,
+    "ast_hash": "97be0972ac84d02fcf212019e8a454e7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/250.png": {
+    "mtime": 1798639667.9183052,
+    "seen": 1798649775.6745863,
+    "ast_hash": "a2b84452b2927c215ef6734324ac4fcd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/251.png": {
+    "mtime": 1798639667.9183757,
+    "seen": 1798649775.6745882,
+    "ast_hash": "0df1ffcd060f08909cb735aa04026ada",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/252.png": {
+    "mtime": 1798639667.918449,
+    "seen": 1798649775.6745899,
+    "ast_hash": "7aaf5ad86960af8511cf19c2195c5c62",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/253.png": {
+    "mtime": 1798639667.9185154,
+    "seen": 1798649775.6745913,
+    "ast_hash": "6559df935a463ef091fbdbe1991b8843",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/254.png": {
+    "mtime": 1798639667.9185853,
+    "seen": 1798649775.6745925,
+    "ast_hash": "6ffc5f607e811d1e58eedabafc665d5e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/255.png": {
+    "mtime": 1798639667.9186523,
+    "seen": 1798649775.6745937,
+    "ast_hash": "cbc3cc0b6b1f420028dbbb61a3128cc9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/256.png": {
+    "mtime": 1798639667.9187186,
+    "seen": 1798649775.6745954,
+    "ast_hash": "fb01c02f5f3c007817c9b138e03d27a8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/257.png": {
+    "mtime": 1798639667.9187844,
+    "seen": 1798649775.674597,
+    "ast_hash": "91cafdff6ed9711638687b8bcfa8795b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/258.png": {
+    "mtime": 1798639667.9188576,
+    "seen": 1798649775.674599,
+    "ast_hash": "5505eb058989e3e51a47e09252294a09",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/259.png": {
+    "mtime": 1798639667.918925,
+    "seen": 1798649775.6746004,
+    "ast_hash": "df265e46b994bdaacc3442e8f3e9b07b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/260.png": {
+    "mtime": 1798639667.918992,
+    "seen": 1798649775.6746025,
+    "ast_hash": "ac020666f5acf6c0d08185040c7c51ce",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/261.png": {
+    "mtime": 1798639667.9190595,
+    "seen": 1798649775.6746047,
+    "ast_hash": "a72fdd88e43299187f0349c444b1f061",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/262.png": {
+    "mtime": 1798639667.9191284,
+    "seen": 1798649775.6746063,
+    "ast_hash": "f88ecbdf0f9bb7da92563a11948510d8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/263.png": {
+    "mtime": 1798639667.9191947,
+    "seen": 1798649775.6746078,
+    "ast_hash": "c891fbcf8d74c7ce54df3e9a87146a7a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/264.png": {
+    "mtime": 1798639667.9192631,
+    "seen": 1798649775.6746092,
+    "ast_hash": "0b4429d2e16c8e34b9a1fb23d1caccb8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/265.png": {
+    "mtime": 1798639667.9193316,
+    "seen": 1798649775.6746109,
+    "ast_hash": "25cb0bf42aeaad4ecc26227935569cab",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/266.png": {
+    "mtime": 1798639667.919399,
+    "seen": 1798649775.6746128,
+    "ast_hash": "bb32d7dc6c2882cf81a4e3bffd67b8aa",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/267.png": {
+    "mtime": 1798639667.9194722,
+    "seen": 1798649775.6746147,
+    "ast_hash": "ec9cd9c511772bd5a999cf6136cc341a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/268.png": {
+    "mtime": 1798639667.91954,
+    "seen": 1798649775.6746163,
+    "ast_hash": "f0ec7b03e66d258bee206e8d4db78971",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/269.png": {
+    "mtime": 1798639667.919607,
+    "seen": 1798649775.6746178,
+    "ast_hash": "1e39769df6437f168eac5f649b0ac639",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/270.png": {
+    "mtime": 1798639667.9196765,
+    "seen": 1798649775.6746194,
+    "ast_hash": "10d01476e4e667c66c96af6726ff5437",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/271.png": {
+    "mtime": 1798639667.919744,
+    "seen": 1798649775.6746206,
+    "ast_hash": "8227412b57809bc1f98c58f474e4d6b2",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/272.png": {
+    "mtime": 1798639667.9198148,
+    "seen": 1798649775.6746223,
+    "ast_hash": "ea847475bc59fc1ded38cfa464104173",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/273.png": {
+    "mtime": 1798639667.9198816,
+    "seen": 1798649775.6746235,
+    "ast_hash": "daa4f06b13bfeaa6f7a41d346ac8499f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/274.png": {
+    "mtime": 1798639667.9199505,
+    "seen": 1798649775.674625,
+    "ast_hash": "537f399a354831d7ec4b0a4831d5b494",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/275.png": {
+    "mtime": 1798639667.9200172,
+    "seen": 1798649775.674627,
+    "ast_hash": "a70260f35d2f3d3d4f5850b64c479de1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/276.png": {
+    "mtime": 1798639667.9200861,
+    "seen": 1798649775.674629,
+    "ast_hash": "d8c72a078cc5aee8d819ca6f827e43e9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/277.png": {
+    "mtime": 1798639667.9201546,
+    "seen": 1798649775.6746304,
+    "ast_hash": "0dde47ce726554dd13e4b9eb96bbfff8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/278.png": {
+    "mtime": 1798639667.9202256,
+    "seen": 1798649775.6746316,
+    "ast_hash": "3463d113e8042476d29472be2d0fdd9a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/279.png": {
+    "mtime": 1798639667.9202938,
+    "seen": 1798649775.6746333,
+    "ast_hash": "5035e21b087ab72abc9672e6fe88d94d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/280.png": {
+    "mtime": 1798639667.9203637,
+    "seen": 1798649775.674635,
+    "ast_hash": "1bd5b9ca1ade7fbd1411a4c5f9020780",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/281.png": {
+    "mtime": 1798639667.9204369,
+    "seen": 1798649775.6746368,
+    "ast_hash": "e0526c40f92efd70b81ab54aa88cedc4",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/282.png": {
+    "mtime": 1798639667.920506,
+    "seen": 1798649775.674638,
+    "ast_hash": "b0db5667223fa312d6475ea39bc83b66",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/283.png": {
+    "mtime": 1798639667.9205756,
+    "seen": 1798649775.6746402,
+    "ast_hash": "845d489de709c93ec6dfeba37c084fad",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/284.png": {
+    "mtime": 1798639667.920644,
+    "seen": 1798649775.6746423,
+    "ast_hash": "5249a959c57769d9f33455bd63dc9aed",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/285.png": {
+    "mtime": 1798639667.9207115,
+    "seen": 1798649775.674644,
+    "ast_hash": "e006e31e9d002c6fd0a5b11791ad5953",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/286.png": {
+    "mtime": 1798639667.9207811,
+    "seen": 1798649775.6746457,
+    "ast_hash": "663f1fe254d99665457fd62cf05c8e03",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/287.png": {
+    "mtime": 1798639667.9208543,
+    "seen": 1798649775.6746476,
+    "ast_hash": "348f4ef4fbb82194adda2621927870bd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/288.png": {
+    "mtime": 1798639667.9209225,
+    "seen": 1798649775.6746492,
+    "ast_hash": "724158a8b8814b7fc83e4ad54d4f64c6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/289.png": {
+    "mtime": 1798639667.9209898,
+    "seen": 1798649775.674651,
+    "ast_hash": "d7271ccadc7b6adabb697be845c7134c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/290.png": {
+    "mtime": 1798639667.9210582,
+    "seen": 1798649775.6746523,
+    "ast_hash": "a0aca015e931b223efc8b18576e04335",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/291.png": {
+    "mtime": 1798639667.9211273,
+    "seen": 1798649775.6746538,
+    "ast_hash": "b101fd8a2e4bd66a1c650f3b8c7954c8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/292.png": {
+    "mtime": 1798639667.9211957,
+    "seen": 1798649775.6746552,
+    "ast_hash": "2863d80b7c0257e5cbefb8424eab6eec",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/293.png": {
+    "mtime": 1798639667.921264,
+    "seen": 1798649775.674657,
+    "ast_hash": "895f147bc685990d1bf245d20921266c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/294.png": {
+    "mtime": 1798639667.9213362,
+    "seen": 1798649775.6746583,
+    "ast_hash": "d6ff27a138176410d74c443d0b7b65bb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/295.png": {
+    "mtime": 1798639667.921405,
+    "seen": 1798649775.6746597,
+    "ast_hash": "b7cddf979607a77388d67fe0c63dd381",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/296.png": {
+    "mtime": 1798639667.921481,
+    "seen": 1798649775.6746614,
+    "ast_hash": "78d39e727a49786f87a0f60608f1fad6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/297.png": {
+    "mtime": 1798639667.9215512,
+    "seen": 1798649775.6746628,
+    "ast_hash": "a41db41adaaf228c6ccc80b29dd8ec3a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/298.png": {
+    "mtime": 1798639667.9216197,
+    "seen": 1798649775.6746645,
+    "ast_hash": "fb91191cbebe4978827767fc474084e1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/299.png": {
+    "mtime": 1798639667.9216886,
+    "seen": 1798649775.674666,
+    "ast_hash": "aa18715546c35ff604c9d447ad520d5a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/300.png": {
+    "mtime": 1798639667.9217565,
+    "seen": 1798649775.6746678,
+    "ast_hash": "abfbac4782c761ee6070e0d26c527024",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/301.png": {
+    "mtime": 1798639667.9218278,
+    "seen": 1798649775.6746693,
+    "ast_hash": "bef3abc34a604e3956a2e2696acf521f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/302.png": {
+    "mtime": 1798639667.9218984,
+    "seen": 1798649775.674671,
+    "ast_hash": "3bf28b8a37953fe027ee37d1fc8d0e9b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/303.png": {
+    "mtime": 1798639667.9219677,
+    "seen": 1798649775.6746724,
+    "ast_hash": "fb571c002d04c6b402e2b6ccd51d8f12",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/304.png": {
+    "mtime": 1798639667.922037,
+    "seen": 1798649775.6746736,
+    "ast_hash": "d3d5edd2d1dd4cb1bab1ad50e65b307a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/305.png": {
+    "mtime": 1798639667.9221063,
+    "seen": 1798649775.6746752,
+    "ast_hash": "7632bd187bcbb420ddb2c8e27d6e655a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/306.png": {
+    "mtime": 1798639667.9221745,
+    "seen": 1798649775.674677,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/307.png": {
+    "mtime": 1798639667.9222438,
+    "seen": 1798649775.6746786,
+    "ast_hash": "d7f2f4bc564b377ff782f794a37a8738",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/308.png": {
+    "mtime": 1798639667.922314,
+    "seen": 1798649775.6746802,
+    "ast_hash": "911ac84bf1bf5c2bdf5748e2159979be",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/309.png": {
+    "mtime": 1798639667.9223855,
+    "seen": 1798649775.674682,
+    "ast_hash": "adafc2e740d18e30919dad530d668fd1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/310.png": {
+    "mtime": 1798639667.9224641,
+    "seen": 1798649775.6746836,
+    "ast_hash": "f4ba52257db724df3f8d41f20d9ceaa4",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/311.png": {
+    "mtime": 1798639667.9225383,
+    "seen": 1798649775.6746852,
+    "ast_hash": "d29fa28a02290fdc6ddbeae2d65c8db2",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/312.png": {
+    "mtime": 1798639667.9225898,
+    "seen": 1798649775.6746867,
+    "ast_hash": "47ce25be742945fa2972a71b1f2defd9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/313.png": {
+    "mtime": 1798639667.9226413,
+    "seen": 1798649775.6746888,
+    "ast_hash": "eddbb9d51eb826201042d985926274b9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/314.png": {
+    "mtime": 1798639667.9226933,
+    "seen": 1798649775.6746902,
+    "ast_hash": "2ce50cda85908be1ccb8ba2c24c8b267",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/315.png": {
+    "mtime": 1798639667.922744,
+    "seen": 1798649775.6746922,
+    "ast_hash": "d705ec14758341b6ad3f4cbd436584ab",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/316.png": {
+    "mtime": 1798639667.9228003,
+    "seen": 1798649775.6746933,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/317.png": {
+    "mtime": 1798639667.9228528,
+    "seen": 1798649775.674695,
+    "ast_hash": "080b4eb33903bee0014697b14fbc257a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/318.png": {
+    "mtime": 1798639667.9229066,
+    "seen": 1798649775.6746967,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/319.png": {
+    "mtime": 1798639667.9229603,
+    "seen": 1798649775.6746986,
+    "ast_hash": "223ba6f48c548d1bd783cfabd675a5fa",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/320.png": {
+    "mtime": 1798639667.9230123,
+    "seen": 1798649775.6747007,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/321.png": {
+    "mtime": 1798639667.9230635,
+    "seen": 1798649775.6747031,
+    "ast_hash": "3460816510532e60f868efea31e0d346",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/322.png": {
+    "mtime": 1798639667.9231148,
+    "seen": 1798649775.6747046,
+    "ast_hash": "cdd12db29f319f86b39556b26169c471",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/323.png": {
+    "mtime": 1798639667.9231658,
+    "seen": 1798649775.6747065,
+    "ast_hash": "f37c826298ef803f4e65ec8413cb9b23",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/324.png": {
+    "mtime": 1798639667.923219,
+    "seen": 1798649775.6747084,
+    "ast_hash": "1c4f04d7de99d69f7b0de45ad6036992",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_aberta/325.png": {
+    "mtime": 1798639667.9232714,
+    "seen": 1798649775.6747098,
+    "ast_hash": "d5266e7ca0d9ea69647d7d537b16c902",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/000.png": {
+    "mtime": 1798639667.9233701,
+    "seen": 1798649775.6747117,
+    "ast_hash": "cf357786732780bf786da1f80b17a95b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/001.png": {
+    "mtime": 1798639667.9234273,
+    "seen": 1798649775.6747136,
+    "ast_hash": "d7b5a41853b78d9fd8b426b0eb98679a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/002.png": {
+    "mtime": 1798639667.9234693,
+    "seen": 1798649775.674715,
+    "ast_hash": "963b6ed173d217ac727ff565c119ccd5",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/003.png": {
+    "mtime": 1798639667.923527,
+    "seen": 1798649775.6747167,
+    "ast_hash": "e389a7f6a463446e1998c5c89721b776",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/004.png": {
+    "mtime": 1798639667.9235804,
+    "seen": 1798649775.674718,
+    "ast_hash": "d0ae109a7b8b2c81e04c3bb817e324d4",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/005.png": {
+    "mtime": 1798639667.9236233,
+    "seen": 1798649775.6747196,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/006.png": {
+    "mtime": 1798639667.9236798,
+    "seen": 1798649775.674721,
+    "ast_hash": "9c89aa170840f5d35b7b77e6ed37c881",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/007.png": {
+    "mtime": 1798639667.923727,
+    "seen": 1798649775.6747234,
+    "ast_hash": "676d8323d7c46a1afef0a2449da21b45",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/008.png": {
+    "mtime": 1798639667.9237785,
+    "seen": 1798649775.674725,
+    "ast_hash": "7bc6b0df575ca65df5808e1c7e77c3f3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/009.png": {
+    "mtime": 1798639667.9238207,
+    "seen": 1798649775.6747267,
+    "ast_hash": "2d1050e8e3317e7ab14b97b97d588e50",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/010.png": {
+    "mtime": 1798639667.9238613,
+    "seen": 1798649775.6747282,
+    "ast_hash": "d0d28367aab0bb49b188a6c9fc38579b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/011.png": {
+    "mtime": 1798639667.923925,
+    "seen": 1798649775.6747298,
+    "ast_hash": "7fccc02f63758978f0ceb4941fd803fa",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/012.png": {
+    "mtime": 1798639667.923972,
+    "seen": 1798649775.674732,
+    "ast_hash": "2c2a10e2cb5659986edb4c4b425a199f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/013.png": {
+    "mtime": 1798639667.9240205,
+    "seen": 1798649775.674734,
+    "ast_hash": "552d5b52c7a98cc1373694836151f018",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/014.png": {
+    "mtime": 1798639667.9240794,
+    "seen": 1798649775.6747355,
+    "ast_hash": "9b2917b3fcd24f118e6851f4e8a51c8a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/015.png": {
+    "mtime": 1798639667.924133,
+    "seen": 1798649775.674737,
+    "ast_hash": "b3ecee5e1a70774daf033074459baf62",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/016.png": {
+    "mtime": 1798639667.9241862,
+    "seen": 1798649775.674739,
+    "ast_hash": "1132305b3a0510671385d24ec1eb4490",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/017.png": {
+    "mtime": 1798639667.924246,
+    "seen": 1798649775.6747403,
+    "ast_hash": "b66ae322a7e866255c52c9940eed6dc7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/018.png": {
+    "mtime": 1798639667.9243145,
+    "seen": 1798649775.674742,
+    "ast_hash": "540de42a824f8f93f01adbacada8f57c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/019.png": {
+    "mtime": 1798639667.924368,
+    "seen": 1798649775.6747434,
+    "ast_hash": "578dbe1460ab2a85ae2b568492b9005d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/020.png": {
+    "mtime": 1798639667.9244096,
+    "seen": 1798649775.6747446,
+    "ast_hash": "332380777cdc445811c50b6e065b6e89",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/021.png": {
+    "mtime": 1798639667.9244628,
+    "seen": 1798649775.6747458,
+    "ast_hash": "f0c0fcaccd8869135f9fb7ff1ded156c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/022.png": {
+    "mtime": 1798639667.9245055,
+    "seen": 1798649775.6747472,
+    "ast_hash": "21800d93735ac5ad3d24cbb4b2b74c8e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/023.png": {
+    "mtime": 1798639667.9247015,
+    "seen": 1798649775.6747487,
+    "ast_hash": "80d78d48b007c523dbef22a4f5481eba",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/024.png": {
+    "mtime": 1798639667.924752,
+    "seen": 1798649775.6747506,
+    "ast_hash": "3d6dbbdc65d90c22c8507382c0f230b6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/025.png": {
+    "mtime": 1798639667.9247937,
+    "seen": 1798649775.6747522,
+    "ast_hash": "04a863a90b01369eae2294cce16609f8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/026.png": {
+    "mtime": 1798639667.9248354,
+    "seen": 1798649775.6747534,
+    "ast_hash": "b54f664860f1c3187a3837f76189e060",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/027.png": {
+    "mtime": 1798639667.9248784,
+    "seen": 1798649775.674755,
+    "ast_hash": "c4fcdd66e3e98ea0cbe4d2d26a395d3f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/028.png": {
+    "mtime": 1798639667.9249234,
+    "seen": 1798649775.6747563,
+    "ast_hash": "c0a0647796b9eb61d39d54c287353cbb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/029.png": {
+    "mtime": 1798639667.9249663,
+    "seen": 1798649775.674758,
+    "ast_hash": "b1fb2372813b4ae7611b21d34212f996",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/030.png": {
+    "mtime": 1798639667.925009,
+    "seen": 1798649775.6747596,
+    "ast_hash": "4e5e89446abb40318078db577d086b78",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/031.png": {
+    "mtime": 1798639667.9250555,
+    "seen": 1798649775.674761,
+    "ast_hash": "8ac921dd02e74f0ea4ac096a43718af1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/032.png": {
+    "mtime": 1798639667.92511,
+    "seen": 1798649775.6747627,
+    "ast_hash": "22e43f2953fd402af34d8cbc2aa7bdb5",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/033.png": {
+    "mtime": 1798639667.9251745,
+    "seen": 1798649775.6747646,
+    "ast_hash": "d5026bbf7b15c2f27b3ede72226bb8a6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/034.png": {
+    "mtime": 1798639667.9252188,
+    "seen": 1798649775.6747658,
+    "ast_hash": "473db9db0487304e97af6f25f70930b1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/035.png": {
+    "mtime": 1798639667.9252627,
+    "seen": 1798649775.6747673,
+    "ast_hash": "018a13b52840bd1affa4bcf6db95c121",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/036.png": {
+    "mtime": 1798639667.9253063,
+    "seen": 1798649775.6747694,
+    "ast_hash": "2420bd8dbb1ea8aeb41b997947334b2a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/037.png": {
+    "mtime": 1798639667.9253497,
+    "seen": 1798649775.6747708,
+    "ast_hash": "ce236db1a12aa0255acb4a6dd2803922",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/038.png": {
+    "mtime": 1798639667.9253995,
+    "seen": 1798649775.6747727,
+    "ast_hash": "a709e0e4f3f68d9e37506a2b342a1946",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/039.png": {
+    "mtime": 1798639667.9254751,
+    "seen": 1798649775.6747746,
+    "ast_hash": "6cc2b87a3f833bea7de6455dc0177c73",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/040.png": {
+    "mtime": 1798639667.9255326,
+    "seen": 1798649775.674776,
+    "ast_hash": "e47985c10b60f5f8336f2683189b723f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/041.png": {
+    "mtime": 1798639667.9255936,
+    "seen": 1798649775.6747785,
+    "ast_hash": "d4a88009455596f470647a7c79f0167b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/042.png": {
+    "mtime": 1798639667.9256556,
+    "seen": 1798649775.6747806,
+    "ast_hash": "b0f428d233acd19da2163740e549e07c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/043.png": {
+    "mtime": 1798639667.9257073,
+    "seen": 1798649775.674783,
+    "ast_hash": "43190ff4a71467f6b61aa66fdda991b9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/044.png": {
+    "mtime": 1798639667.9257646,
+    "seen": 1798649775.6747856,
+    "ast_hash": "43113b9474d7a80621c72a87e4ae3114",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/045.png": {
+    "mtime": 1798639667.925831,
+    "seen": 1798649775.6747875,
+    "ast_hash": "f37c826298ef803f4e65ec8413cb9b23",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/046.png": {
+    "mtime": 1798639667.9258947,
+    "seen": 1798649775.67479,
+    "ast_hash": "68351a4015be8c719bbee9889eaedacd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/047.png": {
+    "mtime": 1798639667.9259646,
+    "seen": 1798649775.6747923,
+    "ast_hash": "eafc45d1a098fede817ff30efb8403d6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/048.png": {
+    "mtime": 1798639667.9260297,
+    "seen": 1798649775.674794,
+    "ast_hash": "9332f128d5c3dde00bf0154eddf20a6d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/049.png": {
+    "mtime": 1798639667.926101,
+    "seen": 1798649775.6747956,
+    "ast_hash": "e251eb9c08c33fdfb5c22536ffff9ff5",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/050.png": {
+    "mtime": 1798639667.9261506,
+    "seen": 1798649775.6747983,
+    "ast_hash": "ccde0fdb00d5c26fc22ea5588822cf7f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/051.png": {
+    "mtime": 1798639667.9262018,
+    "seen": 1798649775.6748009,
+    "ast_hash": "d28e87eb813840a46e4e472463bfda3f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/052.png": {
+    "mtime": 1798639667.926266,
+    "seen": 1798649775.6748033,
+    "ast_hash": "768e59270c3d5036c5caf2b902accbb3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/053.png": {
+    "mtime": 1798639667.9263294,
+    "seen": 1798649775.6748056,
+    "ast_hash": "4d0daf46f7a065699a92e70709b9cd50",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/054.png": {
+    "mtime": 1798639667.9263952,
+    "seen": 1798649775.674808,
+    "ast_hash": "ddb93b8c784df4ec9135b37174b56298",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/055.png": {
+    "mtime": 1798639667.9270332,
+    "seen": 1798649775.6748106,
+    "ast_hash": "919bb27fcb8e5919a55483176bfebbd0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/056.png": {
+    "mtime": 1798639667.9271069,
+    "seen": 1798649775.674813,
+    "ast_hash": "26535fa92575e1e35ebd8d6fc9bd0165",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/057.png": {
+    "mtime": 1798639667.9271715,
+    "seen": 1798649775.6748157,
+    "ast_hash": "248c66b2a72dc4274919ad5ff87056de",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/058.png": {
+    "mtime": 1798639667.9272397,
+    "seen": 1798649775.674819,
+    "ast_hash": "cae2a2d7e6f00e66ee7ea1e5dd1bef32",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/059.png": {
+    "mtime": 1798639667.927305,
+    "seen": 1798649775.6748211,
+    "ast_hash": "b7c52985edf9fba3d376d926fe08df03",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/060.png": {
+    "mtime": 1798639667.927369,
+    "seen": 1798649775.6748233,
+    "ast_hash": "2682134cf5da0785afd782a2e3ddcd8e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/061.png": {
+    "mtime": 1798639667.9274554,
+    "seen": 1798649775.6748257,
+    "ast_hash": "947063278903701fb0afe344336937c3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/062.png": {
+    "mtime": 1798639667.9275153,
+    "seen": 1798649775.6748278,
+    "ast_hash": "b5db14c564768e25971be8f60ae30082",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/063.png": {
+    "mtime": 1798639667.9275665,
+    "seen": 1798649775.6748304,
+    "ast_hash": "e5487a39e9de6ac163491f2a1df0f4eb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/064.png": {
+    "mtime": 1798639667.9276152,
+    "seen": 1798649775.6748333,
+    "ast_hash": "6f60cd16b5d40dbbc3546a5aebcbd1fe",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/065.png": {
+    "mtime": 1798639667.9276626,
+    "seen": 1798649775.6748364,
+    "ast_hash": "4ec5dc0cb7237312ec27c8957cc272ce",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/066.png": {
+    "mtime": 1798639667.9277108,
+    "seen": 1798649775.6748388,
+    "ast_hash": "8ef3c4c515b4b1a273bf435d16906a41",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/067.png": {
+    "mtime": 1798639667.9277606,
+    "seen": 1798649775.6748414,
+    "ast_hash": "5d82d37cc650b19afb165425974d15d6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/068.png": {
+    "mtime": 1798639667.9278386,
+    "seen": 1798649775.6748438,
+    "ast_hash": "a38af80ebb14d90fedb86dce58877d2b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/069.png": {
+    "mtime": 1798639667.9278915,
+    "seen": 1798649775.674846,
+    "ast_hash": "a774f23ce4c0978f393ca7cef8072c77",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/070.png": {
+    "mtime": 1798639667.92794,
+    "seen": 1798649775.6748471,
+    "ast_hash": "6d0cfde509e05fd4f0f9c8ae8c413005",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/071.png": {
+    "mtime": 1798639667.92799,
+    "seen": 1798649775.6748486,
+    "ast_hash": "211f2fdbb84b0d1eaf396c269fb959e3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/072.png": {
+    "mtime": 1798639667.9280388,
+    "seen": 1798649775.67485,
+    "ast_hash": "5fb947f48285b97a4ec1a5554d6803a1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/073.png": {
+    "mtime": 1798639667.9280868,
+    "seen": 1798649775.674852,
+    "ast_hash": "881724fb24b5e874f14aa589b63181cf",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/074.png": {
+    "mtime": 1798639667.9281504,
+    "seen": 1798649775.6748533,
+    "ast_hash": "fa121b103922864bb5949f32ab6fa24b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/075.png": {
+    "mtime": 1798639667.928227,
+    "seen": 1798649775.674855,
+    "ast_hash": "c25726a2c1dc1bc85840ee931675dcf6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/076.png": {
+    "mtime": 1798639667.928309,
+    "seen": 1798649775.6748567,
+    "ast_hash": "817bf046c4d8455c0d72def33298b0a3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/077.png": {
+    "mtime": 1798639667.928386,
+    "seen": 1798649775.674858,
+    "ast_hash": "b21480e08991cf6165afdd671901d240",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/078.png": {
+    "mtime": 1798639667.9284725,
+    "seen": 1798649775.6748602,
+    "ast_hash": "6b77a20eb0ff074f4e0c663e7b564576",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/079.png": {
+    "mtime": 1798639667.9285474,
+    "seen": 1798649775.6748624,
+    "ast_hash": "fae4d6e01619ea895b06e578efeaf15d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/080.png": {
+    "mtime": 1798639667.92862,
+    "seen": 1798649775.6748643,
+    "ast_hash": "a6d442ba475f4253772ed139e383006e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/081.png": {
+    "mtime": 1798639667.9286952,
+    "seen": 1798649775.6748662,
+    "ast_hash": "3afe484d1850dc758eb7018c5c4d1e11",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/082.png": {
+    "mtime": 1798639667.928763,
+    "seen": 1798649775.6748674,
+    "ast_hash": "47c6b8cf8601d907ee74617a3a2f830b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/083.png": {
+    "mtime": 1798639667.9288135,
+    "seen": 1798649775.674869,
+    "ast_hash": "38a96ad39a6df47fb8f4ddb041006517",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/084.png": {
+    "mtime": 1798639667.9288654,
+    "seen": 1798649775.6748707,
+    "ast_hash": "06a18958f7b4584bfcbd255110c363b9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/085.png": {
+    "mtime": 1798639667.9289174,
+    "seen": 1798649775.6748726,
+    "ast_hash": "87990b8130f7f09868d78cd06570a20f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/086.png": {
+    "mtime": 1798639667.9289684,
+    "seen": 1798649775.6748738,
+    "ast_hash": "eb7e109570c24d118ca08935cb968bfb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/087.png": {
+    "mtime": 1798639667.9290204,
+    "seen": 1798649775.6748755,
+    "ast_hash": "d7574828fcd2fe32dc10d3011548df18",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/088.png": {
+    "mtime": 1798639667.929073,
+    "seen": 1798649775.6748767,
+    "ast_hash": "dd00c43ca328479630a1895a6f60d836",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/089.png": {
+    "mtime": 1798639667.9291272,
+    "seen": 1798649775.6748781,
+    "ast_hash": "503e19cd8dd7848cea39283287521673",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/090.png": {
+    "mtime": 1798639667.9291818,
+    "seen": 1798649775.6748805,
+    "ast_hash": "7d5ea89a0395b2a41f074267e9b9c9cc",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/091.png": {
+    "mtime": 1798639667.9292343,
+    "seen": 1798649775.674882,
+    "ast_hash": "62b3ba4075c89d8fe8d7da459f594fc8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/092.png": {
+    "mtime": 1798639667.9292865,
+    "seen": 1798649775.6748831,
+    "ast_hash": "d3e5c1d4083e2449c34f34b148d22ddb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/093.png": {
+    "mtime": 1798639667.929339,
+    "seen": 1798649775.674885,
+    "ast_hash": "576e167eb281679902862bc2ac0a9b69",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/094.png": {
+    "mtime": 1798639667.9293919,
+    "seen": 1798649775.6748865,
+    "ast_hash": "79117b7090f4e0c4b853c7e2377e7dbe",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/095.png": {
+    "mtime": 1798639667.9294572,
+    "seen": 1798649775.6748884,
+    "ast_hash": "eae51356470ac6634312726a244d0298",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/096.png": {
+    "mtime": 1798639667.92951,
+    "seen": 1798649775.67489,
+    "ast_hash": "efad020ecf12802ee3c43f5046761b54",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/097.png": {
+    "mtime": 1798639667.9295638,
+    "seen": 1798649775.6748915,
+    "ast_hash": "8d290e2baff9574a4ed5b4c7c56ee0dd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/098.png": {
+    "mtime": 1798639667.9296298,
+    "seen": 1798649775.6748931,
+    "ast_hash": "27ba196ce8a544f0f337b5799f090a1a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/099.png": {
+    "mtime": 1798639667.9297113,
+    "seen": 1798649775.6748943,
+    "ast_hash": "55fc30f8c620267a11b11c98da06628f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/100.png": {
+    "mtime": 1798639667.9297874,
+    "seen": 1798649775.6748958,
+    "ast_hash": "470e73c1c23c1847c2eb2a17ecce6f55",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/101.png": {
+    "mtime": 1798639667.92985,
+    "seen": 1798649775.6748981,
+    "ast_hash": "6cf0d2799c3a41f7e4dd5cc2a239bd9b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/102.png": {
+    "mtime": 1798639667.929954,
+    "seen": 1798649775.6749,
+    "ast_hash": "d0c36344c6cc7a80c689107d6d82c6c6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/103.png": {
+    "mtime": 1798639667.9300032,
+    "seen": 1798649775.6749015,
+    "ast_hash": "cdbc4906f1baf14761769edf27ce1fc9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/104.png": {
+    "mtime": 1798639667.9300594,
+    "seen": 1798649775.6749039,
+    "ast_hash": "1e030946400008125fad853da55350ec",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/105.png": {
+    "mtime": 1798639667.9301171,
+    "seen": 1798649775.6749053,
+    "ast_hash": "dec4e25d1144b11b7fdde10584af9869",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/106.png": {
+    "mtime": 1798639667.9301674,
+    "seen": 1798649775.674907,
+    "ast_hash": "f90c9c9f22c20a59c2435d43713123fc",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/107.png": {
+    "mtime": 1798639667.9302218,
+    "seen": 1798649775.6749086,
+    "ast_hash": "4bf29b34cd802400add30d5ebca94f9b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/108.png": {
+    "mtime": 1798639667.9302747,
+    "seen": 1798649775.674911,
+    "ast_hash": "e550d0b57a876264520623f6b6665fcf",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/109.png": {
+    "mtime": 1798639667.930326,
+    "seen": 1798649775.6749122,
+    "ast_hash": "aa6b5a275e4d156fea4a72e42a28d57a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/110.png": {
+    "mtime": 1798639667.930385,
+    "seen": 1798649775.674914,
+    "ast_hash": "365e81c1655afa24824381c8ec9ffd85",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/111.png": {
+    "mtime": 1798639667.9304523,
+    "seen": 1798649775.6749153,
+    "ast_hash": "07f32bff1a5da17cfd32a0f3d3a73e6a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/112.png": {
+    "mtime": 1798639667.9305038,
+    "seen": 1798649775.674917,
+    "ast_hash": "5b4f29c36372e88b4d3e277d07074d34",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/113.png": {
+    "mtime": 1798639667.9305587,
+    "seen": 1798649775.6749187,
+    "ast_hash": "15de941b9aa90cd5e40c45ff906042c9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/114.png": {
+    "mtime": 1798639667.9306142,
+    "seen": 1798649775.67492,
+    "ast_hash": "49517adf122dcb14e3d34514de6a26a1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/115.png": {
+    "mtime": 1798639667.9306645,
+    "seen": 1798649775.6749215,
+    "ast_hash": "df75001f7df856a93aa956d016185701",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/116.png": {
+    "mtime": 1798639667.9307213,
+    "seen": 1798649775.6749232,
+    "ast_hash": "a9c36e30072a17b49cef4f5c6bfe50c6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/117.png": {
+    "mtime": 1798639667.9307778,
+    "seen": 1798649775.674925,
+    "ast_hash": "00e4c7f6510294ed29d072a2fb2d6336",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/118.png": {
+    "mtime": 1798639667.93083,
+    "seen": 1798649775.6749277,
+    "ast_hash": "3cf83b01011e5e45ebda47a05bdc814c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/119.png": {
+    "mtime": 1798639667.93089,
+    "seen": 1798649775.6749291,
+    "ast_hash": "e3570d075bb2d52bc952ab8fa838ad4a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/120.png": {
+    "mtime": 1798639667.9309442,
+    "seen": 1798649775.6749306,
+    "ast_hash": "116c895378f50198f8e1b9b12e9e3b52",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/121.png": {
+    "mtime": 1798639667.9309964,
+    "seen": 1798649775.6749322,
+    "ast_hash": "ecfc58f8d6348a7ff16fd944c66399ac",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/122.png": {
+    "mtime": 1798639667.931051,
+    "seen": 1798649775.6749337,
+    "ast_hash": "22c78c4c8424998f8f54fc7342c7b05c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/123.png": {
+    "mtime": 1798639667.9311059,
+    "seen": 1798649775.674935,
+    "ast_hash": "279bd6bda00ea3d035ee176449e4eb0a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/124.png": {
+    "mtime": 1798639667.9311564,
+    "seen": 1798649775.6749368,
+    "ast_hash": "bfab0aa0b379c55a6ef123af6d3e3932",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/125.png": {
+    "mtime": 1798639667.9312246,
+    "seen": 1798649775.6749387,
+    "ast_hash": "361488130bbb2a42ac141d2e2210b9b7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/126.png": {
+    "mtime": 1798639667.9312794,
+    "seen": 1798649775.67494,
+    "ast_hash": "a5e04d78d3a8d8afff995c9810aa0fc7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/127.png": {
+    "mtime": 1798639667.9313319,
+    "seen": 1798649775.6749415,
+    "ast_hash": "8f949a5e4159c2007fb09d71cd24def0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/128.png": {
+    "mtime": 1798639667.9313908,
+    "seen": 1798649775.6749434,
+    "ast_hash": "252e6fe1cb0c95cfb06d9cc4b2b2e6ba",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/129.png": {
+    "mtime": 1798639667.9314556,
+    "seen": 1798649775.6749449,
+    "ast_hash": "61bf9ce8667cae493ac2cc2ecde4931a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/130.png": {
+    "mtime": 1798639667.9315083,
+    "seen": 1798649775.6749465,
+    "ast_hash": "6e0b2a7e723288be53fc02e5f4312536",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/131.png": {
+    "mtime": 1798639667.93158,
+    "seen": 1798649775.6749485,
+    "ast_hash": "349e45b453690b2bf80884c8f6cb3057",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/132.png": {
+    "mtime": 1798639667.931635,
+    "seen": 1798649775.6749501,
+    "ast_hash": "7b6b72484808fe08ba9ff7dee8914107",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/133.png": {
+    "mtime": 1798639667.9316866,
+    "seen": 1798649775.6749518,
+    "ast_hash": "54b09ee155acf7231a8b3522947cc12f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/134.png": {
+    "mtime": 1798639667.9317567,
+    "seen": 1798649775.6749537,
+    "ast_hash": "8991fcd110bdcf7adf9a5e76136ee906",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/135.png": {
+    "mtime": 1798639667.931815,
+    "seen": 1798649775.6749556,
+    "ast_hash": "a0a9a6bcb61ac1cc0e4f6b9bc8a2f703",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/136.png": {
+    "mtime": 1798639667.9318686,
+    "seen": 1798649775.6749573,
+    "ast_hash": "7a0739a27e3e4c9126fe6406441c05f2",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/137.png": {
+    "mtime": 1798639667.9319274,
+    "seen": 1798649775.674959,
+    "ast_hash": "876a07e8aa8eb00f479d5bb9c24e71dd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/138.png": {
+    "mtime": 1798639667.931983,
+    "seen": 1798649775.6749604,
+    "ast_hash": "442d9865c16ce7fd46e262dc9b295203",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/139.png": {
+    "mtime": 1798639667.932038,
+    "seen": 1798649775.6749623,
+    "ast_hash": "467b106e921c5a2d386d5f4d5aa050d5",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/140.png": {
+    "mtime": 1798639667.932099,
+    "seen": 1798649775.674964,
+    "ast_hash": "96a429bad9002c3765ae6a2a17b6e8e1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/141.png": {
+    "mtime": 1798639667.9321551,
+    "seen": 1798649775.6749651,
+    "ast_hash": "bc43e18deee5db9a129fc86746ff1518",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/142.png": {
+    "mtime": 1798639667.9322133,
+    "seen": 1798649775.674967,
+    "ast_hash": "533fc16150051612aac34e7a37228382",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/143.png": {
+    "mtime": 1798639667.932271,
+    "seen": 1798649775.6749685,
+    "ast_hash": "c4fab07c231940f7ba15e30147a7163c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/144.png": {
+    "mtime": 1798639667.9323266,
+    "seen": 1798649775.6749704,
+    "ast_hash": "b17c16f4711127383f0570882f4ac87a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/145.png": {
+    "mtime": 1798639667.93238,
+    "seen": 1798649775.6749718,
+    "ast_hash": "4796b30795b948527a527f9833297baf",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/146.png": {
+    "mtime": 1798639667.9324515,
+    "seen": 1798649775.6749742,
+    "ast_hash": "301f56029867709b2db3325259f9952c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/147.png": {
+    "mtime": 1798639667.9325085,
+    "seen": 1798649775.6749756,
+    "ast_hash": "65048154f00a051592b46ea9e7c59cc8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/148.png": {
+    "mtime": 1798639667.932569,
+    "seen": 1798649775.6749778,
+    "ast_hash": "1ba234f4884ab7efded315b30cfc101a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/149.png": {
+    "mtime": 1798639667.9326274,
+    "seen": 1798649775.6749792,
+    "ast_hash": "600f7df204292205dabb777c39b58562",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/150.png": {
+    "mtime": 1798639667.9326873,
+    "seen": 1798649775.6749814,
+    "ast_hash": "6bf85352350c9ef333c5347e6f8e0e5f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/151.png": {
+    "mtime": 1798639667.9327471,
+    "seen": 1798649775.6749825,
+    "ast_hash": "7ae61846f5764a2aedd3fab2600a9d20",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/152.png": {
+    "mtime": 1798639667.9328096,
+    "seen": 1798649775.6749842,
+    "ast_hash": "f98fc17f4abef7056949eec763b50a0f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/153.png": {
+    "mtime": 1798639667.932866,
+    "seen": 1798649775.674986,
+    "ast_hash": "062589d1ea2910c83647e5a168045556",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/154.png": {
+    "mtime": 1798639667.9329233,
+    "seen": 1798649775.674988,
+    "ast_hash": "0432be79e800226736567953bb315828",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/155.png": {
+    "mtime": 1798639667.9329853,
+    "seen": 1798649775.6749895,
+    "ast_hash": "56d3af49cd883c18ef066fe27fa02159",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/156.png": {
+    "mtime": 1798639667.9330418,
+    "seen": 1798649775.6749914,
+    "ast_hash": "90ef4b002d66df043c0417923c5c26ee",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/157.png": {
+    "mtime": 1798639667.9330993,
+    "seen": 1798649775.6749926,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/158.png": {
+    "mtime": 1798639667.9331603,
+    "seen": 1798649775.6749942,
+    "ast_hash": "a2a7770ad25749db56a3bfa082011f33",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/159.png": {
+    "mtime": 1798639667.9332168,
+    "seen": 1798649775.6749957,
+    "ast_hash": "e30ca57744d5d906b857f6021db3aeca",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/160.png": {
+    "mtime": 1798639667.9332747,
+    "seen": 1798649775.6749973,
+    "ast_hash": "7896042e7d579be13a695c2652d28e57",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/161.png": {
+    "mtime": 1798639667.933337,
+    "seen": 1798649775.6749988,
+    "ast_hash": "739ac3bcbb4595d7634692490e8f21ce",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/162.png": {
+    "mtime": 1798639667.9333956,
+    "seen": 1798649775.675,
+    "ast_hash": "383ca20680dd0f3e7ff7e4967992d1c0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/163.png": {
+    "mtime": 1798639667.9334643,
+    "seen": 1798649775.6750016,
+    "ast_hash": "4d937546f55a1911d56c35e6bd518eea",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/164.png": {
+    "mtime": 1798639667.9335253,
+    "seen": 1798649775.675003,
+    "ast_hash": "b20c76b1415c4fb63da082b768220869",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/165.png": {
+    "mtime": 1798639667.9335825,
+    "seen": 1798649775.6750045,
+    "ast_hash": "393e00b0c345131cc4ee84b8c290754d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/166.png": {
+    "mtime": 1798639667.9336452,
+    "seen": 1798649775.6750064,
+    "ast_hash": "19c15b62e1dc7a9d6b744483a8e96c88",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/167.png": {
+    "mtime": 1798639667.933709,
+    "seen": 1798649775.675008,
+    "ast_hash": "d773319bb7f3da3bf5d49e0d4e44ffce",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/168.png": {
+    "mtime": 1798639667.9337742,
+    "seen": 1798649775.67501,
+    "ast_hash": "a3338f53755337deeb3c6c099805443b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/169.png": {
+    "mtime": 1798639667.933847,
+    "seen": 1798649775.6750116,
+    "ast_hash": "37462b58b9a33718186de2f2648fa30e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/170.png": {
+    "mtime": 1798639667.9339192,
+    "seen": 1798649775.6750133,
+    "ast_hash": "0c2e41884226351323a4dc2cd18f44cb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/171.png": {
+    "mtime": 1798639667.9339898,
+    "seen": 1798649775.675015,
+    "ast_hash": "881d74aa119501f8fda6f289f2d2070f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/172.png": {
+    "mtime": 1798639667.9340608,
+    "seen": 1798649775.6750164,
+    "ast_hash": "6bf2f6095ce0a5fc5dbf8baa1025d5df",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/173.png": {
+    "mtime": 1798639667.934133,
+    "seen": 1798649775.6750174,
+    "ast_hash": "9824c0dc5bfdcb48d3bdb276c76f9616",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/174.png": {
+    "mtime": 1798639667.9342062,
+    "seen": 1798649775.6750195,
+    "ast_hash": "a051941bb16f7891340277f9e81dd3bc",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/175.png": {
+    "mtime": 1798639667.9342768,
+    "seen": 1798649775.6750207,
+    "ast_hash": "f56a44581ac2af9b62fc5617559fb3fc",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/176.png": {
+    "mtime": 1798639667.9343486,
+    "seen": 1798649775.6750221,
+    "ast_hash": "0c855c498b01acf0ba431bcc91ae4207",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/177.png": {
+    "mtime": 1798639667.9344294,
+    "seen": 1798649775.6750238,
+    "ast_hash": "8726711c62599219c63551dc73545b70",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/178.png": {
+    "mtime": 1798639667.9345036,
+    "seen": 1798649775.6750257,
+    "ast_hash": "a4522b743feae3e266db578babdba76f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/179.png": {
+    "mtime": 1798639667.934575,
+    "seen": 1798649775.675027,
+    "ast_hash": "b7a5d0901d6712183bda3f99cf7be6e3",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/180.png": {
+    "mtime": 1798639667.934648,
+    "seen": 1798649775.675029,
+    "ast_hash": "09cbcd82e11eed214a5e112a63414a20",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/181.png": {
+    "mtime": 1798639667.9347217,
+    "seen": 1798649775.6750302,
+    "ast_hash": "59523390b539d0c48fb9516c53b3c908",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/182.png": {
+    "mtime": 1798639667.9347944,
+    "seen": 1798649775.6750321,
+    "ast_hash": "264111ed8dbafd8aafa766678e2e8447",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/183.png": {
+    "mtime": 1798639667.9348667,
+    "seen": 1798649775.6750336,
+    "ast_hash": "a5c0b9a013798c53738b9d749e46fd58",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/184.png": {
+    "mtime": 1798639667.9349391,
+    "seen": 1798649775.6750355,
+    "ast_hash": "d296567a4725bc8a1804c4ae7d0bdf67",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/185.png": {
+    "mtime": 1798639667.935012,
+    "seen": 1798649775.675037,
+    "ast_hash": "474712ca378307a97db9d2d2586085de",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/186.png": {
+    "mtime": 1798639667.9350848,
+    "seen": 1798649775.6750388,
+    "ast_hash": "12a1802d0e8ab605b5b34ad7c0e28ce1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/187.png": {
+    "mtime": 1798639667.9351578,
+    "seen": 1798649775.6750402,
+    "ast_hash": "aaf4db8259390576d8d3c25acebe2867",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/188.png": {
+    "mtime": 1798639667.9352298,
+    "seen": 1798649775.6750417,
+    "ast_hash": "de9fda2890cc848d9a74fdc9008c29e1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/189.png": {
+    "mtime": 1798639667.9353018,
+    "seen": 1798649775.675043,
+    "ast_hash": "fc8af1eef92d9b7c4f5eb6606885c5f0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/190.png": {
+    "mtime": 1798639667.935379,
+    "seen": 1798649775.675045,
+    "ast_hash": "ec7f0b6fb99f4a957744b43839bb9b7b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/191.png": {
+    "mtime": 1798639667.9354596,
+    "seen": 1798649775.6750464,
+    "ast_hash": "417991dd366969578eacfb9e696020db",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/192.png": {
+    "mtime": 1798639667.9355376,
+    "seen": 1798649775.6750479,
+    "ast_hash": "23409dd474951478e90aed3c6e233475",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/193.png": {
+    "mtime": 1798639667.9356103,
+    "seen": 1798649775.6750493,
+    "ast_hash": "d2c57ff9e59064efbc087f1506b1ee19",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/194.png": {
+    "mtime": 1798639667.9356825,
+    "seen": 1798649775.6750505,
+    "ast_hash": "b499ed2800d14dbd394f1fe913071af0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/195.png": {
+    "mtime": 1798639667.9357567,
+    "seen": 1798649775.6750524,
+    "ast_hash": "773fca576cc9be574c5621b0aba2431c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/196.png": {
+    "mtime": 1798639667.9358315,
+    "seen": 1798649775.6750538,
+    "ast_hash": "e717187d781ed8ccd7bcdae6babf5e4c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/197.png": {
+    "mtime": 1798639667.9359071,
+    "seen": 1798649775.6750548,
+    "ast_hash": "29559f917575f2a70d3bc241af2a44c7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/198.png": {
+    "mtime": 1798639667.9359813,
+    "seen": 1798649775.6750565,
+    "ast_hash": "095f10f0c1a3087ec4884b87a5a61f93",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/199.png": {
+    "mtime": 1798639667.9360847,
+    "seen": 1798649775.6750581,
+    "ast_hash": "18e3ed144f5ae29e02f215bd7708c716",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/200.png": {
+    "mtime": 1798639667.9361541,
+    "seen": 1798649775.6750605,
+    "ast_hash": "b937054a40a9b8b7774df11287e3e4b8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/201.png": {
+    "mtime": 1798639667.9362276,
+    "seen": 1798649775.6750617,
+    "ast_hash": "41835ae552e126f0a164238bf3989ad7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/202.png": {
+    "mtime": 1798639667.9362938,
+    "seen": 1798649775.6750638,
+    "ast_hash": "f6dbec47d16dcb388005e3d5a538e08e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/203.png": {
+    "mtime": 1798639667.9363637,
+    "seen": 1798649775.6750655,
+    "ast_hash": "ca45842960e8c2f4d9fab0fee7bc6045",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/204.png": {
+    "mtime": 1798639667.93644,
+    "seen": 1798649775.6750674,
+    "ast_hash": "7a67fca083a43c08965be117703a2e1c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/205.png": {
+    "mtime": 1798639667.9365098,
+    "seen": 1798649775.6750689,
+    "ast_hash": "2756df0ac9cf7695db69fbe912f0cf31",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/206.png": {
+    "mtime": 1798639667.9365845,
+    "seen": 1798649775.6750705,
+    "ast_hash": "edc3f486c45517dcd14d40348305f324",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/207.png": {
+    "mtime": 1798639667.9366543,
+    "seen": 1798649775.6750717,
+    "ast_hash": "4ec438e3b671b33150f886ab6bf2746b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/208.png": {
+    "mtime": 1798639667.9367204,
+    "seen": 1798649775.6750739,
+    "ast_hash": "ca4c0e3e5b5daee52ce66e0f44cbde62",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/209.png": {
+    "mtime": 1798639667.93679,
+    "seen": 1798649775.6750758,
+    "ast_hash": "1c53b36390d60714dd8a6520b372987c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/210.png": {
+    "mtime": 1798639667.9368608,
+    "seen": 1798649775.675078,
+    "ast_hash": "338c19763ca129de269f1a21c8f78a31",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/211.png": {
+    "mtime": 1798639667.9369607,
+    "seen": 1798649775.6750796,
+    "ast_hash": "4052c36c74608d38232081ed19c4de52",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/212.png": {
+    "mtime": 1798639667.9370291,
+    "seen": 1798649775.6750815,
+    "ast_hash": "7e415e5a03b2eabc6a26a822fde59584",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/213.png": {
+    "mtime": 1798639667.9370954,
+    "seen": 1798649775.6750832,
+    "ast_hash": "3a9f0773ab1a12aed95867a74e3013a7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/214.png": {
+    "mtime": 1798639667.9371638,
+    "seen": 1798649775.6750848,
+    "ast_hash": "575b263e342bb1f6cbfaebd5a9243478",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/215.png": {
+    "mtime": 1798639667.9372315,
+    "seen": 1798649775.6750863,
+    "ast_hash": "67a8aa2d01d4340aebc1b53be08db923",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/216.png": {
+    "mtime": 1798639667.9372985,
+    "seen": 1798649775.6750882,
+    "ast_hash": "46b39413d880db119581eb2abbc65972",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/217.png": {
+    "mtime": 1798639667.937366,
+    "seen": 1798649775.67509,
+    "ast_hash": "dcb55620676841f06dbd89e8cf6a0cfb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/218.png": {
+    "mtime": 1798639667.9374373,
+    "seen": 1798649775.6750915,
+    "ast_hash": "3dd8f98f6f82258b6dd293cf81ef9a7a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/219.png": {
+    "mtime": 1798639667.9375055,
+    "seen": 1798649775.675093,
+    "ast_hash": "385767f361ac23ff6c6f329bfa2c8d98",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/220.png": {
+    "mtime": 1798639667.9375722,
+    "seen": 1798649775.675095,
+    "ast_hash": "141789ae06f1653198c4f1ad64be0564",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/221.png": {
+    "mtime": 1798639667.9376426,
+    "seen": 1798649775.6750965,
+    "ast_hash": "b8f119028d006661906b72c083efcfca",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/222.png": {
+    "mtime": 1798639667.937711,
+    "seen": 1798649775.6750987,
+    "ast_hash": "64fdf2a0d9ee1d7827c73434985ad13b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/223.png": {
+    "mtime": 1798639667.9377775,
+    "seen": 1798649775.6750998,
+    "ast_hash": "360cb755999cedd718081b3e98816d5e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/224.png": {
+    "mtime": 1798639667.937844,
+    "seen": 1798649775.6751018,
+    "ast_hash": "ff961075dea73c6ca1af91e7b857d101",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/225.png": {
+    "mtime": 1798639667.937913,
+    "seen": 1798649775.6751032,
+    "ast_hash": "44884f4fb599072018cd59646d3ac65a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/226.png": {
+    "mtime": 1798639667.9379802,
+    "seen": 1798649775.6751049,
+    "ast_hash": "b80ac5b666088d437f7b282fbddc5208",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/227.png": {
+    "mtime": 1798639667.9380496,
+    "seen": 1798649775.6751068,
+    "ast_hash": "04e24e55b1bd57bca24c8ff762375620",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/228.png": {
+    "mtime": 1798639667.9381158,
+    "seen": 1798649775.6751087,
+    "ast_hash": "2be406b6005e762c489c7194a1f340d6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/229.png": {
+    "mtime": 1798639667.9381826,
+    "seen": 1798649775.6751103,
+    "ast_hash": "86696592663359f1f66d27f7db262873",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/230.png": {
+    "mtime": 1798639667.938252,
+    "seen": 1798649775.6751125,
+    "ast_hash": "44b21d4cc84496d6423aabfacb712134",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/231.png": {
+    "mtime": 1798639667.938319,
+    "seen": 1798649775.6751142,
+    "ast_hash": "ed1f49ebccca4c647f2e7d19c22d7421",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/232.png": {
+    "mtime": 1798639667.9383857,
+    "seen": 1798649775.675116,
+    "ast_hash": "3e7b30a459e69bf0398410dab63b2850",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/233.png": {
+    "mtime": 1798639667.9384627,
+    "seen": 1798649775.6751175,
+    "ast_hash": "7be38b734f202a78b1069e59349dbcc2",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/234.png": {
+    "mtime": 1798639667.9385304,
+    "seen": 1798649775.6751196,
+    "ast_hash": "3027395b743b86efa012f64d41e18231",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/235.png": {
+    "mtime": 1798639667.9386017,
+    "seen": 1798649775.6751223,
+    "ast_hash": "50c8741d8827f9a04f7741ba54c7ef84",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/236.png": {
+    "mtime": 1798639667.9386685,
+    "seen": 1798649775.6751237,
+    "ast_hash": "8f3926fe56330d3c7e4327bb45662f87",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/237.png": {
+    "mtime": 1798639667.9387367,
+    "seen": 1798649775.6751254,
+    "ast_hash": "a0d43afaa316b645f67b77d24231f601",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/238.png": {
+    "mtime": 1798639667.9388053,
+    "seen": 1798649775.675127,
+    "ast_hash": "7cc53f20565e750092f67ac2c49f3565",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/239.png": {
+    "mtime": 1798639667.9388723,
+    "seen": 1798649775.6751294,
+    "ast_hash": "6577ac1dbb978d233aeeba73a4b3cc48",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/240.png": {
+    "mtime": 1798639667.9389422,
+    "seen": 1798649775.6751306,
+    "ast_hash": "7e232d75a48e3f6630adbc5379dfd106",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/241.png": {
+    "mtime": 1798639667.93901,
+    "seen": 1798649775.6751325,
+    "ast_hash": "67f6a2fe5169d3271cf1acb67858fafc",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/242.png": {
+    "mtime": 1798639667.9390812,
+    "seen": 1798649775.6751342,
+    "ast_hash": "e9d7d75b41da265a2b31c67a30d2fcce",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/243.png": {
+    "mtime": 1798639667.9391513,
+    "seen": 1798649775.675136,
+    "ast_hash": "f9d8d01f2415f835b5c11e3e0c94675d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/244.png": {
+    "mtime": 1798639667.9392133,
+    "seen": 1798649775.6751382,
+    "ast_hash": "f907c661ecd66436f13c8143ebec4434",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/245.png": {
+    "mtime": 1798639667.9392672,
+    "seen": 1798649775.67514,
+    "ast_hash": "12833d6b52890bddf5e58f883b4432fd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/246.png": {
+    "mtime": 1798639667.93932,
+    "seen": 1798649775.6751416,
+    "ast_hash": "2e3507c0c0361d510dfb750d37985b35",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/247.png": {
+    "mtime": 1798639667.939374,
+    "seen": 1798649775.675143,
+    "ast_hash": "1a2ac8d2f67e8971a9e751860b55b6e1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/248.png": {
+    "mtime": 1798639667.9394324,
+    "seen": 1798649775.6751442,
+    "ast_hash": "6e687d730462dd87bd7fa26e462537c9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/249.png": {
+    "mtime": 1798639667.939486,
+    "seen": 1798649775.675146,
+    "ast_hash": "97be0972ac84d02fcf212019e8a454e7",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/250.png": {
+    "mtime": 1798639667.939543,
+    "seen": 1798649775.6751475,
+    "ast_hash": "a2b84452b2927c215ef6734324ac4fcd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/251.png": {
+    "mtime": 1798639667.939597,
+    "seen": 1798649775.6751487,
+    "ast_hash": "0df1ffcd060f08909cb735aa04026ada",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/252.png": {
+    "mtime": 1798639667.9396486,
+    "seen": 1798649775.6751506,
+    "ast_hash": "7aaf5ad86960af8511cf19c2195c5c62",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/253.png": {
+    "mtime": 1798639667.939701,
+    "seen": 1798649775.6751523,
+    "ast_hash": "6559df935a463ef091fbdbe1991b8843",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/254.png": {
+    "mtime": 1798639667.9397552,
+    "seen": 1798649775.675154,
+    "ast_hash": "6ffc5f607e811d1e58eedabafc665d5e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/255.png": {
+    "mtime": 1798639667.9398067,
+    "seen": 1798649775.6751552,
+    "ast_hash": "cbc3cc0b6b1f420028dbbb61a3128cc9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/256.png": {
+    "mtime": 1798639667.9398596,
+    "seen": 1798649775.675157,
+    "ast_hash": "fb01c02f5f3c007817c9b138e03d27a8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/257.png": {
+    "mtime": 1798639667.9399123,
+    "seen": 1798649775.6751585,
+    "ast_hash": "da8acfdcc6e9eabe5bb2d3de4e5f9879",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/258.png": {
+    "mtime": 1798639667.939966,
+    "seen": 1798649775.6751604,
+    "ast_hash": "5505eb058989e3e51a47e09252294a09",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/259.png": {
+    "mtime": 1798639667.9400218,
+    "seen": 1798649775.6751618,
+    "ast_hash": "df265e46b994bdaacc3442e8f3e9b07b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/260.png": {
+    "mtime": 1798639667.940076,
+    "seen": 1798649775.6751635,
+    "ast_hash": "ac020666f5acf6c0d08185040c7c51ce",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/261.png": {
+    "mtime": 1798639667.94013,
+    "seen": 1798649775.675165,
+    "ast_hash": "a72fdd88e43299187f0349c444b1f061",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/262.png": {
+    "mtime": 1798639667.9401896,
+    "seen": 1798649775.6751666,
+    "ast_hash": "f88ecbdf0f9bb7da92563a11948510d8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/263.png": {
+    "mtime": 1798639667.940244,
+    "seen": 1798649775.675168,
+    "ast_hash": "c891fbcf8d74c7ce54df3e9a87146a7a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/264.png": {
+    "mtime": 1798639667.9402986,
+    "seen": 1798649775.6751692,
+    "ast_hash": "0b4429d2e16c8e34b9a1fb23d1caccb8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/265.png": {
+    "mtime": 1798639667.940353,
+    "seen": 1798649775.6751711,
+    "ast_hash": "25cb0bf42aeaad4ecc26227935569cab",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/266.png": {
+    "mtime": 1798639667.940409,
+    "seen": 1798649775.6751726,
+    "ast_hash": "bb32d7dc6c2882cf81a4e3bffd67b8aa",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/267.png": {
+    "mtime": 1798639667.9404767,
+    "seen": 1798649775.6751742,
+    "ast_hash": "ec9cd9c511772bd5a999cf6136cc341a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/268.png": {
+    "mtime": 1798639667.9405332,
+    "seen": 1798649775.675176,
+    "ast_hash": "f0ec7b03e66d258bee206e8d4db78971",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/269.png": {
+    "mtime": 1798639667.9405887,
+    "seen": 1798649775.6751776,
+    "ast_hash": "1e39769df6437f168eac5f649b0ac639",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/270.png": {
+    "mtime": 1798639667.9406438,
+    "seen": 1798649775.6751788,
+    "ast_hash": "10d01476e4e667c66c96af6726ff5437",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/271.png": {
+    "mtime": 1798639667.9406998,
+    "seen": 1798649775.6751802,
+    "ast_hash": "8227412b57809bc1f98c58f474e4d6b2",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/272.png": {
+    "mtime": 1798639667.9407566,
+    "seen": 1798649775.6751819,
+    "ast_hash": "ea847475bc59fc1ded38cfa464104173",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/273.png": {
+    "mtime": 1798639667.9408083,
+    "seen": 1798649775.675183,
+    "ast_hash": "daa4f06b13bfeaa6f7a41d346ac8499f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/274.png": {
+    "mtime": 1798639667.9408648,
+    "seen": 1798649775.6751854,
+    "ast_hash": "537f399a354831d7ec4b0a4831d5b494",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/275.png": {
+    "mtime": 1798639667.9409204,
+    "seen": 1798649775.6751869,
+    "ast_hash": "a70260f35d2f3d3d4f5850b64c479de1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/276.png": {
+    "mtime": 1798639667.9409738,
+    "seen": 1798649775.6751888,
+    "ast_hash": "d8c72a078cc5aee8d819ca6f827e43e9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/277.png": {
+    "mtime": 1798639667.9410305,
+    "seen": 1798649775.67519,
+    "ast_hash": "0dde47ce726554dd13e4b9eb96bbfff8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/278.png": {
+    "mtime": 1798639667.941089,
+    "seen": 1798649775.675191,
+    "ast_hash": "3463d113e8042476d29472be2d0fdd9a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/279.png": {
+    "mtime": 1798639667.9411461,
+    "seen": 1798649775.6751926,
+    "ast_hash": "5035e21b087ab72abc9672e6fe88d94d",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/280.png": {
+    "mtime": 1798639667.9412014,
+    "seen": 1798649775.675194,
+    "ast_hash": "1bd5b9ca1ade7fbd1411a4c5f9020780",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/281.png": {
+    "mtime": 1798639667.9412584,
+    "seen": 1798649775.6751957,
+    "ast_hash": "e0526c40f92efd70b81ab54aa88cedc4",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/282.png": {
+    "mtime": 1798639667.9413118,
+    "seen": 1798649775.6751974,
+    "ast_hash": "b0db5667223fa312d6475ea39bc83b66",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/283.png": {
+    "mtime": 1798639667.9413705,
+    "seen": 1798649775.675199,
+    "ast_hash": "845d489de709c93ec6dfeba37c084fad",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/284.png": {
+    "mtime": 1798639667.9414334,
+    "seen": 1798649775.6752002,
+    "ast_hash": "5249a959c57769d9f33455bd63dc9aed",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/285.png": {
+    "mtime": 1798639667.9414887,
+    "seen": 1798649775.6752012,
+    "ast_hash": "e006e31e9d002c6fd0a5b11791ad5953",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/286.png": {
+    "mtime": 1798639667.9415534,
+    "seen": 1798649775.6752028,
+    "ast_hash": "663f1fe254d99665457fd62cf05c8e03",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/287.png": {
+    "mtime": 1798639667.941615,
+    "seen": 1798649775.6752043,
+    "ast_hash": "348f4ef4fbb82194adda2621927870bd",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/288.png": {
+    "mtime": 1798639667.9416687,
+    "seen": 1798649775.675206,
+    "ast_hash": "724158a8b8814b7fc83e4ad54d4f64c6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/289.png": {
+    "mtime": 1798639667.9417229,
+    "seen": 1798649775.6752074,
+    "ast_hash": "d7271ccadc7b6adabb697be845c7134c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/290.png": {
+    "mtime": 1798639667.9417818,
+    "seen": 1798649775.6752093,
+    "ast_hash": "a0aca015e931b223efc8b18576e04335",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/291.png": {
+    "mtime": 1798639667.9418428,
+    "seen": 1798649775.6752105,
+    "ast_hash": "b101fd8a2e4bd66a1c650f3b8c7954c8",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/292.png": {
+    "mtime": 1798639667.941914,
+    "seen": 1798649775.6752124,
+    "ast_hash": "2863d80b7c0257e5cbefb8424eab6eec",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/293.png": {
+    "mtime": 1798639667.9419737,
+    "seen": 1798649775.6752143,
+    "ast_hash": "895f147bc685990d1bf245d20921266c",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/294.png": {
+    "mtime": 1798639667.9420283,
+    "seen": 1798649775.675216,
+    "ast_hash": "d6ff27a138176410d74c443d0b7b65bb",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/295.png": {
+    "mtime": 1798639667.942094,
+    "seen": 1798649775.6752176,
+    "ast_hash": "b7cddf979607a77388d67fe0c63dd381",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/296.png": {
+    "mtime": 1798639667.9421668,
+    "seen": 1798649775.675219,
+    "ast_hash": "78d39e727a49786f87a0f60608f1fad6",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/297.png": {
+    "mtime": 1798639667.9422374,
+    "seen": 1798649775.6752205,
+    "ast_hash": "a41db41adaaf228c6ccc80b29dd8ec3a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/298.png": {
+    "mtime": 1798639667.9423075,
+    "seen": 1798649775.675222,
+    "ast_hash": "fb91191cbebe4978827767fc474084e1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/299.png": {
+    "mtime": 1798639667.9423783,
+    "seen": 1798649775.6752234,
+    "ast_hash": "c91581a48aac84aac0d3bb086ab648a0",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/300.png": {
+    "mtime": 1798639667.9424553,
+    "seen": 1798649775.6752248,
+    "ast_hash": "abfbac4782c761ee6070e0d26c527024",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/301.png": {
+    "mtime": 1798639667.942523,
+    "seen": 1798649775.6752262,
+    "ast_hash": "bef3abc34a604e3956a2e2696acf521f",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/302.png": {
+    "mtime": 1798639667.942588,
+    "seen": 1798649775.6752274,
+    "ast_hash": "3bf28b8a37953fe027ee37d1fc8d0e9b",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/303.png": {
+    "mtime": 1798639667.9426408,
+    "seen": 1798649775.6752295,
+    "ast_hash": "fb571c002d04c6b402e2b6ccd51d8f12",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/304.png": {
+    "mtime": 1798639667.9426944,
+    "seen": 1798649775.6752315,
+    "ast_hash": "d3d5edd2d1dd4cb1bab1ad50e65b307a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/305.png": {
+    "mtime": 1798639667.9427476,
+    "seen": 1798649775.6752334,
+    "ast_hash": "7632bd187bcbb420ddb2c8e27d6e655a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/306.png": {
+    "mtime": 1798639667.942802,
+    "seen": 1798649775.6752348,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/307.png": {
+    "mtime": 1798639667.942864,
+    "seen": 1798649775.6752367,
+    "ast_hash": "d7f2f4bc564b377ff782f794a37a8738",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/308.png": {
+    "mtime": 1798639667.9429247,
+    "seen": 1798649775.6752384,
+    "ast_hash": "911ac84bf1bf5c2bdf5748e2159979be",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/309.png": {
+    "mtime": 1798639667.942978,
+    "seen": 1798649775.67524,
+    "ast_hash": "adafc2e740d18e30919dad530d668fd1",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/310.png": {
+    "mtime": 1798639667.9430342,
+    "seen": 1798649775.6752415,
+    "ast_hash": "f4ba52257db724df3f8d41f20d9ceaa4",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/311.png": {
+    "mtime": 1798639667.9430888,
+    "seen": 1798649775.6752427,
+    "ast_hash": "d29fa28a02290fdc6ddbeae2d65c8db2",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/312.png": {
+    "mtime": 1798639667.9431405,
+    "seen": 1798649775.6752443,
+    "ast_hash": "47ce25be742945fa2972a71b1f2defd9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/313.png": {
+    "mtime": 1798639667.9431932,
+    "seen": 1798649775.6752458,
+    "ast_hash": "eddbb9d51eb826201042d985926274b9",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/314.png": {
+    "mtime": 1798639667.9432466,
+    "seen": 1798649775.6752474,
+    "ast_hash": "2ce50cda85908be1ccb8ba2c24c8b267",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/315.png": {
+    "mtime": 1798639667.9433002,
+    "seen": 1798649775.6752486,
+    "ast_hash": "d705ec14758341b6ad3f4cbd436584ab",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/316.png": {
+    "mtime": 1798639667.943354,
+    "seen": 1798649775.6752505,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/317.png": {
+    "mtime": 1798639667.9434104,
+    "seen": 1798649775.675252,
+    "ast_hash": "080b4eb33903bee0014697b14fbc257a",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/318.png": {
+    "mtime": 1798639667.9434748,
+    "seen": 1798649775.6752534,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/319.png": {
+    "mtime": 1798639667.943529,
+    "seen": 1798649775.6752555,
+    "ast_hash": "223ba6f48c548d1bd783cfabd675a5fa",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/320.png": {
+    "mtime": 1798639667.9435828,
+    "seen": 1798649775.6752572,
+    "ast_hash": "6b3c03bdc544117804621008a11c877e",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/321.png": {
+    "mtime": 1798639667.9436357,
+    "seen": 1798649775.6752586,
+    "ast_hash": "3460816510532e60f868efea31e0d346",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/322.png": {
+    "mtime": 1798639667.943697,
+    "seen": 1798649775.6752598,
+    "ast_hash": "cdd12db29f319f86b39556b26169c471",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/323.png": {
+    "mtime": 1798639667.9437585,
+    "seen": 1798649775.6752615,
+    "ast_hash": "f37c826298ef803f4e65ec8413cb9b23",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/324.png": {
+    "mtime": 1798639667.9438112,
+    "seen": 1798649775.6752636,
+    "ast_hash": "1c4f04d7de99d69f7b0de45ad6036992",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/pecas_selada/325.png": {
+    "mtime": 1798639667.9438658,
+    "seen": 1798649775.6752653,
+    "ast_hash": "d5266e7ca0d9ea69647d7d537b16c902",
+    "semantic_hash": ""
+  },
+  "images/world/mina_lago/saco.png": {
+    "mtime": 1798639667.9438949,
+    "seen": 1798649775.675267,
+    "ast_hash": "12b269e0ef3f430676e59a75a25c8457",
     "semantic_hash": ""
   }
 }

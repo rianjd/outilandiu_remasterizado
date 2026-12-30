@@ -6,6 +6,7 @@
   "seed": 7,
   "sea_level": 0.03,
   "mine": {"_doc": "canto (px do mundo) do recorte da mina velha, na nascente do rio de Brasa", "origin": [42234, 16964]},
+  "minas_depois": ["mina_lago"],
   "map_version": 2,
   "old_maps": {
     "1": {"size": [2048, 1600], "places": {

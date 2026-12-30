@@ -324,7 +324,7 @@ func _mina() -> void:
 	await _go(nav.nearest_free(mina + Vector2(0, 40)))
 	var opened := await _use("portao_mina")
 	_check("mina 5: portão forçado", opened and MineSite.can_enter())
-	_check("mina 6: entra na mina", await _enter(MineInterior.BID) and world.interior is MineInterior)
+	_check("mina 6: entra na mina", await _enter("mina_velha") and world.interior is MineInterior)
 	await _wait(func(): return get_tree().get_nodes_in_group("enemies").size() > 0, 3.0)
 	var foes := get_tree().get_nodes_in_group("enemies").size()
 	# os guardas andam na planta: cada um chega perto do jogador, sem entrar na parede

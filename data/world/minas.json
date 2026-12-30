@@ -1,0 +1,11 @@
+{
+	"_doc": "As minas do mundo: a arte por fora (MineSite), o interior (MineInterior, MineLaje) e as marcas de world_flags que cada uma lê. A primeira é a que responde quando não se diz qual. rio_sujo: a fala do rio manchado vale na vila dela. filete/mancha: arquivos em 'mundo'; cinza: cor da mancha no shader (0 sujeira, 1 pó).",
+	"minas": [
+		{"id": "mina_velha", "no": "mina", "mundo": "res://images/world/mina/", "interior": "res://images/interior/mina_",
+		 "selada": "mina_velha_selada", "aberta": "mina_portao_aberto", "tocha": "mina_tocha_pega", "toque": "interact:monolito_fluxo",
+		 "mancha": "mancha_rio.png", "filete": "mina_mancha.png", "cinza": 0.0, "rio_sujo": true},
+		{"id": "mina_lago", "no": "mina_lago", "mundo": "res://images/world/mina_lago/", "interior": "res://images/interior/mina_lago_",
+		 "selada": "lago_mina_fechada", "aberta": "lago_portao_aberto", "tocha": "lago_tocha_pega", "toque": "interact:totem_lago",
+		 "mancha": "mancha_lago.png", "cinza": 1.0}
+	]
+}

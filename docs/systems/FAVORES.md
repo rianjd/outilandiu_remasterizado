@@ -15,6 +15,9 @@ talk/manual com ator, ou tópico com pessoa marcada que leva a `goto`/`complete_
 Some em conversa, luta, sono, dentro de casa, além de 260 px e desligada em Opções. Não grava nada: o pedido
 aberto pela fala entra no `PlayerLog` "favor" como o outro, e a vila reage igual.
 
+Nas falas: `Marcas.anda` põe o "!" pequeno na frente da opção que traz algo novo a uma missão ativa (passo, conta, fato
+que falta ou "Sabe onde está X?" de quem o passo manda procurar). Essa pergunta não gasta paciência, e o nome citado no diário vale em toda vila que tenha ator da missão.
+
 ## Ritmo
 Um chamando por vez e um aceito por vez; um por dia de jogo. Não vem com luta, conversa, interior, legenda,
 carga na rua, criatura ou ponto de outra missão por perto. Não pedem com reputação ruim ou crime na vila, nem

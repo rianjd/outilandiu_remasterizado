@@ -72,6 +72,7 @@ const float T_FLOAT = 11.0;       // rgb = o que boia na beira, a = quanto cobre
 // mancha da mina velha (tools/world/mina_site.py): máscara num retângulo do mundo
 uniform sampler2D stain_mask : filter_linear, repeat_disable;
 uniform vec4 stain_rect = vec4(0.0, 0.0, 1.0, 1.0);   // x, y, largura, altura (px)
+uniform float stain_cinza = 0.0;                       // 0 = sujeira escura (rio de Brasa) .. 1 = pó cinza (lago de Tharion)
 uniform float stain_amount = 0.0;                      // 0 = rio limpo .. 1 = mancha cheia
 uniform bool has_biome = false;
 uniform int b_grass = 1;
@@ -625,7 +626,8 @@ vec3 stain(vec3 c, vec2 p) {
 	if (lv <= 0.0) {
 		return c;
 	}
-	return c * (1.0 - 0.13 * lv) * vec3(0.92, 0.95, 1.0);
+	vec3 po = mix(c, vec3(dot(c, vec3(0.3, 0.55, 0.15))) * 0.55 + vec3(0.285, 0.305, 0.30), 0.27 * lv);
+	return mix(c * (1.0 - 0.13 * lv) * vec3(0.92, 0.95, 1.0), po, stain_cinza);
 }
 
 vec3 ground_color(vec3 c, vec2 world_px) {

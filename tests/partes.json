@@ -6,6 +6,7 @@
       "pico_mb": 3500
     },
     "marcas": {"cena": "Marcas", "pico_mb": 3500},
+    "mina-lago": {"cena": "MinaLago", "pico_mb": 3500},
     "favores": {
       "cena": "Favores",
       "pico_mb": 3500

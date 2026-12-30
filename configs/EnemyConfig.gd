@@ -20,7 +20,7 @@ static var _sorteio := RandomNumberGenerator.new()   # à parte: o nível não m
 static func regra_nivel() -> Dictionary:
 	return dados().combate.nivel
 
-static var _centros := PackedVector2Array()   # cidades onde se nasce (nascimentos.json)
+static var _centros := PackedVector2Array()   # cidades onde se nasce (nascimentos.json) e as "mansos" do dado (a capital, onde os começos se juntam)
 static var _estrada := PackedVector2Array()   # pontos das estradas principais
 
 static func _marcos() -> void:
@@ -29,6 +29,8 @@ static func _marcos() -> void:
 	for modo in VillageConfig.modos().values():
 		for l in modo.get("nascimentos", []):
 			vilas[l.lugar] = true
+	for v in regra_nivel().lugar.get("mansos", []):
+		vilas[v] = true
 	for v in vilas:
 		if m.get("villages", {}).has(v):
 			var c: Array = m.villages[v].center

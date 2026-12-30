@@ -1,0 +1,6285 @@
+{
+ "id": "mina_do_lago",
+ "title": "O que o lago bebe",
+ "tipo": "capitulo",
+ "summary": "Uma luz azul no morro do lago de Tharion, e a água que a capital bebe amanhece estranha. Quem viu é gente que a cidade não escuta. Quem sobe lá de noite, e a mando de quem?",
+ "actors": {
+  "guarda": {
+   "npc": "tharion_guard_0030_maga",
+   "label": "Maga"
+  },
+  "lavrador": {
+   "npc": "tharion_villager_0053_ala",
+   "label": "Ala"
+  },
+  "pescador": {
+   "npc": "tharion_villager_0055_delo",
+   "label": "Delo"
+  },
+  "curandeiro": {
+   "npc": "tharion_healer_0018_koa",
+   "label": "Koa"
+  },
+  "lider": {
+   "npc": "tharion_innkeeper_0001_nai",
+   "label": "Nai"
+  },
+  "mapa": {
+   "npc": "tharion_villager_0089_marnik",
+   "label": "Marnik"
+  },
+  "pirata": {
+   "npc": "tharion_merchant_0021_lona",
+   "label": "Lona"
+  },
+  "mercador": {
+   "npc": "visit_baltar",
+   "label": "Baltar"
+  },
+  "contrabandista": {
+   "npc": "visit_baltar",
+   "label": "Baltar"
+  },
+  "rapaz": {
+   "npc": "visit_rapaz_capa",
+   "label": "Rapaz de capa"
+  },
+  "principe": {
+   "npc": "visit_teodoro",
+   "label": "Teodoro"
+  },
+  "rainha": {
+   "npc": "visit_isaura",
+   "label": "Rainha Isaura"
+  }
+ },
+ "vars": {
+  "suspeita": 0,
+  "prova": 0
+ },
+ "chamada": {
+  "fato": "lago_luz",
+  "vila": "tharion",
+  "tipo": "misterio",
+  "sobre": [
+   "mina"
+  ],
+  "onde": [
+   {
+    "place": "mina"
+   }
+  ],
+  "falas": [
+   {
+    "quem": {
+     "npc_id": [
+      "tharion_villager_0053_ala"
+     ]
+    },
+    "topico": "q_lago_rumor"
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "tharion_guard_0030_maga"
+     ]
+    },
+    "topico": "q_lago_chamada"
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "tharion_villager_0055_delo"
+     ]
+    },
+    "puxa": "Ferve antes. Não me pergunte por quê, pergunta pra quem olha de cima."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "tharion_healer_0018_koa"
+     ]
+    },
+    "puxa": "Mais um jarro do lago? Devolve. Busca no poço."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "tharion_innkeeper_0001_nai"
+     ]
+    },
+    "puxa": "Se quer água, hoje sai mais caro que cerveja. Vem de poço."
+   },
+   {
+    "quem": {
+     "role": [
+      "guard"
+     ]
+    },
+    "puxa": "Luz no lago? Não recebi ordem de ver."
+   },
+   {
+    "quem": {
+     "role": [
+      "merchant"
+     ]
+    },
+    "puxa": "Vendi mais filtro de pano este mês que no ano inteiro."
+   },
+   {
+    "quem": {
+     "role": [
+      "blacksmith"
+     ]
+    },
+    "puxa": "Água do lago anda manchando a têmpera. Nunca manchou."
+   },
+   {
+    "quem": {
+     "role": [
+      "healer"
+     ]
+    },
+    "puxa": "Se é dor de barriga, entra na fila. É comprida e é toda da margem."
+   },
+   {
+    "puxa": "Aqui não se fala do lago. Muito menos com quem chegou ontem."
+   }
+  ]
+ },
+ "start_node": "ouvir_ala",
+ "fail_node": "lago_tarde",
+ "can_abandon": false,
+ "passos": {
+  "lago_portao_aberto": "combate_lago",
+  "lago_tocha_pega": "combate_lago",
+  "lago_selo_visto": "combate_lago"
+ },
+ "triggers": [
+  {
+   "reach": {
+    "at": "tharion",
+    "off": [
+     4330,
+     -500
+    ],
+    "radius": 200
+   },
+   "node": "lago_achado",
+   "unknown": true
+  }
+ ],
+ "places": {
+  "mina": {
+   "at": "tharion",
+   "off": [
+    4330,
+    -540
+   ]
+  },
+  "lago": {
+   "at": "tharion",
+   "off": [
+    2760,
+    140
+   ]
+  },
+  "corrego": {
+   "at": "tharion",
+   "off": [
+    3928,
+    -331
+   ]
+  },
+  "praca": {
+   "at": "tharion",
+   "off": [
+    0,
+    56
+   ]
+  }
+ },
+ "facts": [
+  {
+   "id": "lago_carrinho",
+   "title": "Um carrinho sem lanterna",
+   "text": "Um homem puxa carga no morro de noite e para para contar os sacos."
+  },
+  {
+   "id": "lago_mancha",
+   "title": "A mancha no lago",
+   "text": "O risco escuro desce o córrego e some de manhã."
+  },
+  {
+   "id": "lago_peixe",
+   "title": "Peixe de olho azul",
+   "text": "O lago anda dando peixe de olho azul."
+  },
+  {
+   "id": "lago_dias",
+   "title": "Quarta e sábado",
+   "text": "A água turva sempre depois de quarta e de sábado."
+  },
+  {
+   "id": "lago_baltar_peixe",
+   "title": "Peixe comprado",
+   "text": "Alguém dos armazéns compra os peixes de olho azul e pede silêncio."
+  },
+  {
+   "id": "lago_febre",
+   "title": "Febre na beira",
+   "text": "Crianças da margem de baixo têm febre e língua cinzenta."
+  },
+  {
+   "id": "lago_paninho",
+   "title": "O paninho cinza",
+   "text": "Do quarto da rainha saem panos manchados de cinza."
+  },
+  {
+   "id": "lago_po",
+   "title": "O pó cinza",
+   "text": "O pó levanta doente por uma tarde e, na água, derruba criança."
+  },
+  {
+   "id": "lago_pao",
+   "title": "Pão pra oito",
+   "text": "Baltar mora só e leva pão para oito."
+  },
+  {
+   "id": "lago_mapa_velho",
+   "title": "O desenho do avô",
+   "text": "Baltar pagou o dobro pelo desenho antigo da mina."
+  },
+  {
+   "id": "lago_laje_mapa",
+   "title": "Riscada duas vezes",
+   "text": "No desenho antigo, a laje do fundo está riscada duas vezes."
+  },
+  {
+   "id": "lago_desconversou",
+   "title": "Baltar desconversou",
+   "text": "Baltar não quis falar do morro."
+  },
+  {
+   "id": "lago_fiapo",
+   "title": "Fiapos no córrego",
+   "text": "Há fiapos de saco no córrego que desce do morro."
+  },
+  {
+   "id": "leu_bilhete_lago",
+   "title": "O bilhete",
+   "text": "Um bilhete manda B. levar a carga antes das nove."
+  },
+  {
+   "id": "leu_agenda_baltar",
+   "title": "O inventário",
+   "text": "Baltar anotou a carga e um aviso respondido com \"continue\"."
+  },
+  {
+   "id": "lago_acordo",
+   "title": "A carroceira",
+   "text": "Baltar paga uma carroceira para levar os sacos."
+  },
+  {
+   "id": "lago_ordem_rapaz",
+   "title": "Quem manda em Baltar",
+   "text": "Um rapaz de capa dá ordens a Baltar."
+  },
+  {
+   "id": "viu_luz_lago",
+   "title": "Vi a luz",
+   "text": "A luz sai de dentro do morro."
+  },
+  {
+   "id": "viu_rastro_lago",
+   "title": "Rastro no morro",
+   "text": "Há marcas de roda no morro."
+  },
+  {
+   "id": "lago_selo",
+   "title": "O selo real",
+   "text": "As ordens da mina têm o selo da coroa."
+  },
+  {
+   "id": "lago_selo_contado",
+   "title": "Contei do selo",
+   "text": "Maga sabe do selo."
+  },
+  {
+   "id": "lago_rei_bebeu",
+   "title": "O jarro do velho rei",
+   "text": "O velho rei tomou o pó e mandou não darem mais."
+  },
+  {
+   "id": "lago_totem",
+   "title": "O totem",
+   "text": "A pedra diz que o pó segura o corpo e não cura."
+  },
+  {
+   "id": "mina_lago_sombra",
+   "title": "O que corre embaixo",
+   "text": "A laje rachada solta o pó que mantém a rainha e suja o lago.",
+   "map": {
+    "at": "tharion",
+    "off": [
+     4330,
+     -540
+    ]
+   }
+  },
+  {
+   "id": "lago_baltar_confessa",
+   "title": "Baltar quase disse",
+   "text": "Baltar obedece à casa real."
+  },
+  {
+   "id": "lago_rainha_nao_sabe",
+   "title": "Ela não sabe",
+   "text": "A rainha não sabe de onde vem o remédio."
+  },
+  {
+   "id": "lago_teo_deixou",
+   "title": "Ele deixou",
+   "text": "O príncipe não mandou impedir."
+  }
+ ],
+ "nodes": {
+  "lago_achado": {
+   "title": "A porta no morro",
+   "text": "No morro ao lado do lago há uma porta de pedra emperrada, com roda e bota novas na lama. O córrego que passa ali cai direto na água que Tharion bebe.",
+   "done_text": "Achei a porta no morro do lago.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "porta_entrada_lago",
+      "label": "Examinar a porta e as marcas",
+      "think": "Bota e roda, de ontem. Alguém usa isto e não quer que se saiba.",
+      "place": "mina",
+      "time": 0.8
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "descobrir",
+     "type": "manual",
+     "text": "Perguntar na cidade sobre este morro",
+     "optional": true
+    },
+    {
+     "id": "porta",
+     "type": "interact",
+     "text": "Examinar a porta e as marcas",
+     "optional": true,
+     "target": "porta_entrada_lago"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "mina_do_lago": [
+        "porta"
+       ]
+      }
+     },
+     "to": "investigar_lago"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Marca nova em porta velha. Posso olhar de perto, ou perguntar à Maga, no portão.",
+     "onde": [
+      {
+       "place": "mina"
+      },
+      {
+       "actor": "guarda"
+      }
+     ]
+    }
+   ]
+  },
+  "ouvir_ala": {
+   "title": "A luz sobre o lago",
+   "text": "Uma vultari, a Ala, viu do alto uma luz no morro do lago e um risco escuro descendo até a água. Na capital ninguém quis ouvir.",
+   "done_text": "Fui ver o lago e o morro com meus olhos.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "margem_lago",
+      "label": "Examinar a margem",
+      "think": "Peixe boiando, olho azul aberto. Lama cinza na borda. Alguma coisa rosnou nos juncos.",
+      "place": "lago",
+      "time": 1.0,
+      "effects": {
+       "add": {
+        "suspeita": 1
+       },
+       "spawn_enemy": [
+        {
+         "enemy": "wolf",
+         "qty": 2,
+         "spread": 50,
+         "tag": "bichos_lago",
+         "place": "lago"
+        }
+       ]
+      }
+     },
+     {
+      "id": "corrego_lago",
+      "label": "Seguir o córrego acima",
+      "think": "Fiapos de saco presos nas pedras, um fio escuro por dentro da água clara. Sobe direto pro morro.",
+      "place": "corrego",
+      "time": 1.0,
+      "effects": {
+       "learn": "lago_fiapo",
+       "add": {
+        "suspeita": 1
+       }
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "mina",
+     "type": "reach",
+     "text": "Ver o morro do lago {dir:mina}",
+     "optional": true,
+     "place": "mina",
+     "radius": 170,
+     "show": true
+    },
+    {
+     "id": "margem",
+     "type": "interact",
+     "text": "Examinar a margem do lago",
+     "optional": true,
+     "target": "margem_lago"
+    },
+    {
+     "id": "corrego",
+     "type": "interact",
+     "text": "Seguir o córrego até o morro",
+     "optional": true,
+     "target": "corrego_lago"
+    },
+    {
+     "id": "ala",
+     "type": "talk",
+     "text": "A Ala me contou o que viu do alto",
+     "optional": true,
+     "actor": "lavrador",
+     "topic": "q_lago_ala_conta"
+    },
+    {
+     "id": "baltar",
+     "type": "talk",
+     "text": "Baltar desconversou sobre o morro",
+     "optional": true,
+     "actor": "mercador",
+     "topic": "q_lago_baltar_mina"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "mina_do_lago": [
+        "mina"
+       ]
+      }
+     },
+     "to": "investigar_lago"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "mina_do_lago": [
+        "corrego"
+       ]
+      }
+     },
+     "to": "investigar_lago"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "obj_not_done": [
+       "ala"
+      ],
+      "not_knows": [
+       "lago_carrinho"
+      ]
+     },
+     "text": "Quem viu foi a Ala. Os guardas chamam a casa dela de poleiro; é fácil de achar."
+    },
+    {
+     "when": {
+      "obj_not_done": [
+       "margem"
+      ]
+     },
+     "text": "A mancha cai no lago. Na margem deve sobrar alguma coisa."
+    },
+    {
+     "when": {},
+     "text": "Falta subir. O córrego leva direto ao morro, a leste."
+    }
+   ]
+  },
+  "investigar_lago": {
+   "title": "Quem sobe o morro?",
+   "text": "Alguém usa o morro de noite. Posso esperar lá em cima, olhar a porta, procurar papel na entrada, ou entrar no paço, onde fica a mesa de quem cuida das carroças.",
+   "done_text": "Já sei quem anda pelo morro.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "portao_trancado_lago",
+      "label": "Examinar a porta de pedra",
+      "think": "Corrente nova, presa por dentro. Entram aqui e saem por outro lugar.",
+      "place": "mina",
+      "time": 0.8,
+      "effects": {
+       "add": {
+        "suspeita": 1
+       }
+      }
+     },
+     {
+      "id": "bilhete_lago",
+      "kind": "note",
+      "label": "Ler",
+      "title": "Bilhete entre as pedras",
+      "text": "B., a carga antes do sino das nove.\n\nNada pela estrada. A guarda do portão conta rodas.\n\nL. leva o resto. Pague o que ela pedir.\n\nEla piorou de noite.",
+      "fact": "leu_bilhete_lago",
+      "think": "\"B.\" e \"L.\"... E quem é \"ela\"?",
+      "effects": {
+       "add": {
+        "suspeita": 1
+       }
+      },
+      "at": "tharion",
+      "off": [
+       4270,
+       -500
+      ],
+      "icon": "folha_coberta"
+     },
+     {
+      "id": "agenda_baltar",
+      "kind": "note",
+      "label": "Ler",
+      "title": "Caderno de inventário",
+      "text": "Farinha: 212. Feijão: 80. Lenha: conferida.\n\nDepois, na mesma letra, apertado:\n\n\"Quarta: 9. L. quer o dobro.\nSábado: 12. Pão pra oito, lá em cima.\nPeixe do Delo: comprar tudo.\nO lago está cinza na borda. Avisei. Resposta: continue.\"",
+      "fact": "leu_agenda_baltar",
+      "think": "Ele avisou alguém. E alguém mandou continuar.",
+      "effects": {
+       "add": {
+        "suspeita": 2
+       }
+      },
+      "building": "tharion_b01",
+      "icon": "caderno"
+     },
+     {
+      "id": "pao_trilha",
+      "label": "Olhar a trilha",
+      "think": "Casca de pão do forno da cidade, e marca de roda funda. A carga desce pesada.",
+      "place": "mina",
+      "time": 0.8,
+      "effects": {
+       "add": {
+        "suspeita": 1
+       }
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "entender",
+     "type": "var",
+     "text": "Descobrir quem usa o morro",
+     "optional": false,
+     "var": "suspeita",
+     "min": 4,
+     "place": "mina",
+     "pensamentos": [
+      {
+       "when": {},
+       "text": "Ainda não tenho um nome. De noite, lá em cima e sem barulho, eu tenho."
+      }
+     ]
+    },
+    {
+     "id": "ala",
+     "type": "talk",
+     "text": "A Ala me contou o que viu do alto",
+     "optional": true,
+     "actor": "lavrador",
+     "topic": "q_lago_ala_conta"
+    },
+    {
+     "id": "baltar",
+     "type": "talk",
+     "text": "Baltar desconversou sobre o morro",
+     "optional": true,
+     "actor": "mercador",
+     "topic": "q_lago_baltar_mina"
+    },
+    {
+     "id": "portao",
+     "type": "interact",
+     "text": "A porta de pedra tem corrente nova, presa por dentro",
+     "optional": true,
+     "target": "portao_trancado_lago"
+    },
+    {
+     "id": "ler_bilhete",
+     "type": "event",
+     "text": "Li um bilhete nas pedras da entrada",
+     "optional": true,
+     "event": "read_note",
+     "ref": "bilhete_lago"
+    },
+    {
+     "id": "ler_agenda",
+     "type": "event",
+     "text": "Li o caderno de Baltar, no paço",
+     "optional": true,
+     "event": "read_note",
+     "ref": "agenda_baltar"
+    },
+    {
+     "id": "notar_luz",
+     "type": "event",
+     "text": "Vi a luz azul saindo do morro",
+     "optional": true,
+     "event": "noticed",
+     "ref": "luz_lago"
+    },
+    {
+     "id": "ouvir_acordo",
+     "type": "event",
+     "text": "Ouvi Baltar acertando a carga com uma carroceira",
+     "optional": true,
+     "event": "overheard",
+     "ref": "acordo_lago"
+    },
+    {
+     "id": "flagrante",
+     "type": "event",
+     "text": "Baltar me pegou espiando",
+     "optional": true,
+     "event": "spotted",
+     "ref": "contrabandista"
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 240
+     },
+     "to": "lago_tarde"
+    }
+   ],
+   "next": [
+    {
+     "when": {
+      "quest_var_min": {
+       "mina_do_lago.suspeita": 4
+      }
+     },
+     "to": "combate_lago"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "obj_done": [
+       "flagrante"
+      ]
+     },
+     "text": "Ele me viu. Se tem o que esconder, vai se apressar."
+    },
+    {
+     "when": {
+      "obj_done": [
+       "ler_bilhete"
+      ]
+     },
+     "text": "Antes das nove, a carga. Depois das nove eu tenho que estar lá, quieto."
+    },
+    {
+     "when": {
+      "knows": [
+       "lago_desconversou"
+      ]
+     },
+     "text": "O Baltar desconversou. Ele tem mesa no paço, e de noite não fica nela."
+    },
+    {
+     "when": {
+      "obj_done": [
+       "portao"
+      ]
+     },
+     "text": "Corrente por dentro. Volto depois que escurecer."
+    },
+    {
+     "when": {},
+     "text": "As marcas são de ontem. Quem vem não vem de dia."
+    }
+   ]
+  },
+  "combate_lago": {
+   "title": "O que o morro guarda",
+   "text": "Goblins guardam a carga em troca de pão. Preciso entrar e ver o que sai daqui e para onde vai.",
+   "done_text": "Achei as caixas. O selo nelas é o da coroa.",
+   "on_enter": {
+    "spawn_enemy": [
+     {
+      "enemy": "goblin",
+      "qty": 4,
+      "spread": 70,
+      "tag": "goblins_lago",
+      "building": "mina_lago",
+      "spot": "caixas"
+     },
+     {
+      "enemy": "goblin_chief",
+      "qty": 1,
+      "spread": 60,
+      "tag": "chefe_lago",
+      "boss": true,
+      "hp_mult": 4,
+      "dmg_mult": 1.5,
+      "scale": 1.3,
+      "building": "mina_lago",
+      "spot": "caixas"
+     },
+     {
+      "enemy": "goblin",
+      "qty": 2,
+      "spread": 40,
+      "tag": "goblins_curva_lago",
+      "building": "mina_lago",
+      "spot": "curva"
+     },
+     {
+      "enemy": "sapo",
+      "qty": 2,
+      "spread": 30,
+      "tag": "sapos_lago",
+      "building": "mina_lago",
+      "spot": "volta"
+     },
+     {
+      "enemy": "goblin",
+      "qty": 3,
+      "spread": 60,
+      "tag": "goblins_ponte_lago",
+      "building": "mina_lago",
+      "spot": "ponte"
+     },
+     {
+      "enemy": "goblin",
+      "qty": 2,
+      "spread": 40,
+      "tag": "goblins_descida_lago",
+      "building": "mina_lago",
+      "spot": "descida"
+     },
+     {
+      "enemy": "skeleton",
+      "qty": 2,
+      "spread": 30,
+      "tag": "ossadas_lago",
+      "building": "mina_lago",
+      "spot": "canto_no"
+     },
+     {
+      "enemy": "morcego",
+      "qty": 3,
+      "spread": 50,
+      "tag": "morcegos_lago",
+      "building": "mina_lago",
+      "spot": "galeria"
+     },
+     {
+      "enemy": "aranha",
+      "qty": 2,
+      "spread": 40,
+      "tag": "aranhas_lago",
+      "building": "mina_lago",
+      "spot": "poco_oeste"
+     }
+    ],
+    "interact": [
+     {
+      "id": "portao_lago",
+      "place": "mina",
+      "label": "Forçar a porta de pedra",
+      "anim": "chop",
+      "time": 1.4,
+      "toast": "A corrente cede e a pedra range.",
+      "think": "A porta está aberta. Lá dentro, escuro e cheiro de água parada.",
+      "effects": {
+       "world_flag": {
+        "lago_portao_aberto": true
+       }
+      }
+     },
+     {
+      "id": "livro_caixa_lago",
+      "kind": "note",
+      "label": "Revirar as caixas",
+      "title": "Caixas do armazém real",
+      "text": "Sacos de um pó cinza. A marca nas caixas foi raspada, mal: ainda se vê a torre do paço.\n\nNo fundo, um livro-caixa na letra miúda de Baltar:\n\n\"Quarta, 9 sacos. Sábado, 12.\nPeneirado, vai ao paço: uma colher de manhã, outra de noite.\nSacos lavados no córrego antes de voltar ao armazém.\"\n\nPregada na capa, uma ordem curta: \"Não pare. Aconteça o que for com a água.\"\n\nAssina: T. Embaixo, o selo real em cera.",
+      "fact": "lago_selo",
+      "think": "O selo da coroa. Não é ladrão. É ordem.",
+      "effects": {
+       "set": {
+        "prova": 1
+       },
+       "add": {
+        "suspeita": 1
+       },
+       "world_flag": {
+        "lago_selo_visto": true
+       }
+      },
+      "building": "mina_lago",
+      "spot": "caixas",
+      "sprite": "res://images/world/mina/objetos/caixa.png"
+     },
+     {
+      "id": "pegadas_lago",
+      "building": "mina_lago",
+      "spot": "entrada",
+      "label": "Olhar o chão",
+      "anim": "idle",
+      "time": 0.6,
+      "think": "Pés pequenos, muitos: goblins. E uma bota de sola gasta no calcanhar, de quem passa o dia em pé num armazém.",
+      "effects": {
+       "add": {
+        "suspeita": 1
+       }
+      }
+     },
+     {
+      "id": "trilho_lago",
+      "building": "mina_lago",
+      "spot": "curva",
+      "label": "Examinar as marcas de roda",
+      "anim": "idle",
+      "time": 0.6,
+      "think": "Carrinho, ida e volta, muitas vezes. A volta é mais leve. O que desce não sobe."
+     },
+     {
+      "id": "fogueira_lago",
+      "building": "mina_lago",
+      "spot": "ponte",
+      "label": "Mexer nas cinzas",
+      "anim": "idle",
+      "time": 0.8,
+      "think": "Fogueira morna e casca de pão do paço, com o carimbo do forno real. Pagam goblin com pão da coroa.",
+      "sprite": "res://images/world/mina/objetos/carvao.png"
+     },
+     {
+      "id": "cogumelos_lago",
+      "building": "mina_lago",
+      "spot": "poco_oeste",
+      "label": "Colher os cogumelos",
+      "time": 1.0,
+      "think": "Cogumelos azuis onde a água escorre. O Koa ia querer ver.",
+      "effects": {
+       "give": {
+        "COGUMELO_AZUL": 3
+       }
+      },
+      "sprite": "res://images/world/mina/objetos/cogumelo_azul.png"
+     },
+     {
+      "id": "caderno_lago",
+      "kind": "note",
+      "building": "mina_lago",
+      "spot": "canto_no",
+      "label": "Ler",
+      "title": "Caderno de um mineiro",
+      "text": "Dia 4: A laje do fundo está quente.\n\nDia 8: O homem do paço levou um punhado do pó cinza para o velho rei. O rei levantou da cama.\n\nDia 15: O córrego saiu escuro. Os peixes, de olho azul.\n\nDia 16: Mandaram fechar, e esquecer. O rei voltou pra cama.",
+      "think": "Puseram a laje por causa da luz. E alguém da própria coroa abriu.",
+      "effects": {
+       "money": 18,
+       "add": {
+        "suspeita": 1
+       }
+      },
+      "sprite": "res://images/world/mina/objetos/livro.png"
+     },
+     {
+      "id": "bau_lago",
+      "building": "mina_lago",
+      "spot": "galeria",
+      "label": "Abrir o baú",
+      "anim": "idle",
+      "time": 1.0,
+      "think": "Tesouro de goblin: moedas, duas poções e um jarro de criança.",
+      "effects": {
+       "give": {
+        "HEALTH_POTION": 2
+       },
+       "money": 25
+      },
+      "sprite": "res://images/world/mina/objetos/bau.png",
+      "after": "res://images/world/mina/objetos/bau_aberto.png"
+     },
+     {
+      "id": "giz_lago",
+      "kind": "note",
+      "building": "mina_lago",
+      "spot": "topo",
+      "label": "Ler",
+      "title": "Riscos de giz na parede",
+      "text": "Tracinhos contados de cinco em cinco. Páram de repente.\n\nEmbaixo, riscado fundo: A VELHA LEVA. E uma coroinha torta.",
+      "think": "Tracinhos até o mês passado, e depois sem contar. Alguém desistiu de saber quanto era.",
+      "effects": {
+       "add": {
+        "suspeita": 1
+       }
+      },
+      "sprite": "res://images/world/mina/objetos/placa.png"
+     },
+     {
+      "id": "jarro_rei_lago",
+      "kind": "note",
+      "building": "mina_lago",
+      "spot": "volta",
+      "label": "Examinar o jarro",
+      "title": "Um jarro de prata amassado",
+      "text": "Prata boa, amassada contra a parede. No fundo, uma crosta de pó cinza.\n\nNa borda, a coroa do velho rei. Em cima dela, riscado a faca: NÃO ME DEEM MAIS.",
+      "fact": "lago_rei_bebeu",
+      "think": "O rei velho tomou disso. E pediu para parar.",
+      "icon": "folha_coberta"
+     },
+     {
+      "id": "ferramentas_lago",
+      "building": "mina_lago",
+      "spot": "poco_leste",
+      "label": "Revirar as ferramentas velhas",
+      "anim": "idle",
+      "time": 1.0,
+      "think": "Picaretas de ferro velho. A faca ainda corta.",
+      "effects": {
+       "give": {
+        "IRON_DAGGER": 1
+       }
+      },
+      "sprite": "res://images/world/mina/objetos/caixa.png"
+     },
+     {
+      "id": "sacos_lago",
+      "building": "mina_lago",
+      "spot": "descida",
+      "label": "Abrir um saco",
+      "anim": "idle",
+      "time": 0.8,
+      "think": "Pó cinza que mancha o dedo de preto. Molhado, escorre igual à borda do lago.",
+      "effects": {
+       "add": {
+        "suspeita": 1
+       }
+      },
+      "sprite": "res://images/world/mina/objetos/saco.png"
+     },
+     {
+      "id": "totem_lago",
+      "building": "mina_lago",
+      "spot": "fundo",
+      "label": "Tocar o totem",
+      "anim": "idle",
+      "time": 0.6,
+      "once": false,
+      "solid": true,
+      "w": 26,
+      "head": 86,
+      "sprite": "res://images/world/mina/monolito.png",
+      "say": [
+       "...Outra mão. Você não é desta terra, e a água dela já está em você.",
+       "Eu guardo esta veia do Éter desde antes de haver quem a represasse.",
+       "O pó que levam é o que ficou de quando ele passou. Segura o corpo. Não cura o corpo.",
+       "Quem bebe o que sobra leva o Éter sem saber. O bicho leva primeiro.",
+       "Uma vive do que mata a muitos. Eu não peso. Quem pesa é quem tem mão.",
+       "Feche o que foi aberto. Ou aprenda a ouvir o que corre embaixo."
+      ],
+      "tags": [
+       "monolito",
+       "fluxo",
+       "totem"
+      ],
+      "think": "Entrou pela palma, quente e depois gelado. Segura, não cura. Ele sabe dela.",
+      "fact": "lago_totem"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "goblins",
+     "type": "kill",
+     "text": "Derrotei os goblins da mina",
+     "optional": true,
+     "enemy": "goblin",
+     "tag": "goblins_lago",
+     "qty": 4
+    },
+    {
+     "id": "chefe",
+     "type": "boss",
+     "text": "Derrotei o goblin que guardava o fundo",
+     "optional": true,
+     "enemy": "goblin_chief",
+     "tag": "chefe_lago",
+     "qty": 1
+    },
+    {
+     "id": "abrir_portao",
+     "type": "interact",
+     "text": "Forcei a porta de pedra",
+     "optional": true,
+     "target": "portao_lago"
+    },
+    {
+     "id": "totem",
+     "type": "interact",
+     "text": "Toquei o totem",
+     "optional": true,
+     "target": "totem_lago"
+    },
+    {
+     "id": "caixas",
+     "type": "event",
+     "event": "read_note",
+     "ref": "livro_caixa_lago",
+     "text": "Descobrir o que o morro esconde",
+     "pensamentos": [
+      {
+       "when": {},
+       "text": "Goblin não guarda caixa à toa. Onde estiverem em bando, é ali."
+      }
+     ]
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 240
+     },
+     "to": "lago_tarde"
+    }
+   ],
+   "next": [
+    {
+     "to": "passagem_lago"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "obj_not_done": [
+       "abrir_portao"
+      ]
+     },
+     "text": "Para ver lá dentro tenho que passar da porta. Com força a corrente cede."
+    },
+    {
+     "when": {},
+     "text": "Caixa não anda sozinha. O que escondem está no fundo."
+    }
+   ]
+  },
+  "passagem_lago": {
+   "title": "A laje",
+   "text": "O pó sai do fundo. Depois da ponte, os trilhos descem para o escuro, de onde vem a luz.",
+   "done_text": "Vi a laje rachada e o que corre embaixo.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "corredor_lago",
+      "icon": "",
+      "kind": "note",
+      "label": "Seguir o corredor",
+      "title": "O corredor antigo",
+      "text": "Trilhos enferrujados descem até uma laje entalhada, rachada ao meio. É dela que sai a luz azul. A rachadura foi alargada a talhadeira, há pouco.\n\nPor baixo corre um fio de água escura. Sai do morro, cai no córrego, o córrego cai no lago.\n\nA cada vez que a luz sobe, assenta na pedra um pó cinza. É o que raspam.\n\nUm morcego se arrasta até o fio e bebe. A luz passa por ele. O bicho incha, fuma preto pelo couro e abre os olhos, azuis. Sai voando torto, batendo nas paredes.",
+      "fact": "mina_lago_sombra",
+      "think": "Bebeu e virou outra coisa. É isso que a cidade toma de manhã.",
+      "building": "mina_lago",
+      "spot": "corredor"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "seguir",
+     "type": "event",
+     "event": "read_note",
+     "ref": "corredor_lago",
+     "text": "Ver de onde vem a luz azul",
+     "pensamentos": [
+      {
+       "when": {},
+       "text": "Passo a ponte, sigo pro leste e desço com os trilhos."
+      }
+     ]
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 240
+     },
+     "to": "lago_tarde"
+    }
+   ],
+   "next": [
+    {
+     "to": "decidir_lago"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Se raspam alguma coisa, é onde a luz sai."
+    }
+   ]
+  },
+  "decidir_lago": {
+   "title": "O lago ou a rainha",
+   "text": "O pó da laje mantém a rainha Isaura de pé e adoece o lago que a cidade bebe. O príncipe Teodoro sabe. Tenho o livro-caixa com o selo dele.\n\nPosso fechar a passagem com a ajuda de Maga, ler o livro na praça com Nai, ou vender ao príncipe, que me espera no jardim do paço.",
+   "done_text": "Decidi.",
+   "objectives": [
+    {
+     "id": "decidir",
+     "type": "manual",
+     "text": "Decidir o que fazer com o que sei",
+     "actor": "guarda",
+     "pensamentos": [
+      {
+       "when": {},
+       "text": "Antes de escolher, quero ouvir a Maga. E talvez o outro lado, no jardim do paço."
+      }
+     ]
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 240
+     },
+     "to": "lago_tarde"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Maga fecha, Nai junta a praça, o príncipe paga. Quem bebe do lago não está em nenhuma das três mesas."
+    }
+   ]
+  },
+  "fechar_porta": {
+   "title": "Fechar a porta",
+   "text": "Maga mandou cunhas e dois recrutas. A porta de pedra quem desce sou eu.",
+   "done_text": "Desci a porta de pedra.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "selar_lago",
+      "label": "Fechar a porta de pedra",
+      "think": "Alguma coisa subiu do chão, passou pelo braço e saiu pela mão.",
+      "place": "mina",
+      "eter": "porta",
+      "time": 3.0,
+      "toast": "A porta emperra no meio. Um clarão azul sai da sua mão, e ela desce.",
+      "effects": {
+       "world_flag": {
+        "lago_portao_aberto": false
+       }
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "selar",
+     "type": "interact",
+     "target": "selar_lago",
+     "text": "Fechar a porta de pedra {dir:mina}"
+    }
+   ],
+   "next": [
+    {
+     "to": "lago_fechado"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Os recrutas esperam no morro. Sem a minha mão a porta não desce."
+    }
+   ]
+  },
+  "ir_praca": {
+   "title": "Meio-dia na praça",
+   "text": "Nai arranjou um caixote e a feira cheia. Falta eu subir e ler.",
+   "done_text": "Li o livro na praça.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "caixote_praca",
+      "label": "Subir no caixote e ler",
+      "think": "Li o selo por último. Ninguém riu. Uma mulher largou o jarro no chão.",
+      "place": "praca",
+      "time": 3.0,
+      "toast": "Quarta, nove sacos. Sábado, doze. A praça vai parando."
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "ler",
+     "type": "interact",
+     "target": "caixote_praca",
+     "text": "Ler o livro na praça"
+    }
+   ],
+   "next": [
+    {
+     "to": "lago_praca"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Meio-dia, praça, o livro aberto. Não tem como ler baixo."
+    }
+   ]
+  },
+  "lago_fechado": {
+   "end": "success",
+   "title": "A porta desceu",
+   "text": "Fechei a passagem. O lago vai clarear aos poucos e ninguém na cidade sabe por quê. No paço, a rainha piora.",
+   "rewards": {
+    "xp": 130,
+    "learn": [
+     "mina_lago_sombra"
+    ],
+    "world_flag": {
+     "lago_fim": true,
+     "lago_mina_fechada": true,
+     "lago_principe_caiu": false,
+     "lago_vendido": false,
+     "lago_culpa_vultari": false,
+     "lago_rainha_piora": true
+    },
+    "relation": {
+     "guarda": 8,
+     "lavrador": 6,
+     "curandeiro": 5,
+     "principe": -6
+    },
+    "trust": {
+     "guarda": 6,
+     "lavrador": 5
+    }
+   }
+  },
+  "lago_praca": {
+   "end": "success",
+   "title": "O livro aberto",
+   "text": "Li tudo na praça. O lago foi interditado, o príncipe perdeu o selo e a cidade rachou entre quem o perdoa e quem não.",
+   "rewards": {
+    "xp": 150,
+    "learn": [
+     "mina_lago_sombra"
+    ],
+    "world_flag": {
+     "lago_fim": true,
+     "lago_mina_fechada": true,
+     "lago_principe_caiu": true,
+     "lago_vendido": false,
+     "lago_culpa_vultari": false,
+     "lago_rainha_piora": true
+    },
+    "relation": {
+     "lider": 8,
+     "lavrador": 6,
+     "pescador": -2,
+     "principe": -10,
+     "guarda": 3
+    },
+    "trust": {
+     "lider": 6,
+     "lavrador": 5
+    }
+   }
+  },
+  "lago_vendido": {
+   "end": "success",
+   "title": "O preço do silêncio",
+   "text": "Vendi o livro ao príncipe. Cem moedas e uma dívida dele comigo. A rainha melhora. Quem bebe do lago, não.",
+   "rewards": {
+    "xp": 80,
+    "learn": [
+     "mina_lago_sombra"
+    ],
+    "world_flag": {
+     "lago_fim": true,
+     "lago_mina_fechada": false,
+     "lago_principe_caiu": false,
+     "lago_vendido": true,
+     "lago_culpa_vultari": false,
+     "lago_principe_deve": true
+    },
+    "relation": {
+     "guarda": -6,
+     "lavrador": -8,
+     "curandeiro": -6,
+     "principe": 8
+    },
+    "trust": {
+     "guarda": -4,
+     "lavrador": -6,
+     "principe": 3
+    }
+   }
+  },
+  "lago_tarde": {
+   "end": "fail",
+   "title": "A culpa voou",
+   "text": "Demorei demais. Baltar sumiu com a carga, o lago piorou e a cidade já achou uma culpada: a vultari que avisou.",
+   "rewards": {
+    "world_flag": {
+     "lago_fim": true,
+     "lago_mina_fechada": false,
+     "lago_principe_caiu": false,
+     "lago_vendido": false,
+     "lago_culpa_vultari": true,
+     "lago_baltar_sumiu": true
+    },
+    "relation": {
+     "guarda": -5,
+     "lavrador": -8
+    },
+    "trust": {
+     "lavrador": -4
+    }
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_lago_rumor",
+   "label": "O que você viu lá de cima?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "none"
+     ]
+    },
+    "not_knows": [
+     "lago_luz"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Azul. No morro do lago, três noites, e uma língua escura descendo até a água. Vento nenhum faz aquilo. Falei no portão. A Maga anotou e guardou.",
+     "when": {
+      "player_has": {
+       "MAPA": 1
+      }
+     },
+     "effects": {
+      "learn": "lago_luz"
+     }
+    },
+    {
+     "text": "Azul. No morro do lago, três noites, e uma língua escura descendo até a água. Vento nenhum faz aquilo. Falei no portão. A Maga anotou e guardou. Toma. Desenhei como se vê do alto. Vocês de chão que se virem.",
+     "effects": {
+      "learn": "lago_luz",
+      "quest": {
+       "give": {
+        "MAPA": 1
+       }
+      }
+     }
+    }
+   ],
+   "puxa": [
+    "Você bebeu água do lago hoje? Não precisa responder. Já bebeu.",
+    "Três noites olhando o mesmo morro. Cansei de olhar sozinha."
+   ]
+  },
+  {
+   "id": "q_lago_chamada",
+   "label": "Que história é essa de luz no lago?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "none"
+     ]
+    },
+    "not_knows": [
+     "lago_luz"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Uma vultari diz que viu. Os guardas daqui ouvem 'vultari' e param de ouvir. Eu ouvi até o fim. Sair do portão eu não posso; você não está em escala nenhuma.",
+     "when": {
+      "player_has": {
+       "MAPA": 1
+      }
+     },
+     "effects": {
+      "learn": "lago_luz"
+     }
+    },
+    {
+     "text": "Uma vultari diz que viu. Os guardas daqui ouvem 'vultari' e param de ouvir. Eu ouvi até o fim. Sair do portão eu não posso; você não está em escala nenhuma. Leva este risco do lago. Se perder, não foi da guarda.",
+     "effects": {
+      "learn": "lago_luz",
+      "quest": {
+       "give": {
+        "MAPA": 1
+       }
+      }
+     }
+    }
+   ],
+   "puxa": "Forasteir{o}. Pode parar aí. Não é revista, é serviço."
+  },
+  {
+   "id": "q_lago_ja_ouvi",
+   "label": "Ouvi falar da luz no morro do lago.",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "none"
+     ]
+    },
+    "knows": [
+     "lago_luz"
+    ],
+    "not_asked": [
+     "q_lago_chamada"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Já anda na boca de quem chegou ontem? Ruim. A Ala, a das asas, viu do alto. Eu não saio do portão. Você sai.",
+     "when": {
+      "player_has": {
+       "MAPA": 1
+      }
+     }
+    },
+    {
+     "text": "Já anda na boca de quem chegou ontem? Ruim. A Ala, a das asas, viu do alto. Eu não saio do portão. Você sai. Toma o risco do lago. Guarda gosta de papel.",
+     "effects": {
+      "quest": {
+       "give": {
+        "MAPA": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_de_fora",
+   "label": "Por que ninguém daqui vai ver?",
+   "priority": -1,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "not_asked": [
+     "q_lago_de_fora"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none"
+     ]
+    },
+    "knows": [
+     "lago_luz"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Porque daqui todo mundo tem o que perder: banca, soldo, casa. E o que se diz alto na capital chega no castelo antes do almoço.",
+     "next": [
+      "q_lago_castelo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_castelo",
+   "label": "E o castelo, não manda ninguém?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Mandou. O Baltar, dos armazéns, disse que era neblina. Quando o Baltar diz neblina, é neblina."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_achei",
+   "label": "Achei uma porta de pedra no morro do lago.",
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Aquilo é veio velho, fechado antes de eu pôr farda. Se tem marca nova, alguém anda usando. A Ala viu a luz; começa por ela.",
+     "when": {
+      "player_has": {
+       "MAPA": 1
+      }
+     },
+     "effects": {
+      "learn": "lago_luz",
+      "quest": {
+       "bind": "guarda",
+       "reveal": true,
+       "goto": "ouvir_ala"
+      }
+     },
+     "next": [
+      "q_lago_luz_como",
+      "q_lago_baltar"
+     ]
+    },
+    {
+     "text": "Aquilo é veio velho, fechado antes de eu pôr farda. Se tem marca nova, alguém anda usando. A Ala viu a luz; começa por ela. E leva o risco do caminho.",
+     "effects": {
+      "learn": "lago_luz",
+      "quest": {
+       "bind": "guarda",
+       "reveal": true,
+       "goto": "ouvir_ala",
+       "give": {
+        "MAPA": 1
+       }
+      }
+     },
+     "next": [
+      "q_lago_luz_como",
+      "q_lago_baltar"
+     ]
+    }
+   ],
+   "puxa": "Essa lama na sua bota não é de rua calçada."
+  },
+  {
+   "id": "q_lago_luz_como",
+   "label": "O que a vultari disse, exatamente?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Que não pisca. Que aparece depois das nove. Meu regulamento não tem linha pra luz que não pisca.",
+     "next": [
+      "q_lago_baltar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_baltar",
+   "label": "Quem mexe com carroça por aquele lado?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Só a dos armazéns. Do Baltar. Vinte anos sem faltar um saco. Se eu fosse você, não dizia esse nome alto."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_g_mapa",
+   "label": "Me mostra onde fica o morro?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "not_asked": [
+     "q_lago_g_mapa"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Você já tem mapa. Leste, com a água do seu lado direito.",
+     "when": {
+      "player_has": {
+       "MAPA": 1
+      }
+     }
+    },
+    {
+     "text": "Leste, beirando o lago. Aqui. Ficou torto, serve.",
+     "effects": {
+      "quest": {
+       "give": {
+        "MAPA": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_ala_conta",
+   "label": "A guarda disse que foi você que viu.",
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "ouvir_ala",
+      "investigar_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    },
+    "not_asked": [
+     "q_lago_ala_conta"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Disse 'a das asas', aposto. Vi. Uma luz no morro, um risco preto na água e um homem puxando carrinho sem lanterna.",
+     "next": [
+      "q_lago_ala_homem",
+      "q_lago_ala_vento",
+      "q_lago_ala_poleiro"
+     ]
+    }
+   ],
+   "puxa": "Te mandaram pro poleiro, foi? Sobe. A escada aguenta."
+  },
+  {
+   "id": "q_lago_ala_homem",
+   "label": "Que homem?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Largo, devagar, parava pra contar os sacos. Do alto, chapéu é tudo igual. Quem conta saco no escuro é quem vai prestar conta deles.",
+     "effects": {
+      "learn": "lago_carrinho",
+      "quest": {
+       "complete_obj": "ala",
+       "add": {
+        "suspeita": 1
+       }
+      }
+     },
+     "next": [
+      "q_lago_ala_vento"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_ala_vento",
+   "label": "E a mancha, pra onde vai?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Desce o córrego e abre no lago feito leque. De manhã some. Quem enche jarro cedo não vê nada e bebe.",
+     "effects": {
+      "learn": "lago_mancha",
+      "quest": {
+       "complete_obj": "ala"
+      }
+     },
+     "next": [
+      "q_lago_ala_prova"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_ala_prova",
+   "label": "Por que não acreditam em você?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Meu povo içou bandeira vermelha pra esta cidade uma vez. Mandaram baixar. Não vou contar a história pra quem já devia saber."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_ala_poleiro",
+   "label": "Obrigad{o} por contar a um forasteiro.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Forasteiro escuta porque ainda não aprendeu quem não se escuta. Aproveita enquanto dura.",
+     "effects": {
+      "trust": 1,
+      "quest": {
+       "complete_obj": "ala"
+      }
+     },
+     "next": [
+      "q_lago_ala_homem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_ala_porta",
+   "label": "Fui até a porta. Tem roda funda na lama.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    },
+    "not_asked": [
+     "q_lago_ala_porta"
+    ],
+    "tag": [
+     "interact:porta_entrada_lago"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Então não sonhei. Não faça essa cara, eu já sabia. É que é bom ouvir de um par de pés."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_ala_bicho",
+   "label": "Um bicho torto me atacou na margem.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    },
+    "not_asked": [
+     "q_lago_ala_bicho"
+    ],
+    "tag": [
+     "interact:margem_lago"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Era cachorro do curtume semana passada. Agora tem o olho azul. Eu vi beber."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_delo",
+   "label": "Como anda a pesca?",
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "pescador"
+    },
+    "not_asked": [
+     "q_lago_delo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Anda pra trás. A rede volta com peixe de olho azul, que não pisca nem morto. Esse eu devolvo. O outro a cidade compra.",
+     "effects": {
+      "learn": "lago_peixe"
+     },
+     "next": [
+      "q_lago_delo_dias",
+      "q_lago_delo_rio"
+     ]
+    }
+   ],
+   "puxa": "Não bebe daí. Não, espera. Bebe, todo mundo bebe."
+  },
+  {
+   "id": "q_lago_delo_dias",
+   "label": "Desde quando?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "pescador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Três semanas. Marquei na borda do barco: água turva sempre depois de quarta e de sábado.",
+     "effects": {
+      "learn": "lago_dias",
+      "quest": {
+       "add": {
+        "suspeita": 1
+       }
+      }
+     },
+     "next": [
+      "q_lago_delo_quem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_delo_rio",
+   "label": "Você já viu água assim?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "pescador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Meu avô tinha um rio. Fizeram parede nele pra capital beber. Agora a capital bebe isto. Não estou rindo, só um pouco."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_delo_quem",
+   "label": "Já avisou alguém?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "pescador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Fui no portão do castelo. Me mandaram falar com quem cuida dos armazéns. Ele comprou os peixes todos, pagou bem e pediu silêncio.",
+     "effects": {
+      "learn": "lago_baltar_peixe",
+      "quest": {
+       "add": {
+        "suspeita": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_delo_prova",
+   "label": "Seu peixe e a água turva. Posso levar um?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "pescador"
+    },
+    "not_asked": [
+     "q_lago_delo_prova"
+    ],
+    "knows": [
+     "lago_dias"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Leva a conta, que peixe fede. Quarta e sábado, três semanas. Se rirem de você, riram de mim primeiro."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_koa",
+   "label": "Tem gente doente na beira?",
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "curandeiro"
+    },
+    "not_asked": [
+     "q_lago_koa"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Onze crianças e um barqueiro. Febre que vai e volta, língua cinzenta. Calma cura muita coisa. Essa não está curando.",
+     "effects": {
+      "learn": "lago_febre"
+     },
+     "next": [
+      "q_lago_koa_agua",
+      "q_lago_koa_cinza"
+     ]
+    }
+   ],
+   "puxa": "Senta aí se for de febre. Se for de pergunta, senta também."
+  },
+  {
+   "id": "q_lago_koa_agua",
+   "label": "É a água?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "curandeiro"
+    }
+   },
+   "replies": [
+    {
+     "text": "Mandei ferver. A febre continuou. Mandei beber de poço, e os que têm poço sararam. Poço na margem de baixo são dois.",
+     "effects": {
+      "quest": {
+       "add": {
+        "suspeita": 1
+       }
+      }
+     },
+     "next": [
+      "q_lago_koa_cinza"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_koa_cinza",
+   "label": "O que é essa língua cinzenta?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "curandeiro"
+    }
+   },
+   "replies": [
+    {
+     "text": "Já vi uma cor assim. No paninho que sai do quarto da rainha. Esquece que eu disse. Sou velho, misturo cor.",
+     "effects": {
+      "learn": "lago_paninho",
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_koa_po",
+   "label": "Achei um pó cinza nos sacos.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "curandeiro"
+    },
+    "not_asked": [
+     "q_lago_koa_po"
+    ],
+    "quest_var_min": {
+     "mina_do_lago.prova": 1
+    }
+   },
+   "replies": [
+    {
+     "text": "Deixa ver o dedo. ...Lava. O mesmo cinza, numa colher, levanta defunto por uma tarde. Diluído no lago, derruba menino. Não me pergunte como sei.",
+     "effects": {
+      "learn": "lago_po"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nai",
+   "label": "O que se fala aqui sobre o lago?",
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lider"
+    },
+    "not_asked": [
+     "q_lago_nai"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Que a água está com gosto. Fala baixo, fecha a porta e pede vinho. Casa cheia eu gosto; casa cheia cochichando, não.",
+     "next": [
+      "q_lago_nai_baltar"
+     ]
+    }
+   ],
+   "puxa": "Cara nova. Come primeiro, pergunta depois."
+  },
+  {
+   "id": "q_lago_nai_baltar",
+   "label": "E o Baltar, dos armazéns?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lider"
+    }
+   },
+   "replies": [
+    {
+     "text": "Homem bom. Na seca abriu o celeiro antes de ordem. Ultimamente janta em pé e pede pão pra oito. Ele mora só.",
+     "effects": {
+      "learn": "lago_pao",
+      "quest": {
+       "add": {
+        "suspeita": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nai_rainha",
+   "label": "E a rainha, como está?",
+   "priority": -2,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lider"
+    },
+    "not_asked": [
+     "q_lago_nai_rainha"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Semana passada não saiu na sacada. Esta, saiu e acenou. O povo chorou. Eu vi a cor do rosto e não chorei."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_marnik",
+   "label": "Você conhece aquele morro por dentro?",
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mapa"
+    },
+    "not_asked": [
+     "q_lago_marnik"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Medi pelo lado de fora. Meu avô desenhou o de dentro. Desenho de anão não se empresta. Vende-se, e já vendi a cópia.",
+     "next": [
+      "q_lago_marnik_quem",
+      "q_lago_marnik_dentro"
+     ]
+    }
+   ],
+   "puxa": "Parede da capital. Torta. Ninguém liga."
+  },
+  {
+   "id": "q_lago_marnik_quem",
+   "label": "Vendeu pra quem?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "mapa"
+    }
+   },
+   "replies": [
+    {
+     "text": "Pro Baltar. Pagou o dobro e não olhou o troco. Homem que confere tudo e não olha troco está com pressa.",
+     "effects": {
+      "learn": "lago_mapa_velho",
+      "quest": {
+       "add": {
+        "suspeita": 1
+       }
+      }
+     },
+     "next": [
+      "q_lago_marnik_dentro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_marnik_dentro",
+   "label": "O que tem lá dentro?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "mapa"
+    }
+   },
+   "replies": [
+    {
+     "text": "De anão pra anão: ponte, curva, e uma laje que meu avô riscou duas vezes. Duas vezes é 'não mexa'.",
+     "when": {
+      "player_species": [
+       "dwarf",
+       "anao"
+      ]
+     },
+     "effects": {
+      "learn": "lago_laje_mapa"
+     }
+    },
+    {
+     "text": "Ponte, curva e uma laje no fundo. Meu avô riscou a laje duas vezes. Não sei o que é, sei que ele tinha a mão firme.",
+     "effects": {
+      "learn": "lago_laje_mapa"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_baltar_mina",
+   "label": "Sabe alguma coisa da luz no lago?",
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "ouvir_ala",
+      "investigar_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    },
+    "not_knows": [
+     "lago_desconversou"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Sei que é neblina. Sei também quantos sacos de farinha há nos armazéns. Uma dessas coisas é da minha conta.",
+     "next": [
+      "q_lago_baltar_luz",
+      "q_lago_baltar_roda",
+      "q_lago_baltar_noite"
+     ]
+    }
+   ],
+   "puxa": "Se é ração de viajante, é na outra fila. Se não é, estou contando."
+  },
+  {
+   "id": "q_lago_baltar_luz",
+   "label": "Luz de neblina não é azul.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Você chegou quando? E já entende da nossa neblina.",
+     "next": [
+      "q_lago_baltar_roda",
+      "q_lago_baltar_noite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_baltar_roda",
+   "label": "Tem marca de carrinho na porta do morro.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Lenhador. Caçador. Gente que não te deve explicação, e eu junto. ...Vinte e três, vinte e quatro. Perdi a conta. Com licença.",
+     "effects": {
+      "learn": "lago_desconversou",
+      "trust": -1,
+      "quest": {
+       "complete_obj": "baltar",
+       "add": {
+        "suspeita": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_baltar_noite",
+   "label": "Onde o senhor dorme quando some de noite?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    }
+   },
+   "replies": [
+    {
+     "text": "...Quem te ensinou a perguntar assim numa cidade que não é a sua? Na cama. Onde você devia estar.",
+     "effects": {
+      "learn": "lago_desconversou",
+      "trust": -1,
+      "quest": {
+       "complete_obj": "baltar",
+       "add": {
+        "suspeita": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_baltar_peixe",
+   "label": "O senhor anda comprando muito peixe.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "investigar_lago",
+      "combate_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    },
+    "not_asked": [
+     "q_lago_baltar_peixe"
+    ],
+    "knows": [
+     "lago_baltar_peixe"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Rancho da guarda. ...A guarda come carne. Está bem: compro pra ninguém comer. Isso é crime, forasteir{o}?",
+     "effects": {
+      "quest": {
+       "add": {
+        "suspeita": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_baltar_pao",
+   "label": "Pão pra oito, pra quem mora só?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "investigar_lago",
+      "combate_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    },
+    "not_asked": [
+     "q_lago_baltar_pao"
+    ],
+    "knows": [
+     "lago_pao"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Tenho afilhados. Muitos. Feios. Não queira conhecer."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_baltar_sumiu",
+   "label": "Passou a manhã fora?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "combate_lago",
+      "passagem_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Inventário. ...Alguém mexeu nas minhas caixas. Se soubesse quem, pedia pra não contar a ninguém antes de falar comigo. Só isso.",
+     "next": [
+      "q_lago_baltar_quem_manda"
+     ]
+    }
+   ],
+   "puxa": "Hoje não tem ração. Hoje não tem nada."
+  },
+  {
+   "id": "q_lago_baltar_quem_manda",
+   "label": "O selo nos papéis é o da coroa.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Baixa a voz. Baixa. Eu guardei farinha a vida toda pra esta casa. Quando a casa pede outra coisa, o que você faz? Vai embora. Você pode.",
+     "effects": {
+      "learn": "lago_baltar_confessa"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_rapaz_agua",
+   "label": "Você também vai encher o cantil?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "rapaz"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    },
+    "not_asked": [
+     "q_lago_rapaz_agua"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Não. Só olho. É bonito daqui, não é? Minha mãe nadava nele.",
+     "next": [
+      "q_lago_rapaz_quem",
+      "q_lago_rapaz_beber",
+      "q_lago_rapaz_doente"
+     ]
+    }
+   ],
+   "puxa": "Você é de fora. Dá pra ver: ainda olha as coisas."
+  },
+  {
+   "id": "q_lago_rapaz_quem",
+   "label": "Quem é você?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "rapaz"
+    }
+   },
+   "replies": [
+    {
+     "text": "Alguém que devia estar em casa. Se perguntarem, não estive aqui. Ninguém vai perguntar."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_rapaz_beber",
+   "label": "A água anda com gosto estranho.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "rapaz"
+    }
+   },
+   "replies": [
+    {
+     "text": "...Anda? Então ferva. Fervendo passa. Me disseram que passa."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_rapaz_doente",
+   "label": "Sua mãe não nada mais?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "rapaz"
+    }
+   },
+   "replies": [
+    {
+     "text": "Não sai do quarto. Mas vai sair. Ontem pediu fruta. Faz um mês que não pedia nada."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_g_porta",
+   "label": "A porta tem marca de ontem.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "ouvir_ala",
+      "investigar_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "not_asked": [
+     "q_lago_g_porta"
+    ],
+    "tag": [
+     "interact:porta_entrada_lago"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Roda ou bota?",
+     "next": [
+      "q_lago_g_roda"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_g_roda",
+   "label": "As duas. E corrente nova, por dentro.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Corrente nova é compra. Compra tem recibo. Recibo de ferro, na capital, passa pelos armazéns. ...Eu não disse nada.",
+     "effects": {
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_g_bilhete",
+   "label": "Achei um bilhete: \"B., a carga antes do sino\".",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "investigar_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "not_asked": [
+     "q_lago_g_bilhete"
+    ],
+    "tag": [
+     "read_note:bilhete_lago"
+    ]
+   },
+   "replies": [
+    {
+     "text": "B. Tem Brunna, Bramo, Brak. E tem um que ninguém na guarda vai querer ouvir. Me traga mais que uma letra.",
+     "next": [
+      "q_lago_g_casa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_g_casa",
+   "label": "Onde o Baltar guarda os papéis dele?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Na mesa dele, no paço. A porta fica aberta até tarde, porque ninguém rouba o Baltar. Eu estou de costas."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_g_noite",
+   "label": "Vi a luz. E gente lá em cima.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "investigar_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "not_asked": [
+     "q_lago_g_noite"
+    ],
+    "quest_obj": {
+     "mina_do_lago": [
+      "notar_luz"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Então a vultari estava certa e eu devo uma a ela. Detesto dever. Se te virem, não banque o herói."
+    }
+   ],
+   "puxa": "Você não dormiu. Reporta."
+  },
+  {
+   "id": "q_lago_g_prova",
+   "label": "Achei um livro-caixa. Tem o selo real.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "combate_lago",
+      "passagem_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "not_asked": [
+     "q_lago_g_prova"
+    ],
+    "knows": [
+     "lago_selo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Guarda não viu. Guarda não pode ver. ...Me conta o resto antes que eu mande você embora. Tem saída no fundo? Então vai até o fim.",
+     "effects": {
+      "learn": "lago_selo_contado"
+     }
+    }
+   ],
+   "puxa": "Essa cara eu conheço. É de quem achou coisa maior que o bolso."
+  },
+  {
+   "id": "q_lago_ala_selo",
+   "label": "Tem o selo do castelo nas ordens.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    },
+    "not_asked": [
+     "q_lago_ala_selo"
+    ],
+    "knows": [
+     "lago_selo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Então não é que não me ouviram. Ouviram. Guardei isso três semanas pensando que era desprezo. É pior."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_delo_selo",
+   "label": "Quem manda jogar aquilo é do castelo.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "pescador"
+    },
+    "not_asked": [
+     "q_lago_delo_selo"
+    ],
+    "knows": [
+     "lago_selo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Coroa sujando a própria caneca. Fizeram a parede pra ter água boa, lembra? Não lembra. Você não é daqui."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_koa_selo",
+   "label": "O pó vai da mina pro castelo.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "curandeiro"
+    },
+    "not_asked": [
+     "q_lago_koa_selo"
+    ],
+    "knows": [
+     "lago_selo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Então é o paninho. ...Ela está viva por causa daquilo, não está? Não me faça escolher entre a minha beira e uma mãe."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nai_selo",
+   "label": "E se o castelo estiver nisso?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "combate_lago",
+      "passagem_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lider"
+    },
+    "not_asked": [
+     "q_lago_nai_selo"
+    ],
+    "knows": [
+     "lago_selo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Na minha sala você não termina essa frase. Na despensa termina. ...Se for verdade, quero ver a letra."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_marnik_selo",
+   "label": "O selo real está nas caixas.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mapa"
+    },
+    "not_asked": [
+     "q_lago_marnik_selo"
+    ],
+    "knows": [
+     "lago_selo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Então o Baltar não comprou meu desenho. Comprou o castelo. Vou dizer que perdi o original. Perdi. Agora."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_g_fundo",
+   "label": "Os guardas te perguntaram alguma coisa?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "passagem_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "not_asked": [
+     "q_lago_g_fundo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Perguntaram por que estou de ouvido em você. Respondi ronda. Volta inteir{o}, que eu preciso continuar mentindo mal."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_ala_goblin",
+   "label": "Tem goblin lá dentro.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "combate_lago",
+      "passagem_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    },
+    "not_asked": [
+     "q_lago_ala_goblin"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Sempre tem, onde alguém paga com comida. Eles gritam antes de atacar. Escuta."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_koa_bicho",
+   "label": "Vi um morcego beber aquela água e virar outra coisa.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago",
+      "fechar_porta",
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "curandeiro"
+    },
+    "not_asked": [
+     "q_lago_koa_bicho"
+    ],
+    "knows": [
+     "mina_lago_sombra"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Bicho não sabe cuspir. Gente também bebe, só demora. ...Vou pegar mais jarro de poço."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_relato",
+   "label": "Cheguei até a laje. É ela que suja o lago.",
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Fala. Na ordem.",
+     "next": [
+      "q_lago_rel_selo",
+      "q_lago_rel_lago",
+      "q_lago_rel_fazer"
+     ]
+    }
+   ],
+   "puxa": "Até que enfim. Eu já ia abandonar o posto."
+  },
+  {
+   "id": "q_lago_rel_selo",
+   "label": "As ordens são do príncipe.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Teodoro. O menino me trazia doce no portão. ...Menino não é. Assinou.",
+     "next": [
+      "q_lago_rel_lago",
+      "q_lago_rel_fazer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_rel_lago",
+   "label": "A cidade inteira está bebendo aquilo.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Eu bebo. Minha tropa bebe. E lá em cima tem uma mulher que respira por causa do mesmo pó. Faz essa conta, que eu não consigo.",
+     "next": [
+      "q_lago_rel_fazer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_rel_fazer",
+   "label": "O que a gente faz?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "A gente não. Você. Fechar, eu te dou cunha e não escrevo relatório. Gritar na praça, procura a Nai. E o menino quer falar com você; está no jardim do paço. Não recomendo ir com bolso vazio nem cheio.",
+     "next": [
+      "q_lago_fechar",
+      "q_lago_pensar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_fechar",
+   "label": "Vamos fechar, e ninguém precisa saber por quê.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Cunha, corrente e dois recrutas que não sabem ler. A porta de pedra quem desce é você. Depois disso, a rainha... depois disso é depois.",
+     "effects": {
+      "quest": {
+       "complete_obj": "decidir",
+       "goto": "fechar_porta"
+      },
+      "relation": 2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_pensar",
+   "label": "Preciso pensar.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Pensa. Quarta vem aí, e a carroça não pensa.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_praca_abrir",
+   "label": "Quero ler um livro na praça.",
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lider"
+    },
+    "quest_var_min": {
+     "mina_do_lago.prova": 1
+    }
+   },
+   "replies": [
+    {
+     "text": "Na minha praça? Livro de quem?",
+     "next": [
+      "q_lago_praca_selo",
+      "q_lago_praca_pensar"
+     ]
+    }
+   ],
+   "puxa": "Você está com um volume aí que não é roupa."
+  },
+  {
+   "id": "q_lago_praca_selo",
+   "label": "De saques do morro. Com o selo real.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lider"
+    }
+   },
+   "replies": [
+    {
+     "text": "Se eu ponho um caixote ali, ponho a minha estalagem junto. ...Onze crianças, o Koa disse. Meio-dia, com a feira cheia. Traz o livro.",
+     "effects": {
+      "trust": 2,
+      "quest": {
+       "complete_obj": "decidir",
+       "goto": "ir_praca"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_praca_pensar",
+   "label": "Ainda não.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lider"
+    }
+   },
+   "replies": [
+    {
+     "text": "Bom. Come alguma coisa. Ninguém derruba príncipe de barriga vazia.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_teo_abre",
+   "label": "Seu nome está no livro.",
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "principe"
+    },
+    "quest_var_min": {
+     "mina_do_lago.prova": 1
+    }
+   },
+   "replies": [
+    {
+     "text": "Meu selo. O nome é o do Baltar. Senta. Você já viu alguém ficar azul de falta de ar? A sua mãe está viva?",
+     "next": [
+      "q_lago_teo_lago",
+      "q_lago_teo_mae",
+      "q_lago_teo_vender",
+      "q_lago_teo_recusar"
+     ]
+    }
+   ],
+   "puxa": "Era você na mina. Não se assuste, eu também estive onde não devia."
+  },
+  {
+   "id": "q_lago_teo_lago",
+   "label": "Tem criança com febre por causa disso.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "principe"
+    }
+   },
+   "replies": [
+    {
+     "text": "Sei quantas. Onze. O Koa anota, eu leio. Mandei lenha, mandei pão. Não mandei parar.",
+     "next": [
+      "q_lago_teo_mae",
+      "q_lago_teo_vender",
+      "q_lago_teo_recusar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_teo_mae",
+   "label": "Sua mãe sabe de onde vem o remédio?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "principe"
+    }
+   },
+   "replies": [
+    {
+     "text": "Acha que é erva de longe. Se souber, não engole. Então não vai saber. Por você também não.",
+     "effects": {
+      "learn": "lago_rainha_nao_sabe"
+     },
+     "next": [
+      "q_lago_teo_vender",
+      "q_lago_teo_recusar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_teo_vender",
+   "label": "Quanto o senhor paga por este livro?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "principe"
+    }
+   },
+   "replies": [
+    {
+     "text": "Cem moedas, e fico te devendo. Eu pago o que devo. É só o livro e a sua boca.",
+     "next": [
+      "q_lago_teo_aceitar",
+      "q_lago_teo_recusar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_lago_teo_aceitar",
+   "label": "Fechado. (vender o livro ao príncipe)",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "principe"
+    },
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Obrigado. ...Não sei por que agradeço. Vai, antes que eu pergunte se você bebeu do lago.",
+     "effects": {
+      "quest": {
+       "complete_obj": "decidir",
+       "set": {
+        "prova": 0
+       },
+       "money": 100,
+       "goto": "lago_vendido"
+      },
+      "rep": -4,
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_teo_recusar",
+   "label": "Não está à venda.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "principe"
+    }
+   },
+   "replies": [
+    {
+     "text": "Então faça o que for fazer. Só não faça de noite. Ela acorda de noite e pergunta por mim.",
+     "effects": {
+      "trust": -2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_antes_lavrador",
+   "label": "O que você faria?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    },
+    "not_asked": [
+     "q_lago_antes_lavrador"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Gritava. Mas eu já gritei, e olha o meu cartaz. Você grita com mais sorte."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_antes_pescador",
+   "label": "O que você quer que aconteça?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "pescador"
+    },
+    "not_asked": [
+     "q_lago_antes_pescador"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Água. Não quero príncipe no chão nem em pé. Quero puxar rede sem olho azul olhando de volta."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_antes_curandeiro",
+   "label": "Fechar a mina mata a rainha?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "curandeiro"
+    },
+    "not_asked": [
+     "q_lago_antes_curandeiro"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Mata devagar o que já vinha morrendo. Falo como curandeiro. Como gente, não me pergunte."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_antes_mapa",
+   "label": "A laje aguenta se eu fechar?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mapa"
+    },
+    "not_asked": [
+     "q_lago_antes_mapa"
+    ]
+   },
+   "replies": [
+    {
+     "text": "A pedra aguenta. Príncipe é que não sei medir."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_antes_mercador",
+   "label": "E o senhor, o que quer que eu faça?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "decidir_lago"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    },
+    "not_asked": [
+     "q_lago_antes_mercador"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Que queime. O livro, a mina, a minha mesa. ...Que ela não morra. Não dá tudo junto, eu contei."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_fech_guardas",
+   "label": "Os recrutas já subiram?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "fechar_porta"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Subiram achando que é toca de lobo. Deixa achar."
+    }
+   ],
+   "puxa": "As cunhas estão lá. Falta a sua mão."
+  },
+  {
+   "id": "q_lago_fech_teo",
+   "label": "Vou fechar a mina.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "fechar_porta"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "principe"
+    },
+    "not_asked": [
+     "q_lago_fech_teo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Hoje? Ela pediu fruta hoje. ...Vai. Se eu te mandar prender, vão perguntar por quê.",
+     "effects": {
+      "learn": "lago_teo_deixou"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_fech_baltar",
+   "label": "Vão fechar a porta.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "fechar_porta",
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    },
+    "not_asked": [
+     "q_lago_fech_baltar"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Então esta é a última conta que eu faço errado. Obrigado, e não conte que agradeci."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_praca_maga",
+   "label": "Vou ler o livro na praça.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "not_asked": [
+     "q_lago_praca_maga"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Vão me mandar te calar. Vou demorar muito calçando a bota."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_praca_teo",
+   "label": "Vou contar a eles.",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "principe"
+    },
+    "not_asked": [
+     "q_lago_praca_teo"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Conte tudo. Conte que ela não sabia. Só isso eu peço, e peço, não mando."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_praca_ala",
+   "label": "Quer estar na praça?",
+   "priority": -1,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    },
+    "not_asked": [
+     "q_lago_praca_ala"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Vou ficar no telhado. Se virar pedrada, aviso de cima. Dessa vez talvez olhem."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_agora_guarda",
+   "label": "Alguma ordem?",
+   "priority": -3,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago",
+      "fechar_porta",
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    }
+   },
+   "replies": [
+    {
+     "text": "Ordem nenhuma. O livro está com você, o azar também.",
+     "when": {
+      "quest_node": {
+       "mina_do_lago": [
+        "decidir_lago"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Olho aberto e boca fechada. Volta quando tiver coisa na mão."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_agora_lavrador",
+   "label": "O que se vê de cima hoje?",
+   "priority": -3,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago",
+      "fechar_porta",
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Uma janela acesa a noite toda no paço. E o morro.",
+     "when": {
+      "quest_node": {
+       "mina_do_lago": [
+        "decidir_lago"
+       ]
+      }
+     }
+    },
+    {
+     "text": "O mesmo morro. Se acender, assobio."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_agora_mercador",
+   "label": "Como vão os armazéns?",
+   "priority": -3,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago",
+      "fechar_porta",
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Cheios. Nunca estiveram tão arrumados. Não consigo parar de arrumar.",
+     "when": {
+      "quest_node": {
+       "mina_do_lago": [
+        "decidir_lago"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Contados. Fila, por favor."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_agora_lider",
+   "label": "Novidade?",
+   "priority": -3,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago",
+      "fechar_porta",
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "lider"
+    }
+   },
+   "replies": [
+    {
+     "text": "Caixote limpo, feira cheia. Vai lá antes que me dê juízo.",
+     "when": {
+      "quest_node": {
+       "mina_do_lago": [
+        "ir_praca"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Tem sopa. Novidade é o que você me traz."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_agora_pescador",
+   "label": "E a água hoje?",
+   "priority": -3,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago",
+      "fechar_porta",
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "pescador"
+    }
+   },
+   "replies": [
+    {
+     "text": "Hoje está fazendo de clara. Não acredito nela."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_agora_curandeiro",
+   "label": "Como estão os doentes?",
+   "priority": -3,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago",
+      "fechar_porta",
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "curandeiro"
+    }
+   },
+   "replies": [
+    {
+     "text": "Um sarou, dois chegaram. Ferver jarro, por enquanto."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_agora_mapa",
+   "label": "Ainda pensando na mina?",
+   "priority": -3,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago",
+      "fechar_porta",
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "mapa"
+    }
+   },
+   "replies": [
+    {
+     "text": "Penso em pedra. A sua mina é pedra. Volte com medida."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_agora_principe",
+   "label": "O senhor está bem?",
+   "priority": -3,
+   "requires": {
+    "quest_node": {
+     "mina_do_lago": [
+      "lago_achado",
+      "ouvir_ala",
+      "investigar_lago",
+      "combate_lago",
+      "passagem_lago",
+      "decidir_lago",
+      "fechar_porta",
+      "ir_praca"
+     ]
+    },
+    "quest_actor": {
+     "mina_do_lago": "principe"
+    }
+   },
+   "replies": [
+    {
+     "text": "Dormi na cadeira. Ela respira. Por hoje isso é bem."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_dude",
+   "label": "Você é de Brasa?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0092_hugo"
+    ],
+    "not_asked": [
+     "q_lago_nasc_dude"
+    ],
+    "player_species": [
+     "dude",
+     "human"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Minha tia é de lá. Disse que o córrego anda subindo o morro de tardinha. No seu lugar também? Aqui a água só desce, e desce escura.",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_anao",
+   "label": "Está olhando o meu prumo?",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0020_helga"
+    ],
+    "not_asked": [
+     "q_lago_nasc_anao"
+    ],
+    "player_species": [
+     "anao",
+     "dwarf"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Ele pende pro lago desde o mês passado. No seu lugar também? Medi três vezes pra não ser eu a torta.",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_mage",
+   "label": "Alguma coisa nas chamas?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0085_ophelia"
+    ],
+    "not_asked": [
+     "q_lago_nasc_mage"
+    ],
+    "player_species": [
+     "mage"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "A minha vela deita sempre pro mesmo lado, janela fechada. No seu lugar também? Aqui eu finjo que é corrente de ar.",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_ribeirino",
+   "label": "Você também é da beira?",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0036_naru"
+    ],
+    "not_asked": [
+     "q_lago_nasc_ribeirino"
+    ],
+    "player_species": [
+     "ribeirino"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Nasci na Maré. Semana passada saiu um peixe daqui com olho azul. No seu lugar também? Peixe de viveiro real não devia ter essa cara.",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_salino",
+   "label": "Saudade do sal?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0072_nerina"
+    ],
+    "not_asked": [
+     "q_lago_nasc_salino"
+    ],
+    "player_species": [
+     "salino"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Muita. Outro dia salguei água do lago e ela não pegou gosto, ficou doce e acesa. No seu lugar também?",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_cauri",
+   "label": "Os cauris daqui sentem o mesmo?",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0016_kash"
+    ],
+    "not_asked": [
+     "q_lago_nasc_cauri"
+    ],
+    "player_species": [
+     "cauri"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "O porão do meu depósito amanheceu molhado, e não choveu. No seu lugar também? Água sobe de onde mexeram.",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_verdanos",
+   "label": "Suas plantas estão tortas.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0070_mossy"
+    ],
+    "not_asked": [
+     "q_lago_nasc_verdanos"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Estão. Todas deitadas pro leste. No seu lugar também? Aqui dizem que é falta de sol.",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_ambaro",
+   "label": "Seu remédio turvou?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0061_colme"
+    ],
+    "not_asked": [
+     "q_lago_nasc_ambaro"
+    ],
+    "player_species": [
+     "ambaro"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Turvou e acendeu. Fiz com água da bica. No seu lugar também? Quero meu dinheiro, mas vou pedir a quem?",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_cinzento",
+   "label": "Tem cova minando água?",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ],
+    "not_asked": [
+     "q_lago_nasc_cinzento"
+    ],
+    "player_species": [
+     "cinzento"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "No cemitério de baixo, tem. Água clara, que puxa a pá. No seu lugar também? Achei que era coisa minha.",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_glaciani",
+   "label": "Vocês aqui veem o gelo?",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0017_crista"
+    ],
+    "not_asked": [
+     "q_lago_nasc_glaciani"
+    ],
+    "player_species": [
+     "glaciani"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Só o da caixa. Rachou numa linha reta apontando pro morro. No seu lugar também? Gelo não sabe parar.",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_ferano",
+   "label": "A caça anda fugindo?",
+   "requires": {
+    "npc_id": [
+     "tharion_healer_0023_freya"
+    ],
+    "not_asked": [
+     "q_lago_nasc_ferano"
+    ],
+    "player_species": [
+     "ferano"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Do morro do lago não sobrou lebre. Sobrou cachorro de olho azul. No seu lugar também?",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_nasc_lunari",
+   "label": "Viu o risco no chão?",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0010_selena"
+    ],
+    "not_asked": [
+     "q_lago_nasc_lunari"
+    ],
+    "player_species": [
+     "lunari"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Sem lanterna, sim: um fio azul até a porteira. No seu lugar também? Quem anda de luz na mão nem sabe.",
+     "effects": {
+      "learn": "lago_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_depois_guarda",
+   "label": "E o morro?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "guarda"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "done",
+      "failed"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Quieto. A rainha não aparece mais na sacada. Ninguém liga uma coisa à outra, e eu não ajudo.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "O paço pediu o nome de quem subiu. Dei o de um recruta que não existe.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Quieto. Escrevi 'ronda sem novidade'. Primeira mentira comprida da minha folha.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Já se briga menos. Agora é 'você é dos que perdoam?' antes de dar bom-dia.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Pus dois na porta do paço. Pra proteger quem de quem, ainda não sei.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Passei a noite separando briga. Metade cospe no nome do menino, metade chora por ele.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Acende toda quarta. Virou hora. 'Te encontro depois da luz.'",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "A carroça passou quarta. Olhei pro outro lado porque mandaram. Você olhou por dinheiro.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Você desceu do jardim com o bolso fazendo barulho. Não me conta.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Já não jogam pedra. Só não vendem pra ela. Chamam isso de paz.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Pedra na janela da Ala toda noite. Não dou conta.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "O Baltar sumiu com a carroça. O paço diz que foi a vultari que envenenou o lago. Recebi ordem de acreditar.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      }
+     }
+    }
+   ],
+   "puxa": "Dei uma volta pelo lado do lago."
+  },
+  {
+   "id": "q_lago_depois_ala",
+   "label": "E de cima, o que se vê?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "done",
+      "failed"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Clara. Esqueceram que esteve escura. Eu não esqueço, é o meu serviço.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "A água está clareando pela borda. Dizem que é a chuva.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "O leque preto não abriu. Ninguém vai agradecer. Eu também não sei como se faz, então toma.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Ainda dizem poleiro. Mas olham pra cima antes de encher jarro.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Um guarda veio perguntar o que eu via. Perguntar. A mim.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Fiquei no telhado. Não voou pedra em mim. Estranhei.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Não te assobio mais. Não é raiva. É que não adianta.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "A mancha está maior. Você já viu, ou agora não olha?",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Vi você no jardim. De cima se vê aperto de mão.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Vou ficar. Quem sai vira culpada de vez. Traz pão, se não tiver vergonha.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Três vidraças. Dormi no vão da chaminé.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Dizem que fui eu. Que de cima se derrama fácil.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      }
+     }
+    }
+   ],
+   "puxa": "Voei baixo hoje."
+  },
+  {
+   "id": "q_lago_depois_delo",
+   "label": "E a rede?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "pescador"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "done",
+      "failed"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Pescaria de sempre: pouca. Que coisa boa, pouca.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Dois em cada dez ainda saem azuis. Antes eram sete.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Um peixe de olho preto. Olho de peixe mesmo. Comi chorando, de espinha.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Liberaram a ponta norte. Voltei. Ninguém compra ainda.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "A Nai me dá sopa. Metade da mesa dela xinga a outra metade.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Proibiram puxar rede. A água vai sarar e eu vou jejuar.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Pesco de olho fechado. Puxo, ensaco, entrego.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Meu vizinho não levanta da febre. Peixe o castelo paga; menino, não.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Azul. Tudo azul. O castelo compra o balaio inteiro.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      }
+     }
+    },
+    {
+     "text": "O lago acende de noite. Puseram banco na margem pra ver.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Falam que foi a vultari. Eu vi o que vi, e falo, e me chamam de velho.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Baltar não veio buscar os peixes. Ficaram no cesto, olhando.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      }
+     }
+    }
+   ],
+   "puxa": "Puxei cedo hoje."
+  },
+  {
+   "id": "q_lago_depois_koa",
+   "label": "E a febre?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "curandeiro"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "done",
+      "failed"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "A margem de baixo sarou. Sobrou um paninho cinza que ninguém manda mais lavar.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Três crianças levantaram. No paço me chamaram de madrugada, e não pude nada.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Ainda não cedeu. Água parada demora a esquecer.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Sarando. A rainha também não grita mais. Não por ter sarado.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "O menino pediu pra ver a margem. Deixei. Vomitou atrás do barco.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Agora todo mundo quer saber do meu caderno. Semana passada serviam de calço.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Febre parda, febre do lago. Já tem nome. Quando ganha nome, fica.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Meu poço não dá pra todos. Quem escolhe quem bebe sou eu. Obrigado por isso.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Doze. Chegou mais um.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Aprendi a viver com ela. A febre, não a mentira.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Não me deixam tratar quem defende a vultari. Trato de noite.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Treze. E ainda procuram a culpada no lugar errado.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      }
+     }
+    }
+   ],
+   "puxa": "Fervi água a manhã toda."
+  },
+  {
+   "id": "q_lago_depois_nai",
+   "label": "O que se fala na estalagem?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lider"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "done",
+      "failed"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Fala-se do preço do peixe. Sinal de que sarou.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Que a rainha piorou de repente. Tocaram o sino por engano.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Que a água vai melhorar com a lua. Deixo dizerem.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Já sentam misturados, desde que não se diga 'mãe'.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Puseram duas mesas: a dos que perdoam e a dos que não. A sopa é a mesma.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Perdi metade da freguesia e ganhei a outra metade.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      }
+     }
+    },
+    {
+     "text": "A cidade se acostumou a cochichar. Eu não me acostumei a você.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Parei de servir água. Cerveja ou nada.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Nada. Cochicho. E você pagou a conta com moeda nova do paço. Reparei.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Ela come aqui, pelos fundos. Não espalhe.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Meu vidro também quebrou. É o preço.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Que foi a das asas. Pus pra fora quem disse. Era quase todo mundo.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_tarde"
+       ]
+      }
+     }
+    }
+   ],
+   "puxa": "Ontem a mesa do canto falou de você."
+  },
+  {
+   "id": "q_lago_depois_baltar",
+   "label": "Como vai, Baltar?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "mercador"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "done"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Conto sacos. Só farinha. Conto duas vezes pra ter certeza.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Ela pergunta pelo remédio. Levo farinha e digo que não chegou.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Entreguei a chave do morro. Não tinha a quem. Joguei no poço seco.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Uma velha voltou pra fila. Só uma. Guardei o nome.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Varro o armazém. Ninguém quer pão da minha mão.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Disseram meu nome na praça. Depois o dele. O dele doeu mais.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Virou rotina. Quarta e sábado. Eu já nem lavo as mãos direito.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Pão pra oito, toda noite. Você sabe pra quem.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "O pó chega. Ela acordou corada. Fica longe de mim.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      }
+     }
+    }
+   ],
+   "puxa": "Sobrou um saco na minha conta. Quer ver?"
+  },
+  {
+   "id": "q_lago_depois_teo",
+   "label": "Como está a sua mãe?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "principe"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "done",
+      "failed"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Morreu dormindo. Achei que ia te odiar por mais tempo.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 8
+      }
+     }
+    },
+    {
+     "text": "Não pede mais fruta.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Dormiu o dia todo. Antes pedia a janela.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Perguntou por que o povo grita embaixo da janela. Disse que era festa.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Tiraram o meu selo. Me deixam subir pra ver ela, com um guarda na porta.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Melhor. Eu é que não bebo mais água nenhuma.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      },
+      "flag_dias_min": {
+       "lago_fim": 3
+      }
+     }
+    },
+    {
+     "text": "Riu hoje. Valeu? Não responde. Eu te devo, não esqueci.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      }
+     }
+    },
+    {
+     "text": "O Baltar sumiu com o pó. Ela está contando as horas, e eu junto."
+    }
+   ],
+   "puxa": "Você. Anda um pouco comigo."
+  },
+  {
+   "id": "q_lago_depois_rainha",
+   "label": "Majestade, como se sente?",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "rainha"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "done",
+      "failed"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Cansada. Meu filho diz que a erva atrasou. Ele mente mal desde pequeno.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_fechado"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Agora eu sei o que engoli. Não me olhe com pena. Olhe o meu menino, que ficou sem ninguém do lado dele.",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_praca"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Desci um degrau hoje. Dizem que é o remédio novo. O lago está bonito daqui, não está?",
+     "when": {
+      "quest_ending": {
+       "mina_do_lago": [
+        "lago_vendido"
+       ]
+      }
+     }
+    },
+    {
+     "text": "Meu filho não sai do meu lado. Quem é o senhor Baltar, que ele tanto amaldiçoa? O da farinha?"
+    }
+   ]
+  },
+  {
+   "id": "q_lago_mao",
+   "label": "A minha mão fechou a pedra.",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "curandeiro"
+    },
+    "not_asked": [
+     "q_lago_mao"
+    ],
+    "quest": {
+     "mina_do_lago": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "mina_do_lago": [
+      "lago_fechado",
+      "lago_praca"
+     ]
+    }
+   },
+   "replies": [
+    {
+     "text": "Foi o lugar. Ali a energia mágica sobe e atravessa quem encosta. Longe dali sua mão só carrega balde. Levar isso consigo é de grimório, ou de quem nasceu mago."
+    }
+   ]
+  },
+  {
+   "id": "q_lago_ouvi",
+   "label": "Me disseram que você viu uma luz no morro.",
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "lavrador"
+    },
+    "quest": {
+     "mina_do_lago": [
+      "none"
+     ]
+    },
+    "knows": [
+     "lago_luz"
+    ],
+    "not_asked": [
+     "q_lago_rumor",
+     "q_lago_ouvi"
+    ]
+   },
+   "replies": [
+    {
+     "text": "Disseram rindo ou disseram sério? Não responde. Vi, três noites, azul, e um risco escuro descendo pra água.",
+     "when": {
+      "player_has": {
+       "MAPA": 1
+      }
+     }
+    },
+    {
+     "text": "Disseram rindo ou disseram sério? Não responde. Vi, três noites, azul, e um risco escuro descendo pra água. Toma o desenho de como se vê do alto.",
+     "effects": {
+      "quest": {
+       "give": {
+        "MAPA": 1
+       }
+      }
+     }
+    }
+   ],
+   "puxa": "Estão falando de mim lá embaixo, não estão?"
+  },
+  {
+   "id": "q_lago_flagrado",
+   "priority": 45,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "contrabandista"
+    },
+    "spied_on_me": true,
+    "quest": {
+     "mina_do_lago": [
+      "active"
+     ]
+    }
+   },
+   "opens": true,
+   "say": "Você. Quem te mandou atrás de mim?",
+   "next": [
+    "q_lago_flag_ninguem",
+    "q_lago_flag_fundo"
+   ]
+  },
+  {
+   "id": "q_lago_flag_ninguem",
+   "label": "Ninguém. Estava passando.",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "contrabandista"
+    }
+   },
+   "replies": [
+    {
+     "text": "Passando, num morro, de noite, na terra dos outros. Vou anotar que acreditei.",
+     "effects": {
+      "trust": -1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_lago_flag_fundo",
+   "label": "O que o senhor carrega aí?",
+   "follow_only": true,
+   "requires": {
+    "quest_actor": {
+     "mina_do_lago": "contrabandista"
+    }
+   },
+   "replies": [
+    {
+     "text": "Farinha que estragou. Vá pra cidade antes que eu lembre a sua cara pra guarda.",
+     "effects": {
+      "trust": -2,
+      "quest": {
+       "add": {
+        "suspeita": 1
+       }
+      },
+      "end": true
+     }
+    }
+   ]
+  }
+ ],
+ "schedules": [
+  {
+   "actor": "lavrador",
+   "nodes": [
+    "lago_achado",
+    "ouvir_ala"
+   ],
+   "from": 7,
+   "to": 9,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "guarda",
+   "convo": "ala_maga"
+  },
+  {
+   "actor": "guarda",
+   "nodes": [
+    "lago_achado",
+    "ouvir_ala"
+   ],
+   "from": 7,
+   "to": 9,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "pescador",
+   "nodes": [
+    "ouvir_ala",
+    "investigar_lago"
+   ],
+   "from": 9,
+   "to": 11,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "curandeiro",
+   "convo": "delo_koa"
+  },
+  {
+   "actor": "curandeiro",
+   "nodes": [
+    "ouvir_ala",
+    "investigar_lago"
+   ],
+   "from": 9,
+   "to": 11,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "mercador",
+   "nodes": [
+    "investigar_lago",
+    "combate_lago"
+   ],
+   "from": 17,
+   "to": 19,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "lider",
+   "convo": "nai_baltar"
+  },
+  {
+   "actor": "lider",
+   "nodes": [
+    "investigar_lago",
+    "combate_lago"
+   ],
+   "from": 17,
+   "to": 19,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "rapaz",
+   "nodes": [
+    "ouvir_ala",
+    "investigar_lago"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "mercador",
+   "convo": "rapaz_baltar"
+  },
+  {
+   "actor": "mercador",
+   "nodes": [
+    "ouvir_ala",
+    "investigar_lago"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "guarda",
+   "nodes": [
+    "investigar_lago"
+   ],
+   "from": 7,
+   "to": 9,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "lavrador",
+   "convo": "maga_ala_2"
+  },
+  {
+   "actor": "lavrador",
+   "nodes": [
+    "investigar_lago"
+   ],
+   "from": 7,
+   "to": 9,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "contrabandista",
+   "nodes": [
+    "ouvir_ala",
+    "investigar_lago",
+    "combate_lago"
+   ],
+   "from": 21,
+   "to": 24,
+   "place": "mina",
+   "offset": [
+    -14,
+    10
+   ],
+   "actions": [
+    "look_around"
+   ],
+   "secret": true,
+   "with": "pirata",
+   "convo": "acordo_lago",
+   "on_spotted": {
+    "add": {
+     "suspeita": 1
+    }
+   }
+  },
+  {
+   "actor": "pirata",
+   "nodes": [
+    "ouvir_ala",
+    "investigar_lago",
+    "combate_lago"
+   ],
+   "from": 21,
+   "to": 24,
+   "place": "mina",
+   "offset": [
+    14,
+    10
+   ],
+   "actions": [
+    "look_around"
+   ],
+   "secret": true,
+   "with": "contrabandista"
+  },
+  {
+   "actor": "pirata",
+   "away": true
+  },
+  {
+   "actor": "lider",
+   "nodes": [
+    "combate_lago"
+   ],
+   "from": 17,
+   "to": 19,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "guarda",
+   "convo": "nai_maga"
+  },
+  {
+   "actor": "guarda",
+   "nodes": [
+    "combate_lago"
+   ],
+   "from": 17,
+   "to": 19,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "pescador",
+   "nodes": [
+    "passagem_lago"
+   ],
+   "from": 7,
+   "to": 9,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "lavrador",
+   "convo": "delo_ala"
+  },
+  {
+   "actor": "lavrador",
+   "nodes": [
+    "passagem_lago"
+   ],
+   "from": 7,
+   "to": 9,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "curandeiro",
+   "nodes": [
+    "decidir_lago",
+    "fechar_porta"
+   ],
+   "from": 9,
+   "to": 11,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "guarda",
+   "convo": "koa_maga"
+  },
+  {
+   "actor": "guarda",
+   "nodes": [
+    "decidir_lago",
+    "fechar_porta"
+   ],
+   "from": 9,
+   "to": 11,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "principe",
+   "nodes": [
+    "decidir_lago"
+   ],
+   "from": 17,
+   "to": 19,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "mercador",
+   "convo": "teo_baltar"
+  },
+  {
+   "actor": "mercador",
+   "nodes": [
+    "decidir_lago"
+   ],
+   "from": 17,
+   "to": 19,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ]
+  },
+  {
+   "actor": "pescador",
+   "nodes": [
+    "lago_fechado"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "curandeiro",
+   "convo": "dep_fechado",
+   "while": "sempre"
+  },
+  {
+   "actor": "curandeiro",
+   "nodes": [
+    "lago_fechado"
+   ],
+   "from": 12,
+   "to": 14,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "while": "sempre"
+  },
+  {
+   "actor": "lider",
+   "nodes": [
+    "lago_praca"
+   ],
+   "from": 17,
+   "to": 19,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "guarda",
+   "convo": "dep_praca",
+   "while": "sempre"
+  },
+  {
+   "actor": "guarda",
+   "nodes": [
+    "lago_praca"
+   ],
+   "from": 17,
+   "to": 19,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "while": "sempre"
+  },
+  {
+   "actor": "lavrador",
+   "nodes": [
+    "lago_vendido"
+   ],
+   "from": 7,
+   "to": 9,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "pescador",
+   "convo": "dep_vendido",
+   "while": "sempre"
+  },
+  {
+   "actor": "pescador",
+   "nodes": [
+    "lago_vendido"
+   ],
+   "from": 7,
+   "to": 9,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "while": "sempre"
+  },
+  {
+   "actor": "lavrador",
+   "nodes": [
+    "lago_tarde"
+   ],
+   "from": 7,
+   "to": 9,
+   "place": "praca",
+   "offset": [
+    -16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "with": "guarda",
+   "convo": "dep_tarde",
+   "while": "sempre"
+  },
+  {
+   "actor": "guarda",
+   "nodes": [
+    "lago_tarde"
+   ],
+   "from": 7,
+   "to": 9,
+   "place": "praca",
+   "offset": [
+    16,
+    0
+   ],
+   "actions": [
+    "small_talk"
+   ],
+   "while": "sempre"
+  }
+ ],
+ "convos": {
+  "ala_maga": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "lavrador",
+     "text": "Anotou, sargenta?"
+    },
+    {
+     "who": "guarda",
+     "text": "Anotei."
+    },
+    {
+     "who": "lavrador",
+     "text": "E fez o quê?"
+    },
+    {
+     "who": "guarda",
+     "text": "Guardei."
+    },
+    {
+     "who": "lavrador",
+     "text": "Onde?"
+    },
+    {
+     "who": "guarda",
+     "text": "Onde ninguém ri."
+    },
+    {
+     "who": "lavrador",
+     "text": "Então ninguém lê."
+    }
+   ]
+  },
+  "delo_koa": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "pescador",
+     "text": "Levei o menino do remo pra você."
+    },
+    {
+     "who": "curandeiro",
+     "text": "Está com febre."
+    },
+    {
+     "who": "pescador",
+     "text": "Isso eu sei, por isso levei."
+    },
+    {
+     "who": "curandeiro",
+     "text": "Parou de beber do lago?"
+    },
+    {
+     "who": "pescador",
+     "text": "Bebe o quê, então? Vinho?"
+    },
+    {
+     "who": "curandeiro",
+     "text": "...Vou pensar num vinho fraco."
+    }
+   ],
+   "think": "Criança da beira com febre, e ninguém tem outra água."
+  },
+  "nai_baltar": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "mercador",
+     "text": "Pão. Oito."
+    },
+    {
+     "who": "lider",
+     "text": "Visita, Baltar?"
+    },
+    {
+     "who": "mercador",
+     "text": "Inventário."
+    },
+    {
+     "who": "lider",
+     "text": "Inventário come pão?"
+    },
+    {
+     "who": "mercador",
+     "text": "O meu come."
+    },
+    {
+     "who": "lider",
+     "text": "E lama? Sua bota deixou meio morro no meu chão."
+    }
+   ],
+   "think": "Pão pra oito e lama de morro. Quem come lá em cima?",
+   "fact": "lago_pao"
+  },
+  "rapaz_baltar": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "rapaz",
+     "text": "Chegou?"
+    },
+    {
+     "who": "mercador",
+     "text": "Metade."
+    },
+    {
+     "who": "rapaz",
+     "text": "Metade dura quanto?"
+    },
+    {
+     "who": "mercador",
+     "text": "Três dias."
+    },
+    {
+     "who": "rapaz",
+     "text": "Ontem ela pediu fruta, Baltar."
+    },
+    {
+     "who": "mercador",
+     "text": "Eu sei. Vou hoje."
+    },
+    {
+     "who": "rapaz",
+     "text": "Não deixe ninguém beber... não. Só vá."
+    }
+   ],
+   "think": "Um rapaz dando ordem ao homem dos armazéns. E ele obedece.",
+   "fact": "lago_ordem_rapaz"
+  },
+  "maga_ala_2": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "guarda",
+     "text": "Que horas acende?"
+    },
+    {
+     "who": "lavrador",
+     "text": "Agora pergunta?"
+    },
+    {
+     "who": "guarda",
+     "text": "Que horas."
+    },
+    {
+     "who": "lavrador",
+     "text": "Depois do sino das nove."
+    },
+    {
+     "who": "guarda",
+     "text": "O carrinho também?"
+    },
+    {
+     "who": "lavrador",
+     "text": "Antes. Ele acende pro carrinho não tropeçar."
+    },
+    {
+     "who": "guarda",
+     "text": "...Obrigada."
+    },
+    {
+     "who": "lavrador",
+     "text": "Repete, que eu não ouvi."
+    }
+   ]
+  },
+  "acordo_lago": {
+   "radius": 160,
+   "fact": "lago_acordo",
+   "effects": {
+    "add": {
+     "suspeita": 3
+    }
+   },
+   "lines": [
+    {
+     "who": "pirata",
+     "text": "Cê disse dez sacos. Tem sete."
+    },
+    {
+     "who": "contrabandista",
+     "text": "Os outros ficam. A água está subindo cinza demais."
+    },
+    {
+     "who": "pirata",
+     "text": "Minha carroça não cobra por consciência."
+    },
+    {
+     "who": "contrabandista",
+     "text": "Cobra pelo silêncio. Está aqui."
+    },
+    {
+     "who": "pirata",
+     "text": "Quem assina isso, Baltar?"
+    },
+    {
+     "who": "contrabandista",
+     "text": "Quem paga a sua roda nova."
+    },
+    {
+     "who": "pirata",
+     "text": "Então que pague duas."
+    }
+   ]
+  },
+  "nai_maga": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "lider",
+     "text": "Três freguesas pedindo cerveja pra criança."
+    },
+    {
+     "who": "guarda",
+     "text": "Cerveja?"
+    },
+    {
+     "who": "lider",
+     "text": "Com medo da água."
+    },
+    {
+     "who": "guarda",
+     "text": "Quem pôs o medo?"
+    },
+    {
+     "who": "lider",
+     "text": "O gosto."
+    },
+    {
+     "who": "guarda",
+     "text": "Gosto não se prende."
+    },
+    {
+     "who": "lider",
+     "text": "Então prende o que dá o gosto."
+    }
+   ]
+  },
+  "delo_ala": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "pescador",
+     "text": "Sumiu um homem no morro?"
+    },
+    {
+     "who": "lavrador",
+     "text": "Não sumiu. Voltou de lá."
+    },
+    {
+     "who": "pescador",
+     "text": "Armado?"
+    },
+    {
+     "who": "lavrador",
+     "text": "Sujo."
+    },
+    {
+     "who": "pescador",
+     "text": "Ribeirinho e vultari na mesma conversa. Vão dizer que é complô."
+    },
+    {
+     "who": "lavrador",
+     "text": "Já dizem. Senta."
+    }
+   ]
+  },
+  "koa_maga": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "curandeiro",
+     "text": "Se fecharem, a rainha dura quanto?"
+    },
+    {
+     "who": "guarda",
+     "text": "Não fui eu que perguntei."
+    },
+    {
+     "who": "curandeiro",
+     "text": "Fui eu. Quanto?"
+    },
+    {
+     "who": "guarda",
+     "text": "Você é o curandeiro."
+    },
+    {
+     "who": "curandeiro",
+     "text": "Por isso não queria dizer sozinho."
+    }
+   ],
+   "think": "Ele sabe o tempo que ela tem. Não quis dizer."
+  },
+  "teo_baltar": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "principe",
+     "text": "Se perguntarem, fui eu."
+    },
+    {
+     "who": "mercador",
+     "text": "Vão perguntar pra mim."
+    },
+    {
+     "who": "principe",
+     "text": "Então diga que fui eu."
+    },
+    {
+     "who": "mercador",
+     "text": "O senhor tinha cinco anos e derrubou um pote de mel. Quem disse que derrubou?"
+    },
+    {
+     "who": "principe",
+     "text": "...Você."
+    },
+    {
+     "who": "mercador",
+     "text": "Então."
+    }
+   ]
+  },
+  "dep_fechado": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "pescador",
+     "text": "Tocou sino no paço?"
+    },
+    {
+     "who": "curandeiro",
+     "text": "Meio toque."
+    },
+    {
+     "who": "pescador",
+     "text": "Meio é o quê?"
+    },
+    {
+     "who": "curandeiro",
+     "text": "É quando ainda não sabem se anunciam."
+    }
+   ]
+  },
+  "dep_praca": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "lider",
+     "text": "Um homem cuspiu quando disse 'príncipe'."
+    },
+    {
+     "who": "guarda",
+     "text": "E o outro?"
+    },
+    {
+     "who": "lider",
+     "text": "Bateu no que cuspiu."
+    },
+    {
+     "who": "guarda",
+     "text": "Quem começou?"
+    },
+    {
+     "who": "lider",
+     "text": "A mãe de um deles está doente. Não sei de qual lado isso põe ele."
+    }
+   ]
+  },
+  "dep_vendido": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "lavrador",
+     "text": "Acendeu."
+    },
+    {
+     "who": "pescador",
+     "text": "Quarta."
+    },
+    {
+     "who": "lavrador",
+     "text": "Você ainda conta?"
+    },
+    {
+     "who": "pescador",
+     "text": "Conto. Pra quem, não sei."
+    }
+   ]
+  },
+  "dep_tarde": {
+   "radius": 150,
+   "lines": [
+    {
+     "who": "lavrador",
+     "text": "Tem ordem de me levar?"
+    },
+    {
+     "who": "guarda",
+     "text": "Tem."
+    },
+    {
+     "who": "lavrador",
+     "text": "E?"
+    },
+    {
+     "who": "guarda",
+     "text": "Perdi a ordem."
+    },
+    {
+     "who": "lavrador",
+     "text": "Onde?"
+    },
+    {
+     "who": "guarda",
+     "text": "Onde ninguém lê. Some do mercado uns dias."
+    }
+   ]
+  }
+ },
+ "notices": [
+  {
+   "id": "luz_lago",
+   "place": "mina",
+   "radius": 110,
+   "nodes": [
+    "ouvir_ala",
+    "investigar_lago"
+   ],
+   "from": 20,
+   "to": 4,
+   "text": "Tem uma luz azul vindo lá de dentro...",
+   "fact": "viu_luz_lago",
+   "effects": {
+    "add": {
+     "suspeita": 1
+    }
+   }
+  },
+  {
+   "id": "rastro_lago",
+   "place": "mina",
+   "radius": 120,
+   "nodes": [
+    "investigar_lago"
+   ],
+   "text": "Marca de roda funda indo para a porta. Alguém carrega coisa pesada por aqui.",
+   "fact": "viu_rastro_lago"
+  }
+ ]
+}

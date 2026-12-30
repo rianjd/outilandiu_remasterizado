@@ -286,8 +286,17 @@ func _papo() -> void:
 	q.on_event("kill", {"type": "wolf", "tag": "t_favor_lobos", "pos": pasto, "by_player": true})
 	_check("matar: conta no lugar pedido", q.objective_progress(PAPO, obj) == [1, 3])
 	var dinheiro: int = player.money
-	for i in 2:
-		q.on_event("kill", {"type": "wolf", "tag": "t_favor_lobos", "pos": pasto, "by_player": true})
+	q.on_event("kill", {"type": "wolf", "tag": "t_favor_lobos", "pos": pasto + Vector2(2000, 0), "by_player": true})
+	_check("matar: o bicho da missão que fugiu conta onde cair", q.objective_progress(PAPO, obj) == [2, 3])
+	q.start("favor_lobo", null, "matar", {"silent": true})
+	var lobo: Dictionary = q.state("favor_lobo")
+	lobo.count["lobos"] = 1
+	for e in lobo.enemies:
+		e.left = 0
+	await _pausa(1.0)
+	_check("matar: save em que um caiu longe se acerta sozinho", str(lobo.node) == "avisar", lobo)
+	GameData.quests.erase("favor_lobo")
+	q.on_event("kill", {"type": "wolf", "tag": "t_favor_lobos", "pos": pasto, "by_player": true})
 	_check("matar N: completa e paga", q.status(PAPO) == "done" and player.money == dinheiro + 9, q.status(PAPO))
 	get_tree().call_group("enemies", "queue_free")
 

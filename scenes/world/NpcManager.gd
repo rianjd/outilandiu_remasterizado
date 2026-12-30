@@ -46,6 +46,7 @@ var states := {}                  # id -> NpcState
 var npcs := {}                    # id -> VillagerNpc (nós ativos)
 var bank: DialogueBank
 var dialogue: DialogueBox
+var marcas: Marcas
 var quests: QuestSystem            # posto pelo World depois do setup
 var batida := Batida.new()         # o ritmo no metal
 var carga := Carga.new()           # carregar junto
@@ -87,7 +88,8 @@ func setup(p: CharacterBody2D) -> void:
 	world.add_child.call_deferred(FireSpot.new())
 	batida.mgr = self
 	world.add_child.call_deferred(batida)
-	world.add_child.call_deferred(Marcas.new(self))
+	marcas = Marcas.new(self)
+	world.add_child.call_deferred(marcas)
 	carga.mgr = self
 	world.add_child.call_deferred(carga)
 	carroca.mgr = self
@@ -2257,9 +2259,10 @@ func person_ask_options(npc: VillagerNpc) -> Array:
 			continue
 		var gone := player_knows_death(id)
 		if gone and not bool(info.get("death_heard", false)) \
-				or not gone and not _person_met(id) and (id in wanted or today - int(info.get("day", 0)) <= LOOK_FOR_DAYS):
+				or not gone and (id in wanted or not _person_met(id) and today - int(info.get("day", 0)) <= LOOK_FOR_DAYS):
 			cands.append(d)
-	cands.sort_custom(func(a, b): return [a.id in wanted, b.id] > [b.id in wanted, a.id])
+	var ordem := func(d): return wanted.find(d.id) if d.id in wanted else wanted.size()
+	cands.sort_custom(func(a, b): return [ordem.call(a), a.id] < [ordem.call(b), b.id])
 	return cands.slice(0, 1).map(_make_ask_topic)
 
 func _ask_label(d: NpcDef) -> String:
@@ -2284,16 +2287,16 @@ func quest_in(vid: String) -> bool:
 				return true
 	return false
 
+# Com quem o passo de agora de cada missão manda falar ou tratar, a seguida primeiro
 func _quest_talk_people(vid: String) -> Array:
 	var out: Array = []
 	if quests == null:
 		return out
-	var qids: Array = []
+	var qids: Array = quests.active_ids()
 	var tracked := quests.tracked()
-	if tracked != "":
-		qids.append(tracked)
-	else:
-		qids = quests.active_ids()
+	if tracked in qids:
+		qids.erase(tracked)
+		qids.push_front(tracked)
 	for qid in qids:
 		var q: Dictionary = QuestDB.get_quest(str(qid))
 		var st: Dictionary = GameData.quests.get(str(qid), {})
@@ -2302,9 +2305,10 @@ func _quest_talk_people(vid: String) -> Array:
 		var actors: Dictionary = q.get("actors", {})
 		var bound: Dictionary = st.get("actors", {})
 		for o in node.get("objectives", []):
-			if str(o.get("type", "")) != "talk":
-				continue
 			var actor := str(o.get("actor", ""))
+			if not str(o.get("type", "")) in ["talk", "manual"] or actor == "" or st.get("obj", {}).has(str(o.get("id", ""))):
+				continue
+			perceive({"quest": qid, "text": quests.fill(qid, str(node.get("text", "")))})   # o diário já disse o nome
 			_add_quest_actor_person(out, vid, actors, bound, actor)
 	return out
 
@@ -2327,14 +2331,14 @@ func _add_quest_actor_person(out: Array, vid: String, actors: Dictionary, bound:
 func perceive(data: Dictionary) -> void:
 	var text := str(data.get("text", ""))
 	var source := str(data.get("npc", data.get("ref", data.get("quest", ""))))
-	var vid := _text_village(data)
-	if not villages.has(vid):
-		return
-	for d in villages[vid].npcs:
-		if d.id != source and not knows_name(d.id) and _cita(text, d):
-			var e: Dictionary = GameData.known_people.get(d.id, {"day": day_number(), "from": source})
-			e["name"] = true
-			GameData.known_people[d.id] = e
+	for vid in _text_villages(data):
+		if not villages.has(vid):
+			continue
+		for d in villages[vid].npcs:
+			if d.id != source and not knows_name(d.id) and _cita(text, d):
+				var e: Dictionary = GameData.known_people.get(d.id, {"day": day_number(), "from": source})
+				e["name"] = true
+				GameData.known_people[d.id] = e
 
 # O jogador sabe o nome desta pessoa? Ela se apresentou ou alguém a citou na
 # frente dele. Ter conversado com ela não basta. (save antigo: sem "name", vale a origem)
@@ -2409,17 +2413,18 @@ func dita_ha_pouco(npc: VillagerNpc, tx) -> bool:
 	return tx != null and (tx if tx is Array else [tx]).all(func(x): return avoid.has("txt:" + str(x)))
 
 # Um texto cita gente da vila a que pertence: a de quem fala; sem quem fale,
-# a dos personagens da missão; sem missão, o lugar onde o jogador está.
-func _text_village(data: Dictionary) -> String:
+# as dos personagens da missão (podem ser várias); sem missão, o lugar onde o jogador está.
+func _text_villages(data: Dictionary) -> Array:
 	var who := def_of(str(data.get("npc", "")))
 	if who:
-		return who.village
+		return [who.village]
+	var out: Array = []
 	var q: Dictionary = QuestDB.get_quest(str(data.get("quest", "")))
 	for role in q.get("actors", {}):
 		var d := def_of(str(q.actors[role].get("npc", "")))
-		if d:
-			return d.village
-	return PlayerLog.place
+		if d and not d.village in out:
+			out.append(d.village)
+	return out if not out.is_empty() else [PlayerLog.place]
 
 func _cita(text: String, d: NpcDef) -> bool:
 	return text.contains(d.display_name) and RegEx.create_from_string(_nome(d)).search(text) != null

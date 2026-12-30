@@ -1,11 +1,10 @@
 class_name MineLaje
 extends Node2D
-# A laje rachada do corredor da mina e o fio de água que sai dela (images/interior/mina_laje.json,
-# tools/world/mina_laje.py), com o morcego que bebe a luz (fx/mina_morcego) na 1ª vez que o
+# A laje rachada do corredor da mina e o fio de água que sai dela (as folhas "interior"laje* e
+# "interior"fio* de data/world/minas.json), com o morcego que bebe a luz (fx/mina_morcego) na 1ª vez que o
 # jogador chega perto. Fechada quando o mundo tem uma das flags "fechada" (quem marca é a missão).
-# O morcego visto fica no PlayerLog (tag "viu:mina_morcego") e no fim some no escuro.
+# O morcego visto fica no PlayerLog (a tag do json da laje) e no fim some no escuro.
 
-const DIR := "res://images/interior/"
 const FX := "res://images/sprites/fx/"
 
 var meta: Dictionary
@@ -24,28 +23,28 @@ var _q := -1            # quadro do morcego (-1: não está em cena)
 var _qt := 0.0
 var _unshaded := CanvasItemMaterial.new()
 
-static func dados() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string(DIR + "mina_laje.json"))
+static func dados(mina := "") -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string(str(MineSite.dados(mina).interior) + "laje.json"))
 
 static func esta_fechada(d: Dictionary) -> bool:
 	return d.fechada.any(func(f): return bool(GameData.world_flags.get(f, false)))
 
 # ground: a camada do chão (o fio fica abaixo de quem anda); luz: o degradê do interior
-func setup(ground: Node2D, player: Node2D, luz: PointLight2D) -> void:
-	meta = dados()
+func setup(prefixo: String, ground: Node2D, player: Node2D, luz: PointLight2D) -> void:
+	meta = JSON.parse_string(FileAccess.get_file_as_string(prefixo + "laje.json"))
 	_player = player
 	fechada = esta_fechada(meta)
 	_unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	position = Vector2(meta.pos[0], meta.pos[1])
 	var cell := Vector2(meta.cell[0], meta.cell[1])
-	_laje = _sprite(DIR + "mina_laje.png", cell, self)
+	_laje = _sprite(prefixo + "laje.png", cell, self)
 	_laje.offset = -Vector2(meta.anchor[0], meta.anchor[1])
-	_laje_luz = _sprite(DIR + "mina_laje_brilho.png", cell, _laje)
+	_laje_luz = _sprite(prefixo + "laje_brilho.png", cell, _laje)
 	_laje_luz.offset = _laje.offset
 	_laje_luz.material = _unshaded
-	var agua := _sprite(DIR + "mina_fio.png", Vector2(meta.fio.size[0], meta.fio.size[1]), ground)
+	var agua := _sprite(prefixo + "fio.png", Vector2(meta.fio.size[0], meta.fio.size[1]), ground)
 	agua.position = Vector2(meta.fio.pos[0], meta.fio.pos[1])
-	_fio = _sprite(DIR + "mina_fio_brilho.png", Vector2(meta.fio.brilho.cell[0], meta.fio.brilho.cell[1]), ground)
+	_fio = _sprite(prefixo + "fio_brilho.png", Vector2(meta.fio.brilho.cell[0], meta.fio.brilho.cell[1]), ground)
 	_fio.position = Vector2(meta.fio.brilho.pos[0], meta.fio.brilho.pos[1])
 	_fio.material = _unshaded
 	_luz = luz

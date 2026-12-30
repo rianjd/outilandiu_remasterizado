@@ -90,6 +90,7 @@ def trilhos(im, pts, rng, some=.4, bitola=7, onde=None):
 
 class Mina(P.Ponto):
     selada = False
+    faixa = 196, 599                         # de onde a onde há morro (x)
 
     def batido(self, x, y, rx, ry, forca=1.):
         """a mancha de terra só soma aqui; quem pinta é terra_gasta"""
@@ -108,7 +109,7 @@ class Mina(P.Ponto):
         campo = alto * np.minimum(np.clip(.5 + frente / 92, 0, 1), np.clip(tras / 58, 0, 1) ** .7) * ((frente > 0) & (tras > 0))
         # pedras de tamanho misturado: sementes mais juntas em alguns trechos
         n = 1500
-        s = np.c_[r.uniform(196, 599, n), r.uniform(120, 306, n)]
+        s = np.c_[r.uniform(*self.faixa, n), r.uniform(120, 306, n)]
         dens = R.macio(r, xx.shape, 38)
         fica, livre = [], []
         for q in s:

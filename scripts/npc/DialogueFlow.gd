@@ -606,13 +606,15 @@ func menu(npc: VillagerNpc, conversa := {}) -> Array:
 	var aguenta := paciencia(npc) - int(ctx.fala_curta)
 	var dele := missoes_dele(npc, ctx)
 	var solto := dele.is_empty()
+	# quem uma missão em andamento procura: sempre se pode perguntar, sem gastar paciência
+	var procura: Array = [] if str(ctx.relation) == "rival" else mgr.person_ask_options(npc)
+	out.append_array(procura.filter(func(t): return mgr.marcas.procurado(t) and (solto or dele.any(func(qid): return mgr.ator_de(mgr.def_of(str(t.id).get_slice(":", 1)), qid)))))
+	de_missoes = out.size()
 	if solto:
 		out.append_array(heranca.menu(npc, ctx, usados, n < aguenta and str(ctx.relation) != "rival" and not ctx.fechado))
 	else:    # quem a missão procura, as dúvidas e o nome: sem gastar paciência
 		if str(ctx.relation) != "rival":
 			out.append_array(_perguntas(npc, ctx, dele))
-			if not ctx.fechado:
-				out.append_array(mgr.person_ask_options(npc).filter(func(t): return dele.any(func(qid): return mgr.ator_de(mgr.def_of(str(t.id).get_slice(":", 1)), qid))))
 		if not (bool(ctx.player_name_known) and bool(ctx.introduced)):
 			out.append(mgr.topics().get_topic("my_name"))
 	if solto and n < aguenta and str(ctx.relation) != "rival":
@@ -624,7 +626,7 @@ func menu(npc: VillagerNpc, conversa := {}) -> Array:
 			out.append_array(fluxo.pergunta(npc, ctx))
 		out.append_array(_perguntas(npc, ctx))
 		if not ctx.fechado:
-			out.append_array(mgr.person_ask_options(npc))
+			out.append_array(procura.filter(func(t): return not t in out))
 		if n > 0 and not ctx.fechado and not (bool(ctx.player_name_known) and bool(ctx.introduced)):
 			out.append(mgr.topics().get_topic("my_name"))
 	out.append_array(raiz.filter(func(t): return not bool(t.get("service", false)) \

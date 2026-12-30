@@ -1026,7 +1026,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 	var all_doors := world.get_children().filter(func(c): return c is BuildingDoor and mgr.buildings.has(c.building_id))     # só as das casas das vilas
 	# o resto testa em Brasa
 	var doors := all_doors.filter(func(c): return mgr.buildings[c.building_id].village == "brasa")
-	var mine_doors := world.get_children().filter(func(c): return c is BuildingDoor and c.use == "mine")
+	var mine_doors := world.get_children().filter(func(c): return c is BuildingDoor and c.building_id == "mina_velha")
 	# encontro noturno: alvo de conversa ou não, às 21h a agenda leva Osvaldo e Lia à mina
 	var q_snap: Dictionary = GameData.quests.duplicate(true)
 	GameData.quests["sombras_mina"] = {"status": "active", "node": "investigar_mina", "actors": {}}
@@ -1040,7 +1040,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 	var pre_mine_pos := player.global_position
 	if mine_doors.size() == 1:
 		GameData.world_flags["mina_portao_aberto"] = true
-		world.enter_building.call_deferred(MineInterior.BID)
+		world.enter_building.call_deferred("mina_velha")
 		await get_tree().create_timer(0.1).timeout
 		for i in 100:
 			if world.interior and not world._entering:
@@ -2306,8 +2306,8 @@ func _check_npcs(world: Node, player: Player) -> void:
 			GameData.quests["t_defesa"] = {"status": "active", "node": "concluir",
 				"actors": {"leader": "brasa_lider"}}
 			var mission_people: Array = mgr._quest_talk_people("brasa")
-			_check("missão: alvo rastreado aponta Osvaldo sem misturar o prefeito",
-				"brasa_osvaldo" in mission_people and not "brasa_lider" in mission_people, mission_people)
+			_check("missão: quem a missão seguida procura vem antes dos das outras",
+				"brasa_osvaldo" in mission_people and (not "brasa_lider" in mission_people or mission_people.find("brasa_osvaldo") < mission_people.find("brasa_lider")), mission_people)
 			GameData.quest_tracked = tracked_before
 			GameData.quests["sombras_mina"] = {"status": "active", "node": "ouvir_brida", "actors": {}}
 			var essential_def: NpcDef = mgr.def_of("brasa_brida")

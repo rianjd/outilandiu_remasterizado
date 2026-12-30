@@ -17,7 +17,7 @@
 	"combate": {"vida": 1.0, "dano": 1.0, "empurrao": 1.0,
 		"tranco": {"golpe": 12, "max": 80, "tempo": 0.18, "repete": 0.5, "janela": 0.9},
 		"nivel": {"max": 50, "fator": 1.07, "teto": 0.7, "ataque_por_nivel": 0.02, "morador": 5,
-      "lugar": {"bando": 1, "guarda": 15, "estrada": 6500,
+      "lugar": {"bando": 1, "guarda": 15, "estrada": 6500, "mansos": ["tharion"],
         "faixas": [{"dist": 2500, "niveis": [1, 8], "peso": 2.5}, {"dist": 4000, "niveis": [1, 15], "peso": 2.5},
           {"dist": 6000, "niveis": [1, 15], "peso": 2.5}, {"dist": 8000, "niveis": [8, 25], "peso": 1.5},
           {"dist": 10500, "niveis": [8, 25], "peso": 1.5}, {"dist": 12500, "niveis": [25, 50], "peso": 1.5}]},

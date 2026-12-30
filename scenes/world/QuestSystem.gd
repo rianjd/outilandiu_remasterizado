@@ -351,6 +351,7 @@ func evaluate(qid: String) -> void:
 		return
 	var changed_obj := false
 	var objs: Array = n.get("objectives", [])
+	_conta_mortos(st, objs)
 	for o in objs:
 		var oid := str(o.get("id", ""))
 		var done := objective_done(qid, o, env)
@@ -947,8 +948,9 @@ func _log_matches(qid: String, o: Dictionary, d: Dictionary) -> bool:
 func _kill_matches(qid: String, o: Dictionary, d: Dictionary) -> bool:
 	if str(o.get("type", "")) == "boss" and not bool(d.get("boss", false)):
 		return false
-	if o.has("tag") and str(d.get("tag", "")) != str(o.tag):
-		return false
+	# o bicho que a própria missão pôs vale onde cair e por mão de quem for: ele não volta a nascer
+	if o.has("tag"):
+		return str(d.get("tag", "")) == str(o.tag) and (not o.get("by_player", false) or bool(d.get("by_player", true)))
 	if bool(o.get("by_player", true)) and d.has("by_player") and not bool(d.by_player):
 		return false
 	if o.get("where") is Dictionary and d.get("pos") is Vector2:
@@ -1003,6 +1005,16 @@ func _keep_enemies(qid: String) -> void:
 				if area.is_walkable(p):
 					break
 			sp.spawn_at(str(e.get("enemy", "ogre")), p, e)
+
+# Os bichos da missão que já caíram contam (save em que um caiu longe e não valeu)
+func _conta_mortos(st: Dictionary, objs: Array) -> void:
+	for o in objs:
+		if not str(o.get("type", "")) in ["kill", "boss"] or not o.has("tag") or o.get("by_player", false):
+			continue
+		for e in st.get("enemies", []):
+			if str(e.get("tag", "")) == str(o.tag) and e.has("left"):
+				var id := str(o.get("id", ""))
+				st.count[id] = maxi(int(st.count.get(id, 0)), int(e.get("qty", 1)) - int(e.left))
 
 func _enemy_down(qid: String, tag: String) -> void:
 	for e in state(qid).get("enemies", []):

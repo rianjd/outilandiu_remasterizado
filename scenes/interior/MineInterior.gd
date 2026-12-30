@@ -1,20 +1,18 @@
 extends Interior
 class_name MineInterior
-# Interior da mina velha (sombras_mina), escuro. Tudo vem de images/interior/mina_*
-# (tools/world/mina_dentro.py): chão, peças ordenadas pela base, luzes, colisão e pontos.
+# Interior de uma mina (data/world/minas.json), escuro. Tudo vem das folhas "interior"*
+# dela (tools/world/mina_dentro.py e mina_lago_dentro.py): chão, peças ordenadas pela
+# base, luzes, colisão e pontos.
 #
 # O que brilha sozinho no escuro tem dois estados, "brilho" (dormindo) e "tocado": o
-# monolito acorda quando o jogador o examina (TOUCH_TAG, já gravada no PlayerLog) e
+# monolito acorda quando o jogador o examina (a tag "toque", já gravada no PlayerLog) e
 # continua acordado nas próximas visitas.
 
-const BID := "mina_velha"
-const DIR := "res://images/interior/"
-const DATA := DIR + "mina_interior.json"
-const TOUCH_TAG := "interact:monolito_fluxo"
 const WAKE_TIME := 2.5
 const LIGHTS := {"fogo": Color(1.0, 0.74, 0.46), "fluxo": Color(0.42, 0.68, 1.0)}
 const STONE := {"energy": Vector2(0.55, 0.95), "radius": Vector2(190, 260)}   # luz do salão: dormindo, tocado
 
+var _def: Dictionary
 var _meta: Dictionary
 var _lamp: PointLight2D
 var _chao: Node2D
@@ -25,7 +23,8 @@ var _touched := false
 var _unshaded := CanvasItemMaterial.new()
 
 func _ready() -> void:
-	_meta = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+	_def = MineSite.dados(str(building.get("id", "")))
+	_meta = JSON.parse_string(FileAccess.get_file_as_string(str(_def.interior) + "interior.json"))
 	_unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	var cell := float(_meta.cell)
 	size = Vector2(_meta.size[0], _meta.size[1])
@@ -41,7 +40,7 @@ func _ready() -> void:
 		_solids.append(Rect2(position + Vector2(r[0], r[1]), Vector2(r[2], r[3])))
 	# a laje rachada do corredor (peça própria: fecha sob o Éter)
 	var laje := MineLaje.new()
-	laje.setup(_chao, manager.player if manager else null, _light(Vector2.ZERO, LIGHTS.fluxo, MineLaje.dados().luz.raio, 0.0))
+	laje.setup(str(_def.interior), _chao, manager.player if manager else null, _light(Vector2.ZERO, LIGHTS.fluxo, MineLaje.dados(str(_def.id)).luz.raio, 0.0))
 	add_child(laje)
 	var ls: Array = laje.meta.solid
 	_box(body, Rect2(ls[0], ls[1], ls[2], ls[3]))
@@ -55,7 +54,7 @@ func _ready() -> void:
 	_door = position + Vector2(mx + mw / 2.0, size.y - 4)
 	# tocha acesa na parede logo depois da entrada: sem ela não se vê nada
 	var torch := WallTorch.new()
-	torch.flag = "mina_tocha_pega"
+	torch.flag = str(_def.tocha)
 	torch.position = Vector2(mx + 10, size.y - 110)
 	add_child(torch)
 	_floor = Rect2(position, size)
@@ -66,7 +65,7 @@ func _ready() -> void:
 	add_spot("", entry - position)
 	y_sort_enabled = true
 	_darken()
-	_touched = PlayerLog.has_tag(TOUCH_TAG)
+	_touched = PlayerLog.has_tag(str(_def.toque))
 	_wake(1.0 if _touched else 0.0)
 	if manager:
 		_add_quest_interacts()
@@ -76,23 +75,22 @@ func _build_floor() -> void:
 	var ground := _chao
 	ground.z_index = -2
 	add_child(ground)
-	var tex: Texture2D = load(DIR + "mina_interior.png")
-	_blocos(ground, load(DIR + "mina_interior.png"))
-	_glow(ground, "mina_brilho.png", _asleep, Rect2(Vector2.ZERO, size))
-	_glow(ground, "mina_brilho_tocado.png", _awake, Rect2(Vector2.ZERO, size))
+	_blocos(ground, load(str(_def.interior) + "interior.png"))
+	_glow(ground, "brilho.png", _asleep, Rect2(Vector2.ZERO, size))
+	_glow(ground, "brilho_tocado.png", _awake, Rect2(Vector2.ZERO, size))
 
 func _build_piece(p: Dictionary) -> void:
 	var r := Rect2(p.rect[0], p.rect[1], p.rect[2], p.rect[3])
-	var s := _sprite(load(DIR + "mina_pecas.png"), r)
+	var s := _sprite(load(str(_def.interior) + "pecas.png"), r)
 	s.position = Vector2(p.pos[0], p.pos[1])
 	s.offset = Vector2(p.offset[0], p.offset[1])
 	add_child(s)
-	_glow(s, "mina_pecas_brilho.png", _asleep, r).offset = s.offset
-	_glow(s, "mina_pecas_tocado.png", _awake, r).offset = s.offset
+	_glow(s, "pecas_brilho.png", _asleep, r).offset = s.offset
+	_glow(s, "pecas_tocado.png", _awake, r).offset = s.offset
 
 # Camada que aparece sem luz nenhuma em cima
 func _glow(parent: Node2D, file: String, list: Array[Sprite2D], region: Rect2) -> Sprite2D:
-	var s := _sprite(load(DIR + file), region)
+	var s := _sprite(load(str(_def.interior) + file), region)
 	s.material = _unshaded
 	parent.add_child(s)
 	list.append(s)
@@ -126,7 +124,7 @@ func _exit_tree() -> void:
 var _t := 0.0
 
 func _process(delta: float) -> void:
-	if not _touched and PlayerLog.has_tag(TOUCH_TAG):
+	if not _touched and PlayerLog.has_tag(str(_def.toque)):
 		_touched = true
 		create_tween().tween_method(_wake, 0.0, 1.0, WAKE_TIME)
 	if manager == null:

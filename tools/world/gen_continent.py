@@ -52,6 +52,8 @@ import lugares  # noqa: E402  (praça, feira, portões e postos de cada cidade)
 import check_places  # noqa: E402  (um bioma por lugar, folga, água)
 import grids  # noqa: E402  (grades comprimidas)
 import mina_site  # noqa: E402  (lugar da mina: mancha e filete)
+import mina_lago  # noqa: E402  (córrego e mancha da mina do lago)
+from scipy.spatial import cKDTree  # noqa: E402
 import pegada  # noqa: E402  (onde cada peça encosta no chão)
 import pois  # noqa: E402  (montagem dos pontos de interesse)
 OUT = os.path.join(ROOT, "world_data", "continent")
@@ -1101,28 +1103,57 @@ class Continent:
                 if not plant(ids[int(rng.integers(0, len(ids)))], x, y) and not busy[y - 1:y + 1, x - 1:x + 2].any():
                     self._prop("fm", WILD[region["biome"]]["bush"][int(rng.integers(0, 2))][3:], x * TILE, y * TILE)
 
-    def mine_site(self):
+    def minas_depois(self):
+        """Minas postas sobre o mundo já pronto ("minas_depois" de continent.json; o lugar vem do
+        mina.json de cada uma): córrego, chão limpo e o monte. Não usam self.rng nem mexem em
+        estrada, ponto de interesse ou vegetação longe delas: o resto do mundo sai igual."""
+        self.corrego = np.full((self.H, self.W), np.inf)      # distância com sinal do córrego (tiles), como a sdf
+        for nome in self.cfg.get("minas_depois", []):
+            m = json.load(open(os.path.join(ROOT, "images", "world", nome, "mina.json")))
+            linha = m.get("corrego", [])
+            limpa = []                                        # (x0, y0, x1, y1) em px
+            x, y, w, h = m["clear"]
+            limpa.append((x, y, x + w, y + h))
+            if linha:
+                d = _corrego(self.W, self.H, linha)
+                self.corrego = np.minimum(self.corrego, d)
+                self.wet |= d < 0
+                for (ax, ay), (bx, by) in zip(linha, linha[1:]):
+                    for k in np.linspace(0, 1, 5):
+                        px, py = ax + (bx - ax) * k, ay + (by - ay) * k
+                        limpa.append((px - 60, py - 60, px + 60, py + 60))
+            lado, n = CS * TILE, 0
+            for (cx, cy), lista in self.objs.items():
+                fica = [o for o in lista if not any(x0 <= cx * lado + o["x"] < x1 and y0 <= cy * lado + o["y"] < y1
+                                                    for x0, y0, x1, y1 in limpa)]
+                n += len(lista) - len(fica)
+                self.objs[(cx, cy)] = fica
+            log("%s: córrego e %d peças tiradas" % (nome, n))
+            self.mine_site(m)
+
+    def mine_site(self, m=None):
         """Silhueta do monte da mina (px, retângulos de mina.json) -> tiles
         sólidos: o tile coberto pela metade ou mais vira sólido, como casa e
         pedra. A colisão e os caminhos (NavService) leem isto dos chunks."""
-        ox, oy = self.mine["origin"]
-        cw, ch = self.mine["size"]
+        m = m or self.mine
+        ox, oy = m["origin"]
+        cw, ch = m["size"]
         tx0, ty0 = ox // TILE, oy // TILE
         tx1, ty1 = -(-(ox + cw) // TILE), -(-(oy + ch) // TILE)
         px = np.zeros(((ty1 - ty0) * TILE, (tx1 - tx0) * TILE), bool)
         dx, dy = ox - tx0 * TILE, oy - ty0 * TILE
-        for x, y, w, h in self.mine["solid"]:
+        for x, y, w, h in m["solid"]:
             px[dy + y:dy + y + h, dx + x:dx + x + w] = True
         cover = px.reshape(ty1 - ty0, TILE, tx1 - tx0, TILE).mean(axis=(1, 3))
         block = cover >= 0.5
         # pedras soltas / grupos: silhueta inteira, mesma regra do monte
         # (tile coberto em 50% ou mais), e o centro de cada pedra sempre
         rk = np.zeros_like(px)
-        for x, y, w, h in self.mine.get("rocks", []):
+        for x, y, w, h in m.get("rocks", []):
             rk[dy + y:dy + y + h, dx + x:dx + x + w] = True
         block |= rk.reshape(ty1 - ty0, TILE, tx1 - tx0, TILE).mean(axis=(1, 3)) >= 0.5
-        self.corpos += [(ox + x, oy + y, w, h) for x, y, w, h in self.mine["solid"] + self.mine.get("rocks", [])]
-        feet = self.mine.get("rock_feet", [])
+        self.corpos += [(ox + x, oy + y, w, h) for x, y, w, h in m["solid"] + m.get("rocks", [])]
+        feet = m.get("rock_feet", [])
         for fx, fy in feet:
             block[(oy + fy) // TILE - ty0, (ox + fx) // TILE - tx0] = True
         self.solid[ty0:ty1, tx0:tx1] |= block
@@ -1549,7 +1580,7 @@ class Continent:
         H, W = self.H, self.W
         land_d = nd.distance_transform_edt(~self.wet)
         water_d = nd.distance_transform_edt(self.wet)
-        sdf = np.where(self.wet, -(water_d - 0.5), land_d - 0.5)
+        sdf = np.minimum(np.where(self.wet, -(water_d - 0.5), land_d - 0.5), self.corrego)
         wb = np.clip((sdf - WATER_MIN) * 255.0 / (WATER_MAX - WATER_MIN), 0, 255).astype(np.uint8)
         snow = nd.uniform_filter((self.biome == BIOMES.index("snow")).astype(np.float32), 7)
         # calçamento só dentro de vila e cidade (mapa próprio de cada uma, ruas.grava); fora, terra batida
@@ -1649,6 +1680,8 @@ class Continent:
             json.dump(manifest, f, ensure_ascii=False, separators=(",", ":"))
         lugares.grava(OUT)
         mina_site.place(manifest, sdf, self.mine["origin"])
+        if "mina_lago" in self.cfg.get("minas_depois", []):
+            mina_lago.mancha(sdf)
         log("chunks: %d (únicos %d)  chunks.bin %.1f MB" % (nonempty, len(offsets),
             os.path.getsize(os.path.join(OUT, "chunks.bin")) / 1e6))
 
@@ -1667,6 +1700,20 @@ class Continent:
         img = np.where((self.road > 0.4)[..., None], [200, 185, 140], img)
         im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))      # nomes e marcas: WorldMap.gd
         im.resize((self.W // 2, self.H // 2), Image.LANCZOS).save(os.path.join(OUT, "preview.png"))
+
+
+def _corrego(W, H, linha):
+    """distância com sinal (tiles; < 0 = água) da água que corre pela linha (px), mais larga na foz"""
+    d = np.full((H, W), np.inf)
+    pts = np.array(linha, float)
+    x0, y0 = [max(0, int(v) // TILE - 6) for v in pts.min(0)]
+    x1, y1 = [int(v) // TILE + 7 for v in pts.max(0)]
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    p = mina_lago.curva_corrego(linha)
+    dist, i = cKDTree(p).query(np.c_[xx.ravel() * TILE + TILE // 2, yy.ravel() * TILE + TILE // 2])
+    larg = np.interp(np.arange(len(p)), [0, len(p) * .5, len(p)], [11, 18, 44])[i]
+    d[y0:y1, x0:x1] = ((dist - larg) / TILE).reshape(xx.shape)
+    return d
 
 
 def _miolo(a, n, m0, m1):
@@ -1710,6 +1757,7 @@ def main():
     totals = c.objects()
     totals["houses"] = c.towns()
     c.mine_site()
+    c.minas_depois()
     check_places.check(c, BIOMES)
     c.write(totals)
     c.preview()

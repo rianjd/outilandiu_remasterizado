@@ -2,11 +2,13 @@
 	"_nota": [
 		"Marcas sobre os moradores (scripts/ui/Marcas.gd). ! = é com ele o passo de uma missão em andamento; ? = falar com ele começa uma.",
 		"abrem: tipos de missão que dão ? (descoberta nasce no mundo: não dá ? a ninguém). alcance_px: até onde aparece; intervalo_s: de quanto em quanto se confere.",
-		"folga_px: acima da cabeça (nome_px a mais com o nome à mostra); sobe_px/periodo_s: o balanço. desenho: um caractere por pixel, # cor, o sombra."
+		"folga_px: acima da cabeça (nome_px a mais com o nome à mostra); sobe_px/periodo_s: o balanço. desenho: um caractere por pixel, # cor, o sombra.",
+		"opcao: o ! pequeno na frente da fala que leva uma missão em andamento adiante (escala: px de tela por pixel)."
 	],
 	"abrem": ["favor", "checklist", "capitulo"],
 	"alcance_px": 260, "intervalo_s": 0.3, "folga_px": 3, "nome_px": 11, "sobe_px": 1, "periodo_s": 1.6,
 	"sombra": "#2a1c10",
+	"opcao": {"escala": 2, "desenho": ["++", "##", "##", "..", "##"]},
 	"marcas": {
 		"!": {"cor": "#ffb52e", "luz": "#ffdf6b", "desenho": [
 			"++",

@@ -44,12 +44,12 @@ func atualiza() -> void:
 	var chamam: Dictionary = {} if some else mgr.favores.quem_chama()
 	var p: Vector2 = mgr.player.global_position
 	var alcance := float(dados().alcance_px)
-	for id in mgr.npcs:
-		var n: VillagerNpc = mgr.npcs[id]
+	# dentro de uma construção, quem está na sala
+	for n in (mgr.world.interior.people() if mgr.world.is_in_interior() else mgr.npcs.values()):
 		if not is_instance_valid(n):
 			continue
 		var m := ""
-		if not some and n.is_visible_in_tree() and not n.inside and not n.talking and mgr.is_awake(n) \
+		if not some and n.is_visible_in_tree() and not n.inside and (n.room != null or not n.talking) and mgr.is_awake(n) \
 				and not n._lids.visible and n.fight_target == null and p.distance_to(n.global_position) <= alcance:
 			m = de(n, chamam)
 		_poe(n, m)
@@ -113,6 +113,77 @@ func _chega(t: Dictionary, qid: String, chaves: Array, ctx: Dictionary, fundo: i
 			if _chega(filho, qid, chaves, ctx, fundo + 1):
 				return true
 	return false
+
+# ─── Na conversa: "!" na frente da fala que leva uma missão em andamento adiante ─
+
+const PASSOS := ["goto", "complete_obj", "set", "add", "take", "give", "reveal"]
+
+# "Sabe onde está X?" de quem uma missão em andamento manda procurar
+func procurado(t: Dictionary) -> bool:
+	var id := str(t.get("id", ""))
+	if not id.begins_with("ask_about:"):
+		return false
+	var d := mgr.def_of(id.get_slice(":", 1))
+	return d != null and d.id in mgr._quest_talk_people(d.village)
+
+# Esta opção (ou o que vem depois dela) traz algo novo para uma missão em andamento?
+func anda(n: VillagerNpc, t: Dictionary, ctx: Dictionary) -> bool:
+	if not Settings.marcas or mgr.quests == null:
+		return false
+	if procurado(t):
+		return true
+	var ativas: Array = mgr.quests.active_ids()
+	var fatos := {}
+	for qid in ativas:
+		if not _fatos.has(qid):
+			_fatos[qid] = {}
+			mgr.flow._fatos_de(QuestDB.get_quest(qid), _fatos[qid])
+		fatos.merge(_fatos[qid])
+	return _traz(t, ctx, ativas, fatos, n, 0)
+
+var _fatos := {}                # qid -> fatos de que ela precisa
+
+func _traz(t: Dictionary, ctx: Dictionary, ativas: Array, fatos: Dictionary, n: VillagerNpc, fundo: int) -> bool:
+	if t.is_empty() or fundo > 5 or fundo > 0 and not DialogueRules.check(t.get("requires", {}), ctx):
+		return false
+	var dela: bool = str(t.get("quest_id", "")) in ativas
+	var ja: bool = n.state.asked.has(str(t.get("id", "")))
+	for r in [t] + t.get("replies", []):
+		if not DialogueRules.check(r.get("when", {}), ctx):
+			continue
+		var fx: Dictionary = r.get("effects", {})
+		var aprende = fx.get("learn", [])
+		if (aprende if aprende is Array else [aprende]).any(func(f): return (dela or fatos.has(str(f))) and not GameData.knows.has(str(f))):
+			return true
+		var e: Dictionary = fx.get("quest", {})
+		# o passo vale sempre; a conta e o presente, só na primeira vez
+		if (dela or str(e.get("id", "")) in ativas) and (e.has("goto") or e.has("complete_obj") or not ja and PASSOS.any(func(k): return e.has(k))):
+			return true
+		for prox in r.get("next", []):
+			if _traz(prox if prox is Dictionary else mgr.topics().get_topic(str(prox)), ctx, ativas, fatos, n, fundo + 1):
+				return true
+		if r != t:
+			break                 # vale a primeira resposta que serve
+	return false
+
+static var _icones := {}
+
+# O "!" pequeno das opções; sem = o mesmo espaço, vazio
+static func icone(sim: bool) -> Texture2D:
+	if not _icones.has(sim):
+		var o: Dictionary = dados().opcao
+		var k := int(o.escala)
+		var w := str(o.desenho[0]).length()
+		var im := Image.create_empty(w + 1, o.desenho.size() + 1, false, Image.FORMAT_RGBA8)
+		for passo in ([[1, true], [0, false]] if sim else []):
+			for y in o.desenho.size():
+				for x in w:
+					var c := str(o.desenho[y])[x]
+					if c != ".":
+						im.set_pixel(x + passo[0], y + passo[0], Color(str(dados().sombra if passo[1] else dados().marcas["!"]["luz" if c == "+" else "cor"])))
+		im.resize(im.get_width() * k, im.get_height() * k, Image.INTERPOLATE_NEAREST)
+		_icones[sim] = ImageTexture.create_from_image(im)
+	return _icones[sim]
 
 func _poe(n: VillagerNpc, m: String) -> void:
 	var s = _sinais.get(n.def.id)

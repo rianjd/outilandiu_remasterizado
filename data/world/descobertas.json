@@ -81,6 +81,13 @@
 		}
 	},
 	"curiosidade": {
+    "luz_lago_morro": {"nome": "A luz sobre o lago", "vem": {"knows": ["lago_luz"]}, "aviso": "Descobriu: a luz sobre o lago", "texto": "Uma luz azul no morro a leste de Tharion, e um risco escuro que desce até a água. Quem acende, e por que ninguém quer ver?", "depois_nao": ["missao:mina_do_lago"]},
+    "lago_conta_dias": {"nome": "Quarta e sábado", "vem": {"knows": ["lago_dias", "lago_febre"]}, "aviso": "Descobriu: quarta e sábado", "texto": "A água turva depois de quarta e sábado, e é na margem de baixo que as crianças ardem. Que carga tem dia certo?"},
+    "lago_pao_oito": {"nome": "Pão pra oito", "vem": {"knows": ["lago_pao", "lago_mapa_velho"]}, "aviso": "Descobriu: pão pra oito", "texto": "O homem dos armazéns mora só, leva pão para oito e comprou o desenho de uma mina. Quem come lá em cima?"},
+    "lago_dois_cinzas": {"nome": "Dois cinzas", "vem": {"knows": ["lago_paninho", "lago_po"]}, "aviso": "Descobriu: dois cinzas", "texto": "O pó da mina é da mesma cor dos panos que saem do quarto da rainha. O que ela anda tomando?"},
+    "lago_quem_manda": {"nome": "Metade dura três dias", "vem": {"knows": ["lago_ordem_rapaz", "lago_selo"]}, "aviso": "Descobriu: metade dura três dias", "texto": "Um rapaz de capa dá ordens a Baltar, e as ordens da mina têm o selo real. Quem era o rapaz?"},
+    "lago_velho_rei": {"nome": "Já levantou um rei", "vem": {"knows": ["lago_totem", "lago_laje_mapa"]}, "aviso": "Descobriu: já levantou um rei", "texto": "Fecharam aquela laje uma vez, riscaram duas vezes no desenho. Quem da coroa sabia onde raspar?"},
+    "lago_bandeira": {"nome": "Avisaram do alto", "vem": {"knows": ["lago_mancha", "lago_carrinho"]}, "aviso": "Descobriu: avisaram do alto", "texto": "Uma vultari viu a mancha antes de todo mundo. Não é a primeira vez que a capital manda não olhar pra cima."},
 		"ivo_dois_esperam": {"nome": "Os dois que esperam", "vem": {"knows": ["ivo_marcas", "ivo_riscos"]}, "aviso": "Um conta, outro anda.", "texto": "Um vai de noite, descalço, olhar uma cova. Outro risca a mesa a cada dia. Nenhum dos dois conheceu o moço."},
 		"ivo_trinta_moedas": {"nome": "Meio pão", "vem": {"knows": ["ivo_pao", "ivo_carta"]}, "aviso": "Trinta moedas, meio pão.", "texto": "Trinta moedas debaixo da tábua, sem abrir. E ele guardou metade do pão para o dia seguinte."},
 		"ivo_parente": {"nome": "Parente", "vem": {"knows": ["ivo_marcas", "ivo_flor"]}, "aviso": "Sei quem é o parente.", "texto": "Os pés descalços paravam bem onde agora tem uma muda. Foi parente, ele disse."},

@@ -26,7 +26,7 @@ func run(out: String) -> void:
 	GameData.world_flags["mina_portao_aberto"] = true
 	_p._set_inventory_count(ItemConfig.ID.TORCH, 1)
 	_p.equip_item(ItemConfig.ID.TORCH)
-	await _w.enter_building(MineInterior.BID)
+	await _w.enter_building("mina_velha")
 	var mi: MineInterior = _w.interior
 	_w.quests.start("sombras_mina", null, "fechar_doran")
 	_p.global_position = mi.spot_pos("laje") + Vector2(-120, 40)

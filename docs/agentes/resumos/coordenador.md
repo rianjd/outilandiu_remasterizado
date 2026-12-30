@@ -10,12 +10,14 @@ Leia só isto e as regras (`MEMORY.md`, `agentes-curtos`, `chat-stays-free`, `ne
 ## No projeto desde 30/12 (com commit)
 - Carroça das 18h com o boi aprovado (todas as direções, "Subir" na própria carroça), marcas "?" e "!", Amanda com a roupa certa, favores de confiança em Pedrafria (2 de 5) e conversas que tocam dentro da Casa Morna (`QuestSystem._na_cena`).
 
+- Também com commit: mina do lago ligada (`resumos/mina_do_lago_codigo.md`; Tharion é lugar "manso" em `criaturas.json`), "!" nas falas (`Marcas.anda`), "Sabe onde está X?" para quem a missão procura em outra vila, bicho de missão conta onde cair.
+
 ## Rodando nas cópias
-- `colisoes`, branch `continuidade` (base d8e9f4b2): morador não surge nem some na tela. Depois, em cima dela, `TAREFA_ROTINAS.md` (praça cheia).
-- `combate`, branch `capital` (base 9fb5e549): mina do lago em código, `TAREFA_MINA_LAGO_CODIGO.md`.
+- `combate`, branch `comecos` (base 9bbf08e7): começo de Brasa **aprovado** (`comeco_brasa.json`, `resumos/comecos_molde.md`); só entra no jogo com a água subindo desenhada. Falta também o teste `chamada` (6 linhas de Brasa esperam a mina velha). Depois, os outros 11 pelo molde.
+- `colisoes`, branch `continuidade` (base do projeto 66f4e6da): morador não surge nem some na tela; fechando regressões. Depois, em cima dela, `TAREFA_ROTINAS.md` (praça cheia).
 
 ## Fila
-1. Juntar a continuidade. 2. Rotinas; juntar a mina do lago; ligada a do lago, a de Brasa vira descoberta fechada e save antigo tem de abrir.
+1. Juntar a continuidade. 2. Rotinas. Mina do lago: a de Brasa vira descoberta fechada (save antigo tem de abrir); `historia` revê o jarro do velho rei.
 3. Os 12 começos, por cidade, cada um terminando na carroça.
 4. Amanda: Orla em ronda, moradores dormindo na Casa Morna, arte da cesta e do nome no gelo, peças prontas e não ligadas (`resumos/amanda_arte.md`).
 5. Ruínas e muralha (`TAREFA_PES_RUINAS_2.md` na cópia `forte_rubro`); grimório que ensina de verdade; itens por nível, forja e preço do Caos; lote 3 (verme, planta, grifo); XP das missões; "Fluxo" ainda escrito em documentos.

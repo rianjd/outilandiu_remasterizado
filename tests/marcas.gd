@@ -50,13 +50,16 @@ func _ready() -> void:
 		return
 	if foto != "":
 		await _foto(foto)
+		foto_falas = foto.replace(".png", "_falas.png")
+		await _nas_falas()
 		get_tree().quit()
 		return
 	await _favor()
 	await _quem_marca()
 	await _quando_some()
 	await _primeira()
-	_check("todas as regras rodaram", ok + fail >= 28, ok + fail)     # erro de script corta a função sem falhar
+	await _nas_falas()
+	_check("todas as regras rodaram", ok + fail >= 35, ok + fail)     # erro de script corta a função sem falhar
 	print("MARCAS ", ok, " OK ", fail, " FAIL")
 	get_tree().quit(1 if fail else 0)
 
@@ -210,6 +213,44 @@ func _quando_some() -> void:
 	n.say("teste", 2.0)
 	await _pausa(0.3)
 	_check("não cobre o balão de fala", s.modulate.a == 0.0 or not s.visible, s.modulate.a)
+
+# ─── O "!" na frente das falas ───────────────────────────────────────────────
+
+const LUZIA := "vale_lua_healer_0002_luzia"
+
+func _anda(n: VillagerNpc) -> Array:       # ids das opções com sinal
+	var ctx := mgr.context(n)
+	return mgr.options_for(n).filter(func(t): return mgr.marcas.anda(n, t, ctx)).map(func(t): return str(t.id))
+
+func _nas_falas() -> void:
+	await _zera()
+	GameData.known_people.erase(LUZIA)
+	player.global_position = mgr.villages.vale_lua.center
+	await _pausa(0.6)
+	var outro: NpcDef = mgr.villages.vale_lua.npcs.filter(func(d): return d.id != LUZIA and mgr.is_alive(d.id))[0]
+	var n := npc(outro.id, Vector2(30, 0))
+	var pergunta := "ask_about:" + LUZIA
+	_check("sem missão ninguém pergunta por Luzia", not pergunta in mgr.options_for(n).map(func(t): return str(t.id)))
+	q.start("favor_frasco", null, "levar", {"silent": true})
+	mgr._person_met(LUZIA)
+	_check("favor em outra vila: dá para perguntar por Luzia, com sinal", pergunta in _anda(n), [_anda(n), mgr.options_for(n).map(func(t): return str(t.id))])
+	_check("o que não é da missão fica sem sinal", _anda(n) == [pergunta], _anda(n))
+	var l := npc(LUZIA, Vector2(-40, 0))
+	_check("Luzia com ! na cabeça", _marca(LUZIA) == "!")
+	player.collect_item(ItemConfig.ID.CANECA_AGUA, 1)
+	_check("a fala que entrega a água tem sinal", "favor_frasco_luzia" in _anda(l), [_anda(l), mgr.options_for(l).map(func(t): return str(t.id))])
+	mgr.talk(l)
+	await _pausa(4.0)
+	var b: Array = mgr.dialogue._buttons
+	_check("na telinha: sinal só em quem anda, mesmo recuo nas outras", b.size() > 1 and b[0].icon == Marcas.icone(true) and b[-1].icon == Marcas.icone(false), b.map(func(x): return x.text))
+	if foto_falas != "":
+		get_viewport().get_texture().get_image().save_png(foto_falas)
+	Settings.marcas = false
+	_check("desligada nas opções, sem sinal nas falas", _anda(l).is_empty())
+	Settings.marcas = true
+	await _zera()
+
+var foto_falas := ""
 
 # ─── A primeira da vida ──────────────────────────────────────────────────────
 
