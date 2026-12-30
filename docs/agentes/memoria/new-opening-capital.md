@@ -15,3 +15,5 @@ Decidido em 2026-12-29, depois de o usuário jogar as 3 missões prontas. Só a 
 
 **Why:** texto bom não segurou; missão principal precisa de lugar para explorar, perigo e mecânica nova. As falas vêm depois disso.
 **How to apply:** régua de missão principal = [[mina-is-the-bar]] mais lugar, inimigo e mecânica nova; [[story-depth]] continua valendo, mas não basta. Ver [[mission-types]] e [[light-direction]].
+
+**Mudou em 2026-12-30:** os começos não apontam para a mina; ela é achada por acaso. Ver [[tharion-gates-guild]].

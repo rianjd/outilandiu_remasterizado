@@ -15,12 +15,17 @@ Leia só isto e as regras (`MEMORY.md`, `agentes-curtos`, `chat-stays-free`, `ne
 ## Rodando nas cópias
 - `combate`, branch `comecos` (base 9bbf08e7): começo de Brasa **aprovado** (`comeco_brasa.json`, `resumos/comecos_molde.md`); só entra no jogo com a água subindo desenhada. Falta também o teste `chamada` (6 linhas de Brasa esperam a mina velha). Depois, os outros 11 pelo molde.
 - `colisoes`, branch `continuidade` (base do projeto 66f4e6da): morador não surge nem some na tela; fechando regressões. Depois, em cima dela, `TAREFA_ROTINAS.md` (praça cheia).
+  - Atualização 30/12: `continuidade` isolado passou (11 OK, 0 falhas). A rodada `tudo` não iniciou nenhuma parte: o runner aguardou memória livre e foi interrompido com 4,3 GB disponíveis e swap quase cheio. Segue **não juntar** até fechar regressões e conseguir a rodada de conferência; resumo: `resumos/continuidade.md`.
 
-## Fila
-1. Juntar a continuidade. 2. Rotinas. Mina do lago: a de Brasa vira descoberta fechada (save antigo tem de abrir); `historia` revê o jarro do velho rei.
-3. Os 12 começos, por cidade, cada um terminando na carroça.
-4. Amanda: Orla em ronda, moradores dormindo na Casa Morna, arte da cesta e do nome no gelo, peças prontas e não ligadas (`resumos/amanda_arte.md`).
-5. Ruínas e muralha (`TAREFA_PES_RUINAS_2.md` na cópia `forte_rubro`); grimório que ensina de verdade; itens por nível, forja e preço do Caos; lote 3 (verme, planta, grifo); XP das missões; "Fluxo" ainda escrito em documentos.
+## Fila (ordem do usuário, 30/12; regra em `memoria/tharion-gates-guild.md`)
+0. Juntar a continuidade, que é a base das tarefas 2 e 3.
+1. `TAREFA_COMECOS_MOTIVO.md`: cada começo com motivo próprio, **nenhum por causa da mina**; aprovar Brasa e a tabela dos 12. Depois ligar Brasa com a água desenhada.
+2. `TAREFA_PORTAO_THARION.md`: guardas, pedir para entrar, armas no portão.
+3. `TAREFA_GUILDA.md`: licença e a mina do lago achada por acaso.
+4a. `TAREFA_MAPA_MARCAS.md`: "?" e "!" no mapa (independente: pode ir ao lado das outras).
+4b. `TAREFA_ROTINAS.md` (praça cheia); os outros 11 começos; mina de Brasa vira descoberta fechada; `historia` revê o jarro do velho rei.
+5. Amanda: Orla em ronda, moradores dormindo na Casa Morna, arte da cesta e do nome no gelo, peças prontas e não ligadas (`resumos/amanda_arte.md`).
+6. Ruínas e muralha (`TAREFA_PES_RUINAS_2.md` na cópia `forte_rubro`); grimório que ensina de verdade; itens por nível, forja e preço do Caos; lote 3 (verme, planta, grifo); XP das missões; "Fluxo" ainda escrito em documentos.
 - `check_dados`: 2 avisos conhecidos (`ovo_morno.png` sem peça de chão; cor `b88870`).
 
 ## Falhas conhecidas nos testes

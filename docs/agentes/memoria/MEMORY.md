@@ -59,3 +59,6 @@
 - [Nova abertura](new-opening-capital.md) — 12 iniciais paradas; motivo nasce na vila, carroça às 18h, mina com príncipe perto da capital, favores opcionais que chegam até o jogador; quer opinião sincera
 - [Marcas nos moradores](npc-marks.md) — "?" só em quem começa a missão, "!" missão ativa, também na frente das falas que levam a progresso; quem só dá a dica fica sem marca
 - [Continuidade dos moradores](npc-continuity.md) — ninguém surge nem some na tela; última posição + hora + tempo fora + acontecimentos; já pediu duas vezes
+- [Portões e guilda de Tharion](tharion-gates-guild.md) — começos próprios por cidade natal, uma vez por vida; guardas confiscam armas; licença da guilda libera; mina achada por acaso; ? e ! no mapa
+- [Salvar no fluxo do Claude](salvar-no-fluxo-do-claude.md) — gravar entregas nos mesmos caminhos e seguindo o fluxo documentado do projeto
+- [Mudança de cidade de NPC](npc-relocation.md) — separar visita temporária de mudança permanente e manter migração persistente e contínua

@@ -1,5 +1,7 @@
 # A abertura na capital: a mina do lago (APROVADA pelo usuário em 29/12)
 
+**Mudou em 30/12:** os começos não levam à mina, cada um tem motivo próprio; a mina é achada por acaso (`TAREFA_COMECOS_MOTIVO.md`, `TAREFA_GUILDA.md`). A tabela dos 12 vai ser refeita.
+
 Base: a trama da mina de Brasa (`data/quests/sombras_mina.json`, `ficha_brasa.md`), que é a que prendeu o usuário. Muda o lugar, a gente e quem manda.
 
 ## Continua igual

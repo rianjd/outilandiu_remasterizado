@@ -1,0 +1,10 @@
+# Os começos com motivo próprio (historia)
+Pedido do usuário (30/12): cada começo leva a Tharion **por um motivo dele, nenhum por causa da mina**. Cada começo pertence à cidade natal do personagem; humano de Brasa não recebe o de Vale da Lua. Conflito, ação principal e motivo da viagem têm de variar de verdade entre origens, não repetir um molde de pista-documento-especialista. Ler `memoria/tharion-gates-guild.md`, `story-depth.md`, `light-direction.md` e `resumos/comecos_molde.md`.
+Base: cópia `combate`, branch `comecos` (Brasa pronta e aprovada: a cena da água subindo, os moradores e a carroça **ficam**).
+1. **Brasa:** tirar o que liga à mina do lago (fechar a mina muda o córrego, reações por `mina_do_lago`, gatilhos que dependem dela). Dar à água uma causa e um desfecho próprios **em Tharion**: quem o jogador procura, o que descobre, e como a vila reage depois. Pequeno, com final de verdade (`end`), pois é o fim dele que libera a guilda (`TAREFA_GUILDA.md`).
+2. Reescrever a tabela "Os 12 começos" de `missoes/abertura_capital.md`: para cada cidade, uma linha com a coisa estranha, o motivo próprio de ir, quem procurar em Tharion e o desfecho. Sem mina, sem lago, sem príncipe. As causas não podem ser a mesma em doze lugares.
+3. Uma marca só no fim de qualquer começo (`world_flag` `comeco_feito`), para a guilda não olhar missão por missão. Concluir uma vez bloqueia o começo pelo resto daquela vida; a marca só reinicia quando o jogador morre e renasce. Atualizar o molde.
+Entregar: Brasa em 6 linhas e a tabela dos 12, para o usuário aprovar **antes** de escrever os outros 11.
+
+## NPC que muda de cidade
+Alguns finais podem mudar a residência de um NPC. Visitante temporário em `data/world/events.json` não cobre mudança permanente. Antes de ligar qualquer final assim, definir uma mecânica genérica e persistente de mudança de cidade, integrada à continuidade: mesma identidade e relações, rotina removida da origem e aplicada no destino, viagem sem duplicação nem pop, reação das duas cidades, save/load no meio e regras para morte/reencarnação. Não fazer um remendo por missão; ver `memoria/npc-relocation.md`.
