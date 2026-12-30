@@ -17,6 +17,16 @@ static func places() -> Dictionary:
 		out["Região: " + str(r.name)] = Vector2(r.at[0], r.at[1])
 	return out
 
+# Lugares das missões ligadas ("places" de cada uma, fora os centros de vila)
+static func lugares_de_missao() -> Dictionary:
+	var out := {}
+	for q in QuestDB.all().values():
+		var l: Dictionary = q.get("places", {})
+		for id in l:
+			if l[id].has("off"):
+				out["%s: %s" % [q.title, str(id).capitalize()]] = Vector2(l[id].x, l[id].y)
+	return out
+
 var world: Node2D
 var player: Player
 var panel: PanelContainer
@@ -232,7 +242,8 @@ func _tab_status() -> void:
 
 func _tab_teleport() -> void:
 	var p := _page("Teleporte")
-	var pl := places()
+	var pl := lugares_de_missao()
+	pl.merge(places())
 	for name in pl:
 		_btn(p, name, func(): _teleport(pl[name]))
 	p.add_child(HSeparator.new())

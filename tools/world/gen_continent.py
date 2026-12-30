@@ -775,8 +775,30 @@ class Continent:
         self.streets()
         nfarm = self.farm_plots(np.random.default_rng(self.FARM_SEED))
         pois.build(self, WILD)
+        self.campos_abertos()
         log("árvores: %d  arbustos: %d  pedras: %d  ruínas: %d  canteiros: %d" % (ntree, nbush, nrock, nruin, nfarm))
         return {"tree": ntree, "rock": nrock, "ruin": nruin, "farm": nfarm}
+
+    def campos_abertos(self):
+        """cfg "campos": elipse (px do mundo) em que o sorteio não deixa árvore nem pedra; a beira desfia e o capim baixo
+        fica. Tira do que já foi sorteado: o resto do mundo sai igual."""
+        for f in self.cfg.get("campos", []):
+            (mx, my), (rx, ry) = f["at"], f["r"]
+            fica = np.random.default_rng(int(mx + my))
+            for (cx, cy), lista in self.objs.items():
+                ox, oy = cx * CS * TILE, cy * CS * TILE
+                if abs(ox - mx) > rx + CS * TILE or abs(oy - my) > ry + CS * TILE:
+                    continue
+                novo = []
+                for o in lista:
+                    d = math.hypot((ox + o["x"] - mx) / rx, (oy + o["y"] - my) / ry)
+                    baixo = o["kind"] != "tree" and "up" in o
+                    if baixo or d > 1 or (d > .84 and fica.random() < (d - .84) * 3):
+                        novo.append(o)
+                        continue
+                    tx, ty = int(ox + o["x"]) // TILE, int(oy + o["y"]) // TILE
+                    self.solid[ty, tx - 2:tx + 3] = False
+                self.objs[(cx, cy)] = novo
 
     # ─── fazenda: campo cercado com porteira e caminho até a rua ─────────
     # sorteio próprio: o campo (e as casas em volta) não muda quando o resto do mundo muda

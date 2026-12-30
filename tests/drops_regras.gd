@@ -44,7 +44,7 @@ func _dados() -> void:
 	ruins = []
 	var novos := 0
 	for id in ItemConfig.ITEMS:
-		if id < 70 or id > 99 and id < 150:
+		if id < 70 or id > 99 and id < 150 or ItemConfig.ITEMS[id].get("de_missao", false):      # de missão: ninguém compra
 			continue
 		novos += 1
 		if not ShopConfig.VALUE.has(id) or not ShopConfig.SHOPS.values().any(func(s): return id in s.buys) or ItemConfig.item_name(id) == "Desconhecido":

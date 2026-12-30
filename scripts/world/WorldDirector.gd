@@ -220,7 +220,7 @@ func _protected(d: NpcDef) -> bool:
 
 func _add_visitor(vid: String, day: int, rng: RandomNumberGenerator) -> Dictionary:
 	var v: Dictionary = npcs.villages[vid]
-	var tpls: Array = v.npcs.filter(func(d): return d.role == "villager" and not GameData.world_actors.has(d.id))
+	var tpls := _moldes(vid)
 	if tpls.is_empty():
 		return {}
 	var tpl: NpcDef = tpls[rng.randi() % tpls.size()]
@@ -247,7 +247,8 @@ func _entra(id: String, e: Dictionary, flags: Array) -> void:
 
 # Visita de missão ("missao" em events.json "visitantes"): sem sorteio e várias ao mesmo tempo.
 # Está na vila, sentada em at+off, enquanto a missão pode acontecer e o "when" passa; "liga" são as
-# world_flags que valem com ela ali, viva. Acabada a missão (ou morta), fica até o dia virar.
+# world_flags que valem com ela ali, viva. Acabada a missão, só continua com "fica": a condição
+# que passa a valer no lugar do "when" (em que finais e até quando). Morta, fica até o dia virar.
 # "cai": condição em que ela vai embora caindo (apanhou).
 func _garantidos() -> void:
 	for c in visitantes:
@@ -257,15 +258,16 @@ func _garantidos() -> void:
 		var qid := str(c.missao)
 		var today: int = npcs.day_number()
 		var vivo := bool(GameData.npc_states.get(id, {}).get("alive", true))
-		var quer := QuestDB.all().has(qid) and QuestRules.status(qid) in ["none", "active"] \
-			and DialogueRules.check(c.get("when", {}), {"world_flags": GameData.world_flags, "knows": GameData.knows})
+		var aberta := QuestRules.status(qid) in ["none", "active"]
+		var vale: bool = QuestDB.all().has(qid) and (aberta or c.has("fica")) and DialogueRules.check(
+			c.get("when", {}) if aberta else c.fica, {"world_flags": GameData.world_flags, "knows": GameData.knows})
 		var e: Dictionary = GameData.world_actors.get(id, {})
-		if quer and vivo:
+		if vale and vivo:
 			if e.is_empty():
 				_chega(id, c, today)
 			else:
 				e.until = today
-		elif not e.is_empty() and (today > int(e.until) or not DialogueRules.check(c.get("when", {}), {"world_flags": GameData.world_flags, "knows": GameData.knows})):
+		elif not e.is_empty() and (today > int(e.until) or not vale):
 			var n = npcs.npcs.get(id)
 			if is_instance_valid(n):
 				if n.talking:
@@ -276,9 +278,23 @@ func _garantidos() -> void:
 			GameData.world_actors.erase(id)
 			npcs.remove_world_actor(id)
 		_liga(qid, c.get("liga", []), vivo and GameData.world_actors.has(id))
+		_senta(id, c)
+
+# "sala": [{"em": interior, "spot", "off", "when"}]: a visita fica dentro (a 1ª que passa),
+# menos na hora em que a agenda da missão a põe na rua
+func _senta(id: String, c: Dictionary) -> void:
+	var onde := {}
+	var n = npcs.npcs.get(id)
+	if GameData.world_actors.has(id) and (npcs.quests == null or npcs.quests.schedule_block(id, npcs.hour()).is_empty()):
+		for s in c.get("sala", []):
+			if world.extra_buildings.has(str(s.em)) and JsonInterior.vale(s.get("when", {})):
+				onde = s
+				break
+	if not (is_instance_valid(n) and n.talking):
+		npcs.poe_na_sala(id, onde)
 
 func _chega(id: String, c: Dictionary, day: int) -> void:
-	var tpls: Array = npcs.villages[str(c.vila)].npcs.filter(func(d): return d.role == "villager" and not GameData.world_actors.has(d.id))
+	var tpls := _moldes(str(c.vila))
 	if tpls.is_empty():
 		return
 	var sex := str(c.get("sex", "m"))
@@ -290,6 +306,16 @@ func _chega(id: String, c: Dictionary, day: int) -> void:
 			"folha_assento": str(c.get("folha_assento", ""))}}, c.get("flags", []))
 	WorldMemory.record("world_event", {"event": "stranger_arrived", "tag": "stranger_arrived", "visitor": id, "visitor_name": str(c.nome)},
 		npcs.villages[str(c.vila)].center, day, npcs.hour())
+
+# De quem o visitante empresta corpo e rotina: um morador comum; na vila que não tem nenhum,
+# qualquer um de casa (o líder só se for o único)
+func _moldes(vid: String) -> Array:
+	var gente: Array = npcs.villages[vid].npcs.filter(func(d): return not GameData.world_actors.has(d.id) and not d.places.is_empty())
+	for serve in [func(d): return d.role == "villager", func(d): return d.role != "leader"]:
+		var alguns := gente.filter(serve)
+		if not alguns.is_empty():
+			return alguns
+	return gente
 
 func _liga(qid: String, flags: Array, on: bool) -> void:
 	var mudou := false

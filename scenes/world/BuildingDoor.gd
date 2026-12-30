@@ -12,11 +12,16 @@ var building_id := ""
 var use := "house"
 var shop := ""            # tipo da loja (ShopConfig): o rótulo diz qual é
 var world: Node
+var rotulo := ""          # texto próprio (senão, o do uso)
+var chega := ""           # ponto do interior onde se aparece
+var quando := {}          # condição (falas) para a porta existir; {} = sempre
 
 func _ready() -> void:
 	add_to_group("interactables")
 
 func interact_label() -> String:
+	if rotulo != "":
+		return rotulo
 	if shop != "":
 		return "Entrar: " + str(ShopConfig.SHOPS[shop].title)
 	return LABELS.get(use, "Entrar")
@@ -30,7 +35,7 @@ func blocked() -> bool:
 	return str(lock.call()) != ""
 
 func can_interact(player: Node2D) -> bool:
-	return player.global_position.distance_to(global_position) <= REACH
+	return player.global_position.distance_to(global_position) <= REACH and JsonInterior.vale(quando)
 
 func interact(player: Node2D) -> void:
 	var why: String = lock.call()
@@ -39,4 +44,4 @@ func interact(player: Node2D) -> void:
 			player.think(why)
 		return
 	if world:
-		world.enter_building(building_id)
+		world.vai(building_id, chega)

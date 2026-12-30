@@ -3,6 +3,7 @@ extends Node
 # Peças do pack postas no mapa por dado (data/world/cenario.json). O desenho de cada uma sai do que
 # já está salvo (world_flags, fatos sabidos, missões): vale o 1º "estado" cujo "when" passa; nenhum = não há nada ali.
 # "at"+"off": lugar (WorldPlaces). "folha" no estado troca a da peça. "chao": deitada no chão, sempre abaixo de quem anda.
+# "missao": peça só dela; com a missão desligada (_ativas.json) não aparece.
 # "solido" (no estado): barra o passo no "foot" da peça.
 
 const PATH := "res://data/world/cenario.json"
@@ -33,6 +34,8 @@ func atualiza() -> void:
 			_postas[i]["no"] = _poe(p, e)
 
 func _estado(p: Dictionary) -> Dictionary:
+	if p.has("missao") and not QuestDB.all().has(str(p.missao)):
+		return {}
 	for e in p.estados:
 		if DialogueRules.check(e.get("when", {}), {"world_flags": GameData.world_flags, "knows": GameData.knows}):
 			return e

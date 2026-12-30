@@ -19,6 +19,7 @@ func _ready() -> void:
 		push_error("Rode com -- --saves-dir=<pasta>")
 		get_tree().quit(1)
 		return
+	QuestDB.reload_all(true)      # desligada em _ativas.json: o teste liga
 	GameData.current_slot = 0
 	await _mundo()
 	await _cidade("ravendell", "pedra_em_branco_nova", "cova_falada")
@@ -29,8 +30,18 @@ func _ready() -> void:
 	await _cidade("sangue", "visita_come_primeiro", "visita_de_pena")
 	await _em_missao("sangue", "visita_come_primeiro", ["nome", "nome_dito"])
 	await _agendas()
+	_desligada()
 	print("CHAMADA ", ok, " OK ", fail, " FAIL")
 	get_tree().quit(1 if fail else 0)
+
+# Missão desligada não deixa peça dela no mapa
+func _desligada() -> void:
+	GameData.quests.clear()
+	GameData.world_flags.erase("pedra_nome_verdadeiro")
+	for on in [true, false]:
+		QuestDB.reload_all(on)
+		world.get_node("Cenario").atualiza()
+		_check("cova %s no mapa com a missão %s" % ["aparece" if on else "some", "ligada" if on else "desligada"], (world.get_node("Cenario").no("trouxa_morto") != null) == on)
 
 func _check(nome: String, cond: bool, extra = "") -> void:
 	if cond:

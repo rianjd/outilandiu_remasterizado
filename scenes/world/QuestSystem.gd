@@ -99,7 +99,8 @@ func active_ids() -> Array:
 
 # Missões que ainda podem acontecer: ativas ou por começar
 func pending_ids() -> Array:
-	return QuestDB.all().keys().filter(func(q): return status(q) in ["active", "none"])
+	return QuestDB.all().keys().filter(func(q): return status(q) == "active" \
+		or status(q) == "none" and not QuestDB.get_quest(q).has("chegada"))
 
 # Missões oferecidas pelo mesmo líder formam uma sequência. A ordem das
 # definições em QuestDB é a ordem narrativa usada pelas conversas.
@@ -236,10 +237,10 @@ func start(qid: String, npc: VillagerNpc = null, node := "", opts: Dictionary = 
 		return false
 	if npc != null and not can_start_in_order(qid):
 		return false
-	if status(qid) != "none" and not bool(q.get("repeatable", false)):
+	if status(qid) != "none" and not bool(q.get("repeatable", false)) and Favores.aberto != qid:
 		return false
 	_clear_pickups(qid)
-	var start_node := node if node != "" else str(q.start_node)
+	var start_node := node if node != "" else Favores.no_inicial(qid)
 	GameData.quests[qid] = {"status": "active", "node": "", "vars": (q.get("vars", {}) as Dictionary).duplicate(true),
 		"actors": {}, "started": now_hours, "path": [], "obj": {}, "count": {}, "spawns": [], "places": {},
 		"unknown": bool(opts.get("unknown", false)), "enemies": [], "giver": npc.def.id if npc else ""}
@@ -405,7 +406,7 @@ func objective_done(qid: String, o: Dictionary, env: Dictionary) -> bool:
 			return player != null and p != Vector2.INF and player.global_position.distance_to(p) <= float(o.get("radius", 48))
 		"cond":
 			return DialogueRules.check(o.get("when", {}), env)
-		"kill", "talk", "boss", "pick", "steal", "kill_npc", "event", "enter", "use_item", "equip", "spell", \
+		"plant", "harvest", "kill", "talk", "boss", "pick", "steal", "kill_npc", "event", "enter", "use_item", "equip", "spell", \
 				"learn_spell", "level", "surrender", "judged", "deal", "save_npc", "help", "say", "interact":
 			return int(st.count.get(oid, 0)) >= int(o.get("qty", 1))
 		"manual":
@@ -467,6 +468,7 @@ func search_areas(qid: String) -> Array:
 func _areas_of(qid: String, o: Dictionary) -> Array:
 	var st := state(qid)
 	var out: Array = []
+	o = o.get("where", o) if not o.has("actor") else o
 	if o.has("actor"):
 		var d: NpcDef = npcs.def_of(actor_id(qid, str(o.actor))) if npcs else null
 		if d:
@@ -511,7 +513,7 @@ func objective_progress(qid: String, o: Dictionary) -> Array:
 		"collect":
 			var need := int(o.get("qty", 1))
 			return [mini(player.item_total(QuestDB.item_id(o.item)) if player else 0, need), need]
-		"kill", "boss", "pick", "steal", "kill_npc", "event", "enter", "use_item", "equip", "spell", "learn_spell", "level", "surrender", "judged", "deal", "save_npc", "help", "say", "interact":
+		"plant", "harvest", "kill", "boss", "pick", "steal", "kill_npc", "event", "enter", "use_item", "equip", "spell", "learn_spell", "level", "surrender", "judged", "deal", "save_npc", "help", "say", "interact":
 			var need := int(o.get("qty", 1))
 			if need <= 1 and str(o.get("type", "")) != "kill":
 				return []
@@ -565,12 +567,16 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 		if not one is Dictionary or one.is_empty():
 			continue
 		var qid := str(one.get("id", default_qid))
+		if one.has("when") and not DialogueRules.check(one.when, env_for(qid)):
+			continue
 		if one.has("start"):
 			start(qid, npc, str(one.start) if one.start is String else "")
 		if one.has("hint"):
 			set_hint(qid, str(one.hint))
+		if bool(one.get("recusa", false)) and npcs:
+			npcs.favores.recusa(qid)
 		if status(qid) != "active" and not one.has("start"):
-			if not (one.has("money") or one.has("give") or one.has("xp") or one.has("learn")):
+			if not (one.has("money") or one.has("give") or one.has("xp") or one.has("learn") or one.has("ensina")):
 				continue
 		var st := state(qid)
 		if one.has("bind") and npc:
@@ -585,12 +591,12 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 				st.vars[k] = float(st.vars.get(k, 0)) + float(one.add[k])
 		if one.get("take") is Dictionary and player:
 			for k in one.take:
-				var id := QuestDB.item_id(k)
+				var id = QuestDB.item_chave(k)
 				if player.remove_item(id, int(one.take[k])):
 					extra += " (-%d %s)" % [int(one.take[k]), ItemConfig.item_name(id)]
 		if one.get("give") is Dictionary and player:
 			for k in one.give:
-				player.collect_item(QuestDB.item_id(k), int(one.give[k]))
+				player.collect_item(QuestDB.item_chave(k), int(one.give[k]))
 		if one.has("money") and player:
 			# número ou "var:preco" (valor combinado na conversa)
 			var m := int(st.get("vars", {}).get(str(one.money).substr(4), 0)) if str(one.money).begins_with("var:") else int(one.money)
@@ -629,6 +635,8 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 				st.obj[str(oid)] = true
 		if bool(one.get("track", false)):
 			GameData.quest_tracked = qid
+		if one.has("ensina"):     # o aviso de tecla do que a recompensa pede (teclas.json)
+			get_tree().call_group("aviso_teclas", "premio", str(one.ensina))
 		if one.has("toast"):
 			Caption.say(fill(qid, str(one.toast)))
 		if bool(one.get("fail", false)):
@@ -649,7 +657,7 @@ func vai_levar(fx: Variant, default_qid := "", out := {}) -> Dictionary:
 			continue
 		var take: Dictionary = one.get("take", {})
 		for k in take:
-			var id := QuestDB.item_id(k)
+			var id = QuestDB.item_chave(k)
 			out[id] = maxi(int(out.get(id, 0)), int(take[k]))
 		if one.has("goto"):
 			var qid := str(one.get("id", default_qid))
@@ -835,6 +843,7 @@ func direction_text(p: Vector2) -> String:
 
 func env_for(qid: String) -> Dictionary:
 	return {"_qid": qid, "_player": player, "knows": GameData.knows, "player_tags": GameData.player_tags, "world_flags": GameData.world_flags,
+		"player_species": GameData.player_species,
 		"player_hp_pct": (player.health / player.max_health) if player else 1.0,
 		"hour": fmod(now_hours, 24.0), "today": int(now_hours / 24.0)}
 
@@ -851,6 +860,7 @@ static func _all(v, f: Callable) -> bool:
 # ─── Objetivos por qualquer ação do jogo (PlayerLog) ─────────────────────────
 # Toda ação registrada no PlayerLog passa por aqui. Tipos de objetivo:
 #   pick (item, qty)              pegou itens (do chão, colheita, loot...)
+#   plant (crop, qty)             canteiros semeados   harvest (crop, qty)  unidades colhidas
 #   steal (actor|npc|role)        roubou de alguém
 #   kill_npc (actor|npc|role)     matou um morador
 #   enter (place: vila/região, ou building: uso "inn"/"shop"...)
@@ -864,6 +874,7 @@ const LOG_TYPES := {
 	"pick": "got_item", "steal": "theft", "kill_npc": "npc_dead", "use_item": "lost_item",
 	"equip": "equip", "spell": "action", "learn_spell": "spell_learned", "level": "level_up",
 	"surrender": "surrender", "judged": "judged", "deal": "deal", "save_npc": "saved_npc",
+	"plant": "plant", "harvest": "harvest",
 	"help": "helped", "say": "ask", "interact": "interact",
 	"overhear": "overheard", "read": "read_note", "notice": "noticed", "spotted": "spotted",
 }
@@ -884,7 +895,7 @@ func on_log(type: String, data: Dictionary, qty: float) -> void:
 			if want == "" or want != type or not _log_matches(qid, o, data):
 				continue
 			var oid := str(o.get("id", ""))
-			var add := int(maxf(qty, 1.0)) if ot in ["pick", "use_item"] else 1
+			var add := int(maxf(qty, 1.0)) if ot in ["pick", "use_item", "harvest"] else 1
 			st.count[oid] = int(st.count.get(oid, 0)) + add
 			hit = true
 		if hit:
@@ -893,7 +904,7 @@ func on_log(type: String, data: Dictionary, qty: float) -> void:
 func _log_matches(qid: String, o: Dictionary, d: Dictionary) -> bool:
 	if o.has("item") and int(d.get("item", -1)) != QuestDB.item_id(o.item):
 		return false
-	for k in ["npc", "slot", "action", "spell", "outcome", "topic", "village"]:
+	for k in ["npc", "slot", "action", "spell", "outcome", "topic", "crop", "village"]:
 		if o.has(k) and k != "village" and str(d.get(k, "")) != str(o[k]):
 			return false
 	if o.has("actor"):

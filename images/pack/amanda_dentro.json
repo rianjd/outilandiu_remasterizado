@@ -1,0 +1,835 @@
+{
+ "res": 1,
+ "sheet": "amanda_dentro.png",
+ "night": "amanda_dentro_night.png",
+ "variants": [
+  {
+   "id": "esteira_a",
+   "width": 35,
+   "rect": [
+    0,
+    0,
+    35,
+    52
+   ],
+   "base": [
+    16,
+    49
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_b",
+   "width": 35,
+   "rect": [
+    37,
+    0,
+    35,
+    52
+   ],
+   "base": [
+    15,
+    49
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_c",
+   "width": 37,
+   "rect": [
+    74,
+    0,
+    37,
+    52
+   ],
+   "base": [
+    16,
+    49
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_d",
+   "width": 31,
+   "rect": [
+    113,
+    0,
+    31,
+    38
+   ],
+   "base": [
+    14,
+    35
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_e",
+   "width": 31,
+   "rect": [
+    146,
+    0,
+    31,
+    38
+   ],
+   "base": [
+    13,
+    35
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_f",
+   "width": 31,
+   "rect": [
+    179,
+    0,
+    31,
+    52
+   ],
+   "base": [
+    14,
+    49
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_g",
+   "width": 31,
+   "rect": [
+    212,
+    0,
+    31,
+    52
+   ],
+   "base": [
+    14,
+    49
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_h",
+   "width": 34,
+   "rect": [
+    245,
+    0,
+    34,
+    52
+   ],
+   "base": [
+    15,
+    49
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_i",
+   "width": 35,
+   "rect": [
+    281,
+    0,
+    35,
+    52
+   ],
+   "base": [
+    15,
+    49
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_j",
+   "width": 31,
+   "rect": [
+    318,
+    0,
+    31,
+    38
+   ],
+   "base": [
+    12,
+    35
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_k",
+   "width": 31,
+   "rect": [
+    351,
+    0,
+    31,
+    52
+   ],
+   "base": [
+    14,
+    49
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_rolo",
+   "width": 21,
+   "rect": [
+    384,
+    0,
+    21,
+    37
+   ],
+   "base": [
+    8,
+    30
+   ],
+   "foot": [
+    16,
+    8
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "esteira_rolos",
+   "width": 39,
+   "rect": [
+    407,
+    0,
+    39,
+    38
+   ],
+   "base": [
+    18,
+    30
+   ],
+   "foot": [
+    34,
+    8
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "fogo_apagado",
+   "width": 78,
+   "rect": [
+    448,
+    0,
+    78,
+    45
+   ],
+   "base": [
+    37,
+    25
+   ],
+   "foot": [
+    64,
+    26
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "tigela",
+   "width": 17,
+   "rect": [
+    528,
+    0,
+    17,
+    12
+   ],
+   "base": [
+    6,
+    8
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "tigelas",
+   "width": 29,
+   "rect": [
+    547,
+    0,
+    29,
+    17
+   ],
+   "base": [
+    12,
+    12
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "botas",
+   "width": 16,
+   "rect": [
+    578,
+    0,
+    16,
+    13
+   ],
+   "base": [
+    6,
+    8
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "botinhas",
+   "width": 33,
+   "rect": [
+    596,
+    0,
+    33,
+    14
+   ],
+   "base": [
+    12,
+    8
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "desenho_bicho",
+   "width": 20,
+   "rect": [
+    631,
+    0,
+    20,
+    13
+   ],
+   "base": [
+    9,
+    12
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "alcapao_fechado",
+   "width": 60,
+   "rect": [
+    653,
+    0,
+    60,
+    45
+   ],
+   "base": [
+    30,
+    42
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "alcapao_aberto",
+   "width": 60,
+   "rect": [
+    0,
+    54,
+    60,
+    75
+   ],
+   "base": [
+    30,
+    72
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "lenha_fria",
+   "width": 58,
+   "rect": [
+    62,
+    54,
+    58,
+    44
+   ],
+   "base": [
+    29,
+    41
+   ],
+   "foot": [
+    56,
+    18
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "panela_nicho",
+   "width": 39,
+   "rect": [
+    122,
+    54,
+    39,
+    36
+   ],
+   "base": [
+    17,
+    26
+   ],
+   "foot": [
+    26,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "banco_vigia",
+   "width": 65,
+   "rect": [
+    163,
+    54,
+    65,
+    73
+   ],
+   "base": [
+    27,
+    70
+   ],
+   "foot": [
+    56,
+    12
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "barris_peixe",
+   "width": 75,
+   "rect": [
+    230,
+    54,
+    75,
+    51
+   ],
+   "base": [
+    45,
+    45
+   ],
+   "foot": [
+    66,
+    20
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "ovo_morno",
+   "width": 27,
+   "rect": [
+    307,
+    54,
+    27,
+    33
+   ],
+   "base": [
+    11,
+    27
+   ],
+   "foot": [
+    18,
+    8
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "argola_norte",
+   "width": 38,
+   "rect": [
+    336,
+    54,
+    38,
+    64
+   ],
+   "base": [
+    19,
+    11
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "argola_norte_partida",
+   "width": 38,
+   "rect": [
+    376,
+    54,
+    38,
+    69
+   ],
+   "base": [
+    19,
+    11
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "argola_leste",
+   "width": 82,
+   "rect": [
+    416,
+    54,
+    82,
+    29
+   ],
+   "base": [
+    63,
+    11
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "argola_leste_partida",
+   "width": 78,
+   "rect": [
+    500,
+    54,
+    78,
+    35
+   ],
+   "base": [
+    59,
+    11
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "flor_gelo",
+   "width": 38,
+   "rect": [
+    580,
+    54,
+    38,
+    30
+   ],
+   "base": [
+    17,
+    22
+   ],
+   "foot": [
+    22,
+    10
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "treno_carga",
+   "width": 140,
+   "rect": [
+    0,
+    131,
+    140,
+    64
+   ],
+   "base": [
+    66,
+    57
+   ],
+   "foot": [
+    122,
+    26
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "treno_geada",
+   "width": 140,
+   "rect": [
+    142,
+    131,
+    140,
+    64
+   ],
+   "base": [
+    66,
+    57
+   ],
+   "foot": [
+    122,
+    26
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "gelo_caido",
+   "width": 69,
+   "rect": [
+    284,
+    131,
+    69,
+    38
+   ],
+   "base": [
+    39,
+    22
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "gelo_caido_muito",
+   "width": 147,
+   "rect": [
+    355,
+    131,
+    147,
+    66
+   ],
+   "base": [
+    62,
+    30
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "neve_chao",
+   "width": 173,
+   "rect": [
+    504,
+    131,
+    173,
+    83
+   ],
+   "base": [
+    94,
+    43
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  }
+ ]
+}

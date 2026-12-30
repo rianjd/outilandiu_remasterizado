@@ -1,4 +1,5 @@
 {
-  "only": ["sombras_mina", "pedra_em_branco_nova", "visita_come_primeiro"],
+  "only": ["sombras_mina", "casa_amanda",
+    "favor_canteiro", "favor_chuva", "favor_lobo", "favor_barril", "favor_frasco", "favor_ferro"],
   "_nota": "Missões ligadas no jogo. Apague este arquivo para ligar todas."
 }

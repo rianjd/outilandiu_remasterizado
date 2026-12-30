@@ -2964,9 +2964,9 @@
     "semantic_hash": ""
   },
   "data/world/events.json": {
-    "mtime": 1798562867.9828842,
-    "seen": 1798565627.64781,
-    "ast_hash": "8b61fb0a59dc3b4fa67f145fe68bab05",
+    "mtime": 1798571738.6754537,
+    "seen": 1798631804.7137792,
+    "ast_hash": "3692d01e829447635160900a9d073f10",
     "semantic_hash": ""
   },
   "data/world/routines.json": {
@@ -3378,9 +3378,9 @@
     "semantic_hash": ""
   },
   "data/quests/sombras_mina.json": {
-    "mtime": 1798567344.7477288,
-    "seen": 1798568403.2213879,
-    "ast_hash": "1ae1fd8dc5c25c8821fe0143648ee071",
+    "mtime": 1798569923.4819078,
+    "seen": 1798631804.7132268,
+    "ast_hash": "e2561dd6b723d61197e4e69c64e32c3e",
     "semantic_hash": ""
   },
   "tools/tiles/biome_textures.py": {
@@ -3390,21 +3390,21 @@
     "semantic_hash": ""
   },
   "tools/world/continent.json": {
-    "mtime": 1797969749.0171947,
-    "seen": 1798467784.0295236,
-    "ast_hash": "0831d816cb806c496d8aee4c2cef6a2b",
+    "mtime": 1798571616.5414426,
+    "seen": 1798631804.8016586,
+    "ast_hash": "5ae11854024a6f573049abbad2d9b058",
     "semantic_hash": ""
   },
   "tools/world/gen_continent.py": {
-    "mtime": 1798045117.2734935,
-    "seen": 1798467784.0295296,
-    "ast_hash": "66cc912626d8276f84471f4aca718c84",
+    "mtime": 1798571616.5414672,
+    "seen": 1798631804.8017588,
+    "ast_hash": "9f9f28b6ab8d5771697d0ac25ab30656",
     "semantic_hash": ""
   },
   "world_data/continent/world.json": {
-    "mtime": 1798045117.3754942,
-    "seen": 1798467784.029588,
-    "ast_hash": "7eb50d8d00e1199491663fa15dee32be",
+    "mtime": 1798571616.5496426,
+    "seen": 1798631804.8033793,
+    "ast_hash": "386151e22614cbb72a4f390542b7390d",
     "semantic_hash": ""
   },
   "images/TilesetGrass/biomes_world.png": {
@@ -7314,9 +7314,9 @@
     "semantic_hash": ""
   },
   "data/quests/_ativas.json": {
-    "mtime": 1798562867.9827282,
-    "seen": 1798565627.6470318,
-    "ast_hash": "2b410ae479554d72b59cf129906d5011",
+    "mtime": 1798572350.2619464,
+    "seen": 1798631804.7132044,
+    "ast_hash": "0660e4ffa84ad436f5c3c33ee0898cea",
     "semantic_hash": ""
   },
   "images/interior/mina_interior.json": {
@@ -9738,9 +9738,9 @@
     "semantic_hash": ""
   },
   "images/sprites/breath/index.json": {
-    "mtime": 1798482218.136055,
-    "seen": 1798482398.714927,
-    "ast_hash": "9f97944d715a08cb2ae62b86e5e0c7ac",
+    "mtime": 1798631786.908833,
+    "seen": 1798631804.7262688,
+    "ast_hash": "44965f9fc825a75351f017200d2926c0",
     "semantic_hash": ""
   },
   "images/sprites/breath/anao.png": {
@@ -14172,9 +14172,9 @@
     "semantic_hash": ""
   },
   "data/world/boatos.json": {
-    "mtime": 1798480286.3786256,
-    "seen": 1798480525.065421,
-    "ast_hash": "c7b49cd414abd19d59ac31e41d7adbae",
+    "mtime": 1798572350.2430687,
+    "seen": 1798631804.7135286,
+    "ast_hash": "7dbc96791b22d8e9afdc65ff392a06c1",
     "semantic_hash": ""
   },
   "docs/MEMORIA_ANALISE.md": {
@@ -14208,9 +14208,9 @@
     "semantic_hash": ""
   },
   "tools/check_dialogos.py": {
-    "mtime": 1798552353.0240197,
-    "seen": 1798552370.2336202,
-    "ast_hash": "060667695cc92d2fd913c365f21f37ca",
+    "mtime": 1798572357.929696,
+    "seen": 1798631804.7991338,
+    "ast_hash": "1368813627b91fbbc168897d5d44af15",
     "semantic_hash": ""
   },
   "tools/npc_gente.py": {
@@ -14250,15 +14250,15 @@
     "semantic_hash": ""
   },
   "data/world/descobertas.json": {
-    "mtime": 1798567344.7477288,
-    "seen": 1798568403.222609,
-    "ast_hash": "32e152839ffaaeecbda618667a9977ee",
+    "mtime": 1798571616.5371013,
+    "seen": 1798631804.7136354,
+    "ast_hash": "14d99da5da8e62845a33fa5391bb39b2",
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
-    "mtime": 1798550162.0184112,
-    "seen": 1798550184.7850175,
-    "ast_hash": "a5581a05636b40ccf396329430d41586",
+    "mtime": 1798572350.2440007,
+    "seen": 1798631804.7991316,
+    "ast_hash": "cea9490b705686d0efdb396338c278b3",
     "semantic_hash": ""
   },
   "tools/migra_npcs.py": {
@@ -14424,9 +14424,9 @@
     "semantic_hash": ""
   },
   "images/pack/pegadas.json": {
-    "mtime": 1798563462.3918476,
-    "seen": 1798565627.650606,
-    "ast_hash": "b1a2427a4c473b045ed2de962d620529",
+    "mtime": 1798571933.7251596,
+    "seen": 1798631804.7166207,
+    "ast_hash": "c9d866af114bf46d3e14c006c79d7be6",
     "semantic_hash": ""
   },
   "tools/world/pegada.py": {
@@ -14574,9 +14574,9 @@
     "semantic_hash": ""
   },
   "data/world/especies.json": {
-    "mtime": 1798476717.783305,
-    "seen": 1798476902.492483,
-    "ast_hash": "ada8ea6a14d8a41bac19efb6132f88b4",
+    "mtime": 1798571738.6734536,
+    "seen": 1798631804.7137427,
+    "ast_hash": "e7019490cda9a9d2e301c0a9dbb400c8",
     "semantic_hash": ""
   },
   "assets_src/muralha/tharion_reserva.png": {
@@ -39684,9 +39684,9 @@
     "semantic_hash": ""
   },
   "data/quests/agua_acesa.json": {
-    "mtime": 1798550162.015497,
-    "seen": 1798550184.676078,
-    "ast_hash": "a42445568803e2c1d50d7b6933ca2b81",
+    "mtime": 1798569923.4715288,
+    "seen": 1798631804.713208,
+    "ast_hash": "0d50beb92c83a2a0d0bc822033d23db0",
     "semantic_hash": ""
   },
   "docs/indice/sinonimos.json": {
@@ -39696,9 +39696,9 @@
     "semantic_hash": ""
   },
   "tests/partes.json": {
-    "mtime": 1798550162.0182369,
-    "seen": 1798550184.7849805,
-    "ast_hash": "a7805ea7f5d21e592d68723ce9d35a4f",
+    "mtime": 1798572350.2440007,
+    "seen": 1798631804.7990975,
+    "ast_hash": "021c2efa7d59e7ac0f6ebf376415f709",
     "semantic_hash": ""
   },
   "tools/indice_codigo.py": {
@@ -39750,9 +39750,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/MEMORY.md": {
-    "mtime": 1798562914.9931726,
-    "seen": 1798565627.7404234,
-    "ast_hash": "c80c903d59f0ec9ae6f6873761dadc25",
+    "mtime": 1798570498.6150117,
+    "seen": 1798631804.805527,
+    "ast_hash": "739404a74ff07232685164d4200b7d5f",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/agent-models-by-task.md": {
@@ -40104,9 +40104,9 @@
     "semantic_hash": ""
   },
   "data/world/cenario.json": {
-    "mtime": 1798562867.982815,
-    "seen": 1798565627.6475673,
-    "ast_hash": "bd9c0acf95f87c2519c63d8295329c9b",
+    "mtime": 1798571627.7501464,
+    "seen": 1798631804.713599,
+    "ast_hash": "fce356755d880681b9530151cf571d3e",
     "semantic_hash": ""
   },
   "images/pack/cova_ravendell.json": {
@@ -40224,9 +40224,9 @@
     "semantic_hash": ""
   },
   "data/ui/teclas.json": {
-    "mtime": 1798481103.7062247,
-    "seen": 1798481130.0371845,
-    "ast_hash": "4349728b38205ce3f7f05a3c871a4107",
+    "mtime": 1798572350.2430687,
+    "seen": 1798631804.7134542,
+    "ast_hash": "41ffd2241e2562678149d4eaa4b6913d",
     "semantic_hash": ""
   },
   "images/sprites/espectro.json": {
@@ -40362,9 +40362,9 @@
     "semantic_hash": ""
   },
   "data/quests/pedra_em_branco_nova.json": {
-    "mtime": 1798565013.5812426,
-    "seen": 1798565627.6470711,
-    "ast_hash": "561c98aa246102a50fde848843c962ab",
+    "mtime": 1798569923.4796271,
+    "seen": 1798631804.7132246,
+    "ast_hash": "2582d396972ef3ba15155d94637c75ac",
     "semantic_hash": ""
   },
   "images/interior/mina_laje.json": {
@@ -42270,9 +42270,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/MISSOES.md": {
-    "mtime": 1798568384.2267723,
-    "seen": 1798568403.3191626,
-    "ast_hash": "af7d9995e50bdba8e1fd6a9ec1da59db",
+    "mtime": 1798569958.0736914,
+    "seen": 1798631804.8041656,
+    "ast_hash": "3919a54a2555cb3ff8870def9f2b70c1",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/mission-types.md": {
@@ -42396,9 +42396,9 @@
     "semantic_hash": ""
   },
   "data/quests/visita_come_primeiro.json": {
-    "mtime": 1798563453.3048506,
-    "seen": 1798565627.647108,
-    "ast_hash": "8a5bf814df8bdfd341bed6bd65f84c28",
+    "mtime": 1798569930.5275683,
+    "seen": 1798631804.7132285,
+    "ast_hash": "98326913caecee0ec4c8287a675465a1",
     "semantic_hash": ""
   },
   "images/pack/rubro_fundo.json": {
@@ -42489,6 +42489,588 @@
     "mtime": 1798567344.7487288,
     "seen": 1798568403.3239908,
     "ast_hash": "5a6b5545fb628d2db87230292015fbb6",
+    "semantic_hash": ""
+  },
+  "data/quests/casa_amanda.json": {
+    "mtime": 1798571616.5363824,
+    "seen": 1798631804.7132106,
+    "ast_hash": "f5381c47adc3ac2e67a08f67fcc672c5",
+    "semantic_hash": ""
+  },
+  "data/quests/favor_barril.json": {
+    "mtime": 1798572350.241803,
+    "seen": 1798631804.7132127,
+    "ast_hash": "73802f761a5020d13e1c60960ca860fd",
+    "semantic_hash": ""
+  },
+  "data/quests/favor_canteiro.json": {
+    "mtime": 1798572350.2429268,
+    "seen": 1798631804.7132154,
+    "ast_hash": "a6ec9dde886b6ea90b371896ae05b564",
+    "semantic_hash": ""
+  },
+  "data/quests/favor_chuva.json": {
+    "mtime": 1798572350.2429674,
+    "seen": 1798631804.713217,
+    "ast_hash": "c1b420e3d457991855363d70f7eb0bc8",
+    "semantic_hash": ""
+  },
+  "data/quests/favor_ferro.json": {
+    "mtime": 1798572350.2430031,
+    "seen": 1798631804.7132192,
+    "ast_hash": "8d8fc6e4970ad0ce82081e0e7e9de3ab",
+    "semantic_hash": ""
+  },
+  "data/quests/favor_frasco.json": {
+    "mtime": 1798572350.2430336,
+    "seen": 1798631804.713221,
+    "ast_hash": "a1a2c63f436f6ee39946dcbe72fab580",
+    "semantic_hash": ""
+  },
+  "data/quests/favor_lobo.json": {
+    "mtime": 1798572350.2430687,
+    "seen": 1798631804.7132227,
+    "ast_hash": "888a239ccfbba84c9ceb3d385323b810",
+    "semantic_hash": ""
+  },
+  "data/world/favores.json": {
+    "mtime": 1798572350.2432928,
+    "seen": 1798631804.7137816,
+    "ast_hash": "3d039161b15470ecbe4d8433e74e648b",
+    "semantic_hash": ""
+  },
+  "data/world/interiores.json": {
+    "mtime": 1798571616.5371578,
+    "seen": 1798631804.7138524,
+    "ast_hash": "b0a1f7fe68d22dba08cede7892e5dfc1",
+    "semantic_hash": ""
+  },
+  "images/interior/amanda_casa_morna.json": {
+    "mtime": 1798571750.8575602,
+    "seen": 1798631804.7144313,
+    "ast_hash": "ad9ee15066cf0c85f3a8fd5646f9197e",
+    "semantic_hash": ""
+  },
+  "images/interior/amanda_porao.json": {
+    "mtime": 1798571751.8660755,
+    "seen": 1798631804.7144344,
+    "ast_hash": "9964f9d99dd9f176d8d1a02e5829b1a3",
+    "semantic_hash": ""
+  },
+  "images/pack/amanda_dentro.json": {
+    "mtime": 1798571750.7360854,
+    "seen": 1798631804.715219,
+    "ast_hash": "c0799722a700921bd36cb2c862abfbb1",
+    "semantic_hash": ""
+  },
+  "images/pack/campo_amanda.json": {
+    "mtime": 1798571616.5381415,
+    "seen": 1798631804.7152212,
+    "ast_hash": "639fd9ce7c3e88ee10fc5d278941691e",
+    "semantic_hash": ""
+  },
+  "images/pack/casa_amanda.json": {
+    "mtime": 1798571616.5382786,
+    "seen": 1798631804.7152233,
+    "ast_hash": "a9eba36704fc433a7d3041b63737b917",
+    "semantic_hash": ""
+  },
+  "images/sprites/amanda_ajoelhada.json": {
+    "mtime": 1798571616.5388272,
+    "seen": 1798631804.72554,
+    "ast_hash": "347d9211d41e26e5681d4a54f6c798e5",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/lanca_vigia_glaciani.json": {
+    "mtime": 1798571616.5389428,
+    "seen": 1798631804.7521703,
+    "ast_hash": "1bffc15a23db696534df059bb0a7cc28",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/lanca_vigia_glaciani_cajado.json": {
+    "mtime": 1798571616.5390544,
+    "seen": 1798631804.7521737,
+    "ast_hash": "8d022e58384567d001753ddce11a608b",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/xale_vermelho_mage.json": {
+    "mtime": 1798571616.53913,
+    "seen": 1798631804.7548609,
+    "ast_hash": "1aee5a1250be6c105c14f1eed1079f3b",
+    "semantic_hash": ""
+  },
+  "images/sprites/glaciani_crianca.json": {
+    "mtime": 1798571616.5391903,
+    "seen": 1798631804.7633085,
+    "ast_hash": "2f907ac55722f17a0d9a375162119d4b",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot.json": {
+    "mtime": 1798571616.5392745,
+    "seen": 1798631804.7658486,
+    "ast_hash": "7a7193662ac2ed1fe4f6ae0a365d6a54",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_corrente.json": {
+    "mtime": 1798571616.5394366,
+    "seen": 1798631804.7658508,
+    "ast_hash": "3056ca26b169e4a4d0cf7e8e2a78e23c",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_decola.json": {
+    "mtime": 1798571616.5394974,
+    "seen": 1798631804.7658532,
+    "ast_hash": "9282ab1d5786d196cc1ec59fbc677b4a",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_fumaca.json": {
+    "mtime": 1798571616.5396333,
+    "seen": 1798631804.7658553,
+    "ast_hash": "48b8f744990158ee1c6f43b6e395b495",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_sentada.json": {
+    "mtime": 1798571616.5397804,
+    "seen": 1798631804.765857,
+    "ast_hash": "fd4e5e12dec2fa65a1f4a79cff4ca7a7",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_sopra.json": {
+    "mtime": 1798571616.539884,
+    "seen": 1798631804.765859,
+    "ast_hash": "4d6394fdbc22baa60b7f1ed3362a9cf2",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_triste.json": {
+    "mtime": 1798571616.5400112,
+    "seen": 1798631804.7658608,
+    "ast_hash": "b2b1eeb28aa1123040d7c3d55b5c8390",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_voa.json": {
+    "mtime": 1798571616.540091,
+    "seen": 1798631804.7658625,
+    "ast_hash": "1d85f23144c1487007677284b6a83b18",
+    "semantic_hash": ""
+  },
+  "images/sprites/morte/lanca_vigia_glaciani.json": {
+    "mtime": 1798571616.5401728,
+    "seen": 1798631804.791055,
+    "ast_hash": "89abaf4748fd0907d5dc10a4f51f96ae",
+    "semantic_hash": ""
+  },
+  "tests/missoes/favores/t_favor_carga.json": {
+    "mtime": 1798572350.243879,
+    "seen": 1798631804.7990174,
+    "ast_hash": "64f93cacd2588851714d443dadf3ae6b",
+    "semantic_hash": ""
+  },
+  "tests/missoes/favores/t_favor_conversa.json": {
+    "mtime": 1798572350.2439659,
+    "seen": 1798631804.79902,
+    "ast_hash": "db1496ad1dd033479f5c7e516bd7b66d",
+    "semantic_hash": ""
+  },
+  "tests/missoes/favores/t_favor_corre.json": {
+    "mtime": 1798572350.2439833,
+    "seen": 1798631804.7990215,
+    "ast_hash": "02da38ed463a78d6d690b247c6c97d7b",
+    "semantic_hash": ""
+  },
+  "tests/missoes/favores/t_favor_vale.json": {
+    "mtime": 1798572350.2440007,
+    "seen": 1798631804.7990234,
+    "ast_hash": "ef8632dd94579c177583884a97d11615",
+    "semantic_hash": ""
+  },
+  "tools/sprites/amanda_gente.py": {
+    "mtime": 1798571616.5409224,
+    "seen": 1798631804.7994356,
+    "ast_hash": "3b7ac492ac9fe938b6d8b362180eae92",
+    "semantic_hash": ""
+  },
+  "tools/sprites/amanda_gente_previa.py": {
+    "mtime": 1798571738.6775982,
+    "seen": 1798631804.799441,
+    "ast_hash": "151dec3ffd0413e1a7dc0ae3c08d9bfc",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot.py": {
+    "mtime": 1798571616.5410018,
+    "seen": 1798631804.8001254,
+    "ast_hash": "9c3f6016d7dec4dbb2cb52c1c4f7b379",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_anima.py": {
+    "mtime": 1798571616.5410264,
+    "seen": 1798631804.8001273,
+    "ast_hash": "f8ce4701c2e5a1061bd4fdf1fd8fa146",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_anima3.py": {
+    "mtime": 1798571616.5410511,
+    "seen": 1798631804.800129,
+    "ast_hash": "7b1b248cc18b448f2a80b7558b0752cb",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_anima3_previa.py": {
+    "mtime": 1798571616.5410814,
+    "seen": 1798631804.8001304,
+    "ast_hash": "93a18bc6a284c9c1daa952ea97a1a3e5",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_anima_previa.py": {
+    "mtime": 1798571616.5411022,
+    "seen": 1798631804.8001318,
+    "ast_hash": "0daa63117c02e27d77d91b685e7c2dcf",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_fogo.py": {
+    "mtime": 1798571616.5411232,
+    "seen": 1798631804.8001337,
+    "ast_hash": "c0accb043efc5376adea2907f2d7d600",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_folhas.py": {
+    "mtime": 1798571616.5411458,
+    "seen": 1798631804.8001351,
+    "ast_hash": "f51847cd9a021eec20da72683134ce49",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_molde.py": {
+    "mtime": 1798571616.5411708,
+    "seen": 1798631804.8001368,
+    "ast_hash": "a61316044c31083ad12abfe517315563",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_molde_partes.py": {
+    "mtime": 1798571616.5411932,
+    "seen": 1798631804.8001382,
+    "ast_hash": "36624ea79b26fc46af9f1d7642cf472b",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_motor.py": {
+    "mtime": 1798571616.5412166,
+    "seen": 1798631804.8001418,
+    "ast_hash": "343975897c90624180fccb55ac429634",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_plana.py": {
+    "mtime": 1798571616.5412424,
+    "seen": 1798631804.8001437,
+    "ast_hash": "13be344200a26056d0f605e3bc2553de",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_poses2.py": {
+    "mtime": 1798571616.5412679,
+    "seen": 1798631804.8001451,
+    "ast_hash": "d29b57900225a68f9dd603f3aa95085a",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_previa.py": {
+    "mtime": 1798571616.541295,
+    "seen": 1798631804.8001466,
+    "ast_hash": "90a2034384fc672b742f6c32fe08ad0b",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_rosto.py": {
+    "mtime": 1798571616.5413146,
+    "seen": 1798631804.800148,
+    "ast_hash": "ce41345852b073c36ae9aa4ddd97e194",
+    "semantic_hash": ""
+  },
+  "tools/sprites/margot_tracos.py": {
+    "mtime": 1798571616.5413342,
+    "seen": 1798631804.8001494,
+    "ast_hash": "ac2262e429fb271b883a89f39eee883f",
+    "semantic_hash": ""
+  },
+  "tools/world/amanda_dentro.py": {
+    "mtime": 1798571616.5413342,
+    "seen": 1798631804.8015242,
+    "ast_hash": "898841df01f69f367a3cedeb57535959",
+    "semantic_hash": ""
+  },
+  "tools/world/amanda_dentro_previa.py": {
+    "mtime": 1798571616.541405,
+    "seen": 1798631804.801526,
+    "ast_hash": "9553aade47775a5fe7af0741c7819d29",
+    "semantic_hash": ""
+  },
+  "tools/world/pecas_amanda.py": {
+    "mtime": 1798571616.541506,
+    "seen": 1798631804.802531,
+    "ast_hash": "2b9dc246822cfb5db4f855747a1eedb5",
+    "semantic_hash": ""
+  },
+  "tools/world/pecas_amanda_campo.py": {
+    "mtime": 1798571616.5415328,
+    "seen": 1798631804.8025334,
+    "ast_hash": "6140f7f693457b4fe6cbc26aa17f5f99",
+    "semantic_hash": ""
+  },
+  "tools/world/pecas_amanda_previa.py": {
+    "mtime": 1798571616.5415614,
+    "seen": 1798631804.8025348,
+    "ast_hash": "eed606db74580ec72c957ed300f6f6ff",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_AMANDA_ARTE_1.md": {
+    "mtime": 1798571616.5371578,
+    "seen": 1798631804.8042638,
+    "ast_hash": "da2fe0960de78c3e78944d5e3e2503ea",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_AMANDA_ARTE_2.md": {
+    "mtime": 1798571616.537207,
+    "seen": 1798631804.804266,
+    "ast_hash": "a1f390c90a22167d89f112011d01cdfd",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_AMANDA_HISTORIA.md": {
+    "mtime": 1798571616.5372245,
+    "seen": 1798631804.8042674,
+    "ast_hash": "46db77596db5528872c182b76f0947a5",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_PORTAS.md": {
+    "mtime": 1798571616.537243,
+    "seen": 1798631804.8052614,
+    "ast_hash": "a81ae522620d13efcc5ef8fb6b04c6ef",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/new-opening-capital.md": {
+    "mtime": 1798571129.0453007,
+    "seen": 1798631804.8067856,
+    "ast_hash": "5462d6adbac49cfd10bebe0a292508be",
+    "semantic_hash": ""
+  },
+  "docs/agentes/missoes/abertura_capital.md": {
+    "mtime": 1798571129.0279899,
+    "seen": 1798631804.8077958,
+    "ast_hash": "3b50bc6390f2eaff48483a222c7bbab4",
+    "semantic_hash": ""
+  },
+  "docs/agentes/missoes/favores_brasa.md": {
+    "mtime": 1798571129.0280943,
+    "seen": 1798631804.8077977,
+    "ast_hash": "685eea87efe997286adeb1a0c15561ac",
+    "semantic_hash": ""
+  },
+  "docs/agentes/missoes/ficha_amanda.md": {
+    "mtime": 1798571616.5373826,
+    "seen": 1798631804.8077993,
+    "ast_hash": "cfb92f61366f9d8f63d469425c657204",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/amanda.md": {
+    "mtime": 1798571616.5373826,
+    "seen": 1798631804.808054,
+    "ast_hash": "b4cce1c5e0bd13217b9d31fcd97d39b2",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/amanda_arte.md": {
+    "mtime": 1798571738.678697,
+    "seen": 1798631804.808056,
+    "ast_hash": "a081b8205ef823638d405efb3c9c17b9",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/amanda_codigo.md": {
+    "mtime": 1798571634.649471,
+    "seen": 1798631804.8080575,
+    "ast_hash": "c5bd3f5d3c56d436797b7c711c7cee36",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/amanda_dados.md": {
+    "mtime": 1798571616.537547,
+    "seen": 1798631804.808059,
+    "ast_hash": "4292ad12312676205bda286aba3691f6",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/amanda_margot.md": {
+    "mtime": 1798571616.537565,
+    "seen": 1798631804.8080604,
+    "ast_hash": "327644ca60535283bfd22735cebb0a73",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/favores.md": {
+    "mtime": 1798572357.9339247,
+    "seen": 1798631804.808811,
+    "ast_hash": "709ed6ce1981749da5c11378b52e7275",
+    "semantic_hash": ""
+  },
+  "docs/systems/FAVORES.md": {
+    "mtime": 1798572350.2432928,
+    "seen": 1798631804.8103487,
+    "ast_hash": "890708d754cb5f42b251f5fd8934090c",
+    "semantic_hash": ""
+  },
+  "images/interior/amanda_ar_quente.png": {
+    "mtime": 1798571750.8565602,
+    "seen": 1798631804.8232827,
+    "ast_hash": "73c29a8634f1a8ce97940752db995ed6",
+    "semantic_hash": ""
+  },
+  "images/interior/amanda_casa_morna.png": {
+    "mtime": 1798571750.7915597,
+    "seen": 1798631804.8232868,
+    "ast_hash": "83f82a252bc5ba1e5894b3b5f1fe2e2f",
+    "semantic_hash": ""
+  },
+  "images/interior/amanda_neve_cai.png": {
+    "mtime": 1798571751.863569,
+    "seen": 1798631804.8232894,
+    "ast_hash": "a6b63655808d21b2e36f30b4a26bc183",
+    "semantic_hash": ""
+  },
+  "images/interior/amanda_porao.png": {
+    "mtime": 1798571751.2199056,
+    "seen": 1798631804.8232925,
+    "ast_hash": "a599e9eda76902901e3fdc13833e6085",
+    "semantic_hash": ""
+  },
+  "images/interior/amanda_teto.png": {
+    "mtime": 1798571751.7295678,
+    "seen": 1798631804.8232946,
+    "ast_hash": "137b267503ee1e4712ee11df8cedee62",
+    "semantic_hash": ""
+  },
+  "images/interior/amanda_teto_luz.png": {
+    "mtime": 1798571751.7875683,
+    "seen": 1798631804.823297,
+    "ast_hash": "e68cb42451bb50c7a62c40118dda9cc0",
+    "semantic_hash": ""
+  },
+  "images/items/icons/escama_dragao.png": {
+    "mtime": 1798571616.537915,
+    "seen": 1798631804.8292706,
+    "ast_hash": "e69449f1a1923fb77d41f5b08fccf469",
+    "semantic_hash": ""
+  },
+  "images/items/icons/ovo_morno.png": {
+    "mtime": 1798571751.91138,
+    "seen": 1798631804.832012,
+    "ast_hash": "a554811f46ce0476a3d9541b18820ebe",
+    "semantic_hash": ""
+  },
+  "images/pack/amanda_dentro.png": {
+    "mtime": 1798571750.7116158,
+    "seen": 1798631804.8335218,
+    "ast_hash": "dc0eb9ed857f8097ee21a6e4f383ad59",
+    "semantic_hash": ""
+  },
+  "images/pack/amanda_dentro_night.png": {
+    "mtime": 1798571750.734559,
+    "seen": 1798631804.8335242,
+    "ast_hash": "61e871cba6620806df2dae3fd981d3a4",
+    "semantic_hash": ""
+  },
+  "images/pack/campo_amanda.png": {
+    "mtime": 1798571616.5381598,
+    "seen": 1798631804.8335261,
+    "ast_hash": "6f30ad5e66a66b3a983de29c87a1e772",
+    "semantic_hash": ""
+  },
+  "images/pack/campo_amanda_night.png": {
+    "mtime": 1798571616.5382366,
+    "seen": 1798631804.8335285,
+    "ast_hash": "9755900343d945e2982ced83d6ec802e",
+    "semantic_hash": ""
+  },
+  "images/pack/casa_amanda.png": {
+    "mtime": 1798571616.5382972,
+    "seen": 1798631804.833531,
+    "ast_hash": "ac01429ae549ad249cf0ead038a28bea",
+    "semantic_hash": ""
+  },
+  "images/pack/casa_amanda_night.png": {
+    "mtime": 1798571616.5383446,
+    "seen": 1798631804.8335328,
+    "ast_hash": "5b2d384b67c9a76fe439510158134ac3",
+    "semantic_hash": ""
+  },
+  "images/sprites/amanda_ajoelhada.png": {
+    "mtime": 1798571616.538905,
+    "seen": 1798631804.8480408,
+    "ast_hash": "6ee3d0f8a7500ca1056aa8b21358320c",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/lanca_vigia_glaciani.png": {
+    "mtime": 1798571616.5389974,
+    "seen": 1798631804.9118721,
+    "ast_hash": "6b0528ad9e4c4b41abc1949239004193",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/lanca_vigia_glaciani_cajado.png": {
+    "mtime": 1798571616.5390787,
+    "seen": 1798631804.9118755,
+    "ast_hash": "28bd0cb320acbeffdcb45999ddba754d",
+    "semantic_hash": ""
+  },
+  "images/sprites/equip/xale_vermelho_mage.png": {
+    "mtime": 1798571616.5391557,
+    "seen": 1798631804.9147325,
+    "ast_hash": "c05c90fd4de11978484b7db4b5c2e4b8",
+    "semantic_hash": ""
+  },
+  "images/sprites/glaciani_crianca.png": {
+    "mtime": 1798571616.5392299,
+    "seen": 1798631804.9236877,
+    "ast_hash": "35703ee80b96afcf61286f66b295db57",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot.png": {
+    "mtime": 1798571616.5392923,
+    "seen": 1798631804.9261034,
+    "ast_hash": "da560409495c039d421500af861397b3",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_corrente.png": {
+    "mtime": 1798571616.5394576,
+    "seen": 1798631804.9261055,
+    "ast_hash": "3348ff6ec898e55a4fe736b7ae2a1987",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_decola.png": {
+    "mtime": 1798571616.5395253,
+    "seen": 1798631804.9261074,
+    "ast_hash": "addfc5d2cbabfd4c2a62d482c100cf89",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_fumaca.png": {
+    "mtime": 1798571616.5396626,
+    "seen": 1798631804.9261086,
+    "ast_hash": "08d6a7c384ee912427365e294aca7781",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_sentada.png": {
+    "mtime": 1798571616.539806,
+    "seen": 1798631804.9261103,
+    "ast_hash": "ab9e9908dd28c0836bea7049dde60c39",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_sopra.png": {
+    "mtime": 1798571616.5399046,
+    "seen": 1798631804.9261115,
+    "ast_hash": "9cf0072fc4a316c9c03ce4ef54ae15da",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_triste.png": {
+    "mtime": 1798571616.5400343,
+    "seen": 1798631804.9261134,
+    "ast_hash": "4ce098ac69762b028b9e94a7bce5f3f2",
+    "semantic_hash": ""
+  },
+  "images/sprites/margot_voa.png": {
+    "mtime": 1798571616.5401103,
+    "seen": 1798631804.9261146,
+    "ast_hash": "f53f0c649f24c50589ab4e8b96f06a33",
+    "semantic_hash": ""
+  },
+  "images/sprites/morte/lanca_vigia_glaciani.png": {
+    "mtime": 1798571616.5402322,
+    "seen": 1798631804.9529257,
+    "ast_hash": "b1509a2c9db4f41a8ba03108da2fec79",
     "semantic_hash": ""
   }
 }

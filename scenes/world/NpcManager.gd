@@ -50,6 +50,7 @@ var quests: QuestSystem            # posto pelo World depois do setup
 var batida := Batida.new()         # o ritmo no metal
 var carga := Carga.new()           # carregar junto
 var estrada := Estrada.new(self)    # o viajante com sede entre duas vilas
+var favores := Favores.new(self)    # quem vem pedir um favor
 var rua := Forasteiros.new(self)   # guarda e forasteiro, o que se vê na rua, encontros
 var total_defs := 0
 var loaded := false               # identidades já lidas (a leitura roda numa thread)
@@ -418,6 +419,19 @@ func hq_of(vid: String) -> String:
 # Quem fica dentro de uma construção fora da rotina (o líder esperando o
 # jogador rendido na sede). Some lá de fora enquanto for convidado.
 var room_guests := {}      # bid -> [ids]
+var guest_spots := {}      # id -> {em: bid, spot, off}: convidado com lugar marcado (visitas)
+
+func poe_na_sala(id: String, onde: Dictionary) -> void:
+	var antes: Dictionary = guest_spots.get(id, {})
+	if antes.get("em", "") != onde.get("em", ""):
+		if not antes.is_empty():
+			set_room_guest(str(antes.em), id, false)
+		if not onde.is_empty():
+			set_room_guest(str(onde.em), id, true)
+	if onde.is_empty():
+		guest_spots.erase(id)
+	else:
+		guest_spots[id] = onde
 
 func set_room_guest(bid: String, id: String, on: bool) -> void:
 	var list: Array = room_guests.get(bid, [])
@@ -565,6 +579,7 @@ func add_world_actor(id: String, e: Dictionary) -> NpcDef:
 	return def
 
 func remove_world_actor(id: String) -> void:
+	poe_na_sala(id, {})
 	var d := def_of(id)
 	if d:
 		var v := _village(d.village)
@@ -929,6 +944,7 @@ func _tick() -> void:
 	Calendario.tick(self)
 	rua.tick(TICK)
 	estrada.tick(TICK)
+	favores.tick(TICK)
 	if player.correndo():
 		Tumulo.barulho(self)
 	_update_ambient_chat()

@@ -1,10 +1,10 @@
 {
   "_": "Peças paradas no mapa (scripts/world/Cenario.gd): folha em images/pack, lugar em at+off, o 1º estado cujo when passa (world_flags). chao = abaixo de quem anda; solido = barra o passo no foot da peça.",
   "pecas": [
-    {"folha": "cova_ravendell", "at": "ravendell", "off": [-900, -240], "chao": true, "estados": [{"when": {"not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}}, "peca": "cova_aberta", "solido": true}, {"peca": "cova_fechada"}]},
-    {"folha": "cova_ravendell", "at": "ravendell", "off": [-900, -278], "estados": [{"when": {"world_flag": {"pedra_ivo_quebrada": true}}, "folha": "cova_acampamento", "peca": "pedra_partida", "solido": true}, {"when": {"world_flag": {"pedra_dois_nomes": true}}, "folha": "cova_acampamento", "peca": "pedra_dois_nomes", "solido": true}, {"when": {"world_flag": {"pedra_no_de_corda": true}}, "folha": "cova_acampamento", "peca": "pedra_no_corda", "solido": true}, {"when": {"world_flag": {"pedra_letra": true}}, "folha": "cova_acampamento", "peca": "pedra_letra", "solido": true}, {"when": {"world_flag": {"pedra_nome_verdadeiro": true}}, "peca": "pedra_branco_riscada", "solido": true}, {"when": {"world_flag": {"pedra_nome_inventado": true}}, "peca": "pedra_branco_riscada", "solido": true}, {"peca": "pedra_branco", "solido": true}]},
-    {"folha": "cova_ravendell", "at": "ravendell", "off": [-930, -236], "estados": [{"when": {"not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}}, "peca": "trouxa_morto"}]},
-    {"folha": "cova_ravendell", "at": "ravendell", "off": [-878, -270], "estados": [{"when": {"not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}}, "peca": "pa"}]},
+    {"folha": "cova_ravendell", "missao": "pedra_em_branco_nova", "at": "ravendell", "off": [-900, -240], "chao": true, "estados": [{"when": {"not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}}, "peca": "cova_aberta", "solido": true}, {"peca": "cova_fechada"}]},
+    {"folha": "cova_ravendell", "missao": "pedra_em_branco_nova", "at": "ravendell", "off": [-900, -278], "estados": [{"when": {"world_flag": {"pedra_ivo_quebrada": true}}, "folha": "cova_acampamento", "peca": "pedra_partida", "solido": true}, {"when": {"world_flag": {"pedra_dois_nomes": true}}, "folha": "cova_acampamento", "peca": "pedra_dois_nomes", "solido": true}, {"when": {"world_flag": {"pedra_no_de_corda": true}}, "folha": "cova_acampamento", "peca": "pedra_no_corda", "solido": true}, {"when": {"world_flag": {"pedra_letra": true}}, "folha": "cova_acampamento", "peca": "pedra_letra", "solido": true}, {"when": {"world_flag": {"pedra_nome_verdadeiro": true}}, "peca": "pedra_branco_riscada", "solido": true}, {"when": {"world_flag": {"pedra_nome_inventado": true}}, "peca": "pedra_branco_riscada", "solido": true}, {"peca": "pedra_branco", "solido": true}]},
+    {"folha": "cova_ravendell", "missao": "pedra_em_branco_nova", "at": "ravendell", "off": [-930, -236], "estados": [{"when": {"not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}}, "peca": "trouxa_morto"}]},
+    {"folha": "cova_ravendell", "missao": "pedra_em_branco_nova", "at": "ravendell", "off": [-878, -270], "estados": [{"when": {"not_world_flag": {"pedra_nome_verdadeiro": true, "pedra_nome_inventado": true, "pedra_em_branco": true}}, "peca": "pa"}]},
     {"folha": "roda_rubro", "at": "sangue", "off": [-24, 104], "estados": [{"when": {"not_world_flag": {"rubro_nome_dito": true}}, "peca": "roda_fogo", "solido": true}, {"when": {"world_flag": {"rubro_roda_junta": true}}, "peca": "roda_fogo", "solido": true}]},
     {"folha": "roda_rubro", "at": "sangue", "off": [-24, 56], "estados": [{"when": {"not_world_flag": {"rubro_nome_dito": true}}, "peca": "tronco_pele", "solido": true}, {"when": {"world_flag": {"rubro_roda_junta": true}}, "peca": "tronco_pele", "solido": true}]},
     {"folha": "roda_rubro", "at": "sangue", "off": [-12, 146], "estados": [{"when": {"not_world_flag": {"rubro_nome_dito": true}}, "peca": "tronco_pele", "solido": true}, {"when": {"world_flag": {"rubro_roda_junta": true}}, "peca": "tronco_pele", "solido": true}]},
@@ -31,6 +31,27 @@
     {"folha": "cova_acampamento", "at": "ravendell", "off": [-1506, 582], "estados": [{"when": {"quest_node": {"pedra_em_branco_nova": ["cova", "nome", "espera_nome", "espera_inventado", "espera_lisa"]}, "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true}}, "peca": "mochila_bone", "solido": true}]},
     {"folha": "cova_acampamento", "at": "ravendell", "off": [-1458, 594], "chao": true, "estados": [{"when": {"quest_node": {"pedra_em_branco_nova": ["cova", "nome", "espera_nome", "espera_inventado", "espera_lisa"]}, "not_world_flag": {"tadeu_ferido": true, "tadeu_enganado": true}}, "peca": ""}, {"when": {"quest": {"pedra_em_branco_nova": ["active", "done", "failed"]}}, "peca": "bone_menino"}]},
     {"folha": "roda_rubro", "at": "ravendell", "off": [-1404, 584], "estados": [{"when": {"quest": {"pedra_em_branco_nova": ["active", "done", "failed"]}, "not_world_flag": {"rubro_roda_junta": true}}, "peca": "toco", "solido": true}]},
-    {"folha": "fm", "at": "ravendell", "off": [-1334, 594], "estados": [{"when": {"quest": {"pedra_em_branco_nova": ["active", "done", "failed"]}}, "peca": "pedra_darkwood0", "solido": true}]}
+    {"folha": "fm", "at": "ravendell", "off": [-1334, 594], "estados": [{"when": {"quest": {"pedra_em_branco_nova": ["active", "done", "failed"]}}, "peca": "pedra_darkwood0", "solido": true}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1406, -4536], "chao": true, "estados": [{"peca": "pedras_caminho"}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1440, -4292], "chao": true, "estados": [{"peca": "marca_geada"}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1588, -4348], "chao": true, "estados": [{"peca": "sulco_l"}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1652, -4348], "chao": true, "estados": [{"peca": "sulco_l"}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1716, -4348], "chao": true, "estados": [{"peca": "sulco_ne"}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1780, -4412], "chao": true, "estados": [{"peca": "sulco_ne"}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1844, -4476], "chao": true, "estados": [{"peca": "sulco_n"}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1844, -4540], "chao": true, "estados": [{"peca": "sulco_n"}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1334, -4358], "chao": true, "estados": [{"peca": "escama_chao_a"}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1614, -4242], "chao": true, "estados": [{"peca": "escama_chao_b"}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1602, -4386], "chao": true, "estados": [{"peca": "escama_chao_c"}]},
+    {"folha": "casa_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1430, -4554], "estados": [{"peca": "casa_torta", "solido": true}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1692, -4540], "estados": [{"peca": "galpao_margot", "solido": true}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1602, -4538], "estados": [{"peca": "batente_riscos", "solido": true}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1576, -4502], "estados": [{"peca": "panela_mingau", "solido": true}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1200, -4462], "estados": [{"peca": "canteiro_ini", "solido": true}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1264, -4462], "estados": [{"peca": "canteiro_a", "solido": true}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1328, -4462], "estados": [{"peca": "canteiro_fim", "solido": true}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1444, -4450], "estados": [{"peca": "canteiro_ini", "solido": true}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1508, -4450], "estados": [{"peca": "canteiro_b", "solido": true}]},
+    {"folha": "campo_amanda", "missao": "casa_amanda", "at": "brisa", "off": [1572, -4450], "estados": [{"peca": "canteiro_fim", "solido": true}]}
   ]
 }

@@ -1204,7 +1204,7 @@ func _choose_room_spot() -> void:
 	var bid := str(room.building.get("id", ""))
 	var guest := manager.is_room_guest(def.id, bid)
 	talking = talking or guest      # convidado espera parado quem vem falar com ele
-	_room_spot = room.claim(self, NpcRoutine.spots_for(_action, def.work_building == bid, guest))
+	_room_spot = room.claim(self, ["@" + str(def.id)] + NpcRoutine.spots_for(_action, def.work_building == bid, guest))
 
 func _room_process(delta: float) -> void:
 	_update_player_proximity(delta)
@@ -1217,7 +1217,8 @@ func _room_process(delta: float) -> void:
 	if _room_check <= 0.0 and not _room_leaving:
 		_room_check = 1.0
 		var b: Dictionary = manager.block_for(def, manager.hour())
-		if not NpcRoutine.inside_for(def, b) or NpcRoutine.building_for(def, b) != room.building.get("id", ""):
+		var bid := str(room.building.get("id", ""))
+		if not manager.is_room_guest(def.id, bid) and (not NpcRoutine.inside_for(def, b) or NpcRoutine.building_for(def, b) != bid):
 			_room_leaving = true
 			room.release(self)
 			_room_go(room.door_point() - Vector2(0, 14))

@@ -1,0 +1,204 @@
+{
+ "id": "t_favor_vale",
+ "tipo": "favor",
+ "actors": {
+  "dono": {
+   "npc": "brasa_villager_lia"
+  },
+  "fora": {
+   "npc": "vale_lua_healer_0002_luzia"
+  }
+ },
+ "chegada": {
+  "como": "corre",
+  "vila": "brasa",
+  "chama": [
+   "teste: ei"
+  ],
+  "when": {}
+ },
+ "start_node": "levar",
+ "nodes": {
+  "levar": {
+   "title": "teste",
+   "text": "teste",
+   "on_enter": {
+    "hint": "teste: outra vila",
+    "give": {
+     "CANECA": 1
+    }
+   },
+   "objectives": [
+    {
+     "id": "entrega",
+     "type": "manual",
+     "actor": "fora",
+     "text": "teste: entregar"
+    }
+   ],
+   "next": [
+    {
+     "to": "buscar"
+    }
+   ]
+  },
+  "buscar": {
+   "title": "teste",
+   "text": "teste",
+   "on_enter": {
+    "hint": "teste: erva"
+   },
+   "objectives": [
+    {
+     "id": "erva",
+     "type": "collect",
+     "item": "NABO",
+     "qty": 2,
+     "text": "teste: buscar"
+    }
+   ],
+   "next": [
+    {
+     "to": "trazer"
+    }
+   ]
+  },
+  "trazer": {
+   "title": "teste",
+   "text": "teste",
+   "on_enter": {
+    "hint": "teste: voltar"
+   },
+   "objectives": [
+    {
+     "id": "traz",
+     "type": "manual",
+     "actor": "dono",
+     "text": "teste: trazer"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto"
+    }
+   ]
+  },
+  "pronto": {
+   "end": "success",
+   "title": "teste",
+   "text": "teste",
+   "rewards": {
+    "money": 15
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_t_favor_vale_sim",
+   "label": "teste: aceito",
+   "requires": {
+    "quest_aberto": "t_favor_vale",
+    "quest_actor": {
+     "t_favor_vale": "dono"
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "teste",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_t_favor_vale_nao",
+   "label": "teste: agora não",
+   "requires": {
+    "quest_aberto": "t_favor_vale",
+    "quest_actor": {
+     "t_favor_vale": "dono"
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "teste",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_t_favor_vale_entrega",
+   "label": "teste: entrega",
+   "priority": 93,
+   "requires": {
+    "quest_node": {
+     "t_favor_vale": [
+      "levar"
+     ]
+    },
+    "quest_actor": {
+     "t_favor_vale": "fora"
+    }
+   },
+   "replies": [
+    {
+     "text": "teste",
+     "effects": {
+      "quest": {
+       "take": {
+        "CANECA": 1
+       },
+       "complete_obj": "entrega"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_t_favor_vale_volta",
+   "label": "teste: volta",
+   "priority": 93,
+   "requires": {
+    "quest_node": {
+     "t_favor_vale": [
+      "trazer"
+     ]
+    },
+    "quest_actor": {
+     "t_favor_vale": "dono"
+    }
+   },
+   "replies": [
+    {
+     "text": "teste",
+     "effects": {
+      "quest": {
+       "take": {
+        "NABO": 2
+       },
+       "complete_obj": "traz"
+      },
+      "end": true
+     }
+    }
+   ]
+  }
+ ],
+ "title": "t_favor_vale",
+ "summary": "teste"
+}

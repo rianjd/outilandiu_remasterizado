@@ -103,7 +103,7 @@
      {
       "id": "encher_agua",
       "label": "Encher o cantil",
-      "anim": "plant",
+      
       "think": "Fechei bem. Continua clareando pela costura.",
       "at": "azhara",
       "off": [
@@ -266,7 +266,7 @@
      {
       "id": "devolver_agua",
       "label": "Derramar de volta",
-      "anim": "plant",
+      
       "think": "Pronto. É dela.",
       "at": "azhara",
       "off": [

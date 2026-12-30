@@ -1,6 +1,8 @@
 # Missões: tipos, fila das 12 e a missão da Amanda (29/12)
 Vale sobre as tarefas antigas de missão. **Nada desta fila espera aprovação do usuário:** texto, dados, código e a arte da própria missão entram no jogo assim que passam nas checagens. Com as 12 no jogo, ele faz a análise.
 
+> **Pausa (usuário, 29/12, depois de jogar as 3):** as 12 iniciais pararam. Só a mina prende ("bem melhor construída: tem totem do Éter, apresenta inimigos e mecânicas"). A cova e o Forte Rubro são boas **secundárias**: continuam `descoberta`, saíram da lista de iniciais e estão **desligadas** em `_ativas.json`. Areal está guardada, sem ligar (cópia `combate`, branch `areal_jogo`). Quem interage com objeto fica parado; gesto de plantar só para plantar. A nova abertura (mina perto da capital, favores) está sendo decidida com ele.
+
 ## Os quatro tipos (palavras dele)
 | Tipo | O que é | Exemplo dele |
 |---|---|---|

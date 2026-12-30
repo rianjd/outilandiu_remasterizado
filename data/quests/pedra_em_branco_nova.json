@@ -212,7 +212,7 @@
        -234
       ],
       "time": 1.6,
-      "anim": "plant",
+      
       "effects": {
        "learn": [
         "ivo_nome",
@@ -282,7 +282,7 @@
        -232
       ],
       "time": 2.4,
-      "anim": "plant",
+      
       "effects": {
        "world_flag": {
         "pedra_em_branco": true
@@ -306,7 +306,7 @@
        -280
       ],
       "time": 2.0,
-      "anim": "plant",
+      
       "effects": {
        "world_flag": {
         "pedra_nome_inventado": true
@@ -656,7 +656,7 @@
        -280
       ],
       "time": 2.0,
-      "anim": "plant",
+      
       "effects": {
        "world_flag": {
         "pedra_nome_verdadeiro": true

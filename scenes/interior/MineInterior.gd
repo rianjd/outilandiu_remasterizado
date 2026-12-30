@@ -12,7 +12,6 @@ const DIR := "res://images/interior/"
 const DATA := DIR + "mina_interior.json"
 const TOUCH_TAG := "interact:monolito_fluxo"
 const WAKE_TIME := 2.5
-const BLOCK := 256          # o chão vai em blocos: cada desenho aceita no máximo 15 luzes
 const LIGHTS := {"fogo": Color(1.0, 0.74, 0.46), "fluxo": Color(0.42, 0.68, 1.0)}
 const STONE := {"energy": Vector2(0.55, 0.95), "radius": Vector2(190, 260)}   # luz do salão: dormindo, tocado
 
@@ -30,13 +29,7 @@ func _ready() -> void:
 	_unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	var cell := float(_meta.cell)
 	size = Vector2(_meta.size[0], _meta.size[1])
-	var bg := ColorRect.new()
-	bg.color = Color("0b090e")
-	bg.position = Vector2(-2000, -2000)
-	bg.size = size + Vector2(4000, 4000)
-	bg.z_index = -3
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
+	_fundo(Color("0b090e"))
 	_build_floor()
 	for p in _meta.pieces:
 		_build_piece(p)
@@ -57,17 +50,7 @@ func _ready() -> void:
 	var mx := float(_meta.mouth[0]) * cell
 	var mw := cell * 3.0                      # boca: 3 células de largura
 	_box(body, Rect2(mx, size.y + 24, mw, 16))
-	var exit := Area2D.new()
-	exit.collision_layer = 0
-	exit.collision_mask = 2 | 1
-	var cs := CollisionShape2D.new()
-	var rect := RectangleShape2D.new()
-	rect.size = Vector2(mw - 4, 10)
-	cs.shape = rect
-	cs.position = Vector2(mx + mw / 2.0, size.y - 2)
-	exit.add_child(cs)
-	add_child(exit)
-	exit.body_entered.connect(_on_exit_body)
+	_saida(Rect2(mx + 2, size.y - 7, mw - 4, 10))
 	entry = position + Vector2(mx + mw / 2.0, size.y - 40)
 	_door = position + Vector2(mx + mw / 2.0, size.y - 4)
 	# tocha acesa na parede logo depois da entrada: sem ela não se vê nada
@@ -94,11 +77,7 @@ func _build_floor() -> void:
 	ground.z_index = -2
 	add_child(ground)
 	var tex: Texture2D = load(DIR + "mina_interior.png")
-	for y in range(0, int(size.y), BLOCK):
-		for x in range(0, int(size.x), BLOCK):
-			var s := _sprite(tex, Rect2(x, y, BLOCK, BLOCK))
-			s.position = Vector2(x, y)
-			ground.add_child(s)
+	_blocos(ground, load(DIR + "mina_interior.png"))
 	_glow(ground, "mina_brilho.png", _asleep, Rect2(Vector2.ZERO, size))
 	_glow(ground, "mina_brilho_tocado.png", _awake, Rect2(Vector2.ZERO, size))
 
@@ -111,14 +90,6 @@ func _build_piece(p: Dictionary) -> void:
 	_glow(s, "mina_pecas_brilho.png", _asleep, r).offset = s.offset
 	_glow(s, "mina_pecas_tocado.png", _awake, r).offset = s.offset
 
-func _sprite(tex: Texture2D, region: Rect2) -> Sprite2D:
-	var s := Sprite2D.new()
-	s.texture = tex
-	s.centered = false
-	s.region_enabled = true
-	s.region_rect = region
-	return s
-
 # Camada que aparece sem luz nenhuma em cima
 func _glow(parent: Node2D, file: String, list: Array[Sprite2D], region: Rect2) -> Sprite2D:
 	var s := _sprite(load(DIR + file), region)
@@ -126,15 +97,6 @@ func _glow(parent: Node2D, file: String, list: Array[Sprite2D], region: Rect2) -
 	parent.add_child(s)
 	list.append(s)
 	return s
-
-func _light(pos: Vector2, color: Color, radius: float, energy: float) -> PointLight2D:
-	var l := PointLight2D.new()
-	l.texture = NightLights.make_light_texture(64)   # mesmo degradê em degraus das luzes do mapa
-	l.texture_scale = radius / 32.0
-	l.energy = energy
-	l.color = color
-	l.position = pos
-	return l
 
 func _darken() -> void:
 	ambient = Color(0.0, 0.0, 0.0)          # escuro total: só a tocha ilumina

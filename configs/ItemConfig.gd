@@ -61,6 +61,9 @@ enum ID {
 	RUNA_TROLL = 162,
 	VEU = 163,
 	ISCA_LUZ = 164,
+	# De missão: não se comem, não se vendem, nada os gasta
+	ESCAMA_PRETA = 170,
+	OVO_MORNO = 171,
 	# Grimórios: um por elemento de magia (SpellConfig), equipado em GameData.player_grimoire
 	GRIMORIO_FOGO   = 130,
 	GRIMORIO_AGUA   = 131,
@@ -146,6 +149,9 @@ const ITEMS: Dictionary = {
 	ID.BOLOTA: {"name": "Bolota", "type": "Material", "icon": "res://images/items/icons/bolota.png"},
 	ID.MACA: {"name": "Maçã", "type": "Comida", "icon": "res://images/items/icons/maca.png", "fome": 12},
 	ID.GRAVETO: {"name": "Graveto", "type": "Material", "icon": "res://images/items/icons/graveto.png"},
+	ID.ESCAMA_PRETA: {"name": "Escama preta", "type": "Material", "icon": "res://images/items/icons/carvao.png", "de_missao": true,
+		"sabido": {"escama_dragao": "Escama de dragão"}},
+	ID.OVO_MORNO: {"name": "Ovo morno", "type": "Material", "icon": "res://images/items/icons/ovo_morno.png", "de_missao": true},
 	ID.RUBI: {"name": "Rubi", "type": "Material", "icon": "res://images/items/icons/rubi.png"},
 	ID.ESPINHO: {"name": "Espinho do Éter", "type": "Material", "icon": ""},
 	ID.VIDRO: {"name": "Vidro de escorpião", "type": "Material", "icon": ""},
@@ -277,6 +283,10 @@ static func bolsa_de(raw: Dictionary) -> Dictionary:
 static func item_name(k) -> String:
 	var t := tipo(k)
 	var nome: String = ITEMS.get(t, {}).get("name", "Desconhecido")
+	var sabido: Dictionary = ITEMS.get(t, {}).get("sabido", {})     # {fato: o nome depois de descoberto}
+	for f in sabido:
+		if GameData.knows.has(f):
+			nome = str(sabido[f])
 	var familia: Dictionary = dados_variacoes().familias.get(str(ID.find_key(t)), {})
 	return str(familia.get(variacao_de(k), nome))
 

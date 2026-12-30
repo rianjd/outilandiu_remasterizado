@@ -104,7 +104,7 @@
             "id": "porta_entrada",
             "place": "mina",
             "label": "Examinar a porta e as marcas",
-            "anim": "plant",
+            
             "time": 0.8,
             "think": "Pegada de bota, roda de carga. Isto não está esquecido por ninguém."
           }
@@ -327,7 +327,7 @@
             "id": "portao_trancado",
             "place": "mina",
             "label": "Examinar a porta de pedra",
-            "anim": "plant",
+            
             "time": 0.8,
             "think": "Corrente nova, e presa por dentro. Tem alguém entrando aqui... e saindo por outro lugar.",
             "effects": {
@@ -553,7 +553,7 @@
             "building": "mina_velha",
             "spot": "poco_oeste",
             "label": "Colher os cogumelos",
-            "anim": "plant",
+            
             "time": 1.0,
             "think": "Cogumelos azuis, nascendo onde a água escorre da parede. Brilham um pouco no escuro.",
             "effects": {

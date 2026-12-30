@@ -209,6 +209,8 @@ func work_done(_player: Node2D) -> void:
 		Caption.after(_player.think.bind(str(spec.think)))
 	if qs and spec.has("effects"):
 		qs.apply(spec.effects, null, qid)
+	if qs and spec.has("vai"):          # o ponto leva a outro andar: {"para": interior, "chega": ponto}
+		qs.world.vai.call_deferred(str(spec.vai.para), str(spec.vai.chega))
 
 # Nota: papel ou caderno abre a folha; o que não é papel (risco na parede, inscrição)
 # sai na legenda. A 1ª leitura grava, ensina e roda efeitos

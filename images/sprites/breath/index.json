@@ -1,4 +1,10 @@
 {
+ "amanda_ajoelhada": {
+  "md5": "6ee3d0f8a7500ca1056aa8b21358320c",
+  "low": {
+
+  }
+ },
  "ambaro": {
   "md5": "989eae1e3d522d39f14dbd676a68d323",
   "low": {
@@ -1861,6 +1867,19 @@
    "idle_down_right": 62.0
   }
  },
+ "glaciani_crianca": {
+  "md5": "35703ee80b96afcf61286f66b295db57",
+  "low": {
+   "idle_down": 29,
+   "idle_down_left": 26,
+   "idle_left": 26,
+   "idle_up_left": 29,
+   "idle_up": 29,
+   "idle_up_right": 29,
+   "idle_right": 26,
+   "idle_down_right": 27
+  }
+ },
  "glaciani_f": {
   "md5": "ceca8c964a8f97d57c69fc67f8e0fad7",
   "low": {
@@ -2761,6 +2780,54 @@
    "idle_down_right": 60.0
   }
  },
+ "margot": {
+  "md5": "da560409495c039d421500af861397b3",
+  "low": {
+
+  }
+ },
+ "margot_corrente": {
+  "md5": "3348ff6ec898e55a4fe736b7ae2a1987",
+  "low": {
+
+  }
+ },
+ "margot_decola": {
+  "md5": "addfc5d2cbabfd4c2a62d482c100cf89",
+  "low": {
+
+  }
+ },
+ "margot_fumaca": {
+  "md5": "08d6a7c384ee912427365e294aca7781",
+  "low": {
+
+  }
+ },
+ "margot_sentada": {
+  "md5": "ab9e9908dd28c0836bea7049dde60c39",
+  "low": {
+
+  }
+ },
+ "margot_sopra": {
+  "md5": "9cf0072fc4a316c9c03ce4ef54ae15da",
+  "low": {
+
+  }
+ },
+ "margot_triste": {
+  "md5": "4ce098ac69762b028b9e94a7bce5f3f2",
+  "low": {
+
+  }
+ },
+ "margot_voa": {
+  "md5": "f53f0c649f24c50589ab4e8b96f06a33",
+  "low": {
+
+  }
+ },
  "minotaur": {
   "md5": "ba03286e1e5592e1607d952f558ccea1",
   "low": {
@@ -2879,6 +2946,12 @@
  },
  "ogre": {
   "md5": "f9986afad720bb0da0c7224eb8d77531",
+  "low": {
+
+  }
+ },
+ "ossel_sentado": {
+  "md5": "a2b8b020e287bbd798bd928b5fbdd510",
   "low": {
 
   }
@@ -11912,6 +11985,32 @@
    "idle_down_right": 60.0
   }
  },
+ "equip/lanca_vigia_glaciani": {
+  "md5": "6b0528ad9e4c4b41abc1949239004193",
+  "low": {
+   "idle_down": 66,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 65,
+   "idle_up": 66,
+   "idle_up_right": 67,
+   "idle_right": 67,
+   "idle_down_right": 67
+  }
+ },
+ "equip/lanca_vigia_glaciani_cajado": {
+  "md5": "28bd0cb320acbeffdcb45999ddba754d",
+  "low": {
+   "idle_down": 66,
+   "idle_down_left": 64,
+   "idle_left": 64,
+   "idle_up_left": 52,
+   "idle_up": 64,
+   "idle_up_right": 66,
+   "idle_right": 65,
+   "idle_down_right": 66
+  }
+ },
  "equip/lua_lunari_berco": {
   "md5": "0303abf97350e5eb79f1ae214c78333e",
   "low": {
@@ -12678,6 +12777,19 @@
    "idle_up_right": 53.0,
    "idle_right": 53.0,
    "idle_down_right": 53.0
+  }
+ },
+ "equip/xale_vermelho_mage": {
+  "md5": "c05c90fd4de11978484b7db4b5c2e4b8",
+  "low": {
+   "idle_down": 60,
+   "idle_down_left": 61,
+   "idle_left": 61,
+   "idle_up_left": 65,
+   "idle_up": 65,
+   "idle_up_right": 65,
+   "idle_right": 61,
+   "idle_down_right": 61
   }
  },
  "fx/bichos": {

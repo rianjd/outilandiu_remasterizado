@@ -50,6 +50,7 @@ func _ready() -> void:
 		push_error("Rode com -- --saves-dir=<pasta>")
 		get_tree().quit(1)
 		return
+	QuestDB.reload_all(true)      # desligada em _ativas.json: o teste liga
 	GameData.current_slot = 0
 	await _mundo()
 	var qual := OS.get_environment("QUAL")      # só estas partes (nomes das funções, com vírgula)

@@ -1,0 +1,164 @@
+{
+ "id": "t_favor_corre",
+ "tipo": "checklist",
+ "actors": {
+  "dono": {
+   "npc": "brasa_tome"
+  }
+ },
+ "chegada": {
+  "como": "corre",
+  "vila": "brasa",
+  "chama": [
+   "teste: ei"
+  ],
+  "desiste": [
+   "teste: deixa"
+  ]
+ },
+ "volta": {
+  "dias": 3,
+  "start_node": "plantar_outro",
+  "chegada": {
+   "chama": [
+    "teste: de novo"
+   ]
+  }
+ },
+ "places": {
+  "canteiro": {
+   "at": "brasa",
+   "off": [
+    0,
+    0
+   ]
+  }
+ },
+ "start_node": "plantar",
+ "nodes": {
+  "plantar": {
+   "title": "teste",
+   "text": "teste",
+   "on_enter": {
+    "hint": "teste: canteiro"
+   },
+   "objectives": [
+    {
+     "id": "planta",
+     "type": "plant",
+     "crop": "trigo",
+     "qty": 2,
+     "where": {
+      "place": "canteiro",
+      "radius": 60
+     },
+     "text": "teste: plantar"
+    }
+   ],
+   "next": [
+    {
+     "to": "colher"
+    }
+   ]
+  },
+  "plantar_outro": {
+   "title": "teste",
+   "text": "teste",
+   "on_enter": {
+    "hint": "teste: canteiro"
+   },
+   "objectives": [
+    {
+     "id": "planta",
+     "type": "plant",
+     "crop": "nabo",
+     "qty": 1,
+     "text": "teste: plantar"
+    }
+   ],
+   "next": [
+    {
+     "to": "colher"
+    }
+   ]
+  },
+  "colher": {
+   "title": "teste",
+   "text": "teste",
+   "objectives": [
+    {
+     "id": "colhe",
+     "type": "harvest",
+     "crop": "trigo",
+     "qty": 3,
+     "text": "teste: colher"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto"
+    }
+   ]
+  },
+  "pronto": {
+   "end": "success",
+   "title": "teste",
+   "text": "teste",
+   "rewards": {
+    "money": 7,
+    "ensina": "semente"
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_t_favor_corre_sim",
+   "label": "teste: aceito",
+   "requires": {
+    "quest_aberto": "t_favor_corre",
+    "quest_actor": {
+     "t_favor_corre": "dono"
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "teste",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_t_favor_corre_nao",
+   "label": "teste: agora não",
+   "requires": {
+    "quest_aberto": "t_favor_corre",
+    "quest_actor": {
+     "t_favor_corre": "dono"
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "teste",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  }
+ ],
+ "title": "t_favor_corre",
+ "summary": "teste"
+}

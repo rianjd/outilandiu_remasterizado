@@ -1,0 +1,400 @@
+{
+ "res": 1,
+ "sheet": "campo_amanda.png",
+ "night": "campo_amanda_night.png",
+ "variants": [
+  {
+   "id": "marca_queimada",
+   "width": 306,
+   "rect": [
+    0,
+    0,
+    306,
+    228
+   ],
+   "base": [
+    154,
+    113
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "chao": true
+  },
+  {
+   "id": "marca_geada",
+   "width": 306,
+   "rect": [
+    308,
+    0,
+    306,
+    228
+   ],
+   "base": [
+    154,
+    113
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "chao": true
+  },
+  {
+   "id": "galpao_margot",
+   "width": 185,
+   "rect": [
+    0,
+    230,
+    185,
+    137
+   ],
+   "base": [
+    94,
+    126
+   ],
+   "foot": [
+    168,
+    44
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "pedras_caminho",
+   "width": 50,
+   "rect": [
+    187,
+    230,
+    50,
+    105
+   ],
+   "base": [
+    27,
+    9
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "chao": true
+  },
+  {
+   "id": "batente_riscos",
+   "width": 27,
+   "rect": [
+    239,
+    230,
+    27,
+    126
+   ],
+   "base": [
+    10,
+    122
+   ],
+   "foot": [
+    20,
+    8
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "panela_mingau",
+   "width": 59,
+   "rect": [
+    268,
+    230,
+    59,
+    50
+   ],
+   "base": [
+    29,
+    39
+   ],
+   "foot": [
+    46,
+    32
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": []
+  },
+  {
+   "id": "canteiro_ini",
+   "width": 64,
+   "rect": [
+    329,
+    230,
+    64,
+    44
+   ],
+   "base": [
+    0,
+    43
+   ],
+   "foot": [
+    64,
+    26
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "passo": 64
+  },
+  {
+   "id": "canteiro_a",
+   "width": 64,
+   "rect": [
+    395,
+    230,
+    64,
+    44
+   ],
+   "base": [
+    0,
+    43
+   ],
+   "foot": [
+    64,
+    26
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "passo": 64
+  },
+  {
+   "id": "canteiro_b",
+   "width": 64,
+   "rect": [
+    461,
+    230,
+    64,
+    44
+   ],
+   "base": [
+    0,
+    43
+   ],
+   "foot": [
+    64,
+    26
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "passo": 64
+  },
+  {
+   "id": "canteiro_fim",
+   "width": 64,
+   "rect": [
+    527,
+    230,
+    64,
+    44
+   ],
+   "base": [
+    0,
+    43
+   ],
+   "foot": [
+    64,
+    26
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "passo": 64
+  },
+  {
+   "id": "sulco_l",
+   "width": 97,
+   "rect": [
+    0,
+    369,
+    97,
+    32
+   ],
+   "base": [
+    17,
+    15
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "chao": true,
+   "rumo": [
+    64,
+    0
+   ]
+  },
+  {
+   "id": "sulco_ne",
+   "width": 102,
+   "rect": [
+    99,
+    369,
+    102,
+    90
+   ],
+   "base": [
+    18,
+    76
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "chao": true,
+   "rumo": [
+    64,
+    -64
+   ]
+  },
+  {
+   "id": "sulco_n",
+   "width": 42,
+   "rect": [
+    203,
+    369,
+    42,
+    88
+   ],
+   "base": [
+    20,
+    75
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "chao": true,
+   "rumo": [
+    0,
+    -64
+   ]
+  },
+  {
+   "id": "escama_chao_a",
+   "width": 11,
+   "rect": [
+    247,
+    369,
+    11,
+    10
+   ],
+   "base": [
+    4,
+    8
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "chao": true
+  },
+  {
+   "id": "escama_chao_b",
+   "width": 12,
+   "rect": [
+    260,
+    369,
+    12,
+    8
+   ],
+   "base": [
+    5,
+    6
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "chao": true
+  },
+  {
+   "id": "escama_chao_c",
+   "width": 9,
+   "rect": [
+    274,
+    369,
+    9,
+    11
+   ],
+   "base": [
+    3,
+    9
+   ],
+   "foot": [
+    0,
+    0
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [],
+   "chao": true
+  }
+ ]
+}

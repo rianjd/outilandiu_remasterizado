@@ -1,0 +1,781 @@
+{
+ "id": "favor_ferro",
+ "tipo": "favor",
+ "title": "O ferro do Nico",
+ "summary": "A âncora do barco do Nico quebrou, e Bruno diz que só anão conserta.",
+ "actors": {
+  "dono": {
+   "npc": "brasa_fisher_nico"
+  },
+  "fora": {
+   "npc": "nerath_blacksmith_03_brunna"
+  }
+ },
+ "chegada": {
+  "como": "corre",
+  "vila": "brasa",
+  "horas": [
+   7,
+   18
+  ],
+  "chama": [
+   "Espera! Ei! Quebrou o ferro!",
+   "Para aí! Você viaja? Me diz que viaja!"
+  ],
+  "desiste": [
+   "Vou amarrar uma pedra. Pedra não quebra.",
+   "Tá. Pesco da beira."
+  ]
+ },
+ "volta": {
+  "dias": 3,
+  "start_node": "remo",
+  "chegada": {
+   "chama": [
+    "Ei! Agora foi o remo!",
+    "Você! Espera, não é a âncora dessa vez!"
+   ]
+  }
+ },
+ "places": {
+  "serra": {
+   "at": "nerath",
+   "off": [
+    0,
+    0
+   ]
+  }
+ },
+ "start_node": "levar",
+ "nodes": {
+  "levar": {
+   "title": "O ferro do Nico",
+   "text": "O ferro da âncora partiu. Bruno diz que só anão conserta, e a Brunna fica em Nerath.",
+   "on_enter": {
+    "hint": "Procurar a Brunna, ferreira em Nerath."
+   },
+   "objectives": [
+    {
+     "id": "mostra",
+     "type": "manual",
+     "actor": "fora",
+     "text": "Brunna sabe do ferro"
+    }
+   ],
+   "next": [
+    {
+     "to": "minerio"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Nerath, na serra. A ferreira é a Brunna.",
+     "onde": [
+      {
+       "actor": "fora"
+      }
+     ]
+    }
+   ]
+  },
+  "minerio": {
+   "title": "O ferro do Nico",
+   "text": "Brunna não remenda com o que tem. Quer três pedaços de minério tirados das pedras.",
+   "on_enter": {
+    "hint": "Três minérios de ferro, tirados das pedras."
+   },
+   "objectives": [
+    {
+     "id": "ferro",
+     "type": "collect",
+     "item": "MINERIO_FERRO",
+     "qty": 3,
+     "text": "Três minérios de ferro"
+    }
+   ],
+   "next": [
+    {
+     "to": "forjar"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Pedra com risco de ferrugem. Três pedaços, e volto à forja.",
+     "onde": [
+      {
+       "place": "serra"
+      }
+     ]
+    }
+   ]
+  },
+  "forjar": {
+   "title": "O ferro do Nico",
+   "text": "Tenho o minério.",
+   "on_enter": {
+    "hint": "Entregar o minério à Brunna, em Nerath."
+   },
+   "objectives": [
+    {
+     "id": "forja",
+     "type": "manual",
+     "actor": "fora",
+     "text": "Ferro feito"
+    }
+   ],
+   "next": [
+    {
+     "to": "trazer"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "A Brunna espera na forja.",
+     "onde": [
+      {
+       "actor": "fora"
+      }
+     ]
+    }
+   ]
+  },
+  "trazer": {
+   "title": "O ferro do Nico",
+   "text": "A âncora nova está comigo. Pesa.",
+   "on_enter": {
+    "hint": "Levar o ferro novo ao Nico, em Brasa."
+   },
+   "objectives": [
+    {
+     "id": "traz",
+     "type": "manual",
+     "actor": "dono",
+     "text": "Ferro entregue"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O Nico está sem barco. Volto.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "remo": {
+   "title": "O remo do Nico",
+   "text": "O remo rachou. Dois de madeira resolvem.",
+   "on_enter": {
+    "hint": "Dois de madeira pro Nico."
+   },
+   "objectives": [
+    {
+     "id": "pau",
+     "type": "collect",
+     "item": "WOOD",
+     "qty": 2,
+     "text": "Duas madeiras"
+    }
+   ],
+   "next": [
+    {
+     "to": "trazer2"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Madeira de árvore, duas. Não precisa anão.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "trazer2": {
+   "title": "O remo do Nico",
+   "text": "Tenho a madeira.",
+   "on_enter": {
+    "hint": "Levar a madeira ao Nico."
+   },
+   "objectives": [
+    {
+     "id": "traz2",
+     "type": "manual",
+     "actor": "dono",
+     "text": "Madeira entregue"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto2"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O Nico espera.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "pronto": {
+   "end": "success",
+   "title": "O ferro do Nico",
+   "text": "Nico me deu uma adaga, um peixe assado e dois crus pra eu assar.",
+   "rewards": {
+    "give": {
+     "IRON_DAGGER": 1,
+     "PEIXE_ASSADO": 1,
+     "PEIXE": 2
+    },
+    "xp": 40,
+    "ensina": "equipar"
+   }
+  },
+  "pronto2": {
+   "end": "success",
+   "title": "O remo do Nico",
+   "text": "O remo do Nico aguenta outra estação.",
+   "rewards": {
+    "money": 10,
+    "give": {
+     "PEIXE": 2
+    },
+    "xp": 8
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "favor_ferro_sim",
+   "label": "Eu levo o recado.",
+   "requires": {
+    "quest_aberto": "favor_ferro",
+    "quest_actor": {
+     "favor_ferro": "dono"
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_ferro": 2
+      }
+     },
+     "text": "Dois paus secos, retos. Torto eu já sou.",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Leva o recado, os pedaços caíram no fundo. Brunna, em Nerath. Se ela xingar, é que vai fazer.",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_nao",
+   "label": "Não passo por lá.",
+   "requires": {
+    "quest_aberto": "favor_ferro",
+    "quest_actor": {
+     "favor_ferro": "dono"
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_ferro": 2
+      }
+     },
+     "text": "Sem remo eu rodo em círculo. Tá certo.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Poxa. Tá. Pergunto na estalagem quem passa.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_grosso",
+   "label": "Aprende a nadar.",
+   "requires": {
+    "quest_aberto": "favor_ferro",
+    "quest_actor": {
+     "favor_ferro": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_ferro": 2
+      }
+     },
+     "text": "Vou remar com você, então. Deita no barco.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Eu sei nadar. O peixe nada melhor, esse é o problema.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_mais",
+   "label": "Sem âncora não pesca?",
+   "requires": {
+    "quest_aberto": "favor_ferro",
+    "quest_actor": {
+     "favor_ferro": "dono"
+    }
+   },
+   "priority": 92,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_ferro": 2
+      }
+     },
+     "text": "Sem remo não chego no meio. O meio é onde o peixe mora.",
+     "next": [
+      "favor_ferro_mais0",
+      "favor_ferro_mais1"
+     ]
+    },
+    {
+     "text": "Sem ferro o barco desce. Sobra a beira escura, e da beira só sai susto.",
+     "next": [
+      "favor_ferro_mais0",
+      "favor_ferro_mais1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_mais0",
+   "label": "Por que um anão?",
+   "requires": {
+    "quest_aberto": "favor_ferro",
+    "quest_actor": {
+     "favor_ferro": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "O Bruno falou. Diz que ferro remendado por gente solta na terça."
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_mais1",
+   "label": "E o que eu ganho?",
+   "requires": {
+    "quest_aberto": "favor_ferro",
+    "quest_actor": {
+     "favor_ferro": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Tenho uma adaga que não uso. Corta linha e corta atrevido. E peixe."
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_brunna",
+   "label": "O Nico, de Brasa, quebrou o ferro da âncora.",
+   "requires": {
+    "quest_node": {
+     "favor_ferro": [
+      "levar"
+     ]
+    },
+    "quest_actor": {
+     "favor_ferro": "fora"
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Quebrou como? Não me diga. Puxou de lado, na pedra. Todos puxam de lado.",
+     "next": [
+      "favor_ferro_puxou",
+      "favor_ferro_naosei"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_puxou",
+   "label": "Ele não contou.",
+   "requires": {
+    "quest_node": {
+     "favor_ferro": [
+      "levar"
+     ]
+    },
+    "quest_actor": {
+     "favor_ferro": "fora"
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Nunca contam. Remendo eu não faço. Me traga três de minério das pedras e sai um inteiro.",
+     "effects": {
+      "quest": {
+       "complete_obj": "mostra"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_naosei",
+   "label": "Dá pra remendar?",
+   "requires": {
+    "quest_node": {
+     "favor_ferro": [
+      "levar"
+     ]
+    },
+    "quest_actor": {
+     "favor_ferro": "fora"
+    }
+   },
+   "priority": 91,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Dá. Qualquer um remenda. Eu faço que não quebre. Três de minério, das pedras.",
+     "effects": {
+      "quest": {
+       "complete_obj": "mostra"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_minerio",
+   "label": "Aqui está o minério.",
+   "requires": {
+    "quest_node": {
+     "favor_ferro": [
+      "forjar"
+     ]
+    },
+    "quest_actor": {
+     "favor_ferro": "fora"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "player_has": {
+       "MINERIO_FERRO": 3
+      }
+     },
+     "text": "Este presta, este presta... este presta menos. Pronto. Puxe de cima, diga a ele. De cima!",
+     "effects": {
+      "quest": {
+       "take": {
+        "MINERIO_FERRO": 3
+       },
+       "complete_obj": "forja"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Três. Sei contar até com o martelo na mão."
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_traz",
+   "label": "Ferro novo. Puxe de cima.",
+   "requires": {
+    "quest_node": {
+     "favor_ferro": [
+      "trazer"
+     ]
+    },
+    "quest_actor": {
+     "favor_ferro": "dono"
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "De cima! Ela adivinhou? Toma a adaga, veste na mão no lugar do que tiver. E o cru você joga na brasa, que cru dói a barriga.",
+     "effects": {
+      "quest": {
+       "complete_obj": "traz"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_traz2",
+   "label": "Sua madeira.",
+   "requires": {
+    "quest_node": {
+     "favor_ferro": [
+      "trazer2"
+     ]
+    },
+    "quest_actor": {
+     "favor_ferro": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "player_has": {
+       "WOOD": 2
+      }
+     },
+     "text": "Reta! Olha só. Leva peixe, põe na fogueira antes de comer.",
+     "effects": {
+      "quest": {
+       "take": {
+        "WOOD": 2
+       },
+       "complete_obj": "traz2"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Duas. Com uma eu faço meio remo."
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_feito",
+   "label": "Deu peixe?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "favor_ferro": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_ferro": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Tô no meio do rio de novo. O ferro segurou.",
+   "replies": [
+    {
+     "text": "Deu. Um por semana é da Lia. Ela não pediu, eu não pergunto."
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_feito_lia",
+   "label": "Reclama?",
+   "requires": {
+    "npc_id": [
+     "brasa_villager_lia"
+    ],
+    "quest": {
+     "favor_ferro": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_ferro": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Apareceu um peixe na minha porta. De novo. Foi o ferro que você levou?",
+   "replies": [
+    {
+     "text": "Nem um pouco. Só queria que ele batesse, em vez de deixar o gato achar primeiro."
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_feito2",
+   "label": "E quando quebrar?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "favor_ferro": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_ferro": [
+      "pronto2"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Remo novo. Fiz um risco nele, pra estrear.",
+   "replies": [
+    {
+     "text": "Talho outro. Mal, mas talho. Já reparei como se faz."
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_magoa",
+   "label": "Ainda pesca?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest_favor": {
+     "favor_ferro": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Amarrei uma pedra. Soltou de madrugada. Acordei na curva de baixo.",
+   "replies": [
+    {
+     "text": "Da beira. Pouco. A linha volta seca."
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_magoa_lia",
+   "label": "É por causa do barco?",
+   "requires": {
+    "npc_id": [
+     "brasa_villager_lia"
+    ],
+    "quest_favor": {
+     "favor_ferro": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "O Nico tá pescando da beira. Fica de costas pra rua, sem prosa.",
+   "replies": [
+    {
+     "text": "É. Barco parado, homem parado."
+    }
+   ]
+  },
+  {
+   "id": "favor_ferro_morto",
+   "label": "E o ferro quebrado?",
+   "requires": {
+    "npc_id": [
+     "brasa_villager_lia"
+    ],
+    "quest_favor": {
+     "favor_ferro": [
+      "perdeu"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "O barco do Nico continua amarrado. Ninguém desamarra.",
+   "replies": [
+    {
+     "text": "Tá no fundo do barco. Deixa lá."
+    }
+   ]
+  }
+ ]
+}

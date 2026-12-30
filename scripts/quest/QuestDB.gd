@@ -104,9 +104,14 @@ static func _tag(t: Dictionary, qid: String) -> void:
 
 # "ERVA_LUAR" (nome de ItemConfig.ID) ou 30
 static func item_id(v) -> int:
-	if v is int or v is float or str(v).is_valid_int():
-		return int(v)
-	return int(ItemConfig.ID.get(str(v).to_upper(), -1))
+	var nome := str(v).get_slice(":", 0)
+	if v is int or v is float or nome.is_valid_int():
+		return int(nome.to_float())
+	return int(ItemConfig.ID.get(nome.to_upper(), -1))
+
+# A chave do que se dá ou se tira: "LEATHER:perfeita" leva a variação (sem ":" é a comum)
+static func item_chave(v) -> Variant:
+	return ItemConfig.chave(item_id(v), str(v).get_slice(":", 1) if ":" in str(v) else "")
 
 # Tópicos de conversa de todas as missões (o DialogueTopics junta aos outros)
 static func topics() -> Array:

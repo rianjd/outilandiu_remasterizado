@@ -1,0 +1,37 @@
+{
+ "_nota": "Interiores desenhados (scenes/interior/JsonInterior.gd): arte e pontos em images/interior/<arte>.json. Só existem com a missão ligada. porta/entradas: portas lá fora ({at, off, when}); acima: a porta deste no mapa e no save é a daquele. passagens (por ponto, com rótulo) e boca (pisando na saída; sem boca, sai para a rua) levam a outro andar. pecas: {id: [{when, vira}]} (vira \"\" = some). teto e atores: estado por condição.",
+ "casa_morna": {
+  "missao": "casa_amanda", "arte": "amanda_casa_morna", "chega": "porta", "use": "house", "village": "pedrafria",
+  "porta": {"at": "pedrafria", "off": [-1936, -822], "rotulo": "Entrar na Casa Morna"},
+  "passagens": {"alcapao": {"rotulo": "Descer pelo alçapão", "para": "porao_morno", "chega": "escada", "when": {"knows": ["vi_margot"]}}},
+  "pecas": {"alcapao_fechado": [{"when": {"knows": ["vi_margot"]}, "vira": "alcapao_aberto"}]},
+  "fora": [{"peca": "treno_geada", "at": "pedrafria", "off": [-1780, -800]}]
+ },
+ "porao_morno": {
+  "missao": "casa_amanda", "arte": "amanda_porao", "chega": "escada", "use": "house", "village": "pedrafria",
+  "acima": "casa_morna", "ambiente": "#9aa3bd",
+  "boca": {"para": "casa_morna", "chega": "alcapao"},
+  "entradas": [{"at": "pedrafria", "off": [-1936, -1000], "rotulo": "Descer pela chaminé de gelo", "chega": "chamine", "when": {"knows": ["vi_margot"]}}],
+  "pecas": {
+   "argola_norte": [{"when": {"world_flag": {"margot_solto": true}}, "vira": "argola_norte_partida"},
+    {"when": {"world_flag": {"margot_trato": true}}, "vira": "argola_norte_partida"},
+    {"when": {"tag": ["interact:elo_um"]}, "vira": "argola_norte_partida"}],
+   "argola_leste": [{"when": {"world_flag": {"margot_solto": true}}, "vira": "argola_leste_partida"},
+    {"when": {"world_flag": {"margot_trato": true}}, "vira": "argola_leste_partida"},
+    {"when": {"tag": ["interact:elo_dois"]}, "vira": "argola_leste_partida"}],
+   "ovo_morno": [{"when": {"knows": ["ovo_morno"]}, "vira": ""},
+    {"when": {"world_flag": {"margot_solto": true}, "knows": ["ovo_visto"]}, "vira": ""},
+    {"when": {"world_flag": {"margot_trato": true}, "knows": ["ovo_visto"]}, "vira": ""},
+    {"when": {"world_flag": {"margot_preso": true}, "knows": ["ovo_visto"]}, "vira": ""}]
+  },
+  "teto": {"rachado": {"tag": ["interact:elo_um"]}, "aberto": {"world_flag": {"margot_solto": true}}},
+  "atores": [
+   {"folha": "margot_triste", "anim": "triste", "spot": "margot", "pegada": [66, 45],
+    "when": {"not_world_flag": {"margot_solto": true, "margot_trato": true}}},
+   {"folha": "margot_corrente", "anim": "triste", "spot": "margot",
+    "when": {"not_world_flag": {"margot_solto": true, "margot_trato": true}, "not_tag": ["interact:elo_tres"]}},
+   {"folha": "margot_corrente", "anim": "partida", "spot": "margot", "when": {"tag": ["interact:elo_tres"]}},
+   {"folha": "margot_corrente", "anim": "partida", "spot": "margot", "when": {"world_flag": {"margot_trato": true}}}
+  ]
+ }
+}

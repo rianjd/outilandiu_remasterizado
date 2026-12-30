@@ -205,6 +205,10 @@ def sem_chamada():
     anotado = {f for d in le(ROOT + "/data/world/descobertas.json")["curiosidade"].values() for f in d.get("vem", {}).get("knows", [])}
     for q in le(ROOT + "/data/quests/_ativas.json")["only"]:
         m = le(ROOT + "/data/quests/%s.json" % q)
+        if m.get("tipo") == "descoberta" and m.get("sem_chamada"):
+            continue
+        if "chegada" in m:      # favor: quem chama é a própria chegada
+            continue
         c = m.get("chamada", {})
         falas = c.get("falas", [])
         if len(falas) < 4 or not any("quem" not in f for f in falas):

@@ -1,0 +1,137 @@
+{
+ "id": "t_favor_conversa",
+ "tipo": "checklist",
+ "actors": {
+  "dono": {
+   "npc": "brasa_mira"
+  },
+  "outro": {
+   "npc": "brasa_bruno"
+  }
+ },
+ "chegada": {
+  "como": "conversa",
+  "vila": "brasa",
+  "chama": [
+   "teste: ouviu?"
+  ],
+  "conversa": [
+   {
+    "quem": "dono",
+    "text": "teste: um"
+   },
+   {
+    "quem": "outro",
+    "text": "teste: dois"
+   }
+  ]
+ },
+ "places": {
+  "pasto": {
+   "at": "brasa",
+   "off": [
+    -420,
+    -420
+   ]
+  }
+ },
+ "start_node": "matar",
+ "nodes": {
+  "matar": {
+   "title": "teste",
+   "text": "teste",
+   "on_enter": {
+    "hint": "teste: pasto",
+    "spawn_enemy": [
+     {
+      "enemy": "wolf",
+      "qty": 3,
+      "place": "pasto",
+      "tag": "t_favor_lobos"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "lobos",
+     "type": "kill",
+     "enemy": "wolf",
+     "tag": "t_favor_lobos",
+     "qty": 3,
+     "where": {
+      "place": "pasto",
+      "radius": 300
+     },
+     "text": "teste: lobos"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto"
+    }
+   ]
+  },
+  "pronto": {
+   "end": "success",
+   "title": "teste",
+   "text": "teste",
+   "rewards": {
+    "money": 9,
+    "give": {
+     "TORCH": 1
+    }
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_t_favor_conversa_sim",
+   "label": "teste: aceito",
+   "requires": {
+    "quest_aberto": "t_favor_conversa",
+    "quest_actor": {
+     "t_favor_conversa": "dono"
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "teste",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_t_favor_conversa_nao",
+   "label": "teste: agora não",
+   "requires": {
+    "quest_aberto": "t_favor_conversa",
+    "quest_actor": {
+     "t_favor_conversa": "dono"
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "teste",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  }
+ ],
+ "title": "t_favor_conversa",
+ "summary": "teste"
+}

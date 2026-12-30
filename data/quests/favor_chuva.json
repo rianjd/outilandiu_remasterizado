@@ -1,0 +1,829 @@
+{
+ "id": "favor_chuva",
+ "tipo": "favor",
+ "title": "Antes da chuva",
+ "summary": "Doran e Tomé brigam na praça por causa da colheita.",
+ "actors": {
+  "dono": {
+   "npc": "brasa_tome"
+  },
+  "outro": {
+   "npc": "brasa_lider"
+  }
+ },
+ "chegada": {
+  "como": "conversa",
+  "vila": "brasa",
+  "horas": [
+   7,
+   14
+  ],
+  "junto": 420,
+  "when": {
+   "not_quest_vez": {
+    "favor_canteiro": 0
+   }
+  },
+  "chama": [
+   "Você! Desempata aqui. Tem braço?"
+  ],
+  "conversa": [
+   {
+    "quem": "outro",
+    "text": "Corta hoje, Tomé!"
+   },
+   {
+    "quem": "dono",
+    "text": "Com que braço? Me empresta o seu!"
+   },
+   {
+    "quem": "outro",
+    "text": "O meu conta pão. Hoje faltam dezoito."
+   },
+   {
+    "quem": "dono",
+    "text": "Então come número!"
+   }
+  ],
+  "desiste": [
+   "Vai molhar. Depois não me falem de pão.",
+   "Ninguém? Então chove em cima de mim também."
+  ]
+ },
+ "volta": {
+  "dias": 3,
+  "start_node": "colher2",
+  "chegada": {
+   "chama": [
+    "Olha quem vem. Falta um par de mãos outra vez."
+   ],
+   "conversa": [
+    {
+     "quem": "outro",
+     "text": "Recolhe o nabo, vem água."
+    },
+    {
+     "quem": "dono",
+     "text": "Recolho se o chão subir até mim."
+    },
+    {
+     "quem": "outro",
+     "text": "Faltam nove no rol."
+    }
+   ]
+  }
+ },
+ "places": {
+  "canteiro": {
+   "at": "brasa",
+   "off": [
+    -150,
+    760
+   ]
+  }
+ },
+ "start_node": "colher",
+ "nodes": {
+  "colher": {
+   "title": "Antes da chuva",
+   "text": "Doran quer o trigo colhido hoje, antes das seis. Tomé não tem braço pra isso.",
+   "on_enter": {
+    "hint": "Colher trigo maduro no canteiro ao sul da vila, antes das 18h, e levar ao Tomé."
+   },
+   "objectives": [
+    {
+     "id": "colhe",
+     "type": "harvest",
+     "crop": "trigo",
+     "qty": 3,
+     "text": "Trigo colhido"
+    }
+   ],
+   "next": [
+    {
+     "to": "entregar"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Espiga madura, ao sul da vila. Se não houver nenhuma, planto e espero.",
+     "onde": [
+      {
+       "place": "canteiro"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "hour_min": 18
+     },
+     "to": "molhado"
+    }
+   ]
+  },
+  "molhado": {
+   "title": "Antes da chuva",
+   "text": "Passou das seis. O trigo pegou sereno, mas ainda serve.",
+   "on_enter": {
+    "hint": "Ainda dá pra colher e levar ao Tomé."
+   },
+   "objectives": [
+    {
+     "id": "colhe2",
+     "type": "harvest",
+     "crop": "trigo",
+     "qty": 1,
+     "text": "Trigo colhido"
+    }
+   ],
+   "next": [
+    {
+     "to": "entregar_molhado"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Atrasei. Molhado ainda é trigo.",
+     "onde": [
+      {
+       "place": "canteiro"
+      }
+     ]
+    }
+   ]
+  },
+  "entregar": {
+   "title": "Antes da chuva",
+   "text": "Colhi. Falta pôr na mão do Tomé.",
+   "on_enter": {
+    "hint": "Levar o trigo ao Tomé."
+   },
+   "objectives": [
+    {
+     "id": "leva",
+     "type": "manual",
+     "actor": "dono",
+     "text": "Trigo entregue"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O Tomé espera o feixe.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "entregar_molhado": {
+   "title": "Antes da chuva",
+   "text": "Colhi tarde. Falta pôr na mão do Tomé.",
+   "on_enter": {
+    "hint": "Levar o trigo ao Tomé."
+   },
+   "objectives": [
+    {
+     "id": "leva_m",
+     "type": "manual",
+     "actor": "dono",
+     "text": "Trigo entregue"
+    }
+   ],
+   "next": [
+    {
+     "to": "tarde"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Levo assim mesmo.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "colher2": {
+   "title": "Antes da chuva",
+   "text": "Nabo desta vez, pra guardar antes da água. Dois bastam.",
+   "on_enter": {
+    "hint": "Dois nabos, colhidos ou comprados, pro Tomé."
+   },
+   "objectives": [
+    {
+     "id": "nabos",
+     "type": "collect",
+     "item": "NABO",
+     "qty": 2,
+     "text": "Dois nabos"
+    }
+   ],
+   "next": [
+    {
+     "to": "entregar2"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Dois nabos. Do canteiro ou da banca, tanto faz pro Tomé.",
+     "onde": [
+      {
+       "place": "canteiro"
+      }
+     ]
+    }
+   ]
+  },
+  "entregar2": {
+   "title": "Antes da chuva",
+   "text": "Os nabos estão comigo.",
+   "on_enter": {
+    "hint": "Levar os dois nabos ao Tomé."
+   },
+   "objectives": [
+    {
+     "id": "leva2",
+     "type": "manual",
+     "actor": "dono",
+     "text": "Nabos entregues"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto2"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Tomé espera os nabos.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "pronto": {
+   "end": "success",
+   "title": "Antes da chuva",
+   "text": "O pão da vila está contado. O que sobrou de trigo, o Osvaldo compra.",
+   "rewards": {
+    "money": 16,
+    "xp": 12,
+    "ensina": "vender"
+   }
+  },
+  "tarde": {
+   "end": "success",
+   "title": "Antes da chuva",
+   "text": "Cheguei com o trigo úmido. Doran fez a conta mesmo assim.",
+   "rewards": {
+    "money": 8,
+    "xp": 8,
+    "ensina": "vender"
+   }
+  },
+  "pronto2": {
+   "end": "success",
+   "title": "Antes da chuva",
+   "text": "Nabo guardado antes da água.",
+   "rewards": {
+    "money": 10,
+    "xp": 8
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "favor_chuva_sim",
+   "label": "Eu corto.",
+   "requires": {
+    "quest_aberto": "favor_chuva",
+    "quest_actor": {
+     "favor_chuva": "dono"
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_chuva": 2
+      }
+     },
+     "text": "Dois nabos, antes que a terra vire sopa. Traz na mão.",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Três espigas pro pão. O resto que passar você vende pro Osvaldo. Antes das seis!",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_nao",
+   "label": "Não vai dar hoje.",
+   "requires": {
+    "quest_aberto": "favor_chuva",
+    "quest_actor": {
+     "favor_chuva": "dono"
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_chuva": 2
+      }
+     },
+     "text": "Tá bom. Nabo molhado também se come, só não se guarda.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Pronto, Doran. Vai contando pão molhado.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_grosso",
+   "label": "Briguem sem mim.",
+   "requires": {
+    "quest_aberto": "favor_chuva",
+    "quest_actor": {
+     "favor_chuva": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_chuva": 2
+      }
+     },
+     "text": "Você já teve modos. Não teve?",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Briga sem plateia não tem graça. Vai.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_mais",
+   "label": "Por que tem de ser hoje?",
+   "requires": {
+    "quest_aberto": "favor_chuva",
+    "quest_actor": {
+     "favor_chuva": "dono"
+    }
+   },
+   "priority": 92,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_chuva": 2
+      }
+     },
+     "text": "O nabo racha com água demais. E o homem do rol já fez a conta.",
+     "next": [
+      "favor_chuva_mais0",
+      "favor_chuva_mais1"
+     ]
+    },
+    {
+     "text": "O céu tá baixo e meu joelho avisou. Trigo deitado na água apodrece.",
+     "next": [
+      "favor_chuva_mais0",
+      "favor_chuva_mais1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_mais0",
+   "label": "O que o Doran tem com isso?",
+   "requires": {
+    "quest_aberto": "favor_chuva",
+    "quest_actor": {
+     "favor_chuva": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Ele conta o pão da vila por esse canteiro. Faltou espiga, falta na mesa de alguém."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_mais1",
+   "label": "E se eu atrasar?",
+   "requires": {
+    "quest_aberto": "favor_chuva",
+    "quest_actor": {
+     "favor_chuva": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Molhado serve pra sopa. Serve pouco, e eu pago pouco."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_entrega",
+   "label": "Aqui está o trigo.",
+   "requires": {
+    "quest_node": {
+     "favor_chuva": [
+      "entregar"
+     ]
+    },
+    "quest_actor": {
+     "favor_chuva": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "player_has": {
+       "WHEAT": 3
+      }
+     },
+     "text": "Seco! Toma. Se sobrou espiga, o Osvaldo paga por ela.",
+     "effects": {
+      "quest": {
+       "take": {
+        "WHEAT": 3
+       },
+       "complete_obj": "leva"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Três, falei três. Cadê o resto?"
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_entrega_m",
+   "label": "Aqui está. Meio úmido.",
+   "requires": {
+    "quest_node": {
+     "favor_chuva": [
+      "entregar_molhado"
+     ]
+    },
+    "quest_actor": {
+     "favor_chuva": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "player_has": {
+       "WHEAT": 1
+      }
+     },
+     "text": "Úmido é. Espalho no chão da sala e durmo na cozinha.",
+     "effects": {
+      "quest": {
+       "take": {
+        "WHEAT": 1
+       },
+       "complete_obj": "leva_m"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Úmido eu aceito. Vazio não."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_entrega2",
+   "label": "Trouxe os nabos.",
+   "requires": {
+    "quest_node": {
+     "favor_chuva": [
+      "entregar2"
+     ]
+    },
+    "quest_actor": {
+     "favor_chuva": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "player_has": {
+       "NABO": 2
+      }
+     },
+     "text": "Bonitos. Um eu guardo, um eu como xingando o Doran.",
+     "effects": {
+      "quest": {
+       "take": {
+        "NABO": 2
+       },
+       "complete_obj": "leva2"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Dois. Um é visita."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_nome",
+   "label": "Por que o nome?",
+   "requires": {
+    "npc_id": [
+     "brasa_lider"
+    ],
+    "quest": {
+     "favor_chuva": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_chuva": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Você que salvou a fornada. Preciso de um nome pro rol do pão.",
+   "next": [
+    "favor_chuva_meunome",
+    "favor_chuva_semnome"
+   ],
+   "replies": [
+    {
+     "text": "Porque quem põe pão na conta entra nela. Sem nome eu escrevo 'aquele'."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_meunome",
+   "label": "Sou {player}.",
+   "requires": {
+    "npc_id": [
+     "brasa_lider"
+    ]
+   },
+   "priority": 39,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "{player}. Anotado. Tem feixe seu na porta do salão, pra quem perguntar.",
+     "effects": {
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_semnome",
+   "label": "Pode deixar 'aquele'.",
+   "requires": {
+    "npc_id": [
+     "brasa_lider"
+    ]
+   },
+   "priority": 38,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Aquele, então. Aquele come como todo mundo."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_feito_tome",
+   "label": "Ele ficou contente?",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "favor_chuva": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_chuva": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "O feixe tá na porta do salão. O Doran pôs ele mesmo, sem contar as palhas.",
+   "replies": [
+    {
+     "text": "Ficou quase. Pro Doran é festa."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_tarde_tome",
+   "label": "Deu pra salvar?",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "favor_chuva": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_chuva": [
+      "tarde"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Meu chão da sala cheira a trigo molhado até agora.",
+   "replies": [
+    {
+     "text": "Deu metade. A outra virou papa. Papa também é comida, só não é pão."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_feito2",
+   "label": "E agora?",
+   "requires": {
+    "npc_id": [
+     "brasa_lider"
+    ],
+    "quest": {
+     "favor_chuva": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_chuva": [
+      "pronto2"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Nabo recolhido. O rol fechou sem risco vermelho.",
+   "replies": [
+    {
+     "text": "Agora o Tomé recolhe sozinho ou pede ao vizinho. Já sabe pedir sem gritar. Um pouco."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_magoa",
+   "label": "Quais casas?",
+   "requires": {
+    "npc_id": [
+     "brasa_lider"
+    ],
+    "quest_favor": {
+     "favor_chuva": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Molhou. Tirei pão de três casas até a próxima.",
+   "replies": [
+    {
+     "text": "A minha é a primeira. As outras duas não precisam saber por quê."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_magoa_tome",
+   "label": "Ainda dá pra salvar?",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest_favor": {
+     "favor_chuva": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Cortei metade antes da água. A outra metade tá deitada.",
+   "replies": [
+    {
+     "text": "Não. Vai pra galinha. A galinha te agradece."
+    }
+   ]
+  },
+  {
+   "id": "favor_chuva_morto",
+   "label": "Quem colhe agora?",
+   "requires": {
+    "npc_id": [
+     "brasa_lider"
+    ],
+    "quest_favor": {
+     "favor_chuva": [
+      "perdeu"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "O canteiro ficou sem dono. Risquei uma linha do rol.",
+   "replies": [
+    {
+     "text": "Quem tiver braço. Anoto o nome depois."
+    }
+   ]
+  }
+ ]
+}

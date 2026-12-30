@@ -1,0 +1,788 @@
+{
+ "id": "favor_frasco",
+ "tipo": "favor",
+ "title": "O frasco da Mira",
+ "summary": "Mira e Sera discutem na porta quem leva a água ao Vale da Lua.",
+ "actors": {
+  "dono": {
+   "npc": "brasa_mira"
+  },
+  "outro": {
+   "npc": "brasa_seer_sera"
+  },
+  "fora": {
+   "npc": "vale_lua_healer_0002_luzia"
+  }
+ },
+ "chegada": {
+  "como": "conversa",
+  "vila": "brasa",
+  "horas": [
+   7,
+   18
+  ],
+  "junto": 420,
+  "chama": [
+   "Você anda por estrada, não anda?"
+  ],
+  "conversa": [
+   {
+    "quem": "dono",
+    "text": "Ela precisa ver."
+   },
+   {
+    "quem": "outro",
+    "text": "Então leve você."
+   },
+   {
+    "quem": "dono",
+    "text": "De noite, sem lampião? Eu?"
+   },
+   {
+    "quem": "outro",
+    "text": "Lá eles não querem lampião mesmo."
+   },
+   {
+    "quem": "dono",
+    "text": "E quem fica olhando a panela? A senhora?"
+   }
+  ],
+  "desiste": [
+   "Deixa. Fervo duas vezes e rezo uma.",
+   "Então ninguém vai. Ótimo, Sera."
+  ]
+ },
+ "volta": {
+  "dias": 3,
+  "start_node": "encher2",
+  "chegada": {
+   "chama": [
+    "De novo você. A panela pede água."
+   ],
+   "conversa": [
+    {
+     "quem": "dono",
+     "text": "A erva pegou, falta a água."
+    },
+    {
+     "quem": "outro",
+     "text": "Eu disse que pegava."
+    },
+    {
+     "quem": "dono",
+     "text": "A senhora disse que era mato."
+    }
+   ]
+  }
+ },
+ "places": {
+  "corrego": {
+   "at": "brasa",
+   "off": [
+    -704,
+    -512
+   ]
+  }
+ },
+ "start_node": "encher",
+ "nodes": {
+  "encher": {
+   "title": "O frasco da Mira",
+   "text": "Encher a caneca no córrego. A Mira não larga a água da panela.",
+   "on_enter": {
+    "hint": "Encher a caneca no córrego, a noroeste da vila.",
+    "give": {
+     "CANECA": 1
+    }
+   },
+   "objectives": [
+    {
+     "id": "agua",
+     "type": "collect",
+     "item": "CANECA_AGUA",
+     "qty": 1,
+     "text": "Caneca cheia"
+    }
+   ],
+   "next": [
+    {
+     "to": "levar"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Córrego a noroeste. Água doce, na beira.",
+     "onde": [
+      {
+       "place": "corrego"
+      }
+     ]
+    }
+   ]
+  },
+  "levar": {
+   "title": "O frasco da Mira",
+   "text": "Caneca cheia. A curandeira do Vale da Lua se chama Luzia.",
+   "on_enter": {
+    "hint": "Levar a caneca a Luzia, no Vale da Lua. Lá, tocha acesa fecha janela."
+   },
+   "objectives": [
+    {
+     "id": "mostra",
+     "type": "manual",
+     "actor": "fora",
+     "text": "Luzia viu a água"
+    }
+   ],
+   "next": [
+    {
+     "to": "trazer"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Vale da Lua, estrada longa. Procuro a Luzia. E chego sem tocha acesa.",
+     "onde": [
+      {
+       "actor": "fora"
+      }
+     ]
+    }
+   ]
+  },
+  "trazer": {
+   "title": "O frasco da Mira",
+   "text": "Luzia mandou erva-luar.",
+   "on_enter": {
+    "hint": "Levar a erva-luar de volta à Mira, em Brasa."
+   },
+   "objectives": [
+    {
+     "id": "traz",
+     "type": "manual",
+     "actor": "dono",
+     "text": "Erva entregue"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "A erva é da Mira. Volto a Brasa.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "encher2": {
+   "title": "O frasco da Mira",
+   "text": "Encher a caneca no córrego. A Mira não larga a água da panela.",
+   "on_enter": {
+    "hint": "Encher a caneca no córrego, a noroeste da vila.",
+    "give": {
+     "CANECA": 1
+    }
+   },
+   "objectives": [
+    {
+     "id": "agua",
+     "type": "collect",
+     "item": "CANECA_AGUA",
+     "qty": 1,
+     "text": "Caneca cheia"
+    }
+   ],
+   "next": [
+    {
+     "to": "trazer2"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Córrego a noroeste. Água doce, na beira.",
+     "onde": [
+      {
+       "place": "corrego"
+      }
+     ]
+    }
+   ]
+  },
+  "trazer2": {
+   "title": "O frasco da Mira",
+   "text": "Água nova na caneca.",
+   "on_enter": {
+    "hint": "Levar a caneca com água à Mira."
+   },
+   "objectives": [
+    {
+     "id": "traz2",
+     "type": "manual",
+     "actor": "dono",
+     "text": "Água entregue"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto2"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "A Mira espera na porta.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "pronto": {
+   "end": "success",
+   "title": "O frasco da Mira",
+   "text": "Mira me deu sementes de erva. Vai plantar a dela na janela.",
+   "rewards": {
+    "give": {
+     "SEED_ERVA": 2
+    },
+    "money": 10,
+    "xp": 30,
+    "ensina": "semente"
+   }
+  },
+  "pronto2": {
+   "end": "success",
+   "title": "O frasco da Mira",
+   "text": "A Mira tem água pra hoje.",
+   "rewards": {
+    "money": 8,
+    "give": {
+     "ERVA_LUAR": 1
+    },
+    "xp": 8
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "favor_frasco_sim",
+   "label": "Eu levo.",
+   "requires": {
+    "quest_aberto": "favor_frasco",
+    "quest_actor": {
+     "favor_frasco": "dono"
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_frasco": 2
+      }
+     },
+     "text": "A mesma caneca. Só encher e trazer. Sem passeio.",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Toma a caneca. Enche no córrego, não no balde. Depois Vale da Lua, a Luzia. E apaga o fogo antes de chegar.",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_nao",
+   "label": "É longe pra mim.",
+   "requires": {
+    "quest_aberto": "favor_frasco",
+    "quest_actor": {
+     "favor_frasco": "dono"
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_frasco": 2
+      }
+     },
+     "text": "Tá. A Sera busca. Mentira, não busca.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "É longe pra todo mundo. Por isso a gente tá brigando.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_grosso",
+   "label": "Se virem as duas.",
+   "requires": {
+    "quest_aberto": "favor_frasco",
+    "quest_actor": {
+     "favor_frasco": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_frasco": 2
+      }
+     },
+     "text": "A Sera tem setenta anos quase. Vira devagar.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Viramos. Ela pra um lado, eu pro fogão.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_mais",
+   "label": "O que tem a água?",
+   "requires": {
+    "quest_aberto": "favor_frasco",
+    "quest_actor": {
+     "favor_frasco": "dono"
+    }
+   },
+   "priority": 92,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_frasco": 2
+      }
+     },
+     "text": "Nada de novo. É pra ferver com a erva.",
+     "next": [
+      "favor_frasco_mais0",
+      "favor_frasco_mais1"
+     ]
+    },
+    {
+     "text": "Um gosto. Minha avó dizia que água boa não tem assunto. Essa tem.",
+     "next": [
+      "favor_frasco_mais0",
+      "favor_frasco_mais1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_mais0",
+   "label": "Por que não pergunta à Sera?",
+   "requires": {
+    "quest_aberto": "favor_frasco",
+    "quest_actor": {
+     "favor_frasco": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Ela já respondeu três vezes, três coisas. Quero outra cabeça."
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_mais1",
+   "label": "Como é esse Vale?",
+   "requires": {
+    "quest_aberto": "favor_frasco",
+    "quest_actor": {
+     "favor_frasco": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Gente de noite. Não gostam de luz na cara. Se a sua tocha estiver acesa, ninguém abre."
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_luzia",
+   "label": "A Mira, de Brasa, mandou esta água.",
+   "requires": {
+    "quest_node": {
+     "favor_frasco": [
+      "levar"
+     ]
+    },
+    "quest_actor": {
+     "favor_frasco": "fora"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "player_has": {
+       "CANECA_AGUA": 1
+      }
+     },
+     "text": "Sem luz na minha cara, por favor. Isso. Deixe eu cheirar... devagar.",
+     "next": [
+      "favor_frasco_ruim",
+      "favor_frasco_quem"
+     ]
+    },
+    {
+     "text": "Que água? Essa caneca está seca, ou nem veio."
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_ruim",
+   "label": "É veneno?",
+   "requires": {
+    "quest_node": {
+     "favor_frasco": [
+      "levar"
+     ]
+    },
+    "quest_actor": {
+     "favor_frasco": "fora"
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não sei dizer veneno. Sei dizer cansada. Que ela ferva com esta erva e beba só depois de assentar.",
+     "effects": {
+      "quest": {
+       "take": {
+        "CANECA_AGUA": 1
+       },
+       "give": {
+        "ERVA_LUAR": 1
+       },
+       "complete_obj": "mostra"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_quem",
+   "label": "Ela confia em você.",
+   "requires": {
+    "quest_node": {
+     "favor_frasco": [
+      "levar"
+     ]
+    },
+    "quest_actor": {
+     "favor_frasco": "fora"
+    }
+   },
+   "priority": 91,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Nem me viu nunca. Então vou responder com cuidado: ferva com esta erva. Se o gosto ficar, que não beba.",
+     "effects": {
+      "quest": {
+       "take": {
+        "CANECA_AGUA": 1
+       },
+       "give": {
+        "ERVA_LUAR": 1
+       },
+       "complete_obj": "mostra"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_volta",
+   "label": "A Luzia mandou esta erva.",
+   "requires": {
+    "quest_node": {
+     "favor_frasco": [
+      "trazer"
+     ]
+    },
+    "quest_actor": {
+     "favor_frasco": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "player_has": {
+       "ERVA_LUAR": 1
+      }
+     },
+     "text": "Erva-luar. Vai pra panela, e um galho vai pra janela. Toma sementes, das que eu guardava.",
+     "effects": {
+      "quest": {
+       "take": {
+        "ERVA_LUAR": 1
+       },
+       "complete_obj": "traz"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Ela mandou erva ou mandou conversa? Cadê?"
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_volta2",
+   "label": "Aqui está a água.",
+   "requires": {
+    "quest_node": {
+     "favor_frasco": [
+      "trazer2"
+     ]
+    },
+    "quest_actor": {
+     "favor_frasco": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "player_has": {
+       "CANECA_AGUA": 1
+      }
+     },
+     "text": "Cheira a água. Só água. Que alívio besta.",
+     "effects": {
+      "quest": {
+       "take": {
+        "CANECA_AGUA": 1
+       },
+       "complete_obj": "traz2"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Essa caneca tá leve."
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_feito",
+   "label": "O gosto passou?",
+   "requires": {
+    "npc_id": [
+     "brasa_mira"
+    ],
+    "quest": {
+     "favor_frasco": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_frasco": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Plantei na janela. Fervo com um pingo dela. A panela ficou calada.",
+   "replies": [
+    {
+     "text": "Quase. O quase eu dou pro Osvaldo, que não sente nada mesmo."
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_feito_sera",
+   "label": "Por que não disse?",
+   "requires": {
+    "npc_id": [
+     "brasa_seer_sera"
+    ],
+    "quest": {
+     "favor_frasco": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_frasco": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Erva-luar na janela. Eu ia dizer isso mesmo.",
+   "replies": [
+    {
+     "text": "Disse. Ela não ouviu. Foi antes de eu dizer."
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_feito2",
+   "label": "As duas juntas?",
+   "requires": {
+    "npc_id": [
+     "brasa_mira"
+    ],
+    "quest": {
+     "favor_frasco": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_frasco": [
+      "pronto2"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Agora busco a água de manhã, com o sol nas costas. A Sera vai junto, reclamando.",
+   "replies": [
+    {
+     "text": "Ela diz que é pela erva. Deixo."
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_magoa",
+   "label": "A Sera não ajuda?",
+   "requires": {
+    "npc_id": [
+     "brasa_mira"
+    ],
+    "quest_favor": {
+     "favor_frasco": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Ninguém foi ao Vale. Fervo tudo três vezes e gasto a lenha do mês.",
+   "replies": [
+    {
+     "text": "Ajuda olhando."
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_magoa_sera",
+   "label": "É tão grave?",
+   "requires": {
+    "npc_id": [
+     "brasa_seer_sera"
+    ],
+    "quest_favor": {
+     "favor_frasco": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "A moça dorme sentada do lado da panela.",
+   "replies": [
+    {
+     "text": "Não sei. Ela também não. É isso que não deixa dormir."
+    }
+   ]
+  },
+  {
+   "id": "favor_frasco_morto",
+   "label": "E a erva?",
+   "requires": {
+    "npc_id": [
+     "brasa_seer_sera"
+    ],
+    "quest_favor": {
+     "favor_frasco": [
+      "perdeu"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "A panela dela esfriou. Não tive coragem de jogar a água fora.",
+   "replies": [
+    {
+     "text": "Ninguém buscou. Agora ninguém busca."
+    }
+   ]
+  }
+ ]
+}

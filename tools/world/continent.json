@@ -74,6 +74,9 @@
       {"id": "clareira", "name": "Clareira", "r": 13, "weight": 2, "biomes": ["forest", "darkwood", "swamp", "meadow", "cursed"]}
     ]
   },
+  "campos": [
+    {"_doc": "casa da Amanda (missão casa_amanda): campo aberto; pé da casa em (26590, 20750)", "at": [26690, 20810], "r": [760, 640]}
+  ],
   "settlements": [
     {"id": "brasa", "style": "brasa", "people": "human", "kind": "city", "region": "tharion", "at": [723.0, 338.1], "start": true, "size": [72, 58], "build": true, "homes": {"hall": 1, "mid": 8, "small": 17}},
     {"id": "pedrafria", "style": "pedrafria", "people": "glaciani", "kind": "village", "region": "gelo", "at": [1162, 257], "build": true, "area": [66, 64],

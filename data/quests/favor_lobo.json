@@ -1,0 +1,617 @@
+{
+ "id": "favor_lobo",
+ "tipo": "favor",
+ "title": "Lobo na porteira",
+ "summary": "Lia veio correndo: tem lobo no pasto.",
+ "actors": {
+  "dono": {
+   "npc": "brasa_villager_lia"
+  }
+ },
+ "chegada": {
+  "como": "corre",
+  "vila": "brasa",
+  "horas": [
+   7,
+   19
+  ],
+  "chama": [
+   "Brida! Brida! Tão no pasto!",
+   "Brida! Ai, não vem... Você! Tem lobo no pasto!"
+  ],
+  "desiste": [
+   "Tá. Eu dou a volta pelo moinho.",
+   "Deixa. Vou pelo caminho comprido."
+  ]
+ },
+ "volta": {
+  "dias": 3,
+  "start_node": "javali",
+  "chegada": {
+   "chama": [
+    "Brida! Agora é porco! Porco do mato!",
+    "Você de novo, ainda bem! Olha o pasto!"
+   ]
+  }
+ },
+ "places": {
+  "pasto": {
+   "at": "brasa",
+   "off": [
+    -340,
+    900
+   ]
+  }
+ },
+ "start_node": "matar",
+ "nodes": {
+  "matar": {
+   "title": "Lobo na porteira",
+   "text": "Lobos no pasto. Brida não larga o posto, e o caminho da Lia passa por lá.",
+   "on_enter": {
+    "hint": "Lobos no pasto, a sudoeste da vila.",
+    "spawn_enemy": [
+     {
+      "enemy": "wolf",
+      "qty": 2,
+      "place": "pasto",
+      "tag": "favor_lobos",
+      "spread": 90
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "lobos",
+     "type": "kill",
+     "enemy": "wolf",
+     "qty": 2,
+     "tag": "favor_lobos",
+     "where": {
+      "place": "pasto",
+      "radius": 340
+     },
+     "text": "Lobos no pasto"
+    }
+   ],
+   "next": [
+    {
+     "to": "avisar"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O pasto fica a sudoeste. Vou antes que peguem algum bicho.",
+     "onde": [
+      {
+       "place": "pasto"
+      }
+     ]
+    }
+   ]
+  },
+  "avisar": {
+   "title": "Lobo na porteira",
+   "text": "O pasto está quieto. A Lia vai querer saber.",
+   "on_enter": {
+    "hint": "Contar pra Lia que o pasto está limpo."
+   },
+   "objectives": [
+    {
+     "id": "conta",
+     "type": "manual",
+     "actor": "dono",
+     "text": "Lia sabe"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "A Lia espera na vila.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "javali": {
+   "title": "Javali no pasto",
+   "text": "Javali revirando o pasto. A Lia não passa.",
+   "on_enter": {
+    "hint": "Javali no pasto, a sudoeste da vila.",
+    "spawn_enemy": [
+     {
+      "enemy": "javali_comum",
+      "qty": 2,
+      "place": "pasto",
+      "tag": "favor_javali",
+      "spread": 90
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "porcos",
+     "type": "kill",
+     "enemy": "javali_comum",
+     "qty": 2,
+     "tag": "favor_javali",
+     "where": {
+      "place": "pasto",
+      "radius": 340
+     },
+     "text": "Javali revirando o pasto"
+    }
+   ],
+   "next": [
+    {
+     "to": "avisar2"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Agora é javali, no mesmo pasto.",
+     "onde": [
+      {
+       "place": "pasto"
+      }
+     ]
+    }
+   ]
+  },
+  "avisar2": {
+   "title": "Javali no pasto",
+   "text": "Os porcos já eram. Falta contar pra Lia.",
+   "on_enter": {
+    "hint": "Contar pra Lia que o pasto está limpo."
+   },
+   "objectives": [
+    {
+     "id": "conta2",
+     "type": "manual",
+     "actor": "dono",
+     "text": "Lia sabe"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto2"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "A Lia espera na vila.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "pronto": {
+   "end": "success",
+   "title": "Lobo na porteira",
+   "text": "Lia me deu uma tocha, das que se levam na mão do escudo.",
+   "rewards": {
+    "give": {
+     "TORCH": 1
+    },
+    "xp": 15,
+    "ensina": "equipar"
+   }
+  },
+  "pronto2": {
+   "end": "success",
+   "title": "Javali no pasto",
+   "text": "Pasto limpo outra vez.",
+   "rewards": {
+    "money": 12,
+    "give": {
+     "HEALTH_POTION": 1
+    },
+    "xp": 10
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "favor_lobo_sim",
+   "label": "Eu vou lá.",
+   "requires": {
+    "quest_aberto": "favor_lobo",
+    "quest_actor": {
+     "favor_lobo": "dono"
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_lobo": 2
+      }
+     },
+     "text": "O porco vem de cabeça baixa. Sai de lado, não de ré!",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Vai! Sudoeste, passando a cerca. Eles rodeiam pelas costas, não corre reto!",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_nao",
+   "label": "Chama um guarda, Lia.",
+   "requires": {
+    "quest_aberto": "favor_lobo",
+    "quest_actor": {
+     "favor_lobo": "dono"
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_lobo": 2
+      }
+     },
+     "text": "Vou gritar pra Brida até ela se irritar.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "O guarda tá de posto. Tá, eu chamo de novo, mais alto.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_grosso",
+   "label": "Problema seu.",
+   "requires": {
+    "quest_aberto": "favor_lobo",
+    "quest_actor": {
+     "favor_lobo": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_lobo": 2
+      }
+     },
+     "text": "Nossa. Os porcos têm mais conversa que você.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Meu e das ovelhas. Elas também não gostaram.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_mais",
+   "label": "Quantos são?",
+   "requires": {
+    "quest_aberto": "favor_lobo",
+    "quest_actor": {
+     "favor_lobo": "dono"
+    }
+   },
+   "priority": 92,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_lobo": 2
+      }
+     },
+     "text": "Dois, grandes. Reviraram a raiz toda e ainda querem mais.",
+     "next": [
+      "favor_lobo_mais0",
+      "favor_lobo_mais1"
+     ]
+    },
+    {
+     "text": "Dois que eu vi. Um cinza e um que olhava pra mim como quem faz conta.",
+     "next": [
+      "favor_lobo_mais0",
+      "favor_lobo_mais1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_mais0",
+   "label": "Por que a Brida não vai?",
+   "requires": {
+    "quest_aberto": "favor_lobo",
+    "quest_actor": {
+     "favor_lobo": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Posto é posto. Se ela sai e entra coisa pela vila, quem segura?"
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_mais1",
+   "label": "E você ia pra lá?",
+   "requires": {
+    "quest_aberto": "favor_lobo",
+    "quest_actor": {
+     "favor_lobo": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Ajudo o Tomé de manhã. O meu caminho é pelo meio do pasto."
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_limpo",
+   "label": "O pasto está limpo.",
+   "requires": {
+    "quest_node": {
+     "favor_lobo": [
+      "avisar"
+     ]
+    },
+    "quest_actor": {
+     "favor_lobo": "dono"
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Os dois? Toma a tocha. Vai na mão do escudo, aí a outra fica livre pro que morde. De noite você me agradece.",
+     "effects": {
+      "quest": {
+       "complete_obj": "conta"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_limpo2",
+   "label": "Acabaram os porcos.",
+   "requires": {
+    "quest_node": {
+     "favor_lobo": [
+      "avisar2"
+     ]
+    },
+    "quest_actor": {
+     "favor_lobo": "dono"
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Ufa! Toma, um dinheiro e um frasco. Você tá com cara de quem levou uma cabeçada.",
+     "effects": {
+      "quest": {
+       "complete_obj": "conta2"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_feito",
+   "label": "Não tem mais medo?",
+   "requires": {
+    "npc_id": [
+     "brasa_villager_lia"
+    ],
+    "quest": {
+     "favor_lobo": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_lobo": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Voltei a passar pelo pasto. Cantando e tudo!",
+   "replies": [
+    {
+     "text": "Tenho. Por isso canto alto: bicho não gosta de desafinação."
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_feito_brida",
+   "label": "Ouviu falar dos lobos?",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest": {
+     "favor_lobo": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_lobo": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "A Lia passou cantando. Faz tempo que passava calada.",
+   "replies": [
+    {
+     "text": "Ouvi os gritos. Ouvi quem foi. Olho aberto. Gostei.",
+     "effects": {
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_feito2",
+   "label": "Vai dar conta dos bichos?",
+   "requires": {
+    "npc_id": [
+     "brasa_villager_lia"
+    ],
+    "quest": {
+     "favor_lobo": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_lobo": [
+      "pronto2"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "O Tomé pôs um pau atravessado na porteira. Agora eu pulo.",
+   "replies": [
+    {
+     "text": "Aprendi a passar ao meio-dia, batendo lata. Vergonha, mas funciona."
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_magoa",
+   "label": "E os bichos?",
+   "requires": {
+    "npc_id": [
+     "brasa_villager_lia"
+    ],
+    "quest_favor": {
+     "favor_lobo": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Tô dando a volta pelo moinho. Chego no Tomé já cansada.",
+   "replies": [
+    {
+     "text": "Levaram o que quiseram e foram. Ou não foram. Não pago pra ver."
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_magoa_brida",
+   "label": "Está falando de mim?",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest_favor": {
+     "favor_lobo": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "A Lia dá a volta agora. Eu não pude sair do posto. Alguém podia.",
+   "replies": [
+    {
+     "text": "Estou falando. Só isso. Não é queixa de guarda, é de gente."
+    }
+   ]
+  },
+  {
+   "id": "favor_lobo_morto",
+   "label": "Vai vigiar o pasto?",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest_favor": {
+     "favor_lobo": [
+      "perdeu"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Ninguém mais passa pelo caminho do pasto. Era o da Lia.",
+   "replies": [
+    {
+     "text": "Do posto, até onde a vista vai. Não vai longe."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,710 @@
+{
+ "id": "favor_barril",
+ "tipo": "favor",
+ "title": "O barril do Bruno",
+ "summary": "Bruno está parado ao lado de um barril de maçãs.",
+ "actors": {
+  "dono": {
+   "npc": "brasa_bruno"
+  },
+  "outro": {
+   "npc": "brasa_osvaldo"
+  }
+ },
+ "chegada": {
+  "como": "carga",
+  "vila": "brasa",
+  "horas": [
+   7,
+   18
+  ],
+  "ate": {
+   "ator": "outro"
+  },
+  "peca": [
+   "rua_brasa",
+   "barril_macas"
+  ],
+  "falas": {
+   "pede": [
+    "Ei. Pega desse lado.",
+    "Sozinho eu só rolo. Ladeira abaixo."
+   ],
+   "vamos": [
+    "Isso. Devagar. Maçã machucada ele desconta.",
+    "No meu passo. Não no seu."
+   ],
+   "chama": [
+    "Espera. Barril não tem pernas.",
+    "Volta aqui. Tá pesando."
+   ],
+   "papo": [
+    "Ele vai dizer que falta maçã. Sempre falta.",
+    "Antes eu carregava pedra. Maçã reclama menos.",
+    "Sem mina, é isso. Barril pra lá, barril pra cá.",
+    "Não conta pro homem quanto pesa."
+   ],
+   "chegou": [
+    "Pronto. Inteiro.",
+    "É aqui. Agora vem a parte pior: receber."
+   ],
+   "largou": [
+    "Tá. Eu rolo.",
+    "Vai. Ladeira me ajuda."
+   ],
+   "abandonou": [
+    "Largou na ladeira. Bonito.",
+    "Ei. Isso é meu jantar rolando."
+   ],
+   "desiste": [
+    "Deixa. Rolo sozinho e junto as maçãs depois."
+   ]
+  }
+ },
+ "volta": {
+  "dias": 3,
+  "start_node": "levar2",
+  "chegada": {
+   "falas": {
+    "pede": [
+     "Tava te esperando. Esse lado é seu."
+    ],
+    "vamos": [
+     "Isso. Devagar. Maçã machucada ele desconta.",
+     "No meu passo. Não no seu."
+    ],
+    "chama": [
+     "Espera. Barril não tem pernas.",
+     "Volta aqui. Tá pesando."
+    ],
+    "papo": [
+     "Guardei esse barril desde cedo. Não conta.",
+     "O homem pagou o último. Contei duas vezes.",
+     "Segunda vez. Já pode reclamar comigo."
+    ],
+    "chegou": [
+     "Pronto. Inteiro.",
+     "É aqui. Agora vem a parte pior: receber."
+    ],
+    "largou": [
+     "Tá. Eu rolo.",
+     "Vai. Ladeira me ajuda."
+    ],
+    "abandonou": [
+     "Largou na ladeira. Bonito.",
+     "Ei. Isso é meu jantar rolando."
+    ],
+    "desiste": [
+     "Tá. Hoje ele espera a maçã."
+    ]
+   }
+  }
+ },
+ "places": {},
+ "start_node": "levar",
+ "nodes": {
+  "levar": {
+   "title": "O barril do Bruno",
+   "text": "Peguei um lado do barril. É até a loja do Osvaldo.",
+   "on_enter": {
+    "hint": "Levar o barril com o Bruno até o Osvaldo."
+   },
+   "objectives": [
+    {
+     "id": "leva",
+     "type": "event",
+     "event": "carregou",
+     "actor": "dono",
+     "match": {
+      "como": "chegou"
+     },
+     "text": "Barril na loja"
+    }
+   ],
+   "next": [
+    {
+     "to": "saco"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Até a loja do Osvaldo, no passo do Bruno.",
+     "onde": [
+      {
+       "actor": "outro"
+      }
+     ]
+    }
+   ]
+  },
+  "saco": {
+   "title": "O barril do Bruno",
+   "text": "O barril chegou. O Bruno quer um saco que está com o Osvaldo, e não vai buscar.",
+   "on_enter": {
+    "hint": "Pegar com o Osvaldo o saco do Bruno."
+   },
+   "objectives": [
+    {
+     "id": "pega",
+     "type": "manual",
+     "actor": "outro",
+     "text": "Saco na mão"
+    }
+   ],
+   "next": [
+    {
+     "to": "voltar"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O Bruno não entra lá. Pego o saco eu.",
+     "onde": [
+      {
+       "actor": "outro"
+      }
+     ]
+    }
+   ]
+  },
+  "voltar": {
+   "title": "O barril do Bruno",
+   "text": "Estou com o saco.",
+   "on_enter": {
+    "hint": "Entregar o saco ao Bruno."
+   },
+   "objectives": [
+    {
+     "id": "entrega",
+     "type": "manual",
+     "actor": "dono",
+     "text": "Saco entregue"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O Bruno ficou de fora esperando.",
+     "onde": [
+      {
+       "actor": "dono"
+      }
+     ]
+    }
+   ]
+  },
+  "levar2": {
+   "title": "O barril do Bruno",
+   "text": "Peguei um lado do barril. É até a loja do Osvaldo.",
+   "on_enter": {
+    "hint": "Levar o barril com o Bruno até o Osvaldo."
+   },
+   "objectives": [
+    {
+     "id": "leva2",
+     "type": "event",
+     "event": "carregou",
+     "actor": "dono",
+     "match": {
+      "como": "chegou"
+     },
+     "text": "Barril na loja"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto2"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Até a loja do Osvaldo, no passo do Bruno.",
+     "onde": [
+      {
+       "actor": "outro"
+      }
+     ]
+    }
+   ]
+  },
+  "pronto": {
+   "end": "success",
+   "title": "O barril do Bruno",
+   "text": "Bruno me deu um frasco de cura. Está na mochila.",
+   "rewards": {
+    "give": {
+     "HEALTH_POTION": 1
+    },
+    "money": 6,
+    "xp": 12,
+    "ensina": "usar_item"
+   }
+  },
+  "pronto2": {
+   "end": "success",
+   "title": "O barril do Bruno",
+   "text": "Outro barril no lugar. Bruno rachou o carreto comigo.",
+   "rewards": {
+    "money": 12,
+    "xp": 8
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "favor_barril_nao",
+   "label": "Agora não posso.",
+   "requires": {
+    "quest_aberto": "favor_barril",
+    "quest_actor": {
+     "favor_barril": "dono"
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_barril": 2
+      }
+     },
+     "text": "Pode ir. Hoje o braço tá menos ruim.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Tá. Espero a ladeira resolver.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_grosso",
+   "label": "Rola essa coisa.",
+   "requires": {
+    "quest_aberto": "favor_barril",
+    "quest_actor": {
+     "favor_barril": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_barril": 2
+      }
+     },
+     "text": "Uhum. Lembrei por que eu não peço.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Rolo. Depois cato maçã até a noite.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_mais",
+   "label": "Pra onde vai?",
+   "requires": {
+    "quest_aberto": "favor_barril",
+    "quest_actor": {
+     "favor_barril": "dono"
+    }
+   },
+   "priority": 92,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_barril": 2
+      }
+     },
+     "text": "Mesmo lugar. Mesmo homem.",
+     "next": [
+      "favor_barril_mais0",
+      "favor_barril_mais1"
+     ]
+    },
+    {
+     "text": "Pro Osvaldo. Na volta tem um saco meu lá. Você pega. Eu não entro.",
+     "next": [
+      "favor_barril_mais0",
+      "favor_barril_mais1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_mais0",
+   "label": "Por que não entra?",
+   "requires": {
+    "quest_aberto": "favor_barril",
+    "quest_actor": {
+     "favor_barril": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Ele me paga cerveja quando quer saber coisa. Não gosto de cerveja com pergunta."
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_mais1",
+   "label": "Você vive disso?",
+   "requires": {
+    "quest_aberto": "favor_barril",
+    "quest_actor": {
+     "favor_barril": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Vivo de carreto. Vivia de pedra. A mina fechou."
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_pega",
+   "label": "Vim buscar o saco do Bruno.",
+   "requires": {
+    "quest_node": {
+     "favor_barril": [
+      "saco"
+     ]
+    },
+    "quest_actor": {
+     "favor_barril": "outro"
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "O Bruno não vem? Homem desconfiado. Leva. E diz que o carreto eu pago... em dia. Quase em dia.",
+     "effects": {
+      "quest": {
+       "complete_obj": "pega"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_saco",
+   "label": "Está aqui o saco.",
+   "requires": {
+    "quest_node": {
+     "favor_barril": [
+      "voltar"
+     ]
+    },
+    "quest_actor": {
+     "favor_barril": "dono"
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Abriu?",
+     "next": [
+      "favor_barril_naoabri",
+      "favor_barril_espiei"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_naoabri",
+   "label": "Não abri.",
+   "requires": {
+    "quest_node": {
+     "favor_barril": [
+      "voltar"
+     ]
+    },
+    "quest_actor": {
+     "favor_barril": "dono"
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Então é melhor que eu. Toma. Frasco de cura, tá na tua mochila: abre e bebe quando doer.",
+     "effects": {
+      "trust": 2,
+      "quest": {
+       "complete_obj": "entrega"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_espiei",
+   "label": "Espiei.",
+   "requires": {
+    "quest_node": {
+     "favor_barril": [
+      "voltar"
+     ]
+    },
+    "quest_actor": {
+     "favor_barril": "dono"
+    }
+   },
+   "priority": 91,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Pelo menos diz. Era farinha? Era. Toma o frasco. Vai na mochila, bebe quando doer.",
+     "effects": {
+      "quest": {
+       "complete_obj": "entrega"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_feito",
+   "label": "Você trabalhava na mina?",
+   "requires": {
+    "npc_id": [
+     "brasa_bruno"
+    ],
+    "quest": {
+     "favor_barril": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_barril": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Ele pagou. Na hora. Resmungou até o fim, mas pagou.",
+   "replies": [
+    {
+     "text": "Trabalhei. Uma vez a galeria cantou a noite toda. De manhã o chefe mandou cavar. Fui beber. Por isso tô aqui."
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_feito_osvaldo",
+   "label": "Você paga ele direito?",
+   "requires": {
+    "npc_id": [
+     "brasa_osvaldo"
+    ],
+    "quest": {
+     "favor_barril": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_barril": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "O Bruno arranjou ajudante. Agora o barril chega cheio e eu não tenho do que reclamar. Um desastre.",
+   "replies": [
+    {
+     "text": "Pago em dia! Em algum dia. Este foi um deles."
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_feito2",
+   "label": "Vai virar carroça?",
+   "requires": {
+    "npc_id": [
+     "brasa_bruno"
+    ],
+    "quest": {
+     "favor_barril": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_barril": [
+      "pronto2"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Arranjei um pau e duas rodas. Falta a terceira.",
+   "replies": [
+    {
+     "text": "Vai virar carroça ou lenha. Já não preciso gritar na rua, pelo menos."
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_magoa",
+   "label": "E o saco?",
+   "requires": {
+    "npc_id": [
+     "brasa_bruno"
+    ],
+    "quest_favor": {
+     "favor_barril": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Rolei. Metade chegou amassada. Ele pagou metade.",
+   "replies": [
+    {
+     "text": "Ficou lá. Fica até eu ter vontade de ver a cara dele."
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_magoa_grossa",
+   "label": "Foi mal.",
+   "requires": {
+    "npc_id": [
+     "brasa_bruno"
+    ],
+    "asked": [
+     "favor_barril_grosso"
+    ],
+    "quest_favor": {
+     "favor_barril": [
+      "recusou"
+     ]
+    }
+   },
+   "priority": 41,
+   "opens": true,
+   "say": "Rolei a coisa, como você disse.",
+   "replies": [
+    {
+     "text": "Foi. Sai de graça. A maçã não saiu."
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_largado",
+   "label": "Tive que ir.",
+   "requires": {
+    "npc_id": [
+     "brasa_bruno"
+    ],
+    "quest_favor": {
+     "favor_barril": [
+      "largou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Meio caminho não é caminho. Juntei maçã na ladeira.",
+   "replies": [
+    {
+     "text": "Tá. Avisa antes, outra vez."
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_magoa_osvaldo",
+   "label": "Não podia pagar inteiro?",
+   "requires": {
+    "npc_id": [
+     "brasa_osvaldo"
+    ],
+    "quest_favor": {
+     "favor_barril": [
+      "recusou",
+      "ignorou",
+      "largou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Maçã do Bruno chegou roxa. Rolada, pelo que vejo. Paguei preço de rolada.",
+   "replies": [
+    {
+     "text": "Podia. E podia vender maçã torta a preço de boa. Não posso fazer tudo."
+    }
+   ]
+  },
+  {
+   "id": "favor_barril_morto",
+   "label": "O que tem nele?",
+   "requires": {
+    "npc_id": [
+     "brasa_osvaldo"
+    ],
+    "quest_favor": {
+     "favor_barril": [
+      "perdeu"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Tem um saco do Bruno aqui no canto. Não sei a quem entrego.",
+   "replies": [
+    {
+     "text": "Não abri. Dele eu não abro. Agora não."
+    }
+   ]
+  }
+ ]
+}

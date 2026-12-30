@@ -28,7 +28,7 @@ static func _cru(player: Node2D) -> int:
 	return 0
 
 func interact(player: Node2D) -> void:
-	player.perform(self, "plant", 0.8)
+	player.perform(self, "idle", 0.8)
 
 # Um de cada vez
 func work_done(player: Node2D) -> void:

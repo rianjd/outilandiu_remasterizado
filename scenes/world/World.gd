@@ -61,6 +61,7 @@ func _setup() -> void:
 		if door:
 			extra_buildings[door.building_id] = {"id": door.building_id, "door": door.position, "use": "mine"}
 			add_child(door)
+		_faz_interiores()
 	var cenario := Cenario.new()
 	cenario.name = "Cenario"
 	add_child(cenario)
@@ -240,10 +241,57 @@ func _luzes_das_duvidas() -> void:
 			add_child(n)
 			day_night.lights.register_node(n, [[str(c.luz), Vector2.ZERO]])
 
+# Interiores desenhados (data/world/interiores.json): portas lá fora e o que fica na rua.
+# Só com a missão deles no jogo.
+func _faz_interiores() -> void:
+	var todos := JsonInterior.dados()
+	for id in todos:
+		var spec: Dictionary = todos[id]
+		if not QuestDB.all().has(str(spec.missao)):
+			continue
+		var porta: Dictionary = spec.get("porta", todos.get(str(spec.get("acima", "")), {}).get("porta", {}))
+		extra_buildings[id] = {"id": id, "door": Vector2(porta.x, porta.y), "use": spec.use, "village": spec.village, "comodos": spec}
+		for e in ([spec.porta] if spec.has("porta") else []) + spec.get("entradas", []):
+			var d := BuildingDoor.new()
+			d.building_id = id
+			d.world = self
+			d.rotulo = str(e.rotulo)
+			d.chega = str(e.get("chega", ""))
+			d.quando = e.get("when", {})
+			d.position = Vector2(e.x, e.y)
+			d.name = "Door_%s_%s" % [id, d.chega]
+			add_child(d)
+		for f in spec.get("fora", []):
+			_poe_fora(str(spec.arte), str(f.peca), Vector2(f.x, f.y))
+
+# Peça de interior que fica na rua (o trenó), ordenada pela base, com colisão da base
+func _poe_fora(arte: String, peca: String, at: Vector2) -> void:
+	var sheet := str(JSON.parse_string(FileAccess.get_file_as_string(JsonInterior.DIR + arte + ".json")).sheet)
+	for v in JSON.parse_string(FileAccess.get_file_as_string("res://" + sheet.replace(".png", ".json"))).variants:
+		if v.id != peca:
+			continue
+		var s := Sprite2D.new()
+		s.name = peca
+		s.texture = load("res://" + sheet)
+		s.centered = false
+		s.region_enabled = true
+		s.region_rect = Rect2(v.rect[0], v.rect[1], v.rect[2], v.rect[3])
+		s.offset = -Vector2(v.base[0], v.base[1])
+		s.position = at
+		var body := StaticBody2D.new()
+		var cs := CollisionShape2D.new()
+		var sh := RectangleShape2D.new()
+		sh.size = Vector2(v.foot[0], v.foot[1])
+		cs.shape = sh
+		cs.position.y = -sh.size.y / 2.0
+		body.add_child(cs)
+		s.add_child(body)
+		work_spots.add_child(s)
+
 func is_in_interior() -> bool:
 	return interior != null
 
-func enter_building(bid: String) -> void:
+func enter_building(bid: String, chega := "") -> void:
 	if interior or _entering or player.is_dead:
 		return
 	var b: Dictionary = npc_manager.buildings.get(bid, extra_buildings.get(bid, {}))
@@ -256,24 +304,58 @@ func enter_building(bid: String) -> void:
 	await get_tree().create_timer(0.15).timeout
 	await _player_door_anim(Vector2(0, -12), false)
 	await Transition.fade_out()
-	interior = MineInterior.new(b, npc_manager) if str(b.get("use", "")) == "mine" else Interior.new(b, npc_manager)
-	add_child(interior)
-	day_night.ambient_override = interior.ambient
-	day_night.indoor_night = interior.night
-	_set_world_active(false)
 	var cam := player.get_node_or_null("Camera2D") as CameraJogador
 	if cam:
 		_cam_limits = [cam.limit_left, cam.limit_top, cam.limit_right, cam.limit_bottom]
+	await _abre(b, chega)
+
+# Leva o jogador a um ponto de um interior: da rua, pela porta; de outro interior, direto
+func vai(bid: String, chega := "") -> void:
+	if interior == null:
+		await enter_building(bid, chega)
+		return
+	var b: Dictionary = extra_buildings.get(bid, {})
+	if b.is_empty() or _entering or player.is_dead:
+		return
+	_entering = true
+	await _player_door_anim(Vector2(0, -12), false)
+	await Transition.fade_out()
+	_door_return = b.door
+	remove_child(interior)     # já: ao sair ele devolve o corpo do jogador à grade, antes de o outro pegá-lo
+	interior.queue_free()
+	await _abre(b, chega)
+
+# Monta o interior (tela já escura) e põe o jogador nele
+func _abre(b: Dictionary, chega: String) -> void:
+	if b.has("comodos"):
+		interior = JsonInterior.new(b, npc_manager)
+		interior.chega = chega
+	else:
+		interior = MineInterior.new(b, npc_manager) if str(b.get("use", "")) == "mine" else Interior.new(b, npc_manager)
+	add_child(interior)
+	day_night.ambient_override = interior.ambient
+	day_night.indoor_night = interior.night
+	if streamer.is_in_group(ChunkStreamer.GROUP):
+		_set_world_active(false)
 	player.global_position = interior.entry + Vector2(0, 12)
 	_frame_room()
 	interior.comodo_changed.connect(_frame_room)
+	var cam := player.get_node_or_null("Camera2D") as CameraJogador
 	if cam:
 		cam.corta()
-	interior.exit_requested.connect(exit_building, CONNECT_ONE_SHOT)
+	interior.exit_requested.connect(_sai, CONNECT_ONE_SHOT)
 	Transition.fade_in()
 	await _player_door_anim(Vector2(0, -12), true)
 	interior.arm()
 	_entering = false
+
+# Pisou na saída: para o andar que o dado manda, senão para a rua
+func _sai() -> void:
+	var boca: Dictionary = interior.building.get("comodos", {}).get("boca", {})
+	if boca.is_empty():
+		exit_building()
+	else:
+		vai(str(boca.para), str(boca.chega))
 
 # A câmera fica no cômodo do jogador: o que cabe na tela aparece inteiro e centralizado
 func _frame_room() -> void:
@@ -295,11 +377,7 @@ func exit_building() -> void:
 	await _player_door_anim(Vector2(0, 10), false)
 	await Transition.fade_out()
 	var interior_bid := str(interior.building.get("id", ""))
-	interior.queue_free()
-	interior = null
-	day_night.ambient_override = Color(0, 0, 0, 0)
-	day_night.indoor_night = Color(0, 0, 0, 0)
-	_set_world_active(true)
+	larga_interior()
 	var cam := player.get_node_or_null("Camera2D") as CameraJogador
 	if cam and _cam_limits.size() == 4:
 		cam.limit_left = _cam_limits[0]
@@ -315,6 +393,16 @@ func exit_building() -> void:
 	Transition.fade_in()
 	await _player_door_anim(Vector2(0, 12), true)
 	_entering = false
+
+# Desfaz o interior e acorda o mundo (saindo pela porta, ou quem morreu lá dentro)
+func larga_interior() -> void:
+	if interior == null:
+		return
+	interior.queue_free()
+	interior = null
+	day_night.ambient_override = Color(0, 0, 0, 0)
+	day_night.indoor_night = Color(0, 0, 0, 0)
+	_set_world_active(true)
 
 # Anda `move` em DOOR_ANIM segundos, sumindo (appear=false) ou aparecendo.
 # O jogador fica sem controle durante a animação.

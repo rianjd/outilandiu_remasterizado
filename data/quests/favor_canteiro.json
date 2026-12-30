@@ -1,0 +1,551 @@
+{
+ "id": "favor_canteiro",
+ "tipo": "checklist",
+ "title": "O canteiro do Tomé",
+ "summary": "Tomé travou as costas com o trigo por plantar.",
+ "actors": {
+  "dono": {
+   "npc": "brasa_tome"
+  }
+ },
+ "chegada": {
+  "como": "corre",
+  "vila": "brasa",
+  "horas": [
+   7,
+   17
+  ],
+  "chama": [
+   "Ô! Você aí, que ainda dobra!",
+   "Sai, praga preta! Ô, você! Chega aqui!",
+   "Corvo dos infernos! Você! Tem costas boas?"
+  ],
+  "desiste": [
+   "Deixa. Planto metade, o corvo agradece.",
+   "Vai, vai. Metade é melhor que nada."
+  ]
+ },
+ "volta": {
+  "dias": 3,
+  "start_node": "nabo",
+  "chegada": {
+   "chama": [
+    "Ô, costas boas! Voltou na hora!",
+    "Sai, praga! Ei, você de novo!"
+   ]
+  }
+ },
+ "places": {
+  "canteiro": {
+   "at": "brasa",
+   "off": [
+    -150,
+    760
+   ]
+  }
+ },
+ "start_node": "plantar",
+ "nodes": {
+  "plantar": {
+   "title": "O canteiro do Tomé",
+   "text": "Tomé não se abaixa e a época está passando. Ficou de eu pôr seis de trigo na terra dele.",
+   "on_enter": {
+    "hint": "Canteiro do Tomé, ao sul da vila: seis de trigo na terra arada.",
+    "give": {
+     "SEED_TRIGO": 6
+    }
+   },
+   "objectives": [
+    {
+     "id": "planta",
+     "type": "plant",
+     "crop": "trigo",
+     "qty": 6,
+     "where": {
+      "place": "canteiro",
+      "radius": 400
+     },
+     "text": "Trigo na terra do Tomé"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "A terra arada é ao sul da vila. Seis covas de trigo e os corvos que briguem comigo.",
+     "onde": [
+      {
+       "place": "canteiro"
+      }
+     ]
+    }
+   ]
+  },
+  "nabo": {
+   "title": "O canteiro do Tomé",
+   "text": "Desta vez é nabo. Quatro, na mesma terra.",
+   "on_enter": {
+    "hint": "Canteiro do Tomé: quatro de nabo na terra arada.",
+    "give": {
+     "SEED_NABO": 4
+    }
+   },
+   "objectives": [
+    {
+     "id": "planta2",
+     "type": "plant",
+     "crop": "nabo",
+     "qty": 4,
+     "where": {
+      "place": "canteiro",
+      "radius": 400
+     },
+     "text": "Nabo na terra do Tomé"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto2"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Nabo agora. Mesma terra, ao sul da vila.",
+     "onde": [
+      {
+       "place": "canteiro"
+      }
+     ]
+    }
+   ]
+  },
+  "pronto": {
+   "end": "success",
+   "title": "O canteiro do Tomé",
+   "text": "O trigo está na terra. Tomé me deu sementes de nabo.",
+   "rewards": {
+    "give": {
+     "SEED_NABO": 4
+    },
+    "xp": 10,
+    "ensina": "semente"
+   }
+  },
+  "pronto2": {
+   "end": "success",
+   "title": "O canteiro do Tomé",
+   "text": "O nabo está na terra também.",
+   "rewards": {
+    "money": 8,
+    "give": {
+     "NABO": 2
+    },
+    "xp": 8
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "favor_canteiro_sim",
+   "label": "Me dá a semente.",
+   "requires": {
+    "quest_aberto": "favor_canteiro",
+    "quest_actor": {
+     "favor_canteiro": "dono"
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_canteiro": 2
+      }
+     },
+     "text": "Quatro de nabo, toma. Fundo de um dedo, não precisa enterrar defunto.",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Toma, seis de trigo. Terra já arada, é só enfiar e cobrir. Sul da vila.",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_nao",
+   "label": "Hoje não posso, Tomé.",
+   "requires": {
+    "quest_aberto": "favor_canteiro",
+    "quest_actor": {
+     "favor_canteiro": "dono"
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_canteiro": 2
+      }
+     },
+     "text": "Sem pressa. Os corvos fazem companhia.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Tá certo. Vai com Deus e com as suas costas, aproveita enquanto tem.",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_grosso",
+   "label": "Planta você.",
+   "requires": {
+    "quest_aberto": "favor_canteiro",
+    "quest_actor": {
+     "favor_canteiro": "dono"
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_canteiro": 2
+      }
+     },
+     "text": "Ah, voltou com a mesma delicadeza.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    },
+    {
+     "text": "Planto. De joelho, chorando. Boa tarde pra você também.",
+     "effects": {
+      "trust": -1,
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_mais",
+   "label": "O que foi nas costas?",
+   "requires": {
+    "quest_aberto": "favor_canteiro",
+    "quest_actor": {
+     "favor_canteiro": "dono"
+    }
+   },
+   "priority": 92,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "quest_vez": {
+       "favor_canteiro": 2
+      }
+     },
+     "text": "Melhorou. Aí fui provar que melhorou.",
+     "next": [
+      "favor_canteiro_mais0",
+      "favor_canteiro_mais1"
+     ]
+    },
+    {
+     "text": "Fui levantar um saco que eu levantava com vinte anos. Esqueci de avisar as costas.",
+     "next": [
+      "favor_canteiro_mais0",
+      "favor_canteiro_mais1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_mais0",
+   "label": "E se não plantar?",
+   "requires": {
+    "quest_aberto": "favor_canteiro",
+    "quest_actor": {
+     "favor_canteiro": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Passou do tempo, não nasce. Sem colheita eu como a semente. Aí no ano que vem como o quê?"
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_mais1",
+   "label": "Não tem quem ajude?",
+   "requires": {
+    "quest_aberto": "favor_canteiro",
+    "quest_actor": {
+     "favor_canteiro": "dono"
+    }
+   },
+   "priority": 91,
+   "repeatable": true,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "A Lia vem quando pode. O Doran ajuda contando: um, dois, falta trigo."
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_feito",
+   "label": "E o meu canteiro?",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "favor_canteiro": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_canteiro": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Olha lá. Tem broto. Os corvos já descobriram também.",
+   "next": [
+    "favor_canteiro_obrig",
+    "favor_canteiro_nada"
+   ],
+   "replies": [
+    {
+     "text": "Guardei um quadrado pra você. Não é escritura, hein. É só que eu não planto ali."
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_obrig",
+   "label": "Fico com o quadrado.",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ]
+   },
+   "priority": 39,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Então apareça na colheita. Quadrado abandonado vira do corvo.",
+     "effects": {
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_nada",
+   "label": "Não precisava.",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ]
+   },
+   "priority": 38,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Precisava. Favor sem troco me dá coceira."
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_feito2",
+   "label": "Vai dar conta agora?",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "favor_canteiro": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_canteiro": [
+      "pronto2"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Nabo pegou. Eu já me abaixo. Devagar e xingando, mas abaixo.",
+   "replies": [
+    {
+     "text": "Dou. Vira costume: eu planto, reclamo, e a terra finge que não ouve."
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_visto",
+   "label": "Ele é sempre assim?",
+   "requires": {
+    "npc_id": [
+     "brasa_villager_lia"
+    ],
+    "quest": {
+     "favor_canteiro": [
+      "done"
+     ]
+    },
+    "quest_ending": {
+     "favor_canteiro": [
+      "pronto"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Foi você que plantou pro Tomé? Ele tá contando como se tivesse sido ideia dele.",
+   "replies": [
+    {
+     "text": "Sempre. Mas guardou um quadrado pra você, e ele não guarda nem a vez na fila."
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_magoa",
+   "label": "As costas melhoraram?",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest_favor": {
+     "favor_canteiro": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Plantei metade. O resto ficou pros corvos, que não recusaram.",
+   "replies": [
+    {
+     "text": "Pioraram o bastante. Mas passa. A fome que vem é meia também."
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_magoa_grossa",
+   "label": "Falei de mau jeito.",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "asked": [
+     "favor_canteiro_grosso"
+    ],
+    "quest_favor": {
+     "favor_canteiro": [
+      "recusou"
+     ]
+    }
+   },
+   "priority": 41,
+   "opens": true,
+   "say": "Plantei eu, como você mandou. De joelho.",
+   "replies": [
+    {
+     "text": "Falou. Joelho também esquece, só demora."
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_magoa_vista",
+   "label": "Ele está bem?",
+   "requires": {
+    "npc_id": [
+     "brasa_villager_lia"
+    ],
+    "quest_favor": {
+     "favor_canteiro": [
+      "recusou",
+      "ignorou"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "Achei o Tomé de quatro no canteiro. Plantou metade e disse que era de propósito.",
+   "replies": [
+    {
+     "text": "Está comendo menos e dizendo que é regime."
+    }
+   ]
+  },
+  {
+   "id": "favor_canteiro_morto",
+   "label": "E o trigo?",
+   "requires": {
+    "npc_id": [
+     "brasa_villager_lia"
+    ],
+    "quest_favor": {
+     "favor_canteiro": [
+      "perdeu"
+     ]
+    }
+   },
+   "priority": 40,
+   "opens": true,
+   "say": "O canteiro do Tomé ficou pela metade. Ninguém teve coragem de mexer.",
+   "replies": [
+    {
+     "text": "Vai nascer sozinho até onde ele chegou. Depois é mato."
+    }
+   ]
+  }
+ ]
+}

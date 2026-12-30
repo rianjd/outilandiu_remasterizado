@@ -103,8 +103,8 @@ static func from_world(ev: Dictionary) -> void:
 	var d: Dictionary = ev.get("data", {})
 	if t in ["npc_hurt", "world_event"] or str(d.get("by", "")) in ["guard", "outra_vida", "bicho"]:
 		return
-	if t == "visit":
-		return      # o ActivityLogger já registra a chegada ("enter_place")
+	if t in ["visit", "favor"]:
+		return      # já registrados por quem fez: ActivityLogger ("enter_place") e Favores
 	add(t, d)
 
 # ─── Texto ───────────────────────────────────────────────────────────────────

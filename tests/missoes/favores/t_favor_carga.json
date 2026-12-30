@@ -1,0 +1,115 @@
+{
+ "id": "t_favor_carga",
+ "tipo": "favor",
+ "actors": {
+  "dono": {
+   "npc": "brasa_bruno"
+  },
+  "outro": {
+   "npc": "brasa_osvaldo"
+  }
+ },
+ "chegada": {
+  "como": "carga",
+  "vila": "brasa",
+  "ate": {
+   "ator": "outro"
+  },
+  "peca": [
+   "rua_brasa",
+   "barril_macas"
+  ],
+  "falas": {
+   "pede": [
+    "teste: pega"
+   ]
+  }
+ },
+ "start_node": "levar",
+ "nodes": {
+  "levar": {
+   "title": "teste",
+   "text": "teste",
+   "on_enter": {
+    "hint": "teste: até a banca"
+   },
+   "objectives": [
+    {
+     "id": "leva",
+     "type": "event",
+     "event": "carregou",
+     "actor": "dono",
+     "match": {
+      "como": "chegou"
+     },
+     "text": "teste: levar"
+    }
+   ],
+   "next": [
+    {
+     "to": "pronto"
+    }
+   ]
+  },
+  "pronto": {
+   "end": "success",
+   "title": "teste",
+   "text": "teste",
+   "rewards": {
+    "money": 5,
+    "ensina": "usar_item"
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_t_favor_carga_sim",
+   "label": "teste: aceito",
+   "requires": {
+    "quest_aberto": "t_favor_carga",
+    "quest_actor": {
+     "t_favor_carga": "dono"
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "teste",
+     "effects": {
+      "quest": {
+       "start": true,
+       "bind": "dono"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_t_favor_carga_nao",
+   "label": "teste: agora não",
+   "requires": {
+    "quest_aberto": "t_favor_carga",
+    "quest_actor": {
+     "t_favor_carga": "dono"
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "teste",
+     "effects": {
+      "quest": {
+       "recusa": true
+      },
+      "end": true
+     }
+    }
+   ]
+  }
+ ],
+ "title": "t_favor_carga",
+ "summary": "teste"
+}

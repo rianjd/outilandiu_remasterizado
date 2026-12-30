@@ -78,7 +78,7 @@ ACOES = {a["id"] for a in ARQ["data/dialogue/actions.json"].get("actions", [])}
 OFICIOS = set(ROTINAS) | {"leader", "seer"}         # estes dois têm rotina no código (NpcRoutine)
 _missoes = [q for f, d in ARQ.items() if f.startswith("data/quests/") and "/_" not in f for q in d.get("quests", [d]) if "id" in q]
 # as só de teste (tests/missoes/): o cenário e os visitantes de Forte Rubro ainda citam uma delas
-_missoes += [q for f in sorted(glob.glob(ROOT + "/tests/missoes/*.json")) for d in [le(f)] for q in d.get("quests", [d])]
+_missoes += [q for f in sorted(glob.glob(ROOT + "/tests/missoes/**/*.json", recursive=True)) for d in [le(f)] for q in d.get("quests", [d])]
 TIPOS_MISSAO = ARQ["data/ui/diario.json"]["tipos"]
 MISSOES = {q["id"]: q for q in _missoes}
 _gente = [n for f, d in ARQ.items() if f.startswith("data/npcs/") for n in d.get("npcs", [])]
@@ -97,12 +97,12 @@ def um_de(v, validos, tipo, onde):
 
 NOTA = {"version", "description", "count", "schema"}         # explicam o arquivo; nada depende delas
 # campos cujos filhos são ids (npc, missão, vila...) e não nomes de campo
-MAPAS = {"nodes", "actors", "vars", "places", "convos", "quest", "quest_node", "quest_not_node", "quest_actor", "quest_ending", "quest_visited", "quest_obj",
+MAPAS = {"nodes", "passos", "actors", "vars", "places", "convos", "quest", "quest_node", "quest_not_node", "quest_actor", "quest_ending", "quest_visited", "quest_obj",
          "quest_not_obj", "quest_var_min", "quest_var_max", "give", "take", "world_flag", "not_world_flag", "flag_dias_min", "not_flag_dias_min", "flag", "not_flag", "relation", "trust",
          "match", "player_has", "knows_event_min", "knows_event_max", "var_min", "var_max", "add_var", "set_var", "set", "add",
          "fatos", "volta", "rede", "lacos", "routines", "biomas", "tipos", "dentro", "simples", "lembrancas", "geral", "notas", "pontes", "convites", "padrao", "pedido", "equip",
          "descoberta", "conhecimento", "conexao", "curiosidade", "donos",
-         "especies", "nomes", "varia", "pessoas", "criaturas", "limites", "peso", "passo", "pancada",
+         "quest_vez", "not_quest_vez", "quest_favor", "especies", "nomes", "varia", "pessoas", "criaturas", "limites", "peso", "passo", "pancada",
          "efeitos", "quando", "chaves", "temperamentos", "povos", "tons", "acontecimentos", "lados", "aliases"}
 TIPOS = {  # nome do campo -> tipos aceitos, em qualquer arquivo
     "id": (str,), "x": (int, float), "y": (int, float), "radius": (int, float), "qty": (int,), "text": (str, list), "label": (str, list), "title": (str,),
@@ -239,7 +239,10 @@ SO_MISSAO = {"quest", "quest_node", "quest_not_node", "quest_ending", "quest_vis
 
 
 def item(v, onde):
-    if str(v).upper() not in ITENS and not (str(v).isdigit() and int(v) in NUM_ITENS):
+    v, _, var = str(v).partition(":")        # "LEATHER:perfeita": item e variação
+    if var and var not in {t["id"] for t in ARQ["data/world/variacoes.json"]["tipos"]}:
+        acha("variação que não existe", onde, var)
+    if v.upper() not in ITENS and not (v.isdigit() and int(v) in NUM_ITENS):
         acha("item que não existe", onde, v)
 
 
@@ -269,7 +272,7 @@ def condicoes():
         elif isinstance(o, dict):
             aqui = "%s %s" % (onde.split(" ")[0], o["id"]) if isinstance(o.get("id"), str) else onde
             for k, v in o.items():
-                if k in ("when", "requires", "conditions") and isinstance(v, dict) or k == "tags" and isinstance(v, dict) and "bank_" in onde:
+                if k in ("when", "requires", "conditions", "fica") and isinstance(v, dict) or k == "tags" and isinstance(v, dict) and "bank_" in onde:
                     cond(v, aqui)
                 elif k == "actions" and isinstance(v, list) and "actions.json" not in onde:
                     um_de([x for x in v if x not in ACOES], NO_CODIGO, "ação que não existe", aqui)
@@ -371,6 +374,8 @@ def missoes():
             for k, validos, tipo in (("npc", set(GENTE) | LIDERES | visitas, "NPC"), ("role", OFICIOS, "papel"), ("village", VILAS, "vila"), ("species", RACAS, "espécie")):
                 if k in m:
                     um_de(m[k], validos, tipo + " que não existe", "%s ator %s" % (qid, a))
+        for nid in q.get("passos", {}).values():
+            no(nid, "passos")
         no(q.get("start_node"), "start_node")
         no(q.get("fail_node"), "fail_node")
         for nid, n in nos.items():

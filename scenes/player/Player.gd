@@ -143,8 +143,8 @@ func _ready() -> void:
 	position     = Vector2(GameData.player_x, GameData.player_y)
 	spawn_position = position
 
+	_setup_water()       # antes do corpo: as cores dele vão no mesmo material
 	_setup_sprite()
-	_setup_water()
 	add_to_group("player")
 	_ensure_interact_action()
 
@@ -706,6 +706,8 @@ func die() -> void:
 	get_tree().call_group("hud", "show_message", "Você morreu...", 2.5)
 
 	await get_tree().create_timer(3.0).timeout
+	if get_parent().has_method("larga_interior"):
+		get_parent().larga_interior()
 	position = spawn_position
 	if is_instance_valid(_caido):
 		_caido.queue_free()
@@ -1342,7 +1344,7 @@ func think(text: String) -> void:
 	PlayerLog.add("thought", {"text": text})
 
 # Ação genérica (interagir de missão: fechar, subir, cavar...): toca a animação
-# pedida (cai em "plant" se a folha não tiver) e chama target.work_done(self)
+# pedida (fica parado se a folha não tiver; plantar é só em plant()) e chama target.work_done(self)
 func perform(target: Node2D, anim: String, secs: float = 0.8) -> void:
 	if is_attacking or is_dead:
 		return
@@ -1350,7 +1352,7 @@ func perform(target: Node2D, anim: String, secs: float = 0.8) -> void:
 	_face(target.position)
 	var a := _anim(anim)
 	if sprite.sprite_frames == null or not sprite.sprite_frames.has_animation(a):
-		a = _anim("plant")
+		a = _anim("idle")
 	_play_anim(a, true)
 	await get_tree().create_timer(maxf(secs, 0.1)).timeout
 	if is_instance_valid(target):

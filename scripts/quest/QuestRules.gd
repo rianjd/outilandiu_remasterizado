@@ -34,6 +34,12 @@ static func check_key(key: String, want, env: Dictionary):
 			return _each(want, func(qid, v): return node_hours(qid) >= float(v))
 		"quest_node_hours_max":
 			return _each(want, func(qid, v): return node_hours(qid) <= float(v))
+		"quest_aberto":   # "id": o favor que está chamando agora (Favores)
+			return _in(Favores.aberto, want)
+		"quest_vez":      # {"favor": 2}: quantas vezes o favor já chegou
+			return _each(want, func(qid, v): return Favores.vez(qid) == int(v))
+		"quest_favor":    # {"favor": ["recusou", "ignorou"]}: como acabou o último pedido
+			return _each(want, func(qid, v): return _in(str(Favores.feito(qid).get("fim", "")), v))
 		# formas curtas, dentro da própria missão
 		"var_min":
 			return _each(want, func(k, v): return _var(str(env.get("_qid", "")) + "." + str(k)) >= float(v))

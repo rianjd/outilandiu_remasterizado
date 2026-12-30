@@ -1,0 +1,293 @@
+{
+ "id": "amanda_ajoelhada",
+ "cell": [
+  80,
+  78
+ ],
+ "anchor": [
+  40,
+  61
+ ],
+ "anims": {
+  "chora_down": {
+   "row": 0,
+   "frames": 10,
+   "fps": 6,
+   "loop": true,
+   "times": [
+    1.4,
+    0.7,
+    0.7,
+    0.7,
+    1.0,
+    1.3,
+    1.0,
+    1.0,
+    1.0,
+    1.4
+   ]
+  },
+  "chora_down_left": {
+   "row": 1,
+   "frames": 10,
+   "fps": 6,
+   "loop": true,
+   "times": [
+    1.4,
+    0.7,
+    0.7,
+    0.7,
+    1.0,
+    1.3,
+    1.0,
+    1.0,
+    1.0,
+    1.4
+   ]
+  },
+  "chora_left": {
+   "row": 2,
+   "frames": 10,
+   "fps": 6,
+   "loop": true,
+   "times": [
+    1.4,
+    0.7,
+    0.7,
+    0.7,
+    1.0,
+    1.3,
+    1.0,
+    1.0,
+    1.0,
+    1.4
+   ]
+  },
+  "chora_up_left": {
+   "row": 3,
+   "frames": 10,
+   "fps": 6,
+   "loop": true,
+   "times": [
+    1.4,
+    0.7,
+    0.7,
+    0.7,
+    1.0,
+    1.3,
+    1.0,
+    1.0,
+    1.0,
+    1.4
+   ]
+  },
+  "chora_up": {
+   "row": 4,
+   "frames": 10,
+   "fps": 6,
+   "loop": true,
+   "times": [
+    1.4,
+    0.7,
+    0.7,
+    0.7,
+    1.0,
+    1.3,
+    1.0,
+    1.0,
+    1.0,
+    1.4
+   ]
+  },
+  "chora_up_right": {
+   "row": 5,
+   "frames": 10,
+   "fps": 6,
+   "loop": true,
+   "times": [
+    1.4,
+    0.7,
+    0.7,
+    0.7,
+    1.0,
+    1.3,
+    1.0,
+    1.0,
+    1.0,
+    1.4
+   ]
+  },
+  "chora_right": {
+   "row": 6,
+   "frames": 10,
+   "fps": 6,
+   "loop": true,
+   "times": [
+    1.4,
+    0.7,
+    0.7,
+    0.7,
+    1.0,
+    1.3,
+    1.0,
+    1.0,
+    1.0,
+    1.4
+   ]
+  },
+  "chora_down_right": {
+   "row": 7,
+   "frames": 10,
+   "fps": 6,
+   "loop": true,
+   "times": [
+    1.4,
+    0.7,
+    0.7,
+    0.7,
+    1.0,
+    1.3,
+    1.0,
+    1.0,
+    1.0,
+    1.4
+   ]
+  },
+  "levanta_down": {
+   "row": 8,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "times": [
+    1.2,
+    1.2,
+    1.6,
+    1.2,
+    1.0,
+    0.9,
+    1.0,
+    1.0
+   ]
+  },
+  "levanta_down_left": {
+   "row": 9,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "times": [
+    1.2,
+    1.2,
+    1.6,
+    1.2,
+    1.0,
+    0.9,
+    1.0,
+    1.0
+   ]
+  },
+  "levanta_left": {
+   "row": 10,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "times": [
+    1.2,
+    1.2,
+    1.6,
+    1.2,
+    1.0,
+    0.9,
+    1.0,
+    1.0
+   ]
+  },
+  "levanta_up_left": {
+   "row": 11,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "times": [
+    1.2,
+    1.2,
+    1.6,
+    1.2,
+    1.0,
+    0.9,
+    1.0,
+    1.0
+   ]
+  },
+  "levanta_up": {
+   "row": 12,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "times": [
+    1.2,
+    1.2,
+    1.6,
+    1.2,
+    1.0,
+    0.9,
+    1.0,
+    1.0
+   ]
+  },
+  "levanta_up_right": {
+   "row": 13,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "times": [
+    1.2,
+    1.2,
+    1.6,
+    1.2,
+    1.0,
+    0.9,
+    1.0,
+    1.0
+   ]
+  },
+  "levanta_right": {
+   "row": 14,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "times": [
+    1.2,
+    1.2,
+    1.6,
+    1.2,
+    1.0,
+    0.9,
+    1.0,
+    1.0
+   ]
+  },
+  "levanta_down_right": {
+   "row": 15,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "times": [
+    1.2,
+    1.2,
+    1.6,
+    1.2,
+    1.0,
+    0.9,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "generated_by": "tools/sprites/amanda_gente.py",
+ "species": "mage",
+ "stage": 1,
+ "kind": "body",
+ "com": [
+  "hair_longo",
+  "xale_vermelho"
+ ]
+}

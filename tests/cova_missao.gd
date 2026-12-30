@@ -498,7 +498,7 @@ func _recarrega() -> void:
 # guardada, e a nova só começa se a pedra ainda estiver por resolver
 func _save_antigo() -> void:
 	const VELHA := "pedra_em_branco"
-	QuestDB.reload_all(false)
+	QuestDB.reload_all(true)
 	for caso in [["active", false], ["done", false], ["done", true]]:
 		await _comeca()
 		GameData.quests.clear()

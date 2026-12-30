@@ -1,6 +1,10 @@
 {
   "_": "Partes dos testes. cena = tests/<cena>.tscn; arg = argumento depois do --; pico_mb = pico de memória medido (tools/testes.py atualiza). Smoke: soma das partes = o inteiro (sem --parte). Fora da lista por não serem teste sem janela: Gente (exportador, pede ARQ), DayNight e Ambient (fotos, pedem janela), SaveAntigo (pede uma pasta com saves antigos).",
   "partes": {
+    "favores": {
+      "cena": "Favores",
+      "pico_mb": 3500
+    },
     "mochila": {
       "cena": "MochilaRegras",
       "pico_mb": 3500
@@ -108,11 +112,31 @@
     "regras": "Regras",
     "mina": "MinaProva",
     "rubro": "RubroMissao",
+    "amanda": "AmandaMissao",
     "cova": "CovaMissao",
     "chamada": "ChamadaRegras",
     "curiosidade": "CuriosidadeProva"
   },
   "ligacoes": {
+    "scripts/quest/Favores.gd": [
+      "favores",
+      "smoke-missoes"
+    ],
+    "data/world/favores.json": [
+      "favores",
+      "dados"
+    ],
+    "tests/favores.gd": [
+      "favores"
+    ],
+    "tests/missoes/favores/": [
+      "favores",
+      "dados"
+    ],
+    "scenes/world/Carga.gd": [
+      "favores",
+      "smoke-povos"
+    ],
     "scenes/effects/EterMao.gd": [
       "mina"
     ],
@@ -249,6 +273,19 @@
     ],
     "tests/curiosidade_prova.gd": [
       "curiosidade"
+    ],
+    "tests/amanda_missao.gd": [
+      "amanda"
+    ],
+    "data/world/interiores.json": [
+   "amanda"
+  ],
+  "scenes/interior/JsonInterior.gd": [
+   "amanda"
+  ],
+  "data/quests/casa_amanda.json": [
+      "amanda",
+      "dados"
     ],
     "tests/rubro_missao.gd": [
       "rubro"

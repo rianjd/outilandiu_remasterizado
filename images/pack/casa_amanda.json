@@ -1,0 +1,52 @@
+{
+ "res": 1,
+ "sheet": "casa_amanda.png",
+ "night": "casa_amanda_night.png",
+ "variants": [
+  {
+   "id": "casa_torta",
+   "width": 281,
+   "rect": [
+    0,
+    0,
+    281,
+    388
+   ],
+   "base": [
+    134,
+    374
+   ],
+   "foot": [
+    224,
+    46
+   ],
+   "door": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "lamp",
+     [
+      -49,
+      -25
+     ]
+    ],
+    [
+     "lamp",
+     [
+      -40,
+      -200
+     ]
+    ],
+    [
+     "lamp",
+     [
+      64,
+      -118
+     ]
+    ]
+   ]
+  }
+ ]
+}

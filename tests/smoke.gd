@@ -572,6 +572,9 @@ func _check_nav(world: Node, player: Player) -> void:
 			bods[i].queue_free()
 
 func _run() -> void:
+	if _quer("corpos"):                    # pele que não é a da folha: tem de entrar no mundo já pintada
+		GameData.player_look = Aparencia.natural(GameData.player_species)
+		GameData.player_look.pele = Aparencia.tracos(GameData.player_species).pele.opcoes[-1][0]
 	var world: Node2D = load("res://scenes/world/World.tscn").instantiate()
 	get_tree().root.add_child.call_deferred(world)
 	for i in 5:
@@ -579,6 +582,9 @@ func _run() -> void:
 
 	var player: Player = world.get_node("Player")
 	if _quer("corpos"):
+		var trocas := Aparencia.tabela(player.species, GameData.player_look).size()
+		_check("aparência: o jogador entra no mundo com as cores escolhidas",
+			trocas > 0 and (player.sprite.material as ShaderMaterial).get_shader_parameter("cores") == trocas, trocas)
 		_check_nascimentos()
 		_check_sprites()
 		_check_gear(player)
@@ -1017,7 +1023,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 	# portas e interior: entra pela porta, sala comum, sai pela soleira
 	for i in 3:
 		await get_tree().process_frame
-	var all_doors := world.get_children().filter(func(c): return c is BuildingDoor and c.use != "mine")
+	var all_doors := world.get_children().filter(func(c): return c is BuildingDoor and mgr.buildings.has(c.building_id))     # só as das casas das vilas
 	# o resto testa em Brasa
 	var doors := all_doors.filter(func(c): return mgr.buildings[c.building_id].village == "brasa")
 	var mine_doors := world.get_children().filter(func(c): return c is BuildingDoor and c.use == "mine")

@@ -43,7 +43,7 @@
     "olhos": {
      "nome": "Olhos",
      "de": [["221e2c"]],
-     "opcoes": [["preto", "Pretos", "221e2c"], ["castanho", "Castanhos", "6a3c22"], ["verde", "Verdes", "2e7a42"], ["azul", "Azuis", "2a62a4"], ["cinza", "Cinza", "66727e"], ["ambar", "Âmbar", "b87e22"]]
+     "opcoes": [["preto", "Pretos", "221e2c"], ["castanho", "Castanhos", "6a3c22"], ["avela", "Castanho-esverdeados", "6c5c2a"], ["verde", "Verdes", "2e7a42"], ["azul", "Azuis", "2a62a4"], ["cinza", "Cinza", "66727e"], ["ambar", "Âmbar", "b87e22"]]
     },
     "cor_cabelo": {
      "nome": "Cor do cabelo",
@@ -116,7 +116,7 @@
     "olhos": {
      "nome": "Olhos",
      "de": [["221e2c"]],
-     "opcoes": [["preto", "Pretos", "221e2c"], ["castanho", "Castanhos", "6a3c22"], ["verde", "Verdes", "2e7a42"], ["azul", "Azuis", "2a62a4"], ["cinza", "Cinza", "66727e"], ["ambar", "Âmbar", "b87e22"]]
+     "opcoes": [["preto", "Pretos", "221e2c"], ["castanho", "Castanhos", "6a3c22"], ["avela", "Castanho-esverdeados", "6c5c2a"], ["verde", "Verdes", "2e7a42"], ["azul", "Azuis", "2a62a4"], ["cinza", "Cinza", "66727e"], ["ambar", "Âmbar", "b87e22"]]
     },
     "cor_cabelo": {
      "nome": "Cor do cabelo",

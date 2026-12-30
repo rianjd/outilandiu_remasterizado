@@ -4,7 +4,7 @@ extends CanvasLayer
 # Grava no PlayerLog "aviso_tecla" (mostrou) e "ensinou" (usou). Não é notícia.
 
 const DADOS := "res://data/ui/teclas.json"
-const CONSTANTES := {"diario": QuestJournal.KEY, "mapa": WorldMap.KEY, "mochila": EquipmentPanel.KEY}
+const CONSTANTES := {"diario": QuestJournal.KEY, "mapa": WorldMap.KEY, "mochila": EquipmentPanel.KEY, "semente": KEY_T}
 
 var dados: Dictionary
 var atual: Dictionary = {}     # aviso na fila da tela ({} = nenhum)
@@ -26,6 +26,7 @@ var _gatilhos := {
 	"equipavel": func(): return SpeciesConfig.can_equip(_player.species) and _player.inventory.keys().any(
 		func(i): return ItemConfig.slot_of(ItemConfig.tipo(i)) != "" and ItemConfig.can_equip(ItemConfig.tipo(i), _player.species) \
 			and _player.item_count(ItemConfig.chave(i)) > 0 and not ItemConfig.chave(i) in _player.equip.values()),
+	"premio": func(): return false,       # só quando uma recompensa pede
 	"inimigo": func(): return _inimigo(),
 	"ferida_pocao": func(): return _player.health < _player.max_health and _player.health_potions > 0,
 	"ferida_comida": func(): return _player.health < _player.max_health and _player.comida() != 0 and _player.hungry_percentage < 100.0,
@@ -36,6 +37,7 @@ var _gatilhos := {
 func setup(world: Node, player: Player) -> void:
 	_world = world
 	_player = player
+	add_to_group("aviso_teclas")
 	process_mode = Node.PROCESS_MODE_ALWAYS    # o diário pausa o jogo e a tecla tem de contar
 	dados = JSON.parse_string(FileAccess.get_file_as_string(DADOS))
 	dados.avisos.sort_custom(func(a, b): return a.ordem < b.ordem)
@@ -55,6 +57,23 @@ func setup(world: Node, player: Player) -> void:
 func ensinado(a: Dictionary) -> bool:
 	return PlayerLog.has_tag("ensinou:" + a.id) or GameData.player_level >= int(dados.nivel_veterano) \
 		or a.ja_fez.any(func(k): return PlayerLog.count(k) > 0)
+
+# Recompensa que ensina: o aviso entra na frente, uma vez só, mesmo sem o gatilho dele
+func premio(id: String) -> void:
+	var fila: Array = GameData.world_flags.get_or_add("premios", [])
+	if not id in fila and not PlayerLog.has_tag("aviso_tecla:premio_" + id):
+		fila.append(id)
+
+func _premio() -> bool:
+	var fila: Array = GameData.world_flags.get("premios", [])
+	while not fila.is_empty():
+		var id := str(fila.pop_front())
+		var l: Array = dados.avisos.filter(func(a): return a.id == id)
+		if not l.is_empty() and not ensinado(l[0]):
+			PlayerLog.add("aviso_tecla", {"ref": "premio_" + id})
+			_mostra(l[0])
+			return true
+	return false
 
 # Teclas e botões do aviso, como o jogo os usa agora
 func teclas(a: Dictionary) -> Array:
@@ -112,6 +131,8 @@ func _process(delta: float) -> void:
 		atual = {}
 
 func _proximo(luta: bool) -> void:
+	if not luta and _premio():
+		return
 	for a in dados.avisos:
 		if not _gatilhos[a.gatilho].call():
 			_feitos.erase(a.id)      # deixou de valer: a próxima vez é outra ocasião

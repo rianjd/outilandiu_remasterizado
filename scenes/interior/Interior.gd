@@ -318,7 +318,15 @@ func _process(delta: float) -> void:
 	_check -= delta
 	if _check <= 0.0:
 		_check = 1.0
-		for id in manager.building_inside(str(building.get("id", ""))):
+		var bid := str(building.get("id", ""))
+		for id in _convidados.keys():       # quem deixou de ser convidado daqui some
+			var n = _people.get(id)
+			if not manager.is_room_guest(id, bid) and not (manager.dialogue and manager.dialogue.is_open() and manager.dialogue.get("npc") == n):
+				if is_instance_valid(n):
+					n.queue_free()
+				_people.erase(id)
+				_convidados.erase(id)
+		for id in manager.building_inside(bid):
 			if not _people.has(id) or not is_instance_valid(_people[id]):
 				_spawn(id, true)
 	# foco (nome em cima, quem fala) = o mais perto do jogador
@@ -345,7 +353,16 @@ func _spawn(id: String, from_door: bool) -> void:
 	n.name = "Room_" + id
 	_people_root.add_child(n)
 	_people[id] = n
+	var g: Dictionary = manager.guest_spots.get(id, {})
+	if not g.is_empty():       # convidado com lugar marcado: o ponto é só dele
+		_convidados[id] = true
+		var off: Array = g.get("off", [0, 0])
+		spots.erase("@" + id)
+		add_spot("@" + id, spot_pos(str(g.spot)) - position + Vector2(off[0], off[1]), str(g.get("dir", "down")))
+		from_door = false
 	n.enter_room(self, from_door)
+
+var _convidados := {}
 
 func people() -> Array:
 	return _people.values().filter(func(n): return is_instance_valid(n))
@@ -410,6 +427,56 @@ func _box(body: StaticBody2D, r: Rect2) -> void:
 	cs.shape = shape
 	cs.position = r.position + r.size / 2.0
 	body.add_child(cs)
+
+# Peças comuns dos interiores desenhados (mina, JsonInterior)
+const BLOCK := 256          # o chão vai em blocos: cada desenho aceita no máximo 15 luzes
+
+func _fundo(cor: Color) -> void:
+	var bg := ColorRect.new()
+	bg.color = cor
+	bg.position = Vector2(-2000, -2000)
+	bg.size = size + Vector2(4000, 4000)
+	bg.z_index = -3
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+
+func _blocos(pai: Node, tex: Texture2D) -> void:
+	for y in range(0, int(size.y), BLOCK):
+		for x in range(0, int(size.x), BLOCK):
+			var s := _sprite(tex, Rect2(x, y, mini(BLOCK, int(size.x) - x), mini(BLOCK, int(size.y) - y)))
+			s.position = Vector2(x, y)
+			pai.add_child(s)
+
+func _sprite(tex: Texture2D, region: Rect2) -> Sprite2D:
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.centered = false
+	s.region_enabled = true
+	s.region_rect = region
+	return s
+
+func _light(pos: Vector2, color: Color, radius: float, energy: float) -> PointLight2D:
+	var l := PointLight2D.new()
+	l.texture = NightLights.make_light_texture(64)   # mesmo degradê em degraus das luzes do mapa
+	l.texture_scale = radius / 32.0
+	l.energy = energy
+	l.color = color
+	l.position = pos
+	return l
+
+# Área que, pisada, pede a saída
+func _saida(r: Rect2) -> void:
+	var area := Area2D.new()
+	area.collision_layer = 0
+	area.collision_mask = 2 | 1
+	var cs := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = r.size
+	cs.shape = shape
+	cs.position = r.position + r.size / 2.0
+	area.add_child(cs)
+	add_child(area)
+	area.body_entered.connect(_on_exit_body)
 
 # chamado pelo World depois da animação de entrada
 func arm() -> void:

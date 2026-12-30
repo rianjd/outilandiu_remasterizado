@@ -18,6 +18,7 @@ var _t := 0.0
 var _olha := 0.0
 var _papo := false
 var _peca: PackSprite
+var _falas := {}                   # falas e peça de um favor (chegada), por cima das de sempre
 
 static func dados() -> Dictionary:
 	if _d.is_empty():
@@ -40,7 +41,7 @@ func passa(delta: float) -> void:
 			_olha -= delta
 			if _olha <= 0.0:
 				_olha = 2.0
-				if randf() < 2.0 / float(dados().media_s):
+				if Favores.aberto == "" and randf() < 2.0 / float(dados().media_s):
 					aparece()
 		"espera":
 			_t -= delta
@@ -90,7 +91,10 @@ func _para_onde(n: VillagerNpc) -> Vector2:
 				l.append(q)
 	return Vector2.INF if l.is_empty() else l.pick_random()
 
-func poe(n: VillagerNpc, ate: Vector2) -> void:
+func poe(n: VillagerNpc, ate: Vector2, favor := {}) -> void:
+	if _peca:
+		_some()
+	_falas = favor.get("falas", {})
 	quem = n
 	destino = n.nav.nearest_free(ate) if n.nav else ate
 	fase = "espera"
@@ -101,12 +105,12 @@ func poe(n: VillagerNpc, ate: Vector2) -> void:
 	var frente := Vector2(16, 2) if mgr.player.global_position.x > n.global_position.x else Vector2(-16, 2)
 	global_position = n.global_position + (frente if mgr.world.is_walkable(n.global_position + frente) else -frente)
 	_de = global_position
-	_desenha(n.def.village)
+	_desenha(n.def.village, favor.get("peca", []))
 	n.start_escort(n.global_position, 0, {"longe": INF})      # fica ao lado dela
 	n.face_at(mgr.player.global_position)
 	n.say(_fala("pede"), 4.0)
 
-func _desenha(vid: String) -> void:
+func _desenha(vid: String, peca: Array = []) -> void:
 	_peca = PackSprite.new()
 	_peca.sheet_id = "rua_" + vid
 	var tem: Array = PackSprite._meta(_peca.sheet_id).variants.keys() if ResourceLoader.exists("res://images/pack/rua_%s.png" % vid) else []
@@ -114,10 +118,13 @@ func _desenha(vid: String) -> void:
 	if serve.is_empty():
 		_peca.sheet_id = dados().padrao[0]
 	_peca.variant = serve[0] if not serve.is_empty() else dados().padrao[1]
+	if not peca.is_empty():
+		_peca.sheet_id = peca[0]
+		_peca.variant = peca[1]
 	add_child(_peca)
 
 func _fala(q: String) -> String:
-	return mgr.fala(quem, dados().falas[q].pick_random())
+	return mgr.fala(quem, _falas.get(q, dados().falas[q]).pick_random())
 
 # ─── Levar ───────────────────────────────────────────────────────────────────
 
@@ -133,7 +140,7 @@ func interact(player: Node2D) -> void:
 		return
 	fase = "leva"
 	player.passo_carga = float(dados().passo)
-	quem.start_escort(destino, 0, {"longe": float(dados().longe), "vel": 0.8, "chama": dados().falas.chama})
+	quem.start_escort(destino, 0, {"longe": float(dados().longe), "vel": 0.8, "chama": _falas.get("chama", dados().falas.chama)})
 	quem.say(_fala("vamos"), 2.5)
 
 func _leva() -> void:
