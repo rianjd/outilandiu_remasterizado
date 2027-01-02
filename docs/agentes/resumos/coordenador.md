@@ -16,6 +16,7 @@ Leia só isto e as regras (`MEMORY.md`, `agentes-curtos`, `chat-stays-free`, `ne
 Com commit e push: moradores contínuos, começo de Brasa, portões de Tharion, "?" e "!" no mapa, começos de **Maré** e **Brisa** (com a encosta queimada; lugar mudado para perto da vila, [898, -367], porque o antigo caía em cima de um rio).
 
 ## Nas cópias (`~/.cache/outilandiu-agentes/`, só neste PC, tudo com commit; nenhum agente rodando)
+- **No GitHub, para continuar de casa** (as duas saem da `main` de 01/01): `comecos-textos` = a `comecos2` (textos, guilda e peças; não juntar na `main` antes de ligar a guilda) e `ravendell-corvo` = o código de Ravendell da `peixe`.
 - `combate`, branch `comecos2` (b0ed0cf7): todos os textos aprovados. Escritos em 01/01: Nerath, Velmora, Porto do Sal (`comeco_porto_sal`), Areal, Limoeiro, Pedrafria, Forte Rubro (`comeco_sangue`), Vale da Lua (`comeco_vale_lua`) e a guilda (`guilda_licenca.json`, `resumos/guilda.md`). Um resumo por vila em `resumos/comeco_*.md`. Peças da guilda **aprovadas em 01/01** (placa, quadro, rede rasgada, fiapo de saco; o quadro pede parede lisa).
 - `peixe`, branch `peixe` (3b675b68): **Ravendell ligada**, com o corvo (`scripts/quest/QuestBicho.gd`). Falta: conferir o conserto do Fosco no portão (1 falha), fotos, bateria final, arte `parapeito_molhado`, `lenha_parada`, `pena_geada`. Está sem a encosta queimada: primeiro juntar nela o projeto atual.
 - `mapa`, branch `mapa_marcas`: igual ao projeto.

@@ -34,6 +34,13 @@ de mundo) segue **estritamente** a estética do pack que o jogo usa
 7. **Conferir antes de usar:** pôr a peça nova lado a lado com um recorte do
    pack na mesma escala; se destoar (contorno, cor, contraste), refazer.
 
+## Luz, sombra e tecido (usuário, 02/01/2027)
+Três regras para o visual em movimento. Ainda por fazer; prévia antes de entrar no jogo.
+- **Tecido simulado (fica para o final, usuário, 02/01):** a roupa solta reage ao corpo e ao vento na hora (velocidade, virada, parada). O topo fica preso e só a barra se move, como em `ROUPAS_PASSOS.md`. Mesmo vento das plantas (`shaders/ambient_wind.gdshader`). Roupa que hoje está desenhada dentro da folha precisa virar camada separada; a capa é a primeira.
+- **Sombras suaves:** borda que se desfaz, em degraus de pixel (como `shaders/ground_shadow.gdshader`), nunca borrão liso por cima da pixel art. Direção, comprimento e força seguem a hora do `DayNightCycle`. Sem sombra dupla onde a peça já tem a sua desenhada.
+- **Luz volumétrica:** raios e feixes no ar, também em degraus. Um shader de tela só, alimentado pela hora e pelas luzes do `NightLights`.
+- **Peso:** o jogo usa o modo `gl_compatibility` e tem de rodar no PC fraco do trabalho. Medir antes e depois, e cada efeito com opção de desligar.
+
 ## Fontes baixadas (gratuitas, uso liberado)
 Ficam em `assets_src/` (fora do Godot, `.gdignore`); as ferramentas geram `images/`.
 - Forgotten Memories: árvores (`tools/world/pack_trees.py`), arbustos e pedras

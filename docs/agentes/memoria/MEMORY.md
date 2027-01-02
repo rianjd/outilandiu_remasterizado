@@ -64,3 +64,4 @@
 - [Portões e guilda de Tharion](tharion-gates-guild.md) — começos próprios por cidade natal, uma vez por vida; guardas confiscam armas; licença da guilda libera; mina achada por acaso; ? e ! no mapa
 - [Salvar no fluxo do Claude](salvar-no-fluxo-do-claude.md) — gravar entregas nos mesmos caminhos e seguindo o fluxo documentado do projeto
 - [Mudança de cidade de NPC](npc-relocation.md) — separar visita temporária de mudança permanente e manter migração persistente e contínua
+- [Luz, sombra e tecido](light-shadow-cloth-rules.md) — sombras suaves e luz volumétrica por shader; tecido simulado só no final; brilho B1-B6 no TODO, junto com as etapas

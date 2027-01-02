@@ -21,6 +21,20 @@ Lista viva, na ordem aprovada pelo usuário em 01/01/2027. Detalhes e decisões 
 - [ ] 11. O que vem depois da mina do lago (primeiro a ideia, para o usuário aprovar)
 - [ ] 12. Rotinas, para esvaziar a praça: `TAREFA_ROTINAS.md` (depois do 1)
 
+## Brilho: anda junto com as etapas
+Pedido do usuário em 02/01/2027. Não fura a fila: cada item entra com a etapa marcada. Som e prévia de shader podem ir com o agente de fora do jogo enquanto o outro segue a fila. Tudo que aparece na tela tem prévia antes.
+- [ ] B1. **Primeira hora guiada com leveza** (com o 5, etapa 1): cada começo ensina a tecla na hora do uso e deixa claro o próximo passo, sem texto de tutorial (regra em `memoria/light-direction.md`)
+- [ ] B2. **Resposta das ações** (fim da etapa 1): fumaça, tremida, pausa e clarão já existem (`data/world/efeitos.json`, `scenes/effects/Efeitos.gd`). Falta ouvir os sons em jogo, conferir neve, deserto, noite e dentro de casa, e ligar os passos (os arquivos existem e ninguém usa); ver se colher, plantar, abrir porta, raspar e serrar têm som
+- [ ] B3. **Som de cada lugar e hora** (etapa 2): hoje é um ambiente de dia, um de noite e uma música para o mundo todo. Por bioma e por hora, em dado: vento, água, ferraria, taverna, mina
+- [ ] B4. **Luz e sombra** (etapa 2, prévia antes): R2 e R3 abaixo, mais névoa no lago e fumaça da respiração em Pedrafria
+- [ ] B5. **Gente na praça**: é o 12, com a mesma tarefa
+- [ ] B6. **Tecido, por último** (usuário, 02/01): só depois das três etapas e dos outros pontos de brilho. R1 abaixo, começando pela capa
+
+### Regras de luz, sombra e tecido (detalhe em `docs/ARTE.md`)
+- **R1. Tecido simulado:** capa, manto, capuz e túnica reagem à velocidade, à virada, à parada e ao vento. Hoje o movimento é desenhado na folha, igual toda vez.
+- **R2. Sombras suaves:** borda que se desfaz, e a sombra acompanha a hora do dia.
+- **R3. Luz volumétrica:** raios e feixes visíveis no ar (copa, janela, tocha, boca da mina), mais fortes com névoa ou poeira.
+
 ## Defeitos anotados (conferir se ainda acontecem, junto da tarefa que mexer perto)
 - Julgamento de uma vila citado em outra onde o jogador nunca foi; pergunta da mina feita a quem não teria como saber (usuário, 25/12).
 - Perto da carroça, moradores ainda atravessam o desenho dela.
