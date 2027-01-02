@@ -24,3 +24,11 @@
 - Remo nas portas depois do xarope: só o da parede.
 - Encosta não tem cara de queimada (falta arte ou outro chão); peças sem versão de noite.
 - Continuidade do Elio e do Bael na volta só conferida pelo teste da agenda, não a olho.
+
+## Ravendell ligado (01/01, sem commit; parado a pedido do usuário)
+- Pronto: id em `_ativas.json`; só nasce-em-Ravendell; lugares (janela na `ravendell_b17`, árvore da praça, estrada); Fosco em `gen_npcs.py` (`NOMES_FIXOS`); caso e `_joga_ravendell` (traz/deixa) em `tests/comeco_regras.gd`; fotos em `tests/comeco_prova.gd`.
+- Regras novas: ponto com `"pousos"` = `scripts/quest/QuestBicho.gd` (folha `<peca>.png/json`, lugar ou ombro, voa entre eles); `"interacts"` no alto da missão; fala do ponto `{"text","pose"}` + `"bicho"`; efeito `"bicho"`; offsets `"ombro"` em `corvo.json`/`corvo.py`.
+- Teste: só Ravendell deu 57 OK, 1 FALHA (portão: Fosco sem porta no posto); a correção em `_porta` NÃO foi conferida. A última rodada do `comeco` inteiro foi cortada a pedido: 152 OK e nenhuma falha até ali.
+- NÃO rodados: `chamada marcas carroca continuidade favores portao smoke-missoes smoke-npcs smoke-mundo`, `check_dados.py`. `check_dialogos.py` = 0. Fotos NÃO tiradas (`ravendell_janela`, `ravendell_ombro`).
+- `comeco` inteiro passa dos 600 s de `tools/testes.py` (dá TIMEOUT): dividir a parte ou subir o limite.
+- Falta arte: `parapeito_molhado`, `lenha_parada`, `pena_geada` (pontos invisíveis). Mina do lago usa outra guarda (Maga), sem choque com Fosco.

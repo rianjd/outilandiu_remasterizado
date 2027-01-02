@@ -261,15 +261,22 @@ func work_done(_player: Node2D) -> void:
 	_refresh()
 	if is_inside_tree():
 		get_tree().call_group("fenomenos", "toca", str(spec.get("id", "")))
-	var lines: Array = spec.get("say", [])
+	var lines: Array = spec.get("say", [])     # linha: texto, ou {"text", "pose"} = o que o bicho faz enquanto ela sai
+	var texts: Array = lines.map(func(l): return str(l.text) if l is Dictionary else str(l))
 	PlayerLog.add("interact", {"id": str(spec.get("id", "")), "quest": qid, "label": interact_label(),
-		"text": " ".join([str(spec.get("think", ""))] + lines).strip_edges(), "tags": spec.get("tags", [])})
+		"text": " ".join([str(spec.get("think", ""))] + texts).strip_edges(), "tags": spec.get("tags", [])})
 	if spec.has("eter"):                    # o registro de que canalizou (não ensina feitiço)
 		PlayerLog.add("canalizou", {"ref": str(spec.get("id", "")), "quest": qid,
 			"place": str(spec.get("building", spec.get("place", "")))})
 	Caption.hush(self)
-	for line in lines:
-		Caption.say(str(line), str(spec.get("voice", "objeto")), self, LISTEN)
+	var bicho := "bicho_" + str(spec.get("bicho", ""))
+	for i in lines.size():
+		if spec.has("bicho"):
+			var pose := str(lines[i].get("pose", "")) if lines[i] is Dictionary else ""
+			Caption.after(get_tree().call_group.bind(bicho, "posa", pose))
+		Caption.say(texts[i], str(spec.get("voice", "objeto")), self, LISTEN)
+	if spec.has("bicho"):
+		Caption.after(get_tree().call_group.bind(bicho, "posa", ""))
 	if spec.has("toast"):
 		Caption.say(str(spec.toast))
 	if spec.has("think") and _player.has_method("think"):

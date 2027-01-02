@@ -275,6 +275,7 @@ func goto(qid: String, node_id: String, npc: VillagerNpc = null) -> void:
 	st.count = {}
 	st.path.append(node_id)
 	_resolve_places(qid, n)
+	_add_interacts(qid, q.get("interacts", []))     # os do alto da missão valem em todo nó
 	apply(n.get("on_enter", {}), npc, qid)
 	if n.has("end"):
 		_finish(qid, node_id, str(n.end), npc)
@@ -629,6 +630,8 @@ func apply(fx, npc: VillagerNpc = null, default_qid := "") -> String:
 			_spawn(qid, one.spawn)
 		if one.get("spawn_enemy") is Array and not st.is_empty():
 			_spawn_enemies(qid, one.spawn_enemy)
+		if one.get("bicho") is Dictionary:      # o bicho reage à conversa (QuestBicho)
+			get_tree().call_group("bicho_" + str(one.bicho.id), "posa", str(one.bicho.pose), float(one.bicho.get("segundos", 0)))
 		if one.get("interact") is Array and not st.is_empty():
 			_add_interacts(qid, one.interact)
 		if one.has("complete_obj") and not st.is_empty():
@@ -1028,6 +1031,7 @@ func _enemy_down(qid: String, tag: String) -> void:
 #   "effects": {...}, "toast": "..."}]}
 # Objetivo: {"type": "interact", "target": "portao"}. O estado (feito ou não) vai no save.
 var _interacts := {}
+const BICHO := preload("res://scripts/quest/QuestBicho.gd")
 
 func _add_interacts(qid: String, list: Array) -> void:
 	_put(qid, "interacts", list)
@@ -1087,6 +1091,7 @@ func _sync_with_data(qid: String) -> void:
 		for one in (fx if fx is Array else [fx]):
 			_put(qid, "enemies", one.get("spawn_enemy", []))
 			_put(qid, "interacts", one.get("interact", []))
+	_put(qid, "interacts", q.get("interacts", []))
 	st["node"] = keep_node
 
 func _keep_interacts(qid: String) -> void:
@@ -1100,7 +1105,7 @@ func _keep_interacts(qid: String) -> void:
 		# o que é de dentro de uma construção nunca aparece na rua, mesmo sem achar a casa
 		if (_interacts.has(key) and is_instance_valid(_interacts[key])) or list[i].has("building"):
 			continue
-		var n := QuestInteract.new()
+		var n: QuestInteract = (BICHO if list[i].has("pousos") else QuestInteract).new()
 		n.qs = self
 		n.qid = qid
 		n.spec = list[i]

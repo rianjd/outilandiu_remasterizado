@@ -88,7 +88,7 @@ func _novo(especie: String, cidade: String) -> void:
 
 func _npc(id: String) -> VillagerNpc:
 	var d := mgr.def_of(id)
-	return mgr.npcs[id] if is_instance_valid(mgr.npcs.get(id)) else mgr.force_spawn(d, d.assento)
+	return mgr.npcs[id] if is_instance_valid(mgr.npcs.get(id)) else mgr.force_spawn(d, d.assento if d.assento != Vector2.INF else player.global_position)
 
 func _vale(quem: String, tid: String) -> bool:
 	var t: Dictionary = QuestDB.get_quest(Q).topics.filter(func(x): return x.id == tid)[0]
@@ -258,7 +258,11 @@ const CASOS := [
 	{"q": "comeco_mare", "cidade": "mare", "povo": "ribeirino", "inicio": "remos", "no": "remos",
 		"direto": ["tharion_merchant_0013_kira", "q_mare_kira_direto"], "finais": ["breu", "xarope"]},
 	{"q": "comeco_brisa", "cidade": "brisa", "povo": "verdanos", "inicio": "mudas", "no": "mudas",
-		"direto": ["tharion_merchant_0007_flora", "q_brisa_flora"], "finais": ["encosta", "beira"]}]
+		"direto": ["tharion_merchant_0007_flora", "q_brisa_flora"], "finais": ["encosta", "beira"]},
+	{"q": "comeco_ravendell", "cidade": "ravendell", "povo": "cinzento", "inicio": "arvore", "no": "janela",
+		"direto": [FOSCO, "q_rav_irmao_direto"], "no_direto": "capital", "finais": ["traz", "deixa"]}]
+const VESNA := "ravendell_villager_16_vesna"
+const FOSCO := "tharion_guard_0041_gris"
 const ELIO := "mare_fisher_0074_darian"
 const BAEL := "tharion_villager_0074_bael"
 
@@ -266,7 +270,7 @@ func _mundo_limpo() -> void:
 	_hora(12.0)
 
 func _comum(c: Dictionary) -> void:
-	for caso in [[c.povo, c.cidade, true], [c.povo, "ravendell", false], ["human", c.cidade, false]]:
+	for caso in [[c.povo, c.cidade, true], [c.povo, "mare" if c.cidade == "ravendell" else "ravendell", false], ["human", c.cidade, false]]:
 		await _novo(caso[0], caso[1])
 		await _vai(_lugar(c.inicio), 2.0)
 		_check("%s: %s de %s %s" % [Q, caso[0], caso[1], "começa" if caso[2] else "não começa"],
@@ -285,7 +289,7 @@ func _comum(c: Dictionary) -> void:
 	# quem vai direto a Tharion
 	await _novo(c.povo, c.cidade)
 	await _vai(_lugar("capital"), 2.0)
-	_check("%s: direto a Tharion, sem arma" % Q, not player.has_weapon() and _diz(c.direto[0], c.direto[1]) and QuestRules.node(Q) == "longe", [q.status(Q), QuestRules.node(Q)])
+	_check("%s: direto a Tharion, sem arma" % Q, not player.has_weapon() and _diz(c.direto[0], c.direto[1]) and QuestRules.node(Q) == str(c.get("no_direto", "longe")), [q.status(Q), QuestRules.node(Q)])
 	# renascer
 	await _vai(_lugar(c.inicio), 1.0)
 	_morre(c.cidade)
@@ -297,7 +301,7 @@ func _comum(c: Dictionary) -> void:
 # peça posta no chão, e de cada lugar, onde fica a pessoa e o jogador que interage
 func _descoberto() -> void:
 	for p in get_tree().get_nodes_in_group("pontos_de_missao"):
-		if p.qid != Q or p.peca() == "":
+		if p.qid != Q or p.spec.has("pousos") or QuestInteract.medida(p.peca()).is_empty():     # o bicho anda: é visto no _joga
 			continue
 		await _vai(p.global_position + Vector2(0, 48), 1.0)
 		var ruins := []
@@ -501,7 +505,90 @@ func _porta() -> void:
 			await get_tree().physics_frame
 			if player.global_position.distance_to(dentro) < 4.0:
 				break
-		var alvo: Vector2 = mgr.door_of(mgr.def_of(c.direto[0]).work_building)
+		var d := mgr.def_of(c.direto[0])
+		var alvo: Vector2 = mgr.door_of(d.work_building)
+		if alvo == Vector2.INF:     # posto sem porta: onde a pessoa está
+			alvo = mgr.paradeiro.onde(d).get("pos", alvo)
 		var caminho: PackedVector2Array = world.nav.path(player.global_position, alvo)
-		_check("%s: passa o portão e há caminho até o vendedor" % c.cidade, player.global_position.distance_to(dentro) < 4.0 and not caminho.is_empty() and caminho[-1].distance_to(alvo) < 64.0,
+		_check("%s: passa o portão e há caminho até quem procura" % c.cidade, player.global_position.distance_to(dentro) < 4.0 and not caminho.is_empty() and caminho[-1].distance_to(alvo) < 64.0,
 			[player.global_position, dentro, caminho.size(), alvo])
+
+# o corvo: nunca some nem surge onde o jogador está olhando (salvo com quem o leva, porta adentro)
+var _corvo_antes := {}
+var _do_nada: Array = []
+
+func _vigia() -> void:
+	var c := _ponto("corvo")
+	if c == null:
+		_corvo_antes = {}
+		return
+	var onde: Vector2 = c._spr.global_position
+	var agora := {"v": c._spr.visible, "p": onde, "j": player.global_position}
+	if not _corvo_antes.is_empty() and _corvo_antes.v != agora.v and _corvo_antes.j.distance_to(agora.j) < 32.0 \
+			and not mgr.fora_da_vista(onde if agora.v else _corvo_antes.p) and c._pouso >= 0 and c.spec.pousos[c._pouso].has("em"):
+		_do_nada.append([agora.v, onde, QuestRules.node(Q), c.anim])
+	_corvo_antes = agora
+
+func _ate(cond: Callable, s := 40.0) -> bool:
+	for i in int(s * 4):
+		if cond.call():
+			return true
+		await _pausa(0.25)
+	return cond.call()
+
+# pousado no ombro de alguém (jogador ou morador), à vista
+func _no_ombro(quem: Node2D) -> bool:
+	var c := _ponto("corvo")
+	return c != null and quem != null and not c.voando and c._spr.visible and c._spr.global_position.distance_to(quem.global_position) < 24.0
+
+func _joga_ravendell(final: String) -> void:
+	await _novo("cinzento", "ravendell")
+	_hora(12.0)
+	_do_nada.clear()
+	_corvo_antes = {}
+	get_tree().physics_frame.connect(_vigia)
+	await _vai(_lugar("arvore"), 2.0)
+	_check("começa ao chegar, com o corvo da missão", q.status(Q) == "active" and QuestRules.node(Q) == "janela" and _ponto("corvo") != null, QuestRules.node(Q))
+	var c := _ponto("corvo")
+	await _vai(_lugar("arvore") + Vector2(0, 48), 2.0)
+	_check("conta os corvos na árvore", _usa("arvore_dia"))
+	await _vai(_lugar("janela") + Vector2(0, 30), 2.0)
+	_check("de dia não há corvo na janela", not c._spr.visible)
+	_hora(21.0)
+	_check("de noite ele chega voando", await _ate(func(): return c.voando and c._spr.visible, 3.0))
+	_check("pousa no parapeito, com geada", await _ate(func(): return not c.voando and c._spr.visible and c.anim == "parado_geada"), [c.anim, c.voando, c._spr.visible])
+	_check("espera perto da janela", _usa("janela_noite"))
+	_check("fala quando sai a fala dele", await _ate(func(): return c.anim == "fala_geada"), c.anim)
+	_check("sai voando para a estrada", await _ate(func(): return c.voando and c.anim == "voa"), [c.anim, c.voando])
+	_check("some só fora da vista, e não volta na mesma noite", await _ate(func(): return not c._spr.visible) and mgr.fora_da_vista(c._spr.global_position), c._spr.global_position)
+	await _pausa(2.0)
+	_check("viu: conta à Vesna", not c._spr.visible and QuestRules.node(Q) == "contar", QuestRules.node(Q))
+	_hora(12.0)
+	_check("a Vesna conta e pede", _diz(VESNA, "q_rav_vesna_vi") and _diz(VESNA, "q_rav_pedido") and _diz(VESNA, "q_rav_ped_olho"))
+	await _pausa(1.5)
+	_check("carroça", QuestRules.node(Q) == "carroca", QuestRules.node(Q))
+	await _vai(_lugar("capital") + Vector2(0, 40), 3.0)
+	_check("chega a Tharion", QuestRules.node(Q) == "capital", QuestRules.node(Q))
+	await _ate(func(): return _corpo(FOSCO) != null, 10.0)
+	var fosco := _corpo(FOSCO)
+	if fosco:     # no posto ou a caminho da praça: vai até ele
+		await _vai(fosco.global_position + Vector2(0, 40), 3.0)
+	_check("Fosco achável de dia, com o corvo no ombro", fosco != null and str(mgr.block_for(fosco.def, mgr.hour()).get("quest", "")) == Q and await _ate(func(): return _no_ombro(fosco)),
+		[fosco.global_position if fosco else null, _lugar("capital"), c._spr.global_position, c._spr.visible])
+	_check("ouve o Fosco", _diz(FOSCO, "q_rav_irmao") and _diz(FOSCO, "q_rav_ir_decide") and _diz(FOSCO, "q_rav_ir_" + final))
+	await _pausa(0.2)
+	if final == "traz":
+		_check("o corvo vem para o ombro do jogador", await _ate(func(): return QuestRules.node(Q) == "leva" and _no_ombro(player)), [QuestRules.node(Q), c._spr.global_position, player.global_position])
+		await _vai(_lugar("janela") + Vector2(0, 40), 3.0)
+		_check("e vai junto até a vila", await _ate(func(): return _no_ombro(player)))
+		_check("entrega à Vesna", _diz(VESNA, "q_rav_entrega") and _diz(VESNA, "q_rav_ent_ele"))
+		await _pausa(1.5)
+	var dono := VESNA if final == "traz" else FOSCO
+	_check("final %s: feita e marcada" % final, q.status(Q) == "done" and GameData.world_flags.has("comeco_ravendell_" + final) and GameData.world_flags.has("comeco_feito"), [q.status(Q), QuestRules.node(Q)])
+	await _ate(func(): return _corpo(dono) != null, 10.0)
+	var quem := _corpo(dono)
+	var onde: Vector2 = quem.global_position if quem else mgr.paradeiro.onde(mgr.def_of(dono)).get("pos", player.global_position)
+	await _vai(onde + Vector2(0, 40), 3.0)
+	_check("depois do fim, no ombro de " + dono, await _ate(func(): return _no_ombro(_corpo(dono))), [c._spr.global_position, onde, c._spr.visible])
+	_check("nunca surgiu nem sumiu da janela à vista", _do_nada.is_empty(), _do_nada)
+	get_tree().physics_frame.disconnect(_vigia)

@@ -22,7 +22,7 @@
   "quando": {
    "player_species": [
     "cinzento"
-   ],
+   ], "player_village": ["ravendell"],
    "not_quest": {
     "mina_do_lago": [
      "active"
@@ -107,7 +107,7 @@
    "when": {
     "player_species": [
      "cinzento"
-    ],
+    ], "player_village": ["ravendell"],
     "not_quest": {
      "mina_do_lago": [
       "active"
@@ -121,17 +121,11 @@
  "places": {
   "arvore": {
    "at": "ravendell",
-   "off": [
-    0,
-    24
-   ]
+   "off": [0, 64]
   },
   "janela": {
    "at": "ravendell",
-   "off": [
-    224,
-    -64
-   ]
+   "off": [-568, 575]
   },
   "lenha": {
    "at": "ravendell",
@@ -142,10 +136,7 @@
   },
   "estrada": {
    "at": "ravendell",
-   "off": [
-    640,
-    448
-   ]
+   "off": [760, 416]
   },
   "capital": {
    "at": "tharion",
@@ -168,13 +159,14 @@
    "to": 2,
    "place": "janela",
    "offset": [
-    -24,
+    24,
     0
    ],
    "actions": [
     "look_around",
     "sigh"
-   ]
+   ],
+   "ja_la": true
   },
   {
    "actor": "irmao",
@@ -191,7 +183,8 @@
    ],
    "actions": [
     "look_around"
-   ]
+   ],
+   "ja_la": true
   }
  ],
  "nodes": {
@@ -208,14 +201,35 @@
       "time": 3.0,
       "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
       "when": {
+       "quest_node": {
+        "comeco_ravendell": [
+         "janela",
+         "contar",
+         "lenha",
+         "carroca",
+         "longe"
+        ]
+       },
        "hour_min": 20,
        "hour_max": 23.99
       },
       "say": [
-       "O corvo pousa no parapeito. As penas estão brancas de geada.",
-       "Na janela, Vesna estende o dedo.",
-       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
-       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+       {
+        "text": "O corvo pousa no parapeito. As penas estão brancas de geada.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Na janela, Vesna estende o dedo.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+        "pose": "fala_geada"
+       },
+       {
+        "text": "Ela não ri. Ele abre as asas e segue o rastro da carroça.",
+        "pose": "vai"
+       }
       ],
       "effects": {
        "reveal": true,
@@ -227,7 +241,7 @@
         "ravendell_rumo"
        ]
       },
-      "peca": "corvo_janela"
+      "bicho": "corvo"
      },
      {
       "id": "janela_madru",
@@ -236,14 +250,35 @@
       "time": 3.0,
       "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
       "when": {
+       "quest_node": {
+        "comeco_ravendell": [
+         "janela",
+         "contar",
+         "lenha",
+         "carroca",
+         "longe"
+        ]
+       },
        "hour_min": 0,
        "hour_max": 4.99
       },
       "say": [
-       "O corvo pousa no parapeito. As penas estão brancas de geada.",
-       "Na janela, Vesna estende o dedo.",
-       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
-       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+       {
+        "text": "O corvo pousa no parapeito. As penas estão brancas de geada.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Na janela, Vesna estende o dedo.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+        "pose": "fala_geada"
+       },
+       {
+        "text": "Ela não ri. Ele abre as asas e segue o rastro da carroça.",
+        "pose": "vai"
+       }
       ],
       "effects": {
        "reveal": true,
@@ -255,7 +290,7 @@
         "ravendell_rumo"
        ]
       },
-      "peca": "corvo_janela"
+      "bicho": "corvo"
      },
      {
       "id": "parapeito",
@@ -432,14 +467,35 @@
       "time": 3.0,
       "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
       "when": {
+       "quest_node": {
+        "comeco_ravendell": [
+         "janela",
+         "contar",
+         "lenha",
+         "carroca",
+         "longe"
+        ]
+       },
        "hour_min": 20,
        "hour_max": 23.99
       },
       "say": [
-       "O corvo pousa no parapeito. As penas estão brancas de geada.",
-       "Na janela, Vesna estende o dedo.",
-       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
-       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+       {
+        "text": "O corvo pousa no parapeito. As penas estão brancas de geada.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Na janela, Vesna estende o dedo.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+        "pose": "fala_geada"
+       },
+       {
+        "text": "Ela não ri. Ele abre as asas e segue o rastro da carroça.",
+        "pose": "vai"
+       }
       ],
       "effects": {
        "reveal": true,
@@ -451,7 +507,7 @@
         "ravendell_rumo"
        ]
       },
-      "peca": "corvo_janela"
+      "bicho": "corvo"
      },
      {
       "id": "janela_madru",
@@ -460,14 +516,35 @@
       "time": 3.0,
       "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
       "when": {
+       "quest_node": {
+        "comeco_ravendell": [
+         "janela",
+         "contar",
+         "lenha",
+         "carroca",
+         "longe"
+        ]
+       },
        "hour_min": 0,
        "hour_max": 4.99
       },
       "say": [
-       "O corvo pousa no parapeito. As penas estão brancas de geada.",
-       "Na janela, Vesna estende o dedo.",
-       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
-       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+       {
+        "text": "O corvo pousa no parapeito. As penas estão brancas de geada.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Na janela, Vesna estende o dedo.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+        "pose": "fala_geada"
+       },
+       {
+        "text": "Ela não ri. Ele abre as asas e segue o rastro da carroça.",
+        "pose": "vai"
+       }
       ],
       "effects": {
        "reveal": true,
@@ -479,7 +556,7 @@
         "ravendell_rumo"
        ]
       },
-      "peca": "corvo_janela"
+      "bicho": "corvo"
      },
      {
       "id": "parapeito",
@@ -616,14 +693,35 @@
       "time": 3.0,
       "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
       "when": {
+       "quest_node": {
+        "comeco_ravendell": [
+         "janela",
+         "contar",
+         "lenha",
+         "carroca",
+         "longe"
+        ]
+       },
        "hour_min": 20,
        "hour_max": 23.99
       },
       "say": [
-       "O corvo pousa no parapeito. As penas estão brancas de geada.",
-       "Na janela, Vesna estende o dedo.",
-       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
-       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+       {
+        "text": "O corvo pousa no parapeito. As penas estão brancas de geada.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Na janela, Vesna estende o dedo.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+        "pose": "fala_geada"
+       },
+       {
+        "text": "Ela não ri. Ele abre as asas e segue o rastro da carroça.",
+        "pose": "vai"
+       }
       ],
       "effects": {
        "reveal": true,
@@ -635,7 +733,7 @@
         "ravendell_rumo"
        ]
       },
-      "peca": "corvo_janela"
+      "bicho": "corvo"
      },
      {
       "id": "janela_madru",
@@ -644,14 +742,35 @@
       "time": 3.0,
       "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
       "when": {
+       "quest_node": {
+        "comeco_ravendell": [
+         "janela",
+         "contar",
+         "lenha",
+         "carroca",
+         "longe"
+        ]
+       },
        "hour_min": 0,
        "hour_max": 4.99
       },
       "say": [
-       "O corvo pousa no parapeito. As penas estão brancas de geada.",
-       "Na janela, Vesna estende o dedo.",
-       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
-       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+       {
+        "text": "O corvo pousa no parapeito. As penas estão brancas de geada.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Na janela, Vesna estende o dedo.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+        "pose": "fala_geada"
+       },
+       {
+        "text": "Ela não ri. Ele abre as asas e segue o rastro da carroça.",
+        "pose": "vai"
+       }
       ],
       "effects": {
        "reveal": true,
@@ -663,7 +782,7 @@
         "ravendell_rumo"
        ]
       },
-      "peca": "corvo_janela"
+      "bicho": "corvo"
      },
      {
       "id": "parapeito",
@@ -800,14 +919,35 @@
       "time": 3.0,
       "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
       "when": {
+       "quest_node": {
+        "comeco_ravendell": [
+         "janela",
+         "contar",
+         "lenha",
+         "carroca",
+         "longe"
+        ]
+       },
        "hour_min": 20,
        "hour_max": 23.99
       },
       "say": [
-       "O corvo pousa no parapeito. As penas estão brancas de geada.",
-       "Na janela, Vesna estende o dedo.",
-       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
-       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+       {
+        "text": "O corvo pousa no parapeito. As penas estão brancas de geada.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Na janela, Vesna estende o dedo.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+        "pose": "fala_geada"
+       },
+       {
+        "text": "Ela não ri. Ele abre as asas e segue o rastro da carroça.",
+        "pose": "vai"
+       }
       ],
       "effects": {
        "reveal": true,
@@ -819,7 +959,7 @@
         "ravendell_rumo"
        ]
       },
-      "peca": "corvo_janela"
+      "bicho": "corvo"
      },
      {
       "id": "janela_madru",
@@ -828,14 +968,35 @@
       "time": 3.0,
       "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
       "when": {
+       "quest_node": {
+        "comeco_ravendell": [
+         "janela",
+         "contar",
+         "lenha",
+         "carroca",
+         "longe"
+        ]
+       },
        "hour_min": 0,
        "hour_max": 4.99
       },
       "say": [
-       "O corvo pousa no parapeito. As penas estão brancas de geada.",
-       "Na janela, Vesna estende o dedo.",
-       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
-       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+       {
+        "text": "O corvo pousa no parapeito. As penas estão brancas de geada.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Na janela, Vesna estende o dedo.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+        "pose": "fala_geada"
+       },
+       {
+        "text": "Ela não ri. Ele abre as asas e segue o rastro da carroça.",
+        "pose": "vai"
+       }
       ],
       "effects": {
        "reveal": true,
@@ -847,7 +1008,7 @@
         "ravendell_rumo"
        ]
       },
-      "peca": "corvo_janela"
+      "bicho": "corvo"
      },
      {
       "id": "parapeito",
@@ -978,14 +1139,35 @@
       "time": 3.0,
       "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
       "when": {
+       "quest_node": {
+        "comeco_ravendell": [
+         "janela",
+         "contar",
+         "lenha",
+         "carroca",
+         "longe"
+        ]
+       },
        "hour_min": 20,
        "hour_max": 23.99
       },
       "say": [
-       "O corvo pousa no parapeito. As penas estão brancas de geada.",
-       "Na janela, Vesna estende o dedo.",
-       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
-       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+       {
+        "text": "O corvo pousa no parapeito. As penas estão brancas de geada.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Na janela, Vesna estende o dedo.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+        "pose": "fala_geada"
+       },
+       {
+        "text": "Ela não ri. Ele abre as asas e segue o rastro da carroça.",
+        "pose": "vai"
+       }
       ],
       "effects": {
        "reveal": true,
@@ -997,7 +1179,7 @@
         "ravendell_rumo"
        ]
       },
-      "peca": "corvo_janela"
+      "bicho": "corvo"
      },
      {
       "id": "janela_madru",
@@ -1006,14 +1188,35 @@
       "time": 3.0,
       "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
       "when": {
+       "quest_node": {
+        "comeco_ravendell": [
+         "janela",
+         "contar",
+         "lenha",
+         "carroca",
+         "longe"
+        ]
+       },
        "hour_min": 0,
        "hour_max": 4.99
       },
       "say": [
-       "O corvo pousa no parapeito. As penas estão brancas de geada.",
-       "Na janela, Vesna estende o dedo.",
-       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
-       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+       {
+        "text": "O corvo pousa no parapeito. As penas estão brancas de geada.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Na janela, Vesna estende o dedo.",
+        "pose": "parado_geada"
+       },
+       {
+        "text": "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+        "pose": "fala_geada"
+       },
+       {
+        "text": "Ela não ri. Ele abre as asas e segue o rastro da carroça.",
+        "pose": "vai"
+       }
       ],
       "effects": {
        "reveal": true,
@@ -1025,7 +1228,7 @@
         "ravendell_rumo"
        ]
       },
-      "peca": "corvo_janela"
+      "bicho": "corvo"
      },
      {
       "id": "parapeito",
@@ -2445,7 +2648,7 @@
    },
    "priority": 96,
    "opens": true,
-   "say": "Senta, o pão tá quente. (O corvo, no ombro dela, com a voz da Vesna: \"volta.\") Quer com sal?",
+   "replies": [{"text": "Senta, o pão tá quente. (O corvo, no ombro dela, com a voz da Vesna: \"volta.\") Quer com sal?", "effects": {"bicho": {"id": "corvo", "pose": "fala", "segundos": 4}}}],
    "next": [
     "q_rav_b_vesna_sal",
     "q_rav_b_vesna_nao"
@@ -2958,6 +3161,101 @@
       "end": true,
       "trust": 2
      }
+    }
+   ]
+  }
+ ],
+ "interacts": [
+  {
+   "id": "corvo",
+   "peca": "corvo",
+   "place": "janela",
+   "rumo": "estrada",
+   "so_desenho": true,
+   "while": "sempre",
+   "pousos": [
+    {
+     "when": {
+      "quest_node": {
+       "comeco_ravendell": [
+        "leva"
+       ]
+      }
+     },
+     "ombro": "player"
+    },
+    {
+     "when": {
+      "world_flag": {
+       "comeco_ravendell_traz": true
+      }
+     },
+     "ombro": "vesna"
+    },
+    {
+     "when": {
+      "world_flag": {
+       "comeco_ravendell_deixa": true
+      }
+     },
+     "ombro": "irmao"
+    },
+    {
+     "when": {
+      "quest_node": {
+       "comeco_ravendell": [
+        "janela",
+        "contar",
+        "lenha",
+        "carroca",
+        "longe"
+       ]
+      },
+      "hour_min": 20,
+      "hour_max": 23.99
+     },
+     "em": "janela",
+     "sobe": [
+      -12,
+      -87
+     ],
+     "pose": "parado_geada"
+    },
+    {
+     "when": {
+      "quest_node": {
+       "comeco_ravendell": [
+        "janela",
+        "contar",
+        "lenha",
+        "carroca",
+        "longe"
+       ]
+      },
+      "hour_min": 0,
+      "hour_max": 4.99
+     },
+     "em": "janela",
+     "sobe": [
+      -12,
+      -87
+     ],
+     "pose": "parado_geada"
+    },
+    {
+     "when": {
+      "quest_node": {
+       "comeco_ravendell": [
+        "janela",
+        "contar",
+        "lenha",
+        "carroca",
+        "longe",
+        "capital"
+       ]
+      }
+     },
+     "ombro": "irmao"
     }
    ]
   }

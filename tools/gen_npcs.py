@@ -91,6 +91,9 @@ SURNAMES = ["do Vale","da Pedra","do Rio","da Mata","do Norte","da Ponte","do Ca
 def slug(s):
     return "".join(c.lower() if c.isalnum() else "_" for c in s).strip("_")
 
+# nome que a história já deu a alguém gerado (o sorteio segue igual para os outros)
+NOMES_FIXOS = {"tharion_guard_0041_gris": "Fosco"}
+
 def pick_name(species, sex, rng):
     pool = NAMES.get(species, NAMES["human"]).get(sex, NAMES["human"]["m"])
     return rng.choice(pool)
@@ -282,7 +285,7 @@ def make_npc(village, idx, rng):
     if species in extra: seeds.append(extra[species])
     return {
         "id": pid,
-        "display_name": display,
+        "display_name": NOMES_FIXOS.get(pid, display),
         "role": role,
         "role_label": ROLE_LABEL[role],
         "species": species,

@@ -10,6 +10,7 @@
  ],
  "olha": "direita",
  "generated_by": "tools/world/corvo.py",
+ "ombro": {"right": [-6, -16, false, false], "left": [6, -16, false, true], "down": [7, -16, true, false], "up": [-7, -16, false, false]},
  "anims": {
   "parado": {
    "row": 0,

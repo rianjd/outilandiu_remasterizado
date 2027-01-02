@@ -1,5 +1,6 @@
 extends Node
-# Fotos dos começos no jogo: água e cesto (Brasa), barco (Maré), mudas e laço (Brisa).
+# Fotos dos começos no jogo: água e cesto (Brasa), barco (Maré), mudas e laço (Brisa),
+# o corvo na janela e no ombro (Ravendell).
 # PROVA=comeco_prova PRANCHA=<pasta/> xvfb-run -a godot --path . --rendering-driver opengl3
 #   res://tests/_Shots.tscn -- --saves-dir=<pasta nova>
 
@@ -59,6 +60,37 @@ func run(out: String) -> void:
 		cam.zoom = Vector2.ONE * float(foto[7])
 		cam.set_physics_process(false)
 		cam.global_position = em.call(foto[5]) + foto[6]
+		cam.reset_physics_interpolation()
+		for i in 10:
+			await get_tree().process_frame
+		for cl in get_tree().root.find_children("*", "CanvasLayer", true, false):
+			cl.visible = false
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(out + foto[0] + ".png")
+	# Ravendell: o corvo na janela de noite e no ombro do Fosco de dia
+	GameData.new_game(0, "Teste", "cinzento", "ravendell")
+	for x in get_tree().get_nodes_in_group("pontos_de_missao"):
+		x.free()
+	q._interacts.clear()
+	var em := func(n): return q.place_pos("comeco_ravendell", QuestDB.get_quest("comeco_ravendell").places[n])
+	w.day_night.freeze_hour = 12.0
+	w.day_night.set_hour(12.0)
+	p.global_position = em.call("praca")
+	await get_tree().create_timer(3.0).timeout
+	for foto in [["ravendell_janela", 21.0, "janela", Vector2(36, 24), Vector2(-4, -50), 3.0],
+			["ravendell_ombro", 12.0, "capital", Vector2(-10, 40), Vector2.ZERO, 4.0]]:
+		w.day_night.freeze_hour = foto[1]
+		w.day_night.set_hour(foto[1])
+		cam.set_physics_process(true)
+		p.global_position = em.call(foto[2]) + foto[3]
+		await get_tree().create_timer(12.0).timeout
+		var onde: Vector2 = em.call(foto[2]) + foto[4]
+		var fosco = w.npc_manager.npcs.get("tharion_guard_0041_gris")
+		if foto[0] == "ravendell_ombro" and is_instance_valid(fosco):
+			onde = fosco.global_position + Vector2(0, -14)
+		cam.zoom = Vector2.ONE * float(foto[5])
+		cam.set_physics_process(false)
+		cam.global_position = onde
 		cam.reset_physics_interpolation()
 		for i in 10:
 			await get_tree().process_frame
