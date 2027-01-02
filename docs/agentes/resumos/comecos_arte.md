@@ -19,3 +19,10 @@
 - Gerar: `cd tools/world && ../../.venv/bin/python -B corvo.py`; prévia `corvo_previa.py <pasta>` (em `previas/corvo/`). Base: corvo parado de `poste_corvo`.
 - No ombro do cinzento, pés em relação à base dele: direita (-6,-16), esquerda (+6,-16) espelhado, os dois na frente da pessoa; de frente (+7,-16) ATRÁS da pessoa, senão a cauda tapa o olho. Somar a respiração do cinzento.
 - Não deu certo: cinzas iguais aos do corvo do poste (some no piso), asas subindo juntas (viram um triângulo preto: têm de abrir em V). Falta: pouso, costas e frente, conferir no Godot.
+
+## Guilda de Tharion e encosta de Brisa (01/01): prévia pronta, ESPERA O OK. Nada ligado no jogo
+- Prancha `previas/guilda_pecas/pecas.png`; gerar: `pecas_comecos.py` (peças) e `pecas_comecos_previa.guilda(<png>)`. Mesma pasta e mesmo `pecas.json`.
+- No chão, abaixo de quem anda: `encosta_queimada` (base = meio da mancha), `rede_rasgada`. Com pé: `toco_queimado`, `tronco_queimado`, `tora_queimada`, `fiapo_saco`.
+- De parede, sem pé: `placa_guilda` (base = onde o braço prende, a mesma do `placa` de houses_tharion.json); `quadro_nomes` (base = meio da beira de baixo; 54x38, pede parede lisa: nas casas tapa a janela).
+- Rastro da mina: NÃO redesenhar. Marca de roda em `mina_lago/mina_chao.png` (RODADO), água em `corrego` de `mina.json` com `mancha_lago.png`; só o fiapo é novo. Não há marca de roda solta para pôr longe da boca.
+- Não deu certo: carvão quase preto no chão (os tocos somem nele e parece incêndio de ontem); cinza em mancha grande (vira pedra). Falta: versão de noite, conferir no Godot.

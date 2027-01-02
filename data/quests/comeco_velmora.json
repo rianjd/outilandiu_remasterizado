@@ -1,0 +1,1685 @@
+{
+	"id": "comeco_velmora",
+	"title": "O rascunho",
+	"tipo": "descoberta",
+	"summary": "Em Velmora um encadernador paga por letra bonita e joga a própria no chão.",
+	"actors": {
+		"tavin": {
+			"npc": "velmora_villager_07_tavin",
+			"label": "Tavin",
+			"essential": true
+		},
+		"lucan": {
+			"npc": "velmora_villager_06_lucan",
+			"label": "Lucan",
+			"essential": true
+		},
+		"nessa": {
+			"npc": "tharion_merchant_0024_nessa",
+			"label": "Nessa",
+			"essential": true
+		}
+	},
+	"chamada": {
+		"fato": "velmora_carta_pressa",
+		"vila": "velmora",
+		"tipo": "misterio",
+		"quando": {
+			"player_village": [
+				"velmora"
+			],
+			"not_quest": {
+				"mina_do_lago": [
+					"active"
+				]
+			}
+		},
+		"sobre": [
+			"livro"
+		],
+		"onde": [
+			{
+				"place": "papel"
+			}
+		],
+		"falas": [
+			{
+				"quem": {
+					"npc_id": [
+						"velmora_villager_07_tavin"
+					]
+				},
+				"topico": "q_velmora_tavin"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"velmora_merchant_03_edris"
+					]
+				},
+				"puxa": "O Tavin, carta de amor? Ele me vende livro apontando o preço com o dedo."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"velmora_villager_09_cyria"
+					]
+				},
+				"puxa": "Carta pra Tharion? Não leva. Carta volta. Volta com a mãe junto."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"velmora_villager_24_lisandro"
+					]
+				},
+				"puxa": "Vi o Tavin jogar papel fora três vezes na porta. Olhou pros lados em todas."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"velmora_innkeeper_12_orsino"
+					]
+				},
+				"puxa": "Carroça pra Tharion às seis. O Tavin já veio perguntar isso quatro vezes, e não vai."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"velmora_guard_15_mirela"
+					]
+				},
+				"puxa": "Papel no chão em Velmora. Ou é aluno, ou é coração."
+			},
+			{
+				"quem": {
+					"role": [
+						"merchant"
+					]
+				},
+				"puxa": "Vendi papel bom pra ele. Comprou uma folha. Depois outra. Depois outra."
+			},
+			{
+				"puxa": "Tem carta do Tavin precisando de perna."
+			}
+		]
+	},
+	"start_node": "papel",
+	"can_abandon": true,
+	"triggers": [
+		{
+			"reach": {
+				"at": "velmora",
+				"off": [
+					0,
+					0
+				],
+				"radius": 240
+			},
+			"when": {
+				"player_village": [
+					"velmora"
+				],
+				"not_quest": {
+					"mina_do_lago": [
+						"active"
+					]
+				}
+			},
+			"node": "papel",
+			"unknown": true
+		}
+	],
+	"places": {
+		"papel": {
+			"at": "velmora",
+			"off": [
+				96,
+				64
+			]
+		},
+		"balcao": {
+			"at": "velmora",
+			"off": [
+				-160,
+				-64
+			]
+		},
+		"capital": {
+			"at": "tharion",
+			"off": [
+				0,
+				56
+			]
+		}
+	},
+	"topics": [
+		{
+			"id": "q_velmora_tavin",
+			"label": "Precisa de alguém?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				],
+				"player_village": [
+					"velmora"
+				],
+				"not_knows": [
+					"velmora_levo_carta"
+				],
+				"quest": {
+					"comeco_velmora": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Carta. Pra Tharion. ... Tá aqui, já dobrada. Não abre, que eu também não abri muito.",
+					"effects": {
+						"learn": [
+							"velmora_carta_pressa"
+						],
+						"quest": {
+							"id": "comeco_velmora",
+							"start": "papel"
+						}
+					},
+					"next": [
+						"q_velmora_tavin_quem",
+						"q_velmora_tavin_voce",
+						"q_velmora_tavin_chao"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_tavin_quem",
+			"label": "Pra quem é?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Nessa. Foi vender em Tharion. Escreve perguntando se vale a pena vir pra festa. A resposta tá aí, bonita que só.",
+					"next": [
+						"q_velmora_tavin_voce",
+						"q_velmora_tavin_porque"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_tavin_voce",
+			"label": "Por que você não vai?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Lá ela ia querer que eu falasse como na carta.",
+					"effects": {
+						"learn": [
+							"velmora_nao_vai"
+						]
+					},
+					"next": [
+						"q_velmora_tavin_porque"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_tavin_porque",
+			"label": "Você não escreveu essa?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Eu paguei essa. É um jeito de escrever. ... O Lucan tem a mão, eu tenho as moedas.",
+					"effects": {
+						"learn": [
+							"velmora_lucan_escreve"
+						]
+					},
+					"next": [
+						"q_velmora_tavin_pede"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_tavin_chao",
+			"label": "E esses papéis no chão?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Apara de lombada. Lixo. Não cata, não. ... É lixo.",
+					"next": [
+						"q_velmora_tavin_pede"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_tavin_pede",
+			"label": "E quem leva?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Ninguém quis. O carteiro diz que a casa dela muda de lugar, e ela nem tem casa que mude. Você... você iria?",
+					"next": [
+						"q_velmora_tavin_sim",
+						"q_velmora_tavin_brinca",
+						"q_velmora_tavin_seco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_tavin_sim",
+			"label": "Levo com cuidado.",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Não dobra de novo. A carroça sai às seis. Deixei pago pra você não voltar de bolso vazio.",
+					"effects": {
+						"learn": [
+							"velmora_levo_carta"
+						],
+						"quest": {
+							"id": "comeco_velmora",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_tavin_brinca",
+			"label": "Se ela perguntar quem escreveu?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Ela não vai perguntar. Por que ia perguntar? ... A carroça sai às seis. Deixei pago pra você não voltar de bolso vazio.",
+					"effects": {
+						"learn": [
+							"velmora_levo_carta"
+						],
+						"quest": {
+							"id": "comeco_velmora",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_tavin_seco",
+			"label": "Levo. Só levar?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Só. Entrega na mão e não fica olhando a cara dela. A carroça sai às seis. Deixei pago pra você não voltar de bolso vazio.",
+					"effects": {
+						"learn": [
+							"velmora_levo_carta"
+						],
+						"quest": {
+							"id": "comeco_velmora",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_tavin_rascunho",
+			"label": "Achei três linhas suas.",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				],
+				"knows": [
+					"velmora_rascunho"
+				],
+				"quest_node": {
+					"comeco_velmora": [
+						"estrada",
+						"capital"
+					]
+				}
+			},
+			"priority": 96,
+			"replies": [
+				{
+					"text": "Isso é lixo. Joguei fora. ... Não me devolve, que se eu pegar eu leio.",
+					"effects": {
+						"trust": {
+							"tavin": -1
+						}
+					},
+					"next": [
+						"q_velmora_tavin_rascunho_tinta"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_tavin_rascunho_tinta",
+			"label": "Ainda borra no dedo.",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Faz quatro dias. ... Lava a mão com cinza. Com água não sai."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_lucan",
+			"label": "Foi você que escreveu?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_06_lucan"
+				],
+				"knows": [
+					"velmora_carta_pressa"
+				],
+				"quest": {
+					"comeco_velmora": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Copio com as duas mãos. Essa foi a direita, que é a que faz suspirar. Quem te contou, ele?",
+					"effects": {
+						"learn": [
+							"velmora_lucan_escreve"
+						]
+					},
+					"next": [
+						"q_velmora_lucan_boa",
+						"q_velmora_lucan_seca"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_lucan_boa",
+			"label": "Ela vai gostar?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_06_lucan"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Da minha letra ela vai gostar. Da dele eu não sei. Nem ele.",
+					"next": [
+						"q_velmora_lucan_seca"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_lucan_seca",
+			"label": "Já secou?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_06_lucan"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Num minuto. Nem soprei. ... Não pus magia nenhuma, antes que pergunte. Só queria ir almoçar, e ela secou.",
+					"effects": {
+						"learn": [
+							"velmora_bonita_seca"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_lucan_duas",
+			"label": "Uma seca, a outra não.",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_06_lucan"
+				],
+				"knows": [
+					"velmora_borra"
+				]
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "A minha sai seca e a dele não larga do dedo? ... Escrevo há dez anos. Nunca me borraram uma. Acho que isso é defeito meu.",
+					"effects": {
+						"learn": [
+							"velmora_lucan_duvida"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_lisandro_papel",
+			"label": "O que é esse papel?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_24_lisandro"
+				],
+				"not_knows": [
+					"velmora_rascunho"
+				],
+				"quest": {
+					"comeco_velmora": [
+						"active"
+					]
+				},
+				"quest_node": {
+					"comeco_velmora": [
+						"papel",
+						"longe",
+						"estrada",
+						"capital"
+					]
+				}
+			},
+			"priority": 95,
+			"replies": [
+				{
+					"text": "Catei na porta da oficina. Sem endereço eu não levo. E já tenho uma guardada que também não levo. Fica com você.",
+					"effects": {
+						"learn": [
+							"velmora_rascunho",
+							"velmora_borra"
+						]
+					},
+					"next": [
+						"q_velmora_lisandro_ler"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_lisandro_ler",
+			"label": "(ler)",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_24_lisandro"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Três linhas, subindo. Riscou o nome dela e escreveu de novo. Não li. Só contei."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa",
+			"label": "Carta de Velmora.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				],
+				"knows": [
+					"velmora_levo_carta"
+				],
+				"quest_node": {
+					"comeco_velmora": [
+						"estrada",
+						"capital"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Do Tavin? Espera, não me dá ainda. Me ofereceram a barraca de vez. Assino em Tharion ou não assino. Vou decidir por essa carta.",
+					"effects": {
+						"learn": [
+							"velmora_nessa_decide"
+						]
+					},
+					"next": [
+						"q_velmora_nessa_certeza",
+						"q_velmora_nessa_festa",
+						"q_velmora_nessa_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_certeza",
+			"label": "Por uma carta só?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Ele não fala. Quatro anos comprando caderno dele, e me disse 'são sete furos'. Carta é o que eu tenho.",
+					"next": [
+						"q_velmora_nessa_da",
+						"q_velmora_nessa_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_festa",
+			"label": "E a festa?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Se eu for à festa, perco o dia de assinar. É uma coisa ou outra. Então me dá a carta do Tavin.",
+					"next": [
+						"q_velmora_nessa_da",
+						"q_velmora_nessa_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_da",
+			"label": "(pegar as cartas)",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "A carta do Tavin. Anda.",
+					"next": [
+						"q_velmora_nessa_bonita",
+						"q_velmora_nessa_rascunho",
+						"q_velmora_nessa_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_bonita",
+			"label": "Entregar a carta bonita.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				],
+				"quest_node": {
+					"comeco_velmora": [
+						"capital"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "... Que letra. 'A praça fica comprida sem você.' Ele escreveu isso? Guarda a barraca pra outro. Diz que eu vou.",
+					"effects": {
+						"learn": [
+							"velmora_entreguei_bonita"
+						],
+						"quest": {
+							"id": "comeco_velmora",
+							"complete_obj": "bonita"
+						}
+					},
+					"next": [
+						"q_velmora_nessa_bonita_seca"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_bonita_seca",
+			"label": "Vai largar a barraca?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Por um homem que escreve assim? Largo. Tomara que ele fale um pouco.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_rascunho",
+			"label": "Entregar as três linhas.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				],
+				"knows": [
+					"velmora_rascunho"
+				],
+				"quest_node": {
+					"comeco_velmora": [
+						"capital"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Três linhas. Riscou meu nome e escreveu de novo. Por que riscou?",
+					"effects": {
+						"learn": [
+							"velmora_entreguei_rascunho"
+						],
+						"quest": {
+							"id": "comeco_velmora",
+							"complete_obj": "rascunho"
+						}
+					},
+					"next": [
+						"q_velmora_nessa_porque",
+						"q_velmora_nessa_nao_queria",
+						"q_velmora_nessa_calo"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_porque",
+			"label": "Ficou torto da primeira vez.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "E escreveu torto de novo. ... Esse eu não sei quem é. Vou assinar a barraca e pensar nele sentada.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_nao_queria",
+			"label": "Ele não queria mostrar.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "E você mostrou. ... Não vou largar a barraca por quem não queria falar comigo. Ainda não.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_calo",
+			"label": "(não dizer nada)",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Tá. Assino a barraca. Diz que eu preciso pensar em quem é esse. Diz assim mesmo, 'quem é esse'.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_espera",
+			"label": "Ainda não.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Então segura. A barraca espera mais que eu.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_selene_seca",
+			"label": "Tinta seca num minuto?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_05_selene"
+				],
+				"knows": [
+					"velmora_bonita_seca"
+				]
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "A nossa leva um dia e borra numa respirada. Se a dele secou, ou é magia ou é mentira. Às vezes a tinta não sabe a diferença.",
+					"effects": {
+						"learn": [
+							"velmora_selene_tinta"
+						]
+					},
+					"next": [
+						"q_velmora_selene_borra"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_velmora_selene_borra",
+			"label": "E quatro dias sem secar?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_05_selene"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Eu raspo o que escrevo antes que alguém veja. Nunca precisei esperar tanto pra raspar."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_amberk_tinta",
+			"label": "Vendeu tinta pro Tavin?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_22_amberk"
+				],
+				"knows": [
+					"velmora_borra",
+					"velmora_bonita_seca"
+				]
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Pro Tavin e pro Lucan. Mesmo pote, mesma manhã. Não me olha assim, que pote não escolhe.",
+					"effects": {
+						"learn": [
+							"velmora_mesmo_pote"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_nessa_dedo",
+			"label": "Seu dedo sujou?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0024_nessa"
+				],
+				"world_flag": {
+					"comeco_velmora_rascunho": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Desde que peguei. Já contei moeda, já lavei. Freguês pergunta o que é. Digo que é de escrever, e não escrevi nada."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_b_tavin",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				],
+				"not_asked": [
+					"q_velmora_b_tavin"
+				],
+				"world_flag": {
+					"comeco_velmora_bonita": true
+				}
+			},
+			"priority": 94,
+			"opens": true,
+			"say": "Ela vem. Mandou dizer. Quantas palavras tinha naquela carta?",
+			"next": [
+				"q_velmora_b_tavin_muitas",
+				"q_velmora_b_tavin_fale"
+			]
+		},
+		{
+			"id": "q_velmora_b_tavin_muitas",
+			"label": "Umas bem bonitas.",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Vou ter de decorar. ... Ou arrumar dor de garganta."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_b_tavin_fale",
+			"label": "Fale do seu jeito.",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Do meu jeito são sete furos e linha encerada. Ela já ouviu."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_b_lucan",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_06_lucan"
+				],
+				"flag_dias_min": {
+					"comeco_velmora_bonita": 3
+				},
+				"world_flag": {
+					"comeco_velmora_bonita": true
+				}
+			},
+			"priority": 92,
+			"opens": true,
+			"say": "Ele voltou. Pagou três adiantadas.",
+			"next": [
+				"q_velmora_b_lucan_bom"
+			]
+		},
+		{
+			"id": "q_velmora_b_lucan_bom",
+			"label": "Bom pra você.",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_06_lucan"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Agora sou eu que não posso adoecer."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_b_edris",
+			"label": "Soube da festa?",
+			"requires": {
+				"npc_id": [
+					"velmora_merchant_03_edris"
+				],
+				"world_flag": {
+					"comeco_velmora_bonita": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "O encadernador com moça na festa. Já separei um livro de poesia pra vender pra ele. Duas vezes."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_b_cyria",
+			"label": "E se ela descobrir?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_09_cyria"
+				],
+				"world_flag": {
+					"comeco_velmora_bonita": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Não fala isso alto. Eu mandei carta dizendo que passei na prova. Minha mãe quer vir ver."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_b_lisandro",
+			"label": "Vai ter carta de volta?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_24_lisandro"
+				],
+				"world_flag": {
+					"comeco_velmora_bonita": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Pra quê, se ela vem? Carta acaba quando a pessoa chega. É por isso que eu não entrego a minha."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_r_tavin_mudo",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				],
+				"world_flag": {
+					"comeco_velmora_rascunho": true
+				},
+				"not_flag_dias_min": {
+					"comeco_velmora_rascunho": 3
+				}
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "...",
+			"next": [
+				"q_velmora_r_tavin_desculpa",
+				"q_velmora_r_tavin_sai"
+			]
+		},
+		{
+			"id": "q_velmora_r_tavin_desculpa",
+			"label": "Eu que entreguei.",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Eu sei."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_r_tavin_sai",
+			"label": "(deixar quieto)",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "...",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_r_tavin_volta",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				],
+				"world_flag": {
+					"comeco_velmora_rascunho": true
+				},
+				"flag_dias_min": {
+					"comeco_velmora_rascunho": 3
+				},
+				"not_asked": [
+					"q_velmora_r_tavin_volta"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Mandei outra. Sem o Lucan. Levei a tarde toda e deu quatro linhas.",
+			"next": [
+				"q_velmora_r_tavin_quatro",
+				"q_velmora_r_tavin_raiva"
+			]
+		},
+		{
+			"id": "q_velmora_r_tavin_quatro",
+			"label": "Uma a mais.",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "É. ... Não risquei o nome dela nenhuma vez.",
+					"effects": {
+						"learn": [
+							"velmora_segunda_carta"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_r_tavin_raiva",
+			"label": "Ainda com raiva?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_07_tavin"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Um pouco. Era meu. ... Senta, se quiser. Só não pega nada do chão.",
+					"effects": {
+						"learn": [
+							"velmora_segunda_carta"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_velmora_r_lucan",
+			"label": "E o Tavin?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_06_lucan"
+				],
+				"world_flag": {
+					"comeco_velmora_rascunho": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Não vem mais ao balcão. Perdi o freguês e nem borrei nada."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_r_lisandro",
+			"label": "Chegou carta dele?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_24_lisandro"
+				],
+				"world_flag": {
+					"comeco_velmora_rascunho": true
+				},
+				"knows": [
+					"velmora_segunda_carta"
+				]
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "Levei ontem. Sujou o fundo da bolsa inteiro. Essa chegou no endereço de primeira."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_r_pia",
+			"label": "E o Tavin, comeu?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_13_pia"
+				],
+				"world_flag": {
+					"comeco_velmora_rascunho": true
+				},
+				"not_flag_dias_min": {
+					"comeco_velmora_rascunho": 3
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Deixei sopa na porta. A tigela voltou cheia e com um dedo preto na borda."
+				}
+			]
+		},
+		{
+			"id": "q_velmora_r_selene",
+			"label": "Fiz mal em entregar?",
+			"requires": {
+				"npc_id": [
+					"velmora_villager_05_selene"
+				],
+				"world_flag": {
+					"comeco_velmora_rascunho": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Se fosse meu papel, eu te jogava no poço. Se eu fosse ela, queria esse."
+				}
+			]
+		}
+	],
+	"nodes": {
+		"papel": {
+			"title": "Papel no chão",
+			"text": "O Tavin tem uma carta para Tharion e quem a leve, não.",
+			"done_text": "Peguei a carta do Tavin.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "rascunho",
+						"place": "papel",
+						"label": "Catar o papel amassado",
+						"time": 1.0,
+						"think": "Três linhas subindo tortas. O nome dela riscado e escrito de novo. E o meu dedo ficou preto.",
+						"say": [
+							"O papel é velho de dias. A tinta ainda borra."
+						],
+						"peca": "papel_amassado",
+						"effects": {
+							"reveal": true,
+							"learn": [
+								"velmora_rascunho",
+								"velmora_borra"
+							]
+						}
+					},
+					{
+						"id": "secando",
+						"place": "balcao",
+						"label": "Olhar a folha na janela",
+						"time": 1.0,
+						"think": "Letra redonda, sem um borrão. O pingo de cera do lado ainda está mole, e a tinta já secou.",
+						"peca": "folha_secando",
+						"effects": {
+							"reveal": true,
+							"learn": "velmora_bonita_seca"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Peguei a carta",
+					"actor": "tavin"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_velmora": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_velmora": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"velmora_rascunho"
+						]
+					},
+					"text": "Três linhas jogadas fora. O dono está a dois passos, costurando.",
+					"onde": [
+						{
+							"actor": "tavin"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "O Tavin, que encaderna, anda atrás de alguém que vá a Tharion. Ouvir o que é.",
+					"onde": [
+						{
+							"actor": "tavin"
+						}
+					]
+				}
+			]
+		},
+		"longe": {
+			"title": "Sem a carta",
+			"text": "Cheguei a Tharion e a carta do Tavin ficou em Velmora.",
+			"done_text": "Peguei a carta do Tavin.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "rascunho",
+						"place": "papel",
+						"label": "Catar o papel amassado",
+						"time": 1.0,
+						"think": "Três linhas subindo tortas. O nome dela riscado e escrito de novo. E o meu dedo ficou preto.",
+						"say": [
+							"O papel é velho de dias. A tinta ainda borra."
+						],
+						"peca": "papel_amassado",
+						"effects": {
+							"reveal": true,
+							"learn": [
+								"velmora_rascunho",
+								"velmora_borra"
+							]
+						}
+					},
+					{
+						"id": "secando",
+						"place": "balcao",
+						"label": "Olhar a folha na janela",
+						"time": 1.0,
+						"think": "Letra redonda, sem um borrão. O pingo de cera do lado ainda está mole, e a tinta já secou.",
+						"peca": "folha_secando",
+						"effects": {
+							"reveal": true,
+							"learn": "velmora_bonita_seca"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Peguei a carta",
+					"actor": "tavin"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_velmora": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Nessa vende aqui. A carta ainda está com o Tavin, e a festa não espera.",
+					"onde": [
+						{
+							"actor": "tavin"
+						}
+					]
+				}
+			]
+		},
+		"estrada": {
+			"title": "Dobrada em três",
+			"text": "Levo a carta do Tavin para a Nessa, em Tharion.",
+			"done_text": "Cheguei a Tharion com a carta.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "rascunho",
+						"place": "papel",
+						"label": "Catar o papel amassado",
+						"time": 1.0,
+						"think": "Três linhas subindo tortas. O nome dela riscado e escrito de novo. E o meu dedo ficou preto.",
+						"say": [
+							"O papel é velho de dias. A tinta ainda borra."
+						],
+						"peca": "papel_amassado",
+						"effects": {
+							"reveal": true,
+							"learn": [
+								"velmora_rascunho",
+								"velmora_borra"
+							]
+						}
+					},
+					{
+						"id": "secando",
+						"place": "balcao",
+						"label": "Olhar a folha na janela",
+						"time": 1.0,
+						"think": "Letra redonda, sem um borrão. O pingo de cera do lado ainda está mole, e a tinta já secou.",
+						"peca": "folha_secando",
+						"effects": {
+							"reveal": true,
+							"learn": "velmora_bonita_seca"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_velmora": [
+								"chegou"
+							]
+						}
+					},
+					"to": "capital"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"velmora_rascunho"
+						]
+					},
+					"text": "No bolso vão a carta que ele pagou e a que ele jogou fora. A carroça sai às seis.",
+					"onde": [
+						{
+							"place": "capital"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "A carroça para Tharion sai às seis. A estrada também serve.",
+					"onde": [
+						{
+							"place": "capital"
+						}
+					]
+				}
+			]
+		},
+		"capital": {
+			"title": "A carta do Tavin",
+			"text": "A Nessa vende em Tharion e espera a carta.",
+			"done_text": "Entreguei.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "bolso",
+						"place": "capital",
+						"label": "Conferir o bolso",
+						"time": 1.0,
+						"think": "A carta bonita sai limpa. O forro em volta do rascunho está preto. A estrada toda, e não secou.",
+						"effects": {
+							"learn": "velmora_bolso"
+						},
+						"when": {
+							"knows": [
+								"velmora_levo_carta",
+								"velmora_rascunho"
+							]
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "bonita",
+					"type": "manual",
+					"optional": true,
+					"text": "Entreguei a carta bonita",
+					"actor": "nessa"
+				},
+				{
+					"id": "rascunho",
+					"type": "manual",
+					"optional": true,
+					"text": "Entreguei as três linhas",
+					"actor": "nessa"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_velmora": [
+								"bonita"
+							]
+						}
+					},
+					"to": "fim_bonita"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_velmora": [
+								"rascunho"
+							]
+						}
+					},
+					"to": "fim_rascunho"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"velmora_nessa_decide",
+							"velmora_rascunho"
+						]
+					},
+					"text": "Ela vai decidir a barraca pela carta. Uma ele pagou. A outra é dele, e não era para ninguém ver.",
+					"onde": [
+						{
+							"actor": "nessa"
+						}
+					]
+				},
+				{
+					"when": {
+						"knows": [
+							"velmora_nessa_decide"
+						]
+					},
+					"text": "Ela decide a barraca pela carta. Tenho só a bonita. As outras linhas ficaram lá em Velmora.",
+					"onde": [
+						{
+							"actor": "nessa"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Nessa, mercadora, na barraca. Entregar na mão.",
+					"onde": [
+						{
+							"actor": "nessa"
+						}
+					]
+				}
+			]
+		},
+		"fim_bonita": {
+			"end": "success",
+			"title": "Letra redonda",
+			"text": "Dei a carta que ele pagou. A Nessa larga a barraca e vai à festa.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_velmora_bonita": true
+				}
+			}
+		},
+		"fim_rascunho": {
+			"end": "success",
+			"title": "Três linhas",
+			"text": "Dei o que ele jogou fora. A Nessa assinou a barraca e ficou em Tharion.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_velmora_rascunho": true
+				}
+			}
+		}
+	}
+}

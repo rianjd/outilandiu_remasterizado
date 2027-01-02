@@ -1,0 +1,1698 @@
+{
+	"id": "comeco_limoeiro",
+	"title": "O galho doce",
+	"tipo": "descoberta",
+	"summary": "Em Limoeiro um pé de laranja azeda tem um galho doce, e o dono colhe no escuro.",
+	"actors": {
+		"kerr": {
+			"npc": "limoeiro_villager_0003_kerr",
+			"label": "Kerr",
+			"essential": true
+		},
+		"liri": {
+			"npc": "limoeiro_merchant_0004_liri",
+			"label": "Liri",
+			"essential": true
+		},
+		"linae": {
+			"npc": "limoeiro_merchant_0079_musga",
+			"label": "Linae",
+			"essential": true
+		},
+		"jadea": {
+			"npc": "tharion_merchant_0011_jadea",
+			"label": "Jadea",
+			"essential": true
+		}
+	},
+	"chamada": {
+		"fato": "limoeiro_galho_doce",
+		"vila": "limoeiro",
+		"tipo": "misterio",
+		"quando": {
+			"player_village": [
+				"limoeiro"
+			],
+			"not_quest": {
+				"mina_do_lago": [
+					"active"
+				]
+			}
+		},
+		"sobre": [
+			"roca",
+			"comida"
+		],
+		"onde": [
+			{
+				"place": "quintal"
+			}
+		],
+		"falas": [
+			{
+				"quem": {
+					"npc_id": [
+						"limoeiro_villager_0003_kerr"
+					]
+				},
+				"topico": "q_limoeiro_kerr"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"limoeiro_casa_0026_açoa"
+					]
+				},
+				"puxa": "Um galho só, doce? Ele esfrega açúcar na casca. Freguês lambe, gosta e leva."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"limoeiro_casa_0025_talon"
+					]
+				},
+				"puxa": "Fruta que escolhe galho eu não ponho na boca. Vai que é bruxaria e escolhe barriga também."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"limoeiro_casa_0027_rolo"
+					]
+				},
+				"puxa": "Chuva adoçou o pomar inteiro. No pé do Kerr adoçou um galho e passou reto pelo resto. Enxerto ele não fez: mal amarra a sandália."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"limoeiro_guard_0032_rui"
+					]
+				},
+				"puxa": "Tem vulto no quintal do Kerr antes de clarear. É o Kerr. Não sei prender um homem por roubar o próprio pé."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"limoeiro_innkeeper_0196_tide"
+					]
+				},
+				"puxa": "Servi um gomo daquelas a um hóspede. Ele quis pagar a noite em dobro pra ganhar outro."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"limoeiro_merchant_0060_nago"
+					]
+				},
+				"puxa": "Quem tem um galho daquele e está devendo, ou é bobo ou está escondendo de alguém."
+			},
+			{
+				"puxa": "No quintal do Kerr, um galho anda mais leve de manhã do que estava de tarde."
+			}
+		]
+	},
+	"start_node": "quintal",
+	"can_abandon": true,
+	"triggers": [
+		{
+			"reach": {
+				"at": "limoeiro",
+				"off": [
+					576,
+					440
+				],
+				"radius": 240
+			},
+			"when": {
+				"player_village": [
+					"limoeiro"
+				],
+				"not_quest": {
+					"mina_do_lago": [
+						"active"
+					]
+				}
+			},
+			"node": "quintal",
+			"unknown": true
+		}
+	],
+	"places": {
+		"quintal": {
+			"at": "limoeiro",
+			"off": [
+				576,
+				440
+			]
+		},
+		"cerca": {
+			"at": "limoeiro",
+			"off": [
+				536,
+				440
+			]
+		},
+		"trecho": {
+			"at": "limoeiro",
+			"off": [
+				-200,
+				-560
+			]
+		},
+		"capital": {
+			"at": "tharion",
+			"off": [
+				0,
+				56
+			]
+		}
+	},
+	"topics": [
+		{
+			"id": "q_limoeiro_kerr",
+			"label": "O que tem aquele galho?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				],
+				"player_village": [
+					"limoeiro"
+				],
+				"not_knows": [
+					"limoeiro_kerr_pede"
+				],
+				"quest": {
+					"comeco_limoeiro": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "O resto do pé trava a boca. Esse aqui não. Não me pergunta, que eu não plantei doce.",
+					"effects": {
+						"learn": [
+							"limoeiro_galho_doce"
+						],
+						"quest": {
+							"id": "comeco_limoeiro",
+							"start": "quintal"
+						}
+					},
+					"next": [
+						"q_limoeiro_kerr_colher",
+						"q_limoeiro_kerr_balcao"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_kerr_balcao",
+			"label": "Você está dormindo em pé.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Estou no balcão da Liri. Devo a ela, pago em tarde... Ela ainda não disse qual é a última.",
+					"effects": {
+						"learn": [
+							"limoeiro_divida_kerr"
+						]
+					},
+					"next": [
+						"q_limoeiro_kerr_colher"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_kerr_colher",
+			"label": "E quem colhe?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Eu. Antes de clarear. Só que hoje não levanto nem com cutucão. Colhe o galho pra mim? Escuro ainda, hein. Escuro.",
+					"effects": {
+						"learn": [
+							"limoeiro_kerr_pede",
+							"limoeiro_galho_doce"
+						]
+					},
+					"next": [
+						"q_limoeiro_kerr_escuro"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_kerr_escuro",
+			"label": "Por que no escuro?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Porque no claro tem vizinho. Metade do galho dorme do lado da Linae.",
+					"effects": {
+						"learn": [
+							"limoeiro_colhe_escuro"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_liri_conta",
+			"label": "Quanto o Kerr ainda deve?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0004_liri"
+				],
+				"knows": [
+					"limoeiro_divida_kerr"
+				],
+				"quest": {
+					"comeco_limoeiro": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Que olhos atentos você tem. Deve um inverno ruim que levou fiado, mais o que o fiado engordou. Quer o número ou quer dormir hoje?",
+					"effects": {
+						"learn": [
+							"limoeiro_conta_cresce"
+						]
+					},
+					"next": [
+						"q_limoeiro_liri_fim"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_liri_fim",
+			"label": "E o balcão acaba quando?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0004_liri"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Quando a conta acabar. Ele é ótimo com freguês: boceja, o freguês fica com pena e leva dois."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_linae_galho",
+			"label": "Aquele galho passa pro seu lado?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0079_musga"
+				],
+				"knows": [
+					"limoeiro_colhe_escuro"
+				],
+				"quest": {
+					"comeco_limoeiro": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Passa? Meu bem, eu mal olho pro alto. Pescoço de cento e quarenta anos não dobra à toa.",
+					"next": [
+						"q_limoeiro_linae_ouve"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_linae_ouve",
+			"label": "E de noite, ouve alguma coisa?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0079_musga"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Durmo que é uma beleza. Principalmente quando alguém pisa num graveto e diz 'ai' bem baixinho."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_cabinhos",
+			"label": "O lado da Linae está pelado.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				],
+				"knows": [
+					"limoeiro_cabinhos",
+					"limoeiro_kerr_pede"
+				],
+				"quest": {
+					"comeco_limoeiro": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 89,
+			"replies": [
+				{
+					"text": "Está... Eu subo, estico o braço e puxo. Se ela pede a metade, eu fico mais um ano atrás daquele balcão.",
+					"effects": {
+						"learn": [
+							"limoeiro_colhe_escuro"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_colhi",
+			"label": "Colhi. Ainda estava escuro.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				],
+				"knows": [
+					"limoeiro_cesto"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"quintal",
+						"longe"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Deixa eu ver... Cheio. Eu não saio daqui, que a Liri conta até o tempo do espirro. Tem a Jadea, em Tharion, que compra fruta.",
+					"next": [
+						"q_limoeiro_pede_manso",
+						"q_limoeiro_pede_sono",
+						"q_limoeiro_pede_linae"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_pede_manso",
+			"label": "Eu levo. Descansa.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"quintal",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Descansar... boa palavra. Vou pensar nela em pé. A carroça sai às seis. Leva pra Jadea e não deixa o cesto no sol.",
+					"effects": {
+						"learn": [
+							"limoeiro_levo_cesto"
+						],
+						"quest": {
+							"id": "comeco_limoeiro",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_pede_sono",
+			"label": "Levo. Você não chega nem na porta.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"quintal",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Chego. Demoro, mas chego. Só que a carroça não espera bocejo. A carroça sai às seis. Leva pra Jadea e não deixa o cesto no sol.",
+					"effects": {
+						"learn": [
+							"limoeiro_levo_cesto"
+						],
+						"quest": {
+							"id": "comeco_limoeiro",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_pede_linae",
+			"label": "Levo. Mas metade era da Linae.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"quintal",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Era da Linae o ar que o galho ocupa. Depois eu penso nisso, quando der pra pensar. A carroça sai às seis. Leva pra Jadea e não deixa o cesto no sol.",
+					"effects": {
+						"learn": [
+							"limoeiro_levo_cesto"
+						],
+						"quest": {
+							"id": "comeco_limoeiro",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_linae_cesto",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0079_musga"
+				],
+				"knows": [
+					"limoeiro_levo_cesto"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"estrada"
+					]
+				},
+				"not_asked": [
+					"q_limoeiro_linae_cesto"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Que cesto cheiroso. E eu que não ouvi nada essa noite... Boa viagem, viu? Vai com cuidado com a minha, digo, com a fruta."
+		},
+		{
+			"id": "q_limoeiro_jadea",
+			"label": "O Kerr, de Limoeiro, mandou.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0011_jadea"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"capital"
+					]
+				},
+				"not_knows": [
+					"limoeiro_oferta_galho"
+				]
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Senta o cesto. ... Essa é boa. Faz cem anos que não me dão uma fruta que eu queira lembrar. Tem mais no pé?",
+					"next": [
+						"q_limoeiro_jadea_galho"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_jadea_galho",
+			"label": "Num galho só.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0011_jadea"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Então faço outra conta. O cesto abate um pedaço da dívida. O galho, cortado, na próxima carroça, paga a dívida inteira.",
+					"effects": {
+						"learn": [
+							"limoeiro_oferta_galho"
+						]
+					},
+					"next": [
+						"q_limoeiro_jadea_porque",
+						"q_limoeiro_vende",
+						"q_limoeiro_oferta"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_jadea_porque",
+			"label": "Por que não levar mais cestos?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0011_jadea"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Laranja eu como uma vez. Galho eu tenho para sempre... se pegar.",
+					"next": [
+						"q_limoeiro_jadea_pega",
+						"q_limoeiro_vende",
+						"q_limoeiro_oferta"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_jadea_pega",
+			"label": "E se não pegar?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0011_jadea"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fico com um pau seco e você com a dívida paga. Pedra também erra. Só demora a admitir.",
+					"next": [
+						"q_limoeiro_vende",
+						"q_limoeiro_oferta"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_vende",
+			"label": "Só o cesto. O galho fica.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0011_jadea"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"capital"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fica. Pago o cesto, e a Liri desconta. É pouco contra muito. Diz a ele que eu compro o próximo.",
+					"effects": {
+						"quest": {
+							"id": "comeco_limoeiro",
+							"complete_obj": "cesto"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_oferta",
+			"label": "Levo sua oferta até o galho.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0011_jadea"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"capital"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Pergunta ao dono antes. Depois serra rente, enrola o corte em pano molhado e não bate em nada.",
+					"effects": {
+						"learn": [
+							"limoeiro_oferta_galho"
+						],
+						"quest": {
+							"id": "comeco_limoeiro",
+							"complete_obj": "oferta"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_jadea_volta",
+			"label": "Ainda quer o galho?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0011_jadea"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"capital"
+					]
+				},
+				"knows": [
+					"limoeiro_oferta_galho"
+				]
+			},
+			"priority": 94,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Quero. Não tenho pressa, mas o galho tem. Depois de cortado, cada dia conta.",
+					"next": [
+						"q_limoeiro_vende",
+						"q_limoeiro_oferta"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_semente",
+			"label": "Semente não serve?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0011_jadea"
+				],
+				"knows": [
+					"limoeiro_pe_estrada",
+					"limoeiro_oferta_galho"
+				]
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "Semente esquece quem foi o pai. Vi muita gente plantar doce e colher careta. Galho não esquece."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_kerr_oferta",
+			"label": "A Jadea paga tudo pelo galho.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"galho"
+					]
+				}
+			},
+			"priority": 96,
+			"replies": [
+				{
+					"text": "Tudo? ... Tudo tudo? Eu ia dormir até a semana que vem. Serra. Mas antes de clarear: de dia eu não tenho coragem, e a Linae tem olho.",
+					"effects": {
+						"learn": [
+							"limoeiro_kerr_deixa"
+						]
+					},
+					"next": [
+						"q_limoeiro_kerr_certeza"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_kerr_certeza",
+			"label": "E o doce acaba.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Doce eu nem provo mais, é tudo contado pra pagar. Sono eu provava."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_entrega",
+			"label": "Trouxe o galho.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0011_jadea"
+				],
+				"knows": [
+					"limoeiro_galho_serrado"
+				],
+				"quest_node": {
+					"comeco_limoeiro": [
+						"galho"
+					]
+				}
+			},
+			"priority": 96,
+			"replies": [
+				{
+					"text": "Corte limpo, pano úmido. ... Está pago. Escrevo à Liri de próprio punho, que letra de pedra ela não discute.",
+					"effects": {
+						"quest": {
+							"id": "comeco_limoeiro",
+							"complete_obj": "entregou"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_c_kerr",
+			"label": "Como está a conta?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				],
+				"world_flag": {
+					"comeco_limoeiro_cesto": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Menor. Pouquinho menor. Cochilei em cima dela e a Liri cobrou o papel."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_c_liri",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0004_liri"
+				],
+				"world_flag": {
+					"comeco_limoeiro_cesto": true
+				},
+				"flag_dias_min": {
+					"comeco_limoeiro_cesto": 1
+				},
+				"not_asked": [
+					"q_limoeiro_c_liri"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Que freguês bom você arranjou pro Kerr. O cesto desceu um degrau. Só que o fiado subiu dois enquanto a carroça ia e voltava.",
+			"effects": {
+				"learn": [
+					"limoeiro_conta_cresce"
+				]
+			}
+		},
+		{
+			"id": "q_limoeiro_c_linae",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0079_musga"
+				],
+				"world_flag": {
+					"comeco_limoeiro_cesto": true
+				},
+				"flag_dias_min": {
+					"comeco_limoeiro_cesto": 1
+				},
+				"not_asked": [
+					"q_limoeiro_c_linae"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Achei um cesto vazio na cerca. Cheirava ao meu lado do galho. Do próximo, metade é minha, e eu escolho a metade.",
+			"next": [
+				"q_limoeiro_c_linae_kerr",
+				"q_limoeiro_c_linae_fruta"
+			]
+		},
+		{
+			"id": "q_limoeiro_c_linae_kerr",
+			"label": "Ele está pagando dívida.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0079_musga"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "E eu estou fazendo cento e quarenta e um. Cada um com a sua pressa."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_c_linae_fruta",
+			"label": "A fruta caía do seu lado.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0079_musga"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Caía nada. Ele não deixava dar tempo."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_c_dorian",
+			"label": "Ainda tem daquela laranja?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_innkeeper_0196_tide"
+				],
+				"world_flag": {
+					"comeco_limoeiro_cesto": true
+				},
+				"flag_dias_min": {
+					"comeco_limoeiro_cesto": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Tinha. A Linae agora vem cobrar a dela na minha mesa, e come a minha."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_g_kerr",
+			"label": "Saiu do balcão?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_villager_0003_kerr"
+				],
+				"world_flag": {
+					"comeco_limoeiro_galho": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Saí. Dormi da sesta até o galo, acordei e não tinha pra onde ir. Coisa boa. Esquisita."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_g_liri",
+			"label": "Sentiu falta dele?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0004_liri"
+				],
+				"world_flag": {
+					"comeco_limoeiro_galho": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Do bocejo. Vendia muito. Mas pago é pago, e a letra da Jadea eu não risco."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_g_linae",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0079_musga"
+				],
+				"world_flag": {
+					"comeco_limoeiro_galho": true
+				},
+				"flag_dias_min": {
+					"comeco_limoeiro_galho": 2
+				},
+				"not_asked": [
+					"q_limoeiro_g_linae"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "O pé inteiro deu azedo. Fui ver e tem um toco olhando pra mim. Metade disso passava para o meu lado.",
+			"next": [
+				"q_limoeiro_g_linae_kerr",
+				"q_limoeiro_g_linae_pago"
+			]
+		},
+		{
+			"id": "q_limoeiro_g_linae_kerr",
+			"label": "O pé é do Kerr.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0079_musga"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "O pé. A sombra, o cheiro e o que pendia eram de quem morava embaixo."
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_g_linae_pago",
+			"label": "Pagou a dívida toda.",
+			"requires": {
+				"npc_id": [
+					"limoeiro_merchant_0079_musga"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "A dele. Bonito. E a minha metade, quem anota?"
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_g_rolo",
+			"label": "O pé volta a dar doce?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_casa_0027_rolo"
+				],
+				"world_flag": {
+					"comeco_limoeiro_galho": true
+				},
+				"flag_dias_min": {
+					"comeco_limoeiro_galho": 2
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Galho não nasce de novo no mesmo lugar sabendo o que o outro sabia. Chupa essa aqui e me diz. Viu a cara?"
+				}
+			]
+		},
+		{
+			"id": "q_limoeiro_g_acoa",
+			"label": "Ainda acha que era açúcar?",
+			"requires": {
+				"npc_id": [
+					"limoeiro_casa_0026_açoa"
+				],
+				"world_flag": {
+					"comeco_limoeiro_galho": true
+				},
+				"flag_dias_min": {
+					"comeco_limoeiro_galho": 2
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Acho. Só acabou o açúcar no mesmo dia do serrote. Acontece."
+				}
+			]
+		}
+	],
+	"nodes": {
+		"quintal": {
+			"title": "Um galho só",
+			"text": "O Kerr tem um pé de laranja azeda com um galho doce, e colhe antes de clarear.",
+			"done_text": "Peguei o cesto para levar.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "pe_dia",
+						"place": "quintal",
+						"label": "Olhar a laranjeira",
+						"time": 1.0,
+						"when": {
+							"hour_min": 6,
+							"hour_max": 21
+						},
+						"think": "Um pé só, e um galho amarrado com um trapo. Ele sai por cima da cerca e vai pendurar no quintal do lado.",
+						"peca": "laranjeira_galho",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_galho_doce"
+						}
+					},
+					{
+						"id": "cabinhos",
+						"place": "cerca",
+						"label": "Olhar por cima da cerca",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"limoeiro_galho_doce"
+							]
+						},
+						"think": "Do lado de lá não sobra uma laranja ao alcance. Só cabinho, puxado daqui. Debaixo tem um banquinho, virado para o galho.",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_cabinhos"
+						}
+					},
+					{
+						"id": "colher",
+						"place": "quintal",
+						"label": "Colher no galho marcado",
+						"time": 2.5,
+						"when": {
+							"hour_min": 2,
+							"hour_max": 5,
+							"knows": [
+								"limoeiro_kerr_pede"
+							]
+						},
+						"think": "No escuro, vou pelo trapo. Cada laranja que sai, o galho sobe com um chiado. Na casa ao lado alguém tosse, e para.",
+						"peca": "cesto_laranja",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_cesto"
+						}
+					},
+					{
+						"id": "pe_estrada",
+						"place": "trecho",
+						"label": "Provar a laranja da beira",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"limoeiro_galho_doce"
+							]
+						},
+						"think": "Um pé nascido de semente cuspida, carregado. Mordo uma: trava até a orelha.",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_pe_estrada"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Fiquei de levar o cesto",
+					"actor": "kerr"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_limoeiro": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_limoeiro": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"limoeiro_cesto"
+						]
+					},
+					"text": "O cesto está cheio. O Kerr precisa ver antes que a Linae veja.",
+					"onde": [
+						{
+							"actor": "kerr"
+						}
+					]
+				},
+				{
+					"when": {
+						"knows": [
+							"limoeiro_kerr_pede"
+						]
+					},
+					"text": "Ele colhe antes de clarear. De dia, o galho tem duas donas: a cerca e a vizinha.",
+					"onde": [
+						{
+							"place": "quintal"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Um galho doce num pé que trava a boca. O dono vive com cara de sono.",
+					"onde": [
+						{
+							"actor": "kerr"
+						}
+					]
+				}
+			]
+		},
+		"longe": {
+			"title": "De mãos vazias",
+			"text": "Cheguei a Tharion sem as laranjas do Kerr.",
+			"done_text": "Peguei o cesto para levar.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "pe_dia",
+						"place": "quintal",
+						"label": "Olhar a laranjeira",
+						"time": 1.0,
+						"when": {
+							"hour_min": 6,
+							"hour_max": 21
+						},
+						"think": "Um pé só, e um galho amarrado com um trapo. Ele sai por cima da cerca e vai pendurar no quintal do lado.",
+						"peca": "laranjeira_galho",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_galho_doce"
+						}
+					},
+					{
+						"id": "cabinhos",
+						"place": "cerca",
+						"label": "Olhar por cima da cerca",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"limoeiro_galho_doce"
+							]
+						},
+						"think": "Do lado de lá não sobra uma laranja ao alcance. Só cabinho, puxado daqui. Debaixo tem um banquinho, virado para o galho.",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_cabinhos"
+						}
+					},
+					{
+						"id": "colher",
+						"place": "quintal",
+						"label": "Colher no galho marcado",
+						"time": 2.5,
+						"when": {
+							"hour_min": 2,
+							"hour_max": 5,
+							"knows": [
+								"limoeiro_kerr_pede"
+							]
+						},
+						"think": "No escuro, vou pelo trapo. Cada laranja que sai, o galho sobe com um chiado. Na casa ao lado alguém tosse, e para.",
+						"peca": "cesto_laranja",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_cesto"
+						}
+					},
+					{
+						"id": "pe_estrada",
+						"place": "trecho",
+						"label": "Provar a laranja da beira",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"limoeiro_galho_doce"
+							]
+						},
+						"think": "Um pé nascido de semente cuspida, carregado. Mordo uma: trava até a orelha.",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_pe_estrada"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Fiquei de levar o cesto",
+					"actor": "kerr"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_limoeiro": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "As laranjas ficaram no pé, em Limoeiro, e o Kerr preso no balcão.",
+					"onde": [
+						{
+							"actor": "kerr"
+						}
+					]
+				}
+			]
+		},
+		"estrada": {
+			"title": "Fora do sol",
+			"text": "Levo o cesto do Kerr para Jadea, em Tharion.",
+			"done_text": "Cheguei a Tharion com o cesto.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "pe_dia",
+						"place": "quintal",
+						"label": "Olhar a laranjeira",
+						"time": 1.0,
+						"when": {
+							"hour_min": 6,
+							"hour_max": 21
+						},
+						"think": "Um pé só, e um galho amarrado com um trapo. Ele sai por cima da cerca e vai pendurar no quintal do lado.",
+						"peca": "laranjeira_galho",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_galho_doce"
+						}
+					},
+					{
+						"id": "cabinhos",
+						"place": "cerca",
+						"label": "Olhar por cima da cerca",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"limoeiro_galho_doce"
+							]
+						},
+						"think": "Do lado de lá não sobra uma laranja ao alcance. Só cabinho, puxado daqui. Debaixo tem um banquinho, virado para o galho.",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_cabinhos"
+						}
+					},
+					{
+						"id": "pe_estrada",
+						"place": "trecho",
+						"label": "Provar a laranja da beira",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"limoeiro_galho_doce"
+							]
+						},
+						"think": "Um pé nascido de semente cuspida, carregado. Mordo uma: trava até a orelha.",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_pe_estrada"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_limoeiro": [
+								"chegou"
+							]
+						}
+					},
+					"to": "capital"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "A carroça sai às seis, e o cesto cheira a carroça inteira.",
+					"onde": [
+						{
+							"place": "capital"
+						}
+					]
+				}
+			]
+		},
+		"capital": {
+			"title": "Quanto vale um galho",
+			"text": "Jadea compra fruta em Tharion.",
+			"done_text": "Dei a resposta à Jadea.",
+			"objectives": [
+				{
+					"id": "cesto",
+					"type": "manual",
+					"optional": true,
+					"text": "Vendi só o cesto",
+					"actor": "jadea"
+				},
+				{
+					"id": "oferta",
+					"type": "manual",
+					"optional": true,
+					"text": "Fiquei de levar a oferta",
+					"actor": "jadea"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_limoeiro": [
+								"cesto"
+							]
+						}
+					},
+					"to": "fim_cesto"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_limoeiro": [
+								"oferta"
+							]
+						}
+					},
+					"to": "galho"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"limoeiro_oferta_galho"
+						]
+					},
+					"text": "O cesto abate um pedaço. O galho paga tudo, mas é um só, e passa por cima da cerca.",
+					"onde": [
+						{
+							"actor": "jadea"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "A mercadora que o Kerr falou é pedrina. Não vai ter pressa.",
+					"onde": [
+						{
+							"actor": "jadea"
+						}
+					]
+				}
+			]
+		},
+		"galho": {
+			"title": "Serrar",
+			"text": "Jadea paga a dívida inteira do Kerr pelo galho doce, cortado.",
+			"done_text": "Entreguei o galho.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "pe_dia",
+						"place": "quintal",
+						"label": "Olhar a laranjeira",
+						"time": 1.0,
+						"when": {
+							"hour_min": 6,
+							"hour_max": 21,
+							"not_knows": [
+								"limoeiro_galho_serrado"
+							]
+						},
+						"think": "Um pé só, e um galho amarrado com um trapo. Ele sai por cima da cerca e vai pendurar no quintal do lado.",
+						"peca": "laranjeira_galho",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_galho_doce"
+						}
+					},
+					{
+						"id": "cabinhos",
+						"place": "cerca",
+						"label": "Olhar por cima da cerca",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"limoeiro_galho_doce"
+							]
+						},
+						"think": "Do lado de lá não sobra uma laranja ao alcance. Só cabinho, puxado daqui. Debaixo tem um banquinho, virado para o galho.",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_cabinhos"
+						}
+					},
+					{
+						"id": "serrar",
+						"place": "quintal",
+						"label": "Serrar o galho",
+						"time": 4.0,
+						"when": {
+							"hour_min": 2,
+							"hour_max": 5,
+							"knows": [
+								"limoeiro_kerr_deixa"
+							]
+						},
+						"think": "O serrote canta mais alto do que eu queria. O galho desce devagar, segurando na cerca. Do outro lado, ninguém acende nada.",
+						"peca": "galho_cortado",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_galho_serrado"
+						}
+					},
+					{
+						"id": "toco",
+						"place": "quintal",
+						"label": "Olhar o toco",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"limoeiro_galho_serrado"
+							]
+						},
+						"think": "Um toco claro, na altura da cerca. O resto do pé continua verde, como se não fosse com ele.",
+						"peca": "laranjeira_toco",
+						"effects": {
+							"reveal": true
+						}
+					},
+					{
+						"id": "pe_estrada",
+						"place": "trecho",
+						"label": "Provar a laranja da beira",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"limoeiro_galho_doce"
+							]
+						},
+						"think": "Um pé nascido de semente cuspida, carregado. Mordo uma: trava até a orelha.",
+						"effects": {
+							"reveal": true,
+							"learn": "limoeiro_pe_estrada"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "entregou",
+					"type": "manual",
+					"optional": true,
+					"text": "Entreguei o galho",
+					"actor": "jadea"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_limoeiro": [
+								"entregou"
+							]
+						}
+					},
+					"to": "fim_galho"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"limoeiro_galho_serrado"
+						]
+					},
+					"text": "O corte está enrolado em pano. Cada dia fora do pé conta.",
+					"onde": [
+						{
+							"actor": "jadea"
+						}
+					]
+				},
+				{
+					"when": {
+						"knows": [
+							"limoeiro_kerr_deixa"
+						]
+					},
+					"text": "O Kerr deixou. No escuro, como ele faz com tudo desse galho.",
+					"onde": [
+						{
+							"place": "quintal"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "O galho é do Kerr. A oferta tem de chegar a ele antes do serrote.",
+					"onde": [
+						{
+							"actor": "kerr"
+						}
+					]
+				}
+			]
+		},
+		"fim_cesto": {
+			"end": "success",
+			"title": "O galho ficou",
+			"text": "Vendi as laranjas. A dívida do Kerr diminuiu um pouco e ele segue no balcão.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_limoeiro_cesto": true
+				}
+			}
+		},
+		"fim_galho": {
+			"end": "success",
+			"title": "Conta paga",
+			"text": "Levei o galho a Jadea. O Kerr saiu do balcão, e no pé ficou um toco.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_limoeiro_galho": true
+				}
+			}
+		}
+	}
+}

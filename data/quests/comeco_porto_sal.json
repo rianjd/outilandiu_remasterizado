@@ -1,0 +1,1718 @@
+{
+	"id": "comeco_porto_sal",
+	"title": "Rede por um banco",
+	"tipo": "descoberta",
+	"summary": "Em Porto do Sal os caranguejos tomam o banco onde ninguém senta, e a rede nova tem preço.",
+	"actors": {
+		"selma": {
+			"npc": "porto_sal_fisher_0025_mina",
+			"label": "Selma",
+			"essential": true
+		},
+		"talon": {
+			"npc": "porto_sal_fisher_0170_branoc",
+			"label": "Talon",
+			"essential": true
+		},
+		"mika": {
+			"npc": "porto_sal_guard_0056_mika",
+			"label": "Mika",
+			"essential": true
+		},
+		"aren": {
+			"npc": "tharion_merchant_0029_aren",
+			"label": "Aren",
+			"essential": true
+		}
+	},
+	"chamada": {
+		"fato": "porto_sal_estalos",
+		"vila": "porto_sal",
+		"tipo": "misterio",
+		"quando": {
+			"player_village": [
+				"porto_sal"
+			],
+			"not_quest": {
+				"mina_do_lago": [
+					"active"
+				]
+			}
+		},
+		"sobre": [
+			"rio"
+		],
+		"onde": [
+			{
+				"place": "barco"
+			}
+		],
+		"falas": [
+			{
+				"quem": {
+					"npc_id": [
+						"porto_sal_fisher_0025_mina"
+					]
+				},
+				"topico": "q_porto_selma"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"porto_sal_merchant_0001_bruma"
+					]
+				},
+				"puxa": "Caranguejo em rede? Rede velha, isso sim. Gaivota nenhuma avisou, é só corda podre."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"porto_sal_villager_0030_tide"
+					]
+				},
+				"puxa": "Não vou no lado do barco da Selma. Três noites estalando lá. Estalando! Bate aqui na madeira comigo."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"porto_sal_fisher_0078_soren"
+					]
+				},
+				"puxa": "Vi os bichos subirem no barco da Selma. De lado, em fila, direto. Nem olharam pro cesto."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"porto_sal_innkeeper_0024_wyn"
+					]
+				},
+				"puxa": "A carroça pra Tharion sai às seis. A Selma perguntou o preço, olhou pro barco e desistiu."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"porto_sal_guard_0056_mika"
+					]
+				},
+				"puxa": "Gritaria no barco da Selma. Gritando com caranguejo, na idade dela. Alguém ajude antes que eu tenha de ir."
+			},
+			{
+				"quem": {
+					"role": [
+						"merchant"
+					]
+				},
+				"puxa": "A Selma não comprou corda hoje. Corda não adianta, ela disse."
+			},
+			{
+				"puxa": "A Selma tá com a rede em tiras e uns bichos a bordo. Passa longe com o pé esquerdo."
+			}
+		]
+	},
+	"start_node": "barco",
+	"can_abandon": true,
+	"triggers": [
+		{
+			"reach": {
+				"at": "porto_sal",
+				"off": [
+					416,
+					96
+				],
+				"radius": 260
+			},
+			"when": {
+				"player_village": [
+					"porto_sal"
+				],
+				"not_quest": {
+					"mina_do_lago": [
+						"active"
+					]
+				}
+			},
+			"node": "barco",
+			"unknown": true
+		}
+	],
+	"places": {
+		"barco": {
+			"at": "porto_sal",
+			"off": [
+				464,
+				72
+			]
+		},
+		"cesto": {
+			"at": "porto_sal",
+			"off": [
+				416,
+				136
+			]
+		},
+		"cais": {
+			"at": "porto_sal",
+			"off": [
+				400,
+				200
+			]
+		},
+		"capital": {
+			"at": "tharion",
+			"off": [
+				0,
+				56
+			]
+		},
+		"barraca": {
+			"at": "tharion",
+			"off": [
+				64,
+				88
+			]
+		}
+	},
+	"topics": [
+		{
+			"id": "q_porto_selma",
+			"label": "Quem rasgou a rede?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				],
+				"player_village": [
+					"porto_sal"
+				],
+				"quest": {
+					"comeco_porto_sal": [
+						"none",
+						"active"
+					]
+				},
+				"quest_not_node": {
+					"comeco_porto_sal": [
+						"longe",
+						"rede",
+						"estrada",
+						"capital",
+						"longe_rede"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Os caranguejos. Subiram no meu barco, entra, não, não entra, olha daí. Tudo amontoado num canto só.",
+					"effects": {
+						"learn": [
+							"porto_sal_rede_cortada"
+						],
+						"quest": {
+							"id": "comeco_porto_sal",
+							"start": "barco"
+						}
+					},
+					"next": [
+						"q_porto_selma_canto",
+						"q_porto_selma_ajuda"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_selma_canto",
+			"label": "Que canto?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "O do banco. ... Aquele. Bate aí na madeira. Não, na outra, essa é emprestada.",
+					"effects": {
+						"learn": [
+							"porto_sal_no_banco"
+						]
+					},
+					"next": [
+						"q_porto_selma_ajuda"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_selma_ajuda",
+			"label": "Eu espanto os bichos.",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Com o pé direito primeiro. E não senta em lugar nenhum enquanto estiver lá.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_porto_talon_banco",
+			"label": "O que tem naquele banco?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0170_branoc"
+				],
+				"quest": {
+					"comeco_porto_sal": [
+						"active"
+					]
+				}
+			},
+			"priority": 92,
+			"replies": [
+				{
+					"text": "Nada. É pra ter nada. Banco vago não é banco sobrando.",
+					"effects": {
+						"learn": [
+							"porto_sal_lugar_vago"
+						]
+					},
+					"next": [
+						"q_porto_talon_quem",
+						"q_porto_talon_saco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_talon_quem",
+			"label": "É de quem?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0170_branoc"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "De quem o vento não trouxe. O meu avô dizia o nome. Eu só deixo seco."
+				}
+			]
+		},
+		{
+			"id": "q_porto_talon_saco",
+			"label": "Nem um saco ali?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0170_branoc"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Nem saco, nem isca, nem o pé pra amarrar a bota. Quem põe coisa ali tá mandando alguém levantar."
+				}
+			]
+		},
+		{
+			"id": "q_porto_talon_viu",
+			"label": "Viu o barco da Selma?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0170_branoc"
+				],
+				"quest": {
+					"comeco_porto_sal": [
+						"active"
+					]
+				},
+				"not_knows": [
+					"porto_sal_no_banco"
+				]
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "Vi. Um monte de casca em cima do banco, um em cima do outro, quietos. Caranguejo não faz fila.",
+					"effects": {
+						"learn": [
+							"porto_sal_no_banco"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_porto_mika",
+			"label": "Isso não é com a guarda?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_guard_0056_mika"
+				],
+				"quest_node": {
+					"comeco_porto_sal": [
+						"barco",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"replies": [
+				{
+					"text": "Guarda é pra gente e pra bicho grande. Se eu correr atrás de caranguejo, riem de mim até o inverno."
+				}
+			]
+		},
+		{
+			"id": "q_porto_rede",
+			"label": "E a rede?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				],
+				"quest_node": {
+					"comeco_porto_sal": [
+						"rede",
+						"longe_rede"
+					]
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Sete anos essa rede. Subiram nela como quem sabe o caminho.",
+					"effects": {
+						"learn": [
+							"porto_sal_rede_morta"
+						]
+					},
+					"next": [
+						"q_porto_rede_conserta",
+						"q_porto_rede_peixe",
+						"q_porto_rede_pede"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_rede_conserta",
+			"label": "Não dá pra remendar?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Remendo em cima de remendo. Nó cego! Passa peixe, passa bota, passa eu.",
+					"next": [
+						"q_porto_rede_peixe",
+						"q_porto_rede_pede"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_rede_peixe",
+			"label": "Você anda vendendo o primeiro peixe?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				],
+				"knows": [
+					"porto_sal_cesto"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "... Quem te contou, a tábua? Umas semanas. Peixe grande, freguês bom. O mar tem tanto.",
+					"effects": {
+						"learn": [
+							"porto_sal_confessa"
+						]
+					},
+					"next": [
+						"q_porto_rede_culpa",
+						"q_porto_rede_pede"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_rede_culpa",
+			"label": "É por isso que vieram?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Não diz isso perto da água. ... Não diz. Eu já pensei, e pensar já basta.",
+					"next": [
+						"q_porto_rede_pede"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_rede_pede",
+			"label": "E agora?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Tem o Aren, em Tharion, mercador. Manda dizer que dá rede nova. Dá. E eu não largo o barco sozinho com esses bichos. E ó, a rede vem na mão. No banco não vai nada.",
+					"effects": {
+						"learn": [
+							"porto_sal_lugar_vago"
+						]
+					},
+					"next": [
+						"q_porto_rede_sim",
+						"q_porto_rede_brinca",
+						"q_porto_rede_seco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_rede_sim",
+			"label": "Eu busco a rede.",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Vai com o vento nas costas. A carroça pra Tharion sai às seis. Já paguei o teu lugar, e não se pisa de volta num lugar pago.",
+					"effects": {
+						"learn": [
+							"porto_sal_levo_pedido"
+						],
+						"quest": {
+							"id": "comeco_porto_sal",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_porto_rede_brinca",
+			"label": "De graça? Bate na madeira.",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Já bati. Duas vezes, e uma por você. A carroça pra Tharion sai às seis. Já paguei o teu lugar, e não se pisa de volta num lugar pago.",
+					"effects": {
+						"learn": [
+							"porto_sal_levo_pedido"
+						],
+						"quest": {
+							"id": "comeco_porto_sal",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_porto_rede_seco",
+			"label": "E o que eu digo a ele?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Que a Selma quer a rede, e mais nada. A carroça pra Tharion sai às seis. Já paguei o teu lugar, e não se pisa de volta num lugar pago.",
+					"effects": {
+						"learn": [
+							"porto_sal_levo_pedido"
+						],
+						"quest": {
+							"id": "comeco_porto_sal",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_porto_aren",
+			"label": "A Selma quer a rede.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0029_aren"
+				],
+				"quest_node": {
+					"comeco_porto_sal": [
+						"capital"
+					]
+				},
+				"knows": [
+					"porto_sal_levo_pedido"
+				]
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Tá aqui, nova, sem cobrar. Só que na próxima saída um fardo meu vai no banco vazio. Couro. E não se abre.",
+					"effects": {
+						"learn": [
+							"porto_sal_condicao"
+						]
+					},
+					"next": [
+						"q_porto_aren_abre",
+						"q_porto_aren_banco",
+						"q_porto_aren_pesa",
+						"q_porto_aren_aceita",
+						"q_porto_aren_recusa"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_aren_abre",
+			"label": "Posso ver o couro?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0029_aren"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Couro não gosta de vento. E eu não gosto de conferência.",
+					"next": [
+						"q_porto_aren_banco",
+						"q_porto_aren_pesa",
+						"q_porto_aren_aceita",
+						"q_porto_aren_recusa"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_aren_banco",
+			"label": "Lá ninguém senta nesse banco.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0029_aren"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fardo não senta. Viaja deitado. Todo mundo sai ganhando, até o banco.",
+					"next": [
+						"q_porto_aren_abre",
+						"q_porto_aren_aceita",
+						"q_porto_aren_recusa"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_aren_pesa",
+			"label": "Couro não faz esse barulho.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0029_aren"
+				],
+				"knows": [
+					"porto_sal_fardo_pesa"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fivela. Couro bom vai com fivela. Você entende de couro? Então pronto.",
+					"next": [
+						"q_porto_aren_aceita",
+						"q_porto_aren_recusa"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_aren_aceita",
+			"label": "Levo a rede.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0029_aren"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Negócio bom. A rede e o fardo descem juntos. Diz a ela que não precisa agradecer.",
+					"effects": {
+						"quest": {
+							"id": "comeco_porto_sal",
+							"complete_obj": "aceita"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_porto_aren_recusa",
+			"label": "Com fardo no banco, não.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0029_aren"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Então a rede fica. Banco vazio não paga ninguém. Depois não diga que não ofereci.",
+					"effects": {
+						"quest": {
+							"id": "comeco_porto_sal",
+							"complete_obj": "recusa"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_porto_a_selma",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				],
+				"world_flag": {
+					"comeco_porto_sal_aceita": true
+				},
+				"not_asked": [
+					"q_porto_a_selma"
+				],
+				"not_knows": [
+					"porto_sal_armas"
+				]
+			},
+			"priority": 94,
+			"opens": true,
+			"say": "Barco cheio! Nem um caranguejo, nem um. ... Não faz essa cara. Bate na madeira e fica feliz.",
+			"next": [
+				"q_porto_a_selma_talon",
+				"q_porto_a_selma_fardo"
+			]
+		},
+		{
+			"id": "q_porto_a_selma_talon",
+			"label": "E o Talon?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Amarrou longe. Saiu sozinho. Anos saindo do meu lado, e hoje achou vento melhor."
+				}
+			]
+		},
+		{
+			"id": "q_porto_a_selma_fardo",
+			"label": "E o fardo?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Foi no banco. Quietinho. Desceu de noite, um sujeito buscou. Não perguntei o nome."
+				}
+			]
+		},
+		{
+			"id": "q_porto_a_talon",
+			"label": "Não vai sair com a Selma?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0170_branoc"
+				],
+				"world_flag": {
+					"comeco_porto_sal_aceita": true
+				},
+				"not_knows": [
+					"porto_sal_armas"
+				]
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "Saio. Atrás, na frente, do outro lado do cais. Do lado, não. Tem gente no banco dela."
+				}
+			]
+		},
+		{
+			"id": "q_porto_a_mika",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"porto_sal_guard_0056_mika"
+				],
+				"world_flag": {
+					"comeco_porto_sal_aceita": true
+				},
+				"not_asked": [
+					"q_porto_a_mika"
+				],
+				"not_knows": [
+					"porto_sal_armas"
+				]
+			},
+			"priority": 94,
+			"opens": true,
+			"say": "Você. O que tinha naquele fardo?",
+			"next": [
+				"q_porto_a_mika_couro",
+				"q_porto_a_mika_naosei"
+			]
+		},
+		{
+			"id": "q_porto_a_mika_couro",
+			"label": "Couro. Foi o que disseram.",
+			"requires": {
+				"npc_id": [
+					"porto_sal_guard_0056_mika"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Foi o que disseram a você. Não perguntei o que disseram.",
+					"effects": {
+						"learn": [
+							"porto_sal_mika_pergunta"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_porto_a_mika_naosei",
+			"label": "Não abri.",
+			"requires": {
+				"npc_id": [
+					"porto_sal_guard_0056_mika"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Não abriu. Levou pro mar o que não abriu. Olho aberto, que o meu vai ficar em cima de você.",
+					"effects": {
+						"learn": [
+							"porto_sal_mika_pergunta"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_porto_a_wyn",
+			"label": "Tem peixe hoje?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_innkeeper_0024_wyn"
+				],
+				"world_flag": {
+					"comeco_porto_sal_aceita": true
+				},
+				"not_knows": [
+					"porto_sal_armas"
+				]
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Peixe da Selma, até sobrando. O pessoal come e não repara no prato. Eu reparo: sobra o primeiro pedaço."
+				}
+			]
+		},
+		{
+			"id": "q_porto_v_selma",
+			"label": "Você viu o cais?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				],
+				"world_flag": {
+					"comeco_porto_sal_aceita": true
+				},
+				"knows": [
+					"porto_sal_armas"
+				]
+			},
+			"priority": 96,
+			"replies": [
+				{
+					"text": "Vi. Ponta de lança no meu cais, e a palha do meu barco grudada. Foi no banco. No banco!",
+					"next": [
+						"q_porto_v_selma_eu"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_porto_v_selma_eu",
+			"label": "Fui eu que aceitei.",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Foi você e fui eu. Você disse sim lá. Eu disse sim aqui, quando vi a rede e não perguntei."
+				}
+			]
+		},
+		{
+			"id": "q_porto_v_talon",
+			"label": "Você sabia?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0170_branoc"
+				],
+				"world_flag": {
+					"comeco_porto_sal_aceita": true
+				},
+				"knows": [
+					"porto_sal_armas"
+				]
+			},
+			"priority": 95,
+			"replies": [
+				{
+					"text": "Não. Sabia que ali não vai nada. Não precisa saber o quê."
+				}
+			]
+		},
+		{
+			"id": "q_porto_v_mika",
+			"label": "Eram armas.",
+			"requires": {
+				"npc_id": [
+					"porto_sal_guard_0056_mika"
+				],
+				"world_flag": {
+					"comeco_porto_sal_aceita": true
+				},
+				"knows": [
+					"porto_sal_armas"
+				]
+			},
+			"priority": 96,
+			"replies": [
+				{
+					"text": "Eram. Lâmina curta, ponta de lança, tudo sem marca. Agora é comigo. E você lembra de cada cara que viu."
+				}
+			]
+		},
+		{
+			"id": "q_porto_v_aren",
+			"label": "Você disse couro.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0029_aren"
+				],
+				"world_flag": {
+					"comeco_porto_sal_aceita": true
+				},
+				"knows": [
+					"porto_sal_armas"
+				]
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "Tinha couro. Em volta. O resto é de quem comprou, e eu vendo rede, fardo e silêncio."
+				}
+			]
+		},
+		{
+			"id": "q_porto_r_selma",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				],
+				"world_flag": {
+					"comeco_porto_sal_recusa": true
+				},
+				"not_asked": [
+					"q_porto_r_selma"
+				]
+			},
+			"priority": 94,
+			"opens": true,
+			"say": "Saí de rede remendada. Voltei com um peixe e meio, e o meio o caranguejo comeu.",
+			"next": [
+				"q_porto_r_selma_banco",
+				"q_porto_r_selma_desculpa"
+			]
+		},
+		{
+			"id": "q_porto_r_selma_banco",
+			"label": "O banco ficou vazio.",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Ficou. Banco vazio não enche panela."
+				}
+			]
+		},
+		{
+			"id": "q_porto_r_selma_desculpa",
+			"label": "Eu achei que você não ia querer.",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Achou. Achar é barato, quem compra a rede sou eu. ... Banco vazio não enche panela."
+				}
+			]
+		},
+		{
+			"id": "q_porto_r_selma_casaco",
+			"label": "Cadê seu casaco?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0025_mina"
+				],
+				"world_flag": {
+					"comeco_porto_sal_recusa": true
+				},
+				"flag_dias_min": {
+					"comeco_porto_sal_recusa": 3
+				}
+			},
+			"priority": 95,
+			"replies": [
+				{
+					"text": "Virou panela cheia por uns dias. Não olha. Maresia faz bem pro osso."
+				}
+			]
+		},
+		{
+			"id": "q_porto_r_talon",
+			"label": "A Selma está comendo?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0170_branoc"
+				],
+				"world_flag": {
+					"comeco_porto_sal_recusa": true
+				}
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "Do meu. Deixo na beira do barco dela e viro as costas, que de frente ela não pega."
+				}
+			]
+		},
+		{
+			"id": "q_porto_r_bruma",
+			"label": "Esse casaco à venda...",
+			"requires": {
+				"npc_id": [
+					"porto_sal_merchant_0001_bruma"
+				],
+				"world_flag": {
+					"comeco_porto_sal_recusa": true
+				},
+				"flag_dias_min": {
+					"comeco_porto_sal_recusa": 3
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "É dela. Paguei mais do que vale, e vale pouco. Não conta que eu falei em quanto."
+				}
+			]
+		},
+		{
+			"id": "q_porto_r_mika",
+			"label": "E os caranguejos?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_guard_0056_mika"
+				],
+				"world_flag": {
+					"comeco_porto_sal_recusa": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Continuam no banco dela. Pelo menos nesse porto sei quem tá sentado onde."
+				}
+			]
+		},
+		{
+			"id": "q_porto_soren",
+			"label": "Já viu caranguejo fazer isso?",
+			"requires": {
+				"npc_id": [
+					"porto_sal_fisher_0078_soren"
+				],
+				"quest": {
+					"comeco_porto_sal": [
+						"active"
+					]
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Uma vez. Num barco que tinha saído sem devolver o primeiro. Ou sem outra coisa. Faz tempo, e eu era moço e bobo.",
+					"effects": {
+						"learn": [
+							"porto_sal_viu_antes"
+						]
+					}
+				}
+			]
+		}
+	],
+	"nodes": {
+		"barco": {
+			"title": "O banco cheio",
+			"text": "No barco da Selma os caranguejos se amontoam num lugar só.",
+			"done_text": "Tirei os bichos.",
+			"on_enter": {
+				"spawn_enemy": [
+					{
+						"enemy": "caranguejo_comum",
+						"qty": 3,
+						"spread": 28,
+						"tag": "porto_sal_bichos",
+						"place": "barco"
+					}
+				],
+				"interact": [
+					{
+						"id": "rede",
+						"place": "barco",
+						"label": "Olhar o banco",
+						"time": 1.0,
+						"think": "O barco inteiro é deles, e se amontoam num lugar só: o banco onde ninguém senta.",
+						"say": [
+							"A rede está presa embaixo, cortada fio por fio."
+						],
+						"peca": "rede_rasgada",
+						"effects": {
+							"reveal": true,
+							"learn": [
+								"porto_sal_no_banco"
+							]
+						}
+					},
+					{
+						"id": "cesto",
+						"place": "cesto",
+						"label": "Olhar o cesto",
+						"time": 1.0,
+						"think": "Cesto de venda, com corda de freguês na alça. No fundo, escama grande, de vários dias. É peixe de abrir a pescaria.",
+						"peca": "cesto_peixes",
+						"effects": {
+							"reveal": true,
+							"learn": "porto_sal_cesto"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "bichos",
+					"type": "kill",
+					"enemy": "caranguejo_comum",
+					"tag": "porto_sal_bichos",
+					"qty": 3,
+					"optional": true,
+					"text": "Tirei os bichos do barco"
+				},
+				{
+					"id": "chegou_cedo",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_porto_sal": [
+								"bichos"
+							]
+						}
+					},
+					"to": "rede"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_porto_sal": [
+								"chegou_cedo"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"porto_sal_no_banco"
+						]
+					},
+					"text": "Caranguejo não senta. Então o que fazem todos em cima do banco vazio? Tirar de lá.",
+					"onde": [
+						{
+							"place": "barco"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Tem estalo vindo de um barco no cais. Ir ver.",
+					"onde": [
+						{
+							"place": "barco"
+						}
+					]
+				}
+			]
+		},
+		"longe": {
+			"title": "Estalos no cais",
+			"text": "Saí de Porto do Sal e os bichos ficaram no barco da Selma.",
+			"done_text": "Tirei os bichos.",
+			"on_enter": {
+				"spawn_enemy": [
+					{
+						"enemy": "caranguejo_comum",
+						"qty": 3,
+						"spread": 28,
+						"tag": "porto_sal_bichos",
+						"place": "barco"
+					}
+				],
+				"interact": [
+					{
+						"id": "rede",
+						"place": "barco",
+						"label": "Olhar o banco",
+						"time": 1.0,
+						"think": "O barco inteiro é deles, e se amontoam num lugar só: o banco onde ninguém senta.",
+						"say": [
+							"A rede está presa embaixo, cortada fio por fio."
+						],
+						"peca": "rede_rasgada",
+						"effects": {
+							"reveal": true,
+							"learn": [
+								"porto_sal_no_banco"
+							]
+						}
+					},
+					{
+						"id": "cesto",
+						"place": "cesto",
+						"label": "Olhar o cesto",
+						"time": 1.0,
+						"think": "Cesto de venda, com corda de freguês na alça. No fundo, escama grande, de vários dias. É peixe de abrir a pescaria.",
+						"peca": "cesto_peixes",
+						"effects": {
+							"reveal": true,
+							"learn": "porto_sal_cesto"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "bichos",
+					"type": "kill",
+					"enemy": "caranguejo_comum",
+					"tag": "porto_sal_bichos",
+					"qty": 3,
+					"optional": true,
+					"text": "Tirei os bichos do barco"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_porto_sal": [
+								"bichos"
+							]
+						}
+					},
+					"to": "rede"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "O barco da Selma ficou cheio de caranguejo, e eu aqui.",
+					"onde": [
+						{
+							"place": "barco"
+						}
+					]
+				}
+			]
+		},
+		"rede": {
+			"title": "Sete anos",
+			"text": "Os bichos saíram. A rede ficou em pedaços.",
+			"done_text": "A Selma me mandou a Tharion.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "rasgada",
+						"place": "barco",
+						"label": "Puxar a rede",
+						"time": 1.2,
+						"think": "Sai em pedaços. O único pedaço inteiro é o que ficou embaixo do banco, seco.",
+						"peca": "rede_rasgada",
+						"effects": {
+							"reveal": true,
+							"learn": "porto_sal_rede_morta"
+						}
+					},
+					{
+						"id": "cesto",
+						"place": "cesto",
+						"label": "Olhar o cesto",
+						"time": 1.0,
+						"think": "Cesto de venda, com corda de freguês na alça. No fundo, escama grande, de vários dias. É peixe de abrir a pescaria.",
+						"peca": "cesto_peixes",
+						"effects": {
+							"reveal": true,
+							"learn": "porto_sal_cesto"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o pedido da Selma",
+					"actor": "selma"
+				},
+				{
+					"id": "chegou_sem",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_porto_sal": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_porto_sal": [
+								"chegou_sem"
+							]
+						}
+					},
+					"to": "longe_rede"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"porto_sal_cesto"
+						]
+					},
+					"text": "Escama grande no cesto, e bicho em cima do banco. A Selma sabe de alguma coisa que não disse.",
+					"onde": [
+						{
+							"actor": "selma"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Sobrou rede nenhuma. Ver o que a Selma vai fazer.",
+					"onde": [
+						{
+							"actor": "selma"
+						}
+					]
+				}
+			]
+		},
+		"longe_rede": {
+			"title": "Sem recado",
+			"text": "A Selma ficou sem rede e eu ainda não ouvi o que ela quer.",
+			"done_text": "A Selma me mandou a Tharion.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "rasgada",
+						"place": "barco",
+						"label": "Puxar a rede",
+						"time": 1.2,
+						"think": "Sai em pedaços. O único pedaço inteiro é o que ficou embaixo do banco, seco.",
+						"peca": "rede_rasgada",
+						"effects": {
+							"reveal": true,
+							"learn": "porto_sal_rede_morta"
+						}
+					},
+					{
+						"id": "cesto",
+						"place": "cesto",
+						"label": "Olhar o cesto",
+						"time": 1.0,
+						"think": "Cesto de venda, com corda de freguês na alça. No fundo, escama grande, de vários dias. É peixe de abrir a pescaria.",
+						"peca": "cesto_peixes",
+						"effects": {
+							"reveal": true,
+							"learn": "porto_sal_cesto"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o pedido da Selma",
+					"actor": "selma"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_porto_sal": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "A Selma está em Porto do Sal, sentada do lado de uma rede em tiras.",
+					"onde": [
+						{
+							"actor": "selma"
+						}
+					]
+				}
+			]
+		},
+		"estrada": {
+			"title": "Rede de graça",
+			"text": "Vou buscar com o Aren, em Tharion, uma rede nova para a Selma.",
+			"done_text": "Cheguei a Tharion.",
+			"on_enter": {},
+			"objectives": [
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_porto_sal": [
+								"chegou"
+							]
+						}
+					},
+					"to": "capital"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"porto_sal_lugar_vago"
+						]
+					},
+					"text": "Rede de graça. Em Porto do Sal, o que vem de graça vem com três batidas na madeira.",
+					"onde": [
+						{
+							"place": "capital"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "A carroça para Tharion sai às seis. A estrada também serve.",
+					"onde": [
+						{
+							"place": "capital"
+						}
+					]
+				}
+			]
+		},
+		"capital": {
+			"title": "O fardo",
+			"text": "O Aren tem a rede e espera o recado.",
+			"done_text": "Respondi ao Aren.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "fardo",
+						"place": "barraca",
+						"label": "Olhar o fardo",
+						"time": 1.0,
+						"think": "Amarrado com três voltas. Quando o carregador encostou, bateu ferro lá dentro. E a ponta do pano cheira a óleo.",
+						"peca": "fardo",
+						"effects": {
+							"reveal": true,
+							"learn": "porto_sal_fardo_pesa"
+						}
+					},
+					{
+						"id": "fardo_aberto",
+						"place": "cais",
+						"label": "Olhar o fardo no cais",
+						"time": 1.2,
+						"think": "As mesmas três voltas, cortadas. Couro por fora. Dentro, lâminas e pontas de lança. Isso eu ajudei a passar.",
+						"say": [
+							"Tem palha do barco da Selma grudada no pano."
+						],
+						"peca": "fardo_aberto",
+						"effects": {
+							"reveal": true,
+							"learn": "porto_sal_armas"
+						},
+						"while": "sempre",
+						"when": {
+							"world_flag": {
+								"comeco_porto_sal_aceita": true
+							},
+							"flag_dias_min": {
+								"comeco_porto_sal_aceita": 2
+							}
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "aceita",
+					"type": "manual",
+					"optional": true,
+					"text": "Aceitei a rede e o fardo",
+					"actor": "aren"
+				},
+				{
+					"id": "recusa",
+					"type": "manual",
+					"optional": true,
+					"text": "Recusei",
+					"actor": "aren"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_porto_sal": [
+								"aceita"
+							]
+						}
+					},
+					"to": "fim_aceita"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_porto_sal": [
+								"recusa"
+							]
+						}
+					},
+					"to": "fim_recusa"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"porto_sal_condicao",
+							"porto_sal_lugar_vago"
+						]
+					},
+					"text": "No cais, quem senta coisa naquele banco manda alguém levantar. E é o preço da rede. Sem rede, a Selma não pesca.",
+					"onde": [
+						{
+							"actor": "aren"
+						}
+					]
+				},
+				{
+					"when": {
+						"knows": [
+							"porto_sal_condicao"
+						]
+					},
+					"text": "Um fardo no banco vazio, e não se abre. Sim ou não, sou eu que digo.",
+					"onde": [
+						{
+							"actor": "aren"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Aren, mercador, na barraca. Dar o recado da Selma.",
+					"onde": [
+						{
+							"actor": "aren"
+						}
+					]
+				}
+			]
+		},
+		"fim_aceita": {
+			"end": "success",
+			"title": "Barco cheio",
+			"text": "Levei a rede, e o fardo vai no banco vazio.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_porto_sal_aceita": true
+				}
+			}
+		},
+		"fim_recusa": {
+			"end": "success",
+			"title": "Rede remendada",
+			"text": "Disse não. A Selma sai com a rede velha, remendada.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_porto_sal_recusa": true
+				}
+			}
+		}
+	}
+}

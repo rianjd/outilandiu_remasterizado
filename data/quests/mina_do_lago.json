@@ -1,7 +1,8 @@
 {
  "id": "mina_do_lago",
  "title": "O que o lago bebe",
- "tipo": "capitulo",
+ "tipo": "descoberta",
+ "sem_chamada": true,
  "summary": "Uma luz azul no morro do lago de Tharion, e a água que a capital bebe amanhece estranha. Quem viu é gente que a cidade não escuta. Quem sobe lá de noite, e a mando de quem?",
  "actors": {
   "guarda": {
@@ -56,96 +57,6 @@
  "vars": {
   "suspeita": 0,
   "prova": 0
- },
- "chamada": {
-  "fato": "lago_luz",
-  "vila": "tharion",
-  "tipo": "misterio",
-  "sobre": [
-   "mina"
-  ],
-  "onde": [
-   {
-    "place": "mina"
-   }
-  ],
-  "falas": [
-   {
-    "quem": {
-     "npc_id": [
-      "tharion_villager_0053_ala"
-     ]
-    },
-    "topico": "q_lago_rumor"
-   },
-   {
-    "quem": {
-     "npc_id": [
-      "tharion_guard_0030_maga"
-     ]
-    },
-    "topico": "q_lago_chamada"
-   },
-   {
-    "quem": {
-     "npc_id": [
-      "tharion_villager_0055_delo"
-     ]
-    },
-    "puxa": "Ferve antes. Não me pergunte por quê, pergunta pra quem olha de cima."
-   },
-   {
-    "quem": {
-     "npc_id": [
-      "tharion_healer_0018_koa"
-     ]
-    },
-    "puxa": "Mais um jarro do lago? Devolve. Busca no poço."
-   },
-   {
-    "quem": {
-     "npc_id": [
-      "tharion_innkeeper_0001_nai"
-     ]
-    },
-    "puxa": "Se quer água, hoje sai mais caro que cerveja. Vem de poço."
-   },
-   {
-    "quem": {
-     "role": [
-      "guard"
-     ]
-    },
-    "puxa": "Luz no lago? Não recebi ordem de ver."
-   },
-   {
-    "quem": {
-     "role": [
-      "merchant"
-     ]
-    },
-    "puxa": "Vendi mais filtro de pano este mês que no ano inteiro."
-   },
-   {
-    "quem": {
-     "role": [
-      "blacksmith"
-     ]
-    },
-    "puxa": "Água do lago anda manchando a têmpera. Nunca manchou."
-   },
-   {
-    "quem": {
-     "role": [
-      "healer"
-     ]
-    },
-    "puxa": "Se é dor de barriga, entra na fila. É comprida e é toda da margem."
-   },
-   {
-    "puxa": "Aqui não se fala do lago. Muito menos com quem chegou ontem."
-   }
-  ]
  },
  "start_node": "ouvir_ala",
  "fail_node": "lago_tarde",
@@ -1383,96 +1294,12 @@
   }
  },
  "topics": [
-  {
-   "id": "q_lago_rumor",
-   "label": "O que você viu lá de cima?",
-   "requires": {
-    "quest_actor": {
-     "mina_do_lago": "lavrador"
-    },
-    "quest": {
-     "mina_do_lago": [
-      "none"
-     ]
-    },
-    "not_knows": [
-     "lago_luz"
-    ]
-   },
-   "replies": [
-    {
-     "text": "Azul. No morro do lago, três noites, e uma língua escura descendo até a água. Vento nenhum faz aquilo. Falei no portão. A Maga anotou e guardou.",
-     "when": {
-      "player_has": {
-       "MAPA": 1
-      }
-     },
-     "effects": {
-      "learn": "lago_luz"
-     }
-    },
-    {
-     "text": "Azul. No morro do lago, três noites, e uma língua escura descendo até a água. Vento nenhum faz aquilo. Falei no portão. A Maga anotou e guardou. Toma. Desenhei como se vê do alto. Vocês de chão que se virem.",
-     "effects": {
-      "learn": "lago_luz",
-      "quest": {
-       "give": {
-        "MAPA": 1
-       }
-      }
-     }
-    }
-   ],
-   "puxa": [
-    "Você bebeu água do lago hoje? Não precisa responder. Já bebeu.",
-    "Três noites olhando o mesmo morro. Cansei de olhar sozinha."
-   ]
-  },
-  {
-   "id": "q_lago_chamada",
-   "label": "Que história é essa de luz no lago?",
-   "requires": {
-    "quest_actor": {
-     "mina_do_lago": "guarda"
-    },
-    "quest": {
-     "mina_do_lago": [
-      "none"
-     ]
-    },
-    "not_knows": [
-     "lago_luz"
-    ]
-   },
-   "replies": [
-    {
-     "text": "Uma vultari diz que viu. Os guardas daqui ouvem 'vultari' e param de ouvir. Eu ouvi até o fim. Sair do portão eu não posso; você não está em escala nenhuma.",
-     "when": {
-      "player_has": {
-       "MAPA": 1
-      }
-     },
-     "effects": {
-      "learn": "lago_luz"
-     }
-    },
-    {
-     "text": "Uma vultari diz que viu. Os guardas daqui ouvem 'vultari' e param de ouvir. Eu ouvi até o fim. Sair do portão eu não posso; você não está em escala nenhuma. Leva este risco do lago. Se perder, não foi da guarda.",
-     "effects": {
-      "learn": "lago_luz",
-      "quest": {
-       "give": {
-        "MAPA": 1
-       }
-      }
-     }
-    }
-   ],
-   "puxa": "Forasteir{o}. Pode parar aí. Não é revista, é serviço."
-  },
+  {"id": "q_lago_agua_delo", "label": "Ferver a água?", "requires": {"npc_id": ["tharion_villager_0055_delo"], "quest": {"mina_do_lago": ["none"]}}, "priority": 30, "opens": true, "say": "Ferve antes de beber.", "replies": [{"text": "Duas vezes. Na primeira ela ainda sai com gosto de panela velha."}]},
+  {"id": "q_lago_agua_koa", "label": "É do lago?", "requires": {"npc_id": ["tharion_healer_0018_koa"], "quest": {"mina_do_lago": ["none"]}}, "priority": 30, "opens": true, "say": "Esse jarro é do lago? Devolve.", "replies": [{"text": "Busca no poço. Do lago eu não ponho nem em ferida."}]},
+  {"id": "q_lago_agua_nai", "label": "E a água?", "requires": {"npc_id": ["tharion_innkeeper_0001_nai"], "quest": {"mina_do_lago": ["none"]}}, "priority": 30, "opens": true, "say": "Água hoje sai mais cara que cerveja.", "replies": [{"text": "Vem de poço, e balde não sobe sozinho."}]},
   {
    "id": "q_lago_ja_ouvi",
-   "label": "Ouvi falar da luz no morro do lago.",
+   "label": "Tem uma luz no morro do lago.",
    "requires": {
     "quest_actor": {
      "mina_do_lago": "guarda"
@@ -1484,14 +1311,11 @@
     },
     "knows": [
      "lago_luz"
-    ],
-    "not_asked": [
-     "q_lago_chamada"
     ]
    },
    "replies": [
     {
-     "text": "Já anda na boca de quem chegou ontem? Ruim. A Ala, a das asas, viu do alto. Eu não saio do portão. Você sai.",
+     "text": "Já chegou em quem chegou ontem? Ruim. A Ala, a das asas, viu do alto. Eu não saio do portão. Você sai.",
      "when": {
       "player_has": {
        "MAPA": 1
@@ -1499,7 +1323,7 @@
      }
     },
     {
-     "text": "Já anda na boca de quem chegou ontem? Ruim. A Ala, a das asas, viu do alto. Eu não saio do portão. Você sai. Toma o risco do lago. Guarda gosta de papel.",
+     "text": "Já chegou em quem chegou ontem? Ruim. A Ala, a das asas, viu do alto. Eu não saio do portão. Você sai. Toma o risco do lago. Guarda gosta de papel.",
      "effects": {
       "quest": {
        "give": {
@@ -5215,7 +5039,7 @@
   },
   {
    "id": "q_lago_ouvi",
-   "label": "Me disseram que você viu uma luz no morro.",
+   "label": "Vi uma luz azul no morro do lago.",
    "requires": {
     "quest_actor": {
      "mina_do_lago": "lavrador"
@@ -5229,13 +5053,12 @@
      "lago_luz"
     ],
     "not_asked": [
-     "q_lago_rumor",
      "q_lago_ouvi"
     ]
    },
    "replies": [
     {
-     "text": "Disseram rindo ou disseram sério? Não responde. Vi, três noites, azul, e um risco escuro descendo pra água.",
+     "text": "Então não fui só eu. Não ri, hein? Três noites, azul, e um risco escuro descendo pra água.",
      "when": {
       "player_has": {
        "MAPA": 1
@@ -5243,7 +5066,7 @@
      }
     },
     {
-     "text": "Disseram rindo ou disseram sério? Não responde. Vi, três noites, azul, e um risco escuro descendo pra água. Toma o desenho de como se vê do alto.",
+     "text": "Então não fui só eu. Não ri, hein? Três noites, azul, e um risco escuro descendo pra água. Toma o desenho de como se vê do alto.",
      "effects": {
       "quest": {
        "give": {

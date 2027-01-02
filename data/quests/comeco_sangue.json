@@ -1,0 +1,2049 @@
+{
+	"id": "comeco_sangue",
+	"title": "O couro com pelo",
+	"tipo": "descoberta",
+	"summary": "Em Forte Rubro, a tamboreira anda raspando couro antes de o povo levantar.",
+	"actors": {
+		"rina": {
+			"npc": "sangue_villager_17_rina",
+			"label": "Rina",
+			"essential": true
+		},
+		"kala": {
+			"npc": "tharion_merchant_0004_kala",
+			"label": "Kala",
+			"essential": true
+		}
+	},
+	"chamada": {
+		"fato": "sangue_rina_varal",
+		"vila": "sangue",
+		"tipo": "misterio",
+		"quando": {
+			"player_village": [
+				"sangue"
+			],
+			"not_quest": {
+				"mina_do_lago": [
+					"active"
+				]
+			}
+		},
+		"sobre": [
+			"vizinhos"
+		],
+		"onde": [
+			{
+				"place": "varal"
+			}
+		],
+		"falas": [
+			{
+				"quem": {
+					"npc_id": [
+						"sangue_villager_17_rina"
+					]
+				},
+				"topico": "q_rubro_rina"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"sangue_guard_16_lobato"
+					]
+				},
+				"puxa": "Lá em casa alguém levanta antes de mim. E eu pego o primeiro turno."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"sangue_villager_14_farejo"
+					]
+				},
+				"puxa": "Alguém raspou javali sem ter javali na janta. Faz as contas você, que eu só cheiro."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"sangue_villager_04_safa"
+					]
+				},
+				"puxa": "Tambor novo na roda essa semana. Curtiu sem me pedir nada. Vamos ver o que sai."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"sangue_villager_21_miu"
+					]
+				},
+				"puxa": "A Rina não mostrou o couro pra ninguém! Nem pra mim! Eu sou prima!"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"sangue_innkeeper_07_ashen"
+					]
+				},
+				"puxa": "A Rina passou aqui pedindo cinza do fogão. Muita. Não disse pra quê, e eu dei."
+			},
+			{
+				"puxa": "A roda é essa semana e o tambor da Rina ainda não deu um pio."
+			}
+		]
+	},
+	"start_node": "porta",
+	"can_abandon": true,
+	"triggers": [
+		{
+			"reach": {
+				"at": "sangue",
+				"off": [
+					0,
+					0
+				],
+				"radius": 240
+			},
+			"when": {
+				"player_village": [
+					"sangue"
+				],
+				"not_quest": {
+					"mina_do_lago": [
+						"active"
+					]
+				}
+			},
+			"node": "porta",
+			"unknown": true
+		}
+	],
+	"places": {
+		"varal": {
+			"at": "sangue",
+			"off": [
+				176,
+				104
+			]
+		},
+		"mata": {
+			"at": "sangue",
+			"off": [
+				720,
+				480
+			]
+		},
+		"trecho": {
+			"at": "sangue",
+			"off": [
+				0,
+				-420
+			]
+		},
+		"capital": {
+			"at": "tharion",
+			"off": [
+				0,
+				56
+			]
+		}
+	},
+	"nodes": {
+		"porta": {
+			"title": "Um aro sem couro",
+			"text": "A Rina vai entregar à roda o primeiro tambor que faz sem ajuda. Falta o couro.",
+			"done_text": "Fiquei de trazer um javali.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "varal_cedo",
+						"place": "varal",
+						"label": "Olhar o varal cedo",
+						"time": 1.0,
+						"think": "Ela está de costas, esticando nada. Olha pros dois lados antes de pôr a mão no aro.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_rina_madrugada"
+						},
+						"when": {
+							"hour_min": 4,
+							"hour_max": 7
+						}
+					},
+					{
+						"id": "varal_dia",
+						"place": "varal",
+						"label": "Olhar o varal",
+						"time": 1.0,
+						"think": "Um aro novo, sem couro nenhum. A madeira está lisa de tanto passarem a mão.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_rina_madrugada"
+						},
+						"when": {
+							"hour_min": 8,
+							"hour_max": 20
+						}
+					},
+					{
+						"id": "couro_estrada",
+						"place": "trecho",
+						"label": "Olhar o couro jogado",
+						"time": 1.0,
+						"think": "Um couro caído no mato, furado nas bordas de quem já foi num aro. Curtido. E com um pelo da grossura do meu dedo.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_couro_estrada"
+						},
+						"peca": "couro_largado"
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "aceito",
+					"type": "manual",
+					"optional": true,
+					"text": "Fiquei de caçar o javali",
+					"actor": "rina"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"aceito"
+							]
+						}
+					},
+					"to": "caca"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Um aro pelado no varal e a Rina olhando pra ele. Perguntar.",
+					"onde": [
+						{
+							"actor": "rina"
+						}
+					]
+				}
+			]
+		},
+		"caca": {
+			"title": "O javali",
+			"text": "Um javali inteiro, sem rasgão no lombo. Para a janta, se perguntarem.",
+			"done_text": "Cacei o javali e tirei o couro.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "couro_estrada",
+						"place": "trecho",
+						"label": "Olhar o couro jogado",
+						"time": 1.0,
+						"think": "Um couro caído no mato, furado nas bordas de quem já foi num aro. Curtido. E com um pelo da grossura do meu dedo.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_couro_estrada"
+						},
+						"peca": "couro_largado"
+					}
+				],
+				"hint": "Terra fuçada na mata, fora da vila.",
+				"spawn_enemy": [
+					{
+						"enemy": "javali_comum",
+						"qty": 1,
+						"place": "mata",
+						"tag": "rubro_javali",
+						"spread": 60
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "javali",
+					"type": "kill",
+					"enemy": "javali_comum",
+					"tag": "rubro_javali",
+					"qty": 1,
+					"optional": true,
+					"text": "Cacei o javali",
+					"on_done": {
+						"learn": "sangue_javali_caido"
+					}
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"javali"
+							]
+						}
+					},
+					"to": "couro"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Pros lados da mata tem terra fuçada.",
+					"onde": [
+						{
+							"place": "mata"
+						}
+					]
+				}
+			]
+		},
+		"couro": {
+			"title": "No varal",
+			"text": "O couro está comigo. A Rina espera no varal.",
+			"done_text": "Raspamos e esticamos.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "raspar",
+						"place": "varal",
+						"label": "Raspar o couro",
+						"time": 3.0,
+						"think": "Puxo a lâmina, o pelo cai em tufo. Por baixo aparece o couro limpo. Ela confere com a palma, palmo por palmo.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_couro_raspado",
+							"quest": {
+								"id": "comeco_sangue",
+								"complete_obj": "raspou"
+							}
+						},
+						"when": {
+							"not_knows": [
+								"sangue_pelo_voltou"
+							]
+						},
+						"peca": "couro_esticado"
+					},
+					{
+						"id": "couro_estrada",
+						"place": "trecho",
+						"label": "Olhar o couro jogado",
+						"time": 1.0,
+						"think": "Um couro caído no mato, furado nas bordas de quem já foi num aro. Curtido. E com um pelo da grossura do meu dedo.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_couro_estrada"
+						},
+						"peca": "couro_largado"
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "raspou",
+					"type": "manual",
+					"optional": true,
+					"text": "Raspei o couro com a Rina",
+					"actor": "rina"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"raspou"
+							]
+						}
+					},
+					"to": "noite"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Levar o couro antes que endureça.",
+					"onde": [
+						{
+							"place": "varal"
+						}
+					]
+				}
+			]
+		},
+		"noite": {
+			"title": "Esticando",
+			"text": "O couro ficou esticado, limpo. Ela quer que eu veja de manhã, antes do povo.",
+			"done_text": "Amanheceu.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "couro_estrada",
+						"place": "trecho",
+						"label": "Olhar o couro jogado",
+						"time": 1.0,
+						"think": "Um couro caído no mato, furado nas bordas de quem já foi num aro. Curtido. E com um pelo da grossura do meu dedo.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_couro_estrada"
+						},
+						"peca": "couro_largado"
+					}
+				]
+			},
+			"watch": [
+				{
+					"when": {
+						"hour_min": 5,
+						"hour_max": 9,
+						"node_hours_min": 6
+					},
+					"to": "pelo"
+				}
+			],
+			"objectives": [
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Liso como mesa. Voltar ao varal quando clarear.",
+					"onde": [
+						{
+							"place": "varal"
+						}
+					]
+				}
+			]
+		},
+		"pelo": {
+			"title": "De manhã",
+			"text": "Amanheceu. Ver o couro no varal.",
+			"done_text": "O pelo voltou.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "passar_mao",
+						"place": "varal",
+						"label": "Passar a mão no couro",
+						"time": 1.0,
+						"think": "Pelo. Curto, duro, no mesmo couro que ficou liso ontem. Dá pra pentear com os dedos.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_pelo_voltou",
+							"quest": {
+								"id": "comeco_sangue",
+								"complete_obj": "viu"
+							}
+						},
+						"peca": "couro_peludo"
+					},
+					{
+						"id": "saco_pelo",
+						"place": "varal",
+						"label": "Olhar embaixo do varal",
+						"time": 1.0,
+						"think": "Um saco amarrado, socado atrás do pé do varal. Pelo raspado, até a boca. E do lado, outro começado.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_saco_pelo"
+						},
+						"peca": "saco_pelo"
+					},
+					{
+						"id": "couro_estrada",
+						"place": "trecho",
+						"label": "Olhar o couro jogado",
+						"time": 1.0,
+						"think": "Um couro caído no mato, furado nas bordas de quem já foi num aro. Curtido. E com um pelo da grossura do meu dedo.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_couro_estrada"
+						},
+						"peca": "couro_largado"
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "viu",
+					"type": "manual",
+					"optional": true,
+					"text": "Vi o couro de manhã",
+					"actor": "rina"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"viu"
+							]
+						}
+					},
+					"to": "pedido"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Ver o couro antes do povo levantar.",
+					"onde": [
+						{
+							"place": "varal"
+						}
+					]
+				}
+			]
+		},
+		"pedido": {
+			"title": "Antes de alguém levantar",
+			"text": "Cresceu pelo no couro curtido, e a Rina não quer que ninguém saiba.",
+			"done_text": "Ouvi o pedido dela.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "saco_pelo",
+						"place": "varal",
+						"label": "Olhar embaixo do varal",
+						"time": 1.0,
+						"think": "Um saco amarrado, socado atrás do pé do varal. Pelo raspado, até a boca. E do lado, outro começado.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_saco_pelo"
+						},
+						"peca": "saco_pelo"
+					},
+					{
+						"id": "couro_estrada",
+						"place": "trecho",
+						"label": "Olhar o couro jogado",
+						"time": 1.0,
+						"think": "Um couro caído no mato, furado nas bordas de quem já foi num aro. Curtido. E com um pelo da grossura do meu dedo.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_couro_estrada"
+						},
+						"peca": "couro_largado"
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o pedido",
+					"actor": "rina"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Ela está sentada de frente pro varal, tapando. Perguntar desde quando.",
+					"onde": [
+						{
+							"actor": "rina"
+						}
+					]
+				}
+			]
+		},
+		"longe": {
+			"title": "Do lado de cá",
+			"text": "Cheguei a Tharion. O tambor da Rina ficou por fazer, em Forte Rubro.",
+			"done_text": "Ouvi o pedido dela.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "couro_estrada",
+						"place": "trecho",
+						"label": "Olhar o couro jogado",
+						"time": 1.0,
+						"think": "Um couro caído no mato, furado nas bordas de quem já foi num aro. Curtido. E com um pelo da grossura do meu dedo.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_couro_estrada"
+						},
+						"peca": "couro_largado"
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o pedido",
+					"actor": "rina"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Levar o quê, e pra quê? Ouvir da boca dela.",
+					"onde": [
+						{
+							"actor": "rina"
+						}
+					]
+				}
+			]
+		},
+		"estrada": {
+			"title": "Na semana do tambor",
+			"text": "A Rina não sai de Forte Rubro. Procuro a Kala em Tharion.",
+			"done_text": "Cheguei a Tharion.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "saco_pelo",
+						"place": "varal",
+						"label": "Olhar embaixo do varal",
+						"time": 1.0,
+						"think": "Um saco amarrado, socado atrás do pé do varal. Pelo raspado, até a boca. E do lado, outro começado.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_saco_pelo"
+						},
+						"peca": "saco_pelo"
+					},
+					{
+						"id": "couro_estrada",
+						"place": "trecho",
+						"label": "Olhar o couro jogado",
+						"time": 1.0,
+						"think": "Um couro caído no mato, furado nas bordas de quem já foi num aro. Curtido. E com um pelo da grossura do meu dedo.",
+						"effects": {
+							"reveal": true,
+							"learn": "sangue_couro_estrada"
+						},
+						"peca": "couro_largado"
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"chegou"
+							]
+						}
+					},
+					"to": "capital"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Uma mercadora de Tharion, a Kala. A Rina ficou sentada em cima do couro.",
+					"onde": [
+						{
+							"place": "capital"
+						}
+					]
+				}
+			]
+		},
+		"capital": {
+			"title": "Dois preços",
+			"text": "A Kala tem saída para o pelo. Nenhuma sai de graça.",
+			"done_text": "Levei o que escolhi.",
+			"objectives": [
+				{
+					"id": "boi",
+					"type": "manual",
+					"optional": true,
+					"text": "Levei o couro de boi",
+					"actor": "kala"
+				},
+				{
+					"id": "cal",
+					"type": "manual",
+					"optional": true,
+					"text": "Levei a cal",
+					"actor": "kala"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"boi"
+							]
+						}
+					},
+					"to": "fim_boi"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_sangue": [
+								"cal"
+							]
+						}
+					},
+					"to": "fim_cal"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"sangue_kala_avisou"
+						]
+					},
+					"text": "Boi não rasga, mas não é o dela. Cal guarda o dela, até o dia em que abre.",
+					"onde": [
+						{
+							"actor": "kala"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Achar a Kala e dizer pra quem é.",
+					"onde": [
+						{
+							"actor": "kala"
+						}
+					]
+				}
+			]
+		},
+		"fim_boi": {
+			"end": "success",
+			"title": "Couro de outro bicho",
+			"text": "O tambor da Rina vai para a roda com couro de boi. Não há pelo nele.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_sangue_boi": true
+				}
+			}
+		},
+		"fim_cal": {
+			"end": "success",
+			"title": "O couro dela",
+			"text": "O couro fica, com a cal. A Rina sabe que um dia ele abre.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_sangue_cal": true
+				}
+			}
+		}
+	},
+	"topics": [
+		{
+			"id": "q_rubro_rina",
+			"label": "Cadê o couro desse aro?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"player_village": [
+					"sangue"
+				],
+				"not_knows": [
+					"sangue_rina_aceitou"
+				],
+				"quest": {
+					"comeco_sangue": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Não tem. Põe a mão. Madeira só. É o primeiro tambor que faço sem ninguém pôr a mão em cima, e é pra roda.",
+					"effects": {
+						"learn": [
+							"sangue_rina_tambor"
+						],
+						"quest": {
+							"id": "comeco_sangue",
+							"start": "porta"
+						}
+					},
+					"next": [
+						"q_rubro_sozinha",
+						"q_rubro_cacar"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_rubro_sozinha",
+			"label": "Por que você não caça?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Eu não corro atrás de bicho. Não pergunta. ... Estico, corto, amarro. Correr, não.",
+					"next": [
+						"q_rubro_cacar"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_rubro_cacar",
+			"label": "Eu trago o javali.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"porta"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Javali inteiro, sem rasgão no lombo. Tem um fuçando pros lados da mata. E se perguntarem, é pra janta.",
+					"effects": {
+						"learn": [
+							"sangue_rina_aceitou"
+						],
+						"end": true,
+						"quest": {
+							"id": "comeco_sangue",
+							"complete_obj": "aceito"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_rubro_raspar",
+			"label": "Está aqui o couro.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"couro"
+					]
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Pesado... Esse vai falar grosso. Pendura. Você puxa a faca pro teu lado, eu seguro a ponta."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_noite",
+			"label": "E agora?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"noite"
+					]
+				}
+			},
+			"priority": 92,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Agora ele estica de noite. Volta quando clarear. Antes do povo."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_viu",
+			"label": "Esse couro está com pelo.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"pelo"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Fala baixo! ... Você raspou comigo. Você viu. Passa a mão, pra eu saber que não sou só eu.",
+					"effects": {
+						"learn": [
+							"sangue_pelo_voltou"
+						],
+						"quest": {
+							"id": "comeco_sangue",
+							"complete_obj": "viu"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_rubro_olha",
+			"label": "Desde quando?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"pedido"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Raspei. Olha. Antes de você chegar raspei, voltou. Raspei de novo... e olha. Três vezes, antes de alguém levantar.",
+					"effects": {
+						"learn": [
+							"sangue_tres_vezes"
+						]
+					},
+					"next": [
+						"q_rubro_segredo",
+						"q_rubro_quem"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_rubro_segredo",
+			"label": "Por que esconder?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Porque vão dizer que a minha mão estraga couro. Tamboreira de mão ruim não toca nem colher.",
+					"next": [
+						"q_rubro_quem"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_rubro_quem",
+			"label": "Quem mexe com couro assim?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Em Tharion tem a Kala, que vende o que ninguém pergunta pra quê. A carroça sai às seis. Eu não vou: sair na semana do tambor é dizer que ele não está pronto.",
+					"next": [
+						"q_rubro_pede_volto",
+						"q_rubro_pede_lobato",
+						"q_rubro_pede_franco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_rubro_pede_volto",
+			"label": "Eu vou. Esconde o couro.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Enrolo e sento em cima. Se perguntarem, estou descansando. Nunca me viram descansar, mas paciência.",
+					"effects": {
+						"learn": [
+							"sangue_rina_pede"
+						],
+						"end": true,
+						"quest": {
+							"id": "comeco_sangue",
+							"complete_obj": "pedido"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_rubro_pede_lobato",
+			"label": "E se o Lobato achar?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Aquele dorme antes do turno e come depois. Se achar, digo que é tapete. Vai.",
+					"effects": {
+						"learn": [
+							"sangue_rina_pede"
+						],
+						"end": true,
+						"quest": {
+							"id": "comeco_sangue",
+							"complete_obj": "pedido"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_rubro_pede_franco",
+			"label": "Sua mão não tem nada de errado.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "... Você não sabe. Nem eu. Então traz o que der jeito, que saber eu vejo depois.",
+					"effects": {
+						"learn": [
+							"sangue_rina_pede"
+						],
+						"end": true,
+						"quest": {
+							"id": "comeco_sangue",
+							"complete_obj": "pedido"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_rubro_longe_caca",
+			"label": "Conheci uma vendedora em Tharion.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"longe"
+					]
+				},
+				"not_knows": [
+					"sangue_javali_caido"
+				]
+			},
+			"priority": 96,
+			"replies": [
+				{
+					"text": "Vendedora eu conheço de ouvir. Javali é que eu não vi. Traz o bicho primeiro.",
+					"effects": {
+						"learn": [
+							"sangue_rina_aceitou"
+						],
+						"quest": {
+							"id": "comeco_sangue",
+							"goto": "caca"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_rubro_longe_couro",
+			"label": "O couro ainda está aí?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"longe"
+					]
+				},
+				"knows": [
+					"sangue_javali_caido"
+				],
+				"not_knows": [
+					"sangue_pelo_voltou"
+				]
+			},
+			"priority": 96,
+			"replies": [
+				{
+					"text": "Enrolado e fedendo. Pendura comigo, anda. Faca pro teu lado.",
+					"effects": {
+						"quest": {
+							"id": "comeco_sangue",
+							"goto": "couro"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_rubro_longe_pelo",
+			"label": "Passei por Tharion.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"longe"
+					]
+				},
+				"knows": [
+					"sangue_pelo_voltou"
+				]
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "E eu passando a lâmina. Olha como está.",
+					"next": [
+						"q_rubro_quem"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_rubro_saco",
+			"label": "Achei um saco de pelo embaixo do varal.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest": {
+					"comeco_sangue": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"knows": [
+					"sangue_saco_pelo"
+				]
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "Não é saco. É... travesseiro. Bota de volta antes que alguém queira um."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_demais",
+			"label": "Tem pelo demais naquele saco pra um javali só.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"quest": {
+					"comeco_sangue": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"knows": [
+					"sangue_saco_pelo",
+					"sangue_farejo_tres"
+				]
+			},
+			"priority": 92,
+			"replies": [
+				{
+					"text": "Eu sei. Enchi, amarrei, e tive de pegar outro. ... Não me olha com essa cara."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_farejo",
+			"label": "O que você sentiu no varal?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_14_farejo"
+				],
+				"quest": {
+					"comeco_sangue": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"knows": [
+					"sangue_pelo_voltou"
+				]
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Javali. Javali de ontem, de anteontem e de hoje. É um bicho só e cheira a três. Eu não perguntei nada a ela.",
+					"effects": {
+						"learn": [
+							"sangue_farejo_tres"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_rubro_lobato",
+			"label": "Você ouve barulho de manhã?",
+			"requires": {
+				"npc_id": [
+					"sangue_guard_16_lobato"
+				],
+				"quest": {
+					"comeco_sangue": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Lâmina. Raspa, para, raspa. Eu saio pro turno olhando pro outro lado. Ela quer assim."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_safa",
+			"label": "Couro curtido pode dar pelo?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_04_safa"
+				],
+				"quest": {
+					"comeco_sangue": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"knows": [
+					"sangue_pelo_voltou"
+				]
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Não. Curtido é morto duas vezes. Quem disser que deu, curtiu mal e está com vergonha.",
+					"effects": {
+						"learn": [
+							"sangue_safa_curtido"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_rubro_miu_tambor",
+			"label": "O que se fala do tambor da Rina?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_21_miu"
+				],
+				"quest": {
+					"comeco_sangue": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Que é o primeiro! Se sair torto, vão lembrar até o neto dela. Eu anoto. Não por mal, é que eu anoto!"
+				}
+			]
+		},
+		{
+			"id": "q_kala_estrada",
+			"label": "Achei um couro peludo na estrada.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0004_kala"
+				],
+				"quest": {
+					"comeco_sangue": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"knows": [
+					"sangue_couro_estrada"
+				]
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "Aro furado nas bordas? Então não foi só no varal de Forte Rubro. Cal forte tem saído mais do que boi precisa.",
+					"effects": {
+						"learn": [
+							"sangue_kala_cal_sai"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_kala_rubro",
+			"label": "Sou de Forte Rubro.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0004_kala"
+				],
+				"player_village": [
+					"sangue"
+				],
+				"quest": {
+					"comeco_sangue": [
+						"none"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 96,
+			"puxa": "Poeira vermelha na canela. Forte Rubro, acertei?",
+			"replies": [
+				{
+					"text": "Então conhece a tamboreira. Um carroceiro disse que ela anda de lâmina na mão antes de o galo abrir o olho. Passa lá, que pressa paga bem.",
+					"effects": {
+						"quest": {
+							"id": "comeco_sangue",
+							"start": "longe"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_kala",
+			"label": "É para a Rina, de Forte Rubro.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0004_kala"
+				],
+				"knows": [
+					"sangue_rina_pede"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"estrada",
+						"capital"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Pra pelo que volta, tenho duas coisas. Um couro pronto, de boi. Ou cal forte, que mata o pelo e não deixa voltar.",
+					"next": [
+						"q_kala_cal_preco",
+						"q_kala_boi_preco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_kala_cal_preco",
+			"label": "O que a cal faz com o couro?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0004_kala"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Come o pelo e come o couro junto. Vai rasgar na batida, um dia. Não hoje. Vai.",
+					"effects": {
+						"learn": [
+							"sangue_kala_avisou"
+						]
+					},
+					"next": [
+						"q_kala_boi_preco",
+						"q_kala_boi",
+						"q_kala_cal",
+						"q_kala_quem",
+						"q_kala_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_kala_boi_preco",
+			"label": "E o couro de boi?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0004_kala"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Aguenta a noite toda e o neto de quem tocar. Só que é boi. Não é o bicho que você caçou, e tem focinho que sabe.",
+					"effects": {
+						"learn": [
+							"sangue_kala_boi_cheira"
+						]
+					},
+					"next": [
+						"q_kala_cal_preco",
+						"q_kala_boi",
+						"q_kala_cal",
+						"q_kala_quem",
+						"q_kala_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_kala_boi",
+			"label": "Levo o de boi. Esse não rasga.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0004_kala"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"capital"
+					]
+				},
+				"knows": [
+					"sangue_kala_boi_cheira"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Enrola bem. E diz pra ela bater com vontade, que desse boi ninguém reclama mais.",
+					"effects": {
+						"learn": [
+							"sangue_levou_boi"
+						],
+						"end": true,
+						"quest": {
+							"id": "comeco_sangue",
+							"complete_obj": "boi"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_kala_cal",
+			"label": "Levo a cal. O tambor é o dela.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0004_kala"
+				],
+				"quest_node": {
+					"comeco_sangue": [
+						"capital"
+					]
+				},
+				"knows": [
+					"sangue_kala_avisou"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Mão coberta e vento nas costas. Avisei que rasga. Vai rasgar, já falei. No dia, não me aparece pedindo troco.",
+					"effects": {
+						"learn": [
+							"sangue_levou_cal"
+						],
+						"end": true,
+						"quest": {
+							"id": "comeco_sangue",
+							"complete_obj": "cal"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_kala_quem",
+			"label": "O que você levaria?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0004_kala"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Eu? Levava o que me deixasse dormir. Mas quem não está dormindo é ela.",
+					"next": [
+						"q_kala_cal_preco",
+						"q_kala_boi_preco",
+						"q_kala_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_kala_espera",
+			"label": "Vou pensar.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0004_kala"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Pensa. O preço não muda. O pelo eu não sei.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_rubro_b_chama",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"world_flag": {
+					"comeco_sangue_boi": true
+				},
+				"flag_dias_min": {
+					"comeco_sangue_boi": 1
+				},
+				"not_asked": [
+					"q_rubro_b_chama"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Tocou a noite inteira. Sem uma falha. Aí o Farejo levantou o focinho.",
+			"next": [
+				"q_rubro_b_tocar"
+			]
+		},
+		{
+			"id": "q_rubro_b_tocar",
+			"label": "E você vai tocar?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Na borda. O da mãe voltou pro meio. Ele é frouxo de um lado, mas ninguém pergunta de quem é."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_b_farejo",
+			"label": "Gostou do tambor?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_14_farejo"
+				],
+				"world_flag": {
+					"comeco_sangue_boi": true
+				},
+				"flag_dias_min": {
+					"comeco_sangue_boi": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Bonito o som. Só que esse bicho aí comeu feno a vida toda."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_b_miu",
+			"label": "O que a roda disse?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_21_miu"
+				],
+				"world_flag": {
+					"comeco_sangue_boi": true
+				},
+				"flag_dias_min": {
+					"comeco_sangue_boi": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Que era boi! Eu anotei: javali na janta, boi no tambor. Não casa! Não casa de jeito nenhum!"
+				}
+			]
+		},
+		{
+			"id": "q_rubro_b_lobato",
+			"label": "Como está lá em casa?",
+			"requires": {
+				"npc_id": [
+					"sangue_guard_16_lobato"
+				],
+				"world_flag": {
+					"comeco_sangue_boi": true
+				},
+				"flag_dias_min": {
+					"comeco_sangue_boi": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Quieto de manhã. Acordo e não tem lâmina. Fiquei deitado esperando."
+				}
+			]
+		},
+		{
+			"id": "q_kala_b",
+			"label": "Descobriram que era boi.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0004_kala"
+				],
+				"world_flag": {
+					"comeco_sangue_boi": true
+				},
+				"flag_dias_min": {
+					"comeco_sangue_boi": 2
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Descobriram o boi. O pelo, descobriram? Não. Então você pagou certo."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_c_chama",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"world_flag": {
+					"comeco_sangue_cal": true
+				},
+				"flag_dias_min": {
+					"comeco_sangue_cal": 1
+				},
+				"not_asked": [
+					"q_rubro_c_chama",
+					"q_rubro_c_rasgo"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Ouviu ontem? O Uivo chorou. Disseram que faz anos que a roda não ouve um assim.",
+			"next": [
+				"q_rubro_c_pelo",
+				"q_rubro_c_aviso"
+			]
+		},
+		{
+			"id": "q_rubro_c_pelo",
+			"label": "E o pelo?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Liso. Passei a mão três vezes. Liso."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_c_aviso",
+			"label": "A Kala disse que ele rasga.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Você me disse. Eu ouvi. Deixa eu ter hoje."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_c_rasgo",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				],
+				"world_flag": {
+					"comeco_sangue_cal": true
+				},
+				"flag_dias_min": {
+					"comeco_sangue_cal": 3
+				},
+				"not_asked": [
+					"q_rubro_c_rasgo"
+				]
+			},
+			"priority": 98,
+			"opens": true,
+			"say": "Na terceira roda. No meio da música. Fiquei com o aro na mão e ninguém nem mastigou.",
+			"next": [
+				"q_rubro_c_outro",
+				"q_rubro_c_mao"
+			]
+		},
+		{
+			"id": "q_rubro_c_outro",
+			"label": "Quer outro javali?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Quero. Inteiro, sem rasgão. Esse eu raspo de dia, e quem quiser que olhe."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_c_mao",
+			"label": "Não foi a sua mão.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_17_rina"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Foi a cal. Eu sei. Mas o aro estava na minha."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_c_farejo",
+			"label": "Ouviu o tambor abrir?",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_14_farejo"
+				],
+				"world_flag": {
+					"comeco_sangue_cal": true
+				},
+				"flag_dias_min": {
+					"comeco_sangue_cal": 3
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Ouvi. Antes de abrir já cheirava a cal. Não falei. Ela estava contente."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_c_safa",
+			"label": "O couro abriu.",
+			"requires": {
+				"npc_id": [
+					"sangue_villager_04_safa"
+				],
+				"world_flag": {
+					"comeco_sangue_cal": true
+				},
+				"flag_dias_min": {
+					"comeco_sangue_cal": 3
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Cal forte. Senti do meu varal. Manda ela vir curtir o próximo comigo. Manda, que convidar eu não convido."
+				}
+			]
+		},
+		{
+			"id": "q_rubro_c_lobato",
+			"label": "Ela está dormindo?",
+			"requires": {
+				"npc_id": [
+					"sangue_guard_16_lobato"
+				],
+				"world_flag": {
+					"comeco_sangue_cal": true
+				},
+				"flag_dias_min": {
+					"comeco_sangue_cal": 3
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Dorme com o aro do lado. Deixo a tigela perto e saio."
+				}
+			]
+		}
+	]
+}

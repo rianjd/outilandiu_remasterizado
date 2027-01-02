@@ -150,15 +150,15 @@
       "village": "limoeiro",
       "_story": "Belaaumbr conhece Vila Limoeiro desde jovem. Aprende a ouvir antes de falar e protege quem confia nele.",
       "_secret": "A vila muda quando ninguém olha.",
-      "casa": "limoeiro_b14"
+      "casa": "limoeiro_b11"
     },
     {
       "id": "limoeiro_merchant_0004_liri",
       "display_name": "Liri",
       "role": "merchant",
-      "role_label": "mercador",
+      "role_label": "mercadora",
       "species": "ambaro",
-      "sex": null,
+      "sex": "f",
       "age": 46,
       "personality": {
         "courage": 0.39,

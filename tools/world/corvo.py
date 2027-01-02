@@ -13,7 +13,7 @@ SAIDA = os.path.join(RAIZ, "images", "world", "comecos")
 CEL, PE = (40, 40), (19, 27)        # PE = ponto do chão (linha logo abaixo dos dedos), no meio dos pés
 
 # cinzas do corvo de rua_ravendell um degrau mais escuros e frios (o piso da vila tem o cinza dele) e luz do capuz do cinzento; bico do corvo de rua_ravendell
-COR = {"s": (30, 27, 39), "b": (38, 37, 48), "m": (50, 52, 63), "l": (74, 80, 94), "r": (124, 137, 155),
+COR = {"s": (30, 27, 39), "b": (38, 37, 48), "m": (50, 52, 63), "l": (74, 80, 94), "e": (98, 108, 125), "r": (124, 137, 155),
        "K": (196, 188, 172), "k": (144, 136, 128), "o": (222, 217, 204), "v": (99, 66, 56), "p": (58, 47, 41), "q": (77, 68, 66)}
 # maiúsculas = pontas de pena: pena comum ou com geada
 PONTA = {"T": "l", "U": "m", "N": "r", "W": "l"}
@@ -110,11 +110,11 @@ def asa(t, ombro, ti, to, dobra, perto):
         frente = (i + 1, j) not in M    # borda de ataque
         solta = (i - 1, j) not in M
         if erguida and (i, j - 1) not in M and j < py - 2 or frente and abs(j - py) > 1:
-            c = "r" if perto and not baixo else "l"
+            c = "r" if perto else "e"      # clara: de noite, sobre o piso, é ela que mostra a asa
         elif erguida and solta and j < py - 3:
-            c = "l" if perto else "m"
+            c = "e" if perto else "l"
         elif not erguida and (i, j + 1) not in M and j > py + 2:
-            c = "l"                     # pontas dos dedos
+            c = "e"                     # pontas dos dedos
         t[i, j] = c
 
 

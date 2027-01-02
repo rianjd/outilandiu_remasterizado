@@ -1,0 +1,1862 @@
+{
+	"id": "comeco_pedrafria",
+	"title": "Fumaça na boca",
+	"tipo": "descoberta",
+	"summary": "Em Pedrafria uma vizinha começou a sentir o que ninguém ali sente, e esconde.",
+	"actors": {
+		"mirael": {
+			"npc": "pedrafria_villager_0003_mirael",
+			"label": "Mirael",
+			"essential": true
+		},
+		"iska": {
+			"npc": "tharion_villager_0067_iska",
+			"label": "Iska",
+			"essential": true
+		}
+	},
+	"chamada": {
+		"fato": "pedrafria_mirael_porta",
+		"vila": "pedrafria",
+		"tipo": "misterio",
+		"quando": {
+			"player_village": [
+				"pedrafria"
+			],
+			"not_quest": {
+				"mina_do_lago": [
+					"active"
+				]
+			}
+		},
+		"sobre": [
+			"vizinhos"
+		],
+		"onde": [
+			{
+				"place": "porta"
+			}
+		],
+		"falas": [
+			{
+				"quem": {
+					"npc_id": [
+						"pedrafria_villager_0003_mirael"
+					]
+				},
+				"topico": "q_pedra_mirael"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"pedrafria_villager_0005_vesna"
+					]
+				},
+				"puxa": "A Mirael agora dorme de janela fechada. E eu lá dentro, sem coragem de abrir."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"pedrafria_farmer_0004_fang"
+					]
+				},
+				"puxa": "Saiu um branco da boca da Mirael e eu dei a volta pela outra rua. Não vi, tá? Você é que está dizendo."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"pedrafria_guard_0027_alan"
+					]
+				},
+				"puxa": "Fumaça em gente daqui é vapor de panela. Quem espalhar outra coisa vai se ver comigo."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"pedrafria_farmer_0001_kira"
+					]
+				},
+				"puxa": "A Mirael anda com a mão na frente da boca. Vi isso uma vez, e a mulher acabou na capital."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"pedrafria_innkeeper_0103_feld"
+					]
+				},
+				"puxa": "A Mirael me pediu caldo quente. Quente! Fingi que ouvi errado e levei."
+			},
+			{
+				"puxa": "A Mirael passou sem acenar, com a mão fechada pela metade."
+			}
+		]
+	},
+	"start_node": "porta",
+	"can_abandon": true,
+	"triggers": [
+		{
+			"reach": {
+				"at": "pedrafria",
+				"off": [
+					0,
+					0
+				],
+				"radius": 240
+			},
+			"when": {
+				"player_village": [
+					"pedrafria"
+				],
+				"not_quest": {
+					"mina_do_lago": [
+						"active"
+					]
+				}
+			},
+			"node": "porta",
+			"unknown": true
+		}
+	],
+	"places": {
+		"porta": {
+			"at": "pedrafria",
+			"off": [
+				-160,
+				-96
+			]
+		},
+		"fundos": {
+			"at": "pedrafria",
+			"off": [
+				-160,
+				-160
+			]
+		},
+		"lenha": {
+			"at": "pedrafria",
+			"off": [
+				288,
+				-64
+			]
+		},
+		"trecho": {
+			"at": "pedrafria",
+			"off": [
+				0,
+				-420
+			]
+		},
+		"capital": {
+			"at": "tharion",
+			"off": [
+				0,
+				56
+			]
+		}
+	},
+	"topics": [
+		{
+			"id": "q_pedra_mirael",
+			"label": "Sua boca está soltando fumaça.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"player_village": [
+					"pedrafria"
+				],
+				"not_knows": [
+					"pedrafria_mirael_aceitou"
+				],
+				"quest": {
+					"comeco_pedrafria": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Não é frio. É... Fecha a porta. Não é frio.",
+					"effects": {
+						"learn": [
+							"pedrafria_mirael_fumaca"
+						],
+						"quest": {
+							"id": "comeco_pedrafria",
+							"start": "porta"
+						}
+					},
+					"next": [
+						"q_pedra_mao",
+						"q_pedra_fogo",
+						"q_pedra_calo"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_pedra_mao",
+			"label": "E esses dedos?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Estão preguiçosos. Briguei com a tira da sandália e a tira ganhou. ... Isso não sai daqui. Tem vizinho que enterrou gente.",
+					"effects": {
+						"learn": [
+							"pedrafria_mirael_dedos"
+						]
+					},
+					"next": [
+						"q_pedra_fogo",
+						"q_pedra_calo"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_pedra_calo",
+			"label": "Não falo nada. Me deixa entrar.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Entra. Mas aqui dentro ninguém diz a palavra. Nem baixinho.",
+					"next": [
+						"q_pedra_mao",
+						"q_pedra_fogo"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_pedra_fogo",
+			"label": "Posso acender um fogo nos fundos.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"porta"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fogo... Nunca cheguei perto de um por gosto. ... Nos fundos. Pequeno. E a lenha é você que carrega, que se me virem com ela, acabou.",
+					"effects": {
+						"learn": [
+							"pedrafria_mirael_aceitou"
+						],
+						"quest": {
+							"id": "comeco_pedrafria",
+							"complete_obj": "aceito"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_pedra_lugar",
+			"label": "Onde eu faço o fogo?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"fogo"
+					]
+				}
+			},
+			"priority": 92,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Atrás de casa, onde o muro tapa. O chão já está preto num canto. Não repara."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_pronto",
+			"label": "Está assado. Vem.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"knows": [
+					"pedrafria_assado"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"fogo"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Que cheiro... Chega pra lá. Mais perto. Mais. ... Olha. Este dedo dobrou.",
+					"effects": {
+						"quest": {
+							"id": "comeco_pedrafria",
+							"complete_obj": "comeu"
+						}
+					},
+					"next": [
+						"q_pedra_brasas"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_pedra_brasas",
+			"label": "Sua roupa quase encosta na brasa.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Deixa encostar. A vida inteira eu arrastei o banco pra longe disso. ... Era bom assim o tempo todo, é?"
+				}
+			]
+		},
+		{
+			"id": "q_pedra_dedos",
+			"label": "Como estão as mãos?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"pedido"
+					]
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Abriram e já estão fechando. Fogueira não se leva no bolso. E agasalho aqui não se vende: iam vender pra quem?",
+					"next": [
+						"q_pedra_quem"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_pedra_quem",
+			"label": "Alguém já passou por isso?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Tem uma velha em Tharion, a Iska. Foi daqui depois de um inverno esquisito. Se ela não passou, ao menos faz pergunta pior que a minha.",
+					"next": [
+						"q_pedra_pede_porta",
+						"q_pedra_pede_bate",
+						"q_pedra_pede_franco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_pedra_longe",
+			"label": "Passei por Tharion sem saber o que te dizer.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"longe"
+					]
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Nem eu sei o que me dizer. Os dedos não fecham, agasalho aqui não se vende... e lá em Tharion tem a Iska, que foi daqui. Você voltaria?",
+					"effects": {
+						"learn": [
+							"pedrafria_mirael_fumaca",
+							"pedrafria_mirael_dedos"
+						]
+					},
+					"next": [
+						"q_pedra_pede_porta",
+						"q_pedra_pede_bate",
+						"q_pedra_pede_franco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_pedra_pede_porta",
+			"label": "Volto lá. Fica com a porta fechada.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fico. Finjo que estou limpando peixe, que ninguém vem ajudar. A carroça sai às seis. Pergunta por Iska. Se eu for, vão perguntar.",
+					"effects": {
+						"learn": [
+							"pedrafria_mirael_pede"
+						],
+						"quest": {
+							"id": "comeco_pedrafria",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_pedra_pede_bate",
+			"label": "E se ela bater a porta na minha cara?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Bate não. Ela nunca aguentou ficar sem saber de um assunto. A carroça sai às seis. Pergunta por Iska. Se eu for, vão perguntar.",
+					"effects": {
+						"learn": [
+							"pedrafria_mirael_pede"
+						],
+						"quest": {
+							"id": "comeco_pedrafria",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_pedra_pede_franco",
+			"label": "Isso não vai passar sozinho.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "... Não vai. Eu sei. Queria que alguém dissesse, e agora não gostei. A carroça sai às seis. Pergunta por Iska. Se eu for, vão perguntar.",
+					"effects": {
+						"learn": [
+							"pedrafria_mirael_pede"
+						],
+						"quest": {
+							"id": "comeco_pedrafria",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_pedra_cinza",
+			"label": "Tem cinza velha atrás da sua casa.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"knows": [
+					"pedrafria_cinza_fundos"
+				],
+				"quest": {
+					"comeco_pedrafria": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "Tentei sozinha. Fiz alto demais, chamusquei a barra da roupa e joguei neve em cima. Depois fiquei ali, com frio e com vergonha."
+				}
+			]
+		},
+		{
+			"id": "q_iska_pedrafria",
+			"label": "Sou de Pedrafria.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				],
+				"player_village": [
+					"pedrafria"
+				],
+				"quest": {
+					"comeco_pedrafria": [
+						"none"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 96,
+			"puxa": "Esse jeito de parar na sombra é de Pedrafria. Vem cá, vem.",
+			"replies": [
+				{
+					"text": "Eu sabia. Um carroceiro me disse que a Mirael anda de janela fechada em pleno dia. Passa lá na volta, passa.",
+					"effects": {
+						"quest": {
+							"id": "comeco_pedrafria",
+							"start": "longe"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_iska",
+			"label": "A Mirael me pediu pra te procurar.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				],
+				"knows": [
+					"pedrafria_mirael_pede"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"estrada",
+						"capital"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "A Mirael? Senta, senta. Aqui ninguém escuta, e se escutar eu digo que é receita. Ela anda soltando branco pela boca?",
+					"next": [
+						"q_iska_solta",
+						"q_iska_dedos_dela"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_iska_solta",
+			"label": "Solta. E jura que não é frio.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Todas juramos. Eu jurei que era fome e comi a despensa.",
+					"next": [
+						"q_iska_maos"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_iska_dedos_dela",
+			"label": "Os dedos dela não fecham.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Ah... Então já passou da hora de rir disso.",
+					"next": [
+						"q_iska_maos"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_iska_maos",
+			"label": "(olhar as mãos dela)",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Eu escondi um inverno inteiro. Conta os meus dedos. Na feira eu digo que foi um bicho.",
+					"effects": {
+						"learn": [
+							"pedrafria_iska_dedos"
+						]
+					},
+					"next": [
+						"q_iska_guardou"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_iska_guardou",
+			"label": "O que a senhora fez depois?",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Guardei duas coisas. Um casaco grosso, que até cego vê. E um forro fino, que some por baixo da roupa. O forro segura a boca calada. Os dedos ele não segura.",
+					"effects": {
+						"learn": [
+							"pedrafria_iska_guardou"
+						]
+					},
+					"next": [
+						"q_iska_leva_casaco",
+						"q_iska_leva_forro",
+						"q_iska_olha",
+						"q_iska_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_iska_olha",
+			"label": "E se virem o casaco?",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Vão ver. Ninguém vai te dizer nada ruim, e esse é o pior: vão ficar todos muito educados.",
+					"next": [
+						"q_iska_leva_casaco",
+						"q_iska_leva_forro",
+						"q_iska_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_iska_leva_casaco",
+			"label": "Levo o casaco. Ela precisa das mãos.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"capital"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Leva. Enrola num saco, que na carroça todo mundo é curioso. E diz pra ela usar de verdade, não pendurar.",
+					"effects": {
+						"learn": [
+							"pedrafria_levou_casaco"
+						],
+						"quest": {
+							"id": "comeco_pedrafria",
+							"complete_obj": "casaco"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_iska_leva_forro",
+			"label": "Levo o forro. Ninguém precisa saber.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				],
+				"quest_node": {
+					"comeco_pedrafria": [
+						"capital"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Toma. Eu teria pedido o mesmo. Pedi, aliás, só que pedi a mim.",
+					"effects": {
+						"learn": [
+							"pedrafria_levou_forro"
+						],
+						"quest": {
+							"id": "comeco_pedrafria",
+							"complete_obj": "forro"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_iska_espera",
+			"label": "Deixa eu pensar.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Pensa aqui na sombra. As duas não fogem.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_iska_cinza",
+			"label": "Vi cinza velha na beira da estrada.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				],
+				"knows": [
+					"pedrafria_cinza_estrada"
+				],
+				"quest": {
+					"comeco_pedrafria": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "Perto da pedra deitada? Parei ali quando vim, que o pé não ia. Toda vez que passo tem cinza mais nova, e não é minha."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_kira",
+			"label": "Já viu alguém soltar fumaça assim?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_farmer_0001_kira"
+				],
+				"quest": {
+					"comeco_pedrafria": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "A Iska. Eu era menina. Falava pelos cotovelos, e naquele inverno só falava com a mão na boca. Na primavera foi pra capital.",
+					"effects": {
+						"learn": [
+							"pedrafria_iska_saiu"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_pedra_tome",
+			"label": "Você reparou na Mirael?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_guard_0027_alan"
+				],
+				"quest": {
+					"comeco_pedrafria": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Reparei que anda devagar e não deve multa. O resto é assunto da porta dela, e a porta está fechada."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_vesna",
+			"label": "Você mora com a Mirael.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0005_vesna"
+				],
+				"quest": {
+					"comeco_pedrafria": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Moro. Ela empurrou a cama pra longe da janela e disse que era a claridade. Que claridade? ... Eu não quero ser quem fala."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_basal",
+			"label": "Por que ninguém fala de frio aqui?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_innkeeper_0103_feld"
+				],
+				"quest": {
+					"comeco_pedrafria": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Aqui na mesa tem quem perdeu filho num inverno ruim. Um diz que está gelado, o outro larga o prato e sai. Come aí, vai."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_c_chama",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"world_flag": {
+					"comeco_pedrafria_casaco": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_casaco": 1
+				},
+				"not_asked": [
+					"q_pedra_c_chama"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Torci os panos sozinha. Ninguém me pediu nada hoje. Agora me tratam como visita.",
+			"next": [
+				"q_pedra_c_peco",
+				"q_pedra_c_maos"
+			]
+		},
+		{
+			"id": "q_pedra_c_peco",
+			"label": "Então eu te peço ajuda.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Pede. Pede coisa pesada. ... E fala alto."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_c_maos",
+			"label": "Mas as mãos fecham?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fecham. Amarrei a sandália três vezes só pra ver."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_c_vesna",
+			"label": "E a Mirael?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0005_vesna"
+				],
+				"world_flag": {
+					"comeco_pedrafria_casaco": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_casaco": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Tirei o balde da mão dela sem pensar. Ela ficou me olhando com a mão no ar. Eu não soube devolver."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_c_tome",
+			"label": "Viu o casaco dela?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_guard_0027_alan"
+				],
+				"world_flag": {
+					"comeco_pedrafria_casaco": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_casaco": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Vi. Não há regra contra. Procurei."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_c_fang",
+			"label": "Você falou com ela?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_farmer_0004_fang"
+				],
+				"world_flag": {
+					"comeco_pedrafria_casaco": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_casaco": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Falei baixinho. Ela mandou falar direito e eu falei mais baixo ainda. Não sei o que me deu."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_c_basal",
+			"label": "A Mirael tem vindo?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_innkeeper_0103_feld"
+				],
+				"world_flag": {
+					"comeco_pedrafria_casaco": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_casaco": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Guardei pra ela o banco perto do forno. Ela perguntou quem ia sentar no dela."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_f_chama",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				],
+				"world_flag": {
+					"comeco_pedrafria_forro": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_forro": 1
+				},
+				"not_asked": [
+					"q_pedra_f_chama"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Assa de novo. E não pergunta.",
+			"next": [
+				"q_pedra_f_lenha",
+				"q_pedra_f_mao"
+			]
+		},
+		{
+			"id": "q_pedra_f_lenha",
+			"label": "Vou buscar a lenha.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Vai pelo lado do muro. ... Obrigada por não olhar."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_f_mao",
+			"label": "Deixa eu ver a mão.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0003_mirael"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Dois não mexem mais. Pronto, viu. Era pra não perguntar."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_f_vesna",
+			"label": "E a Mirael?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_villager_0005_vesna"
+				],
+				"world_flag": {
+					"comeco_pedrafria_forro": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_forro": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Ri na roda e come com a outra mão. Amarro a sandália dela e digo que é mania minha."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_f_kira",
+			"label": "A Mirael parece bem?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_farmer_0001_kira"
+				],
+				"world_flag": {
+					"comeco_pedrafria_forro": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_forro": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Vi o pano nos dedos. Já vi pano assim. Calei como da outra vez, e da outra vez não gostei."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_f_basal",
+			"label": "Ela está sorrindo.",
+			"requires": {
+				"npc_id": [
+					"pedrafria_innkeeper_0103_feld"
+				],
+				"world_flag": {
+					"comeco_pedrafria_forro": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_forro": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Demais. Emendou a história do bode na da panela. Quem ri assim está segurando alguma coisa."
+				}
+			]
+		},
+		{
+			"id": "q_pedra_f_tome",
+			"label": "O que houve com os dedos dela?",
+			"requires": {
+				"npc_id": [
+					"pedrafria_guard_0027_alan"
+				],
+				"world_flag": {
+					"comeco_pedrafria_forro": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_forro": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Disse que prendeu na tampa do poço. Anotei. A tampa do poço não prende."
+				}
+			]
+		},
+		{
+			"id": "q_iska_c",
+			"label": "Agora tratam a Mirael como visita.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				],
+				"world_flag": {
+					"comeco_pedrafria_casaco": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_casaco": 2
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Visita ainda ganha prato. ... Eu fiquei com o banco de sempre e dedos a menos. Vai saber quem fez melhor."
+				}
+			]
+		},
+		{
+			"id": "q_iska_f",
+			"label": "Ela perdeu dois dedos.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0067_iska"
+				],
+				"world_flag": {
+					"comeco_pedrafria_forro": true
+				},
+				"flag_dias_min": {
+					"comeco_pedrafria_forro": 2
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Quais? ... Manda esquentar os outros de manhã, antes da roda. O casaco continua aqui."
+				}
+			]
+		}
+	],
+	"nodes": {
+		"porta": {
+			"title": "Fumaça na boca",
+			"text": "Em Pedrafria ninguém solta fumaça quando respira. A Mirael está soltando.",
+			"done_text": "Ela me deixou acender um fogo.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "porta_cedo",
+						"place": "porta",
+						"label": "Olhar a porta cedo",
+						"time": 1.0,
+						"when": {
+							"hour_min": 5,
+							"hour_max": 9
+						},
+						"think": "A porta abre uma fresta. Sai primeiro um branco no ar, depois o nariz dela. O branco some. Sai outro.",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_mirael_fumaca"
+						}
+					},
+					{
+						"id": "porta_dia",
+						"place": "porta",
+						"label": "Olhar a porta fechada",
+						"time": 1.0,
+						"when": {
+							"hour_min": 10,
+							"hour_max": 18
+						},
+						"think": "As outras portas da rua estão escancaradas. Esta não. Tem um pano socado por baixo.",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_mirael_fumaca"
+						}
+					},
+					{
+						"id": "cinza_fundos",
+						"place": "fundos",
+						"label": "Olhar o chão preto",
+						"time": 1.0,
+						"think": "Cinza velha, molhada e socada. Um pedaço de barra de pano chamuscado. Alguém apagou isso com pressa.",
+						"peca": "cinza_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_cinza_fundos"
+						}
+					},
+					{
+						"id": "cinza_estrada",
+						"place": "trecho",
+						"label": "Olhar debaixo da pedra",
+						"time": 1.0,
+						"think": "Uma roda de pedrinhas atrás da pedra deitada, do lado que não se vê da estrada. Cinza em cima de cinza.",
+						"peca": "cinza_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_cinza_estrada"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "aceito",
+					"type": "manual",
+					"optional": true,
+					"text": "Ofereci um fogo",
+					"actor": "mirael"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_pedrafria": [
+								"aceito"
+							]
+						}
+					},
+					"to": "fogo"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_pedrafria": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Saiu branco da boca dela e ela bateu a mão na frente. Falar com ela sem plateia.",
+					"onde": [
+						{
+							"actor": "mirael"
+						}
+					]
+				}
+			]
+		},
+		"fogo": {
+			"title": "Nos fundos",
+			"text": "Um fogo pequeno, atrás do muro, sem ninguém ver a lenha.",
+			"done_text": "Ela comeu encostada nas brasas.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "lenha",
+						"place": "lenha",
+						"label": "Juntar lenha",
+						"time": 2.0,
+						"when": {
+							"knows": [
+								"pedrafria_mirael_aceitou"
+							],
+							"not_knows": [
+								"pedrafria_lenha"
+							]
+						},
+						"think": "Galho seco debaixo da neve. Dá um braço cheio. Melhor voltar por trás das casas.",
+						"peca": "lenha_parada",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_lenha"
+						}
+					},
+					{
+						"id": "acender",
+						"place": "fundos",
+						"label": "Acender o fogo",
+						"time": 2.0,
+						"when": {
+							"knows": [
+								"pedrafria_lenha"
+							],
+							"not_knows": [
+								"pedrafria_fogo"
+							]
+						},
+						"think": "Pegou. O muro tapa a chama, a fumaça não. Fumaça de lenha, pelo menos, todo mundo aceita.",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_fogo"
+						}
+					},
+					{
+						"id": "assar",
+						"place": "fundos",
+						"label": "Assar na brasa",
+						"time": 3.0,
+						"when": {
+							"knows": [
+								"pedrafria_fogo"
+							]
+						},
+						"think": "A gordura pinga e chia. A janela dos fundos abre um dedo, e para.",
+						"peca": "fogo_fundos",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_assado"
+						}
+					},
+					{
+						"id": "cinza_fundos",
+						"place": "fundos",
+						"label": "Olhar o chão preto",
+						"time": 1.0,
+						"think": "Cinza velha, molhada e socada. Um pedaço de barra de pano chamuscado. Alguém apagou isso com pressa.",
+						"peca": "cinza_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_cinza_fundos"
+						},
+						"when": {
+							"not_knows": [
+								"pedrafria_fogo"
+							]
+						}
+					},
+					{
+						"id": "cinza_estrada",
+						"place": "trecho",
+						"label": "Olhar debaixo da pedra",
+						"time": 1.0,
+						"think": "Uma roda de pedrinhas atrás da pedra deitada, do lado que não se vê da estrada. Cinza em cima de cinza.",
+						"peca": "cinza_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_cinza_estrada"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "comeu",
+					"type": "manual",
+					"optional": true,
+					"text": "Ela comeu perto do fogo",
+					"actor": "mirael"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_pedrafria": [
+								"comeu"
+							]
+						}
+					},
+					"to": "pedido"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_pedrafria": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"pedrafria_assado"
+						]
+					},
+					"text": "Está no ponto. Chamar antes que esfrie.",
+					"onde": [
+						{
+							"actor": "mirael"
+						}
+					]
+				},
+				{
+					"when": {
+						"knows": [
+							"pedrafria_fogo"
+						]
+					},
+					"text": "Pegou. Falta pôr alguma coisa quente em cima.",
+					"onde": [
+						{
+							"place": "fundos"
+						}
+					]
+				},
+				{
+					"when": {
+						"knows": [
+							"pedrafria_lenha"
+						]
+					},
+					"text": "Lenha no braço. O muro dos fundos tapa.",
+					"onde": [
+						{
+							"place": "fundos"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Lenha primeiro, e sem atravessar a praça com ela.",
+					"onde": [
+						{
+							"place": "lenha"
+						}
+					]
+				}
+			]
+		},
+		"pedido": {
+			"title": "O que não se vende",
+			"text": "O fogo solta os dedos por um tempo. Agasalho não há à venda em Pedrafria.",
+			"done_text": "Ouvi o pedido dela.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "cinza_fundos",
+						"place": "fundos",
+						"label": "Olhar o chão preto",
+						"time": 1.0,
+						"think": "Cinza velha, molhada e socada. Um pedaço de barra de pano chamuscado. Alguém apagou isso com pressa.",
+						"peca": "cinza_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_cinza_fundos"
+						}
+					},
+					{
+						"id": "cinza_estrada",
+						"place": "trecho",
+						"label": "Olhar debaixo da pedra",
+						"time": 1.0,
+						"think": "Uma roda de pedrinhas atrás da pedra deitada, do lado que não se vê da estrada. Cinza em cima de cinza.",
+						"peca": "cinza_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_cinza_estrada"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o pedido",
+					"actor": "mirael"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_pedrafria": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_pedrafria": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "O fogo não vai com ela para a rua. Perguntar como ficaram as mãos.",
+					"onde": [
+						{
+							"actor": "mirael"
+						}
+					]
+				}
+			]
+		},
+		"longe": {
+			"title": "Do lado de cá",
+			"text": "Cheguei a Tharion. O que a Mirael precisa ficou em aberto, em Pedrafria.",
+			"done_text": "Ouvi o pedido dela.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "cinza_fundos",
+						"place": "fundos",
+						"label": "Olhar o chão preto",
+						"time": 1.0,
+						"think": "Cinza velha, molhada e socada. Um pedaço de barra de pano chamuscado. Alguém apagou isso com pressa.",
+						"peca": "cinza_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_cinza_fundos"
+						}
+					},
+					{
+						"id": "cinza_estrada",
+						"place": "trecho",
+						"label": "Olhar debaixo da pedra",
+						"time": 1.0,
+						"think": "Uma roda de pedrinhas atrás da pedra deitada, do lado que não se vê da estrada. Cinza em cima de cinza.",
+						"peca": "cinza_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_cinza_estrada"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o pedido",
+					"actor": "mirael"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_pedrafria": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Não sei o que pedir por ela sem ouvir da boca dela.",
+					"onde": [
+						{
+							"actor": "mirael"
+						}
+					]
+				}
+			]
+		},
+		"estrada": {
+			"title": "Vão perguntar",
+			"text": "A Mirael não pode ir. Procuro a Iska em Tharion.",
+			"done_text": "Cheguei a Tharion.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "cinza_estrada",
+						"place": "trecho",
+						"label": "Olhar debaixo da pedra",
+						"time": 1.0,
+						"think": "Uma roda de pedrinhas atrás da pedra deitada, do lado que não se vê da estrada. Cinza em cima de cinza.",
+						"peca": "cinza_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_cinza_estrada"
+						}
+					},
+					{
+						"id": "cinza_fundos",
+						"place": "fundos",
+						"label": "Olhar o chão preto",
+						"time": 1.0,
+						"think": "Cinza velha, molhada e socada. Um pedaço de barra de pano chamuscado. Alguém apagou isso com pressa.",
+						"peca": "cinza_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "pedrafria_cinza_fundos"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_pedrafria": [
+								"chegou"
+							]
+						}
+					},
+					"to": "capital"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Uma velha de Pedrafria, Iska. A carroça sai às seis.",
+					"onde": [
+						{
+							"place": "capital"
+						}
+					]
+				}
+			]
+		},
+		"capital": {
+			"title": "Duas coisas guardadas",
+			"text": "A Iska foi de Pedrafria e sabe o que é isso.",
+			"done_text": "Levei o que a Iska emprestou.",
+			"objectives": [
+				{
+					"id": "casaco",
+					"type": "manual",
+					"optional": true,
+					"text": "Levei o casaco",
+					"actor": "iska"
+				},
+				{
+					"id": "forro",
+					"type": "manual",
+					"optional": true,
+					"text": "Levei o forro",
+					"actor": "iska"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_pedrafria": [
+								"casaco"
+							]
+						}
+					},
+					"to": "fim_casaco"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_pedrafria": [
+								"forro"
+							]
+						}
+					},
+					"to": "fim_forro"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"pedrafria_iska_guardou"
+						]
+					},
+					"text": "O casaco devolve as mãos e a vila vê. O forro some, e os dedos ficam por conta dela.",
+					"onde": [
+						{
+							"actor": "iska"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Achar a Iska e falar baixo.",
+					"onde": [
+						{
+							"actor": "iska"
+						}
+					]
+				}
+			]
+		},
+		"fim_casaco": {
+			"end": "success",
+			"title": "Como visita",
+			"text": "A Mirael veste o casaco na rua. As mãos voltam, e a vila passa a falar baixo perto dela.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_pedrafria_casaco": true
+				}
+			}
+		},
+		"fim_forro": {
+			"end": "success",
+			"title": "Por baixo da roupa",
+			"text": "Ninguém vê o forro. A boca dela se cala, e o segredo fica com os dedos.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_pedrafria_forro": true
+				}
+			}
+		}
+	}
+}

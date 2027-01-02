@@ -1,5 +1,5 @@
 {
-	"_doc": "Portões de cidade (docs/systems/PORTOES.md). porta e cidade: tiles a partir do centro da vila; guardas: posto (trabalho) deles. Falas provisórias: a história reescreve.",
+	"_doc": "Portões de cidade (docs/systems/PORTOES.md). porta e cidade: tiles a partir do centro da vila; guardas: posto (trabalho) deles. ",
 	"turnos": [6, 14, 22],
 	"licenca": "licenca_aventureiro",
 	"vao_guarda": 14,
@@ -14,13 +14,13 @@
 		}
 	},
 	"falas": {
-		"chama": ["Alto lá! Quem entra pede primeiro.", "Ei! Aqui não se passa sem falar comigo."],
-		"conversa": "Pra entrar, arma fica comigo. Machado também. Na saída eu devolvo.",
-		"conversa_de_novo": "Você de novo. Já sabe: arma e machado ficam aqui.",
+		"chama": ["Ô! Pede antes.", "Alto. Passou por mim calado, não passou."],
+		"conversa": "Arma fica comigo. Machado também, não me vem com lenha. Na saída eu devolvo.",
+		"conversa_de_novo": "De novo. Já sabe: arma e machado ficam.",
 		"opcao": "Certo. Posso entrar?",
-		"passa": ["Passe.", "Vai lá. Sem confusão."],
-		"licenca": ["Licença da guilda. Passe.", "Tem a licença. Pode ir armado."],
-		"saida": ["Suas armas. Boa estrada.", "Toma de volta. Vai com cuidado."],
+		"passa": ["Passa.", "Entra. Sem confusão."],
+		"licenca": ["Placa do Brak. Passa.", "Deixa ver a placa... e a cara. Vai."],
+		"saida": ["Tuas armas. Conta antes de ir.", "Toma. Do jeito que deixou."],
 		"guardou": "Guardado no portão: {itens}",
 		"devolveu": "Devolvido: {itens}"
 	}

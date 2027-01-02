@@ -1,0 +1,1460 @@
+{
+ "id": "guilda_licenca",
+ "chamada": {
+  "fato": "guilda_quadro",
+  "vila": "tharion",
+  "tipo": "misterio",
+  "sobre": [
+   "monstros"
+  ],
+  "onde": [
+   {
+    "place": "quadro"
+   }
+  ],
+  "quando": {
+   "world_flag": {
+    "comeco_feito": true
+   }
+  },
+  "falas": [
+   {
+    "quem": {
+     "npc_id": [
+      "tharion_villager_0068_brak"
+     ]
+    },
+    "topico": "guilda_quadro"
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "tharion_guard_0032_vera"
+     ]
+    },
+    "puxa": "Brak anda de placa nova na mão. Ou achou quem assine, ou tá precisando."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "tharion_villager_0087_ada"
+     ]
+    },
+    "puxa": "Quem tem nome no quadro do Brak passa no portão com ferro. O meu não tá lá. Ainda."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "tharion_merchant_0015_hilda"
+     ]
+    },
+    "puxa": "Tô com fardo parado. Fala com o Brak, se sabe bater em bicho."
+   },
+   {
+    "quem": {
+     "role": [
+      "innkeeper"
+     ]
+    },
+    "puxa": "Rede rasgada de novo no córrego. Foi o que o balde me contou."
+   },
+   {
+    "puxa": "Abriram aquele quartel velho. Agora é quadro, balcão e o Brak de olho em quem entra."
+   }
+  ]
+ },
+ "title": "Nome no quadro",
+ "tipo": "checklist",
+ "summary": "Em Tharion, Brak assina embaixo de quem ele deixa andar armado. Antes, quer ver o córrego do lago limpo.",
+ "actors": {
+  "brak": {
+   "npc": "tharion_villager_0068_brak",
+   "label": "Brak",
+   "essential": true
+  }
+ },
+ "start_node": "matar",
+ "can_abandon": false,
+ "places": {
+  "corrego": {
+   "at": "tharion",
+   "off": [
+    3928,
+    -331
+   ]
+  },
+  "rede": {
+   "at": "tharion",
+   "off": [
+    3865,
+    -318
+   ]
+  },
+  "fio": {
+   "at": "tharion",
+   "off": [
+    3975,
+    -352
+   ]
+  },
+  "fiapo": {
+   "at": "tharion",
+   "off": [
+    4035,
+    -385
+   ]
+  },
+  "roda": {
+   "at": "tharion",
+   "off": [
+    4100,
+    -425
+   ]
+  },
+  "carrinho": {
+   "at": "tharion",
+   "off": [
+    4090,
+    -470
+   ]
+  },
+  "alto": {
+   "at": "tharion",
+   "off": [
+    3895,
+    -290
+   ]
+  },
+  "quadro": {
+   "at": "tharion",
+   "off": [
+    514,
+    840
+   ]
+  }
+ },
+ "nodes": {
+  "matar": {
+   "title": "Nome no quadro",
+   "text": "Caranguejo grande e sapo tomaram o córrego que cai no lago. Brak não assina ninguém antes disso.",
+   "done_text": "O córrego ficou limpo.",
+   "on_enter": {
+    "hint": "O córrego fica a leste, passando o lago.",
+    "spawn_enemy": [
+     {
+      "enemy": "caranguejo",
+      "qty": 5,
+      "place": "corrego",
+      "tag": "guilda_caranguejo",
+      "spread": 90
+     },
+     {
+      "enemy": "sapo",
+      "qty": 2,
+      "place": "corrego",
+      "tag": "guilda_sapo",
+      "spread": 70
+     }
+    ],
+    "interact": [
+     {
+      "id": "guilda_rede",
+      "place": "rede",
+      "label": "Olhar a rede rasgada",
+      "think": "Uma plaquinha presa na malha, toda roída. Dá pra ler: Pavel.",
+      "time": 1.0,
+      "when": {
+       "not_world_flag": {
+        "guilda_placa_achada": true
+       }
+      },
+      "effects": {
+       "world_flag": {
+        "guilda_placa_achada": true
+       },
+       "learn": "guilda_placa_achada"
+      },
+      "while": "sempre"
+     },
+     {
+      "id": "guilda_fio",
+      "place": "fio",
+      "label": "Olhar a água",
+      "think": "Água clara, e um fio escuro correndo por dentro. Vem de cima.",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none",
+         "active"
+        ]
+       },
+       "hour_min": 5,
+       "hour_max": 19.99
+      }
+     },
+     {
+      "id": "guilda_fiapo",
+      "place": "fiapo",
+      "label": "Olhar as pedras",
+      "think": "Fiapo de saco preso na pedra. Alguém carrega coisa por aqui, ou caiu de longe?",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none",
+         "active"
+        ]
+       },
+       "hour_min": 5,
+       "hour_max": 19.99
+      },
+      "effects": {
+       "learn": "lago_fiapo"
+      }
+     },
+     {
+      "id": "guilda_roda",
+      "place": "roda",
+      "label": "Olhar a lama",
+      "think": "Marca de roda, funda, subindo. Quem leva carroça pra onde não tem estrada?",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none",
+         "active"
+        ]
+       }
+      },
+      "effects": {
+       "learn": "viu_rastro_lago"
+      }
+     },
+     {
+      "id": "guilda_luz1",
+      "place": "alto",
+      "label": "Olhar pro alto",
+      "think": "Uma luz azul, lá em cima. Não treme como fogo.",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": [
+        "lago_luz",
+        "viu_luz_lago"
+       ]
+      }
+     },
+     {
+      "id": "guilda_carrinho1",
+      "place": "carrinho",
+      "label": "Escutar",
+      "think": "Um carrinho sem lanterna. Para. Quem puxa conta os sacos baixinho e segue.",
+      "time": 1.5,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": "lago_carrinho"
+      }
+     },
+     {
+      "id": "guilda_luz2",
+      "place": "alto",
+      "label": "Olhar pro alto",
+      "think": "Uma luz azul, lá em cima. Não treme como fogo.",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "effects": {
+       "learn": [
+        "lago_luz",
+        "viu_luz_lago"
+       ]
+      }
+     },
+     {
+      "id": "guilda_carrinho2",
+      "place": "carrinho",
+      "label": "Escutar",
+      "think": "Um carrinho sem lanterna. Para. Quem puxa conta os sacos baixinho e segue.",
+      "time": 1.5,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "effects": {
+       "learn": "lago_carrinho"
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "caranguejos",
+     "type": "kill",
+     "enemy": "caranguejo",
+     "qty": 5,
+     "tag": "guilda_caranguejo",
+     "text": "Caranguejos no córrego"
+    },
+    {
+     "id": "sapos",
+     "type": "kill",
+     "enemy": "sapo",
+     "qty": 2,
+     "tag": "guilda_sapo",
+     "text": "Sapos no córrego"
+    }
+   ],
+   "next": [
+    {
+     "to": "voltar"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "lago_carrinho"
+      ]
+     },
+     "text": "Saco, carrinho, de noite. Não é da minha conta. Primeiro o córrego.",
+     "onde": [
+      {
+       "place": "corrego"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "O Brak falou do córrego depois do lago. Bicho de casco não se esconde bem.",
+     "onde": [
+      {
+       "place": "corrego"
+      }
+     ]
+    }
+   ]
+  },
+  "voltar": {
+   "title": "Nome no quadro",
+   "text": "Sem casco nem coaxo no córrego. Falta o Brak ouvir.",
+   "done_text": "Contei ao Brak.",
+   "on_enter": {
+    "hint": "Contar ao Brak.",
+    "interact": [
+     {
+      "id": "guilda_rede",
+      "place": "rede",
+      "label": "Olhar a rede rasgada",
+      "think": "Uma plaquinha presa na malha, toda roída. Dá pra ler: Pavel.",
+      "time": 1.0,
+      "when": {
+       "not_world_flag": {
+        "guilda_placa_achada": true
+       }
+      },
+      "effects": {
+       "world_flag": {
+        "guilda_placa_achada": true
+       },
+       "learn": "guilda_placa_achada"
+      },
+      "while": "sempre"
+     },
+     {
+      "id": "guilda_fio",
+      "place": "fio",
+      "label": "Olhar a água",
+      "think": "Água clara, e um fio escuro correndo por dentro. Vem de cima.",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none",
+         "active"
+        ]
+       },
+       "hour_min": 5,
+       "hour_max": 19.99
+      }
+     },
+     {
+      "id": "guilda_fiapo",
+      "place": "fiapo",
+      "label": "Olhar as pedras",
+      "think": "Fiapo de saco preso na pedra. Alguém carrega coisa por aqui, ou caiu de longe?",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none",
+         "active"
+        ]
+       },
+       "hour_min": 5,
+       "hour_max": 19.99
+      },
+      "effects": {
+       "learn": "lago_fiapo"
+      }
+     },
+     {
+      "id": "guilda_roda",
+      "place": "roda",
+      "label": "Olhar a lama",
+      "think": "Marca de roda, funda, subindo. Quem leva carroça pra onde não tem estrada?",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none",
+         "active"
+        ]
+       }
+      },
+      "effects": {
+       "learn": "viu_rastro_lago"
+      }
+     },
+     {
+      "id": "guilda_luz1",
+      "place": "alto",
+      "label": "Olhar pro alto",
+      "think": "Uma luz azul, lá em cima. Não treme como fogo.",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": [
+        "lago_luz",
+        "viu_luz_lago"
+       ]
+      }
+     },
+     {
+      "id": "guilda_carrinho1",
+      "place": "carrinho",
+      "label": "Escutar",
+      "think": "Um carrinho sem lanterna. Para. Quem puxa conta os sacos baixinho e segue.",
+      "time": 1.5,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": "lago_carrinho"
+      }
+     },
+     {
+      "id": "guilda_luz2",
+      "place": "alto",
+      "label": "Olhar pro alto",
+      "think": "Uma luz azul, lá em cima. Não treme como fogo.",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "effects": {
+       "learn": [
+        "lago_luz",
+        "viu_luz_lago"
+       ]
+      }
+     },
+     {
+      "id": "guilda_carrinho2",
+      "place": "carrinho",
+      "label": "Escutar",
+      "think": "Um carrinho sem lanterna. Para. Quem puxa conta os sacos baixinho e segue.",
+      "time": 1.5,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "effects": {
+       "learn": "lago_carrinho"
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "conta",
+     "type": "manual",
+     "actor": "brak",
+     "text": "Brak sabe do córrego"
+    }
+   ],
+   "next": [
+    {
+     "to": "assinado"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "guilda_placa_achada"
+      ],
+      "not_world_flag": {
+       "guilda_placa_pavel": true,
+       "guilda_placa_balcao": true
+      }
+     },
+     "text": "A plaquinha tem dono. Dá pra entregar ao Pavel, ou largar no balcão.",
+     "onde": [
+      {
+       "actor": "brak"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "O Brak fica de olho no quadro. Vou lá contar.",
+     "onde": [
+      {
+       "actor": "brak"
+      }
+     ]
+    }
+   ]
+  },
+  "assinado": {
+   "end": "success",
+   "title": "Nome no quadro",
+   "text": "Brak bateu meu nome numa plaquinha, escreveu no quadro e assinou embaixo.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "guilda_rede",
+      "place": "rede",
+      "label": "Olhar a rede rasgada",
+      "think": "Uma plaquinha presa na malha, toda roída. Dá pra ler: Pavel.",
+      "time": 1.0,
+      "when": {
+       "not_world_flag": {
+        "guilda_placa_achada": true
+       }
+      },
+      "effects": {
+       "world_flag": {
+        "guilda_placa_achada": true
+       },
+       "learn": "guilda_placa_achada"
+      },
+      "while": "sempre"
+     },
+     {
+      "id": "guilda_fio",
+      "place": "fio",
+      "label": "Olhar a água",
+      "think": "Água clara, e um fio escuro correndo por dentro. Vem de cima.",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none",
+         "active"
+        ]
+       },
+       "hour_min": 5,
+       "hour_max": 19.99
+      }
+     },
+     {
+      "id": "guilda_fiapo",
+      "place": "fiapo",
+      "label": "Olhar as pedras",
+      "think": "Fiapo de saco preso na pedra. Alguém carrega coisa por aqui, ou caiu de longe?",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none",
+         "active"
+        ]
+       },
+       "hour_min": 5,
+       "hour_max": 19.99
+      },
+      "effects": {
+       "learn": "lago_fiapo"
+      }
+     },
+     {
+      "id": "guilda_roda",
+      "place": "roda",
+      "label": "Olhar a lama",
+      "think": "Marca de roda, funda, subindo. Quem leva carroça pra onde não tem estrada?",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none",
+         "active"
+        ]
+       }
+      },
+      "effects": {
+       "learn": "viu_rastro_lago"
+      }
+     },
+     {
+      "id": "guilda_luz1",
+      "place": "alto",
+      "label": "Olhar pro alto",
+      "think": "Uma luz azul, lá em cima. Não treme como fogo.",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": [
+        "lago_luz",
+        "viu_luz_lago"
+       ]
+      }
+     },
+     {
+      "id": "guilda_carrinho1",
+      "place": "carrinho",
+      "label": "Escutar",
+      "think": "Um carrinho sem lanterna. Para. Quem puxa conta os sacos baixinho e segue.",
+      "time": 1.5,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": "lago_carrinho"
+      }
+     },
+     {
+      "id": "guilda_luz2",
+      "place": "alto",
+      "label": "Olhar pro alto",
+      "think": "Uma luz azul, lá em cima. Não treme como fogo.",
+      "time": 1.0,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "effects": {
+       "learn": [
+        "lago_luz",
+        "viu_luz_lago"
+       ]
+      }
+     },
+     {
+      "id": "guilda_carrinho2",
+      "place": "carrinho",
+      "label": "Escutar",
+      "think": "Um carrinho sem lanterna. Para. Quem puxa conta os sacos baixinho e segue.",
+      "time": 1.5,
+      "while": "sempre",
+      "when": {
+       "quest": {
+        "mina_do_lago": [
+         "none"
+        ]
+       },
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "effects": {
+       "learn": "lago_carrinho"
+      }
+     }
+    ]
+   },
+   "rewards": {
+    "xp": 25,
+    "learn": "guilda_minha_placa",
+    "world_flag": {
+     "licenca_aventureiro": true,
+     "guilda_feita": true
+    }
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "guilda_antes",
+   "label": "Que quadro é esse?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0068_brak"
+    ],
+    "not_world_flag": {
+     "comeco_feito": true
+    }
+   },
+   "priority": 60,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Quadro é pra quem já resolveu a vida que trouxe. Senta, se quiser. Cadeira não pede nome."
+    }
+   ]
+  },
+  {
+   "id": "guilda_quadro",
+   "label": "Que nomes são esses?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0068_brak"
+    ],
+    "quest": {
+     "guilda_licenca": [
+      "none"
+     ]
+    },
+    "world_flag": {
+     "comeco_feito": true
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Brasa, né? Cheiro de forja no casaco. Arma no portão é regra. Nome no meu quadro é outra regra. Tem bicho de casco e sapo graúdo no córrego do lago: cortam rede, correm com quem vai de balde.",
+     "when": {
+      "player_village": [
+       "brasa"
+      ]
+     },
+     "next": [
+      "guilda_vou",
+      "guilda_depois"
+     ]
+    },
+    {
+     "text": "Maré. Gente de remo não estranha lama. Arma no portão é regra. Nome no meu quadro é outra regra. Tem bicho de casco e sapo graúdo no córrego do lago: cortam rede, correm com quem vai de balde.",
+     "when": {
+      "player_village": [
+       "mare"
+      ]
+     },
+     "next": [
+      "guilda_vou",
+      "guilda_depois"
+     ]
+    },
+    {
+     "text": "Brisa. Pisa leve, já reparei. Arma no portão é regra. Nome no meu quadro é outra regra. Tem bicho de casco e sapo graúdo no córrego do lago: cortam rede, correm com quem vai de balde.",
+     "when": {
+      "player_village": [
+       "brisa"
+      ]
+     },
+     "next": [
+      "guilda_vou",
+      "guilda_depois"
+     ]
+    },
+    {
+     "text": "Nerath. Lá não se bate à toa, aqui também não. Arma no portão é regra. Nome no meu quadro é outra regra. Tem bicho de casco e sapo graúdo no córrego do lago: cortam rede, correm com quem vai de balde.",
+     "when": {
+      "player_village": [
+       "nerath"
+      ]
+     },
+     "next": [
+      "guilda_vou",
+      "guilda_depois"
+     ]
+    },
+    {
+     "text": "Ravendell. Chegou contando quantos são no salão. Arma no portão é regra. Nome no meu quadro é outra regra. Tem bicho de casco e sapo graúdo no córrego do lago: cortam rede, correm com quem vai de balde.",
+     "when": {
+      "player_village": [
+       "ravendell"
+      ]
+     },
+     "next": [
+      "guilda_vou",
+      "guilda_depois"
+     ]
+    },
+    {
+     "text": "Arma no portão é regra. Nome no meu quadro é outra regra. Tem bicho de casco e sapo graúdo no córrego do lago: cortam rede, correm com quem vai de balde.",
+     "next": [
+      "guilda_vou",
+      "guilda_depois"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guilda_vou",
+   "label": "Eu vejo o córrego.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0068_brak"
+    ],
+    "quest": {
+     "guilda_licenca": [
+      "none"
+     ]
+    },
+    "world_flag": {
+     "comeco_feito": true
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Volta inteiro. Nome de quem não volta eu não gosto de escrever.",
+     "effects": {
+      "quest": {
+       "id": "guilda_licenca",
+       "start": true
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "guilda_depois",
+   "label": "Agora não.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0068_brak"
+    ],
+    "quest": {
+     "guilda_licenca": [
+      "none"
+     ]
+    },
+    "world_flag": {
+     "comeco_feito": true
+    }
+   },
+   "priority": 91,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Tá. O quadro não anda. Os bichos andam.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "guilda_onde",
+   "label": "Onde é o córrego?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0068_brak"
+    ],
+    "quest_node": {
+     "guilda_licenca": [
+      "matar"
+     ]
+    }
+   },
+   "priority": 90,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Passa o lago, pro lado que o sol nasce. Onde a água faz barulho e ninguém tá lavando."
+    }
+   ]
+  },
+  {
+   "id": "guilda_quantos",
+   "label": "São muitos?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0068_brak"
+    ],
+    "quest_node": {
+     "guilda_licenca": [
+      "matar"
+     ]
+    }
+   },
+   "priority": 89,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Cinco de casco, dois de papo. Quem contou veio correndo, então põe um de folga na conta."
+    }
+   ]
+  },
+  {
+   "id": "guilda_limpo",
+   "label": "O córrego está limpo.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0068_brak"
+    ],
+    "quest_node": {
+     "guilda_licenca": [
+      "voltar"
+     ]
+    },
+    "quest_actor": {
+     "guilda_licenca": "brak"
+    }
+   },
+   "priority": 96,
+   "replies": [
+    {
+     "text": "Deixa eu bater o nome. ...Pronto. Embaixo vai o meu. Fizer besteira na rua, é o meu que eles riscam.",
+     "effects": {
+      "quest": {
+       "id": "guilda_licenca",
+       "complete_obj": "conta"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "guilda_placa_dele",
+   "label": "Isto estava numa rede.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0051_pavel"
+    ],
+    "world_flag": {
+     "guilda_placa_achada": true
+    },
+    "not_world_flag": {
+     "guilda_placa_pavel": true,
+     "guilda_placa_balcao": true
+    }
+   },
+   "priority": 97,
+   "replies": [
+    {
+     "text": "Achei que o bicho tinha comido. Bom... a Vera não precisa comer isso também.",
+     "effects": {
+      "quest": {
+       "id": "guilda_licenca",
+       "world_flag": {
+        "guilda_placa_pavel": true
+       },
+       "learn": "guilda_placa_devolvida"
+      },
+      "trust": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "guilda_placa_balcao",
+   "label": "Achei esta plaquinha.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0068_brak"
+    ],
+    "world_flag": {
+     "guilda_placa_achada": true
+    },
+    "not_world_flag": {
+     "guilda_placa_pavel": true,
+     "guilda_placa_balcao": true
+    }
+   },
+   "priority": 97,
+   "replies": [
+    {
+     "text": "... Deixa aí. Giz eu apago. Isto eu risco na faca.",
+     "effects": {
+      "quest": {
+       "id": "guilda_licenca",
+       "world_flag": {
+        "guilda_placa_balcao": true
+       },
+       "learn": "guilda_nome_riscado"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "guilda_pavel_antes",
+   "label": "Você tem placa?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0051_pavel"
+    ],
+    "quest": {
+     "guilda_licenca": [
+      "active"
+     ]
+    },
+    "not_world_flag": {
+     "guilda_placa_pavel": true,
+     "guilda_placa_balcao": true
+    }
+   },
+   "priority": 70,
+   "replies": [
+    {
+     "text": "Tenho. Tá parada por causa do joelho. Este. Não, o outro."
+    }
+   ]
+  },
+  {
+   "id": "guilda_hilda_antes",
+   "label": "Esperando alguma coisa?",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0015_hilda"
+    ],
+    "quest": {
+     "guilda_licenca": [
+      "active"
+     ]
+    }
+   },
+   "priority": 70,
+   "replies": [
+    {
+     "text": "Um fardo de pano que quer pegar estrada pela beira. Já tá pago. Quer dizer... não espalha."
+    }
+   ]
+  },
+  {
+   "id": "guilda_ada_nova",
+   "label": "Por que seu nome não está lá?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0087_ada"
+    ],
+    "quest": {
+     "guilda_licenca": [
+      "none",
+      "active"
+     ]
+    },
+    "world_flag": {
+     "comeco_feito": true
+    }
+   },
+   "priority": 60,
+   "replies": [
+    {
+     "text": "Porque eu tenho dezoito, e o Brak acha que isso é pouco. Ele diz com tanta calma que dá raiva."
+    }
+   ]
+  },
+  {
+   "id": "guilda_segundo",
+   "label": "E esse papel novo?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0068_brak"
+    ],
+    "quest": {
+     "guilda_licenca": [
+      "done"
+     ]
+    }
+   },
+   "priority": 60,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Serviço. A parte do pagamento tá em branco. Volta quando eu souber quanto vale."
+    }
+   ]
+  },
+  {
+   "id": "guilda_risco",
+   "label": "E o nome riscado?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0068_brak"
+    ],
+    "world_flag": {
+     "guilda_placa_balcao": true
+    }
+   },
+   "priority": 61,
+   "replies": [
+    {
+     "text": "Risco não é castigo. É pra ninguém ir buscar ele lá fora achando que ele vai."
+    }
+   ]
+  },
+  {
+   "id": "guilda_elion",
+   "label": "Pode olhar a placa.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0039_elion"
+    ],
+    "world_flag": {
+     "licenca_aventureiro": true
+    }
+   },
+   "priority": 55,
+   "replies": [
+    {
+     "text": "Olhei. Passa. Por mim não passava: tem velha fechando a porta por causa desse ferro."
+    }
+   ]
+  },
+  {
+   "id": "guilda_cora",
+   "label": "A senhora fechou a porta.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0043_cora"
+    ],
+    "world_flag": {
+     "licenca_aventureiro": true
+    }
+   },
+   "priority": 55,
+   "opens": true,
+   "say": "Passa reto. Passa.",
+   "replies": [
+    {
+     "text": "Fechei. Papel na parede não cega faca. Guarda isso e eu abro."
+    }
+   ]
+  },
+  {
+   "id": "guilda_vera_placa",
+   "label": "Agora eu entro armad{o}.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0032_vera"
+    ],
+    "world_flag": {
+     "licenca_aventureiro": true
+    }
+   },
+   "priority": 50,
+   "replies": [
+    {
+     "text": "Entra. Olho a placa, depois a cara. A cara eu continuo olhando."
+    }
+   ]
+  },
+  {
+   "id": "guilda_vera_pavel",
+   "label": "Perguntar o quê?",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0032_vera"
+    ],
+    "world_flag": {
+     "guilda_placa_pavel": true
+    },
+    "quest": {
+     "guilda_licenca": [
+      "done"
+     ]
+    }
+   },
+   "priority": 58,
+   "opens": true,
+   "say": "Você andou lá fora. Posso perguntar uma coisa?",
+   "replies": [
+    {
+     "text": "Se você viu o Pavel lá pra fora. Ele anda com um sorriso de quem guardou alguma coisa.",
+     "next": [
+      "guilda_vera_nao",
+      "guilda_vera_ele"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guilda_vera_nao",
+   "label": "Lá eu não vi.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0032_vera"
+    ]
+   },
+   "priority": 57,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Lá não. Tá bom. Era o que eu queria ouvir, acho."
+    }
+   ]
+  },
+  {
+   "id": "guilda_vera_ele",
+   "label": "Pergunta pra ele.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0032_vera"
+    ]
+   },
+   "priority": 57,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Perguntar eu pergunto. Ele que não responde."
+    }
+   ]
+  },
+  {
+   "id": "guilda_pavel_tarde",
+   "label": "Ainda me deve uma.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0051_pavel"
+    ],
+    "world_flag": {
+     "guilda_placa_pavel": true
+    },
+    "flag_dias_min": {
+     "guilda_placa_pavel": 3
+    }
+   },
+   "priority": 56,
+   "opens": true,
+   "say": "Senta aqui um instante.",
+   "replies": [
+    {
+     "text": "Devo. E ó, sem ninguém pedir: fim de tarde eu já tô em casa."
+    }
+   ]
+  },
+  {
+   "id": "guilda_pavel_riscado",
+   "label": "Fui eu que levei a placa.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0051_pavel"
+    ],
+    "world_flag": {
+     "guilda_placa_balcao": true
+    }
+   },
+   "priority": 56,
+   "opens": true,
+   "say": "Riscaram.",
+   "replies": [
+    {
+     "text": "Eu sei quem foi. Hoje não.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "guilda_pavel_depois",
+   "label": "Está melhor?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0051_pavel"
+    ],
+    "world_flag": {
+     "guilda_placa_balcao": true
+    },
+    "flag_dias_min": {
+     "guilda_placa_balcao": 6
+    }
+   },
+   "priority": 57,
+   "replies": [
+    {
+     "text": "Contei pra Vera. Ela ficou quieta e pôs mais sopa. Com ela isso é muito."
+    }
+   ]
+  },
+  {
+   "id": "guilda_pavel_guardada",
+   "label": "E a sua placa?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0051_pavel"
+    ],
+    "quest": {
+     "guilda_licenca": [
+      "done"
+     ]
+    },
+    "flag_dias_min": {
+     "guilda_feita": 2
+    },
+    "not_world_flag": {
+     "guilda_placa_pavel": true,
+     "guilda_placa_balcao": true
+    }
+   },
+   "priority": 54,
+   "replies": [
+    {
+     "text": "Guardada. Bem guardada. Lugar que nem eu vou."
+    }
+   ]
+  },
+  {
+   "id": "guilda_hilda_estrada",
+   "label": "Como foi a estrada?",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0015_hilda"
+    ],
+    "quest": {
+     "guilda_licenca": [
+      "done"
+     ]
+    },
+    "flag_dias_min": {
+     "guilda_feita": 2
+    }
+   },
+   "priority": 55,
+   "opens": true,
+   "say": "Olha quem abriu meu caminho!",
+   "replies": [
+    {
+     "text": "Fui e voltei. Uma roda na lama e nenhuma pinça no calcanhar. Vendi metade, a outra metade eu digo que vendi."
+    }
+   ]
+  },
+  {
+   "id": "guilda_ada_fora",
+   "label": "Água, mato e lama.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0087_ada"
+    ],
+    "quest": {
+     "guilda_licenca": [
+      "done"
+     ]
+    }
+   },
+   "priority": 55,
+   "opens": true,
+   "say": "E aí, o que tem depois do muro?",
+   "replies": [
+    {
+     "text": "Só? Você conta muito mal. Da próxima traz um detalhe."
+    }
+   ]
+  },
+  {
+   "id": "guilda_ada_vaga",
+   "label": "Soube da vaga?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0087_ada"
+    ],
+    "world_flag": {
+     "guilda_placa_balcao": true
+    },
+    "flag_dias_min": {
+     "guilda_placa_balcao": 4
+    }
+   },
+   "priority": 62,
+   "opens": true,
+   "say": "Vagou linha no quadro!",
+   "replies": [
+    {
+     "text": "Soube! Ele vai comigo até o córrego primeiro. De babá. Eu aceito de babá."
+    }
+   ]
+  }
+ ]
+}

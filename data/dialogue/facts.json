@@ -123,6 +123,78 @@
       "village": "limoeiro"
     },
     {
+      "id": "limoeiro_galho_doce",
+      "title": "Um galho doce",
+      "text": "No quintal do Kerr, um pé de laranja azeda tem um galho que dá doce.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_divida_kerr",
+      "title": "A dívida do Kerr",
+      "text": "O Kerr paga uma dívida trabalhando no balcão da Liri.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_kerr_pede",
+      "title": "Antes de clarear",
+      "text": "O Kerr pediu para colher o galho ainda no escuro.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_colhe_escuro",
+      "title": "Por que no escuro",
+      "text": "O Kerr colhe antes de clarear para a Linae não pedir a parte dela.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_conta_cresce",
+      "title": "A conta cresce",
+      "text": "A dívida do Kerr com a Liri engorda enquanto ele paga.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_cabinhos",
+      "title": "Só cabinhos",
+      "text": "Do lado da Linae, o galho foi limpo a puxão.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_cesto",
+      "title": "Cesto cheio",
+      "text": "Colhi o galho no escuro.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_levo_cesto",
+      "title": "Para a Jadea",
+      "text": "Levo o cesto do Kerr para Jadea, em Tharion.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_oferta_galho",
+      "title": "Pelo galho, tudo",
+      "text": "Jadea paga a dívida inteira pelo galho cortado.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_pe_estrada",
+      "title": "Pé de semente",
+      "text": "A laranja de um pé nascido de semente, na estrada, é azeda.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_kerr_deixa",
+      "title": "O dono deixou",
+      "text": "O Kerr mandou serrar o galho.",
+      "village": "limoeiro"
+    },
+    {
+      "id": "limoeiro_galho_serrado",
+      "title": "Galho no pano",
+      "text": "Serrei o galho doce do pé do Kerr.",
+      "village": "limoeiro"
+    },
+    {
       "id": "limoeiro_cartas",
       "title": "Cartas escondidas",
       "text": "Cartas antigas ficam escondidas atrás do forno da estalagem de Limoeiro.",
@@ -206,6 +278,21 @@
     {"id": "velmora_telhado", "title": "Gente nos telhados", "text": "Em Velmora os alunos levitam e caem nos telhados, e a cidade guarda uma escada em cada esquina.", "village": "velmora"},
     {"id": "velmora_relogio", "title": "O relógio de sol atrasado", "text": "O relógio de sol da praça de Velmora está virado um pouco para o lado errado, e a cidade inteira vive atrasada com gosto.", "village": "velmora"},
     {"id": "velmora_livros", "title": "Estante na rua", "text": "Em Velmora há uma estante na rua de onde qualquer um leva um livro, desde que deixe outro.", "village": "velmora"},
+    {"id": "velmora_carta_pressa", "title": "Carta sem perna", "text": "Em Velmora, Tavin procura quem leve uma carta a Tharion antes da festa.", "village": "velmora"},
+    {"id": "velmora_nao_vai", "title": "Ele não vai", "text": "Tavin não vai ver a Nessa: diz que lá ela ia querer que ele falasse como na carta.", "village": "velmora"},
+    {"id": "velmora_lucan_escreve", "title": "Letra paga", "text": "As cartas bonitas do Tavin são escritas pelo Lucan, o copista.", "village": "velmora"},
+    {"id": "velmora_levo_carta", "title": "A carta do Tavin", "text": "Levo a carta do Tavin para a Nessa, em Tharion.", "village": "velmora"},
+    {"id": "velmora_rascunho", "title": "Três linhas", "text": "Tavin jogou fora três linhas tortas, com o nome da Nessa riscado e escrito de novo.", "village": "velmora"},
+    {"id": "velmora_borra", "title": "Tinta de dias", "text": "O papel que o Tavin jogou fora faz dias e ainda borra no dedo.", "village": "velmora"},
+    {"id": "velmora_bonita_seca", "title": "Secou num minuto", "text": "A carta que o Lucan escreveu secou num minuto, sem soprar.", "village": "velmora"},
+    {"id": "velmora_bolso", "title": "Forro preto", "text": "Na estrada a carta bonita ficou limpa e o rascunho sujou o forro do bolso.", "village": "velmora"},
+    {"id": "velmora_lucan_duvida", "title": "O copista encafifado", "text": "Lucan nunca teve carta borrada e começou a achar que o defeito é dele.", "village": "velmora"},
+    {"id": "velmora_selene_tinta", "title": "Tinta de Velmora", "text": "A tinta de copista em Velmora leva um dia para secar.", "village": "velmora"},
+    {"id": "velmora_mesmo_pote", "title": "Mesmo pote", "text": "Amberk vendeu ao Tavin e ao Lucan tinta do mesmo pote, na mesma manhã.", "village": "velmora"},
+    {"id": "velmora_nessa_decide", "title": "A barraca", "text": "Nessa decide pela carta se fica de vez em Tharion ou se vai à festa em Velmora.", "village": "velmora"},
+    {"id": "velmora_entreguei_bonita", "title": "A bonita", "text": "Entreguei à Nessa a carta que o Lucan escreveu.", "village": "velmora"},
+    {"id": "velmora_entreguei_rascunho", "title": "O rascunho", "text": "Entreguei à Nessa as três linhas que o Tavin jogou fora.", "village": "velmora"},
+    {"id": "velmora_segunda_carta", "title": "Quatro linhas", "text": "Tavin mandou à Nessa uma segunda carta, sem o Lucan.", "village": "velmora"},
     {"id": "ravendell_corvos", "title": "A contagem dos corvos", "text": "Em Ravendell contam os corvos da árvore da praça antes de qualquer decisão importante.", "village": "ravendell"},
     {"id": "ravendell_corvo_falta", "title": "Falta um corvo", "text": "Falta um corvo na contagem de Ravendell.", "village": "ravendell"},
     {"id": "ravendell_lenha_parada", "title": "Lenha parada", "text": "Sem a contagem fechar, a lenha do inverno não é repartida.", "village": "ravendell"},
@@ -325,6 +412,220 @@
     {"id": "nerath_farinha_falta", "title": "Um saco a menos", "text": "Um saco de farinha rasgou no vau, na viagem do Rurik.", "village": "nerath"},
     {"id": "nerath_conta_pedra", "title": "Moeda ou pedreira", "text": "A conta do saco são trinta moedas com o Durgan, ou cunha, bloco e carreto na pedreira.", "village": "nerath"},
     {"id": "nerath_bate_ainda", "title": "Ainda bate", "text": "A bigorna continua batendo de noite.", "village": "nerath"},
-    {"id": "nerath_giz_parado", "title": "Sem giz", "text": "Rurik parou de riscar os cascos.", "village": "nerath"}
+    {"id": "nerath_giz_parado", "title": "Sem giz", "text": "Rurik parou de riscar os cascos.", "village": "nerath"},
+    {"id": "guilda_quadro", "title": "O quadro do Brak", "text": "No quartel velho de Tharion, Brak assina embaixo de quem pode andar armado.", "village": "tharion"},
+    {"id": "guilda_placa_achada", "title": "Plaquinha roída", "text": "Achei numa rede rasgada do córrego uma placa da guilda com o nome do Pavel.", "village": "tharion"},
+    {"id": "guilda_placa_devolvida", "title": "Entre nós", "text": "Devolvi a plaquinha ao Pavel. Ninguém mais precisa saber.", "village": "tharion"},
+    {"id": "guilda_nome_riscado", "title": "Um nome riscado", "text": "Larguei a plaquinha no balcão e o Brak riscou o nome do Pavel.", "village": "tharion"},
+    {"id": "guilda_minha_placa", "title": "Minha plaquinha", "text": "Placa da guilda com o meu nome. O Brak assinou embaixo; no portão, passo armado.", "village": "tharion"},
+    {
+      "id": "porto_sal_estalos",
+      "title": "Estalos no cais",
+      "text": "Um barco em Porto do Sal estala a noite toda, e é o de Selma.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_rede_cortada",
+      "title": "Rede cortada",
+      "text": "Caranguejos subiram no barco de Selma e cortaram a rede.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_no_banco",
+      "title": "Bichos no banco",
+      "text": "Os caranguejos se amontoam justo no banco que vai vazio.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_lugar_vago",
+      "title": "O banco vago",
+      "text": "Em Porto do Sal todo barco leva um banco vazio, e não se põe nada nele.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_viu_antes",
+      "title": "Não é a primeira vez",
+      "text": "Soren diz que já viu caranguejo tomar um barco assim.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_rede_morta",
+      "title": "Sete anos de rede",
+      "text": "A rede de Selma não tem mais conserto.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_cesto",
+      "title": "Cesto de freguês",
+      "text": "Há escama de peixe grande no cesto de venda de Selma.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_confessa",
+      "title": "O primeiro peixe",
+      "text": "Selma tem vendido o primeiro peixe em vez de devolver ao mar.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_levo_pedido",
+      "title": "Recado da Selma",
+      "text": "Selma pediu a rede que o Aren ofereceu.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_condicao",
+      "title": "O preço da rede",
+      "text": "Aren dá a rede se um fardo dele viajar no banco vazio.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_fardo_pesa",
+      "title": "Couro que tilinta",
+      "text": "O fardo de Aren bate como ferro e cheira a óleo.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_mika_pergunta",
+      "title": "A guarda pergunta",
+      "text": "Mika quer saber o que viajou no barco de Selma.",
+      "village": "porto_sal"
+    },
+    {
+      "id": "porto_sal_armas",
+      "title": "Fardo aberto",
+      "text": "O fardo apareceu aberto no cais de Porto do Sal, com armas dentro.",
+      "village": "porto_sal"
+    },
+    {
+    	"id": "areal_pluma_sede",
+    	"title": "Sede na porta",
+    	"text": "Em Areal, a Pluma pede gole aos vizinhos com uma bilha cheia na porta.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_pluma_pede",
+    	"title": "Água do poço",
+    	"text": "A Pluma precisa de quem lhe traga água do poço numa bilha rachada.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_bilha_cheia",
+    	"title": "A bilha cheia",
+    	"text": "A Pluma guarda uma bilha cheia que diz ter dono.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_nao_baixa",
+    	"title": "Mesma marca",
+    	"text": "A água da bilha da Pluma não baixa nem com sol a pino.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_agua_levada",
+    	"title": "Água carregada",
+    	"text": "A bilha rachada foi cheia no poço de Areal.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_divida_kash",
+    	"title": "Caído na estrada",
+    	"text": "Há vinte anos a Pluma deu água a Kash, caído na estrada de Areal.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_kash_tharion",
+    	"title": "Kash da Mata",
+    	"text": "O dono da bilha é Kash da Mata, que mora em Tharion.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_ultima_agua",
+    	"title": "Nenhuma gota",
+    	"text": "No dia em que acudiu Kash, a Pluma ficou sem uma gota em casa.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_pede_obru",
+    	"title": "Um gole no cantil",
+    	"text": "A Pluma pede água ao guarda Obru antes de o sol subir.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_trecho",
+    	"title": "Trecho sem sombra",
+    	"text": "No caminho de Areal há um trecho sem sombra, longe de poço e de telhado.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_agua_paga",
+    	"title": "Água paga",
+    	"text": "Em Areal se diz que água paga é água vendida.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_levo_recado",
+    	"title": "Só um recado",
+    	"text": "Alguém leva um recado da Pluma para Tharion.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_entreguei_moedas",
+    	"title": "Moedas pela água",
+    	"text": "Kash da Mata mandou moedas para a Pluma.",
+    	"village": "areal"
+    },
+    {
+    	"id": "areal_entreguei_visita",
+    	"title": "Visita de Tharion",
+    	"text": "Kash da Mata vai a Areal beber a água guardada.",
+    	"village": "areal"
+    },
+    {"id": "pedrafria_mirael_porta", "title": "Porta fechada", "text": "Em Pedrafria, a Mirael anda de porta e janela fechadas e com a mão na frente da boca.", "village": "pedrafria"},
+    {"id": "pedrafria_mirael_fumaca", "title": "Branco no ar", "text": "A boca da Mirael solta fumaça quando ela respira.", "village": "pedrafria"},
+    {"id": "pedrafria_mirael_dedos", "title": "Dedos que não fecham", "text": "Os dedos da Mirael já não fecham.", "village": "pedrafria"},
+    {"id": "pedrafria_mirael_aceitou", "title": "Um fogo nos fundos", "text": "A Mirael aceitou um fogo atrás de casa, escondido.", "village": "pedrafria"},
+    {"id": "pedrafria_lenha", "title": "Lenha por trás das casas", "text": "Há lenha juntada para um fogo que ninguém deve ver.", "village": "pedrafria"},
+    {"id": "pedrafria_fogo", "title": "Fogo atrás do muro", "text": "Um fogo pequeno arde atrás da casa da Mirael.", "village": "pedrafria"},
+    {"id": "pedrafria_assado", "title": "Cheiro nos fundos", "text": "Há comida quente na brasa, atrás da casa da Mirael.", "village": "pedrafria"},
+    {"id": "pedrafria_mirael_pede", "title": "Procurar Iska", "text": "A Mirael pede que alguém procure a Iska em Tharion.", "village": "pedrafria"},
+    {"id": "pedrafria_cinza_fundos", "title": "Cinza apagada com pressa", "text": "Atrás da casa da Mirael há cinza velha e pano chamuscado.", "village": "pedrafria"},
+    {"id": "pedrafria_cinza_estrada", "title": "Cinza sobre cinza", "text": "Na estrada, atrás de uma pedra deitada, alguém acende fogo há muito tempo.", "village": "pedrafria"},
+    {"id": "pedrafria_iska_saiu", "title": "A menina e a velha", "text": "Há muito tempo a Iska falou um inverno inteiro com a mão na boca e foi para a capital.", "village": "pedrafria"},
+    {"id": "pedrafria_iska_dedos", "title": "Os dedos da Iska", "text": "A Iska escondeu um inverno inteiro e faltam dedos nela.", "village": "tharion"},
+    {"id": "pedrafria_iska_guardou", "title": "Casaco e forro", "text": "A Iska guardou um casaco grosso e um forro fino.", "village": "tharion"},
+    {"id": "pedrafria_levou_casaco", "title": "O casaco foi", "text": "O casaco grosso da Iska vai para Pedrafria.", "village": "pedrafria"},
+    {"id": "pedrafria_levou_forro", "title": "O forro foi", "text": "O forro fino da Iska vai para Pedrafria.", "village": "pedrafria"},
+    {"id": "sangue_rina_varal", "title": "O varal da Rina", "text": "A tamboreira de Forte Rubro anda no varal antes de o povo levantar.", "village": "sangue"},
+    {"id": "sangue_rina_tambor", "title": "O primeiro tambor", "text": "A Rina está fazendo o primeiro tambor sem ajuda, para a roda.", "village": "sangue"},
+    {"id": "sangue_rina_madrugada", "title": "Antes do povo", "text": "A Rina olha para os dois lados antes de mexer no aro.", "village": "sangue"},
+    {"id": "sangue_rina_aceitou", "title": "Um javali", "text": "A Rina precisa de um javali inteiro para o couro do tambor.", "village": "sangue"},
+    {"id": "sangue_javali_caido", "title": "O couro do javali", "text": "O javali para o tambor da Rina foi caçado.", "village": "sangue"},
+    {"id": "sangue_couro_raspado", "title": "Couro limpo", "text": "O couro do javali foi raspado e esticado no varal.", "village": "sangue"},
+    {"id": "sangue_pelo_voltou", "title": "O pelo voltou", "text": "Cresceu pelo de novo no couro curtido, de um dia para o outro.", "village": "sangue"},
+    {"id": "sangue_tres_vezes", "title": "Três vezes", "text": "A Rina raspou o mesmo couro três vezes, escondida.", "village": "sangue"},
+    {"id": "sangue_rina_pede", "title": "O que a Rina quer", "text": "A Rina não sai de Forte Rubro. Quem mexe com couro assim é a Kala, em Tharion.", "village": "sangue"},
+    {"id": "sangue_saco_pelo", "title": "O saco de pelo", "text": "Embaixo do varal tem um saco cheio de pelo raspado, e outro começado.", "village": "sangue"},
+    {"id": "sangue_farejo_tres", "title": "Cheiro de três", "text": "O Farejo sente três javalis no varal, e é um bicho só.", "village": "sangue"},
+    {"id": "sangue_safa_curtido", "title": "Curtido é curtido", "text": "A Safa diz que couro bem curtido não dá pelo.", "village": "sangue"},
+    {"id": "sangue_couro_estrada", "title": "Couro jogado fora", "text": "Na estrada há um couro curtido, furado de aro, coberto de pelo grosso.", "village": "sangue"},
+    {"id": "sangue_kala_cal_sai", "title": "Cal demais", "text": "A Kala tem vendido mais cal forte do que o gado explica.", "village": "sangue"},
+    {"id": "sangue_kala_avisou", "title": "O preço da cal", "text": "A cal mata o pelo e come o couro: um dia ele rasga na batida.", "village": "sangue"},
+    {"id": "sangue_kala_boi_cheira", "title": "O preço do boi", "text": "Couro de boi não rasga, mas não é o do javali caçado, e há quem sinta.", "village": "sangue"},
+    {"id": "sangue_levou_boi", "title": "O boi foi", "text": "O couro de boi da Kala vai para Forte Rubro.", "village": "sangue"},
+    {"id": "sangue_levou_cal", "title": "A cal foi", "text": "A cal forte da Kala vai para Forte Rubro.", "village": "sangue"},
+    {"id": "vale_lua_tres_batidas", "title": "Três batidas", "text": "De noite, no Vale da Lua, alguém bate três vezes de porta em porta e as janelas se fecham.", "village": "vale_lua"},
+    {"id": "vale_lua_vitor_dorme", "title": "Quem bate", "text": "Quem bate de noite é o Vitor, andando de olhos fechados.", "village": "vale_lua"},
+    {"id": "vale_lua_vitor_sabe", "title": "Ele sabe", "text": "O Vitor sabe que anda dormindo e amarra o pulso na cama.", "village": "vale_lua"},
+    {"id": "vale_lua_pulso", "title": "O nó inteiro", "text": "A corda do Vitor amanhece com o nó inteiro e o laço vazio, e o pulso sem marca.", "village": "vale_lua"},
+    {"id": "vale_lua_soot_chama", "title": "Na primeira", "text": "O Soot chama de noite e o Vitor sempre vinha na primeira.", "village": "vale_lua"},
+    {"id": "vale_lua_parou", "title": "A porta ocupada", "text": "O Vitor parou e acordou quando achou alguém na porta antes dele.", "village": "vale_lua"},
+    {"id": "vale_lua_pede", "title": "O pedido do Vitor", "text": "O Vitor quer dormir sem andar: há chá com Ashen e ferro com Tenda, em Tharion.", "village": "vale_lua"},
+    {"id": "vale_lua_marcas", "title": "Marcas nas portas", "text": "Quase toda porta do Vale tem marca de nó de dedo.", "village": "vale_lua"},
+    {"id": "vale_lua_marca_dele", "title": "A porta dele", "text": "A porta do Vitor tem as marcas mais fundas, do lado de fora.", "village": "vale_lua"},
+    {"id": "vale_lua_pegadas", "title": "Pé descalço", "text": "Na estrada há pegadas descalças que vão, param onde se vê a primeira casa, e voltam.", "village": "vale_lua"},
+    {"id": "vale_lua_ashen_avisa", "title": "O preço do chá", "text": "Quem toma o chá do Ashen não ouve chamado nenhum até o sol.", "village": "vale_lua"},
+    {"id": "vale_lua_tenda_avisa", "title": "O preço do ferro", "text": "Com ferrolho por fora, alguém no Vale vai estar trancando um homem.", "village": "vale_lua"},
+    {"id": "vale_lua_levou_cha", "title": "O chá foi", "text": "O chá do Ashen vai para o Vale da Lua.", "village": "vale_lua"},
+    {"id": "vale_lua_levou_ferrolho", "title": "O ferrolho foi", "text": "O ferrolho do Tenda vai para o Vale da Lua.", "village": "vale_lua"}
   ]
 }

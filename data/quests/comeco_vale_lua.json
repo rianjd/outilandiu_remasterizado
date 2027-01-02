@@ -1,0 +1,2122 @@
+{
+	"id": "comeco_vale_lua",
+	"title": "Três batidas",
+	"tipo": "descoberta",
+	"summary": "No Vale da Lua ninguém bate em porta. De noite, alguém bate.",
+	"actors": {
+		"vitor": {
+			"npc": "vale_lua_villager_0010_nilo",
+			"label": "Vitor",
+			"essential": true
+		},
+		"mika": {
+			"npc": "vale_lua_villager_0004_mika",
+			"label": "Mika",
+			"essential": true
+		},
+		"soot": {
+			"npc": "vale_lua_villager_0029_gris",
+			"label": "Soot",
+			"essential": true
+		},
+		"ashen": {
+			"npc": "tharion_healer_0009_ashen",
+			"label": "Ashen",
+			"essential": true
+		},
+		"tenda": {
+			"npc": "tharion_blacksmith_0006_tenda",
+			"label": "Tenda",
+			"essential": true
+		}
+	},
+	"chamada": {
+		"fato": "vale_lua_tres_batidas",
+		"vila": "vale_lua",
+		"tipo": "misterio",
+		"quando": {
+			"player_village": [
+				"vale_lua"
+			],
+			"not_quest": {
+				"mina_do_lago": [
+					"active"
+				]
+			}
+		},
+		"sobre": [
+			"vizinhos"
+		],
+		"onde": [
+			{
+				"place": "porta_a"
+			}
+		],
+		"falas": [
+			{
+				"quem": {
+					"npc_id": [
+						"vale_lua_villager_0004_mika"
+					]
+				},
+				"topico": "q_vale_mika"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"vale_lua_villager_0010_nilo"
+					]
+				},
+				"puxa": "Bateram aí também? ... Na minha, sim. Bateram."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"vale_lua_villager_0029_gris"
+					]
+				},
+				"puxa": "Teve batida na rua toda. Chamei no meio e ninguém me acudiu, tudo de janela fechada."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"vale_lua_innkeeper_0001_thistle"
+					]
+				},
+				"puxa": "Três na minha porta, e eu atrás dela de meia. Quem é que faz isso com gente de idade?"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"vale_lua_guard_0094_rim"
+					]
+				},
+				"puxa": "Quem andar dizendo que tem visita de noite no Vale vai repetir isso pra mim, devagar."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"vale_lua_merchant_0013_miri"
+					]
+				},
+				"puxa": "Fecharam tudo cedo hoje. Vendi nada e ouvi muito: toc, toc, toc."
+			},
+			{
+				"puxa": "Três batidas de noite. Aqui. Onde nem tem argola pra bater."
+			}
+		]
+	},
+	"start_node": "batidas",
+	"can_abandon": true,
+	"triggers": [
+		{
+			"reach": {
+				"at": "vale_lua",
+				"off": [
+					0,
+					0
+				],
+				"radius": 240
+			},
+			"when": {
+				"player_village": [
+					"vale_lua"
+				],
+				"not_quest": {
+					"mina_do_lago": [
+						"active"
+					]
+				}
+			},
+			"node": "batidas",
+			"unknown": true
+		}
+	],
+	"places": {
+		"porta_a": {
+			"at": "vale_lua",
+			"off": [
+				-224,
+				48
+			]
+		},
+		"porta_b": {
+			"at": "vale_lua",
+			"off": [
+				0,
+				80
+			]
+		},
+		"porta_soot": {
+			"at": "vale_lua",
+			"off": [
+				224,
+				48
+			]
+		},
+		"porta_vitor": {
+			"at": "vale_lua",
+			"off": [
+				-64,
+				-128
+			]
+		},
+		"trecho": {
+			"at": "vale_lua",
+			"off": [
+				-420,
+				0
+			]
+		},
+		"capital": {
+			"at": "tharion",
+			"off": [
+				0,
+				56
+			]
+		}
+	},
+	"schedules": [
+		{
+			"actor": "vitor",
+			"nodes": [
+				"batidas",
+				"no",
+				"antes",
+				"pedido",
+				"estrada",
+				"capital"
+			],
+			"from": 21,
+			"to": 23,
+			"place": "porta_a",
+			"offset": [
+				0,
+				16
+			],
+			"actions": [
+				"look_around"
+			]
+		},
+		{
+			"actor": "vitor",
+			"nodes": [
+				"batidas",
+				"no",
+				"antes",
+				"pedido",
+				"estrada",
+				"capital"
+			],
+			"from": 23,
+			"to": 1,
+			"place": "porta_b",
+			"offset": [
+				0,
+				16
+			],
+			"actions": [
+				"look_around"
+			]
+		},
+		{
+			"actor": "vitor",
+			"nodes": [
+				"batidas",
+				"no",
+				"antes",
+				"pedido",
+				"estrada",
+				"capital"
+			],
+			"from": 1,
+			"to": 3,
+			"place": "porta_soot",
+			"offset": [
+				0,
+				16
+			],
+			"actions": [
+				"look_around"
+			]
+		}
+	],
+	"topics": [
+		{
+			"id": "q_vale_mika",
+			"label": "Bateram três vezes ontem.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0004_mika"
+				],
+				"player_village": [
+					"vale_lua"
+				],
+				"quest": {
+					"comeco_vale_lua": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Ouviu, né? Então não ouviu. Fecha a janela, deita e não ouviu.",
+					"effects": {
+						"learn": [
+							"vale_lua_tres_batidas"
+						],
+						"quest": {
+							"id": "comeco_vale_lua",
+							"start": "batidas"
+						}
+					},
+					"next": [
+						"q_vale_mika_tocha"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_vale_mika_tocha",
+			"label": "Vou olhar de perto.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0004_mika"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Sem tocha, então. Luz na rua de noite, a rua inteira acorda pra ver a sua cara."
+				}
+			]
+		},
+		{
+			"id": "q_vale_chama",
+			"label": "(chamar pelo nome)",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"hour_min": 21,
+				"hour_max": 24,
+				"knows": [
+					"vale_lua_vitor_dorme"
+				],
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"quest": {
+					"comeco_vale_lua": [
+						"active"
+					]
+				}
+			},
+			"priority": 97,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "... (Os olhos não abrem. Os dedos batem três vezes no ar, do lado da sua orelha, e ele segue.)"
+				}
+			]
+		},
+		{
+			"id": "q_vale_no",
+			"label": "Vi você batendo nas portas.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"no"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "... De olho fechado? ... Vem ver. Olha o nó. Quem desata um nó sem desmanchar o nó?",
+					"effects": {
+						"learn": [
+							"vale_lua_vitor_sabe"
+						]
+					},
+					"next": [
+						"q_vale_pulso",
+						"q_vale_nao_conto"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_vale_pulso",
+			"label": "Cadê a marca no seu pulso?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Não tem. Amarro apertado, de doer. E o pulso acorda melhor que eu.",
+					"effects": {
+						"learn": [
+							"vale_lua_pulso"
+						]
+					},
+					"next": [
+						"q_vale_nao_conto"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_vale_nao_conto",
+			"label": "De noite eu chego na sua frente.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Chega na porta do Soot. Lá eu sempre passo. Se você já estiver nela... sei lá. Nunca me acharam ocupada a porta.",
+					"effects": {
+						"quest": {
+							"id": "comeco_vale_lua",
+							"complete_obj": "contou"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_vale_soot",
+			"label": "O senhor ouve as batidas?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0029_gris"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"batidas",
+						"no",
+						"antes"
+					]
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Ouço. Ontem chamei duas vezes. Ele sempre vem na primeira. O rapaz, o Vitor. Me levanta e não faz cara.",
+					"effects": {
+						"learn": [
+							"vale_lua_soot_chama"
+						]
+					},
+					"next": [
+						"q_vale_soot_ele"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_vale_soot_ele",
+			"label": "E se for ele quem bate?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0029_gris"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Se for, é outro homem. O meu bate uma vez e já vai entrando, reclamando que eu peso."
+				}
+			]
+		},
+		{
+			"id": "q_vale_pede",
+			"label": "Parei você na porta.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"pedido"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Acordei de pé, com o dedo no ar e a sua cara. Se o Soot chama nessa hora, eu passo direto por ele, batendo.",
+					"next": [
+						"q_vale_tom_cuida",
+						"q_vale_tom_medo",
+						"q_vale_tom_seco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_vale_tom_cuida",
+			"label": "A gente dá um jeito nisso.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "A gente. ... Faz tempo que isso é só eu e a corda.",
+					"next": [
+						"q_vale_pede_fim"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_vale_tom_medo",
+			"label": "Dá medo de ver.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Dá. E você viu uma vez. Eu acordo com ele toda manhã.",
+					"next": [
+						"q_vale_pede_fim"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_vale_tom_seco",
+			"label": "Corda não vai resolver.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Não vai. Já tentei duas cordas e um cinto. O cinto amanheceu dobrado.",
+					"next": [
+						"q_vale_pede_fim"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_vale_pede_fim",
+			"label": "O que ainda não tentou?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"pedido",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Na capital tem um Ashen que faz chá de derrubar e um Tenda que faz ferrolho. Eu, na carroça, ia acordar batendo no carroceiro. A carroça sai às seis, se você quiser ouvir os dois.",
+					"effects": {
+						"quest": {
+							"id": "comeco_vale_lua",
+							"complete_obj": "pedido"
+						},
+						"end": true,
+						"learn": [
+							"vale_lua_pede"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_vale_longe",
+			"label": "Estive em Tharion.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"longe"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Então não viu. Sou eu que bato, de olho fechado. Amarro o pulso e a corda amanhece com o nó inteiro. E o Soot precisa de mim de noite.",
+					"effects": {
+						"learn": [
+							"vale_lua_vitor_sabe",
+							"vale_lua_pulso"
+						]
+					},
+					"next": [
+						"q_vale_tom_cuida",
+						"q_vale_tom_medo",
+						"q_vale_tom_seco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_vale_marcas",
+			"label": "Tem marca de dedo em quase toda porta.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"knows": [
+					"vale_lua_marcas",
+					"vale_lua_vitor_sabe"
+				],
+				"quest": {
+					"comeco_vale_lua": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "Quase toda? ... Achei que eu escolhia. Nem dormindo eu escolho."
+				}
+			]
+		},
+		{
+			"id": "q_vale_casa",
+			"label": "Você bate até na sua porta.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"knows": [
+					"vale_lua_marca_dele",
+					"vale_lua_pegadas"
+				],
+				"quest": {
+					"comeco_vale_lua": [
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 91,
+			"replies": [
+				{
+					"text": "E ando descalço até a estrada? ... De lá se vê a primeira casa. Quem volta de longe e bate... está chegando, né? Eu não fui a lugar nenhum."
+				}
+			]
+		},
+		{
+			"id": "q_vale_thistle",
+			"label": "Bateram na estalagem?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_innkeeper_0001_thistle"
+				],
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"quest": {
+					"comeco_vale_lua": [
+						"active"
+					]
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Na minha batem igual. Estalagem que não abre pra quem bate é o quê? E eu não abro. Deito com raiva de mim."
+				}
+			]
+		},
+		{
+			"id": "q_vale_zara",
+			"label": "A guarda não vai atrás?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_guard_0094_rim"
+				],
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"quest": {
+					"comeco_vale_lua": [
+						"active"
+					]
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Fui. Levei lanterna. Naquela noite não bateu. Três batidas é postigo solto. Postigo com ritmo."
+				}
+			]
+		},
+		{
+			"id": "q_vale_lona",
+			"label": "Ouviu alguma coisa de noite?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_merchant_0013_miri"
+				],
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"quest": {
+					"comeco_vale_lua": [
+						"active"
+					]
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Notícia boa vende, essa nem dá pra vender: todo mundo tem igual. Mas digo de graça: depois das três, ouvi pé descalço."
+				}
+			]
+		},
+		{
+			"id": "q_vale_bertoldo",
+			"label": "Você mora com o Vitor.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_lider"
+				],
+				"knows": [
+					"vale_lua_vitor_dorme"
+				],
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"quest": {
+					"comeco_vale_lua": [
+						"active"
+					]
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Moro. Ouço a cama ranger, a porta, e finjo que durmo. Devia saber o que um líder faz numa hora dessas."
+				}
+			]
+		},
+		{
+			"id": "q_tenda_longe",
+			"label": "Eu vim do Vale da Lua.",
+			"requires": {
+				"npc_id": [
+					"tharion_blacksmith_0006_tenda"
+				],
+				"player_village": [
+					"vale_lua"
+				],
+				"quest": {
+					"comeco_vale_lua": [
+						"none"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 96,
+			"puxa": "Essa pessoa está parada na minha porta faz um tempão. Pode chamar, sabia?",
+			"replies": [
+				{
+					"text": "Logo vi. Parou na minha porta e ficou esperando eu adivinhar. Um carreteiro disse que lá agora batem de noite. No Vale! Passa lá.",
+					"effects": {
+						"quest": {
+							"id": "comeco_vale_lua",
+							"start": "longe"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_ashen",
+			"label": "Quero fazer alguém dormir até o sol.",
+			"requires": {
+				"npc_id": [
+					"tharion_healer_0009_ashen"
+				],
+				"knows": [
+					"vale_lua_pede"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"estrada",
+						"capital"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Tenho. Derruba até o sol. Mas escuta o resto: quem toma não ouve chamado. Nem grito, nem vizinho caído, nem incêndio.",
+					"effects": {
+						"learn": [
+							"vale_lua_ashen_avisa"
+						]
+					},
+					"next": [
+						"q_ashen_meio",
+						"q_ashen_leva",
+						"q_ashen_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_ashen_meio",
+			"label": "Não dá pra fazer mais fraco?",
+			"requires": {
+				"npc_id": [
+					"tharion_healer_0009_ashen"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fraco ele levanta tonto e bate do mesmo jeito, só que cai na escada. Ou dorme ou não dorme.",
+					"next": [
+						"q_ashen_leva",
+						"q_ashen_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_ashen_leva",
+			"label": "Levo o chá.",
+			"requires": {
+				"npc_id": [
+					"tharion_healer_0009_ashen"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"capital"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Uma caneca ao deitar. E avisa quem costuma chamar por ele. Avisa mesmo, que depois vem me dizer que não sabia.",
+					"effects": {
+						"quest": {
+							"id": "comeco_vale_lua",
+							"complete_obj": "cha"
+						},
+						"end": true,
+						"learn": [
+							"vale_lua_levou_cha"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_ashen_espera",
+			"label": "Vou ver o ferro primeiro.",
+			"requires": {
+				"npc_id": [
+					"tharion_healer_0009_ashen"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Vê. Erva não estraga esperando até de tarde.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_tenda",
+			"label": "Preciso trancar uma porta por fora.",
+			"requires": {
+				"npc_id": [
+					"tharion_blacksmith_0006_tenda"
+				],
+				"knows": [
+					"vale_lua_pede"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"estrada",
+						"capital"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Ferrolho de fora abre por fora. Quem está dentro não manda em nada. Vai ter gente lá trancando um homem. Você sabe disso?",
+					"effects": {
+						"learn": [
+							"vale_lua_tenda_avisa"
+						]
+					},
+					"next": [
+						"q_tenda_leva",
+						"q_tenda_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_tenda_leva",
+			"label": "Levo o ferrolho.",
+			"requires": {
+				"npc_id": [
+					"tharion_blacksmith_0006_tenda"
+				],
+				"quest_node": {
+					"comeco_vale_lua": [
+						"capital"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Quatro pregos, dos compridos. Põe alto, longe da mão. E alguém fica de ouvido, que ferro não escuta.",
+					"effects": {
+						"quest": {
+							"id": "comeco_vale_lua",
+							"complete_obj": "ferrolho"
+						},
+						"end": true,
+						"learn": [
+							"vale_lua_levou_ferrolho"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_tenda_espera",
+			"label": "Deixa eu pensar.",
+			"requires": {
+				"npc_id": [
+					"tharion_blacksmith_0006_tenda"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Pensa. O ferro está no prego, não vai a lugar nenhum. Esse aí obedece.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_vale_c_soot",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0029_gris"
+				],
+				"world_flag": {
+					"comeco_vale_lua_cha": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_cha": 1
+				},
+				"not_asked": [
+					"q_vale_c_soot"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Caí de noite. Fiquei no chão até clarear. Não é culpa de ninguém, o chão é meu. ... O rapaz anda doente?",
+			"next": [
+				"q_vale_c_soot_cha",
+				"q_vale_c_soot_nada"
+			]
+		},
+		{
+			"id": "q_vale_c_soot_cha",
+			"label": "Toma um chá que apaga.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0029_gris"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Apaga. ... Dorme, ele. Moço precisa. Vou deixar uma coberta no chão, por garantia."
+				}
+			]
+		},
+		{
+			"id": "q_vale_c_soot_nada",
+			"label": "Anda só cansado.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0029_gris"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Cansado vinha assim mesmo. Você mente com a boca mole, sabia?"
+				}
+			]
+		},
+		{
+			"id": "q_vale_c_vitor",
+			"label": "Como foi a noite?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"world_flag": {
+					"comeco_vale_lua_cha": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_cha": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Sem pé sujo, sem dedo ardendo. Acordei descansado e, quando soube do Soot, com raiva de ter descansado."
+				}
+			]
+		},
+		{
+			"id": "q_vale_c_mika",
+			"label": "E as batidas?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0004_mika"
+				],
+				"world_flag": {
+					"comeco_vale_lua_cha": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_cha": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Pararam. Fico deitada esperando a terceira assim mesmo."
+				}
+			]
+		},
+		{
+			"id": "q_vale_c_thistle",
+			"label": "A casa dormiu?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_innkeeper_0001_thistle"
+				],
+				"world_flag": {
+					"comeco_vale_lua_cha": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_cha": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Dormiu o Vale inteiro. Sobrou ovo no café, ninguém veio cedo reclamar de nada. Não sei se gosto."
+				}
+			]
+		},
+		{
+			"id": "q_vale_c_ashen",
+			"label": "O velho caiu e ninguém foi.",
+			"requires": {
+				"npc_id": [
+					"tharion_healer_0009_ashen"
+				],
+				"world_flag": {
+					"comeco_vale_lua_cha": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_cha": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Ninguém que estivesse dormindo. ... Arranje outro ouvido pra esse velho. Outro chá eu não tenho."
+				}
+			]
+		},
+		{
+			"id": "q_vale_f_vitor",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				],
+				"world_flag": {
+					"comeco_vale_lua_ferrolho": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_ferrolho": 1
+				},
+				"not_asked": [
+					"q_vale_f_vitor"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Quando o Soot chamar, abre. Eu vou. ... As três agora são na minha porta. De dentro. A noite inteira.",
+			"next": [
+				"q_vale_f_mao",
+				"q_vale_f_tira"
+			]
+		},
+		{
+			"id": "q_vale_f_mao",
+			"label": "Deixa eu ver a mão.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Pele aberta no nó do meio. Enrolo um pano e bato com o pano. Faz menos barulho, dá pra chamar de melhora."
+				}
+			]
+		},
+		{
+			"id": "q_vale_f_tira",
+			"label": "Quer que eu tire o ferrolho?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0010_nilo"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "E amanheço na estrada? Deixa. Fui eu que pedi. Pergunta de novo outro dia."
+				}
+			]
+		},
+		{
+			"id": "q_vale_f_thistle",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"vale_lua_innkeeper_0001_thistle"
+				],
+				"world_flag": {
+					"comeco_vale_lua_ferrolho": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_ferrolho": 1
+				},
+				"not_asked": [
+					"q_vale_f_thistle"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Pra você não tem prato. Soube do ferro. Aqui não se tranca gente.",
+			"next": [
+				"q_vale_f_pediu",
+				"q_vale_f_calo"
+			]
+		},
+		{
+			"id": "q_vale_f_pediu",
+			"label": "Ele pediu.",
+			"requires": {
+				"npc_id": [
+					"vale_lua_innkeeper_0001_thistle"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Pediu com medo. Medo pede cada coisa... e amigo não sai comprando."
+				}
+			]
+		},
+		{
+			"id": "q_vale_f_calo",
+			"label": "(não discutir)",
+			"requires": {
+				"npc_id": [
+					"vale_lua_innkeeper_0001_thistle"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Isso. Vai comer na sua casa. E abre as portas de lá."
+				}
+			]
+		},
+		{
+			"id": "q_vale_f_soot",
+			"label": "O rapaz veio ontem?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0029_gris"
+				],
+				"world_flag": {
+					"comeco_vale_lua_ferrolho": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_ferrolho": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Veio. Demorou o tempo de alguém atravessar a rua e puxar um ferro. No chão é bastante tempo."
+				}
+			]
+		},
+		{
+			"id": "q_vale_f_mika",
+			"label": "E as batidas?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_villager_0004_mika"
+				],
+				"world_flag": {
+					"comeco_vale_lua_ferrolho": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_ferrolho": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Agora é num lugar só. Não anda, não chega na minha. Eu devia estar contente, né? Deito do outro lado da casa."
+				}
+			]
+		},
+		{
+			"id": "q_vale_f_zara",
+			"label": "Você viu o ferrolho?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_guard_0094_rim"
+				],
+				"world_flag": {
+					"comeco_vale_lua_ferrolho": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_ferrolho": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Vi. Trancar gente é comigo, e não fui chamada. Olho aberto. Em você também."
+				}
+			]
+		},
+		{
+			"id": "q_vale_f_bertoldo",
+			"label": "Você ouve de dentro?",
+			"requires": {
+				"npc_id": [
+					"vale_lua_lider"
+				],
+				"world_flag": {
+					"comeco_vale_lua_ferrolho": true
+				},
+				"flag_dias_min": {
+					"comeco_vale_lua_ferrolho": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "A noite inteira. Já levantei pra mandar tirar. Duas vezes. Cheguei até a porta e voltei pra pensar."
+				}
+			]
+		}
+	],
+	"nodes": {
+		"batidas": {
+			"title": "Três batidas",
+			"text": "No Vale ninguém bate em porta. De noite alguém bate três vezes, de porta em porta.",
+			"done_text": "Vi quem bate. É o Vitor, dormindo.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "ver_a",
+						"place": "porta_a",
+						"label": "Seguir no escuro",
+						"time": 2.0,
+						"think": "Sem tocha. Três toques na tábua, devagar. É o Vitor, de olhos fechados. Os pés nem desviam da pedra.",
+						"when": {
+							"hour_min": 21,
+							"hour_max": 23
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_vitor_dorme",
+							"quest": {
+								"id": "comeco_vale_lua",
+								"complete_obj": "viu"
+							}
+						}
+					},
+					{
+						"id": "ver_b",
+						"place": "porta_b",
+						"label": "Seguir no escuro",
+						"time": 2.0,
+						"think": "Sem tocha. Três toques na tábua, devagar. É o Vitor, de olhos fechados. Os pés nem desviam da pedra.",
+						"when": {
+							"hour_min": 23,
+							"hour_max": 24
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_vitor_dorme",
+							"quest": {
+								"id": "comeco_vale_lua",
+								"complete_obj": "viu"
+							}
+						}
+					},
+					{
+						"id": "ver_b2",
+						"place": "porta_b",
+						"label": "Seguir no escuro",
+						"time": 2.0,
+						"think": "Sem tocha. Três toques na tábua, devagar. É o Vitor, de olhos fechados. Os pés nem desviam da pedra.",
+						"when": {
+							"hour_min": 0,
+							"hour_max": 1
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_vitor_dorme",
+							"quest": {
+								"id": "comeco_vale_lua",
+								"complete_obj": "viu"
+							}
+						}
+					},
+					{
+						"id": "ver_soot",
+						"place": "porta_soot",
+						"label": "Seguir no escuro",
+						"time": 2.0,
+						"think": "Sem tocha. Três toques na tábua, devagar. É o Vitor, de olhos fechados. Os pés nem desviam da pedra.",
+						"when": {
+							"hour_min": 1,
+							"hour_max": 3
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_vitor_dorme",
+							"quest": {
+								"id": "comeco_vale_lua",
+								"complete_obj": "viu"
+							}
+						}
+					},
+					{
+						"id": "marcas",
+						"place": "porta_a",
+						"label": "Olhar a porta de perto",
+						"time": 1.0,
+						"think": "Três manchas redondas, pouco abaixo do ombro. Nó de dedo. A tábua já está lisa ali.",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marcas"
+						}
+					},
+					{
+						"id": "marca_dele",
+						"place": "porta_vitor",
+						"label": "Olhar a porta por fora",
+						"time": 1.0,
+						"think": "Aqui também, as três. As mais fundas da rua, e do lado de fora. Quem bate na própria porta?",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marca_dele"
+						}
+					},
+					{
+						"id": "pegadas",
+						"place": "trecho",
+						"label": "Olhar o pó da estrada",
+						"time": 1.0,
+						"think": "Pé descalço, indo e voltando. Muitos, um em cima do outro. Param todos no mesmo ponto, onde aparece a primeira casa.",
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_pegadas"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "viu",
+					"type": "manual",
+					"optional": true,
+					"text": "Vi quem bate"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"viu"
+							]
+						}
+					},
+					"to": "no"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Começa numa porta depois que escurece e segue pela rua. Sem tocha dá pra chegar perto.",
+					"onde": [
+						{
+							"place": "porta_a"
+						}
+					]
+				}
+			]
+		},
+		"no": {
+			"title": "O nó",
+			"text": "Era o Vitor, de olhos fechados. De dia ele está acordado.",
+			"done_text": "Ele sabe. E amarra o pulso.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "marcas",
+						"place": "porta_a",
+						"label": "Olhar a porta de perto",
+						"time": 1.0,
+						"think": "Três manchas redondas, pouco abaixo do ombro. Nó de dedo. A tábua já está lisa ali.",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marcas"
+						}
+					},
+					{
+						"id": "marca_dele",
+						"place": "porta_vitor",
+						"label": "Olhar a porta por fora",
+						"time": 1.0,
+						"think": "Aqui também, as três. As mais fundas da rua, e do lado de fora. Quem bate na própria porta?",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marca_dele"
+						}
+					},
+					{
+						"id": "pegadas",
+						"place": "trecho",
+						"label": "Olhar o pó da estrada",
+						"time": 1.0,
+						"think": "Pé descalço, indo e voltando. Muitos, um em cima do outro. Param todos no mesmo ponto, onde aparece a primeira casa.",
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_pegadas"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "contou",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o Vitor",
+					"actor": "vitor"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"contou"
+							]
+						}
+					},
+					"to": "antes"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Ele lembra? Perguntar de dia, sem vizinho perto.",
+					"onde": [
+						{
+							"actor": "vitor"
+						}
+					]
+				}
+			]
+		},
+		"antes": {
+			"title": "Antes dele",
+			"text": "Para ele parar, a porta tem de estar ocupada quando ele chegar.",
+			"done_text": "Os dedos pararam.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "esperar_cedo",
+						"place": "porta_soot",
+						"label": "Esperar na porta, no escuro",
+						"time": 3.0,
+						"think": "Costas na porta, sem luz. Ele chega, levanta a mão e encontra gente onde ia bater. Os dedos param. Os olhos abrem.",
+						"when": {
+							"hour_min": 23,
+							"hour_max": 24
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_parou",
+							"quest": {
+								"id": "comeco_vale_lua",
+								"complete_obj": "parou"
+							}
+						}
+					},
+					{
+						"id": "esperar_tarde",
+						"place": "porta_soot",
+						"label": "Esperar na porta, no escuro",
+						"time": 3.0,
+						"think": "Costas na porta, sem luz. Ele chega, levanta a mão e encontra gente onde ia bater. Os dedos param. Os olhos abrem.",
+						"when": {
+							"hour_min": 0,
+							"hour_max": 1
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_parou",
+							"quest": {
+								"id": "comeco_vale_lua",
+								"complete_obj": "parou"
+							}
+						}
+					},
+					{
+						"id": "marcas",
+						"place": "porta_a",
+						"label": "Olhar a porta de perto",
+						"time": 1.0,
+						"think": "Três manchas redondas, pouco abaixo do ombro. Nó de dedo. A tábua já está lisa ali.",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marcas"
+						}
+					},
+					{
+						"id": "marca_dele",
+						"place": "porta_vitor",
+						"label": "Olhar a porta por fora",
+						"time": 1.0,
+						"think": "Aqui também, as três. As mais fundas da rua, e do lado de fora. Quem bate na própria porta?",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marca_dele"
+						}
+					},
+					{
+						"id": "pegadas",
+						"place": "trecho",
+						"label": "Olhar o pó da estrada",
+						"time": 1.0,
+						"think": "Pé descalço, indo e voltando. Muitos, um em cima do outro. Param todos no mesmo ponto, onde aparece a primeira casa.",
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_pegadas"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "parou",
+					"type": "manual",
+					"optional": true,
+					"text": "Cheguei à porta antes dele"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"parou"
+							]
+						}
+					},
+					"to": "pedido"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "A do Soot. Ele passa lá depois da virada da noite; tenho de estar antes. Se já passou, amanhã passa de novo.",
+					"onde": [
+						{
+							"place": "porta_soot"
+						}
+					]
+				}
+			]
+		},
+		"pedido": {
+			"title": "De manhã",
+			"text": "Acordado no meio da rua, ele não riu.",
+			"done_text": "Ouvi o pedido dele.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "marcas",
+						"place": "porta_a",
+						"label": "Olhar a porta de perto",
+						"time": 1.0,
+						"think": "Três manchas redondas, pouco abaixo do ombro. Nó de dedo. A tábua já está lisa ali.",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marcas"
+						}
+					},
+					{
+						"id": "marca_dele",
+						"place": "porta_vitor",
+						"label": "Olhar a porta por fora",
+						"time": 1.0,
+						"think": "Aqui também, as três. As mais fundas da rua, e do lado de fora. Quem bate na própria porta?",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marca_dele"
+						}
+					},
+					{
+						"id": "pegadas",
+						"place": "trecho",
+						"label": "Olhar o pó da estrada",
+						"time": 1.0,
+						"think": "Pé descalço, indo e voltando. Muitos, um em cima do outro. Param todos no mesmo ponto, onde aparece a primeira casa.",
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_pegadas"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o pedido",
+					"actor": "vitor"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Parar uma noite não é parar todas. Falar com ele.",
+					"onde": [
+						{
+							"actor": "vitor"
+						}
+					]
+				}
+			]
+		},
+		"longe": {
+			"title": "Do lado de cá",
+			"text": "Cheguei a Tharion. No Vale, alguém anda batendo em porta.",
+			"done_text": "Ouvi o pedido dele.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "marcas",
+						"place": "porta_a",
+						"label": "Olhar a porta de perto",
+						"time": 1.0,
+						"think": "Três manchas redondas, pouco abaixo do ombro. Nó de dedo. A tábua já está lisa ali.",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marcas"
+						}
+					},
+					{
+						"id": "marca_dele",
+						"place": "porta_vitor",
+						"label": "Olhar a porta por fora",
+						"time": 1.0,
+						"think": "Aqui também, as três. As mais fundas da rua, e do lado de fora. Quem bate na própria porta?",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marca_dele"
+						}
+					},
+					{
+						"id": "pegadas",
+						"place": "trecho",
+						"label": "Olhar o pó da estrada",
+						"time": 1.0,
+						"think": "Pé descalço, indo e voltando. Muitos, um em cima do outro. Param todos no mesmo ponto, onde aparece a primeira casa.",
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_pegadas"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o pedido",
+					"actor": "vitor"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Batida de noite no Vale. O Vitor deve saber de alguma coisa.",
+					"onde": [
+						{
+							"actor": "vitor"
+						}
+					]
+				}
+			]
+		},
+		"estrada": {
+			"title": "Sem ele",
+			"text": "O Vitor não pode dormir na carroça. Procuro o chá e o ferro em Tharion.",
+			"done_text": "Cheguei a Tharion.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "marcas",
+						"place": "porta_a",
+						"label": "Olhar a porta de perto",
+						"time": 1.0,
+						"think": "Três manchas redondas, pouco abaixo do ombro. Nó de dedo. A tábua já está lisa ali.",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marcas"
+						}
+					},
+					{
+						"id": "marca_dele",
+						"place": "porta_vitor",
+						"label": "Olhar a porta por fora",
+						"time": 1.0,
+						"think": "Aqui também, as três. As mais fundas da rua, e do lado de fora. Quem bate na própria porta?",
+						"when": {
+							"hour_min": 6,
+							"hour_max": 19
+						},
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_marca_dele"
+						}
+					},
+					{
+						"id": "pegadas",
+						"place": "trecho",
+						"label": "Olhar o pó da estrada",
+						"time": 1.0,
+						"think": "Pé descalço, indo e voltando. Muitos, um em cima do outro. Param todos no mesmo ponto, onde aparece a primeira casa.",
+						"effects": {
+							"reveal": true,
+							"learn": "vale_lua_pegadas"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"chegou"
+							]
+						}
+					},
+					"to": "capital"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Ashen tem um chá. Tenda faz ferrolho. Ouvir os dois.",
+					"onde": [
+						{
+							"place": "capital"
+						}
+					]
+				}
+			]
+		},
+		"capital": {
+			"title": "Chá ou ferro",
+			"text": "Um apaga o Vitor até o sol. O outro fecha a porta dele por fora.",
+			"done_text": "Levei uma das duas saídas.",
+			"objectives": [
+				{
+					"id": "cha",
+					"type": "manual",
+					"optional": true,
+					"text": "Levei o chá",
+					"actor": "ashen"
+				},
+				{
+					"id": "ferrolho",
+					"type": "manual",
+					"optional": true,
+					"text": "Levei o ferrolho",
+					"actor": "tenda"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"cha"
+							]
+						}
+					},
+					"to": "fim_cha"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_vale_lua": [
+								"ferrolho"
+							]
+						}
+					},
+					"to": "fim_ferrolho"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"vale_lua_ashen_avisa",
+							"vale_lua_tenda_avisa"
+						]
+					},
+					"text": "Com o chá ele não ouve o Soot. Com o ferro ele ouve, e alguém tem de abrir.",
+					"onde": [
+						{
+							"actor": "ashen"
+						}
+					]
+				},
+				{
+					"when": {
+						"knows": [
+							"vale_lua_ashen_avisa"
+						]
+					},
+					"text": "Falta ouvir o ferreiro.",
+					"onde": [
+						{
+							"actor": "tenda"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Ashen primeiro, ou o ferreiro. Os dois antes de escolher.",
+					"onde": [
+						{
+							"actor": "ashen"
+						}
+					]
+				}
+			]
+		},
+		"fim_cha": {
+			"end": "success",
+			"title": "Até o sol",
+			"text": "Vitor bebe e não levanta. O Vale dorme, e ninguém atende se chamarem de noite.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_vale_lua_cha": true
+				}
+			}
+		},
+		"fim_ferrolho": {
+			"end": "success",
+			"title": "Por fora",
+			"text": "A porta dele fecha por fora. Quando o Soot chama, alguém precisa abrir.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_vale_lua_ferrolho": true
+				}
+			}
+		}
+	}
+}

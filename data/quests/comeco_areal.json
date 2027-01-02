@@ -1,0 +1,1730 @@
+{
+	"id": "comeco_areal",
+	"title": "A bilha cheia",
+	"tipo": "descoberta",
+	"summary": "Em Areal uma velha passa sede ao lado de uma bilha cheia.",
+	"actors": {
+		"pluma": {
+			"npc": "areal_villager_0138_wyn",
+			"label": "Pluma",
+			"essential": true
+		},
+		"sahara": {
+			"npc": "areal_innkeeper_0002_sahara",
+			"label": "Sahara",
+			"essential": true
+		},
+		"kash": {
+			"npc": "tharion_villager_0091_kash",
+			"label": "Kash da Mata",
+			"essential": true
+		}
+	},
+	"chamada": {
+		"fato": "areal_pluma_sede",
+		"vila": "areal",
+		"tipo": "misterio",
+		"quando": {
+			"player_village": [
+				"areal"
+			],
+			"not_quest": {
+				"mina_do_lago": [
+					"active"
+				]
+			}
+		},
+		"sobre": [
+			"agua"
+		],
+		"onde": [
+			{
+				"place": "porta"
+			}
+		],
+		"falas": [
+			{
+				"quem": {
+					"npc_id": [
+						"areal_villager_0138_wyn"
+					]
+				},
+				"topico": "q_areal_pluma"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"areal_merchant_0005_rim"
+					]
+				},
+				"puxa": "Água que não baixa? Se não baixasse eu já tinha posto preço. É pano molhado por cima, só isso."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"areal_farmer_0130_garr"
+					]
+				},
+				"puxa": "Eu não passo encostado na bilha da Pluma. Se eu derrubo, quem é que explica?"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"areal_villager_0003_khet"
+					]
+				},
+				"puxa": "Aquela bilha já estava ali quando meu joelho ainda dobrava. No mesmo tanto."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"areal_guard_0001_obru"
+					]
+				},
+				"puxa": "A Pluma pediu gole de novo. Alguém com perna nova podia ir ao poço por ela."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"areal_innkeeper_0002_sahara"
+					]
+				},
+				"puxa": "Mandei sopa pra Pluma. A tigela volta limpa e a boca dela volta seca."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"areal_healer_0197_pira"
+					]
+				},
+				"puxa": "Velha sem água dá tontura antes de dar sede. A Pluma já está segurando na parede."
+			},
+			{
+				"puxa": "A Pluma está na porta, olhando um pote seco e um cheio."
+			}
+		]
+	},
+	"start_node": "porta",
+	"can_abandon": true,
+	"triggers": [
+		{
+			"reach": {
+				"at": "areal",
+				"off": [
+					0,
+					0
+				],
+				"radius": 240
+			},
+			"when": {
+				"player_village": [
+					"areal"
+				],
+				"not_quest": {
+					"mina_do_lago": [
+						"active"
+					]
+				}
+			},
+			"node": "porta",
+			"unknown": true
+		}
+	],
+	"places": {
+		"porta": {
+			"at": "areal",
+			"off": [
+				-96,
+				64
+			]
+		},
+		"poco": {
+			"at": "areal",
+			"off": [
+				64,
+				32
+			]
+		},
+		"trecho": {
+			"at": "areal",
+			"off": [
+				0,
+				-420
+			]
+		},
+		"capital": {
+			"at": "tharion",
+			"off": [
+				0,
+				56
+			]
+		}
+	},
+	"topics": [
+		{
+			"id": "q_areal_pluma",
+			"label": "A senhora está com sede?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"player_village": [
+					"areal"
+				],
+				"not_knows": [
+					"areal_pluma_pede"
+				],
+				"quest": {
+					"comeco_areal": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Estou esperando a sede passar. Ela passa, volta... Se você tem perna boa, o poço é logo ali e a bilha é essa rachada.",
+					"effects": {
+						"learn": [
+							"areal_pluma_sede",
+							"areal_pluma_pede"
+						],
+						"quest": {
+							"id": "comeco_areal",
+							"start": "porta"
+						}
+					},
+					"next": [
+						"q_areal_pluma_cheia",
+						"q_areal_pluma_racha"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_pluma_cheia",
+			"label": "E aquela cheia?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Essa não. Essa tem dono. A tua sede eu resolvo com a outra... quando tiver outra.",
+					"effects": {
+						"learn": [
+							"areal_bilha_cheia"
+						]
+					},
+					"next": [
+						"q_areal_pluma_dono",
+						"q_areal_pluma_racha"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_pluma_racha",
+			"label": "Essa rachada segura?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Segura até a porta, se você andar ligeiro. As outras duas nem isso."
+				}
+			]
+		},
+		{
+			"id": "q_areal_pluma_dono",
+			"label": "Dono de onde?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Um homem caído na estrada, vinte anos faz. Bebeu, agradeceu de boca cheia e foi pra Tharion. Chama Kash.",
+					"effects": {
+						"learn": [
+							"areal_divida_kash"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_areal_pluma_enchi",
+			"label": "Trouxe do poço.",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"knows": [
+					"areal_agua_levada"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"porta"
+					]
+				}
+			},
+			"priority": 96,
+			"replies": [
+				{
+					"text": "Põe aqui... devagar. ... Ah. Isso é bom. Amanhã eu tenho sede de novo, e você não vai estar na porta todo dia.",
+					"effects": {
+						"quest": {
+							"id": "comeco_areal",
+							"complete_obj": "agua"
+						}
+					},
+					"next": [
+						"q_areal_pluma_cobra",
+						"q_areal_pluma_vinte"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_pluma_cobra",
+			"label": "O Kash não devia ajudar?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Água não se cobra. ... Mas recado não é cobrança, é? Recado é só gente lembrando de gente.",
+					"effects": {
+						"learn": [
+							"areal_kash_tharion"
+						]
+					},
+					"next": [
+						"q_areal_pluma_vinte",
+						"q_areal_pluma_levo"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_pluma_vinte",
+			"label": "Vinte anos esperando?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Esperando não. Guardando. Esperar cansa, guardar é só não mexer.",
+					"effects": {
+						"learn": [
+							"areal_divida_kash"
+						]
+					},
+					"next": [
+						"q_areal_pluma_levo"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_pluma_kash",
+			"label": "E o tal Kash?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"recado",
+						"longe"
+					]
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Foi embora com a minha água na barriga e boa sorte pra ele. Está em Tharion. Velho, já, que nem eu.",
+					"effects": {
+						"learn": [
+							"areal_divida_kash",
+							"areal_kash_tharion"
+						]
+					},
+					"next": [
+						"q_areal_pluma_levo"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_pluma_levo",
+			"label": "Que recado?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"recado",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Que a bilha continua cheia. Ele é Kash da Mata, que tem outro Kash de lança lá e esse não bebeu nada meu... Você iria?",
+					"effects": {
+						"learn": [
+							"areal_kash_tharion"
+						]
+					},
+					"next": [
+						"q_areal_pede_manso",
+						"q_areal_pede_sede",
+						"q_areal_pede_seco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_pede_manso",
+			"label": "Levo. Descansa.",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"recado",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Descansar eu descanso. Ponho a esteira perto dela. A carroça sai às seis. Moeda não se fala. Diz só que é um recado.",
+					"effects": {
+						"learn": [
+							"areal_levo_recado"
+						],
+						"quest": {
+							"id": "comeco_areal",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_areal_pede_sede",
+			"label": "E se ele perguntar da sua sede?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"recado",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Diz que eu sou velha. Velha tem sede de qualquer jeito. A carroça sai às seis. Moeda não se fala. Diz só que é um recado.",
+					"effects": {
+						"learn": [
+							"areal_levo_recado"
+						],
+						"quest": {
+							"id": "comeco_areal",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_areal_pede_seco",
+			"label": "Levo. Mas isso não enche pote.",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"recado",
+						"longe"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Não enche. ... Você fala como quem já carregou. A carroça sai às seis. Moeda não se fala. Diz só que é um recado.",
+					"effects": {
+						"learn": [
+							"areal_levo_recado"
+						],
+						"quest": {
+							"id": "comeco_areal",
+							"complete_obj": "pedido"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_areal_sahara_divida",
+			"label": "A Pluma guarda água há vinte anos?",
+			"requires": {
+				"npc_id": [
+					"areal_innkeeper_0002_sahara"
+				],
+				"knows": [
+					"areal_divida_kash"
+				],
+				"quest": {
+					"comeco_areal": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Guarda, e passa pano na boca da bilha todo dia. Come alguma coisa antes de me perguntar o resto."
+				}
+			]
+		},
+		{
+			"id": "q_areal_sahara_paga",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"areal_innkeeper_0002_sahara"
+				],
+				"knows": [
+					"areal_kash_tharion"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"recado",
+						"estrada"
+					]
+				},
+				"not_asked": [
+					"q_areal_sahara_paga"
+				]
+			},
+			"priority": 96,
+			"opens": true,
+			"say": "Soube do recado. Senta. Se voltar de lá com moeda, ela compra pote. E perde a porta.",
+			"next": [
+				"q_areal_sahara_porque",
+				"q_areal_sahara_sede"
+			]
+		},
+		{
+			"id": "q_areal_sahara_porque",
+			"label": "Perde como?",
+			"requires": {
+				"npc_id": [
+					"areal_innkeeper_0002_sahara"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Água paga é água vendida. Quem vende água aqui bebe sozinho.",
+					"effects": {
+						"learn": [
+							"areal_agua_paga"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_areal_sahara_sede",
+			"label": "E ela fica com sede?",
+			"requires": {
+				"npc_id": [
+					"areal_innkeeper_0002_sahara"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fica. Água paga é água vendida, e quem vende água aqui bebe sozinho. Eu mando sopa, que sopa ninguém diz que é água.",
+					"effects": {
+						"learn": [
+							"areal_agua_paga"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_areal_khet_dia",
+			"label": "O senhor lembra desse dia?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0003_khet"
+				],
+				"knows": [
+					"areal_divida_kash"
+				],
+				"quest": {
+					"comeco_areal": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 89,
+			"replies": [
+				{
+					"text": "Lembro. Nessa tarde bati na porta dela pedindo um gole. Ela disse que não tinha uma gota. Nunca tinha dito isso.",
+					"effects": {
+						"learn": [
+							"areal_ultima_agua"
+						]
+					},
+					"next": [
+						"q_areal_khet_antes"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_khet_antes",
+			"label": "Ela deu tudo pra ele?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0003_khet"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Você é que está dizendo. Eu só fui embora com sede e falei mal dela três dias."
+				}
+			]
+		},
+		{
+			"id": "q_areal_obru_pede",
+			"label": "A Pluma vem aqui?",
+			"requires": {
+				"npc_id": [
+					"areal_guard_0001_obru"
+				],
+				"knows": [
+					"areal_bilha_cheia"
+				],
+				"quest": {
+					"comeco_areal": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 88,
+			"replies": [
+				{
+					"text": "Vem antes do sol subir. Um gole. Tem água cheia em casa e vem no meu cantil. Não pergunto. Dou.",
+					"effects": {
+						"learn": [
+							"areal_pede_obru"
+						]
+					}
+				}
+			]
+		},
+		{
+			"id": "q_areal_ultima",
+			"label": "A última água foi pro Kash?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"knows": [
+					"areal_ultima_agua"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"porta",
+						"recado",
+						"longe",
+						"estrada"
+					]
+				}
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "Quem falou? Khet. ... Foi. Se eu conto, ele tinha devolvido metade ali mesmo, e caía de novo na curva."
+				}
+			]
+		},
+		{
+			"id": "q_areal_mesma",
+			"label": "A água não baixa.",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"knows": [
+					"areal_nao_baixa"
+				]
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Não baixa. No começo eu olhava toda hora. Depois parei, que ela parecia sem jeito."
+				}
+			]
+		},
+		{
+			"id": "q_areal_kash",
+			"label": "Recado de Areal, da Pluma.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0091_kash"
+				],
+				"knows": [
+					"areal_levo_recado"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"estrada",
+						"capital"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Pluma. ... Da porta de esteira azul? Fala. Não, espera. Eu sei o que é. É a água. O que é que ela quer?",
+					"next": [
+						"q_areal_kash_ela",
+						"q_areal_kash_lembra"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_kash_ela",
+			"label": "Ela não pediu nada.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0091_kash"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Não pede mesmo. A Sahara dizia: água paga é água vendida, quem vende bebe sozinho. Eu decorei e usei de desculpa.",
+					"effects": {
+						"learn": [
+							"areal_agua_paga"
+						]
+					},
+					"next": [
+						"q_areal_kash_diz"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_kash_lembra",
+			"label": "A bilha dela está cheia.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0091_kash"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Cheia ainda? ... Eu mandaria moeda, mas a Sahara dizia que água paga é água vendida. Quem vende bebe sozinho.",
+					"effects": {
+						"learn": [
+							"areal_agua_paga"
+						]
+					},
+					"next": [
+						"q_areal_kash_diz"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_kash_diz",
+			"label": "(dar o recado inteiro)",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0091_kash"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Então diz. O que eu faço?",
+					"next": [
+						"q_areal_kash_ultima",
+						"q_areal_kash_moedas",
+						"q_areal_kash_visita",
+						"q_areal_kash_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_kash_ultima",
+			"label": "Era a última água da casa.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0091_kash"
+				],
+				"knows": [
+					"areal_ultima_agua"
+				]
+			},
+			"priority": 95,
+			"replies": [
+				{
+					"text": "... Não. Ela tinha um cântaro atrás da porta. Ela disse. Ela disse que tinha.",
+					"next": [
+						"q_areal_kash_moedas",
+						"q_areal_kash_visita",
+						"q_areal_kash_espera"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_areal_kash_moedas",
+			"label": "Manda moedas pra ela comprar bilha.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0091_kash"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"capital"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Moeda eu tenho. Moeda é fácil. Toma, e diz que é... não diz nada. Ela vai saber o que é.",
+					"effects": {
+						"learn": [
+							"areal_entreguei_moedas"
+						],
+						"quest": {
+							"id": "comeco_areal",
+							"complete_obj": "moedas"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_areal_kash_visita",
+			"label": "Vem beber o que ela guardou.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0091_kash"
+				],
+				"quest_node": {
+					"comeco_areal": [
+						"capital"
+					]
+				}
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Vinte anos de estrada e são duas paradas de carroça. ... Vou. Não levo presente, que aí vira troco.",
+					"effects": {
+						"learn": [
+							"areal_entreguei_visita"
+						],
+						"quest": {
+							"id": "comeco_areal",
+							"complete_obj": "visita"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_areal_kash_espera",
+			"label": "Ainda não.",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0091_kash"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Não vou sair daqui. Já não saí até agora.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_areal_m_pluma",
+			"label": "Comprou as bilhas?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"world_flag": {
+					"comeco_areal_moedas": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Três, novas, sem um risco. Enchi todas. Bonito de ver."
+				}
+			]
+		},
+		{
+			"id": "q_areal_m_seca",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"world_flag": {
+					"comeco_areal_moedas": true
+				},
+				"flag_dias_min": {
+					"comeco_areal_moedas": 1
+				},
+				"not_asked": [
+					"q_areal_m_seca"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "A dele amanheceu seca. Passei o dedo por dentro e por fora. Não tem racha.",
+			"next": [
+				"q_areal_m_outra",
+				"q_areal_m_culpa"
+			]
+		},
+		{
+			"id": "q_areal_m_outra",
+			"label": "Enche de novo.",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Enchi. Está cheia. ... É só água agora."
+				}
+			]
+		},
+		{
+			"id": "q_areal_m_culpa",
+			"label": "Fui eu que trouxe a moeda.",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Você trouxe. Eu que peguei. Senta, bebe... Você ao menos aceita?"
+				}
+			]
+		},
+		{
+			"id": "q_areal_m_sahara",
+			"label": "E a Pluma?",
+			"requires": {
+				"npc_id": [
+					"areal_innkeeper_0002_sahara"
+				],
+				"world_flag": {
+					"comeco_areal_moedas": true
+				},
+				"flag_dias_min": {
+					"comeco_areal_moedas": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Ofereceu água pro Khet e ele disse que já tinha bebido. Não tinha. Agora é um potinho de cada lado da rua."
+				}
+			]
+		},
+		{
+			"id": "q_areal_m_raku",
+			"label": "Não vai beber com ela?",
+			"requires": {
+				"npc_id": [
+					"areal_farmer_0130_garr"
+				],
+				"world_flag": {
+					"comeco_areal_moedas": true
+				},
+				"flag_dias_min": {
+					"comeco_areal_moedas": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "E se ela cobrar? ... Ela disse que não cobra. Mas eu não sei o preço de não cobrar."
+				}
+			]
+		},
+		{
+			"id": "q_areal_m_rim",
+			"label": "Bom negócio?",
+			"requires": {
+				"npc_id": [
+					"areal_merchant_0005_rim"
+				],
+				"world_flag": {
+					"comeco_areal_moedas": true
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Vendi as três bilhas. Fiz abatimento e tudo. Por que é que eu não fiquei feliz?"
+				}
+			]
+		},
+		{
+			"id": "q_areal_v_veio",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				],
+				"world_flag": {
+					"comeco_areal_visita": true
+				},
+				"flag_dias_min": {
+					"comeco_areal_visita": 1
+				},
+				"not_asked": [
+					"q_areal_v_veio"
+				]
+			},
+			"priority": 97,
+			"opens": true,
+			"say": "Ele veio. Bebeu devagar, sentou o dia no chão e foi na carroça. Não deixou nem caroço.",
+			"next": [
+				"q_areal_v_valeu",
+				"q_areal_v_agora"
+			]
+		},
+		{
+			"id": "q_areal_v_valeu",
+			"label": "Valeu a pena?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Ele disse que estava fresca. ... Fresca. Vinte anos."
+				}
+			]
+		},
+		{
+			"id": "q_areal_v_agora",
+			"label": "E a sua sede?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0138_wyn"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "A mesma. Vou ali no Obru. A bilha está vazia e eu não me importo de olhar."
+				}
+			]
+		},
+		{
+			"id": "q_areal_v_obru",
+			"label": "Ela ainda vem?",
+			"requires": {
+				"npc_id": [
+					"areal_guard_0001_obru"
+				],
+				"world_flag": {
+					"comeco_areal_visita": true
+				},
+				"flag_dias_min": {
+					"comeco_areal_visita": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Todo dia. Agora pede dois goles. Diz que um é de conversa."
+				}
+			]
+		},
+		{
+			"id": "q_areal_v_noira",
+			"label": "Viu o visitante?",
+			"requires": {
+				"npc_id": [
+					"areal_villager_0029_lysa"
+				],
+				"world_flag": {
+					"comeco_areal_visita": true
+				},
+				"flag_dias_min": {
+					"comeco_areal_visita": 1
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Vi um mercador sentado no chão, calado, o dia todo. Fiquei esperando ele abrir a sacola. Nada."
+				}
+			]
+		},
+		{
+			"id": "q_areal_v_kash",
+			"label": "Como foi lá?",
+			"requires": {
+				"npc_id": [
+					"tharion_villager_0091_kash"
+				],
+				"world_flag": {
+					"comeco_areal_visita": true
+				},
+				"flag_dias_min": {
+					"comeco_areal_visita": 2
+				}
+			},
+			"priority": 90,
+			"replies": [
+				{
+					"text": "Tinha o mesmo gosto. Água não guarda gosto. ... Aquela guardou."
+				}
+			]
+		}
+	],
+	"nodes": {
+		"porta": {
+			"title": "Uma bilha rachada",
+			"text": "A Pluma está sem água em casa e tem uma bilha cheia na porta.",
+			"done_text": "Levei água do poço.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "bilha",
+						"place": "porta",
+						"label": "Olhar a bilha no sol",
+						"time": 1.0,
+						"when": {
+							"hour_min": 11,
+							"hour_max": 17
+						},
+						"think": "Sol a pino, e o barro está frio. A água bate na mesma marca escura de sempre. Nem um dedo a menos.",
+						"peca": "bilha_cheia",
+						"effects": {
+							"reveal": true,
+							"learn": [
+								"areal_bilha_cheia",
+								"areal_nao_baixa"
+							]
+						}
+					},
+					{
+						"id": "bilha_cedo",
+						"place": "porta",
+						"label": "Olhar a bilha coberta",
+						"time": 1.0,
+						"when": {
+							"hour_min": 5,
+							"hour_max": 10
+						},
+						"think": "Um pano lavado na boca. Ao lado, duas rachadas viradas de cabeça para baixo.",
+						"peca": "bilha_cheia",
+						"effects": {
+							"reveal": true,
+							"learn": "areal_bilha_cheia"
+						}
+					},
+					{
+						"id": "poco",
+						"place": "poco",
+						"label": "Encher a bilha rachada",
+						"time": 2.0,
+						"when": {
+							"knows": [
+								"areal_pluma_pede"
+							]
+						},
+						"think": "Encheu. A racha já começou a suar no meu braço. Melhor não parar no caminho.",
+						"peca": "bilha_rachada",
+						"effects": {
+							"reveal": true,
+							"learn": "areal_agua_levada"
+						}
+					},
+					{
+						"id": "trecho",
+						"place": "trecho",
+						"label": "Olhar o trecho sem sombra",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"areal_divida_kash"
+							]
+						},
+						"think": "Daqui não se vê poço nem telhado. Quem caísse aqui dependia de quem passasse com água. E de quanto a pessoa tinha.",
+						"effects": {
+							"reveal": true,
+							"learn": "areal_trecho"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "agua",
+					"type": "manual",
+					"optional": true,
+					"text": "Levei água para a Pluma",
+					"actor": "pluma"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_areal": [
+								"agua"
+							]
+						}
+					},
+					"to": "recado"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_areal": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"areal_agua_levada"
+						]
+					},
+					"text": "A rachada está cheia até onde deu. Levar antes que chegue vazia.",
+					"onde": [
+						{
+							"actor": "pluma"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "A velha tem água cheia na porta e não toca nela. O poço enche a outra, a rachada.",
+					"onde": [
+						{
+							"place": "poco"
+						}
+					]
+				}
+			]
+		},
+		"recado": {
+			"title": "Essa tem dono",
+			"text": "Água do poço dura um dia. O dono da bilha cheia mora em Tharion.",
+			"done_text": "Peguei o recado.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "bilha",
+						"place": "porta",
+						"label": "Olhar a bilha no sol",
+						"time": 1.0,
+						"when": {
+							"hour_min": 11,
+							"hour_max": 17
+						},
+						"think": "Sol a pino, e o barro está frio. A água bate na mesma marca escura de sempre. Nem um dedo a menos.",
+						"peca": "bilha_cheia",
+						"effects": {
+							"reveal": true,
+							"learn": [
+								"areal_bilha_cheia",
+								"areal_nao_baixa"
+							]
+						}
+					},
+					{
+						"id": "bilha_cedo",
+						"place": "porta",
+						"label": "Olhar a bilha coberta",
+						"time": 1.0,
+						"when": {
+							"hour_min": 5,
+							"hour_max": 10
+						},
+						"think": "Um pano lavado na boca. Ao lado, duas rachadas viradas de cabeça para baixo.",
+						"peca": "bilha_cheia",
+						"effects": {
+							"reveal": true,
+							"learn": "areal_bilha_cheia"
+						}
+					},
+					{
+						"id": "trecho",
+						"place": "trecho",
+						"label": "Olhar o trecho sem sombra",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"areal_divida_kash"
+							]
+						},
+						"think": "Daqui não se vê poço nem telhado. Quem caísse aqui dependia de quem passasse com água. E de quanto a pessoa tinha.",
+						"effects": {
+							"reveal": true,
+							"learn": "areal_trecho"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Peguei o recado",
+					"actor": "pluma"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_areal": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_areal": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Amanhã ela tem sede de novo. Perguntar do tal Kash.",
+					"onde": [
+						{
+							"actor": "pluma"
+						}
+					]
+				}
+			]
+		},
+		"longe": {
+			"title": "Sem o recado",
+			"text": "Cheguei a Tharion sem nada da Pluma para dizer.",
+			"done_text": "Peguei o recado.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "bilha",
+						"place": "porta",
+						"label": "Olhar a bilha no sol",
+						"time": 1.0,
+						"when": {
+							"hour_min": 11,
+							"hour_max": 17
+						},
+						"think": "Sol a pino, e o barro está frio. A água bate na mesma marca escura de sempre. Nem um dedo a menos.",
+						"peca": "bilha_cheia",
+						"effects": {
+							"reveal": true,
+							"learn": [
+								"areal_bilha_cheia",
+								"areal_nao_baixa"
+							]
+						}
+					},
+					{
+						"id": "bilha_cedo",
+						"place": "porta",
+						"label": "Olhar a bilha coberta",
+						"time": 1.0,
+						"when": {
+							"hour_min": 5,
+							"hour_max": 10
+						},
+						"think": "Um pano lavado na boca. Ao lado, duas rachadas viradas de cabeça para baixo.",
+						"peca": "bilha_cheia",
+						"effects": {
+							"reveal": true,
+							"learn": "areal_bilha_cheia"
+						}
+					},
+					{
+						"id": "trecho",
+						"place": "trecho",
+						"label": "Olhar o trecho sem sombra",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"areal_divida_kash"
+							]
+						},
+						"think": "Daqui não se vê poço nem telhado. Quem caísse aqui dependia de quem passasse com água. E de quanto a pessoa tinha.",
+						"effects": {
+							"reveal": true,
+							"learn": "areal_trecho"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Peguei o recado",
+					"actor": "pluma"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_areal": [
+								"pedido"
+							]
+						}
+					},
+					"to": "estrada"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "O Kash dela mora aqui, mas o que dizer ficou em Areal, com a Pluma.",
+					"onde": [
+						{
+							"actor": "pluma"
+						}
+					]
+				}
+			]
+		},
+		"estrada": {
+			"title": "Só um recado",
+			"text": "Levo o recado da Pluma para Kash da Mata, em Tharion.",
+			"done_text": "Cheguei a Tharion com o recado.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "trecho",
+						"place": "trecho",
+						"label": "Olhar o trecho sem sombra",
+						"time": 1.0,
+						"when": {
+							"knows": [
+								"areal_divida_kash"
+							]
+						},
+						"think": "Daqui não se vê poço nem telhado. Quem caísse aqui dependia de quem passasse com água. E de quanto a pessoa tinha.",
+						"effects": {
+							"reveal": true,
+							"learn": "areal_trecho"
+						}
+					},
+					{
+						"id": "bilha",
+						"place": "porta",
+						"label": "Olhar a bilha no sol",
+						"time": 1.0,
+						"when": {
+							"hour_min": 11,
+							"hour_max": 17
+						},
+						"think": "Sol a pino, e o barro está frio. A água bate na mesma marca escura de sempre. Nem um dedo a menos.",
+						"peca": "bilha_cheia",
+						"effects": {
+							"reveal": true,
+							"learn": [
+								"areal_bilha_cheia",
+								"areal_nao_baixa"
+							]
+						}
+					},
+					{
+						"id": "bilha_cedo",
+						"place": "porta",
+						"label": "Olhar a bilha coberta",
+						"time": 1.0,
+						"when": {
+							"hour_min": 5,
+							"hour_max": 10
+						},
+						"think": "Um pano lavado na boca. Ao lado, duas rachadas viradas de cabeça para baixo.",
+						"peca": "bilha_cheia",
+						"effects": {
+							"reveal": true,
+							"learn": "areal_bilha_cheia"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_areal": [
+								"chegou"
+							]
+						}
+					},
+					"to": "capital"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "A carroça sai às seis. O recado é curto, e cabe muita coisa dentro.",
+					"onde": [
+						{
+							"place": "capital"
+						}
+					]
+				}
+			]
+		},
+		"capital": {
+			"title": "Kash da Mata",
+			"text": "O dono da bilha é um velho cauri de Tharion.",
+			"done_text": "Dei o recado.",
+			"objectives": [
+				{
+					"id": "moedas",
+					"type": "manual",
+					"optional": true,
+					"text": "Pedi moedas",
+					"actor": "kash"
+				},
+				{
+					"id": "visita",
+					"type": "manual",
+					"optional": true,
+					"text": "Pedi a visita",
+					"actor": "kash"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_areal": [
+								"moedas"
+							]
+						}
+					},
+					"to": "fim_moedas"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_areal": [
+								"visita"
+							]
+						}
+					},
+					"to": "fim_visita"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"areal_agua_paga"
+						]
+					},
+					"text": "Moeda compra bilha nova. Em Areal, quem recebe por água bebe sozinho.",
+					"onde": [
+						{
+							"actor": "kash"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Kash da Mata, o velho. O guarda com o mesmo nome não é.",
+					"onde": [
+						{
+							"actor": "kash"
+						}
+					]
+				}
+			]
+		},
+		"fim_moedas": {
+			"end": "success",
+			"title": "Bilhas novas",
+			"text": "Trouxe moedas do Kash. A Pluma vai ter bilha para a seca.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_areal_moedas": true
+				}
+			}
+		},
+		"fim_visita": {
+			"end": "success",
+			"title": "Um dia sentado",
+			"text": "Pedi que ele viesse beber. Ele vem de carroça, sem nada na mão.",
+			"rewards": {
+				"xp": 20,
+				"money": 8,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_areal_visita": true
+				}
+			}
+		}
+	}
+}
