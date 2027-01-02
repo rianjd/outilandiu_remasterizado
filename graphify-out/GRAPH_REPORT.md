@@ -1,17 +1,17 @@
-# Graph Report - outilandiu  (2026-12-30)
+# Graph Report - outilandiu  (2027-01-01)
 
 ## Corpus Check
-- 2812 files · ~8,450,293 words
+- 2854 files · ~8,504,837 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 5465 file(s) not represented in the graph (top: .import 4837, .uid 242, .gd 220)
+- Unclassified: 5513 file(s) not represented in the graph (top: .import 4857, .uid 254, .gd 231)
 
 ## Summary
-- 6330 nodes · 13589 edges · 324 communities (265 shown, 59 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 1279 edges (avg confidence: 0.88)
+- 6556 nodes · 14042 edges · 343 communities (278 shown, 65 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 1328 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `88803c9c`
+- Built from commit: `5ac336b5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,8 +20,9 @@
 - CLAUDE.md
 - novo
 - re
-- _norm
-- ciclo
+- fx
+- salta
+- MEMORY.md
 - pack_vila.py
 - pack_ruas.py
 - OUTLANDIU_Biblia_do_Mundo_Volume_II.md
@@ -48,11 +49,11 @@
 - Ponto
 - OUTLANDIU_Biblia_do_Mundo_Volume_I copy.md
 - hd_art.py
-- lugares.py
+- gen_continent.py
 - monstros_gif.py
 - pack_grimorios.js
 - city_walls.py
-- _lerp
+- mul
 - Falas e textos novos, por nó
 - margot_poses2.py
 - amanda_gente.py
@@ -64,7 +65,7 @@
 - monstros.py
 - linha_nova.py
 - teaser.py
-- TODO
+- pecas_comecos.py
 - margot.py
 - animais_gif.py
 - tudo
@@ -88,7 +89,7 @@
 - Mina
 - eter_fx.py
 - pack_modelos.py
-- Capsule
+- TODO antigo (arquivado em 01/01/2027). A lista viva é o `TODO.md` da raiz; aqui ficam os detalhes das decisões.
 - Povo por povo
 - carroca_boi.py
 - Bicho
@@ -97,7 +98,7 @@
 - Sinopses das 11 missões iniciais (etapa 1, nada entrou no jogo)
 - acha
 - pack_interior.py
-- gen_continent.py
+- check_places.py
 - .material
 - monstros_prancha.py
 - Tela
@@ -109,14 +110,14 @@
 - mina_site.py
 - margot_anima.py
 - Criaturas e animais
-- Continent
-- json
+- main
+- random
 - glob
 - margot_previa.py
 - goblins.py
-- numpy
+- pecas_rubro_fundo_previa.py
 - arma_na_mao.py
-- queda_arvore.py
+- numpy
 - ciclo
 - sys
 - pecas_ravendell.py
@@ -126,27 +127,29 @@
 - Ficha: Areal, "Água para quem chega" (ação: SEGUIR o rastro no leito seco)
 - Goblin
 - json
-- math
+- _frames_for
 - Rig
 - pegada.py
-- grass_texture.py
+- agua_sobe.py
 - reframe.py
 - os
 - mortes_outros.py
-- cola
-- mortes_povos.py
+- fringe
 - mortes.py
+- subprocess
 - Itens, troca e forja (desenho aprovado em 28/12/2026)
 - POVOS E BICHOS: cada bicho sente cada povo de um jeito (usuário, 2026-12-25)
 - is_
-- ._walled_town
+- ._walled_origin
 - main
 - ref_human.py
 - pecas_cova.py
 - criaturas.py
-- fairy
+- mage
 - mina_eter_previa.py
-- campos
+- risco
+- .fogo
+- sorte
 - TECLAS E ATAQUE ESPECIAL DE CADA POVO (separado de TAREFA_GOLPES.md em 24/12, com o OK do usuário)
 - margot_anima3_previa.py
 - Animação: o que faz a nossa ser boa
@@ -167,17 +170,17 @@
 - Conversas
 - Passagem para a outra sessão do Claude (23/12/2026)
 - xicara
-- scipy
+- hold_arm.py
 - rampa
 - TEASER do jogo (usuário, 22/12): rápido e barato
 - chibi.py
 - Criaturas, 3a rodada (só prévia; nada entra no jogo antes do OK do usuário)
 - Ficha: Ravendell, "Pedra em branco" (ação: DAR NOME a um morto)
-- .pecas
-- mortes_outros.py
+- .write
+- draw_house_front
 - amanda_dentro_previa.py
 - Missão dúvida piloto: o sapo, o rio que brilha, a água acesa
-- Especial de cada povo (tecla E)
+- corvo_previa.py
 - rocha.py
 - margot_folhas.py
 - DRACO: rework para combinar com os outros povos (só prévia; nada no jogo antes do OK)
@@ -196,13 +199,13 @@
 - Prompt para a IA de falas: conversas que evoluem
 - As 8 mecânicas que faltavam nos 100 pontos
 - .mobilia
-- casa_morna
+- place
 - ÍCONES DO GOLPE ESPECIAL (usuário, 2026-12-25)
 - chibify.py
 - Desempenho: picos de quadro (28/12)
 - COMBATE: empurrão, vida e dano (usuário, 2026-12-28)
 - nome
-- portao
+- face_mask
 - ANIMAIS COMUNS: o desenho dos 8, onde nascem, em grupo, e quem foge de quem (usuário, 2026-12-25)
 - Teaser: passo a passo para refazer ou ajustar
 - trouxa
@@ -212,8 +215,8 @@
 - Direção leve, parte 1: pensamento no diário (branch `direcao`)
 - mortes_anao.py
 - "Pedra em branco", missão refeita (para aprovar) — DESLIGADA, a atual segue no jogo
-- pecas_rubro_fundo_previa.py
-- Caido
+- pecas_comecos_previa.py
+- lago_gente.py
 - forest.py
 - degrau_pedra
 - flora.py
@@ -227,9 +230,9 @@
 - Mapa
 - Regras comuns dos agentes (Outilandiu, Godot 4.6.3)
 - 6 favores de Brasa (APROVADOS pelo usuário em 29/12)
-- sibilante
+- torno
 - 8. Falas
-- Grande
+- gen_npcs.py
 - Revisão de colisão e ordem de desenho (dezembro de 2026)
 - Favores e checklists (branch `favores`): mecânica pronta, textos por escrever
 - arma_na_mao.py
@@ -241,27 +244,27 @@
 - A abertura na capital: a mina do lago (APROVADA pelo usuário em 29/12)
 - analisa
 - TAREFA_BORRAO.md
-- Amanda: código, partes 1 e 2 (branch amanda_codigo). Missão LIGADA no projeto em 29/12 para o usuário testar a primeira metade.
+- drops
 - ÍNDICE DO CÓDIGO DO JOGO (usuário, 2026-12-28)
 - Feio
 - QUALIDADE DOS ITENS, TROCA E FORJA (usuário, 2026-12-28)
 - folha
-- remo
+- eye_anchors.py
 - pedra_fluxo.py
 - area_segura.md
 - Mina de Brasa ensina o Éter (historia, 28/12): para aprovar
 - Quem participou lembra que participou (28/12, branch `guarda`)
-- Para o chat novo (30/12, PC do trabalho)
+- Para o chat novo (01/01/2027, PC do trabalho)
 - amanda_dentro.py
 - MISSÕES: uma inicial em cada nascimento, e ligar as que estão desligadas
 - Corpo
-- place
+- 4. Enredo (mínimo de 15 minutos), no formato novo: docs/prompts/ia_formato_v3.md
 - town_styles.py
 - Cova de Ravendell, código, partes 1 e 2 (branch cova_jogo)
 - Os 10 consertos que mais melhoram o jogo
 - Fama: crime só pesa na vila onde foi (28/12, branch `fama`)
 - Regras de arte (obrigatórias)
-- claw_sweep
+- pecas_rubro_fundo.py
 - brilho
 - Tarefa: quem participou lembra que participou (codigo, 28/12)
 - Missão da Amanda (`casa_amanda`): parte 1 feita
@@ -275,23 +278,24 @@
 - codigo_mina_eter.md
 - TAREFA_AMANDA_ARTE_2.md
 - build_sprites.py
-- fringe
+- hay_pile
 - mina_fora.py
 - mv_battler
-- exporta
+- 2. O que escrever
+- opaque_bbox
 - conversa_missao.md
 - .pinta
-- plants
+- shops.py
 - "A casa no meio do campo" (`casa_amanda`), ficha inteira em dados (branch amanda_dados2)
 - Amanda em Pedrafria: confiança por favores (30/12, branch `pedrafria`)
-- Relações entre povos: o que acontece no jogo
-- Elipse
+- ouve
+- pele
 - T
-- chao
+- DROPS LÓGICOS EM TUDO NO JOGO (usuário, 2026-12-25)
 - itens_1.md
 - Forte Rubro "Visita come primeiro" no jogo (branch `rubro_jogo`, 29/12)
 - Rotinas de morador: acabar com o amontoado na praça (código e dados)
-- copy
+- deoutline
 - Continuidade dos moradores: ninguém surge na tela (código)
 - ÉTER E CAOS no lugar de "Fluxo" (usuário, 2026-12-28)
 - fonte
@@ -299,36 +303,54 @@
 - Amanda, parte de Pedrafria: confiança por favores (história, depois código)
 - _fatias
 - varre
-- Favores e checklists
-- solido
+- relacoes.py
+- MONSTROS: umas 20 espécies, sem contar as subespécies (usuário, 24/12)
 - carroca_boi.md
-- Itens, etapa 2: tabela, preço, o que cada banca conhece e telinha de escolha (branch `itens_2`)
+- hand_anchors.py
 - CARROCA.md
 - pois.py
 - fx_overlay
 - Spot
 - pontos.py
 - Mina do lago (branch `capital`): missão principal, DESLIGADA
-- Arte da mina do lago (30/12, branch `capital`): lugar e pessoas APROVADOS; por dentro ESPERA O OK; nada ligado no jogo
+- .mobilia
 - confere
-- brasa
-- brasas
+- Continuidade dos moradores
+- Continent
+- ruido
 - hand_check.py
-- build_ambient_classes.py
-- ._dress
-- houses.py
-- kind
+- colorsys
+- .objects
+- fx_overlay
+- .menir
 - deoutline.py
-- pack_doors.py
-- fumaca
+- Começos, lote 1: Nerath, Maré, Brisa e Ravendell (proposta, 01/01; nada no jogo)
 - monstros_lote3.py
-- Noise
-- FADA DE NATUREZA: gerar as folhas (cor B aprovada pelo usuário em 25/12)
-- fio
+- Começo de Nerath: "A batida que não soou" (escrito em 01/01/2027, não testado no jogo)
+- Começo de Ravendell: "Um corvo a menos" (escrito em 01/01/2027, não testado no jogo)
+- Tarefa (codigo): toda missão inicial tem quem a comente antes de começar
 - map_open_sides
-- map_ground_tiles
+- camera_prova.py
 - TAREFA_MINA_ETER.md
 - TAREFA_MINA_LAGO_CODIGO.md
+- copy
+- icon
+- Carroça de boi, arte (branch `carroca_arte`, a partir de `carroca`)
+- Começos Maré e Brisa ligados (01/01, branch peixe)
+- "O peixe do morro" ligado no jogo (01/01, branch peixe)
+- over
+- manta
+- Brasa em jogo: "O peixe do morro" (01/01) — aprovada e escrita
+- Tarefa (codigo): portas, passagens e pés de peça por cima do jogador; mina aberta da vida passada
+- desenha
+- .v
+- Continuidade dos moradores (branch `continuidade`)
+- Os começos com motivo próprio (historia)
+- Carroça das 18h (branch `carroca`)
+- resumos/comecos_lote1.md
+- mapa_marcas.md
+- TAREFA_GUILDA.md
+- TAREFA_MAPA_MARCAS.md
 
 ## God Nodes (most connected - your core abstractions)
 1. `add()` - 139 edges
@@ -338,17 +360,17 @@
 5. `_lerp()` - 63 edges
 6. `Continent` - 60 edges
 7. `codigo()` - 59 edges
-8. `swing()` - 50 edges
-9. `ruido()` - 44 edges
+8. `ruido()` - 52 edges
+9. `swing()` - 50 edges
 10. `cab()` - 41 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `9. Lugares` --references--> `campos()`  [INFERRED]
+  docs/agentes/missoes/ficha_amanda.md → tools/check_dados.py
+- `7. Objetivos novos` --references--> `cond()`  [INFERRED]
+  docs/prompts/ia_formato_v3.md → tools/check_dados.py
 - `4. O que refazer agora em sombras_mina` --references--> `cond()`  [INFERRED]
   docs/prompts/ia_missao_implicita.md → tools/check_dados.py
-- `Itens, etapa 2: tabela, preço, o que cada banca conhece e telinha de escolha (branch `itens_2`)` --references--> `variacoes()`  [INFERRED]
-  docs/agentes/resumos/itens_2.md → tools/check_dados.py
-- `Teste` --references--> `drops()`  [INFERRED]
-  docs/agentes/resumos/amanda_codigo.md → tools/check_dados.py
 - `Não separou / problemas` --references--> `cita()`  [INFERRED]
   docs/agentes/resumos/testes.md → tools/check_dialogos.py
 - `Fazer` --references--> `fluxo()`  [INFERRED]
@@ -357,35 +379,35 @@
 ## Import Cycles
 - None detected.
 
-## Communities (324 total, 59 thin omitted)
+## Communities (343 total, 65 thin omitted)
 
 ### Community 0 - "Mapeamento Phaser → Godot 4"
 Cohesion: 0.40
 Nodes (4): Diferenças principais por sistema, Estrutura de pastas no Godot, Fluxo de cenas, Mapeamento Phaser → Godot 4
 
 ### Community 2 - "novo"
-Cohesion: 0.08
-Nodes (33): Carroça das 18h (branch `carroca`), cama(), agua(), agua_sombra(), balcao(), banca(), bebedouro(), bigorna() (+25 more)
+Cohesion: 0.06
+Nodes (50): agua(), agua_sombra(), anjo(), arco(), balcao(), banca(), bebedouro(), bigorna() (+42 more)
 
 ### Community 3 - "re"
-Cohesion: 0.07
-Nodes (30): Éter e Caos no lugar de "Fluxo" (historia, 2026-12-28), acha(), capitulos(), chave_repetida(), par(), cita(), _cita_re(), dados() (+22 more)
-
-### Community 4 - "_norm"
-Cohesion: 0.04
-Nodes (43): axe_head(), cast_glow(), fn(), claw_marks(), _clear_head(), coroa(), dig_fx(), fx() (+35 more)
-
-### Community 5 - "ciclo"
 Cohesion: 0.11
-Nodes (27): anda4(), apoia(), ave_anda(), cabra_(), ergue(), coelho_(), corre(), deita() (+19 more)
+Nodes (24): Éter e Caos no lugar de "Fluxo" (historia, 2026-12-28), acha(), capitulos(), chave_repetida(), par(), cita(), _cita_re(), dados() (+16 more)
+
+### Community 4 - "fx"
+Cohesion: 0.10
+Nodes (15): cast_glow(), fn(), coroa(), dig_fx(), fx(), fairy_glow(), fx(), at() (+7 more)
+
+### Community 5 - "salta"
+Cohesion: 0.67
+Nodes (3): salta(), pe_(), q()
 
 ### Community 7 - "pack_vila.py"
 Cohesion: 0.08
-Nodes (38): abobora(), altar(), anjo(), arco(), aro(), arvore_santuario(), balde(), braseiro() (+30 more)
+Nodes (28): altar(), aro(), arvore_santuario(), balde(), braseiro(), caixote(), cilindro(), corta() (+20 more)
 
 ### Community 8 - "pack_ruas.py"
-Cohesion: 0.06
-Nodes (30): night_overlay(), chao_bioma(), cobre(), contrato(), enterra(), escamas(), folha_piso(), folha_rua() (+22 more)
+Cohesion: 0.15
+Nodes (12): chao_bioma(), contrato(), folha_piso(), folha_rua(), main(), objeto(), pedras(), _perto() (+4 more)
 
 ### Community 9 - "OUTLANDIU_Biblia_do_Mundo_Volume_II.md"
 Cohesion: 0.10
@@ -400,8 +422,8 @@ Cohesion: 0.10
 Nodes (19): A líder, A primeira conversa depois que a cova fecha (a pessoa fala antes), A primeira conversa depois que a cova fecha (a pessoa fala antes), A primeira conversa depois que a cova fecha (a pessoa fala antes), A xícara, Ashel, Com o braço torcido, Cova de Ravendell: conversas e a xícara (+11 more)
 
 ### Community 12 - "fn"
-Cohesion: 0.04
-Nodes (33): bochecha(), capa_cabeca(), fn(), cauda_bicho(), fn(), draco_asas(), fn(), draco_chifres() (+25 more)
+Cohesion: 0.03
+Nodes (46): 6. Olhos e barba (todas as espécies com `flat`), beard(), bicho(), fn(), bochecha(), capa_cabeca(), fn(), cauda_bicho() (+38 more)
 
 ### Community 13 - "anim_check.py"
 Cohesion: 0.08
@@ -412,12 +434,12 @@ Cohesion: 0.10
 Nodes (22): arvore(), monta(), balanco(), folhas(), gente(), monta(), Hoje, lenhador() (+14 more)
 
 ### Community 16 - "pack_houses.py"
-Cohesion: 0.10
-Nodes (18): brick_tex(), Canvas, draw_back_slope(), draw_barrel(), draw_bench(), draw_compound(), draw_cross_roof(), draw_door() (+10 more)
+Cohesion: 0.11
+Nodes (14): brick_tex(), draw_back_slope(), draw_compound(), draw_cross_roof(), draw_door(), draw_front_cached(), draw_gable(), draw_hip_roof() (+6 more)
 
 ### Community 17 - "tharion.py"
 Cohesion: 0.07
-Nodes (27): at(), box(), _chains(), check(), _clean_roof(), draw(), _fatias(), _garden() (+19 more)
+Nodes (28): at(), box(), _chains(), check(), _clean_roof(), draw(), _fatias(), _garden() (+20 more)
 
 ### Community 19 - "Novas raças / povos (candidatos canônicos)"
 Cohesion: 0.11
@@ -425,7 +447,7 @@ Nodes (17): 10. Aurinos (tocados pelo Éter luminoso), 1. Umbralis (marcados pel
 
 ### Community 20 - "estilos.py"
 Cohesion: 0.04
-Nodes (111): add(), antlers(), aro(), bat_ears(), ear(), cab(), cacos(), cara_urso() (+103 more)
+Nodes (105): add(), aljava(), antlers(), aro(), bark_shoulders(), bat_ears(), ear(), cab() (+97 more)
 
 ### Community 21 - "indice_codigo.py"
 Cohesion: 0.20
@@ -440,20 +462,20 @@ Cohesion: 0.07
 Nodes (23): abre(), asa(), cabeca_frente(), cabeca_lado(), chifre(), crista(), curva(), de_lado() (+15 more)
 
 ### Community 24 - "margot_anima3.py"
-Cohesion: 0.09
-Nodes (29): Segunda leva de animação (29/12, APROVADA; as duas correções pedidas estão feitas; nada no jogo), apara(), ar(), batida(), chao(), corpo(), mancha(), corrente() (+21 more)
+Cohesion: 0.07
+Nodes (36): Segunda leva de animação (29/12, APROVADA; as duas correções pedidas estão feitas; nada no jogo), A afeição, As falas por espécie, As oito mecânicas, Guarda, O que cada mecânica grava, Os cem pontos, Relações entre povos: o que acontece no jogo (+28 more)
 
 ### Community 25 - "biome_textures.py"
-Cohesion: 0.08
-Nodes (50): rng(), ash(), floco(), blades(), cursed(), darkwood(), desert(), dot() (+42 more)
+Cohesion: 0.07
+Nodes (59): Consertos no caminho, Falta / limites, Forte Rubro, "Visita come primeiro" (NO JOGO na cópia `forte_rubro`, branch rubro_jogo, 28/12), Não reler, Pronto, Testes, O Fluxo (descoberta progressiva), conta() (+51 more)
 
 ### Community 26 - "pack_farm.py"
-Cohesion: 0.15
-Nodes (17): edge(), fence_h(), fence_v(), gate(), lone_post(), loose_hay(), main(), plank() (+9 more)
+Cohesion: 0.11
+Nodes (23): edge(), fence_h(), fence_v(), gate(), hay(), lone_post(), loose_hay(), main() (+15 more)
 
 ### Community 27 - "margot_tracos.py"
 Cohesion: 0.09
-Nodes (27): Segundo lote de poses (29/12, esperando o OK; nada animado, nada no jogo), asa_recolhida(), cabeca_frente(), cabeca_lado(), chifre(), cresce(), dormindo(), esp() (+19 more)
+Nodes (26): Segundo lote de poses (29/12, esperando o OK; nada animado, nada no jogo), asa_recolhida(), cabeca_frente(), cabeca_lado(), chifre(), dormindo(), esp(), gira() (+18 more)
 
 ### Community 29 - "Prompt para a IA de falas: reputação, crime e denúncia"
 Cohesion: 0.25
@@ -467,25 +489,25 @@ Nodes (14): 10. Pendências para desenvolvimento, 1. Conceito do Mundo, 2. A Ori
 Cohesion: 0.60
 Nodes (3): _fill(), paint(), _snow()
 
-### Community 33 - "lugares.py"
-Cohesion: 0.18
-Nodes (7): sprite_span(), _caixas(), da_rua(), _espalha(), grava(), reservado(), tharion()
+### Community 33 - "gen_continent.py"
+Cohesion: 0.08
+Nodes (13): fits(), enlarge(), fbm(), house_sheet(), house_size(), house_tiles(), sprite_span(), value_noise() (+5 more)
 
 ### Community 34 - "monstros_gif.py"
-Cohesion: 0.07
-Nodes (24): suave(), Bicho, Cena, chao2(), clareia(), cor(), entre(), faz() (+16 more)
+Cohesion: 0.08
+Nodes (23): Bicho, Cena, chao2(), clareia(), cor(), entre(), faz(), fonte() (+15 more)
 
 ### Community 35 - "pack_grimorios.js"
 Cohesion: 0.07
-Nodes (27): book, bush, COVER, COVER_ALL, ELS, fi, GEM, grassSheet (+19 more)
+Nodes (20): book, bush, COVER, COVER_ALL, ELS, fi, GEM, grassSheet (+12 more)
 
 ### Community 36 - "city_walls.py"
 Cohesion: 0.06
 Nodes (24): _alcapao(), _arco(), _casa(), _cola(), _desenha(), _fill_holes(), _folha(), franja() (+16 more)
 
-### Community 37 - "_lerp"
+### Community 37 - "mul"
 Cohesion: 0.06
-Nodes (30): beast_ears(), bird_head(), bird_legs(), bird_tail(), brasa_cabeca(), casco_partido(), chapas(), chifres_osso() (+22 more)
+Nodes (52): 1. Sem contorno, cores do pack e penteado, axe_head(), fn(), brasa_cabeca(), casco_partido(), cerdas(), chapas(), chapeu_torto() (+44 more)
 
 ### Community 38 - "Falas e textos novos, por nó"
 Cohesion: 0.06
@@ -497,15 +519,15 @@ Nodes (23): jogo(), asa(), asa_caida(), cabeca(), cauda(), curta(), chama(), cor
 
 ### Community 40 - "amanda_gente.py"
 Cohesion: 0.09
-Nodes (21): Gente: Amanda, Orla, Teo e Nive (29/12): ESPERA O OK DO USUÁRIO, nada ligado no jogo, Não deu certo, Ajoelha, broto(), caixa(), chora(), dedos(), faz_ajoelha() (+13 more)
+Nodes (22): Gente: Amanda, Orla, Teo e Nive (29/12): ESPERA O OK DO USUÁRIO, nada ligado no jogo, Não deu certo, Para `codigo`, Ajoelha, broto(), caixa(), chora(), dedos() (+14 more)
 
 ### Community 42 - "Falas entre NPCs (`npc_chat`)"
 Cohesion: 0.29
 Nodes (6): Arquivo, Campos, Conversa de missão, Estilo, Falas entre NPCs (`npc_chat`), O que escrever (mínimo de 120 trocas)
 
 ### Community 43 - "same_hand.py"
-Cohesion: 0.06
-Nodes (31): _hand(), main(), rows_for(), _visible(), build_body(), build_items(), _cell(), main() (+23 more)
+Cohesion: 0.11
+Nodes (15): backward(), bodies(), crossing(), _custo(), _dir_of(), _head_mask(), _item(), items() (+7 more)
 
 ### Community 44 - "ruinas.py"
 Cohesion: 0.13
@@ -516,8 +538,8 @@ Cohesion: 0.07
 Nodes (21): Arte da Amanda, parte 1 (casa e campo): feita, na branch `amanda`, Falta, Não deu certo, Não deu certo, Para `codigo`, Parte 3: Casa Morna, corredor de gelo e porão (29/12): APROVADO, falta ligar no jogo, barril(), caminho() (+13 more)
 
 ### Community 46 - "monstros.py"
-Cohesion: 0.07
-Nodes (39): pernas(), ik3(), aranha(), asa_grifo(), besouro(), cabra(), caranguejo(), coelho() (+31 more)
+Cohesion: 0.06
+Nodes (40): ik3(), aranha(), asa_grifo(), besouro(), cabra(), caranguejo(), coelho(), escorpiao() (+32 more)
 
 ### Community 47 - "linha_nova.py"
 Cohesion: 0.13
@@ -527,13 +549,13 @@ Nodes (10): INTERIORES POR TIPO DE CASA (usuário, 23/12: "ajustar interiores pa
 Cohesion: 0.20
 Nodes (8): abre_godot(), confere_listas(), folha(), grava(), lugares(), monta(), passo(), tomadas()
 
-### Community 49 - "TODO"
+### Community 49 - "pecas_comecos.py"
 Cohesion: 0.06
-Nodes (32): 2026-12-18 (tarde), Animações (2026-12-23), Anotado pelo usuário jogando (25/12/2026), ainda não consertado, Armas, armaduras e ataque especial por espécie (usuário, 2026-12-23), Casais, famílias e amigos (usuário, 2026-12-22), Conteúdo baixado (assets_src/) — 2026-12-16, Conversas, parte 1 (2026-12-22), Conversas (usuário, 2026-12-22) (+24 more)
+Nodes (39): asa(), raiz(), bigorna(), casa(), cesto(), contato(), encosta(), madeira_queimada() (+31 more)
 
 ### Community 50 - "margot.py"
-Cohesion: 0.13
-Nodes (14): anel(), argola(), asa_fechada(), brasa(), cabeca(), deitada(), elos(), erguida() (+6 more)
+Cohesion: 0.08
+Nodes (19): ergue(), anel(), argola(), asa_fechada(), brasa(), cabeca(), deitada(), elos() (+11 more)
 
 ### Community 51 - "animais_gif.py"
 Cohesion: 0.12
@@ -544,24 +566,24 @@ Cohesion: 0.25
 Nodes (6): Entregar, Não mudar, O que fazer, TESTES RÁPIDOS (usuário, 2026-12-28), sincroniza(), tudo()
 
 ### Community 53 - "folha_feranos"
-Cohesion: 0.08
-Nodes (20): boneco(), cena(), desenha(), estilos_de(), ferano(), folha(), folha_feranos(), _folha_jogo() (+12 more)
+Cohesion: 0.09
+Nodes (18): boneco(), cena(), estilos_de(), ferano(), folha(), folha_feranos(), _folha_jogo(), rotulo() (+10 more)
 
 ### Community 55 - "Testes rápidos (28/12) — cópia `testes`, sem commit"
 Cohesion: 0.29
 Nodes (6): Não precisa ler, Não separou / problemas, Números (esta máquina, Smoke por parte, 1 rodada cada), Pendências (cortadas por pedido), Pronto, Testes rápidos (28/12) — cópia `testes`, sem commit
 
 ### Community 56 - "animais.py"
-Cohesion: 0.12
-Nodes (21): asa(), cabra(), coelho(), dobra(), fechado(), galinha(), grava(), inteiro() (+13 more)
+Cohesion: 0.11
+Nodes (23): asa(), cabra(), coelho(), dobra(), fechado(), galinha(), grava(), inteiro() (+15 more)
 
 ### Community 57 - "humano_molde.py"
 Cohesion: 0.27
 Nodes (4): extract(), paint(), region(), views()
 
 ### Community 58 - "mapa_simbolos.py"
-Cohesion: 0.19
-Nodes (16): arvore(), brejo(), cacto(), casa(), cidade(), copa(), duna(), montanha() (+8 more)
+Cohesion: 0.14
+Nodes (20): No save, O que grava, Portões de cidade (`data/world/portoes.json`, `scripts/world/Portao.gd`), Regras, arvore(), brejo(), cacto(), casa() (+12 more)
 
 ### Community 59 - "pecas_amanda.py"
 Cohesion: 0.11
@@ -572,28 +594,28 @@ Cohesion: 0.25
 Nodes (7): 1. A regra de ouro: o jogador descobre, o jogo não manda, 2. O que o jogo sabe fazer (use à vontade), 3. Estrutura de uma missão densa (15 a 30 minutos), 4. Modelo para preencher, 5. Dicas para ficar denso, e não chato, 6. Exemplo pronto, Guia para inventar missões densas
 
 ### Community 61 - "restyle.py"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (23): cool_snow(), dirt_sand(), from_lch(), from_oklab(), _gam(), grade(), grass_object_tiles(), ground_palette() (+15 more)
 
 ### Community 62 - "math"
-Cohesion: 0.06
-Nodes (30): chunks(), main(), load(), save(), disco(), pastos(), rua(), apara() (+22 more)
+Cohesion: 0.05
+Nodes (34): Arte de Forte Rubro (28/12): aprovada pelo usuário; tigela refeita, Favores e checklists, Marcas "?" e "!" (`scripts/ui/Marcas.gd`, `data/ui/marcas.json`), Primeira chegada e quem vem de longe, Ritmo, chunks(), main(), load() (+26 more)
 
 ### Community 63 - "minotauro"
-Cohesion: 0.08
-Nodes (18): walk(), Boneco, peito(), minotauro(), cabeca(), chifre(), fios(), juba() (+10 more)
+Cohesion: 0.09
+Nodes (17): walk(), Boneco, peito(), minotauro(), cabeca(), chifre(), fios(), juba() (+9 more)
 
 ### Community 64 - "ogro.py"
 Cohesion: 0.13
 Nodes (15): chave(), dano(), golpe(), k(), golpe_no_eixo(), k(), Ogro, passo() (+7 more)
 
 ### Community 65 - "draco"
-Cohesion: 0.04
-Nodes (27): 13. No jogo (2026-12-17), boca_dente(), cabeca_metal(), crista_ferro(), draco(), draco_boca(), draco_curvo(), draco_dorso() (+19 more)
+Cohesion: 0.07
+Nodes (15): 13. No jogo (2026-12-17), draco(), draco_boca(), draco_curvo(), draco_dorso(), draco_focinho(), draco_garras(), draco_olhos() (+7 more)
 
 ### Community 68 - "ruido"
 Cohesion: 0.05
-Nodes (32): aguas(), basalto(), cobertura(), espigao(), grava(), hera(), material(), monolito() (+24 more)
+Nodes (28): brasao(), brota(), cobertura(), coroa(), engrenagem(), _escama(), escurece(), estandarte() (+20 more)
 
 ### Community 70 - "Memória e mundo vivo: análise (parte 1, 22/12)"
 Cohesion: 0.15
@@ -609,11 +631,11 @@ Nodes (12): cena(), chao(), clarao(), fio(), grade(), grava(), morcego(), pinga(
 
 ### Community 73 - "pack_modelos.py"
 Cohesion: 0.04
-Nodes (30): acende(), aneis(), asa(), bloco(), _casca(), casco(), chapa(), _cobra() (+22 more)
+Nodes (40): acende(), _casca(), _cobra(), cola(), _copa(), _cortina(), degraus(), deque() (+32 more)
 
-### Community 74 - "Capsule"
-Cohesion: 0.10
-Nodes (11): build_spells(), arrow(), Dots, item_icon(), C(), Poly, render(), Shape (+3 more)
+### Community 74 - "TODO antigo (arquivado em 01/01/2027). A lista viva é o `TODO.md` da raiz; aqui ficam os detalhes das decisões."
+Cohesion: 0.06
+Nodes (33): 2026-12-18 (tarde), Animações (2026-12-23), Anotado pelo usuário jogando (25/12/2026), ainda não consertado, Armas, armaduras e ataque especial por espécie (usuário, 2026-12-23), Casais, famílias e amigos (usuário, 2026-12-22), Conteúdo baixado (assets_src/) — 2026-12-16, Conversas, parte 1 (2026-12-22), Conversas (usuário, 2026-12-22) (+25 more)
 
 ### Community 75 - "Povo por povo"
 Cohesion: 0.07
@@ -623,9 +645,13 @@ Nodes (29): Anões (Nerath), Aurinos (Tharion), Brennans (na estrada), Cauris (A
 Cohesion: 0.14
 Nodes (14): bicho(), boi(), chao(), folha(), grava(), lado(), parado(), passo() (+6 more)
 
+### Community 77 - "Bicho"
+Cohesion: 0.05
+Nodes (3): Grande, voando(), Bicho
+
 ### Community 78 - "minotauro.py"
-Cohesion: 0.17
-Nodes (14): Armado, pose_hurt(), pose_idle(), chave(), dano(), golpe(), k(), golpe_no_eixo() (+6 more)
+Cohesion: 0.21
+Nodes (13): pose_hurt(), pose_idle(), chave(), dano(), golpe(), k(), golpe_no_eixo(), k() (+5 more)
 
 ### Community 79 - "estilos_grava.py"
 Cohesion: 0.07
@@ -636,16 +662,16 @@ Cohesion: 0.12
 Nodes (15): 10. Forte Rubro: "Visita come primeiro" (ação: POR À MESA e sustentar o hóspede), 11. Vale da Lua: "Batida no portão" (ação: ESCONDER um forasteiro até amanhecer), 1. Nerath: "Dois verões" (ação: MEDIR a obra), 2. Velmora: "Ensaio geral" (ação: ENCENAR um truque escondido), 3. Maré: "Os remos" (ação: CONSTRUIR um barco de rio, na surdina), 4. Porto do Sal: "O lugar vago" (ação: NEGOCIAR indo e vindo), 5. Areal: "Água para quem chega" (ação: SEGUIR o rastro no leito seco), 6. Brisa: "Pegadas curtas" (ação: DESARMAR armadilhas) (+7 more)
 
 ### Community 81 - "acha"
-Cohesion: 0.16
-Nodes (21): 7. Objetivos novos, acha(), casas(), condicoes(), anda(), cond(), cores(), drops() (+13 more)
+Cohesion: 0.10
+Nodes (29): Objetos do chão ligados no jogo (28/12), branch `objetos_chao`, Itens, etapa 2: tabela, preço, o que cada banca conhece e telinha de escolha (branch `itens_2`), acha(), campos(), anda(), casas(), chao(), anda() (+21 more)
 
 ### Community 82 - "pack_interior.py"
-Cohesion: 0.06
-Nodes (43): Como ficou, apaga(), aperta(), arma(), balcao(), banco(), bancos(), barril() (+35 more)
+Cohesion: 0.05
+Nodes (49): Como ficou, apaga(), aperta(), arma(), balcao(), banco(), bancos(), barril() (+41 more)
 
-### Community 83 - "gen_continent.py"
-Cohesion: 0.10
-Nodes (8): check(), houses(), main(), stubs(), table(), enlarge(), _miolo(), value_noise()
+### Community 83 - "check_places.py"
+Cohesion: 0.27
+Nodes (5): check(), houses(), main(), stubs(), table()
 
 ### Community 85 - "monstros_prancha.py"
 Cohesion: 0.22
@@ -653,27 +679,27 @@ Nodes (14): chao(), cola(), duplas(), faixa(), fila(), fonte(), letreiro(), par(
 
 ### Community 86 - "Tela"
 Cohesion: 0.08
-Nodes (8): Falta, depois do OK, Margot, a dragoa da Amanda (arte, parte 2), Não deu certo, Para `codigo` (depois do OK), Sem uso (não apagado), rumo_parado(), curva(), Tela
+Nodes (9): Falta, depois do OK, Margot, a dragoa da Amanda (arte, parte 2), Não deu certo, Para `codigo` (depois do OK), Sem uso (não apagado), rumo_parado(), cresce(), curva() (+1 more)
 
 ### Community 87 - "trave"
-Cohesion: 0.13
-Nodes (7): g(), f(), f(), f(), f(), f(), trave()
+Cohesion: 0.19
+Nodes (5): f(), f(), f(), f(), trave()
 
 ### Community 88 - "monstros_fx.py"
-Cohesion: 0.13
-Nodes (10): amarra(), casulo(), cristal(), ferroada(), marca_raio(), raiz_curta(), raizes(), runa_chao() (+2 more)
+Cohesion: 0.08
+Nodes (18): Ligar o lote 2 no jogo (`codigo`), na cópia `personagens`, amarra(), brasa(), casulo(), cristal(), fatuo(), fatuo_estoura(), ferroada() (+10 more)
 
 ### Community 89 - "Lago"
 Cohesion: 0.06
 Nodes (13): _livre(), at(), cena(), coroa(), exporta(), grava_laje(), ilumina(), Lago (+5 more)
 
 ### Community 91 - "Planta"
-Cohesion: 0.06
-Nodes (3): Planta, ramo(), cor()
+Cohesion: 0.05
+Nodes (4): e_folha(), Planta, ramo(), cor()
 
 ### Community 92 - "mina_site.py"
-Cohesion: 0.15
-Nodes (14): build_site(), build_stain(), comps(), depth_px(), entrance(), load_water(), main(), natural() (+6 more)
+Cohesion: 0.14
+Nodes (15): build_site(), build_stain(), collision_rects(), comps(), depth_px(), entrance(), load_water(), main() (+7 more)
 
 ### Community 93 - "margot_anima.py"
 Cohesion: 0.19
@@ -683,17 +709,17 @@ Nodes (20): Animação, triste(), acorda(), ar(), balanco(), cauda(), deita(), d
 Cohesion: 0.20
 Nodes (9): Bandos, fuga e caça, Caça em terra ferana, Criaturas e animais, Espécie nova, Fazendas, Jeitos por dado, Onde está, Testes (+1 more)
 
-### Community 95 - "Continent"
-Cohesion: 0.06
-Nodes (12): Para `codigo`, chaikin(), Continent, add(), fixa(), densify(), fbm(), greedy_rects() (+4 more)
+### Community 95 - "main"
+Cohesion: 0.13
+Nodes (7): chaikin(), add(), fixa(), densify(), log(), main(), stamp()
 
-### Community 96 - "json"
-Cohesion: 0.05
-Nodes (32): salva(), aparencia(), assunto(), assunto_de(), grava(), junta(), le(), leitura() (+24 more)
+### Community 96 - "random"
+Cohesion: 0.08
+Nodes (18): aparencia(), assunto(), assunto_de(), grava(), junta(), le(), leitura(), main() (+10 more)
 
 ### Community 97 - "glob"
-Cohesion: 0.13
-Nodes (12): Arte do fundo da missão de Forte Rubro (28/12): ESPERA O OK do usuário. Nada ligado no jogo, coberta(), com_sombra(), croma(), enterrada(), icones(), item(), main() (+4 more)
+Cohesion: 0.14
+Nodes (12): monta(), coberta(), com_sombra(), croma(), enterrada(), icones(), item(), main() (+4 more)
 
 ### Community 98 - "margot_previa.py"
 Cohesion: 0.16
@@ -703,89 +729,89 @@ Nodes (12): Folha, fundo(), gente(), main(), passo(), voa(), peca(), cena() (+4 
 Cohesion: 0.28
 Nodes (7): acoes(), _custo(), folha(), _giro(), linhas(), _montado(), quadros()
 
-### Community 100 - "numpy"
-Cohesion: 0.08
-Nodes (22): fecha(), linhas(), maior(), molde(), reduz(), junta(), saco(), fio() (+14 more)
+### Community 100 - "pecas_rubro_fundo_previa.py"
+Cohesion: 0.16
+Nodes (10): assoalho(), main(), mostra(), nativo(), captura(), cena(), main(), poe() (+2 more)
 
 ### Community 101 - "arma_na_mao.py"
-Cohesion: 0.13
-Nodes (14): anota(), ik(), antebraco(), minotauro_cai(), fim(), __init__(), desenha(), _desenha() (+6 more)
+Cohesion: 0.11
+Nodes (17): anota(), monta(), ik(), antebraco(), desenha(), _desenha(), minotauro_cai(), fim() (+9 more)
 
-### Community 102 - "queda_arvore.py"
-Cohesion: 0.13
-Nodes (12): corte(), _face(), familia(), paleta(), para_onde(), quadro(), recorte(), roteiro() (+4 more)
+### Community 102 - "numpy"
+Cohesion: 0.07
+Nodes (28): fecha(), linhas(), maior(), molde(), reduz(), fio(), folha(), grava() (+20 more)
 
 ### Community 103 - "ciclo"
-Cohesion: 0.08
-Nodes (38): on(), luz(), fn(), g(), z(), anda4(), apanha4(), aranha() (+30 more)
+Cohesion: 0.06
+Nodes (64): anda4(), apoia(), ave_anda(), cabra_(), coelho_(), corre(), deita(), cai() (+56 more)
 
 ### Community 104 - "sys"
-Cohesion: 0.10
-Nodes (21): conta(), le(), roda(), tremor(), folha(), grava(), lado(), monta() (+13 more)
+Cohesion: 0.16
+Nodes (11): achar_godot(), assinatura(), disponivel_mb(), main(), mudou(), partes_de(), pico_do(), roda() (+3 more)
 
 ### Community 105 - "pecas_ravendell.py"
-Cohesion: 0.12
-Nodes (20): Causa, Falas (do coordenador; usar assim), Regra nova, por dado, para todas as iniciais, Tarefa (codigo): toda missão inicial tem quem a comente antes de começar, Testes, cova(), elipse(), grao() (+12 more)
+Cohesion: 0.19
+Nodes (12): cova(), elipse(), grao(), lapide(), main(), monte(), objeto(), pa() (+4 more)
 
 ### Community 106 - "Roupas soltas: passo a passo (capa, manto, casaco, camisa larga)"
-Cohesion: 0.08
-Nodes (26): 10. Capuz com gorro colocado (`capuz_gorro`), 2026-12-17 (em ajuste), 11. Roupas em camadas (ex.: draco: túnica + capa aberta), 12. Força do movimento (`cloth_amp`), 1. Como a roupa é montada, 2. Tipos prontos (`GARMENTS`), 3. Movimento por ação (`cloth_motion`), 4. Pôr uma roupa num personagem, 5. Ajustes comuns (+18 more)
+Cohesion: 0.10
+Nodes (20): 10. Capuz com gorro colocado (`capuz_gorro`), 2026-12-17 (em ajuste), 11. Roupas em camadas (ex.: draco: túnica + capa aberta), 12. Força do movimento (`cloth_amp`), 1. Como a roupa é montada, 2. Tipos prontos (`GARMENTS`), 3. Movimento por ação (`cloth_motion`), 4. Pôr uma roupa num personagem, 5. Ajustes comuns (+12 more)
 
 ### Community 107 - "Mina de Brasa: camada de profundidade (branch `mina_profunda`)"
-Cohesion: 0.14
-Nodes (10): A confirmar (fato novo de lore), Entrou, Falta, Mina de Brasa: camada de profundidade (branch `mina_profunda`), Testes, lajes(), pano(), praca() (+2 more)
+Cohesion: 0.12
+Nodes (13): A confirmar (fato novo de lore), Entrou, Falta, Mina de Brasa: camada de profundidade (branch `mina_profunda`), Testes, abobora(), piso_barro(), piso_lajes() (+5 more)
 
 ### Community 108 - "pecas_forte_rubro.py"
-Cohesion: 0.05
-Nodes (29): Cidade nova, Dados do jogo, Laço, Lugar é sempre pelo nome, NPC, Arte de Forte Rubro (28/12): aprovada pelo usuário; tigela refeita, anel(), cena() (+21 more)
+Cohesion: 0.11
+Nodes (16): anel(), cena(), gente(), monta(), chama(), main(), p(), panela() (+8 more)
 
 ### Community 109 - "Ficha: Areal, "Água para quem chega" (ação: SEGUIR o rastro no leito seco)"
 Cohesion: 0.20
 Nodes (9): Anotações (2), Começa no lugar, Descobertas do lote que servem, Falta (conferido), Ficha: Areal, "Água para quem chega" (ação: SEGUIR o rastro no leito seco), Fio do Fluxo (1 linha), Pula tudo, Quem sabe (+1 more)
 
 ### Community 111 - "json"
-Cohesion: 0.08
-Nodes (26): Pronto, O Fluxo (descoberta progressiva), chega(), dados(), le(), main(), conta(), liga() (+18 more)
+Cohesion: 0.10
+Nodes (18): chega(), dados(), le(), main(), mundo(), salva(), main(), lacos() (+10 more)
 
-### Community 112 - "math"
-Cohesion: 0.05
-Nodes (27): arco_mirando(), beast_tail(), chain(), chama(), draco_cauda(), draw_bow(), fn(), farrapo() (+19 more)
+### Community 112 - "_frames_for"
+Cohesion: 0.08
+Nodes (17): 9. Molde global (2026-12-17), aprovado: "esse molde global ta bom demais", Os 10 consertos que mais melhoram o jogo, death_row(), dissolve(), _frames_for(), one(), hair_front(), hair_shadow() (+9 more)
 
 ### Community 113 - "Rig"
-Cohesion: 0.09
-Nodes (5): 2. Vista de lado = diagonal, Frame3D, Rig, strand(), whip()
+Cohesion: 0.07
+Nodes (12): 2. Vista de lado = diagonal, Frame3D, goblin(), make(), legs(), pe_raiz(), povo(), make() (+4 more)
 
 ### Community 114 - "pegada.py"
-Cohesion: 0.15
-Nodes (3): raso(), chato(), Vagas
+Cohesion: 0.10
+Nodes (7): grava(), mede(), raso(), retangulos(), todas(), chato(), Vagas
 
-### Community 116 - "grass_texture.py"
-Cohesion: 0.18
-Nodes (5): hash2(), main(), field(), PNoise, stamps()
+### Community 116 - "agua_sobe.py"
+Cohesion: 0.19
+Nodes (12): corrente(), curva(), estrada(), fio(), leira(), limo(), main(), perto() (+4 more)
 
 ### Community 117 - "reframe.py"
-Cohesion: 0.10
-Nodes (17): _braco(), _cell(), _desfaz(), _keep(), main(), _na_mao(), _patch(), _save() (+9 more)
+Cohesion: 0.15
+Nodes (12): _braco(), _cell(), _desfaz(), _keep(), main(), _na_mao(), _patch(), _save() (+4 more)
 
 ### Community 118 - "os"
-Cohesion: 0.08
-Nodes (21): filma(), monta(), filma(), monta(), recorta(), flecha_jogo(), Folha, folha_png() (+13 more)
+Cohesion: 0.06
+Nodes (23): filma(), filma(), monta(), recorta(), flecha_jogo(), Folha, folha_png(), fonte() (+15 more)
 
 ### Community 119 - "mortes_outros.py"
-Cohesion: 0.08
-Nodes (17): Capsule, Ellipse, item_icons(), Ambaro, bola(), cai_formas(), com(), Ferrugem (+9 more)
+Cohesion: 0.03
+Nodes (50): build_spells(), arrow(), Capsule, Dots, Ellipse, item_icon(), C(), item_icons() (+42 more)
 
-### Community 120 - "cola"
-Cohesion: 0.06
-Nodes (18): cola(), deque(), encolhe(), ervas(), estacas(), feno(), folhas(), janela() (+10 more)
+### Community 120 - "fringe"
+Cohesion: 0.29
+Nodes (4): Causas e exemplos do estado antigo, fringe(), scarecrow(), feno()
 
-### Community 121 - "mortes_povos.py"
-Cohesion: 0.08
-Nodes (20): _add_m(), _chain_m(), _lerp_m(), Mundo, _mundo(), Bloco, boneco(), cobra() (+12 more)
+### Community 121 - "mortes.py"
+Cohesion: 0.04
+Nodes (38): hair_style_fn(), fn(), _add_m(), Caido, no_chao(), cenas(), _chain_m(), cruz() (+30 more)
 
-### Community 122 - "mortes.py"
-Cohesion: 0.13
-Nodes (13): cenas(), cruz(), escala(), espelha(), gira(), _giro(), leva(), passos() (+5 more)
+### Community 122 - "subprocess"
+Cohesion: 0.18
+Nodes (11): folha(), grava(), lado(), monta(), quadros(), tomadas(), draw(), main() (+3 more)
 
 ### Community 123 - "Itens, troca e forja (desenho aprovado em 28/12/2026)"
 Cohesion: 0.15
@@ -796,40 +822,36 @@ Cohesion: 0.25
 Nodes (7): Como construir, Conferir, Etapas, O que grava e quem repara (antes do código), O que o usuário decidiu (não muda), POVOS E BICHOS: cada bicho sente cada povo de um jeito (usuário, 2026-12-25), Proposta para os 25 povos (as linhas com * são do usuário)
 
 ### Community 125 - "is_"
-Cohesion: 0.18
-Nodes (4): is_(), Minotaur, remap(), shift()
-
-### Community 126 - "._walled_town"
-Cohesion: 0.09
-Nodes (8): fits(), put(), house_sheet(), house_size(), house_tiles(), sheet_meta(), ruela(), origin()
-
-### Community 127 - "main"
-Cohesion: 0.16
-Nodes (5): edge_tile(), main(), Map, ragged_edges(), _wave()
+Cohesion: 0.20
+Nodes (3): is_(), Minotaur, shift()
 
 ### Community 128 - "ref_human.py"
-Cohesion: 0.31
+Cohesion: 0.19
 Nodes (4): frames(), grid_img(), preview(), walk_frame()
 
 ### Community 129 - "pecas_cova.py"
-Cohesion: 0.09
-Nodes (22): Arte da cova de Ravendell (28/12): prévia pronta, ESPERA O OK do usuário, Mochila (tecla I) - branch `mochila`, aguarda OK da prévia, anel(), bico(), cena(), chama(), corda(), desenho() (+14 more)
+Cohesion: 0.10
+Nodes (20): Mochila (tecla I) - branch `mochila`, aguarda OK da prévia, anel(), bico(), cena(), chama(), corda(), desenho(), do_icone() (+12 more)
 
 ### Community 130 - "criaturas.py"
-Cohesion: 0.14
-Nodes (9): dust_sheet(), enlarge(), pack_color(), _pack_palette(), recoil(), scale3x(), to_pack(), turned() (+1 more)
+Cohesion: 0.11
+Nodes (12): 5. Variedade: bancos com pouquíssimas falas diferentes, dust_sheet(), enlarge(), hurt(), pack_color(), _pack_palette(), recoil(), remap() (+4 more)
 
-### Community 131 - "fairy"
-Cohesion: 0.08
-Nodes (26): 6. Olhos e barba (todas as espécies com `flat`), Cabelos, Campos, Distribuição, Exemplo, Pele, olhos e cor da roupa (opcionais), Prompt para a IA dos NPCs: gênero, cabelo e roupa, Roupas (+18 more)
+### Community 131 - "mage"
+Cohesion: 0.15
+Nodes (13): 5. As escamas, Cabelos, Campos, Distribuição, Exemplo, Pele, olhos e cor da roupa (opcionais), Prompt para a IA dos NPCs: gênero, cabelo e roupa, Roupas (+5 more)
 
 ### Community 132 - "mina_eter_previa.py"
 Cohesion: 0.19
 Nodes (10): Cena, cena_laje(), cena_mao(), cena_morcego(), corta(), gente(), gif(), humano() (+2 more)
 
-### Community 135 - "campos"
-Cohesion: 0.29
-Nodes (6): 9. Lugares, campos(), anda(), fonte(), lido(), tabela()
+### Community 133 - "risco"
+Cohesion: 0.11
+Nodes (11): boca_dente(), cabeca_metal(), crista_ferro(), draco_peito(), nariz_longo(), pintura(), rachaduras(), fn() (+3 more)
+
+### Community 135 - "sorte"
+Cohesion: 0.12
+Nodes (10): enterra(), escamas(), grava_(), lajes(), relevo(), rodelas(), sorte(), sulcos() (+2 more)
 
 ### Community 136 - "TECLAS E ATAQUE ESPECIAL DE CADA POVO (separado de TAREFA_GOLPES.md em 24/12, com o OK do usuário)"
 Cohesion: 0.29
@@ -852,8 +874,8 @@ Cohesion: 0.14
 Nodes (5): bottom(), curve(), Lacrau, Quadruped, stroke()
 
 ### Community 141 - "MAGIAS: criar e animar (usuário, 2026-12-25)"
-Cohesion: 0.15
-Nodes (11): Como está (conferido em 25/12), Conferir, Elementos novos (usuário, 25/12), Etapas (PARE em cada uma), MAGIAS: criar e animar (usuário, 2026-12-25), Não repetir, O que criar, Quem tem elemento (usuário, 25/12) (+3 more)
+Cohesion: 0.17
+Nodes (10): Como está (conferido em 25/12), Conferir, Elementos novos (usuário, 25/12), Etapas (PARE em cada uma), MAGIAS: criar e animar (usuário, 2026-12-25), Não repetir, O que criar, Quem tem elemento (usuário, 25/12) (+2 more)
 
 ### Community 142 - "O que todos lembram"
 Cohesion: 0.12
@@ -876,16 +898,16 @@ Cohesion: 0.20
 Nodes (9): Anotações (1), Começa no lugar, Descobertas do lote que servem, Falta (conferido), Ficha: Forte Rubro (`sangue`), "Visita come primeiro" (ação: POR À MESA), Fio do Fluxo (1 linha), Pula tudo, Quem sabe (+1 more)
 
 ### Community 147 - "codigo"
-Cohesion: 0.08
-Nodes (18): Nesta parte: a ficha completa, `docs/agentes/missoes/ficha_amanda.md`, sem os JSON, Tarefa (historia): a missão da Amanda, parte 1, a história inteira, ÚLTIMO da fila (grupo MUNDO, depois de todo o resto): entrar no escuro, Armas, armaduras e ataque especial por espécie. SÓ COMEÇA quando as 25 raças tiverem corpo, cores e estilos aprovados (usuário, 2026-12-23), LIGAR O LOTE 3 NO JOGO (aprovado pelo usuário em 28/12), Interior, Mina do lago por dentro (arte) e dois ajustes, Como está (conferido em 24/12) (+10 more)
+Cohesion: 0.07
+Nodes (19): Arte da mina do lago (30/12, branch `capital`): lugar e pessoas APROVADOS; por dentro ESPERA O OK; nada ligado no jogo, Gente, Lugar, Não deu certo, Por dentro (prévia `previas/mina_lago/dentro.png`) e ajustes (`ajustes.png`), Posições conferidas no mapa (offset de Tharion [37448, 27688]), Nesta parte: a ficha completa, `docs/agentes/missoes/ficha_amanda.md`, sem os JSON, Tarefa (historia): a missão da Amanda, parte 1, a história inteira (+11 more)
 
 ### Community 149 - "MORTES DE TODOS, QUEDA DA ÁRVORE, OGRO E LOBO NOVOS (usuário, 2026-12-25)"
 Cohesion: 0.15
 Nodes (12): 1. Morte de gente, 2. Morte de criatura antiga, 3. Queda da árvore, 4. Ogro: só a morte, e raro, 5. Lobo novo, animal de bando, Como está (conferido em 25/12), Conferir, Etapa 2 aprovada pelo usuário (25/12/2026) (+4 more)
 
 ### Community 150 - "historia"
-Cohesion: 0.10
-Nodes (20): Código da etapa 2 pronto em 25/12 (branch `descobertas` no GitHub, cópia `efeitos`, sobre a `main` e11ebe3), Etapa 1 revisada pelo coordenador em 25/12: plano aceito, Etapas, História do sapo pronta em 25/12 (cópia `efeitos`, sem commit), revisada pelo coordenador, O pedido, nas palavras dele, O que isso quer dizer, Regras, TRILHA DA CURIOSIDADE: descobrir, perguntar, ir atrás (usuário, 2026-12-25) (+12 more)
+Cohesion: 0.12
+Nodes (15): Portões de Tharion (branch portao, sem commit), Código da etapa 2 pronto em 25/12 (branch `descobertas` no GitHub, cópia `efeitos`, sobre a `main` e11ebe3), Etapa 1 revisada pelo coordenador em 25/12: plano aceito, Etapas, História do sapo pronta em 25/12 (cópia `efeitos`, sem commit), revisada pelo coordenador, O pedido, nas palavras dele, O que isso quer dizer, Regras (+7 more)
 
 ### Community 151 - "CÂMERA E VENTO DA CORRIDA: tirar o travado (usuário, 2026-12-25)"
 Cohesion: 0.33
@@ -907,9 +929,9 @@ Nodes (6): Como o usuário quer trabalhar, Decisões que valem, Estado dos agent
 Cohesion: 0.20
 Nodes (9): Cova de Ravendell: o que fica no mundo (branch `cova_codigo`, 29/12), Falta / não conferido, Frequência das falas soltas (2000 cumprimentos por caso, `CovaMissao.tscn -- --saves-dir=X --freq`), Para `arte`, Pronto, Conferir, Cuidado, Mesa da xícara do morto, estalagem de Ravendell (branch `xicara`, 29/12) (+1 more)
 
-### Community 156 - "scipy"
-Cohesion: 0.11
-Nodes (8): grifo(), bate(), ergue(), voa(), monta(), depois(), giro(), Vapor
+### Community 156 - "hold_arm.py"
+Cohesion: 0.20
+Nodes (11): build_body(), build_items(), _cell(), main(), _missing_arm(), _poses(), _render(), _row_angles() (+3 more)
 
 ### Community 158 - "TEASER do jogo (usuário, 22/12): rápido e barato"
 Cohesion: 0.33
@@ -917,7 +939,7 @@ Nodes (5): Abertura (~10 s), a ideia dele, Como, Economia, Resto (~25 s), seu ro
 
 ### Community 159 - "chibi.py"
 Cohesion: 0.02
-Nodes (96): 1. Sem contorno, cores do pack e penteado, 3. Correr (Ctrl), 4. Dash (F), 5. Transição entre direções (só no código, vale para todas as espécies), 7. Andar com joelho, 8. Corrida em 6 quadros e velocidade do andar, 9. Molde global (2026-12-17), aprovado: "esse molde global ta bom demais", Já aplicado (+88 more)
+Nodes (118): 3. Correr (Ctrl), 4. Dash (F), 5. Transição entre direções (só no código, vale para todas as espécies), 7. Andar com joelho, 8. Corrida em 6 quadros e velocidade do andar, Já aplicado, Para aplicar em outra espécie, Passos aplicados ao humano (dude), para repetir nos outros personagens (+110 more)
 
 ### Community 160 - "Criaturas, 3a rodada (só prévia; nada entra no jogo antes do OK do usuário)"
 Cohesion: 0.40
@@ -927,25 +949,25 @@ Nodes (4): Agente MONSTROS (junta: minotauro, ogro e esqueleto). O item 1, GOBLI
 Cohesion: 0.20
 Nodes (9): Anotações (2), Começa no lugar, Descobertas do lote que servem, Falta (conferido nos dados), Ficha: Ravendell, "Pedra em branco" (ação: DAR NOME a um morto), Fio do Fluxo (1 linha), Pula tudo, Quem sabe (+1 more)
 
-### Community 162 - ".pecas"
-Cohesion: 0.21
-Nodes (3): Aurino, Umbrali, cor()
+### Community 162 - ".write"
+Cohesion: 0.12
+Nodes (3): greedy_rects(), _miolo(), halve()
 
-### Community 163 - "mortes_outros.py"
-Cohesion: 0.07
-Nodes (11): Brennan, Cauri, Chefe, Cinzento, Ferano, Goblin, Mago, Marechal (+3 more)
+### Community 163 - "draw_house_front"
+Cohesion: 0.28
+Nodes (5): Canvas, draw_barrel(), draw_bench(), draw_house_front(), draw_lamp_post()
 
 ### Community 164 - "amanda_dentro_previa.py"
-Cohesion: 0.13
-Nodes (13): campo(), grama(), main(), fila(), morna(), poe(), tabela(), tira() (+5 more)
+Cohesion: 0.22
+Nodes (12): campo(), grama(), main(), fila(), morna(), poe(), tabela(), tira() (+4 more)
 
 ### Community 165 - "Missão dúvida piloto: o sapo, o rio que brilha, a água acesa"
 Cohesion: 0.20
 Nodes (9): Anotações (registro `curiosidade`), Caminhos e finais, Começo no lugar, Fio do Fluxo (ninguém explica), Missão dúvida piloto: o sapo, o rio que brilha, a água acesa, O que grava, Propostas de fato novo (aprovar antes de virar lore), Quem pula tudo (+1 more)
 
-### Community 166 - "Especial de cada povo (tecla E)"
-Cohesion: 0.22
-Nodes (8): Conferir, Equilíbrio, Especial de cada povo (tecla E), Na mão do guarda, O que grava e como o mundo reage, Os cinco primeiros, Os outros vinte, Ícone (tecla E)
+### Community 166 - "corvo_previa.py"
+Cohesion: 0.08
+Nodes (32): Conferir, Equilíbrio, Especial de cada povo (tecla E), Na mão do guarda, O que grava e como o mundo reage, Onde está, Os cinco primeiros, Os outros vinte (+24 more)
 
 ### Community 167 - "rocha.py"
 Cohesion: 0.15
@@ -964,16 +986,16 @@ Cohesion: 0.17
 Nodes (8): Marcas "?" e "!" e favores que não chegavam (branch `marcas`), Como ficou, Falta, Mina do lago no jogo (branch `capital`): LIGADA em `_ativas.json`, 1. Favores que não chegam (`scripts/quest/Favores.gd`, `data/world/favores.json`), 2. Marcas (nó novo, por dado em `data/ui/marcas.json`), Marcas "?" e "!" sobre os moradores, e favores que não chegavam, marcas()
 
 ### Community 173 - "muro"
-Cohesion: 0.08
-Nodes (15): abertura(), agulha(), anjo(), balaustrada(), cachorros(), chamine(), contraforte(), cornija() (+7 more)
+Cohesion: 0.06
+Nodes (18): abertura(), aguas(), agulha(), anjo(), balaustrada(), cachorros(), chamine(), contraforte() (+10 more)
 
 ### Community 174 - "Morrer e renascer no modo ???"
 Cohesion: 0.22
 Nodes (8): A cova, A ordem, tudo no mesmo quadro da queda, A voz e a escolha, As coisas dele, Missões, Morrer e renascer no modo ???, O que grava, Quem pode morrer de vez
 
 ### Community 175 - "mina_dentro.py"
-Cohesion: 0.13
-Nodes (9): barra(), exporta(), _faixas(), ferramenta(), f(), mina(), monolito(), prisma() (+1 more)
+Cohesion: 0.15
+Nodes (8): barra(), exporta(), _faixas(), f(), mina(), monolito(), prisma(), rochedo()
 
 ### Community 176 - "Lote 3 (verme, grifo, troll, espectro, planta): arte pronta, espera o OK do usuário"
 Cohesion: 0.17
@@ -984,8 +1006,8 @@ Cohesion: 0.20
 Nodes (9): Brasa feita (dados, 28/12), Brasa pronta no codigo (28/12), Falta existir (por cidade, conferido), Falta para o `codigo` (outras cidades), Formato dos dados, Já no jogo (cópia missoes), Não reler, Reaproveitar (de Ravendell, 28/12) (+1 more)
 
 ### Community 178 - "1. O que o código já aceita (novo)"
-Cohesion: 0.10
-Nodes (19): Objetivos, 0. Por que este pedido, 1.1 Objetivos novos: qualquer ação do jogo conta, 1.2 Monstros e chefes da missão (`spawn_enemy`), 1.3 Pistas (`hint`): o jogador nunca fica perdido, 1.4 Missão anônima (sem spoiler), 1.5 Outros recursos, 1.7 A matriz sabe de tudo, em qualquer vila (+11 more)
+Cohesion: 0.20
+Nodes (10): 1.1 Objetivos novos: qualquer ação do jogo conta, 1.2 Monstros e chefes da missão (`spawn_enemy`), 1.3 Pistas (`hint`): o jogador nunca fica perdido, 1.4 Missão anônima (sem spoiler), 1.5 Outros recursos, 1.6 Interagir (fechar, subir, cavar...), 1.7 A matriz sabe de tudo, em qualquer vila, 1.8 Plantação e sementes (+2 more)
 
 ### Community 179 - "props.py"
 Cohesion: 0.20
@@ -993,35 +1015,31 @@ Nodes (6): _foot(), _house_boxes(), place_lamps(), _rule_of(), strip_and_place()
 
 ### Community 180 - "Ficha: "A casa no meio do campo" (`casa_amanda`), descoberta especial, ~60 min"
 Cohesion: 0.13
-Nodes (14): 10. Para `arte`, 11. Para `codigo`, 1. O que aconteceu, em 10 linhas, 2. O lado dos Glacianis, 3. Passo a passo (~60 min), 4. A conversa com Amanda, 5. As escamas, 6.1 Soltar (`margot_solto`) (+6 more)
+Nodes (14): 10. Para `arte`, 11. Para `codigo`, 1. O que aconteceu, em 10 linhas, 2. O lado dos Glacianis, 3. Passo a passo (~60 min), 4. A conversa com Amanda, 6.1 Soltar (`margot_solto`), 6.2 O trato (`margot_trato`) (+6 more)
 
 ### Community 181 - "mina_lago.py"
-Cohesion: 0.10
-Nodes (15): _corrego(), curva_corrego(), empoa(), exporta(), Lago, f(), mancha(), monte() (+7 more)
+Cohesion: 0.08
+Nodes (16): _corrego(), curva_corrego(), empoa(), exporta(), Lago, f(), mancha(), monte() (+8 more)
 
 ### Community 182 - "Prompt para a IA de falas: conversas que evoluem"
-Cohesion: 0.15
-Nodes (12): 10. ATUALIZAÇÃO: nomes, fofoca de pessoas e paradeiro (2026-12-17), 1. Estado que o jogo guarda (use nas condições), 2. Condições (mesmo vocabulário em todo lugar), 3. Efeitos, 4. `topics.json`: o que o jogador pode dizer, 5. `facts.json`: o que se descobre, 6. O que eu preciso que você escreva, 8. ATUALIZAÇÃO: memória do mundo (a "matriz") (+4 more)
+Cohesion: 0.12
+Nodes (16): 10. ATUALIZAÇÃO: nomes, fofoca de pessoas e paradeiro (2026-12-17), 1. Estado que o jogo guarda (use nas condições), 2. Condições (mesmo vocabulário em todo lugar), 3. Efeitos, 4. `topics.json`: o que o jogador pode dizer, 5. `facts.json`: o que se descobre, 6. O que eu preciso que você escreva, 7.1 Continuação dentro da própria fala (novo) (+8 more)
 
 ### Community 183 - "As 8 mecânicas que faltavam nos 100 pontos"
 Cohesion: 0.40
 Nodes (4): As 8 mecânicas que faltavam nos 100 pontos, As mecânicas, Conferir, Regras
 
-### Community 184 - ".mobilia"
-Cohesion: 0.11
-Nodes (3): f(), f(), pilha()
-
-### Community 185 - "casa_morna"
-Cohesion: 0.26
-Nodes (5): azulejo(), casa_morna(), lanca(), porao(), Sala
+### Community 185 - "place"
+Cohesion: 0.20
+Nodes (10): 1. `schedules`: o NPC vai a um lugar em um horário, 2. `convos`: NPCs conversam entre si, em balões, 3. `notices`: o jogador nota algo e pensa em voz alta, 4. Notas para ler (`interact` com `"kind": "note"`), 5. Ser notado (regra GLOBAL), 6. "Onde está fulano?", 7. Objetivos novos, Formato v3 das missões: agenda de NPC, conversas, pensamentos, notas, ser notado (+2 more)
 
 ### Community 186 - "ÍCONES DO GOLPE ESPECIAL (usuário, 2026-12-25)"
 Cohesion: 0.50
 Nodes (3): Etapas, O que fazer, ÍCONES DO GOLPE ESPECIAL (usuário, 2026-12-25)
 
 ### Community 187 - "chibify.py"
-Cohesion: 0.13
-Nodes (19): Índice do código (.gd), Lugar, 1.6 Interagir (fechar, subir, cavar...), apply(), _apply(), _components(), flat(), ground() (+11 more)
+Cohesion: 0.12
+Nodes (19): Índice do código (.gd), apply(), _apply(), _components(), flat(), ground(), ground_tiles(), walk() (+11 more)
 
 ### Community 188 - "Desempenho: picos de quadro (28/12)"
 Cohesion: 0.29
@@ -1033,11 +1051,11 @@ Nodes (6): 1. Medir antes, 2. Vida e dano, 3. Empurrão, COMBATE: empurrão, vid
 
 ### Community 191 - "nome"
 Cohesion: 0.07
-Nodes (21): Ainda por criar para eles, Caminho para os outros três, Fechamento (28/12), Feito, Lote 3 no jogo (28/12): troll e espectro dentro; faltam verme, grifo e planta, Consertos no caminho, Falta / limites, Forte Rubro, "Visita come primeiro" (NO JOGO na cópia `forte_rubro`, branch rubro_jogo, 28/12) (+13 more)
+Nodes (19): Ainda por criar para eles, Caminho para os outros três, Fechamento (28/12), Feito, Lote 3 no jogo (28/12): troll e espectro dentro; faltam verme, grifo e planta, draco_chifres(), fn(), suave() (+11 more)
 
-### Community 192 - "portao"
-Cohesion: 0.10
-Nodes (15): divisas(), escreve(), folha_portao(), centro(), main(), modulo(), mureta(), peca() (+7 more)
+### Community 192 - "face_mask"
+Cohesion: 0.17
+Nodes (7): beast_head(), face_mask(), focinho(), fn(), night_mask(), tromba(), venda()
 
 ### Community 195 - "ANIMAIS COMUNS: o desenho dos 8, onde nascem, em grupo, e quem foge de quem (usuário, 2026-12-25)"
 Cohesion: 0.17
@@ -1048,16 +1066,16 @@ Cohesion: 0.29
 Nodes (6): 1. Refazer do zero, 3. Refazer uma tomada só, 4. Roteiro aprovado, 5. O que foi aprendido, 6. Pontos fracos conhecidos, Teaser: passo a passo para refazer ou ajustar
 
 ### Community 197 - "trouxa"
-Cohesion: 0.22
-Nodes (9): Hoje no chão com ícone de mochila, Não deu certo, O que o código deve ligar (depois do OK), Objetos do chão mesclados (28/12): prévia pronta, ESPERA O OK do usuário. Nada ligado no jogo, emblem(), grimoire(), icon(), rod() (+1 more)
+Cohesion: 0.27
+Nodes (8): Hoje no chão com ícone de mochila, Não deu certo, O que o código deve ligar (depois do OK), Objetos do chão mesclados (28/12): prévia pronta, ESPERA O OK do usuário. Nada ligado no jogo, caneca(), trouxa(), corta(), monta()
 
 ### Community 198 - "A cova de Ravendell: o que se descobre e como a vila reage"
 Cohesion: 0.40
 Nodes (4): A cova de Ravendell: o que se descobre e como a vila reage, Depois, por pedra, Descobertas (nenhuma é obrigatória), Enquanto a cova está aberta
 
 ### Community 199 - "trave"
-Cohesion: 0.10
-Nodes (11): brasao(), brota(), coroa(), engrenagem(), enxaimel(), escurece(), estandarte(), palicada() (+3 more)
+Cohesion: 0.07
+Nodes (21): Começo de Brisa: "Pegadas curtas" (escrito em 01/01/2027, não testado no jogo), Fatos novos do mundo (aceitar ou recusar), Para o agente de código ligar, Pronto, Começo de Maré: "Breu ou xarope" (escrito em 01/01/2027, não testado no jogo), Decisão a confirmar, Não precisa reler, Para o agente de código ligar (+13 more)
 
 ### Community 200 - "MISSÕES DÚVIDA (nome dado pelo usuário, 2026-12-25)"
 Cohesion: 0.29
@@ -1075,13 +1093,17 @@ Nodes (9): dobro(), espalha(), folha(), inclina(), no_chao(), passos(), quadros(
 Cohesion: 0.13
 Nodes (14): Caminhos e o que muda no mundo, Conversas e a xícara (branch `dicas_cova`, 29/12; texto corrido em `cova_falas.md`), Em 5 linhas, Falas principais (texto exato), Inventado além do pedido (decidir), Inventado (decidir), Nomes novos, Para `arte` (compor com o pack, prévia antes) (+6 more)
 
-### Community 204 - "pecas_rubro_fundo_previa.py"
-Cohesion: 0.33
-Nodes (7): ler(), captura(), cena(), main(), poe(), sombra(), troca()
+### Community 204 - "pecas_comecos_previa.py"
+Cohesion: 0.16
+Nodes (12): ler(), beira(), casa_mare(), casa_tharion(), chao(), cola(), gente(), guilda() (+4 more)
+
+### Community 205 - "lago_gente.py"
+Cohesion: 0.18
+Nodes (6): aro(), capa(), grava(), palidez(), previa(), rainha()
 
 ### Community 206 - "forest.py"
-Cohesion: 0.31
-Nodes (4): raio(), _dilate(), _grass_fraction(), plant()
+Cohesion: 0.25
+Nodes (4): _dilate(), _grass_fraction(), Noise, plant()
 
 ### Community 207 - "degrau_pedra"
 Cohesion: 0.11
@@ -1092,12 +1114,12 @@ Cohesion: 0.10
 Nodes (15): arvores(), cor_da_folha(), pedras(), plantas(), _tronco(), main(), tight(), base_of() (+7 more)
 
 ### Community 209 - "ossel_sentado.py"
-Cohesion: 0.22
-Nodes (6): Vultari, asas_fechadas(), cordao(), main(), quadro(), Sentado
+Cohesion: 0.24
+Nodes (7): Arte do fundo da missão de Forte Rubro (28/12): ESPERA O OK do usuário. Nada ligado no jogo, Vultari, asas_fechadas(), cordao(), main(), quadro(), Sentado
 
 ### Community 210 - "Prompt para a IA de falas: correção geral + variedade"
-Cohesion: 0.15
-Nodes (11): Para `codigo`, 1. Conversa sobre identidade (prioridade máxima), 2. Nomes de pessoas escritos direto no texto, 3. Acontecimentos que o jogo consegue detectar, 4. Memória do mundo: o que já pode ser usado, 5. Variedade: bancos com pouquíssimas falas diferentes, 6. Variedade nas conversas do menu (`topics.json`), 7. NPCs: menos figurantes genéricos, alguns NPCs de peso (+3 more)
+Cohesion: 0.25
+Nodes (7): 1. Conversa sobre identidade (prioridade máxima), 2. Nomes de pessoas escritos direto no texto, 3. Acontecimentos que o jogo consegue detectar, 6. Variedade nas conversas do menu (`topics.json`), 7. NPCs: menos figurantes genéricos, alguns NPCs de peso, Checklist de entrega, Prompt para a IA de falas: correção geral + variedade
 
 ### Community 211 - "Limpeza das missões (29/12), branch limpa_missoes (cópia ravendell)"
 Cohesion: 0.29
@@ -1108,12 +1130,12 @@ Cohesion: 0.18
 Nodes (10): A missão da Amanda (descoberta especial, ~60 minutos), As 12 iniciais (todas de descoberta), Cara da Margot (29/12), Dica nunca some (defeito que ele achou jogando, 29/12), Excluir (feito em 29/12, ver `resumos/limpa_missoes.md`), Missões: tipos, fila das 12 e a missão da Amanda (29/12), NPC de missão focado e espera curta (pedido dele, 29/12), Os quatro tipos (palavras dele) (+2 more)
 
 ### Community 213 - "assenta"
-Cohesion: 0.10
-Nodes (13): Fazer, Medido (coordenadas dentro da imagem da mina, origem 42234,16964), Tarefa (codigo): portas, passagens e pés de peça por cima do jogador; mina aberta da vida passada, assenta(), folha(), main(), monta(), pedras_fora() (+5 more)
+Cohesion: 0.12
+Nodes (11): 3. Laje: `images/interior/mina_laje(.png, _brilho.png, .json)`, `mina_fio(.png, _brilho.png)`, find_door(), main(), open_door(), aberta(), assenta(), monta(), pedras_fora() (+3 more)
 
 ### Community 214 - "Prompt para a IA de falas: missões (data/quests/)"
-Cohesion: 0.18
-Nodes (10): 1. Arquivos, 2. A missão é uma árvore, 3. Efeitos de missão, 4. Conversas da missão (`topics`), 5. Como escrever bem (o que eu quero), 6. Conferência, Atores, Gatilhos de mundo (`triggers`) (+2 more)
+Cohesion: 0.15
+Nodes (12): 1. Arquivos, 2. A missão é uma árvore, 3. Efeitos de missão, 4. Conversas da missão (`topics`), 5. Como escrever bem (o que eu quero), 6. Conferência, Atores, Gatilhos de mundo (`triggers`) (+4 more)
 
 ### Community 215 - "Combate: resumo (2026-12-28)"
 Cohesion: 0.20
@@ -1127,17 +1149,21 @@ Nodes (9): Arte, Código, Gastar pouco sem perder qualidade, História, Onde tra
 Cohesion: 0.22
 Nodes (8): 1. O canteiro do Tomé (plantar), 2. Antes da chuva (colher), 3. Lobo na porteira (matar), 4. O barril do Bruno (levar e trazer), 5. O frasco da Mira (outra vila: Vale da Lua), 6. A ferramenta do Bruno e do Nico (outra vila: Nerath), 6 favores de Brasa (APROVADOS pelo usuário em 29/12), Para não virar enchimento
 
-### Community 219 - "sibilante"
-Cohesion: 0.11
-Nodes (11): bicho(), fn(), bracelets(), cobra_hood(), hip_sway(), sibilante(), snake_body(), snake_face() (+3 more)
+### Community 219 - "torno"
+Cohesion: 0.17
+Nodes (6): aneis(), espigao(), ninho(), pinta(), sino(), torno()
 
 ### Community 220 - "8. Falas"
 Cohesion: 0.22
 Nodes (9): 8. Falas, Amanda, Na Casa Morna, Orla, Pedrafria, Quem joga de draco, Quem joga de glaciani, Quem joga de mago (+1 more)
 
+### Community 221 - "gen_npcs.py"
+Cohesion: 0.36
+Nodes (8): body_for(), choose_role(), choose_species(), main(), make_npc(), personality_for(), pick_name(), slug()
+
 ### Community 222 - "Revisão de colisão e ordem de desenho (dezembro de 2026)"
-Cohesion: 0.15
-Nodes (11): A regra (uma para todas as peças), Antes e depois, Causas e exemplos do estado antigo, Como rodar, Muralha nova de Tharion (2026-12-23), NPC de frente para o jogador, Não conferido, O que sobrou (+3 more)
+Cohesion: 0.20
+Nodes (9): A regra (uma para todas as peças), Antes e depois, Como rodar, Muralha nova de Tharion (2026-12-23), NPC de frente para o jogador, Não conferido, O que sobrou, Posição das peças (+1 more)
 
 ### Community 223 - "Favores e checklists (branch `favores`): mecânica pronta, textos por escrever"
 Cohesion: 0.25
@@ -1145,11 +1171,11 @@ Nodes (7): Aceitar e recusar (tópicos da missão; na carga não precisa), Chega
 
 ### Community 224 - "arma_na_mao.py"
 Cohesion: 0.11
-Nodes (11): _camada(), caminho(), espelha(), _ligada(), monta(), tenta(), punho(), rastro() (+3 more)
+Nodes (9): Armado, _camada(), caminho(), espelha(), _ligada(), tenta(), punho(), rastro() (+1 more)
 
 ### Community 225 - "Chamada das missões iniciais (branch `chamada`, tarefa TAREFA_CHAMADA.md)"
-Cohesion: 0.24
-Nodes (10): Chamada das missões iniciais (branch `chamada`, tarefa TAREFA_CHAMADA.md), Falta, Missão inicial nova, Pronto, Testes, missoes(), efeito(), lugar() (+2 more)
+Cohesion: 0.15
+Nodes (14): Chamada das missões iniciais (branch `chamada`, tarefa TAREFA_CHAMADA.md), Falta, Missão inicial nova, Pronto, Testes, Molde dos 12 começos (modelo: `data/quests/comeco_brasa.json`), Não entregar, Passos (+6 more)
 
 ### Community 226 - "4. O que escrever"
 Cohesion: 0.17
@@ -1168,16 +1194,16 @@ Cohesion: 0.33
 Nodes (5): Falta / limites, Não reler, Pronto, Ravendell, "Pedra em branco" (NO JOGO na cópia, 28/12), Testes
 
 ### Community 230 - "A abertura na capital: a mina do lago (APROVADA pelo usuário em 29/12)"
-Cohesion: 0.29
-Nodes (6): A abertura na capital: a mina do lago (APROVADA pelo usuário em 29/12), Continua igual, Finais, Muda, Os 12 começos, Regras decididas
+Cohesion: 0.22
+Nodes (8): Começo de Brasa (6 linhas), Continua igual, Finais, Missão separada: a mina do lago, Muda, Os 12 começos (proposta; só a origem do jogador, nenhum depende da mina), Regras decididas, Tharion: doze começos independentes e a descoberta da mina (proposta 30/12)
 
 ### Community 231 - "analisa"
 Cohesion: 0.33
 Nodes (4): analisa(), limpa_com(), recuo(), tira_comentario()
 
-### Community 233 - "Amanda: código, partes 1 e 2 (branch amanda_codigo). Missão LIGADA no projeto em 29/12 para o usuário testar a primeira metade."
-Cohesion: 0.33
-Nodes (5): Amanda: código, partes 1 e 2 (branch amanda_codigo). Missão LIGADA no projeto em 29/12 para o usuário testar a primeira metade., Falta / a confirmar, Feito na parte 2: interiores (item 6), Feito (tudo por dado, vale para qualquer missão), Teste
+### Community 233 - "drops"
+Cohesion: 0.15
+Nodes (11): Amanda: código, partes 1 e 2 (branch amanda_codigo). Missão LIGADA no projeto em 29/12 para o usuário testar a primeira metade., Falta / a confirmar, Feito na parte 2: interiores (item 6), Feito (tudo por dado, vale para qualquer missão), Teste, Defeitos anotados (conferir se ainda acontecem, junto da tarefa que mexer perto), Etapa 2: o crescimento, Etapa 3: a história continua (+3 more)
 
 ### Community 234 - "ÍNDICE DO CÓDIGO DO JOGO (usuário, 2026-12-28)"
 Cohesion: 0.40
@@ -1195,9 +1221,9 @@ Nodes (4): Base que já existe, O que é dele, Proposta do coordenador: APROVADA
 Cohesion: 0.15
 Nodes (7): acoes(), de_lado(), eventos(), folha(), ponta_do_fio(), quadro(), rende()
 
-### Community 238 - "remo"
-Cohesion: 0.33
-Nodes (4): Os cem pontos, pingentes(), remo(), f()
+### Community 238 - "eye_anchors.py"
+Cohesion: 0.29
+Nodes (5): inteiro(), main(), olhos(), palpebras(), pela_cor()
 
 ### Community 239 - "pedra_fluxo.py"
 Cohesion: 0.14
@@ -1211,24 +1237,24 @@ Nodes (6): arte, codigo, Mina de Brasa ensina o Éter (historia, 28/12): para ap
 Cohesion: 0.40
 Nodes (4): A ver, Pronto, Quem participou lembra que participou (28/12, branch `guarda`), Testes (28/12)
 
-### Community 243 - "Para o chat novo (30/12, PC do trabalho)"
-Cohesion: 0.25
-Nodes (7): Cuidados, Direção (29 e 30/12), Falhas conhecidas nos testes, Fila, No projeto desde 30/12 (com commit), Para o chat novo (30/12, PC do trabalho), Rodando nas cópias
+### Community 243 - "Para o chat novo (01/01/2027, PC do trabalho)"
+Cohesion: 0.17
+Nodes (12): Cuidados, Direção (29 e 30/12), Falhas conhecidas nos testes, Fila, Fim do dia 01/01: o que está no projeto, Nas cópias (`~/.cache/outilandiu-agentes/`, só neste PC, tudo com commit; nenhum agente rodando), No projeto desde 30/12 (com commit), Para o chat novo (01/01/2027, PC do trabalho) (+4 more)
 
 ### Community 244 - "amanda_dentro.py"
-Cohesion: 0.08
-Nodes (28): abre(), alcapao(), f(), argola(), f(), banco_vigia(), barris(), bioma() (+20 more)
+Cohesion: 0.05
+Nodes (44): Borrão de movimento da borda da tela (28/12) — espera o OK do usuário, abre(), alcapao(), f(), ar_quente(), argola(), f(), azulejo() (+36 more)
 
 ### Community 245 - "MISSÕES: uma inicial em cada nascimento, e ligar as que estão desligadas"
 Cohesion: 0.22
 Nodes (8): APROVADO em 25/12: as 11 sinopses e o primeiro lote, Como está (conferido em 24/12), Conferir, Descoberta que leva à missão (usuário, 25/12), MISSÕES: uma inicial em cada nascimento, e ligar as que estão desligadas, O que fazer, O que o usuário decidiu, Um agente por cidade (usuário, 28/12)
 
-### Community 247 - "place"
-Cohesion: 0.10
-Nodes (19): 1. `schedules`: o NPC vai a um lugar em um horário, 2. `convos`: NPCs conversam entre si, em balões, 3. `notices`: o jogador nota algo e pensa em voz alta, 4. Notas para ler (`interact` com `"kind": "note"`), 5. Ser notado (regra GLOBAL), 6. "Onde está fulano?", Formato v3 das missões: agenda de NPC, conversas, pensamentos, notas, ser notado, 1. Posições (data/quests/sombras_mina.json) (+11 more)
+### Community 247 - "4. Enredo (mínimo de 15 minutos), no formato novo: docs/prompts/ia_formato_v3.md"
+Cohesion: 0.18
+Nodes (10): 1. Posições (data/quests/sombras_mina.json), 2. Mancha no rio (já funciona no jogo), 3. Falas (data/dialogue), 4. Enredo (mínimo de 15 minutos), no formato novo: docs/prompts/ia_formato_v3.md, Caminho aberto, Dentro da mina, Fins, Mina velha (sombras_mina): o local agora existe no mapa (+2 more)
 
 ### Community 248 - "town_styles.py"
-Cohesion: 0.20
+Cohesion: 0.19
 Nodes (10): build_base(), clean_bricks(), _hls(), main(), material(), _pieces(), recolor(), _rgb() (+2 more)
 
 ### Community 249 - "Cova de Ravendell, código, partes 1 e 2 (branch cova_jogo)"
@@ -1236,8 +1262,8 @@ Cohesion: 0.33
 Nodes (5): Cova de Ravendell, código, partes 1 e 2 (branch cova_jogo), Falta / avisos, Não reler, Pronto (missão `pedra_em_branco_nova` LIGADA nesta cópia, no lugar da antiga em `_ativas.json`), Teste
 
 ### Community 250 - "Os 10 consertos que mais melhoram o jogo"
-Cohesion: 0.25
-Nodes (6): Está bom, não mexer, O que foi visto e o que não foi, Os 10 consertos que mais melhoram o jogo, Revisão das animações (2026-12-22), Suspeita antiga do anão (peça solta acima da cabeça), foot_anchor()
+Cohesion: 0.40
+Nodes (4): Está bom, não mexer, O que foi visto e o que não foi, Revisão das animações (2026-12-22), Suspeita antiga do anão (peça solta acima da cabeça)
 
 ### Community 251 - "Fama: crime só pesa na vila onde foi (28/12, branch `fama`)"
 Cohesion: 0.50
@@ -1247,13 +1273,13 @@ Nodes (3): Fama: crime só pesa na vila onde foi (28/12, branch `fama`), Fica co
 Cohesion: 0.33
 Nodes (5): Exemplos no projeto, Fontes baixadas (gratuitas, uso liberado), Personagens a partir das referências do usuário (2026-12-16), Regras, Regras de arte (obrigatórias)
 
-### Community 253 - "claw_sweep"
-Cohesion: 0.12
-Nodes (11): 14. Garras, carga do draco, cajado e arco (2026-12-17), Onde está, claw_sweep(), _draco_pose(), _planta(), pose_claw(), pose_especial(), pose() (+3 more)
+### Community 253 - "pecas_rubro_fundo.py"
+Cohesion: 0.27
+Nodes (4): mapa(), pena_solta(), punho(), tigela()
 
 ### Community 254 - "brilho"
-Cohesion: 0.20
-Nodes (8): 1. Morcego: `images/sprites/fx/mina_morcego(.png, _brilho.png, .json)`, 2. Clarão na mão: `images/sprites/fx/eter_mao(.png, .json)`, 3. Laje: `images/interior/mina_laje(.png, _brilho.png, .json)`, `mina_fio(.png, _brilho.png)`, Arte dos três momentos do Éter na mina (28/12): ESPERA O OK DO USUÁRIO, Porta da entrada, ataques(), pulso(), brilho()
+Cohesion: 0.13
+Nodes (9): 1. Morcego: `images/sprites/fx/mina_morcego(.png, _brilho.png, .json)`, 2. Clarão na mão: `images/sprites/fx/eter_mao(.png, .json)`, Arte dos três momentos do Éter na mina (28/12): ESPERA O OK DO USUÁRIO, Porta da entrada, brilho(), cobre(), junta(), liso_() (+1 more)
 
 ### Community 255 - "Tarefa: quem participou lembra que participou (codigo, 28/12)"
 Cohesion: 0.50
@@ -1276,40 +1302,48 @@ Cohesion: 0.33
 Nodes (5): A confirmar (fato novo de lore), Cuidado, Entrou, Forte Rubro: camada de profundidade (branch `rubro_jogo`), Testes
 
 ### Community 266 - "build_sprites.py"
-Cohesion: 0.15
-Nodes (11): build(), creature_48(), deline(), derive_death(), fx_crouch(), fx_dissolve(), fx_lean(), on_ground() (+3 more)
+Cohesion: 0.19
+Nodes (6): build(), creature_48(), deline(), on_ground(), _preview(), walk_3x4()
 
-### Community 267 - "fringe"
-Cohesion: 0.18
-Nodes (6): fringe(), hay(), hay_pile(), spikes(), straw(), tuft_tips()
+### Community 267 - "hay_pile"
+Cohesion: 0.33
+Nodes (3): hay_pile(), straw(), tuft_tips()
 
 ### Community 268 - "mina_fora.py"
 Cohesion: 0.16
 Nodes (8): beirada(), exporta(), linha_pisada(), ordena(), pedacos(), pinta(), _planta(), trilhos()
 
-### Community 270 - "exporta"
-Cohesion: 0.15
-Nodes (8): Borrão de movimento da borda da tela (28/12) — espera o OK do usuário, ar_quente(), exporta(), grade(), icone_ovo(), neve_cai(), ovo(), teto()
+### Community 270 - "2. O que escrever"
+Cohesion: 0.22
+Nodes (8): 0. Por que este pedido, 2.1 Consertar "Sombras na mina velha" e as conversas de Brasa, 2.2 Uma SUPER MISSÃO principal (história do mundo), 2.3 Missões secundárias com desafio, 2.4 Mercador vende o mapa, 2. O que escrever, 3. Conferência, Prompt para a IA de falas: missões com ação, super missão e conversas que levam à missão
 
-### Community 274 - "plants"
-Cohesion: 0.17
-Nodes (9): 7.1 Continuação dentro da própria fala (novo), 7.2 Abertura conforme a situação (no lugar de "Conversar"), 7.3 Contexto novo disponível (condições, tags e `when`), 7.4 Regras de escrita, 7. ATUALIZAÇÃO: conversa viva, não menu genérico (prioridade máxima), plants(), sprout(), wheat() (+1 more)
+### Community 271 - "opaque_bbox"
+Cohesion: 0.28
+Nodes (5): derive_death(), foot_anchor(), fx_crouch(), fx_lean(), opaque_bbox()
+
+### Community 274 - "shops.py"
+Cohesion: 0.31
+Nodes (4): _front(), _icon(), _over(), stall()
 
 ### Community 275 - ""A casa no meio do campo" (`casa_amanda`), ficha inteira em dados (branch amanda_dados2)"
-Cohesion: 0.29
-Nodes (6): "A casa no meio do campo" (`casa_amanda`), ficha inteira em dados (branch amanda_dados2), A confirmar (fatos pequenos novos), Entrou (missão DESLIGADA: `_ativas.json` intocado), Falta de arte, Falta no código (antes de ligar; 1-5 e 10 feitos, ver amanda_codigo.md), Não conferido
+Cohesion: 0.33
+Nodes (5): "A casa no meio do campo" (`casa_amanda`), ficha inteira em dados (branch amanda_dados2), A confirmar (fatos pequenos novos), Entrou (missão DESLIGADA: `_ativas.json` intocado), Falta no código (antes de ligar; 1-5 e 10 feitos, ver amanda_codigo.md), Não conferido
 
 ### Community 276 - "Amanda em Pedrafria: confiança por favores (30/12, branch `pedrafria`)"
 Cohesion: 0.29
 Nodes (6): Amanda em Pedrafria: confiança por favores (30/12, branch `pedrafria`), Falta arte, Falta código (o dado já está no formato), Não visto na tela, Pronto (tudo em `data/quests/casa_amanda.json` e `data/world/events.json`), sala()
 
-### Community 277 - "Relações entre povos: o que acontece no jogo"
-Cohesion: 0.15
-Nodes (11): APROVADO em 25/12 (pranchas 2 e 3) e o que animar, A afeição, As falas por espécie, As oito mecânicas, Guarda, O que cada mecânica grava, Relações entre povos: o que acontece no jogo, mistura() (+3 more)
+### Community 277 - "ouve"
+Cohesion: 0.33
+Nodes (5): APROVADO em 25/12 (pranchas 2 e 3) e o que animar, mistura(), ouve(), pancada(), som()
 
-### Community 280 - "chao"
-Cohesion: 0.40
-Nodes (4): Objetos do chão ligados no jogo (28/12), branch `objetos_chao`, chao(), anda(), tem()
+### Community 278 - "pele"
+Cohesion: 0.25
+Nodes (6): Cidade nova, Dados do jogo, Laço, Lugar é sempre pelo nome, NPC, pele()
+
+### Community 280 - "DROPS LÓGICOS EM TUDO NO JOGO (usuário, 2026-12-25)"
+Cohesion: 0.25
+Nodes (7): A lógica, APROVADO em 25/12 ("drops está ótimo"), Como está hoje, DROPS LÓGICOS EM TUDO NO JOGO (usuário, 2026-12-25), Etapa 2 na `main` em 25/12 (feitos os itens 1 e 2), Etapas, Regras
 
 ### Community 282 - "Forte Rubro "Visita come primeiro" no jogo (branch `rubro_jogo`, 29/12)"
 Cohesion: 0.33
@@ -1319,9 +1353,9 @@ Nodes (5): Falta / não conferido, Forte Rubro "Visita come primeiro" no jogo (b
 Cohesion: 0.33
 Nodes (5): Causa medida, Medir antes e depois, Não quebrar, O que fazer (em todas as vilas, por dado, sem if por vila), Rotinas de morador: acabar com o amontoado na praça (código e dados)
 
-### Community 284 - "copy"
-Cohesion: 0.15
-Nodes (16): Carroça de boi, arte (branch `carroca_arte`, a partir de `carroca`), json (não é o formato do PackSprite: é grade, como `images/sprites`), Limite conhecido, O que o código muda em `scenes/world/Carroca.gd`, autoOutline(), copy(), deoutline(), eq() (+8 more)
+### Community 284 - "deoutline"
+Cohesion: 0.32
+Nodes (8): deoutline(), eq(), gemCols(), handWorld(), lum(), recolor(), shadow(), world()
 
 ### Community 285 - "Continuidade dos moradores: ninguém surge na tela (código)"
 Cohesion: 0.40
@@ -1347,21 +1381,25 @@ Nodes (3): Amanda, parte de Pedrafria: confiança por favores (história, depois
 Cohesion: 0.18
 Nodes (6): Colisões (28/12), Atenção, Falta (B e o resto de C), Portas e passagens (28/12, branch `portas`, de `juntar3`), Pronto, _fatias()
 
-### Community 292 - "Favores e checklists"
-Cohesion: 0.18
-Nodes (7): Favores e checklists, Log e matriz, Marcas "?" e "!" (`scripts/ui/Marcas.gd`, `data/ui/marcas.json`), Primeira chegada e quem vem de longe, Ritmo, grade(), valor()
+### Community 292 - "relacoes.py"
+Cohesion: 0.11
+Nodes (10): Log e matriz, cenas_de(), confere(), confere_falas(), confere_reacoes(), falas_de(), grade(), le() (+2 more)
 
-### Community 293 - "solido"
-Cohesion: 0.20
-Nodes (3): e_folha(), prateleira(), solido()
+### Community 293 - "MONSTROS: umas 20 espécies, sem contar as subespécies (usuário, 24/12)"
+Cohesion: 0.25
+Nodes (7): Como está (conferido em 24/12), Conferir, Lote 2 na `main` em 25/12: o que sobrou, MONSTROS: umas 20 espécies, sem contar as subespécies (usuário, 24/12), MUDOU em 25/12: monstro tem magia, e há animais comuns à parte (usuário, ao ver a prancha 1), O que fazer, em etapas, Proposta: 5 que existem + 15 novas = 20 (o usuário ainda não viu a lista)
+
+### Community 295 - "hand_anchors.py"
+Cohesion: 0.39
+Nodes (5): _hand(), main(), rows_for(), _visible(), _hands()
 
 ### Community 297 - "pois.py"
 Cohesion: 0.24
 Nodes (5): clareira(), lugar(), obra(), ruina(), santuario()
 
 ### Community 298 - "fx_overlay"
-Cohesion: 0.20
-Nodes (5): derive_spell(), fx_overlay(), is_fx_pixel(), is_glow(), pixel_resize()
+Cohesion: 0.33
+Nodes (3): is_fx_pixel(), is_glow(), pixel_resize()
 
 ### Community 300 - "pontos.py"
 Cohesion: 0.22
@@ -1371,71 +1409,107 @@ Nodes (3): alicerce(), pedreira(), santuario()
 Cohesion: 0.25
 Nodes (7): Falta de arte e posições (tudo ESTIMADO, `at: tharion` + `off`), Falta de código, Fora desta tarefa, Lore a confirmar (propostas), Mina do lago (branch `capital`): missão principal, DESLIGADA, Nós e finais, Quem é quem (papel de Brasa -> Tharion)
 
-### Community 302 - "Arte da mina do lago (30/12, branch `capital`): lugar e pessoas APROVADOS; por dentro ESPERA O OK; nada ligado no jogo"
-Cohesion: 0.25
-Nodes (6): Arte da mina do lago (30/12, branch `capital`): lugar e pessoas APROVADOS; por dentro ESPERA O OK; nada ligado no jogo, Gente, Não deu certo, Por dentro (prévia `previas/mina_lago/dentro.png`) e ajustes (`ajustes.png`), Posições conferidas no mapa (offset de Tharion [37448, 27688]), _pecas()
-
 ### Community 303 - "confere"
-Cohesion: 0.32
-Nodes (5): confere(), cortes(), fase(), mede(), olha()
+Cohesion: 0.24
+Nodes (7): ataques(), confere(), cortes(), fase(), mede(), olha(), pulso()
 
-### Community 305 - "brasa"
-Cohesion: 0.25
-Nodes (4): brasa(), fatuo(), fatuo_estoura(), lingua()
+### Community 305 - "Continuidade dos moradores"
+Cohesion: 0.29
+Nodes (6): Aparecer e sumir (`NpcManager`), Continuidade dos moradores, Falta, Nada novo em `PlayerLog`/`WorldMemory`, Onde está (`scripts/npc/Paradeiro.gd`), Prova
 
-### Community 307 - "brasas"
-Cohesion: 0.25
-Nodes (4): brasas(), calor(), facetas(), fresta()
+### Community 307 - "ruido"
+Cohesion: 0.07
+Nodes (16): basalto(), bloco(), brasas(), calor(), casco(), chapa(), couro(), facetas() (+8 more)
 
 ### Community 308 - "hand_check.py"
 Cohesion: 0.43
 Nodes (4): cell(), check(), load(), main()
 
-### Community 309 - "build_ambient_classes.py"
-Cohesion: 0.38
-Nodes (3): filled(), height_in_atlas(), stats()
+### Community 309 - "colorsys"
+Cohesion: 0.15
+Nodes (8): Tarefa (codigo): tirar as missões antigas e dar tipo às que ficam, cheek_cloth(), fn(), filled(), height_in_atlas(), stats(), kind(), main()
 
-### Community 311 - "houses.py"
-Cohesion: 0.38
-Nodes (3): _components(), _house_kind(), strip_and_place()
+### Community 310 - ".objects"
+Cohesion: 0.12
+Nodes (4): Para `codigo`, plant(), sheet_meta(), reservado()
 
-### Community 312 - "kind"
-Cohesion: 0.40
-Nodes (3): Tarefa (codigo): tirar as missões antigas e dar tipo às que ficam, kind(), main()
+### Community 311 - "fx_overlay"
+Cohesion: 0.29
+Nodes (4): derive_spell(), fx_dissolve(), fx_overlay(), _padded()
 
 ### Community 313 - "deoutline.py"
 Cohesion: 0.47
 Nodes (3): near(), process(), sheet()
 
-### Community 314 - "pack_doors.py"
+### Community 315 - "Começos, lote 1: Nerath, Maré, Brisa e Ravendell (proposta, 01/01; nada no jogo)"
+Cohesion: 0.33
+Nodes (5): 1. Nerath: "A batida que não soou", 2. Maré: "Breu ou xarope", 3. Brisa: "Pegadas curtas", 4. Ravendell: "Um corvo a menos", Começos, lote 1: Nerath, Maré, Brisa e Ravendell (proposta, 01/01; nada no jogo)
+
+### Community 317 - "Começo de Nerath: "A batida que não soou" (escrito em 01/01/2027, não testado no jogo)"
+Cohesion: 0.33
+Nodes (5): Começo de Nerath: "A batida que não soou" (escrito em 01/01/2027, não testado no jogo), Não precisa reler, Para o agente de código ligar (regras gerais, por dado), Pronto, Propostas de fato novo (a confirmar)
+
+### Community 318 - "Começo de Ravendell: "Um corvo a menos" (escrito em 01/01/2027, não testado no jogo)"
+Cohesion: 0.33
+Nodes (5): Começo de Ravendell: "Um corvo a menos" (escrito em 01/01/2027, não testado no jogo), Não precisa reler, Para o agente de arte (corvo não tem desenho), Para o agente de código ligar, Pronto
+
+### Community 319 - "Tarefa (codigo): toda missão inicial tem quem a comente antes de começar"
+Cohesion: 0.33
+Nodes (5): Causa, Falas (do coordenador; usar assim), Regra nova, por dado, para todas as iniciais, Tarefa (codigo): toda missão inicial tem quem a comente antes de começar, Testes
+
+### Community 321 - "camera_prova.py"
 Cohesion: 0.47
-Nodes (3): find_door(), main(), open_door()
+Nodes (4): conta(), le(), roda(), tremor()
 
-### Community 315 - "fumaca"
+### Community 324 - "copy"
+Cohesion: 0.33
+Nodes (6): autoOutline(), copy(), FISH, vined(), vines(), worldVines()
+
+### Community 325 - "icon"
 Cohesion: 0.40
-Nodes (3): fumaca(), geada(), pinta()
+Nodes (5): Falta de arte, emblem(), grimoire(), icon(), rod()
 
-### Community 318 - "FADA DE NATUREZA: gerar as folhas (cor B aprovada pelo usuário em 25/12)"
+### Community 326 - "Carroça de boi, arte (branch `carroca_arte`, a partir de `carroca`)"
+Cohesion: 0.40
+Nodes (4): Carroça de boi, arte (branch `carroca_arte`, a partir de `carroca`), json (não é o formato do PackSprite: é grade, como `images/sprites`), Limite conhecido, O que o código muda em `scenes/world/Carroca.gd`
+
+### Community 327 - "Começos Maré e Brisa ligados (01/01, branch peixe)"
+Cohesion: 0.40
+Nodes (4): Aberto, Começos Maré e Brisa ligados (01/01, branch peixe), Lugares refeitos (01/01), Serve para Ravendell e Nerath
+
+### Community 328 - ""O peixe do morro" ligado no jogo (01/01, branch peixe)"
+Cohesion: 0.40
+Nodes (4): Cesto (espera OK do usuário), "O peixe do morro" ligado no jogo (01/01, branch peixe), Regras gerais (valem para os outros 11 começos), Testes
+
+### Community 329 - "over"
+Cohesion: 0.40
+Nodes (5): ground(), onGrass(), onPedestal(), onSlab(), over()
+
+### Community 331 - "Brasa em jogo: "O peixe do morro" (01/01) — aprovada e escrita"
 Cohesion: 0.50
-Nodes (3): FADA DE NATUREZA: gerar as folhas (cor B aprovada pelo usuário em 25/12), Falta, Já feito
+Nodes (3): Brasa em jogo: "O peixe do morro" (01/01) — aprovada e escrita, Começos por motivo próprio (30/12), Para o agente de código ligar
+
+### Community 332 - "Tarefa (codigo): portas, passagens e pés de peça por cima do jogador; mina aberta da vida passada"
+Cohesion: 0.50
+Nodes (3): Fazer, Medido (coordenadas dentro da imagem da mina, origem 42234,16964), Tarefa (codigo): portas, passagens e pés de peça por cima do jogador; mina aberta da vida passada
 
 ## Knowledge Gaps
-- **59 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **65 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `codigo()` connect `codigo` to `NÍVEL DO MUNDO (usuário, 2026-12-28)`, `re`, `MEMORY.md`, `MAGIAS: criar e animar (usuário, 2026-12-25)`, `anim_check.py`, `MORTES DE TODOS, QUEDA DA ÁRVORE, OGRO E LOBO NOVOS (usuário, 2026-12-25)`, `historia`, `margot_anima3.py`, `margot_tracos.py`, `Trilha da curiosidade: plano da etapa 1 (sem código). Base: cópia `povos`, 412a4ff`, `Falas e textos novos, por nó`, `pecas_amanda_campo.py`, `Arte da mina do lago (30/12, branch `capital`): lugar e pessoas APROVADOS; por dentro ESPERA O OK; nada ligado no jogo`, `linha_nova.py`, `Resumo para quem escreve missão dúvida (ler só isto, a ficha da cidade e a sinopse)`, `Ficha: "A casa no meio do campo" (`casa_amanda`), descoberta especial, ~60 min`, `tudo`, `chibify.py`, `COMBATE: empurrão, vida e dano (usuário, 2026-12-28)`, `FADA DE NATUREZA: gerar as folhas (cor B aprovada pelo usuário em 25/12)`, `ANIMAIS COMUNS: o desenho dos 8, onde nascem, em grupo, e quem foge de quem (usuário, 2026-12-25)`, `MISSÕES DÚVIDA (nome dado pelo usuário, 2026-12-25)`, `"Pedra em branco", missão refeita (para aprovar) — DESLIGADA, a atual segue no jogo`, `Sinopses das 11 missões iniciais (etapa 1, nada entrou no jogo)`, `Prompt para a IA de falas: correção geral + variedade`, `Missões: tipos, fila das 12 e a missão da Amanda (29/12)`, `Tela`, `Regras comuns dos agentes (Outilandiu, Godot 4.6.3)`, `Continent`, `json`, `ciclo`, `ÍNDICE DO CÓDIGO DO JOGO (usuário, 2026-12-28)`, `MISSÕES: uma inicial em cada nascimento, e ligar as que estão desligadas`, `Itens, troca e forja (desenho aprovado em 28/12/2026)`, `POVOS E BICHOS: cada bicho sente cada povo de um jeito (usuário, 2026-12-25)`?**
-  _High betweenness centrality (0.087) - this node is a cross-community bridge._
+- **Why does `codigo()` connect `codigo` to `NÍVEL DO MUNDO (usuário, 2026-12-28)`, `MEMORY.md`, `MAGIAS: criar e animar (usuário, 2026-12-25)`, `anim_check.py`, `MORTES DE TODOS, QUEDA DA ÁRVORE, OGRO E LOBO NOVOS (usuário, 2026-12-25)`, `historia`, `DROPS LÓGICOS EM TUDO NO JOGO (usuário, 2026-12-25)`, `margot_anima3.py`, `margot_tracos.py`, `Trilha da curiosidade: plano da etapa 1 (sem código). Base: cópia `povos`, 412a4ff`, `MONSTROS: umas 20 espécies, sem contar as subespécies (usuário, 24/12)`, `Falas e textos novos, por nó`, `amanda_gente.py`, `pecas_amanda_campo.py`, `linha_nova.py`, `Resumo para quem escreve missão dúvida (ler só isto, a ficha da cidade e a sinopse)`, `Ficha: "A casa no meio do campo" (`casa_amanda`), descoberta especial, ~60 min`, `tudo`, `.objects`, `COMBATE: empurrão, vida e dano (usuário, 2026-12-28)`, `ANIMAIS COMUNS: o desenho dos 8, onde nascem, em grupo, e quem foge de quem (usuário, 2026-12-25)`, `MISSÕES DÚVIDA (nome dado pelo usuário, 2026-12-25)`, `"Pedra em branco", missão refeita (para aprovar) — DESLIGADA, a atual segue no jogo`, `Sinopses das 11 missões iniciais (etapa 1, nada entrou no jogo)`, `acha`, `Missões: tipos, fila das 12 e a missão da Amanda (29/12)`, `Tela`, `monstros_fx.py`, `Regras comuns dos agentes (Outilandiu, Godot 4.6.3)`, `ciclo`, `ÍNDICE DO CÓDIGO DO JOGO (usuário, 2026-12-28)`, `json`, `MISSÕES: uma inicial em cada nascimento, e ligar as que estão desligadas`, `Itens, troca e forja (desenho aprovado em 28/12/2026)`, `POVOS E BICHOS: cada bicho sente cada povo de um jeito (usuário, 2026-12-25)`?**
+  _High betweenness centrality (0.083) - this node is a cross-community bridge._
 - **Should `novo` be split into smaller, more focused modules?**
-  _Cohesion score 0.07744107744107744 - nodes in this community are weakly interconnected._
-- **Why does `Bicho` connect `Bicho` to `eter_fx.py`, `monstros.py`, `.cadeia`, `._poe`, `monstros_fx.py`, `scipy`, `Grande`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+  _Cohesion score 0.06167527251864601 - nodes in this community are weakly interconnected._
+- **Why does `Bicho` connect `Bicho` to `eter_fx.py`, `margot.py`, `monstros_fx.py`, `monstros.py`?**
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **Should `re` be split into smaller, more focused modules?**
-  _Cohesion score 0.07337662337662337 - nodes in this community are weakly interconnected._
-- **Why does `historia()` connect `historia` to `Trilha da curiosidade: plano da etapa 1 (sem código). Base: cópia `povos`, 412a4ff`, `json`, `MEMORY.md`, `MISSÕES DÚVIDA (nome dado pelo usuário, 2026-12-25)`, `marcas`, `Itens, troca e forja (desenho aprovado em 28/12/2026)`, `MAGIAS: criar e animar (usuário, 2026-12-25)`, `Arte da mina do lago (30/12, branch `capital`): lugar e pessoas APROVADOS; por dentro ESPERA O OK; nada ligado no jogo`, `Para o chat novo (30/12, PC do trabalho)`, `Missões: tipos, fila das 12 e a missão da Amanda (29/12)`, `MISSÕES: uma inicial em cada nascimento, e ligar as que estão desligadas`, `Combate: resumo (2026-12-28)`, `Regras comuns dos agentes (Outilandiu, Godot 4.6.3)`, `Forte Rubro "Visita come primeiro" no jogo (branch `rubro_jogo`, 29/12)`, `xicara`, `POVOS E BICHOS: cada bicho sente cada povo de um jeito (usuário, 2026-12-25)`, `ÉTER E CAOS no lugar de "Fluxo" (usuário, 2026-12-28)`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
-- **Should `_norm` be split into smaller, more focused modules?**
-  _Cohesion score 0.042162698412698416 - nodes in this community are weakly interconnected._
-- **Should `ciclo` be split into smaller, more focused modules?**
-  _Cohesion score 0.11411411411411411 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10512820512820513 - nodes in this community are weakly interconnected._
+- **Why does `Para `codigo`` connect `Falas e textos novos, por nó` to `codigo`, `ciclo`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Should `fx` be split into smaller, more focused modules?**
+  _Cohesion score 0.10476190476190476 - nodes in this community are weakly interconnected._
+- **Should `MEMORY.md` be split into smaller, more focused modules?**
+  _Cohesion score 0.07544757033248081 - nodes in this community are weakly interconnected._

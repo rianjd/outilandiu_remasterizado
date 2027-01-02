@@ -1,0 +1,2965 @@
+{
+ "id": "comeco_ravendell",
+ "title": "Um corvo a menos",
+ "tipo": "descoberta",
+ "summary": "Em Ravendell falta um corvo na contagem, e a lenha do inverno parou.",
+ "actors": {
+  "vesna": {
+   "npc": "ravendell_villager_16_vesna",
+   "label": "Vesna",
+   "essential": true
+  },
+  "irmao": {
+   "npc": "tharion_guard_0041_gris",
+   "label": "Fosco",
+   "essential": true
+  }
+ },
+ "chamada": {
+  "fato": "ravendell_corvo_falta",
+  "vila": "ravendell",
+  "tipo": "misterio",
+  "quando": {
+   "player_species": [
+    "cinzento"
+   ],
+   "not_quest": {
+    "mina_do_lago": [
+     "active"
+    ]
+   }
+  },
+  "sobre": [
+   "bicho",
+   "tempo"
+  ],
+  "onde": [
+   {
+    "place": "arvore"
+   }
+  ],
+  "falas": [
+   {
+    "quem": {
+     "npc_id": [
+      "ravendell_villager_16_vesna"
+     ]
+    },
+    "topico": "q_rav_vesna"
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "ravendell_lider"
+     ]
+    },
+    "puxa": "Não me pede nada hoje. Estou no dezoito."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "ravendell_guard_10_morna"
+     ]
+    },
+    "puxa": "Sabe quem não dorme? Eu. E agora a janela da Vesna."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "ravendell_farmer_28_aldo"
+     ]
+    },
+    "puxa": "Minha lenha de inverno é um casaco e esperança. Falta um corvo."
+   },
+   {
+    "quem": {
+     "role": [
+      "merchant"
+     ]
+    },
+    "puxa": "Casaco de quem partiu, baratinho. Sem lenha contada, sai bem."
+   },
+   {
+    "quem": {
+     "role": [
+      "innkeeper"
+     ]
+    },
+    "puxa": "Cobertor é à parte. Enquanto faltar corvo, é à parte e meia."
+   },
+   {
+    "puxa": "Dezoito. Contei duas vezes, a segunda com o dedo."
+   }
+  ]
+ },
+ "start_node": "janela",
+ "can_abandon": true,
+ "triggers": [
+  {
+   "reach": {
+    "at": "ravendell",
+    "off": [
+     0,
+     24
+    ],
+    "radius": 240
+   },
+   "when": {
+    "player_species": [
+     "cinzento"
+    ],
+    "not_quest": {
+     "mina_do_lago": [
+      "active"
+     ]
+    }
+   },
+   "node": "janela",
+   "unknown": true
+  }
+ ],
+ "places": {
+  "arvore": {
+   "at": "ravendell",
+   "off": [
+    0,
+    24
+   ]
+  },
+  "janela": {
+   "at": "ravendell",
+   "off": [
+    224,
+    -64
+   ]
+  },
+  "lenha": {
+   "at": "ravendell",
+   "off": [
+    -192,
+    120
+   ]
+  },
+  "estrada": {
+   "at": "ravendell",
+   "off": [
+    640,
+    448
+   ]
+  },
+  "capital": {
+   "at": "tharion",
+   "off": [
+    0,
+    56
+   ]
+  }
+ },
+ "schedules": [
+  {
+   "actor": "vesna",
+   "nodes": [
+    "janela",
+    "contar",
+    "lenha",
+    "carroca"
+   ],
+   "from": 20,
+   "to": 2,
+   "place": "janela",
+   "offset": [
+    -24,
+    0
+   ],
+   "actions": [
+    "look_around",
+    "sigh"
+   ]
+  },
+  {
+   "actor": "irmao",
+   "nodes": [
+    "longe",
+    "capital"
+   ],
+   "from": 7,
+   "to": 19,
+   "place": "capital",
+   "offset": [
+    32,
+    0
+   ],
+   "actions": [
+    "look_around"
+   ]
+  }
+ ],
+ "nodes": {
+  "janela": {
+   "title": "Dezoito no galho",
+   "text": "Falta um corvo de Vesna na contagem. Diz que voltou de noite com geada.",
+   "done_text": "Soube do corvo que falta.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "janela_noite",
+      "place": "janela",
+      "label": "Esperar perto da janela",
+      "time": 3.0,
+      "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "say": [
+       "O corvo pousa no parapeito. As penas estão brancas de geada.",
+       "Na janela, Vesna estende o dedo.",
+       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "ravendell_geada",
+        "ravendell_frase",
+        "ravendell_corvo_falta",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "corvo_janela"
+     },
+     {
+      "id": "janela_madru",
+      "place": "janela",
+      "label": "Esperar perto da janela",
+      "time": 3.0,
+      "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
+      "when": {
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "say": [
+       "O corvo pousa no parapeito. As penas estão brancas de geada.",
+       "Na janela, Vesna estende o dedo.",
+       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "ravendell_geada",
+        "ravendell_frase",
+        "ravendell_corvo_falta",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "corvo_janela"
+     },
+     {
+      "id": "parapeito",
+      "place": "janela",
+      "label": "Olhar o parapeito",
+      "time": 0.8,
+      "think": "Madeira molhada num dia seco. Riscos de unha, todos virados para fora.",
+      "when": {
+       "hour_min": 6,
+       "hour_max": 18.99
+      },
+      "effects": {
+       "learn": "ravendell_geada"
+      },
+      "peca": "parapeito_molhado"
+     },
+     {
+      "id": "arvore_dia",
+      "place": "arvore",
+      "label": "Contar os corvos",
+      "time": 0.8,
+      "think": "Dezoito no galho. No tronco, dezenove riscos. Um está gasto de tanto passar o dedo.",
+      "when": {
+       "hour_min": 6,
+       "hour_max": 18.99
+      },
+      "effects": {
+       "learn": "ravendell_corvo_falta"
+      }
+     },
+     {
+      "id": "arvore_noite",
+      "place": "arvore",
+      "label": "Olhar a árvore",
+      "time": 0.8,
+      "think": "Dormem encostados. Na ponta do galho sobrou lugar, e ninguém ocupa.",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": "ravendell_corvo_falta"
+      }
+     },
+     {
+      "id": "lenha",
+      "place": "lenha",
+      "label": "Olhar a lenha",
+      "time": 0.8,
+      "think": "Pilha inteira, sem risco de dono em nenhuma acha. Já tem teia.",
+      "effects": {
+       "learn": "ravendell_lenha_parada"
+      },
+      "peca": "lenha_parada"
+     },
+     {
+      "id": "pena",
+      "place": "estrada",
+      "label": "Olhar a pena",
+      "time": 0.8,
+      "think": "Pena preta com a ponta falhada. A geada não derreteu, e o capim em volta está morno.",
+      "effects": {
+       "learn": [
+        "ravendell_pena",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "pena_geada"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "viu",
+     "type": "manual",
+     "optional": true,
+     "text": "Vi o corvo na janela"
+    },
+    {
+     "id": "ouviu",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi a Vesna",
+     "actor": "vesna"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "ouviu"
+       ]
+      }
+     },
+     "to": "carroca"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "viu"
+       ]
+      }
+     },
+     "to": "contar"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "longe"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "ravendell_geada"
+      ],
+      "not_knows": [
+       "ravendell_frase"
+      ]
+     },
+     "text": "Se ele volta, volta de noite, e na janela da Vesna.",
+     "onde": [
+      {
+       "place": "janela"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "Quem cria o bicho sabe mais do que quem conta.",
+     "onde": [
+      {
+       "actor": "vesna"
+      }
+     ]
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 24
+     },
+     "to": "lenha"
+    }
+   ]
+  },
+  "contar": {
+   "title": "Voz de rapaz",
+   "text": "Vi o corvo falar com voz de gente e ir embora pela estrada.",
+   "done_text": "Falei com a Vesna.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "janela_noite",
+      "place": "janela",
+      "label": "Esperar perto da janela",
+      "time": 3.0,
+      "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "say": [
+       "O corvo pousa no parapeito. As penas estão brancas de geada.",
+       "Na janela, Vesna estende o dedo.",
+       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "ravendell_geada",
+        "ravendell_frase",
+        "ravendell_corvo_falta",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "corvo_janela"
+     },
+     {
+      "id": "janela_madru",
+      "place": "janela",
+      "label": "Esperar perto da janela",
+      "time": 3.0,
+      "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
+      "when": {
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "say": [
+       "O corvo pousa no parapeito. As penas estão brancas de geada.",
+       "Na janela, Vesna estende o dedo.",
+       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "ravendell_geada",
+        "ravendell_frase",
+        "ravendell_corvo_falta",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "corvo_janela"
+     },
+     {
+      "id": "parapeito",
+      "place": "janela",
+      "label": "Olhar o parapeito",
+      "time": 0.8,
+      "think": "Madeira molhada num dia seco. Riscos de unha, todos virados para fora.",
+      "when": {
+       "hour_min": 6,
+       "hour_max": 18.99
+      },
+      "effects": {
+       "learn": "ravendell_geada"
+      },
+      "peca": "parapeito_molhado"
+     },
+     {
+      "id": "arvore_dia",
+      "place": "arvore",
+      "label": "Contar os corvos",
+      "time": 0.8,
+      "think": "Dezoito no galho. No tronco, dezenove riscos. Um está gasto de tanto passar o dedo.",
+      "when": {
+       "hour_min": 6,
+       "hour_max": 18.99
+      },
+      "effects": {
+       "learn": "ravendell_corvo_falta"
+      }
+     },
+     {
+      "id": "arvore_noite",
+      "place": "arvore",
+      "label": "Olhar a árvore",
+      "time": 0.8,
+      "think": "Dormem encostados. Na ponta do galho sobrou lugar, e ninguém ocupa.",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": "ravendell_corvo_falta"
+      }
+     },
+     {
+      "id": "lenha",
+      "place": "lenha",
+      "label": "Olhar a lenha",
+      "time": 0.8,
+      "think": "Pilha inteira, sem risco de dono em nenhuma acha. Já tem teia.",
+      "effects": {
+       "learn": "ravendell_lenha_parada"
+      },
+      "peca": "lenha_parada"
+     },
+     {
+      "id": "pena",
+      "place": "estrada",
+      "label": "Olhar a pena",
+      "time": 0.8,
+      "think": "Pena preta com a ponta falhada. A geada não derreteu, e o capim em volta está morno.",
+      "effects": {
+       "learn": [
+        "ravendell_pena",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "pena_geada"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "ouviu",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi a Vesna",
+     "actor": "vesna"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "ouviu"
+       ]
+      }
+     },
+     "to": "carroca"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "longe"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "A Vesna ouviu de mais perto que eu. Aquela voz ela conhece.",
+     "onde": [
+      {
+       "actor": "vesna"
+      }
+     ]
+    }
+   ]
+  },
+  "lenha": {
+   "title": "Lenha parada",
+   "text": "Passou um dia e a lenha continua sem dono. Já olham para a casa de Vesna.",
+   "done_text": "Falei com a Vesna.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "janela_noite",
+      "place": "janela",
+      "label": "Esperar perto da janela",
+      "time": 3.0,
+      "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "say": [
+       "O corvo pousa no parapeito. As penas estão brancas de geada.",
+       "Na janela, Vesna estende o dedo.",
+       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "ravendell_geada",
+        "ravendell_frase",
+        "ravendell_corvo_falta",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "corvo_janela"
+     },
+     {
+      "id": "janela_madru",
+      "place": "janela",
+      "label": "Esperar perto da janela",
+      "time": 3.0,
+      "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
+      "when": {
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "say": [
+       "O corvo pousa no parapeito. As penas estão brancas de geada.",
+       "Na janela, Vesna estende o dedo.",
+       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "ravendell_geada",
+        "ravendell_frase",
+        "ravendell_corvo_falta",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "corvo_janela"
+     },
+     {
+      "id": "parapeito",
+      "place": "janela",
+      "label": "Olhar o parapeito",
+      "time": 0.8,
+      "think": "Madeira molhada num dia seco. Riscos de unha, todos virados para fora.",
+      "when": {
+       "hour_min": 6,
+       "hour_max": 18.99
+      },
+      "effects": {
+       "learn": "ravendell_geada"
+      },
+      "peca": "parapeito_molhado"
+     },
+     {
+      "id": "arvore_dia",
+      "place": "arvore",
+      "label": "Contar os corvos",
+      "time": 0.8,
+      "think": "Dezoito no galho. No tronco, dezenove riscos. Um está gasto de tanto passar o dedo.",
+      "when": {
+       "hour_min": 6,
+       "hour_max": 18.99
+      },
+      "effects": {
+       "learn": "ravendell_corvo_falta"
+      }
+     },
+     {
+      "id": "arvore_noite",
+      "place": "arvore",
+      "label": "Olhar a árvore",
+      "time": 0.8,
+      "think": "Dormem encostados. Na ponta do galho sobrou lugar, e ninguém ocupa.",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": "ravendell_corvo_falta"
+      }
+     },
+     {
+      "id": "lenha",
+      "place": "lenha",
+      "label": "Olhar a lenha",
+      "time": 0.8,
+      "think": "Pilha inteira, sem risco de dono em nenhuma acha. Já tem teia.",
+      "effects": {
+       "learn": "ravendell_lenha_parada"
+      },
+      "peca": "lenha_parada"
+     },
+     {
+      "id": "pena",
+      "place": "estrada",
+      "label": "Olhar a pena",
+      "time": 0.8,
+      "think": "Pena preta com a ponta falhada. A geada não derreteu, e o capim em volta está morno.",
+      "effects": {
+       "learn": [
+        "ravendell_pena",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "pena_geada"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "ouviu",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi a Vesna",
+     "actor": "vesna"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "ouviu"
+       ]
+      }
+     },
+     "to": "carroca"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "longe"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "A conta não anda e o frio anda. Passar na Vesna.",
+     "onde": [
+      {
+       "actor": "vesna"
+      }
+     ]
+    }
+   ]
+  },
+  "carroca": {
+   "title": "A carroça das 18h",
+   "text": "Vesna não vai. O irmão dela, Fosco, é guarda em Tharion.",
+   "done_text": "Cheguei a Tharion.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "janela_noite",
+      "place": "janela",
+      "label": "Esperar perto da janela",
+      "time": 3.0,
+      "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "say": [
+       "O corvo pousa no parapeito. As penas estão brancas de geada.",
+       "Na janela, Vesna estende o dedo.",
+       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "ravendell_geada",
+        "ravendell_frase",
+        "ravendell_corvo_falta",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "corvo_janela"
+     },
+     {
+      "id": "janela_madru",
+      "place": "janela",
+      "label": "Esperar perto da janela",
+      "time": 3.0,
+      "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
+      "when": {
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "say": [
+       "O corvo pousa no parapeito. As penas estão brancas de geada.",
+       "Na janela, Vesna estende o dedo.",
+       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "ravendell_geada",
+        "ravendell_frase",
+        "ravendell_corvo_falta",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "corvo_janela"
+     },
+     {
+      "id": "parapeito",
+      "place": "janela",
+      "label": "Olhar o parapeito",
+      "time": 0.8,
+      "think": "Madeira molhada num dia seco. Riscos de unha, todos virados para fora.",
+      "when": {
+       "hour_min": 6,
+       "hour_max": 18.99
+      },
+      "effects": {
+       "learn": "ravendell_geada"
+      },
+      "peca": "parapeito_molhado"
+     },
+     {
+      "id": "arvore_dia",
+      "place": "arvore",
+      "label": "Contar os corvos",
+      "time": 0.8,
+      "think": "Dezoito no galho. No tronco, dezenove riscos. Um está gasto de tanto passar o dedo.",
+      "when": {
+       "hour_min": 6,
+       "hour_max": 18.99
+      },
+      "effects": {
+       "learn": "ravendell_corvo_falta"
+      }
+     },
+     {
+      "id": "arvore_noite",
+      "place": "arvore",
+      "label": "Olhar a árvore",
+      "time": 0.8,
+      "think": "Dormem encostados. Na ponta do galho sobrou lugar, e ninguém ocupa.",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": "ravendell_corvo_falta"
+      }
+     },
+     {
+      "id": "lenha",
+      "place": "lenha",
+      "label": "Olhar a lenha",
+      "time": 0.8,
+      "think": "Pilha inteira, sem risco de dono em nenhuma acha. Já tem teia.",
+      "effects": {
+       "learn": "ravendell_lenha_parada"
+      },
+      "peca": "lenha_parada"
+     },
+     {
+      "id": "pena",
+      "place": "estrada",
+      "label": "Olhar a pena",
+      "time": 0.8,
+      "think": "Pena preta com a ponta falhada. A geada não derreteu, e o capim em volta está morno.",
+      "effects": {
+       "learn": [
+        "ravendell_pena",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "pena_geada"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "capital"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "hour_min": 18.5
+     },
+     "text": "A carroça das seis já passou ou ainda não. Amanhã tem outra.",
+     "onde": [
+      {
+       "place": "arvore"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "Sai às seis da tarde para Tharion. A pé também se chega.",
+     "onde": [
+      {
+       "place": "capital"
+      }
+     ]
+    }
+   ]
+  },
+  "longe": {
+   "title": "Um guarda com corvo",
+   "text": "Cheguei a Tharion com meia história. O corvo de Ravendell não está na árvore.",
+   "done_text": "Achei o corvo.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "janela_noite",
+      "place": "janela",
+      "label": "Esperar perto da janela",
+      "time": 3.0,
+      "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "say": [
+       "O corvo pousa no parapeito. As penas estão brancas de geada.",
+       "Na janela, Vesna estende o dedo.",
+       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "ravendell_geada",
+        "ravendell_frase",
+        "ravendell_corvo_falta",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "corvo_janela"
+     },
+     {
+      "id": "janela_madru",
+      "place": "janela",
+      "label": "Esperar perto da janela",
+      "time": 3.0,
+      "think": "Ele não entrou. Falou e foi para o lado da estrada. Gelado, numa noite destas.",
+      "when": {
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "say": [
+       "O corvo pousa no parapeito. As penas estão brancas de geada.",
+       "Na janela, Vesna estende o dedo.",
+       "Com voz de rapaz, ele diz: \"Não tô com frio, Ves.\"",
+       "Ela não ri. Ele abre as asas e segue o rastro da carroça."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "ravendell_geada",
+        "ravendell_frase",
+        "ravendell_corvo_falta",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "corvo_janela"
+     },
+     {
+      "id": "parapeito",
+      "place": "janela",
+      "label": "Olhar o parapeito",
+      "time": 0.8,
+      "think": "Madeira molhada num dia seco. Riscos de unha, todos virados para fora.",
+      "when": {
+       "hour_min": 6,
+       "hour_max": 18.99
+      },
+      "effects": {
+       "learn": "ravendell_geada"
+      },
+      "peca": "parapeito_molhado"
+     },
+     {
+      "id": "arvore_dia",
+      "place": "arvore",
+      "label": "Contar os corvos",
+      "time": 0.8,
+      "think": "Dezoito no galho. No tronco, dezenove riscos. Um está gasto de tanto passar o dedo.",
+      "when": {
+       "hour_min": 6,
+       "hour_max": 18.99
+      },
+      "effects": {
+       "learn": "ravendell_corvo_falta"
+      }
+     },
+     {
+      "id": "arvore_noite",
+      "place": "arvore",
+      "label": "Olhar a árvore",
+      "time": 0.8,
+      "think": "Dormem encostados. Na ponta do galho sobrou lugar, e ninguém ocupa.",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "effects": {
+       "learn": "ravendell_corvo_falta"
+      }
+     },
+     {
+      "id": "lenha",
+      "place": "lenha",
+      "label": "Olhar a lenha",
+      "time": 0.8,
+      "think": "Pilha inteira, sem risco de dono em nenhuma acha. Já tem teia.",
+      "effects": {
+       "learn": "ravendell_lenha_parada"
+      },
+      "peca": "lenha_parada"
+     },
+     {
+      "id": "pena",
+      "place": "estrada",
+      "label": "Olhar a pena",
+      "time": 0.8,
+      "think": "Pena preta com a ponta falhada. A geada não derreteu, e o capim em volta está morno.",
+      "effects": {
+       "learn": [
+        "ravendell_pena",
+        "ravendell_rumo"
+       ]
+      },
+      "peca": "pena_geada"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "achou",
+     "type": "manual",
+     "optional": true,
+     "text": "Achei o corvo",
+     "actor": "irmao"
+    },
+    {
+     "id": "ouviu",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi a Vesna",
+     "actor": "vesna"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "achou"
+       ]
+      }
+     },
+     "to": "capital"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "ouviu"
+       ]
+      }
+     },
+     "to": "carroca"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Um corvo longe de casa chama atenção. Olhar os guardas do portão.",
+     "onde": [
+      {
+       "actor": "irmao"
+      }
+     ]
+    }
+   ]
+  },
+  "capital": {
+   "title": "No ombro",
+   "text": "O corvo está no ombro de Fosco, guarda em Tharion. Irmão de Vesna.",
+   "done_text": "Decidi onde o corvo fica.",
+   "objectives": [
+    {
+     "id": "traz",
+     "type": "manual",
+     "optional": true,
+     "text": "Levar o corvo",
+     "actor": "irmao"
+    },
+    {
+     "id": "deixa",
+     "type": "manual",
+     "optional": true,
+     "text": "Deixar o corvo",
+     "actor": "irmao"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "traz"
+       ]
+      }
+     },
+     "to": "leva"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "deixa"
+       ]
+      }
+     },
+     "to": "deixa"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Lá falta um para a lenha. Aqui ele não sai do ombro. Ouvir o guarda antes de pedir.",
+     "onde": [
+      {
+       "actor": "irmao"
+      }
+     ]
+    }
+   ]
+  },
+  "leva": {
+   "title": "A volta",
+   "text": "O corvo vem comigo, calado.",
+   "done_text": "Entreguei o corvo.",
+   "objectives": [
+    {
+     "id": "entregou",
+     "type": "manual",
+     "optional": true,
+     "text": "Levei o corvo",
+     "actor": "vesna"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_ravendell": [
+        "entregou"
+       ]
+      }
+     },
+     "to": "traz"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Ele não diz nada o caminho todo. A Vesna espera em Ravendell.",
+     "onde": [
+      {
+       "actor": "vesna"
+      }
+     ]
+    }
+   ]
+  },
+  "traz": {
+   "end": "success",
+   "title": "Dezenove",
+   "text": "Trouxe o corvo. A conta fechou. Ele chegou mudo, e Fosco ficou de ombro vazio.",
+   "rewards": {
+    "xp": 20,
+    "world_flag": {
+     "comeco_feito": true,
+     "comeco_ravendell_traz": true
+    }
+   }
+  },
+  "deixa": {
+   "end": "success",
+   "title": "Um a menos",
+   "text": "Deixei o corvo com Fosco. Em Ravendell vão decidir a lenha contando dezoito.",
+   "rewards": {
+    "xp": 20,
+    "world_flag": {
+     "comeco_feito": true,
+     "comeco_ravendell_deixa": true
+    }
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_rav_vesna",
+   "label": "Deixou a janela aberta?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ],
+    "not_knows": [
+     "ravendell_frase",
+     "ravendell_irmao"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "none",
+      "active"
+     ]
+    },
+    "not_world_flag": {
+     "comeco_feito": true
+    },
+    "player_village": [
+     "ravendell"
+    ],
+    "player_species": [
+     "cinzento"
+    ]
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "Deixo. Um dos pequenos vem de noite prosear. Anteontem voltou com geada na pena, numa noite de dormir sem coberta. E não voltou mais pra árvore.",
+     "effects": {
+      "learn": [
+       "ravendell_corvo_falta",
+       "ravendell_geada"
+      ],
+      "quest": {
+       "id": "comeco_ravendell",
+       "start": "janela"
+      },
+      "trust": 1
+     },
+     "next": [
+      "q_rav_vesna_geada",
+      "q_rav_vesna_falou"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_vesna_geada",
+   "label": "Geada? Com esse calor?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Branquinha. Passei o dedo, doeu. Não me pergunta, que eu só crio corvo.",
+     "next": [
+      "q_rav_vesna_falou"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_vesna_falou",
+   "label": "Ele falou alguma coisa?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Falou. \"Não tô com frio, Ves.\" Na voz do meu irmão. Essa eu não ensinei. Essa ele nem falava quando foi embora.",
+     "effects": {
+      "learn": [
+       "ravendell_frase",
+       "ravendell_irmao"
+      ]
+     },
+     "next": [
+      "q_rav_pedido",
+      "q_rav_vesna_ensinou"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_vesna_ensinou",
+   "label": "E o que você ensinou?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "\"Boa noite, coisa feia.\" Com a voz dele. Não faz essa cara, é companhia.",
+     "effects": {
+      "learn": "ravendell_boa_noite"
+     },
+     "next": [
+      "q_rav_pedido"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_pedido",
+   "label": "Onde anda o seu irmão?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Guarda em Tharion. Fosco. Brigamos na porta, e eu tenho palavra, que desgraça. Se apareço lá, ele acha que fui buscar ele.",
+     "effects": {
+      "learn": "ravendell_irmao"
+     },
+     "next": [
+      "q_rav_ped_ele",
+      "q_rav_ped_lenha",
+      "q_rav_ped_olho"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ped_ele",
+   "label": "Talvez ele queira que vá.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Talvez. E talvez corvo pague pão. Não vou. Mas quem for que olhe o ombro dele por mim. A carroça sai para Tharion às 18h.",
+     "effects": {
+      "quest": {
+       "id": "comeco_ravendell",
+       "complete_obj": "ouviu"
+      },
+      "learn": [
+       "ravendell_corvo_falta",
+       "ravendell_irmao"
+      ],
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ped_lenha",
+   "label": "E a lenha do inverno?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Parada. Sem o dezenove a Velia não risca nada, e já me olham torto por causa da acha. A carroça sai para Tharion às 18h.",
+     "effects": {
+      "quest": {
+       "id": "comeco_ravendell",
+       "complete_obj": "ouviu"
+      },
+      "learn": [
+       "ravendell_corvo_falta",
+       "ravendell_irmao"
+      ],
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ped_olho",
+   "label": "Eu posso olhar por você.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Você? ... Não prometi nada em troca, repara. Nem um pão. A carroça sai para Tharion às 18h.",
+     "effects": {
+      "quest": {
+       "id": "comeco_ravendell",
+       "complete_obj": "ouviu"
+      },
+      "learn": [
+       "ravendell_corvo_falta",
+       "ravendell_irmao"
+      ],
+      "end": true,
+      "trust": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_vesna_vi",
+   "label": "Eu vi ele na sua janela.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ],
+    "quest_node": {
+     "comeco_ravendell": [
+      "janela",
+      "contar",
+      "lenha"
+     ]
+    },
+    "knows": [
+     "ravendell_frase"
+    ],
+    "not_knows": [
+     "ravendell_irmao"
+    ]
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "Então não fui eu que sonhei. É a voz do meu irmão, Fosco. A frase não é de ninguém aqui de casa.",
+     "effects": {
+      "learn": "ravendell_irmao"
+     },
+     "next": [
+      "q_rav_pedido"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_vesna_de_novo",
+   "label": "Sobre o corvo que falta.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ],
+    "quest_node": {
+     "comeco_ravendell": [
+      "janela",
+      "contar",
+      "lenha",
+      "longe"
+     ]
+    },
+    "knows": [
+     "ravendell_irmao"
+    ]
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "O pequeno. Fala o preço do pão e me xinga na voz do Fosco. Eu queria os dois de volta e só posso pedir um.",
+     "next": [
+      "q_rav_ped_ele",
+      "q_rav_ped_lenha",
+      "q_rav_ped_olho"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_vesna_pena",
+   "label": "Achei pena com geada na estrada.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ],
+    "quest_node": {
+     "comeco_ravendell": [
+      "janela",
+      "contar",
+      "lenha",
+      "carroca"
+     ]
+    },
+    "knows": [
+     "ravendell_pena"
+    ]
+   },
+   "priority": 92,
+   "replies": [
+    {
+     "text": "Dele. Tem uma falha na ponta, foi o gato. ... Foi pro lado de Tharion, então. Bicho sem vergonha, vai aonde eu não vou.",
+     "effects": {
+      "learn": "ravendell_corvo_falta",
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_vesna_espera",
+   "label": "Ainda de pé?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ],
+    "quest_node": {
+     "comeco_ravendell": [
+      "carroca",
+      "capital"
+     ]
+    }
+   },
+   "priority": 88,
+   "replies": [
+    {
+     "text": "De pé e de janela aberta. Não conta pra ninguém a parte da janela, que a vila inteira já sabe."
+    }
+   ]
+  },
+  {
+   "id": "q_rav_velia",
+   "label": "Por que a lenha parou?",
+   "requires": {
+    "npc_id": [
+     "ravendell_lider"
+    ],
+    "not_knows": [
+     "ravendell_corvo_ombro"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "none",
+      "active"
+     ]
+    },
+    "not_world_flag": {
+     "comeco_feito": true
+    },
+    "player_village": [
+     "ravendell"
+    ],
+    "player_species": [
+     "cinzento"
+    ]
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "Conto dezenove antes de riscar quem leva quanto. Parei no dezoito. Frio não espera, eu sei. Eu espero.",
+     "effects": {
+      "learn": [
+       "ravendell_corvo_falta",
+       "ravendell_lenha_parada"
+      ],
+      "quest": {
+       "id": "comeco_ravendell",
+       "start": "janela"
+      }
+     },
+     "next": [
+      "q_rav_velia_sem",
+      "q_rav_velia_irmao"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_velia_sem",
+   "label": "Conta dezoito mesmo.",
+   "requires": {
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Se conto dezoito, ensino a cidade que um não faz falta. Semana que vem é gente.",
+     "next": [
+      "q_rav_velia_irmao"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_velia_irmao",
+   "label": "E se ele não voltar?",
+   "requires": {
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Aí eu decido com um a menos, e lembro de quem foi. ... Irmão que vai embora às vezes manda recado. Uns a gente responde."
+    }
+   ]
+  },
+  {
+   "id": "q_rav_morna",
+   "label": "Ouviu alguma coisa à noite?",
+   "requires": {
+    "npc_id": [
+     "ravendell_guard_10_morna"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "none",
+      "active"
+     ]
+    },
+    "not_world_flag": {
+     "comeco_feito": true
+    },
+    "player_village": [
+     "ravendell"
+    ],
+    "player_species": [
+     "cinzento"
+    ],
+    "knows": [
+     "ravendell_corvo_falta"
+    ]
+   },
+   "priority": 92,
+   "replies": [
+    {
+     "text": "Ouvi menino na janela da Vesna. Menino que não mora mais aqui. Abri o olho, e não ia dormir mesmo.",
+     "effects": {
+      "learn": "ravendell_voz_morna"
+     },
+     "next": [
+      "q_rav_morna_viu",
+      "q_rav_morna_calo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_morna_viu",
+   "label": "E para onde ele foi?",
+   "requires": {
+    "npc_id": [
+     "ravendell_guard_10_morna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Por cima do portão, atrás do rastro da carroça. Depois do sino. Nem pra ele eu abro, mas ele não pede.",
+     "effects": {
+      "learn": "ravendell_rumo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_morna_calo",
+   "label": "Você contou a alguém?",
+   "requires": {
+    "npc_id": [
+     "ravendell_guard_10_morna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Contei até três mil e pouco. Pra Velia, não. Voz de quem foi embora a dona da casa ouve primeiro.",
+     "effects": {
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_aldo",
+   "label": "Beterraba na porta dela?",
+   "requires": {
+    "npc_id": [
+     "ravendell_farmer_28_aldo"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "none",
+      "active"
+     ]
+    },
+    "not_world_flag": {
+     "comeco_feito": true
+    },
+    "player_village": [
+     "ravendell"
+    ],
+    "player_species": [
+     "cinzento"
+    ],
+    "knows": [
+     "ravendell_corvo_falta"
+    ]
+   },
+   "priority": 92,
+   "replies": [
+    {
+     "text": "É sobra. ... Sobra boa. Ela tá dormindo pouco, a vela não apaga. Vi da horta.",
+     "next": [
+      "q_rav_aldo_ir",
+      "q_rav_aldo_bicho"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_aldo_bicho",
+   "label": "E o corvo, viu?",
+   "requires": {
+    "npc_id": [
+     "ravendell_farmer_28_aldo"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Passou baixo, cedo, pro lado da estrada. Pesado, como quem tá molhado.",
+     "effects": {
+      "learn": "ravendell_rumo"
+     },
+     "next": [
+      "q_rav_aldo_ir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_aldo_ir",
+   "label": "Ela devia ir a Tharion?",
+   "requires": {
+    "npc_id": [
+     "ravendell_farmer_28_aldo"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Devia não. Quem vai daqui atrás de alguém fica por lá. Não fui eu que disse isso.",
+     "effects": {
+      "learn": "ravendell_aldo_medo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_irmao_direto",
+   "label": "Esse corvo é de Ravendell?",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "none"
+     ]
+    },
+    "not_world_flag": {
+     "comeco_feito": true
+    },
+    "player_village": [
+     "ravendell"
+    ],
+    "player_species": [
+     "cinzento"
+    ]
+   },
+   "priority": 94,
+   "replies": [
+    {
+     "text": "É da minha irmã. Apareceu no meu ombro e não sai. Lá contam, né? Então tá faltando um, e a lenha parou.",
+     "effects": {
+      "learn": [
+       "ravendell_irmao",
+       "ravendell_corvo_falta",
+       "ravendell_corvo_ombro"
+      ],
+      "quest": {
+       "id": "comeco_ravendell",
+       "start": "capital"
+      }
+     },
+     "next": [
+      "q_rav_ir_frase",
+      "q_rav_ir_lenha",
+      "q_rav_ir_decide"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_irmao_longe",
+   "label": "Esse corvo é da Vesna?",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ],
+    "quest_node": {
+     "comeco_ravendell": [
+      "longe",
+      "janela",
+      "contar",
+      "lenha",
+      "carroca"
+     ]
+    }
+   },
+   "priority": 96,
+   "replies": [
+    {
+     "text": "Quem pergunta conhece ela. É dela. Eu fico de guarda e ele fica de guarda em mim.",
+     "effects": {
+      "learn": [
+       "ravendell_irmao",
+       "ravendell_corvo_ombro"
+      ],
+      "quest": {
+       "id": "comeco_ravendell",
+       "goto": "capital"
+      }
+     },
+     "next": [
+      "q_rav_ir_frase",
+      "q_rav_ir_lenha",
+      "q_rav_ir_decide"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_irmao",
+   "label": "Sobre o corvo.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ],
+    "quest_node": {
+     "comeco_ravendell": [
+      "capital"
+     ]
+    }
+   },
+   "priority": 96,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Fala como eu falava. Eu tinha esquecido. \"Coisa feia\", com o meu chiado e tudo.",
+     "effects": {
+      "learn": "ravendell_corvo_ombro"
+     },
+     "next": [
+      "q_rav_ir_frase",
+      "q_rav_ir_lenha",
+      "q_rav_ir_irma",
+      "q_rav_ir_decide"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ir_frase",
+   "label": "Disse: \"Não tô com frio, Ves.\"",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ],
+    "knows": [
+     "ravendell_frase"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "... Isso eu falo. Quando tô. Nunca falei perto desse bicho.",
+     "effects": {
+      "learn": "ravendell_irmao_frase",
+      "trust": 1
+     },
+     "next": [
+      "q_rav_ir_decide"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ir_lenha",
+   "label": "A lenha dela está parada.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Dela e de todo mundo. Vão olhar pra porta dela. ... Ela não veio porque não quis ou porque é ela?",
+     "next": [
+      "q_rav_ir_porque_e",
+      "q_rav_ir_decide"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ir_porque_e",
+   "label": "Porque é ela.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "É. Ela morre de frio antes de bater aqui.",
+     "next": [
+      "q_rav_ir_decide"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ir_irma",
+   "label": "Ela deixa a janela aberta.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "De noite? Ela sempre reclamou de vento.",
+     "next": [
+      "q_rav_ir_decide"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ir_decide",
+   "label": "O que a gente faz com ele?",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não vou segurar bicho dos outros. Se você pedir, eu entrego. Se não pedir, ele fica onde tá.",
+     "next": [
+      "q_rav_ir_traz",
+      "q_rav_ir_deixa",
+      "q_rav_ir_pensa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ir_traz",
+   "label": "Ele volta comigo.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Então leva. ... Vai, coisa feia. (O bicho demora a soltar. Rasga um fio da farda.)",
+     "effects": {
+      "quest": {
+       "id": "comeco_ravendell",
+       "complete_obj": "traz"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ir_deixa",
+   "label": "Fica com ele.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Fico? Lá vão dar por um a menos. Não diz que eu pedi. ... Eu não pedi.",
+     "effects": {
+      "quest": {
+       "id": "comeco_ravendell",
+       "complete_obj": "deixa"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ir_pensa",
+   "label": "Deixa eu pensar.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Pensa. Meu turno é comprido.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_entrega",
+   "label": "Trouxe o pequeno.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ],
+    "quest_node": {
+     "comeco_ravendell": [
+      "leva"
+     ]
+    }
+   },
+   "priority": 97,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Dezenove. ... Oi, coisa feia. Nada? Nem me xinga? Ele tá olhando pra estrada.",
+     "next": [
+      "q_rav_ent_ele",
+      "q_rav_ent_farda",
+      "q_rav_ent_lenha"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ent_ele",
+   "label": "Seu irmão está bem.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não perguntei. ... Tá comendo? Deixa. Não perguntei.",
+     "effects": {
+      "quest": {
+       "id": "comeco_ravendell",
+       "complete_obj": "entregou"
+      },
+      "end": true,
+      "trust": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ent_farda",
+   "label": "Ele não queria soltar o Fosco.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Esse fio no pé é de farda. Vou deixar aí. É pra não machucar a pata, só isso.",
+     "effects": {
+      "quest": {
+       "id": "comeco_ravendell",
+       "complete_obj": "entregou"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_ent_lenha",
+   "label": "Agora sai a lenha.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Sai. Todo mundo vai se esquentar muito, e eu com um corvo que não dá boa noite.",
+     "effects": {
+      "quest": {
+       "id": "comeco_ravendell",
+       "complete_obj": "entregou"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_b_velia",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "ravendell_lider"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_traz": true
+    },
+    "flag_dias_min": {
+     "comeco_ravendell_traz": 1
+    }
+   },
+   "priority": 94,
+   "opens": true,
+   "say": "Dezenove. Risquei a lenha de manhã. Ele não abriu o bico a contagem inteira.",
+   "next": [
+    "q_rav_b_velia_conta",
+    "q_rav_b_velia_preco"
+   ]
+  },
+  {
+   "id": "q_rav_b_velia_conta",
+   "label": "Conta mudo?",
+   "requires": {
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Conta. Pena é pena. Foi você que trouxe, então vai acha pra sua porta também.",
+     "effects": {
+      "trust": 2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_b_velia_preco",
+   "label": "Lá ficou um ombro vazio.",
+   "requires": {
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Ombro de Tharion eu não conto. Queria poder dizer que nem penso.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_b_morna",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "ravendell_guard_10_morna"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_traz": true
+    },
+    "flag_dias_min": {
+     "comeco_ravendell_traz": 1
+    }
+   },
+   "priority": 94,
+   "opens": true,
+   "say": "Dormi. Não teve menino na janela. Dormi e acordei achando ruim.",
+   "next": [
+    "q_rav_b_morna_bom",
+    "q_rav_b_morna_falta"
+   ]
+  },
+  {
+   "id": "q_rav_b_morna_bom",
+   "label": "Não era o que queria?",
+   "requires": {
+    "npc_id": [
+     "ravendell_guard_10_morna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Era. Agora eu fico escutando pra ver se não tem.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_b_morna_falta",
+   "label": "Ele vai falar de novo.",
+   "requires": {
+    "npc_id": [
+     "ravendell_guard_10_morna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Vai. Bicho guarda. Só não escolhe o quê.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_b_aldo",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "ravendell_farmer_28_aldo"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_traz": true
+    },
+    "flag_dias_min": {
+     "comeco_ravendell_traz": 2
+    }
+   },
+   "priority": 94,
+   "opens": true,
+   "say": "Levei beterraba. Ela pegou sem olhar, que tava olhando o poleiro. Ainda assim pegou.",
+   "next": [
+    "q_rav_b_aldo_bom",
+    "q_rav_b_aldo_ela"
+   ]
+  },
+  {
+   "id": "q_rav_b_aldo_bom",
+   "label": "Já é um começo.",
+   "requires": {
+    "npc_id": [
+     "ravendell_farmer_28_aldo"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "De beterraba é o que se tem.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_b_aldo_ela",
+   "label": "E ela, dorme?",
+   "requires": {
+    "npc_id": [
+     "ravendell_farmer_28_aldo"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "A vela apaga cedo agora. Janela fechada. Não sei se gostei.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_b_vesna",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_traz": true
+    },
+    "flag_dias_min": {
+     "comeco_ravendell_traz": 3
+    }
+   },
+   "priority": 96,
+   "opens": true,
+   "say": "Senta, o pão tá quente. (O corvo, no ombro dela, com a voz da Vesna: \"volta.\") Quer com sal?",
+   "next": [
+    "q_rav_b_vesna_sal",
+    "q_rav_b_vesna_nao"
+   ]
+  },
+  {
+   "id": "q_rav_b_vesna_sal",
+   "label": "Com sal.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Sal eu tenho. Lenha também, olha só. Casa cheia.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_b_vesna_nao",
+   "label": "Agora não, obrigado.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Então leva um pedaço. Leva, vai, que eu fiz muito.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_b_irmao",
+   "label": "Bom dia.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_traz": true
+    },
+    "flag_dias_min": {
+     "comeco_ravendell_traz": 1
+    }
+   },
+   "priority": 97,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "(Ele olha por cima do seu ombro, pro portão.) Pode passar.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_vesna",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_deixa": true
+    },
+    "not_flag_dias_min": {
+     "comeco_ravendell_deixa": 2
+    }
+   },
+   "priority": 96,
+   "opens": true,
+   "say": "Conta comigo: dezoito. ... Ele tá bem? Tô falando do bicho.",
+   "next": [
+    "q_rav_x_vesna_ombro",
+    "q_rav_x_vesna_dois",
+    "q_rav_x_vesna_vai"
+   ]
+  },
+  {
+   "id": "q_rav_x_vesna_ombro",
+   "label": "Está no ombro do Fosco.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "No ombro. ... Ele deixa. Antes ele dizia que sujava a roupa.",
+     "effects": {
+      "trust": 2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_vesna_dois",
+   "label": "Os dois estão bem.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não perguntei dos dois. Obrigada pelos dois.",
+     "effects": {
+      "trust": 2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_vesna_vai",
+   "label": "Vai lá ver.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Com que cara? Essa aqui? Não serve.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_velia",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "ravendell_lider"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_deixa": true
+    },
+    "flag_dias_min": {
+     "comeco_ravendell_deixa": 1
+    }
+   },
+   "priority": 94,
+   "opens": true,
+   "say": "Decidi com dezoito. A casa da Vesna fica por último na lenha. Não gostei, e vale.",
+   "next": [
+    "q_rav_x_velia_culpa",
+    "q_rav_x_velia_irmao"
+   ]
+  },
+  {
+   "id": "q_rav_x_velia_culpa",
+   "label": "Fui eu que deixei.",
+   "requires": {
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Eu soube. Então quando faltar acha lá, você sabe onde fica o machado.",
+     "effects": {
+      "trust": -1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_velia_irmao",
+   "label": "Ele está com o irmão dela.",
+   "requires": {
+    "npc_id": [
+     "ravendell_lider"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "... Então não é bicho perdido. É bicho dado. Na conta dá no mesmo.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_morna",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "ravendell_guard_10_morna"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_deixa": true
+    },
+    "flag_dias_min": {
+     "comeco_ravendell_deixa": 1
+    }
+   },
+   "priority": 94,
+   "opens": true,
+   "say": "Um a menos na árvore e a vila já sabe quem voltou de mão vazia.",
+   "next": [
+    "q_rav_x_morna_sim",
+    "q_rav_x_morna_dorme"
+   ]
+  },
+  {
+   "id": "q_rav_x_morna_sim",
+   "label": "E o que dizem?",
+   "requires": {
+    "npc_id": [
+     "ravendell_guard_10_morna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Que foi dó. Os de porta por último dizem outra coisa.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_morna_dorme",
+   "label": "E você, dormiu?",
+   "requires": {
+    "npc_id": [
+     "ravendell_guard_10_morna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não. Agora é o dente dela batendo de frio.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_aldo",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "ravendell_farmer_28_aldo"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_deixa": true
+    },
+    "flag_dias_min": {
+     "comeco_ravendell_deixa": 2
+    }
+   },
+   "priority": 94,
+   "opens": true,
+   "say": "Deixei lenha na porta dela. Falei que era sobra de beterraba.",
+   "next": [
+    "q_rav_x_aldo_rir",
+    "q_rav_x_aldo_ajuda"
+   ]
+  },
+  {
+   "id": "q_rav_x_aldo_rir",
+   "label": "Sobra de beterraba é lenha?",
+   "requires": {
+    "npc_id": [
+     "ravendell_farmer_28_aldo"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Ela não perguntou. Tava frio demais pra perguntar.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_aldo_ajuda",
+   "label": "Fez bem.",
+   "requires": {
+    "npc_id": [
+     "ravendell_farmer_28_aldo"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Fiz. Ela não vai atrás de ninguém sem lenha pra voltar. ... Esquece essa.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_vesna2",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_deixa": true
+    },
+    "flag_dias_min": {
+     "comeco_ravendell_deixa": 2
+    }
+   },
+   "priority": 94,
+   "opens": true,
+   "say": "A janela fica aberta. Pra quem, não digo: a lenha acabou, a vergonha não.",
+   "next": [
+    "q_rav_x_vesna2_fecha",
+    "q_rav_x_vesna2_fosco"
+   ]
+  },
+  {
+   "id": "q_rav_x_vesna2_fecha",
+   "label": "Fecha, você vai adoecer.",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não tô com frio. ... Olha o que eu disse. Tô, sim. Muito.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_vesna2_fosco",
+   "label": "Quer mandar recado?",
+   "requires": {
+    "npc_id": [
+     "ravendell_villager_16_vesna"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Diz que o pão subiu. Só isso. Ele que entenda o que quiser.",
+     "effects": {
+      "end": true,
+      "learn": "ravendell_recado_pao"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_irmao",
+   "label": "E o corvo?",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ],
+    "quest": {
+     "comeco_ravendell": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_ravendell_deixa": true
+    },
+    "flag_dias_min": {
+     "comeco_ravendell_deixa": 3
+    }
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "Agora deu pra dizer o preço do pão. Lá tá caro assim?",
+     "next": [
+      "q_rav_x_irmao_ta",
+      "q_rav_x_irmao_janela",
+      "q_rav_x_irmao_recado"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_irmao_ta",
+   "label": "Está.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Com o meu primeiro soldo dava uns trezentos pães. Não sei por que fiz a conta.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_irmao_janela",
+   "label": "Ela passa frio com a janela aberta.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Manda fechar. ... Não. Não manda nada em meu nome.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_rav_x_irmao_recado",
+   "label": "Ela disse que o pão subiu.",
+   "requires": {
+    "npc_id": [
+     "tharion_guard_0041_gris"
+    ],
+    "knows": [
+     "ravendell_recado_pao"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Ela disse isso? ... Quando a carroça vai pra lá, mesmo?",
+     "effects": {
+      "end": true,
+      "trust": 2
+     }
+    }
+   ]
+  }
+ ]
+}

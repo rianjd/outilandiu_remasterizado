@@ -23,7 +23,7 @@ func _ready() -> void:
 	GameData.current_slot = 0
 	await _mundo()
 	await _cidade("ravendell", "pedra_em_branco_nova", "cova_falada")
-	await _cidade("brasa", "sombras_mina", "luz_morro")
+	await _cidade("brasa", "comeco_brasa", "agua_morro")
 	await _em_missao("ravendell", "pedra_em_branco_nova", ["cova", "nome", "espera_lisa"])
 	await _em_missao("brasa", "sombras_mina", ["ouvir_brida", "investigar_mina"])
 	no_mundo = {"velho_na_roda": true}     # o que o WorldDirector liga sozinho com o velho na roda

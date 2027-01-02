@@ -168,6 +168,7 @@ func _corre() -> void:
 	await _zera()
 	var n := _dono(CORRE, 200.0)
 	var antes := player.global_position
+	_cala()      # o boato da vila pode estar na tela (legenda de descoberta), e o favor espera ela sair
 	_check("o sorteio traz um favor", fav.aparece() and Favores.aberto != "", Favores.aberto)
 	fav.fechar("")
 	GameData.world_flags.clear()
@@ -244,6 +245,8 @@ func _plantar_e_colher() -> void:
 	_check("a contagem fica no save", q.objective_progress(CORRE, q.current_node(CORRE).objectives[0]) == [1, 2])
 	_semeia(c)
 	_check("plantar: completo, pede a colheita", QuestRules.node(CORRE) == "colher", QuestRules.node(CORRE))
+	var av: CanvasLayer = world.get_node("AvisoTeclas")
+	av.set_process(false)      # outra dica na tela ou não, quem puxa o prêmio aqui é o teste
 	var dinheiro: int = player.money
 	for i in 4:
 		if q.status(CORRE) != "active":
@@ -253,13 +256,13 @@ func _plantar_e_colher() -> void:
 		c.work_done(player)
 	await _pausa(0.6)
 	_check("colher N: conta as unidades e paga", q.status(CORRE) == "done" and player.money == dinheiro + 7, [q.status(CORRE), player.money - dinheiro])
-	var av: CanvasLayer = world.get_node("AvisoTeclas")
 	_check("a recompensa pede o aviso da tecla", GameData.world_flags.get("premios", []) == ["semente"], GameData.world_flags.get("premios"))
 	GameData.player_level = 1
 	av.atual = {}
 	_check("o aviso sai", av._premio() and av.atual.id == "semente" and av.teclas(av.atual) == ["T"], av.atual)
 	av.premio("semente")
 	_check("uma vez só", not av._premio())
+	av.set_process(true)
 	c.queue_free()
 	fora.queue_free()
 

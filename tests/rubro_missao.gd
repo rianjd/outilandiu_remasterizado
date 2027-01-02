@@ -90,6 +90,7 @@ func _hora(h: float) -> void:
 
 func _vai(p: Vector2) -> void:
 	player.global_position = p
+	world.npc_manager.monta_cena()      # salto de teste = tela nova (à vista, eles chegariam andando)
 	await _pausa(2.0)
 
 func roda() -> Vector2:
@@ -342,6 +343,10 @@ func _safa_e_o_velho() -> void:
 	_check("ao meio-dia a agenda leva a Safa ao velho", bloco.has("points") and bloco.points[0].distance_to(mgr.def_of(OSSEL).assento) <= 90.0, [bloco, mgr.def_of(OSSEL).assento])
 	var s := mgr.force_spawn(mgr.def_of(SAFA), bloco.points[0])      # já chegada
 	await _pausa(2.0)
+	for t in 20:      # a cena pode já tê-la na rua, a caminho: o jogador só se esconde depois de ela parar
+		if s._path.is_empty() and s.global_position.distance_to(bloco.points[0]) < 16.0:
+			break
+		await _pausa(0.5)
 	var o = mgr.npcs.get(OSSEL)
 	_check("o velho está sentado no chão, na folha dele", o.sprite.animation.begins_with("sit_") and o.def.folha_assento == "ossel_sentado" and o.sprite.sprite_frames == SpriteLibrary.load_character("ossel_sentado").frames, o.sprite.animation)
 	# ela vigia (look_around, como as outras conversas escondidas): aqui o jogador não é notado
@@ -350,6 +355,8 @@ func _safa_e_o_velho() -> void:
 	var baloes := {}
 	for i in 240:
 		s.notice = 0.0
+		# os dois mudam de passo enquanto falam: o jogador fica à mesma distância do meio, dentro do alcance de ouvir (150)
+		player.global_position = (s.global_position + o.global_position) / 2.0 + Vector2(120, 0)
 		if is_instance_valid(s) and s.bubble.visible:
 			baloes[SAFA] = true
 		if o.bubble.visible:

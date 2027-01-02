@@ -76,6 +76,7 @@ var inside := false               # em casa (dormindo): some do mapa
 var last_line := ""             # última fala dele na conversa (DialogueBox)
 var talking := false
 var avoid_screen := false         # tela no teto: não entra, recua ou volta para casa
+var indo := false                 # recolhido (NpcManager.recolhe): sai da vista e some
 var _avoid_home := false
 var _avoid_chosen := false
 
@@ -105,6 +106,8 @@ func _exit_tree() -> void:
 	if mover.nav:
 		mover.nav.unregister(mover)
 	if manager and is_instance_valid(manager):
+		if manager.is_inside_tree() and def and state:
+			manager.paradeiro.anota(self, manager.abs_hour() if room else manager._visto_em)
 		if manager.npcs.get(def.id) == self:
 			manager.npcs.erase(def.id)
 		if manager.focus == self:
@@ -213,7 +216,7 @@ func _make_label(text: String, color: Color, size: int) -> Label:
 func place_for_hour(hour: float) -> void:
 	mover.stop()                     # larga a viagem de antes: ela saía daqui andando pelo caminho velho
 	block = manager.block_for(def, hour)
-	_block_id = _block_key(block)
+	_block_id = block_key(block)
 	inside = NpcRoutine.inside_for(def, block)
 	var pts := _points(block)
 	_point_i = def.ponto(pts.size()) if pts.size() > 0 else 0   # = NpcManager.virtual_pos
@@ -223,22 +226,29 @@ func place_for_hour(hour: float) -> void:
 	_apply_inside()
 
 
-# Nasce fora da tela e entra andando até o ponto da rotina (sem pop na tela)
-func approach_from(from: Vector2, target: Vector2) -> bool:
-	if nav == null:
-		return false
-	var path := nav.path(from, target)
-	if path.is_empty():
-		return false
-	position = from
-	_goal = target
-	_path = path
+# Põe no mundo onde o Paradeiro diz: em `pos`, indo para `alvo` (já lá: faz o
+# que o bloco manda). `porta`: sai desta construção, do começo, abrindo a porta.
+func poe(pos: Vector2, alvo: Vector2, porta := "") -> void:
+	mover.stop()
+	var indo_para := porta != "" or pos.distance_to(alvo) > Paradeiro.PARADO
+	inside = not indo_para and NpcRoutine.inside_for(def, block)
+	_apply_inside()
+	position = nav.landing(pos, mover) if nav and not _no_balcao() else pos
 	_act_left = 0.0
-	_crowd_tries = 0
+	_crowd_tries = 4 if not indo_para else 0      # o lugar já foi escolhido: não sai procurando outro
+	if not indo_para:
+		_goal = position
+		_arrive()
+		return
+	if work_prop:
+		work_prop.carry(null)
+	_go_to(alvo)
 	_play("walk")
-	return true
+	if porta != "":
+		_in_building = porta
+		_come_out()
 
-func _block_key(b: Dictionary) -> String:
+static func block_key(b: Dictionary) -> String:
 	return "%s@%s" % [b.get("id", ""), b.get("from", "")]
 
 func _points(b: Dictionary) -> Array:
@@ -336,7 +346,7 @@ func _process(delta: float) -> void:
 	if _block_left <= 0.0 and not escoltando:      # a rotina espera: trocaria o caminho da escolta
 		_block_left = BLOCK_CHECK + float(def.id.hash() % 8) * 0.0125      # cada um num quadro: block_for é cara
 		var b: Dictionary = manager.block_for(def, manager.hour())
-		if _block_key(b) != _block_id:
+		if block_key(b) != _block_id:
 			_change_block(b)
 	_update_player_proximity(delta)
 	if escoltando:
@@ -380,7 +390,7 @@ func _change_block(b: Dictionary) -> void:
 	if work_prop:
 		work_prop.carry(null)    # entregou o que carregava (feixe, peixe)
 	block = b
-	_block_id = _block_key(b)
+	_block_id = block_key(b)
 	var goes_inside := NpcRoutine.inside_for(def, b)
 	# sai se o bloco novo é fora, ou dentro de OUTRA construção (casa → loja)
 	if was_inside and (not goes_inside or NpcRoutine.building_for(def, b) != _in_building):
@@ -629,35 +639,6 @@ func _open_door(bid: String) -> void:
 	if w and bid != "" and visible and w.has_method("open_door"):
 		w.open_door(bid, DOOR_TIME + 0.5)
 
-# Saiu de uma construção sem nó aqui fora (o jogador estava dentro, ou longe):
-# começa na porta e já anda `elapsed` segundos do caminho até a rotina. Saída
-# de agora há pouco ainda mostra a porta abrindo.
-func come_out_from(bid: String, door: Vector2, elapsed: float) -> void:
-	inside = false
-	_in_building = bid
-	position = nav.nearest_free(door) if nav else door
-	_apply_inside()
-	var pts := _points(block)
-	if pts.size() > 0:
-		_go_to(pts[_point_i % pts.size()])
-	if elapsed < 1.5:
-		_come_out()
-		return
-	var walk := (elapsed - DOOR_TIME) * SPEED
-	while walk > 0.0 and not _path.is_empty():
-		var seg := position.distance_to(_path[0])
-		if seg <= walk:
-			position = _path[0]
-			_path.remove_at(0)
-			walk -= seg
-		else:
-			position += position.direction_to(_path[0]) * walk
-			walk = 0.0
-	if _path.is_empty():
-		_arrive()
-	else:
-		_play("walk")
-
 func _come_out() -> void:
 	_door_busy = true
 	_open_door(_in_building)
@@ -788,7 +769,7 @@ func talk_range() -> float:
 	return ATTEND_RANGE if attending() else TALK_RANGE
 
 func can_interact(player: Node2D) -> bool:
-	return visible and not inside and not talking and not manager.dialogue.is_open() and global_position.distance_to(player.global_position) < talk_range()
+	return visible and not inside and not talking and not (indo and manager.def_of(def.id) == null) and not manager.dialogue.is_open() and global_position.distance_to(player.global_position) < talk_range()
 
 func interact(player: Node2D) -> void:
 	_face(player.global_position)
@@ -1202,7 +1183,7 @@ func enter_room(r, from_door: bool) -> void:
 
 func _choose_room_spot() -> void:
 	block = manager.block_for(def, manager.hour())
-	_block_id = _block_key(block)
+	_block_id = block_key(block)
 	var acts: Array = block.get("actions", [])
 	_action = str(acts.pick_random()) if not acts.is_empty() else ""
 	var bid := str(room.building.get("id", ""))
@@ -1226,7 +1207,7 @@ func _room_process(delta: float) -> void:
 			_room_leaving = true
 			room.release(self)
 			_room_go(room.door_point() - Vector2(0, 14))
-		elif _block_key(b) != _block_id:
+		elif block_key(b) != _block_id:
 			_act_left = 0.0
 	if not _path.is_empty():
 		_walk(delta)

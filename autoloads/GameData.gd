@@ -187,6 +187,7 @@ static func look_de(d: Dictionary) -> Dictionary:
 func capture_from(player: Node) -> void:
 	if not between_lives.is_empty():      # o boneco caído já não é ninguém
 		return
+	player.get_tree().call_group("npc_manager", "guarda_paradeiro")
 	# dentro de uma construção: salva na porta (o interior fica fora do mapa)
 	var w := player.get_tree().get_first_node_in_group("world") if player.is_inside_tree() else null
 	var pos: Vector2 = w.call("outside_position") if w and w.has_method("outside_position") else player.global_position

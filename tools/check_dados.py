@@ -69,7 +69,7 @@ VILAS = MUNDO["villages"]
 CASAS = {b["id"]: dict(b, vila=v) for v, d in VILAS.items() for b in d.get("buildings", [])}
 POSTOS = {i: dict(p, vila=v) for v, d in VILAS.items() for i, p in d["lugares"].get("postos", {}).items()}
 SERVE = {"merchant": ("shop", "market"), "innkeeper": ("inn", "market"), "healer": ("clinic", "market"), "blacksmith": ("forge", "market"), "guard": ("gate",)}
-LOCAIS = {"%s.%s" % (v, k) for v, d in VILAS.items() for k in list(d["lugares"]) + ["hall", "farm"] if k != "postos"} | set(VILAS) | set(CASAS) | set(POSTOS)     # WorldPlaces.gd
+LOCAIS = {"%s.%s" % (v, k) for v, d in VILAS.items() for k in list(d["lugares"]) + ["hall", "farm", "parada"] if k != "postos"} | set(VILAS) | set(CASAS) | set(POSTOS)     # WorldPlaces.gd
 PONTOS = {p["id"] for p in MUNDO["points"]}
 RACAS = {r["id"] for r in ARQ["data/world/races.json"]["races"]}
 ROTINAS = ARQ["data/world/routines.json"]["routines"]

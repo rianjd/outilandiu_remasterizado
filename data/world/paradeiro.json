@@ -1,0 +1,8 @@
+{
+  "_": "Continuidade dos moradores (scripts/npc/Paradeiro.gd e NpcManager). no_save: quantos 'vistos há pouco' vão no save. corte_px: salto do jogador num quadro que conta como teleporte (tela nova). cena_ms: tempo máximo montando a cena com a tela escura. corpo_px: altura do boneco acima dos pés (também não pode aparecer na tela). volta: andou tantas vezes a linha reta = já chegou, sem calcular o caminho.",
+  "no_save": 60,
+  "corte_px": 150,
+  "cena_ms": 450,
+  "corpo_px": 48,
+  "volta": 4.0
+}

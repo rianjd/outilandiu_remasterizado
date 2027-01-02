@@ -1,0 +1,27 @@
+{
+	"_doc": "Portões de cidade (docs/systems/PORTOES.md). porta e cidade: tiles a partir do centro da vila; guardas: posto (trabalho) deles. Falas provisórias: a história reescreve.",
+	"turnos": [6, 14, 22],
+	"licenca": "licenca_aventureiro",
+	"vao_guarda": 14,
+	"vilas": {
+		"tharion": {
+			"entradas": [
+				{"porta": [-8.5, 78], "guardas": "tharion_portao_1"},
+				{"porta": [39, 100], "guardas": "tharion_portao_2"},
+				{"porta": [-102, 43], "guardas": "tharion_portao_3"}
+			],
+			"cidade": [[-58, -98], [-26, -98], [12, -60], [41, -60], [111, 10], [93, 28], [110, 45], [55, 100], [25, 100], [3, 78], [-55, 78], [-90, 43], [-109, 43], [-136, 16], [-106, -14], [-124, -32]]
+		}
+	},
+	"falas": {
+		"chama": ["Alto lá! Quem entra pede primeiro.", "Ei! Aqui não se passa sem falar comigo."],
+		"conversa": "Pra entrar, arma fica comigo. Machado também. Na saída eu devolvo.",
+		"conversa_de_novo": "Você de novo. Já sabe: arma e machado ficam aqui.",
+		"opcao": "Certo. Posso entrar?",
+		"passa": ["Passe.", "Vai lá. Sem confusão."],
+		"licenca": ["Licença da guilda. Passe.", "Tem a licença. Pode ir armado."],
+		"saida": ["Suas armas. Boa estrada.", "Toma de volta. Vai com cuidado."],
+		"guardou": "Guardado no portão: {itens}",
+		"devolveu": "Devolvido: {itens}"
+	}
+}

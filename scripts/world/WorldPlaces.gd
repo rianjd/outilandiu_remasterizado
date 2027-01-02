@@ -12,6 +12,8 @@ static var _postos := {}       # id do posto -> {loc, pts, shop}
 
 static func pontos(nome: String) -> Array:
 	_le()
+	if not _nomes.has(nome) and nome.ends_with(".parada"):      # onde a carroça espera na vila
+		_nomes[nome] = [Carroca.parada(nome.get_slice(".", 0))]
 	return _nomes.get(nome, [])
 
 static func posto(id: String) -> Dictionary:

@@ -1,0 +1,2300 @@
+{
+ "id": "comeco_brasa",
+ "title": "O peixe do morro",
+ "tipo": "descoberta",
+ "summary": "Em Brasa o córrego sobe o morro de tardinha, o rio anda sem peixe, e o cesto do Nico continua cheio.",
+ "actors": {
+  "pescador": {
+   "role": "fisher",
+   "village": "brasa",
+   "label": "Nico",
+   "essential": true
+  },
+  "mercador": {
+   "npc": "tharion_merchant_0026_mauro",
+   "label": "Mauro",
+   "essential": true
+  }
+ },
+ "chamada": {
+  "fato": "agua_sobe",
+  "vila": "brasa",
+  "tipo": "misterio",
+  "quando": {
+   "player_village": [
+    "brasa"
+   ],
+   "not_quest": {
+    "sombras_mina": [
+     "active"
+    ]
+   }
+  },
+  "sobre": [
+   "agua"
+  ],
+  "onde": [
+   {
+    "place": "corrego"
+   }
+  ],
+  "falas": [
+   {
+    "quem": {
+     "npc_id": [
+      "brasa_fisher_nico"
+     ]
+    },
+    "topico": "q_agua_nico"
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "brasa_tome"
+     ]
+    },
+    "puxa": "Reguei a leira da beira e a água foi embora subindo. Cinquenta e dois anos, e me acontece isso."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "brasa_mira"
+     ]
+    },
+    "puxa": "Não ri: o córrego tá indo pro lado errado. Eu parei de beber dele."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "brasa_brida"
+     ]
+    },
+    "puxa": "Já me vieram dizer que o córrego sobe. Córrego desce. Próximo."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "brasa_seer_sera"
+     ]
+    },
+    "puxa": "De tardinha, não lave nada no córrego. A roupa vai embora pro lado de cima."
+   },
+   {
+    "quem": {
+     "role": [
+      "guard"
+     ]
+    },
+    "puxa": "Água subindo morro? Se não pediu briga, não é comigo."
+   },
+   {
+    "quem": {
+     "role": [
+      "innkeeper"
+     ]
+    },
+    "puxa": "Córrego subindo, dizem. Eu sirvo a cerveja, eles trazem a história."
+   },
+   {
+    "quem": {
+     "role": [
+      "merchant"
+     ]
+    },
+    "puxa": "Se o córrego sobe mesmo, quem mora no alto para de comprar balde. Péssimo."
+   },
+   {
+    "puxa": "Ouviu do córrego? Eu ouvi duas vezes e não quero ouvir a terceira."
+   }
+  ]
+ },
+ "start_node": "rego",
+ "can_abandon": true,
+ "triggers": [
+  {
+   "reach": {
+    "at": "brasa",
+    "off": [
+     -704,
+     -512
+    ],
+    "radius": 240
+   },
+   "when": {
+    "player_village": [
+     "brasa"
+    ],
+    "not_quest": {
+     "sombras_mina": [
+      "active"
+     ]
+    }
+   },
+   "node": "rego",
+   "unknown": true
+  }
+ ],
+ "places": {
+  "corrego": {
+   "at": "brasa",
+   "off": [
+    -704,
+    -512
+   ]
+  },
+  "pedras": {
+   "at": "brasa",
+   "off": [
+    -648,
+    -488
+   ]
+  },
+  "estrada": {
+   "at": "brasa",
+   "off": [
+    24,
+    1440
+   ]
+  },
+  "capital": {
+   "at": "tharion",
+   "off": [
+    0,
+    56
+   ]
+  },
+  "capim": {
+   "at": "brasa",
+   "off": [
+    -720,
+    -584
+   ]
+  },
+  "rastro": {
+   "at": "brasa",
+   "off": [
+    -664,
+    -560
+   ]
+  },
+  "parada": {
+   "at": "brasa.parada",
+   "off": [
+    36,
+    8
+   ]
+  }
+ },
+ "nodes": {
+  "rego": {
+   "title": "A leira do córrego",
+   "text": "Tem uma leira na beira do córrego, a noroeste da vila, pedindo água.",
+   "done_text": "Reguei na beira do córrego e vi a água subir o morro.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "rego_dia",
+      "place": "corrego",
+      "label": "Regar a leira",
+      "anim": "plant",
+      "time": 0.9,
+      "when": {
+       "hour_min": 5,
+       "hour_max": 16.99
+      },
+      "think": "A terra bebe e o córrego passa do lado, descendo. Leira de sempre."
+     },
+     {
+      "id": "rego_tarde",
+      "place": "corrego",
+      "label": "Regar a leira",
+      "anim": "plant",
+      "time": 1.2,
+      "when": {
+       "hour_min": 17,
+       "hour_max": 22
+      },
+      "say": [
+       "A água não entra na terra.",
+       "Junta num fio e corre pro córrego.",
+       "No córrego, o fio vira e sobe o morro."
+      ],
+      "think": "Água não sobe. Essa subiu. Mais alguém viu isso?",
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "agua_sobe",
+        "agua_vi"
+       ]
+      }
+     },
+     {
+      "id": "agua_limo",
+      "place": "pedras",
+      "label": "Olhar as pedras do córrego",
+      "time": 0.8,
+      "think": "O limo está deitado pro lado de cima. Não é de hoje que a água puxa ao contrário.",
+      "effects": {
+       "learn": "agua_dias"
+      }
+     },
+     {
+      "id": "agua_fio",
+      "place": "estrada",
+      "label": "Olhar a beira da estrada",
+      "time": 0.8,
+      "think": "Um fio de terra molhada na beira da estrada de Tharion, indo embora da vila. E não choveu.",
+      "effects": {
+       "learn": "agua_estrada"
+      }
+     },
+     {
+      "id": "peixe_capim",
+      "place": "capim",
+      "label": "Olhar o capim",
+      "time": 0.8,
+      "think": "Uma piaba no capim, bem acima das pedras. Seca de um lado, lama do outro. Como veio parar aqui?",
+      "effects": {
+       "learn": "peixe_capim"
+      }
+     },
+     {
+      "id": "peixe_bota",
+      "place": "rastro",
+      "label": "Olhar o chão",
+      "time": 0.8,
+      "think": "Bota subindo o morro e bota descendo. A que desce afunda mais.",
+      "effects": {
+       "learn": "peixe_bota"
+      }
+     },
+     {
+      "id": "cesto_chega",
+      "so_na_hora": true,
+      "place": "parada",
+      "label": "Olhar o cesto",
+      "time": 1.4,
+      "when": {
+       "hour_min": 18,
+       "hour_max": 23.99
+      },
+      "say": [
+       "O boi para.",
+       "Descem um cesto.",
+       "Está cheio. Foi cheio e voltou cheio."
+      ],
+      "think": "Peixe que ninguém quis. É do Nico: a marca do remo está na alça.",
+      "effects": {
+       "reveal": true,
+       "complete_obj": "cesto",
+       "learn": "peixe_cesto"
+      },
+      "peca": "cesto_peixes"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "viu",
+     "type": "manual",
+     "optional": true,
+     "text": "Vi a água subir"
+    },
+    {
+     "id": "cesto",
+     "type": "manual",
+     "optional": true,
+     "text": "Vi o cesto voltar"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "cesto"
+       ]
+      }
+     },
+     "to": "pedido"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "viu"
+       ]
+      }
+     },
+     "to": "conta"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "na_capital"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "agua_sobe"
+      ]
+     },
+     "text": "Dizem que é no fim da tarde. Regar a leira quando o sol baixar, e olhar.",
+     "onde": [
+      {
+       "place": "corrego"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "Leira seca na beira do córrego. Água nela não custa nada.",
+     "onde": [
+      {
+       "place": "corrego"
+      }
+     ]
+    }
+   ]
+  },
+  "conta": {
+   "title": "Morro acima",
+   "text": "O córrego correu morro acima. Nico vive na beira d'água, deve ter visto.",
+   "done_text": "Contei ao Nico o que a água faz.",
+   "objectives": [
+    {
+     "id": "contou",
+     "type": "manual",
+     "optional": true,
+     "text": "Falei com Nico do córrego",
+     "actor": "pescador"
+    },
+    {
+     "id": "cesto",
+     "type": "manual",
+     "optional": true,
+     "text": "Vi o cesto voltar"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "cesto"
+       ]
+      }
+     },
+     "to": "pedido"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "contou"
+       ]
+      }
+     },
+     "to": "cesto"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "na_capital"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "not_knows": [
+       "agua_dias"
+      ]
+     },
+     "text": "Será que foi só hoje? As pedras do córrego devem mostrar. E o Nico vive ali.",
+     "onde": [
+      {
+       "place": "pedras"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "peixe_capim"
+      ]
+     },
+     "text": "O Nico entende de água. E o capim acima das pedras anda amassado.",
+     "onde": [
+      {
+       "place": "capim"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "O Nico vive na beira d'água. Ele vai entender do que eu falo.",
+     "onde": [
+      {
+       "place": "corrego"
+      }
+     ]
+    }
+   ]
+  },
+  "cesto": {
+   "title": "A volta da carroça",
+   "text": "O Nico mandou um cesto cheio pra Tharion, com o rio do jeito que está. A carroça volta às seis.",
+   "done_text": "O cesto do Nico voltou cheio.",
+   "objectives": [
+    {
+     "id": "cesto",
+     "type": "manual",
+     "optional": true,
+     "text": "Vi o cesto voltar"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "cesto"
+       ]
+      }
+     },
+     "to": "pedido"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "na_capital"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "peixe_capim"
+      ],
+      "not_knows": [
+       "peixe_bota"
+      ]
+     },
+     "text": "Peixe no capim não anda sozinho. E alguém andou por ali.",
+     "onde": [
+      {
+       "place": "rastro"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "Rio quieto e cesto cheio. Às seis eu quero ver o que a carroça traz de volta.",
+     "onde": [
+      {
+       "place": "parada"
+      }
+     ]
+    }
+   ]
+  },
+  "pedido": {
+   "title": "Foi cheio, voltou cheio",
+   "text": "O cesto do Nico voltou sem vender. Ele está ao lado dele, sem mexer.",
+   "done_text": "O Mauro, de Tharion, não quis o peixe do Nico.",
+   "objectives": [
+    {
+     "id": "pediu",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi o Nico sobre o cesto",
+     "actor": "pescador"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "pediu"
+       ]
+      }
+     },
+     "to": "carroca"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "na_capital"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O Nico não é de ficar parado olhando cesto. O que será que disseram?",
+     "onde": [
+      {
+       "actor": "pescador"
+      }
+     ]
+    }
+   ]
+  },
+  "carroca": {
+   "title": "Por que não quer",
+   "text": "O Mauro não quer mais o peixe do Nico. Às seis sai carroça pra Tharion, e a primeira ida, dizem, não cobram.",
+   "done_text": "Fui a Tharion por causa do cesto.",
+   "objectives": [
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "na_capital"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Metade do que o Mauro pagar fica comigo. Às seis tem carroça; pela estrada do sul também chego.",
+     "onde": [
+      {
+       "place": "capital"
+      }
+     ]
+    }
+   ]
+  },
+  "na_capital": {
+   "title": "O nome em cima",
+   "text": "Em Tharion, o Mauro vende peixe com o nome dele na banca.",
+   "done_text": "Respondi ao Mauro de onde vem o peixe.",
+   "objectives": [
+    {
+     "id": "verdade",
+     "type": "manual",
+     "optional": true,
+     "text": "Contei de onde vem",
+     "actor": "mercador"
+    },
+    {
+     "id": "jura",
+     "type": "manual",
+     "optional": true,
+     "text": "Jurei que é do rio",
+     "actor": "mercador"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "verdade"
+       ]
+      }
+     },
+     "to": "verdade"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brasa": [
+        "jura"
+       ]
+      }
+     },
+     "to": "jura"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "peixe_segredo"
+      ]
+     },
+     "text": "Eu sei de onde vem o peixe. O Mauro vai perguntar olhando pra mim.",
+     "onde": [
+      {
+       "actor": "mercador"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "O peixe de Brasa é um tal Mauro que compra. Mercador, com banca.",
+     "onde": [
+      {
+       "actor": "mercador"
+      }
+     ]
+    }
+   ]
+  },
+  "verdade": {
+   "end": "success",
+   "title": "Peixe de morro",
+   "text": "Contei ao Mauro. Ele compra pela metade, e na banca diz que o peixe é de morro. A notícia vai chegar em Brasa antes de mim.",
+   "rewards": {
+    "xp": 20,
+    "money": 6,
+    "world_flag": {
+     "comeco_feito": true,
+     "comeco_brasa_verdade": true
+    }
+   }
+  },
+  "jura": {
+   "end": "success",
+   "title": "Peixe de rio",
+   "text": "Jurei que é do rio. O Mauro pagou o preço cheio.",
+   "rewards": {
+    "xp": 20,
+    "money": 12,
+    "world_flag": {
+     "comeco_feito": true,
+     "comeco_brasa_jura": true
+    }
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_agua_nico",
+   "label": "O rio anda como?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "none"
+     ]
+    },
+    "not_knows": [
+     "agua_sobe"
+    ]
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "Rio tá quieto. O córrego é que não. De tardinha ele sobe. Morro, subindo. Vai na beira quando o sol baixar, rega qualquer coisa e olha.",
+     "effects": {
+      "learn": "agua_sobe",
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_agua_nico_ouvi",
+   "label": "Me falaram do córrego.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "none"
+     ]
+    },
+    "knows": [
+     "agua_sobe"
+    ],
+    "not_asked": [
+     "q_agua_nico"
+    ]
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "Falaram rindo, aposto. Vai na beira de tardinha, rega uma coisa e olha. Depois ri."
+    }
+   ]
+  },
+  {
+   "id": "q_agua_nico_vai",
+   "label": "Não vi nada ainda.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "rego"
+     ]
+    },
+    "knows": [
+     "agua_sobe"
+    ]
+   },
+   "priority": 90,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Sol baixo, água na terra, boca fechada. Ela faz sozinha."
+    }
+   ]
+  },
+  {
+   "id": "q_agua_nico_conta",
+   "label": "Vi o córrego subir.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "conta"
+     ]
+    }
+   },
+   "priority": 97,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Viu. Então somos dois. Fala baixo: peixe de água esquisita ninguém compra. Mandei um cesto pro Mauro, em Tharion. A carroça das seis diz se passou.",
+     "effects": {
+      "quest": {
+       "complete_obj": "contou"
+      },
+      "learn": "peixe_cesto_foi",
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_agua_nico_limo",
+   "label": "O limo tá virado faz dias.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "active"
+     ]
+    },
+    "knows": [
+     "agua_dias"
+    ]
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Reparou nisso? Uma noite dessas veio um claro de dentro d'água. Botei na conta da cerveja. Eu não tinha bebido.",
+     "effects": {
+      "learn": "agua_nico_luz"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_agua_tome",
+   "label": "Sua água também subiu?",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "active"
+     ]
+    },
+    "knows": [
+     "agua_vi"
+    ]
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Anteontem. Reguei de novo pra ter certeza. A segunda é que me convenceu.",
+     "effects": {
+      "learn": "agua_tome"
+     },
+     "next": [
+      "q_agua_tome_falou",
+      "q_agua_tome_velho"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_agua_tome_falou",
+   "label": "E não falou pra ninguém?",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "active"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Falei pro corvo. Corvo não duvida. Também não ajuda.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_agua_tome_velho",
+   "label": "Vista de velho engana.",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "active"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Engana. As costas também. A lama no meu pé, não.",
+     "effects": {
+      "trust": -1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_agua_brida",
+   "label": "O córrego tá subindo.",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "active"
+     ]
+    },
+    "knows": [
+     "agua_vi"
+    ]
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Água desce. Se subiu, você regou de cabeça pra baixo.",
+     "next": [
+      "q_agua_brida_vem",
+      "q_agua_brida_medo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_agua_brida_vem",
+   "label": "Vem ver.",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "active"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "No meu turno, não. Fora dele também não.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_agua_brida_medo",
+   "label": "Você não quer é ver.",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "active"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Quero é dormir. Coisa que eu vejo, eu tenho que anotar.",
+     "effects": {
+      "trust": -1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_agua_mira",
+   "label": "Viu o que o córrego anda fazendo?",
+   "requires": {
+    "npc_id": [
+     "brasa_mira"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "active"
+     ]
+    },
+    "knows": [
+     "agua_sobe"
+    ]
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Vi no balde. A água fica encostada num lado só, mesmo parada. Se ela vai embora, a gente bebe o quê?",
+     "next": [
+      "q_agua_mira_so",
+      "q_agua_mira_vou"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_agua_mira_so",
+   "label": "É só água.",
+   "requires": {
+    "npc_id": [
+     "brasa_mira"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "active"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Só. É a única que eu tenho.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_agua_mira_vou",
+   "label": "Vou atrás saber.",
+   "requires": {
+    "npc_id": [
+     "brasa_mira"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "active"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Vai. E volta, que eu quero saber antes de ferver.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_nico_cheio",
+   "label": "Rio quieto, e o seu cesto cheio?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "none",
+      "active"
+     ]
+    },
+    "knows": [
+     "agua_sobe"
+    ],
+    "not_knows": [
+     "peixe_segredo"
+    ],
+    "player_village": [
+     "brasa"
+    ]
+   },
+   "priority": 88,
+   "replies": [
+    {
+     "text": "Paciência. Pescador é isso: ficar sentado e não contar pra ninguém onde."
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_nico_bota",
+   "label": "Tem bota sua subindo o morro.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "rego",
+      "conta",
+      "cesto"
+     ]
+    },
+    "knows": [
+     "peixe_capim",
+     "peixe_bota"
+    ],
+    "not_knows": [
+     "peixe_segredo"
+    ]
+   },
+   "priority": 96,
+   "replies": [
+    {
+     "text": "Fala baixo. A água sobe de tarde, larga peixe na lama, eu cato antes do galo. É peixe. Só não é do rio.",
+     "effects": {
+      "learn": "peixe_segredo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_nico_espera",
+   "label": "E o seu cesto?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "cesto"
+     ]
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "when": {
+      "hour_min": 18
+     },
+     "text": "Chegou. Tá ali na parada. Olha o peso.",
+     "effects": {
+      "quest": {
+       "complete_obj": "cesto"
+      },
+      "learn": "peixe_cesto"
+     }
+    },
+    {
+     "text": "Volta às seis. Vazio, se Deus e o Mauro quiserem."
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_nico_pede",
+   "label": "Voltou cheio?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "pedido"
+     ]
+    }
+   },
+   "priority": 97,
+   "repeatable": true,
+   "puxa": "Foi cheio, voltou cheio.",
+   "replies": [
+    {
+     "when": {
+      "knows": [
+       "peixe_segredo"
+      ]
+     },
+     "text": "Cheio. Mauro achou capim na guelra. Quer saber de onde vem, e vai perguntar olhando. Você viu a bota, já sabe. Sem essa venda eu não passo o inverno. Metade do que ele pagar é de quem levar a cara.",
+     "next": [
+      "q_peixe_nico_levo",
+      "q_peixe_nico_voce",
+      "q_peixe_nico_engano"
+     ]
+    },
+    {
+     "text": "Cheio. Mauro achou capim na guelra. Quer saber de onde vem, e vai perguntar olhando. Não é do rio. Cato no alto do morro, na lama, de manhãzinha. Sem essa venda não passo o inverno. Metade do que ele pagar é de quem levar a cara.",
+     "effects": {
+      "learn": "peixe_segredo"
+     },
+     "next": [
+      "q_peixe_nico_levo",
+      "q_peixe_nico_voce",
+      "q_peixe_nico_engano"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_nico_levo",
+   "label": "Eu levo a conversa.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "pedido"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Leva. Só a conversa, que o cheiro eu dispenso. O Mauro não quer mais. Às seis sai carroça pra Tharion.",
+     "effects": {
+      "quest": {
+       "complete_obj": "pediu"
+      },
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_nico_voce",
+   "label": "E por que você não vai?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "pedido"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Porque eu gaguejo quando minto e choro quando não minto. O Mauro não quer mais. Às seis sai carroça pra Tharion.",
+     "effects": {
+      "quest": {
+       "complete_obj": "pediu"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_nico_engano",
+   "label": "Isso é enganar o homem.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "pedido"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Peixe é peixe. Ele é que pôs o rio na conversa. Fala o que quiser pra ele. O Mauro não quer mais. Às seis sai carroça pra Tharion.",
+     "effects": {
+      "quest": {
+       "complete_obj": "pediu"
+      },
+      "trust": -1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_nico_carroca",
+   "label": "Onde pego essa carroça?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "carroca"
+     ]
+    }
+   },
+   "priority": 93,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Quem leva muda todo dia. Perto das seis, olha quem tá de boi parado na rua. A primeira ida, dizem, não cobram."
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_mauro_direto",
+   "label": "Sou de Brasa.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0026_mauro"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "none"
+     ]
+    },
+    "player_village": [
+     "brasa"
+    ]
+   },
+   "priority": 96,
+   "puxa": "Esse sotaque é de Brasa. Chega aqui.",
+   "replies": [
+    {
+     "text": "Então me explica um cesto. Peixe de rio não vem com capim na guelra. Eu vendo com o meu nome em cima. Você vendia? De onde ele vem?",
+     "effects": {
+      "quest": {
+       "id": "comeco_brasa",
+       "start": "na_capital"
+      }
+     },
+     "next": [
+      "q_peixe_mauro_verdade",
+      "q_peixe_mauro_vi",
+      "q_peixe_mauro_jura",
+      "q_peixe_mauro_naosei"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_mauro",
+   "label": "É sobre o peixe de Brasa.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0026_mauro"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "na_capital"
+     ]
+    }
+   },
+   "priority": 97,
+   "repeatable": true,
+   "puxa": "Você é de Brasa? Então chega aqui. Devolvi um cesto pra lá.",
+   "replies": [
+    {
+     "text": "Peixe de rio não vem com capim na guelra. Eu vendo com o meu nome em cima. Você vendia? De onde ele vem?",
+     "next": [
+      "q_peixe_mauro_verdade",
+      "q_peixe_mauro_vi",
+      "q_peixe_mauro_jura",
+      "q_peixe_mauro_naosei"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_mauro_verdade",
+   "label": "Do morro. Ele cata na lama.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0026_mauro"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "na_capital"
+     ]
+    },
+    "knows": [
+     "peixe_segredo"
+    ]
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Do morro. Pois vai na banca como peixe de morro, e peixe de morro vale a metade. Toma. A parte do pescador vai junto.",
+     "effects": {
+      "quest": {
+       "complete_obj": "verdade"
+      },
+      "learn": "peixe_mauro_sabe",
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_mauro_vi",
+   "label": "Acho que do morro. Vi o rastro.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0026_mauro"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "na_capital"
+     ]
+    },
+    "knows": [
+     "peixe_capim",
+     "peixe_bota"
+    ],
+    "not_knows": [
+     "peixe_segredo"
+    ]
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Do morro. Pois vai na banca como peixe de morro, e peixe de morro vale a metade. Toma. A parte do pescador vai junto.",
+     "effects": {
+      "quest": {
+       "complete_obj": "verdade"
+      },
+      "learn": [
+       "peixe_segredo",
+       "peixe_mauro_sabe"
+      ],
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_mauro_jura",
+   "label": "É do rio. Juro.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0026_mauro"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "na_capital"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Jurou, tá jurado. Preço cheio. Eu guardo cara de quem jura, é de graça.",
+     "effects": {
+      "quest": {
+       "complete_obj": "jura"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_mauro_naosei",
+   "label": "Não sei. Vou olhar.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0026_mauro"
+    ],
+    "quest_node": {
+     "comeco_brasa": [
+      "na_capital"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Olha. O cesto já foi, a pergunta fica.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_v_nico",
+   "label": "Contei ao Mauro.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_verdade": true
+    }
+   },
+   "priority": 93,
+   "puxa": "A banca do Mauro diz peixe de morro. Com essas letras.",
+   "replies": [
+    {
+     "text": "Soube. Metade. E agora tem fila no morro. Pelo menos não levanto mais escondido.",
+     "next": [
+      "q_peixe_v_nico_pena",
+      "q_peixe_v_nico_melhor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_v_nico_pena",
+   "label": "Foi mal pela metade.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_verdade": true
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Metade come. Nada é que não come.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_v_nico_melhor",
+   "label": "Melhor assim que mentindo.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_verdade": true
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Fala isso pro meu inverno.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_v_tome",
+   "label": "E os nabos?",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_verdade": true
+    }
+   },
+   "priority": 93,
+   "puxa": "Subiu o morro a vila inteira. Até eu, com estas costas.",
+   "replies": [
+    {
+     "text": "Achei duas piabas no meio deles. Não plantei piaba. Amanhã subo de balde, antes que o vizinho colha."
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_v_brida",
+   "label": "Muito movimento no morro?",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_verdade": true
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Nove de cesto antes do galo. Tive que abrir folha nova. Sua culpa tem letra miúda."
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_v_mira",
+   "label": "O povo anda catando?",
+   "requires": {
+    "npc_id": [
+     "brasa_mira"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_verdade": true
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Anda. E lava no córrego, que leva a escama pra cima. Eu busco água antes deles, no escuro."
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_j_nico",
+   "label": "Ele pagou cheio.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 3
+    }
+   },
+   "priority": 93,
+   "puxa": "E o Mauro?",
+   "replies": [
+    {
+     "text": "Cheio! E perguntou o quê? ... Do rio. Você disse do rio. Então agora é do rio, e eu nunca mais ando de dia com cesto.",
+     "effects": {
+      "learn": "peixe_jurei"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_j_tome",
+   "label": "O Nico vendeu o peixe.",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 3
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Peixe de rio? Faz semana que o rio não dá nem lambari. Bom, cada um com a sua horta."
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_j_brida",
+   "label": "Alguma novidade no posto?",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 3
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Nico desce o morro de cesto antes do galo. Anotei. Não é crime. Anotei assim mesmo."
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_j_mira",
+   "label": "Provou o peixe do Nico?",
+   "requires": {
+    "npc_id": [
+     "brasa_mira"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 3
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Provei. Que peixe de rio tem terra na boca?"
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_nico_abre",
+   "label": "(Nico)",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Foi você que jurou. O Mauro abriu um bicho na banca, com freguês olhando. Terra até o rabo. Não compra mais nada de Brasa. E disse o nome de quem jurou.",
+   "next": [
+    "q_peixe_x_por_voce",
+    "q_peixe_x_dinheiro",
+    "q_peixe_x_sua"
+   ]
+  },
+  {
+   "id": "q_peixe_x_nico",
+   "label": "E o Mauro, voltou a comprar?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    },
+    "not_asked": [
+     "q_peixe_x_por_voce",
+     "q_peixe_x_dinheiro",
+     "q_peixe_x_sua"
+    ]
+   },
+   "priority": 93,
+   "repeatable": true,
+   "puxa": "O Mauro descobriu. Disse que quem jurou foi você.",
+   "replies": [
+    {
+     "text": "Não. Jurar foi coisa sua, catar foi coisa minha. Ele não separou.",
+     "next": [
+      "q_peixe_x_por_voce",
+      "q_peixe_x_dinheiro",
+      "q_peixe_x_sua"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_por_voce",
+   "label": "Jurei por você.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Eu sei. É o pior: não posso nem ficar bravo direito.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_dinheiro",
+   "label": "Era o dobro das moedas.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Era. Gasta devagar, que o meu acabou.",
+     "effects": {
+      "trust": -2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_sua",
+   "label": "Quem catava era você.",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Catava. Calado. Quem botou a mão no peito foi outro.",
+     "effects": {
+      "trust": -1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_tome",
+   "label": "Soube do Mauro?",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 93,
+   "puxa": "Você que jurou pro homem de Tharion?",
+   "replies": [
+    {
+     "text": "Soube. Agora não quer nem meu nabo, por causa da terra. Nabo tem terra!",
+     "next": [
+      "q_peixe_x_tome_desc",
+      "q_peixe_x_tome_nabo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_tome_desc",
+   "label": "Desculpa, Tomé.",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Desculpa eu aceito. Não enche panela, mas aceito.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_tome_nabo",
+   "label": "Seu nabo vende em outro lugar.",
+   "requires": {
+    "npc_id": [
+     "brasa_tome"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Vende. Na minha mesa. Três vezes por dia.",
+     "effects": {
+      "trust": -1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_brida",
+   "label": "Tá me olhando por quê?",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Jurou de mão no peito, me contaram. Quando for comigo eu peço duas vezes.",
+     "next": [
+      "q_peixe_x_brida_sim",
+      "q_peixe_x_brida_nao"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_brida_sim",
+   "label": "Pode pedir três.",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Três eu anoto.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_brida_nao",
+   "label": "Você sabia do cesto.",
+   "requires": {
+    "npc_id": [
+     "brasa_brida"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Sabia. Eu não jurei.",
+     "effects": {
+      "trust": -1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_mira",
+   "label": "Você também soube?",
+   "requires": {
+    "npc_id": [
+     "brasa_mira"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "A carroça conta tudo. Podia ter dito só que não sabia. Ninguém aqui sabe por que a água sobe, e ninguém jura."
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_nico_volta",
+   "label": "E o cesto?",
+   "requires": {
+    "npc_id": [
+     "brasa_fisher_nico"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 60,
+   "replies": [
+    {
+     "text": "Voltou a passar. Metade, e o Mauro abre um por um na minha frente. Quer dizer, na frente do cesto."
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_mauro_abre",
+   "label": "(Mauro)",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0026_mauro"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brasa_jura": true
+    },
+    "flag_dias_min": {
+     "comeco_brasa_jura": 3
+    },
+    "not_flag_dias_min": {
+     "comeco_brasa_jura": 9
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Você jurou. Era morro. De Brasa não compro tão cedo.",
+   "next": [
+    "q_peixe_x_mauro_sim",
+    "q_peixe_x_mauro_nico"
+   ]
+  },
+  {
+   "id": "q_peixe_x_mauro_sim",
+   "label": "Jurei. Foi mal.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0026_mauro"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Foi. Volta outro mês. Com o cesto, sem juramento.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_peixe_x_mauro_nico",
+   "label": "Ele precisa da venda.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0026_mauro"
+    ],
+    "quest": {
+     "comeco_brasa": [
+      "done"
+     ]
+    }
+   },
+   "priority": 92,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "E eu da banca. Freguês que cospe terra não volta.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  }
+ ]
+}

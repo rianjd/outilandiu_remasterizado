@@ -1,0 +1,12 @@
+{
+ "agua_sobe": {
+  "pecas": "res://images/world/agua_sobe/agua_sobe.json",
+  "de": 17.0,
+  "ate": 22.0,
+  "rampa": 0.5,
+  "sempre": ["limo_agua", "limo", "leira", "estrada"],
+  "corrente": "corrente",
+  "toca": {"fio": "rego_tarde"},
+  "perto": 900
+ }
+}

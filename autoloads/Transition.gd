@@ -82,6 +82,10 @@ func change_scene(path: String) -> void:
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_busy = false
 
+# A tela está preta agora (dá para montar a cena sem o jogador ver)
+func escuro() -> bool:
+	return _rect.modulate.a > 0.98
+
 # Fade curto sem trocar de cena (portas): escurece / clareia
 func fade_out() -> void:
 	_rect.mouse_filter = Control.MOUSE_FILTER_STOP

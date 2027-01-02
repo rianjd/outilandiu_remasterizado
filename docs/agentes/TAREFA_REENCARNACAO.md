@@ -1,5 +1,5 @@
 # REENCARNAR NO MODO ??? (ideia central do modo; o usuário pôs na fila em 24/12)
-Leia antes: `REGRAS.md`, no `TODO.md` as seções "Modos de jogo" e "Nascimento no modo ???", e `docs/systems/RELACOES_NO_JOGO.md`. Exceção às regras: pode editar `data/dialogue` e `data/world`.
+Leia antes: `REGRAS.md`, no `docs/TODO_ANTIGO.md` as seções "Modos de jogo" e "Nascimento no modo ???", e `docs/systems/RELACOES_NO_JOGO.md`. Exceção às regras: pode editar `data/dialogue` e `data/world`.
 
 ## Como está (conferido em 24/12)
 - `Player.die()` só mostra "Você morreu...", espera 3 s e devolve o jogador ao ponto de nascimento. Ninguém morre de verdade, em modo nenhum.

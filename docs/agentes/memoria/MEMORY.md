@@ -1,3 +1,5 @@
+- [Completo antes de extras](core-first-priority.md) — ordem de 01/01/2027 no TODO.md: caminho principal, crescimento, história; começos curtos; um agente no jogo e outro fora
+- [Prévias no chat](send-previews-in-chat.md) — imagem, gif e texto para aprovar vão dentro do chat, nunca só o caminho
 - [NÃO GASTAR COTA](nao-gastar-cota.md) — prioridade: aprovado e testado vai direto para o jogo; não reler código, não repetir teste, sem prévia extra, respostas curtas
 - [Agentes curtos](agentes-curtos.md) — uma tarefa pequena por agente, resumo em docs/agentes/resumos/ e fim perto de 100 mil tokens; menos passos e imagens; chat novo por assunto
 - [Always open Godot editor](always-open-godot-editor.md) — user wants the editor GUI open to watch; launch command per machine
@@ -30,7 +32,7 @@
 - [Pedras do EPIC RPG](epic-rpg-stones.md) — lajotas/pedras/fonte do EPIC RPG = tileset oficial; pack_epic.py → images/pack/epic*
 - [Sprites não oficiais](unofficial-enemy-sprites.md) — esqueletos aprovados (morte desmontando); goblins do pack reprovados, recriar do zero narigudos e orelhudos
 - [Piso das ruas](street-ground-style.md) — Areal é a referência: pedra miúda, irregular, enterrada, sem contorno; nada de placa grande, trilho ou metal
-- [Modos de jogo e Fluxo](game-modes-and-flux.md) — ??? x Arcade, 12 nascimentos com chance, descoberta progressiva; detalhes no TODO.md
+- [Modos de jogo e Fluxo](game-modes-and-flux.md) — ??? x Arcade, 12 nascimentos com chance, descoberta progressiva; detalhes em docs/TODO_ANTIGO.md
 - [Dois agentes por vez](one-agent-at-a-time.md) — principal segue a fila; o segundo só tarefa independente e fácil; leitura limitada; tarefas pequenas, ver agentes-curtos
 - [Um modelo para cada trabalho](agent-models-by-task.md) — arte Opus, codigo e historia Sonnet, apoio Haiku; revisão curta, ver nao-gastar-cota
 - [Chat livre](chat-stays-free.md) — eu não executo no chat; todo trabalho vai para agente (até 2), aqui só conversa, status e juntar o aprovado
@@ -49,7 +51,7 @@
 - [Sem resposta = espera](standby-without-approval.md) — sem OK logo na sequência, pôr em espera e seguir para a próxima tarefa que não precisa de aprovação
 - [Crime fica na vila](crime-stays-in-village.md) — crime pesa só onde foi cometido; fora é só notícia que o líder e alguns guardas sabem
 - [Direção leve](light-direction.md) — missão indireta, mas com pensamento que se abre no diário, mapa cedo e teclas ensinadas na hora; mina de Brasa = primeira missão e introdução ao Éter
-- [A mina é a régua](mina-is-the-bar.md) — as outras 11 missões iniciais têm de ser do tamanho da mina de Brasa ou melhores, sem pegar leve
+- [A mina é a régua](mina-is-the-bar.md) — vale para missão principal; os 11 começos são curtos desde 01/01/2027
 - [Magia só com grimório](magic-only-by-grimoire.md) — só os nascidos do Éter (magos) sabem as básicas sem grimório; missão não ensina feitiço direto
 - [Objetos no chão mesclados](ground-objects-blend.md) — nunca o ícone da mochila no mundo; peça própria deitada, com sombra e tom do lugar
 - [Profundidade da história](story-depth.md) — diálogos, descobertas e reação dos NPCs valem tanto quanto o enredo; missão sem as três não está pronta

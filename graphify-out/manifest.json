@@ -2724,9 +2724,9 @@
     "semantic_hash": ""
   },
   "TODO.md": {
-    "mtime": 1798481113.3999152,
-    "seen": 1798481130.1371486,
-    "ast_hash": "6ddfe471c2e45a146f2e551538e3313a",
+    "mtime": 1798855206.941243,
+    "seen": 1798855228.6415098,
+    "ast_hash": "5767ecf9aa7af214d6c7064484462014",
     "semantic_hash": ""
   },
   "images/sprites/spells/agua_2.png": {
@@ -3336,9 +3336,9 @@
     "semantic_hash": ""
   },
   "data/dialogue/facts.json": {
-    "mtime": 1798639667.898707,
-    "seen": 1798649775.395078,
-    "ast_hash": "9e5570e5c85987de6a6e26a47fc0dd5a",
+    "mtime": 1798855182.4875178,
+    "seen": 1798855228.548616,
+    "ast_hash": "62f4e4e38abf4982bbb3b4a47126788c",
     "semantic_hash": ""
   },
   "data/dialogue/topics.json": {
@@ -3378,9 +3378,9 @@
     "semantic_hash": ""
   },
   "data/quests/sombras_mina.json": {
-    "mtime": 1798569923.4819078,
-    "seen": 1798631804.7132268,
-    "ast_hash": "e2561dd6b723d61197e4e69c64e32c3e",
+    "mtime": 1798848070.388189,
+    "seen": 1798855228.5509381,
+    "ast_hash": "2f5097c619924091c87db4f9b7e935b7",
     "semantic_hash": ""
   },
   "tools/tiles/biome_textures.py": {
@@ -7314,9 +7314,9 @@
     "semantic_hash": ""
   },
   "data/quests/_ativas.json": {
-    "mtime": 1798639667.898707,
-    "seen": 1798649775.3981788,
-    "ast_hash": "d9d7d0ff7b04a71d9add3fdfcb0e34a7",
+    "mtime": 1798855182.4875178,
+    "seen": 1798855228.550533,
+    "ast_hash": "8f74bb2a39fbdba8b0ffa6dd59013858",
     "semantic_hash": ""
   },
   "images/interior/mina_interior.json": {
@@ -9402,9 +9402,9 @@
     "semantic_hash": ""
   },
   "data/npcs/tharion.json": {
-    "mtime": 1798005616.167766,
-    "seen": 1798467784.0240483,
-    "ast_hash": "b745f19cc367c2acd15a15cc425bab82",
+    "mtime": 1798855182.4875178,
+    "seen": 1798855228.5504627,
+    "ast_hash": "3e57ffb997e602eefd51bc98fafdd5b8",
     "semantic_hash": ""
   },
   "tools/gen_tharion_npcs.py": {
@@ -14250,15 +14250,15 @@
     "semantic_hash": ""
   },
   "data/world/descobertas.json": {
-    "mtime": 1798639667.8998516,
-    "seen": 1798649775.3997405,
-    "ast_hash": "7668a683d672e8aa7e9b8e5c9f06e60c",
+    "mtime": 1798855182.4877958,
+    "seen": 1798855228.5515432,
+    "ast_hash": "a1492ed33c025265850e2fec2ddc1ce4",
     "semantic_hash": ""
   },
   "tools/check_dados.py": {
-    "mtime": 1798634472.3076127,
-    "seen": 1798638024.6010108,
-    "ast_hash": "fc3e75a8bfb3f41521cd1c68a7980ea2",
+    "mtime": 1798848070.390292,
+    "seen": 1798855228.6358576,
+    "ast_hash": "ed4423b51a0ddfc16f47a45b170b3eda",
     "semantic_hash": ""
   },
   "tools/migra_npcs.py": {
@@ -27972,9 +27972,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/TAREFA_REENCARNACAO.md": {
-    "mtime": 1798459868.2299442,
-    "seen": 1798467784.029664,
-    "ast_hash": "e5eee990fb0bb8742692367803d7c344",
+    "mtime": 1798843796.1168895,
+    "seen": 1798855228.6436465,
+    "ast_hash": "9393cce5934cab4fa7c5be23cc006ad4",
     "semantic_hash": ""
   },
   "images/sprites/equip/chifres_dragon_1_agua_carneiro.json": {
@@ -28878,9 +28878,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/TAREFA_MAGIAS.md": {
-    "mtime": 1798457073.6647143,
-    "seen": 1798467784.0296545,
-    "ast_hash": "1e6797e3a089f596ebd0b4471634371a",
+    "mtime": 1798843796.117031,
+    "seen": 1798855228.6431983,
+    "ast_hash": "8862a4cb2599ca3f988a67797ea5d497",
     "semantic_hash": ""
   },
   "docs/agentes/TAREFA_POVOS_E_BICHOS.md": {
@@ -39696,9 +39696,9 @@
     "semantic_hash": ""
   },
   "tests/partes.json": {
-    "mtime": 1798639667.9442813,
-    "seen": 1798649775.491305,
-    "ast_hash": "7e431561df7bf1804079c979883fadfb",
+    "mtime": 1798855182.4889815,
+    "seen": 1798855228.6358202,
+    "ast_hash": "2633b56ef456db001fcb6b4eca805667",
     "semantic_hash": ""
   },
   "tools/indice_codigo.py": {
@@ -39750,9 +39750,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/MEMORY.md": {
-    "mtime": 1798641203.3213344,
-    "seen": 1798649775.4995928,
-    "ast_hash": "a9566da027d46eeee277c33914cd8ead",
+    "mtime": 1798844006.8365011,
+    "seen": 1798855228.6438465,
+    "ast_hash": "95fbb6ac9a42c56c45397d2917d7ee57",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/agent-models-by-task.md": {
@@ -39822,15 +39822,15 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/game-modes-and-flux.md": {
-    "mtime": 1798460960.8026552,
-    "seen": 1798467784.0296886,
-    "ast_hash": "71863a7b6c73e95ae2622e566c3aef0f",
+    "mtime": 1798843796.1214955,
+    "seen": 1798855228.6443233,
+    "ast_hash": "f29eee9f37db7dc5a1f672e20ceb445c",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/git-two-machines.md": {
-    "mtime": 1798460960.8026958,
-    "seen": 1798467784.02969,
-    "ast_hash": "82eb4404852068354dc082755f1591db",
+    "mtime": 1798843796.1215503,
+    "seen": 1798855228.644326,
+    "ast_hash": "2e02d96a134060dcbbec01724078a65a",
     "semantic_hash": ""
   },
   "docs/agentes/memoria/godot-import-memory-peak.md": {
@@ -40068,9 +40068,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/resumos/coordenador.md": {
-    "mtime": 1798643135.7908394,
-    "seen": 1798649775.5032053,
-    "ast_hash": "0872b2f3cbee7dc6cfd4277853a6f3a1",
+    "mtime": 1798855206.9416785,
+    "seen": 1798855228.6471324,
+    "ast_hash": "e411e939ed58ba9e9e2652eed5668344",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/desempenho.md": {
@@ -40290,9 +40290,9 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/mina-is-the-bar.md": {
-    "mtime": 1798484830.520284,
-    "seen": 1798486120.7673047,
-    "ast_hash": "ce38c4b33035d21b11527b189345949c",
+    "mtime": 1798843796.1212864,
+    "seen": 1798855228.6447492,
+    "ast_hash": "570cb77415dc7e669d8de658912fced4",
     "semantic_hash": ""
   },
   "docs/agentes/resumos/direcao_leve.md": {
@@ -42840,15 +42840,15 @@
     "semantic_hash": ""
   },
   "docs/agentes/memoria/new-opening-capital.md": {
-    "mtime": 1798571129.0453007,
-    "seen": 1798631804.8067856,
-    "ast_hash": "5462d6adbac49cfd10bebe0a292508be",
+    "mtime": 1798650731.200579,
+    "seen": 1798855228.6448567,
+    "ast_hash": "b6fdfdd88b0e43a473010fc46a3d9323",
     "semantic_hash": ""
   },
   "docs/agentes/missoes/abertura_capital.md": {
-    "mtime": 1798571129.0279899,
-    "seen": 1798631804.8077958,
-    "ast_hash": "3b50bc6390f2eaff48483a222c7bbab4",
+    "mtime": 1798848070.3882675,
+    "seen": 1798855228.6459625,
+    "ast_hash": "ddf8f9e49932ea2275b32fab12d3d8fd",
     "semantic_hash": ""
   },
   "docs/agentes/missoes/favores_brasa.md": {
@@ -43074,9 +43074,9 @@
     "semantic_hash": ""
   },
   "data/ui/marcas.json": {
-    "mtime": 1798640424.2768412,
-    "seen": 1798649775.3991592,
-    "ast_hash": "b37c1833a5c5c923800c8fa2c534c248",
+    "mtime": 1798855182.4877958,
+    "seen": 1798855228.551161,
+    "ast_hash": "08d0e3b03e2bd6e2a1c1245b65d6d8a6",
     "semantic_hash": ""
   },
   "data/world/carroca.json": {
@@ -47373,6 +47373,378 @@
     "mtime": 1798639667.9438949,
     "seen": 1798649775.675267,
     "ast_hash": "12b269e0ef3f430676e59a75a25c8457",
+    "semantic_hash": ""
+  },
+  "data/quests/comeco_brasa.json": {
+    "mtime": 1798855182.4876237,
+    "seen": 1798855228.550615,
+    "ast_hash": "319f100eab8df126461b44316444db4a",
+    "semantic_hash": ""
+  },
+  "data/quests/comeco_brisa.json": {
+    "mtime": 1798855182.4876661,
+    "seen": 1798855228.550618,
+    "ast_hash": "5236476296f0f35c8ad0884b88c5e313",
+    "semantic_hash": ""
+  },
+  "data/quests/comeco_mare.json": {
+    "mtime": 1798855182.4877014,
+    "seen": 1798855228.55062,
+    "ast_hash": "752b6310f26d3fd3133475e18d108c26",
+    "semantic_hash": ""
+  },
+  "data/quests/comeco_nerath.json": {
+    "mtime": 1798855182.4877493,
+    "seen": 1798855228.5506227,
+    "ast_hash": "8f91ca61391d66bab138b7a527c50b99",
+    "semantic_hash": ""
+  },
+  "data/quests/comeco_ravendell.json": {
+    "mtime": 1798855182.4877958,
+    "seen": 1798855228.5506248,
+    "ast_hash": "293f6f0c6a4c0368b85dc0d0e292c6dc",
+    "semantic_hash": ""
+  },
+  "data/world/fenomenos.json": {
+    "mtime": 1798848070.3882675,
+    "seen": 1798855228.5518303,
+    "ast_hash": "64c8ec85e723a97a4a22dd6bf72db383",
+    "semantic_hash": ""
+  },
+  "data/world/paradeiro.json": {
+    "mtime": 1798845713.2788842,
+    "seen": 1798855228.5520387,
+    "ast_hash": "0940fbc47ba0dbbede84c4f37d4810ba",
+    "semantic_hash": ""
+  },
+  "data/world/portoes.json": {
+    "mtime": 1798848626.7908385,
+    "seen": 1798855228.5520403,
+    "ast_hash": "ed43fbcba2fbebfcffd2037a3f6f6a08",
+    "semantic_hash": ""
+  },
+  "images/world/agua_sobe/agua_sobe.json": {
+    "mtime": 1798848070.3884413,
+    "seen": 1798855228.635043,
+    "ast_hash": "84a4e589ed69b5287774cf6b86dcca01",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/corvo.json": {
+    "mtime": 1798855182.488126,
+    "seen": 1798855228.6350467,
+    "ast_hash": "384ff072fd057090140173075ac237bb",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/pecas.json": {
+    "mtime": 1798855182.4883695,
+    "seen": 1798855228.635049,
+    "ast_hash": "c86b5af6bb545f97b5b5db1bb5cefb0a",
+    "semantic_hash": ""
+  },
+  "tools/world/agua_sobe.py": {
+    "mtime": 1798848070.390292,
+    "seen": 1798855228.638921,
+    "ast_hash": "bd516d6d31f30530627c5cc47ac1f4c4",
+    "semantic_hash": ""
+  },
+  "tools/world/corvo.py": {
+    "mtime": 1798855182.4889815,
+    "seen": 1798855228.639164,
+    "ast_hash": "618d48f3fef7eae1624d2691dd71f7f2",
+    "semantic_hash": ""
+  },
+  "tools/world/corvo_previa.py": {
+    "mtime": 1798855182.4890428,
+    "seen": 1798855228.639167,
+    "ast_hash": "402c0f46727d6ece2bef9c4cada8baed",
+    "semantic_hash": ""
+  },
+  "tools/world/pecas_comecos.py": {
+    "mtime": 1798855182.4890702,
+    "seen": 1798855228.6403508,
+    "ast_hash": "e15962caf93d3fecafb14e4eceb53424",
+    "semantic_hash": ""
+  },
+  "tools/world/pecas_comecos_previa.py": {
+    "mtime": 1798855182.4891021,
+    "seen": 1798855228.640353,
+    "ast_hash": "09d66db467bad874aae880632653d096",
+    "semantic_hash": ""
+  },
+  "docs/TODO_ANTIGO.md": {
+    "mtime": 1798843796.0937352,
+    "seen": 1798855228.642024,
+    "ast_hash": "a2ca9a5d7761f33005e3695de51dccbc",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_COMECOS_MOTIVO.md": {
+    "mtime": 1798843796.1224823,
+    "seen": 1798855228.6425936,
+    "ast_hash": "fa958a6cd935bd65df5a323199248ddc",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_GUILDA.md": {
+    "mtime": 1798650731.1988347,
+    "seen": 1798855228.6430292,
+    "ast_hash": "b9d5afc88e6ff64e0dd4611abb4e795d",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_MAPA_MARCAS.md": {
+    "mtime": 1798650731.194885,
+    "seen": 1798855228.6432004,
+    "ast_hash": "a10acdd007818a431be39983b2805fa2",
+    "semantic_hash": ""
+  },
+  "docs/agentes/TAREFA_PORTAO_THARION.md": {
+    "mtime": 1798651017.929361,
+    "seen": 1798855228.643546,
+    "ast_hash": "30abc4465b742510c068150170abc41b",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/core-first-priority.md": {
+    "mtime": 1798843796.1210845,
+    "seen": 1798855228.6441782,
+    "ast_hash": "6cfa16572c00485a149e0e1f97d9cfd9",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/npc-relocation.md": {
+    "mtime": 1798655931.5146904,
+    "seen": 1798855228.6450353,
+    "ast_hash": "42c5500e1dfe0f04548e04f536aefb30",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/salvar-no-fluxo-do-claude.md": {
+    "mtime": 1798654445.4295032,
+    "seen": 1798855228.6454237,
+    "ast_hash": "2a711244a71887489e1dcdfc4ebee233",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/send-previews-in-chat.md": {
+    "mtime": 1798844006.8365889,
+    "seen": 1798855228.645426,
+    "ast_hash": "de7b71860e72b2a5c3a7a51f64351edc",
+    "semantic_hash": ""
+  },
+  "docs/agentes/memoria/tharion-gates-guild.md": {
+    "mtime": 1798655314.1412835,
+    "seen": 1798855228.6457913,
+    "ast_hash": "4a000b2d9302843c857b697585f8df15",
+    "semantic_hash": ""
+  },
+  "docs/agentes/missoes/comecos_lote1.md": {
+    "mtime": 1798848070.3883224,
+    "seen": 1798855228.6459646,
+    "ast_hash": "d0cf044181e2e1d129c31e54a8f0bf95",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/comeco_brisa.md": {
+    "mtime": 1798855182.4877958,
+    "seen": 1798855228.64708,
+    "ast_hash": "32ed230cb98524b7fa1ce4219aa18b9f",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/comeco_mare.md": {
+    "mtime": 1798855182.4879603,
+    "seen": 1798855228.647082,
+    "ast_hash": "a6e0fffeb37c49ee4ff9a7939a8b8cf5",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/comeco_nerath.md": {
+    "mtime": 1798855182.4879932,
+    "seen": 1798855228.6470838,
+    "ast_hash": "1b0a05c9ad12e470fcbafd935e49bacc",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/comeco_ravendell.md": {
+    "mtime": 1798855182.4880269,
+    "seen": 1798855228.647085,
+    "ast_hash": "5d914d23e203af04bbab10f1a6b55138",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/comecos_arte.md": {
+    "mtime": 1798855182.4880593,
+    "seen": 1798855228.6470866,
+    "ast_hash": "94310cc314bda7e33a3f275f38342f54",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/comecos_codigo.md": {
+    "mtime": 1798855182.4880927,
+    "seen": 1798855228.6470878,
+    "ast_hash": "732d4a21fcc0ca4661918630c9a43e80",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/comecos_lote1.md": {
+    "mtime": 1798848070.3883717,
+    "seen": 1798855228.6470892,
+    "ast_hash": "68d9464045150bcf55366bc4dece3fdf",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/comecos_molde.md": {
+    "mtime": 1798848070.3883924,
+    "seen": 1798855228.6470907,
+    "ast_hash": "dd6547636141c89a40e6b5e37519b542",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/comecos_motivo.md": {
+    "mtime": 1798848070.388412,
+    "seen": 1798855228.6470923,
+    "ast_hash": "b51ef5cd8d1f4ebfec13ba2f2d1a2740",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/continuidade.md": {
+    "mtime": 1798845713.2788842,
+    "seen": 1798855228.6470933,
+    "ast_hash": "39b351130dbbef84e614a04d8c161a51",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/mapa_marcas.md": {
+    "mtime": 1798855182.488126,
+    "seen": 1798855228.6478405,
+    "ast_hash": "1c7ccebbd1d3279c9b889838f8a0a497",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/peixe_codigo.md": {
+    "mtime": 1798848070.3884413,
+    "seen": 1798855228.648182,
+    "ast_hash": "7f07fcddd5900bf644ffe874df1e1cfc",
+    "semantic_hash": ""
+  },
+  "docs/agentes/resumos/portao.md": {
+    "mtime": 1798848626.7908385,
+    "seen": 1798855228.648184,
+    "ast_hash": "158c9aa49ccc034f1d3758f2992302e3",
+    "semantic_hash": ""
+  },
+  "docs/systems/CONTINUIDADE.md": {
+    "mtime": 1798855182.488126,
+    "seen": 1798855228.6490064,
+    "ast_hash": "2bdac3e3a4c2d3f5707f05c36fff33d9",
+    "semantic_hash": ""
+  },
+  "docs/systems/PORTOES.md": {
+    "mtime": 1798848626.7908385,
+    "seen": 1798855228.6491954,
+    "ast_hash": "ee8f12f18192da12e37fa4b97a6bfcdf",
+    "semantic_hash": ""
+  },
+  "images/world/agua_sobe/corrente.png": {
+    "mtime": 1798848070.3892817,
+    "seen": 1798855228.7895353,
+    "ast_hash": "be41d58e976232e805eaf08a49935989",
+    "semantic_hash": ""
+  },
+  "images/world/agua_sobe/estrada.png": {
+    "mtime": 1798848070.3893328,
+    "seen": 1798855228.7895372,
+    "ast_hash": "c433aee4e57061411ee6a8fbe4fe7077",
+    "semantic_hash": ""
+  },
+  "images/world/agua_sobe/fio.png": {
+    "mtime": 1798848070.389366,
+    "seen": 1798855228.7895389,
+    "ast_hash": "1affe41c74b815a18c9cffec47a0d7ca",
+    "semantic_hash": ""
+  },
+  "images/world/agua_sobe/leira.png": {
+    "mtime": 1798848070.389409,
+    "seen": 1798855228.7895405,
+    "ast_hash": "3d5aaf8b815ae34c468d0c088cf9f81b",
+    "semantic_hash": ""
+  },
+  "images/world/agua_sobe/limo.png": {
+    "mtime": 1798848070.3894703,
+    "seen": 1798855228.7895424,
+    "ast_hash": "ef54464461bfab6acdfc3a9bb5ec1696",
+    "semantic_hash": ""
+  },
+  "images/world/agua_sobe/limo_agua.png": {
+    "mtime": 1798848070.3895173,
+    "seen": 1798855228.7895448,
+    "ast_hash": "63df502462c1e04e5c0a687c228ae469",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/barco_molhado.png": {
+    "mtime": 1798848070.3895345,
+    "seen": 1798855228.7959547,
+    "ast_hash": "6fadd9ed2e37995e160d7d867b309de7",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/barco_seco.png": {
+    "mtime": 1798848070.3896098,
+    "seen": 1798855228.7959573,
+    "ast_hash": "1fd75bc6f674ca65d4495c233f467a5e",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/bigorna_antiga.png": {
+    "mtime": 1798848070.3896422,
+    "seen": 1798855228.7959588,
+    "ast_hash": "7e23a0385f570700665f7c60ef3d46d3",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/cesto_peixes.png": {
+    "mtime": 1798848070.3896747,
+    "seen": 1798855228.7959604,
+    "ast_hash": "9868d4f30409923bfe918d061d8749e6",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/corvo.png": {
+    "mtime": 1798855182.4882288,
+    "seen": 1798855228.7959619,
+    "ast_hash": "2fa5ba14319592c3790a544dc2b9661b",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/encosta_queimada.png": {
+    "mtime": 1798855182.488296,
+    "seen": 1798855228.7959633,
+    "ast_hash": "e77762b2afac133b0878707a15448907",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/laco.png": {
+    "mtime": 1798848070.3897076,
+    "seen": 1798855228.7959652,
+    "ast_hash": "a2dddaf2ccb69a03c862e26cfc12caef",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/muda_reta.png": {
+    "mtime": 1798848070.3897398,
+    "seen": 1798855228.7959664,
+    "ast_hash": "9698c0d00fb40bdbdc74bb515ca09596",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/muda_torta.png": {
+    "mtime": 1798848070.3897722,
+    "seen": 1798855228.795968,
+    "ast_hash": "c04da414678c90a226224187ca93299f",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/remo_encostado.png": {
+    "mtime": 1798848070.3898222,
+    "seen": 1798855228.7959697,
+    "ast_hash": "631efe90419fc8862bd99a65d18d72ed",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/remos_chao.png": {
+    "mtime": 1798855182.4884026,
+    "seen": 1798855228.7959712,
+    "ast_hash": "c96679cd58db567c828b7bd9769725fb",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/toco_queimado.png": {
+    "mtime": 1798855182.4884508,
+    "seen": 1798855228.795973,
+    "ast_hash": "eb53d28d2db826374dc149f3d819d823",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/tora_queimada.png": {
+    "mtime": 1798855182.488492,
+    "seen": 1798855228.7959745,
+    "ast_hash": "73aa8632fa1a4d77fe9c7692bb54554a",
+    "semantic_hash": ""
+  },
+  "images/world/comecos/tronco_queimado.png": {
+    "mtime": 1798855182.488547,
+    "seen": 1798855228.7959757,
+    "ast_hash": "f718c6ce4addb6c606a8f7fb74a99ee6",
     "semantic_hash": ""
   }
 }

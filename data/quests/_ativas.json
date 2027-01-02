@@ -1,5 +1,5 @@
 {
-  "only": ["sombras_mina", "mina_do_lago", "casa_amanda",
+  "only": ["comeco_brasa", "comeco_mare", "comeco_brisa", "sombras_mina", "mina_do_lago", "casa_amanda",
     "favor_canteiro", "favor_chuva", "favor_lobo", "favor_barril", "favor_frasco", "favor_ferro"],
   "_nota": "Missões ligadas no jogo. Apague este arquivo para ligar todas."
 }

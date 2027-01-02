@@ -141,6 +141,7 @@ static func describe(e: Dictionary) -> String:
 		"travel": s = "Andou %d passos" % int(q / 16.0)
 		"enter_building": s = "Entrou numa construção (%s)" % str(d.get("use", "casa"))
 		"exit_building": s = "Saiu da construção"
+		"portao": s = "Portão de %s: %s" % [WorldMemory.place_name(str(d.get("village", ""))), {"pediu": "pediu para entrar", "barrado": "foi barrado", "entrou": "entrou", "guardou": "deixou as armas", "saiu": "saiu", "devolveu": "pegou as armas de volta"}.get(d.get("acao", ""), "")]
 		"talk": s = "Conversou com %s" % _npc(d.get("npc", ""))
 		"ask": s = "Perguntou a %s: \"%s\"" % [_npc(d.get("npc", "")), str(d.get("topic", ""))]
 		"got_item": s = "Pegou %s x%d" % [item, int(q)]

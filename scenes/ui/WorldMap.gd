@@ -4,7 +4,8 @@ class_name WorldMap
 # Folha velha: a prévia do continente (world_data/.../preview.png) passa por
 # shaders (papel + tinta sépia), nada de textura grande salva em cena.
 # Mostra o jogador, as vilas, as regiões já vistas, os lugares das missões
-# ativas (!), os fatos com "map" (?), as marcas do jogador e o destino.
+# ativas, os fatos com "map" (?), os "?" e "!" dos moradores (Marcas.no_mapa), as
+# marcas do jogador e o destino.
 #
 # Controles (com o mapa aberto):
 #   roda do mouse / + -  zoom        arrastar / setas / WASD  mover
@@ -28,6 +29,7 @@ const HOUSES_BIG := 3.2        # px de tela por tile: ícone de casa em tamanho 
 const HOUSES_FROM := 1.4       # px de tela por tile: daí em diante desenha as casas
 const AREA_NAMED := 40.0       # px de tela: daí em diante a mancha ganha legenda
 const AREA_MIN := 8.0          # px de tela: a mancha nunca fica menor que isso
+const SINAL_JUNTO := 20.0      # px de tela: sinais mais perto que isto viram um grupo
 const ZOOM_STEP := 1.25
 const PAN_SPEED := 700.0       # px de tela por segundo (setas/WASD)
 const DRAG_START := 4.0        # px até o clique virar arrasto
@@ -71,6 +73,7 @@ var _center := Vector2.ZERO          # ponto da prévia (px) no meio da vista
 var _drag_from := Vector2.INF
 var _dragged := false
 var _sel: Dictionary = {}            # ponto escolhido: {kind, world, name, index}
+var _sinais: Array = []              # "?" e "!" (Marcas.no_mapa), refeitos ao abrir e quando a missão muda
 var _seen_img: Image
 var _seen_tex: ImageTexture
 var _seen_t := 0.0
@@ -103,6 +106,11 @@ func setup(p: Node2D, qs: QuestSystem) -> void:
 		_flora = JSON.parse_string(FileAccess.get_file_as_string("res://data/ui/mapa.json")).biomas
 	_build()
 	reveal(_player_pos())
+	if quests:
+		quests.changed.connect(func(_q):
+			if _open:
+				_marca_gente()
+				_refresh())
 
 # ─── Montagem ────────────────────────────────────────────────────────────────
 
@@ -270,7 +278,11 @@ func toggle() -> void:
 	reveal(_player_pos())
 	_sel = {}
 	_info.text = ""
+	_marca_gente()
 	center_on(_player_pos())
+
+func _marca_gente() -> void:
+	_sinais = quests.npcs.marcas.no_mapa(is_seen) if quests and quests.npcs else []
 
 func close() -> void:
 	_open = false
@@ -427,6 +439,8 @@ func features() -> Array:
 					"name": title + (" · " + a.what if a.what != "" else "")})
 		for a in quests.manchas_de_chamada():       # ouviu falar: a mancha, sem missão
 			out.append({"kind": "quest", "world": a.world, "r": a.r, "main": quests.tracked() == "", "what": a.what, "name": a.what})
+	for s in _sinais:
+		out.append({"kind": "sinal", "world": s.world, "r": s.r, "m": s.m, "anel": s.anel, "name": s.name, "qid": s.qid})
 	for i in GameData.map_marks.size():
 		var mk = GameData.map_marks[i]
 		out.append({"kind": "mark", "world": Vector2(float(mk[0]), float(mk[1])), "name": "Sua marca", "index": i})
@@ -520,6 +534,7 @@ func _describe(f: Dictionary) -> String:
 		"fact": "Pista: %s" % f.name,
 		"quest": "Procure por aqui: %s" % f.name,
 		"mark": "Sua marca · %s" % _place_of(w),
+		"sinal": ("Missão: %s" if f.get("m") == "!" else "Tem algo a pedir: %s") % f.name,
 		"dest": "Destino · %s" % _place_of(w),
 		"player": "Você está aqui · %s" % _place_of(w),
 		"spot": _place_of(w),
@@ -730,6 +745,7 @@ func _draw_marks() -> void:
 		var w := Vector2(float(ra[0]), float(ra[1]))
 		if is_seen(w) and _px(TILE) < HOUSES_FROM:
 			_write(font, _clear_of_towns(to_view(w), feats), str(r.get("name", "")).to_upper(), 16, INK_FADED, true)
+	var legendas: Array = []         # das manchas: escritas por cima dos sinais
 	for f in feats:
 		var at: Vector2 = to_view(f.world)
 		if not Rect2(Vector2.ZERO, _view.size).grow(60 + _px(float(f.get("r", 0.0)))).has_point(at):
@@ -747,7 +763,7 @@ func _draw_marks() -> void:
 				var ar := maxf(_px(f.r), AREA_MIN)
 				_draw_area(at, ar, 1.0 if f.main else 0.6, hash(Vector2i(f.world)))
 				if ar > AREA_NAMED:
-					_write(font, at + Vector2(0, ar + 16), f.what if f.what != "" else f.name, 14, RED_INK, true)
+					legendas.append([at + Vector2(0, ar + 16), f.what if f.what != "" else f.name])
 			"mark":
 				_marks.draw_line(at, at + Vector2(0, -12), INK, 1.5)
 				_marks.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -12), at + Vector2(8, -9), at + Vector2(0, -6)]), RED_INK)
@@ -755,12 +771,67 @@ func _draw_marks() -> void:
 			"dest":
 				_marks.draw_arc(at, 7.0, 0, TAU, 24, RED_INK, 1.5)
 				_marks.draw_arc(at, 3.5, 0, TAU, 16, RED_INK, 1.5)
+			"sinal":
+				if f.anel:              # círculo que o mapa ainda não tem
+					_draw_area(at, maxf(_px(f.r), AREA_MIN), 0.7, hash(Vector2i(f.world)))
 			"player":
 				_marks.draw_circle(at, 5.0, PAPER)
 				_marks.draw_circle(at, 3.5, RED_INK)
+	_draw_sinais(feats)
+	var grupos := grupos_de_sinais(feats)
+	for l in legendas:               # legenda que cairia num sinal encosta ao lado dele
+		var at: Vector2 = l[0]
+		var largo: float = font.get_string_size(l[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		for g in grupos:
+			var c: Vector2 = g.at + (Vector2(0, -15) if g.certo else Vector2.ZERO)
+			if Rect2(at - Vector2(largo * 0.5, 12), Vector2(largo, 16)).grow(10).has_point(c):
+				at.x = c.x + (largo * 0.5 + 13) * (1.0 if at.x > c.x else -1.0)
+		_write(font, at, l[1], 14, RED_INK, true)
 	if _sel.has("world"):
 		_marks.draw_arc(to_view(_sel.world), 11.0, 0, TAU, 32, Color(INK, 0.8), 1.0)
 	_draw_rose(Vector2(_view.size.x - 72, 92), 26.0)
+
+# Os sinais por grupo de perto: um "!" e um "?" no máximo, lado a lado, nunca empilhados.
+# [{at, sinais, certo}] em px da vista
+func grupos_de_sinais(feats: Array) -> Array:
+	var out: Array = []
+	for f in feats:
+		if f.kind != "sinal":
+			continue
+		var at := to_view(f.world)
+		var perto := out.filter(func(g): return g.at.distance_to(at) < SINAL_JUNTO)
+		if perto.is_empty():
+			out.append({"at": at, "sinais": [f.m], "certo": f.r == 0.0})
+		elif not f.m in perto[0].sinais:
+			perto[0].sinais.append(f.m)
+	for g in out:
+		g.sinais.sort()          # "!" antes de "?"
+	return out
+
+# A pena: halo de papel, um laço em volta e o sinal grosso. O ponto certo leva um
+# pingo no chão e o sinal acima dele; no círculo, o sinal fica no meio
+func _draw_sinais(feats: Array) -> void:
+	for g in grupos_de_sinais(feats):
+		var n: int = g.sinais.size()
+		var base: Vector2 = g.at + (Vector2(0, -15) if g.certo else Vector2.ZERO)
+		if g.certo:
+			_marks.draw_circle(g.at, 3.5, PAPER)
+			_marks.draw_circle(g.at, 2.0, INK)
+		for i in n:
+			_draw_sinal(base + Vector2((i - (n - 1) * 0.5) * 18.0, 0), g.sinais[i])
+
+func _draw_sinal(c: Vector2, m: String) -> void:
+	var tinta := RED_INK if m == "!" else INK
+	_marks.draw_circle(c, 9.5, Color(PAPER, 0.92))
+	var laco := PackedVector2Array()
+	for i in 22:
+		var a := TAU * i / 19.0 - 2.0
+		laco.append(c + Vector2.from_angle(a) * (9.5 + 0.7 * sin(a * 2.0 + i * 0.2)))
+	_marks.draw_polyline(laco, Color(tinta, 0.8), 1.1, true)
+	var traco := [Vector2(0.4, -6.0), Vector2(0.0, 1.5)] if m == "!" else [Vector2(-3.2, -3.2),
+		Vector2(-2.0, -5.6), Vector2(0.6, -6.2), Vector2(2.9, -4.6), Vector2(2.7, -2.4), Vector2(0.4, -0.6), Vector2(0.2, 1.6)]
+	_marks.draw_polyline(PackedVector2Array(traco.map(func(p): return c + p)), tinta, 2.4, true)
+	_marks.draw_circle(c + Vector2(0.1, 5.2), 1.6, tinta)
 
 # Rosa dos ventos no canto da vista
 func _draw_rose(c: Vector2, r: float) -> void:

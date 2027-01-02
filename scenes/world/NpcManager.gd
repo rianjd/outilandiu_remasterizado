@@ -54,6 +54,9 @@ var estrada := Estrada.new(self)    # o viajante com sede entre duas vilas
 var carroca := Carroca.new()         # a das 18h (data/world/carroca.json)
 var favores := Favores.new(self)    # quem vem pedir um favor
 var rua := Forasteiros.new(self)   # guarda e forasteiro, o que se vê na rua, encontros
+var paradeiro := Paradeiro.new(self)  # onde está quem não tem nó
+var _pos_ant := Vector2.INF          # posição do jogador no quadro anterior (teleporte = tela nova)
+var _visto_em := 0.0                 # última hora de jogo simulada lá fora
 var total_defs := 0
 var loaded := false               # identidades já lidas (a leitura roda numa thread)
 var ready_for_game := false       # recursos visuais e caminhos iniciais preparados
@@ -450,9 +453,7 @@ func set_room_guest(bid: String, id: String, on: bool) -> void:
 	else:
 		room_guests[bid] = list
 	if on and npcs.has(id):
-		if is_instance_valid(npcs[id]):
-			npcs[id].queue_free()
-		npcs.erase(id)
+		recolhe(id)
 
 func is_room_guest(id: String, bid := "") -> bool:
 	if bid != "":
@@ -473,7 +474,7 @@ func building_inside(bid: String) -> Array:
 	for d in villages.get(b.get("village", ""), {}).get("npcs", []):
 		var bl := block_for(d, h)
 		if NpcRoutine.inside_for(d, bl) and NpcRoutine.building_for(d, bl) == bid and state(d.id).alive \
-				and not d.id in out:
+				and not d.id in out and bool(paradeiro.onde(d).get("chegou", true)):
 			out.append(d.id)
 	return out
 
@@ -504,6 +505,7 @@ func _check_ready() -> void:
 	_first = _first.filter(func(d): return not _look_ready(d))
 	if _first.is_empty():
 		ready_for_game = true
+		monta_cena()
 		assets_ready.emit()
 
 # Folhas de um NPC prontas para criar o nó sem travar? Se não, já ficam pedidas
@@ -593,10 +595,8 @@ func remove_world_actor(id: String) -> void:
 		WorldMemory.remove_person(id)
 		for cell in v.spatial:
 			(v.spatial[cell] as Array).erase(d)
-	var n = npcs.get(id)
-	if is_instance_valid(n):
-		n.queue_free()
-	npcs.erase(id)
+	recolhe(id)
+	paradeiro.vistos.erase(id)      # quem foi embora e volta começa do lugar novo
 
 # Morrer: a única marca é state.alive (com quando e de quê). Tudo o mais pergunta
 # is_alive/living. Quem precisa saber fica sabendo pela matriz.
@@ -618,10 +618,7 @@ func die(id: String, cause: String) -> void:
 # Morte fora do combate (WorldDirector): some do mundo
 func kill_by_world(id: String, cause: String) -> void:
 	die(id, cause)
-	var n = npcs.get(id)
-	if is_instance_valid(n):
-		n.queue_free()
-	npcs.erase(id)
+	recolhe(id)
 
 func is_alive(id: String) -> bool:
 	return bool(state(id).alive)
@@ -775,6 +772,8 @@ const LEAD_MAX := 12.0
 
 func block_for(d: NpcDef, h: float, blocks := {}) -> Dictionary:
 	var cur := _block_now(d, h, blocks)
+	if cur.get("posto", false):      # de serviço não larga o posto antes da hora
+		return cur
 	var k := LEAD_STEP
 	while k <= LEAD_MAX:
 		var nb := _block_now(d, fposmod(h + k, 24.0))
@@ -795,6 +794,9 @@ func _block_now(d: NpcDef, h: float, blocks := {}) -> Dictionary:
 	var qb := _quest_block(d, h)
 	if not qb.is_empty():
 		return qb
+	var pb := Portao.bloco(self, d, h)       # guarda de portão: o turno dele (data/world/portoes.json)
+	if not pb.is_empty():
+		return pb
 	if d.assento != Vector2.INF:
 		return {"id": "assento", "from": 0.0, "location": "village", "points": [d.assento], "actions": ["sit_down"], "parado": true}
 	var b: Dictionary = blocks[d.role] if blocks.has(d.role) else NpcRoutine.block_at(d.role, h)
@@ -839,9 +841,17 @@ func _block_point(d: NpcDef, b: Dictionary) -> Vector2:
 func travel_hours(a: Vector2, b: Vector2) -> float:
 	if a == Vector2.INF or b == Vector2.INF:
 		return 0.0
+	return a.distance_to(b) * TRAVEL_MARGIN / VillagerNpc.SPEED / secs_per_hour()
+
+func secs_per_hour() -> float:
 	var dn = world.get("day_night")
-	var secs_per_hour: float = float(dn.day_length) / 24.0 if dn and "day_length" in dn else 20.0
-	return a.distance_to(b) * TRAVEL_MARGIN / VillagerNpc.SPEED / secs_per_hour
+	return float(dn.day_length) / 24.0 if dn and "day_length" in dn else 20.0
+
+# Caminho a pé de um lugar a outro (sem grade ali: linha reta)
+func rota(d: NpcDef, de: Vector2, para: Vector2) -> PackedVector2Array:
+	var nav := _nav_for(d.village)
+	var out: PackedVector2Array = nav.path(de, para) if nav else PackedVector2Array()
+	return out if not out.is_empty() else PackedVector2Array([para])
 
 func _quest_block(d: NpcDef, h: float) -> Dictionary:
 	if d == null:
@@ -864,6 +874,10 @@ func _process(delta: float) -> void:
 		_finish_load()
 	if not ready_for_game:
 		_check_ready()
+	if Transition.escuro() and _pos_ant != Vector2.INF and player.global_position.distance_to(_pos_ant) > float(Paradeiro.dados().corte_px):
+		monta_cena()
+	_pos_ant = player.global_position
+	_visto_em = abs_hour()
 	_bark_gate -= delta
 	_update_focus()
 	if not _job.is_empty() and _gather_step(int(GATHER_BUDGET_MS * 1000.0)):
@@ -962,8 +976,8 @@ func _tick() -> void:
 		var n: VillagerNpc = npcs[id]
 		if not is_instance_valid(n):
 			npcs.erase(id)
-		elif (n.inside or n.global_position.distance_to(p) > DESPAWN_RANGE) and not n.talking \
-				and n.escort_to == Vector2.INF:     # guarda da escolta fica até o fim
+		elif (n.inside or n.global_position.distance_to(p) > DESPAWN_RANGE or n.indo and fora_da_vista(n.global_position)) \
+				and not n.talking and n.escort_to == Vector2.INF:     # guarda da escolta fica até o fim
 			n.queue_free()
 			npcs.erase(id)
 	_update_crowd()
@@ -982,8 +996,17 @@ func _tick() -> void:
 	var cands := _cands
 	if cands.is_empty():
 		return
+	_cria(cands, Transition.escuro(), limited)
+
+# Cria quem falta, onde o Paradeiro diz. Com a tela à vista (`cena` falso), um por
+# vez e ninguém surge nela; com a tela escura, todos de uma vez, até nela.
+func _cria(cands: Array, cena: bool, limited: bool) -> void:
+	var p := player.global_position
+	var now := Time.get_ticks_msec()
+	var h := hour()
 	var made := 0
 	var tried := 0
+	var na_tela := 0
 	var taken: Array = [p]
 	var role_count := {}
 	for id in npcs:
@@ -991,16 +1014,21 @@ func _tick() -> void:
 		var r: String = npcs[id].def.role
 		role_count[r] = role_count.get(r, 0) + 1
 	var vis := screen_rect()
+	if cena:       # a câmera pode ainda não ter chegado: a tela é em volta do jogador
+		vis = Rect2(p - vis.size / 2.0, vis.size)
 	for c in cands:
-		if made >= SPAWNS_PER_TICK or tried >= MAX_TRIES_PER_TICK:
+		if cena:
+			if Time.get_ticks_msec() - now > float(Paradeiro.dados().cena_ms):
+				break
+		elif made >= SPAWNS_PER_TICK or tried >= MAX_TRIES_PER_TICK:
 			break
 		var d: NpcDef = c[1]
-		if npcs.has(d.id) or int(_skip_until.get(d.id, 0)) > now or is_room_guest(d.id):
+		if npcs.has(d.id) or not cena and int(_skip_until.get(d.id, 0)) > now or is_room_guest(d.id):
 			continue
 		var anchored := float(c[0]) < ANCHOR_RANGE
 		if not anchored and (limited or npcs.size() >= MAX_ACTIVE):
 			continue
-		if anchored and npcs.size() >= MAX_ACTIVE and not _evict_far(p):
+		if anchored and npcs.size() >= MAX_ACTIVE and (cena or not _evict_far(p)):
 			continue
 		# variedade: no máximo ROLE_CAP de cada profissão ao mesmo tempo
 		if not anchored and int(role_count.get(d.role, 0)) >= ROLE_CAP:
@@ -1014,58 +1042,121 @@ func _tick() -> void:
 		if not _look_ready(d) or def_of(d.id) != d:      # foi embora com a lista já pronta
 			continue
 		tried += 1
-		# saiu há pouco de casa/loja: nasce na porta, já andando o que andou
-		var ex := recent_exit(d, h)
-		if not ex.is_empty() and (not world.has_method("is_area_loaded") or world.is_area_loaded(ex.door)):
-			var ne := _make_spawn(d)
-			ne.come_out_from(str(ex.building), ex.door, float(ex.elapsed))
-			taken.append(ne.global_position)
-			npcs[d.id] = ne
-			role_count[d.role] = role_count.get(d.role, 0) + 1
-			made += 1
-			continue
 		# confere o lugar ANTES de criar o nó (criar e descartar custa ~1 ms cada)
-		var target := spawn_target(d, h)
-		var moved := false
-		var fixo := d.assento != Vector2.INF     # já está sentado ali: aparece no lugar, sem entrar andando
-		if anchored and not fixo and target != Vector2.INF and taken.any(func(tk): return tk.distance_to(target) < MIN_SPACING):
+		var o := paradeiro.onde(d)
+		if o.is_empty() or o.chegou and o.bid != "":      # fora do mapa ou já lá dentro
+			_skip_until[d.id] = now + 2000
+			continue
+		var target: Vector2 = o.pos
+		if anchored and o.chegou and not o.get("lembrado", false) and d.assento == Vector2.INF and taken.any(func(tk): return tk.distance_to(target) < MIN_SPACING):
 			# posto ocupado: fica ao lado em vez de não aparecer
 			for k in 8:
 				var alt := target + Vector2.from_angle(k * TAU / 8.0) * MIN_SPACING
 				if not taken.any(func(tk): return tk.distance_to(alt) < MIN_SPACING * 0.8):
 					var nav2 := _nav_for(d.village)
 					target = nav2.nearest_free(alt) if nav2 else alt
-					moved = true
+					o.dest = target
 					break
-		if target == Vector2.INF or not fixo and taken.any(func(tk): return tk.distance_to(target) < MIN_SPACING * (0.75 if anchored else 1.0)):
+		if not cena and d.assento == Vector2.INF and taken.any(func(tk): return tk.distance_to(target) < MIN_SPACING * (0.75 if anchored else 1.0)):
 			_skip_until[d.id] = now + 2000
 			continue
-		# se a rotina quer o NPC na tela, ele nasce fora dela e entra andando
-		var from := Vector2.INF
-		if not fixo and vis.grow(SCREEN_SPAWN_PAD).has_point(target):
-			from = _approach_start(d, vis, target, taken)
+		# à vista do jogador ninguém surge: vem de fora, sai por uma porta ou espera
+		var porta := ""
+		if not cena and not fora_da_vista(target):
+			var from := _atras(d, o)
+			if from == Vector2.INF and o.porta != "":
+				porta = o.porta
+				from = door_of(porta)
+			elif from == Vector2.INF:
+				from = _approach_start(d, vis, o.dest, taken)
 			if from == Vector2.INF:
 				_skip_until[d.id] = now + 6000
+				made += 1      # procurar de onde vir custa caminhos: um por verificação
 				continue
+			target = from
+		elif cena and vis.has_point(target):
+			if na_tela >= MAX_ON_SCREEN:
+				continue
+			na_tela += 1
 		var n := _make_spawn(d)
-		if moved and from == Vector2.INF and not n.inside:
-			n.global_position = target
-		if from != Vector2.INF:
-			n.approach_from(from, target)
-			taken.append(from)
+		n.poe(target, o.dest, porta)
 		taken.append(target)
 		npcs[d.id] = n
 		role_count[d.role] = role_count.get(d.role, 0) + 1
 		made += 1
 
+# O ponto do próprio caminho dele, já andado, logo antes de entrar na tela
+func _atras(d: NpcDef, o: Dictionary) -> Vector2:
+	var pts := PackedVector2Array([o.de])
+	if o.de.distance_to(o.pos) > 1.0:
+		pts.append_array(rota(d, o.de, o.pos))
+	for i in range(pts.size() - 1, 0, -1):
+		var passos := int(pts[i].distance_to(pts[i - 1]) / 16.0) + 1
+		for k in passos + 1:
+			var q := pts[i].lerp(pts[i - 1], float(k) / passos)
+			if fora_da_vista(q):
+				return q
+	return Vector2.INF
+
+# Tela nova (entrar no mundo, sair de construção, dormir, teleporte): cada um vai
+# para onde o Paradeiro diz, inclusive na tela. Chamar antes de clarear.
+func monta_cena() -> void:
+	if not loaded or player == null:
+		return
+	_pos_ant = player.global_position
+	world.streamer.update_now()      # o mapa em volta antes de pôr gente nele
+	world.enemy_spawner._fazendas(true)      # e os bichos no pasto
+	var presos := func(n): return n.talking or n.escort_to != Vector2.INF or is_instance_valid(n.fight_target)
+	for id in npcs:
+		if is_instance_valid(npcs[id]) and not presos.call(npcs[id]):
+			paradeiro.anota(npcs[id], _visto_em)
+	for id in npcs.keys():
+		var n: VillagerNpc = npcs[id]
+		if not is_instance_valid(n):
+			npcs.erase(id)
+			continue
+		if presos.call(n):
+			continue
+		var o := paradeiro.onde(n.def)
+		if o.is_empty() or is_room_guest(id) or o.chegou and o.bid != "" or o.pos.distance_to(player.global_position) > DESPAWN_RANGE:
+			npcs.erase(id)
+			n.queue_free()
+		elif o.pos.distance_to(n.position) > Paradeiro.PARADO:
+			n.poe(o.pos, o.dest)
+	_visto_em = abs_hour()
+	_wait_looks = true
+	_job = {}      # a lista que vinha sendo feita é de antes do corte
+	_cands = _mix_roles(_gather(player.global_position, hour()))
+	_job = {}
+	_cand_key = ""
+	_cria(_cands, true, false)
+	_wait_looks = false
+
+func guarda_paradeiro() -> void:
+	for id in npcs:
+		if is_instance_valid(npcs[id]):
+			paradeiro.anota(npcs[id], _visto_em)
+	paradeiro.grava()
+
+# Tira um morador da rua sem sumir na frente do jogador: se está à vista, ele sai andando
+func recolhe(id: String) -> void:
+	var n = npcs.get(id)
+	if not is_instance_valid(n):
+		npcs.erase(id)
+	elif Transition.escuro() or n.inside or fora_da_vista(n.global_position):
+		npcs.erase(id)
+		n.queue_free()
+	else:
+		n.indo = true
+		n.set_avoid_screen(true)
+
 # abre vaga tirando o NPC mais longe (fora da tela, sem conversa)
 func _evict_far(p: Vector2) -> bool:
-	var vis := screen_rect()
 	var far_id := ""
 	var fd := ANCHOR_RANGE
 	for id in npcs:
 		var n: VillagerNpc = npcs[id]
-		if not is_instance_valid(n) or n.talking or n.escort_to != Vector2.INF or vis.has_point(n.global_position):
+		if not is_instance_valid(n) or n.talking or n.escort_to != Vector2.INF or not fora_da_vista(n.global_position):
 			continue
 		var dd := n.global_position.distance_to(p)
 		if dd > fd:
@@ -1109,16 +1200,12 @@ func _gather_step(budget: int) -> bool:
 			return false
 		var d: NpcDef = defs[_job.i]
 		_job.i += 1
-		var vp = virtual_pos(d, h, _job.blocks)
-		if vp == null:
+		var o := paradeiro.onde(d, false, _job.blocks)
+		if o.is_empty() or o.chegou and o.bid != "":
 			continue
-		# acabou de sair de uma construção: conta a porta, que é onde ele está
-		var ex := recent_exit(d, h)
-		if not ex.is_empty() and p.distance_to(ex.door) < p.distance_to(vp):
-			vp = ex.door
-		var dist := p.distance_to(vp)
+		var dist := p.distance_to(o.pos)
 		if dist < SPAWN_RANGE:
-			cands.append([dist, d, vp])
+			cands.append([dist, d, o.pos])
 	if not _job.sched:
 		_job.sched = true
 		# agenda de missão ou viagem leva o NPC para fora da vila (mina, estrada...)
@@ -1126,9 +1213,9 @@ func _gather_step(budget: int) -> bool:
 			var d := def_of(str(id))
 			if d == null or cands.any(func(c): return c[1] == d):
 				continue
-			var vp = virtual_pos(d, h, _job.blocks)
-			if vp != null and p.distance_to(vp) < SPAWN_RANGE:
-				cands.append([p.distance_to(vp), d, vp])
+			var o := paradeiro.onde(d, false, _job.blocks)
+			if not o.is_empty() and not (o.chegou and o.bid != "") and p.distance_to(o.pos) < SPAWN_RANGE:
+				cands.append([p.distance_to(o.pos), d, o.pos])
 	return true
 
 # Ordem de criação: intercala as profissões (a mais perto de cada uma primeiro),
@@ -1152,34 +1239,11 @@ static func _mix_roles(cands: Array) -> Array:
 		i += 1
 	return out
 
-# Saída recente de uma construção: a rotina passou de "dentro" para "fora" há
-# até EXIT_RECENT_S segundos reais. Quem está dentro não tem nó lá fora, então
-# sem isto o NPC que o jogador viu sair (da sala, ou da rua) aparecia direto no
-# destino da rotina. {door, building, elapsed (s)} ou {}.
-const EXIT_RECENT_S := 30.0
-
-func recent_exit(d: NpcDef, h: float) -> Dictionary:
-	var b := block_for(d, h)
-	if b.is_empty() or not b.has("from") or NpcRoutine.inside_for(d, b):
-		return {}
-	var start := float(b.from)
-	var dn = world.get("day_night")
-	var secs_per_hour: float = float(dn.day_length) / 24.0 if dn and "day_length" in dn else 20.0
-	var elapsed := fposmod(h - start, 24.0) * secs_per_hour
-	if elapsed > EXIT_RECENT_S:
-		return {}
-	var prev := block_for(d, fposmod(start - 0.01, 24.0))
-	if prev.is_empty() or not NpcRoutine.inside_for(d, prev) or bool(prev.get("away", false)):
-		return {}
-	var bid := NpcRoutine.building_for(d, prev)
-	var door := door_of(bid) if bid != "" else Vector2.INF
-	if door == Vector2.INF:
-		return {}
-	return {"door": door, "building": bid, "elapsed": elapsed}
-
-# Onde o NPC aparece (mesmo cálculo de VillagerNpc.place_for_hour, sem criar o nó)
+# Ponto exato do bloco (o mesmo de VillagerNpc.place_for_hour), sem criar o nó
 func spawn_target(d: NpcDef, h: float) -> Vector2:
-	var b := block_for(d, h)
+	return lugar_do_bloco(d, block_for(d, h))
+
+func lugar_do_bloco(d: NpcDef, b: Dictionary) -> Vector2:
 	if b.has("points"):
 		return b.points[0] if not b.points.is_empty() else Vector2.INF
 	var loc := str(b.get("location", "village"))
@@ -1212,7 +1276,7 @@ func _approach_start(d: NpcDef, vis: Rect2, target: Vector2, taken: Array) -> Ve
 		if from == Vector2.INF:
 			continue
 		from = nav.nearest_free(from)
-		if vis.grow(SCREEN_SPAWN_PAD).has_point(from):
+		if not fora_da_vista(from):
 			continue
 		if taken.any(func(t): return t.distance_to(from) < MIN_SPACING):
 			continue
@@ -1258,6 +1322,10 @@ func screen_rect() -> Rect2:
 		r = Rect2(player.global_position - half, half * 2.0)
 	return r
 
+# Nem os pés nem o corpo aparecem (com folga): só aí alguém pode surgir ou sumir
+func fora_da_vista(pos: Vector2) -> bool:
+	return not screen_rect().grow(SCREEN_SPAWN_PAD).grow_side(SIDE_BOTTOM, float(Paradeiro.dados().corpo_px)).has_point(pos)
+
 func is_on_screen(pos: Vector2, pad := 0.0) -> bool:
 	return screen_rect().grow(pad).has_point(pos)
 
@@ -1292,7 +1360,7 @@ func _update_crowd() -> void:
 		var n: VillagerNpc = npcs[id]
 		if not is_instance_valid(n):
 			continue
-		var away := _crowded and not n.talking and not n.inside and not r.has_point(n.global_position)
+		var away := n.indo or _crowded and not n.talking and not n.inside and not r.has_point(n.global_position)
 		n.set_avoid_screen(away)
 
 func _make_spawn(d: NpcDef) -> VillagerNpc:
@@ -3044,7 +3112,7 @@ func _quem_sente(r: Dictionary, data: Dictionary) -> Array:
 	var p: Vector2 = player.global_position
 	for id in npcs:
 		var n: VillagerNpc = npcs[id]
-		if is_instance_valid(n) and not id in out and serve.call(n.def) and n.visible and not n.inside and is_awake(n) \
+		if is_instance_valid(n) and not id in out and serve.call(def_of(id)) and n.visible and not n.inside and is_awake(n) \
 				and (n.global_position.distance_to(p) < r.ouve if r.has("ouve") else sees(n, p, WorldMemory.WITNESS_RANGE)):
 			out.append(id)
 	return out

@@ -1,0 +1,2688 @@
+{
+ "id": "comeco_brisa",
+ "title": "Pegadas curtas",
+ "tipo": "descoberta",
+ "summary": "Em Brisa aparecem mudas que ninguém plantou, tortas contra o vento, e os vigias puseram laços.",
+ "actors": {
+  "suri": {
+   "npc": "brisa_farmer_0001_suri",
+   "label": "Suri",
+   "essential": true
+  },
+  "bael": {
+   "npc": "tharion_villager_0074_bael",
+   "label": "Bael",
+   "essential": true
+  },
+  "flora": {
+   "npc": "tharion_merchant_0007_flora",
+   "label": "Flora",
+   "essential": true
+  }
+ },
+ "chamada": {
+  "fato": "brisa_muda_ninguem",
+  "vila": "brisa",
+  "tipo": "misterio",
+  "quando": {
+   "player_species": [
+    "verdanos"
+   ],
+   "not_quest": {
+    "mina_do_lago": [
+     "active"
+    ]
+   },
+   "player_village": [
+    "brisa"
+   ]
+  },
+  "sobre": [
+   "terra"
+  ],
+  "onde": [
+   {
+    "place": "mudas"
+   }
+  ],
+  "falas": [
+   {
+    "quem": {
+     "npc_id": [
+      "brisa_farmer_0001_suri"
+     ]
+    },
+    "topico": "q_brisa_suri"
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "brisa_guard_0002_zeph"
+     ]
+    },
+    "puxa": "Olha o pé. Tem laço armado depois das casas, e eu não tiro vizinho de laço duas vez."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "brisa_farmer_0004_cinza"
+     ]
+    },
+    "puxa": "Brotou muda nova de novo. E não fui eu, que minha coluna sabe."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "brisa_lider"
+     ]
+    },
+    "puxa": "Muda sem dono na minha vila. Ou o dono aparece ou eu arranco."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "brisa_merchant_0003_tara"
+     ]
+    },
+    "puxa": "Vendi corda pro Zeph. Muita. Não perguntei o que ele vai amarrar."
+   },
+   {
+    "quem": {
+     "role": [
+      "innkeeper"
+     ]
+    },
+    "puxa": "Hóspede que sai de noite e volta com terra no joelho eu não tive. Já perguntaram."
+   },
+   {
+    "puxa": "Amanheceu mais muda. Torta que nem as outra."
+   }
+  ]
+ },
+ "start_node": "mudas",
+ "can_abandon": true,
+ "triggers": [
+  {
+   "reach": {
+    "at": "brisa",
+    "off": [460, -1030],
+    "radius": 420
+   },
+   "when": {
+    "player_species": [
+     "verdanos"
+    ],
+    "not_quest": {
+     "mina_do_lago": [
+      "active"
+     ]
+    },
+    "player_village": [
+     "brisa"
+    ]
+   },
+   "node": "mudas",
+   "unknown": true
+  }
+ ],
+ "places": {
+  "mudas": {
+   "at": "brisa",
+   "off": [460, -1030]
+  },
+  "pegadas": {
+   "at": "brisa",
+   "off": [712, -1052]
+  },
+  "laco_vazio": {
+   "at": "brisa",
+   "off": [700, -1000]
+  },
+  "laco": {
+   "at": "brisa",
+   "off": [728, -1100]
+  },
+  "mudas_retas": {
+   "at": "brisa",
+   "off": [422, -1026]
+  },
+  "galpao": {
+   "at": "brisa",
+   "off": [550, 550]
+  },
+  "beira": {
+   "at": "brisa",
+   "off": [916, 128]
+  },
+  "encosta": {
+   "at": "brisa",
+   "off": [898, -367]
+  },
+  "encosta_tronco": {
+   "at": "brisa",
+   "off": [862, -383]
+  },
+  "encosta_toco": {
+   "at": "brisa",
+   "off": [948, -363]
+  },
+  "encosta_tora": {
+   "at": "brisa",
+   "off": [846, -331]
+  },
+  "capital": {
+   "at": "tharion",
+   "off": [0, 56]
+  }
+ },
+ "schedules": [
+  {
+   "actor": "bael",
+   "nodes": [
+    "mudas"
+   ],
+   "place": "laco",
+   "ja_la": true,
+   "actions": [
+    "sit_down",
+    "sigh"
+   ]
+  },
+  {
+   "actor": "bael",
+   "nodes": [
+    "fica_beira"
+   ],
+   "from": 6,
+   "to": 20,
+   "place": "beira",
+   "offset": [-48, 0],
+   "actions": [
+    "look_around",
+    "sigh"
+   ]
+  },
+  {
+   "actor": "bael",
+   "nodes": [
+    "galpao",
+    "longe",
+    "capital",
+    "leva_encosta",
+    "leva_beira",
+    "fica_encosta",
+    "fica_beira"
+   ],
+   "place": "galpao",
+   "actions": [
+    "sit_down",
+    "sigh"
+   ]
+  }
+ ],
+ "nodes": {
+  "mudas": {
+   "title": "Mudas sem dono",
+   "text": "Na beira de Brisa aparecem mudas que ninguém da vila plantou. Os vigias puseram laços.",
+   "done_text": "Achei quem plantava.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "muda_torta",
+      "place": "mudas",
+      "label": "Olhar as mudas",
+      "time": 0.8,
+      "think": "Plantada direito, terra apertada com o calcanhar. E o caule todo virado pra serra, contra o vento.",
+      "peca": "muda_torta",
+      "em": [
+       [-112, 10],
+       [-76, -6],
+       [36, -5],
+       [72, 8],
+       [146, -3],
+       [178, 11]
+      ],
+      "effects": {
+       "learn": "brisa_muda_torta"
+      }
+     },
+     {
+      "id": "laco_bael",
+      "place": "laco",
+      "peca": "laco",
+      "so_desenho": true
+     },
+     {
+      "id": "mudas_retas",
+      "place": "mudas_retas",
+      "peca": "muda_reta",
+      "so_desenho": true,
+      "em": [
+       [148, 2]
+      ]
+     },
+     {
+      "id": "pegadas",
+      "place": "pegadas",
+      "label": "Olhar o chão",
+      "time": 0.8,
+      "think": "Pegada curta e funda, uma perto da outra. Quem andou aqui carregava peso e não era alto.",
+      "effects": {
+       "learn": "brisa_pegadas_curtas"
+      }
+     },
+     {
+      "id": "laco_vazio",
+      "place": "laco_vazio",
+      "label": "Olhar o laço",
+      "time": 0.8,
+      "think": "Laço armado na altura do tornozelo, coberto de folha. Tem mais de um por aqui.",
+      "peca": "laco",
+      "effects": {
+       "learn": "brisa_laco_vigias"
+      }
+     },
+     {
+      "id": "toco",
+      "place": "encosta",
+      "label": "Olhar o toco",
+      "time": 0.8,
+      "think": "Preto por dentro, em toda a encosta. Cortado antes de queimar, e empilhado. Isso não foi raio.",
+      "effects": {
+       "learn": "brisa_toco_queimado"
+      }
+     },
+     {
+      "id": "queimada",
+      "place": "encosta",
+      "peca": "encosta_queimada",
+      "so_desenho": true,
+      "while": "sempre"
+     },
+     {
+      "id": "queimada_tronco",
+      "place": "encosta_tronco",
+      "peca": "tronco_queimado",
+      "so_desenho": true,
+      "while": "sempre"
+     },
+     {
+      "id": "queimada_toco",
+      "place": "encosta_toco",
+      "peca": "toco_queimado",
+      "so_desenho": true,
+      "while": "sempre"
+     },
+     {
+      "id": "queimada_tora",
+      "place": "encosta_tora",
+      "peca": "tora_queimada",
+      "so_desenho": true,
+      "while": "sempre"
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "soltou",
+     "type": "manual",
+     "optional": true,
+     "text": "Soltei o anão do laço",
+     "actor": "bael"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brisa": [
+        "soltou"
+       ]
+      }
+     },
+     "to": "galpao"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brisa": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "longe"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "brisa_pegadas_curtas"
+      ]
+     },
+     "text": "Pegada curta, de gente baixa. Ir atrás dela, olhando bem onde piso.",
+     "onde": [
+      {
+       "place": "laco"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "As mudas aparecem depois das casas, no nascente. Olhar o chão em volta: alguém anda ali de noite.",
+     "onde": [
+      {
+       "place": "mudas"
+      },
+      {
+       "place": "laco"
+      }
+     ]
+    }
+   ]
+  },
+  "galpao": {
+   "title": "Um anão no galpão",
+   "text": "O anão do laço está no galpão, com o pé quebrado. Chama-se Bael, de Tharion.",
+   "done_text": "Ouvi o Bael.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "saco_morto",
+      "place": "galpao",
+      "label": "Olhar o saco",
+      "time": 0.8,
+      "think": "Metade das mudas seca na raiz. No pano do saco, a marca de uma banca de Tharion.",
+      "effects": {
+       "learn": "brisa_saco_morto"
+      }
+     },
+     {
+      "id": "toco",
+      "place": "encosta",
+      "label": "Olhar o toco",
+      "time": 0.8,
+      "think": "Preto por dentro, em toda a encosta. Cortado antes de queimar, e empilhado. Isso não foi raio.",
+      "effects": {
+       "learn": "brisa_toco_queimado"
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "pedido",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi o Bael",
+     "actor": "bael"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brisa": [
+        "pedido"
+       ]
+      }
+     },
+     "to": "capital"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brisa": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "longe"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O anão ficou no galpão da Suri, perto da roça. Ver como está o pé.",
+     "onde": [
+      {
+       "actor": "bael"
+      },
+      {
+       "actor": "suri"
+      }
+     ]
+    }
+   ]
+  },
+  "longe": {
+   "title": "Um saco esperando",
+   "text": "Cheguei a Tharion. Em Brisa ficou um anão de pé quebrado e umas mudas sem dono.",
+   "done_text": "Soube do saco.",
+   "objectives": [
+    {
+     "id": "ouviu",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi o Bael",
+     "actor": "bael"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brisa": [
+        "ouviu"
+       ]
+      }
+     },
+     "to": "capital"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "brisa_flora_guarda"
+      ]
+     },
+     "text": "A Flora, mercadora daqui, guarda o resto das mudas. Não por muito tempo.",
+     "onde": [
+      {
+       "actor": "flora"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "O anão é de Tharion e muda se compra em banca. A Flora é mercadora; ou volto a Brisa e pergunto a ele.",
+     "onde": [
+      {
+       "actor": "flora"
+      },
+      {
+       "actor": "bael"
+      }
+     ]
+    }
+   ]
+  },
+  "capital": {
+   "title": "O resto das mudas",
+   "text": "A Flora, em Tharion, guarda o resto das mudas do Bael e joga fora o que não for buscado.",
+   "done_text": "Peguei o saco com a Flora.",
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "brisa_beira_sem_laco"
+      ]
+     },
+     "text": "Na beira, o vigia conta e tira o laço. Na encosta queimada, não. A Flora espera a resposta.",
+     "onde": [
+      {
+       "actor": "flora"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "A Flora é mercadora em Tharion. A carroça das seis leva, e pela estrada também se chega.",
+     "onde": [
+      {
+       "place": "capital"
+      }
+     ]
+    }
+   ]
+  },
+  "leva_encosta": {
+   "title": "Serra acima",
+   "text": "O saco vai pra encosta queimada, acima de Brisa.",
+   "done_text": "Plantei.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "planta_encosta",
+      "place": "encosta",
+      "label": "Plantar as mudas",
+      "time": 4.0,
+      "anim": "plant",
+      "think": "Raiz molhada, terra preta por cima. Daqui não se vê casa nenhuma.",
+      "effects": {
+       "complete_obj": "plantou",
+       "learn": "brisa_plantei"
+      },
+      "peca_depois": "muda_reta",
+      "when": {
+       "quest_node": {
+        "comeco_brisa": [
+         "leva_encosta",
+         "fica_encosta"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "plantou",
+     "type": "manual",
+     "optional": true,
+     "text": "Plantei as mudas"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brisa": [
+        "plantou"
+       ]
+      }
+     },
+     "to": "fica_encosta"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "A encosta queimada fica acima da vila, no nascente. A raiz não espera muito.",
+     "onde": [
+      {
+       "place": "encosta"
+      }
+     ]
+    }
+   ]
+  },
+  "leva_beira": {
+   "title": "Na beira",
+   "text": "O saco vai pra beira de Brisa, onde o vigia conta.",
+   "done_text": "Plantei.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "planta_beira",
+      "place": "beira",
+      "label": "Plantar as mudas",
+      "time": 4.0,
+      "anim": "plant",
+      "think": "Fileira reta, caule em pé. Por enquanto.",
+      "effects": {
+       "complete_obj": "plantou",
+       "learn": "brisa_plantei"
+      },
+      "peca_depois": "muda_reta",
+      "when": {
+       "quest_node": {
+        "comeco_brisa": [
+         "leva_beira",
+         "fica_beira"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "plantou",
+     "type": "manual",
+     "optional": true,
+     "text": "Plantei as mudas"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_brisa": [
+        "plantou"
+       ]
+      }
+     },
+     "to": "fica_beira"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Plantar na beira das casas, no nascente, onde o Zeph passa.",
+     "onde": [
+      {
+       "place": "beira"
+      }
+     ]
+    }
+   ]
+  },
+  "fica_encosta": {
+   "title": "Lá em cima",
+   "text": "Plantei na encosta queimada. Os laços continuam. Javali anda cheirando a terra mexida.",
+   "done_text": "O Bael foi embora antes do sol.",
+   "on_enter": {
+    "spawn_enemy": [
+     {
+      "enemy": "javali_comum",
+      "qty": 2,
+      "spread": 90,
+      "tag": "brisa_javali",
+      "at": "brisa",
+      "off": [1500, -700]
+     }
+    ],
+    "interact": [
+     {
+      "id": "torta_encosta",
+      "place": "encosta",
+      "label": "Olhar as mudas",
+      "time": 0.8,
+      "think": "Enterrei em pé. Amanheceram todas viradas pro pico.",
+      "peca": "muda_torta",
+      "effects": {
+       "learn": "brisa_muda_torta"
+      },
+      "when": {
+       "quest_ending": {
+        "comeco_brisa": [
+         "encosta"
+        ]
+       }
+      },
+      "while": "sempre"
+     }
+    ]
+   },
+   "watch": [
+    {
+     "when": {
+      "hour_min": 4,
+      "hour_max": 5.5,
+      "node_hours_min": 18
+     },
+     "to": "encosta"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O Bael ainda está no galpão. Contar a ele. E javali não respeita muda: quem quiser defender, é lá em cima.",
+     "onde": [
+      {
+       "actor": "bael"
+      },
+      {
+       "place": "encosta"
+      }
+     ]
+    }
+   ]
+  },
+  "fica_beira": {
+   "title": "Contadas",
+   "text": "Plantei na beira da vila. O Zeph anota. O Bael foi até lá, arrastando o pé.",
+   "done_text": "O Bael foi embora antes do sol.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "torta_beira",
+      "place": "beira",
+      "label": "Olhar as mudas",
+      "time": 0.8,
+      "think": "Plantei em pé. Amanheceram viradas pra serra, em fileira.",
+      "peca": "muda_torta",
+      "effects": {
+       "learn": "brisa_muda_torta"
+      },
+      "when": {
+       "quest_ending": {
+        "comeco_brisa": [
+         "beira"
+        ]
+       }
+      },
+      "while": "sempre"
+     }
+    ]
+   },
+   "watch": [
+    {
+     "when": {
+      "hour_min": 4,
+      "hour_max": 5.5,
+      "node_hours_min": 18
+     },
+     "to": "beira"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O Bael está olhando pra cima, do fim da rua. Vai embora antes do sol.",
+     "onde": [
+      {
+       "actor": "bael"
+      }
+     ]
+    }
+   ]
+  },
+  "encosta": {
+   "end": "success",
+   "title": "Pegadas curtas",
+   "text": "As mudas do Bael estão na encosta queimada, tortas e vivas. Os laços ficaram. Ele voltou pra Tharion.",
+   "rewards": {
+    "xp": 20,
+    "world_flag": {
+     "comeco_feito": true,
+     "comeco_brisa_encosta": true
+    }
+   }
+  },
+  "beira": {
+   "end": "success",
+   "title": "Pegadas curtas",
+   "text": "As mudas do Bael estão na beira de Brisa, contadas, sem laço em volta. A encosta continua preta. Ele voltou pra Tharion.",
+   "rewards": {
+    "xp": 20,
+    "world_flag": {
+     "comeco_feito": true,
+     "comeco_brisa_beira": true
+    }
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_brisa_suri",
+   "label": "Que mudas são essas?",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0001_suri"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "none",
+      "active"
+     ]
+    },
+    "not_world_flag": {
+     "comeco_feito": true
+    }
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "Ninguém da vila plantou. Eu sei, que eu planto. E olha o jeito delas: o vento empurra pra um lado e elas deitam pro outro.",
+     "effects": {
+      "learn": [
+       "brisa_muda_ninguem",
+       "brisa_muda_torta"
+      ],
+      "quest": {
+       "id": "comeco_brisa",
+       "start": "mudas"
+      }
+     },
+     "next": [
+      "q_brisa_suri_onde",
+      "q_brisa_suri_laco"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_suri_onde",
+   "label": "Onde elas aparecem?",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0001_suri"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Na beirada do nascente, depois das casas. Cada manhã tem mais. Vai de olho no chão, que o Zeph armou laço."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_suri_laco",
+   "label": "E quem arrancar?",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0001_suri"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Ninguém arranca muda. Os vigia contam. O que eles querem é o dono da mão.",
+     "effects": {
+      "learn": [
+       "brisa_laco_vigias"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_zeph_laco",
+   "label": "Pra que o laço?",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "mudas"
+     ]
+    }
+   },
+   "priority": 92,
+   "replies": [
+    {
+     "text": "Alguém entra de noite e mexe na terra. Muda ou não muda, ninguém mexe sem eu contar.",
+     "effects": {
+      "learn": [
+       "brisa_laco_vigias"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_cinza_vento",
+   "label": "A senhora viu as mudas?",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0004_cinza"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "none",
+      "active"
+     ]
+    },
+    "not_world_flag": {
+     "comeco_feito": true
+    }
+   },
+   "priority": 92,
+   "replies": [
+    {
+     "text": "Vi. Muda nova deita com o vento, menina ou moço. Essas deitam contra, todas pro mesmo lado: serra acima. Sessenta anos olhando, e não.",
+     "effects": {
+      "learn": [
+       "brisa_muda_torta"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_celina_laco",
+   "label": "Os vigias puseram laço em tudo?",
+   "requires": {
+    "npc_id": [
+     "brisa_lider"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "mudas"
+     ]
+    }
+   },
+   "priority": 92,
+   "replies": [
+    {
+     "text": "Em quase tudo. Tem caminho que eu mandei deixar livre. Palavra curta: não é da sua conta.",
+     "effects": {
+      "learn": [
+       "brisa_caminho_livre"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_pe",
+   "label": "Você está preso?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "mudas"
+     ]
+    }
+   },
+   "priority": 96,
+   "repeatable": true,
+   "puxa": "(Um anão puxa o pé, e o laço aperta mais.)",
+   "replies": [
+    {
+     "text": "Não, tô descansando com o pé pendurado. Quebrou. Escutei quebrar.",
+     "effects": {
+      "learn": [
+       "brisa_anao_laco"
+      ]
+     },
+     "next": [
+      "q_brisa_bael_abro",
+      "q_brisa_bael_fazia",
+      "q_brisa_bael_vigia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_abro",
+   "label": "Fica parado. Vou abrir.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Devagar. Esse nó é de gente que sabe. ... Pronto. Não, não levanta eu ainda. ... Levanta.",
+     "effects": {
+      "quest": {
+       "id": "comeco_brisa",
+       "complete_obj": "soltou"
+      },
+      "learn": [
+       "brisa_anao_laco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_fazia",
+   "label": "Fazendo o quê aqui de noite?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "O que anão faz de noite no mato dos outros? Passando. Abre isso e eu passo mais.",
+     "effects": {
+      "learn": [
+       "brisa_anao_mente"
+      ]
+     },
+     "next": [
+      "q_brisa_bael_abro",
+      "q_brisa_bael_vigia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_vigia",
+   "label": "Vou chamar o vigia.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Chama. Mas abre primeiro, que o pé tá ficando de outra cor.",
+     "next": [
+      "q_brisa_bael_abro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_zeph_anao",
+   "label": "E o anão?",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "galpao",
+      "capital"
+     ]
+    }
+   },
+   "priority": 94,
+   "replies": [
+    {
+     "text": "Trezentas e doze mudas. Hoje, trezentas e doze e um anão. Fica no galpão até o pé colar.",
+     "effects": {
+      "learn": [
+       "brisa_conta_zeph"
+      ]
+     },
+     "next": [
+      "q_brisa_zeph_fazer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_zeph_fazer",
+   "label": "E o que você faz com as mudas?",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Muda sem dono eu arranco no fim do mês. Muda da vila eu anoto e cuido. Na beira, anotada, não precisa de laço.",
+     "effects": {
+      "learn": [
+       "brisa_beira_sem_laco"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_pedido",
+   "label": "Como está o pé?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "galpao",
+      "longe"
+     ]
+    }
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "Inchado. O pé espera. O que não espera é uma moça em Tharion, a Flora. Guardou o resto das mudas e joga fora o que não for buscado.",
+     "effects": {
+      "learn": [
+       "brisa_flora_guarda"
+      ]
+     },
+     "next": [
+      "q_brisa_bael_vou",
+      "q_brisa_bael_porque",
+      "q_brisa_bael_problema"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_vou",
+   "label": "Eu posso ver essa Flora.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não pedi. ... Se for, diz que é do Bael, o do saco. A carroça sai às seis.",
+     "effects": {
+      "quest": {
+       "id": "comeco_brisa",
+       "complete_obj": [
+        "pedido",
+        "ouviu"
+       ]
+      },
+      "learn": [
+       "brisa_flora_guarda"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_porque",
+   "label": "Por que plantar na terra dos outros?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Terra dos outros não briga comigo. Pergunta pra Flora quantos sacos já levei. A carroça sai às seis.",
+     "effects": {
+      "quest": {
+       "id": "comeco_brisa",
+       "complete_obj": [
+        "pedido",
+        "ouviu"
+       ]
+      },
+      "learn": [
+       "brisa_flora_guarda"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_problema",
+   "label": "Isso é problema seu.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "É. O pé também. Que jogue fora, então... é um saco grande, só isso. A carroça sai às seis.",
+     "effects": {
+      "quest": {
+       "id": "comeco_brisa",
+       "complete_obj": [
+        "pedido",
+        "ouviu"
+       ]
+      },
+      "learn": [
+       "brisa_flora_guarda"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_beira",
+   "label": "A beira da vila serve pra plantar?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "galpao",
+      "capital"
+     ]
+    }
+   },
+   "priority": 90,
+   "replies": [
+    {
+     "text": "Serve pra vigia contar. Ali na beira não queimei nada.",
+     "effects": {
+      "learn": [
+       "brisa_bael_queimei"
+      ]
+     },
+     "next": [
+      "q_brisa_bael_queimou"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_queimou",
+   "label": "Queimou onde, então?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Eu disse queimei? É o pé falando. Me deixa dormir."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_saco",
+   "label": "Essas mudas do saco morreram?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "knows": [
+     "brisa_saco_morto"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "galpao",
+      "capital"
+     ]
+    }
+   },
+   "priority": 91,
+   "replies": [
+    {
+     "text": "Metade. Uma noite no laço, e o saco no seco do meu lado. Não olha assim, que eu já olhei."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_carvao",
+   "label": "O toco preto lá em cima. Foi o senhor?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "knows": [
+     "brisa_toco_queimado"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "active"
+     ]
+    }
+   },
+   "priority": 97,
+   "replies": [
+    {
+     "text": "... Fui. Eu tinha força e encomenda. Carvão de primeira, a serra inteira, um verão só. Desde então eu subo de noite.",
+     "effects": {
+      "learn": [
+       "brisa_carvao_bael"
+      ]
+     },
+     "next": [
+      "q_brisa_bael_c_conta",
+      "q_brisa_bael_c_cala"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_c_conta",
+   "label": "A vila devia saber.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Devia. Conta, se quiser. Eu continuo plantando com eles sabendo ou não.",
+     "effects": {
+      "learn": [
+       "brisa_bael_deixa_contar"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_c_cala",
+   "label": "Não vou contar a ninguém.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não pedi isso. ... Mas obrigado. Fazia tempo que eu não dizia alto."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_suri_anao",
+   "label": "O anão está no seu galpão?",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0001_suri"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "galpao",
+      "capital",
+      "longe"
+     ]
+    }
+   },
+   "priority": 91,
+   "replies": [
+    {
+     "text": "Tá. Comeu meu pão, reclamou do sal e perguntou três vez pelo saco. Vi a mão dele: preto que não sai, dentro da pele.",
+     "effects": {
+      "learn": [
+       "brisa_mao_preta"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_celina_anao",
+   "label": "Conhece o anão?",
+   "requires": {
+    "npc_id": [
+     "brisa_lider"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "galpao",
+      "capital"
+     ]
+    }
+   },
+   "priority": 91,
+   "replies": [
+    {
+     "text": "Conheço quem entra e quem sai. Esse entra. Não pergunte desde quando.",
+     "effects": {
+      "learn": [
+       "brisa_caminho_livre"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_cinza_anao",
+   "label": "A senhora já viu esse anão?",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0004_cinza"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "galpao",
+      "capital",
+      "longe"
+     ]
+    }
+   },
+   "priority": 91,
+   "replies": [
+    {
+     "text": "Vi as costas, uma madrugada, subindo com um saco. Subindo. Achei que era caçador burro, que lá em cima não tem o que caçar.",
+     "effects": {
+      "learn": [
+       "brisa_encosta_pelada"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_flora",
+   "label": "Vim ver o saco do Bael.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ],
+    "quest_not_node": {
+     "comeco_brisa": [
+      "leva_encosta",
+      "leva_beira",
+      "fica_encosta",
+      "fica_beira"
+     ]
+    },
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "none",
+      "active"
+     ]
+    },
+    "not_world_flag": {
+     "comeco_feito": true
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "O saco do Bael. Mais um dia e ia pro monturo. Então quem planta é você, e eu quero saber pra onde vai. Na beira da vila o vigia conta, e muda contada não leva laço em volta. Na encosta queimada ninguém conta nada: os laços ficam todos.",
+     "effects": {
+      "quest": {
+       "id": "comeco_brisa",
+       "start": "longe"
+      },
+      "learn": [
+       "brisa_flora_guarda",
+       "brisa_beira_sem_laco",
+       "brisa_encosta_pelada"
+      ]
+     },
+     "next": [
+      "q_brisa_flora_encosta",
+      "q_brisa_flora_beira",
+      "q_brisa_flora_pensar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_flora_encosta",
+   "label": "Pra encosta queimada.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Longe de tudo. Ele ia gostar. Javali também. Leva, e molha a raiz antes de enterrar.",
+     "effects": {
+      "quest": {
+       "id": "comeco_brisa",
+       "goto": "leva_encosta"
+      },
+      "learn": [
+       "brisa_saco_levado"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_flora_beira",
+   "label": "Pra beira da vila.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Onde tem quem olhe. Muda gosta. Ele, não sei. Leva, e molha a raiz antes de enterrar.",
+     "effects": {
+      "quest": {
+       "id": "comeco_brisa",
+       "goto": "leva_beira"
+      },
+      "learn": [
+       "brisa_saco_levado"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_flora_pensar",
+   "label": "Quero pensar.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Pensa andando. O saco não pensa, seca."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_flora_sobre",
+   "label": "Você conhece o Bael faz tempo?",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "capital",
+      "longe"
+     ]
+    }
+   },
+   "priority": 89,
+   "replies": [
+    {
+     "text": "Tempo de ele pagar muda com lenha. Agora paga com desculpa. Toda primavera um saco, e nunca diz pra que chão.",
+     "effects": {
+      "learn": [
+       "brisa_bael_todo_ano"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_zeph_levo_e",
+   "label": "As mudas vão pra encosta.",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "leva_encosta"
+     ]
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Então não são da vila. Não conto, não cuido. E meu laço fica onde tá."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_zeph_levo_b",
+   "label": "As mudas vão pra beira da vila.",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "leva_beira"
+     ]
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Planta em fileira, que torta já basta o jeito delas. Depois eu conto e tiro os laços."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_levo_e",
+   "label": "Levo as mudas pra encosta.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "leva_encosta"
+     ]
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Pra lá? ... Então enterra fundo do lado do vento. Não que adiante: elas viram assim mesmo."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_levo_b",
+   "label": "Levo as mudas pra beira da vila.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "leva_beira"
+     ]
+    }
+   },
+   "priority": 93,
+   "replies": [
+    {
+     "text": "Beira. ... Tá. Muda viva é muda viva. Vai, antes que eu diga outra coisa."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_olha",
+   "label": "(Ele olha lá em cima.)",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "fica_beira"
+     ]
+    }
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "De cá dá pra ver. Continua tudo preto.",
+     "next": [
+      "q_brisa_bael_olha_vivas",
+      "q_brisa_bael_olha_volta"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_olha_vivas",
+   "label": "Mas as mudas estão vivas.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Estão. Aqui embaixo."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_olha_volta",
+   "label": "O senhor volta pra casa?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Antes do sol. O pé aguenta carroça, não aguenta pergunta."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_plantou",
+   "label": "Plantei lá em cima.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest_node": {
+     "comeco_brisa": [
+      "fica_encosta"
+     ]
+    }
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "Tortas já?",
+     "next": [
+      "q_brisa_bael_plantou_sim"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_bael_plantou_sim",
+   "label": "Amanheceram olhando o pico.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Então pegaram. Amanhã, antes do sol, eu vou pra casa. Devagar."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_zeph_a",
+   "label": "E os laços?",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Ficam. Quem sobe, sobe sabendo."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_zeph_b",
+   "label": "Podia contar as de cima também.",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Podia. Aí era de dia, de noite e serra. Sou um."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_zeph",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_encosta": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_encosta": 1
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Trezentas e doze na minha conta. As suas não entram. Lá em cima não é minha conta.",
+   "next": [
+    "q_brisa_e_zeph_a",
+    "q_brisa_e_zeph_b"
+   ]
+  },
+  {
+   "id": "q_brisa_e_suri_a",
+   "label": "Ainda vale?",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0001_suri"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Vale o que ficou. A terra devolve o que a gente dá. Devolve menos, com javali."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_suri_b",
+   "label": "Quer ajuda com a cerca?",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0001_suri"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Cerca em terra queimada? Traz a estaca que eu olho.",
+     "effects": {
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_suri",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0001_suri"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_encosta": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_encosta": 2
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Subi ontem. Javali comeu uma fileira. O resto tá lá, tudo virado pro pico, teimoso.",
+   "next": [
+    "q_brisa_e_suri_a",
+    "q_brisa_e_suri_b"
+   ]
+  },
+  {
+   "id": "q_brisa_e_celina_a",
+   "label": "Não vi nada.",
+   "requires": {
+    "npc_id": [
+     "brisa_lider"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Boa resposta.",
+     "effects": {
+      "learn": [
+       "brisa_caminho_livre"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_celina_b",
+   "label": "Por que deixa aberto pra ele?",
+   "requires": {
+    "npc_id": [
+     "brisa_lider"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Porque ele volta. Palavra curta.",
+     "effects": {
+      "learn": [
+       "brisa_caminho_livre"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_celina",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "brisa_lider"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_encosta": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_encosta": 2
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "O galpão esvaziou. O caminho de baixo continua sem laço. Você não viu isso.",
+   "next": [
+    "q_brisa_e_celina_a",
+    "q_brisa_e_celina_b"
+   ]
+  },
+  {
+   "id": "q_brisa_e_cinza_a",
+   "label": "Foi por minha causa.",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0004_cinza"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Foi por minha perna. Agora, se contassem lá em cima, não tinha laço. Isso é.",
+     "effects": {
+      "learn": [
+       "brisa_cinza_manca"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_cinza_b",
+   "label": "Como estão as mudas?",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0004_cinza"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Na altura do joelho. Do joelho bom.",
+     "effects": {
+      "learn": [
+       "brisa_cinza_manca"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_cinza",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0004_cinza"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_encosta": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_encosta": 8
+    }
+   },
+   "priority": 91,
+   "opens": true,
+   "say": "Pisei num laço, subindo pra ver as tuas mudas. Velha não devia ser curiosa.",
+   "next": [
+    "q_brisa_e_cinza_a",
+    "q_brisa_e_cinza_b"
+   ]
+  },
+  {
+   "id": "q_brisa_e_flora_a",
+   "label": "Na encosta.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Então ano que vem ele me aparece com outro pedido. Já vou separando."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_flora_b",
+   "label": "Javali comeu parte.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Javali não paga. Planta o que sobrar e não me conte o resto."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_flora",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_encosta": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_encosta": 1
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "E o saco, chegou no chão ou no monturo?",
+   "next": [
+    "q_brisa_e_flora_a",
+    "q_brisa_e_flora_b"
+   ]
+  },
+  {
+   "id": "q_brisa_e_bael_a",
+   "label": "Ainda é pouco.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "É pouco. Ano que vem levo outro saco."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_bael_b",
+   "label": "O senhor vai subir de novo?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Com laço lá? Olhando onde piso. Dessa vez."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_e_bael",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_encosta": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_encosta": 3
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Sonhei com aquela serra. Verde. Acordei com o pé doendo.",
+   "next": [
+    "q_brisa_e_bael_a",
+    "q_brisa_e_bael_b"
+   ]
+  },
+  {
+   "id": "q_brisa_b_zeph_a",
+   "label": "Todos os laços?",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Todos os da beira. Lá de cima não é minha conta, nunca foi."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_zeph_b",
+   "label": "Por que o meu nome?",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Alguém responde se morrer. É você.",
+     "effects": {
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_zeph",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_beira": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_beira": 1
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Anotei. Muda da vila, com o teu nome do lado. Laço recolhido.",
+   "next": [
+    "q_brisa_b_zeph_a",
+    "q_brisa_b_zeph_b"
+   ]
+  },
+  {
+   "id": "q_brisa_b_suri_a",
+   "label": "Vira elas pro outro lado.",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0001_suri"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Amarrei uma. Amanheceu com a corda frouxa e virada de novo.",
+     "effects": {
+      "learn": [
+       "brisa_muda_desamarra"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_suri_b",
+   "label": "Obrigado por regar.",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0001_suri"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não é favor. Tá na conta da vila agora.",
+     "effects": {
+      "trust": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_suri",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0001_suri"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_beira": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_beira": 2
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Reguei as tuas. Vivas, todas. De manhã tão olhando pra serra, como quem esqueceu alguma coisa.",
+   "next": [
+    "q_brisa_b_suri_a",
+    "q_brisa_b_suri_b"
+   ]
+  },
+  {
+   "id": "q_brisa_b_celina_a",
+   "label": "A senhora parece contrariada.",
+   "requires": {
+    "npc_id": [
+     "brisa_lider"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Aquele caminho eu deixava limpo pra um. Agora não vem ninguém por ele.",
+     "effects": {
+      "learn": [
+       "brisa_caminho_livre"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_celina_b",
+   "label": "O Bael passou por aqui?",
+   "requires": {
+    "npc_id": [
+     "brisa_lider"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_celina",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "brisa_lider"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_beira": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_beira": 2
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Laço tirado. Vila em ordem.",
+   "next": [
+    "q_brisa_b_celina_a",
+    "q_brisa_b_celina_b"
+   ]
+  },
+  {
+   "id": "q_brisa_b_cinza_a",
+   "label": "A senhora vai ver?",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0004_cinza"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Vejo o que der. Muda não pergunta."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_cinza_b",
+   "label": "A encosta ficou pelada.",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0004_cinza"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Ficou. Da minha janela, igual antes.",
+     "effects": {
+      "learn": [
+       "brisa_encosta_pelada"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_cinza",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "brisa_farmer_0004_cinza"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_beira": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_beira": 3
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Sentei no meio das tuas ontem. Sombra ainda não dá. Daqui a uns anos alguém senta e nem sabe.",
+   "next": [
+    "q_brisa_b_cinza_a",
+    "q_brisa_b_cinza_b"
+   ]
+  },
+  {
+   "id": "q_brisa_b_bael_a",
+   "label": "Estão vivas, Bael.",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Estão. Não são as que eu devia."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_bael_b",
+   "label": "Quer que eu leve um saco lá em cima?",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Você já plantou onde quis. Esse é meu."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_bael",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "tharion_villager_0074_bael"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_beira": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_beira": 4
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Passei lá. Muda bonita. Bem contada.",
+   "next": [
+    "q_brisa_b_bael_a",
+    "q_brisa_b_bael_b"
+   ]
+  },
+  {
+   "id": "q_brisa_b_flora_a",
+   "label": "Vingaram todas.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Então cobro o vaso que não cobrei. Brincadeira. Quase."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_flora_b",
+   "label": "O Bael não gostou.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Anão não gosta em voz alta nem em voz baixa. Passa."
+    }
+   ]
+  },
+  {
+   "id": "q_brisa_b_flora",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0007_flora"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_brisa_beira": true
+    },
+    "flag_dias_min": {
+     "comeco_brisa_beira": 1
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Soube que foi na beira. Muda com vigia, que luxo.",
+   "next": [
+    "q_brisa_b_flora_a",
+    "q_brisa_b_flora_b"
+   ]
+  },
+  {
+   "id": "q_brisa_zeph_carvao",
+   "label": "Quem plantou já queimou aquela serra.",
+   "requires": {
+    "npc_id": [
+     "brisa_guard_0002_zeph"
+    ],
+    "knows": [
+     "brisa_bael_deixa_contar"
+    ],
+    "player_species": [
+     "verdanos"
+    ],
+    "player_village": [
+     "brisa"
+    ],
+    "quest": {
+     "comeco_brisa": [
+      "active",
+      "done"
+     ]
+    }
+   },
+   "priority": 88,
+   "replies": [
+    {
+     "text": "Foi? Então tá devendo muito mais que trezentas. Anoto. Não prendo homem de pé quebrado.",
+     "effects": {
+      "learn": [
+       "brisa_carvao_contado"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

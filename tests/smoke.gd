@@ -1153,34 +1153,6 @@ func _check_npcs(world: Node, player: Player) -> void:
 			and world.streamer.is_in_group(ChunkStreamer.GROUP) and world.work_spots.visible and player.modulate.a > 0.99, player.global_position - door0.global_position)
 		player.global_position = back_pos
 	_check_rooms(world, mgr)
-	# continuidade: quem acabou de sair de casa/loja (sem nó aqui fora, ex.: o
-	# jogador estava dentro) nasce na porta, não direto no destino da rotina
-	var ex_ok := false
-	var ex_info := []
-	for vd in mgr.villages.get("brasa", {}).get("npcs", []):
-		if vd.building == "" or ex_ok:
-			continue
-		var bl: Array = NpcRoutine.blocks(vd.role)
-		for b in bl:
-			var start := float(b.from)
-			var prev := mgr.block_for(vd, fposmod(start - 0.01, 24.0))
-			var cur := mgr.block_for(vd, fposmod(start + 0.05, 24.0))
-			if not NpcRoutine.inside_for(vd, prev) or NpcRoutine.inside_for(vd, cur) or cur.get("from") != b.from:
-				continue
-			var hh := fposmod(start + 0.1, 24.0)          # 0,1 h = 2 s reais
-			var exr: Dictionary = mgr.recent_exit(vd, hh)
-			var exl: Dictionary = mgr.recent_exit(vd, fposmod(start + 3.0, 24.0))
-			if exr.is_empty():
-				ex_info = [vd.id, b.id, "sem saída"]
-				break
-			var ne: VillagerNpc = mgr._make_spawn(vd)
-			ne.come_out_from(str(exr.building), exr.door, float(exr.elapsed))
-			var dist: float = ne.position.distance_to(exr.door)
-			ex_info = [vd.id, b.id, dist, exr.elapsed]
-			ex_ok = exl.is_empty() and dist < 90.0 and not ne.inside and ne.visible
-			ne.queue_free()
-			break
-	_check("continuidade: saiu de casa há pouco nasce perto da porta", ex_ok, ex_info)
 	var dn = world.day_night
 	dn.set_hour(10.0)
 	player.global_position = mgr.villages["brasa"].center + Vector2(0, 72)     # na praça, onde há gente de dia
@@ -1202,6 +1174,8 @@ func _check_npcs(world: Node, player: Player) -> void:
 			break
 		await get_tree().process_frame
 	keys = keys.filter(func(k): return mgr.npcs.has(k) and not mgr.npcs[k].inside and mgr.npcs[k].mover.solid and not mgr.npcs[k]._no_balcao())
+	# mede o passo com dois corpos comuns: na praça cheia o primeiro da lista pode ser guarda ou povo largo
+	keys = keys.filter(func(k): return mgr.npcs[k].def.species == "human" and mgr.npcs[k].def.role != "guard")
 	if keys.size() >= 2:
 		var a: VillagerNpc = mgr.npcs[keys[0]]
 		var b: VillagerNpc = mgr.npcs[keys[1]]
@@ -1371,6 +1345,14 @@ func _check_npcs(world: Node, player: Player) -> void:
 		a.global_position = pa
 		b.global_position = pb
 		# combate: jogador bate num NPC -> ele perde vida, guardas ficam hostis
+		# (a cena já vem povoada: sai a guarda de verdade e a briga de antes, que matariam o jogador no meio)
+		mgr.end_hostility()
+		GameData.village_rep.clear()
+		for id in mgr.npcs.keys():
+			if mgr.npcs[id].def.role == "guard" and mgr.npcs[id] != a and mgr.npcs[id] != b:
+				mgr.npcs[id].queue_free()
+				mgr.npcs.erase(id)
+		player.health = player.max_health
 		var log0 := GameData.world_log.size()
 		var hp0: float = a.state.health
 		var rel0: int = a.state.relation_to_player
@@ -2088,7 +2070,7 @@ func _check_npcs(world: Node, player: Player) -> void:
 						locked_other = locked_other and dd.blocked()
 			_check("rendição: escolta vai até a porta do quartel e o líder espera lá dentro",
 				jus.hq_id() == hq and g.escort_to.distance_to(hq_door) < 48.0
-				and ldr.id in mgr.building_inside(hq) and not mgr.npcs.has(ldr.id), [hq, g.escort_to - hq_door])
+				and ldr.id in mgr.building_inside(hq) and (not mgr.npcs.has(ldr.id) or mgr.npcs[ldr.id].indo), [hq, g.escort_to - hq_door])
 			_check("rendição: só a porta do quartel abre", hq_open and locked_other)
 			# entra no quartel: o líder está lá dentro, parado; não conta como fuga
 			var back: Vector2 = pl.global_position

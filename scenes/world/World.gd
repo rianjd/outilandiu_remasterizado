@@ -73,6 +73,7 @@ func _setup() -> void:
 	hud.move_child(hints, 0)       # atrás das barras e dos botões
 	hints.setup(self, player)
 	Rebirth.poe_covas(self)
+	Fenomeno.poe(self)
 	var caption := Caption.new()
 	caption.name = "Caption"
 	hud.add_child(caption)
@@ -92,6 +93,10 @@ func _setup() -> void:
 	justice.name = "Justice"
 	add_child(justice)
 	justice.setup(self, npc_manager, player)
+	var portao := Portao.new()
+	portao.name = "Portao"
+	add_child(portao)
+	portao.setup(self, npc_manager, player)
 	var logger := ActivityLogger.new()
 	logger.name = "ActivityLogger"
 	add_child(logger)
@@ -223,6 +228,7 @@ func sleep(wake := SLEEP_WAKE_HOUR, msg := "Você dormiu até o amanhecer.", why
 	day_night.advance_to_hour(wake)
 	if at != Vector2.INF:
 		player.global_position = at
+	npc_manager.monta_cena()
 	player.set("health", player.get("max_health"))
 	PlayerLog.add("sleep", {"why": why, "from_day": from_day, "from_hour": from_hour,
 		"hours": float(day_night.day_number() - from_day) * 24.0 + day_night.hour - from_hour,
@@ -391,6 +397,7 @@ func exit_building() -> void:
 	_door_return = Vector2.INF
 	if cam:
 		cam.corta()
+	npc_manager.monta_cena()      # a cena pronta antes de clarear
 	Transition.fade_in()
 	await _player_door_anim(Vector2(0, 12), true)
 	_entering = false
@@ -399,6 +406,7 @@ func exit_building() -> void:
 func larga_interior() -> void:
 	if interior == null:
 		return
+	remove_child(interior)      # já: quem está na sala é anotado agora, antes de a rua ser montada
 	interior.queue_free()
 	interior = null
 	day_night.ambient_override = Color(0, 0, 0, 0)

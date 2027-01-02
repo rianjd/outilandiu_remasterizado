@@ -1,0 +1,172 @@
+{
+ "encosta_queimada": {
+  "base": [
+   102,
+   63
+  ],
+  "foot": [
+   0,
+   0
+  ]
+ },
+ "toco_queimado": {
+  "base": [
+   16,
+   25
+  ],
+  "foot": [
+   26,
+   10
+  ]
+ },
+ "tronco_queimado": {
+  "base": [
+   25,
+   55
+  ],
+  "foot": [
+   18,
+   8
+  ]
+ },
+ "tora_queimada": {
+  "base": [
+   29,
+   18
+  ],
+  "foot": [
+   58,
+   8
+  ]
+ },
+ "rede_rasgada": {
+  "base": [
+   39,
+   22
+  ],
+  "foot": [
+   0,
+   0
+  ]
+ },
+ "placa_guilda": {
+  "base": [
+   0,
+   4
+  ],
+  "foot": [
+   0,
+   0
+  ]
+ },
+ "quadro_nomes": {
+  "base": [
+   27,
+   38
+  ],
+  "foot": [
+   0,
+   0
+  ]
+ },
+ "fiapo_saco": {
+  "base": [
+   11,
+   27
+  ],
+  "foot": [
+   6,
+   4
+  ]
+ },
+ "cesto_peixes": {
+  "base": [
+   16,
+   25
+  ],
+  "foot": [
+   24,
+   9
+  ]
+ },
+ "bigorna_antiga": {
+  "base": [
+   41,
+   67
+  ],
+  "foot": [
+   78,
+   34
+  ]
+ },
+ "barco_seco": {
+  "base": [
+   40,
+   36
+  ],
+  "foot": [
+   76,
+   14
+  ]
+ },
+ "barco_molhado": {
+  "base": [
+   40,
+   36
+  ],
+  "foot": [
+   76,
+   14
+  ]
+ },
+ "remo_encostado": {
+  "base": [
+   8,
+   46
+  ],
+  "foot": [
+   8,
+   4
+  ]
+ },
+ "remos_chao": {
+  "base": [
+   27,
+   13
+  ],
+  "foot": [
+   0,
+   0
+  ]
+ },
+ "muda_reta": {
+  "base": [
+   10,
+   29
+  ],
+  "foot": [
+   6,
+   4
+  ]
+ },
+ "muda_torta": {
+  "base": [
+   10,
+   30
+  ],
+  "foot": [
+   6,
+   4
+  ]
+ },
+ "laco": {
+  "base": [
+   16,
+   11
+  ],
+  "foot": [
+   0,
+   0
+  ]
+ }
+}

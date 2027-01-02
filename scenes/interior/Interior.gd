@@ -323,7 +323,7 @@ func _process(delta: float) -> void:
 			var n = _people.get(id)
 			if not manager.is_room_guest(id, bid) and not (manager.dialogue and manager.dialogue.is_open() and manager.dialogue.get("npc") == n):
 				if is_instance_valid(n):
-					n.queue_free()
+					n._leave_room()      # sai pela porta, não some no meio da sala
 				_people.erase(id)
 				_convidados.erase(id)
 		for id in manager.building_inside(bid):

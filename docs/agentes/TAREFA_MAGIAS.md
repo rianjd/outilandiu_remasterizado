@@ -3,7 +3,7 @@
 "criar e animar as MAGIAS, vão ser muitas mesmo, então prepare um agente bem completo, com espécies com fluxo forte com algumas animações e magias exclusivas."
 
 **Na fila:** depois do lote 1 dos monstros no jogo (há em quem testar) e antes de armas e armaduras (o cajado depende daqui). Precisa na `main`: teclas e especiais (`TAREFA_ESPECIAIS.md`), que trazem os estados do alvo.
-Leia antes: `REGRAS.md`, `docs/ARTE.md`, no `TODO.md` a seção "Magias", `docs/lore/RACAS_E_POVOS.md` e a Bíblia do Mundo, volume I (magia e magos). Efeitos e poses: `ANIMACAO.md`, sem a skill codixel.
+Leia antes: `REGRAS.md`, `docs/ARTE.md`, no `docs/TODO_ANTIGO.md` a seção "Magias", `docs/lore/RACAS_E_POVOS.md` e a Bíblia do Mundo, volume I (magia e magos). Efeitos e poses: `ANIMACAO.md`, sem a skill codixel.
 
 ## Como está (conferido em 25/12)
 - Sete feitiços em `configs/SpellConfig.gd`: bola de fogo, bola d'água, pedrada, sopro, descarga, feixe de luz, feixe de sombra. Quatro formas: projétil, cone, descarga, feixe.

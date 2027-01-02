@@ -278,6 +278,7 @@ func _garantidos() -> void:
 				# "cai": quem sai por isto apanhou; fica caído onde estava até o corpo sumir
 				if n.visible and c.has("cai") and DialogueRules.check(c.cai, {"world_flags": GameData.world_flags}):
 					Queda.cai(n, n.body_id, n.direction, true)
+					npcs.tira_de_cena(id)      # o corpo caído toma o lugar dele: não sai andando
 			GameData.world_actors.erase(id)
 			npcs.remove_world_actor(id)
 		_liga(qid, c.get("liga", []), vivo and GameData.world_actors.has(id))

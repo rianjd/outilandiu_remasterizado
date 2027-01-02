@@ -147,7 +147,8 @@ func _npc_gate() -> void:
 		n.inside = false
 		n.visible = true
 		n.global_position = t[1]
-		var ok := n.approach_from(t[1], t[2])
+		n.poe(t[1], t[2])
+		var ok := not n._path.is_empty()
 		var secs := 0.0
 		var far := -INF              # o mais ao sul que chegou
 		while ok and n.global_position.distance_to(t[2]) > 20.0 and secs < 90.0:
@@ -155,7 +156,8 @@ func _npc_gate() -> void:
 			secs += get_process_delta_time()
 			far = maxf(far, (n.global_position.y - c.y) / 16.0)
 			if n._goal != t[2]:          # a rotina trocou o destino no meio: o teste é o portão
-				ok = n.approach_from(n.global_position, t[2])
+				n.poe(n.global_position, t[2])
+				ok = not n._path.is_empty()
 		_check("NPC atravessa o portão %s" % t[0], ok and n.global_position.distance_to(t[2]) <= 20.0, [(n.global_position - c) / 16.0, secs, far, n.current_action(), n._goal,
 			world.nav.near(n.global_position, 60.0).map(func(a): return [a.body.name, (a.pos() - n.global_position).round(), a.radius])])
 		n.queue_free()

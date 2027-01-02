@@ -844,7 +844,7 @@ func direction_text(p: Vector2) -> String:
 
 func env_for(qid: String) -> Dictionary:
 	return {"_qid": qid, "_player": player, "knows": GameData.knows, "player_tags": GameData.player_tags, "world_flags": GameData.world_flags,
-		"player_species": GameData.player_species,
+		"player_species": GameData.player_species, "player_village": GameData.player_village,
 		"player_hp_pct": (player.health / player.max_health) if player else 1.0,
 		"hour": fmod(now_hours, 24.0), "today": int(now_hours / 24.0)}
 
@@ -1167,7 +1167,7 @@ func schedule_block(npc_id: String, h: float) -> Dictionary:
 func _make_block(qid: String, i: int, e: Dictionary, npc_id: String) -> Dictionary:
 	var b := {"id": "q:%s:%d" % [qid, i], "from": e.get("from", 0), "to": e.get("to", 24),
 		"actions": e.get("actions", ["look_around"]), "quest": qid, "sched": i,
-		"secret": bool(e.get("secret", false))}
+		"secret": bool(e.get("secret", false)), "ja_la": bool(e.get("ja_la", false))}
 	if bool(e.get("away", false)):
 		b["away"] = true
 		b["location"] = "away"

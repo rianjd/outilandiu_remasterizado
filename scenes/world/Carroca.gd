@@ -462,7 +462,7 @@ func _marca_saida() -> void:
 	if q.get("vila", "") != vila:
 		return
 	q["foi"] = true
-	mgr.tira_de_cena(q.id)
+	mgr.tira_de_cena(q.id)      # sobe: o nó da rua vira o do assento (_senta), nunca os dois
 
 func _some() -> void:
 	fase = ""

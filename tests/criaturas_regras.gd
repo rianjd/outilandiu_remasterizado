@@ -880,6 +880,7 @@ func _fazendas() -> void:
 		_limpa()
 		player.global_position = Vector2(EnemyConfig.fazendas()[v][0].em[0], EnemyConfig.fazendas()[v][0].em[1])
 		world.streamer.update_now()
+		sp._fazendas(true)      # salto de teste = tela nova (à vista, o pasto não enche)
 		await get_tree().process_frame
 		await get_tree().process_frame
 		for i in EnemyConfig.fazendas()[v].size():
@@ -899,7 +900,7 @@ func _fazendas() -> void:
 	player.global_position = em + Vector2(0, -350)
 	world.streamer.update_now()
 	await _espera(0.5)
-	sp._fazendas()
+	sp._fazendas(true)
 	var b: Bando = sp._de_fazenda["brisa:0"]
 	var cheio := b.vivos().size()
 	var p: Enemy = sp.spawn_at("urso", b._centro(b.vivos()) + Vector2(-50, 0))

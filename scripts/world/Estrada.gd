@@ -69,7 +69,7 @@ func _espera(e: Dictionary) -> void:
 	var n = mgr.npcs.get(e.id)
 	var p: Vector2 = mgr.player.global_position
 	if e.como != "":
-		if not e.foi and (not is_instance_valid(n) or not n.talking and not mgr.is_on_screen(n.global_position, 40.0)):
+		if not e.foi and (not is_instance_valid(n) or not n.talking and mgr.fora_da_vista(n.global_position)):
 			e.foi = true
 			if is_instance_valid(n):
 				n.queue_free()

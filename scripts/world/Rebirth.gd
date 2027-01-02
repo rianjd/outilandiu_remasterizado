@@ -14,7 +14,9 @@ class_name Rebirth
 const DO_NPC := ["died_at", "dead_cause", "down_day", "injured_day", "essential_hp", "newborn", "shop", "spotted_block", "vila_dita", "customer_day", "conheceu"]
 # Das marcas do mundo (world_flags), as que eram com ele: avisos, recados levados, brigas na estrada, perdões
 const PAUSA := 0.9          # s de silêncio entre um pensamento e outro
-const DA_PESSOA := ["avisos", "recados", "estrada", "respeito", "pardoned_", "favores", "premios"]
+# "comeco_": missão e marcas do começo valem uma vida; quem nasce não herda (concluída ou não)
+const COMECO := "comeco_"
+const DA_PESSOA := [COMECO, "avisos", "recados", "estrada", "respeito", "pardoned_", "favores", "premios"]
 
 # A regra do personagem, copiada do modo quando ele nasceu (save antigo: "volta")
 static func definitiva() -> bool:
@@ -140,6 +142,9 @@ static func _vida(mgr: NpcManager, onde: Vector2, vila: String) -> Dictionary:
 # Missão em andamento não fica presa a quem morreu (morte.json, missoes_fecham)
 static func _missoes() -> void:
 	for qid in GameData.quests.keys():
+		if str(qid).begins_with(COMECO):
+			GameData.quests.erase(qid)
+			continue
 		if QuestRules.status(str(qid)) != "active":
 			continue
 		if str(qid) in Heranca.dados().missoes_fecham:

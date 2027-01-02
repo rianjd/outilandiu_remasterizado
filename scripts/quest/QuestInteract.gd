@@ -19,21 +19,50 @@ const BRILHO_QUADROS := 5
 const QUADRO := 0.18         # tempo de cada quadro da peça que se mexe
 var _spr: Sprite2D
 var _body: StaticBody2D
+var copia := false        # desenho a mais de um ponto com "em": só cenário, o dono cuida dele
+var _copias: Array[QuestInteract] = []
 var _brilho: Sprite2D      # o "olhe aqui" raro de peça de chão ainda não usada
+
+# "peca" / "peca_depois" (antes / depois de usado): desenho de PECAS, com a base no ponto e o pé que
+# barra o passo, do pecas.json. A peça é coisa do mundo: só está ali enquanto o "when" passa, usada ou não.
+# "em": [[x, y], ...] desenha a mesma peça também nesses deslocamentos (fileira de mudas).
+const PECAS := "res://images/world/comecos/"
+static var _medidas: Dictionary = {}
+
+static func medida(nome: String) -> Dictionary:
+	if _medidas.is_empty():
+		_medidas = JSON.parse_string(FileAccess.get_file_as_string(PECAS + "pecas.json"))
+	return _medidas.get(nome, {})
+
+func peca() -> String:
+	return str(spec.get("peca_depois", spec.get("peca", "")) if done() else spec.get("peca", ""))
+
+func _de_peca() -> bool:
+	return spec.has("peca") or spec.has("peca_depois")
 
 const PE_DO_MOVEL := 8.0   # o ponto fica 9 px à frente do móvel; a peça em cima dele se ordena 1 px à frente
 var _em_cima := Vector2.INF   # do ponto até onde a peça pousa; INF = no chão, no próprio ponto
 
 func _ready() -> void:
-	add_to_group("interactables")
-	add_to_group("pontos_de_missao")
+	if not copia:
+		add_to_group("interactables")
+		add_to_group("pontos_de_missao")
 	_spr = Sprite2D.new()
 	_spr.offset = Vector2(0, -8)
 	add_child(_spr)
+	for d in ([] if copia else spec.get("em", [])):
+		var c := QuestInteract.new()
+		c.copia = true
+		c.qs = qs
+		c.qid = qid
+		c.spec = spec
+		c.position = Vector2(float(d[0]), float(d[1]))
+		_copias.append(c)
+		add_child(c)
 	_refresh()
 	if spec.has("quadros"):
 		_anima()
-	if qs and spec.has("when"):
+	if qs and spec.has("when") and not copia:
 		qs.changed.connect(func(_q): _refresh())
 
 # "when" no ponto: as condições das falas; enquanto não passa, ele não está ali
@@ -42,16 +71,27 @@ func _vale() -> bool:
 
 # desenhado agora: já usado, ou a condição dele passa
 func aparece() -> bool:
+	if bool(spec.get("so_na_hora", false)):     # coisa que chega e vai: só enquanto vale e a missão pede
+		return _serve()
+	if _de_peca():
+		return _vale()
 	return done() or _vale()
 
 func ve() -> void:
 	_spr.visible = aparece()
+	for c in _copias:
+		c.ve()
+	if _body:     # o que não está ali não barra o passo
+		_body.get_child(0).set_deferred("disabled", not _spr.visible)
 
 func done() -> bool:
 	return bool(spec.get("done", false))
 
 func _refresh() -> void:
 	if _spr == null:
+		return
+	if _de_peca():
+		_refresh_peca()
 		return
 	# depois de usado: "after" se houver, senão continua como estava
 	var path := str(spec.get("after", spec.get("sprite", "")) if done() else spec.get("sprite", ""))
@@ -76,17 +116,40 @@ func _refresh() -> void:
 	ve()
 	_liga_brilho(not done() and path.begins_with(ItemConfig.CHAO) and _spr.texture != null)
 	var solid := bool(spec.get("solid_after", spec.get("solid", false)) if done() else spec.get("solid", false))
-	if solid and _body == null:
+	_barra(Rect2(-float(spec.get("w", 28)) / 2.0, -6, float(spec.get("w", 28)), 12) if solid else Rect2())
+
+func _refresh_peca() -> void:
+	var nome := peca()
+	var m := medida(nome)
+	_spr.texture = load(PECAS + nome + ".png") if not m.is_empty() else null
+	var pe := Vector2.ZERO
+	if _spr.texture:
+		_spr.centered = false
+		_spr.offset = -Vector2(m.base[0], m.base[1])
+		_spr.position = Vector2.ZERO
+		pe = Vector2(m.foot[0], m.foot[1])
+		Drops.deita(self, _spr, pe.x <= 0.0)     # sem pé: quem anda passa por cima
+		y_sort_enabled = y_sort_enabled or not _copias.is_empty()     # cada cópia na sua altura
+	for c in _copias:
+		c._refresh()
+	ve()
+	_barra(Rect2(-pe.x / 2.0, -pe.y, pe.x, pe.y) if pe.x > 0.0 else Rect2())
+
+# O que barra o passo, em volta do ponto; vazio = nada
+func _barra(r: Rect2) -> void:
+	if not r.has_area():
+		if _body:
+			_body.queue_free()
+			_body = null
+		return
+	if _body == null:
 		_body = StaticBody2D.new()
-		var cs := CollisionShape2D.new()
-		var sh := RectangleShape2D.new()
-		sh.size = Vector2(float(spec.get("w", 28)), 12)
-		cs.shape = sh
-		_body.add_child(cs)
+		_body.add_child(CollisionShape2D.new())
+		_body.get_child(0).shape = RectangleShape2D.new()
 		add_child(_body)
-	elif not solid and _body:
-		_body.queue_free()
-		_body = null
+	_body.get_child(0).position = r.get_center()
+	(_body.get_child(0).shape as RectangleShape2D).size = r.size
+	ve()
 
 # Brilho: só um Timer até a hora de piscar; longe do jogador nada roda por quadro
 func _liga_brilho(on: bool) -> void:
@@ -154,6 +217,8 @@ func interact_label() -> String:
 	return str(spec.get("label", "Interagir"))
 
 func can_interact(player: Node2D) -> bool:
+	if bool(spec.get("so_desenho", false)):     # só cenário: nada a fazer com ele
+		return false
 	if done() and bool(spec.get("once", not is_note())):
 		return false
 	if not _serve():
@@ -194,6 +259,8 @@ func work_done(_player: Node2D) -> void:
 			_player.remove_item(id, leva[id]))
 	spec["done"] = true
 	_refresh()
+	if is_inside_tree():
+		get_tree().call_group("fenomenos", "toca", str(spec.get("id", "")))
 	var lines: Array = spec.get("say", [])
 	PlayerLog.add("interact", {"id": str(spec.get("id", "")), "quest": qid, "label": interact_label(),
 		"text": " ".join([str(spec.get("think", ""))] + lines).strip_edges(), "tags": spec.get("tags", [])})

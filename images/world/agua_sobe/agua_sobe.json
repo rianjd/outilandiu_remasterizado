@@ -1,0 +1,55 @@
+{
+ "vila": "brasa",
+ "leira": {
+  "file": "leira.png",
+  "off": [
+   -642,
+   -510
+  ]
+ },
+ "fio": {
+  "file": "fio.png",
+  "off": [
+   -709,
+   -630
+  ],
+  "w": 133,
+  "h": 156,
+  "colunas": 8,
+  "quadros": 56,
+  "fps": 12,
+  "quadro_entra": 32
+ },
+ "corrente": {
+  "file": "corrente.png",
+  "off": [
+   -1138,
+   -1051
+  ],
+  "shader": "res://shaders/corrente.gdshader",
+  "volta": 10240,
+  "desce": -9,
+  "sobe": 20
+ },
+ "limo_agua": {
+  "file": "limo_agua.png",
+  "off": [
+   -712,
+   -660
+  ]
+ },
+ "limo": {
+  "file": "limo.png",
+  "off": [
+   -712,
+   -660
+  ]
+ },
+ "estrada": {
+  "file": "estrada.png",
+  "off": [
+   34,
+   1288
+  ]
+ }
+}

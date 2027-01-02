@@ -1,4 +1,4 @@
-# Para o chat novo (30/12, PC do trabalho)
+# Para o chat novo (01/01/2027, PC do trabalho)
 Leia só isto e as regras (`MEMORY.md`, `agentes-curtos`, `chat-stays-free`, `new-opening-capital`). Até 2 agentes por vez.
 
 ## Direção (29 e 30/12)
@@ -12,21 +12,26 @@ Leia só isto e as regras (`MEMORY.md`, `agentes-curtos`, `chat-stays-free`, `ne
 
 - Também com commit: mina do lago ligada (`resumos/mina_do_lago_codigo.md`; Tharion é lugar "manso" em `criaturas.json`), "!" nas falas (`Marcas.anda`), "Sabe onde está X?" para quem a missão procura em outra vila, bicho de missão conta onde cair.
 
-## Rodando nas cópias
-- `combate`, branch `comecos` (base 9bbf08e7): começo de Brasa **aprovado** (`comeco_brasa.json`, `resumos/comecos_molde.md`); só entra no jogo com a água subindo desenhada. Falta também o teste `chamada` (6 linhas de Brasa esperam a mina velha). Depois, os outros 11 pelo molde.
-- `colisoes`, branch `continuidade` (base do projeto 66f4e6da): morador não surge nem some na tela; fechando regressões. Depois, em cima dela, `TAREFA_ROTINAS.md` (praça cheia).
-  - Atualização 30/12: `continuidade` isolado passou (11 OK, 0 falhas). A rodada `tudo` não iniciou nenhuma parte: o runner aguardou memória livre e foi interrompido com 4,3 GB disponíveis e swap quase cheio. Segue **não juntar** até fechar regressões e conseguir a rodada de conferência; resumo: `resumos/continuidade.md`.
+## Fim do dia 01/01: o que está no projeto
+Com commit e push: moradores contínuos, começo de Brasa, portões de Tharion, "?" e "!" no mapa, começos de **Maré** e **Brisa** (com a encosta queimada; lugar mudado para perto da vila, [898, -367], porque o antigo caía em cima de um rio).
 
-## Fila (ordem do usuário, 30/12; regra em `memoria/tharion-gates-guild.md`)
-0. Juntar a continuidade, que é a base das tarefas 2 e 3.
-1. `TAREFA_COMECOS_MOTIVO.md`: cada começo com motivo próprio, **nenhum por causa da mina**; aprovar Brasa e a tabela dos 12. Depois ligar Brasa com a água desenhada.
-2. `TAREFA_PORTAO_THARION.md`: guardas, pedir para entrar, armas no portão.
-3. `TAREFA_GUILDA.md`: licença e a mina do lago achada por acaso.
-4a. `TAREFA_MAPA_MARCAS.md`: "?" e "!" no mapa (independente: pode ir ao lado das outras).
-4b. `TAREFA_ROTINAS.md` (praça cheia); os outros 11 começos; mina de Brasa vira descoberta fechada; `historia` revê o jarro do velho rei.
-5. Amanda: Orla em ronda, moradores dormindo na Casa Morna, arte da cesta e do nome no gelo, peças prontas e não ligadas (`resumos/amanda_arte.md`).
-6. Ruínas e muralha (`TAREFA_PES_RUINAS_2.md` na cópia `forte_rubro`); grimório que ensina de verdade; itens por nível, forja e preço do Caos; lote 3 (verme, planta, grifo); XP das missões; "Fluxo" ainda escrito em documentos.
-- `check_dados`: 2 avisos conhecidos (`ovo_morno.png` sem peça de chão; cor `b88870`).
+## Nas cópias (`~/.cache/outilandiu-agentes/`, só neste PC, tudo com commit; nenhum agente rodando)
+- `combate`, branch `comecos2` (b0ed0cf7): todos os textos aprovados. Escritos em 01/01: Nerath, Velmora, Porto do Sal (`comeco_porto_sal`), Areal, Limoeiro, Pedrafria, Forte Rubro (`comeco_sangue`), Vale da Lua (`comeco_vale_lua`) e a guilda (`guilda_licenca.json`, `resumos/guilda.md`). Um resumo por vila em `resumos/comeco_*.md`. Peças da guilda **aprovadas em 01/01** (placa, quadro, rede rasgada, fiapo de saco; o quadro pede parede lisa).
+- `peixe`, branch `peixe` (3b675b68): **Ravendell ligada**, com o corvo (`scripts/quest/QuestBicho.gd`). Falta: conferir o conserto do Fosco no portão (1 falha), fotos, bateria final, arte `parapeito_molhado`, `lenha_parada`, `pena_geada`. Está sem a encosta queimada: primeiro juntar nela o projeto atual.
+- `mapa`, branch `mapa_marcas`: igual ao projeto.
+
+## Próximos passos, na ordem
+1. Terminar Ravendell (`peixe`), juntar no projeto. O teste `comeco` inteiro com ela passa dos 600 s de `tools/testes.py`: dividir por vila.
+2. Ligar Nerath (o lugar `rurik` cai em chão fechado) e a guilda: `"licenca_"` e `"guilda_"` em `Rebirth.DA_PESSOA`, prédio `tharion_b14`, sapo que foge (`"foge"`), Pavel some uns dias pela agenda `away`, mina achada sem ninguém apontar. Quem nasceu em vila sem começo ligado fica sem licença: ligar os 12 é prioridade.
+3. Regra geral "morador passa um dia em outra vila" (Nessa em Velmora, Kash em Areal).
+4. Uma prancha com a arte que falta dos começos (lista em cada resumo). A mais importante é a fumaça da respiração, em Pedrafria.
+5. Os outros começos, um por agente. Conferir: caranguejos de Porto do Sal dão luta? Kerr fica no balcão? Vitor e Bertoldo dividem a casa (`b11`): o ferrolho tranca os dois. Lobato e Rina são irmãos em `lacos.json`, mas a missão longa diz filho único.
+6. Forte Rubro: as "três madrugadas" viraram três raspagens na mesma madrugada (aprovado).
+7. Falhas antigas de teste (lista no `TODO.md`) e etapa 2.
+
+## Fila
+A ordem é a do `TODO.md` (aprovada em 01/01; regra em `memoria/core-first-priority.md`). Um agente no jogo e outro fora dele.
+- `check_dados`: 3 avisos conhecidos (`ovo_morno.png`, cor `b88870`, `cor_vestido`).
 
 ## Falhas conhecidas nos testes
 - `criaturas`: "nascem no bioma delas" e "10 vivas do lote 2 cabem no quadro"; às vezes "levanta e volta a andar".

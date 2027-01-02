@@ -245,7 +245,8 @@ func nasce_bando(tipo: String, p: Vector2, n: int, view := Rect2(), minimo := 1,
 const RENOVA := 3
 var _de_fazenda := {}            # "vila:n" -> Bando
 
-func _fazendas() -> void:
+func _fazendas(cena := false) -> void:      # cena: tela nova, o pasto já vem cheio
+	cena = cena or Transition.escuro()
 	var vilas: Dictionary = EnemyConfig.fazendas()
 	for v in vilas:
 		for i in vilas[v].size():
@@ -258,7 +259,11 @@ func _fazendas() -> void:
 			if n > 0:
 				var h: float = world.day_night.hour
 				var p: Array = f.abrigo if h >= Bando.NOITE[0] or h < Bando.NOITE[1] else f.em
-				_de_fazenda[id] = nasce_bando(f.tipo, Vector2(p[0], p[1]), n, Rect2(), 1, f.merged({"id": id, "vila": v}))
+				var em := Vector2(p[0], p[1])
+				var raio := float(EnemyConfig.for_type(f.tipo).bando.raio)
+				if not cena and _view_rect().intersects(Rect2(em, Vector2.ZERO).grow(raio)):
+					continue      # o rebanho nasce inteiro fora da vista, ou espera
+				_de_fazenda[id] = nasce_bando(f.tipo, em, n, Rect2(), 1, f.merged({"id": id, "vila": v}))
 				if _de_fazenda[id] == null:
 					_de_fazenda.erase(id)
 

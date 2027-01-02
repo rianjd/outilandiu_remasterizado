@@ -101,6 +101,7 @@ func _corrente() -> void:
 	var sapo: Enemy = world.enemy_spawner.spawn_at("sapo", casa + Vector2(60, 0))
 	sapo.global_position = casa + Vector2(60, 0)
 	sapo.process_mode = Node.PROCESS_MODE_DISABLED
+	sapo.health = 1.0e9      # a praça já vem com guarda, que mataria o bicho de mostra
 	var muro := StaticBody2D.new()
 	var forma := CollisionShape2D.new()
 	forma.shape = RectangleShape2D.new()

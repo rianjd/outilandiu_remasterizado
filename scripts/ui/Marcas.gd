@@ -2,6 +2,7 @@ extends Node
 class_name Marcas
 # Marcas sobre os moradores (data/ui/marcas.json): "!" = é com ele o passo de uma missão em
 # andamento; "?" = falar com ele começa uma. Missão que começa no mundo (descoberta) não dá "?".
+# O mapa pergunta aqui também (no_mapa): uma regra só para a cabeça e para o papel.
 # Só mostra o que os dados já dizem: não grava nada (o favor aberto pela fala é do Favores).
 
 const ARQUIVO := "res://data/ui/marcas.json"
@@ -56,28 +57,117 @@ func atualiza() -> void:
 
 # Que marca este morador tem agora ("" = nenhuma); "!" vale mais que "?"
 func de(n: VillagerNpc, chamam: Dictionary) -> String:
-	var d := n.def
+	return _de(n.def, n, chamam)[0]
+
+# [marca, missões]. Sem corpo no mundo (n = null), o contexto sai de um boneco.
+# todas: o mapa quer cada missão que passa por ele; a cabeça para na primeira
+func _de(d: NpcDef, n: VillagerNpc, chamam: Dictionary, todas := false) -> Array:
 	var env := {"npc_id": d.id, "role": d.role, "village": d.village, "species": d.species}
 	var ctx := {}                # o contexto inteiro só se algum tópico pedir
+	var quais: Array = []
 	for qid in mgr.quests.active_ids():
-		var feitos: Dictionary = mgr.quests.state(qid).get("obj", {})
-		for o in mgr.quests.current_node(qid).get("objectives", []):
-			if str(o.get("type", "")) in ["talk", "manual"] and o.has("actor") and not feitos.has(str(o.get("id", ""))) \
-					and QuestRules.is_actor(qid, str(o.actor), env) \
-					and DialogueRules.check(o.get("when", {}), mgr.quests.env_for(qid)):
-				return "!"
-		if _algum(_indice(_anda, qid, ["goto", "complete_obj"]), qid, n, ctx, ["goto", "complete_obj"]):
-			return "!"
+		if _passo(qid, env) or _algum(_indice(_anda, qid, ["goto", "complete_obj"]), qid, d, n, env, ctx, ["goto", "complete_obj"]):
+			quais.append(qid)
+			if not todas:
+				break
+	if not quais.is_empty():
+		return ["!", quais]
 	if chamam.has(d.id):
-		return "?"
+		return ["?", [str(chamam[d.id])]]
 	for qid in QuestDB.all():
 		var q := QuestDB.get_quest(qid)
 		if q.has("chegada") or not str(q.get("tipo", "")) in dados().abrem or mgr.quests.status(qid) == "active" \
 				or mgr.quests.status(qid) != "none" and not bool(q.get("repeatable", false)):
 			continue
-		if _algum(_indice(_comeca, qid, ["start"]), qid, n, ctx, ["start"]) and mgr.quests.can_start_in_order(qid):
-			return "?"
-	return ""
+		if _algum(_indice(_comeca, qid, ["start"]), qid, d, n, env, ctx, ["start"]) and mgr.quests.can_start_in_order(qid):
+			return ["?", [qid]]
+	return ["", []]
+
+# O passo de agora da missão é conversar com esta pessoa?
+func _passo(qid: String, env: Dictionary) -> bool:
+	var feitos: Dictionary = mgr.quests.state(qid).get("obj", {})
+	return mgr.quests.current_node(qid).get("objectives", []).any(func(o):
+		return str(o.get("type", "")) in ["talk", "manual"] and o.has("actor") and not feitos.has(str(o.get("id", ""))) \
+			and QuestRules.is_actor(qid, str(o.actor), env) and DialogueRules.check(o.get("when", {}), mgr.quests.env_for(qid)))
+
+# ─── No mapa ────────────────────────────────────────────────────────────────
+
+# [{m, world, r, qid, name, anel}]: r = 0 é o ponto certo; anel = o mapa ainda não
+# desenha círculo ali. visto: o mapa já revelou o ponto? Chamado só ao abrir o mapa.
+func no_mapa(visto: Callable) -> Array:
+	var out: Array = []
+	var qs := mgr.quests
+	if not Settings.marcas or qs == null or mgr.player == null or mgr.player.is_dead or not mgr.loaded:
+		return out
+	var chamam: Dictionary = mgr.favores.quem_chama()
+	var gente := {}              # qid com "!" -> [[def, onde]]
+	for vid in mgr.villages:
+		for d in mgr.villages[vid].npcs:
+			if not mgr.is_alive(d.id):
+				continue
+			var n = mgr.npcs.get(d.id)
+			var achado := _de(d, n if is_instance_valid(n) else null, chamam, true)
+			if achado[0] == "":
+				continue
+			var onde := _onde(d, visto)
+			if achado[0] == "!":
+				for qid in achado[1]:
+					gente.get_or_add(qid, []).append([d, onde])
+			elif not onde.is_empty():
+				out.append(_sinal("?", onde, achado[1][0], mgr.knows_name(d.id), d.display_name))
+	for qid in qs.active_ids():
+		if qs.is_unknown(qid):
+			continue
+		var titulo := qs.display_title(qid)
+		var certos: Array = []
+		for e in gente.get(qid, []):
+			if not e[1].is_empty() and float(e[1].r) == 0.0:
+				certos.append(_sinal("!", e[1], qid, true, titulo))
+		# lugar fixo que a missão já contou e o mapa já mostra
+		var st := qs.state(qid)
+		for o in qs.current_node(qid).get("objectives", []):
+			if st.get("places", {}).has(str(o.get("place", ""))) and not st.get("obj", {}).has(str(o.get("id", ""))):
+				var p := qs.place_pos(qid, o)
+				if p.is_finite() and visto.call(p):
+					certos.append(_sinal("!", {"world": p, "r": 0.0}, qid, true, titulo))
+		if certos.is_empty():
+			for a in qs.search_areas(qid):       # no meio do círculo que o mapa já faz
+				certos.append(_sinal("!", a, qid, true, titulo))
+		if certos.is_empty():
+			for e in gente.get(qid, []):
+				if not e[1].is_empty():
+					certos.append(_sinal("!", e[1], qid, true, titulo))
+					certos[-1].anel = true
+		out.append_array(certos)
+	return out
+
+func _sinal(m: String, onde: Dictionary, qid: String, sabe: bool, nome: String) -> Dictionary:
+	return {"m": m, "world": onde.world, "r": float(onde.r), "anel": m == "?" and float(onde.r) > 0.0,
+		"qid": qid, "name": nome if sabe else "alguém"}
+
+# Onde o papel põe esta pessoa: o ponto, se foi vista há pouco; senão um círculo
+# na casa (ou onde foi vista). {} = o jogador não conhece nem ela nem o lugar
+func _onde(d: NpcDef, visto: Callable) -> Dictionary:
+	var ult := Vector2.INF
+	var ha := INF
+	var n = mgr.npcs.get(d.id)
+	var r: Dictionary = mgr.paradeiro.vistos.get(d.id, {})
+	if is_instance_valid(n):
+		ult = mgr.door_of(str(n.room.building.get("id", ""))) if n.room else n.global_position
+		ha = 0.0
+	elif not r.is_empty():
+		ult = r.pos
+		ha = mgr.abs_hour() - float(r.t)
+	if ult.is_finite() and not visto.call(ult):
+		ult = Vector2.INF
+	if ult.is_finite() and ha <= float(dados().mapa.visto_h):
+		return {"world": ult, "r": 0.0}
+	if bool(mgr.block_for(d, mgr.hour()).get("away", false)):
+		return {}
+	var casa := mgr.door_of(d.building) if d.building != "" else Vector2.INF
+	if casa.is_finite() and visto.call(casa):
+		return mgr.quests._area_at({"bid": d.building})
+	return mgr.quests._area_at({"x": ult.x, "y": ult.y}) if ult.is_finite() else {}
 
 # Tópicos da missão que o jogador puxa e que chegam a um destes efeitos
 func _indice(cache: Dictionary, qid: String, chaves: Array) -> Array:
@@ -86,17 +176,29 @@ func _indice(cache: Dictionary, qid: String, chaves: Array) -> Array:
 			return not bool(t.get("follow_only", false)) and _chega(t, qid, chaves, {}, 0))
 	return cache[qid]
 
-func _algum(lista: Array, qid: String, n: VillagerNpc, ctx: Dictionary, chaves: Array) -> bool:
+func _algum(lista: Array, qid: String, d: NpcDef, n: VillagerNpc, env: Dictionary, ctx: Dictionary, chaves: Array) -> bool:
 	for t in lista:
 		# só vale o que é com uma pessoa: pergunta que qualquer um ouve não marca a vila toda
 		var r: Dictionary = t.get("requires", {})
 		if not (r.get("quest_actor", {}).has(qid) or r.has("npc_id") or r.has("flag")):
 			continue
+		# quem não é a pessoa pedida cai sem montar o contexto
+		if ["quest_actor", "npc_id"].any(func(k): return r.has(k) and not DialogueRules.check({k: r[k]}, env)):
+			continue
 		if ctx.is_empty():
-			ctx.merge(mgr.context(n))
+			ctx.merge(mgr.context(n) if n else _contexto_de_longe(d))
 		if _chega(t, qid, chaves, ctx, 0):
 			return true
 	return false
+
+func _contexto_de_longe(d: NpcDef) -> Dictionary:
+	var b := VillagerNpc.new()
+	b.def = d
+	b.state = mgr.state(d.id)
+	b.position = mgr.door_of(d.building) if d.building != "" else mgr.villages[d.village].center
+	var c := mgr.context(b)
+	b.free()
+	return c
 
 # O tópico (ou o que vem depois dele) tem o efeito? Sem contexto, olha só o dado
 func _chega(t: Dictionary, qid: String, chaves: Array, ctx: Dictionary, fundo: int) -> bool:
@@ -106,7 +208,7 @@ func _chega(t: Dictionary, qid: String, chaves: Array, ctx: Dictionary, fundo: i
 		if not ctx.is_empty() and not DialogueRules.check(r.get("when", {}), ctx):
 			continue
 		var e: Dictionary = r.get("effects", {}).get("quest", {})
-		if str(e.get("id", qid)) == qid and chaves.any(func(k): return e.has(k)):
+		if str(e.get("id", qid)) == qid and chaves.any(func(k): return e.has(k) and not (k == "start" and bool(e.get("unknown", false)))):
 			return true
 		for prox in r.get("next", []):
 			var filho: Dictionary = prox if prox is Dictionary else mgr.topics().get_topic(str(prox))

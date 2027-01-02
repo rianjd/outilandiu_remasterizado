@@ -1,0 +1,2158 @@
+{
+	"id": "comeco_nerath",
+	"title": "A batida que não soou",
+	"tipo": "descoberta",
+	"summary": "Em Nerath um rapaz bateu na bigorna da praça e a cidade não ouviu nada.",
+	"actors": {
+		"rurik": {
+			"npc": "nerath_villager_07_rurik",
+			"label": "Rurik",
+			"essential": true
+		},
+		"helga": {
+			"npc": "tharion_merchant_0020_helga",
+			"label": "Helga",
+			"essential": true
+		},
+		"livro": {
+			"npc": "nerath_lider",
+			"label": "Durgan",
+			"essential": true
+		}
+	},
+	"chamada": {
+		"fato": "nerath_batida_muda",
+		"vila": "nerath",
+		"tipo": "misterio",
+		"quando": {
+			"player_village": [
+				"nerath"
+			],
+			"not_quest": {
+				"mina_do_lago": [
+					"active"
+				]
+			}
+		},
+		"sobre": [
+			"pedra"
+		],
+		"onde": [
+			{
+				"place": "bigorna"
+			}
+		],
+		"falas": [
+			{
+				"quem": {
+					"npc_id": [
+						"nerath_villager_07_rurik"
+					]
+				},
+				"topico": "q_nerath_rurik"
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"nerath_villager_08_granna"
+					]
+				},
+				"puxa": "Ouviu hoje? Nem eu. E a minha orelha é a única coisa minha que presta."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"nerath_guard_13_borgil"
+					]
+				},
+				"puxa": "Bigorna muda na praça. Passei a ronda batendo a unha nela. A unha soa."
+			},
+			{
+				"quem": {
+					"npc_id": [
+						"nerath_innkeeper_09_hildra"
+					]
+				},
+				"puxa": "A mãe dele fez bolo pra depois do som. O bolo tá lá, inteiro."
+			},
+			{
+				"quem": {
+					"role": [
+						"merchant"
+					]
+				},
+				"puxa": "Vendi o martelo. Não me venha dizer que é o martelo."
+			},
+			{
+				"puxa": "Faísca, e mais nada. Nunca vi batida sem volta."
+			}
+		]
+	},
+	"start_node": "bigorna",
+	"can_abandon": false,
+	"triggers": [
+		{
+			"reach": {
+				"at": "nerath",
+				"off": [
+					0,
+					0
+				],
+				"radius": 240
+			},
+			"when": {
+				"player_village": [
+					"nerath"
+				],
+				"not_quest": {
+					"mina_do_lago": [
+						"active"
+					]
+				}
+			},
+			"node": "bigorna",
+			"unknown": true
+		}
+	],
+	"places": {
+		"bigorna": {
+			"at": "nerath",
+			"off": [
+				0,
+				-8
+			]
+		},
+		"giz": {
+			"at": "nerath",
+			"off": [
+				-288,
+				-160
+			]
+		},
+		"livro": {
+			"at": "nerath",
+			"off": [
+				160,
+				-128
+			]
+		},
+		"pedreira": {
+			"at": "nerath",
+			"off": [
+				384,
+				192
+			]
+		},
+		"capital": {
+			"at": "tharion",
+			"off": [
+				0,
+				56
+			]
+		}
+	},
+	"schedules": [
+		{
+			"actor": "rurik",
+			"nodes": [
+				"bigorna",
+				"longe"
+			],
+			"from": 19,
+			"to": 22,
+			"place": "bigorna",
+			"offset": [
+				-40,
+				16
+			],
+			"actions": [
+				"look_around",
+				"sigh"
+			]
+		},
+		{
+			"actor": "rurik",
+			"nodes": [
+				"viagem"
+			],
+			"away": true
+		}
+	],
+	"nodes": {
+		"bigorna": {
+			"title": "Faísca sem som",
+			"text": "Rurik bateu na bigorna da praça. Saiu faísca e não saiu som.",
+			"done_text": "Ouvi o que o Rurik queria.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "bigorna_dia",
+						"place": "bigorna",
+						"label": "Olhar a bigorna",
+						"time": 1.0,
+						"think": "Marca nova de martelo, funda. Ele bateu com força. E o pó em volta, todo liso.",
+						"when": {
+							"hour_min": 5,
+							"hour_max": 21.99
+						},
+						"peca": "bigorna_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "nerath_marca_funda"
+						}
+					},
+					{
+						"id": "bigorna_bater",
+						"place": "bigorna",
+						"label": "Bater na bigorna",
+						"time": 2.0,
+						"think": "Soou. Na minha mão soa como sempre soou.",
+						"say": [
+							"O ferro canta e a praça inteira escuta."
+						],
+						"peca": "bigorna_antiga",
+						"effects": {
+							"reveal": true,
+							"complete_obj": "bateu",
+							"learn": "nerath_bigorna_soa"
+						}
+					},
+					{
+						"id": "bigorna_noite",
+						"place": "bigorna",
+						"label": "Esperar perto da bigorna",
+						"time": 3.0,
+						"think": "Essa batida eu já conheço de força. Dois braços. Quem ouviu, além de mim?",
+						"when": {
+							"hour_min": 22,
+							"hour_max": 23.99
+						},
+						"say": [
+							"Não tem ninguém na praça.",
+							"A bigorna bate uma vez, sozinha.",
+							"O pó em volta salta e assenta em anéis, um dentro do outro."
+						],
+						"effects": {
+							"reveal": true,
+							"complete_obj": "ouviu",
+							"learn": [
+								"nerath_batida_noite",
+								"nerath_aneis"
+							]
+						}
+					},
+					{
+						"id": "bigorna_madru",
+						"place": "bigorna",
+						"label": "Esperar perto da bigorna",
+						"time": 3.0,
+						"think": "Essa batida eu já conheço de força. Dois braços. Quem ouviu, além de mim?",
+						"when": {
+							"hour_min": 0,
+							"hour_max": 3.99
+						},
+						"say": [
+							"Não tem ninguém na praça.",
+							"A bigorna bate uma vez, sozinha.",
+							"O pó em volta salta e assenta em anéis, um dentro do outro."
+						],
+						"effects": {
+							"reveal": true,
+							"complete_obj": "ouviu",
+							"learn": [
+								"nerath_batida_noite",
+								"nerath_aneis"
+							]
+						}
+					},
+					{
+						"id": "giz",
+						"place": "giz",
+						"label": "Olhar os riscos",
+						"time": 1.2,
+						"think": "Casco de mula, riscado a giz. Um grupo para cada tropa, e a data do lado. O risco mais velho já quase sumiu.",
+						"effects": {
+							"learn": "nerath_giz"
+						}
+					},
+					{
+						"id": "livro",
+						"place": "livro",
+						"label": "Olhar o livro de nomes",
+						"time": 1.2,
+						"think": "Um nome por linha, letra de muita mão. O último espaço tem um traço começado e parado no meio.",
+						"effects": {
+							"learn": "nerath_livro"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "bateu",
+					"type": "manual",
+					"optional": true,
+					"text": "Bati na bigorna"
+				},
+				{
+					"id": "ouviu",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi a batida de noite"
+				},
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o Rurik",
+					"actor": "rurik"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_nerath": [
+								"pedido"
+							]
+						}
+					},
+					"to": "capital"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_nerath": [
+								"chegou"
+							]
+						}
+					},
+					"to": "longe"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"not_knows": [
+							"nerath_bigorna_soa"
+						]
+					},
+					"text": "Bigorna não escolhe braço. Ou escolhe? Dá pra bater e ver.",
+					"onde": [
+						{
+							"place": "bigorna"
+						}
+					]
+				},
+				{
+					"when": {
+						"not_knows": [
+							"nerath_batida_noite"
+						]
+					},
+					"text": "Na minha mão soou. De noite a praça fica vazia, e eu queria ver esse pó sem ninguém pisando.",
+					"onde": [
+						{
+							"place": "bigorna"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "O Rurik anda de olho baixo. Conversar com ele longe da turma.",
+					"onde": [
+						{
+							"actor": "rurik"
+						}
+					]
+				}
+			]
+		},
+		"longe": {
+			"title": "O sem-som ficou",
+			"text": "Cheguei a Tharion sabendo da bigorna muda, e mais nada.",
+			"done_text": "Voltei e ouvi o Rurik.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "bigorna_dia",
+						"place": "bigorna",
+						"label": "Olhar a bigorna",
+						"time": 1.0,
+						"think": "Marca nova de martelo, funda. Ele bateu com força. E o pó em volta, todo liso.",
+						"when": {
+							"hour_min": 5,
+							"hour_max": 21.99
+						},
+						"peca": "bigorna_antiga",
+						"effects": {
+							"reveal": true,
+							"learn": "nerath_marca_funda"
+						}
+					},
+					{
+						"id": "bigorna_bater",
+						"place": "bigorna",
+						"label": "Bater na bigorna",
+						"time": 2.0,
+						"think": "Soou. Na minha mão soa como sempre soou.",
+						"say": [
+							"O ferro canta e a praça inteira escuta."
+						],
+						"peca": "bigorna_antiga",
+						"effects": {
+							"reveal": true,
+							"complete_obj": "bateu",
+							"learn": "nerath_bigorna_soa"
+						}
+					},
+					{
+						"id": "bigorna_noite",
+						"place": "bigorna",
+						"label": "Esperar perto da bigorna",
+						"time": 3.0,
+						"think": "Essa batida eu já conheço de força. Dois braços. Quem ouviu, além de mim?",
+						"when": {
+							"hour_min": 22,
+							"hour_max": 23.99
+						},
+						"say": [
+							"Não tem ninguém na praça.",
+							"A bigorna bate uma vez, sozinha.",
+							"O pó em volta salta e assenta em anéis, um dentro do outro."
+						],
+						"effects": {
+							"reveal": true,
+							"complete_obj": "ouviu",
+							"learn": [
+								"nerath_batida_noite",
+								"nerath_aneis"
+							]
+						}
+					},
+					{
+						"id": "bigorna_madru",
+						"place": "bigorna",
+						"label": "Esperar perto da bigorna",
+						"time": 3.0,
+						"think": "Essa batida eu já conheço de força. Dois braços. Quem ouviu, além de mim?",
+						"when": {
+							"hour_min": 0,
+							"hour_max": 3.99
+						},
+						"say": [
+							"Não tem ninguém na praça.",
+							"A bigorna bate uma vez, sozinha.",
+							"O pó em volta salta e assenta em anéis, um dentro do outro."
+						],
+						"effects": {
+							"reveal": true,
+							"complete_obj": "ouviu",
+							"learn": [
+								"nerath_batida_noite",
+								"nerath_aneis"
+							]
+						}
+					},
+					{
+						"id": "giz",
+						"place": "giz",
+						"label": "Olhar os riscos",
+						"time": 1.2,
+						"think": "Casco de mula, riscado a giz. Um grupo para cada tropa, e a data do lado. O risco mais velho já quase sumiu.",
+						"effects": {
+							"learn": "nerath_giz"
+						}
+					},
+					{
+						"id": "livro",
+						"place": "livro",
+						"label": "Olhar o livro de nomes",
+						"time": 1.2,
+						"think": "Um nome por linha, letra de muita mão. O último espaço tem um traço começado e parado no meio.",
+						"effects": {
+							"learn": "nerath_livro"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "pedido",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi o Rurik",
+					"actor": "rurik"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_nerath": [
+								"pedido"
+							]
+						}
+					},
+					"to": "capital"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "O Rurik ficou em Nerath com a cara no chão. Da próxima vez lá, ouvir o rapaz.",
+					"onde": [
+						{
+							"actor": "rurik"
+						}
+					]
+				}
+			]
+		},
+		"capital": {
+			"title": "A linha de baixo",
+			"text": "Rurik quer sair com as mulas. Quem leva é a Helga, em Tharion.",
+			"done_text": "Dei minha resposta à Helga.",
+			"objectives": [
+				{
+					"id": "assinou",
+					"type": "manual",
+					"optional": true,
+					"text": "Assinei por ele",
+					"actor": "helga"
+				},
+				{
+					"id": "recusou",
+					"type": "manual",
+					"optional": true,
+					"text": "Não assinei",
+					"actor": "helga"
+				},
+				{
+					"id": "chegou",
+					"type": "reach",
+					"place": "capital",
+					"radius": 900,
+					"optional": true,
+					"text": "Cheguei a Tharion"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_nerath": [
+								"assinou"
+							]
+						}
+					},
+					"to": "aviso"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_nerath": [
+								"recusou"
+							]
+						}
+					},
+					"to": "recusa"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"nerath_preco_fiador"
+						]
+					},
+					"text": "Ela já disse o preço: o que faltar sai de mim. O Rurik corta pedra há um ano e nunca tocou mula. Pensar, e responder.",
+					"onde": [
+						{
+							"actor": "helga"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Helga, das mulas, em Tharion. A carroça sai às seis da tarde, e a estrada está sempre lá.",
+					"onde": [
+						{
+							"actor": "helga"
+						}
+					]
+				}
+			]
+		},
+		"aviso": {
+			"title": "Meu nome embaixo",
+			"text": "Assinei de fiador. Falta o Rurik saber.",
+			"done_text": "Contei ao Rurik.",
+			"objectives": [
+				{
+					"id": "avisou",
+					"type": "manual",
+					"optional": true,
+					"text": "Contei ao Rurik",
+					"actor": "rurik"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_nerath": [
+								"avisou"
+							]
+						}
+					},
+					"to": "vespera"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Ele deve estar contando as horas. Levar a notícia em Nerath.",
+					"onde": [
+						{
+							"actor": "rurik"
+						}
+					]
+				}
+			]
+		},
+		"vespera": {
+			"title": "Antes das mulas",
+			"text": "Rurik sai com a tropa antes do sol.",
+			"done_text": "O Rurik saiu com as mulas.",
+			"watch": [
+				{
+					"when": {
+						"hour_min": 4,
+						"hour_max": 5.5,
+						"node_hours_min": 1
+					},
+					"to": "viagem"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "De madrugada ele vai. Uma noite de sono, ou nem isso.",
+					"onde": [
+						{
+							"actor": "rurik"
+						}
+					]
+				}
+			]
+		},
+		"viagem": {
+			"title": "Serra abaixo",
+			"text": "Rurik está na estrada com a Helga, no meu nome.",
+			"done_text": "A tropa voltou.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "giz_fim",
+						"place": "giz",
+						"label": "Olhar os riscos",
+						"time": 0.8,
+						"think": "O último risco é diferente: uma mula com um bonequinho em cima.",
+						"effects": {
+							"learn": "nerath_giz"
+						}
+					}
+				]
+			},
+			"watch": [
+				{
+					"when": {
+						"node_hours_min": 48
+					},
+					"to": "volta"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Dois dias de serra. A Hildra sabe de tropeiro antes de todo mundo.",
+					"onde": [
+						{
+							"place": "bigorna"
+						}
+					]
+				}
+			]
+		},
+		"volta": {
+			"title": "A tropa voltou",
+			"text": "A tropa da Helga chegou de volta.",
+			"done_text": "Soube como foi.",
+			"objectives": [
+				{
+					"id": "soube",
+					"type": "manual",
+					"optional": true,
+					"text": "Ouvi como foi",
+					"actor": "rurik"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_nerath": [
+								"soube"
+							]
+						}
+					},
+					"to": "conta"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Ele voltou. Perguntar como foi, e se voltou tudo o que saiu.",
+					"onde": [
+						{
+							"actor": "rurik"
+						}
+					]
+				}
+			]
+		},
+		"conta": {
+			"title": "Letra pequena",
+			"text": "Faltou um saco de farinha. São trinta moedas no meu nome, ou três serviços na pedreira.",
+			"done_text": "Paguei o que faltou.",
+			"on_enter": {
+				"interact": [
+					{
+						"id": "cunhas",
+						"place": "pedreira",
+						"label": "Fincar as cunhas",
+						"time": 8.0,
+						"think": "Pedra não abre na pressa. O braço já sabe.",
+						"say": [
+							"A pedra estala e abre no risco."
+						],
+						"effects": {
+							"complete_obj": "cunhas"
+						}
+					},
+					{
+						"id": "bloco",
+						"place": "pedreira",
+						"label": "Aparar o bloco",
+						"time": 8.0,
+						"think": "Um saco de farinha em lasca no chão.",
+						"say": [
+							"O bloco fica no prumo. Quase."
+						],
+						"effects": {
+							"complete_obj": "bloco"
+						}
+					},
+					{
+						"id": "carreto",
+						"place": "pedreira",
+						"label": "Puxar o carreto",
+						"time": 8.0,
+						"think": "Último. Minhas costas vão lembrar do nome que eu pus.",
+						"say": [
+							"A roda geme até o pátio."
+						],
+						"effects": {
+							"complete_obj": "carreto"
+						}
+					}
+				]
+			},
+			"objectives": [
+				{
+					"id": "moeda",
+					"type": "manual",
+					"optional": true,
+					"text": "Paguei as trinta moedas",
+					"actor": "livro"
+				},
+				{
+					"id": "cunhas",
+					"type": "manual",
+					"optional": true,
+					"text": "Finquei as cunhas"
+				},
+				{
+					"id": "bloco",
+					"type": "manual",
+					"optional": true,
+					"text": "Aparei o bloco"
+				},
+				{
+					"id": "carreto",
+					"type": "manual",
+					"optional": true,
+					"text": "Puxei o carreto"
+				}
+			],
+			"watch": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_nerath": [
+								"moeda"
+							]
+						}
+					},
+					"to": "pago_moeda"
+				},
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_nerath": [
+								"cunhas",
+								"bloco",
+								"carreto"
+							]
+						}
+					},
+					"to": "pago_pedra"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {
+						"knows": [
+							"nerath_conta_pedra"
+						]
+					},
+					"text": "Moeda vai pro Durgan. Se não der, a pedreira aceita braço: cunha, bloco e carreto.",
+					"onde": [
+						{
+							"place": "pedreira"
+						}
+					]
+				},
+				{
+					"when": {},
+					"text": "Meu nome está no livro com um número do lado. Ver com o Durgan como se paga.",
+					"onde": [
+						{
+							"actor": "livro"
+						}
+					]
+				}
+			]
+		},
+		"pago_moeda": {
+			"end": "success",
+			"title": "Riscado",
+			"text": "Rurik fez a viagem no meu nome. Paguei o saco em moeda e o Durgan riscou.",
+			"rewards": {
+				"xp": 20,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_nerath_assinou": true,
+					"comeco_nerath_moeda": true
+				}
+			}
+		},
+		"pago_pedra": {
+			"end": "success",
+			"title": "Riscado na pedra",
+			"text": "Rurik fez a viagem no meu nome. Paguei o saco no braço e o Durgan riscou.",
+			"rewards": {
+				"xp": 20,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_nerath_assinou": true,
+					"comeco_nerath_pedra": true
+				}
+			}
+		},
+		"recusa": {
+			"title": "Sem segunda linha",
+			"text": "Não pus meu nome. O Rurik ainda espera resposta.",
+			"done_text": "Contei ao Rurik.",
+			"objectives": [
+				{
+					"id": "contou",
+					"type": "manual",
+					"optional": true,
+					"text": "Contei ao Rurik",
+					"actor": "rurik"
+				}
+			],
+			"complete": "any",
+			"next": [
+				{
+					"when": {
+						"quest_obj": {
+							"comeco_nerath": [
+								"contou"
+							]
+						}
+					},
+					"to": "ficou"
+				}
+			],
+			"pensamentos": [
+				{
+					"when": {},
+					"text": "Ele está esperando. Melhor ouvir de mim que da tropa.",
+					"onde": [
+						{
+							"actor": "rurik"
+						}
+					]
+				}
+			]
+		},
+		"ficou": {
+			"end": "success",
+			"title": "Pedra torta",
+			"text": "Não assinei. Rurik ficou em Nerath, sem som e sem mulas.",
+			"rewards": {
+				"xp": 20,
+				"world_flag": {
+					"comeco_feito": true,
+					"comeco_nerath_ficou": true
+				}
+			}
+		}
+	},
+	"topics": [
+		{
+			"id": "q_nerath_rurik",
+			"label": "E a batida?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				],
+				"player_village": [
+					"nerath"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 95,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Bati com os dois braços. Saiu faísca. Você viu a faísca, não viu?",
+					"effects": {
+						"learn": [
+							"nerath_batida_muda"
+						],
+						"quest": {
+							"id": "comeco_nerath",
+							"start": "bigorna"
+						}
+					},
+					"next": [
+						"q_nerath_rurik_vi",
+						"q_nerath_rurik_livro"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_rurik_vi",
+			"label": "Vi. Foi faísca grande.",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Grande, né? ... Faísca o Durgan não escreve.",
+					"next": [
+						"q_nerath_rurik_quer"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_rurik_livro",
+			"label": "E o livro?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Sem som, o nome não entra. Sem nome, não recebo como cortador. Fico carregando cunha dos outros.",
+					"effects": {
+						"learn": "nerath_livro"
+					},
+					"next": [
+						"q_nerath_rurik_quer"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_rurik_quer",
+			"label": "E você queria o quê?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fala baixo. ... Ir com as mulas. Atrás da casa tá tudo riscado, cada tropa que eu vi passar.",
+					"effects": {
+						"learn": [
+							"nerath_segredo_mulas"
+						]
+					},
+					"next": [
+						"q_nerath_rurik_pede"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_rurik_pede",
+			"label": "Como eu ajudo?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Se eu subo na carroça sem nome no livro, vão dizer que fugi. A Helga leva mulas, tá em Tharion. Pergunta se ela me leva uma vez. A carroça sai às seis.",
+					"effects": {
+						"learn": [
+							"nerath_pede_helga"
+						],
+						"quest": {
+							"id": "comeco_nerath",
+							"complete_obj": "pedido"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_rurik_noite",
+			"label": "Tocou de noite, sozinha.",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				],
+				"player_village": [
+					"nerath"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				},
+				"knows": [
+					"nerath_batida_noite"
+				]
+			},
+			"priority": 93,
+			"replies": [
+				{
+					"text": "Tocou? ... Era a minha? Não me conta como era. Conta sim. Não conta.",
+					"effects": {
+						"trust": {
+							"rurik": 2
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_rurik_assinei",
+			"label": "Assinei.",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				],
+				"quest_node": {
+					"comeco_nerath": [
+						"aviso"
+					]
+				}
+			},
+			"priority": 96,
+			"replies": [
+				{
+					"text": "Embaixo do meu? ... Não vou perder nem um grão. Saio antes do sol. Não dorme não, que eu não durmo.",
+					"effects": {
+						"quest": {
+							"id": "comeco_nerath",
+							"complete_obj": "avisou"
+						},
+						"trust": {
+							"rurik": 4
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_rurik_nao",
+			"label": "Não assinei.",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				],
+				"quest_node": {
+					"comeco_nerath": [
+						"recusa"
+					]
+				}
+			},
+			"priority": 96,
+			"replies": [
+				{
+					"text": "Ah. ... Tá certo. É o seu nome, e você só tem um. Vou ali acertar uma pedra.",
+					"effects": {
+						"quest": {
+							"id": "comeco_nerath",
+							"complete_obj": "contou"
+						}
+					},
+					"next": [
+						"q_nerath_rurik_nao_desculpa"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_rurik_nao_desculpa",
+			"label": "Desculpa.",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Pedir desculpa por não pagar o que não deve? Vai, vai."
+				}
+			]
+		},
+		{
+			"id": "q_nerath_rurik_volta",
+			"label": "E aí, como foi?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				],
+				"quest_node": {
+					"comeco_nerath": [
+						"volta"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Vi o rio de cima! A mula baia me mordeu duas vezes! ... No vau um saco rasgou. Era o que ia do meu lado.",
+					"next": [
+						"q_nerath_rurik_saco"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_rurik_saco",
+			"label": "E o saco?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Trinta moedas. A Helga mandou a conta pro Durgan, no seu nome. Ou serviço na pedreira. Eu... eu não vi o fundo.",
+					"effects": {
+						"learn": [
+							"nerath_farinha_falta",
+							"nerath_conta_pedra"
+						],
+						"world_flag": {
+							"comeco_nerath_deve": true
+						},
+						"quest": {
+							"id": "comeco_nerath",
+							"complete_obj": "soube"
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_helga",
+			"label": "O Rurik, de Nerath, quer ir.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0020_helga"
+				],
+				"quest_node": {
+					"comeco_nerath": [
+						"capital"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "O dos riscos de giz? Sem nome no livro eu levo. Com outro nome na linha de baixo.",
+					"effects": {
+						"learn": "nerath_helga_fiador"
+					},
+					"next": [
+						"q_nerath_helga_linha",
+						"q_nerath_helga_depois"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_helga_linha",
+			"label": "Que linha de baixo?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0020_helga"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "De fiador. Ouve antes de molhar o dedo: o que faltar na viagem, quem assina paga. Do bolso, em moeda ou no braço. De graça ninguém sai.",
+					"effects": {
+						"learn": "nerath_preco_fiador"
+					},
+					"next": [
+						"q_nerath_helga_falta",
+						"q_nerath_helga_assina",
+						"q_nerath_helga_nao",
+						"q_nerath_helga_depois"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_helga_falta",
+			"label": "E costuma faltar?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0020_helga"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Em primeira viagem? Saco molha, mula empaca, rapaz dorme. Já vi voltar tudo. Vi uma vez.",
+					"next": [
+						"q_nerath_helga_assina",
+						"q_nerath_helga_nao",
+						"q_nerath_helga_depois"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_helga_assina",
+			"label": "Ponho meu nome.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0020_helga"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Aqui. Se faltar, o Durgan anota no livro de vocês e cobra por mim. Manda o rapaz ficar de pé antes do sol.",
+					"effects": {
+						"learn": "nerath_assinei",
+						"quest": {
+							"id": "comeco_nerath",
+							"complete_obj": "assinou"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_helga_nao",
+			"label": "Meu nome eu não ponho.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0020_helga"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Justo. É o que você tem de mais caro aí. Então eu não levo.",
+					"effects": {
+						"learn": "nerath_nao_assinei",
+						"quest": {
+							"id": "comeco_nerath",
+							"complete_obj": "recusou"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_helga_depois",
+			"label": "Vou pensar.",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0020_helga"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Pensa. Mula não tem pressa. Eu tenho um pouco.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_borgil",
+			"label": "Ouviu a bigorna de noite?",
+			"requires": {
+				"npc_id": [
+					"nerath_guard_13_borgil"
+				],
+				"player_village": [
+					"nerath"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "Ouvi. Ronda inteira parado, olhando pra ela. Não relato o que não tem braço.",
+					"effects": {
+						"learn": [
+							"nerath_batida_noite",
+							"nerath_batida_muda"
+						],
+						"quest": {
+							"id": "comeco_nerath",
+							"start": "bigorna"
+						}
+					},
+					"next": [
+						"q_nerath_borgil_po"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_borgil_po",
+			"label": "E o pó?",
+			"requires": {
+				"npc_id": [
+					"nerath_guard_13_borgil"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Fica em roda. De manhã a Hildra varre. Reclama do pó, não da roda.",
+					"effects": {
+						"learn": "nerath_aneis"
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_granna",
+			"label": "A senhora ouviu a batida dele?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_08_granna"
+				],
+				"player_village": [
+					"nerath"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "Não ouvi. Encostei a mão depois. Estava zunindo, criatura. Zunindo.",
+					"effects": {
+						"learn": [
+							"nerath_batida_muda"
+						],
+						"quest": {
+							"id": "comeco_nerath",
+							"start": "bigorna"
+						}
+					},
+					"next": [
+						"q_nerath_granna_zunindo"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_granna_zunindo",
+			"label": "Então teve som.",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_08_granna"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Teve alguma coisa. Som é o que chega no ouvido. Essa não chegou."
+				}
+			]
+		},
+		{
+			"id": "q_nerath_marnik",
+			"label": "O que deu no Rurik?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_23_marnik"
+				],
+				"player_village": [
+					"nerath"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"none",
+						"active"
+					]
+				},
+				"not_world_flag": {
+					"comeco_feito": true
+				}
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "O sem-som? Bateu e nada. Eu, que toco sino, fiquei até com medo de puxar a corda.",
+					"effects": {
+						"learn": [
+							"nerath_batida_muda"
+						],
+						"quest": {
+							"id": "comeco_nerath",
+							"start": "bigorna"
+						}
+					},
+					"next": [
+						"q_nerath_marnik_chama",
+						"q_nerath_marnik_ri"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_marnik_chama",
+			"label": "Não chama ele assim.",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_23_marnik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Foi a turma... Tá. Foi a turma e eu.",
+					"effects": {
+						"trust": {
+							"rurik": 1
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_marnik_ri",
+			"label": "Sem-som pegou bem.",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_23_marnik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Pegou, né? ... Falando com ele perto é que não pega.",
+					"effects": {
+						"trust": {
+							"rurik": -1
+						}
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_hildra_viagem",
+			"label": "Notícia da tropa?",
+			"requires": {
+				"npc_id": [
+					"nerath_innkeeper_09_hildra"
+				],
+				"quest_node": {
+					"comeco_nerath": [
+						"viagem"
+					]
+				}
+			},
+			"priority": 93,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Passou um tropeiro: viu um anão novo agarrado no rabo de uma mula. Descendo. Sorrindo, ele disse."
+				}
+			]
+		},
+		{
+			"id": "q_nerath_durgan",
+			"label": "Meu nome no livro.",
+			"requires": {
+				"npc_id": [
+					"nerath_lider"
+				],
+				"quest_node": {
+					"comeco_nerath": [
+						"conta"
+					]
+				}
+			},
+			"priority": 96,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Está. Um saco, trinta moedas. A Helga disse que você sabia. Sabia?",
+					"next": [
+						"q_nerath_durgan_paga",
+						"q_nerath_durgan_pedra",
+						"q_nerath_durgan_sabia",
+						"q_nerath_durgan_depois"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_durgan_sabia",
+			"label": "Sabia.",
+			"requires": {
+				"npc_id": [
+					"nerath_lider"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Então não faço cara. Moeda ou pedreira?",
+					"next": [
+						"q_nerath_durgan_paga",
+						"q_nerath_durgan_pedra",
+						"q_nerath_durgan_depois"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_durgan_paga",
+			"label": "Aqui estão as trinta.",
+			"requires": {
+				"npc_id": [
+					"nerath_lider"
+				],
+				"player_money_min": 30
+			},
+			"priority": 93,
+			"follow_only": true,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Conto duas vezes. ... Fecha. Risco com vontade, que conta paga eu vejo pouca.",
+					"effects": {
+						"money": -30,
+						"quest": {
+							"id": "comeco_nerath",
+							"complete_obj": "moeda"
+						},
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_durgan_pedra",
+			"label": "Pago no braço.",
+			"requires": {
+				"npc_id": [
+					"nerath_lider"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "Cunha, bloco e carreto. Os três. Depois eu risco, não antes.",
+					"effects": {
+						"learn": "nerath_conta_pedra",
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_durgan_depois",
+			"label": "Agora não.",
+			"requires": {
+				"npc_id": [
+					"nerath_lider"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"repeatable": true,
+			"replies": [
+				{
+					"text": "O número espera. Ele não diminui, e o povo lê.",
+					"effects": {
+						"end": true
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_brunna_deve",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"nerath_blacksmith_03_brunna"
+				],
+				"quest_node": {
+					"comeco_nerath": [
+						"conta"
+					]
+				},
+				"flag_dias_min": {
+					"comeco_nerath_deve": 1
+				}
+			},
+			"priority": 92,
+			"opens": true,
+			"say": "Seu nome está lá. Letra pequena, por enquanto.",
+			"next": [
+				"q_nerath_brunna_pago",
+				"q_nerath_brunna_rurik"
+			]
+		},
+		{
+			"id": "q_nerath_brunna_pago",
+			"label": "Eu vou pagar.",
+			"requires": {
+				"npc_id": [
+					"nerath_blacksmith_03_brunna"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Vai. Porque letra pequena cresce de boca em boca."
+				}
+			]
+		},
+		{
+			"id": "q_nerath_brunna_rurik",
+			"label": "Foi pelo Rurik.",
+			"requires": {
+				"npc_id": [
+					"nerath_blacksmith_03_brunna"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Eu sei por quem foi. O livro não pergunta."
+				}
+			]
+		},
+		{
+			"id": "q_nerath_marnik_deve",
+			"label": "Tá olhando o quê?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_23_marnik"
+				],
+				"quest_node": {
+					"comeco_nerath": [
+						"conta"
+					]
+				},
+				"flag_dias_min": {
+					"comeco_nerath_deve": 3
+				}
+			},
+			"priority": 92,
+			"replies": [
+				{
+					"text": "Seu nome. No livro. Nunca vi ninguém dever farinha tão depressa."
+				}
+			]
+		},
+		{
+			"id": "q_nerath_a_brunna",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"nerath_blacksmith_03_brunna"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"done"
+					]
+				},
+				"world_flag": {
+					"comeco_nerath_assinou": true
+				},
+				"flag_dias_min": {
+					"comeco_nerath_assinou": 1
+				}
+			},
+			"priority": 90,
+			"opens": true,
+			"say": "Riscaram seu nome. Dá pra ler por baixo. Quem põe uma vez, pedem outra.",
+			"next": [
+				"q_nerath_a_brunna_ponho"
+			]
+		},
+		{
+			"id": "q_nerath_a_brunna_ponho",
+			"label": "Se for preciso, ponho.",
+			"requires": {
+				"npc_id": [
+					"nerath_blacksmith_03_brunna"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Hm. Traz sua ferramenta aqui um dia. Gente assim eu atendo antes.",
+					"effects": {
+						"trust": 2
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_a_rurik",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"done"
+					]
+				},
+				"world_flag": {
+					"comeco_nerath_assinou": true
+				},
+				"flag_dias_min": {
+					"comeco_nerath_assinou": 2
+				}
+			},
+			"priority": 90,
+			"opens": true,
+			"say": "A Helga falou que me leva de novo. Com o meu dedo, dessa vez. O Durgan não sabe onde escreve.",
+			"next": [
+				"q_nerath_a_rurik_vai",
+				"q_nerath_a_rurik_saco"
+			]
+		},
+		{
+			"id": "q_nerath_a_rurik_vai",
+			"label": "Vai, então.",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Vou. Trago o giz e não vou gastar nenhum.",
+					"effects": {
+						"trust": 3
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_a_rurik_saco",
+			"label": "E o meu saco?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Tô juntando. Devagar, que recebo de carregador. Mas tô.",
+					"effects": {
+						"trust": 1
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_a_granna",
+			"label": "Como vai, Granna?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_08_granna"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"done"
+					]
+				},
+				"world_flag": {
+					"comeco_nerath_assinou": true
+				},
+				"flag_dias_min": {
+					"comeco_nerath_assinou": 3
+				}
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "De noite ela ainda bate. O rapaz foi e voltou, e ela bate igual. Então não era por ele estar aqui.",
+					"effects": {
+						"learn": "nerath_bate_ainda"
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_a_helga",
+			"label": "E o Rurik, serviu?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0020_helga"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"done"
+					]
+				},
+				"world_flag": {
+					"comeco_nerath_assinou": true
+				},
+				"flag_dias_min": {
+					"comeco_nerath_assinou": 3
+				}
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "Come por dois e fala com mula. A mula responde pouco. Serviu."
+				}
+			]
+		},
+		{
+			"id": "q_nerath_f_rurik",
+			"label": "E as mulas?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"done"
+					]
+				},
+				"world_flag": {
+					"comeco_nerath_ficou": true
+				},
+				"flag_dias_min": {
+					"comeco_nerath_ficou": 1
+				}
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "Que mulas? ... Cortei três blocos hoje. Três tortos.",
+					"next": [
+						"q_nerath_f_rurik_giz"
+					]
+				}
+			]
+		},
+		{
+			"id": "q_nerath_f_rurik_giz",
+			"label": "E o giz?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_07_rurik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Gastou. Não, tá no bolso. Gastou.",
+					"effects": {
+						"learn": "nerath_giz_parado"
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_f_marnik",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_23_marnik"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"done"
+					]
+				},
+				"world_flag": {
+					"comeco_nerath_ficou": true
+				},
+				"flag_dias_min": {
+					"comeco_nerath_ficou": 1
+				}
+			},
+			"priority": 90,
+			"opens": true,
+			"say": "Você ficou sabendo? O sem-som agora passa por fora da praça. Dá a volta inteira.",
+			"next": [
+				"q_nerath_f_marnik_nome"
+			]
+		},
+		{
+			"id": "q_nerath_f_marnik_nome",
+			"label": "O nome dele é Rurik.",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_23_marnik"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "... É. Rurik. A gente brincava junto na cisterna.",
+					"effects": {
+						"trust": 1
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_f_brunna",
+			"label": "(chama)",
+			"requires": {
+				"npc_id": [
+					"nerath_blacksmith_03_brunna"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"done"
+					]
+				},
+				"world_flag": {
+					"comeco_nerath_ficou": true
+				},
+				"flag_dias_min": {
+					"comeco_nerath_ficou": 2
+				}
+			},
+			"priority": 90,
+			"opens": true,
+			"say": "Você não assinou. Não te julgo, farinha é farinha. Mas o cabo da cunha dele rachou de novo.",
+			"next": [
+				"q_nerath_f_brunna_culpa",
+				"q_nerath_f_brunna_conserta"
+			]
+		},
+		{
+			"id": "q_nerath_f_brunna_culpa",
+			"label": "A culpa é minha?",
+			"requires": {
+				"npc_id": [
+					"nerath_blacksmith_03_brunna"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Não. Também não é dele. Vai ver é da cunha."
+				}
+			]
+		},
+		{
+			"id": "q_nerath_f_brunna_conserta",
+			"label": "Conserta pra ele.",
+			"requires": {
+				"npc_id": [
+					"nerath_blacksmith_03_brunna"
+				]
+			},
+			"priority": 93,
+			"follow_only": true,
+			"replies": [
+				{
+					"text": "Consertei. Duas vezes. A terceira eu cobro de quem perguntar."
+				}
+			]
+		},
+		{
+			"id": "q_nerath_f_granna",
+			"label": "Como vai, Granna?",
+			"requires": {
+				"npc_id": [
+					"nerath_villager_08_granna"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"done"
+					]
+				},
+				"world_flag": {
+					"comeco_nerath_ficou": true
+				},
+				"flag_dias_min": {
+					"comeco_nerath_ficou": 3
+				}
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "Bateu de novo esta noite. E o rapaz acordado, que eu escutei a cama. Ele escuta e finge.",
+					"effects": {
+						"learn": "nerath_bate_ainda"
+					}
+				}
+			]
+		},
+		{
+			"id": "q_nerath_f_helga",
+			"label": "Não assinei, e ele?",
+			"requires": {
+				"npc_id": [
+					"tharion_merchant_0020_helga"
+				],
+				"quest": {
+					"comeco_nerath": [
+						"done"
+					]
+				},
+				"world_flag": {
+					"comeco_nerath_ficou": true
+				},
+				"flag_dias_min": {
+					"comeco_nerath_ficou": 2
+				}
+			},
+			"priority": 94,
+			"replies": [
+				{
+					"text": "Passei em Nerath. Ele não saiu pra ver a tropa. Nunca tinha deixado de sair."
+				}
+			]
+		}
+	]
+}

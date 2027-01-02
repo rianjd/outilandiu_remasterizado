@@ -90,6 +90,7 @@ func _pausa(s: float) -> void:
 
 func _vai(p: Vector2, s := 1.5) -> void:
 	player.global_position = p
+	world.npc_manager.monta_cena()      # salto de teste = tela nova (à vista, eles chegariam andando)
 	await _pausa(s)
 
 func ravendell(x: float, y: float) -> Vector2:

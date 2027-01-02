@@ -1,0 +1,2987 @@
+{
+ "id": "comeco_mare",
+ "title": "Breu ou xarope",
+ "tipo": "descoberta",
+ "summary": "Na Maré os remos velhos somem, um por noite, e um barco amanhece molhado em pedra seca.",
+ "actors": {
+  "velho": {
+   "npc": "mare_fisher_0074_darian",
+   "label": "Elio",
+   "essential": true
+  },
+  "breu": {
+   "npc": "tharion_merchant_0013_kira",
+   "label": "Kira",
+   "essential": true
+  },
+  "xarope": {
+   "npc": "tharion_healer_0018_koa",
+   "label": "Koa",
+   "essential": true
+  }
+ },
+ "chamada": {
+  "fato": "mare_remo_sumido",
+  "vila": "mare",
+  "tipo": "misterio",
+  "quando": {
+   "player_species": [
+    "ribeirino"
+   ],
+   "not_quest": {
+    "mina_do_lago": [
+     "active"
+    ]
+   },
+   "player_village": [
+    "mare"
+   ]
+  },
+  "sobre": [
+   "rio"
+  ],
+  "onde": [
+   {
+    "place": "remos"
+   }
+  ],
+  "falas": [
+   {
+    "quem": {
+     "npc_id": [
+      "mare_villager_0003_orien"
+     ]
+    },
+    "topico": "q_mare_orien"
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "mare_guard_0002_vanda"
+     ]
+    },
+    "puxa": "Você aí: tem remo em casa? Então conta quantos, e conta de novo amanhã."
+   },
+   {
+    "quem": {
+     "npc_id": [
+      "mare_villager_0001_miri"
+     ]
+    },
+    "puxa": "Dormi com o remo debaixo da cama. Setenta anos, e dormindo com remo."
+   },
+   {
+    "quem": {
+     "role": [
+      "merchant"
+     ]
+    },
+    "puxa": "Remo velho não tem preço. Digo porque tentei vender um e ninguém quis. Agora roubam."
+   },
+   {
+    "quem": {
+     "role": [
+      "innkeeper"
+     ]
+    },
+    "puxa": "Hóspede meu não é, que hóspede meu ronca a noite toda. Quem leva remo tá acordado."
+   },
+   {
+    "puxa": "Sumiu outro remo. Deixaram o prego."
+   }
+  ]
+ },
+ "start_node": "remos",
+ "can_abandon": true,
+ "triggers": [
+  {
+   "reach": {
+    "at": "mare",
+    "off": [
+     -160,
+     96
+    ],
+    "radius": 240
+   },
+   "when": {
+    "player_species": [
+     "ribeirino"
+    ],
+    "not_quest": {
+     "mina_do_lago": [
+      "active"
+     ]
+    },
+    "player_village": [
+     "mare"
+    ]
+   },
+   "node": "remos",
+   "unknown": true
+  }
+ ],
+ "places": {
+  "remos": {
+   "at": "mare",
+   "off": [
+    -160,
+    96
+   ]
+  },
+  "barco": {
+   "at": "mare",
+   "off": [-212, -506]
+  },
+  "pano": {
+   "at": "mare",
+   "off": [-204, -466]
+  },
+  "capital": {
+   "at": "tharion",
+   "off": [
+    0,
+    56
+   ]
+  },
+  "parede": {
+   "at": "mare",
+   "off": [
+    -128,
+    -148
+   ]
+  },
+  "monte": {
+   "at": "mare",
+   "off": [-139, -498]
+  }
+ },
+ "schedules": [
+  {
+   "actor": "velho",
+   "nodes": [
+    "remos",
+    "praca",
+    "velho"
+   ],
+   "from": 23,
+   "to": 3,
+   "place": "barco",
+   "offset": [
+    -56,
+    8
+   ],
+   "actions": [
+    "look_around",
+    "sigh"
+   ]
+  },
+  {
+   "actor": "velho",
+   "nodes": [
+    "noite_breu"
+   ],
+   "from": 18,
+   "to": 6,
+   "place": "barco",
+   "offset": [
+    -56,
+    8
+   ],
+   "actions": [
+    "look_around",
+    "sigh"
+   ]
+  },
+  {
+   "actor": "velho",
+   "nodes": [
+    "foi_breu"
+   ],
+   "away": true
+  },
+  {
+   "actor": "velho",
+   "nodes": [
+    "xarope"
+   ],
+   "from": 5,
+   "to": 9,
+   "place": "barco",
+   "offset": [
+    -56,
+    8
+   ],
+   "actions": [
+    "sit_down"
+   ],
+   "while": "sempre"
+  }
+ ],
+ "nodes": {
+  "remos": {
+   "title": "Um remo por noite",
+   "text": "Na Maré anda sumindo remo velho de parede, um por noite.",
+   "done_text": "Vi para onde os remos iam.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "vigia_noite",
+      "place": "remos",
+      "label": "Esperar no escuro",
+      "time": 3.0,
+      "think": "Não vendeu, não quebrou. Levou pro costão. O que um velho faz com tanto remo?",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "say": [
+       "Lamparina apagada, passo curto.",
+       "Alguém tira um remo da parede e põe no ombro.",
+       "É o velho Elio. Para duas vezes pra abafar a tosse na manga."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "mare_velho_remo",
+        "mare_tosse"
+       ]
+      }
+     },
+     {
+      "id": "vigia_madru",
+      "place": "remos",
+      "label": "Esperar no escuro",
+      "time": 3.0,
+      "think": "Não vendeu, não quebrou. Levou pro costão. O que um velho faz com tanto remo?",
+      "when": {
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "say": [
+       "Lamparina apagada, passo curto.",
+       "Alguém tira um remo da parede e põe no ombro.",
+       "É o velho Elio. Para duas vezes pra abafar a tosse na manga."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "mare_velho_remo",
+        "mare_tosse"
+       ]
+      }
+     },
+     {
+      "id": "pregos",
+      "place": "remos",
+      "label": "Olhar a parede",
+      "time": 0.8,
+      "think": "Dois pregos e a sombra do remo na madeira. O novo, do lado, ficou.",
+      "when": {
+       "hour_min": 5,
+       "hour_max": 19.99
+      },
+      "effects": {
+       "learn": "mare_remo_antigo"
+      }
+     },
+     {
+      "id": "barco_manha",
+      "place": "barco",
+      "label": "Olhar o barco",
+      "time": 1.2,
+      "think": "Água doce no fundo, capim de rio grudado na tábua. A pedra em volta, seca. Não choveu.",
+      "when": {
+       "hour_min": 4,
+       "hour_max": 10.99,
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      },
+      "say": [
+       "Por dentro está molhado."
+      ],
+      "peca": "barco_molhado",
+      "effects": {
+       "reveal": true,
+       "complete_obj": "barco",
+       "learn": [
+        "mare_barco_molhado",
+        "mare_capim"
+       ]
+      }
+     },
+     {
+      "id": "barco_dia",
+      "place": "barco",
+      "label": "Olhar o barco",
+      "time": 0.8,
+      "think": "Barco em cima da pedra, longe da maré. Casco novo de remo velho, com fresta.",
+      "when": {
+       "hour_min": 11,
+       "hour_max": 23.99,
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      },
+      "peca": "barco_seco",
+      "effects": {
+       "learn": "mare_barco_costao"
+      }
+     },
+     {
+      "id": "barco_noite",
+      "place": "barco",
+      "label": "Olhar o barco",
+      "time": 0.8,
+      "think": "Barco em cima da pedra, longe da maré. Casco novo de remo velho, com fresta.",
+      "when": {
+       "hour_max": 3.999,
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      },
+      "peca": "barco_seco",
+      "effects": {
+       "learn": "mare_barco_costao"
+      }
+     },
+     {
+      "id": "remos_chao",
+      "place": "monte",
+      "label": "Olhar os remos",
+      "time": 0.8,
+      "think": "Remos deitados em fila, o mais gasto por baixo. Quem arrumou assim não pretende devolver logo.",
+      "peca": "remos_chao",
+      "effects": {
+       "learn": "mare_remo_antigo"
+      },
+      "when": {
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      }
+     },
+     {
+      "id": "pano",
+      "place": "pano",
+      "label": "Olhar o pano",
+      "time": 0.8,
+      "think": "Um pano dobrado debaixo de uma pedra, duro e escuro no meio. Alguém tosse aqui e esconde.",
+      "effects": {
+       "learn": "mare_tosse"
+      }
+     },
+     {
+      "id": "remo_parede",
+      "place": "parede",
+      "peca": "remo_encostado",
+      "so_desenho": true
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "viu",
+     "type": "manual",
+     "optional": true,
+     "text": "Vi quem leva os remos"
+    },
+    {
+     "id": "barco",
+     "type": "manual",
+     "optional": true,
+     "text": "Vi o barco molhado"
+    },
+    {
+     "id": "moedas",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi o Elio",
+     "actor": "velho"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 24
+     },
+     "to": "praca"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "moedas"
+       ]
+      }
+     },
+     "to": "capital"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "viu"
+       ]
+      }
+     },
+     "to": "velho"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "barco"
+       ]
+      }
+     },
+     "to": "velho"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "longe"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "mare_remo_sumido"
+      ]
+     },
+     "text": "Sumiu de noite, e de noite dá pra ver. Uma parede que ainda tenha remo.",
+     "onde": [
+      {
+       "place": "remos"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "Tem prego sem remo perto das casas. Olhar de dia, e esperar de noite.",
+     "onde": [
+      {
+       "place": "remos"
+      }
+     ]
+    }
+   ]
+  },
+  "praca": {
+   "title": "A praça pergunta",
+   "text": "A Vanda pergunta pelos remos de porta em porta. O Elio, que conhece remo, não disse nada.",
+   "done_text": "Falei com o Elio.",
+   "objectives": [
+    {
+     "id": "moedas",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi o Elio",
+     "actor": "velho"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "moedas"
+       ]
+      }
+     },
+     "to": "capital"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "longe"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Todo mundo responde à Vanda, menos o Elio. Passar nele.",
+     "onde": [
+      {
+       "actor": "velho"
+      }
+     ]
+    }
+   ]
+  },
+  "velho": {
+   "title": "Casco no seco",
+   "text": "Os remos viraram barco no costão. O Elio tosse escondido.",
+   "done_text": "Falei com o Elio.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "vigia_noite",
+      "place": "remos",
+      "label": "Esperar no escuro",
+      "time": 3.0,
+      "think": "Não vendeu, não quebrou. Levou pro costão. O que um velho faz com tanto remo?",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "say": [
+       "Lamparina apagada, passo curto.",
+       "Alguém tira um remo da parede e põe no ombro.",
+       "É o velho Elio. Para duas vezes pra abafar a tosse na manga."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "mare_velho_remo",
+        "mare_tosse"
+       ]
+      }
+     },
+     {
+      "id": "vigia_madru",
+      "place": "remos",
+      "label": "Esperar no escuro",
+      "time": 3.0,
+      "think": "Não vendeu, não quebrou. Levou pro costão. O que um velho faz com tanto remo?",
+      "when": {
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "say": [
+       "Lamparina apagada, passo curto.",
+       "Alguém tira um remo da parede e põe no ombro.",
+       "É o velho Elio. Para duas vezes pra abafar a tosse na manga."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "mare_velho_remo",
+        "mare_tosse"
+       ]
+      }
+     },
+     {
+      "id": "pregos",
+      "place": "remos",
+      "label": "Olhar a parede",
+      "time": 0.8,
+      "think": "Dois pregos e a sombra do remo na madeira. O novo, do lado, ficou.",
+      "when": {
+       "hour_min": 5,
+       "hour_max": 19.99
+      },
+      "effects": {
+       "learn": "mare_remo_antigo"
+      }
+     },
+     {
+      "id": "barco_manha",
+      "place": "barco",
+      "label": "Olhar o barco",
+      "time": 1.2,
+      "think": "Água doce no fundo, capim de rio grudado na tábua. A pedra em volta, seca. Não choveu.",
+      "when": {
+       "hour_min": 4,
+       "hour_max": 10.99,
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      },
+      "say": [
+       "Por dentro está molhado."
+      ],
+      "peca": "barco_molhado",
+      "effects": {
+       "reveal": true,
+       "complete_obj": "barco",
+       "learn": [
+        "mare_barco_molhado",
+        "mare_capim"
+       ]
+      }
+     },
+     {
+      "id": "barco_dia",
+      "place": "barco",
+      "label": "Olhar o barco",
+      "time": 0.8,
+      "think": "Barco em cima da pedra, longe da maré. Casco novo de remo velho, com fresta.",
+      "when": {
+       "hour_min": 11,
+       "hour_max": 23.99,
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      },
+      "peca": "barco_seco",
+      "effects": {
+       "learn": "mare_barco_costao"
+      }
+     },
+     {
+      "id": "barco_noite",
+      "place": "barco",
+      "label": "Olhar o barco",
+      "time": 0.8,
+      "think": "Barco em cima da pedra, longe da maré. Casco novo de remo velho, com fresta.",
+      "when": {
+       "hour_max": 3.999,
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      },
+      "peca": "barco_seco",
+      "effects": {
+       "learn": "mare_barco_costao"
+      }
+     },
+     {
+      "id": "remos_chao",
+      "place": "monte",
+      "label": "Olhar os remos",
+      "time": 0.8,
+      "think": "Remos deitados em fila, o mais gasto por baixo. Quem arrumou assim não pretende devolver logo.",
+      "peca": "remos_chao",
+      "effects": {
+       "learn": "mare_remo_antigo"
+      },
+      "when": {
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      }
+     },
+     {
+      "id": "pano",
+      "place": "pano",
+      "label": "Olhar o pano",
+      "time": 0.8,
+      "think": "Um pano dobrado debaixo de uma pedra, duro e escuro no meio. Alguém tosse aqui e esconde.",
+      "effects": {
+       "learn": "mare_tosse"
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "moedas",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi o Elio",
+     "actor": "velho"
+    },
+    {
+     "id": "chegou",
+     "type": "reach",
+     "place": "capital",
+     "radius": 900,
+     "optional": true,
+     "text": "Cheguei a Tharion"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "moedas"
+       ]
+      }
+     },
+     "to": "capital"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "chegou"
+       ]
+      }
+     },
+     "to": "longe"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "mare_velho_remo"
+      ],
+      "not_knows": [
+       "mare_barco_molhado"
+      ]
+     },
+     "text": "Barco em pedra seca com água dentro. De manhã cedo dá pra passar a mão.",
+     "onde": [
+      {
+       "place": "barco"
+      }
+     ]
+    },
+    {
+     "when": {
+      "not_knows": [
+       "mare_velho_remo"
+      ]
+     },
+     "text": "Água de rio num barco parado. De quem é esse barco? De noite a parede dos remos responde.",
+     "onde": [
+      {
+       "place": "remos"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "O velho não vai contar na praça. Chegar nele quieto.",
+     "onde": [
+      {
+       "actor": "velho"
+      }
+     ]
+    }
+   ]
+  },
+  "longe": {
+   "title": "Recado sem moeda",
+   "text": "Cheguei a Tharion sabendo só a metade. O velho dos remos ficou na Maré.",
+   "done_text": "Voltei e ouvi o Elio.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "vigia_noite",
+      "place": "remos",
+      "label": "Esperar no escuro",
+      "time": 3.0,
+      "think": "Não vendeu, não quebrou. Levou pro costão. O que um velho faz com tanto remo?",
+      "when": {
+       "hour_min": 20,
+       "hour_max": 23.99
+      },
+      "say": [
+       "Lamparina apagada, passo curto.",
+       "Alguém tira um remo da parede e põe no ombro.",
+       "É o velho Elio. Para duas vezes pra abafar a tosse na manga."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "mare_velho_remo",
+        "mare_tosse"
+       ]
+      }
+     },
+     {
+      "id": "vigia_madru",
+      "place": "remos",
+      "label": "Esperar no escuro",
+      "time": 3.0,
+      "think": "Não vendeu, não quebrou. Levou pro costão. O que um velho faz com tanto remo?",
+      "when": {
+       "hour_min": 0,
+       "hour_max": 4.99
+      },
+      "say": [
+       "Lamparina apagada, passo curto.",
+       "Alguém tira um remo da parede e põe no ombro.",
+       "É o velho Elio. Para duas vezes pra abafar a tosse na manga."
+      ],
+      "effects": {
+       "reveal": true,
+       "complete_obj": "viu",
+       "learn": [
+        "mare_velho_remo",
+        "mare_tosse"
+       ]
+      }
+     },
+     {
+      "id": "pregos",
+      "place": "remos",
+      "label": "Olhar a parede",
+      "time": 0.8,
+      "think": "Dois pregos e a sombra do remo na madeira. O novo, do lado, ficou.",
+      "when": {
+       "hour_min": 5,
+       "hour_max": 19.99
+      },
+      "effects": {
+       "learn": "mare_remo_antigo"
+      }
+     },
+     {
+      "id": "barco_manha",
+      "place": "barco",
+      "label": "Olhar o barco",
+      "time": 1.2,
+      "think": "Água doce no fundo, capim de rio grudado na tábua. A pedra em volta, seca. Não choveu.",
+      "when": {
+       "hour_min": 4,
+       "hour_max": 10.99,
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      },
+      "say": [
+       "Por dentro está molhado."
+      ],
+      "peca": "barco_molhado",
+      "effects": {
+       "reveal": true,
+       "complete_obj": "barco",
+       "learn": [
+        "mare_barco_molhado",
+        "mare_capim"
+       ]
+      }
+     },
+     {
+      "id": "barco_dia",
+      "place": "barco",
+      "label": "Olhar o barco",
+      "time": 0.8,
+      "think": "Barco em cima da pedra, longe da maré. Casco novo de remo velho, com fresta.",
+      "when": {
+       "hour_min": 11,
+       "hour_max": 23.99,
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      },
+      "peca": "barco_seco",
+      "effects": {
+       "learn": "mare_barco_costao"
+      }
+     },
+     {
+      "id": "barco_noite",
+      "place": "barco",
+      "label": "Olhar o barco",
+      "time": 0.8,
+      "think": "Barco em cima da pedra, longe da maré. Casco novo de remo velho, com fresta.",
+      "when": {
+       "hour_max": 3.999,
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      },
+      "peca": "barco_seco",
+      "effects": {
+       "learn": "mare_barco_costao"
+      }
+     },
+     {
+      "id": "remos_chao",
+      "place": "monte",
+      "label": "Olhar os remos",
+      "time": 0.8,
+      "think": "Remos deitados em fila, o mais gasto por baixo. Quem arrumou assim não pretende devolver logo.",
+      "peca": "remos_chao",
+      "effects": {
+       "learn": "mare_remo_antigo"
+      },
+      "when": {
+       "quest_not_node": {
+        "comeco_mare": [
+         "noite_breu",
+         "foi_breu"
+        ]
+       }
+      }
+     },
+     {
+      "id": "pano",
+      "place": "pano",
+      "label": "Olhar o pano",
+      "time": 0.8,
+      "think": "Um pano dobrado debaixo de uma pedra, duro e escuro no meio. Alguém tosse aqui e esconde.",
+      "effects": {
+       "learn": "mare_tosse"
+      }
+     }
+    ]
+   },
+   "objectives": [
+    {
+     "id": "moedas",
+     "type": "manual",
+     "optional": true,
+     "text": "Ouvi o Elio",
+     "actor": "velho"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "moedas"
+       ]
+      }
+     },
+     "to": "capital"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Os remos e o barco ficaram pra trás. O Elio entende de barco. Na volta eu passo nele.",
+     "onde": [
+      {
+       "actor": "velho"
+      }
+     ]
+    }
+   ]
+  },
+  "capital": {
+   "title": "Breu ou xarope",
+   "text": "As moedas do Elio pagam o breu da Kira ou o xarope do Koa. Não os dois.",
+   "done_text": "Gastei as moedas do Elio.",
+   "objectives": [
+    {
+     "id": "breu",
+     "type": "manual",
+     "optional": true,
+     "text": "Comprei o breu",
+     "actor": "breu"
+    },
+    {
+     "id": "xarope",
+     "type": "manual",
+     "optional": true,
+     "text": "Comprei o xarope",
+     "actor": "xarope"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "breu"
+       ]
+      }
+     },
+     "to": "leva_breu"
+    },
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "xarope"
+       ]
+      }
+     },
+     "to": "leva_xarope"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {
+      "knows": [
+       "mare_preco_breu"
+      ],
+      "not_knows": [
+       "mare_preco_xarope"
+      ]
+     },
+     "text": "Breu é com a Kira, mercadora. E tem um curandeiro, o Koa, que é de ouvir peito. Ouvir os dois antes de abrir a mão.",
+     "onde": [
+      {
+       "actor": "xarope"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "mare_preco_xarope"
+      ],
+      "not_knows": [
+       "mare_preco_breu"
+      ]
+     },
+     "text": "O Koa já disse o dele. Falta o preço do breu.",
+     "onde": [
+      {
+       "actor": "breu"
+      }
+     ]
+    },
+    {
+     "when": {
+      "knows": [
+       "mare_preco_breu"
+      ]
+     },
+     "text": "Um tapa a fresta, o outro cala a tosse. Moeda pra um. Se faltar, junto antes: peixe e lenha vendem.",
+     "onde": [
+      {
+       "actor": "breu"
+      }
+     ]
+    },
+    {
+     "when": {},
+     "text": "Breu se compra de mercador. A carroça das seis leva a Tharion, e pela estrada também se chega.",
+     "onde": [
+      {
+       "place": "capital"
+      }
+     ]
+    }
+   ]
+  },
+  "leva_breu": {
+   "title": "O pão de breu",
+   "text": "O breu vai comigo. O Elio espera na Maré.",
+   "done_text": "Entreguei o breu ao Elio.",
+   "objectives": [
+    {
+     "id": "entregou",
+     "type": "manual",
+     "optional": true,
+     "text": "Levei o breu",
+     "actor": "velho"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "entregou"
+       ]
+      }
+     },
+     "to": "noite_breu"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "O breu amolece na mão. Levar pro Elio, na Maré.",
+     "onde": [
+      {
+       "actor": "velho"
+      }
+     ]
+    }
+   ]
+  },
+  "leva_xarope": {
+   "title": "O vidro escuro",
+   "text": "O xarope vai comigo. O Elio espera breu.",
+   "done_text": "Entreguei o xarope ao Elio.",
+   "objectives": [
+    {
+     "id": "entregou",
+     "type": "manual",
+     "optional": true,
+     "text": "Levei o xarope",
+     "actor": "velho"
+    }
+   ],
+   "complete": "any",
+   "next": [
+    {
+     "when": {
+      "quest_obj": {
+       "comeco_mare": [
+        "entregou"
+       ]
+      }
+     },
+     "to": "xarope"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Ele pediu breu e eu levo vidro. Melhor dizer olhando pra ele.",
+     "onde": [
+      {
+       "actor": "velho"
+      }
+     ]
+    }
+   ]
+  },
+  "noite_breu": {
+   "title": "Antes do sol",
+   "text": "O Elio está vedando o casco. Disse que sai antes do sol.",
+   "done_text": "O Elio saiu no escuro.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "casco_preto",
+      "place": "barco",
+      "label": "Olhar o casco",
+      "time": 0.8,
+      "think": "Fresta por fresta, preto e morno. Do lado, um saco com pão. Um só.",
+      "peca": "barco_seco",
+      "when": {
+       "quest_node": {
+        "comeco_mare": [
+         "noite_breu"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "watch": [
+    {
+     "when": {
+      "hour_min": 4,
+      "hour_max": 5.5,
+      "node_hours_min": 1
+     },
+     "to": "foi_breu"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Antes do sol. O costão de madrugada deve contar o resto.",
+     "onde": [
+      {
+       "place": "barco"
+      }
+     ]
+    }
+   ]
+  },
+  "foi_breu": {
+   "title": "Pedra vazia",
+   "text": "O barco não está mais no costão, nem o Elio na vila.",
+   "done_text": "O Elio voltou.",
+   "on_enter": {
+    "interact": [
+     {
+      "id": "pedra_vazia",
+      "place": "barco",
+      "label": "Olhar a pedra",
+      "time": 0.8,
+      "think": "Marca do casco, um remo largado e mais nada. Nenhum sulco até o mar.",
+      "effects": {
+       "learn": "mare_pedra_vazia"
+      },
+      "when": {
+       "quest_node": {
+        "comeco_mare": [
+         "foi_breu"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "watch": [
+    {
+     "when": {
+      "node_hours_min": 48
+     },
+     "to": "breu"
+    }
+   ],
+   "pensamentos": [
+    {
+     "when": {},
+     "text": "Saiu doente e sozinho. A Aura vai querer saber. E a pedra, quem sabe, diz por onde.",
+     "onde": [
+      {
+       "place": "barco"
+      }
+     ]
+    }
+   ]
+  },
+  "breu": {
+   "end": "success",
+   "title": "Não é a mesma",
+   "text": "Levei o breu. O Elio foi, voltou dois dias depois sem os remos e com o peito pior.",
+   "rewards": {
+    "xp": 20,
+    "world_flag": {
+     "comeco_feito": true,
+     "comeco_mare_breu": true
+    }
+   }
+  },
+  "xarope": {
+   "end": "success",
+   "title": "Barco no seco",
+   "text": "Levei o xarope. O Elio fica, os remos voltam pras portas e o barco continua amanhecendo molhado.",
+   "rewards": {
+    "xp": 20,
+    "world_flag": {
+     "comeco_feito": true,
+     "comeco_mare_xarope": true
+    }
+   }
+  }
+ },
+ "topics": [
+  {
+   "id": "q_mare_orien",
+   "label": "Cadê o seu remo?",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0003_orien"
+    ],
+    "player_species": [
+     "ribeirino"
+    ],
+    "player_village": [
+     "mare"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "none",
+      "active"
+     ]
+    },
+    "not_world_flag": {
+     "comeco_feito": true
+    }
+   },
+   "priority": 95,
+   "replies": [
+    {
+     "text": "Na parede não tá. Era o do meu pai, pá rachada, não vale um anzol. Quem rouba o pior e deixa o bom? Passa lá e olha o prego.",
+     "effects": {
+      "learn": [
+       "mare_remo_sumido",
+       "mare_remo_antigo"
+      ],
+      "quest": {
+       "id": "comeco_mare",
+       "start": "remos"
+      },
+      "trust": 1
+     },
+     "next": [
+      "q_mare_orien_rio",
+      "q_mare_orien_vigia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_orien_rio",
+   "label": "Era remo de quê?",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0003_orien"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "De rio. Do tempo em que se subia. Hoje só serve pra bater em cachorro.",
+     "effects": {
+      "learn": "mare_remo_antigo"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_orien_vigia",
+   "label": "E ninguém vigia?",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0003_orien"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Vigiei. Dormi na segunda hora. Não espalha."
+    }
+   ]
+  },
+  {
+   "id": "q_mare_vanda",
+   "label": "Procurando o quê?",
+   "requires": {
+    "npc_id": [
+     "mare_guard_0002_vanda"
+    ],
+    "player_species": [
+     "ribeirino"
+    ],
+    "player_village": [
+     "mare"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "none",
+      "active"
+     ]
+    }
+   },
+   "priority": 94,
+   "replies": [
+    {
+     "text": "Remo. Já é mais parede vazia que cheia. Ladrão que só sai de noite eu pego de noite, se me sobrar noite. A praça tá de olho em todo mundo.",
+     "effects": {
+      "learn": "mare_remo_sumido",
+      "quest": {
+       "id": "comeco_mare",
+       "start": "remos"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_vanda_viu",
+   "label": "Eu vi quem leva.",
+   "requires": {
+    "npc_id": [
+     "mare_guard_0002_vanda"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "velho"
+     ]
+    },
+    "knows": [
+     "mare_velho_remo"
+    ]
+   },
+   "priority": 92,
+   "replies": [
+    {
+     "text": "Viu. ... Não diz o nome aqui. Se for quem eu tô pensando, ele que me procure, antes que a praça procure ele."
+    }
+   ]
+  },
+  {
+   "id": "q_mare_aura",
+   "label": "Anda muita tosse na vila?",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "active"
+     ]
+    },
+    "knows": [
+     "mare_tosse"
+    ]
+   },
+   "priority": 92,
+   "replies": [
+    {
+     "text": "Tosse de verdade vem até mim. A que não vem é a que me tira o sono. Você ouviu alguma?",
+     "next": [
+      "q_mare_aura_nao",
+      "q_mare_aura_sim"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_aura_nao",
+   "label": "Nenhuma que eu conte.",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Então guarda direito. E diz pro dono dela que a minha porta não tem praça.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_aura_sim",
+   "label": "O velho Elio.",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Eu desconfiava. Ele passa longe da minha porta faz um mês, e dava bom-dia nela todo dia.",
+     "effects": {
+      "learn": "mare_aura_sabe",
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_elio_cedo",
+   "label": "Dormiu mal?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "active"
+     ]
+    },
+    "quest_node": {
+     "comeco_mare": [
+      "remos"
+     ]
+    },
+    "not_knows": [
+     "mare_velho_remo",
+     "mare_barco_molhado"
+    ]
+   },
+   "priority": 90,
+   "replies": [
+    {
+     "text": "Velho dorme pouco. Vai olhar peixe, que peixe não pergunta."
+    }
+   ]
+  },
+  {
+   "id": "q_mare_elio_praca",
+   "label": "A Vanda tá perguntando.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "praca"
+     ]
+    }
+   },
+   "priority": 94,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Eu ouvi. A praça inteira ouviu. ... Senta, que em pé me dá isso. Fui eu. Tô fazendo um barco.",
+     "next": [
+      "q_mare_elio_porque",
+      "q_mare_elio_peco"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_elio_vi",
+   "label": "Vi você com o remo.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "remos",
+      "praca",
+      "velho"
+     ]
+    },
+    "knows": [
+     "mare_velho_remo"
+    ]
+   },
+   "priority": 96,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Viu, é? ... Viu a tosse também, então. Não é roubo até alguém dar falta, e já deram. Tô fazendo um barco.",
+     "next": [
+      "q_mare_elio_porque",
+      "q_mare_elio_peco"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_elio_barco",
+   "label": "Tem água no seu barco.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "remos",
+      "praca",
+      "velho"
+     ]
+    },
+    "knows": [
+     "mare_barco_molhado"
+    ],
+    "not_knows": [
+     "mare_velho_remo"
+    ]
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Quem disse que é meu? ... Ontem não choveu. Passa a mão aí no fundo e me diz que não choveu. É meu.",
+     "next": [
+      "q_mare_elio_porque",
+      "q_mare_elio_peco"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_elio_longe",
+   "label": "Você é o dos remos?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "longe"
+     ]
+    }
+   },
+   "priority": 96,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Quem te contou em Tharion? ... Ninguém. Você é que juntou. Fala baixo. Sou eu, e tem um barco no costão.",
+     "next": [
+      "q_mare_elio_porque",
+      "q_mare_elio_peco"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_elio_porque",
+   "label": "Barco pra ir aonde?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Pra cima. Terra da minha avó. Ela dizia o nome das curvas, e eu ainda sei três.",
+     "effects": {
+      "learn": "mare_terra_avo"
+     },
+     "next": [
+      "q_mare_elio_peco",
+      "q_mare_elio_peito"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_elio_peito",
+   "label": "E esse peito?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Esse peito é meu. Não me deixa deitar, então de noite eu faço barco.",
+     "effects": {
+      "learn": "mare_tosse"
+     },
+     "next": [
+      "q_mare_elio_peco"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_elio_peco",
+   "label": "Falta muito?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Falta breu. Na praça não compro: viro assunto. Toma o que tenho. A Kira, em Tharion, vende um pão de breu por isso, nem uma moeda a menos. A carroça sai às seis.",
+     "effects": {
+      "learn": "mare_pede_breu",
+      "quest": {
+       "id": "comeco_mare",
+       "complete_obj": "moedas"
+      },
+      "money": 20,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_elio_gastei",
+   "label": "Mexi nas suas moedas.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "capital"
+     ]
+    }
+   },
+   "priority": 88,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Mexeu. ... Junta de novo. Peixe vende, lenha vende. O barco aguenta esperar mais que eu.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_kira_direto",
+   "label": "Sou da Maré.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0013_kira"
+    ],
+    "player_species": [
+     "ribeirino"
+    ],
+    "player_village": [
+     "mare"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "none"
+     ]
+    },
+    "not_world_flag": {
+     "comeco_feito": true
+    }
+   },
+   "priority": 94,
+   "replies": [
+    {
+     "text": "Maré? Um velho de lá me mandou perguntar preço de breu, por um carroceiro, e não mandou moeda. Diz pra ele que recado eu não vendo.",
+     "effects": {
+      "learn": "mare_remo_sumido",
+      "quest": {
+       "id": "comeco_mare",
+       "start": "longe"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_kira",
+   "label": "Quero breu pro Elio.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0013_kira"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "capital"
+     ]
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "O do recado! Vinte o pão. É o último até a outra lua, e o curtume tá de olho nele.",
+     "effects": {
+      "learn": [
+       "mare_preco_breu"
+      ]
+     },
+     "next": [
+      "q_mare_kira_leva",
+      "q_mare_kira_falta",
+      "q_mare_kira_depois"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_kira_leva",
+   "label": "Levo o breu.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0013_kira"
+    ],
+    "player_money_min": 20
+   },
+   "priority": 93,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Vinte, contadas. Não deixa no sol que ele vira tapete.",
+     "effects": {
+      "quest": {
+       "id": "comeco_mare",
+       "complete_obj": "breu"
+      },
+      "money": -20,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_kira_falta",
+   "label": "Não tenho os vinte.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0013_kira"
+    ],
+    "not_player_money_min": 20
+   },
+   "priority": 93,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Então não tem breu. Volta quando tiver. Eu seguro até o curtume insistir, e curtume insiste devagar.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_kira_depois",
+   "label": "Já volto.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0013_kira"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Volta antes das seis, se for de carroça.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_koa",
+   "label": "É sobre uma tosse.",
+   "requires": {
+    "npc_id": [
+     "tharion_healer_0018_koa"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "capital"
+     ]
+    }
+   },
+   "priority": 95,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "De quem? ... Velho, de beira, não deita. Com esse peito ele rema dois dias. Três, se a teimosia ajudar.",
+     "effects": {
+      "learn": [
+       "mare_preco_xarope"
+      ]
+     },
+     "next": [
+      "q_mare_koa_leva",
+      "q_mare_koa_falta",
+      "q_mare_koa_remar",
+      "q_mare_koa_depois"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_koa_remar",
+   "label": "E se ele for assim mesmo?",
+   "requires": {
+    "npc_id": [
+     "tharion_healer_0018_koa"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Vai. E ninguém rema de volta por ele.",
+     "next": [
+      "q_mare_koa_leva",
+      "q_mare_koa_falta",
+      "q_mare_koa_depois"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_koa_leva",
+   "label": "Levo o xarope.",
+   "requires": {
+    "npc_id": [
+     "tharion_healer_0018_koa"
+    ],
+    "player_money_min": 20
+   },
+   "priority": 93,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Vinte. Uma colher de noite, e ele vai dizer que é ruim. É.",
+     "effects": {
+      "quest": {
+       "id": "comeco_mare",
+       "complete_obj": "xarope"
+      },
+      "money": -20,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_koa_falta",
+   "label": "Não tenho os vinte.",
+   "requires": {
+    "npc_id": [
+     "tharion_healer_0018_koa"
+    ],
+    "not_player_money_min": 20
+   },
+   "priority": 93,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Erva não se colhe fiado. Volta com as vinte. A tosse não vai a lugar nenhum.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_koa_depois",
+   "label": "Vou pensar.",
+   "requires": {
+    "npc_id": [
+     "tharion_healer_0018_koa"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Pensa ligeiro. Ele não tá dormindo enquanto você pensa.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_kira_koa",
+   "label": "Levei breu. Não remédio.",
+   "requires": {
+    "npc_id": [
+     "tharion_merchant_0013_kira"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "leva_breu"
+     ]
+    }
+   },
+   "priority": 70,
+   "replies": [
+    {
+     "text": "Eu vendo o que pedem. Se pediram a coisa errada, o preço era o mesmo."
+    }
+   ]
+  },
+  {
+   "id": "q_mare_koa_breu",
+   "label": "Levei o breu.",
+   "requires": {
+    "npc_id": [
+     "tharion_healer_0018_koa"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "leva_breu"
+     ]
+    }
+   },
+   "priority": 70,
+   "replies": [
+    {
+     "text": "Então diz pra ele remar sentado. E não dizer que fui eu que falei."
+    }
+   ]
+  },
+  {
+   "id": "q_mare_ent_breu",
+   "label": "Trouxe o breu.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "leva_breu"
+     ]
+    }
+   },
+   "priority": 97,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Cheira isso. ... Passo a noite vedando e saio antes do sol. Não avisa ninguém.",
+     "next": [
+      "q_mare_ent_breu_vai",
+      "q_mare_ent_breu_peito",
+      "q_mare_ent_breu_remos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_ent_breu_vai",
+   "label": "Boa subida.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Subida é o que eu quero. Obrigado, e não faz essa cara.",
+     "effects": {
+      "quest": {
+       "id": "comeco_mare",
+       "complete_obj": "entregou"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_ent_breu_peito",
+   "label": "O Koa disse dois dias.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Então eu remo ligeiro.",
+     "effects": {
+      "quest": {
+       "id": "comeco_mare",
+       "complete_obj": "entregou"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_ent_breu_remos",
+   "label": "E os remos dos outros?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "São remos de rio. Vão fazer o que foram feitos pra fazer, uma vez.",
+     "effects": {
+      "quest": {
+       "id": "comeco_mare",
+       "complete_obj": "entregou"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_ent_xar",
+   "label": "Trouxe isto.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "leva_xarope"
+     ]
+    }
+   },
+   "priority": 97,
+   "repeatable": true,
+   "replies": [
+    {
+     "text": "Isso é vidro. Breu não vem em vidro. ... Quem mandou você escolher?",
+     "next": [
+      "q_mare_ent_xar_vivo",
+      "q_mare_ent_xar_koa",
+      "q_mare_ent_xar_desculpa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_ent_xar_vivo",
+   "label": "Quero você vivo.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Vivo eu já tava. Queria era ir. ... Dá aqui essa porcaria.",
+     "effects": {
+      "quest": {
+       "id": "comeco_mare",
+       "complete_obj": "entregou"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_ent_xar_koa",
+   "label": "O Koa falou do seu peito.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Curandeiro fala. ... Dá aqui. Os remos eu devolvo, que casco sem breu não anda.",
+     "effects": {
+      "quest": {
+       "id": "comeco_mare",
+       "complete_obj": "entregou"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_ent_xar_desculpa",
+   "label": "Escolhi por você. Desculpa.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Escolheu. ... Dá aqui. Não me pede pra agradecer hoje.",
+     "effects": {
+      "quest": {
+       "id": "comeco_mare",
+       "complete_obj": "entregou"
+      },
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_vanda_saiu",
+   "label": "E o Elio?",
+   "requires": {
+    "npc_id": [
+     "mare_guard_0002_vanda"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "foi_breu"
+     ]
+    }
+   },
+   "priority": 92,
+   "replies": [
+    {
+     "text": "Saiu no meu turno. Vi a vela da lamparina indo e achei que era sono.",
+     "effects": {
+      "learn": "mare_velho_saiu"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_aura_saiu",
+   "label": "O Elio saiu no barco.",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ],
+    "quest_node": {
+     "comeco_mare": [
+      "foi_breu"
+     ]
+    }
+   },
+   "priority": 92,
+   "replies": [
+    {
+     "text": "Com aquele peito. ... E foi você que levou o que faltava? Não, não responde. Vou esquentar água pra quando voltar."
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_elio",
+   "label": "Você voltou.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_breu": true
+    },
+    "not_flag_dias_min": {
+     "comeco_mare_breu": 3
+    }
+   },
+   "priority": 96,
+   "puxa": "(Ele abre um olho.)",
+   "replies": [
+    {
+     "text": "Tem água. Não é a mesma.",
+     "effects": {
+      "learn": "mare_nao_e_a_mesma"
+     },
+     "next": [
+      "q_mare_b_elio_viu",
+      "q_mare_b_elio_remos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_elio_viu",
+   "label": "O que você viu?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "... Não sei falar disso. Perdi a curva que eu sabia.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_elio_remos",
+   "label": "Cadê os remos?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Gastaram. Em dois dias. Madeira de trinta anos.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_orien",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0003_orien"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_breu": true
+    },
+    "flag_dias_min": {
+     "comeco_mare_breu": 1
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Dizem que o breu foi você. Remo do meu pai não volta. E aí, quem me paga remo de pai?",
+   "next": [
+    "q_mare_b_orien_pago",
+    "q_mare_b_orien_dele",
+    "q_mare_b_orien_nao"
+   ]
+  },
+  {
+   "id": "q_mare_b_orien_pago",
+   "label": "Toma, é o que dá.",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0003_orien"
+    ],
+    "player_money_min": 8
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Não paga pai. Paga remo. ... Tá. Fica entre nós.",
+     "effects": {
+      "money": -8,
+      "trust": 4,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_orien_dele",
+   "label": "Cobra dele.",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0003_orien"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Cobrar de um homem deitado? Você tá em pé.",
+     "effects": {
+      "trust": -3,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_orien_nao",
+   "label": "Ele precisava ir.",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0003_orien"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Precisava. E eu precisava do remo na parede. Os dois, e só um teve.",
+     "effects": {
+      "trust": -1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_vanda",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "mare_guard_0002_vanda"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_breu": true
+    },
+    "flag_dias_min": {
+     "comeco_mare_breu": 1
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Passei duas noites olhando o costão por um homem que você calafetou. Da próxima, me acorda.",
+   "next": [
+    "q_mare_b_vanda_sim",
+    "q_mare_b_vanda_escolha"
+   ]
+  },
+  {
+   "id": "q_mare_b_vanda_sim",
+   "label": "Devia ter avisado.",
+   "requires": {
+    "npc_id": [
+     "mare_guard_0002_vanda"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Devia. Eu não ia segurar. Ia com ele até a água.",
+     "effects": {
+      "trust": 3,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_vanda_escolha",
+   "label": "A escolha era dele.",
+   "requires": {
+    "npc_id": [
+     "mare_guard_0002_vanda"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Era. Quem procura afogado sou eu.",
+     "effects": {
+      "trust": -2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_aura",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_breu": true
+    },
+    "flag_dias_min": {
+     "comeco_mare_breu": 2
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Duas noites molhado, no peito dele. Agora é cama e colher, e colher sou eu que dou.",
+   "next": [
+    "q_mare_b_aura_ajuda",
+    "q_mare_b_aura_melhora",
+    "q_mare_b_aura_foi"
+   ]
+  },
+  {
+   "id": "q_mare_b_aura_ajuda",
+   "label": "Precisa de quê?",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "De alguém que sente ali de tarde. Ele pergunta se o barco secou.",
+     "effects": {
+      "trust": 2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_aura_melhora",
+   "label": "Ele melhora?",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Melhora o que der. Rio ele não rema mais.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_aura_foi",
+   "label": "Pelo menos ele foi.",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Foi. Pergunta pra ele se valeu, quando ele conseguir terminar a frase.",
+     "effects": {
+      "trust": -2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_miri",
+   "label": "Dormiu bem?",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0001_miri"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_breu": true
+    },
+    "flag_dias_min": {
+     "comeco_mare_breu": 3
+    }
+   },
+   "priority": 80,
+   "replies": [
+    {
+     "text": "Botei tranca no remo que sobrou. O velho tá de cama e eu continuo trancando, vê se pode."
+    }
+   ]
+  },
+  {
+   "id": "q_mare_b_elio_tarde",
+   "label": "Melhorou?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_breu": true
+    },
+    "flag_dias_min": {
+     "comeco_mare_breu": 5
+    }
+   },
+   "priority": 85,
+   "replies": [
+    {
+     "text": "Levanto. Vou até a porta e canso. ... De manhã pergunto pra Aura se tá molhada a pedra. Ela mente que não viu."
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_elio_mudo",
+   "label": "E o peito?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_xarope": true
+    },
+    "not_flag_dias_min": {
+     "comeco_mare_xarope": 4
+    }
+   },
+   "priority": 96,
+   "repeatable": true,
+   "puxa": "(Ele não levanta a cabeça.)",
+   "replies": [
+    {
+     "text": "... (Ele olha o casco e não responde.)",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_elio",
+   "label": "Amanheceu molhado?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_xarope": true
+    },
+    "flag_dias_min": {
+     "comeco_mare_xarope": 4
+    }
+   },
+   "priority": 94,
+   "replies": [
+    {
+     "text": "Amanheceu. Todo dia. ... Durmo a noite inteira e chego atrasado pra ver. Foi isso que você me comprou.",
+     "next": [
+      "q_mare_x_elio_desc",
+      "q_mare_x_elio_dorme",
+      "q_mare_x_elio_outro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_elio_desc",
+   "label": "Ainda tá bravo?",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Tô falando com você, não tô? Senta, mas não fala.",
+     "effects": {
+      "trust": 3,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_elio_dorme",
+   "label": "Mas dorme.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Durmo. ... É bom, o desgraçado.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_elio_outro",
+   "label": "Um dia compro o breu.",
+   "requires": {
+    "npc_id": [
+     "mare_fisher_0074_darian"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Breu eu compro. O que eu não compro é o tempo que falta.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_orien",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0003_orien"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_xarope": true
+    },
+    "flag_dias_min": {
+     "comeco_mare_xarope": 1
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Meu remo amanheceu na porta. Seco, limpo, com a pá amarrada onde rachava. Ladrão que conserta, já viu?",
+   "next": [
+    "q_mare_x_orien_velho",
+    "q_mare_x_orien_nada"
+   ]
+  },
+  {
+   "id": "q_mare_x_orien_velho",
+   "label": "Vai cobrar dele?",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0003_orien"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Cobrar o quê? Devolveu melhor. Só não pede que eu cumprimente primeiro.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_orien_nada",
+   "label": "Sorte sua.",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0003_orien"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Sorte. Você sabe de alguma coisa e tá com cara de quem não vai dizer.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_vanda",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "mare_guard_0002_vanda"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_xarope": true
+    },
+    "flag_dias_min": {
+     "comeco_mare_xarope": 2
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Remo voltando de porta em porta. Eu sei quem é, você sabe que eu sei. Escrevo o nome dele no meu livro ou não?",
+   "next": [
+    "q_mare_x_vanda_nao",
+    "q_mare_x_vanda_sim"
+   ]
+  },
+  {
+   "id": "q_mare_x_vanda_nao",
+   "label": "Já devolveu tudo.",
+   "requires": {
+    "npc_id": [
+     "mare_guard_0002_vanda"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Devolveu. Livro é pra o que falta. ... Não tá faltando.",
+     "effects": {
+      "trust": 2,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_vanda_sim",
+   "label": "Faz o seu dever.",
+   "requires": {
+    "npc_id": [
+     "mare_guard_0002_vanda"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Faço. Escrevo miúdo, no rodapé, e viro a página.",
+     "effects": {
+      "trust": -1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_aura",
+   "label": "(chama)",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_xarope": true
+    },
+    "flag_dias_min": {
+     "comeco_mare_xarope": 2
+    }
+   },
+   "priority": 90,
+   "opens": true,
+   "say": "Aquele xarope não é meu, e tá funcionando. Ele dormiu. Agora acorda e vai direto sentar na pedra.",
+   "next": [
+    "q_mare_x_aura_mal",
+    "q_mare_x_aura_bem"
+   ]
+  },
+  {
+   "id": "q_mare_x_aura_mal",
+   "label": "Fiz mal?",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "Fez um velho respirar. Se ele acha pouco, discute com ele, não comigo.",
+     "effects": {
+      "trust": 1,
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_aura_bem",
+   "label": "Ele vai ficar bem.",
+   "requires": {
+    "npc_id": [
+     "mare_healer_0004_aura"
+    ]
+   },
+   "priority": 93,
+   "follow_only": true,
+   "replies": [
+    {
+     "text": "O peito, sim. O resto eu não trato com erva.",
+     "effects": {
+      "end": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_mare_x_miri",
+   "label": "E o seu remo?",
+   "requires": {
+    "npc_id": [
+     "mare_villager_0001_miri"
+    ],
+    "quest": {
+     "comeco_mare": [
+      "done"
+     ]
+    },
+    "world_flag": {
+     "comeco_mare_xarope": true
+    },
+    "flag_dias_min": {
+     "comeco_mare_xarope": 3
+    }
+   },
+   "priority": 80,
+   "replies": [
+    {
+     "text": "Voltou. Pendurei virado, que é pra saber se mexerem. Essa manhã tinha um capim nele. Deve ser de antes.",
+     "effects": {
+      "learn": "mare_capim"
+     }
+    }
+   ]
+  }
+ ]
+}

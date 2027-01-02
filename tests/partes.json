@@ -1,11 +1,15 @@
 {
   "_": "Partes dos testes. cena = tests/<cena>.tscn; arg = argumento depois do --; pico_mb = pico de memória medido (tools/testes.py atualiza). Smoke: soma das partes = o inteiro (sem --parte). Fora da lista por não serem teste sem janela: Gente (exportador, pede ARQ), DayNight e Ambient (fotos, pedem janela), SaveAntigo (pede uma pasta com saves antigos).",
   "partes": {
+    "comeco": {"cena": "Comeco", "pico_mb": 3500},
     "carroca": {
       "cena": "Carroca",
       "pico_mb": 3500
     },
+    "continuidade": {"cena": "Continuidade", "pico_mb": 3500},
+    "portao": {"cena": "Portao", "pico_mb": 3500},
     "marcas": {"cena": "Marcas", "pico_mb": 3500},
+    "mapa-marcas": {"cena": "MapaMarcas", "pico_mb": 3500},
     "mina-lago": {"cena": "MinaLago", "pico_mb": 3500},
     "favores": {
       "cena": "Favores",
@@ -124,6 +128,9 @@
     "curiosidade": "CuriosidadeProva"
   },
   "ligacoes": {
+    "scripts/world/Fenomeno.gd": ["comeco"],
+    "data/world/fenomenos.json": ["comeco", "dados"],
+    "data/quests/comeco_brasa.json": ["comeco", "chamada", "dados", "dialogos"],
     "scripts/quest/Favores.gd": [
       "favores",
       "smoke-missoes"
@@ -142,6 +149,8 @@
     "scenes/world/Carroca.gd": [
       "carroca"
     ],
+    "scripts/world/Portao.gd": ["portao"],
+    "data/world/portoes.json": ["portao", "dados"],
     "data/world/carroca.json": [
       "carroca",
       "dados"

@@ -35,6 +35,7 @@
   },
   "chamada": {
    "fato": "luz_mina_velha", "vila": "brasa", "tipo": "misterio", "sobre": ["mina"], "onde": [{"place": "mina"}],
+   "quando": {"quest": {"comeco_brasa": ["done"]}},
    "falas": [
       {"quem": {"npc_id": ["brasa_tome"]}, "topico": "q_mina_rumor"},
       {"quem": {"npc_id": ["brasa_brida"]}, "topico": "q_mina_chamada"},
